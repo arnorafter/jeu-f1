@@ -1,0 +1,49 @@
+{
+  "version": "V86",
+  "status": "integrated_18_car_dry_race_prototype",
+  "new_module": "f1_integrated_race_engine_v86.py",
+  "integrates": [
+    "V51 driver decision support",
+    "V50 pit stop timing model",
+    "V40 per-lap tyre, fuel and temperature physics",
+    "V41 per-lap ICE/Turbo/MGU-K/ECU component health",
+    "V53 working driver roster"
+  ],
+  "demo": {
+    "cars": 18,
+    "laps": 60,
+    "driver_decisions": 1080,
+    "per_car_physics_records": 1080,
+    "planned_pit_events": 18,
+    "safety_car_laps": [15, 16, 17],
+    "synthetic_inputs_only": true
+  },
+  "tests": {
+    "v86_dedicated_passed": 12,
+    "regression_passed_excluding_v48": 255,
+    "failures": 0,
+    "errors": 0,
+    "v48_optimizer_rerun": false
+  },
+  "frozen_rules_modified": [],
+  "enforced_rules": [
+    "18 drivers across 6 teams with 3 drivers per team",
+    "at least two different slick compounds per driver per race",
+    "tyre-change time remains separate from pit-lane loss",
+    "Safety Car only; no VSC added"
+  ],
+  "fail_closed": [
+    "wet/intermediate conditions rejected until the relevant model is integrated",
+    "unknown car IDs in engine/traffic schedules rejected",
+    "invalid engine modes and traffic intensity rejected",
+    "one car cannot receive duplicate pit plans on one lap"
+  ],
+  "limitations": [
+    "not a final game engine or playable UI",
+    "no full Safety Car peloton compression or restart procedure",
+    "no geometric passing, DRS, trajectories or collisions",
+    "V41 risk index is not a failure probability",
+    "V40/V41/V50 numeric calibration remains exploratory",
+    "demo circuit, base lap times, weather and pit-lane loss are synthetic"
+  ]
+}
