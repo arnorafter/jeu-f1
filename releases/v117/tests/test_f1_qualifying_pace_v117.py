@@ -1,13 +1,16 @@
 import os, sys, unittest
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(__file__)))
-sys.path.insert(0, os.path.join(ROOT, "src"))
+V116_SRC = os.path.join(ROOT, "releases", "v116", "src")
+V117_SRC = os.path.join(ROOT, "releases", "v117", "src")
+sys.path.insert(0, V117_SRC)
+sys.path.insert(0, V116_SRC)
 from f1_official_driver_roster_v53 import load_official_roster_v53
 from f1_practice_weekend_v116 import build_practice_handoff_v116
 from f1_qualifying_pace_v117 import build_qualifying_pace_v117, run_grand_prix_weekend_v117
 
 class V117QualifyingPaceTests(unittest.TestCase):
     def setUp(self):
-        self.roster = os.path.join(ROOT, "src", "V53_official_driver_roster.csv")
+        self.roster = os.path.join(V116_SRC, "V53_official_driver_roster.csv")
         self.profiles = load_official_roster_v53(self.roster)
         self.sessions = [
             {"session": 1, "program": "aerodynamics", "tests": [
