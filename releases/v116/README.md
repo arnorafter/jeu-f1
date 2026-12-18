@@ -12,7 +12,7 @@ This release adds the validated three-session free-practice workflow and its han
 - V116 README and release notes
 - Dependency contract
 
-The archive is `F1_V116_GitHub_Delta.zip` in this directory.
+The archive is `F1_V116_GitHub_Delta.tar.gz` in this directory.
 
 ## Validation
 
@@ -32,7 +32,7 @@ The full V116 release test log reports **116 tests passed, 0 failed**. The V116 
 
 - Full runtime package `F1_Race_Engine_V116_Practice_Integration.zip`: `86b574cc1ec86a723e191fae86ff8a6ad52ba3cf509b4d3ca99fc02e38841aba`
 - Full source bundle `F1_Race_Engine_V116_SourceBundle.zip`: `9c5bd50878d90afbceacadf1d84479f65bfb94b1e2513bee332cf182bcd2c6e2`
-- GitHub delta archive `F1_V116_GitHub_Delta.zip`: `adb618db53e8bb35571ed8c299ced11f6d35fdf829e94a0013cba9def533ec42`
+- GitHub delta archive `F1_V116_GitHub_Delta.tar.gz`: `aad5e6ed6f0dfb1fb35bb5a3d9da44a4e5fee20b1e332a1fcb3d8fe4d5df4f93`
 
 ## Scope note
 
