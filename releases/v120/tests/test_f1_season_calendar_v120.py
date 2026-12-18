@@ -1,7 +1,7 @@
 import sys,unittest
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
-sys.path.insert(0,str(ROOT/'v117'/'src'))
+sys.path.insert(0,str(ROOT/'v120'/'deps'))
 sys.path.insert(0,str(ROOT/'v120'/'src'))
 from f1_season_calendar_v120 import *
 
