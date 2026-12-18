@@ -1,0 +1,4 @@
+V86 dedicated tests: 12 passed, 0 failed.
+Regression: 255 passed, 0 failed, 0 errors; V48 historical optimizer excluded.
+60-lap demo: 18 cars; 1,080 AI decisions; 1,080 physical ledger records; 18 pit events; Safety Car laps 15–17.
+Inputs synthetic except working driver roster V53. No frozen rules or coefficients modified.
