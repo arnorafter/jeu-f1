@@ -1,0 +1,23 @@
+{
+  "version": "V86",
+  "status": "integrated_18_car_dry_race_prototype",
+  "cars": 18,
+  "laps": 60,
+  "driver_decisions": 1080,
+  "per_car_lap_physics_records": 1080,
+  "pit_events": 18,
+  "safety_car_laps": [15, 16, 17],
+  "final_leader": "Jenson Button",
+  "final_top6_gap_s": 5.418,
+  "all_cars_used_two_slick_compounds": true,
+  "inputs_are_synthetic": true,
+  "pit_lane_loss_s_input": 20.0,
+  "circuit_name": "Synthetic 5 km reference circuit",
+  "limitations": [
+    "no wet/intermediate physics",
+    "no full Safety Car peloton compression/restart",
+    "no geometric passing windows",
+    "engine risk is not a failure probability",
+    "V40/V41 numeric calibration remains exploratory"
+  ]
+}
