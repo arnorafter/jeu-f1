@@ -1,0 +1,5 @@
+F1_Race_Engine_V120_Release.zip  3286c7da3736e88c226f5953b784dee5bcc190f59b390e06633974202f079cca
+F1_V118_V119_Empirical_Reference_and_Race_Audit.zip  0ea4c43951ebd888c5c23d621d0045a601e7a4664a66b7645402b1b746dc962b
+Suivi_projet_F1_maj_18-12-2026_V120.xlsx  dc348bce1d487984b25002724307acea8945fb8b995a3ace8a509cc802937344
+
+The ZIPs are conversation artifacts. The V120 source modules, dependency V113, tests and scope/README are stored in this GitHub branch; the complete binary release archive is not stored here.
