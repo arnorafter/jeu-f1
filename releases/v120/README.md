@@ -5,5 +5,7 @@
 - Tests ciblés des arrêts V50 : 3–6 s selon compétence, variation reproductible et perte de voie des stands distincte.
 - Prototype Race Control V94 et périmètre global consolidé.
 - 102 tests ciblés V118–V120 et V113–V117 réussis avec les archives sources présentes.
+- Avancement suivi : 66,06 % (91 Fait, 36 En cours, 38 Non commencé).
+- Reste par bloc : socle chronométrique 17,19 % ; pneus 21,43 % ; réglages/ingénieurs 16,67 % ; stratégie de course 15,52 %.
 - Aucun barème, coefficient ou paramètre sportif gelé n'a été modifié.
-- Le paquet ZIP complet est fourni comme fichier de conversation ; les sources V120 et ce README sont aussi stockés ici.
+- Le ZIP complet est fourni comme fichier de conversation ; les sources V120, dépendance V113, tests et périmètre sont aussi stockés ici.
