@@ -25,7 +25,7 @@ class SafetyCarV86BridgeV89(SafetyCarV86BridgeV88):
             raise ValueError("V86 snapshot contains an invalid car ID")
         if len(set(ids)) != len(ids):
             raise ValueError("V86 snapshot contains duplicate car IDs")
-        cars = tuple(SCCar(row.car_id, getattr(row, "completed_laps", row.lap), row.elapsed_s) for row in snapshot)
+        cars = tuple(SCCar(row.car_id, getattr(row, "completed_laps", row.lap), row.elapsed_s, progress_laps=getattr(row, "progress_laps", None)) for row in snapshot)
         for car in cars:
             car.validate()
         return cars
