@@ -1,27 +1,37 @@
-# Historical dependency recovery — 2026-12-19
+# Historical dependency recovery — 2026-12-19 (corrected)
 
 ## Located source archives
 
-Recovered from the project Library, `/F1_Management_Game/Dev/`:
-- V40 physics package
-- V41 engine reliability/integrated physics package
-- V50 race-field package
-- V51 driver AI package
-- V53 official driver roster package
+Recovered from the project Library under `/F1_Management_Game/Dev/`:
+- `F1_Race_Physics_V40_research_package.zip`
+- `F1_Race_Physics_V41_research_package.zip`
+- `F1_Race_Physics_V50_research_package.zip`
+- `F1_Race_Physics_V51_research_package.zip`
+- `F1_Race_Physics_V53_research_package.zip`
 
-The V53 archive includes the V40/V41/V50/V51 source modules, the V52 race-field AI bridge required by V53, the V53 roster module and CSV, and focused regression tests.
+A consolidated core-source archive has been assembled in the working environment. It contains the original V39/V40/V41/V50/V51/V52/V53 Python modules and the official V53 roster CSV. It is not yet a GitHub repository asset.
 
 ## Fresh test execution
 
 | Test scope | Result |
 |---|---:|
-| V40/V41/V50/V51/V53 targeted dependency tests | 68 passed, 0 failed |
-| Broader available V53 package suite (excluding the expensive V48 integration test) | 182 passed, 0 failed |
-| Complete unfiltered suite | Timed out; no pass claimed |
+| Recovered historical dependency tests (V39, V40, V41, V50, V51, V52, V53) | **91 passed, 0 failed** |
+| V87 Safety Car controller tests | **5 passed, 0 failed** |
+| V88 bridge tests | **5 passed, 0 failed** |
+| V89 bridge tests after the fix below | **5 passed, 0 failed** |
 
-## Integrity and scope
+Total freshly executed: **106 passed, 0 failed** across these targeted suites.
 
-- Original archived sources were extracted; no replacement implementations were fabricated.
-- No frozen sporting rules, scoring, or coefficients were changed.
-- V86–V89 integration has not yet been revalidated against these recovered sources.
-- The recovered source payloads are currently in the project Library. The binary source archive and extracted modules are not yet mirrored as GitHub repository blobs; this report does not claim otherwise.
+The previous report's figures of 68 and 182 were inaccurate; use the verified counts above. No complete V86 18-car integration test is claimed yet.
+
+## Integration fix committed
+
+V89 previously reused V88's strict single-lap snapshot converter, which made its own lapped-car release scenario impossible to exercise. V89 now accepts a field-control snapshot with per-car completed-lap counters and validates IDs and state. Commit: `122b4628a4979ba957ab01eac946bde07d715d73`.
+
+Important limitation: the current V86 `RaceStandingV86` rows expose the same race-lap index for every car and do not yet model per-car completed-lap counts. Therefore the V89 synthetic lapped-car tests pass, but genuine lapped-car integration from V86 remains unfinished.
+
+## GitHub source payload status
+
+The original source modules and CSV have been extracted and tested locally. A compact ZIP is available as a conversation artifact, but the GitHub connector available in this session exposes text-file and Git-blob creation only; it does not provide a binary-file upload operation from a local file reference. Consequently the ZIP and extracted historical source files are **not yet present in the GitHub tree**. This report does not claim that they are.
+
+No frozen sporting rules, scoring, or coefficients have been changed.
