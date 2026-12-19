@@ -26,10 +26,20 @@ class SCCar:
     completed_laps: int
     elapsed_s: float
     retired: bool = False
+    progress_laps: float | None = None
+
+    @property
+    def lap_progress(self) -> float:
+        return float(self.completed_laps) if self.progress_laps is None else self.progress_laps
 
     def validate(self) -> None:
         if not self.car_id or self.completed_laps < 0 or self.elapsed_s < 0:
             raise ValueError("Invalid Safety Car car state")
+        if self.progress_laps is not None and (
+            self.progress_laps < 0 or self.progress_laps > self.completed_laps + 1
+            or self.progress_laps != self.progress_laps
+        ):
+            raise ValueError("Invalid fractional lap progress")
 
 
 @dataclass(frozen=True)
@@ -60,7 +70,7 @@ class SafetyCarControllerV87:
             raise ValueError("Car IDs must be unique")
         for car in active:
             car.validate()
-        return tuple(sorted(active, key=lambda c: (-c.completed_laps, c.elapsed_s, c.car_id)))
+        return tuple(sorted(active, key=lambda c: (-c.lap_progress, c.elapsed_s, c.car_id)))
 
     def deploy(self, cars: Iterable[SCCar]) -> SCFrame:
         ordered = self._order(cars)
@@ -89,8 +99,8 @@ class SafetyCarControllerV87:
         if self.phase != SCPhase.QUEUED:
             raise ValueError("Lapped-car release requires a formed queue")
         ordered = self._order(cars)
-        leader_laps = ordered[0].completed_laps
-        lapped = tuple(c.car_id for c in ordered if c.completed_laps < leader_laps)
+        leader_progress = ordered[0].lap_progress
+        lapped = tuple(c.car_id for c in ordered if leader_progress - c.lap_progress >= 1.0)
         if enabled:
             self.released_lapped = lapped
         else:
