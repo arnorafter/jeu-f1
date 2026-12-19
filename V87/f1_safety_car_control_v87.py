@@ -126,8 +126,8 @@ class SafetyCarControllerV87:
 
     def _frame(self, ordered: tuple[SCCar, ...], message: str,
                overtaking_allowed: bool) -> SCFrame:
-        leader_laps = ordered[0].completed_laps
-        lapped = tuple(c.car_id for c in ordered if c.completed_laps < leader_laps)
+        leader_progress = ordered[0].lap_progress
+        lapped = tuple(c.car_id for c in ordered if leader_progress - c.lap_progress >= 1.0)
         released = tuple(cid for cid in self.released_lapped if cid in {c.car_id for c in ordered})
         queued = len(ordered) if self.phase in (SCPhase.QUEUED, SCPhase.SC_IN_THIS_LAP) else 0
         return SCFrame(
