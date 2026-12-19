@@ -218,7 +218,7 @@ def _expected_fuel_burn(config: RaceConfigV91, engine_mode: str) -> float:
             * config.weather.wind_factor)
 
 
-def simulate_integrated_race_v86(cars: Sequence[RaceCarV91], config: RaceConfigV91) -> RaceResultV91:
+def simulate_integrated_race_v91(cars: Sequence[RaceCarV91], config: RaceConfigV91) -> RaceResultV91:
     """Run 18 driver profiles through V40/V41 physical state each lap.
 
     Base lap times are caller-supplied reference laps. V40 physics deltas are
@@ -376,4 +376,4 @@ def simulate_integrated_race_v86(cars: Sequence[RaceCarV91], config: RaceConfigV
 
 __all__ = ["PitPlanV91", "RaceCarV91", "RaceConfigV91", "DriverDecisionLogV91",
            "PhysicsLedgerV91", "PitEventV91", "RaceStandingV91", "RaceResultV91",
-           "simulate_integrated_race_v86"]
+           "simulate_integrated_race_v91"]
