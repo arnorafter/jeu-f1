@@ -48,6 +48,8 @@ jobs:
                   target.write_bytes(source.read(members[name]))
                   print(f"Restored {name}: {target.stat().st_size} bytes")
           PY
+          # V86's roster loader intentionally resolves its CSV beside the V86 tests.
+          cp runtime/V53_official_driver_roster.csv V86/V53_official_driver_roster.csv
       - name: Install test runner
         run: python -m pip install pytest
       - name: Run integrated engine and Safety Car regression
