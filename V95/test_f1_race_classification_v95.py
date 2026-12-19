@@ -71,7 +71,7 @@ class V95ClassificationTests(unittest.TestCase):
         rows = [standing(i, i, 1000.0+i) for i in range(1, 18)]
         with self.assertRaisesRegex(ValueError, "exactly 18"):
             classify_race_v95(race_with(rows))
-        rows.append(standing(17, 18, 1020.0))
+        rows.append(standing(18, 17, 1020.0))
         with self.assertRaisesRegex(ValueError, "unique car IDs"):
             classify_race_v95(race_with(rows))
 
