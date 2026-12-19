@@ -23,8 +23,9 @@ V86 raccorde, dans une seule boucle de course par voiture, les états physiques 
 
 ## Tests
 - 12 tests V86 dédiés réussis.
-- 255 tests de régression réussis sur le package disponible, V48 historique exclu.
-- 0 échec, 0 erreur.
+- Régression GitHub Actions V86–V90 depuis un checkout vierge : 32 tests réussis en 0,32 s.
+- Régression historique bornée V39–V47 et V50–V60 : 222 tests réussis en 2,60 s ; V48 et V49 exclus.
+- 0 échec sur ces deux campagnes.
 
 ## Limites
 - Prototype moteur intégré, pas encore le moteur final ni une interface jouable.
