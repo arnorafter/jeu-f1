@@ -19,6 +19,7 @@ on:
       - "V89/**"
       - "V90/**"
       - "V91/**"
+      - "V92/**"
       - "F1_Race_Physics_V57_research_package.zip"
       - ".github/workflows/v86-dependency-regression.yml"
   workflow_dispatch:
