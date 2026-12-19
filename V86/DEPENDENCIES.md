@@ -1,28 +1,33 @@
-# V86 dependencies and execution status
+# V86 dependencies — recovery status (2026-12-19)
 
-V86 is an additive adapter over the V39–V60 research codebase. It imports the exact historical modules listed below; they must be restored, not approximated.
+## Historical source recovery
 
-## Required source files
-- f1_driver_ai_v51.py
-- f1_race_field_v50.py
-- f1_race_physics_v40.py
-- f1_engine_reliability_v41.py
-- f1_integrated_physics_v41.py
-- V53_official_driver_roster.csv
+The historical source archives have now been located in the project's ChatGPT Library under `/F1_Management_Game/Dev/`:
 
-## Current checkout status
-The files above are not present in the current GitHub tree. The V86 adapter therefore does not run from a clean checkout at this point. The repository has a V57 ZIP archive, but its binary contents have not yet been extracted or verified. The V60 integrated package referred to in earlier notes is not present in the current tree.
+- `F1_Race_Physics_V40_research_package.zip`
+- `F1_Race_Physics_V41_research_package.zip`
+- `F1_Race_Physics_V50_research_package.zip`
+- `F1_Race_Physics_V51_research_package.zip`
+- `F1_Race_Physics_V53_research_package.zip`
 
-See ../RECOVERY/DEPENDENCY_RECOVERY_2026-12-19.md for the verified inventory, historical test evidence and recovery policy.
+The V53 archive contains the full dependency chain required by the recovered layers, including:
+`f1_race_physics_v39.py`, `f1_race_physics_v40.py`,
+`f1_engine_reliability_v41.py`, `f1_integrated_physics_v41.py`,
+`f1_race_field_v50.py`, `f1_driver_ai_v51.py`,
+`f1_race_field_ai_v52.py`, `f1_official_driver_roster_v53.py`,
+and `V53_official_driver_roster.csv`, together with targeted tests.
 
-## Once the exact historical files are restored
-1. Place the files in the V86 runtime folder (or install them as a clearly versioned shared package).
-2. Run: python -m unittest -v test_f1_integrated_race_engine_v86.py
-3. Run: python run_v86_integrated_demo.py
-4. Run all V87, V88 and V89 tests from a clean checkout.
-5. Record the exact commit, dependency hashes and test output.
+## Verification performed
 
-The 60-lap demonstration uses synthetic circuit, lap-time, weather and pit-lane inputs. It is not a calibrated Grand Prix prediction.
+From the extracted V53 package:
+- Targeted historical dependency suite: **68 passed, 0 failed**.
+- Broader available suite, excluding the expensive V48 integration test: **182 passed, 0 failed**.
+- The complete unfiltered suite exceeded the execution time limit; no full-suite pass is claimed.
 
-## Certification rule
-Do not claim a complete 18-car race with integrated Safety Car certification until the V86 runtime dependencies are restored and the full race test is executed successfully. The V87–V89 race-control adapter tests alone do not satisfy this requirement.
+These are fresh executions in the recovery environment, not merely the historical test-log claims.
+
+## Remaining repository integration
+
+The source archives are recovered and tested, but the binary ZIP and extracted source files have **not yet been committed into this GitHub repository**. Do not treat this file as proof that the source payloads are already present on GitHub. The next integration step is to mirror the recovered source files into a versioned dependency directory and rerun V86–V89 against a clean checkout.
+
+No frozen sporting rules or coefficients have been changed.
