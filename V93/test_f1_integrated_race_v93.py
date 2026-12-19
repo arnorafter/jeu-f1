@@ -4,10 +4,6 @@ from pathlib import Path
 from f1_driver_ai_v51 import DriverProfileV51
 from f1_race_physics_v40 import CircuitProfile, Weather
 from f1_integrated_race_engine_v91 import RaceCarV91, RaceConfigV91, PitPlanV91
-from f1_race_control_session_v91 import RaceControlSessionV91
-from f1_race_control_session_v87 import RaceControlSessionV87
-from f1_race_control_session_v90 import RaceControlSessionV90
-from f1_race_control_session_v91 import RaceControlSessionV91
 from f1_vehicle_potential_v92 import calculate_vehicle_potential_v92
 from f1_integrated_race_v93 import simulate_integrated_race_v93
 
