@@ -1,6 +1,7 @@
 """V91 end-to-end lap-state and Safety Car lapped-car integration tests."""
 import csv
 import unittest
+from dataclasses import replace
 from pathlib import Path
 
 from f1_driver_ai_v51 import DriverProfileV51
@@ -70,6 +71,28 @@ class V91EndToEndTests(unittest.TestCase):
         released = session.release_lapped_cars(self.result, 3, enabled=True)
         self.assertIn("CAR-18", released.released_lapped_car_ids)
         self.assertFalse(released.overtaking_allowed)
+
+
+    def test_close_trailing_car_is_not_misclassified_as_lapped(self):
+        cars = cars_with_one_slow_driver()
+        cars[-1] = replace(cars[-1], base_lap_time_s=90.2)
+        config = RaceConfigV91(
+            race_laps=3,
+            circuit=CircuitProfile("Synthetic close-gap circuit", 5.0),
+            weather=Weather(air_temp_c=22.0, track_temp_c=30.0),
+            safety_car_laps=(3,),
+            require_two_slick_compounds=False,
+            seed=20261219,
+        )
+        result = simulate_integrated_race_v91(cars, config)
+        session = RaceControlSessionV91()
+        session.deploy(result, 3)
+        queued = session.form_queue(result, 3)
+        self.assertEqual(queued.lapped_car_ids, ())
+        snapshot = RaceControlSessionV91.snapshot(result, 3)
+        leader_progress = max(row.progress_laps for row in snapshot)
+        trailing_progress = min(row.progress_laps for row in snapshot)
+        self.assertLess(leader_progress - trailing_progress, 1.0)
 
     def test_release_decision_is_explicit_and_can_hold_lapped_cars(self):
         session = RaceControlSessionV91()
