@@ -1,5 +1,15 @@
 name: V86 dependency regression
 on:
+  pull_request:
+    paths:
+      - "V86/**"
+      - "V87/**"
+      - "V88/**"
+      - "V89/**"
+      - "V90/**"
+      - "V91/**"
+      - "F1_Race_Physics_V57_research_package.zip"
+      - ".github/workflows/v86-dependency-regression.yml"
   push:
     paths:
       - "V86/**"
