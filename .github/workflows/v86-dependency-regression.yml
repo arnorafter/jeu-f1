@@ -1,0 +1,40 @@
+name: V86 dependency regression
+on:
+  push:
+    paths:
+      - "V86/**"
+      - "V87/**"
+      - "V88/**"
+      - "V89/**"
+      - "V90/**"
+      - "RUNTIME/V86_RUNTIME_DEPENDENCIES_V39-V53.zip"
+      - ".github/workflows/v86-dependency-regression.yml"
+  workflow_dispatch:
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Restore exact historical runtime modules
+        run: |
+          mkdir -p runtime
+          python - <<'PY'
+          import zipfile
+          with zipfile.ZipFile("RUNTIME/V86_RUNTIME_DEPENDENCIES_V39-V53.zip") as z:
+              z.extractall("runtime")
+          PY
+      - name: Install test runner
+        run: python -m pip install pytest
+      - name: Run integrated engine and Safety Car regression
+        env:
+          PYTHONPATH: runtime:V86:V87:V88:V89:V90
+        run: |
+          python -m pytest -q \
+            V86/test_f1_integrated_race_engine_v86.py \
+            V87/test_f1_safety_car_control_v87.py \
+            V88/test_f1_safety_car_v86_bridge_v88.py \
+            V89/test_f1_safety_car_v86_bridge_v89.py \
+            V90/test_f1_race_control_session_v90.py
