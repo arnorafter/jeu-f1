@@ -2,21 +2,19 @@
 
 ## Historical source recovery
 
-The historical runtime modules are preserved in the original project archives in the Library. The repository already contains the complete earlier archive `F1_Race_Physics_V57_research_package.zip`, which includes the exact V39/V40/V41/V50/V51/V53 modules required by V86.
+The clean-checkout workflow now restores the historical runtime modules from the committed `F1_Race_Physics_V57_research_package.zip`. It validates the archive, verifies all seven required files, copies the modules to the import root, and places the official V53 roster beside the V86 tests. The malformed one-off archive under `RUNTIME/` is retained for audit but is no longer used.
 
-The CI workflow now reads that committed archive directly, checks its ZIP integrity, verifies every required module is present, and copies the original files into the runtime import root. It no longer relies on the separately assembled `RUNTIME/V86_RUNTIME_DEPENDENCIES_V39-V53.zip` payload, which was malformed in the GitHub repository.
+## Verified test results
 
-## Fresh test results
-
-- Historical targeted regression previously recorded: **161 passed in 2.17s** (V48/V49 excluded from that bounded run).
-- V87 controller: **5 passed** (previously recorded).
-- V88 bridge: **5 passed** (previously recorded).
-- V89 bridge: **5 passed** (previously recorded).
-- V86 clean-checkout integration is **pending the new GitHub Actions run**. No pass is claimed until the workflow finishes successfully.
+- GitHub Actions clean-checkout V86–V90 regression: **32 passed in 0.32s**.
+- Historical V39–V60 regression in the working runtime: **222 passed in 2.60s**; V48 and V49 are excluded from this bounded run.
+- No failures in either reported run.
+- The 32-test GitHub run proves the dependency chain, 18-car V86 race tests, and V87–V90 controller/bridge/session tests execute together from a fresh checkout.
 
 ## Remaining integration work
 
-1. Confirm the clean-checkout V86–V90 regression passes using the committed V57 source archive.
-2. Connect V86 per-car completed-lap state to V87–V89. V86 currently records a common race-lap index per snapshot; synthetic lapped-car tests do not establish full lapped-car integration.
+1. Add authoritative per-car completed-lap counters to the V86 race result. The current V86 loop advances all active cars once per simulation lap, so it cannot produce genuine lapped-car state.
+2. Connect those counters to V89's lapped-car release transition and test a race where at least one car is genuinely one lap down.
+3. Continue the full race-control integration only after the above is verified.
 
 No frozen sporting rules, scoring, or coefficients have been changed.
