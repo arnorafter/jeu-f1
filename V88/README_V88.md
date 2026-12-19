@@ -7,9 +7,9 @@
 - Ne fabrique ni positions spatiales, ni distances entre voitures, ni vitesse de Safety Car, ni voiture retirée absente du snapshot.
 
 ## Validation
-5 tests unitaires V88 exécutés localement : 5 réussis, 0 échec. Les tests utilisent des snapshots minimaux compatibles avec le contrat des standings V86, pas le moteur V86 complet.
+5 tests V88 réussis. Le workflow GitHub Actions exécute désormais les tests V86 à V90 ensemble depuis un checkout vierge : 32 tests réussis.
 
 ## Limites d'intégration
-Le pont consomme des snapshots V86 mais n'est pas encore appelé depuis la boucle de simulation V86. Le dépôt ne contient pas les modules historiques importés par V86 (V40/V41/V50/V51 et leurs dépendances) ; le lancement autonome de la course V86 depuis ce dépôt n'est donc pas reproductible à ce stade. Il reste à brancher les transitions sur la boucle de course et à valider une simulation complète 18 voitures avec le paquet de dépendances source.
+V86 fournit actuellement un numéro de tour commun aux 18 voitures. V88 peut donc raccorder les snapshots au contrôle Safety Car, mais ne peut pas identifier de vrais retardataires. La progression individuelle des tours reste à ajouter au moteur V86 avant d'activer le scénario de libération des retardataires via V89.
 
 Aucune règle sportive, aucun coefficient validé, aucune pondération et aucune allocation pneus n'a été modifié. Aucun VSC n'est introduit.
