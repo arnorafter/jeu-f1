@@ -1,9 +1,9 @@
 name: V86 dependency regression
 on:
   pull_request:
-    paths: ["V86/**","V87/**","V88/**","V89/**","V90/**","V91/**","V92/**","F1_Race_Physics_V57_research_package.zip",".github/workflows/v86-dependency-regression.yml"]
+    paths: ["V86/**","V87/**","V88/**","V89/**","V90/**","V91/**","V92/**","V93/**","F1_Race_Physics_V57_research_package.zip",".github/workflows/v86-dependency-regression.yml"]
   push:
-    paths: ["V86/**","V87/**","V88/**","V89/**","V90/**","V91/**","V92/**","F1_Race_Physics_V57_research_package.zip",".github/workflows/v86-dependency-regression.yml"]
+    paths: ["V86/**","V87/**","V88/**","V89/**","V90/**","V91/**","V92/**","V93/**","F1_Race_Physics_V57_research_package.zip",".github/workflows/v86-dependency-regression.yml"]
   workflow_dispatch:
 jobs:
   regression:
@@ -35,8 +35,8 @@ jobs:
           cp runtime/V53_official_driver_roster.csv V91/V53_official_driver_roster.csv
       - name: Install test runner
         run: python -m pip install pytest
-      - name: Run integrated engine, Safety Car and V92 vehicle regression
+      - name: Run integrated engine, Safety Car and V92/V93 vehicle regression
         env:
-          PYTHONPATH: runtime:V86:V87:V88:V89:V90:V91:V92
+          PYTHONPATH: runtime:V86:V87:V88:V89:V90:V91:V92:V93
         run: |
-          python -m pytest -q V86/test_f1_integrated_race_engine_v86.py V87/test_f1_safety_car_control_v87.py V88/test_f1_safety_car_v86_bridge_v88.py V89/test_f1_safety_car_v86_bridge_v89.py V90/test_f1_race_control_session_v90.py V91/test_f1_race_control_session_v91.py V92/test_f1_vehicle_potential_v92.py
+          python -m pytest -q V86/test_f1_integrated_race_engine_v86.py V87/test_f1_safety_car_control_v87.py V88/test_f1_safety_car_v86_bridge_v88.py V89/test_f1_safety_car_v86_bridge_v89.py V90/test_f1_race_control_session_v90.py V91/test_f1_race_control_session_v91.py V92/test_f1_vehicle_potential_v92.py V93/test_f1_integrated_race_v93.py
