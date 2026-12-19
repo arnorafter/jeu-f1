@@ -2,32 +2,31 @@
 
 ## Historical source recovery
 
-The historical source archives have now been located in the project's ChatGPT Library under `/F1_Management_Game/Dev/`:
-
+Original source archives have been located in the project Library under `/F1_Management_Game/Dev/`:
 - `F1_Race_Physics_V40_research_package.zip`
 - `F1_Race_Physics_V41_research_package.zip`
 - `F1_Race_Physics_V50_research_package.zip`
 - `F1_Race_Physics_V51_research_package.zip`
 - `F1_Race_Physics_V53_research_package.zip`
 
-The V53 archive contains the full dependency chain required by the recovered layers, including:
-`f1_race_physics_v39.py`, `f1_race_physics_v40.py`,
-`f1_engine_reliability_v41.py`, `f1_integrated_physics_v41.py`,
-`f1_race_field_v50.py`, `f1_driver_ai_v51.py`,
-`f1_race_field_ai_v52.py`, `f1_official_driver_roster_v53.py`,
-and `V53_official_driver_roster.csv`, together with targeted tests.
+The extracted V53 package includes the V39/V40/V41/V50/V51/V52/V53 modules and official roster CSV needed by the historical dependency chain.
 
-## Verification performed
+## Fresh test results
 
-From the extracted V53 package:
-- Targeted historical dependency suite: **68 passed, 0 failed**.
-- Broader available suite, excluding the expensive V48 integration test: **182 passed, 0 failed**.
-- The complete unfiltered suite exceeded the execution time limit; no full-suite pass is claimed.
+- Historical dependency tests V39/V40/V41/V50/V51/V52/V53: **91 passed, 0 failed**.
+- V87 controller: **5 passed**.
+- V88 bridge: **5 passed**.
+- V89 bridge after commit `122b462`: **5 passed**.
+- No clean-checkout V86 18-car integration pass is claimed yet.
 
-These are fresh executions in the recovery environment, not merely the historical test-log claims.
+## Repository payload status
 
-## Remaining repository integration
+The original source modules and CSV are extracted and tested locally. A compact ZIP has been assembled as a conversation artifact, but the available GitHub connector cannot upload a local binary file reference. The ZIP and extracted historical modules have therefore **not yet been committed into this repository**. Do not treat this document as evidence that those files are present in the GitHub tree.
 
-The source archives are recovered and tested, but the binary ZIP and extracted source files have **not yet been committed into this GitHub repository**. Do not treat this file as proof that the source payloads are already present on GitHub. The next integration step is to mirror the recovered source files into a versioned dependency directory and rerun V86–V89 against a clean checkout.
+## Remaining integration work
 
-No frozen sporting rules or coefficients have been changed.
+1. Make the recovered historical modules available in the repository.
+2. Run V86's 18-car race-engine tests from a clean checkout with those modules.
+3. Connect V86's per-car completed-lap state to V87–V89. V86 currently records a common race-lap index per snapshot; V89's synthetic lapped-car tests do not establish full lapped-car integration.
+
+No frozen sporting rules, scoring, or coefficients have been changed.
