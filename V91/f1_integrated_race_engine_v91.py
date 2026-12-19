@@ -173,6 +173,7 @@ class PitEventV91:
 class RaceStandingV91:
     lap: int
     completed_laps: int
+    progress_laps: float
     position: int
     car_id: str
     driver: str
@@ -344,9 +345,21 @@ def simulate_integrated_race_v91(cars: Sequence[RaceCarV91], config: RaceConfigV
             c.car_id: sum(t <= leader_clock for t in states[c.car_id].lap_completion_times)
             for c in cars
         }
+        progress_laps_by_id = {}
+        for c in cars:
+            crossings = states[c.car_id].lap_completion_times
+            completed = completed_laps_by_id[c.car_id]
+            previous_crossing = crossings[completed - 1] if completed else 0.0
+            if completed < len(crossings):
+                next_crossing = crossings[completed]
+                fraction = (leader_clock - previous_crossing) / max(next_crossing - previous_crossing, 1e-9)
+                fraction = max(0.0, min(1.0, fraction))
+            else:
+                fraction = 0.0
+            progress_laps_by_id[c.car_id] = completed + fraction
         order_after = sorted(
             cars,
-            key=lambda c: (-completed_laps_by_id[c.car_id], states[c.car_id].elapsed_s, c.car_id),
+            key=lambda c: (-progress_laps_by_id[c.car_id], states[c.car_id].elapsed_s, c.car_id),
         )
         leader = states[order_after[0].car_id].elapsed_s
         for pos, car in enumerate(order_after, 1):
@@ -354,7 +367,7 @@ def simulate_integrated_race_v91(cars: Sequence[RaceCarV91], config: RaceConfigV
             rubber = max(0.0, min(100.0, 100.0 * (1.0 - st.tyre.wear)))
             from f1_engine_reliability_v41 import weighted_engine_health
             standings.append(RaceStandingV91(
-                lap, completed_laps_by_id[car.car_id], pos, car.car_id, car.profile.driver, car.profile.team,
+                lap, completed_laps_by_id[car.car_id], round(progress_laps_by_id[car.car_id], 6), pos, car.car_id, car.profile.driver, car.profile.team,
                 round(st.elapsed_s, 3), round(st.elapsed_s - leader, 3),
                 round(st.last_lap_s, 3), round(rubber, 3), st.tyre.compound,
                 round(st.fuel_kg, 3), st.stops, round(weighted_engine_health(st.engine), 4),
