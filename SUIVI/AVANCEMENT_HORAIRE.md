@@ -682,3 +682,9 @@ V117 — construire l'adaptateur de configuration vers `RaceCarV91` et `GrandPri
 | Date/heure | Cumul | Delta | Chantier / preuve |
 |---|---:|---:|---|
 | 20/12/2026 18h35 | 66 % | +0 pt | Audit V117 confirmé sur main ; CI #110 en cours ; raccordement UI → V117 à poursuivre |
+
+
+### Confirmation CI — 20 décembre 2026, 18h36 (Europe/Paris)
+
+Le run GitHub Actions **n°110** est terminé avec succès sur le commit `9aa7548964aab50e89c16e37c339eecfc4ee9bac` : [run 50657611590](https://github.com/arnorafter/jeu-f1/actions/runs/50657611590). La régression intégrée V86–V117 est donc verte sur la tête de code observée avant la publication du présent relevé horaire. Le commit documentaire du relevé 18h35 est distinct et ne modifie aucun code testé.
+
