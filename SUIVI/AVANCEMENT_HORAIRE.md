@@ -1212,7 +1212,7 @@ Les quatre pourcentages par bloc restent non chiffrés : aucun registre exhausti
 - Le pont V125 construit un scénario QA déterministe par seed et exécute V102 sur une grille de 18 voitures ; les scénarios changent selon le seed.
 - Les règles V98 imposent un tour de file distinct du tour de rentrée. La CI a révélé que certains tirages de durée trop courts produisaient un plan invalide.
 - Correctif committé : durée minimale de scénario QA portée à trois tours pour respecter strictement l'ordre DEPLOY < QUEUE < CALL-IN < RESTART. Ce choix ne change aucune règle de jeu : il ne concerne que les fixtures de test.
-- Les 4 tests V124 ont passé dans le run [50670796488](https://github.com/arnorafter/jeu-f1/actions/runs/50670796488). Les tests V125 de ce run ont échoué sur les durées synthétiques trop courtes ; correctif de génération committé dans le commit 702579baf6dcd799ed242ce418e4263d94ae9e36 (incluant le correctif de code f5633cb).
+- Les 4 tests V124 ont passé dans le run [50670796488](https://github.com/arnorafter/jeu-f1/actions/runs/50670796488). Les tests V125 de ce run ont échoué sur les durées synthétiques trop courtes ; correctif de génération committé dans le commit f5633cb226e01597711b71cc9d44ff6238245f5c.
 - Aucun run V125 post-correctif n'est confirmé vert à l'heure de ce relevé. Ne pas annoncer la CI V125 comme réussie.
 
 ### Prochaine étape de fond
