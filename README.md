@@ -111,7 +111,7 @@ L'écran V113 est raccordé au roster V53 officiel via [V114](V114/README_V114.m
 
 ## Audit de préparation d'une nouvelle saison — V118
 
-[V118](V118/README_V118.md) expose un audit de préparation sur l'écran Nouvelle partie et via `GET /api/new-game/readiness`. Il vérifie le roster, le calendrier, les profils pilote et la géométrie disponible, puis liste précisément les données encore manquantes pour générer une saison. Il n'ajoute aucun défaut synthétique et ne démarre pas la simulation. La régression intégrée compte désormais 149 tests réussis ([run 50660456648](https://github.com/arnorafter/jeu-f1/actions/runs/50660456648)).
+[V118](V118/README_V118.md) expose un audit de préparation sur l'écran Nouvelle partie et via `GET /api/new-game/readiness`. Il vérifie le roster, le calendrier, les profils pilote et la géométrie disponible, puis liste précisément les données encore manquantes pour générer une saison. Il n'ajoute aucun défaut synthétique et ne démarre pas la simulation. La régression intégrée compte désormais 168 tests réussis ([run 50661218242](https://github.com/arnorafter/jeu-f1/actions/runs/50661218242)).
 
 
 ## Lancement protégé d'une saison — V119
