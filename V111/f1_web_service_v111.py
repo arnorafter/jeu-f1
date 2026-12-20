@@ -227,6 +227,7 @@ class F1Handler(SimpleHTTPRequestHandler):
                     "source_workbook": legacy.get("source_workbook"),
                     "source_attribution": legacy.get("source_attribution"),
                     "historical_record_count": len(records),
+                    "timed_lap_count": sum(isinstance(row.get("Temps s"), (int, float)) for row in records),
                     "missing_lap_time_count": sum(row.get("Temps s") is None for row in records),
                     "data_limit": legacy.get("data_limit"),
                     "references": references,
