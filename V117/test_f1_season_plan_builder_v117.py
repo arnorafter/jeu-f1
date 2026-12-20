@@ -17,6 +17,10 @@ class V117SeasonPlanBuilderTests(unittest.TestCase):
         self.assertEqual(plans[-1].gp, "Chine")
         self.assertEqual(len(plans[0].cars), 18)
         self.assertEqual(plans[0].safety_car_plan.deploy_lap, 2)
+        # The real 2024 source archive is attached as descriptive metadata only.
+        if (Path(__file__).resolve().parents[1] / "data" / "openf1-race-2024-reference.json").is_file():
+            self.assertEqual(plans[0].historical_reference["gp"], "Abu Dhabi")
+            self.assertEqual(plans[10].historical_reference["status"], "no_2024_historical_reference")
         with tempfile.TemporaryDirectory() as folder:
             out = run_and_publish_season_v110(plans, Path(folder) / "season.json")
             self.assertEqual(out.season.championship.completed_grands_prix, 18)
