@@ -154,3 +154,13 @@ V101 — moteur physique événementiel additif. Une fonction de contrôle exter
 | Date/heure | Cumul | Delta | Chantier / commits / tests |
 |---|---:|---:|---|
 | 20/12/2026 17h00 | 66 % | +0 pt | V101 point d'injection par tour ; commits 5d40d37, 1523aa5, be64d80, f65d0ea, fd1143b ; CI finale à confirmer |
+
+### Complément de validation V101 — 20 décembre 2026, 17h05 (Europe/Paris)
+
+La première exécution CI du moteur V101 a révélé deux défauts dans les assertions de test (pas dans le moteur) : le snapshot transmis au contrôle est le classement du tour immédiatement précédent, soit 18 lignes, et non l'accumulation de tous les tours ; la comparaison stricte de structures complètes entre deux exécutions indépendantes était trop large. Les tests ont été corrigés pour vérifier le contrat réellement exposé : snapshot du tour précédent, états Safety Car de chaque ligne physique, positions, tours complétés et temps écoulés à 6 décimales.
+
+- [50725b8](https://github.com/arnorafter/jeu-f1/commit/50725b82287da54f65fc62755ba1b237a84ce358) — correction ciblée des assertions V101.
+- Première CI V101 : [run 50647209080](https://github.com/arnorafter/jeu-f1/actions/runs/50647209080), **échec de 2 assertions de test**, 85 tests réussis ; les logs ont identifié les deux assertions corrigées.
+- Nouvelle CI du commit 50725b8 : [run 50647253679](https://github.com/arnorafter/jeu-f1/actions/runs/50647253679), en attente au moment de ce complément. La livraison V101 n'est pas déclarée validée tant que ce run n'est pas vert.
+
+**Cumul : 66 % · delta : +0 point.** La fonctionnalité événementielle est ajoutée mais son cycle complet de régression reste à confirmer. Prochaine action : vérifier le run 50647253679, corriger toute défaillance réelle, puis reprendre le raccordement du fournisseur de contrôle par tour à V100/V97.
