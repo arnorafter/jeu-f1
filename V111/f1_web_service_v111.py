@@ -94,18 +94,31 @@ class F1Handler(SimpleHTTPRequestHandler):
 
     def do_POST(self):
         path = urlparse(self.path).path
-        if path != "/api/new-game/validate":
+        if path not in ("/api/new-game/validate", "/api/new-game/validate-engine-inputs"):
             return self._json(404, {"error": "not_found"})
         try:
             length = int(self.headers.get("Content-Length", "0"))
             if length <= 0 or length > 65536:
                 return self._json(413, {"error": "invalid_request_size"})
             payload = json.loads(self.rfile.read(length).decode("utf-8"))
-            result = validate_new_game_draft_v114(payload)
-        except (UnicodeDecodeError, json.JSONDecodeError, ValueError) as error:
-            return self._json(400, {"error": "invalid_new_game_draft", "message": str(error)})
+            if path == "/api/new-game/validate":
+                result = validate_new_game_draft_v114(payload)
+            else:
+                from V117.f1_season_plan_builder_v117 import build_season_plans_v117
+                plans = build_season_plans_v117(payload)
+                result = {
+                    "status": "validated_not_started",
+                    "ready_for_simulation": True,
+                    "simulation_started": False,
+                    "driver_count": len(plans[0].cars),
+                    "grand_prix_count": len(plans),
+                    "grand_prix_order": [plan.gp for plan in plans],
+                    "message": "All 18 race plans passed validation. No simulation was started.",
+                }
+        except (UnicodeDecodeError, json.JSONDecodeError, TypeError, KeyError, ValueError) as error:
+            return self._json(400, {"error": "invalid_new_game_input", "message": str(error)})
         except (OSError, zipfile.BadZipFile) as error:
-            return self._json(503, {"error": "roster_unavailable", "message": str(error)})
+            return self._json(503, {"error": "engine_inputs_unavailable", "message": str(error)})
         return self._json(200, result)
 
     def do_GET(self):
