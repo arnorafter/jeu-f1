@@ -1,6 +1,6 @@
 # Jeu F1 — tableau de bord
 
-Dernier relevé vérifié : **20 décembre 2026 — 20h40 (Europe/Paris)**  
+Dernier relevé vérifié : **20 décembre 2026 — 20h44 (Europe/Paris)**  
 Branche : `main`.
 
 ## Avancement global
@@ -16,7 +16,7 @@ Les pourcentages par bloc restent non chiffrés faute de registre pondéré exha
 
 - V125 — scénarios Safety Car synthétiques réservés à la QA, sans rejeu des tours historiques dans les parties.
 - GitHub Actions : [run 50670829727](https://github.com/arnorafter/jeu-f1/actions/runs/50670829727), conclusion success, 4 tests V124 + 6 tests V125.
-- V126 — contrat d'injection des observations d'incidents et de décision Safety Car dans la boucle V101. La CI est en cours ; ne pas annoncer la validation avant conclusion success.
+- V126 — contrat d'injection des observations d'incidents et de décision Safety Car dans la boucle V101 : **12 tests réussis**, GitHub Actions [run 50671325187](https://github.com/arnorafter/jeu-f1/actions/runs/50671325187), conclusion success. Le run a testé l'état `fbcb9f7` de `main`.
 
 ## Chantier en cours
 
@@ -1256,3 +1256,35 @@ Le seul pont V125 conservé génère des scénarios synthétiques QA, avec grain
 ## Continuité inter-discussions
 
 Le référentiel commun de reprise pour toutes les conversations F1 est [SUIVI/CONTINUITE_INTER_DISCUSSIONS.md](CONTINUITE_INTER_DISCUSSIONS.md). Toute discussion doit relire ce fichier et vérifier l'état réel de `main` avant de poursuivre.
+
+
+## Livraison V126 — vérification CI confirmée — 20 décembre 2026, 20h44 (Europe/Paris)
+
+**Cumul global conservé : 71 % · delta : +0 point.** La livraison ajoute un contrat de décision Safety Car branché à la boucle physique V101, ainsi qu'un inventaire historique complémentaire strictement en lecture seule. La CI V126 est verte : **12 tests réussis** dans [GitHub Actions run 50671325187](https://github.com/arnorafter/jeu-f1/actions/runs/50671325187), conclusion success. Le journal du job confirme le checkout du commit [fbcb9f7](https://github.com/arnorafter/jeu-f1/commit/fbcb9f73e3a028bfab348666f8bcc72db49d186c).
+
+### Contrat incidents / Safety Car
+- La source d'incidents est appelée à chaque frontière de tour avec le classement du tour précédent.
+- La politique reçoit les incidents du tour, l'état Safety Car précédent et le classement, puis retourne une décision explicite.
+- La décision est transmise à V101 et vérifiable dans les 18 journaux physiques par tour.
+- Dépendances obligatoires ; aucun générateur, taux, seuil, durée ou politique de production par défaut n'est activé.
+- Les archives V124 et les scénarios QA V125 ne sont pas utilisés par ce contrat.
+
+### Inventaire historique complémentaire — sous-périmètre distinct
+- Hockenheim 2019 : 20 lignes de qualifications.
+- Nürburgring 2020 : 20 lignes de qualifications.
+- Monaco 2024 : deux vues d'un même fonds source, pas deux sources indépendantes ; 36 lignes pilotes dans la référence A et tableaux complémentaires dans la référence B.
+- Monaco reste hors du calendrier approuvé de 18 GP.
+- Les sources historiques ne contiennent pas de télémétrie continue ni de secteurs ; une valeur de temps manquante est conservée comme nulle.
+- Garde-fous testés : aucune calibration physique, aucun changement de règle ni de coefficient n'est autorisé à partir de ces données.
+
+### Tests V126
+- 5 tests du contrat d'injection et de décision incidents / Safety Car.
+- 7 tests de l'inventaire historique complémentaire.
+- Total : **12/12 réussis**.
+
+### Suite
+Construire séparément le générateur réel d'incidents et la politique de décision de production. Les critères de déclenchement et les conséquences de course devront être validés avant activation. Le cumul reste à 71 % tant qu'un incrément fonctionnel supplémentaire n'est pas livré et validé.
+
+| Date/heure Europe/Paris | Cumul | Delta | Chantier / preuve |
+|---|---:|---:|---|
+| 20/12/2026 20h44 | 71 % | +0 pt | V126 : contrat d'injection validé, inventaire historique protégé ; 12/12 tests, Actions run 50671325187 success |
