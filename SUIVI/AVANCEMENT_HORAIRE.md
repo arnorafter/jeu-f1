@@ -61,3 +61,9 @@ V99 — adaptateur déterministe qui convertit des intervalles Safety Car explic
 | Date/heure | Cumul | Delta | Chantier / preuve |
 |---|---:|---:|---|
 | 20/12/2026 14h35 | 66 % | +0 pt | V99 calendrier explicite ; commits 1907159, 3bab503, c859bfa, 5933fc1 ; Actions #52 en attente |
+
+### Complément de vérification — 20 décembre 2026, 14h37 (Europe/Paris)
+
+Le run GitHub Actions n°52 est maintenant terminé avec succès : **82 tests réussis**, en 1,04 s. Le commit testé est `5933fc1c7a35980e3599a77512c9bc7079f0ade3`. Voir [les résultats du run 52](https://github.com/arnorafter/jeu-f1/actions/runs/50632138143) et [les logs du job de régression](https://github.com/arnorafter/jeu-f1/actions/runs/50632138143).
+
+Cette réussite confirme l'intégration de la suite de tests V99 à la régression historique. Elle ne transforme pas l'adaptateur de calendrier en Safety Car dynamique ; le cumul reste donc **66 %** et le delta reste **+0 point**.
