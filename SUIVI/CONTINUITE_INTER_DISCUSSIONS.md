@@ -47,9 +47,10 @@ dans une nouvelle conversation ChatGPT.
   calendrier approuvé de 18 GP ; aucune donnée ne permet d'inférer des secteurs
   ou une télémétrie continue. Ces données ne peuvent calibrer la physique ni
   modifier les règles/coefficients.
-- Le workflow V126 a confirmé 12/12 tests réussis, run
-  https://github.com/arnorafter/jeu-f1/actions/runs/50671325187 ; le job a
-  testé le checkout main fbcb9f73e3a028bfab348666f8bcc72db49d186c.
+- Le workflow V126 le plus récent a confirmé 13/13 tests réussis, run
+  https://github.com/arnorafter/jeu-f1/actions/runs/50671458219 ; le job a
+  testé le checkout main 6abd9fac71c1d8b5df86a3054b1e233fbd84025c. Le test
+  complémentaire vérifie que les temps historiques manquants restent nuls.
 - Le générateur réel d'incidents et les critères de décision Safety Car de
   production restent à concevoir et à valider avant activation.
 
@@ -70,7 +71,8 @@ dans une nouvelle conversation ChatGPT.
 
 ## État CI V126
 
-La validation du contrat et de l'inventaire V126 a réussi : 12/12 tests,
-GitHub Actions run 50671325187, conclusion `success`. À chaque reprise,
+La validation du contrat et de l'inventaire V126 a réussi : 13/13 tests,
+GitHub Actions run 50671458219, conclusion `success`, checkout main
+6abd9fac71c1d8b5df86a3054b1e233fbd84025c. À chaque reprise,
 vérifier de nouveau la tête actuelle de `main` et la CI des changements
 ultérieurs ; cette preuve ne valide pas les futures modifications.
