@@ -281,3 +281,18 @@ Rectification de comptage : le scénario contient 17 manches de 4 tours et une m
 - Exécution du correctif : [run 50647817596](https://github.com/arnorafter/jeu-f1/actions/runs/50647817596) déclenchée avant le commit de correction du test ; un nouveau run doit être vérifié pour le commit d569f4d.
 
 **Cumul inchangé : 66 % · delta : +0 point.** La saison complète 18 GP ne sera considérée comme validée qu'après la CI du commit d569f4d.
+
+
+### Validation finale du calendrier complet — 20 décembre 2026, 17h48 (Europe/Paris)
+
+Le run déclenché sur le correctif [d569f4d](https://github.com/arnorafter/jeu-f1/commit/d569f4ddb33c6f0a52a25caa0904f88553cdc39b) est terminé avec succès : **96 tests réussis** en 1,08 s. [Voir le run 50647843706](https://github.com/arnorafter/jeu-f1/actions/runs/50647843706).
+
+La saison synthétique complète couvre les 18 GP du référentiel V92 : 18 classements de 18 voitures, 18 départs par pilote, 54 départs par constructeur (3 pilotes par équipe), une manche avec Safety Car active et 17 sans plan Safety Car. Le journal physique compte **1 314 lignes** (73 tours au total × 18 voitures). Les totaux de points pilotes et constructeurs concordent.
+
+Le premier test avait échoué uniquement sur l'assertion de départs constructeurs (36 au lieu de 54) ; l'assertion corrigée est maintenant confirmée par la CI. Aucun défaut moteur n'a été constaté dans cette correction.
+
+**Cumul conservé : 66 % · delta : +0 point.** La preuve de la chaîne logicielle de championnat sur le calendrier complet est désormais validée. Elle ne constitue pas encore une interface graphique jouable ni une simulation spatiale complète de la Safety Car.
+
+| Date/heure | Cumul | Delta | Chantier / preuve |
+|---|---:|---:|---|
+| 20/12/2026 17h48 | 66 % | +0 pt | Saison 18 GP V103 validée : 96 tests réussis, run 50647843706 |
