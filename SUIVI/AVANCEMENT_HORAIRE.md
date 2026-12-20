@@ -399,3 +399,29 @@ Commits :
 | Date/heure | Cumul | Delta | Chantier / preuve |
 |---|---:|---:|---|
 | 20/12/2026 18h25 | 66 % | +0 pt | V106 PWA créée ; validation CI en cours |
+
+
+## Relevé de développement — 20 décembre 2026, 18h35 (Europe/Paris)
+
+**Cumul global conservé : 66 % · delta : +0 point.**
+
+### V107 — résultats complets consultables depuis le calendrier
+- Chaque Grand Prix peut maintenant être déplié dans l'interface.
+- Affichage du classement complet des 18 voitures : position, pilote, écurie, temps écoulé et points.
+- Détail des tours Safety Car, du nombre de transitions et des arrêts.
+- Les classements sont affichés depuis les données officielles V104, sans recalcul ni changement des règles.
+- Tests d'interface complétés pour couvrir le nouveau détail.
+
+### V106 — validation confirmée
+La CI globale du commit `531ffac871c4c872a976bf5ff0df54e203e0f2c8` a réussi. Le service worker, le manifeste PWA, la persistance locale et les tests associés sont inclus. [Run 50648360069](https://github.com/arnorafter/jeu-f1/actions/runs/50648360069).
+
+V107 est en attente de sa régression CI. Le prochain raccordement majeur reste le flux automatique entre une saison calculée par le moteur et les données consommées par l'interface ; l'import JSON manuel demeure nécessaire à ce stade.
+
+Commits :
+- [bc8e933](https://github.com/arnorafter/jeu-f1/commit/bc8e9337899261e3fad2d75ca110efb648684db9) — détail dépliable des GP.
+- [7e1bfd8](https://github.com/arnorafter/jeu-f1/commit/7e1bfd8c6abca58f45f2ece20be8c8f910f2cf59) — tests du détail GP.
+- [c33c15d](https://github.com/arnorafter/jeu-f1/commit/c33c15d7960879a58d899ae85015d977b7765a25) — documentation V107.
+
+| Date/heure | Cumul | Delta | Chantier / preuve |
+|---|---:|---:|---|
+| 20/12/2026 18h35 | 66 % | +0 pt | V107 classements GP détaillés ; CI en cours |
