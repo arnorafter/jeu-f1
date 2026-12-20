@@ -207,6 +207,30 @@ class V111WebServiceTests(unittest.TestCase):
         self.assertEqual(caught.exception.code, 400)
         self.assertEqual(json.loads(caught.exception.read())["error"], "invalid_new_game_input")
 
+    def test_car_potential_endpoint_returns_selected_team_18_gp(self):
+        with urlopen(self.base + "/api/new-game/car-potential?team=Ferrari") as response:
+            result = json.load(response)
+        self.assertEqual(result["scope"], "static_engine_and_chassis_only")
+        self.assertEqual(result["team"], "Ferrari")
+        self.assertEqual(result["cell_count"], 18)
+        self.assertEqual(len(result["results"]), 18)
+        self.assertEqual(result["results"][0]["gp"], "Abu Dhabi")
+        self.assertEqual(result["results"][-1]["gp"], "Chine")
+
+    def test_car_potential_endpoint_returns_complete_108_cell_matrix(self):
+        with urlopen(self.base + "/api/new-game/car-potential") as response:
+            result = json.load(response)
+        self.assertIsNone(result["team"])
+        self.assertEqual(result["cell_count"], 108)
+        self.assertEqual(len(result["results"]), 108)
+
+    def test_new_game_page_displays_v120_car_potential(self):
+        with urlopen(self.base + "/new-game") as response:
+            html = response.read().decode("utf-8")
+        self.assertIn("Potentiel statique moteur / châssis", html)
+        self.assertIn("/api/new-game/car-potential?team=", html)
+        self.assertIn("data.cell_count", html)
+
     def test_root_serves_existing_mobile_interface(self):
         with urlopen(self.base + "/") as response:
             html = response.read().decode("utf-8")
