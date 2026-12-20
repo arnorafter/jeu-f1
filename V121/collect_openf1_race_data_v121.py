@@ -91,11 +91,21 @@ def collect_race_data(year: int, output: str | Path, *,
         fetch_json = throttled
 
     meetings = _paged_fetch("meetings", {"year": year}, fetch_json=fetch_json)
-    sessions = _paged_fetch("sessions", {"year": year, "session_type": "Race"}, fetch_json=fetch_json)
+    meeting_by_key = {row.get("meeting_key"): row for row in meetings}
+    sessions: list[dict[str, Any]] = []
+    # OpenF1 sessions are discovered per meeting_key; the sessions endpoint
+    # does not expose a year filter. Filter Race locally to avoid false empties.
+    for meeting_key in meeting_by_key:
+        meeting_sessions = _paged_fetch(
+            "sessions", {"meeting_key": meeting_key}, fetch_json=fetch_json
+        )
+        sessions.extend(
+            row for row in meeting_sessions
+            if str(row.get("session_type", "")).strip().lower() == "race"
+        )
     if not sessions:
         raise RuntimeError(f"No Race sessions were returned by OpenF1 for {year}")
 
-    meeting_by_key = {row.get("meeting_key"): row for row in meetings}
     session_rows: list[dict[str, Any]] = []
     payloads: dict[str, list[dict[str, Any]]] = {}
     errors: list[dict[str, str]] = []
