@@ -94,7 +94,7 @@ class F1Handler(SimpleHTTPRequestHandler):
 
     def do_POST(self):
         path = urlparse(self.path).path
-        if path not in ("/api/new-game/validate", "/api/new-game/validate-engine-inputs"):
+        if path not in ("/api/new-game/validate", "/api/new-game/validate-engine-inputs", "/api/new-game/run-season"):
             return self._json(404, {"error": "not_found"})
         try:
             length = int(self.headers.get("Content-Length", "0"))
@@ -103,7 +103,7 @@ class F1Handler(SimpleHTTPRequestHandler):
             payload = json.loads(self.rfile.read(length).decode("utf-8"))
             if path == "/api/new-game/validate":
                 result = validate_new_game_draft_v114(payload)
-            else:
+            elif path == "/api/new-game/validate-engine-inputs":
                 from V117.f1_season_plan_builder_v117 import build_season_plans_v117
                 plans = build_season_plans_v117(payload)
                 result = {
@@ -116,6 +116,15 @@ class F1Handler(SimpleHTTPRequestHandler):
                     "grand_prix_order": [plan.gp for plan in plans],
                     "message": "All 18 race plans passed validation. No simulation was started.",
                 }
+            else:
+                from V119.f1_season_launcher_v119 import launch_season_v119
+                launched = launch_season_v119(payload, SEASON_FILE)
+                result = {key: launched[key] for key in (
+                    "status", "simulation_started", "completed_grands_prix",
+                    "driver_count", "grand_prix_order", "message"
+                )}
+        except FileExistsError as error:
+            return self._json(409, {"error": "season_already_published", "message": str(error)})
         except (UnicodeDecodeError, json.JSONDecodeError, TypeError, KeyError, ValueError) as error:
             error_code = "invalid_new_game_draft" if path == "/api/new-game/validate" else "invalid_new_game_input"
             return self._json(400, {"error": error_code, "message": str(error)})
