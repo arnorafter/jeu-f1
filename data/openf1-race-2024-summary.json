@@ -1,0 +1,754 @@
+{
+  "schema": "jeu-f1-openf1-coverage-v122",
+  "source_archive": "data/openf1-race-2024.zip",
+  "source_year": 2024,
+  "source": "OpenF1 public API",
+  "meeting_count": 25,
+  "session_count": 30,
+  "session_name_counts": {
+    "Race": 24,
+    "Sprint": 6
+  },
+  "endpoint_row_totals": {
+    "drivers": 599,
+    "laps": 29052,
+    "stints": 1469,
+    "pit": 865,
+    "weather": 4161,
+    "race_control": 2373,
+    "intervals": 613428,
+    "position": 11930
+  },
+  "total_rows": 663877,
+  "nonempty_endpoint_files": 237,
+  "source_errors": [],
+  "calendar_coverage": [
+    {
+      "game_circuit": "Abu Dhabi",
+      "status": "matched",
+      "source_meetings": [
+        "Abu Dhabi Grand Prix"
+      ]
+    },
+    {
+      "game_circuit": "Mexico",
+      "status": "matched",
+      "source_meetings": [
+        "Mexico City Grand Prix"
+      ]
+    },
+    {
+      "game_circuit": "Canada",
+      "status": "not_in_2024_archive",
+      "source_meetings": []
+    },
+    {
+      "game_circuit": "Brazil",
+      "status": "not_in_2024_archive",
+      "source_meetings": []
+    },
+    {
+      "game_circuit": "Australia",
+      "status": "matched",
+      "source_meetings": [
+        "Australian Grand Prix"
+      ]
+    },
+    {
+      "game_circuit": "Great Britain",
+      "status": "matched",
+      "source_meetings": [
+        "British Grand Prix"
+      ]
+    },
+    {
+      "game_circuit": "Monza",
+      "status": "matched",
+      "source_meetings": [
+        "Italian Grand Prix"
+      ]
+    },
+    {
+      "game_circuit": "Imola",
+      "status": "matched",
+      "source_meetings": [
+        "Emilia Romagna Grand Prix"
+      ]
+    },
+    {
+      "game_circuit": "Spain",
+      "status": "matched",
+      "source_meetings": [
+        "Spanish Grand Prix"
+      ]
+    },
+    {
+      "game_circuit": "Austria",
+      "status": "matched",
+      "source_meetings": [
+        "Austrian Grand Prix"
+      ]
+    },
+    {
+      "game_circuit": "Hockenheim",
+      "status": "not_in_2024_archive",
+      "source_meetings": []
+    },
+    {
+      "game_circuit": "Nurburgring",
+      "status": "not_in_2024_archive",
+      "source_meetings": []
+    },
+    {
+      "game_circuit": "Netherlands",
+      "status": "matched",
+      "source_meetings": [
+        "Dutch Grand Prix"
+      ]
+    },
+    {
+      "game_circuit": "Japan",
+      "status": "matched",
+      "source_meetings": [
+        "Japanese Grand Prix"
+      ]
+    },
+    {
+      "game_circuit": "Spa",
+      "status": "matched",
+      "source_meetings": [
+        "Belgian Grand Prix",
+        "Spanish Grand Prix"
+      ]
+    },
+    {
+      "game_circuit": "Bahrain",
+      "status": "matched",
+      "source_meetings": [
+        "Bahrain Grand Prix"
+      ]
+    },
+    {
+      "game_circuit": "USA",
+      "status": "matched",
+      "source_meetings": [
+        "United States Grand Prix"
+      ]
+    },
+    {
+      "game_circuit": "China",
+      "status": "matched",
+      "source_meetings": [
+        "Chinese Grand Prix"
+      ]
+    }
+  ],
+  "sessions": [
+    {
+      "session_key": "9472",
+      "meeting_name": "Bahrain Grand Prix",
+      "location": "Sakhir",
+      "country_name": "Bahrain",
+      "date_start": "2024-03-02T15:00:00+00:00",
+      "session_name": "Race",
+      "session_type": "Race",
+      "rows_by_endpoint": {
+        "drivers": 20,
+        "laps": 1129,
+        "stints": 63,
+        "pit": 43,
+        "weather": 157,
+        "race_control": 71,
+        "intervals": 29844,
+        "position": 698
+      },
+      "total_rows": 32025
+    },
+    {
+      "session_key": "9480",
+      "meeting_name": "Saudi Arabian Grand Prix",
+      "location": "Jeddah",
+      "country_name": "Saudi Arabia",
+      "date_start": "2024-03-09T17:00:00+00:00",
+      "session_name": "Race",
+      "session_type": "Race",
+      "rows_by_endpoint": {
+        "drivers": 20,
+        "laps": 902,
+        "stints": 39,
+        "pit": 19,
+        "weather": 146,
+        "race_control": 68,
+        "intervals": 21328,
+        "position": 229
+      },
+      "total_rows": 22751
+    },
+    {
+      "session_key": "9488",
+      "meeting_name": "Australian Grand Prix",
+      "location": "Melbourne",
+      "country_name": "Australia",
+      "date_start": "2024-03-24T04:00:00+00:00",
+      "session_name": "Race",
+      "session_type": "Race",
+      "rows_by_endpoint": {
+        "drivers": 19,
+        "laps": 998,
+        "stints": 55,
+        "pit": 36,
+        "weather": 144,
+        "race_control": 84,
+        "intervals": 20689,
+        "position": 442
+      },
+      "total_rows": 22467
+    },
+    {
+      "session_key": "9496",
+      "meeting_name": "Japanese Grand Prix",
+      "location": "Suzuka",
+      "country_name": "Japan",
+      "date_start": "2024-04-07T05:00:00+00:00",
+      "session_name": "Race",
+      "session_type": "Race",
+      "rows_by_endpoint": {
+        "drivers": 20,
+        "laps": 908,
+        "stints": 74,
+        "pit": 54,
+        "weather": 181,
+        "race_control": 70,
+        "intervals": 21163,
+        "position": 443
+      },
+      "total_rows": 22913
+    },
+    {
+      "session_key": "9672",
+      "meeting_name": "Chinese Grand Prix",
+      "location": "Shanghai",
+      "country_name": "China",
+      "date_start": "2024-04-20T03:00:00+00:00",
+      "session_name": "Sprint",
+      "session_type": "Race",
+      "rows_by_endpoint": {
+        "drivers": 20,
+        "laps": 379,
+        "stints": 21,
+        "pit": 1,
+        "weather": 80,
+        "race_control": 21,
+        "intervals": 7906,
+        "position": 209
+      },
+      "total_rows": 8637
+    },
+    {
+      "session_key": "9673",
+      "meeting_name": "Chinese Grand Prix",
+      "location": "Shanghai",
+      "country_name": "China",
+      "date_start": "2024-04-21T07:00:00+00:00",
+      "session_name": "Race",
+      "session_type": "Race",
+      "rows_by_endpoint": {
+        "drivers": 20,
+        "laps": 1033,
+        "stints": 60,
+        "pit": 40,
+        "weather": 165,
+        "race_control": 58,
+        "intervals": 21746,
+        "position": 617
+      },
+      "total_rows": 23739
+    },
+    {
+      "session_key": "9506",
+      "meeting_name": "Miami Grand Prix",
+      "location": "Miami",
+      "country_name": "United States",
+      "date_start": "2024-05-04T16:00:00+00:00",
+      "session_name": "Sprint",
+      "session_type": "Race",
+      "rows_by_endpoint": {
+        "drivers": 20,
+        "laps": 345,
+        "stints": 57,
+        "pit": 37,
+        "weather": 82,
+        "race_control": 58,
+        "intervals": 8003,
+        "position": 160
+      },
+      "total_rows": 8762
+    },
+    {
+      "session_key": "9507",
+      "meeting_name": "Miami Grand Prix",
+      "location": "Miami",
+      "country_name": "United States",
+      "date_start": "2024-05-05T20:00:00+00:00",
+      "session_name": "Race",
+      "session_type": "Race",
+      "rows_by_endpoint": {
+        "drivers": 20,
+        "laps": 1112,
+        "stints": 48,
+        "pit": 28,
+        "weather": 150,
+        "race_control": 77,
+        "intervals": 26288,
+        "position": 403
+      },
+      "total_rows": 28126
+    },
+    {
+      "session_key": "9515",
+      "meeting_name": "Emilia Romagna Grand Prix",
+      "location": "Imola",
+      "country_name": "Italy",
+      "date_start": "2024-05-19T13:00:00+00:00",
+      "session_name": "Race",
+      "session_type": "Race",
+      "rows_by_endpoint": {
+        "drivers": 20,
+        "laps": 1239,
+        "stints": 47,
+        "pit": 27,
+        "weather": 143,
+        "race_control": 100,
+        "intervals": 23846,
+        "position": 308
+      },
+      "total_rows": 25730
+    },
+    {
+      "session_key": "9523",
+      "meeting_name": "Monaco Grand Prix",
+      "location": "Monaco",
+      "country_name": "Monaco",
+      "date_start": "2024-05-26T13:00:00+00:00",
+      "session_name": "Race",
+      "session_type": "Race",
+      "rows_by_endpoint": {
+        "drivers": 20,
+        "laps": 1237,
+        "stints": 43,
+        "pit": 23,
+        "weather": 200,
+        "race_control": 122,
+        "intervals": 23976,
+        "position": 127
+      },
+      "total_rows": 25748
+    },
+    {
+      "session_key": "9531",
+      "meeting_name": "Canadian Grand Prix",
+      "location": "Montréal",
+      "country_name": "Canada",
+      "date_start": "2024-06-09T18:00:00+00:00",
+      "session_name": "Race",
+      "session_type": "Race",
+      "rows_by_endpoint": {
+        "drivers": 20,
+        "laps": 1272,
+        "stints": 62,
+        "pit": 42,
+        "weather": 113,
+        "race_control": 130,
+        "intervals": 22351,
+        "position": 406
+      },
+      "total_rows": 24396
+    },
+    {
+      "session_key": "9539",
+      "meeting_name": "Spanish Grand Prix",
+      "location": "Barcelona",
+      "country_name": "Spain",
+      "date_start": "2024-06-23T13:00:00+00:00",
+      "session_name": "Race",
+      "session_type": "Race",
+      "rows_by_endpoint": {
+        "drivers": 20,
+        "laps": 1310,
+        "stints": 62,
+        "pit": 42,
+        "weather": 154,
+        "race_control": 107,
+        "intervals": 25994,
+        "position": 744
+      },
+      "total_rows": 28433
+    },
+    {
+      "session_key": "9549",
+      "meeting_name": "Austrian Grand Prix",
+      "location": "Spielberg",
+      "country_name": "Austria",
+      "date_start": "2024-06-29T10:00:00+00:00",
+      "session_name": "Sprint",
+      "session_type": "Race",
+      "rows_by_endpoint": {
+        "drivers": 20,
+        "laps": 460,
+        "stints": 20,
+        "pit": 0,
+        "weather": 78,
+        "race_control": 16,
+        "intervals": 8758,
+        "position": 78
+      },
+      "total_rows": 9430
+    },
+    {
+      "session_key": "9550",
+      "meeting_name": "Austrian Grand Prix",
+      "location": "Spielberg",
+      "country_name": "Austria",
+      "date_start": "2024-06-30T13:00:00+00:00",
+      "session_name": "Race",
+      "session_type": "Race",
+      "rows_by_endpoint": {
+        "drivers": 20,
+        "laps": 1407,
+        "stints": 65,
+        "pit": 45,
+        "weather": 143,
+        "race_control": 125,
+        "intervals": 26405,
+        "position": 591
+      },
+      "total_rows": 28801
+    },
+    {
+      "session_key": "9558",
+      "meeting_name": "British Grand Prix",
+      "location": "Silverstone",
+      "country_name": "United Kingdom",
+      "date_start": "2024-07-07T14:00:00+00:00",
+      "session_name": "Race",
+      "session_type": "Race",
+      "rows_by_endpoint": {
+        "drivers": 20,
+        "laps": 962,
+        "stints": 65,
+        "pit": 45,
+        "weather": 147,
+        "race_control": 110,
+        "intervals": 22499,
+        "position": 252
+      },
+      "total_rows": 24100
+    },
+    {
+      "session_key": "9566",
+      "meeting_name": "Hungarian Grand Prix",
+      "location": "Budapest",
+      "country_name": "Hungary",
+      "date_start": "2024-07-21T13:00:00+00:00",
+      "session_name": "Race",
+      "session_type": "Race",
+      "rows_by_endpoint": {
+        "drivers": 20,
+        "laps": 1356,
+        "stints": 60,
+        "pit": 40,
+        "weather": 155,
+        "race_control": 75,
+        "intervals": 25607,
+        "position": 552
+      },
+      "total_rows": 27865
+    },
+    {
+      "session_key": "9574",
+      "meeting_name": "Belgian Grand Prix",
+      "location": "Spa-Francorchamps",
+      "country_name": "Belgium",
+      "date_start": "2024-07-28T13:00:00+00:00",
+      "session_name": "Race",
+      "session_type": "Race",
+      "rows_by_endpoint": {
+        "drivers": 20,
+        "laps": 842,
+        "stints": 58,
+        "pit": 34,
+        "weather": 137,
+        "race_control": 23,
+        "intervals": 21488,
+        "position": 539
+      },
+      "total_rows": 23141
+    },
+    {
+      "session_key": "9582",
+      "meeting_name": "Dutch Grand Prix",
+      "location": "Zandvoort",
+      "country_name": "Netherlands",
+      "date_start": "2024-08-25T13:00:00+00:00",
+      "session_name": "Race",
+      "session_type": "Race",
+      "rows_by_endpoint": {
+        "drivers": 20,
+        "laps": 1426,
+        "stints": 46,
+        "pit": 26,
+        "weather": 153,
+        "race_control": 84,
+        "intervals": 31069,
+        "position": 540
+      },
+      "total_rows": 33364
+    },
+    {
+      "session_key": "9590",
+      "meeting_name": "Italian Grand Prix",
+      "location": "Monza",
+      "country_name": "Italy",
+      "date_start": "2024-09-01T13:00:00+00:00",
+      "session_name": "Race",
+      "session_type": "Race",
+      "rows_by_endpoint": {
+        "drivers": 20,
+        "laps": 1009,
+        "stints": 50,
+        "pit": 30,
+        "weather": 133,
+        "race_control": 61,
+        "intervals": 20444,
+        "position": 482
+      },
+      "total_rows": 22229
+    },
+    {
+      "session_key": "9598",
+      "meeting_name": "Azerbaijan Grand Prix",
+      "location": "Baku",
+      "country_name": "Azerbaijan",
+      "date_start": "2024-09-15T11:00:00+00:00",
+      "session_name": "Race",
+      "session_type": "Race",
+      "rows_by_endpoint": {
+        "drivers": 20,
+        "laps": 975,
+        "stints": 42,
+        "pit": 22,
+        "weather": 152,
+        "race_control": 115,
+        "intervals": 24447,
+        "position": 359
+      },
+      "total_rows": 26132
+    },
+    {
+      "session_key": "9606",
+      "meeting_name": "Singapore Grand Prix",
+      "location": "Marina Bay",
+      "country_name": "Singapore",
+      "date_start": "2024-09-22T12:00:00+00:00",
+      "session_name": "Race",
+      "session_type": "Race",
+      "rows_by_endpoint": {
+        "drivers": 20,
+        "laps": 1179,
+        "stints": 43,
+        "pit": 23,
+        "weather": 160,
+        "race_control": 63,
+        "intervals": 28056,
+        "position": 416
+      },
+      "total_rows": 29960
+    },
+    {
+      "session_key": "9616",
+      "meeting_name": "United States Grand Prix",
+      "location": "Austin",
+      "country_name": "United States",
+      "date_start": "2024-10-19T18:00:00+00:00",
+      "session_name": "Sprint",
+      "session_type": "Race",
+      "rows_by_endpoint": {
+        "drivers": 20,
+        "laps": 380,
+        "stints": 20,
+        "pit": 0,
+        "weather": 81,
+        "race_control": 53,
+        "intervals": 7601,
+        "position": 111
+      },
+      "total_rows": 8266
+    },
+    {
+      "session_key": "9617",
+      "meeting_name": "United States Grand Prix",
+      "location": "Austin",
+      "country_name": "United States",
+      "date_start": "2024-10-20T19:00:00+00:00",
+      "session_name": "Race",
+      "session_type": "Race",
+      "rows_by_endpoint": {
+        "drivers": 20,
+        "laps": 1059,
+        "stints": 43,
+        "pit": 23,
+        "weather": 155,
+        "race_control": 120,
+        "intervals": 21041,
+        "position": 403
+      },
+      "total_rows": 22864
+    },
+    {
+      "session_key": "9625",
+      "meeting_name": "Mexico City Grand Prix",
+      "location": "Mexico City",
+      "country_name": "Mexico",
+      "date_start": "2024-10-27T20:00:00+00:00",
+      "session_name": "Race",
+      "session_type": "Race",
+      "rows_by_endpoint": {
+        "drivers": 20,
+        "laps": 1216,
+        "stints": 41,
+        "pit": 21,
+        "weather": 159,
+        "race_control": 120,
+        "intervals": 23980,
+        "position": 422
+      },
+      "total_rows": 25979
+    },
+    {
+      "session_key": "9635",
+      "meeting_name": "São Paulo Grand Prix",
+      "location": "São Paulo",
+      "country_name": "Brazil",
+      "date_start": "2024-11-02T14:00:00+00:00",
+      "session_name": "Sprint",
+      "session_type": "Race",
+      "rows_by_endpoint": {
+        "drivers": 20,
+        "laps": 479,
+        "stints": 20,
+        "pit": 0,
+        "weather": 76,
+        "race_control": 22,
+        "intervals": 7401,
+        "position": 113
+      },
+      "total_rows": 8131
+    },
+    {
+      "session_key": "9636",
+      "meeting_name": "São Paulo Grand Prix",
+      "location": "São Paulo",
+      "country_name": "Brazil",
+      "date_start": "2024-11-03T15:30:00+00:00",
+      "session_name": "Race",
+      "session_type": "Race",
+      "rows_by_endpoint": {
+        "drivers": 20,
+        "laps": 1137,
+        "stints": 54,
+        "pit": 35,
+        "weather": 201,
+        "race_control": 111,
+        "intervals": 21060,
+        "position": 360
+      },
+      "total_rows": 22978
+    },
+    {
+      "session_key": "9644",
+      "meeting_name": "Las Vegas Grand Prix",
+      "location": "Las Vegas",
+      "country_name": "United States",
+      "date_start": "2024-11-24T06:00:00+00:00",
+      "session_name": "Race",
+      "session_type": "Race",
+      "rows_by_endpoint": {
+        "drivers": 20,
+        "laps": 940,
+        "stints": 59,
+        "pit": 39,
+        "weather": 143,
+        "race_control": 37,
+        "intervals": 18596,
+        "position": 691
+      },
+      "total_rows": 20525
+    },
+    {
+      "session_key": "9654",
+      "meeting_name": "Qatar Grand Prix",
+      "location": "Lusail",
+      "country_name": "Qatar",
+      "date_start": "2024-11-30T14:00:00+00:00",
+      "session_name": "Sprint",
+      "session_type": "Race",
+      "rows_by_endpoint": {
+        "drivers": 20,
+        "laps": 380,
+        "stints": 22,
+        "pit": 2,
+        "weather": 74,
+        "race_control": 29,
+        "intervals": 8312,
+        "position": 217
+      },
+      "total_rows": 9056
+    },
+    {
+      "session_key": "9655",
+      "meeting_name": "Qatar Grand Prix",
+      "location": "Lusail",
+      "country_name": "Qatar",
+      "date_start": "2024-12-01T16:00:00+00:00",
+      "session_name": "Race",
+      "session_type": "Race",
+      "rows_by_endpoint": {
+        "drivers": 20,
+        "laps": 944,
+        "stints": 82,
+        "pit": 60,
+        "weather": 151,
+        "race_control": 112,
+        "intervals": 20242,
+        "position": 510
+      },
+      "total_rows": 22121
+    },
+    {
+      "session_key": "9662",
+      "meeting_name": "Abu Dhabi Grand Prix",
+      "location": "Yas Island",
+      "country_name": "United Arab Emirates",
+      "date_start": "2024-12-08T13:00:00+00:00",
+      "session_name": "Race",
+      "session_type": "Race",
+      "rows_by_endpoint": {
+        "drivers": 20,
+        "laps": 1037,
+        "stints": 48,
+        "pit": 28,
+        "weather": 148,
+        "race_control": 131,
+        "intervals": 23288,
+        "position": 508
+      },
+      "total_rows": 25208
+    }
+  ],
+  "interpretation_limits": [
+    "The archive records OpenF1 session labels; session_type=Race can include sprint-race sessions. Inspect session_name before treating a session as a Grand Prix.",
+    "2024 source data are not a complete 18-circuit historical set: missing circuits remain explicitly unmatched.",
+    "Raw telemetry is evidence for calibration, not permission to change validated game rules or coefficients.",
+    "No lap-time equivalence, fuel model, setup optimum, tyre degradation coefficient or game balance is inferred by this report."
+  ]
+}
