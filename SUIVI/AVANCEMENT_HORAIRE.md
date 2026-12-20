@@ -233,3 +233,16 @@ Aucune règle de points, aucun coefficient, aucune donnée historique n'a été 
 | Date/heure | Cumul | Delta | Chantier / preuve |
 |---|---:|---:|---|
 | 20/12/2026 17h25 | 66 % | +0 pt | V103 ajouté ; commits e5f15c6 / 3f81b91 / daed731 / 78b5130 ; CI en attente |
+
+
+### Complément de validation V103 — 20 décembre 2026, 17h30 (Europe/Paris)
+
+Le run GitHub Actions n°58 est terminé avec succès : **95 tests réussis** en 0,86 s. La suite comprend maintenant les tests V103 et toutes les régressions V86 à V102. Le commit CI testé est `78b5130aeef68dfec2fb61dd3b50aae70990247a`. [Voir le run 58](https://github.com/arnorafter/jeu-f1/actions/runs/50647660539).
+
+La chaîne est désormais raccordée de bout en bout au niveau logiciel : V92 préparation véhicule → V94 validation pneus → V102 Safety Car live → V95 classification et barème officiel → V96 championnat pilotes/constructeurs. Le test saison V103 exécute deux Grands Prix synthétiques, avec et sans Safety Car, et contrôle les points et les tableaux de championnat. Cela ne signifie pas encore que le jeu complet dispose d'une interface jouable ou que la Safety Car possède sa propre dynamique spatiale.
+
+**Cumul global conservé : 66 % · delta : +0 point.** La fonctionnalité d'intégration est validée, mais aucun recalcul global n'est effectué sans inventaire complet et dénominateurs de progression approuvés.
+
+| Date/heure | Cumul | Delta | Chantier / preuve |
+|---|---:|---:|---|
+| 20/12/2026 17h30 | 66 % | +0 pt | V103 validé : 95 tests réussis, run 50647660539 |
