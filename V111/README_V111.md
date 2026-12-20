@@ -1,38 +1,47 @@
 # V111 — service web de l'application F1
 
-V111 ajoute un serveur Python standard-library, sans dépendance applicative
-externe, qui sert directement la PWA V105 et expose les exports V104.
+V111 ajoute un serveur Python standard-library qui sert la PWA et expose les
+données validées du moteur de nouvelle partie.
 
-## Routes
-- `GET /` et fichiers locaux : interface PWA V105, manifeste, icône et service worker.
-- `GET /api/health` : état de santé du service.
-- `GET /api/season` : dernier export V104 validé ; renvoie 404 si aucun championnat
-  n'a été publié et 503 si le fichier est invalide.
+## Routes publiques
 
-Le service est volontairement en lecture seule : aucune route publique ne peut
-modifier ou remplacer un championnat. Le fichier est déterminé par
-`F1_SEASON_FILE`, par défaut `V111/data/season.json`. Le stockage local du
-service Render est éphémère sans disque persistant configuré ; cette version
-ne prétend donc pas assurer la conservation durable des parties.
+- GET / et GET /new-game : interfaces PWA et configuration de nouvelle partie.
+- GET /api/health : état de santé du service.
+- GET /api/season : dernier export de championnat validé.
+- GET /api/new-game/roster : roster officiel des 18 pilotes et 6 écuries.
+- GET /api/new-game/circuits : 18 profils géométriques simplifiés, non assimilés
+  à des distances de course.
+- GET /api/new-game/car-potential : potentiel statique moteur/châssis V120.
+- GET /api/new-game/readiness : audit V118 de préparation au lancement.
+- GET /api/new-game/race-reference : références OpenF1 2024, 16/18 GP du jeu.
+- GET /api/new-game/legacy-reference : résultats de qualification Hockenheim
+  2019 et Nürburgring 2020, plus les deux vues Monaco 2024 conservées hors
+  calendrier. Les archives allemandes n'ont ni secteurs ni télémétrie continue ;
+  les deux vues Monaco ne sont pas des sources indépendantes.
+- POST /api/new-game/validate : valide la configuration de saison et le roster.
+- POST /api/new-game/validate-engine-inputs : vérifie les entrées complètes
+  nécessaires à la construction des 18 plans, sans lancer la simulation.
+- POST /api/new-game/run-season : lance les 18 GP uniquement si le verrou V118
+  confirme que toutes les entrées obligatoires sont disponibles ; refuse
+  également d'écraser un championnat déjà publié.
 
-## Lancement
-`python V111/f1_web_service_v111.py`
+## Gouvernance des données
 
-Render fournit automatiquement `PORT`. Le fichier `render.yaml` décrit le
-déploiement Python à partir de la racine du dépôt.
+Les références OpenF1 et les références historiques complémentaires sont
+strictement descriptives et en lecture seule. Elles ne changent aucune note,
+aucun coefficient, aucune règle sportive, aucune probabilité de Safety Car
+et aucun paramètre physique. Monaco reste hors du calendrier approuvé de
+18 GP. Hockenheim 2019 et Nürburgring 2020 restent des chronos de qualification
+uniquement.
+
+## Déploiement et stockage
+
+Render fournit automatiquement PORT. Le fichier render.yaml décrit le
+déploiement Python à partir de la racine du dépôt. Le fichier de championnat
+est déterminé par F1_SEASON_FILE, par défaut V111/data/season.json. Le stockage
+local du service Render est éphémère sans disque persistant configuré ; cette
+version ne prétend donc pas assurer la conservation durable des parties.
 
 ## Tests
-`python -m pytest -q V111/test_f1_web_service_v111.py`
 
-V111 héberge le tableau de bord et prépare son alimentation. L'interface de
-création de partie, la construction des plans GP à partir de choix joueur,
-l'écriture durable des sauvegardes et la simulation déclenchée par l'utilisateur
-restent des étapes ultérieures.
-
-
-## Validation renforcée (V112)
-
-Le validateur d'API rejette maintenant explicitement les totaux NaN/Infinity,
-les temps de course non finis, les lignes de classement mal formées et les
-structures Safety Car incorrectes. Il ne modifie aucun calcul de course ni
-aucune règle sportive. Les tests de non-régression couvrent ces entrées.
+python -m pytest -q V111/test_f1_web_service_v111.py
