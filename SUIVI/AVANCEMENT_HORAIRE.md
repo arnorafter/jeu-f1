@@ -984,3 +984,46 @@ Après confirmation du run V122 corrigé, raccorder les événements OpenF1 `rac
 | Date/heure Europe/Paris | Cumul | Delta | Chantier / preuve |
 |---|---:|---:|---|
 | 20/12/2026 19h39 | 66 % | +0 pt | V122 tests + audit + commit rapport + publication validés ; Actions run 50664141977 success |
+
+
+## Livraison V123 — raccordement des références de courses réelles — 20 décembre 2026, 19h58 (Europe/Paris)
+
+<badge>71 % — +5 points</badge>
+
+**Jalon fermé : données de courses réelles collectées, contrôlées, transformées et raccordées au parcours de saison.** Le gain de 5 points correspond à cette livraison autonome, vérifiée de bout en bout ; il ne signifie pas que le moteur physique ou le championnat complet sont terminés.
+
+### Résultat réel de la collecte et de l'audit
+- Archive OpenF1 2024 conservée dans `data/openf1-race-2024.zip` : 30 sessions source, dont **24 courses principales et 6 sprints**, 663 877 enregistrements bruts, 240 fichiers endpoint et 0 erreur collecteur.
+- V122 distingue maintenant les vrais noms de circuits, accents et alias ; couverture confirmée : **16 des 18 GP**. Hockenheim et Nürburgring restent explicitement sans référence 2024.
+- V123 exclut les six sprints et calcule les références par GP : médiane et percentiles de chronos, nombre de tours observés, pilotes, relais et composés de pneus, arrêts et champs de durée disponibles, météo et messages Safety Car. Les messages VSC sont séparés ; ils ne deviennent pas des événements de Safety Car du jeu.
+
+### Raccordement effectif dans le jeu
+- **V117** attache la référence historique à chacun des 18 plans GP.
+- **V103** la conserve dans le résultat de course et de saison.
+- **V104** l'exporte à côté de chaque manche dans le tableau de championnat ; les deux circuits sans source sont signalés comme tels.
+- **V111** expose `GET /api/new-game/race-reference`.
+- **V113** affiche les références 2024 sur l'écran Nouvelle partie.
+- Le service Render `jeu-f1-manager-j9um` est déployé en état **live** sur le commit [f4d6498](https://github.com/arnorafter/jeu-f1/commit/f4d64980059e47cc27a28b5956566fec79a87cdb).
+
+### Vérifications
+- Régression complète : **176 tests réussis**, run [50666358999](https://github.com/arnorafter/jeu-f1/actions/runs/50666358999).
+- Génération des références réelles : run [50666359018](https://github.com/arnorafter/jeu-f1/actions/runs/50666359018), succès.
+- Audit de couverture V122 : tests et rapport JSON publiés sur `main`, 16/18 circuits.
+- Test de bout en bout : génération des 18 plans, simulation de 18 manches synthétiques de validation et export JSON ; les 16 références réelles sont présentes et les deux manches allemandes portent un statut explicite d'absence.
+
+### Limite volontaire — aucune règle figée n'a été changée
+Ces mesures sont intégrées comme **références historiques et contexte ingénieur**, pas comme chronos de base injectés dans la physique. Elles ne modifient ni les coefficients, ni la distance de course, le carburant, l'usure des pneus, la perte voie des stands, la météo, la probabilité de Safety Car, les notes pilotes/voitures ou les réglages optimaux. Les données 2024 ne sont pas assimilées directement à l'époque historique du jeu.
+
+### État des quatre blocs
+| Bloc | État prouvé après V123 | Avancement |
+|---|---|---:|
+| Moteur physique et voiture | V120 potentiel statique conservé ; V123 fournit maintenant les références de tours et relais à chaque plan, sans injection physique automatique. | Non chiffré |
+| Safety Car et orchestration | Messages réels comptés et séparés des messages VSC ; aucune probabilité ni transition de jeu déduite automatiquement. | Non chiffré |
+| Stratégies et week-ends | Composés, longueurs de relais, arrêts et météo réels disponibles comme contexte par GP ; génération automatique de stratégie de production à poursuivre. | Non chiffré |
+| Interface et gestion de saison | API V111 et écran V113 raccordés ; déploiement Render live ; exécution d'une vraie saison toujours soumise au verrou V118. | Non chiffré |
+
+**Prochaine livraison :** exploiter ces références pour produire une calibration comparative par circuit (chronos, relais, pneus, arrêts et météo), avec séparation explicite entre faits mesurés et paramètres de jeu. Aucun coefficient ou réglage figé ne sera modifié sans validation.
+
+| Date/heure Europe/Paris | Cumul | Delta | Chantier / preuve |
+|---|---:|---:|---|
+| 20/12/2026 19h58 | 71 % | +5 pts | V123 raccordement OpenF1 V117→V103→V104→V111→V113 ; 176 tests verts ; Render live ; 16/18 GP couverts |
