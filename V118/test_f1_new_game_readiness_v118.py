@@ -1,0 +1,45 @@
+import unittest
+from unittest.mock import patch
+
+from V118.f1_new_game_readiness_v118 import (
+    SETUP_PARAMETERS_V118, build_new_game_readiness_v118,
+)
+
+
+class V118NewGameReadinessTests(unittest.TestCase):
+    def test_reports_real_roster_and_calendar_without_claiming_ready(self):
+        report = build_new_game_readiness_v118()
+        self.assertEqual(report["driver_count"], 18)
+        self.assertEqual(report["team_count"], 6)
+        self.assertEqual(report["grand_prix_count"], 18)
+        self.assertFalse(report["ready_for_simulation"])
+        self.assertFalse(report["simulation_started"])
+        self.assertEqual(report["generation_policy"], "fail_closed_no_unapproved_defaults")
+
+    def test_lists_all_eight_validated_setup_parameters(self):
+        self.assertEqual(len(SETUP_PARAMETERS_V118), 8)
+        self.assertEqual(SETUP_PARAMETERS_V118,
+            ("front_wing", "rear_wing", "ride_height", "engine_race_mode",
+             "engine_qualifying_mode", "suspension", "brake_balance", "differential"))
+
+    def test_missing_and_partial_inputs_are_explicit(self):
+        report = build_new_game_readiness_v118()
+        self.assertEqual(set(report["missing_categories"]),
+                         {"base_pace", "race_distance", "fuel", "settings"})
+        self.assertIn("circuit_geometry", report["partial_categories"])
+        self.assertIn("tyre_strategy", report["partial_categories"])
+
+    def test_never_returns_synthetic_defaults_for_engine_inputs(self):
+        serialized = str(build_new_game_readiness_v118())
+        for forbidden in ("base_lap_time_s", "initial_fuel_kg", "race_laps", "pit_lane_loss_s"):
+            self.assertNotIn(forbidden, serialized)
+
+    def test_fails_closed_if_geometry_is_incomplete(self):
+        with patch("V118.f1_new_game_readiness_v118.load_simplified_circuit_geometry_v115",
+                   return_value=()):
+            with self.assertRaisesRegex(ValueError, "18 geometry"):
+                build_new_game_readiness_v118()
+
+
+if __name__ == "__main__":
+    unittest.main()
