@@ -183,6 +183,79 @@ class F1Handler(SimpleHTTPRequestHandler):
                 })
             except (OSError, ValueError, json.JSONDecodeError, zipfile.BadZipFile) as error:
                 return self._json(503, {"error": "historical_race_reference_unavailable", "message": str(error)})
+        if path == "/api/new-game/legacy-reference":
+            try:
+                from V126.legacy_reference_inventory_v126 import load_legacy_reference_inventory_v126
+                inventory = load_legacy_reference_inventory_v126()
+                legacy = inventory["legacy_qualifying"]
+                records = legacy["records"]
+                references = []
+                for gp, season in (("Hockenheim", 2019), ("Nürburgring", 2020)):
+                    rows = [row for row in records if row.get("Circuit") == gp]
+                    timed = [row for row in rows if isinstance(row.get("Temps s"), (int, float))]
+                    pole = min(timed, key=lambda row: row["Temps s"]) if timed else None
+                    references.append({
+                        "gp": gp,
+                        "season": season,
+                        "reference_type": "qualifying_only",
+                        "qualifying_record_count": len(rows),
+                        "timed_record_count": len(timed),
+                        "pole_driver": pole.get("Pilote") if pole else None,
+                        "pole_team": pole.get("Équipe réelle") if pole else None,
+                        "pole_lap_s": pole.get("Temps s") if pole else None,
+                        "source": legacy.get("source_attribution"),
+                        "data_limit": legacy.get("data_limit"),
+                    })
+                gp = parse_qs(urlparse(self.path).query).get("gp", [None])[0]
+                if gp:
+                    match = next((item for item in references if item["gp"] == gp), None)
+                    if match is None:
+                        return self._json(404, {"error": "unknown_grand_prix", "gp": gp})
+                    references = [match]
+
+                monaco = inventory["monaco_2024"]
+                ref_a = monaco["reference_a"]["records"]
+                qualifying_a = [row for row in ref_a if row.get("Seance") == "Q"
+                                and isinstance(row.get("Temps_s"), (int, float))]
+                ref_b = monaco["reference_b"]
+                team_q = ref_b["team_qualifying"]
+                team_race = ref_b["team_race_pace"]
+                best_a = min(qualifying_a, key=lambda row: row["Temps_s"]) if qualifying_a else None
+                best_team_q = min(team_q, key=lambda row: row["Q_team_s"]) if team_q else None
+                best_team_race = min(team_race, key=lambda row: row["Rythme_median_s"]) if team_race else None
+                return self._json(200, {
+                    "source_workbook": legacy.get("source_workbook"),
+                    "source_attribution": legacy.get("source_attribution"),
+                    "historical_record_count": len(records),
+                    "missing_lap_time_count": sum(row.get("Temps s") is None for row in records),
+                    "data_limit": legacy.get("data_limit"),
+                    "references": references,
+                    "monaco": {
+                        "season": 2024,
+                        "status": monaco.get("approved_calendar_status"),
+                        "view_count": 2,
+                        "independent_sources": False,
+                        "reference_a": {
+                            "source_workbook": monaco["reference_a"].get("source_workbook"),
+                            "qualifying_record_count": len(qualifying_a),
+                            "race_record_count": sum(row.get("Seance") == "R" for row in ref_a),
+                            "best_qualifying_driver": best_a.get("Pilote") if best_a else None,
+                            "best_qualifying_lap_s": best_a.get("Temps_s") if best_a else None,
+                        },
+                        "reference_b": {
+                            "source_workbook": monaco["reference_b"].get("source_workbook"),
+                            "team_qualifying_count": len(team_q),
+                            "team_race_pace_count": len(team_race),
+                            "best_team_qualifying": best_team_q.get("Equipe") if best_team_q else None,
+                            "best_team_qualifying_lap_s": best_team_q.get("Q_team_s") if best_team_q else None,
+                            "best_team_race_pace": best_team_race.get("Equipe") if best_team_race else None,
+                            "best_team_race_median_s": best_team_race.get("Rythme_median_s") if best_team_race else None,
+                        },
+                    },
+                    "usage_policy": "read_only_reference_only_no_calendar_or_physics_changes",
+                })
+            except (OSError, ValueError, KeyError, json.JSONDecodeError) as error:
+                return self._json(503, {"error": "legacy_reference_unavailable", "message": str(error)})
         if path == "/api/new-game/car-potential":
             try:
                 from V120.f1_car_potential_generator_v120 import build_car_potential_matrix_v120, get_team_car_potential_v120
