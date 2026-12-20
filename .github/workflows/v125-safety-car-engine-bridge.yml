@@ -33,7 +33,12 @@ jobs:
           python - <<'PY'
           from pathlib import Path
           from zipfile import ZipFile
-          required = {"f1_driver_ai_v51.py", "f1_race_physics_v40.py"}
+          required = {
+    "f1_driver_ai_v51.py", "f1_race_field_v50.py",
+    "f1_race_physics_v40.py", "f1_engine_reliability_v41.py",
+    "f1_integrated_physics_v41.py", "f1_official_driver_roster_v53.py",
+    "V53_official_driver_roster.csv",
+}
           with ZipFile("F1_Race_Physics_V57_research_package.zip") as archive:
               names = {Path(name).name: name for name in archive.namelist()}
               missing = sorted(required - names.keys())
