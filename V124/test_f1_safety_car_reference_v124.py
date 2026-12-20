@@ -55,6 +55,9 @@ class V124SafetyCarReferenceTests(unittest.TestCase):
             }
             with zipfile.ZipFile(archive, "w") as z:
                 z.writestr("manifest.json", json.dumps(manifest))
+                z.writestr("data/10/laps.json", json.dumps([
+                    {"lap_number": lap} for lap in range(1, 11)
+                ]))
                 z.writestr("data/10/race_control.json", json.dumps([
                     {"lap_number": 3, "message": "SAFETY CAR DEPLOYED"},
                     {"lap_number": 6, "message": "SAFETY CAR IN THIS LAP"},
