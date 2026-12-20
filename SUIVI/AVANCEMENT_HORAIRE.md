@@ -443,3 +443,14 @@ Commits :
 - [aa94a6e](https://github.com/arnorafter/jeu-f1/commit/aa94a6e1d187010dd33a210ac32e915eedd890d0) — écran Mon écurie.
 - [532d969](https://github.com/arnorafter/jeu-f1/commit/532d9696af10037e3832f2d872f1a3728f2f0c67) — tests.
 - [74a491b](https://github.com/arnorafter/jeu-f1/commit/74a491b38246e74d323b33d98f6872ee653e286b) — documentation.
+
+
+### Validation V108 — 20 décembre 2026, 18h50
+
+La suite de régression complète du commit `532d9696af10037e3832f2d872f1a3728f2f0c67` est terminée : **108 tests réussis** en 1,33 s. [Run 50648596707](https://github.com/arnorafter/jeu-f1/actions/runs/50648596707).
+
+V107 et V108 sont validés dans le même lot de régression : classement complet dépliable pour chaque GP et vue « Mon écurie » avec sélection d'équipe et statistiques des pilotes. Le total de tests a progressé de 103 (V105) à 108 (V108).
+
+Le flux moteur → export automatique → interface reste le chantier technique prioritaire. Aucun hébergement HTTPS public n'est déclaré actif à cette étape.
+
+**Cumul global conservé : 66 % · delta : +0 point.**
