@@ -92,3 +92,8 @@ L'écran [Nouvelle partie](V113/README_V113.md) est accessible depuis le tableau
 ## Prévalidation de nouvelle partie — V114
 
 L'écran V113 est raccordé au roster V53 officiel via [V114](V114/README_V114.md). Le service vérifie les 18 identités, les six écuries et le calendrier complet avant de conserver le brouillon. Le lancement moteur reste volontairement verrouillé tant que les données techniques de course manquantes ne sont pas présentes et vérifiées.
+
+
+## Profils géométriques simplifiés — V115
+
+[V115](V115/README_V115.md) ajoute les longueurs et répartitions géométriques des 18 circuits issues du classeur de calibration. Ces profils permettent de développer le moteur sans attendre la certification détaillée de chaque tracé. Ils sont explicitement marqués « géométrie seule » et ne sont pas présentés comme une calibration de course.
