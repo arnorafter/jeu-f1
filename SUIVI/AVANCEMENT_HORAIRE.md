@@ -886,3 +886,14 @@ V121 — construire le générateur du rythme de base en respectant les poids va
 | Date/heure | Cumul | Delta | Chantier / preuve |
 |---|---:|---:|---|
 | 20/12/2026 19h10 | 66 % | +0 pt | V120 : 108 cellules exactes, API et UI ; CI #135–#140 réussies ; V118 bloque encore le lancement réel |
+
+
+### Complément de preuves GitHub — relevé 19h10
+- V120 données et générateur : [6d496fd](https://github.com/arnorafter/jeu-f1/commit/6d496fd4eeea6be799ee4342676d87f654b7f83f).
+- V118 raccordement du potentiel approuvé : [4d55554](https://github.com/arnorafter/jeu-f1/commit/4d555548eb42333189bb00b0f8f449c14751165d).
+- API GET du potentiel V120 : [4d292e4](https://github.com/arnorafter/jeu-f1/commit/4d292e4801b3c9ac71839ca6193578c01a41b2f2).
+- Tests du générateur/API : [f690e9b](https://github.com/arnorafter/jeu-f1/commit/f690e9b530a933db35980489c20b130c168efda7) et [b046349](https://github.com/arnorafter/jeu-f1/commit/b0463493540853c80076aa6cbecf5e2ae5f1d4fa).
+- Interface Nouvelle partie : [36116e8](https://github.com/arnorafter/jeu-f1/commit/36116e85d6eb3a9ed45af8f621862edba4e87a3f).
+- Verrou V118 sur l'API de lancement : [27661af](https://github.com/arnorafter/jeu-f1/commit/27661af286e716b8de03c8ce13ac52e797d0386f) ; tests [882b72f](https://github.com/arnorafter/jeu-f1/commit/882b72ff00945af94734186d29fad7ca60fac04c).
+- Vérification exacte des 108 cellules : [bc41e26](https://github.com/arnorafter/jeu-f1/commit/bc41e26b0e645c6520221f4cae6f7c203f44ca7e), CI [run #140](https://github.com/arnorafter/jeu-f1/actions/runs/50661218242).
+- Tableau horaire : [a532943](https://github.com/arnorafter/jeu-f1/commit/a5329438d3726e8497f4d69b574a8328925aaf22).
