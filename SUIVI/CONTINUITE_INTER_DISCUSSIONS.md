@@ -117,3 +117,17 @@ La reprise des tests V127 a révélé puis corrigé l'écart entre l'ancien cont
 - Aucun générateur d'incidents de production, seuil ou politique sportive par défaut n'est activé. La définition de ces règles reste un chantier séparé soumis à validation.
 
 À la prochaine reprise, vérifier de nouveau la tête de `main` et les exécutions déclenchées après ce commit. Ne pas repartir d'un ancien SHA.
+
+
+## Confirmation de livraison — 20 décembre 2026, 20h54
+
+- Le workflow V127 saison et contexte physique a réussi : **26/26 tests**, run
+  https://github.com/arnorafter/jeu-f1/actions/runs/50672254362.
+- La régression globale V86 a réussi : run
+  https://github.com/arnorafter/jeu-f1/actions/runs/50672254405.
+- Render a confirmé le déploiement **live** du commit
+  `d58a78feff1f67cb667c66d319fd01d25002eb87`.
+- Le tableau de bord a été actualisé à 20h54. Le cumul reste 71 % et le delta
+  reste +0 point : le contexte incidentiel est raccordé, mais les critères
+  de production pour générer et qualifier les incidents ne sont pas définis
+  ni validés.
