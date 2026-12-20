@@ -246,3 +246,26 @@ La chaîne est désormais raccordée de bout en bout au niveau logiciel : V92 pr
 | Date/heure | Cumul | Delta | Chantier / preuve |
 |---|---:|---:|---|
 | 20/12/2026 17h30 | 66 % | +0 pt | V103 validé : 95 tests réussis, run 50647660539 |
+
+
+## Relevé de développement — 20 décembre 2026, 17h40 (Europe/Paris)
+
+**Cumul global conservé : 66 % · delta : +0 point.** Après la validation V103 (95 tests), le cycle ajoute une preuve de couverture saison complète sur le calendrier des 18 Grands Prix.
+
+### Extension de validation V103
+Un test supplémentaire exécute les 18 GP issus du référentiel V92 dans une seule saison. La première manche utilise le plan Safety Car V98 raccordé à V102 ; les 17 autres n'en ont pas. Le test vérifie :
+- les 18 manches et leurs 18 classements complets ;
+- les 18 pilotes et les 6 constructeurs dans le championnat ;
+- 18 départs par pilote et 36 départs par constructeur ;
+- les transitions Safety Car uniquement sur la manche planifiée ;
+- le nombre attendu de lignes du journal physique (1 026) ;
+- l'égalité entre la somme des points pilotes et constructeurs.
+
+Aucune règle sportive, donnée de circuit ou coefficient n'est modifié. Le test est ajouté dans le module de tests V103, et le workflow global le relance automatiquement.
+
+- [eb2cad0](https://github.com/arnorafter/jeu-f1/commit/eb2cad03c77ae98210b48aa45aff5ed10094d783) — test de saison complète sur les 18 GP.
+- [Run CI 50647799218](https://github.com/arnorafter/jeu-f1/actions/runs/50647799218) — déclenché, statut observé : queued ; résultat à confirmer.
+
+| Date/heure | Cumul | Delta | Chantier / preuve |
+|---|---:|---:|---|
+| 20/12/2026 17h40 | 66 % | +0 pt | Test end-to-end 18 GP ajouté, commit eb2cad0 ; CI 50647799218 en attente |
