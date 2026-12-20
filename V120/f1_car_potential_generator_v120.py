@@ -114,6 +114,17 @@ def calculate_team_gp_car_potential_v120(team: str, gp_name: str) -> dict[str, A
     return _calculate_from_data_v120(load_car_potential_calibration_v120(), team, gp_name)
 
 
+def get_gp_car_potential_v120(gp_name: str) -> dict[str, dict[str, Any]]:
+    """Return all six teams' frozen potential for one GP from a single data load."""
+    data = load_car_potential_calibration_v120()
+    if gp_name not in OFFICIAL_GPS:
+        raise ValueError(f"V120 unknown Grand Prix: {gp_name!r}")
+    return {
+        team: _calculate_from_data_v120(data, team, gp_name)
+        for team in OFFICIAL_TEAMS
+    }
+
+
 def build_car_potential_matrix_v120() -> tuple[dict[str, Any], ...]:
     """Recalculate all 108 team/GP cells and match every frozen reference cell."""
     data = load_car_potential_calibration_v120()
@@ -144,4 +155,5 @@ __all__ = [
     "calculate_team_gp_car_potential_v120",
     "build_car_potential_matrix_v120",
     "get_team_car_potential_v120",
+    "get_gp_car_potential_v120",
 ]
