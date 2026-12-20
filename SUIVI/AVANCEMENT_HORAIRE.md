@@ -1225,3 +1225,28 @@ Concevoir un moteur d'incidents de production qui décide pendant la simulation 
 | Date/heure Europe/Paris | Cumul | Delta | Chantier / preuve |
 |---|---:|---:|---|
 | 20/12/2026 20h40 | 71 % | +0 pt | V124 tests verts (4) ; V125 QA synthétique corrigé pour respecter V98 ; CI V125 post-correctif encore à confirmer ; historique exclu du rejeu en partie |
+
+
+## Vérification finale V125 — 20 décembre 2026, 20h40 (Europe/Paris)
+
+**Cumul global conservé : 71 % · delta : +0 point.** La suite de validation V124/V125 est maintenant entièrement verte. Ce résultat valide le banc de test Safety Car, pas encore le générateur d'incidents de production.
+
+### Résultats CI confirmés
+- V124 : **4 tests réussis** — extraction des fenêtres explicites, exclusion VSC, rejet des événements non appariés et filtrage des courses principales.
+- V125 : **6 tests réussis** — reproductibilité par seed, variation entre seeds, exécution V102 sur 18 voitures pendant 20 tours (360 lignes de journal physique), rejet des courses trop courtes et vérification de l'absence de mutation de la configuration source.
+- Workflow GitHub Actions : [run 50670829727](https://github.com/arnorafter/jeu-f1/actions/runs/50670829727), conclusion **success**, commit testé `77c2b9291bc178a41fae386abc37feb1df180571`.
+
+### Rectification définitive du périmètre V125
+Les paragraphes antérieurs du relevé 20h35 décrivant un pont qui rejouait une fenêtre historique dans V98/V102/V103 sont **supersédés** par la correction de conception ajoutée ensuite. Le code de conversion historique vers une entrée de championnat a été retiré. Le JSON V124 reste un jeu de références historiques en lecture seule ; V125 ne convertit aucun tour historique en événement de partie.
+
+Le seul pont V125 conservé génère des scénarios synthétiques QA, avec graine reproductible, non calibrés sur les fréquences 2024 et non appelés par le constructeur de saison. Le fichier README V125 a été corrigé pour refléter cette frontière.
+
+### État et suite
+- Aucune règle sportive, aucun coefficient et aucune probabilité de Safety Car de production n'ont été ajoutés ou modifiés.
+- Aucun déploiement Render n'est nécessaire : cette livraison ne modifie pas l'application de production.
+- Le vrai chantier restant est le moteur d'incidents de jeu, qui devra décider pendant la course à partir de l'état simulé et de règles spécifiques au jeu à définir/valider. Les données historiques serviront uniquement à des contrôles agrégés de plausibilité.
+- Les 4 blocs restent non chiffrés faute de registre pondéré exhaustif ; le cumul global reste **71 %**, sans gain artificiel.
+
+| Date/heure Europe/Paris | Cumul | Delta | Chantier / preuve |
+|---|---:|---:|---|
+| 20/12/2026 20h40 | 71 % | +0 pt | V124 4/4 + V125 6/6 tests ; V102 exercé sur 18 voitures × 20 tours ; Actions run 50670829727 success ; historique read-only / QA synthétique uniquement |
