@@ -1,0 +1,68 @@
+name: V127 full live incident context
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "V127/**"
+      - "V126/**"
+      - "V101/**"
+      - "V91/**"
+      - "F1_Race_Physics_V57_research_package.zip"
+      - ".github/workflows/v127-live-incident-context.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Restore committed runtime dependencies
+        run: |
+          mkdir -p runtime
+          python - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+          required = {
+              "f1_driver_ai_v51.py",
+              "f1_race_field_v50.py",
+              "f1_race_physics_v40.py",
+              "f1_engine_reliability_v41.py",
+              "f1_integrated_physics_v41.py",
+              "f1_official_driver_roster_v53.py",
+              "V53_official_driver_roster.csv",
+          }
+          with ZipFile("F1_Race_Physics_V57_research_package.zip") as archive:
+              damaged = archive.testzip()
+              if damaged:
+                  raise SystemExit(f"Corrupt source archive member: {damaged}")
+              names = {Path(name).name: name for name in archive.namelist()}
+              missing = sorted(required - names.keys())
+              if missing:
+                  raise SystemExit(f"Missing runtime dependencies: {missing}")
+              for name in required:
+                  (Path("runtime") / name).write_bytes(archive.read(names[name]))
+          roster = Path("runtime/V53_official_driver_roster.csv")
+          (Path("V91") / roster.name).write_bytes(roster.read_bytes())
+          PY
+      - name: Run V101 event-context regression
+        env:
+          PYTHONPATH: runtime:V91:V101
+        run: python -m unittest discover -s V101 -p "test_*.py" -v
+      - name: Run V126 incident contract regression
+        env:
+          PYTHONPATH: runtime:V91:V101:V126
+        run: python -m unittest discover -s V126 -p "test_*.py" -v
+      - name: Run V127 full-context tests
+        env:
+          PYTHONPATH: runtime:V91:V101:V126:V127
+        run: python -m unittest discover -s V127 -p "test_*.py" -v
