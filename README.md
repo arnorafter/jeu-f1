@@ -107,3 +107,8 @@ L'écran V113 est raccordé au roster V53 officiel via [V114](V114/README_V114.m
 ## Constructeur de plans de saison — V117
 
 [V117](V117/README_V117.md) construit les objets `RaceCarV91` et `GrandPrixPlanV103` à partir d'entrées de course complètes et explicites. Il valide les 18 pilotes, le calendrier, les stratégies pneus et les plans Safety Car, puis permet de transmettre les plans à V110/V103. Les tests utilisent des valeurs synthétiques exclusivement comme fixtures ; aucune n'est activée comme défaut de jeu.
+
+
+## Audit de préparation d'une nouvelle saison — V118
+
+[V118](V118/README_V118.md) expose un audit de préparation sur l'écran Nouvelle partie et via `GET /api/new-game/readiness`. Il vérifie le roster, le calendrier, les profils pilote et la géométrie disponible, puis liste précisément les données encore manquantes pour générer une saison. Il n'ajoute aucun défaut synthétique et ne démarre pas la simulation. La régression intégrée compte désormais 149 tests réussis ([run 50660456648](https://github.com/arnorafter/jeu-f1/actions/runs/50660456648)).
