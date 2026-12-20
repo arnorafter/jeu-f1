@@ -85,7 +85,29 @@ def build_historical_safety_car_plan_v125(
     )
 
 
+def attach_historical_safety_car_to_gp_v125(
+    grand_prix_plan,
+    selected_window: SafetyCarWindowV124 | Mapping[str, Any],
+    *,
+    release_lapped_cars: bool,
+):
+    """Return a V103 GrandPrixPlanV103 carrying the selected historical SC plan."""
+    required = ("gp", "cars", "config")
+    if any(not hasattr(grand_prix_plan, name) for name in required):
+        raise ValueError("V125 requires an existing V103 GrandPrixPlanV103")
+    prepared = build_historical_safety_car_plan_v125(
+        grand_prix_plan.config, selected_window,
+        release_lapped_cars=release_lapped_cars,
+    )
+    return replace(
+        grand_prix_plan,
+        config=prepared.config,
+        safety_car_plan=prepared.plan,
+    )
+
+
 __all__ = [
     "HistoricalSafetyCarPlanV125",
     "build_historical_safety_car_plan_v125",
+    "attach_historical_safety_car_to_gp_v125",
 ]
