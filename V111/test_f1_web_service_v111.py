@@ -94,6 +94,8 @@ class V111WebServiceTests(unittest.TestCase):
             self.assertIn("Benetton", html)
             self.assertIn("api/new-game/roster", html)
             self.assertIn("api/new-game/circuits", html)
+            self.assertIn("api/new-game/car-potential", html)
+            self.assertIn("Potentiel statique de la voiture par GP", html)
             self.assertIn("tyre_management", html)
 
     def test_car_potential_endpoint_returns_selected_team_18_gp_matrix(self):
