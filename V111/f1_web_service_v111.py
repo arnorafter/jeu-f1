@@ -286,7 +286,6 @@ class F1Handler(SimpleHTTPRequestHandler):
         if path == "/api/new-game/portion-alignment-pilot":
             try:
                 from V135.f1_cota_portion_alignment_pilot_v135 import build_cota_portion_alignment_pilot_v135
-                from V136.f1_multi_circuit_portion_alignment_audit_v136 import build_multi_circuit_portion_alignment_audit_v136
                 return self._json(200, build_cota_portion_alignment_pilot_v135())
             except (OSError, ValueError, KeyError, TypeError) as error:
                 return self._json(503, {"error": "portion_alignment_pilot_unavailable", "message": str(error)})
@@ -346,6 +345,7 @@ class F1Handler(SimpleHTTPRequestHandler):
                 )
                 from V134.f1_calibration_evidence_audit_v134 import build_calibration_evidence_audit_v134
                 from V135.f1_cota_portion_alignment_pilot_v135 import build_cota_portion_alignment_pilot_v135
+                from V136.f1_multi_circuit_portion_alignment_audit_v136 import build_multi_circuit_portion_alignment_audit_v136
                 report = build_source_evidence_audit_v129()
                 geometry = load_detailed_portion_geometry_v132()
                 detailed_bases = build_detailed_base_chrono_matrix_v132()
