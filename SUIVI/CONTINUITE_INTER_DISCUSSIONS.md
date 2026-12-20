@@ -225,3 +225,25 @@ Détail de la dernière exécution V127 : run 50672438426, **27 tests réussis e
 - Le code UI V113 retire le doublon et son ancien chargeur ; aucune règle sportive, donnée V120 ou valeur de calcul n'a été modifiée.
 - Le tableau de bord a été complété avec le résultat CI à 21h39 ; l'historique reste append-only.
 - Cumul global 71 %, delta +0 point. Prochaine étape de fond : raccorder les entrées Nouvelle partie aux plans GP V127 sans inventer les paramètres de course encore absents.
+
+
+
+## Raccordement strict Nouvelle partie → V127 dynamique — 20 décembre 2026, 21h51 (Europe/Paris)
+
+### Livraison V128
+- Nouveau module `V128/f1_dynamic_season_bridge_v128.py` : prend les 18 plans explicites V117, les prépare pour V127, refuse tout `safety_car_plan` ou `safety_car_laps` préprogrammé, et exige deux factories explicites par GP : source d'incidents et politique Safety Car.
+- `run_dynamic_season_v128` exécute ensuite le pipeline V127 uniquement avec ces dépendances fournies par l'appelant. Aucun callback par défaut, aucune probabilité, aucun seuil, aucune durée et aucune règle de panne ne sont créés.
+- Nouvelle route `POST /api/new-game/validate-dynamic-season-inputs` : précontrôle les 18 plans sans démarrer la simulation ; retourne que la liaison des politiques de production reste nécessaire.
+- L'audit V118 expose désormais explicitement `incident_policy` comme manquant. L'écran Nouvelle partie affiche cette information via son panneau de préparation existant. Il ne demande pas à l'utilisateur de saisir à la main des chronos, carburants ou distances sans source approuvée.
+- V113, V111 et V118 documentent le nouveau chemin et ses limites.
+
+### Validation
+- Premier run V86 n°198 : 194 réussis, 1 échec lié à deux identités Python distinctes de la classe V127 chargée par chemins de modules différents. Le code et les tests V128 utilisent maintenant le module V127 canonique importé par le moteur.
+- Run final V86 n°202 : [50678735979](https://github.com/arnorafter/jeu-f1/actions/runs/50678735979), conclusion **success**, **195 tests réussis en 16,21 s**, commit testé `6edceee1cd562193714d751b69aebcca73de81f2`.
+- Render : déploiement `dep-dck416ui81ms73fs5mcg` du commit `6edceee` confirmé **live**.
+- Le test V128 traverse 18 GP QA, 18 pilotes et 6 équipes avec une politique déterministe réservée aux tests. Il vérifie aussi qu'un événement Safety Car fixe est rejeté. Ce test n'active pas ces callbacks en production.
+
+### État et suite
+- Cumul global maintenu à **71 %**, delta **+0 point** : l'architecture et le précontrôle sont raccordés, mais les sources approuvées pour les chronos de base, les distances/tours, le carburant, les réglages et la politique d'incidents de production manquent encore.
+- Ne pas activer le lancement saison via V119/V103 comme substitut au chemin dynamique V128/V127.
+- Prochaine étape : poursuivre l'audit des sources approuvées permettant de générer automatiquement les entrées de course, sans demander de saisie technique manuelle et sans reprendre les valeurs synthétiques des fixtures. Les décisions sportives absentes restent à soumettre à validation explicite.
