@@ -6,6 +6,7 @@ latest V104 season export. It never fabricates sample championship data.
 from __future__ import annotations
 
 import json
+import math
 import os
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -17,8 +18,10 @@ SEASON_FILE = Path(os.environ.get("F1_SEASON_FILE", str(ROOT / "V111" / "data" /
 
 
 def validate_dashboard(payload: object) -> dict:
+    """Reject malformed or non-finite dashboard data before it reaches the UI."""
     if not isinstance(payload, dict) or payload.get("schema_version") != 1:
         raise ValueError("Unsupported dashboard schema")
+
     rounds = payload.get("rounds")
     drivers = payload.get("driver_championship")
     teams = payload.get("team_championship")
@@ -29,16 +32,36 @@ def validate_dashboard(payload: object) -> dict:
         raise ValueError("Dashboard roster or round count is inconsistent")
     if payload.get("completed_grands_prix") != len(rounds):
         raise ValueError("Dashboard completed round count is inconsistent")
-    if any(not isinstance(item, dict) or len(item.get("classification", [])) != 18 for item in rounds):
-        raise ValueError("Every round must contain 18 classified cars")
+
+    for index, item in enumerate(rounds):
+        if not isinstance(item, dict):
+            raise ValueError(f"Round {index + 1} must be an object")
+        classification = item.get("classification")
+        if not isinstance(classification, list) or len(classification) != 18:
+            raise ValueError(f"Round {index + 1} must contain 18 classified cars")
+        for row in classification:
+            if not isinstance(row, dict):
+                raise ValueError(f"Round {index + 1} contains a malformed classification row")
+            elapsed = row.get("elapsed_s")
+            if isinstance(elapsed, bool) or not isinstance(elapsed, (int, float)) or not math.isfinite(elapsed):
+                raise ValueError(f"Round {index + 1} contains a non-finite elapsed time")
+        laps = item.get("safety_car_laps")
+        transitions = item.get("safety_car_transitions")
+        if not isinstance(laps, list) or any(type(lap) is not int or lap < 0 for lap in laps):
+            raise ValueError(f"Round {index + 1} has invalid Safety Car laps")
+        if not isinstance(transitions, list) or any(not isinstance(event, dict) for event in transitions):
+            raise ValueError(f"Round {index + 1} has invalid Safety Car transitions")
+
+    if any(not isinstance(row, dict) for row in drivers + teams):
+        raise ValueError("Championship rows must be objects")
     totals = payload.get("points_totals")
     if not isinstance(totals, dict):
         raise ValueError("Missing points totals")
     try:
         driver_points, team_points = float(totals["drivers"]), float(totals["teams"])
-    except (KeyError, TypeError, ValueError):
+    except (KeyError, TypeError, ValueError, OverflowError):
         raise ValueError("Invalid points totals") from None
-    if not (driver_points == driver_points and team_points == team_points):
+    if not math.isfinite(driver_points) or not math.isfinite(team_points):
         raise ValueError("Non-finite points totals")
     if abs(driver_points - team_points) > 0.000001:
         raise ValueError("Driver and constructor points totals differ")
