@@ -1,0 +1,48 @@
+name: V125 historical Safety Car engine bridge
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "V125/**"
+      - "V124/**"
+      - "V99/**"
+      - "V98/**"
+      - "V102/**"
+      - "V91/**"
+      - "F1_Race_Physics_V57_research_package.zip"
+      - ".github/workflows/v125-safety-car-engine-bridge.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Restore committed historical runtime dependencies
+        run: |
+          mkdir -p runtime
+          python - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+          required = {"f1_driver_ai_v51.py", "f1_race_physics_v40.py"}
+          with ZipFile("F1_Race_Physics_V57_research_package.zip") as archive:
+              names = {Path(name).name: name for name in archive.namelist()}
+              missing = sorted(required - names.keys())
+              if missing:
+                  raise SystemExit(f"Missing runtime dependencies: {missing}")
+              for name in required:
+                  (Path("runtime") / name).write_bytes(archive.read(names[name]))
+          PY
+      - name: Run V125 bridge tests
+        env:
+          PYTHONPATH: runtime:V91:V98:V99:V101:V102:V124:V125
+        run: python -m unittest discover -s V125 -p "test_*.py" -v
