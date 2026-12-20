@@ -168,3 +168,9 @@ La régression globale V86 du même commit est également verte :
 run GitHub Actions 50672438443, conclusion success, commit testé
 `6ff5b92cc63ac8af4b8148d9b03cd7f262c2f413`. Le test de saison 18 GP V127
 et la régression globale sont tous deux validés.
+
+
+Détail de la dernière exécution V127 : run 50672438426, **27 tests réussis en
+0,40 s**. La régression globale V86 du même commit est également verte
+(run 50672438443). Le commit de code et test validé est
+`6ff5b92cc63ac8af4b8148d9b03cd7f262c2f413`.
