@@ -1,0 +1,20 @@
+# V130 — chrono de base par portions + correction voiture V120
+
+V130 est additif : il ne modifie ni V120 ni les coefficients moteur/châssis figés.
+
+## Calcul
+- Le chrono de base de la voiture parfaite est ancré à **meilleur tour de qualification 2024 − 1,000 s**, principe conservé du classeur exploratoire V0.
+- Le tour est ventilé en quatre portions physiques exclusives : ligne droite, virages rapides, moyens et lents.
+- Les temps relatifs des portions sont répartis à partir des distances de géométrie et de vitesses de référence provisoires issues des deux profils GPS V0 (Australie/Zandvoort), puis normalisés pour que leur somme soit exactement le chrono de base. Cette ventilation ne change donc jamais l'ancre totale.
+- Freinage et traction restent des expositions superposées, pas des portions ajoutées une seconde fois.
+- La correction moteur/châssis est appliquée séparément et exclusivement par V120 : chrono après voiture = chrono de base − gain V120. Les constantes 0,04 s/point moteur et 0,02 s/point châssis ne sont pas modifiées.
+- Réglages et pilote ne sont pas encore appliqués par V130 : ils restent des couches distinctes.
+
+## Couverture
+16 circuits disposent d'un meilleur tour de qualification 2024 dans les sources de projet, Bahreïn est complété par sa référence de qualification 2024. Hockenheim et Nürburgring restent explicitement sans ancre 2024 et ne reçoivent aucun chrono inventé.
+
+## Réserve méthodologique
+La ventilation par portions est un premier modèle déterministe : ses vitesses de répartition viennent du prototype GPS à deux circuits et sont marquées provisoires. Elle ne modifie pas le chrono total ancré. La calibration physique détaillée des temps par portion devra être vérifiée sur les données GPS déjà collectées avant de considérer les temps de portion comme une mesure physique. Les anciens coefficients exploratoires s/point du V0/V1 ne sont pas repris, car ils seraient redondants avec la correction voiture V120 et n'ont jamais été validés.
+
+## Tests
+`python -m pytest -q V130/test_f1_circuit_base_chrono_v130.py`
