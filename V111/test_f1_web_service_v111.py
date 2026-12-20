@@ -66,6 +66,24 @@ class V111WebServiceTests(unittest.TestCase):
             urlopen(self.base + "/api/season")
         self.assertEqual(caught.exception.code, 503)
 
+    def test_non_finite_points_are_rejected(self):
+        invalid = dashboard()
+        invalid["points_totals"] = {"drivers": float("inf"), "teams": float("inf")}
+        with self.assertRaisesRegex(ValueError, "Non-finite points totals"):
+            service.validate_dashboard(invalid)
+
+    def test_malformed_classification_rows_are_rejected(self):
+        invalid = dashboard()
+        invalid["rounds"][0]["classification"] = ["not a row"] * 18
+        with self.assertRaisesRegex(ValueError, "malformed classification row"):
+            service.validate_dashboard(invalid)
+
+    def test_non_finite_elapsed_times_are_rejected(self):
+        invalid = dashboard()
+        invalid["rounds"][0]["classification"][0]["elapsed_s"] = float("nan")
+        with self.assertRaisesRegex(ValueError, "non-finite elapsed time"):
+            service.validate_dashboard(invalid)
+
     def test_root_serves_existing_mobile_interface(self):
         with urlopen(self.base + "/") as response:
             html = response.read().decode("utf-8")
