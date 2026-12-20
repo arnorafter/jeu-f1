@@ -64,6 +64,7 @@ jobs:
               for name in required:
                   (Path("runtime") / name).write_bytes(archive.read(names[name]))
           PY
+          cp runtime/V53_official_driver_roster.csv V91/V53_official_driver_roster.csv
       - name: Run V124 extraction tests
         env:
           PYTHONPATH: runtime:V87:V88:V89:V90:V91:V98:V99:V124:V125
