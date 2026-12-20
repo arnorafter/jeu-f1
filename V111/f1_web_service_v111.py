@@ -309,44 +309,41 @@ class F1Handler(SimpleHTTPRequestHandler):
         if path == "/api/new-game/source-audit":
             try:
                 from V129.f1_source_evidence_audit_v129 import build_source_evidence_audit_v129
-                from V130.f1_circuit_base_chrono_v130 import build_base_chrono_matrix_v130
-                report = build_source_evidence_audit_v129()
-                base = build_base_chrono_matrix_v130()
-                for item in report["categories"]:
-                    if item["key"] == "base_pace":
-                        item["status"] = "partial"
-                        item["source"] = "Références qualification 2024 + V130/V131"
-                        item["detail"] = ("16 chronos de base par portions sont calculés ; la correction voiture V120 est raccordée. "
-                                          "Les couches réglages/pilote et les deux ancres manquantes restent à intégrer.")
-                report["production_generation"]["base_chrono_count"] = len(base)
-                report["production_generation"]["ready"] = False
-                report["production_generation"]["generated"] = False
-                report["production_generation"]["blocked_categories"] = [
-                    item["key"] for item in report["categories"] if item["status"] == "missing"
-                ]
-                report["usage_policy"] = "base_chrono_partial_v130_car_correction_v120_no_simulation"
-                return self._json(200, report)
+                return self._json(200, build_source_evidence_audit_v129())
             except (OSError, ValueError, KeyError, TypeError, json.JSONDecodeError, zipfile.BadZipFile) as error:
                 return self._json(503, {"error": "source_evidence_audit_unavailable", "message": str(error)})
         if path == "/api/new-game/readiness":
             try:
                 from V118.f1_new_game_readiness_v118 import build_new_game_readiness_v118
                 readiness = build_new_game_readiness_v118()
+                development = {
+                    "circuit_geometry": ("available", "Geometrie_portions_F1_v2_audit_et_segments.xlsx / V67-V68",
+                                         "18 circuits et 1 350 portions détaillées disponibles ; réserves qualité signalées pour Abu Dhabi, Zandvoort et Imola."),
+                    "base_pace": ("in_development", "V130 chronos de base par portions + V120 correction voiture",
+                                  "16 chronos de base et corrections moteur/châssis disponibles. Les vitesses de ventilation sont provisoires ; les 1 350 portions détaillées, les réglages et le pilote restent à raccorder."),
+                    "race_distance": ("in_development", "Règle de format validée",
+                                      "Format autour de 70 tours défini ; intégration automatique au calendrier en développement."),
+                    "fuel": ("in_development", "Règle carburant validée",
+                             "Charge automatique avec marge d'un ou deux tours ; consommation dynamique en développement."),
+                    "settings": ("in_development", "Huit paramètres officiels validés",
+                                 "Optima par GP et saison et plages ingénieur après essais en cours d'intégration."),
+                    "tyre_strategy": ("in_development", "Règles pneus validées / V94",
+                                      "Allocation, composés et règles d'utilisation validés ; usure et stratégie dynamique en développement."),
+                    "weather_safety_car": ("in_development_randomized", "Moteur météo et événements",
+                                           "Météo évolutive générée dynamiquement et aléatoirement ; aucun historique n'est rejoué."),
+                    "incident_policy": ("in_development_randomized", "Contrat V127 / pont V128",
+                                        "Incidents et décisions Safety Car générés dynamiquement et aléatoirement pendant la course ; aucun tour préprogrammé."),
+                }
                 for item in readiness["checks"]:
-                    if item["key"] == "base_pace":
-                        item["status"] = "partial"
-                        item["source"] = "V130 chrono de base par portions + V120 correction voiture"
-                        item["detail"] = ("16 chronos de base et corrections moteur/châssis disponibles. "
-                                          "Les couches réglages/pilote et les ancres Hockenheim/Nürburgring restent manquantes.")
-                readiness["missing_categories"] = [
-                    item["key"] for item in readiness["checks"] if item["status"] == "missing"
-                ]
-                readiness["partial_categories"] = [
-                    item["key"] for item in readiness["checks"] if item["status"] == "partial"
-                ]
+                    if item["key"] in development:
+                        item["status"], item["source"], item["detail"] = development[item["key"]]
+                readiness["missing_categories"] = [item["key"] for item in readiness["checks"] if item["status"] == "missing"]
+                readiness["partial_categories"] = [item["key"] for item in readiness["checks"] if item["status"] == "partial"]
+                readiness["development_categories"] = [item["key"] for item in readiness["checks"] if item["status"].startswith("in_development")]
                 readiness["ready_for_simulation"] = False
-                readiness["message"] = ("Les chronos de base sont disponibles sur 16 circuits et la correction moteur/châssis est raccordée. "
-                                        "La génération complète reste verrouillée tant que les réglages, le pilote et les autres entrées de course ne sont pas intégrés.")
+                readiness["message"] = ("Les chronos de base sont calculés sur 16 circuits et la correction moteur/châssis est raccordée. "
+                                        "Les autres couches sont en développement ; météo, incidents et Safety Cars seront dynamiques et aléatoires. "
+                                        "La simulation reste verrouillée jusqu'à l'intégration et la validation de la chaîne complète.")
                 return self._json(200, readiness)
             except (OSError, ValueError, zipfile.BadZipFile) as error:
                 return self._json(503, {"error": "new_game_readiness_unavailable", "message": str(error)})

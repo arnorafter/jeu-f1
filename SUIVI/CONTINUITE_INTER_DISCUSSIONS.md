@@ -343,3 +343,18 @@ Le run final valide le correctif de l'assertion obsolète. La tête `main` reste
 - La page Nouvelle partie affiche les 16 lignes de chronos pour l'écurie choisie : chrono de base, gains moteur/châssis V120 et chrono après voiture, plus la répartition des quatre portions.
 - Le readiness reste verrouillé : réglages, pilote et paramètres de course manquants ne sont pas simulés ni inventés.
 - Cumul global conservé à **71 %**, delta **+0** ; le générateur et l'affichage constituent une étape technique, mais la chaîne complète jusqu'au chrono final n'est pas achevée.
+
+
+## Correction de classification des circuits et du chronométrage — 20 décembre 2026, 22h45 (Europe/Paris)
+
+La classification V129 précédente était erronée : elle ne consultait que les profils simplifiés V115 et présentait la géométrie comme partielle. Les sources du projet contiennent une géométrie détaillée des 18 circuits et 1 350 portions successives (catégorie, longueur, rayon estimé, points début/fin). Réserves qualité à conserver : Abu Dhabi +5,03 % sur la longueur de référence, Zandvoort +1,35 %, Imola en GeoJSON grossier de 84 points. La géométrie est disponible ; l'intégration complète au générateur de temps est en cours.
+
+La méthode utilisateur est récupérée : meilleur tour de qualification 2024, voiture parfaite = ce chrono moins 1,000 s ; répartir le temps entre quatre portions physiques (lente, moyenne, rapide, ligne droite), puis sommer. Freinage et traction sont des expositions superposées, jamais des portions supplémentaires.
+
+V130 est livré : 16 chronos de base ancrés sur les références de qualification 2024 ; Hockenheim et Nürburgring restent sans ancre de qualification 2024, sans temps historique inventé. La ventilation utilise des vitesses provisoires issues des deux profils GPS exploratoires Australie/Zandvoort. La correction moteur/châssis V120 est appliquée séparément et respecte les coefficients figés 0,04 s/point moteur et 0,02 s/point châssis. V131 expose l'API de consultation et l'écran Nouvelle partie affiche les chronos de base et après correction voiture pour l'écurie choisie. Les réglages et le pilote ne sont pas encore appliqués.
+
+Le format autour de 70 tours, le carburant avec marge d'un ou deux tours, les huit réglages, la stratégie pneus, les pertes stands, la météo et les incidents ne sont pas des données « manquantes » : ce sont des chantiers en développement. Météo, incidents et Safety Cars doivent être dynamiques et aléatoires ; aucun événement historique ou tour prédéfini ne doit être rejoué.
+
+V86 run 50683130557 : 210/210 tests réussis, 18,62 s, commit b75049d46fbe293e00a16995d47a4dd70869c1d4. Les runs déclenchés ensuite par les changements UI/readiness sont à revérifier sur leur dernier état.
+
+**Avancement global maintenu à 71 %, delta +0** : le prototype chrono et son affichage sont livrés, mais la ventilation détaillée des portions, les couches réglages/pilote et les autres modules de course restent en développement. Aucun gain global n'est revendiqué avant validation fonctionnelle des étapes suivantes.

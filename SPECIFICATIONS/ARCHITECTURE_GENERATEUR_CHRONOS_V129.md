@@ -8,14 +8,14 @@ Calculer un chrono de qualification/rythme de référence propre à chaque circu
 
 ## Chaîne de calcul obligatoire
 
-1. **Chrono de base du circuit** : calculé à partir du découpage du tracé en portions et de leurs caractéristiques/temps. Le découpage historique du projet distingue les portions physiques (lignes droites, virages lents, moyens et rapides) et les expositions de freinage et de traction. Freinage et traction sont des expositions superposées, pas des portions physiques supplémentaires. Le chrono de base doit être produit indépendamment des notes d'écurie, réglages et pilotes.
+1. **Chrono de base du circuit** : calculé à partir du découpage du tracé en portions et de leurs caractéristiques/temps. Le découpage distingue quatre portions physiques exclusives (lignes droites, virages lents, moyens et rapides) ; freinage et traction sont des expositions superposées, pas des portions physiques supplémentaires. La méthode retenue ancre la voiture parfaite à meilleur tour de qualification 2024 moins exactement 1,000 s sur les 16 circuits disposant d'une référence, puis répartit ce temps entre les portions avant de les additionner. V130 implémente déjà ce premier calcul ; les vitesses de répartition restent provisoires. Le référentiel géométrique détaillé disponible comprend 18 circuits et 1 350 portions ; son intégration complète et sa calibration physique sont le chantier suivant. Le chrono de base est indépendant des notes d'écurie, réglages et pilotes.
 2. **Correction moteur et châssis** : appliquer exclusivement le référentiel V120 figé. Point neutre 70 ; moteur = 0,04 s par point × poids normalisé du GP ; châssis = 0,02 s par point × poids normalisé du GP. Les contributions moteur et châssis sont additionnées. Convention V120 : valeur positive = temps gagné, valeur négative = temps perdu. Attention au signe lors de la conversion en chrono : un gain doit diminuer le temps final.
 3. **Correction des réglages** : appliquer séparément les huit paramètres officiels et leurs règles/optima propres au GP. Ne pas intégrer les réglages dans V120 ni les compter deux fois.
 4. **Correction du pilote** : appliquer séparément les caractéristiques validées du pilote. Ne pas intégrer le pilote dans V120 ni le compter deux fois.
 5. **Chrono final** : somme algébrique cohérente des corrections au chrono de base, avec convention explicite et tests anti-double-comptage.
 
 ## Périmètre et validation
-- La cible de comparaison est la réalité 2024 sur 16 circuits pour lesquels les références nécessaires existent. Les deux autres circuits du calendrier de 18 GP ne doivent pas être inventés ni bloquer le développement : conserver un statut de données manquantes/profil simplifié tant que les données ne sont pas établies.
+- La cible de comparaison est la réalité 2024 sur 16 circuits pour lesquels les références de qualification existent. Hockenheim et Nürburgring ont des profils géométriques, mais pas d'ancre de qualification 2024 : ne pas inventer de temps historique pour eux et ne pas bloquer le développement du reste du calendrier.
 - Les références historiques servent à calibrer et contrôler le modèle, pas à rejouer les chronos ou à fixer artificiellement le résultat d'une partie.
 - Vérifier d'abord le chrono de base circuit par circuit, puis l'effet moteur/châssis seul, puis les réglages, puis le pilote, enfin la chaîne complète. Contrôler les six équipes et les 16 circuits.
 - La proximité avec 2024 est un objectif de calibration à démontrer par les tests ; ne pas annoncer qu'elle est atteinte avant d'avoir produit les comparatifs.
@@ -39,3 +39,11 @@ Construire le générateur additif V130 à partir des données et calculs de por
 ## Sources de référence
 - `SPECIFICATIONS/MOTEUR_CHASSIS_REFERENCE_UNIQUE.md` et `V120/car_potential_calibration_v120.json` : seules références autorisées pour les gains/pertes moteur-châssis.
 - Les classeurs historiques de calibration par portions du projet : sources à retrouver et vérifier avant réutilisation.
+
+
+## Méthode de référence récupérée dans les décisions utilisateur
+- Référence de base : meilleur tour de qualification 2024 ; voiture parfaite = ce chrono moins exactement 1,000 s.
+- Répartition en quatre familles physiques : lent, moyen, rapide, ligne droite.
+- Temps de portion calculés puis additionnés ; freinage et traction sont des couches d'exposition superposées.
+- Le modèle applique ensuite V120, réglages et pilote dans cet ordre, sans double comptage.
+- Les vitesses de ventilation provisoires ne constituent pas encore une calibration physique validée.

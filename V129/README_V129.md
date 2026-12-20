@@ -1,26 +1,27 @@
-# V129 — audit des preuves et sources de données
+# V129 — audit des preuves et de l'avancement des sources
 
-V129 ajoute un inventaire consultable des données réellement disponibles pour préparer une nouvelle saison.
+V129 distingue les données déjà disponibles, les prototypes fonctionnels et les composants en développement. Une règle déjà validée dont le code est en cours ne doit pas être présentée comme une donnée manquante.
 
-## Résultat de l'audit
+## Géométrie et chronos
 
-- Roster : 18 pilotes et 6 équipes validés.
-- Géométrie : 18 profils simplifiés ; longueur et répartition de circuit uniquement.
-- Potentiel statique moteur/châssis : 108 cellules approuvées (18 GP × 6 équipes).
-- OpenF1 2024 : références descriptives sur 16 des 18 GP ; Hockenheim et Nürburgring restent sans référence 2024.
-- Les archives 2024 contiennent des observations de chronos, relais, pneus, arrêts, météo et contrôle de course. Ces mesures décrivent la saison source et ne sont pas des valeurs du jeu.
+- Géométrie détaillée disponible pour les 18 circuits.
+- Référentiel de 1 350 portions successives : catégorie, longueur, rayon estimé et points début/fin.
+- Quatre portions physiques exclusives : ligne droite, virage rapide, moyen et lent. Freinage et traction sont des expositions superposées.
+- Réserves qualité : Abu Dhabi (+5,03 %), Zandvoort (+1,35 %), Imola (GeoJSON grossier de 84 points).
+- V130 calcule déjà 16 chronos de base ancrés au meilleur tour de qualification 2024 moins 1,000 seconde pour la voiture parfaite. V120 applique ensuite séparément les gains/pertes moteur-châssis.
+- La ventilation des temps utilise encore des vitesses provisoires. L'intégration des 1 350 portions détaillées et leur calibration physique restent en développement.
+- Hockenheim et Nürburgring disposent de géométries, mais pas d'ancre de qualification 2024 ; aucun chrono historique n'est inventé.
 
-## Données qui ne doivent pas être générées à partir des références historiques
+## Autres composants
 
-Les chronos de base du jeu, les distances/nombres de tours, le carburant, les optima des huit réglages et la politique d'incidents/Safety Car restent manquants. Les médianes de temps aux stands et de météo sont affichées en statut « référence uniquement ». V129 n'en fait aucun défaut de production.
-
-La stratégie slick est partiellement couverte : V94 valide une allocation fournie, mais ne calcule pas automatiquement les arrêts ni la dégradation du jeu.
+Les règles sont définies et les modules restent en développement : format autour de 70 tours, carburant avec marge d'un ou deux tours, huit réglages officiels et leurs optima, pneus/stratégie et temps de voie des stands. Météo, incidents et Safety Cars sont générés dynamiquement et aléatoirement ; aucun calendrier historique n'est rejoué.
 
 ## API et interface
 
-- GET /api/new-game/source-audit retourne l'inventaire et les statuts par catégorie et par GP.
-- L'écran Nouvelle partie affiche les catégories et leur provenance.
-- L'audit ne lance aucune simulation et ne modifie aucune règle ou calibration.
+- GET /api/new-game/source-audit expose les sources et les statuts.
+- GET /api/new-game/base-chrono expose les 16 chronos et les corrections V120 en lecture seule.
+- L'écran Nouvelle partie affiche les chronos de base et après correction voiture pour l'écurie choisie.
+- L'audit ne lance aucune simulation.
 
 ## Tests
 

@@ -1703,3 +1703,20 @@ Le résultat final est vert. Le delta global reste +0 pt : l'affichage et la qua
 | Date/heure Europe/Paris | Cumul | Delta | Chantier / preuve |
 |---|---:|---:|---|
 | 20/12/2026 22h37 | 71 % | +0 pt | V130/V131/V113 déployés ; 211 tests CI réussis ; Render live |
+
+
+## Correction de l'audit des sources et chronos V130/V131 — 20 décembre 2026, 22h45 (Europe/Paris)
+
+La géométrie des circuits est disponible pour les 18 GP : le classeur de portions contient 1 350 portions successives avec catégories, longueurs, rayons estimés et points de début/fin. Réserves conservées : Abu Dhabi +5,03 %, Zandvoort +1,35 %, Imola GeoJSON grossier de 84 points. La géométrie ne doit donc plus être présentée comme manquante ou seulement simplifiée ; son raccordement complet au calcul des temps est en développement.
+
+V130 calcule déjà 16 chronos de base à partir du meilleur tour de qualification 2024 moins 1,000 s pour la voiture parfaite, ventilé en quatre portions physiques. Freinage et traction sont superposés. V120 applique ensuite les gains/pertes moteur-châssis sans changement des coefficients figés. V131 expose les 16 chronos et la matrice de l'écurie sélectionnée dans l'API et l'écran Nouvelle partie. Hockenheim et Nürburgring restent sans ancre de qualification 2024 ; aucune ancre n'est inventée. Les vitesses de ventilation des portions restent provisoires.
+
+Les autres composants sont en développement, pas « manquants » : distance de course autour de 70 tours, carburant avec marge d'un ou deux tours, huit réglages et optima par GP/saison, pneus/stratégie, temps de voie des stands. Météo, incidents et Safety Cars seront générés dynamiquement et aléatoirement ; aucun historique ne sera rejoué.
+
+V86 run 50683130557 : 210/210 tests réussis, 18,62 s, commit b75049d46fbe293e00a16995d47a4dd70869c1d4. Les runs suivants de validation UI/readiness doivent être contrôlés avant d'annoncer leur réussite.
+
+**Avancement global : 71 % · delta +0 point.** La géométrie et le premier étage de chronométrage sont disponibles ; les couches et l'intégration complète restent en développement.
+
+| Date/heure Europe/Paris | Cumul | Delta | Chantier / preuve |
+|---|---:|---:|---|
+| 20/12/2026 22h45 | 71 % | +0 pt | Audit corrigé : géométrie 18 GP / 1 350 portions ; V130 16 bases ; V131 API/UI ; V86 210/210 success |
