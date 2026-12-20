@@ -1,4 +1,4 @@
-# Architecture de référence — générateur de chronos V129
+# Architecture de référence — générateur de chronos V130
 
 **Statut : architecture fonctionnelle retenue — 20 décembre 2026.**
 **Cette note complète les règles déjà figées ; elle ne les remplace pas.**
@@ -20,11 +20,21 @@ Calculer un chrono de qualification/rythme de référence propre à chaque circu
 - Vérifier d'abord le chrono de base circuit par circuit, puis l'effet moteur/châssis seul, puis les réglages, puis le pilote, enfin la chaîne complète. Contrôler les six équipes et les 16 circuits.
 - La proximité avec 2024 est un objectif de calibration à démontrer par les tests ; ne pas annoncer qu'elle est atteinte avant d'avoir produit les comparatifs.
 - Ne pas réinventer de coefficients pour les notes moteur/châssis : les constantes 0,04 et 0,02 ainsi que les poids/notes V120 sont figés et ne peuvent être modifiés sans validation explicite.
-- Les anciens coefficients exploratoires du modèle par portions ne sont pas automatiquement des coefficients approuvés pour V129. Les retrouver et les documenter comme source historique, puis vérifier leur statut et leur compatibilité avant tout usage. Ne jamais les substituer au référentiel V120.
+- Les anciens coefficients exploratoires du modèle par portions ne sont pas automatiquement des coefficients approuvés pour V130. Les retrouver et les documenter comme source historique, puis vérifier leur statut et leur compatibilité avant tout usage. Ne jamais les substituer au référentiel V120.
 - Ne pas mélanger le chrono de base, les gains/pertes moteur-châssis, les réglages, le pilote, les pneus dynamiques, le carburant, la météo, le trafic, la stratégie ou la fiabilité.
 
+## Implémentation V130 livrée
+
+- V130 calcule 16 chronos de base : meilleur tour de qualification 2024 − 1,000 s.
+- Chaque chrono est réparti en quatre portions physiques exclusives (ligne droite, virages rapides, moyens et lents), avec une ventilation provisoire issue des profils GPS Australie/Zandvoort V0, normalisée pour que la somme des portions égale exactement le chrono de base.
+- Freinage et traction restent des expositions superposées, non additionnelles.
+- V120 est ensuite appliqué séparément : chrono après voiture = chrono de base − gain V120. Les constantes 0,04 et 0,02 sont inchangées.
+- Hockenheim et Nürburgring restent sans ancre 2024 et ne reçoivent aucun chrono inventé.
+- V131 expose ces résultats en lecture seule via `GET /api/new-game/base-chrono`.
+- Les couches réglages et pilote ne sont pas encore raccordées. La ventilation des portions est provisoire et ne constitue pas encore une validation physique de chaque portion.
+
 ## Prochaine réalisation
-Construire le générateur additif V129 à partir des données et calculs de portions déjà sauvegardés dans le projet ; relier V120 comme correction séparée ; ensuite brancher les couches réglages et pilote déjà définies. Aucun nouveau coefficient validé ne doit être inventé. Toute donnée absente doit rester explicitement absente et signalée, jamais remplacée par une valeur fictive.
+Construire le générateur additif V130 à partir des données et calculs de portions déjà sauvegardés dans le projet ; relier V120 comme correction séparée ; ensuite brancher les couches réglages et pilote déjà définies. Aucun nouveau coefficient validé ne doit être inventé. Toute donnée absente doit rester explicitement absente et signalée, jamais remplacée par une valeur fictive.
 
 ## Sources de référence
 - `SPECIFICATIONS/MOTEUR_CHASSIS_REFERENCE_UNIQUE.md` et `V120/car_potential_calibration_v120.json` : seules références autorisées pour les gains/pertes moteur-châssis.
