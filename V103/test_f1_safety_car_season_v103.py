@@ -123,7 +123,7 @@ class V103SafetyCarSeasonTests(unittest.TestCase):
         self.assertEqual(len(out.championship.drivers), 18)
         self.assertEqual(len(out.championship.teams), 6)
         self.assertTrue(all(x.race_starts == 18 for x in out.championship.drivers))
-        self.assertTrue(all(x.race_starts == 36 for x in out.championship.teams))
+        self.assertTrue(all(x.race_starts == 54 for x in out.championship.teams))
         self.assertEqual(len(out.safety_car_transitions[0]), 4)
         self.assertTrue(all(not transitions for transitions in out.safety_car_transitions[1:]))
         self.assertEqual(
