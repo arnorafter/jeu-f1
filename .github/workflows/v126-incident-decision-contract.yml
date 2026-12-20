@@ -1,0 +1,45 @@
+name: V126 production incident decision contract
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "V126/**"
+      - "V101/**"
+      - "V91/**"
+      - "F1_Race_Physics_V57_research_package.zip"
+      - ".github/workflows/v126-incident-decision-contract.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Restore committed runtime roster
+        run: |
+          mkdir -p runtime
+          python - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+          archive_path = Path("F1_Race_Physics_V57_research_package.zip")
+          with ZipFile(archive_path) as archive:
+              names = {Path(name).name: name for name in archive.namelist()}
+              required = "V53_official_driver_roster.csv"
+              if required not in names:
+                  raise SystemExit(f"Missing runtime roster: {required}")
+              (Path("V91") / required).write_bytes(archive.read(names[required]))
+          PY
+      - name: Run V126 incident-driven contract tests
+        env:
+          PYTHONPATH: runtime:V91:V101:V126
+        run: python -m unittest discover -s V126 -p "test_*.py" -v
