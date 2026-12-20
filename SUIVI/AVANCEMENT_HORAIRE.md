@@ -1679,3 +1679,12 @@ Les commits [8e5ecd0](https://github.com/arnorafter/jeu-f1/commit/8e5ecd05fdf5ae
 CI V86 : runs [50683152127](https://github.com/arnorafter/jeu-f1/actions/runs/50683152127), [50683166356](https://github.com/arnorafter/jeu-f1/actions/runs/50683166356) et [50683183846](https://github.com/arnorafter/jeu-f1/actions/runs/50683183846) étaient encore **en cours** au dernier contrôle. Aucun succès final n'est annoncé. Les relevés précédents sont conservés ; cumul 71 %, delta +0 pt.
 
 Synchronisation des documents : continuité [565c739](https://github.com/arnorafter/jeu-f1/commit/565c73984d9d42c5013c4a9d04a0e6534cc68a2e), tableau horaire [8c64d68](https://github.com/arnorafter/jeu-f1/commit/8c64d68e4f45fe471a9ea1f43f7ff15c441babfe). Le présent complément de continuité est committé séparément ; le dashboard reste le registre cumulatif de l'heure.
+
+
+### Validation finale CI — 20/12/2026 22h42
+
+- V86 [run 50683152127](https://github.com/arnorafter/jeu-f1/actions/runs/50683152127) : success.
+- V86 [run 50683166356](https://github.com/arnorafter/jeu-f1/actions/runs/50683166356) : échec transitoire sur une assertion V111 devenue obsolète (`base_pace` attendu `missing` au lieu de `partial`).
+- V86 [run 50683183846](https://github.com/arnorafter/jeu-f1/actions/runs/50683183846) : **success, 211/211 tests en 19,32 s**. Le test mis à jour valide la classification partielle des 16 chronos V130 et le maintien du verrouillage de simulation.
+
+Le résultat final est vert. Le delta global reste +0 pt : l'affichage et la qualification « partielle » sont livrés, mais les couches réglages/pilote et les paramètres de course manquants ne sont pas encore raccordés. Historique précédent conservé.
