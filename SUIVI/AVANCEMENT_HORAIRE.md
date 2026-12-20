@@ -1768,3 +1768,21 @@ V86 run 50683454172 : **214/214 tests réussis en 20,40 s**, commit ce212a8fd43a
 | Date/heure Europe/Paris | Cumul | Delta | Chantier / preuve |
 |---|---:|---:|---|
 | 20/12/2026 22h56 | 71 % | +0 pt | V134 audit télémétrie ; 232 tests CI ; Render live |
+
+
+## V138 — projection GPS réelle sur les portions — 20 décembre 2026, 23h40 (Europe/Paris)
+
+- Ajout du module V138 : transforme les points GPS dans le repère du circuit avec les paramètres d'alignement V137, puis projette chaque échantillon sur le segment de centerline le plus proche.
+- Chaque point reçoit un indice de portion via le mapping strict V137, y compris le segment de fermeture ; les distances d'écart moyenne et maximale sont conservées pour détecter les mauvais alignements.
+- Tests dédiés : projection sur plusieurs portions, transformation miroir/rotation/échelle/translation, signalement d'un tracé très éloigné et rejet des entrées invalides.
+- Périmètre strictement recherche/calibration hors production : aucun chrono, coefficient, réglage ou règle sportive n'est modifié.
+- CI globale V86 inclut V138 ; résultat en attente de GitHub Actions au moment du commit.
+- Render : service F1 existant (jeu-f1-manager-j9um, branche main, auto-deploy activé). Santé et déploiement du dernier commit à vérifier après intégration.
+- Avancement global maintenu à 71 %, delta +0 point : l'outil de projection est un étage de calibration utile, mais il n'établit pas encore une calibration multi-circuit validée ni un jeu jouable de bout en bout.
+
+**Chantier lancé :** raccordement des échantillons GPS aux portions réelles pour calculer des profils temporels par catégorie sans hypothèse d'espacement uniforme.
+**Prochaine étape :** associer les horodatages GPS à ces projections, mesurer la couverture et les écarts sur plusieurs tours/circuits, puis comparer les profils obtenus avant toute proposition de calibration.
+
+| Date/heure Europe/Paris | Cumul | Delta | Chantier / preuve |
+|---|---:|---:|---|
+| 20/12/2026 23h40 | 71 % | +0 pt | V138 projection GPS→portion ; 4 tests dédiés ; CI V86 à confirmer |
