@@ -145,11 +145,22 @@ class V111WebServiceTests(unittest.TestCase):
         self.assertEqual(result["driver_count"], 18)
         self.assertEqual(result["grand_prix_count"], 18)
 
-    def test_run_season_endpoint_executes_and_publishes_all_18_grands_prix(self):
+    def test_run_season_endpoint_is_locked_until_readiness_is_approved(self):
         payload = synthetic_complete_input()
         request = Request(self.base + "/api/new-game/run-season", data=json.dumps(payload).encode(), headers={"Content-Type": "application/json"}, method="POST")
-        with urlopen(request) as response:
-            result = json.load(response)
+        with self.assertRaises(HTTPError) as caught:
+            urlopen(request)
+        self.assertEqual(caught.exception.code, 423)
+        self.assertEqual(json.loads(caught.exception.read())["error"], "season_not_ready")
+        self.assertFalse(self.file.exists())
+
+    def test_run_season_endpoint_executes_only_after_readiness_gate_opens(self):
+        payload = synthetic_complete_input()
+        ready = {"ready_for_simulation": True, "missing_categories": [], "partial_categories": [], "message": "ready"}
+        with patch("V118.f1_new_game_readiness_v118.build_new_game_readiness_v118", return_value=ready):
+            request = Request(self.base + "/api/new-game/run-season", data=json.dumps(payload).encode(), headers={"Content-Type": "application/json"}, method="POST")
+            with urlopen(request) as response:
+                result = json.load(response)
         self.assertEqual(result["status"], "completed")
         self.assertTrue(result["simulation_started"])
         self.assertEqual(result["completed_grands_prix"], 18)
@@ -158,12 +169,14 @@ class V111WebServiceTests(unittest.TestCase):
         saved = json.loads(self.file.read_text(encoding="utf-8"))
         self.assertEqual(saved["completed_grands_prix"], 18)
 
-    def test_run_season_endpoint_preserves_existing_season(self):
+    def test_run_season_endpoint_preserves_existing_season_after_readiness_gate(self):
         self.file.write_text('{"previous_season":true}', encoding="utf-8")
         payload = synthetic_complete_input()
-        request = Request(self.base + "/api/new-game/run-season", data=json.dumps(payload).encode(), headers={"Content-Type": "application/json"}, method="POST")
-        with self.assertRaises(HTTPError) as caught:
-            urlopen(request)
+        ready = {"ready_for_simulation": True, "missing_categories": [], "partial_categories": [], "message": "ready"}
+        with patch("V118.f1_new_game_readiness_v118.build_new_game_readiness_v118", return_value=ready):
+            request = Request(self.base + "/api/new-game/run-season", data=json.dumps(payload).encode(), headers={"Content-Type": "application/json"}, method="POST")
+            with self.assertRaises(HTTPError) as caught:
+                urlopen(request)
         self.assertEqual(caught.exception.code, 409)
         self.assertEqual(json.loads(self.file.read_text(encoding="utf-8")), {"previous_season": True})
 
