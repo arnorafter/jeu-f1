@@ -42,3 +42,8 @@ La version additive [V104](V104/README_V104.md) expose un contrat JSON détermin
 ## Première interface graphique de saison
 
 La version additive [V105](V105/README_V105.md) ajoute une première interface web responsive pour consulter les championnats, le calendrier, les résultats et les événements Safety Car à partir du JSON V104. Elle est autonome, sans dépendance externe, et n'affiche aucune donnée fictive lorsqu'aucune saison n'est chargée.
+
+
+## Application installable et hors ligne
+
+La livraison additive [V106](V106/README_V106.md) transforme le tableau de bord en application web progressive : installation depuis le navigateur, icône dédiée, cache hors ligne et mémorisation locale du dernier championnat importé. Les ressources PWA sont hébergées à côté de l'interface V105.
