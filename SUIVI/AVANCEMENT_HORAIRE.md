@@ -164,3 +164,34 @@ La première exécution CI du moteur V101 a révélé deux défauts dans les ass
 - Nouvelle CI du commit 50725b8 : [run 50647253679](https://github.com/arnorafter/jeu-f1/actions/runs/50647253679), en attente au moment de ce complément. La livraison V101 n'est pas déclarée validée tant que ce run n'est pas vert.
 
 **Cumul : 66 % · delta : +0 point.** La fonctionnalité événementielle est ajoutée mais son cycle complet de régression reste à confirmer. Prochaine action : vérifier le run 50647253679, corriger toute défaillance réelle, puis reprendre le raccordement du fournisseur de contrôle par tour à V100/V97.
+
+
+## Complément de vérification — 20 décembre 2026, 17h12 (Europe/Paris)
+
+Le run GitHub Actions V101 n°56 est terminé avec succès : **87 tests réussis** en 1,11 s. Il valide V101 et les régressions historiques présentes dans ce workflow, sur le commit `50725b82287da54f65fc62755ba1b237a84ce358`. [Voir le run 56](https://github.com/arnorafter/jeu-f1/actions/runs/50647253679).
+
+## Relevé de développement — 20 décembre 2026, 17h15 (Europe/Paris)
+
+**Cumul global conservé : 66 %** · **Delta : +0 point**. V102 est ajouté de manière additive ; sa validation CI est encore en attente. Aucun gain global n'est comptabilisé avant réussite de la régression.
+
+### Livraison V102 — raccordement du plan Safety Car V98 à la boucle V101
+- Le nouveau module valide le plan V98 contre le calendrier physique existant avant de lancer la course.
+- À chaque frontière de tour, V101 reçoit l'état Safety Car calculé depuis les transitions déjà validées : déploiement, mise en file/libération, rentrée et reprise.
+- L'état actif est transmis aux décisions pilotes V51 et aux conditions physiques V40 pour les 18 voitures ; la trace des transitions est conservée.
+- Sans plan, le comportement V101 existant est préservé.
+- Limites conservées explicitement : pas encore de vitesse propre de Safety Car, compression spatiale du peloton, géométrie des dépassements ou réordonnancement physique au restart. Aucune règle sportive ni aucun coefficient n'a été changé.
+
+### Commits V102
+- [9089b80](https://github.com/arnorafter/jeu-f1/commit/9089b809b170fbd62ae23a03a5f9d763298a833a) — module V102.
+- [5cea7f7](https://github.com/arnorafter/jeu-f1/commit/5cea7f79a185f830563902be41f92a4b60406a5d) — 4 tests V102.
+- [79c093b](https://github.com/arnorafter/jeu-f1/commit/79c093b3690f42ffd7df9714817d569121bd8822) — documentation V102.
+- [9ee9aba](https://github.com/arnorafter/jeu-f1/commit/9ee9aba055747c80cfd5960988c09f5790cf25d1) — intégration de V102 à la régression CI (push et pull request).
+
+**CI V102 :** run n°57, [50647487189](https://github.com/arnorafter/jeu-f1/actions/runs/50647487189), état observé à 17h15 : queued. La livraison n'est pas encore qualifiée de validée.
+
+| Date/heure | Cumul | Delta | Chantier / preuve |
+|---|---:|---:|---|
+| 20/12/2026 17h12 | 66 % | +0 pt | V101 validé : 87 tests réussis, run 50647253679 |
+| 20/12/2026 17h15 | 66 % | +0 pt | V102 ajouté, commits 9089b80 / 5cea7f7 / 79c093b / 9ee9aba ; CI 50647487189 en attente |
+
+**Suite prévue :** vérifier la CI V102. Si elle réussit, le prochain chantier est l'intégration du résultat V102 dans la classification V95 puis dans l'orchestration multi-GP V97, sans modifier les règles de points ni les entrées de saison validées.
