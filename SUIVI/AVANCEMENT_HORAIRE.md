@@ -971,3 +971,16 @@ Après confirmation du run V122 corrigé, raccorder les événements OpenF1 `rac
 - La publication du rapport a rencontré un rejet Git non-fast-forward lors d'une exécution concurrente avec le tableau de bord. Le workflow a été durci pour rebaser le commit de rapport sur `origin/main` avant push ; modification [2dde0c3](https://github.com/arnorafter/jeu-f1/commit/2dde0c38a65e3d3aac15ad7267e7d4d9e5e37181), validation CI en cours.
 
 **Delta maintenu : +0 pt**. L'audit fiabilise les données d'entrée mais n'achève pas encore le raccordement des données réelles au moteur.
+
+
+### Clôture de vérification — 20 décembre 2026, 19h39 (Europe/Paris)
+- Le workflow V122 sur le commit `2dde0c38a65e3d3aac15ad7267e7d4d9e5e37181` est terminé **success** : tests, audit réel de l'archive, génération du rapport et publication ont tous réussi. [GitHub Actions run 50664141977](https://github.com/arnorafter/jeu-f1/actions/runs/50664141977).
+- Le correctif de publication avec rebase a donc été exercé avec succès ; l'archive JSON auditée est conservée sur `main`.
+- Résultat source confirmé : **16 circuits sur 18**, avec seulement Hockenheim et Nürburgring absents du calendrier OpenF1 2024. Les 18 GP de jeu ne sont pas certifiés par ces données.
+- **Progression globale cumulée : 66 % · delta : +0 pt.** La livraison apporte une base de données de course vérifiée et une couverture documentée, mais aucun nouveau raccordement moteur de production n'est encore validé ; le pourcentage reste inchangé.
+- **Chantier lancé :** V122 archive auditée, rapport committé, tests verts.
+- **Étape suivante :** construire l'adaptateur d'import des messages Race Control et données de relais/tours vers les plans d'entrée moteur, en rejetant tout Safety Car incomplet ou ambigu et sans changer les transitions V98/V102.
+
+| Date/heure Europe/Paris | Cumul | Delta | Chantier / preuve |
+|---|---:|---:|---|
+| 20/12/2026 19h39 | 66 % | +0 pt | V122 tests + audit + commit rapport + publication validés ; Actions run 50664141977 success |
