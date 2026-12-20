@@ -223,6 +223,7 @@ def simulate_event_driven_race_v101(
     cars: Sequence[RaceCarV91],
     config: RaceConfigV91,
     event_source=None,
+    event_context_source=None,
 ) -> RaceResultV91:
     """Run 18 driver profiles with a per-lap, externally decided control state.
 
@@ -230,8 +231,16 @@ def simulate_event_driven_race_v101(
     added once per lap. Driver AI selects tyre-management mode; engine modes,
     traffic inputs, pit stops and Safety Car laps are explicit inputs. The
     Safety Car flag affects the V40 physical model, but peloton compression,
-    restart ordering and passing geometry remain outside this release.
+    restart ordering and passing geometry remain outside this release. The
+    optional event_context_source receives the previous lap's standings,
+    physics ledger and pit events; it is mutually exclusive with event_source.
     """
+    if event_source is not None and event_context_source is not None:
+        raise ValueError("V101 accepts either event_source or event_context_source, not both")
+    if event_source is not None and not callable(event_source):
+        raise TypeError("V101 event_source must be callable")
+    if event_context_source is not None and not callable(event_context_source):
+        raise TypeError("V101 event_context_source must be callable")
     config.validate(cars)
     by_id = {c.car_id: c for c in cars}
     states = {
@@ -250,11 +259,18 @@ def simulate_event_driven_race_v101(
         # The event source is called once at the start of each lap, using only
         # completed standings from prior laps. It supplies an already-decided
         # race-control state; this engine does not infer incidents or invent rules.
-        if event_source is None:
+        if event_source is None and event_context_source is None:
             safety_car_active = lap in config.safety_car_laps
         else:
             previous_snapshot = tuple(row for row in standings if row.lap == lap - 1)
-            safety_car_active = event_source(lap, previous_snapshot)
+            if event_context_source is not None:
+                previous_ledger = tuple(row for row in ledger if row.lap == lap - 1)
+                previous_pit_events = tuple(row for row in pit_events if row.lap == lap - 1)
+                safety_car_active = event_context_source(
+                    lap, previous_snapshot, previous_ledger, previous_pit_events
+                )
+            else:
+                safety_car_active = event_source(lap, previous_snapshot)
             if not isinstance(safety_car_active, bool):
                 raise ValueError("V101 event source must return a boolean Safety Car state")
         order_before = sorted(cars, key=lambda c: (states[c.car_id].elapsed_s, c.car_id))
