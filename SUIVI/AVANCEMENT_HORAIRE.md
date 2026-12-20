@@ -640,3 +640,26 @@ Les validations renforcées du service V111 et les cas limites ajoutés sont mai
 La régression GitHub Actions est terminée avec succès : **123 tests réussis en 5,72 s** sur le commit du tableau de bord `2f8a65b15629813dbc925bc26343de7a17314719`. [Run 50655681845 — exécution n°88](https://github.com/arnorafter/jeu-f1/actions/runs/50655681845). Le run n°87, qui valide l'extension du workflow et le test de la route V113, est également réussi. Le code V113 et son accès depuis le tableau de bord sont donc intégrés et couverts par la régression.
 
 La tête de branche `main` contient ensuite les mises à jour documentaires du tableau de bord horaire. Le cumul reste **66 %**, delta **+0 pt** ; aucune progression globale n'est calculée sans dénominateur de tâches approuvé.
+
+## Relevé technique — 20 décembre 2026, 18h33 (Europe/Paris)
+
+**Cumul global conservé : 66 %** · **Delta global : +0 point**. Les lots V114, V115 et V116 ferment une étape importante de la configuration de nouvelle partie et du raccordement des profils aux modèles V40/V51. Ils ne constituent pas encore une saison jouable : les données de chronos de base, carburant, nombre de tours/distance de course et plans de week-end restent à construire sans altérer les règles validées. Le cumul n'est pas artificiellement augmenté en l'absence d'un registre de tâches pondérées approuvé.
+
+### Livraisons réelles
+- **V114 — roster officiel et prévalidation :** lecture du CSV V53 dans l'archive historique ; contrôle de 18 pilotes uniques, six écuries, trois pilotes par équipe et 12 notes par pilote ; prévalidation du nom de saison, de l'écurie et du calendrier complet.
+- **V115 — géométrie simplifiée des 18 circuits :** longueurs de tour et parts droites/virages rapides/moyens/lents reprises du classeur de calibration. Les profils sont marqués `simplified_geometry_only` ; aucune certification physique ni distance de course n'est prétendue.
+- **V116 — raccordement aux modèles :** les 18 profils deviennent des objets `DriverProfileV51` validés et les 18 circuits deviennent des objets `CircuitProfile` V40. Les cinq facteurs physiques non mesurés restent neutres à 1,0 ; la température de référence reste le défaut V40 à 30 °C.
+- **Runtime Render :** le build extrait les sept dépendances historiques requises depuis l'archive versionnée. Le serveur ajoute le dossier runtime au chemin Python.
+- **Interface V113 :** affichage des trois pilotes de l'écurie sélectionnée avec leurs notes et des longueurs géométriques simplifiées des 18 circuits. La sauvegarde du brouillon passe par la validation serveur.
+
+### Validation technique
+- GitHub Actions : **137 tests réussis en 7,89 s**, run [50657196916 — exécution n°101](https://github.com/arnorafter/jeu-f1/actions/runs/50657196916), commit `40ea827f40d9f84e6ef406f202b56bac3ab44fd8`.
+- Render : service [jeu-f1-manager-j9um](https://dashboard.render.com/web/srv-dck0po6gekts739jpn4g) actif, auto-déploiement `main` activé ; déploiement du commit `40ea827f` terminé avec succès le 20/12/2026 à 18h32 (heure de Paris). URL publique : [https://jeu-f1-manager-j9um.onrender.com](https://jeu-f1-manager-j9um.onrender.com). Les contrôles de santé `/api/health` sont confirmés dans les journaux Render.
+- Le workflow push couvre désormais V113, V114, V115 et V116 ; la correction évite que les prochaines modifications de ces dossiers échappent à la régression.
+
+### Prochaine étape
+V117 — construire l'adaptateur de configuration vers `RaceCarV91` et `GrandPrixPlanV103`, avec validation stricte de chaque champ. Il doit consommer les données de base réellement présentes, et refuser les chronos, carburants, distances de course ou stratégies absents au lieu de créer une saison fictive. Ensuite, raccorder la configuration validée à V110/V103 et publier les résultats V104.
+
+| Date/heure | Cumul | Delta | Chantier / preuve |
+|---|---:|---:|---|
+| 20/12/2026 18h33 | 66 % | +0 pt | V114–V116 ; 137/137 tests ; Render actif sur commit 40ea827f ; [CI #101](https://github.com/arnorafter/jeu-f1/actions/runs/50657196916) |
