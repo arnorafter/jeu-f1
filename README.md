@@ -77,3 +77,8 @@ La livraison additive [V111](V111/README_V111.md) ajoute un serveur web Python s
 ### Déploiement Render — prérequis d'accès au dépôt privé
 
 La création du service Render a été tentée depuis le dépôt privé, mais Render a refusé le clonage car le compte n'a pas encore d'identifiants Git Deployment Credentials donnant accès à `arnorafter/jeu-f1`. Une fois l'accès accordé dans [Render Account Settings → Git Deployment Credentials](https://dashboard.render.com/u/settings#account-security), le service pourra être créé depuis le Blueprint `render.yaml`. Aucun déploiement n'est considéré comme actif avant vérification de son URL et de son endpoint de santé.
+
+
+## Validation stricte de l'API du tableau de bord
+
+La livraison additive [V112](V112/README_V112.md) renforce les contrôles du service V111 contre les payloads JSON mal structurés et les valeurs numériques non finies. Elle ne modifie aucun calcul de course ni aucune règle sportive.
