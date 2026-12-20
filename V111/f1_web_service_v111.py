@@ -339,6 +339,7 @@ class F1Handler(SimpleHTTPRequestHandler):
                     build_detailed_base_chrono_matrix_v132, load_detailed_portion_geometry_v132
                 )
                 from V134.f1_calibration_evidence_audit_v134 import build_calibration_evidence_audit_v134
+                from V135.f1_cota_portion_alignment_pilot_v135 import build_cota_portion_alignment_pilot_v135
                 report = build_source_evidence_audit_v129()
                 geometry = load_detailed_portion_geometry_v132()
                 detailed_bases = build_detailed_base_chrono_matrix_v132()
