@@ -99,6 +99,8 @@ class V111WebServiceTests(unittest.TestCase):
             self.assertIn("api/new-game/base-chrono-detailed", html)
             self.assertIn("api/new-game/calibration-evidence", html)
             self.assertIn("api/new-game/portion-alignment-pilot", html)
+            self.assertIn("api/new-game/portion-alignment-multi-audit", html)
+            self.assertIn("Validation multi-circuit des portions — V136", html)
             self.assertIn("Alignement GPS vers portions — Austin/COTA V135", html)
             self.assertIn("Audit de calibration télémétrique — V134", html)
             self.assertIn("Chronos détaillés par portions — V132", html)
@@ -205,6 +207,17 @@ class V111WebServiceTests(unittest.TestCase):
             urlopen(self.base + "/api/new-game/legacy-reference?gp=Monaco")
         self.assertEqual(caught.exception.code, 404)
         self.assertEqual(json.loads(caught.exception.read())["error"], "unknown_grand_prix")
+
+    def test_multi_circuit_alignment_audit_endpoint_keeps_abu_dhabi_rejected(self):
+        with urlopen(self.base + "/api/new-game/portion-alignment-multi-audit") as response:
+            data = json.load(response)
+        self.assertEqual(data["audit_version"], "V136")
+        rows = {row["gp"]: row for row in data["circuits"]}
+        self.assertEqual(rows["États-Unis"]["status"], "accepted_for_pilot")
+        self.assertEqual(rows["Monza"]["status"], "accepted_for_pilot")
+        self.assertEqual(rows["Abu Dhabi"]["status"], "rejected_geometry_mismatch")
+        self.assertFalse(data["conclusion"]["production_calibration_ready"])
+        self.assertFalse(data["conclusion"]["production_coefficients_changed"])
 
     def test_cota_portion_alignment_pilot_endpoint_is_experimental_and_read_only(self):
         with urlopen(self.base + "/api/new-game/portion-alignment-pilot") as response:
