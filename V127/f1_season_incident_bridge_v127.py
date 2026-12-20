@@ -1,6 +1,6 @@
-"""V127 — incident-driven V126 race integration into the frozen season pipeline.
+"""V127 — incident-driven V127 full-context incident integration into the frozen season pipeline.
 
-V127 composes V92 vehicle preparation, V94 tyre validation, V126 live incident
+V127 composes V92 vehicle preparation, V94 tyre validation, V127 full-context incident
 observations and caller-owned Safety Car policy, V95 classification and V96
 championship aggregation. It adds no incident probability or sporting rule.
 """
@@ -15,16 +15,16 @@ from f1_vehicle_potential_v92 import prepare_grid_v92
 from f1_tyre_strategy_v94 import validate_dry_strategy_v94
 from f1_race_classification_v95 import ClassifiedRaceV95, classify_race_v95
 from f1_season_championship_v96 import SeasonChampionshipV96, build_season_championship_v96
-from f1_incident_driven_safety_car_v126 import (
-    IncidentDrivenRaceResultV126, IncidentSourceV126, SafetyCarPolicyV126,
-    run_incident_driven_race_v126,
+from f1_incident_live_context_v127 import (
+    IncidentDrivenRaceResultV127, IncidentSourceV127, SafetyCarPolicyV127,
+    run_incident_driven_race_v127,
 )
 
 
 @dataclass(frozen=True)
 class ClassifiedIncidentRaceV127:
     classified: ClassifiedRaceV95
-    incident_result: IncidentDrivenRaceResultV126
+    incident_result: IncidentDrivenRaceResultV127
     note: str
 
 
@@ -33,28 +33,28 @@ class GrandPrixPlanV127:
     gp: str
     cars: tuple[RaceCarV91, ...]
     config: RaceConfigV91
-    incident_source: IncidentSourceV126
-    safety_car_policy: SafetyCarPolicyV126
+    incident_source: IncidentSourceV127
+    safety_car_policy: SafetyCarPolicyV127
 
 
 @dataclass(frozen=True)
 class SeasonResultV127:
     classified_races: tuple[ClassifiedRaceV95, ...]
-    incident_results: tuple[IncidentDrivenRaceResultV126, ...]
+    incident_results: tuple[IncidentDrivenRaceResultV127, ...]
     championship: SeasonChampionshipV96
 
 
 def simulate_classified_incident_race_v127(
     cars: Sequence[RaceCarV91], config: RaceConfigV91, gp: str, *,
-    incident_source: IncidentSourceV126,
-    safety_car_policy: SafetyCarPolicyV126,
+    incident_source: IncidentSourceV127,
+    safety_car_policy: SafetyCarPolicyV127,
 ) -> ClassifiedIncidentRaceV127:
-    """Run one GP through V92/V94/V126/V95 without changing frozen rules."""
+    """Run one GP through V92/V94/V127/V95 without changing frozen rules."""
     if not isinstance(gp, str) or not gp.strip():
         raise ValueError("V127 Grand Prix name must be non-empty")
     tyre_allocation = validate_dry_strategy_v94(cars, config)
     prepared = prepare_grid_v92(cars, gp)
-    live = run_incident_driven_race_v126(
+    live = run_incident_driven_race_v127(
         prepared.cars, config,
         incident_source=incident_source,
         safety_car_policy=safety_car_policy,
@@ -63,7 +63,7 @@ def simulate_classified_incident_race_v127(
     classified = classify_race_v95(integrated)
     return ClassifiedIncidentRaceV127(
         classified, live,
-        "V127: V92 vehicle potential + V94 tyre validation + caller-owned V126 "
+        "V127: V92 vehicle potential + V94 tyre validation + caller-owned V127 full-context "
         "incident source/Safety Car policy + unchanged V95 classification. "
         "No incident generation, probability, threshold or default policy is invented.",
     )
