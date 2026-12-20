@@ -688,3 +688,25 @@ V117 — construire l'adaptateur de configuration vers `RaceCarV91` et `GrandPri
 
 Le run GitHub Actions **n°110** est terminé avec succès sur le commit `9aa7548964aab50e89c16e37c339eecfc4ee9bac` : [run 50657611590](https://github.com/arnorafter/jeu-f1/actions/runs/50657611590). La régression intégrée V86–V117 est donc verte sur la tête de code observée avant la publication du présent relevé horaire. Le commit documentaire du relevé 18h35 est distinct et ne modifie aucun code testé.
 
+
+## Relevé technique — 20 décembre 2026, 18h36 (Europe/Paris)
+
+**Cumul global conservé : 66 %** · **Delta global : +0 point**. V117 ajoute le constructeur strict qui transforme des entrées de course complètes en 18 `RaceCarV91` et 18 `GrandPrixPlanV103`. Il valide les profils, l'ordre du calendrier, les températures, le nombre de tours, les arrêts pneus et les plans Safety Car ; il transmet ensuite les plans à V110/V103. Le test d'intégration exécute une saison complète de 18 GP avec fixtures synthétiques et vérifie l'export JSON V104. Ces valeurs de test ne sont pas des paramètres de jeu activés.
+
+### Livraison V117
+- Constructeur de plans de saison versionné : `V117/f1_season_plan_builder_v117.py`.
+- API `POST /api/new-game/validate-engine-inputs` : valide un paquet complet de 18 GP sans lancer la simulation.
+- Le contrat refuse les pilotes manquants, les composés pneus insuffisants, les calendriers incohérents et les plans Safety Car invalides.
+- Les valeurs synthétiques restent limitées aux tests ; aucun chrono, carburant ou nombre de tours par défaut n'est introduit dans le jeu.
+
+### Validation
+- GitHub Actions : **144 tests réussis en 8,41 s**, run [50657611590 — exécution n°110](https://github.com/arnorafter/jeu-f1/actions/runs/50657611590), commit `9aa7548964aab50e89c16e37c339eecfc4ee9bac`.
+- Le run 110 confirme aussi la correction du contrat d'erreur V114 après une régression détectée lors de l'ajout de l'API V117.
+- Render reste actif sur l'URL HTTPS publique ; le déploiement du dernier commit `9aa75489` est en cours de propagation au moment de ce relevé. Auto-déploiement `main` activé.
+
+### Prochaine étape
+V118 — construire le générateur des paramètres de course à partir des règles de jeu déjà validées : rythme neutre, poids voiture/pilote/réglages, paramètres par circuit, carburant, nombre de tours et plans pneus. Séparer clairement les valeurs issues de données validées des hypothèses simplifiées, puis connecter le générateur à V117 et à l'écran V113. Ne pas modifier les coefficients sportifs déjà gelés.
+
+| Date/heure | Cumul | Delta | Chantier / preuve |
+|---|---:|---:|---|
+| 20/12/2026 18h36 | 66 % | +0 pt | V117 constructeur + API de prévalidation ; 144/144 tests ; [CI #110](https://github.com/arnorafter/jeu-f1/actions/runs/50657611590) |
