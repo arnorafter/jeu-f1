@@ -43,5 +43,7 @@ jobs:
             echo "Audit report unchanged."
           else
             git commit -m "Add audited OpenF1 race-data coverage report"
+            # Rebase on dashboard or concurrent commits added after checkout.
+            git pull --rebase origin main
             git push origin HEAD:main
           fi
