@@ -117,3 +117,8 @@ L'écran V113 est raccordé au roster V53 officiel via [V114](V114/README_V114.m
 ## Lancement protégé d'une saison — V119
 
 [V119](V119/README_V119.md) ajoute le point d'entrée qui transmet 18 plans explicitement fournis à V110/V103 et publie le championnat uniquement après vérification des 18 GP. Il refuse d'écraser une saison déjà publiée. Les tests de bout en bout utilisent des fixtures synthétiques uniquement ; l'écran reste bloqué tant que V118 ne confirme pas la disponibilité des calibrations de production.
+
+
+## Potentiel statique moteur/châssis — V120
+
+[V120](V120/README_V120.md) embarque les 18 profils de sollicitations normalisées du classeur approuvé du 19/12/2026, recalcule les 108 cellules moteur/châssis/voiture et les compare aux références du classeur. L'API `GET /api/new-game/car-potential?team=Ferrari` renvoie les 18 gains/pertes de l'écurie. Le potentiel statique est désormais disponible, mais ne remplace pas le chrono de base et n'intègre pas encore le pilote ni les réglages. La régression V120 vérifie les 108 cellules.
