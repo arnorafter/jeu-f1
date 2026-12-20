@@ -1,6 +1,6 @@
 # Jeu F1 — tableau de bord
 
-Dernier relevé vérifié : **20 décembre 2026 — 20h44 (Europe/Paris)**  
+Dernier relevé vérifié : **20 décembre 2026 — 20h45 (Europe/Paris)**  
 Branche : `main`.
 
 ## Avancement global
@@ -16,7 +16,7 @@ Les pourcentages par bloc restent non chiffrés faute de registre pondéré exha
 
 - V125 — scénarios Safety Car synthétiques réservés à la QA, sans rejeu des tours historiques dans les parties.
 - GitHub Actions : [run 50670829727](https://github.com/arnorafter/jeu-f1/actions/runs/50670829727), conclusion success, 4 tests V124 + 6 tests V125.
-- V126 — contrat d'injection des observations d'incidents et de décision Safety Car dans la boucle V101 : **12 tests réussis**, GitHub Actions [run 50671325187](https://github.com/arnorafter/jeu-f1/actions/runs/50671325187), conclusion success. Le run a testé l'état `fbcb9f7` de `main`.
+- V126 — contrat d'injection des observations d'incidents et de décision Safety Car dans la boucle V101 : **13 tests réussis**, GitHub Actions [run 50671458219](https://github.com/arnorafter/jeu-f1/actions/runs/50671458219), conclusion success. Le run a testé l'état `6abd9fa` de `main`.
 
 ## Chantier en cours
 
@@ -1288,3 +1288,20 @@ Construire séparément le générateur réel d'incidents et la politique de dé
 | Date/heure Europe/Paris | Cumul | Delta | Chantier / preuve |
 |---|---:|---:|---|
 | 20/12/2026 20h44 | 71 % | +0 pt | V126 : contrat d'injection validé, inventaire historique protégé ; 12/12 tests, Actions run 50671325187 success |
+
+
+## Vérification V126 — extension de la couverture historique — 20 décembre 2026, 20h45 (Europe/Paris)
+
+La régression V126 a été relancée après l'ajout du test qui protège les valeurs de temps de qualification manquantes. **13/13 tests réussis** dans [GitHub Actions run 50671458219](https://github.com/arnorafter/jeu-f1/actions/runs/50671458219), conclusion success ; checkout exact : [6abd9fac](https://github.com/arnorafter/jeu-f1/commit/6abd9fac71c1d8b5df86a3054b1e233fbd84025c).
+
+Détail :
+- 5 tests du contrat incidents / décision Safety Car.
+- 8 tests de l'inventaire historique complémentaire, dont la conservation des temps manquants à null.
+- Les sources Hockenheim 2019 et Nürburgring 2020 restent limitées aux qualifications ; Monaco 2024 reste hors calendrier et ses deux vues ne sont pas comptées comme deux sources indépendantes.
+- Aucune calibration de physique, règle ou coefficient n'est autorisée à partir de ces archives.
+
+**Avancement global : 71 % · delta : +0 point.** La couverture CI est améliorée, mais aucun nouveau mécanisme de production n'est encore activé.
+
+| Date/heure Europe/Paris | Cumul | Delta | Chantier / preuve |
+|---|---:|---:|---|
+| 20/12/2026 20h45 | 71 % | +0 pt | V126 13/13 tests, run 50671458219 success, commit testé 6abd9fac |
