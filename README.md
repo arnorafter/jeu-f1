@@ -82,3 +82,8 @@ La création du service Render a été tentée depuis le dépôt privé, mais Re
 ## Validation stricte de l'API du tableau de bord
 
 La livraison additive [V112](V112/README_V112.md) renforce les contrôles du service V111 contre les payloads JSON mal structurés et les valeurs numériques non finies. Elle ne modifie aucun calcul de course ni aucune règle sportive.
+
+
+## Création d'une nouvelle partie — V113
+
+L'écran [Nouvelle partie](V113/README_V113.md) est accessible depuis le tableau de bord et la route `/new-game`. Il permet de nommer la saison, choisir l'écurie dirigée et conserver le calendrier validé de 18 manches. Le brouillon est sauvegardé localement dans le navigateur. La simulation n'est pas encore déclenchée : le prochain raccordement doit construire les plans GP complets à partir des données pilotes, voitures, réglages, pneus et Safety Car avant d'appeler V110/V103.
