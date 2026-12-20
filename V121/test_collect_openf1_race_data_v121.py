@@ -16,7 +16,10 @@ class V121CollectorTests(unittest.TestCase):
             if "/meetings?" in url:
                 return [{"meeting_key": 100, "meeting_name": "Test GP", "year": 2024}]
             if "/sessions?" in url:
-                return [{"session_key": 900, "meeting_key": 100, "session_type": "Race", "date_start": "2024-01-01"}]
+                return [
+                    {"session_key": 900, "meeting_key": 100, "session_type": "Race", "session_name": "Race", "date_start": "2024-01-01"},
+                    {"session_key": 901, "meeting_key": 100, "session_type": "Race", "session_name": "Sprint", "date_start": "2024-01-02"},
+                ]
             endpoint = url.split("/v1/")[1].split("?")[0]
             return [{"endpoint": endpoint, "session_key": 900}]
 
@@ -24,13 +27,16 @@ class V121CollectorTests(unittest.TestCase):
             output = Path(folder) / "race.zip"
             manifest = collect_race_data(2024, output, fetch_json=fake_fetch)
             self.assertTrue(output.exists())
-            self.assertEqual(manifest["race_session_count"], 1)
+            self.assertEqual(manifest["race_session_count"], 2)
+            self.assertEqual(manifest["session_name_filter"], "none; raw session_type=Race records are retained")
             self.assertEqual(len(manifest["row_counts"]), 8)
             self.assertFalse(manifest["errors"])
             with zipfile.ZipFile(output) as archive:
                 saved = json.loads(archive.read("manifest.json"))
-                self.assertEqual(saved["race_session_count"], 1)
+                self.assertEqual(saved["race_session_count"], 2)
+                self.assertEqual(saved["limitations"][-2], "OpenF1 session_type=Race includes main Race and Sprint-named sessions; raw sessions are both retained.")
                 self.assertEqual(json.loads(archive.read("data/900/laps.json"))[0]["endpoint"], "laps")
+                self.assertIn("data/901/laps.json", archive.namelist())
 
     def test_fails_closed_when_no_race_sessions_are_returned(self):
         def fake_fetch(url):
