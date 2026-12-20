@@ -61,4 +61,4 @@ d'incidents ni à la décision Safety Car.
   autorisée à partir de ces données.
 
 Les tests du contrat incidents/Safety Car et ceux de l'inventaire historique
-sont séparés. Le workflow commun V126 valide actuellement 13 tests au total : 5 tests du contrat incidents/Safety Car et 8 tests de l'inventaire historique. Le run le plus récent est le 50671458219 (success), sur le commit main 6abd9fac71c1d8b5df86a3054b1e233fbd84025c.
+sont séparés. Le workflow commun V126 valide actuellement 13 tests au total : 5 tests du contrat incidents/Safety Car et 8 tests de l'inventaire historique. Le run le plus récent est le 50671507570 (success), sur le commit main 525c0179c2307f095bab193f71f8a13dad6317e4.
