@@ -7,7 +7,7 @@ class V129SourceEvidenceAuditTests(unittest.TestCase):
     def test_real_repository_sources_are_reported_without_becoming_game_defaults(self):
         report = build_source_evidence_audit_v129()
         self.assertEqual(report["audit_version"], "V129")
-        self.assertEqual(report["historical_reference"]["source_year"], 2024)
+        self.assertEqual(report["source_year"], 2024)
         self.assertEqual(report["historical_reference"]["game_gp_count"], 18)
         self.assertEqual(report["historical_reference"]["matched_gp_count"], 16)
         self.assertEqual(set(report["historical_reference"]["unmatched_gps"]), {"Hockenheim", "Nürburgring"})
