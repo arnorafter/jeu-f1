@@ -962,3 +962,12 @@ Après confirmation du run V122 corrigé, raccorder les événements OpenF1 `rac
 | Date/heure Europe/Paris | Cumul | Delta | Chantier / preuve |
 |---|---:|---:|---|
 | 20/12/2026 19h35 | 66 % | +0 pt | V121 archive 663 877 lignes ; V122 audit et corrections alias ; commit a905424 ; CI corrigée en attente de confirmation |
+
+
+### Complément de validation — 20 décembre 2026, 19h37 (Europe/Paris)
+- Le rapport réel versionné confirme **16/18 circuits** couverts par les meetings 2024 ; **Hockenheim et Nürburgring** restent absents, conformément au calendrier source.
+- Comptage conservé : **30 sessions (24 Race + 6 Sprint), 663 877 lignes, 240 fichiers endpoint, 0 erreur collecteur**.
+- Le workflow [V122 run 50664108660](https://github.com/arnorafter/jeu-f1/actions/runs/50664108660) a terminé avec succès ; le rapport JSON est committé sur `main` par [cb3cc1a](https://github.com/arnorafter/jeu-f1/commit/cb3cc1a98bc43434447d6b6118ae1153e97ed7b8).
+- La publication du rapport a rencontré un rejet Git non-fast-forward lors d'une exécution concurrente avec le tableau de bord. Le workflow a été durci pour rebaser le commit de rapport sur `origin/main` avant push ; modification [2dde0c3](https://github.com/arnorafter/jeu-f1/commit/2dde0c38a65e3d3aac15ad7267e7d4d9e5e37181), validation CI en cours.
+
+**Delta maintenu : +0 pt**. L'audit fiabilise les données d'entrée mais n'achève pas encore le raccordement des données réelles au moteur.
