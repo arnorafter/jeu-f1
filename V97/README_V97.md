@@ -24,3 +24,6 @@ circuits non fournies et ne rend pas l'interface utilisateur jouable. La physiqu
 de Safety Car reste celle du moteur existant : neutralisation spatiale, compression
 physique du peloton et procédure de relance dynamique ne sont pas revendiquées.
 Aucune règle sportive, note, pondération ou constante validée n'est modifiée.
+
+## Régression saison complète
+Le jeu de tests V97 comprend également une exécution de bout en bout des 18 manches définies par `GP_NAMES` dans V92. Chaque manche utilise un profil de circuit synthétique de validation (5,0 km) afin de tester la chaîne de saison sans prétendre certifier les données détaillées des circuits. Le test vérifie les 18 classements de 18 voitures, les 18 départs par pilote, les 54 départs cumulés par écurie et la cohérence des totaux de points pilotes/constructeurs. Il vérifie aussi que le moteur physique a bien traité 18 × 3 × 18 passages voiture/tour. Les profils synthétiques sont réservés à la régression technique et ne remplacent pas les profils de circuit de jeu.
