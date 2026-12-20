@@ -102,3 +102,8 @@ L'écran V113 est raccordé au roster V53 officiel via [V114](V114/README_V114.m
 ## Entrées du moteur V116
 
 [V116](V116/README_V116.md) convertit les profils officiels V53 en objets pilote V51 et les géométries simplifiées V115 en profils de circuit V40. Le blueprint Render restaure désormais les dépendances historiques nécessaires au démarrage du moteur depuis l'archive versionnée, sans installer de dépendances applicatives tierces.
+
+
+## Constructeur de plans de saison — V117
+
+[V117](V117/README_V117.md) construit les objets `RaceCarV91` et `GrandPrixPlanV103` à partir d'entrées de course complètes et explicites. Il valide les 18 pilotes, le calendrier, les stratégies pneus et les plans Safety Car, puis permet de transmettre les plans à V110/V103. Les tests utilisent des valeurs synthétiques exclusivement comme fixtures ; aucune n'est activée comme défaut de jeu.
