@@ -103,6 +103,14 @@ class V111WebServiceTests(unittest.TestCase):
         for driver in data["drivers"]:
             self.assertTrue(all(60 <= driver[key] <= 100 for key in attributes))
 
+    def test_simplified_circuit_geometry_endpoint_returns_18_profiles(self):
+        with urlopen(self.base + "/api/new-game/circuits") as response:
+            data = json.load(response)
+        self.assertEqual(data["circuit_count"], 18)
+        self.assertEqual(data["profile_scope"], "geometry_only_not_race_calibration")
+        self.assertEqual(data["circuits"][0]["gp"], "Abu Dhabi")
+        self.assertTrue(all(x["profile_status"] == "simplified_geometry_only" for x in data["circuits"]))
+
     def test_new_game_validation_endpoint_rejects_incomplete_calendar(self):
         payload = {"schema_version": 1, "seasonName": "Saison test", "team": "Ferrari", "rounds": list(range(17))}
         request = Request(self.base + "/api/new-game/validate", data=json.dumps(payload).encode(), headers={"Content-Type": "application/json"}, method="POST")
