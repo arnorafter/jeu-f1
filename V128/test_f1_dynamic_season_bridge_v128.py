@@ -2,7 +2,7 @@ import copy
 import unittest
 
 from fixtures_v117 import synthetic_complete_input
-from V127.f1_incident_physical_context_v127 import (
+from f1_incident_physical_context_v127 import (
     IncidentObservationV127,
     SafetyCarDecisionV127,
 )
