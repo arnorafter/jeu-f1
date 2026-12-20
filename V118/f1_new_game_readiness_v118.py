@@ -74,7 +74,10 @@ def build_new_game_readiness_v118() -> dict[str, Any]:
               "La validation d'un plan slick explicite existe ; l'allocation et les arrêts ne sont pas générés automatiquement. La physique intermédiaire/pluie reste hors intégration."),
         _item("weather_safety_car", "Météo et Safety Car", "partial",
               "Entrées explicites V117 / orchestration V98-V103",
-              "Le constructeur accepte des plans explicites ; aucun calendrier météo ou événementiel de saison n'est inventé."),
+              "Le constructeur accepte des plans explicites ; aucun calendrier météo ou événementiel de saison n'est inventé. Le nouveau pont V128 refuse les Safety Cars préprogrammées."),
+        _item("incident_policy", "Génération d'incidents et décision Safety Car dynamique", "missing",
+              "Contrat de contexte V127 + pont strict V128",
+              "Le contexte physique de chaque tour est disponible, mais aucune source d'incidents ni politique Safety Car de production n'est encore définie. Les deux dépendances restent obligatoires ; aucun taux, seuil ou événement par défaut n'est activé."),
     ]
     missing = [entry["key"] for entry in checks if entry["status"] == "missing"]
     partial = [entry["key"] for entry in checks if entry["status"] == "partial"]
