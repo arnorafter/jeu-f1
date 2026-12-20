@@ -1,0 +1,51 @@
+name: V121 OpenF1 2024 race-session collection
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "V121/**"
+      - ".github/workflows/v121-openf1-race-data.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: v121-openf1-race-2024
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run collector tests
+        run: python -m unittest discover -s V121 -p "test_*.py" -v
+      - name: Collect public OpenF1 race sessions
+        run: python V121/collect_openf1_race_data_v121.py --year 2024 --output data/openf1-race-2024.zip
+      - name: Upload source archive
+        uses: actions/upload-artifact@v4
+        with:
+          name: openf1-race-sessions-2024
+          path: data/openf1-race-2024.zip
+          retention-days: 90
+      - name: Commit collected race archive
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/openf1-race-2024.zip
+          if git diff --cached --quiet; then
+            echo "Archive unchanged; no commit needed."
+          else
+            git commit -m "Add verified OpenF1 2024 race-session archive"
+            git push origin HEAD:main
+          fi
