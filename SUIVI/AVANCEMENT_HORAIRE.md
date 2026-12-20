@@ -425,3 +425,21 @@ Commits :
 | Date/heure | Cumul | Delta | Chantier / preuve |
 |---|---:|---:|---|
 | 20/12/2026 18h35 | 66 % | +0 pt | V107 classements GP détaillés ; CI en cours |
+
+
+### V108 — première vue interactive de gestion d'écurie — 20 décembre 2026, 18h45
+
+- Ajout de l'écran « Mon écurie » à l'interface.
+- Sélection d'une des six équipes du championnat chargé.
+- Affichage du rang constructeurs, des points, des départs cumulés et de la liste des pilotes avec leurs statistiques.
+- Écurie choisie mémorisée localement.
+- Tous les chiffres proviennent du contrat V104, sans donnée inventée ni modification des règles validées.
+
+La vue est une première brique de gestion consultative ; les actions de gestion (voiture, réglages, stratégie) restent à développer.
+
+Cumul global conservé : **66 % · delta : +0 point**. CI V108 en attente.
+
+Commits :
+- [aa94a6e](https://github.com/arnorafter/jeu-f1/commit/aa94a6e1d187010dd33a210ac32e915eedd890d0) — écran Mon écurie.
+- [532d969](https://github.com/arnorafter/jeu-f1/commit/532d9696af10037e3832f2d872f1a3728f2f0c67) — tests.
+- [74a491b](https://github.com/arnorafter/jeu-f1/commit/74a491b38246e74d323b33d98f6872ee653e286b) — documentation.
