@@ -402,3 +402,16 @@ Après le raccordement des 1 350 portions, la calibration des vitesses a été a
 **Validation :** GitHub Actions [run 50685150475](https://github.com/arnorafter/jeu-f1/actions/runs/50685150475), **232 tests réussis en 19,44 s**. Render déploiement `dep-dck4tdsamepc73815cb0` confirmé **live** sur le commit `c6e294871a5f24f56107869b91a03d1c1b6a8525`.
 
 **Avancement global : 71 %, delta +0.** La prochaine étape est l'alignement des positions/vitesses GPS réelles avec les portions géométriques, puis la validation sur plusieurs circuits indépendants. Aucun coefficient ne sera remplacé sur la base d'un ajustement global qui échoue.
+
+
+## V139 — association des horodatages GPS aux portions — 20 décembre 2026, 23h35 (Europe/Paris)
+
+- V139 ajoute un utilitaire de recherche/calibration qui associe les horodatages aux projections V138 et calcule le temps écoulé par portion.
+- Les intervalles restent conservés : affectation entière si les deux échantillons restent dans la même portion, partage moitié/moitié si une frontière est franchie. Le contrôle vérifie que la somme des temps attribués égale exactement le temps total observé (à la tolérance numérique près).
+- Entrées acceptées : secondes Unix ou horodatages ISO-8601 avec fuseau explicite. Les séries de longueur incohérente, non monotones, non finies ou sans fuseau sont rejetées.
+- 4 tests dédiés couvrent conservation du temps, partage à la frontière, ISO-8601 et rejets.
+- Le workflow V86 inclut V139. Le run déclenché par le commit `390c96c60f477b500c3cb61dcf1990902db5055c` est en file d'attente au relevé ; aucun succès CI V139 n'est revendiqué avant son achèvement.
+- V138 a été confirmé par GitHub Actions [run 50689027890](https://github.com/arnorafter/jeu-f1/actions/runs/50689027890), conclusion success, sur le commit `b686e1c5c64bbfbd1a43c101a1495419638a27ec`.
+- Aucun chrono de production, coefficient, réglage, stratégie ou règle sportive n'est modifié. Les résultats restent hors production et ne suffisent pas à calibrer les vitesses de portions.
+
+**Avancement global : 71 %, delta +0 point.** La mesure du temps par portion est désormais implémentée, mais la validation sur des tours GPS réels de plusieurs circuits et l'évaluation de la qualité des données restent à faire.
