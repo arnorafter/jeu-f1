@@ -21,6 +21,10 @@ données validées du moteur de nouvelle partie.
 - POST /api/new-game/validate : valide la configuration de saison et le roster.
 - POST /api/new-game/validate-engine-inputs : vérifie les entrées complètes
   nécessaires à la construction des 18 plans, sans lancer la simulation.
+- POST /api/new-game/validate-dynamic-season-inputs : vérifie les 18 plans
+  V117 pour le pont V128/V127, refuse les Safety Cars préprogrammées et
+  confirme que les politiques dynamiques restent à injecter ; aucune course
+  n'est lancée.
 - POST /api/new-game/run-season : lance les 18 GP uniquement si le verrou V118
   confirme que toutes les entrées obligatoires sont disponibles ; refuse
   également d'écraser un championnat déjà publié.
