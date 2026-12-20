@@ -1786,3 +1786,8 @@ V86 run 50683454172 : **214/214 tests réussis en 20,40 s**, commit ce212a8fd43a
 | Date/heure Europe/Paris | Cumul | Delta | Chantier / preuve |
 |---|---:|---:|---|
 | 20/12/2026 23h40 | 71 % | +0 pt | V138 projection GPS→portion ; 4 tests dédiés ; CI V86 à confirmer |
+
+
+### Rectification d'horodatage et configuration V138 — 20 décembre 2026, 23h31 (Europe/Paris)
+
+Le relevé V138 précédent a été committé à 23h31 Europe/Paris (22h31 UTC) ; son libellé 23h40 était incorrect et doit être lu comme 23h31. Le test de transformation miroir/rotation a également été corrigé : la coordonnée Y attendue est +3 m après transformation, et non -5 m. Le fichier Render Blueprint inclut maintenant V138 dans la compilation. La validation CI de cette correction reste en attente.
