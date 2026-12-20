@@ -216,3 +216,12 @@ Détail de la dernière exécution V127 : run 50672438426, **27 tests réussis e
 - Nouveau run 50676870483 (workflow V86 dependency regression, run 191) en cours au dernier contrôle. Ne pas qualifier la livraison de verte avant sa conclusion.
 - Le tableau de bord a reçu un complément horodaté 21h37 et conserve l'historique précédent.
 - Le cumul reste 71 %, delta +0 point ; aucune règle sportive n'a changé.
+
+
+## Validation CI finale V113 — 20 décembre 2026, 21h39 (Europe/Paris)
+
+- La correction du test historique V111 a été validée par GitHub Actions : [run 50676870483](https://github.com/arnorafter/jeu-f1/actions/runs/50676870483), workflow V86 dependency regression n°191, **188 tests réussis en 15,84 s**, commit testé `ac4bcceda669c9524773e7cebd2eecc0fe62b410`.
+- Le premier run 50676795804 avait échoué sur une assertion obsolète du panneau V120 ; cette assertion a été alignée sur le nouveau panneau unique. Ne pas confondre cet échec initial avec le run final vert.
+- Le code UI V113 retire le doublon et son ancien chargeur ; aucune règle sportive, donnée V120 ou valeur de calcul n'a été modifiée.
+- Le tableau de bord a été complété avec le résultat CI à 21h39 ; l'historique reste append-only.
+- Cumul global 71 %, delta +0 point. Prochaine étape de fond : raccorder les entrées Nouvelle partie aux plans GP V127 sans inventer les paramètres de course encore absents.
