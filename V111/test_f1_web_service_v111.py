@@ -100,6 +100,10 @@ class V111WebServiceTests(unittest.TestCase):
             self.assertIn("Références historiques complémentaires", html)
             self.assertIn("api/new-game/legacy-reference", html)
             self.assertIn("Potentiel statique de la voiture par GP", html)
+            self.assertEqual(html.count("Potentiel statique de la voiture par GP"), 1)
+            self.assertEqual(html.count('fetch("./api/new-game/car-potential?team="'), 1)
+            self.assertNotIn("carPotentialStatus", html)
+            self.assertNotIn("carPotentialRows", html)
             self.assertIn("tyre_management", html)
 
     def test_historical_race_reference_endpoint_returns_16_real_gp_profiles(self):
