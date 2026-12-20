@@ -1752,3 +1752,19 @@ V86 run 50683454172 : **214/214 tests réussis en 20,40 s**, commit ce212a8fd43a
 | Date/heure Europe/Paris | Cumul | Delta | Chantier / preuve |
 |---|---:|---:|---|
 | 20/12/2026 22h53 | 71 % | +0 pt | V132/V133 : 1 350 portions importées ; 227 tests CI ; Render live |
+
+
+## V134 — audit de calibrabilité télémétrique — 20 décembre 2026, 22h56
+
+- Couverture réelle : 16 circuits avec indicateurs télémétriques, dont 13 avec car_data brut et 3 agrégés seulement ; Hockenheim et Nürburgring sans télémétrie continue.
+- Corrélations géométrie/mesures : freinage distance r=0,111 (13 GP), frein actif temps r=-0,028 (16), pleine charge distance r=-0,385 (13). La géométrie seule ne permet pas de déduire correctement freinage et traction.
+- Ajustement exploratoire de quatre vitesses constantes sur les 16 ancres qualification (meilleur tour 2024 −1 s) : RMSE 5,602 s, MAE 5,086 s, erreur maximale 11,019 s. Modèle rejeté ; aucun coefficient n'est injecté.
+- Les vitesses V132 restent provisoires. L'audit V134 est exposé dans l'API et dans l'écran Nouvelle partie ; aucune simulation n'est lancée.
+- GitHub Actions [run 50685150475](https://github.com/arnorafter/jeu-f1/actions/runs/50685150475) : **232/232 tests réussis en 19,44 s**.
+- Render : déploiement `dep-dck4tdsamepc73815cb0` **live** sur `c6e294871a5f24f56107869b91a03d1c1b6a8525`.
+
+**Avancement global : 71 % · delta +0 point.** La suite est d'aligner la télémétrie GPS réelle avec les portions, puis de valider les distributions sur plusieurs circuits ; pas de remplacement des vitesses provisoires tant que les tests croisés ne sont pas satisfaisants.
+
+| Date/heure Europe/Paris | Cumul | Delta | Chantier / preuve |
+|---|---:|---:|---|
+| 20/12/2026 22h56 | 71 % | +0 pt | V134 audit télémétrie ; 232 tests CI ; Render live |
