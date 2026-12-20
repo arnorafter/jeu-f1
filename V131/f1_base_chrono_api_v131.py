@@ -15,8 +15,19 @@ from V130.f1_circuit_base_chrono_v130 import (
 def build_base_chrono_api_payload_v131(*, gp: str | None = None, team: str | None = None) -> dict[str, Any]:
     """Build read-only base or team/car chrono response without starting a simulation."""
     data = load_base_chrono_reference_v130()
+    if team and team not in OFFICIAL_TEAMS:
+        raise ValueError(f"Unknown team: {team}")
     if team and not gp:
-        raise ValueError("A Grand Prix is required when filtering by team")
+        return {
+            "api_version": "V131",
+            "scope": "base_plus_v120_engine_chassis_only",
+            "simulation_started": False,
+            "kind": "selected_team_season",
+            "team": team,
+            "covered_circuit_count": len(data["circuits"]),
+            "missing_circuits": list(data.get("missing_circuits", [])),
+            "results": [calculate_team_car_chrono_v130(team, name) for name in data["circuits"]],
+        }
     if gp:
         if gp not in data["circuits"]:
             if gp in data.get("missing_circuits", []):
