@@ -1611,3 +1611,8 @@ Livraison d'un inventaire automatisé et consultable depuis l'écran Nouvelle pa
 | Date/heure Europe/Paris | Cumul | Delta | Chantier / preuve |
 |---|---:|---:|---|
 | 20/12/2026 21h03 | 71 % | +0 pt | V129 audit sources + API/UI ; V86 run 50679407104 : 199/199 success ; Render 4103e0f live |
+
+
+## Note de continuité — générateur de chronos V129 (20 décembre 2026)
+
+Architecture enregistrée dans `SPECIFICATIONS/ARCHITECTURE_GENERATEUR_CHRONOS_V129.md` et dans `SUIVI/CONTINUITE_INTER_DISCUSSIONS.md`. Ordre de calcul : chrono de base du circuit par portions → gains/pertes moteur/châssis V120 (coefficients figés 0,04 et 0,02) → réglages → pilote → chrono final. Les couches sont séparées, sans double comptage. Objectif de calibration : proximité avec les références 2024 sur les 16 circuits exploitables, à vérifier par tests. Ne pas repartir d'une nouvelle recherche de chronos 2024 pour définir la méthode, ne pas demander à l'utilisateur de rappeler les décisions déjà sauvegardées, ne rien inventer pour les données manquantes. Les coefficients historiques du modèle par portions doivent être retrouvés et vérifiés avant réutilisation. Avancement global conservé à 71 %, delta +0 tant qu'une livraison fonctionnelle n'est pas testée.
