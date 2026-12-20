@@ -8,7 +8,7 @@ from pathlib import Path
 from unittest.mock import patch
 from urllib.request import urlopen, Request
 from urllib.error import HTTPError
-from test_f1_season_plan_builder_v117 import synthetic_complete_input
+from fixtures_v117 import synthetic_complete_input
 
 import f1_web_service_v111 as service
 
