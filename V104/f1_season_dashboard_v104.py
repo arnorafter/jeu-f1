@@ -79,7 +79,9 @@ def build_season_dashboard_v104(season: SeasonResultV103) -> dict[str, Any]:
         },
         "historical_reference_policy": "Descriptive OpenF1 2024 evidence only; never overrides validated game physics, strategy or coefficients.",
         "rounds_with_historical_reference": sum(
-            index < len(season.historical_references) and season.historical_references[index] is not None
+            index < len(season.historical_references)
+            and season.historical_references[index] is not None
+            and season.historical_references[index].get("status") == "historical_reference_available"
             for index in range(len(rounds))
         ),
         "safety_car_summary": {
