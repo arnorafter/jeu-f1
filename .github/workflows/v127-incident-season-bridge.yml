@@ -1,0 +1,55 @@
+name: V127 incident-driven season bridge
+on:
+  push:
+    branches: [main]
+    paths:
+      - "V127/**"
+      - "V126/**"
+      - "V124/**"
+      - "V101/**"
+      - "V92/**"
+      - "V94/**"
+      - "V95/**"
+      - "V96/**"
+      - "V91/**"
+      - "V86/**"
+      - "F1_Race_Physics_V57_research_package.zip"
+      - ".github/workflows/v127-incident-season-bridge.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Restore committed historical runtime dependencies
+        run: |
+          mkdir -p runtime
+          python - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+          required = {"f1_driver_ai_v51.py", "f1_race_field_v50.py", "f1_race_physics_v40.py", "f1_engine_reliability_v41.py", "f1_integrated_physics_v41.py", "f1_official_driver_roster_v53.py", "V53_official_driver_roster.csv"}
+          with ZipFile("F1_Race_Physics_V57_research_package.zip") as archive:
+              damaged = archive.testzip()
+              if damaged: raise SystemExit(f"Corrupt archive member: {damaged}")
+              names = {Path(name).name: name for name in archive.namelist()}
+              missing = sorted(required - names.keys())
+              if missing: raise SystemExit(f"Missing runtime dependencies: {missing}")
+              for name in required:
+                  (Path("runtime") / name).write_bytes(archive.read(names[name]))
+          PY
+          cp runtime/V53_official_driver_roster.csv V91/V53_official_driver_roster.csv
+      - name: Install pytest
+        run: python -m pip install pytest
+      - name: Run V124, V126 and V127 regressions
+        env:
+          PYTHONPATH: runtime:V86:V87:V88:V89:V90:V91:V92:V93:V94:V95:V96:V97:V98:V99:V100:V101:V102:V103:V124:V126:V127
+        run: |
+          python -m pytest -q V124 V126/test_f1_safety_car_incident_engine_v126.py V126/test_legacy_reference_inventory_v126.py V127/test_f1_incident_season_bridge_v127.py
