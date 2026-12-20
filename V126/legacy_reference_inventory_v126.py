@@ -56,7 +56,12 @@ def validate_legacy_reference_inventory_v126(inventory: dict[str, Any]) -> None:
                 raise ValueError(f"{circuit}: unexpected season in legacy reference")
             if row.get("Segment utilisé") not in {"Q1", "Q2", "Q3"}:
                 raise ValueError(f"{circuit}: unexpected qualifying segment")
-            if not isinstance(row.get("Temps s"), (int, float)) or row["Temps s"] <= 0:
+            lap_time = row.get("Temps s")
+            # A classified driver may have no recorded qualifying lap time;
+            # preserve null rather than inventing a value.
+            if lap_time is not None and (
+                not isinstance(lap_time, (int, float)) or lap_time <= 0
+            ):
                 raise ValueError(f"{circuit}: invalid qualifying lap time")
             if "Jolpica" not in str(row.get("Source", "")):
                 raise ValueError(f"{circuit}: source attribution missing")
