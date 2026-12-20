@@ -1,0 +1,67 @@
+# Continuité entre les discussions — projet de jeu F1
+
+Ce fichier est le point d'entrée commun lorsqu'un travail sur le jeu F1 reprend
+dans une nouvelle conversation ChatGPT.
+
+## Source de vérité
+
+1. Dépôt : `arnorafter/jeu-f1`.
+2. Branche de travail de référence : `main`.
+3. Le code et les spécifications réellement présents sur `main` priment sur
+   tout résumé de conversation ou annonce non committée.
+4. Le tableau de bord `SUIVI/AVANCEMENT_HORAIRE.md` est le registre central
+   des livraisons, preuves CI, progression et prochaines étapes.
+5. Les anciennes conversations ne sont pas fusionnées techniquement ; elles
+   doivent toutes reprendre ces mêmes références avant de modifier le projet.
+
+## Règles de gouvernance non négociables
+
+- Ne pas modifier une règle sportive, un coefficient, une pondération ou une
+  calibration validée sans autorisation explicite.
+- Ne pas écraser une version antérieure : livrer dans une version additive.
+- Ne pas gonfler les pourcentages. Un gain de progression exige une livraison
+  fonctionnelle et une preuve vérifiable ; sinon le delta reste à zéro.
+- Ne pas prendre la certification détaillée des 18 circuits comme préalable
+  au développement du moteur jouable.
+- Ne pas réintroduire des références FIA ou des changements de réglementation
+  réelle comme règles du jeu.
+- Le jeu doit produire des événements pendant sa propre simulation ; les
+  données historiques ne doivent jamais être rejouées telles quelles.
+
+## État technique de référence — 20 décembre 2026
+
+- V124 : extraction d'observations Safety Car historiques ; données réservées
+  aux contrôles et comparaisons agrégées.
+- V125 : scénarios synthétiques seedés pour QA uniquement ; aucun replay
+  historique dans une partie et aucune probabilité de production.
+- V101 : point d'injection événementiel à chaque frontière de tour ; le
+  fournisseur externe reçoit le classement du tour précédent.
+- V102 : adaptateur de plan explicite V98 vers V101 ; ne prétend pas simuler
+  la compression spatiale, la vitesse de Safety Car ou la géométrie de relance.
+- V126 : contrat additif entre observations d'incidents en direct, politique
+  Safety Car explicitement fournie et boucle physique V101. Aucun seuil,
+  taux de probabilité, durée ou politique de jeu par défaut n'est inventé.
+- Le générateur réel d'incidents et les critères de décision Safety Car de
+  production restent à concevoir et à valider avant activation.
+
+## Procédure obligatoire à chaque reprise dans une discussion
+
+1. Lire ce fichier et le tableau de bord sur `main`.
+2. Vérifier la tête de branche et les derniers commits ; ne jamais supposer
+   qu'un ancien SHA est encore la tête.
+3. Vérifier les fichiers et les résultats GitHub Actions concernés avant
+   d'annoncer qu'une livraison est terminée.
+4. Reprendre le chantier à partir du code actuel, pas d'un ancien extrait de
+   conversation.
+5. Après chaque livraison, inscrire le commit, les tests et le statut CI dans
+   le tableau de bord. Garder les anciennes entrées et ajouter un relevé.
+6. Si deux discussions proposent des changements concurrents, comparer les
+   commits et réconcilier le code avant toute écriture ; ne jamais écraser
+   silencieusement le travail de l'autre.
+
+## État CI V126
+
+La validation du contrat V126 est en cours dans le workflow
+`.github/workflows/v126-incident-decision-contract.yml`. Ne pas déclarer la
+livraison validée tant qu'un run associé au commit courant n'a pas une
+conclusion GitHub Actions `success`.
