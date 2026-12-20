@@ -1,0 +1,72 @@
+import csv
+import unittest
+from pathlib import Path
+
+from f1_driver_ai_v51 import DriverProfileV51
+from f1_integrated_race_engine_v91 import (
+    RaceCarV91, RaceConfigV91, PitPlanV91, simulate_integrated_race_v91,
+)
+from f1_race_physics_v40 import CircuitProfile, Weather
+from f1_event_driven_race_engine_v101 import simulate_event_driven_race_v101
+
+ROOT = Path(__file__).resolve().parents[1]
+ROSTER = ROOT / "V91" / "V53_official_driver_roster.csv"
+
+
+def grid():
+    with ROSTER.open(encoding="utf-8-sig", newline="") as source:
+        rows = list(csv.DictReader(source))
+    return tuple(
+        RaceCarV91(
+            f"CAR-{index:02d}", DriverProfileV51.from_mapping(row),
+            91.0 + (index % 6) * 0.04, 110.0, "Medium",
+            crew_skill=70, pace_variation_s=0.0,
+        )
+        for index, row in enumerate(rows, 1)
+    )
+
+
+def config(cars, safety_car_laps=()):
+    return RaceConfigV91(
+        race_laps=4,
+        circuit=CircuitProfile("V101 synthetic event test", 5.0),
+        weather=Weather(air_temp_c=22.0, track_temp_c=30.0),
+        pit_lane_loss_s=18.0,
+        safety_car_laps=tuple(safety_car_laps),
+        pit_plans=tuple(PitPlanV91(2, car.car_id, "Soft") for car in cars),
+        seed=20261220,
+    )
+
+
+class V101EventDrivenEngineTests(unittest.TestCase):
+    def test_event_source_changes_physics_during_race_loop(self):
+        cars = grid()
+        observed = []
+
+        def control(lap, previous_standings):
+            observed.append((lap, len(previous_standings)))
+            return lap in (2, 3)
+
+        result = simulate_event_driven_race_v101(cars, config(cars), control)
+        self.assertEqual(observed, [(1, 0), (2, 18), (3, 36), (4, 54)])
+        self.assertEqual(len(result.final_standings), 18)
+        self.assertEqual(len(result.physics_ledger), 4 * 18)
+        for row in result.physics_ledger:
+            self.assertEqual(row.safety_car, row.lap in (2, 3))
+
+    def test_no_event_source_preserves_v91_static_schedule_behavior(self):
+        cars = grid()
+        cfg = config(cars, safety_car_laps=(2, 3))
+        legacy = simulate_integrated_race_v91(cars, cfg)
+        additive = simulate_event_driven_race_v101(cars, cfg)
+        self.assertEqual(additive.final_standings, legacy.final_standings)
+        self.assertEqual(additive.physics_ledger, legacy.physics_ledger)
+
+    def test_event_source_must_return_boolean(self):
+        cars = grid()
+        with self.assertRaisesRegex(ValueError, "must return a boolean"):
+            simulate_event_driven_race_v101(cars, config(cars), lambda lap, snapshot: 1)
+
+
+if __name__ == "__main__":
+    unittest.main()
