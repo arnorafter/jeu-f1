@@ -104,5 +104,37 @@ class V103SafetyCarSeasonTests(unittest.TestCase):
             )
 
 
+    def test_runs_all_18_validated_gps_end_to_end_with_live_safety_car(self):
+        from f1_vehicle_potential_v92 import GP_NAMES
+
+        cars = official_cars()
+        rounds = []
+        for index, gp in enumerate(GP_NAMES):
+            if index == 0:
+                rounds.append(gp_plan(gp, cars, True))
+            else:
+                rounds.append(gp_plan(gp, cars, False))
+
+        out = run_safety_car_season_v103(tuple(rounds))
+        self.assertEqual(out.championship.completed_grands_prix, 18)
+        self.assertEqual(out.championship.grand_prix, GP_NAMES)
+        self.assertEqual(len(out.classified_races), 18)
+        self.assertTrue(all(len(r.classification) == 18 for r in out.classified_races))
+        self.assertEqual(len(out.championship.drivers), 18)
+        self.assertEqual(len(out.championship.teams), 6)
+        self.assertTrue(all(x.race_starts == 18 for x in out.championship.drivers))
+        self.assertTrue(all(x.race_starts == 36 for x in out.championship.teams))
+        self.assertEqual(len(out.safety_car_transitions[0]), 4)
+        self.assertTrue(all(not transitions for transitions in out.safety_car_transitions[1:]))
+        self.assertEqual(
+            sum(len(r.race.result.physics_ledger) for r in out.classified_races),
+            (17 * 4 + 5) * 18,
+        )
+        self.assertEqual(
+            sum(x.points for x in out.championship.drivers),
+            sum(x.points for x in out.championship.teams),
+        )
+
+
 if __name__ == "__main__":
     unittest.main()
