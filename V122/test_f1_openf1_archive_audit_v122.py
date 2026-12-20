@@ -29,6 +29,13 @@ class V122ArchiveAuditTests(unittest.TestCase):
             self.assertEqual(coverage["Hockenheim"], "not_in_2024_archive")
             self.assertEqual(coverage["Nurburgring"], "not_in_2024_archive")
 
+    def test_matches_accented_sao_paulo_and_canadian_but_not_spain_as_spa(self):
+        from f1_openf1_archive_audit_v122 import _norm, GAME_CALENDAR
+        self.assertEqual(_norm("São Paulo Grand Prix"), "sao paulo grand prix")
+        self.assertIn("canadian", GAME_CALENDAR[2][1])
+        self.assertEqual(GAME_CALENDAR[14][0], "Spa")
+        self.assertNotIn("spa", GAME_CALENDAR[14][1])
+
     def test_keeps_session_name_distinct_from_session_type(self):
         with tempfile.TemporaryDirectory() as tmp:
             p = Path(tmp) / "fixture.zip"
