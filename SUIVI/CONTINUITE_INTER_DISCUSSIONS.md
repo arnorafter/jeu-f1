@@ -41,6 +41,15 @@ dans une nouvelle conversation ChatGPT.
 - V126 : contrat additif entre observations d'incidents en direct, politique
   Safety Car explicitement fournie et boucle physique V101. Aucun seuil,
   taux de probabilité, durée ou politique de jeu par défaut n'est inventé.
+- V126 comprend aussi un sous-ensemble séparé d'inventaire historique :
+  20 lignes de qualifications Hockenheim 2019, 20 Nürburgring 2020 et deux
+  vues Monaco 2024 provenant d'un même fonds source. Monaco reste hors du
+  calendrier approuvé de 18 GP ; aucune donnée ne permet d'inférer des secteurs
+  ou une télémétrie continue. Ces données ne peuvent calibrer la physique ni
+  modifier les règles/coefficients.
+- Le workflow V126 a confirmé 12/12 tests réussis, run
+  https://github.com/arnorafter/jeu-f1/actions/runs/50671325187 ; le job a
+  testé le checkout main fbcb9f73e3a028bfab348666f8bcc72db49d186c.
 - Le générateur réel d'incidents et les critères de décision Safety Car de
   production restent à concevoir et à valider avant activation.
 
@@ -61,7 +70,7 @@ dans une nouvelle conversation ChatGPT.
 
 ## État CI V126
 
-La validation du contrat V126 est en cours dans le workflow
-`.github/workflows/v126-incident-decision-contract.yml`. Ne pas déclarer la
-livraison validée tant qu'un run associé au commit courant n'a pas une
-conclusion GitHub Actions `success`.
+La validation du contrat et de l'inventaire V126 a réussi : 12/12 tests,
+GitHub Actions run 50671325187, conclusion `success`. À chaque reprise,
+vérifier de nouveau la tête actuelle de `main` et la CI des changements
+ultérieurs ; cette preuve ne valide pas les futures modifications.
