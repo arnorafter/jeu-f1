@@ -10,6 +10,6 @@ V119 fournit le point d'entrée d'exécution qui manquait entre le constructeur 
 
 Les fixtures synthétiques du test servent uniquement à vérifier l'exécution de bout en bout. Elles ne sont ni des valeurs par défaut, ni un jeu prêt à lancer depuis l'interface.
 
-V119 est un adaptateur d'exécution interne ; l'écran Nouvelle partie reste verrouillé tant que les données de génération approuvées recensées par V118 ne sont pas raccordées.
+V119 est raccordé à l'écran Nouvelle partie : un champ d'import accepte un paquet JSON V117 complet, puis le bouton lance et publie les 18 GP via V110/V103. L'interface ne génère pas encore ces paramètres. V118 signale toujours l'absence de calibrations de production (rythme, distance/tours, carburant et optima des réglages) ; tant qu'un paquet réel et approuvé n'est pas disponible, aucun lancement de championnat réel ne doit être effectué. Les fixtures synthétiques restent strictement réservées aux tests.
 
 Tests : python -m pytest -q V119/test_f1_season_launcher_v119.py
