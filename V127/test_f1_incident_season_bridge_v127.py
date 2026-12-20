@@ -6,6 +6,7 @@ from dataclasses import replace
 from f1_driver_ai_v51 import DriverProfileV51
 from f1_integrated_race_engine_v91 import RaceCarV91, RaceConfigV91, PitPlanV91
 from f1_race_physics_v40 import CircuitProfile, Weather
+from f1_vehicle_potential_v92 import GP_NAMES
 from f1_incident_physical_context_v127 import (
     IncidentObservationV127, SafetyCarDecisionV127, SafetyCarPolicyContextV127,
 )
@@ -108,12 +109,7 @@ class V127IncidentSeasonBridgeTests(unittest.TestCase):
 
     def test_all_18_approved_rounds_flow_through_incident_to_championship_pipeline(self):
         cars = official_cars()
-        gps = (
-            "Abu Dhabi", "Mexico", "Canada", "Brazil", "Australia",
-            "Great Britain", "Monza", "Imola", "Barcelona-Catalunya",
-            "Red Bull Ring", "Hockenheim", "Nürburgring", "Zandvoort",
-            "Suzuka", "Spa-Francorchamps", "Sakhir", "Austin", "Shanghai",
-        )
+        gps = GP_NAMES
         plans = []
         for index, gp in enumerate(gps):
             trigger_lap = 2 + (index % 3)
