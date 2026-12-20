@@ -124,3 +124,33 @@ Correction de l'intégration continue : le workflow de régression couvrait V100
 | Date/heure | Cumul | Delta | Chantier / preuve |
 |---|---:|---:|---|
 | 20/12/2026 16h35 | 66 % | +0 pt | Correction CI V100 ; commit 4b8f893 ; run de validation du nouveau commit en attente |
+
+## Relevé horaire — 20 décembre 2026, 17h00 (Europe/Paris)
+
+**Cumul global : 66 %** · **Delta horaire : +0 point**. V101 ajoute un point d'injection Safety Car externe à chaque frontière de tour dans une copie additive du moteur V91. Le nouveau mécanisme est codé et intégré à la CI, mais le workflow du commit final doit terminer avec succès avant de considérer la livraison comme validée. Aucun point global supplémentaire n'est revendiqué à ce relevé.
+
+**Barre cumulée :** 66 % réalisés (#00D65A) · 34 % restants, dont chantier V101/V87 en cours (#008CFF) et autres travaux non commencés (#FFE600). **Delta pointillé : +0 pt** (aucun gain global acquis). Difficulté : regroupement spatial et relance physique non spécifiés par les règles existantes (#FF7900). Blocage critique nécessitant une action humaine : aucun (#FF35A8).
+
+### Blocs — état fondé sur les tâches présentes
+- **Moteur / voiture :** V91 physique par tour, V92 potentiel véhicule, V93 intégration ; V101 ajoute une source d'événements par tour. L'inventaire ne contient pas encore un dénominateur complet de tâches de bloc : pourcentage de bloc non calculé.
+- **Safety Car / contrôle :** V87/V89 contrôle, V98 orchestration explicite, V99 calendrier d'incidents, V100 composition, V101 point d'injection par tour. La neutralisation spatiale, la gestion dynamique des retardataires et la relance physique ne sont pas livrées. Pourcentage de bloc non calculé.
+- **Stratégies / week-ends :** V94 validation de stratégie pneus et V95 classement sont présents ; orchestration intégrale du week-end non démontrée. Pourcentage non calculé.
+- **Saison / interface :** V96 championnat et V97 exécution multi-GP sont présents ; interface de gestion jouable non livrée. Pourcentage non calculé.
+
+### Chantier réellement réalisé
+V101 — moteur physique événementiel additif. Une fonction de contrôle externe est appelée une fois au début de chaque tour et reçoit le numéro du tour ainsi que le classement du tour précédent. Son booléen Safety Car est transmis aux situations pilotes et aux conditions physiques V40 de chacune des 18 voitures. Sans source d'événements, V101 reproduit le comportement V91 avec calendrier statique. Aucun incident n'est détecté automatiquement et aucune règle de neutralisation ou relance n'est inventée.
+
+### Commits de ce cycle
+- [5d40d37](https://github.com/arnorafter/jeu-f1/commit/5d40d379ce6ca61707fec96e511c599b0522e2e9) — moteur V101.
+- [1523aa5](https://github.com/arnorafter/jeu-f1/commit/1523aa51390c311c92696eb8dc21d15f3788c4ce) — tests V101.
+- [be64d80](https://github.com/arnorafter/jeu-f1/commit/be64d80048c1741396bcb4f002bcb5046d47d4be) — documentation V101.
+- [f65d0ea](https://github.com/arnorafter/jeu-f1/commit/f65d0ea070ca7f7761e2b13e45c7d389c59cb836) — inclusion V101 dans le workflow de régression.
+- [fd1143b](https://github.com/arnorafter/jeu-f1/commit/fd1143b45a08682ca249614a742b1fe5630701a7) — lien et présentation V101 dans le README principal.
+
+**Tests reproductibles :** `python -m pytest -q V101/test_f1_event_driven_race_engine_v101.py`. Le workflow CI inclut ce fichier avec toutes les régressions V86 à V101. Résultat GitHub Actions du commit CI final : à vérifier ; aucun succès n'est revendiqué avant la conclusion du workflow.
+
+**Prochaine action :** vérifier la CI du commit fd1143b. Ensuite, raccorder V101 à V100/V97 avec un fournisseur de contrôle de course par tour, alimenté par des décisions explicites. Le regroupement spatial et la relance resteront hors périmètre tant que leurs règles ne sont pas validées.
+
+| Date/heure | Cumul | Delta | Chantier / commits / tests |
+|---|---:|---:|---|
+| 20/12/2026 17h00 | 66 % | +0 pt | V101 point d'injection par tour ; commits 5d40d37, 1523aa5, be64d80, f65d0ea, fd1143b ; CI finale à confirmer |
