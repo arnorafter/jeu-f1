@@ -1,6 +1,6 @@
 # Jeu F1 — tableau de bord
 
-Dernier relevé vérifié : **20 décembre 2026 — 19h05 (Europe/Paris)**  
+Dernier relevé vérifié : **20 décembre 2026 — 19h10 (Europe/Paris)**  
 Branche : `main`.
 
 ## Avancement global
@@ -848,3 +848,41 @@ V121 — construire le générateur du rythme de base en respectant les poids va
 | Date/heure | Cumul | Delta | Chantier / preuve |
 |---|---:|---:|---|
 | 20/12/2026 19h10 | 66 % | +0 pt | V120 matrice statique 108 cellules exacte ; 168/168 tests ; CI [50661218242](https://github.com/arnorafter/jeu-f1/actions/runs/50661218242) |
+
+
+## Relevé horaire — 20 décembre 2026, 19h10 (Europe/Paris)
+
+**Progression cumulée : 66 % · Gain de l'heure : +0 pt.** Le pourcentage reste inchangé : le registre de tâches pondérées et son dénominateur de référence ne sont pas encore consolidés. Aucun delta artificiel.
+
+**Barre segmentée :** 66 % vert #00D65A réalisé. Le reliquat de 34 % reste non ventilé entre bleu #008CFF en cours et jaune #FFE600 non commencé, faute de dénominateur vérifiable. Delta pointillé : ···· +0 pt. Difficulté orange #FF7900 : données de rythme/course encore incomplètes. Critique rose #FF35A8 : aucun incident critique identifié.
+
+### Livraison réelle V120 — potentiel voiture visible dans Nouvelle partie
+- Transcription versionnée du classeur approuvé et figé du 19/12/2026 : notes moteur/châssis et 18 profils de sollicitations.
+- Générateur V120 recalculant les 108 cellules (6 écuries × 18 GP) ; comparaison à chaque cellule de référence du classeur, tolérance 1e-10 ; neutralité de la moyenne saisonnière par écurie.
+- API GET /api/new-game/car-potential : 18 valeurs pour une écurie, ou 108 cellules sans filtre.
+- Écran V113 : sélection d'une écurie et affichage des gains/pertes moteur, châssis et total voiture par GP, en secondes par tour.
+- V120 ne remplace ni ne modifie les règles : le calcul couvre exclusivement le potentiel statique moteur/châssis, sans pilote, réglages, pneus, carburant, météo, trafic, stratégie ou fiabilité.
+
+### Verrouillage du lancement réel
+- V118 reconnaît désormais le potentiel moteur/châssis comme disponible.
+- Restent manquants : chronos de base et conversion pilote/voiture, nombre de tours approuvé par GP, carburant/consommation et optima des huit réglages. Stratégie pneus et météo/Safety Car restent partielles.
+- L'API POST /api/new-game/run-season vérifie V118 et répond HTTP 423 tant que le moteur n'est pas prêt. Elle ne lance donc pas de faux championnat. Le refus d'écraser une saison existante reste HTTP 409.
+- La géométrie détaillée des 18 circuits n'est pas imposée comme préalable ; les profils simplifiés restent acceptés.
+
+### Vérification et déploiement
+- GitHub Actions : runs #135 à #140 réussis ; run [#140](https://github.com/arnorafter/jeu-f1/actions/runs/50661218242) terminé avec succès après les tests V120.
+- Commits de la livraison : V120 générateur/données, API car-potential, affichage V113, tests de matrice et tests HTTP.
+- Render : le déploiement du commit 82430857eb42333189bb00b0f8f449c14751165d est encore en file d'attente ; la nouvelle interface n'est donc pas encore confirmée en production. Le service reste sur le plan gratuit, sans disque persistant configuré.
+
+### Données réelles disponibles et limite
+- Le classeur Calibration_empirique_F1_donnees_reelles_v2.xlsx apporte des télémétries de qualification : 13 circuits en brut et 3 en indicateurs agrégés ; Hockenheim et Nürburgring n'ont pas de télémétrie continue. Les temps de référence associés sont des qualifications, pas des relais de course.
+- Le suivi V67 indique que l'archive initiale couvrait 12 séances de qualifications et que la collecte des séances de course était encore en attente. Aucun ZIP de courses contrôlé n'est disponible dans les fichiers retrouvés.
+- Ces données ne permettent pas de fixer les relais, l'usure, la consommation de carburant et les arrêts réels. Aucun des 18 GP n'a été lancé avec des données synthétiques présentées comme réelles.
+
+**Chantier lancé :** affichage des 108 potentiels moteur/châssis dans l'interface, et verrouillage du lancement tant que V118 ne valide pas les entrées.
+
+**Étape suivante :** intégrer une archive vérifiée de séances de course, puis raccorder chronos de base, distances/tours, carburant et optima de réglages sans toucher aux règles figées.
+
+| Date/heure | Cumul | Delta | Chantier / preuve |
+|---|---:|---:|---|
+| 20/12/2026 19h10 | 66 % | +0 pt | V120 : 108 cellules exactes, API et UI ; CI #135–#140 réussies ; V118 bloque encore le lancement réel |
