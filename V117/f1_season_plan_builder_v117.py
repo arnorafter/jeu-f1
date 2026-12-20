@@ -11,6 +11,7 @@ from f1_safety_car_orchestration_v98 import SafetyCarPlanV98
 from f1_safety_car_season_v103 import GrandPrixPlanV103
 from f1_tyre_strategy_v94 import validate_dry_strategy_v94
 from V114.f1_new_game_setup_v114 import OFFICIAL_GPS
+from V123.f1_historical_race_reference_v123 import get_gp_reference_v123
 from V116.f1_simplified_engine_inputs_v116 import (
     build_simplified_circuit_profile_v116, load_driver_profiles_v116,
 )
@@ -109,7 +110,7 @@ def _build_round(gp: str, cars: tuple[RaceCarV91, ...], item: Any) -> GrandPrixP
         seed=seed,
     )
     validate_dry_strategy_v94(cars, config)
-    return GrandPrixPlanV103(gp, cars, config, sc_plan)
+    return GrandPrixPlanV103(gp, cars, config, sc_plan, get_gp_reference_v123(gp))
 
 
 def build_season_plans_v117(payload: Any) -> tuple[GrandPrixPlanV103, ...]:
