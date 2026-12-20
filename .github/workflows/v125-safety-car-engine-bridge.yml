@@ -44,5 +44,5 @@ jobs:
           PY
       - name: Run V125 bridge tests
         env:
-          PYTHONPATH: runtime:V91:V98:V99:V101:V102:V124:V125
+          PYTHONPATH: runtime:V91:V92:V94:V95:V96:V98:V99:V101:V102:V103:V124:V125
         run: python -m unittest discover -s V125 -p "test_*.py" -v
