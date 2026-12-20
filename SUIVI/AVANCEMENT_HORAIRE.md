@@ -522,3 +522,32 @@ La régression GitHub Actions du commit `d93926faa8fd4bbc01877ebd23a3f198feda507
 V109 et V110 sont désormais couvertes par le déclenchement CI sur modification de leurs dossiers. La chaîne exécution V103 → export V109 → point d'entrée V110 est validée par les tests. La partie serveur web / HTTPS reste le prochain chantier, non encore réalisée.
 
 **Cumul global conservé : 66 % · delta : +0 point.**
+
+
+## Relevé de développement — 20 décembre 2026, 19h35
+
+**Cumul global conservé : 66 % · delta : +0 point.**
+
+### V111 — première couche web hébergeable
+- Serveur Python sans dépendance applicative ; sert la PWA V105 et ses ressources.
+- API `GET /api/health` pour le contrôle de santé.
+- API `GET /api/season` qui expose uniquement un export V104 valide ; 404 si aucun championnat n'existe, 503 si le JSON est incohérent.
+- L'interface interroge l'API au démarrage, conserve son import local comme secours et n'affiche jamais de fausses données.
+- Le service worker laisse les appels API hors cache afin de ne pas afficher une ancienne saison comme si elle était à jour.
+- Blueprint Render ajouté en région Frankfurt, plan Free, avec contrôle de santé.
+
+Limites assumées : service en lecture seule, sans création de partie, sans déclenchement de simulation depuis le navigateur et sans stockage durable. Le système de fichiers du plan Free ne doit pas être considéré comme une sauvegarde persistante. Le déploiement Render reste à créer et à vérifier.
+
+Tests V111 ajoutés à la régression globale ; résultat CI en attente.
+
+Commits :
+- [f6270a9](https://github.com/arnorafter/jeu-f1/commit/f6270a9c4069a05e1a75a3c4140a46c9a451f7f0) — serveur.
+- [0bbeed3](https://github.com/arnorafter/jeu-f1/commit/0bbeed3c2320fa5074ba1f1bef897d6a32a6900e) — tests.
+- [e0c4b89](https://github.com/arnorafter/jeu-f1/commit/e0c4b897a2e55b0041f484f3ba203b220d4b0fd9) — blueprint Render.
+- [7fcb6fc](https://github.com/arnorafter/jeu-f1/commit/7fcb6fc50ef8e1f01fb538c9b680e9837725ebfd) — interface connectée à l'API.
+- [b29aa3c](https://github.com/arnorafter/jeu-f1/commit/b29aa3cfdbe711af85493bdbc7c07f76c0b2facd) — cache API exclu.
+- CI configurée : [338c86a](https://github.com/arnorafter/jeu-f1/commit/338c86a376d9bc3a07daf484b94e314abf51dd4b).
+
+| Date/heure | Cumul | Delta | Chantier / preuve |
+|---|---:|---:|---|
+| 20/12/2026 19h35 | 66 % | +0 pt | V111 serveur web + API lecture, tests ajoutés à la CI |
