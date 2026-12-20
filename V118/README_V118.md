@@ -39,3 +39,19 @@ V127 passent par ce raccordement.
 Cela ne lève pas les quatre blocages de production : le chrono de base par GP,
 la conversion pilote en secondes, la distance/tours de course, le carburant et
 les optima de réglage restent à définir à partir de sources approuvées.
+
+
+
+## Raccordement Safety Car dynamique — V128
+
+Le contexte physique V127 et le pont strict V128 sont maintenant disponibles.
+V128 reçoit les 18 plans explicites V117, refuse toute Safety Car préprogrammée,
+puis exige une source d'incidents et une politique Safety Car fournies par
+l'appelant pour chaque GP. Le précontrôle API
+`POST /api/new-game/validate-dynamic-season-inputs` valide les entrées et
+confirme que la liaison des politiques reste à faire ; il ne lance aucune course.
+
+Le générateur d'incidents et la politique Safety Car de production restent
+**missing**. Aucun taux, seuil, durée, panne, ou comportement par défaut n'est
+inventé. Les références historiques et fixtures QA ne sont jamais injectées
+dans une partie.
