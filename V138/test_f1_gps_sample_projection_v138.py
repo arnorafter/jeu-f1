@@ -14,7 +14,7 @@ class V138Tests(unittest.TestCase):
     def test_transform_applies_mirror_rotation_scale_translation(self):
         result=transform_gps_points_v138([(2.,3.)],{"scale":2,"rotation_rad":math.pi/2,"translation_x_m":5,"translation_y_m":-1,"mirrored":True})
         self.assertAlmostEqual(result[0][0],11.)
-        self.assertAlmostEqual(result[0][1],-5.)
+        self.assertAlmostEqual(result[0][1],3.)
     def test_large_mismatch_is_reported(self):
         result=project_gps_samples_to_portions_v138(track_points=self.track,gps_points=[(100.,100.),(101.,100.)],alignment={"scale":1,"rotation_rad":0,"translation_x_m":0,"translation_y_m":0,"mirrored":False},portions=self.portions)
         self.assertGreater(result["mean_error_m"],100)
