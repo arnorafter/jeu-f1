@@ -37,3 +37,8 @@ La version additive [V103](V103/README_V103.md) relie le résultat V102 à la cl
 ## Données de tableau de bord pour l'interface
 
 La version additive [V104](V104/README_V104.md) expose un contrat JSON déterministe à partir des résultats V103 : classements de chaque GP, championnats pilotes/constructeurs, points, arrêts et événements Safety Car. Ce contrat prépare l'affichage dans la future interface sans recalculer les règles sportives.
+
+
+## Première interface graphique de saison
+
+La version additive [V105](V105/README_V105.md) ajoute une première interface web responsive pour consulter les championnats, le calendrier, les résultats et les événements Safety Car à partir du JSON V104. Elle est autonome, sans dépendance externe, et n'affiche aucune donnée fictive lorsqu'aucune saison n'est chargée.
