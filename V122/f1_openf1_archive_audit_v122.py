@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import unicodedata
 import zipfile
 from collections import Counter
 from pathlib import Path
@@ -12,8 +13,8 @@ from typing import Any
 GAME_CALENDAR = [
     ("Abu Dhabi", ("abu dhabi", "yas marina")),
     ("Mexico", ("mexico", "hermanos rodriguez")),
-    ("Canada", ("canada", "montreal", "gilles villeneuve")),
-    ("Brazil", ("brazil", "sao paulo", "interlagos")),
+    ("Canada", ("canada", "canadian", "montreal", "gilles villeneuve")),
+    ("Brazil", ("brazil", "brazilian", "sao paulo", "interlagos")),
     ("Australia", ("australia", "melbourne", "albert park")),
     ("Great Britain", ("great britain", "british", "silverstone")),
     ("Monza", ("italian", "monza")),
@@ -24,7 +25,7 @@ GAME_CALENDAR = [
     ("Nurburgring", ("nurburgring", "nürburgring")),
     ("Netherlands", ("dutch", "netherlands", "zandvoort")),
     ("Japan", ("japanese", "japan", "suzuka")),
-    ("Spa", ("belgian", "spa-francorchamps", "spa")),
+    ("Spa", ("belgian grand prix", "spa-francorchamps")),
     ("Bahrain", ("bahrain", "sakhir")),
     ("USA", ("united states", "austin", "cota")),
     ("China", ("chinese", "china", "shanghai")),
@@ -32,7 +33,8 @@ GAME_CALENDAR = [
 ENDPOINTS = ("drivers", "laps", "stints", "pit", "weather", "race_control", "intervals", "position")
 
 def _norm(value: Any) -> str:
-    return re.sub(r"[^a-z0-9]+", " ", str(value or "").lower()).strip()
+    plain = unicodedata.normalize("NFKD", str(value or "").lower()).encode("ascii", "ignore").decode("ascii")
+    return re.sub(r"[^a-z0-9]+", " ", plain).strip()
 
 def summarize_archive(archive_path: str | Path) -> dict[str, Any]:
     with zipfile.ZipFile(archive_path) as archive:
@@ -76,7 +78,7 @@ def summarize_archive(archive_path: str | Path) -> dict[str, Any]:
         coverage = []
         all_names = " | ".join(_norm(x) for x in meeting_names)
         for circuit, aliases in GAME_CALENDAR:
-            matched = sorted(name for name in meeting_names if any(_norm(alias) in _norm(name) for alias in aliases))
+            matched = sorted(name for name in meeting_names if any(f" {_norm(alias)} " in f" {_norm(name)} " for alias in aliases))
             coverage.append({"game_circuit": circuit, "status": "matched" if matched else "not_in_2024_archive", "source_meetings": matched})
         return {
             "schema": "jeu-f1-openf1-coverage-v122",
