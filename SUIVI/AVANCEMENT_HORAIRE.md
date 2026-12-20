@@ -932,3 +932,33 @@ Les pourcentages individuels restent volontairement non chiffrés : aucun invent
 | Date | Cumul | Delta | Chantier |
 |---|---:|---:|---|
 | 20/12/2026 | 66 % | +0 pt | V121 collecteur autonome committé ; workflow #2 en attente de runner ; aucune donnée de course encore validée |
+
+
+## Relevé horaire — 20 décembre 2026, 19h35 (Europe/Paris)
+
+**Progression globale cumulée : 66 %** · **Delta horaire : +0 point**. La collecte réelle et l'audit de couverture sont maintenant versionnés ; ce travail sécurise les données d'entrée mais ne constitue pas encore le raccordement des mesures au moteur de course. Aucun gain global n'est comptabilisé sans lot de tâches pondéré et fonctionnalité de jeu validée.
+
+Barre cumulée : **66 % réalisé** (#00D65A) · **34 % restant** (#008CFF chantier en cours puis #FFE600 travaux à venir). Delta nouveau prouvé : **+0 pt** (aucun pointillé de gain). Difficulté #FF7900 : l'archive 2024 ne contient pas les manches Canada, Brésil, Hockenheim et Nürburgring du calendrier de jeu ; ne pas extrapoler ces données. Critique #FF35A8 : aucun blocage humain requis.
+
+### État des blocs
+| Bloc | État prouvé | Avancement |
+|---|---|---:|
+| Moteur physique et voiture | V91/V92/V101/V102/V120 présents ; archive de données course disponible, raccordement des entrées réelles au moteur à faire. | Non chiffré |
+| Safety Car et orchestration | V98/V102/V103 raccordent déjà les plans explicites à la boucle par tour et à l'orchestration GP ; extraction/validation des messages réels OpenF1 reste à faire. | Non chiffré |
+| Stratégies et week-ends | V94/V117 valident les stratégies et plans explicitement fournis ; génération de plans de production à partir de données réelles non démontrée. | Non chiffré |
+| Interface et gestion de saison | V105–V120, écran Nouvelle partie et API présents ; lancement réel toujours verrouillé par V118 tant que les entrées ne sont pas complètes. | Non chiffré |
+
+Les pourcentages par bloc ne sont pas calculés : le dépôt ne définit pas encore un registre exhaustif pondéré de tâches et de critères d'acceptation. Le 66 % global reste le dernier cumul documenté, sans extrapolation.
+
+### Travail réellement livré dans ce cycle
+- V121 : archive OpenF1 2024 collectée et committée sur `main` : 30 sessions, 663 877 lignes, 240 fichiers endpoint, 0 erreur déclarée. [Commit archive](https://github.com/arnorafter/jeu-f1/commit/9e2fd61).
+- V122 : audit de l'archive et rapport de couverture ajoutés ; premier rapport produit, puis corrections de correspondance des noms accentués et des alias stricts (notamment éviter le faux rapprochement Spa/Spanish).
+- Tests V122 : 2 tests initiaux réussis ; une régression a révélé l'alias strict manquant « Australian », corrigé dans le commit [a905424](https://github.com/arnorafter/jeu-f1/commit/a9054243723716d3e12ba53dfc9df541419900be). Le run CI après cette correction doit encore être confirmé avant de déclarer V122 verte.
+- Le premier rapport identifiait 14 correspondances sur 18 ; ce chiffre est antérieur à la correction des alias et ne doit pas être repris comme couverture finale.
+
+### Prochaine action
+Après confirmation du run V122 corrigé, raccorder les événements OpenF1 `race_control` aux plans Safety Car uniquement lorsque les messages et tours permettent de reconstituer sans ambiguïté les transitions déjà validées V98/V102. En parallèle, exploiter les tours, relais, pneus et arrêts pour préparer les entrées réelles de course, sans modifier les règles ni coefficients figés. Les circuits non couverts restent non renseignés plutôt que synthétisés.
+
+| Date/heure Europe/Paris | Cumul | Delta | Chantier / preuve |
+|---|---:|---:|---|
+| 20/12/2026 19h35 | 66 % | +0 pt | V121 archive 663 877 lignes ; V122 audit et corrections alias ; commit a905424 ; CI corrigée en attente de confirmation |
