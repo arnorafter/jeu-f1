@@ -1,3 +1,4 @@
+import copy
 import json
 import os
 import tempfile
@@ -223,6 +224,45 @@ class V111WebServiceTests(unittest.TestCase):
         self.assertFalse(result["simulation_started"])
         self.assertEqual(result["driver_count"], 18)
         self.assertEqual(result["grand_prix_count"], 18)
+
+    def test_dynamic_season_preflight_accepts_18_rounds_without_fixed_safety_car(self):
+        payload = copy.deepcopy(synthetic_complete_input())
+        for item in payload["rounds"]:
+            item["safety_car"] = None
+        request = Request(
+            self.base + "/api/new-game/validate-dynamic-season-inputs",
+            data=json.dumps(payload).encode(),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with urlopen(request) as response:
+            result = json.load(response)
+        self.assertEqual(result["status"], "validated_dynamic_policy_binding_required")
+        self.assertTrue(result["ready_for_policy_binding"])
+        self.assertFalse(result["ready_for_simulation"])
+        self.assertFalse(result["simulation_started"])
+        self.assertTrue(result["dynamic_safety_car_required"])
+        self.assertFalse(result["fixed_safety_car_schedules_allowed"])
+        self.assertTrue(result["incident_source_required"])
+        self.assertTrue(result["safety_car_policy_required"])
+        self.assertEqual(result["driver_count"], 18)
+        self.assertEqual(result["grand_prix_count"], 18)
+
+    def test_dynamic_season_preflight_rejects_preprogrammed_safety_car(self):
+        payload = synthetic_complete_input()
+        request = Request(
+            self.base + "/api/new-game/validate-dynamic-season-inputs",
+            data=json.dumps(payload).encode(),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with self.assertRaises(HTTPError) as caught:
+            urlopen(request)
+        self.assertEqual(caught.exception.code, 400)
+        self.assertIn(
+            "pre-programmed Safety Car schedules are forbidden",
+            json.loads(caught.exception.read())["message"],
+        )
 
     def test_run_season_endpoint_is_locked_until_readiness_is_approved(self):
         payload = synthetic_complete_input()
