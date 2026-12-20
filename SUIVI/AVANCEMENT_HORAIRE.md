@@ -1446,7 +1446,7 @@ La régression générale V86 du même commit (run 50672438443) est maintenant t
 
 | Date/heure Europe/Paris | Cumul | Delta | Chantier / preuve |
 |---|---:|---:|---|
-| 20/12/2026 20h56 | 71 % | +0 pt | V127 18/18 GP QA success, run 50672438426 ; V86 global en cours |
+| 20/12/2026 20h56 | 71 % | +0 pt | V127 27/27 tests, 18 GP QA success (run 50672438426) ; V86 186/186 success (run 50672438443) |
 
 
 ### Résultat de la régression générale — 20 décembre 2026, 20h56
