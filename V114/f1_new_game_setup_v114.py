@@ -11,6 +11,7 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 ROSTER_ARCHIVE = ROOT / "F1_Race_Physics_V57_research_package.zip"
 OFFICIAL_TEAMS = ("Ferrari", "McLaren", "Mercedes", "Benetton", "Williams", "Red Bull")
+DRIVER_ATTRIBUTES = ("setup", "overtaking", "defense", "qualifying", "risk", "tyre_management", "fast_corner", "slow_corner", "tactics", "pressure", "dry", "wet")
 OFFICIAL_GPS = (
     "Abu Dhabi", "Mexico", "Canada", "Brazil", "Australia", "Silverstone",
     "Monza", "Imola", "Espagne", "Autriche", "Hockenheim", "Nürburgring",
@@ -69,7 +70,18 @@ def load_official_roster_v114() -> tuple[dict[str, str], ...]:
                 team = (row.get(team_col) or "").strip()
                 if not driver or not team:
                     raise ValueError("Official V53 roster contains an empty driver/team identity")
-                rows.append({"driver": driver, "team": team})
+                profile = {"driver": driver, "team": team}
+                for attribute in DRIVER_ATTRIBUTES:
+                    if attribute not in row:
+                        raise ValueError(f"Official V53 roster is missing driver attribute: {attribute}")
+                    try:
+                        score = int(row[attribute])
+                    except (TypeError, ValueError):
+                        raise ValueError(f"Official V53 driver attribute {attribute} is not an integer") from None
+                    if not 60 <= score <= 100:
+                        raise ValueError(f"Official V53 driver attribute {attribute} is outside 60..100")
+                    profile[attribute] = score
+                rows.append(profile)
 
     if len(rows) != 18:
         raise ValueError(f"Official V53 roster must contain 18 drivers, found {len(rows)}")
@@ -126,6 +138,6 @@ def validate_new_game_draft_v114(payload: Any) -> dict[str, Any]:
 
 
 __all__ = [
-    "OFFICIAL_TEAMS", "OFFICIAL_GPS", "load_official_roster_v114",
+    "OFFICIAL_TEAMS", "OFFICIAL_GPS", "DRIVER_ATTRIBUTES", "load_official_roster_v114",
     "validate_new_game_draft_v114",
 ]
