@@ -57,3 +57,8 @@ L'interface [V105](V105/index.html) permet maintenant de déplier chaque Grand P
 ## Vue de gestion « Mon écurie »
 
 L'interface [V105](V105/index.html) inclut désormais un écran interactif permettant de sélectionner une des six écuries et de consulter son rang, ses points, ses départs et les statistiques de ses pilotes. Voir [V108](V108/README_V108.md). Les données proviennent du championnat V104 ; aucune règle de gestion ou caractéristique de voiture n'est modifiée.
+
+
+## Export du moteur vers l'interface
+
+La version additive [V109](V109/README_V109.md) ajoute le pont d'export atomique entre un véritable résultat de saison V103 et le JSON V104 attendu par l'interface. L'export est validé avant publication et un fichier précédent reste intact si les données sont incohérentes.
