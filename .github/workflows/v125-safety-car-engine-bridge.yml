@@ -20,6 +20,7 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:
@@ -34,12 +35,18 @@ jobs:
           from pathlib import Path
           from zipfile import ZipFile
           required = {
-    "f1_driver_ai_v51.py", "f1_race_field_v50.py",
-    "f1_race_physics_v40.py", "f1_engine_reliability_v41.py",
-    "f1_integrated_physics_v41.py", "f1_official_driver_roster_v53.py",
-    "V53_official_driver_roster.csv",
-}
+              "f1_driver_ai_v51.py",
+              "f1_race_field_v50.py",
+              "f1_race_physics_v40.py",
+              "f1_engine_reliability_v41.py",
+              "f1_integrated_physics_v41.py",
+              "f1_official_driver_roster_v53.py",
+              "V53_official_driver_roster.csv",
+          }
           with ZipFile("F1_Race_Physics_V57_research_package.zip") as archive:
+              damaged = archive.testzip()
+              if damaged:
+                  raise SystemExit(f"Corrupt source archive member: {damaged}")
               names = {Path(name).name: name for name in archive.namelist()}
               missing = sorted(required - names.keys())
               if missing:
@@ -47,7 +54,11 @@ jobs:
               for name in required:
                   (Path("runtime") / name).write_bytes(archive.read(names[name]))
           PY
-      - name: Run V125 bridge tests
+      - name: Run V124 extraction tests
         env:
-          PYTHONPATH: runtime:V91:V92:V94:V95:V96:V98:V99:V101:V102:V103:V124:V125
+          PYTHONPATH: runtime:V87:V91:V98:V99:V124:V125
+        run: python -m unittest discover -s V124 -p "test_*.py" -v
+      - name: Run V125 bridge and adapter tests
+        env:
+          PYTHONPATH: runtime:V87:V91:V92:V94:V95:V96:V98:V99:V101:V102:V103:V124:V125
         run: python -m unittest discover -s V125 -p "test_*.py" -v
