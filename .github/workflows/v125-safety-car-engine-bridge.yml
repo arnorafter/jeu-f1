@@ -10,6 +10,12 @@ on:
       - "V98/**"
       - "V102/**"
       - "V91/**"
+      - "V92/**"
+      - "V94/**"
+      - "V95/**"
+      - "V96/**"
+      - "V101/**"
+      - "V103/**"
       - "F1_Race_Physics_V57_research_package.zip"
       - ".github/workflows/v125-safety-car-engine-bridge.yml"
   workflow_dispatch:
