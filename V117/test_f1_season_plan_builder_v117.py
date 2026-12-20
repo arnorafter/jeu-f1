@@ -25,6 +25,12 @@ class V117SeasonPlanBuilderTests(unittest.TestCase):
             out = run_and_publish_season_v110(plans, Path(folder) / "season.json")
             self.assertEqual(out.season.championship.completed_grands_prix, 18)
             self.assertTrue((Path(folder) / "season.json").is_file())
+            published = __import__("json").loads((Path(folder) / "season.json").read_text(encoding="utf-8"))
+            if (Path(__file__).resolve().parents[1] / "data" / "openf1-race-2024-reference.json").is_file():
+                self.assertEqual(out.season.historical_references[0]["gp"], "Abu Dhabi")
+                self.assertEqual(published["rounds_with_historical_reference"], 16)
+                self.assertEqual(published["rounds"][0]["historical_reference"]["gp"], "Abu Dhabi")
+                self.assertIsNone(published["rounds"][10]["historical_reference"])
 
     def test_rejects_missing_driver_inputs(self):
         payload = synthetic_complete_input()
