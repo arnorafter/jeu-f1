@@ -1027,3 +1027,15 @@ Ces mesures sont intégrées comme **références historiques et contexte ingén
 | Date/heure Europe/Paris | Cumul | Delta | Chantier / preuve |
 |---|---:|---:|---|
 | 20/12/2026 19h58 | 71 % | +5 pts | V123 raccordement OpenF1 V117→V103→V104→V111→V113 ; 176 tests verts ; Render live ; 16/18 GP couverts |
+
+
+### Complément de validation — 20 décembre 2026, 20h01 (Europe/Paris)
+
+- La régression élargie inclut désormais aussi les tests du collecteur V121 : **179 tests réussis** sur le commit [9ec87ab](https://github.com/arnorafter/jeu-f1/commit/9ec87ab9721a98e27836a93a4b9a6069323e07a1), [Actions run 50666712243](https://github.com/arnorafter/jeu-f1/actions/runs/50666712243).
+- La version de l'application qui contient l'API et l'écran de références historiques est **live sur Render** depuis le commit [9beacd9](https://github.com/arnorafter/jeu-f1/commit/9beacd9fb322151df58d16a9d362a794f8dd3beb). Le redéploiement suivant ne concerne que l'ajout de la compilation V121/V122/V123 au build.
+- Correction de précision sur la source : OpenF1 classe les sprints sous `session_type=Race`. V121 conserve donc les deux types de sessions brutes ; V123 filtre explicitement `session_name == "Race"` et ne calcule les références GP que sur les 24 courses principales. Le workflow de rafraîchissement du manifeste et de l'archive [run 50666629352](https://github.com/arnorafter/jeu-f1/actions/runs/50666629352) est encore en cours.
+- **Cumul maintenu : 71 % · delta additionnel : +0 pt.** La livraison V123 reste le jalon de +5 points ; la correction du manifeste et l'élargissement de la suite de tests sont des renforcements de fiabilité, pas un nouveau jalon fonctionnel.
+
+| Date/heure Europe/Paris | Cumul | Delta | Chantier / preuve |
+|---|---:|---:|---|
+| 20/12/2026 20h01 | 71 % | +0 pt | 179 tests verts ; Render live ; rafraîchissement du manifeste OpenF1 en cours |
