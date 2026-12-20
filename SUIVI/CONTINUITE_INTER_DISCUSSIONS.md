@@ -283,3 +283,16 @@ Détail de la dernière exécution V127 : run 50672438426, **27 tests réussis e
 Le fichier `SPECIFICATIONS/ARCHITECTURE_GENERATEUR_CHRONOS_V129.md` est désormais la référence de continuité pour le générateur de chronos. Chaîne obligatoire : (1) chrono de base calculé par portions du circuit ; (2) correction moteur/châssis V120, sans changement des coefficients figés 0,04 s/point moteur et 0,02 s/point châssis ; (3) correction séparée des huit réglages ; (4) correction séparée du pilote ; (5) chrono final. Les gains doivent diminuer le temps, les pertes l'augmenter. Pas de double comptage.
 
 La cible est une cohérence avec les références 2024 sur les 16 circuits exploitables, à démontrer par comparaison et non à prétendre déjà acquise. Les deux autres circuits du calendrier ne doivent pas bloquer le développement et aucune donnée manquante ne doit être inventée. Les coefficients exploratoires historiques du modèle par portions doivent être retrouvés et vérifiés avant réutilisation ; ils ne remplacent jamais V120. Cette architecture doit être reprise dans toutes les discussions F1 sans redemander à l'utilisateur de la reformuler.
+
+
+## Mise à jour V130/V131 — générateur de chronos
+
+- V130 livré : chrono de base neutre pour 16 circuits, ancré au meilleur tour de qualification 2024 moins exactement 1,000 s.
+- Les temps sont ventilés en quatre portions physiques exclusives (ligne droite, virages rapides, moyens, lents). Les vitesses de ventilation sont provisoires, issues du prototype GPS V0 Australie/Zandvoort et normalisées pour que les quatre portions totalisent exactement le chrono de base. Freinage et traction sont des expositions superposées, non des portions supplémentaires.
+- La correction moteur/châssis V120 est appliquée séparément : chrono après voiture = base − gain V120. Coefficients figés inchangés : 0,04 s/point moteur et 0,02 s/point châssis.
+- 16 ancres présentes ; Hockenheim et Nürburgring restent explicitement sans chrono de base, sans invention.
+- V131 expose le résultat en lecture seule via `GET /api/new-game/base-chrono`, filtrable par GP et écurie. Aucun lancement de simulation.
+- Les couches réglages et pilote restent à raccorder ; la ventilation des portions est provisoire et doit être améliorée/contrôlée avec les données GPS disponibles. Les coefficients exploratoires s/point V0/V1 ne sont pas réutilisés car redondants avec V120 et non validés.
+- V130 tests : 5 tests dédiés intégrés à la régression, GitHub Actions [run 50682849144](https://github.com/arnorafter/jeu-f1/actions/runs/50682849144), succès.
+- V131 API et tests en cours de validation CI sur le commit `babaaeea453458c467be74ae8c4923b22b212716`.
+- Avancement global maintenu à 71 %, delta +0 : la chaîne réglages/pilote et la validation complète des chronos ne sont pas encore terminées.
