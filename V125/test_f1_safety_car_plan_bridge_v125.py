@@ -49,7 +49,7 @@ class V125HistoricalSafetyCarBridgeTests(unittest.TestCase):
         grid = cars()
         source = config(grid)
         result = build_historical_safety_car_plan_v125(
-            source, window(4, 7), release_lapped_cars=False
+            source, window(4, 7), queue_lap=5, release_lapped_cars=False
         )
         self.assertEqual(result.config.safety_car_laps, (4, 5, 6, 7))
         self.assertEqual(
@@ -64,7 +64,7 @@ class V125HistoricalSafetyCarBridgeTests(unittest.TestCase):
     def test_historical_plan_executes_in_v102_physics_for_all_18_cars(self):
         grid = cars()
         result = build_historical_safety_car_plan_v125(
-            config(grid), window(4, 7), release_lapped_cars=True
+            config(grid), window(4, 7), queue_lap=5, release_lapped_cars=True
         )
         race = run_planned_safety_car_race_v102(
             grid, result.config, result.plan
@@ -86,13 +86,13 @@ class V125HistoricalSafetyCarBridgeTests(unittest.TestCase):
     def test_rejects_short_window_that_cannot_fit_existing_v98_transitions(self):
         with self.assertRaisesRegex(ValueError, "cannot be represented"):
             build_historical_safety_car_plan_v125(
-                config(cars()), window(4, 5), release_lapped_cars=True
+                config(cars()), window(4, 5), queue_lap=4, release_lapped_cars=True
             )
 
     def test_rejects_call_in_on_final_lap_without_inventing_restart(self):
         with self.assertRaisesRegex(ValueError, "cannot be represented"):
             build_historical_safety_car_plan_v125(
-                config(cars(), laps=7), window(3, 7), release_lapped_cars=True
+                config(cars(), laps=7), window(3, 7), queue_lap=5, release_lapped_cars=True
             )
 
     def test_requires_explicit_lapped_car_decision(self):
@@ -104,14 +104,14 @@ class V125HistoricalSafetyCarBridgeTests(unittest.TestCase):
     def test_rejects_window_outside_race_distance(self):
         with self.assertRaisesRegex(ValueError, "inside race distance"):
             build_historical_safety_car_plan_v125(
-                config(cars(), laps=6), window(4, 7), release_lapped_cars=True
+                config(cars(), laps=6), window(4, 7), queue_lap=5, release_lapped_cars=True
             )
 
     def test_selected_v124_window_runs_through_v103_classification_and_season(self):
         grid = cars()
         original = GrandPrixPlanV103("Abu Dhabi", grid, config(grid))
         attached = attach_historical_safety_car_to_gp_v125(
-            original, window(4, 7), release_lapped_cars=True
+            original, window(4, 7), queue_lap=5, release_lapped_cars=True
         )
         self.assertEqual(original.config.safety_car_laps, ())
         self.assertEqual(attached.config.safety_car_laps, (4, 5, 6, 7))
@@ -137,7 +137,7 @@ class V125HistoricalSafetyCarBridgeTests(unittest.TestCase):
             "call_in_message": "SAFETY CAR IN THIS LAP",
         }
         result = build_historical_safety_car_plan_v125(
-            config(grid), value, release_lapped_cars=False
+            config(grid), value, queue_lap=5, release_lapped_cars=False
         )
         self.assertEqual(result.source_session_key, "s-1")
 
