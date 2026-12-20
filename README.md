@@ -18,3 +18,7 @@ Le chantier V98 documente le contrat de raccordement de la Safety Car à l'orche
 ## Suivi du projet
 
 Consulter le [tableau de bord horaire](SUIVI/AVANCEMENT_HORAIRE.md) pour l'avancement, les deltas, les livraisons et les tests.
+
+## Moteur de course événementiel
+
+La livraison additive [V101](V101/README_V101.md) ajoute un point de décision Safety Car à chaque frontière de tour dans une copie du moteur V91. Sans source d'événements, le comportement statique V91 est préservé. Les décisions restent externes et aucune règle de neutralisation ou de relance non validée n'est inventée.
