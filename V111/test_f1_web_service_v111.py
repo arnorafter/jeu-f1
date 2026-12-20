@@ -8,6 +8,7 @@ from pathlib import Path
 from unittest.mock import patch
 from urllib.request import urlopen, Request
 from urllib.error import HTTPError
+from test_f1_season_plan_builder_v117 import synthetic_complete_input
 
 import f1_web_service_v111 as service
 
@@ -131,6 +132,24 @@ class V111WebServiceTests(unittest.TestCase):
         self.assertEqual(result["team_count"], 6)
         self.assertFalse(result["ready_for_simulation"])
         self.assertTrue(result["missing_engine_inputs"])
+
+    def test_engine_input_validation_endpoint_builds_18_plans_without_running(self):
+        payload = synthetic_complete_input()
+        request = Request(self.base + "/api/new-game/validate-engine-inputs", data=json.dumps(payload).encode(), headers={"Content-Type": "application/json"}, method="POST")
+        with urlopen(request) as response:
+            result = json.load(response)
+        self.assertEqual(result["status"], "validated_not_started")
+        self.assertTrue(result["ready_for_simulation"])
+        self.assertFalse(result["simulation_started"])
+        self.assertEqual(result["driver_count"], 18)
+        self.assertEqual(result["grand_prix_count"], 18)
+
+    def test_engine_input_validation_endpoint_rejects_incomplete_payload(self):
+        request = Request(self.base + "/api/new-game/validate-engine-inputs", data=json.dumps({"schema_version": 1, "drivers": [], "rounds": []}).encode(), headers={"Content-Type": "application/json"}, method="POST")
+        with self.assertRaises(HTTPError) as caught:
+            urlopen(request)
+        self.assertEqual(caught.exception.code, 400)
+        self.assertEqual(json.loads(caught.exception.read())["error"], "invalid_new_game_input")
 
     def test_root_serves_existing_mobile_interface(self):
         with urlopen(self.base + "/") as response:
