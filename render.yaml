@@ -4,7 +4,7 @@ services:
     runtime: python
     plan: free
     region: frankfurt
-    buildCommand: python V116/prepare_runtime_v116.py && python -m compileall -q V111 V114 V115 V116 V117 V118 V119 V120 V122 V123 V126
+    buildCommand: python V116/prepare_runtime_v116.py && python -m compileall -q V111 V114 V115 V116 V117 V118 V119 V120 V122 V123 V126 V127
     startCommand: python V111/f1_web_service_v111.py
     healthCheckPath: /api/health
     autoDeploy: true
