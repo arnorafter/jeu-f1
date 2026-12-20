@@ -96,6 +96,26 @@ class V111WebServiceTests(unittest.TestCase):
             self.assertIn("api/new-game/circuits", html)
             self.assertIn("tyre_management", html)
 
+    def test_car_potential_endpoint_returns_selected_team_18_gp_matrix(self):
+        with urlopen(self.base + "/api/new-game/car-potential?team=Ferrari") as response:
+            data = json.load(response)
+        self.assertEqual(data["scope"], "static_engine_and_chassis_only")
+        self.assertEqual(data["team"], "Ferrari")
+        self.assertEqual(data["cell_count"], 18)
+        self.assertEqual(data["results"][0]["gp"], "Abu Dhabi")
+        self.assertAlmostEqual(data["results"][0]["car_gain_s_per_lap"], -0.01242325911705223, places=12)
+
+    def test_car_potential_endpoint_returns_all_108_cells_without_team_filter(self):
+        with urlopen(self.base + "/api/new-game/car-potential") as response:
+            data = json.load(response)
+        self.assertEqual(data["cell_count"], 108)
+        self.assertEqual(len(data["results"]), 108)
+
+    def test_car_potential_endpoint_rejects_unknown_team(self):
+        with self.assertRaises(HTTPError) as caught:
+            urlopen(self.base + "/api/new-game/car-potential?team=Lotus")
+        self.assertEqual(caught.exception.code, 400)
+
     def test_official_roster_endpoint_reads_committed_historical_archive(self):
         with urlopen(self.base + "/api/new-game/roster") as response:
             data = json.load(response)
