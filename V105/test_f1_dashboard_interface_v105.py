@@ -22,6 +22,12 @@ class V105DashboardInterfaceTests(unittest.TestCase):
         self.assertIn("row.elapsed_s", HTML)
         self.assertIn("Tours Safety Car :", HTML)
 
+    def test_team_management_view_uses_championship_data(self):
+        self.assertIn('data-tab="team"', HTML)
+        self.assertIn('id="teamSelect"', HTML)
+        self.assertIn('p.driver_championship.filter(x=>x.team===selectedTeam)', HTML)
+        self.assertIn('f1-manager-selected-team', HTML)
+
     def test_import_contract_fails_closed_on_inconsistent_data(self):
         self.assertIn("p.schema_version!==1", HTML)
         self.assertIn("p.driver_championship.length!==18", HTML)
