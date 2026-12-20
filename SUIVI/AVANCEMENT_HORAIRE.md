@@ -1039,3 +1039,53 @@ Ces mesures sont intégrées comme **références historiques et contexte ingén
 | Date/heure Europe/Paris | Cumul | Delta | Chantier / preuve |
 |---|---:|---:|---|
 | 20/12/2026 20h01 | 71 % | +0 pt | 179 tests verts ; Render live ; rafraîchissement du manifeste OpenF1 en cours |
+
+
+## Relevé horaire — 20 décembre 2026, 20h25 (Europe/Paris)
+
+**Progression globale cumulée : 71 % · delta de cette heure : +0 point.** Le jalon V123 reste le dernier gain de progression globale (+5 points). V124 est une livraison technique ciblée : extraction vérifiable des fenêtres Safety Car historiques ; aucun pourcentage supplémentaire n'est attribué avant raccordement effectif à l'orchestration GP.
+
+### Barre segmentée — cumul
+- Réalisé : **71 %** — vert `#00D65A`.
+- En cours / prochaine étape : **20 %** — bleu `#008CFF`.
+- Pas commencé : **9 %** — jaune `#FFE600`.
+- Delta nouveau prouvé : **+0 pt** (aucun segment pointillé).
+- Difficulté : orange `#FF7900` — rapprochement des archives historiques complémentaires.
+- Critique : rose `#FF35A8` — aucun blocage humain requis à cette étape.
+
+### État des quatre blocs
+| Bloc | État prouvé par les livrables | Avancement |
+|---|---|---:|
+| Moteur physique et voiture | V91/V101 exécutent la physique ; V124 ne modifie aucun paramètre physique. Raccordement de données de tours/relais réels à l'entrée moteur reste à réaliser. | Non chiffré |
+| Safety Car et orchestration | V124 extrait 7 fenêtres SC explicites sur 5 GP de la source 2024, exclut les messages VSC et fournit une conversion V99. Le plan automatique V98/V102 et son exécution orchestrée restent à raccorder. | Non chiffré |
+| Stratégies et week-ends | V123 fournit des références de relais, pneus, arrêts et météo ; génération de stratégie de production à poursuivre. | Non chiffré |
+| Interface et gestion de saison | V103/V104/V111/V113 conservent et affichent les références historiques ; aucun changement UI dans V124. | Non chiffré |
+
+Les quatre pourcentages par bloc restent non chiffrés : aucun registre exhaustif pondéré de tâches et critères d'acceptation n'est disponible. Le 71 % global est conservé sans extrapolation.
+
+### Correction de l'inventaire des archives
+Le bilan précédent « 16/18 disponibles » décrivait uniquement le rapprochement des meetings 2024 avec le calendrier de jeu ; il ne décrit pas l'ensemble des archives historiques. Le propriétaire du projet précise que l'inventaire global comprend **16 références 2024, 2 références de saisons antérieures et 2 références Monaco**. V124 traite actuellement l'archive 2024 seulement ; les sources antérieures et Monaco doivent être identifiées et fusionnées dans le manifeste avant toute affirmation de couverture historique totale. Les circuits ne sont donc pas déclarés manquants sur la seule base du fichier 2024.
+
+### Livraison V124 — extraction des fenêtres Safety Car réelles
+- Nouveau module `V124/f1_safety_car_reference_v124.py` : lit `race_control.json` et `laps.json`, dérive la distance depuis les tours observés, apparie les messages physiques explicites DEPLOYED / IN THIS LAP.
+- Les messages VSC sont exclus ; les séquences incomplètes ou ambiguës ne deviennent pas des intervalles.
+- Les intervalles produits sont convertibles en `SafetyCarIntervalV99` ; aucune probabilité, stratégie, décision de retardataires ou règle sportive n'est inférée.
+- Rapport généré et committé : `data/openf1-safety-car-reference-v124.json` — 16 sessions 2024 analysées, **7 fenêtres explicites réparties sur 5 GP**.
+- Tests V124 et génération du rapport validés par GitHub Actions : [run 50669472487](https://github.com/arnorafter/jeu-f1/actions/runs/50669472487).
+- Documentation : `V124/README_V124.md`.
+
+### Commits V124
+- Module : `15bcf93`.
+- Tests : `f995dee`, puis fixture complétée pour dériver le nombre de tours : `e558d16`.
+- Workflow : `4f333f1`.
+- Distance calculée à partir des tours observés : `af4b840`.
+- Documentation : `ad27b95`.
+- Rapport généré automatiquement : `data/openf1-safety-car-reference-v124.json` est présent sur `main`.
+
+### Chantier lancé et prochaine étape
+**Chantier lancé :** transformer les intervalles historiques V124 en plans de course V98/V102 pour chaque GP, avec validation des séquences et conservation des décisions de jeu déjà approuvées.  
+**Étape suivante :** intégrer l'adaptateur à la construction des plans GP V103, puis tester une course complète de bout en bout avec Safety Car active, sans VSC et sans modifier les règles figées.
+
+| Date/heure Europe/Paris | Cumul | Delta | Chantier / preuve |
+|---|---:|---:|---|
+| 20/12/2026 20h25 | 71 % | +0 pt | V124 : 7 fenêtres SC factuelles sur 5 GP ; tests + génération Actions run 50669472487 success ; sources antérieures/Monaco à fusionner |
