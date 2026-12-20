@@ -27,3 +27,8 @@ La livraison additive [V101](V101/README_V101.md) ajoute un point de décision S
 ## Plan Safety Car raccordé à la course
 
 La livraison additive [V102](V102/README_V102.md) transforme le plan de transitions V98 validé en état Safety Car actif à chaque frontière de tour du moteur V101. La régression globale GitHub Actions confirme **91 tests réussis** ([run 57](https://github.com/arnorafter/jeu-f1/actions/runs/50647487189)). Les limites physiques non couvertes (compression spatiale, vitesse de Safety Car et géométrie des relances) restent explicitement hors périmètre de cette livraison.
+
+
+## Safety Car reliée au championnat
+
+La version additive [V103](V103/README_V103.md) relie le résultat V102 à la classification V95 puis aux classements pilotes et constructeurs V96. Chaque Grand Prix conserve la préparation véhicule V92 et la validation pneus V94. La régression CI V103 doit terminer avant validation de cette livraison.
