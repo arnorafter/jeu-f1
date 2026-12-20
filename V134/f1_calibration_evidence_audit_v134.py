@@ -18,7 +18,7 @@ _EVIDENCE = {
         "aggregated_only_circuits": ["Bahreïn", "Silverstone", "Belgique"],
         "continuous_telemetry_missing_circuits": ["Hockenheim", "Nürburgring"],
         "archive_notes": [
-            "The archive folder named austin is Miami, not Austin/COTA, and is excluded.",
+            "The initial TELEMETRIE archive folder named austin is Miami and is excluded; the v9 DONNEES archive austin folder is the correct Austin/COTA qualifying session and is retained.",
             "The merged raw car_data coverage is 13 unique circuits.",
             "Bahrain is completed from a separate existing workbook; it is not in the v9 raw archive.",
         ],
