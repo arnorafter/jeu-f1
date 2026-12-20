@@ -1,0 +1,90 @@
+"""V118 — evidence-based readiness audit for new-season generation.
+
+V118 deliberately does not invent lap times, race distances, fuel loads,
+setup optima, weather, or pit strategies. It reports what is actually
+available and what still needs an approved source before V117 can be fed.
+"""
+from __future__ import annotations
+
+from typing import Any
+
+from V114.f1_new_game_setup_v114 import OFFICIAL_GPS, OFFICIAL_TEAMS, load_official_roster_v114
+from V115.f1_simplified_circuit_geometry_v115 import load_simplified_circuit_geometry_v115
+from V116.f1_simplified_engine_inputs_v116 import (
+    build_all_simplified_circuit_profiles_v116,
+    load_driver_profiles_v116,
+)
+
+SETUP_PARAMETERS_V118 = (
+    "front_wing", "rear_wing", "ride_height", "engine_race_mode",
+    "engine_qualifying_mode", "suspension", "brake_balance", "differential",
+)
+
+
+def _item(key: str, label: str, status: str, source: str, detail: str) -> dict[str, str]:
+    return {"key": key, "label": label, "status": status, "source": source, "detail": detail}
+
+
+def build_new_game_readiness_v118() -> dict[str, Any]:
+    """Return a deterministic audit; never fills missing game inputs with guesses."""
+    roster = load_official_roster_v114()
+    geometry = load_simplified_circuit_geometry_v115()
+    drivers = load_driver_profiles_v116()
+    circuits = build_all_simplified_circuit_profiles_v116()
+
+    if len(roster) != 18 or len(drivers) != 18:
+        raise ValueError("V118 official roster/profile count must be exactly 18")
+    if len({row["driver"] for row in roster}) != 18:
+        raise ValueError("V118 official roster contains duplicate drivers")
+    if {row["team"] for row in roster} != set(OFFICIAL_TEAMS):
+        raise ValueError("V118 roster does not match the six validated teams")
+    if len(geometry) != 18 or len(circuits) != 18:
+        raise ValueError("V118 requires 18 geometry and engine circuit profiles")
+    if tuple(item["gp"] for item in geometry) != OFFICIAL_GPS:
+        raise ValueError("V118 circuit geometry order differs from the validated calendar")
+
+    checks = [
+        _item("roster_calendar", "Pilotes et calendrier", "available",
+              "Roster officiel V53 + calendrier V114",
+              "18 pilotes, 6 écuries, 3 pilotes par écurie et 18 GP dans l'ordre validé."),
+        _item("circuit_geometry", "Géométrie des circuits", "partial",
+              "Classeur de calibration — géométrie V115",
+              "18 longueurs et répartitions géométriques disponibles ; les facteurs physiques V40 à 1.0 sont des simplifications neutres, pas des mesures."),
+        _item("car_potential", "Potentiel moteur et châssis", "partial",
+              "Référentiel figé SPECIFICATIONS/MOTEUR_CHASSIS_REFERENCE_UNIQUE.md",
+              "Notes et coefficients de référence documentés ; la matrice complète des poids normalisés par GP doit être fournie au runtime avant calcul automatique des chronos."),
+        _item("base_pace", "Chronos de base et rythme pilote", "missing",
+              "Aucune calibration approuvée raccordée au générateur",
+              "Aucun chrono de base par voiture ni règle validée de conversion pilote/voiture en secondes n'est généré."),
+        _item("race_distance", "Distance et nombre de tours", "missing",
+              "Règle de distance par GP non intégrée",
+              "Les 18 circuits sont connus, mais aucun nombre de tours de course approuvé n'est disponible pour construire les 18 plans."),
+        _item("fuel", "Carburant et consommation", "missing",
+              "Calibration carburant non approuvée pour la génération",
+              "Les traces historiques de simulation ne sont pas traitées comme des valeurs par défaut ; charge initiale et consommation par GP restent à raccorder."),
+        _item("settings", "Réglages de la voiture", "missing",
+              "Contrat des 8 paramètres validé ; table d'optima non raccordée",
+              "Les huit paramètres officiels sont identifiés, mais les valeurs optimales propres à chaque GP et leurs plages ingénieur ne sont pas générées."),
+        _item("tyre_strategy", "Pneus et stratégie", "partial",
+              "Validation sèche V94 / constructeur V117",
+              "La validation d'un plan slick explicite existe ; l'allocation et les arrêts ne sont pas générés automatiquement. La physique intermédiaire/pluie reste hors intégration."),
+        _item("weather_safety_car", "Météo et Safety Car", "partial",
+              "Entrées explicites V117 / orchestration V98-V103",
+              "Le constructeur accepte des plans explicites ; aucun calendrier météo ou événementiel de saison n'est inventé."),
+    ]
+    missing = [entry["key"] for entry in checks if entry["status"] == "missing"]
+    partial = [entry["key"] for entry in checks if entry["status"] == "partial"]
+    return {
+        "schema_version": 1, "audit_version": "V118",
+        "ready_for_simulation": False, "simulation_started": False,
+        "driver_count": len(roster), "team_count": len(OFFICIAL_TEAMS),
+        "grand_prix_count": len(geometry), "setup_parameters": list(SETUP_PARAMETERS_V118),
+        "checks": checks, "missing_categories": missing, "partial_categories": partial,
+        "generation_policy": "fail_closed_no_unapproved_defaults",
+        "message": ("Le roster et le calendrier sont prêts. La génération complète de saison "
+                    "reste verrouillée tant que les données de chronos, distances, carburant "
+                    "et réglages ne disposent pas de sources approuvées."),
+    }
+
+
+__all__ = ["SETUP_PARAMETERS_V118", "build_new_game_readiness_v118"]
