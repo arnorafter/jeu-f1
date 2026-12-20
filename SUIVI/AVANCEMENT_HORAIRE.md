@@ -1453,3 +1453,17 @@ La régression générale V86 du même commit (run 50672438443) est maintenant t
 La régression V86 a terminé avec succès : [run 50672438443](https://github.com/arnorafter/jeu-f1/actions/runs/50672438443), commit testé 6ff5b92cc63ac8af4b8148d9b03cd7f262c2f413. La nouvelle validation 18 manches V127 et la régression historique globale sont donc toutes deux vertes.
 
 **Cumul : 71 % · delta : +0 point.** La couverture technique est confirmée ; les règles de génération d'incidents et de décision Safety Car de production restent à valider avant toute activation.
+
+
+## Projet F1 — 2026 12 20 — 21h03 — Source V120 raccordée au chronométrage
+
+- V92 utilise désormais le référentiel JSON V120 comme source de vérité pour le gain moteur/châssis. Le chargement par GP récupère les six écuries en une seule lecture et applique chaque gain une seule fois au temps de base.
+- Contrôle croisé : les 108 cellules (18 GP × 6 écuries) concordent entre V92 et V120 ; le test dédié est inclus dans la régression complète.
+- Régression V86 : 188 tests réussis. Suite V124/V126/V127 : 27 tests réussis.
+- Le test d'intégration QA V127 exécute les 18 GP du calendrier avec 18 voitures et 6 écuries, puis agrège les championnats pilotes et constructeurs. Chaque course QA est limitée à 5 tours avec profil simplifié ; ce n'est pas le championnat réel à distance complète.
+- V118 est corrigé : le potentiel voiture est bien raccordé via V92/V103. Les blocages de production restants sont le chrono de base et sa conversion pilote, les distances/tours de course, les charges/consommation de carburant et les optima de réglage.
+- Aucune règle ni aucun coefficient validé n'a été modifié. Le coefficient pilote 0,05 s/point reste une hypothèse provisoire, non activée.
+- Render : le service reste sain sur le dernier déploiement live. Le déploiement contenant l'alignement V120/V92 est en attente derrière une mise à jour Render précédente ; aucune action utilisateur n'est requise.
+- Avancement global maintenu à 71 % : cette étape fiabilise le raccordement des données mais ne lève pas encore les blocages de lancement réel.
+- CI : https://github.com/arnorafter/jeu-f1/actions/runs/50673232361
+- CI V127 : https://github.com/arnorafter/jeu-f1/actions/runs/50673232333
