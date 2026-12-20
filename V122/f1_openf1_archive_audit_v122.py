@@ -15,7 +15,7 @@ GAME_CALENDAR = [
     ("Mexico", ("mexico", "hermanos rodriguez")),
     ("Canada", ("canada", "canadian", "montreal", "gilles villeneuve")),
     ("Brazil", ("brazil", "brazilian", "sao paulo", "interlagos")),
-    ("Australia", ("australia", "melbourne", "albert park")),
+    ("Australia", ("australia", "australian", "melbourne", "albert park")),
     ("Great Britain", ("great britain", "british", "silverstone")),
     ("Monza", ("italian", "monza")),
     ("Imola", ("emilia romagna", "imola")),
