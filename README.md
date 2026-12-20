@@ -47,3 +47,8 @@ La version additive [V105](V105/README_V105.md) ajoute une première interface w
 ## Application installable et hors ligne
 
 La livraison additive [V106](V106/README_V106.md) transforme le tableau de bord en application web progressive : installation depuis le navigateur, icône dédiée, cache hors ligne et mémorisation locale du dernier championnat importé. Les ressources PWA sont hébergées à côté de l'interface V105.
+
+
+## Classements détaillés par Grand Prix
+
+L'interface [V105](V105/index.html) permet maintenant de déplier chaque Grand Prix et de consulter son classement complet de 18 voitures, les temps, les points et les informations Safety Car. L'amélioration est documentée dans [V107](V107/README_V107.md).
