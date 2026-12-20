@@ -145,6 +145,28 @@ class V111WebServiceTests(unittest.TestCase):
         self.assertEqual(result["driver_count"], 18)
         self.assertEqual(result["grand_prix_count"], 18)
 
+    def test_run_season_endpoint_executes_and_publishes_all_18_grands_prix(self):
+        payload = synthetic_complete_input()
+        request = Request(self.base + "/api/new-game/run-season", data=json.dumps(payload).encode(), headers={"Content-Type": "application/json"}, method="POST")
+        with urlopen(request) as response:
+            result = json.load(response)
+        self.assertEqual(result["status"], "completed")
+        self.assertTrue(result["simulation_started"])
+        self.assertEqual(result["completed_grands_prix"], 18)
+        self.assertEqual(result["driver_count"], 18)
+        self.assertEqual(len(result["grand_prix_order"]), 18)
+        saved = json.loads(self.file.read_text(encoding="utf-8"))
+        self.assertEqual(saved["completed_grands_prix"], 18)
+
+    def test_run_season_endpoint_preserves_existing_season(self):
+        self.file.write_text('{"previous_season":true}', encoding="utf-8")
+        payload = synthetic_complete_input()
+        request = Request(self.base + "/api/new-game/run-season", data=json.dumps(payload).encode(), headers={"Content-Type": "application/json"}, method="POST")
+        with self.assertRaises(HTTPError) as caught:
+            urlopen(request)
+        self.assertEqual(caught.exception.code, 409)
+        self.assertEqual(json.loads(self.file.read_text(encoding="utf-8")), {"previous_season": True})
+
     def test_engine_input_validation_endpoint_rejects_incomplete_payload(self):
         request = Request(self.base + "/api/new-game/validate-engine-inputs", data=json.dumps({"schema_version": 1, "drivers": [], "rounds": []}).encode(), headers={"Content-Type": "application/json"}, method="POST")
         with self.assertRaises(HTTPError) as caught:
