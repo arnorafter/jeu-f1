@@ -15,6 +15,7 @@ from urllib.parse import urlparse
 ROOT = Path(__file__).resolve().parents[1]
 WEB_ROOT = ROOT / "V105"
 SEASON_FILE = Path(os.environ.get("F1_SEASON_FILE", str(ROOT / "V111" / "data" / "season.json")))
+NEW_GAME_FILE = ROOT / "V113" / "new_game.html"
 
 
 def validate_dashboard(payload: object) -> dict:
@@ -83,6 +84,17 @@ class F1Handler(SimpleHTTPRequestHandler):
 
     def do_GET(self):
         path = urlparse(self.path).path
+        if path == "/new-game":
+            if not NEW_GAME_FILE.is_file():
+                return self._json(503, {"error": "configuration_screen_unavailable"})
+            body = NEW_GAME_FILE.read_bytes()
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Content-Length", str(len(body)))
+            self.send_header("Cache-Control", "no-store")
+            self.end_headers()
+            self.wfile.write(body)
+            return
         if path == "/api/health":
             return self._json(200, {"status": "ok", "service": "f1-manager-v111"})
         if path == "/api/season":
