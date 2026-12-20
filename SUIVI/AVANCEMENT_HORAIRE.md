@@ -1,6 +1,6 @@
 # Jeu F1 — tableau de bord
 
-Dernier relevé vérifié : **20 décembre 2026 — 20h49 (Europe/Paris)**  
+Dernier relevé vérifié : **20 décembre 2026 — 20h52 (Europe/Paris)**  
 Branche : `main`.
 
 ## Avancement global
@@ -1342,3 +1342,34 @@ Preuves :
 | Date/heure Europe/Paris | Cumul | Delta | Chantier / preuve |
 |---|---:|---:|---|
 | 20/12/2026 20h49 | 71 % | +0 pt | UI références historiques 40/39/1 ; V86 regression success ; Render commit 91f6 live |
+
+
+## Relevé horaire — 20 décembre 2026, 20h52 (Europe/Paris)
+
+**Avancement global cumulé : 71 % · delta de cette heure : +0 point.** Le raccordement V127 progresse techniquement, mais aucun gain global n'est comptabilisé tant que le générateur et les critères de décision Safety Car de production ne sont pas définis et validés. Les tests de contrat ne constituent pas une règle de jeu.
+
+**Barre segmentée :** 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩░░░░░░░
+- Vert #00D65A : 71 % réalisés.
+- Bleu #008CFF : intégration V127 / contexte physique complet en cours.
+- Jaune #FFE600 : générateur et politique de production, intégration finale de la saison et autres fonctions restantes.
+- Orange #FF7900 : critères sportifs de déclenchement encore à concevoir et valider ; aucune action utilisateur requise à ce stade.
+- Rose #FF35A8 : aucun blocage critique humain identifié.
+- Delta pointillé : **+0 pt** (aucun gain global nouveau acquis).
+
+### Chantier réellement livré
+V127 enrichit le point de décision de chaque tour avec les sorties réelles du tour précédent : classement, journal physique des 18 voitures et événements de stands, ainsi que l'état Safety Car précédent. V127 garde obligatoires la source d'incidents et la politique Safety Car fournies par l'appelant. Le pont V127 de saison relie la préparation voiture V92, la validation pneus V94, la décision V126, le classement V95 et le championnat V96, sans modifier les règles ni les coefficients validés.
+
+### Commits et tests
+- V127 saison + contexte physique : [run 50672085483](https://github.com/arnorafter/jeu-f1/actions/runs/50672085483), **26 tests réussis**, conclusion success, commit testé  a52551596fd00b8b9bf314f44dde974653949ce1.
+- Le premier workflow V127 contexte complet a révélé un PYTHONPATH incomplet pour les dépendances V92/V93/V94/V95/V96. La correction est committée dans [347812c](https://github.com/arnorafter/jeu-f1/commit/347812c3f5c1319264768224591945fcfed79772) ; la nouvelle exécution reste à confirmer.
+- Le workflow V127 saison inclut maintenant le test de contexte physique. Les corrections successives de test et le dernier état de main sont à vérifier dans les runs déclenchés après ce relevé.
+- Le build Render compile désormais V127 en plus des versions précédentes ; le statut de déploiement du dernier commit reste à confirmer.
+
+### État par bloc
+Les ratios par bloc restent **non calculés** : aucun registre exhaustif pondéré de tâches et critères d'acceptation n'est encore validé pour produire ces pourcentages sans estimation arbitraire. Les quatre chantiers suivis restent : moteur / voiture ; Safety Car / contrôle ; stratégies / week-ends ; saison / interface.
+
+**Prochaine action :** terminer la validation CI du contexte V127 sur la tête courante de main, puis concevoir le générateur d'incidents et la politique de production séparément, sans activer de règle non validée.
+
+| Date/heure Europe/Paris | Cumul | Delta | Chantier / preuve |
+|---|---:|---:|---|
+| 20/12/2026 20h52 | 71 % | +0 pt | V127 contexte physique + pont saison ; run 50672085483, 26/26 tests success ; workflow contexte complet corrigé, validation courante à confirmer |
