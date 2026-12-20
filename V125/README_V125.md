@@ -1,27 +1,52 @@
-# V125 — Safety Car QA scenarios and historical reference separation
+# V125 — scénarios Safety Car synthétiques pour la QA moteur
 
-## Non-negotiable data boundary
+## Frontière historique / jeu
 
-**Historical Safety Cars from V124 are test/reference observations only. They are never replayed as game events.** V125's historical loader exposes read-only samples for aggregate QA and calibration analysis. It deliberately has no method to convert a historical sample into V98/V102/V103 production inputs.
+Les événements OpenF1 extraits par V124 restent des observations historiques
+en lecture seule dans data/openf1-safety-car-reference-v124.json. Ils ne sont
+jamais rejoués comme événements d'une partie, et V125 ne fournit aucun
+convertisseur de ces tours historiques vers V98/V102/V103.
 
-The 2024 deployment laps, call-in laps, durations and incident IDs must not be copied into a playable season. No player-facing calendar or production game configuration may import the V124 event list.
+Les fréquences, tours de déploiement, tours de rentrée et durées observés
+peuvent servir à des comparaisons agrégées ultérieures. Ils ne constituent
+ni des probabilités de jeu ni des règles de déclenchement.
 
-## Synthetic engine QA
+## QA moteur synthétique
 
-The V125 bridge creates reproducible synthetic Safety Car scenarios from a seed and runs them through V102 for engine regression. Different seeds produce different deployment/duration combinations. The sampling is uniform test-fixture generation only; it is **not** a proposed game probability model and is not calibrated to historical frequency. The fixture reserves distinct deployment, queue, call-in and restart laps so it exercises the current V98 state sequence.
+Le module f1_safety_car_plan_bridge_v125.py crée des scénarios Safety Car
+synthétiques et reproductibles à partir d'une graine. Les scénarios varient
+d'une graine à l'autre et sont exécutés dans V102 sur les 18 voitures afin
+de vérifier le chemin physique déjà pris en charge.
 
-This test harness is not called by the production season builder. It must not be enabled as a gameplay default.
+L'échantillonnage uniforme est uniquement un générateur de fixtures de test.
+Ce n'est pas une calibration historique, un modèle de fréquence, un réglage
+de production ou une fonction appelée par le constructeur de saison.
 
-## Production behavior still to design
+Le test valide notamment :
+- la reproductibilité d'une graine identique ;
+- la variation entre graines différentes ;
+- l'exécution sur 18 voitures et la conservation des traces physiques ;
+- l'absence de mutation de la configuration source ;
+- le rejet des courses trop courtes pour les transitions V98 ;
+- le fait que la libération des retardataires n'est pas présentée comme un
+  comportement physique déjà implémenté.
 
-The actual game needs a separate incident/event model that decides whether an incident warrants a Safety Car during the race, using game-state inputs and approved game rules. Historical samples can later inform aggregate plausibility checks, never event-by-event replay. No probability, incident threshold or new sporting rule is introduced by V125.
+## Comportement de production restant à concevoir
 
-V102 currently activates the Safety Car physics flag for supplied lap intervals. It does not yet implement full field compression, Safety Car vehicle pace, overtaking geometry or restart reordering. The QA tests validate the existing supported behavior only.
+Un moteur d'incidents autonome devra décider pendant la course si un incident
+déclenche une Safety Car, selon l'état de la course et des règles propres au
+jeu qui restent à définir et valider. Les historiques pourront comparer des
+distributions agrégées, jamais imposer un incident ou un tour à une partie.
 
-## Tests
+V102 active actuellement le drapeau Safety Car dans les effets déjà existants.
+La compression du peloton, la vitesse propre de la Safety Car, la géométrie
+des dépassements et le réordonnancement physique au restart restent à développer.
 
-```bash
-PYTHONPATH=runtime:V91:V92:V94:V95:V96:V98:V99:V101:V102:V103:V124:V125 python -m unittest discover -s V125 -p "test_*.py" -v
-```
+## Vérification
 
-Workflow: `.github/workflows/v125-safety-car-engine-bridge.yml`.
+Workflow : .github/workflows/v125-safety-car-engine-bridge.yml
+
+- V124 extraction : 4 tests réussis.
+- V125 QA moteur : 6 tests réussis, dont une course de 18 voitures exécutée
+  sur 20 tours (360 lignes de journal physique).
+- GitHub Actions : run 50670829727, conclusion success.
