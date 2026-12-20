@@ -28,3 +28,11 @@ V111 héberge le tableau de bord et prépare son alimentation. L'interface de
 création de partie, la construction des plans GP à partir de choix joueur,
 l'écriture durable des sauvegardes et la simulation déclenchée par l'utilisateur
 restent des étapes ultérieures.
+
+
+## Validation renforcée (V112)
+
+Le validateur d'API rejette maintenant explicitement les totaux NaN/Infinity,
+les temps de course non finis, les lignes de classement mal formées et les
+structures Safety Car incorrectes. Il ne modifie aucun calcul de course ni
+aucune règle sportive. Les tests de non-régression couvrent ces entrées.
