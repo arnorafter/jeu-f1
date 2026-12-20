@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "V122/**"
+      - "data/openf1-race-2024.zip"
       - ".github/workflows/v122-openf1-archive-audit.yml"
   workflow_dispatch:
 
