@@ -1,0 +1,269 @@
+{
+  "schema": "jeu-f1-safety-car-reference-v124",
+  "source": "OpenF1 archived race-control messages",
+  "source_year": 2024,
+  "usage_policy": "factual candidate intervals only; no probability or game-rule inference",
+  "grand_prix": [
+    {
+      "gp": "Abu Dhabi",
+      "sessions": [
+        {
+          "session_key": "9662",
+          "race_laps": 58,
+          "race_control_rows": 131,
+          "safety_car_windows": [],
+          "unpaired_safety_car_messages": 0
+        }
+      ]
+    },
+    {
+      "gp": "Mexico",
+      "sessions": [
+        {
+          "session_key": "9625",
+          "race_laps": 71,
+          "race_control_rows": 120,
+          "safety_car_windows": [
+            {
+              "start_lap": 1,
+              "end_lap": 6,
+              "source_session_key": "9625",
+              "incident_id": "openf1-9625-sc-1",
+              "deployment_message": "SAFETY CAR DEPLOYED",
+              "call_in_message": "SAFETY CAR IN THIS LAP"
+            }
+          ],
+          "unpaired_safety_car_messages": 0
+        }
+      ]
+    },
+    {
+      "gp": "Canada",
+      "sessions": [
+        {
+          "session_key": "9531",
+          "race_laps": 70,
+          "race_control_rows": 130,
+          "safety_car_windows": [
+            {
+              "start_lap": 25,
+              "end_lap": 29,
+              "source_session_key": "9531",
+              "incident_id": "openf1-9531-sc-1",
+              "deployment_message": "SAFETY CAR DEPLOYED",
+              "call_in_message": "SAFETY CAR IN THIS LAP"
+            },
+            {
+              "start_lap": 54,
+              "end_lap": 58,
+              "source_session_key": "9531",
+              "incident_id": "openf1-9531-sc-2",
+              "deployment_message": "SAFETY CAR DEPLOYED",
+              "call_in_message": "SAFETY CAR IN THIS LAP"
+            }
+          ],
+          "unpaired_safety_car_messages": 1
+        }
+      ]
+    },
+    {
+      "gp": "Brazil",
+      "sessions": [
+        {
+          "session_key": "9636",
+          "race_laps": 69,
+          "race_control_rows": 111,
+          "safety_car_windows": [
+            {
+              "start_lap": 39,
+              "end_lap": 42,
+              "source_session_key": "9636",
+              "incident_id": "openf1-9636-sc-1",
+              "deployment_message": "SAFETY CAR DEPLOYED",
+              "call_in_message": "SAFETY CAR IN THIS LAP"
+            }
+          ],
+          "unpaired_safety_car_messages": 1
+        }
+      ]
+    },
+    {
+      "gp": "Australia",
+      "sessions": [
+        {
+          "session_key": "9488",
+          "race_laps": 58,
+          "race_control_rows": 84,
+          "safety_car_windows": [],
+          "unpaired_safety_car_messages": 0
+        }
+      ]
+    },
+    {
+      "gp": "Silverstone",
+      "sessions": [
+        {
+          "session_key": "9558",
+          "race_laps": 52,
+          "race_control_rows": 110,
+          "safety_car_windows": [],
+          "unpaired_safety_car_messages": 0
+        }
+      ]
+    },
+    {
+      "gp": "Monza",
+      "sessions": [
+        {
+          "session_key": "9590",
+          "race_laps": 53,
+          "race_control_rows": 61,
+          "safety_car_windows": [],
+          "unpaired_safety_car_messages": 0
+        }
+      ]
+    },
+    {
+      "gp": "Imola",
+      "sessions": [
+        {
+          "session_key": "9515",
+          "race_laps": 63,
+          "race_control_rows": 100,
+          "safety_car_windows": [],
+          "unpaired_safety_car_messages": 0
+        }
+      ]
+    },
+    {
+      "gp": "Espagne",
+      "sessions": [
+        {
+          "session_key": "9539",
+          "race_laps": 66,
+          "race_control_rows": 107,
+          "safety_car_windows": [],
+          "unpaired_safety_car_messages": 0
+        }
+      ]
+    },
+    {
+      "gp": "Autriche",
+      "sessions": [
+        {
+          "session_key": "9550",
+          "race_laps": 72,
+          "race_control_rows": 125,
+          "safety_car_windows": [],
+          "unpaired_safety_car_messages": 0
+        }
+      ]
+    },
+    {
+      "gp": "Hockenheim",
+      "sessions": []
+    },
+    {
+      "gp": "Nürburgring",
+      "sessions": []
+    },
+    {
+      "gp": "Zandvoort",
+      "sessions": [
+        {
+          "session_key": "9582",
+          "race_laps": 72,
+          "race_control_rows": 84,
+          "safety_car_windows": [],
+          "unpaired_safety_car_messages": 0
+        }
+      ]
+    },
+    {
+      "gp": "Japon",
+      "sessions": [
+        {
+          "session_key": "9496",
+          "race_laps": 53,
+          "race_control_rows": 70,
+          "safety_car_windows": [],
+          "unpaired_safety_car_messages": 1
+        }
+      ]
+    },
+    {
+      "gp": "Belgique",
+      "sessions": [
+        {
+          "session_key": "9574",
+          "race_laps": 44,
+          "race_control_rows": 23,
+          "safety_car_windows": [],
+          "unpaired_safety_car_messages": 0
+        }
+      ]
+    },
+    {
+      "gp": "Bahreïn",
+      "sessions": [
+        {
+          "session_key": "9472",
+          "race_laps": 57,
+          "race_control_rows": 71,
+          "safety_car_windows": [],
+          "unpaired_safety_car_messages": 0
+        }
+      ]
+    },
+    {
+      "gp": "États-Unis",
+      "sessions": [
+        {
+          "session_key": "9617",
+          "race_laps": 56,
+          "race_control_rows": 120,
+          "safety_car_windows": [
+            {
+              "start_lap": 3,
+              "end_lap": 5,
+              "source_session_key": "9617",
+              "incident_id": "openf1-9617-sc-1",
+              "deployment_message": "SAFETY CAR DEPLOYED",
+              "call_in_message": "SAFETY CAR IN THIS LAP"
+            }
+          ],
+          "unpaired_safety_car_messages": 0
+        }
+      ]
+    },
+    {
+      "gp": "Chine",
+      "sessions": [
+        {
+          "session_key": "9673",
+          "race_laps": 56,
+          "race_control_rows": 58,
+          "safety_car_windows": [
+            {
+              "start_lap": 23,
+              "end_lap": 26,
+              "source_session_key": "9673",
+              "incident_id": "openf1-9673-sc-1",
+              "deployment_message": "SAFETY CAR DEPLOYED",
+              "call_in_message": "SAFETY CAR IN THIS LAP"
+            },
+            {
+              "start_lap": 27,
+              "end_lap": 31,
+              "source_session_key": "9673",
+              "incident_id": "openf1-9673-sc-2",
+              "deployment_message": "SAFETY CAR DEPLOYED",
+              "call_in_message": "SAFETY CAR IN THIS LAP"
+            }
+          ],
+          "unpaired_safety_car_messages": 5
+        }
+      ]
+    }
+  ]
+}
