@@ -128,11 +128,19 @@ def build_safety_car_reference_v124(archive_path: str | Path) -> dict[str, Any]:
             for item in selected:
                 session = item.get("session", {})
                 key = session.get("session_key")
-                race_laps = session.get("total_laps")
-                if not isinstance(race_laps, int) or race_laps < 2:
-                    # No trustworthy race distance: preserve messages but do not
-                    # create a schedule that could be passed to the engine.
-                    race_laps = None
+                # OpenF1 session metadata does not consistently publish total_laps.
+                # Derive the bound from the observed lap endpoint, not a calendar guess.
+                try:
+                    lap_rows = json.loads(archive.read(f"data/{key}/laps.json"))
+                except KeyError:
+                    lap_rows = []
+                if not isinstance(lap_rows, list):
+                    raise ValueError(f"Malformed OpenF1 archive member: data/{key}/laps.json")
+                observed_laps = [
+                    _lap(row) for row in lap_rows
+                    if isinstance(row, dict) and _lap(row) is not None
+                ]
+                race_laps = max(observed_laps, default=None)
                 member = f"data/{key}/race_control.json"
                 try:
                     rows = json.loads(archive.read(member))
