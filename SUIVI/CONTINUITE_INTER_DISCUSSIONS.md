@@ -47,6 +47,8 @@ dans une nouvelle conversation ChatGPT.
   calendrier approuvé de 18 GP ; aucune donnée ne permet d'inférer des secteurs
   ou une télémétrie continue. Ces données ne peuvent calibrer la physique ni
   modifier les règles/coefficients.
+- L'API V111 expose maintenant `/api/new-game/legacy-reference` en lecture seule ; l'écran V113 affiche 40 résultats de qualification, 39 temps mesurés et 1 temps manquant conservé sans reconstruction. Les fiches Hockenheim/Nürburgring affichent les chronos mesurés par rapport aux lignes de qualification.
+- La mise à jour UI du commit 91f6a293c6e683084c95e77b62c57e399e65f778 a passé la régression V86 dependency regression (run 50671668584, success) et a été déployée sur Render.
 - Le workflow V126 le plus récent a confirmé 13/13 tests réussis, run
   https://github.com/arnorafter/jeu-f1/actions/runs/50671507570 ; le job a
   testé le checkout main 525c0179c2307f095bab193f71f8a13dad6317e4. Le test
