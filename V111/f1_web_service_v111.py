@@ -277,9 +277,16 @@ class F1Handler(SimpleHTTPRequestHandler):
                 })
             except (OSError, ValueError, KeyError, json.JSONDecodeError) as error:
                 return self._json(503, {"error": "legacy_reference_unavailable", "message": str(error)})
+        if path == "/api/new-game/portion-alignment-multi-audit":
+            try:
+                from V136.f1_multi_circuit_portion_alignment_audit_v136 import build_multi_circuit_portion_alignment_audit_v136
+                return self._json(200, build_multi_circuit_portion_alignment_audit_v136())
+            except (OSError, ValueError, KeyError, TypeError) as error:
+                return self._json(503, {"error": "multi_circuit_alignment_audit_unavailable", "message": str(error)})
         if path == "/api/new-game/portion-alignment-pilot":
             try:
                 from V135.f1_cota_portion_alignment_pilot_v135 import build_cota_portion_alignment_pilot_v135
+                from V136.f1_multi_circuit_portion_alignment_audit_v136 import build_multi_circuit_portion_alignment_audit_v136
                 return self._json(200, build_cota_portion_alignment_pilot_v135())
             except (OSError, ValueError, KeyError, TypeError) as error:
                 return self._json(503, {"error": "portion_alignment_pilot_unavailable", "message": str(error)})
@@ -361,6 +368,7 @@ class F1Handler(SimpleHTTPRequestHandler):
                                           "Réglages et pilote non encore raccordés.")
                 report["calibration_evidence"] = build_calibration_evidence_audit_v134()
                 report["cota_alignment_pilot"] = build_cota_portion_alignment_pilot_v135()
+                report["multi_circuit_alignment_audit"] = build_multi_circuit_portion_alignment_audit_v136()
                 report["production_generation"]["ready"] = False
                 report["production_generation"]["generated"] = False
                 report["production_generation"]["simulation_started"] = False
