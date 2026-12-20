@@ -1,19 +1,18 @@
-import unittest
-from dataclasses import replace
-from pathlib import Path
 import csv
+import unittest
+from pathlib import Path
 
 from f1_driver_ai_v51 import DriverProfileV51
 from f1_integrated_race_engine_v91 import RaceCarV91, RaceConfigV91, PitPlanV91
 from f1_race_physics_v40 import CircuitProfile, Weather
-from f1_safety_car_reference_v124 import SafetyCarWindowV124
-from f1_safety_car_plan_bridge_v125 import build_historical_safety_car_plan_v125
-from f1_safety_car_live_plan_v102 import run_planned_safety_car_race_v102
-from f1_safety_car_season_v103 import GrandPrixPlanV103, run_safety_car_season_v103
-from f1_safety_car_plan_bridge_v125 import attach_historical_safety_car_to_gp_v125
+from f1_safety_car_plan_bridge_v125 import (
+    build_synthetic_safety_car_scenario_v125,
+    run_synthetic_safety_car_scenario_v125,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 ROSTER = ROOT / "V91" / "V53_official_driver_roster.csv"
+
 
 def cars():
     with ROSTER.open(encoding="utf-8-sig", newline="") as source:
@@ -27,10 +26,11 @@ def cars():
         for i, row in enumerate(rows, 1)
     )
 
+
 def config(grid, laps=20):
     return RaceConfigV91(
         race_laps=laps,
-        circuit=CircuitProfile("V125 synthetic bridge test", 5.0),
+        circuit=CircuitProfile("V125 synthetic QA circuit", 5.0),
         weather=Weather(air_temp_c=22.0, track_temp_c=30.0),
         pit_lane_loss_s=18.0,
         safety_car_laps=(),
@@ -38,108 +38,58 @@ def config(grid, laps=20):
         seed=20261220,
     )
 
-def window(start=4, end=7):
-    return SafetyCarWindowV124(
-        start, end, "session-2024-01", "openf1-test-sc-1",
-        "SAFETY CAR DEPLOYED", "SAFETY CAR IN THIS LAP",
-    )
 
-class V125HistoricalSafetyCarBridgeTests(unittest.TestCase):
-    def test_builds_exact_v99_schedule_and_v98_plan(self):
+class V125SyntheticSafetyCarScenarioTests(unittest.TestCase):
+    def test_seed_replays_same_test_scenario(self):
         grid = cars()
-        source = config(grid)
-        result = build_historical_safety_car_plan_v125(
-            source, window(4, 7), queue_lap=5, release_lapped_cars=False
-        )
-        self.assertEqual(result.config.safety_car_laps, (4, 5, 6, 7))
-        self.assertEqual(
-            (result.plan.deploy_lap, result.plan.queue_lap,
-             result.plan.call_in_lap, result.plan.restart_lap),
-            (4, 5, 7, 8),
-        )
-        self.assertFalse(result.plan.release_lapped_cars)
-        self.assertEqual(result.source_incident_id, "openf1-test-sc-1")
-        self.assertEqual(source.safety_car_laps, ())
+        cfg = config(grid)
+        a = build_synthetic_safety_car_scenario_v125(cfg, seed=1234)
+        b = build_synthetic_safety_car_scenario_v125(cfg, seed=1234)
+        self.assertEqual(a.plan, b.plan)
+        self.assertEqual(a.config.safety_car_laps, b.config.safety_car_laps)
+        self.assertIn("QA scenario only", a.note)
 
-    def test_historical_plan_executes_in_v102_physics_for_all_18_cars(self):
+    def test_different_seeds_generate_varied_non_replayed_scenarios(self):
         grid = cars()
-        result = build_historical_safety_car_plan_v125(
-            config(grid), window(4, 7), queue_lap=5, release_lapped_cars=True
-        )
-        race = run_planned_safety_car_race_v102(
-            grid, result.config, result.plan
-        )
-        self.assertEqual(len(race.race.final_standings), 18)
-        self.assertEqual(len(race.race.physics_ledger), 20 * 18)
-        self.assertEqual(
-            [(event.lap, event.action, event.active) for event in race.transitions],
-            [(4, "DEPLOY", True),
-             (5, "FORM_QUEUE_AND_RELEASE_LAPPED_CARS", True),
-             (7, "CALL_IN", True),
-             (8, "RESTART", False)],
-        )
-        self.assertTrue(all(
-            row.safety_car == (4 <= row.lap <= 7)
-            for row in race.race.physics_ledger
-        ))
-
-    def test_rejects_short_window_that_cannot_fit_existing_v98_transitions(self):
-        with self.assertRaisesRegex(ValueError, "cannot be represented"):
-            build_historical_safety_car_plan_v125(
-                config(cars()), window(4, 5), queue_lap=4, release_lapped_cars=True
-            )
-
-    def test_rejects_call_in_on_final_lap_without_inventing_restart(self):
-        with self.assertRaisesRegex(ValueError, "cannot be represented"):
-            build_historical_safety_car_plan_v125(
-                config(cars(), laps=7), window(3, 7), queue_lap=5, release_lapped_cars=True
-            )
-
-    def test_requires_explicit_lapped_car_decision(self):
-        with self.assertRaisesRegex(ValueError, "explicit boolean"):
-            build_historical_safety_car_plan_v125(
-                config(cars()), window(), queue_lap=5, release_lapped_cars=None
-            )
-
-    def test_rejects_window_outside_race_distance(self):
-        with self.assertRaisesRegex(ValueError, "inside race distance"):
-            build_historical_safety_car_plan_v125(
-                config(cars(), laps=6), window(4, 7), queue_lap=5, release_lapped_cars=True
-            )
-
-    def test_selected_v124_window_runs_through_v103_classification_and_season(self):
-        grid = cars()
-        original = GrandPrixPlanV103("Abu Dhabi", grid, config(grid))
-        attached = attach_historical_safety_car_to_gp_v125(
-            original, window(4, 7), queue_lap=5, release_lapped_cars=True
-        )
-        self.assertEqual(original.config.safety_car_laps, ())
-        self.assertEqual(attached.config.safety_car_laps, (4, 5, 6, 7))
-        self.assertIsNotNone(attached.safety_car_plan)
-        season = run_safety_car_season_v103((attached,))
-        self.assertEqual(season.championship.completed_grands_prix, 1)
-        self.assertEqual(len(season.classified_races[0].classification), 18)
-        self.assertEqual(
-            [event.lap for event in season.safety_car_transitions[0]],
-            [4, 5, 7, 8],
-        )
-        self.assertTrue(all(
-            row.safety_car == (4 <= row.lap <= 7)
-            for row in season.classified_races[0].race.result.physics_ledger
-        ))
-
-    def test_mapping_from_v124_json_is_supported(self):
-        grid = cars()
-        value = {
-            "start_lap": 4, "end_lap": 7,
-            "source_session_key": "s-1", "incident_id": "sc-1",
-            "deployment_message": "SAFETY CAR DEPLOYED",
-            "call_in_message": "SAFETY CAR IN THIS LAP",
+        cfg = config(grid)
+        schedules = {
+            build_synthetic_safety_car_scenario_v125(cfg, seed=seed).config.safety_car_laps
+            for seed in range(20)
         }
-        result = build_historical_safety_car_plan_v125(
-            config(grid), value, queue_lap=5, release_lapped_cars=False
+        self.assertGreater(len(schedules), 1)
+
+    def test_generated_test_scenario_executes_through_v102_for_18_cars(self):
+        grid = cars()
+        run = run_synthetic_safety_car_scenario_v125(
+            grid, config(grid), seed=42
         )
-        self.assertEqual(result.source_session_key, "s-1")
+        self.assertEqual(len(run.race.final_standings), 18)
+        self.assertEqual(len(run.race.physics_ledger), 20 * 18)
+        plan = run.scenario.plan
+        self.assertEqual(
+            [x.lap for x in run.race.physics_ledger if x.safety_car],
+            [lap for lap in range(plan.deploy_lap, plan.call_in_lap + 1) for _ in range(18)],
+        )
+        self.assertEqual(run.race.final_standings[0].completed_laps, 20)
+
+    def test_source_config_is_not_mutated(self):
+        grid = cars()
+        cfg = config(grid)
+        before = cfg.safety_car_laps
+        build_synthetic_safety_car_scenario_v125(cfg, seed=77)
+        self.assertEqual(cfg.safety_car_laps, before)
+
+    def test_rejects_races_too_short_for_control_sequence(self):
+        grid = cars()
+        with self.assertRaisesRegex(ValueError, "at least six"):
+            build_synthetic_safety_car_scenario_v125(config(grid, laps=5), seed=1)
+
+    def test_release_lapped_car_flag_is_not_claimed_as_physical_behavior(self):
+        grid = cars()
+        scenario = build_synthetic_safety_car_scenario_v125(config(grid), seed=9)
+        self.assertFalse(scenario.plan.release_lapped_cars)
+        self.assertIn("not enabled in production", scenario.note)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
