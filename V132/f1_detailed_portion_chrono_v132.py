@@ -109,6 +109,15 @@ def calculate_detailed_circuit_base_chrono_v132(gp: str) -> dict[str, Any]:
     metadata = geometry["circuit_metadata"][gp]
     geometry_total = sum(distances.values())
     centerline = float(metadata["centerline_length_m"])
+    length_difference_pct = metadata.get("length_difference_pct")
+    quality_note = metadata.get("quality_note")
+    geometry_warnings = []
+    if isinstance(length_difference_pct, (int, float)) and abs(length_difference_pct) > 1.0:
+        geometry_warnings.append(
+            f"Écart de longueur de {length_difference_pct:+.3f} % par rapport à la référence GeoJSON : layout à contrôler."
+        )
+    if isinstance(quality_note, str) and quality_note.startswith("COARSE"):
+        geometry_warnings.append(quality_note)
     return {
         "gp": gp,
         "best_qualifying_lap_2024_s": reference["best_qualifying_lap_s"],
@@ -125,7 +134,8 @@ def calculate_detailed_circuit_base_chrono_v132(gp: str) -> dict[str, Any]:
         },
         "length_difference_vs_centerline_m": geometry_total - centerline,
         "source_length_difference_vs_geojson_pct": metadata.get("length_difference_pct"),
-        "geometry_quality_note": metadata.get("quality_note"),
+        "geometry_quality_note": quality_note,
+        "geometry_warnings": geometry_warnings,
         "overlay_exposures": ["braking", "traction"],
         "segment_speed_reference_kmh": speeds,
         "segment_speed_reference_status": method.get("segment_speed_reference_status"),
