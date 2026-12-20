@@ -276,3 +276,10 @@ Détail de la dernière exécution V127 : run 50672438426, **27 tests réussis e
 ### Avancement et prochaine étape
 - Cumul global conservé à **71 %**, delta **+0 point** : l'audit des sources et sa visibilité dans l'interface sont livrés, mais les dépendances de génération de course ne sont pas encore validées.
 - Prochaine étape de fond : examiner les sources de calibration de chronos pilote/voiture et les tables d'optima des huit réglages, puis définir les règles de distance/carburant manquantes uniquement à partir des décisions déjà validées ou d'une validation explicite. Aucun défaut ne doit être inventé.
+
+
+## Architecture des chronos — V129 (20 décembre 2026)
+
+Le fichier `SPECIFICATIONS/ARCHITECTURE_GENERATEUR_CHRONOS_V129.md` est désormais la référence de continuité pour le générateur de chronos. Chaîne obligatoire : (1) chrono de base calculé par portions du circuit ; (2) correction moteur/châssis V120, sans changement des coefficients figés 0,04 s/point moteur et 0,02 s/point châssis ; (3) correction séparée des huit réglages ; (4) correction séparée du pilote ; (5) chrono final. Les gains doivent diminuer le temps, les pertes l'augmenter. Pas de double comptage.
+
+La cible est une cohérence avec les références 2024 sur les 16 circuits exploitables, à démontrer par comparaison et non à prétendre déjà acquise. Les deux autres circuits du calendrier ne doivent pas bloquer le développement et aucune donnée manquante ne doit être inventée. Les coefficients exploratoires historiques du modèle par portions doivent être retrouvés et vérifiés avant réutilisation ; ils ne remplacent jamais V120. Cette architecture doit être reprise dans toutes les discussions F1 sans redemander à l'utilisateur de la reformuler.
