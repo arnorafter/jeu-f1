@@ -710,3 +710,39 @@ V118 — construire le générateur des paramètres de course à partir des règ
 | Date/heure | Cumul | Delta | Chantier / preuve |
 |---|---:|---:|---|
 | 20/12/2026 18h36 | 66 % | +0 pt | V117 constructeur + API de prévalidation ; 144/144 tests ; [CI #110](https://github.com/arnorafter/jeu-f1/actions/runs/50657611590) |
+
+
+## Relevé technique — 20 décembre 2026, 19h04 (Europe/Paris)
+
+**Cumul global conservé : 66 % · Delta global : +0 point.** V118 livre un audit de préparation réel, pas encore le générateur final de paramètres de course. L'écran Nouvelle partie expose maintenant les données disponibles, partielles et manquantes avec leur provenance.
+
+### Livraison V118
+- Module `V118/f1_new_game_readiness_v118.py` : vérifie les 18 pilotes, 6 écuries, 18 GP, profils V51 et géométries V115/V116.
+- API `GET /api/new-game/readiness` : fournit un audit structuré et la liste des données bloquantes.
+- Écran V113 : nouvelle section « État de préparation du moteur » avec les statuts, détails et sources.
+- Politique stricte : `fail_closed_no_unapproved_defaults`. Aucun chrono, nombre de tours, carburant, réglage, météo ou arrêt n'est inventé.
+- Huit paramètres officiels de réglage recensés sans ajouter de valeur optimale non approuvée.
+
+### État de préparation constaté
+- **Disponible :** roster officiel et calendrier des 18 GP.
+- **Partiel :** géométrie des circuits, potentiel moteur/châssis documenté, stratégie slick explicite, entrées météo/Safety Car explicites.
+- **Manquant et bloquant :** chronos de base et conversion pilote/voiture en secondes ; distance/nombre de tours par GP ; charge et consommation carburant ; valeurs optimales des huit réglages et plages ingénieur.
+- Les traces historiques V44/V48 restent des exemples/calibrations exploratoires et ne sont pas transformées en valeurs par défaut de saison.
+
+### Validation technique
+- GitHub Actions : **149 tests réussis en 9,41 s**, run [50660456648](https://github.com/arnorafter/jeu-f1/actions/runs/50660456648), commit `06f26560d8ad2a9ba7633b1e59e1250018501a8b`. La suite inclut les cinq tests V118.
+- Render : le service conserve son auto-déploiement sur `main`. Le backend V118 a été déployé avec succès sur le commit `44df6442`. Le dernier ajustement de présentation de l'écran (commit `f15d0cc4`) est encore en file de déploiement à l'heure de ce relevé ; ne pas le considérer comme visible en production avant confirmation.
+- Aucun lancement de simulation : le moteur reste protégé contre des données non calibrées.
+
+### Progression par blocs
+- **Moteur / voiture :** V91–V93 et raccordements V114–V118 présents ; générateur de chronos et données de course encore à faire. Pourcentage non calculé faute de dénominateur de tâches approuvé.
+- **Safety Car / contrôle :** V87–V103 présents ; génération d'événements et intégration de bout en bout à compléter. Pourcentage non calculé.
+- **Stratégies / week-ends :** V94 et validation V117 présentes ; génération de stratégie, pluie et week-end complet à compléter. Pourcentage non calculé.
+- **Saison / interface :** V105–V118, écran de nouvelle partie et audit moteur présents ; lancement réel depuis l'interface non livré. Pourcentage non calculé.
+
+### Prochaine étape
+V119 — constituer le paquet de calibration approuvé et traçable : récupérer la matrice complète des poids normalisés moteur/châssis par GP depuis le classeur figé, identifier les sources approuvées pour les distances/nombres de tours et la consommation carburant, puis construire un générateur qui n'utilise que ces données. Les coefficients et règles déjà validés restent inchangés.
+
+| Date/heure | Cumul | Delta | Chantier / preuve |
+|---|---:|---:|---|
+| 20/12/2026 19h04 | 66 % | +0 pt | V118 audit API + écran ; 149/149 tests ; CI [50660456648](https://github.com/arnorafter/jeu-f1/actions/runs/50660456648) ; backend Render V118 déployé, UI finale en attente |
