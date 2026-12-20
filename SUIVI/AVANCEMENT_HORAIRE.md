@@ -373,3 +373,29 @@ Limite à conserver explicitement : le fichier HTML n'est pas encore publié sur
 | Date/heure | Cumul | Delta | Chantier / preuve |
 |---|---:|---:|---|
 | 20/12/2026 18h15 | 66 % | +0 pt | V105 interface validée : 103 tests réussis, run 50648122582 |
+
+
+## Relevé de développement — 20 décembre 2026, 18h25 (Europe/Paris)
+
+**Cumul global conservé : 66 % · delta : +0 point.**
+
+### V106 — interface installable et utilisable hors ligne
+- Ajout d'un manifeste PWA, d'une icône et d'un service worker correctement limité au dossier de l'interface.
+- Mise en cache de l'interface pour permettre sa réouverture hors ligne après une première visite en HTTPS.
+- Conservation locale du championnat JSON importé et restauration automatique au retour.
+- Bouton de réinitialisation qui efface aussi les données locales.
+- Les données affichées restent les résultats importés V104 ; aucune saison fictive ou synchronisation moteur non réalisée n'est annoncée.
+
+La CI globale est configurée pour inclure les tests V106. Résultat attendu à confirmer avant validation finale.
+
+Commits :
+- [0b9d54e](https://github.com/arnorafter/jeu-f1/commit/0b9d54eb864febf67bc09ce3c8a2d4ce87f27de0) — persistance et branchement PWA.
+- [b4f6254](https://github.com/arnorafter/jeu-f1/commit/b4f6254868bc08d00df9b1991d59442de32fc7b7) — manifeste PWA.
+- [91d58ac](https://github.com/arnorafter/jeu-f1/commit/91d58acd2314e56799b87a34481ad8697941e7c1) — cache hors ligne.
+- [1359236](https://github.com/arnorafter/jeu-f1/commit/135923696fdb3474ea7f73db965e31be3286c4ed) — icône.
+- [b980ce7](https://github.com/arnorafter/jeu-f1/commit/b980ce7fda57eb77b3eebf004a10f5c01d8374d6) — tests PWA.
+- [e02a16b](https://github.com/arnorafter/jeu-f1/commit/e02a16be60dde5cff58883ec0911125cccf65bc6) — CI.
+
+| Date/heure | Cumul | Delta | Chantier / preuve |
+|---|---:|---:|---|
+| 20/12/2026 18h25 | 66 % | +0 pt | V106 PWA créée ; validation CI en cours |
