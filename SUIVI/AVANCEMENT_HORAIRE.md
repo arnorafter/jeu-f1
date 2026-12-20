@@ -334,3 +334,27 @@ V104 est donc validé. Le contrat JSON expose les classements par manche, les ch
 | Date/heure | Cumul | Delta | Chantier / preuve |
 |---|---:|---:|---|
 | 20/12/2026 18h00 | 66 % | +0 pt | V104 validé : 99 tests réussis, run 50647944050 |
+
+
+## Relevé de développement — 20 décembre 2026, 18h10 (Europe/Paris)
+
+**Cumul global conservé : 66 % · delta : +0 point.** V104 a été validé avec 99 tests. Le développement se poursuit maintenant sur une interface réellement consultable.
+
+### V105 — première interface graphique web
+- Création d'un tableau de bord responsive téléphone/ordinateur.
+- Navigation entre championnat pilotes, championnat constructeurs, calendrier/résultats et événements Safety Car.
+- Import du JSON V104 avec contrôles stricts avant affichage : version de schéma, 18 pilotes, 6 équipes, 18 voitures par GP et égalité des totaux de points.
+- État vide explicite tant qu'aucun résultat de saison n'est fourni : aucune donnée fictive.
+- Interface autonome, sans bibliothèque ni service externe.
+
+Cette première livraison est un écran de consultation des résultats, pas encore l'interface complète de gestion et de pilotage d'une écurie. L'export automatique depuis une partie en cours reste à raccorder.
+
+Commits :
+- [3914676](https://github.com/arnorafter/jeu-f1/commit/39146764c4950aacfecadc11cca9efd99470a161) — interface web.
+- [a5d0f8a](https://github.com/arnorafter/jeu-f1/commit/a5d0f8ac5a84e0b0402accf3ee11aeac52c579ea) — tests.
+- [fcd9ed0](https://github.com/arnorafter/jeu-f1/commit/fcd9ed0212781a615b5ef6ae1db6e0b81f882005) — documentation.
+- CI modifiée pour inclure V105 : commit à venir.
+
+| Date/heure | Cumul | Delta | Chantier / preuve |
+|---|---:|---:|---|
+| 20/12/2026 18h10 | 66 % | +0 pt | V105 interface web responsive créée ; CI à confirmer |
