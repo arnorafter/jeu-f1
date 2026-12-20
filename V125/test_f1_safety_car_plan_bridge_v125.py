@@ -11,7 +11,7 @@ from f1_safety_car_plan_bridge_v125 import (
 )
 
 ROOT = Path(__file__).resolve().parents[1]
-ROSTER = ROOT / "V91" / "V53_official_driver_roster.csv"
+ROSTER = ROOT / "runtime" / "V53_official_driver_roster.csv"
 
 
 def cars():
