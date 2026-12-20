@@ -14,6 +14,7 @@ from V116.f1_simplified_engine_inputs_v116 import (
     build_all_simplified_circuit_profiles_v116,
     load_driver_profiles_v116,
 )
+from V120.f1_car_potential_generator_v120 import build_car_potential_matrix_v120
 
 SETUP_PARAMETERS_V118 = (
     "front_wing", "rear_wing", "ride_height", "engine_race_mode",
@@ -31,6 +32,7 @@ def build_new_game_readiness_v118() -> dict[str, Any]:
     geometry = load_simplified_circuit_geometry_v115()
     drivers = load_driver_profiles_v116()
     circuits = build_all_simplified_circuit_profiles_v116()
+    car_potential = build_car_potential_matrix_v120()
 
     if len(roster) != 18 or len(drivers) != 18:
         raise ValueError("V118 official roster/profile count must be exactly 18")
@@ -42,6 +44,8 @@ def build_new_game_readiness_v118() -> dict[str, Any]:
         raise ValueError("V118 requires 18 geometry and engine circuit profiles")
     if tuple(item["gp"] for item in geometry) != OFFICIAL_GPS:
         raise ValueError("V118 circuit geometry order differs from the validated calendar")
+    if len(car_potential) != 108:
+        raise ValueError("V118 approved car-potential matrix must contain 108 cells")
 
     checks = [
         _item("roster_calendar", "Pilotes et calendrier", "available",
@@ -50,9 +54,9 @@ def build_new_game_readiness_v118() -> dict[str, Any]:
         _item("circuit_geometry", "Géométrie des circuits", "partial",
               "Classeur de calibration — géométrie V115",
               "18 longueurs et répartitions géométriques disponibles ; les facteurs physiques V40 à 1.0 sont des simplifications neutres, pas des mesures."),
-        _item("car_potential", "Potentiel moteur et châssis", "partial",
-              "Référentiel figé SPECIFICATIONS/MOTEUR_CHASSIS_REFERENCE_UNIQUE.md",
-              "Notes et coefficients de référence documentés ; la matrice complète des poids normalisés par GP doit être fournie au runtime avant calcul automatique des chronos."),
+        _item("car_potential", "Potentiel moteur et châssis", "available",
+              "Classeur approuvé Notes_figees_moteurs_chassis_F1.xlsx — V120",
+              "Les 18 profils de sollicitations et les 108 résultats moteur/châssis/voiture sont intégrés et recalculés à l’identique du classeur figé. Ce potentiel statique n’est pas un chrono de base."),
         _item("base_pace", "Chronos de base et rythme pilote", "missing",
               "Aucune calibration approuvée raccordée au générateur",
               "Aucun chrono de base par voiture ni règle validée de conversion pilote/voiture en secondes n'est généré."),
@@ -78,7 +82,8 @@ def build_new_game_readiness_v118() -> dict[str, Any]:
         "schema_version": 1, "audit_version": "V118",
         "ready_for_simulation": False, "simulation_started": False,
         "driver_count": len(roster), "team_count": len(OFFICIAL_TEAMS),
-        "grand_prix_count": len(geometry), "setup_parameters": list(SETUP_PARAMETERS_V118),
+        "grand_prix_count": len(geometry), "car_potential_cells_count": len(car_potential),
+        "setup_parameters": list(SETUP_PARAMETERS_V118),
         "checks": checks, "missing_categories": missing, "partial_categories": partial,
         "generation_policy": "fail_closed_no_unapproved_defaults",
         "message": ("Le roster et le calendrier sont prêts. La génération complète de saison "
