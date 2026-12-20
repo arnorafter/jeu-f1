@@ -6,7 +6,7 @@ import unittest
 from http.server import ThreadingHTTPServer
 from pathlib import Path
 from unittest.mock import patch
-from urllib.request import urlopen
+from urllib.request import urlopen, Request
 from urllib.error import HTTPError
 
 import f1_web_service_v111 as service
@@ -91,6 +91,32 @@ class V111WebServiceTests(unittest.TestCase):
             self.assertIn("F1 Manager — Nouvelle partie", html)
             self.assertIn("Enregistrer ma configuration", html)
             self.assertIn("Benetton", html)
+
+    def test_official_roster_endpoint_reads_committed_historical_archive(self):
+        with urlopen(self.base + "/api/new-game/roster") as response:
+            data = json.load(response)
+        self.assertEqual(data["driver_count"], 18)
+        self.assertEqual(data["team_count"], 6)
+        self.assertEqual(len(data["drivers"]), 18)
+        self.assertEqual(len(set(row["team"] for row in data["drivers"])), 6)
+
+    def test_new_game_validation_endpoint_rejects_incomplete_calendar(self):
+        payload = {"schema_version": 1, "seasonName": "Saison test", "team": "Ferrari", "rounds": list(range(17))}
+        request = Request(self.base + "/api/new-game/validate", data=json.dumps(payload).encode(), headers={"Content-Type": "application/json"}, method="POST")
+        with self.assertRaises(HTTPError) as caught:
+            urlopen(request)
+        self.assertEqual(caught.exception.code, 400)
+        self.assertEqual(json.loads(caught.exception.read())["error"], "invalid_new_game_draft")
+
+    def test_new_game_validation_endpoint_returns_official_roster(self):
+        payload = {"schema_version": 1, "seasonName": "Saison test", "team": "Ferrari", "rounds": list(range(18))}
+        request = Request(self.base + "/api/new-game/validate", data=json.dumps(payload).encode(), headers={"Content-Type": "application/json"}, method="POST")
+        with urlopen(request) as response:
+            result = json.load(response)
+        self.assertEqual(result["roster_count"], 18)
+        self.assertEqual(result["team_count"], 6)
+        self.assertFalse(result["ready_for_simulation"])
+        self.assertTrue(result["missing_engine_inputs"])
 
     def test_root_serves_existing_mobile_interface(self):
         with urlopen(self.base + "/") as response:
