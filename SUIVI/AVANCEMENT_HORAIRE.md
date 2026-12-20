@@ -1,6 +1,6 @@
 # Jeu F1 — tableau de bord
 
-Dernier relevé vérifié : **20 décembre 2026 — 20h53 (Europe/Paris)**  
+Dernier relevé vérifié : **20 décembre 2026 — 20h54 (Europe/Paris)**  
 Branche : `main`.
 
 ## Avancement global
@@ -1402,3 +1402,17 @@ Les ratios par bloc restent non calculés faute de registre exhaustif pondéré 
 | Date/heure Europe/Paris | Cumul | Delta | Chantier / preuve |
 |---|---:|---:|---|
 | 20/12/2026 20h53 | 71 % | +0 pt | V127 saison + contexte physique ; 26/26 tests, run 50672254362 success |
+
+
+## Confirmation CI et Render — 20 décembre 2026, 20h54 (Europe/Paris)
+
+- Régression V86 : [run 50672254405](https://github.com/arnorafter/jeu-f1/actions/runs/50672254405), **success**, sur le commit testé fee6afb49311128afa9828c843422a82ce6613cb.
+- Suite V127 : [run 50672254362](https://github.com/arnorafter/jeu-f1/actions/runs/50672254362), **26/26 tests réussis**.
+- Render : le service jeu-f1-manager a déployé le commit [d58a78f](https://github.com/arnorafter/jeu-f1/commit/d58a78feff1f67cb667c66d319fd01d25002eb87) et le déploiement est **live**.
+- Les mises à jour documentaires du tableau de bord et de continuité ont déclenché le déploiement suivant ; il était en file d'attente au dernier contrôle.
+
+**Cumul global : 71 % · delta : +0 point.** La validation de la plomberie V127 est acquise, mais le générateur et les critères de décision Safety Car de production restent à concevoir et valider. Aucun pourcentage n'est ajouté artificiellement.
+
+| Date/heure Europe/Paris | Cumul | Delta | Chantier / preuve |
+|---|---:|---:|---|
+| 20/12/2026 20h54 | 71 % | +0 pt | V127 26/26 + V86 success ; Render d58a78f live |
