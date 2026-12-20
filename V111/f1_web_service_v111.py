@@ -154,6 +154,35 @@ class F1Handler(SimpleHTTPRequestHandler):
             self.end_headers()
             self.wfile.write(body)
             return
+        if path == "/api/new-game/race-reference":
+            try:
+                from V123.f1_historical_race_reference_v123 import load_race_reference_v123
+                report = load_race_reference_v123()
+                gp = parse_qs(urlparse(self.path).query).get("gp", [None])[0]
+                references = report.get("grand_prix", [])
+                if gp:
+                    match = next((item for item in references if item.get("gp") == gp), None)
+                    if match is None:
+                        return self._json(404, {"error": "unknown_grand_prix", "gp": gp})
+                    return self._json(200, {
+                        "source": report.get("source"),
+                        "source_year": report.get("source_year"),
+                        "usage_policy": report.get("usage_policy"),
+                        "reference": match,
+                    })
+                return self._json(200, {
+                    "source": report.get("source"),
+                    "source_year": report.get("source_year"),
+                    "race_session_count": report.get("race_session_count", 0),
+                    "game_gp_count": report.get("game_gp_count", len(references)),
+                    "matched_gp_count": report.get("matched_gp_count", 0),
+                    "unmatched_gps": report.get("unmatched_gps", []),
+                    "session_filter": report.get("session_filter"),
+                    "usage_policy": report.get("usage_policy"),
+                    "references": references,
+                })
+            except (OSError, ValueError, json.JSONDecodeError, zipfile.BadZipFile) as error:
+                return self._json(503, {"error": "historical_race_reference_unavailable", "message": str(error)})
         if path == "/api/new-game/car-potential":
             try:
                 from V120.f1_car_potential_generator_v120 import build_car_potential_matrix_v120, get_team_car_potential_v120
