@@ -277,6 +277,19 @@ class F1Handler(SimpleHTTPRequestHandler):
                 })
             except (OSError, ValueError, KeyError, json.JSONDecodeError) as error:
                 return self._json(503, {"error": "legacy_reference_unavailable", "message": str(error)})
+        if path == "/api/new-game/base-chrono":
+            try:
+                from V131.f1_base_chrono_api_v131 import build_base_chrono_api_payload_v131
+                query = parse_qs(urlparse(self.path).query)
+                gp = query.get("gp", [None])[0]
+                team = query.get("team", [None])[0]
+                return self._json(200, build_base_chrono_api_payload_v131(gp=gp, team=team))
+            except ValueError as error:
+                message = str(error)
+                status = 404 if ("No 2024 qualifying anchor" in message or "Unknown Grand Prix" in message) else 400
+                return self._json(status, {"error": "invalid_base_chrono_request", "message": message})
+            except (OSError, json.JSONDecodeError, KeyError) as error:
+                return self._json(503, {"error": "base_chrono_unavailable", "message": str(error)})
         if path == "/api/new-game/car-potential":
             try:
                 from V120.f1_car_potential_generator_v120 import build_car_potential_matrix_v120, get_team_car_potential_v120
