@@ -98,6 +98,8 @@ class V111WebServiceTests(unittest.TestCase):
             self.assertIn("api/new-game/car-potential", html)
             self.assertIn("api/new-game/base-chrono-detailed", html)
             self.assertIn("api/new-game/calibration-evidence", html)
+            self.assertIn("api/new-game/portion-alignment-pilot", html)
+            self.assertIn("Alignement GPS vers portions — Austin/COTA V135", html)
             self.assertIn("Audit de calibration télémétrique — V134", html)
             self.assertIn("Chronos détaillés par portions — V132", html)
             self.assertIn("Chronos détaillés par portions — V132", html)
@@ -203,6 +205,17 @@ class V111WebServiceTests(unittest.TestCase):
             urlopen(self.base + "/api/new-game/legacy-reference?gp=Monaco")
         self.assertEqual(caught.exception.code, 404)
         self.assertEqual(json.loads(caught.exception.read())["error"], "unknown_grand_prix")
+
+    def test_cota_portion_alignment_pilot_endpoint_is_experimental_and_read_only(self):
+        with urlopen(self.base + "/api/new-game/portion-alignment-pilot") as response:
+            data = json.load(response)
+        self.assertEqual(data["pilot_version"], "V135")
+        self.assertEqual(data["alignment"]["lap_start_track_point_index"], 6)
+        self.assertEqual(data["alignment"]["v132_portion_sequence_start_point_index"], 1080)
+        self.assertLess(data["alignment"]["alignment_rmse_m"], 7.0)
+        self.assertEqual(data["status"]["calibration_status"], "single_circuit_pilot_only_not_production")
+        self.assertFalse(data["status"]["production_coefficients_changed"])
+        self.assertFalse(data["status"]["simulation_started"])
 
     def test_calibration_evidence_endpoint_exposes_coverage_and_rejected_fit(self):
         with urlopen(self.base + "/api/new-game/calibration-evidence") as response:
