@@ -12,7 +12,7 @@ import sys
 import zipfile
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import urlparse
+from urllib.parse import parse_qs, urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
@@ -154,6 +154,22 @@ class F1Handler(SimpleHTTPRequestHandler):
             self.end_headers()
             self.wfile.write(body)
             return
+        if path == "/api/new-game/car-potential":
+            try:
+                from V120.f1_car_potential_generator_v120 import build_car_potential_matrix_v120, get_team_car_potential_v120
+                team = parse_qs(urlparse(self.path).query).get("team", [None])[0]
+                rows = get_team_car_potential_v120(team) if team else build_car_potential_matrix_v120()
+                return self._json(200, {
+                    "scope": "static_engine_and_chassis_only",
+                    "sign_convention": "positive_is_time_gained_negative_is_time_lost",
+                    "team": team,
+                    "cell_count": len(rows),
+                    "results": list(rows),
+                })
+            except ValueError as error:
+                return self._json(400, {"error": "invalid_car_potential_request", "message": str(error)})
+            except (OSError, json.JSONDecodeError) as error:
+                return self._json(503, {"error": "car_potential_unavailable", "message": str(error)})
         if path == "/api/new-game/readiness":
             try:
                 from V118.f1_new_game_readiness_v118 import build_new_game_readiness_v118
