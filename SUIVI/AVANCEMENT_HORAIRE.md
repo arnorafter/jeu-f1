@@ -1438,7 +1438,7 @@ La première exécution a correctement détecté un écart de libellés entre le
 
 ## Confirmation du test V127 sur 18 manches — 20 décembre 2026, 20h56 (Europe/Paris)
 
-Le correctif du nom de calendrier a été validé : [GitHub Actions run 50672438426](https://github.com/arnorafter/jeu-f1/actions/runs/50672438426), conclusion **success**, sur le commit [6ff5b92](https://github.com/arnorafter/jeu-f1/commit/6ff5b92cc63ac8af4b8148d9b03cd7f262c2f413). Le test exécute les 18 manches du calendrier V92 dans la chaîne V127 avec des profils synthétiques réservés à la QA. Il vérifie les classements, les 18 pilotes, les 6 équipes et l'égalité des totaux de points. Cela valide le raccordement logiciel, pas les données géométriques réelles.
+Le correctif du nom de calendrier a été validé : [GitHub Actions run 50672438426](https://github.com/arnorafter/jeu-f1/actions/runs/50672438426), conclusion **success**, **27 tests réussis en 0,40 s**, sur le commit [6ff5b92](https://github.com/arnorafter/jeu-f1/commit/6ff5b92cc63ac8af4b8148d9b03cd7f262c2f413). Le test exécute les 18 manches du calendrier V92 dans la chaîne V127 avec des profils synthétiques réservés à la QA. Il vérifie les classements, les 18 pilotes, les 6 équipes et l'égalité des totaux de points. Cela valide le raccordement logiciel, pas les données géométriques réelles.
 
 La régression générale V86 du même commit (run 50672438443) est maintenant terminée avec succès.
 
