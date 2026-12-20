@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""V121: collect public OpenF1 Grand Prix race-session data, without imputations."""
+"""V121: collect OpenF1 session_type=Race data (main races and sprint races), without imputations."""
 from __future__ import annotations
 
 import argparse
@@ -73,7 +73,11 @@ def _paged_fetch(endpoint: str, filters: dict[str, Any], *,
 def collect_race_data(year: int, output: str | Path, *,
                       fetch_json: Callable[[str], list[dict[str, Any]]] | None = None,
                       sleeper: Callable[[float], None] = time.sleep) -> dict[str, Any]:
-    """Collect every main Race session exposed for a year and package raw API rows."""
+    """Collect every OpenF1 session_type=Race for a year, including Sprint-named sessions.
+
+The raw archive preserves both kinds; downstream GP-reference consumers must
+filter session_name == "Race" to exclude sprint sessions.
+"""
     if fetch_json is None:
         last_request = [0.0]
 
@@ -132,7 +136,8 @@ def collect_race_data(year: int, output: str | Path, *,
         "source": "OpenF1 public API",
         "source_base_url": BASE_URL,
         "collected_at_utc": datetime.now(timezone.utc).isoformat(),
-        "session_type": "Race",
+        "session_type_filter": "Race",
+        "session_name_filter": "none; raw session_type=Race records are retained",
         "meeting_count": len(meetings),
         "race_session_count": len(session_rows),
         "endpoints": list(ENDPOINTS),
@@ -143,7 +148,8 @@ def collect_race_data(year: int, output: str | Path, *,
             "Raw API records only; no missing values are imputed.",
             "A 2024 race session is not automatically equivalent to a custom championship circuit.",
             "This archive does not itself approve lap-count, fuel, setup-optimum or game-balance parameters.",
-            "Sprint sessions are excluded; only session_type=Race is collected.",
+            "OpenF1 session_type=Race includes main Race and Sprint-named sessions; raw sessions are both retained.",
+            "Consumers building Grand Prix-only references must filter session_name == Race; V123 applies this filter.",
         ],
     }
     destination = Path(output)
