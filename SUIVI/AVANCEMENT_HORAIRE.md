@@ -1089,3 +1089,67 @@ Le bilan précédent « 16/18 disponibles » décrivait uniquement le rapprochem
 | Date/heure Europe/Paris | Cumul | Delta | Chantier / preuve |
 |---|---:|---:|---|
 | 20/12/2026 20h25 | 71 % | +0 pt | V124 : 7 fenêtres SC factuelles sur 5 GP ; tests + génération Actions run 50669472487 success ; sources antérieures/Monaco à fusionner |
+
+
+## Relevé horaire — 20 décembre 2026, 20h35 (Europe/Paris)
+
+**Progression globale cumulée : 71 % · delta horaire : +0 point.** V125 a désormais un pont de code vers V98/V102 et une fonction de raccordement direct à un plan GP V103. Le gain global reste à +0 tant que la CI du pont après correction de ses dépendances n'a pas terminé avec succès.
+
+### Barre segmentée — cumul
+- Réalisé : **71 %** — vert #00D65A.
+- En cours / prochaine étape : **20 %** — bleu #008CFF.
+- Pas commencé : **9 %** — jaune #FFE600.
+- Delta nouveau prouvé : **+0 pt** (aucun segment pointillé).
+- Difficulté : orange #FF7900 — exécution CI du nouveau pont et intégration des archives historiques complémentaires.
+- Critique : rose #FF35A8 — aucun blocage humain requis identifié.
+
+### État des quatre blocs
+| Bloc | État prouvé | Avancement |
+|---|---|---:|
+| Moteur physique et voiture | V91/V101 exécutent la physique ; V125 transmet la plage de tours Safety Car à V102 sans changer les coefficients. L'intégration des références de chrono/relais dans le calcul physique reste distincte et non réalisée. | Non chiffré |
+| Safety Car et orchestration | V124 extrait des fenêtres explicites ; V125 construit un plan V98 et fournit attach_historical_safety_car_to_gp_v125 pour un plan V103. Exécution de bout en bout écrite en tests, CI post-correction encore à confirmer. | Non chiffré |
+| Stratégies et week-ends | V123 fournit les références de pneus/relais/arrêts ; génération automatique de stratégie de production à poursuivre. | Non chiffré |
+| Interface et gestion de saison | V103/V104/V111/V113 conservent et affichent les références historiques ; aucun changement d'interface dans ce cycle. | Non chiffré |
+
+Les quatre pourcentages par bloc restent non chiffrés : aucun registre exhaustif pondéré de tâches et critères d'acceptation n'est disponible. Le 71 % global reste le dernier cumul documenté.
+
+### Livraison V125 — pont historique vers le moteur et l'orchestration GP
+- V125/f1_safety_car_plan_bridge_v125.py convertit une fenêtre V124 sélectionnée en calendrier V99 et plan V98.
+- attach_historical_safety_car_to_gp_v125 retourne une copie du GrandPrixPlanV103 avec le plan Safety Car et le calendrier physique correspondants ; le plan peut alors passer par V102, V103 et la classification/championnat.
+- Le tour de mise en file (queue_lap) et la décision release_lapped_cars sont des entrées obligatoires explicites. Aucune valeur n'est déduite automatiquement des messages historiques.
+- Les fenêtres incompatibles avec les transitions déjà validées V98 (fenêtre trop courte ou rentrée au dernier tour sans place pour le redémarrage) sont rejetées.
+- Tests ajoutés : calendrier exact, immutabilité de la configuration source, exécution V102 sur 18 voitures, transitions DEPLOY/QUEUE/CALL-IN/RESTART, rejet des fenêtres non représentables, puis raccordement V103 et contrôle de la classification/championnat.
+- Le dossier V125 contient aussi un adaptateur de candidats historiques vers payload V117 qui exige également le tour de file et la décision de libération explicitement.
+
+### CI — état honnête
+- GitHub Actions V125 run 50670523367 : échec initial.
+- Run 50670549249 : échec reproduit ; le journal identifie un défaut de workflow, ModuleNotFoundError: f1_race_field_v50, car l'étape de restauration n'extrayait que deux dépendances alors que V91 dépend du paquet runtime historique.
+- Correctif du workflow committé : restauration des dépendances runtime historiques complètes, ajout des chemins V92/V94/V95/V96/V103 au PYTHONPATH, et surveillance des répertoires dépendants dans le filtre de déclenchement.
+- Dernière tête de main vérifiée : 55fac7eb997c8e442cf4c086446a2f8098cceaa2.
+- Aucun run V125 post-correctif n'est encore retourné par la consultation GitHub au moment de ce relevé. La CI n'est donc pas déclarée verte ; la correction est sauvegardée, mais la vérification finale reste en attente.
+
+### Inventaire des archives — correction conservée
+L'archive 2024 traitée par V121/V124 fournit 16 sessions GP 2024 correspondantes. Cela ne doit pas être confondu avec l'inventaire historique complet précisé par le propriétaire : **16 références 2024 + 2 références de saisons antérieures + 2 références Monaco**. Les archives antérieures et Monaco ne sont pas encore fusionnées dans l'import V124.
+
+### Commits V125
+- Module pont V98/V102 : 43f97e5.
+- Tests V102 18 voitures : 5f7a587.
+- Documentation initiale : 326b247.
+- Workflow CI : 6495dda.
+- Raccordement direct au plan GP V103 : a21b32e.
+- Test d'orchestration V103 : d0b1625.
+- Dépendances CI V103 : 8db7bdf.
+- Documentation V103 : c06e655.
+- Queue lap rendu explicite : 78b89d7.
+- Tests alignés sur une décision explicite : e7c2ebc.
+- Documentation ajustée : a5ac49c.
+- Dépendances runtime CI complètes : a797f14.
+- Filtres CI des dépendances : 55fac7e.
+
+### Chantier lancé et prochaine étape
+**Chantier lancé :** pont V124 → V99 → V98/V102 → V103, avec sélection explicite de l'incident, tour de file et décision de libération.
+**Étape suivante :** confirmer une exécution CI verte après le correctif des dépendances ; ensuite, construire l'adaptateur de chargement des candidats V124 et le raccordement des 7 fenêtres réelles aux 5 GP concernés, sans choisir arbitrairement queue_lap ou release_lapped_cars.
+
+| Date/heure Europe/Paris | Cumul | Delta | Chantier / preuve |
+|---|---:|---:|---|
+| 20/12/2026 20h35 | 71 % | +0 pt | V125 pont V124→V99/V98/V102 et attache V103 committés ; CI initiale en échec sur dépendance runtime, correctif workflow committé, relance post-correctif à confirmer |
