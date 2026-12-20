@@ -35,6 +35,17 @@ class V104SeasonDashboardTests(unittest.TestCase):
             "total_transitions": 4,
         })
 
+    def test_dashboard_carries_historical_reference_as_non_physics_metadata(self):
+        from dataclasses import replace
+        cars = official_cars()
+        plan = gp_plan("Abu Dhabi", cars, False)
+        reference = {"gp": "Abu Dhabi", "median_lap_s": 92.5, "status": "historical_reference_available"}
+        season = run_safety_car_season_v103((replace(plan, historical_reference=reference),))
+        payload = build_season_dashboard_v104(season)
+        self.assertEqual(payload["rounds_with_historical_reference"], 1)
+        self.assertEqual(payload["rounds"][0]["historical_reference"], reference)
+        self.assertIn("never overrides", payload["historical_reference_policy"])
+
     def test_serialization_is_deterministic_and_json_roundtrips(self):
         cars = official_cars()
         season = run_safety_car_season_v103((
