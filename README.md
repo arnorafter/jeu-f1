@@ -52,3 +52,8 @@ La livraison additive [V106](V106/README_V106.md) transforme le tableau de bord 
 ## Classements détaillés par Grand Prix
 
 L'interface [V105](V105/index.html) permet maintenant de déplier chaque Grand Prix et de consulter son classement complet de 18 voitures, les temps, les points et les informations Safety Car. L'amélioration est documentée dans [V107](V107/README_V107.md).
+
+
+## Vue de gestion « Mon écurie »
+
+L'interface [V105](V105/index.html) inclut désormais un écran interactif permettant de sélectionner une des six écuries et de consulter son rang, ses points, ses départs et les statistiques de ses pilotes. Voir [V108](V108/README_V108.md). Les données proviennent du championnat V104 ; aucune règle de gestion ou caractéristique de voiture n'est modifiée.
