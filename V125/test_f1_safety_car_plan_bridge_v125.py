@@ -98,7 +98,7 @@ class V125HistoricalSafetyCarBridgeTests(unittest.TestCase):
     def test_requires_explicit_lapped_car_decision(self):
         with self.assertRaisesRegex(ValueError, "explicit boolean"):
             build_historical_safety_car_plan_v125(
-                config(cars()), window(), release_lapped_cars=None
+                config(cars()), window(), queue_lap=5, release_lapped_cars=None
             )
 
     def test_rejects_window_outside_race_distance(self):
