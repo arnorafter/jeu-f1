@@ -87,3 +87,8 @@ La livraison additive [V112](V112/README_V112.md) renforce les contrôles du ser
 ## Création d'une nouvelle partie — V113
 
 L'écran [Nouvelle partie](V113/README_V113.md) est accessible depuis le tableau de bord et la route `/new-game`. Il permet de nommer la saison, choisir l'écurie dirigée et conserver le calendrier validé de 18 manches. Le brouillon est sauvegardé localement dans le navigateur. La simulation n'est pas encore déclenchée : le prochain raccordement doit construire les plans GP complets à partir des données pilotes, voitures, réglages, pneus et Safety Car avant d'appeler V110/V103.
+
+
+## Prévalidation de nouvelle partie — V114
+
+L'écran V113 est raccordé au roster V53 officiel via [V114](V114/README_V114.md). Le service vérifie les 18 identités, les six écuries et le calendrier complet avant de conserver le brouillon. Le lancement moteur reste volontairement verrouillé tant que les données techniques de course manquantes ne sont pas présentes et vérifiées.
