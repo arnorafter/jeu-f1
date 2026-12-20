@@ -277,6 +277,19 @@ class F1Handler(SimpleHTTPRequestHandler):
                 })
             except (OSError, ValueError, KeyError, json.JSONDecodeError) as error:
                 return self._json(503, {"error": "legacy_reference_unavailable", "message": str(error)})
+        if path == "/api/new-game/base-chrono-detailed":
+            try:
+                from V133.f1_detailed_chrono_api_v133 import build_detailed_base_chrono_api_payload_v133
+                query = parse_qs(urlparse(self.path).query)
+                gp = query.get("gp", [None])[0]
+                team = query.get("team", [None])[0]
+                return self._json(200, build_detailed_base_chrono_api_payload_v133(gp=gp, team=team))
+            except ValueError as error:
+                message = str(error)
+                status = 404 if ("No 2024 qualifying anchor" in message or "Unknown Grand Prix" in message) else 400
+                return self._json(status, {"error": "invalid_detailed_base_chrono_request", "message": message})
+            except (OSError, json.JSONDecodeError, KeyError, ValueError) as error:
+                return self._json(503, {"error": "detailed_base_chrono_unavailable", "message": str(error)})
         if path == "/api/new-game/base-chrono":
             try:
                 from V131.f1_base_chrono_api_v131 import build_base_chrono_api_payload_v131
@@ -309,7 +322,34 @@ class F1Handler(SimpleHTTPRequestHandler):
         if path == "/api/new-game/source-audit":
             try:
                 from V129.f1_source_evidence_audit_v129 import build_source_evidence_audit_v129
-                return self._json(200, build_source_evidence_audit_v129())
+                from V132.f1_detailed_portion_chrono_v132 import (
+                    build_detailed_base_chrono_matrix_v132, load_detailed_portion_geometry_v132
+                )
+                report = build_source_evidence_audit_v129()
+                geometry = load_detailed_portion_geometry_v132()
+                detailed_bases = build_detailed_base_chrono_matrix_v132()
+                report["portion_geometry"]["portion_count"] = geometry["portion_count"]
+                report["portion_geometry"]["source_workbook"] = geometry["source_workbook"]
+                report["portion_geometry"]["source_status"] = "imported_and_used_by_v132_with_quality_caveats"
+                report["base_chrono"].update({
+                    "generator_version": "V132",
+                    "anchored_circuit_count": len(detailed_bases),
+                    "portion_count": geometry["portion_count"],
+                    "segment_speed_reference_status": "provisional_v0_gps_category_means",
+                    "status": "detailed_portion_chrono_with_provisional_category_speeds",
+                })
+                for item in report["categories"]:
+                    if item["key"] == "base_pace":
+                        item["source"] = "Géométrie détaillée 1 350 portions / V132 / ancre qualification 2024 / V120"
+                        item["detail"] = ("V132 calcule les temps à partir des longueurs des 1 350 portions et de leurs quatre catégories. "
+                                          "Les vitesses de catégorie restent provisoires (moyennes GPS V0 Australie/Zandvoort), "
+                                          "les rayons sont conservés sans loi vitesse-rayon inventée, et V120 reste séparé. "
+                                          "Réglages et pilote non encore raccordés.")
+                report["production_generation"]["ready"] = False
+                report["production_generation"]["generated"] = False
+                report["production_generation"]["simulation_started"] = False
+                report["production_generation"]["reason"] = "base_chrono_detailed_but_remaining_race_components_are_still_in_development"
+                return self._json(200, report)
             except (OSError, ValueError, KeyError, TypeError, json.JSONDecodeError, zipfile.BadZipFile) as error:
                 return self._json(503, {"error": "source_evidence_audit_unavailable", "message": str(error)})
         if path == "/api/new-game/readiness":
@@ -319,8 +359,8 @@ class F1Handler(SimpleHTTPRequestHandler):
                 development = {
                     "circuit_geometry": ("available", "Geometrie_portions_F1_v2_audit_et_segments.xlsx / V67-V68",
                                          "18 circuits et 1 350 portions détaillées disponibles ; réserves qualité signalées pour Abu Dhabi, Zandvoort et Imola."),
-                    "base_pace": ("in_development", "V130 chronos de base par portions + V120 correction voiture",
-                                  "16 chronos de base et corrections moteur/châssis disponibles. Les vitesses de ventilation sont provisoires ; les 1 350 portions détaillées, les réglages et le pilote restent à raccorder."),
+                    "base_pace": ("in_development", "V132 géométrie détaillée 1 350 portions + V120",
+                                  "16 chronos sont désormais calculés à partir des longueurs réelles des 1 350 portions. Les vitesses par catégorie restent provisoires ; réglages et pilote restent à raccorder."),
                     "race_distance": ("in_development", "Règle de format validée",
                                       "Format autour de 70 tours défini ; intégration automatique au calendrier en développement."),
                     "fuel": ("in_development", "Règle carburant validée",
