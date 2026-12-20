@@ -92,10 +92,6 @@ class V127LiveIncidentContextTests(unittest.TestCase):
             [row.lap for row in result.race.physics_ledger if row.safety_car],
             [2] * 18,
         )
-        self.assertEqual(
-            [decision.previous_safety_car_active for decision in ()],
-            [],
-        )
         self.assertEqual([row.active for row in result.decisions], [False, True, False, False])
         self.assertEqual(result.decisions[1].incident_ids, ("qa-incident-lap-2",))
         self.assertIn("no probability", result.note)
