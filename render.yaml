@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: jeu-f1-manager
+    runtime: python
+    plan: free
+    region: frankfurt
+    buildCommand: python -m compileall -q V111
+    startCommand: python V111/f1_web_service_v111.py
+    healthCheckPath: /api/health
+    autoDeploy: true
