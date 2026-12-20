@@ -358,3 +358,14 @@ Le format autour de 70 tours, le carburant avec marge d'un ou deux tours, les hu
 V86 run 50683130557 : 210/210 tests réussis, 18,62 s, commit b75049d46fbe293e00a16995d47a4dd70869c1d4. Les runs déclenchés ensuite par les changements UI/readiness sont à revérifier sur leur dernier état.
 
 **Avancement global maintenu à 71 %, delta +0** : le prototype chrono et son affichage sont livrés, mais la ventilation détaillée des portions, les couches réglages/pilote et les autres modules de course restent en développement. Aucun gain global n'est revendiqué avant validation fonctionnelle des étapes suivantes.
+
+
+## Validation finale de la correction de l'audit — 20 décembre 2026, 21h40 (Europe/Paris)
+
+Le nouvel audit distingue désormais correctement les ressources disponibles et les modules en développement : géométrie des 18 circuits et 1 350 portions disponible ; V130 avec 16 chronos de base ancrés et correction voiture V120 ; autres modules marqués en développement ; météo, incidents et Safety Cars marqués dynamiques/aléatoires. La simulation reste verrouillée tant que la chaîne complète n'est pas intégrée.
+
+Le panneau Nouvelle partie affiche maintenant le volume de géométrie et les 16 chronos de base. Hockenheim et Nürburgring sont libellés comme circuits sans ancre de qualification 2024, et non comme circuits sans géométrie. Les couleurs UI distinguent l'état en développement.
+
+GitHub Actions V86 [run 50683454172](https://github.com/arnorafter/jeu-f1/actions/runs/50683454172) : **214/214 tests réussis en 20,40 s**, commit testé ce212a8fd43a9353ed48a90359c274a8e5976b7c. Render : déploiement dep-dck4m0e7bikc73foa0c0 du même commit confirmé **live** ; build compile V130 et V131.
+
+**Avancement global : 71 % · delta +0 point.** La correction de classification et de readiness est livrée et validée ; l'intégration des 1 350 portions détaillées au modèle de répartition et les couches réglages/pilote restent en développement.

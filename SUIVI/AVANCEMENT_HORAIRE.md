@@ -1720,3 +1720,16 @@ V86 run 50683130557 : 210/210 tests réussis, 18,62 s, commit b75049d46fbe293e00
 | Date/heure Europe/Paris | Cumul | Delta | Chantier / preuve |
 |---|---:|---:|---|
 | 20/12/2026 22h45 | 71 % | +0 pt | Audit corrigé : géométrie 18 GP / 1 350 portions ; V130 16 bases ; V131 API/UI ; V86 210/210 success |
+
+
+## Validation finale — audit circuits et chronométrage — 20 décembre 2026, 21h40 (Europe/Paris)
+
+Correction de l'audit V129 et de l'état de préparation V118 : 18 circuits / 1 350 portions reconnus comme géométrie disponible ; V130/V131 exposent 16 chronos de base et la correction voiture V120 ; le reste est en développement. Météo, incidents et Safety Cars sont identifiés comme dynamiques/aléatoires. Hockenheim et Nürburgring ont une géométrie mais pas d'ancre de qualification 2024. Les réserves géométriques Abu Dhabi (+5,03 %), Zandvoort (+1,35 %) et Imola (GeoJSON grossier) sont conservées.
+
+V86 run 50683454172 : **214/214 tests réussis en 20,40 s**, commit ce212a8fd43a9353ed48a90359c274a8e5976b7c. Render déploiement dep-dck4m0e7bikc73foa0c0 : **live** sur ce commit ; compilation V130/V131 incluse.
+
+**Cumul global : 71 % · delta +0 point.** L'audit corrigé et l'affichage des chronos sont validés ; intégration des portions détaillées, réglages, pilote et modules de course toujours en développement.
+
+| Date/heure Europe/Paris | Cumul | Delta | Chantier / preuve |
+|---|---:|---:|---|
+| 20/12/2026 21h40 | 71 % | +0 pt | Audit géométrie 18 GP / 1 350 portions ; V130/V131 ; V86 214/214 ; Render ce212a8 live |
