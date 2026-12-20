@@ -89,6 +89,19 @@ def run_incident_driven_race_v127(
         previous_pit_events: tuple[PitEventV91, ...],
     ) -> bool:
         nonlocal previous_active
+        expected_count = 0 if lap == 1 else len(cars)
+        if (
+            len(previous_standings) != expected_count
+            or len(previous_physics_ledger) != expected_count
+        ):
+            raise ValueError("V127 requires a complete previous-lap snapshot for every car")
+        if any(row.lap != lap - 1 for row in previous_standings):
+            raise ValueError("V127 standings snapshot contains a future or stale lap")
+        if any(row.lap != lap - 1 for row in previous_physics_ledger):
+            raise ValueError("V127 physics ledger contains a future or stale lap")
+        if any(row.lap != lap - 1 for row in previous_pit_events):
+            raise ValueError("V127 pit events contain a future or stale lap")
+
         raw_incidents = tuple(
             incident_source(
                 lap,
