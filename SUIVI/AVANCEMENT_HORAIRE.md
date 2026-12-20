@@ -897,3 +897,14 @@ V121 — construire le générateur du rythme de base en respectant les poids va
 - Verrou V118 sur l'API de lancement : [27661af](https://github.com/arnorafter/jeu-f1/commit/27661af286e716b8de03c8ce13ac52e797d0386f) ; tests [882b72f](https://github.com/arnorafter/jeu-f1/commit/882b72ff00945af94734186d29fad7ca60fac04c).
 - Vérification exacte des 108 cellules : [bc41e26](https://github.com/arnorafter/jeu-f1/commit/bc41e26b0e645c6520221f4cae6f7c203f44ca7e), CI [run #140](https://github.com/arnorafter/jeu-f1/actions/runs/50661218242).
 - Tableau horaire : [a532943](https://github.com/arnorafter/jeu-f1/commit/a5329438d3726e8497f4d69b574a8328925aaf22).
+
+
+### Tableau des quatre blocs — état courant au relevé 19h10
+| Bloc | État documenté | Avancement chiffré |
+|---|---|---:|
+| Moteur physique et voiture | Socle moteur/voiture livré ; V120 ajoute les 108 potentiels statiques moteur/châssis. Chronos de base et carburant de course restent à raccorder. | Non établi |
+| Safety Car et orchestration | V87–V103 et orchestration de saison présentes ; l'exécution est raccordée mais verrouillée tant que les entrées de course ne sont pas prêtes. | Non établi |
+| Stratégies et week-ends | Règles pneus/arrêts et stratégie sèche validées ; génération automatique complète des plans et météo/pluie à poursuivre. | Non établi |
+| Interface et gestion de saison | V113 affiche le roster, le calendrier, la préparation V118 et le potentiel V120 ; lancement du championnat encore verrouillé, déploiement Render à confirmer. | Non établi |
+
+Les pourcentages individuels restent volontairement non chiffrés : aucun inventaire pondéré des tâches par bloc n'est encore défini. Les états et les livrables sont conservés sans extrapolation.
