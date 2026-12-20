@@ -1539,3 +1539,19 @@ Les quatre pourcentages de blocs restent **non calculés** : aucun registre exha
 | Date/heure Europe/Paris | Cumul | Delta | Chantier / preuve |
 |---|---:|---:|---|
 | 20/12/2026 21h35 | 71 % | +0 pt | Nettoyage UI V113 ; test d'unicité ajouté à V111 ; commits 3a96a98, 5a77fa3, d54d96f ; CI en attente de confirmation |
+
+
+## Complément de validation — 20 décembre 2026, 21h37 (Europe/Paris)
+
+Le premier run de régression V86 du nettoyage UI a révélé **un test historique encore lié à l'ancien titre du panneau** : run [50676795804](https://github.com/arnorafter/jeu-f1/actions/runs/50676795804), 187 tests réussis et 1 échec. L'échec était dans `V111/test_f1_web_service_v111.py::test_new_game_page_displays_v120_car_potential`, qui attendait l'ancien intitulé « Potentiel statique moteur / châssis » et l'ancien champ `data.cell_count`.
+
+Le test a été corrigé dans le commit [ac4bcced](https://github.com/arnorafter/jeu-f1/commit/ac4bcceda669c9524773e7cebd2eecc0fe62b410) pour vérifier le nouveau panneau unique et le rendu réel de `data.results`. Le nouveau run [50676870483](https://github.com/arnorafter/jeu-f1/actions/runs/50676870483), n°191, est **en cours** au dernier contrôle ; aucune réussite n'est revendiquée.
+
+**Cumul : 71 % · delta : +0 point.** La correction améliore la cohérence de l'écran mais ne lève aucun blocage de simulation.
+
+Barre cumulée : 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟦🟨🟨🟨🟨🟨🟨
+Vert **#00D65A** réalisé · bleu **#008CFF** en cours · jaune **#FFE600** pas commencé · orange **#FF7900** difficulté · rose **#FF35A8** critique. Delta pointillé : **+0 pt**, aucun nouveau point acquis.
+
+| Date/heure Europe/Paris | Cumul | Delta | Chantier / preuve |
+|---|---:|---:|---|
+| 20/12/2026 21h37 | 71 % | +0 pt | Correction test UI V111 après run 50676795804 (187 pass / 1 fail) ; nouveau run 50676870483 en cours |
