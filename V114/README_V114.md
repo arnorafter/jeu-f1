@@ -9,7 +9,7 @@ V114 ajoute un service de prévalidation qui lit le roster V53 directement depui
 L'écran V113 affiche désormais les trois pilotes officiels de l'écurie sélectionnée avec leurs 12 notes et ne sauvegarde le brouillon qu'après validation serveur.
 
 ## Limite volontaire
-`ready_for_simulation` reste faux. Les sources versionnées consultées ne fournissent pas encore un ensemble complet et vérifié de profils de circuit, distances de course, chronos de base, carburant initial, plans pneus et plans de réglages par GP. V114 n'invente aucune de ces données et ne déclenche pas V103/V110 prématurément.
+`ready_for_simulation` reste faux. Les profils géométriques simplifiés des 18 circuits sont maintenant disponibles via V115. Ils ne constituent pas une calibration physique complète et ne fixent pas les distances de course. Les nombres de tours, chronos de base, carburants initiaux et plans de course restent à raccorder sans hypothèse arbitraire. V114 n'invente aucune de ces données et ne déclenche pas V103/V110 prématurément.
 
 Aucune règle sportive, aucun coefficient et aucune donnée historique ne sont modifiés.
 
