@@ -513,3 +513,12 @@ Commits :
 | Date/heure | Cumul | Delta | Chantier / preuve |
 |---|---:|---:|---|
 | 20/12/2026 19h15 | 66 % | +0 pt | V110 exécution + publication, tests ajoutés à la CI en attente |
+
+
+### Validation V110 — 20 décembre 2026, 19h18
+
+La régression GitHub Actions du commit `d93926faa8fd4bbc01877ebd23a3f198feda5075` est terminée avec succès : **114 tests réussis** en 1,34 s. [Run 50649223027](https://github.com/arnorafter/jeu-f1/actions/runs/50649223027).
+
+V109 et V110 sont désormais couvertes par le déclenchement CI sur modification de leurs dossiers. La chaîne exécution V103 → export V109 → point d'entrée V110 est validée par les tests. La partie serveur web / HTTPS reste le prochain chantier, non encore réalisée.
+
+**Cumul global conservé : 66 % · delta : +0 point.**
