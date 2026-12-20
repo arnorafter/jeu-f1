@@ -286,7 +286,6 @@ class F1Handler(SimpleHTTPRequestHandler):
         if path == "/api/new-game/calibration-evidence":
             try:
                 from V134.f1_calibration_evidence_audit_v134 import build_calibration_evidence_audit_v134
-                from V135.f1_cota_portion_alignment_pilot_v135 import build_cota_portion_alignment_pilot_v135
                 return self._json(200, build_calibration_evidence_audit_v134())
             except (OSError, ValueError, KeyError, TypeError) as error:
                 return self._json(503, {"error": "calibration_evidence_unavailable", "message": str(error)})
