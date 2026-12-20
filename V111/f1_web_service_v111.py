@@ -116,7 +116,8 @@ class F1Handler(SimpleHTTPRequestHandler):
                     "message": "All 18 race plans passed validation. No simulation was started.",
                 }
         except (UnicodeDecodeError, json.JSONDecodeError, TypeError, KeyError, ValueError) as error:
-            return self._json(400, {"error": "invalid_new_game_input", "message": str(error)})
+            error_code = "invalid_new_game_draft" if path == "/api/new-game/validate" else "invalid_new_game_input"
+            return self._json(400, {"error": error_code, "message": str(error)})
         except (OSError, zipfile.BadZipFile) as error:
             return self._json(503, {"error": "engine_inputs_unavailable", "message": str(error)})
         return self._json(200, result)
