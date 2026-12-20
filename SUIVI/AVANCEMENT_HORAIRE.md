@@ -811,3 +811,40 @@ V120 — construire la génération automatique des entrées de course à partir
 | Date/heure | Cumul | Delta | Chantier / preuve |
 |---|---:|---:|---|
 | 20/12/2026 19h06 | 66 % | +0 pt | V119 exécution protégée + API ; 154/154 tests ; CI [50660689909](https://github.com/arnorafter/jeu-f1/actions/runs/50660689909) |
+
+
+## Relevé technique — 20 décembre 2026, 19h10 (Europe/Paris)
+
+**Cumul global conservé : 66 % · Delta global : +0 point.** V120 a terminé le raccordement des données de potentiel statique moteur/châssis à partir du classeur officiellement figé et approuvé le 19/12/2026.
+
+### Livraison V120
+- Fichier source versionné : `V120/car_potential_calibration_v120.json`, contenant les notes moteur, les notes châssis, les 18 profils de sollicitations normalisées et les 108 cellules de référence.
+- Générateur : `V120/f1_car_potential_generator_v120.py`, qui recalcule le gain/perte moteur, châssis et voiture par tour.
+- Vérification : les 108 cellules recalculées correspondent aux 108 cellules du classeur ; erreur maximale mesurée : environ `2,22e-16` s/tour.
+- Équilibre saisonnier : moyenne du potentiel voiture égale à zéro pour chacune des six écuries.
+- API : `GET /api/new-game/car-potential?team=Ferrari` renvoie les 18 valeurs d'une écurie ; sans filtre, elle renvoie les 108 cellules.
+- Écran Nouvelle partie : affichage des gains/pertes statiques sur les 18 GP pour l'écurie sélectionnée. L'écran n'exige aucun copier/coller de JSON.
+
+### État de préparation actualisé
+- **Disponible :** roster/calendrier et potentiel statique moteur/châssis.
+- **Partiel :** géométrie seule des circuits, génération de stratégie slick, entrées météo/Safety Car explicites.
+- **Manquant et bloquant :** chronos de base et conversion des notes pilote en secondes ; distance/nombre de tours par GP ; charge et consommation carburant ; valeurs optimales des huit réglages et plages ingénieur.
+- Le calcul V120 reste limité au moteur et au châssis. Il ne remplace pas le chrono de base et n'intègre pas les pondérations validées pilote/réglages/voiture.
+
+### Validation technique
+- GitHub Actions : **168 tests réussis**, run [50661218242](https://github.com/arnorafter/jeu-f1/actions/runs/50661218242), incluant V118, V119, V120 et les tests API.
+- Render : la configuration de build inclut V120. Le dernier déploiement complet de la tête de branche est encore en cours/à confirmer ; aucune mise à jour de production n'est revendiquée avant confirmation du statut « live ».
+
+### Progression par blocs
+- **Moteur / voiture :** matrice statique voiture désormais calculée sur les 18 GP ; génération du chrono de base et intégration au facteur global encore à faire.
+- **Safety Car / contrôle :** V87–V103 et lancement protégé V119 présents ; automatisation météo/événements et validation du parcours complet à poursuivre.
+- **Stratégies / week-ends :** V94/V117 présents ; allocation pneus, arrêts et pluie à générer automatiquement.
+- **Saison / interface :** écran Nouvelle partie, audit V118, potentiel V120 et API V119 présents ; création automatique des données complètes depuis les choix du joueur encore à faire.
+- Les pourcentages par bloc ne sont pas chiffrés faute de dénominateurs pondérés approuvés.
+
+### Prochaine étape
+V121 — construire le générateur du rythme de base en respectant les poids validés voiture 10 % / réglages 45 % / pilote 45 %, puis déterminer les sources approuvées pour les optima des huit réglages, les distances/tours et le carburant. Le potentiel V120 doit être utilisé comme entrée statique de la voiture, sans le confondre avec un chrono de base. Aucun coefficient gelé ne sera modifié.
+
+| Date/heure | Cumul | Delta | Chantier / preuve |
+|---|---:|---:|---|
+| 20/12/2026 19h10 | 66 % | +0 pt | V120 matrice statique 108 cellules exacte ; 168/168 tests ; CI [50661218242](https://github.com/arnorafter/jeu-f1/actions/runs/50661218242) |
