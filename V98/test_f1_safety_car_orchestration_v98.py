@@ -47,7 +47,7 @@ class V98SafetyCarOrchestrationTests(unittest.TestCase):
 
     def test_explicit_plan_records_all_transitions_in_order(self):
         cars = official_cars()
-        config = race_config(cars, (2, 3, 4))
+        config = race_config(cars, (1, 2, 3, 4))
         plan = SafetyCarPlanV98(1, 2, True, 4, 5)
         result = run_controlled_race_v98(cars, config, plan)
         self.assertEqual(
@@ -64,7 +64,7 @@ class V98SafetyCarOrchestrationTests(unittest.TestCase):
 
     def test_release_decision_false_is_preserved(self):
         cars = official_cars()
-        config = race_config(cars, (2, 3, 4))
+        config = race_config(cars, (1, 2, 3, 4))
         result = run_controlled_race_v98(
             cars, config, SafetyCarPlanV98(1, 2, False, 4, 5)
         )
