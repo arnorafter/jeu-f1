@@ -358,3 +358,18 @@ Commits :
 | Date/heure | Cumul | Delta | Chantier / preuve |
 |---|---:|---:|---|
 | 20/12/2026 18h10 | 66 % | +0 pt | V105 interface web responsive créée ; CI à confirmer |
+
+
+### Validation V105 — 20 décembre 2026, 18h15 (Europe/Paris)
+
+La CI globale du commit `fc4774b62718b173cad5c32fc60d23c13c1109a6` est terminée avec succès : **103 tests réussis** en 0,87 s. [Voir le run 50648122582](https://github.com/arnorafter/jeu-f1/actions/runs/50648122582).
+
+V105 est donc validé côté régression. L'interface web responsive est disponible dans `V105/index.html`. Elle propose quatre vues (pilotes, constructeurs, Grands Prix, événements Safety Car), importe les données JSON V104 et vérifie leur cohérence avant affichage. Elle est conçue pour mobile et ordinateur, sans dépendance externe.
+
+Limite à conserver explicitement : le fichier HTML n'est pas encore publié sur un hébergement HTTPS et les résultats ne sont pas encore exportés automatiquement depuis une partie en cours. L'interface de consultation est livrée, mais le jeu complet de gestion/pilotage n'est pas encore jouable.
+
+**Cumul global conservé : 66 % · delta : +0 point.** La livraison V105 valide une première interface de consultation ; l'étape suivante est le raccordement automatique moteur → export JSON → interface, puis les écrans de gestion d'écurie et de préparation de week-end.
+
+| Date/heure | Cumul | Delta | Chantier / preuve |
+|---|---:|---:|---|
+| 20/12/2026 18h15 | 66 % | +0 pt | V105 interface validée : 103 tests réussis, run 50648122582 |
