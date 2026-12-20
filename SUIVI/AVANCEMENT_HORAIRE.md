@@ -1571,3 +1571,22 @@ Vert **#00D65A** réalisé · bleu **#008CFF** en cours · jaune **#FFE600** pas
 | Date/heure Europe/Paris | Cumul | Delta | Chantier / preuve |
 |---|---:|---:|---|
 | 20/12/2026 21h39 | 71 % | +0 pt | V113 panneau potentiel unique ; V111 test actualisé ; V86 run 50676870483 : 188/188 success |
+
+
+
+## Raccordement dynamique des plans de saison — 20 décembre 2026, 21h51 (Europe/Paris)
+
+V128 ajoute le pont strict entre les entrées complètes V117 et le moteur dynamique V127. Il prépare les 18 plans, refuse toute Safety Car préprogrammée et impose une source d'incidents ainsi qu'une politique Safety Car explicites pour chaque GP. Le nouvel endpoint `POST /api/new-game/validate-dynamic-season-inputs` effectue un précontrôle sans démarrer la simulation. Le panneau V118 de l'écran Nouvelle partie signale désormais explicitement que la politique d'incidents de production est manquante.
+
+- [V128 bridge](https://github.com/arnorafter/jeu-f1/blob/main/V128/f1_dynamic_season_bridge_v128.py)
+- [V128 tests](https://github.com/arnorafter/jeu-f1/blob/main/V128/test_f1_dynamic_season_bridge_v128.py)
+- [V86 regression run 50678735979](https://github.com/arnorafter/jeu-f1/actions/runs/50678735979) : **195/195 tests réussis**, 16,21 s, conclusion success.
+- Render : commit `6edceee1cd562193714d751b69aebcca73de81f2` déployé **live**.
+
+Le test traverse les 18 GP avec des fixtures et callbacks QA déterministes. Il ne constitue pas un lancement de saison de production et ne rejoue aucune Safety Car historique. Le premier run a détecté une identité de classe Python incohérente entre imports ; la correction vers le module V127 canonique est incluse dans le commit testé du run final.
+
+**Cumul global : 71 % · delta : +0 point.** Le pont technique et le précontrôle sont réalisés ; la génération de production reste bloquée par l'absence de sources approuvées pour les chronos de base, distances/tours, carburant, réglages et politique d'incidents. Aucun coefficient ni règle sportive n'a été modifié.
+
+| Date/heure Europe/Paris | Cumul | Delta | Chantier / preuve |
+|---|---:|---:|---|
+| 20/12/2026 21h51 | 71 % | +0 pt | V128 Nouvelle partie → V127 dynamique ; V86 195/195 success ; Render 6edceee live |
