@@ -30,7 +30,7 @@ class V117SeasonPlanBuilderTests(unittest.TestCase):
                 self.assertEqual(out.season.historical_references[0]["gp"], "Abu Dhabi")
                 self.assertEqual(published["rounds_with_historical_reference"], 16)
                 self.assertEqual(published["rounds"][0]["historical_reference"]["gp"], "Abu Dhabi")
-                self.assertIsNone(published["rounds"][10]["historical_reference"])
+                self.assertEqual(published["rounds"][10]["historical_reference"]["status"], "no_2024_historical_reference")
 
     def test_rejects_missing_driver_inputs(self):
         payload = synthetic_complete_input()
