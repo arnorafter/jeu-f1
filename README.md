@@ -112,3 +112,8 @@ L'écran V113 est raccordé au roster V53 officiel via [V114](V114/README_V114.m
 ## Audit de préparation d'une nouvelle saison — V118
 
 [V118](V118/README_V118.md) expose un audit de préparation sur l'écran Nouvelle partie et via `GET /api/new-game/readiness`. Il vérifie le roster, le calendrier, les profils pilote et la géométrie disponible, puis liste précisément les données encore manquantes pour générer une saison. Il n'ajoute aucun défaut synthétique et ne démarre pas la simulation. La régression intégrée compte désormais 149 tests réussis ([run 50660456648](https://github.com/arnorafter/jeu-f1/actions/runs/50660456648)).
+
+
+## Lancement protégé d'une saison — V119
+
+[V119](V119/README_V119.md) ajoute le point d'entrée qui transmet 18 plans explicitement fournis à V110/V103 et publie le championnat uniquement après vérification des 18 GP. Il refuse d'écraser une saison déjà publiée. Les tests de bout en bout utilisent des fixtures synthétiques uniquement ; l'écran reste bloqué tant que V118 ne confirme pas la disponibilité des calibrations de production.
