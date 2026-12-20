@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "V123/**"
+      - "data/openf1-race-2024.zip"
       - ".github/workflows/v123-historical-race-reference.yml"
   workflow_dispatch:
 
