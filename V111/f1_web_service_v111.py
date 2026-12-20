@@ -17,6 +17,9 @@ from urllib.parse import urlparse
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
+RUNTIME_ROOT = ROOT / "runtime"
+if RUNTIME_ROOT.is_dir() and str(RUNTIME_ROOT) not in sys.path:
+    sys.path.insert(0, str(RUNTIME_ROOT))
 from V114.f1_new_game_setup_v114 import OFFICIAL_TEAMS, load_official_roster_v114, validate_new_game_draft_v114
 from V115.f1_simplified_circuit_geometry_v115 import load_simplified_circuit_geometry_v115
 
