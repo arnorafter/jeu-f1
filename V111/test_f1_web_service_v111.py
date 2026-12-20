@@ -111,8 +111,11 @@ class V111WebServiceTests(unittest.TestCase):
             self.assertIn("tyre_management", html)
 
     def test_source_evidence_audit_endpoint_keeps_historical_data_out_of_game_inputs(self):
-        with urlopen(self.base + "/api/new-game/source-audit") as response:
-            data = json.load(response)
+        try:
+            with urlopen(self.base + "/api/new-game/source-audit") as response:
+                data = json.load(response)
+        except HTTPError as error:
+            self.fail("source audit endpoint returned " + str(error.code) + ": " + error.read().decode("utf-8"))
         self.assertEqual(data["audit_version"], "V129")
         self.assertEqual(data["historical_reference"]["matched_gp_count"], 16)
         self.assertEqual(data["historical_reference"]["game_gp_count"], 18)
