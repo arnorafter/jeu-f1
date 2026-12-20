@@ -207,3 +207,12 @@ Détail de la dernière exécution V127 : run 50672438426, **27 tests réussis e
 - Les fichiers ont été relus après commit. Le workflow GitHub Actions n'a pas encore retourné de run associé au commit de test ; ne pas annoncer la CI comme verte tant que le résultat n'est pas disponible.
 - Aucun calcul ni règle sportive n'a changé. Avancement global maintenu à 71 %, delta +0 point.
 - Prochaine action : confirmer la régression V86 V111/V113, puis raccorder les entrées de création de saison aux plans GP V127 sans inventer les paramètres de course absents.
+
+
+## Complément CI V113 — 20 décembre 2026, 21h37 (Europe/Paris)
+
+- Le premier workflow après retrait du panneau doublon a échoué sur un test historique V111 qui attendait l'ancien titre « Potentiel statique moteur / châssis » et l'ancien champ `data.cell_count`. Run 50676795804 : 187 tests réussis, 1 échec.
+- Le test a été aligné avec l'interface actuelle dans le commit `ac4bcceda669c9524773e7cebd2eecc0fe62b410` : panneau unique, API existante, rendu de la liste de résultats et absence des anciens identifiants DOM.
+- Nouveau run 50676870483 (workflow V86 dependency regression, run 191) en cours au dernier contrôle. Ne pas qualifier la livraison de verte avant sa conclusion.
+- Le tableau de bord a reçu un complément horodaté 21h37 et conserve l'historique précédent.
+- Le cumul reste 71 %, delta +0 point ; aucune règle sportive n'a changé.
