@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#10141b">
+<link rel="manifest" href="../V106/manifest.webmanifest">
+<link rel="icon" href="../V106/icon.svg" type="image/svg+xml">
 <title>F1 Manager — Tableau de bord</title>
 <style>
 :root{color-scheme:dark;--bg:#0b0f15;--panel:#141b25;--panel2:#1b2532;--line:#293647;--text:#f2f5f8;--muted:#9aa8b8;--green:#00d65a;--blue:#008cff;--yellow:#ffe600;--orange:#ff7900;--pink:#ff35a8}
@@ -48,6 +50,7 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,t
 (()=> {
 const $=id=>document.getElementById(id);
 let payload=null;
+const STORAGE_KEY="f1-manager-season-v1";
 const safe=(v)=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function validate(p){
  if(!p||p.schema_version!==1)throw Error("Version de données V104 non reconnue.");
@@ -60,7 +63,7 @@ function validate(p){
  return p;
 }
 function render(p){
- payload=validate(p);$("emptyState").classList.add("hidden");$("dashboard").classList.remove("hidden");
+ payload=validate(p);try{localStorage.setItem(STORAGE_KEY,JSON.stringify(payload));}catch(_){}$("emptyState").classList.add("hidden");$("dashboard").classList.remove("hidden");
  $("seasonLabel").textContent=p.completed_grands_prix+" Grands Prix chargés";$("dataStatus").textContent="Données V104 validées";
  $("metricGps").textContent=p.completed_grands_prix;$("metricDrivers").textContent=p.driver_championship.length;$("metricTeams").textContent=p.team_championship.length;$("metricSc").textContent=p.safety_car_summary.total_active_laps;
  $("driverCount").textContent=p.driver_championship.length+" pilotes";$("teamCount").textContent=p.team_championship.length+" écuries";$("roundCount").textContent=p.rounds.length+" manches";
@@ -71,7 +74,9 @@ function render(p){
  $("integrityNotice").textContent="Contrôles réussis : "+p.rounds.length+" manches, 18 pilotes, 6 écuries, 18 voitures par classement. Total points pilotes = constructeurs ("+p.points_totals.drivers+").";
 }
 $("jsonFile").addEventListener("change",async e=>{const f=e.target.files?.[0];if(!f)return;try{render(JSON.parse(await f.text()));}catch(err){$("dataStatus").textContent="Import refusé";alert("Impossible de charger ce fichier : "+err.message);}e.target.value="";});
+try{const saved=localStorage.getItem(STORAGE_KEY);if(saved)render(JSON.parse(saved));}catch(_){localStorage.removeItem(STORAGE_KEY);}
+if("serviceWorker" in navigator && location.protocol!=="file:"){window.addEventListener("load",()=>navigator.serviceWorker.register("../V106/sw.js").catch(()=>{}));}
 document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(x=>x.setAttribute("aria-selected",String(x===b)));["drivers","teams","rounds","events"].forEach(t=>$("tab-"+t).classList.toggle("hidden",t!==b.dataset.tab));}));
-$("resetBtn").addEventListener("click",()=>{payload=null;$("dashboard").classList.add("hidden");$("emptyState").classList.remove("hidden");$("seasonLabel").textContent="Aucune saison chargée";$("dataStatus").textContent="En attente des données";});
+$("resetBtn").addEventListener("click",()=>{payload=null;localStorage.removeItem(STORAGE_KEY);$("dashboard").classList.add("hidden");$("emptyState").classList.remove("hidden");$("seasonLabel").textContent="Aucune saison chargée";$("dataStatus").textContent="En attente des données";});
 })();
 </script></body></html>
