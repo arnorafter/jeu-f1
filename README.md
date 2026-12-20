@@ -67,3 +67,8 @@ La version additive [V109](V109/README_V109.md) ajoute le pont d'export atomique
 ## Point d'entrée applicatif de saison
 
 La version additive [V110](V110/README_V110.md) réunit en un seul appel l'exécution d'une saison réellement configurée via V103 et sa publication JSON via V109. Elle ne fabrique pas les paramètres de course. Ce point d'entrée est destiné à être appelé par le futur service web.
+
+
+## Service web et API du tableau de bord
+
+La livraison additive [V111](V111/README_V111.md) ajoute un serveur web Python sans dépendance applicative, sert l'interface PWA et expose les routes de santé et de lecture du dernier export de championnat. L'interface V105 interroge désormais cette API au démarrage et le service worker ne met pas les réponses API en cache. Le blueprint [Render](render.yaml) décrit le service hébergé. Cette livraison est en lecture seule et n'inclut pas encore la création de partie ni le stockage durable.
