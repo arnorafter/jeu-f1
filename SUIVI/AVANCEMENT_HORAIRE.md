@@ -787,3 +787,27 @@ V118 identifie encore comme manquants les chronos de base, les distances/nombres
 | Date/heure | Cumul | Delta | Chantier / preuve |
 |---|---:|---:|---|
 | 20/12/2026 19h05 | 66 % | +0 pt | V119 raccordé à V113/V111 ; CI #124 réussie ; paramètres de production manquants, aucune simulation réelle lancée |
+
+
+## Relevé technique complémentaire — 20 décembre 2026, 19h06 (Europe/Paris)
+
+**Cumul global conservé : 66 % · Delta global : +0 point.** Le chantier V119 a été ajouté en parallèle sur `main` : il ferme le dernier raccordement technique entre les plans V117 et l'exécution V110/V103, sous réserve d'un paquet complet d'entrées explicitement fourni.
+
+### Livraison V119
+- Module `V119/f1_season_launcher_v119.py` : exécute les 18 plans GP fournis et publie le tableau de bord uniquement après contrôle du résultat.
+- API `POST /api/new-game/run-season` : lance la simulation uniquement si le paquet V117 est complet ; renvoie un conflit HTTP 409 si un championnat existe déjà.
+- Protection de l'historique : aucun fichier de saison existant n'est écrasé.
+- Le build Render compile maintenant V119 et la régression GitHub Actions inclut ses tests.
+- L'écran joueur ne demande pas de coller du JSON : cette saisie technique n'est pas une expérience de jeu acceptable. L'API V119 reste interne tant que la génération automatique des paramètres approuvés n'est pas terminée.
+
+### Validation
+- GitHub Actions : **154 tests réussis en 10,56 s**, run [50660689909](https://github.com/arnorafter/jeu-f1/actions/runs/50660689909), commit `ed702fcae6a277b94d079fb800978848d1d271a9`. Cela comprend les tests V118, les trois tests V119 et les tests API d'exécution/protection.
+- Un ajustement ultérieur a retiré le champ JSON technique de l'écran ; son contrôle CI est en cours au moment de ce relevé.
+- Render : V119 et son API sont présents dans le dépôt relié. Le dernier déploiement complet de l'interface et de la configuration de build reste à confirmer avant de considérer les derniers ajustements visuels en production.
+
+### Prochaine étape
+V120 — construire la génération automatique des entrées de course à partir des sources approuvées : matrice moteur/châssis normalisée par GP, rythme de base et conversion des notes pilote, distance/nombre de tours, carburant et huit réglages. Puis alimenter V117/V119 sans copier/coller technique, en conservant le verrouillage tant que les données restent incomplètes.
+
+| Date/heure | Cumul | Delta | Chantier / preuve |
+|---|---:|---:|---|
+| 20/12/2026 19h06 | 66 % | +0 pt | V119 exécution protégée + API ; 154/154 tests ; CI [50660689909](https://github.com/arnorafter/jeu-f1/actions/runs/50660689909) |
