@@ -97,3 +97,8 @@ L'écran V113 est raccordé au roster V53 officiel via [V114](V114/README_V114.m
 ## Profils géométriques simplifiés — V115
 
 [V115](V115/README_V115.md) ajoute les longueurs et répartitions géométriques des 18 circuits issues du classeur de calibration. Ces profils permettent de développer le moteur sans attendre la certification détaillée de chaque tracé. Ils sont explicitement marqués « géométrie seule » et ne sont pas présentés comme une calibration de course.
+
+
+## Entrées du moteur V116
+
+[V116](V116/README_V116.md) convertit les profils officiels V53 en objets pilote V51 et les géométries simplifiées V115 en profils de circuit V40. Le blueprint Render restaure désormais les dépendances historiques nécessaires au démarrage du moteur depuis l'archive versionnée, sans installer de dépendances applicatives tierces.
