@@ -45,6 +45,10 @@ def build_season_dashboard_v104(season: SeasonResultV103) -> dict[str, Any]:
                 {"lap": item.lap, "action": item.action, "active": item.active}
                 for item in transitions
             ],
+            "historical_reference": (
+                season.historical_references[index]
+                if index < len(season.historical_references) else None
+            ),
         })
 
     drivers = [
@@ -73,6 +77,11 @@ def build_season_dashboard_v104(season: SeasonResultV103) -> dict[str, Any]:
             "drivers": round(sum(row["points"] for row in drivers), 6),
             "teams": round(sum(row["points"] for row in teams), 6),
         },
+        "historical_reference_policy": "Descriptive OpenF1 2024 evidence only; never overrides validated game physics, strategy or coefficients.",
+        "rounds_with_historical_reference": sum(
+            index < len(season.historical_references) and season.historical_references[index] is not None
+            for index in range(len(rounds))
+        ),
         "safety_car_summary": {
             "rounds_with_safety_car": sum(bool(row["safety_car_laps"]) for row in rounds),
             "total_active_laps": sum(len(row["safety_car_laps"]) for row in rounds),
