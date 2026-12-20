@@ -633,3 +633,10 @@ Les validations renforcées du service V111 et les cas limites ajoutés sont mai
 | Date/heure | Cumul | Delta | Chantier / preuve |
 |---|---:|---:|---|
 | 20/12/2026 18h15 | 66 % | +0 pt | V113 écran de configuration ; commits e8197f7, b504738, f14b5ff, d76dd46, 2f8a65b ; CI en attente |
+
+
+### Confirmation CI V113 — 20 décembre 2026, 18h18 (Europe/Paris)
+
+La régression GitHub Actions est terminée avec succès : **123 tests réussis en 5,72 s** sur le commit du tableau de bord `2f8a65b15629813dbc925bc26343de7a17314719`. [Run 50655681845 — exécution n°88](https://github.com/arnorafter/jeu-f1/actions/runs/50655681845). Le run n°87, qui valide l'extension du workflow et le test de la route V113, est également réussi. Le code V113 et son accès depuis le tableau de bord sont donc intégrés et couverts par la régression.
+
+La tête de branche `main` contient ensuite les mises à jour documentaires du tableau de bord horaire. Le cumul reste **66 %**, delta **+0 pt** ; aucune progression globale n'est calculée sans dénominateur de tâches approuvé.
