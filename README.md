@@ -72,3 +72,8 @@ La version additive [V110](V110/README_V110.md) réunit en un seul appel l'exéc
 ## Service web et API du tableau de bord
 
 La livraison additive [V111](V111/README_V111.md) ajoute un serveur web Python sans dépendance applicative, sert l'interface PWA et expose les routes de santé et de lecture du dernier export de championnat. L'interface V105 interroge désormais cette API au démarrage et le service worker ne met pas les réponses API en cache. Le blueprint [Render](render.yaml) décrit le service hébergé. Cette livraison est en lecture seule et n'inclut pas encore la création de partie ni le stockage durable.
+
+
+### Déploiement Render — prérequis d'accès au dépôt privé
+
+La création du service Render a été tentée depuis le dépôt privé, mais Render a refusé le clonage car le compte n'a pas encore d'identifiants Git Deployment Credentials donnant accès à `arnorafter/jeu-f1`. Une fois l'accès accordé dans [Render Account Settings → Git Deployment Credentials](https://dashboard.render.com/u/settings#account-security), le service pourra être créé depuis le Blueprint `render.yaml`. Aucun déploiement n'est considéré comme actif avant vérification de son URL et de son endpoint de santé.
