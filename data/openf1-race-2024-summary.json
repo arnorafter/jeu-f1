@@ -39,13 +39,17 @@
     },
     {
       "game_circuit": "Canada",
-      "status": "not_in_2024_archive",
-      "source_meetings": []
+      "status": "matched",
+      "source_meetings": [
+        "Canadian Grand Prix"
+      ]
     },
     {
       "game_circuit": "Brazil",
-      "status": "not_in_2024_archive",
-      "source_meetings": []
+      "status": "matched",
+      "source_meetings": [
+        "São Paulo Grand Prix"
+      ]
     },
     {
       "game_circuit": "Australia",
@@ -117,8 +121,7 @@
       "game_circuit": "Spa",
       "status": "matched",
       "source_meetings": [
-        "Belgian Grand Prix",
-        "Spanish Grand Prix"
+        "Belgian Grand Prix"
       ]
     },
     {
