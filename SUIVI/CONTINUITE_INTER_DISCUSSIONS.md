@@ -322,3 +322,13 @@ La relecture des commits récents a identifié deux livraisons supplémentaires,
 Trois exécutions V86 sont en cours sur les commits de l'affichage, de l'audit et des tests : [50683152127](https://github.com/arnorafter/jeu-f1/actions/runs/50683152127), [50683166356](https://github.com/arnorafter/jeu-f1/actions/runs/50683166356), [50683183846](https://github.com/arnorafter/jeu-f1/actions/runs/50683183846). Au dernier contrôle, les trois jobs étaient encore en cours ; aucun résultat final n'est revendiqué.
 
 Les commits de suivi de ce cycle sont [565c739](https://github.com/arnorafter/jeu-f1/commit/565c73984d9d42c5013c4a9d04a0e6534cc68a2e) (continuité) et [8c64d68](https://github.com/arnorafter/jeu-f1/commit/8c64d68e4f45fe471a9ea1f43f7ff15c441babfe) (tableau horaire). Le cumul reste à 71 %, delta +0 point, en attente de preuves CI et d'intégration des couches réglages/pilote.
+
+
+## Validation CI V130/V131 — 20 décembre 2026, 22h42 (Europe/Paris)
+
+Le cycle de régression a terminé :
+- [Run 50683152127](https://github.com/arnorafter/jeu-f1/actions/runs/50683152127) : **success**.
+- [Run 50683166356](https://github.com/arnorafter/jeu-f1/actions/runs/50683166356) : **failure historique sur 1 assertion obsolète** du test V111, qui attendait encore `base_pace = missing` alors que le code V130 la classe correctement `partial`.
+- [Run 50683183846](https://github.com/arnorafter/jeu-f1/actions/runs/50683183846) : **success, 211 tests passés en 19,32 s**, incluant les nouveaux tests V111 de l'affichage, de l'audit partiel et du verrouillage de simulation.
+
+Le run final valide le correctif de l'assertion obsolète. La tête `main` reste la série de commits de suivi et de livraison observée précédemment ; aucun coefficient ni aucune règle sportive n'a changé. Cumul maintenu à 71 %, delta +0 point.
