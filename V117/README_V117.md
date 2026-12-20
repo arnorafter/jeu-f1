@@ -11,3 +11,31 @@ Les tests utilisent des paramètres synthétiques uniquement pour vérifier le c
 V117 ne génère pas encore de chrono, de carburant, de nombre de tours ou de stratégie à partir d'hypothèses. L'interface devra alimenter ce contrat à partir de données de jeu approuvées ou de règles de génération validées.
 
 Tests : `python -m pytest -q V117/test_f1_season_plan_builder_v117.py`.
+
+## Historical race telemetry integration — V123
+
+The committed OpenF1 2024 archive is transformed into per-GP empirical references.
+Only sessions explicitly named `Race` are used; sprint sessions are excluded.
+The reference package contains robust lap-time summaries, observed race-lap
+counts, driver counts, tyre-stint compounds and lengths, pit-duration fields
+when present, weather medians and Safety Car message counts.
+
+V117 attaches the matching reference to each Grand Prix plan. V103 carries it
+through the race result without applying it to the physical model. V104 publishes
+it beside each round, and V111 exposes it at
+`GET /api/new-game/race-reference`. The new-game screen displays the available
+historical references.
+
+This is deliberately a historical briefing layer, not a rules or coefficient
+change. It does not overwrite race distance, base lap times, fuel, tyre wear,
+pit-lane loss, Safety Car probability, weather inputs, driver/car ratings or
+setup optima. The 2024 archive covers 16 of the 18 game circuits; Hockenheim
+and Nürburgring retain their approved simplified geometry profiles without
+fabricated telemetry.
+
+Run:
+```bash
+python -m unittest discover -s V122 -p "test_*.py" -v
+python -m unittest discover -s V123 -p "test_*.py" -v
+python V123/f1_historical_race_reference_v123.py
+```
