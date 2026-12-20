@@ -8,11 +8,17 @@ from __future__ import annotations
 import json
 import math
 import os
+import sys
+import zipfile
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from V114.f1_new_game_setup_v114 import OFFICIAL_TEAMS, load_official_roster_v114, validate_new_game_draft_v114
+
 WEB_ROOT = ROOT / "V105"
 SEASON_FILE = Path(os.environ.get("F1_SEASON_FILE", str(ROOT / "V111" / "data" / "season.json")))
 NEW_GAME_FILE = ROOT / "V113" / "new_game.html"
@@ -82,6 +88,22 @@ class F1Handler(SimpleHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
+    def do_POST(self):
+        path = urlparse(self.path).path
+        if path != "/api/new-game/validate":
+            return self._json(404, {"error": "not_found"})
+        try:
+            length = int(self.headers.get("Content-Length", "0"))
+            if length <= 0 or length > 65536:
+                return self._json(413, {"error": "invalid_request_size"})
+            payload = json.loads(self.rfile.read(length).decode("utf-8"))
+            result = validate_new_game_draft_v114(payload)
+        except (UnicodeDecodeError, json.JSONDecodeError, ValueError) as error:
+            return self._json(400, {"error": "invalid_new_game_draft", "message": str(error)})
+        except (OSError, zipfile.BadZipFile) as error:
+            return self._json(503, {"error": "roster_unavailable", "message": str(error)})
+        return self._json(200, result)
+
     def do_GET(self):
         path = urlparse(self.path).path
         if path == "/new-game":
@@ -95,6 +117,15 @@ class F1Handler(SimpleHTTPRequestHandler):
             self.end_headers()
             self.wfile.write(body)
             return
+        if path == "/api/new-game/roster":
+            try:
+                roster = load_official_roster_v114()
+            except (OSError, ValueError, zipfile.BadZipFile) as error:
+                return self._json(503, {"error": "roster_unavailable", "message": str(error)})
+            return self._json(200, {
+                "drivers": list(roster), "driver_count": len(roster),
+                "teams": list(OFFICIAL_TEAMS), "team_count": len(OFFICIAL_TEAMS),
+            })
         if path == "/api/health":
             return self._json(200, {"status": "ok", "service": "f1-manager-v111"})
         if path == "/api/season":
