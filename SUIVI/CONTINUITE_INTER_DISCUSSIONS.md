@@ -78,3 +78,28 @@ GitHub Actions run 50671507570, conclusion `success`, checkout main
 525c0179c2307f095bab193f71f8a13dad6317e4. À chaque reprise,
 vérifier de nouveau la tête actuelle de `main` et la CI des changements
 ultérieurs ; cette preuve ne valide pas les futures modifications.
+
+
+## État technique complémentaire — V127 (20 décembre 2026)
+
+- V127 ajoute un contexte complet de tour précédent à l'entrée d'incidents :
+  classement, 18 lignes de journal physique et événements de stands, avec
+  l'état Safety Car précédent. Le premier tour reçoit des instantanés vides.
+- La source d'incidents et la politique Safety Car restent obligatoires et
+  fournies par l'appelant. Aucun seuil, taux, durée, incident automatique ou
+  règle sportive de production n'est activé.
+- Le pont V127 saison (V92 préparation voiture → V94 validation pneus →
+  V126 décision Safety Car → V95 classement → V96 championnats) est ajouté
+  de manière additive dans `V127/f1_season_incident_bridge_v127.py`.
+- Tests V127 saison + contexte physique : **26/26 réussis** dans GitHub Actions
+  [run 50672085483](https://github.com/arnorafter/jeu-f1/actions/runs/50672085483),
+  checkout `a52551596fd00b8b9bf314f44dde974653949ce1`.
+- Le workflow dédié au contexte complet avait échoué à cause d'un PYTHONPATH
+  incomplet pour V93/V92/V94/V95/V96. Le chemin a été corrigé dans le commit
+  `347812c3f5c1319264768224591945fcfed79772`; son nouveau run est à vérifier.
+- Une validation supplémentaire des instantanés physiques a été ajoutée dans
+  `e3e45eb2cdb50f1cba74a9b23ad7f321b4576f58`; son run CI est en attente.
+- Prochaine étape : confirmer les workflows V127 sur la tête actuelle de
+  `main`, puis concevoir séparément les critères de production pour le
+  générateur d'incidents et la décision Safety Car, sans les activer sans
+  validation explicite.
