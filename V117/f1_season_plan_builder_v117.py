@@ -1,0 +1,129 @@
+"""V117 — strict builder from explicit new-game inputs to V103 season plans."""
+from __future__ import annotations
+
+import math
+from collections import Counter
+from typing import Any
+
+from f1_integrated_race_engine_v91 import PitPlanV91, RaceCarV91, RaceConfigV91
+from f1_race_physics_v40 import Weather
+from f1_safety_car_orchestration_v98 import SafetyCarPlanV98
+from f1_safety_car_season_v103 import GrandPrixPlanV103
+from f1_tyre_strategy_v94 import validate_dry_strategy_v94
+from V114.f1_new_game_setup_v114 import OFFICIAL_GPS
+from V116.f1_simplified_engine_inputs_v116 import (
+    build_simplified_circuit_profile_v116, load_driver_profiles_v116,
+)
+
+
+def _finite_number(value: Any, label: str, minimum: float = 0.0) -> float:
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
+        raise ValueError(f"{label} must be a finite number")
+    if value < minimum:
+        raise ValueError(f"{label} must be at least {minimum}")
+    return float(value)
+
+
+def _build_cars(payload: Any) -> tuple[RaceCarV91, ...]:
+    if not isinstance(payload, list) or len(payload) != 18:
+        raise ValueError("V117 requires 18 explicit driver race inputs")
+    profiles = load_driver_profiles_v116()
+    by_name = {profile.driver: profile for profile in profiles}
+    inputs = {}
+    for item in payload:
+        if not isinstance(item, dict):
+            raise ValueError("V117 driver race input must be an object")
+        name = item.get("driver")
+        if not isinstance(name, str) or name not in by_name or name in inputs:
+            raise ValueError(f"V117 unknown or duplicate driver: {name!r}")
+        inputs[name] = item
+    if set(inputs) != set(by_name):
+        raise ValueError("V117 driver race inputs must cover the official 18-driver roster")
+
+    cars = []
+    for index, profile in enumerate(profiles, 1):
+        item = inputs[profile.driver]
+        base = _finite_number(item.get("base_lap_time_s"), f"{profile.driver} base_lap_time_s", 1.0)
+        fuel = _finite_number(item.get("initial_fuel_kg"), f"{profile.driver} initial_fuel_kg", 0.1)
+        compound = item.get("starting_compound")
+        if compound not in ("Soft", "Medium", "Hard"):
+            raise ValueError(f"V117 {profile.driver} starting_compound must be Soft, Medium or Hard")
+        crew = item.get("crew_skill")
+        if type(crew) is not int or not 0 <= crew <= 100:
+            raise ValueError(f"V117 {profile.driver} crew_skill must be an integer in 0..100")
+        variation = _finite_number(item.get("pace_variation_s"), f"{profile.driver} pace_variation_s")
+        cars.append(RaceCarV91(
+            f"CAR-{index:02d}", profile, base, fuel, compound,
+            crew_skill=crew, pace_variation_s=variation,
+        ))
+    return tuple(cars)
+
+
+def _build_round(gp: str, cars: tuple[RaceCarV91, ...], item: Any) -> GrandPrixPlanV103:
+    if not isinstance(item, dict) or item.get("gp") != gp:
+        raise ValueError(f"V117 round order mismatch; expected {gp!r}")
+    laps = item.get("race_laps")
+    if type(laps) is not int or laps < 3 or laps > 200:
+        raise ValueError(f"V117 {gp} race_laps must be an integer from 3 to 200")
+    air = _finite_number(item.get("air_temp_c"), f"{gp} air_temp_c", -20.0)
+    track = _finite_number(item.get("track_temp_c"), f"{gp} track_temp_c", -20.0)
+    pit_loss = _finite_number(item.get("pit_lane_loss_s"), f"{gp} pit_lane_loss_s", 0.1)
+    seed = item.get("seed")
+    if type(seed) is not int:
+        raise ValueError(f"V117 {gp} seed must be an integer")
+
+    raw_pits = item.get("pit_plans")
+    if not isinstance(raw_pits, list):
+        raise ValueError(f"V117 {gp} pit_plans must be an explicit list")
+    driver_to_car = {car.profile.driver: car.car_id for car in cars}
+    pit_plans = []
+    for pit in raw_pits:
+        if not isinstance(pit, dict) or pit.get("driver") not in driver_to_car:
+            raise ValueError(f"V117 {gp} pit plan references an unknown driver")
+        lap = pit.get("lap")
+        if type(lap) is not int:
+            raise ValueError(f"V117 {gp} pit lap must be an integer")
+        pit_plans.append(PitPlanV91(lap, driver_to_car[pit["driver"]], pit.get("compound")))
+
+    raw_sc = item.get("safety_car")
+    sc_plan = None
+    sc_laps = ()
+    if raw_sc is not None:
+        if not isinstance(raw_sc, dict):
+            raise ValueError(f"V117 {gp} safety_car must be an object or null")
+        sc_plan = SafetyCarPlanV98(
+            raw_sc.get("deploy_lap"), raw_sc.get("queue_lap"),
+            raw_sc.get("release_lapped_cars"), raw_sc.get("call_in_lap"),
+            raw_sc.get("restart_lap"),
+        )
+        sc_plan.validate(laps, tuple(range(sc_plan.deploy_lap, sc_plan.restart_lap)))
+        sc_laps = tuple(range(sc_plan.deploy_lap, sc_plan.restart_lap))
+
+    config = RaceConfigV91(
+        race_laps=laps,
+        circuit=build_simplified_circuit_profile_v116(gp),
+        weather=Weather(air_temp_c=air, track_temp_c=track),
+        pit_lane_loss_s=pit_loss,
+        safety_car_laps=sc_laps,
+        pit_plans=tuple(pit_plans),
+        seed=seed,
+    )
+    validate_dry_strategy_v94(cars, config)
+    return GrandPrixPlanV103(gp, cars, config, sc_plan)
+
+
+def build_season_plans_v117(payload: Any) -> tuple[GrandPrixPlanV103, ...]:
+    """Build all 18 V103 plans from explicit, complete player/game inputs."""
+    if not isinstance(payload, dict) or payload.get("schema_version") != 1:
+        raise ValueError("V117 unsupported season input schema")
+    cars = _build_cars(payload.get("drivers"))
+    rounds = payload.get("rounds")
+    if not isinstance(rounds, list) or len(rounds) != 18:
+        raise ValueError("V117 requires 18 explicit Grand Prix configurations")
+    plans = tuple(_build_round(gp, cars, item) for gp, item in zip(OFFICIAL_GPS, rounds))
+    if tuple(plan.gp for plan in plans) != OFFICIAL_GPS:
+        raise ValueError("V117 season calendar does not match the validated 18-GP order")
+    return plans
+
+
+__all__ = ["build_season_plans_v117"]
