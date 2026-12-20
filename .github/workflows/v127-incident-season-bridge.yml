@@ -52,4 +52,4 @@ jobs:
         env:
           PYTHONPATH: runtime:V86:V87:V88:V89:V90:V91:V92:V93:V94:V95:V96:V97:V98:V99:V100:V101:V102:V103:V124:V126:V127
         run: |
-          python -m pytest -q V124 V126/test_f1_safety_car_incident_engine_v126.py V126/test_legacy_reference_inventory_v126.py V127/test_f1_incident_season_bridge_v127.py
+          python -m pytest -q V124 V126/test_f1_safety_car_incident_engine_v126.py V126/test_legacy_reference_inventory_v126.py V127/test_f1_incident_season_bridge_v127.py V127/test_f1_incident_physical_context_v127.py
