@@ -117,6 +117,11 @@ def validate_new_game_draft_v114(payload: Any) -> dict[str, Any]:
 
     roster = load_official_roster_v114()
     circuit_geometry = load_simplified_circuit_geometry_v115()
+    from V116.f1_simplified_engine_inputs_v116 import (
+        load_driver_profiles_v116, build_all_simplified_circuit_profiles_v116,
+    )
+    engine_drivers = load_driver_profiles_v116()
+    engine_circuits = build_all_simplified_circuit_profiles_v116()
     return {
         "schema_version": 1,
         "season_name": name.strip(),
@@ -127,6 +132,8 @@ def validate_new_game_draft_v114(payload: Any) -> dict[str, Any]:
         "team_count": len(OFFICIAL_TEAMS),
         "circuit_geometry_count": len(circuit_geometry),
         "circuit_geometry_status": "simplified_geometry_only",
+        "engine_driver_profiles_count": len(engine_drivers),
+        "engine_circuit_profiles_count": len(engine_circuits),
         "ready_for_simulation": False,
         "missing_engine_inputs": [
             "race distance and lap-count policy for each Grand Prix (not yet defined in the validated game rules)",
