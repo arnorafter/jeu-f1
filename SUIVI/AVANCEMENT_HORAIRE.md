@@ -1,6 +1,6 @@
 # Jeu F1 — tableau de bord
 
-Dernier relevé vérifié : **20 décembre 2026 — 20h45 (Europe/Paris)**  
+Dernier relevé vérifié : **20 décembre 2026 — 20h47 (Europe/Paris)**  
 Branche : `main`.
 
 ## Avancement global
@@ -16,7 +16,7 @@ Les pourcentages par bloc restent non chiffrés faute de registre pondéré exha
 
 - V125 — scénarios Safety Car synthétiques réservés à la QA, sans rejeu des tours historiques dans les parties.
 - GitHub Actions : [run 50670829727](https://github.com/arnorafter/jeu-f1/actions/runs/50670829727), conclusion success, 4 tests V124 + 6 tests V125.
-- V126 — contrat d'injection des observations d'incidents et de décision Safety Car dans la boucle V101 : **13 tests réussis**, GitHub Actions [run 50671458219](https://github.com/arnorafter/jeu-f1/actions/runs/50671458219), conclusion success. Le run a testé l'état `6abd9fa` de `main`.
+- V126 — contrat d'injection des observations d'incidents et de décision Safety Car dans la boucle V101 : **13 tests réussis**, GitHub Actions [run 50671507570](https://github.com/arnorafter/jeu-f1/actions/runs/50671507570), conclusion success. Le run a testé l'état `525c017` de `main`.
 
 ## Chantier en cours
 
@@ -1305,3 +1305,19 @@ Détail :
 | Date/heure Europe/Paris | Cumul | Delta | Chantier / preuve |
 |---|---:|---:|---|
 | 20/12/2026 20h45 | 71 % | +0 pt | V126 13/13 tests, run 50671458219 success, commit testé 6abd9fac |
+
+
+## Vérification d'intégration Render — 20 décembre 2026, 20h47 (Europe/Paris)
+
+Le build Render du commit [525c017](https://github.com/arnorafter/jeu-f1/commit/525c0179c2307f095bab193f71f8a13dad6317e4) a terminé avec succès et le déploiement est passé à l'état **live**. Le blueprint exécute désormais `compileall` sur V126 en plus des modules déjà compilés ; cela confirme que les modules incidents et inventaire historique sont syntaxiquement intégrables dans le build du service.
+
+- Service : [jeu-f1-manager](https://jeu-f1-manager-j9um.onrender.com).
+- Commit compilé et déployé : `525c017`.
+- Build : succeeded ; déploiement : live.
+- Le commit documentaire ultérieur `fb1aeaf` a déclenché un nouveau déploiement automatique, encore en cours lors de ce contrôle.
+
+**Avancement global : 71 % · delta : +0 point.** La validation du contrat V126 et son intégration au build Render sont prouvées ; le générateur réel d'incidents et sa politique de production restent à concevoir et valider.
+
+| Date/heure Europe/Paris | Cumul | Delta | Chantier / preuve |
+|---|---:|---:|---|
+| 20/12/2026 20h47 | 71 % | +0 pt | V126 13/13 tests success ; Render build/deploy 525c017 succeeded/live ; déploiement documentaire suivant en cours |
