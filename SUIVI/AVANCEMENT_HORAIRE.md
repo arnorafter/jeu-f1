@@ -489,3 +489,27 @@ La CI globale du commit `78b13713ef41df6df73ca2ba243dba277eff43d2` est terminée
 Le pont d'export V109 est donc validé. La chaîne de sérialisation est testée à partir d'un résultat V103 réel (dans le test), et l'écriture atomique protège les fichiers existants contre les exports invalides. La connexion à un orchestrateur de partie complet et à un hébergement de données reste à faire.
 
 **Cumul global conservé : 66 % · delta : +0 point.**
+
+
+## Relevé de développement — 20 décembre 2026, 19h15
+
+**Cumul global conservé : 66 % · delta : +0 point.**
+
+### V110 — exécution réelle et publication en un appel
+- Ajout du point d'entrée applicatif : plans GP fournis → simulation V103 → export JSON V109.
+- L'export n'est publié qu'après réussite complète de l'exécution.
+- Les plans de course restent des entrées explicites : aucune météo, stratégie, réglage ou Safety Car n'est inventé.
+- Trois tests ciblés couvrent le flux complet, le rejet d'un calendrier invalide et le refus d'une saison vide.
+- Correction du déclenchement CI : les changements V109/V110 déclenchent désormais la régression, et les deux suites sont incluses.
+
+**Prochaine étape technique :** construire le service web qui reçoit une configuration de partie, appelle V110 et expose `season.json` à l'interface V105 sur HTTPS. Avant cela, il faut définir les écrans/formulaires de configuration de partie en s'appuyant exclusivement sur les paramètres validés, puis intégrer leur stockage. Aucun déploiement n'est revendiqué à ce stade.
+
+Commits :
+- [612f07e](https://github.com/arnorafter/jeu-f1/commit/612f07ef50c983f05556bdd5a4279001edf24169) — point d'entrée.
+- [5b8f9b8](https://github.com/arnorafter/jeu-f1/commit/5b8f9b89664e4efa728c00e864f07eda4b5648fd) — tests.
+- [cc2875d](https://github.com/arnorafter/jeu-f1/commit/cc2875da213e20f69a009241debaeebb100598dc) — documentation.
+- CI configurée : [d93926f](https://github.com/arnorafter/jeu-f1/commit/d93926faa8fd4bbc01877ebd23a3f198feda5075).
+
+| Date/heure | Cumul | Delta | Chantier / preuve |
+|---|---:|---:|---|
+| 20/12/2026 19h15 | 66 % | +0 pt | V110 exécution + publication, tests ajoutés à la CI en attente |
