@@ -8,6 +8,8 @@ import zipfile
 from pathlib import Path
 from typing import Any
 
+from V115.f1_simplified_circuit_geometry_v115 import load_simplified_circuit_geometry_v115
+
 ROOT = Path(__file__).resolve().parents[1]
 ROSTER_ARCHIVE = ROOT / "F1_Race_Physics_V57_research_package.zip"
 OFFICIAL_TEAMS = ("Ferrari", "McLaren", "Mercedes", "Benetton", "Williams", "Red Bull")
@@ -114,6 +116,7 @@ def validate_new_game_draft_v114(payload: Any) -> dict[str, Any]:
         raise ValueError("The complete 18-GP calendar must be selected exactly once")
 
     roster = load_official_roster_v114()
+    circuit_geometry = load_simplified_circuit_geometry_v115()
     return {
         "schema_version": 1,
         "season_name": name.strip(),
@@ -122,6 +125,8 @@ def validate_new_game_draft_v114(payload: Any) -> dict[str, Any]:
         "roster": list(roster),
         "roster_count": len(roster),
         "team_count": len(OFFICIAL_TEAMS),
+        "circuit_geometry_count": len(circuit_geometry),
+        "circuit_geometry_status": "simplified_geometry_only",
         "ready_for_simulation": False,
         "missing_engine_inputs": [
             "race distance and lap-count policy for each Grand Prix (not yet defined in the validated game rules)",
