@@ -1,0 +1,2060 @@
+{
+  "schema": "jeu-f1-historical-race-reference-v123",
+  "source": "OpenF1 public API",
+  "source_year": 2024,
+  "source_archive": "data/openf1-race-2024.zip",
+  "source_archive_schema": "jeu-f1-openf1-race-archive-v121",
+  "source_errors": [],
+  "session_filter": "session_name == Race; sprint sessions excluded",
+  "race_session_count": 24,
+  "game_gp_count": 18,
+  "matched_gp_count": 16,
+  "unmatched_gps": [
+    "Hockenheim",
+    "Nürburgring"
+  ],
+  "source_meetings": [
+    "Abu Dhabi Grand Prix",
+    "Australian Grand Prix",
+    "Austrian Grand Prix",
+    "Azerbaijan Grand Prix",
+    "Bahrain Grand Prix",
+    "Belgian Grand Prix",
+    "British Grand Prix",
+    "Canadian Grand Prix",
+    "Chinese Grand Prix",
+    "Dutch Grand Prix",
+    "Emilia Romagna Grand Prix",
+    "Hungarian Grand Prix",
+    "Italian Grand Prix",
+    "Japanese Grand Prix",
+    "Las Vegas Grand Prix",
+    "Mexico City Grand Prix",
+    "Miami Grand Prix",
+    "Monaco Grand Prix",
+    "Qatar Grand Prix",
+    "Saudi Arabian Grand Prix",
+    "Singapore Grand Prix",
+    "Spanish Grand Prix",
+    "São Paulo Grand Prix",
+    "United States Grand Prix"
+  ],
+  "usage_policy": {
+    "mode": "historical_reference_only",
+    "may_inform": [
+      "player-facing historical comparisons",
+      "engineer briefing context",
+      "strategy context"
+    ],
+    "must_not_override": [
+      "validated game coefficients or rules",
+      "race distance",
+      "base lap times",
+      "fuel loads",
+      "tyre degradation",
+      "pit lane loss",
+      "Safety Car probability",
+      "weather inputs",
+      "driver ratings",
+      "car ratings",
+      "setup optimums"
+    ],
+    "missing_circuits": "Keep the approved simplified geometry profiles; do not fabricate historical telemetry."
+  },
+  "grand_prix": [
+    {
+      "gp": "Abu Dhabi",
+      "status": "historical_reference_available",
+      "source_year": 2024,
+      "source_meetings": [
+        "Abu Dhabi Grand Prix"
+      ],
+      "race_session_count": 1,
+      "source_session_keys": [
+        "9662"
+      ],
+      "valid_lap_observations": 1005,
+      "median_lap_s": 89.735,
+      "p10_session_median_lap_s": 89.735,
+      "p90_session_median_lap_s": 89.735,
+      "fastest_valid_lap_s": 85.637,
+      "observed_race_laps_median": 58.0,
+      "driver_counts": [
+        20
+      ],
+      "stint_count": 48,
+      "median_stint_laps": 23.5,
+      "pit_stop_observations": 28,
+      "pit_metrics_by_session": {
+        "9662": {
+          "pit_duration_median_s": 22.501,
+          "pit_duration_observations": 28,
+          "lane_duration_median_s": 22.501,
+          "lane_duration_observations": 28,
+          "stop_duration_median_s": 3.35,
+          "stop_duration_observations": 28
+        }
+      },
+      "weather_by_session": {
+        "9662": {
+          "air_temperature_median": 26.8,
+          "track_temperature_median": 31.3,
+          "humidity_median": 51.0,
+          "pressure_median": 1017.4,
+          "rainfall_median": 0.0,
+          "wind_speed_median": 1.8
+        }
+      },
+      "stints_by_session": {
+        "9662": {
+          "HARD": {
+            "stint_count": 26,
+            "median_stint_laps": 26.5
+          },
+          "MEDIUM": {
+            "stint_count": 20,
+            "median_stint_laps": 13.5
+          },
+          "SOFT": {
+            "stint_count": 2,
+            "median_stint_laps": 13.5
+          }
+        }
+      },
+      "safety_car_messages_by_session": {
+        "9662": 0
+      },
+      "sessions": [
+        {
+          "session_key": "9662",
+          "date_start": "2024-12-08T13:00:00+00:00",
+          "meeting_name": "Abu Dhabi Grand Prix",
+          "session_name": "Race",
+          "driver_count": 20,
+          "valid_lap_observations": 1005,
+          "median_lap_s": 89.735,
+          "p10_lap_s": 88.2064,
+          "p90_lap_s": 91.2448,
+          "fastest_valid_lap_s": 85.637,
+          "observed_max_lap_number": 58,
+          "stint_count": 48,
+          "median_stint_laps": 23.5,
+          "stint_compounds": {
+            "HARD": {
+              "stint_count": 26,
+              "median_stint_laps": 26.5
+            },
+            "MEDIUM": {
+              "stint_count": 20,
+              "median_stint_laps": 13.5
+            },
+            "SOFT": {
+              "stint_count": 2,
+              "median_stint_laps": 13.5
+            }
+          },
+          "pit_stop_observations": 28,
+          "pit_metrics": {
+            "pit_duration_median_s": 22.501,
+            "pit_duration_observations": 28,
+            "lane_duration_median_s": 22.501,
+            "lane_duration_observations": 28,
+            "stop_duration_median_s": 3.35,
+            "stop_duration_observations": 28
+          },
+          "weather_observations": 148,
+          "weather_medians": {
+            "air_temperature_median": 26.8,
+            "track_temperature_median": 31.3,
+            "humidity_median": 51.0,
+            "pressure_median": 1017.4,
+            "rainfall_median": 0.0,
+            "wind_speed_median": 1.8
+          },
+          "safety_car_message_count": 0,
+          "safety_car_message_examples": [],
+          "virtual_safety_car_message_count": 2,
+          "raw_rows_by_endpoint": {
+            "drivers": 20,
+            "laps": 1037,
+            "stints": 48,
+            "pit": 28,
+            "weather": 148,
+            "race_control": 131,
+            "intervals": 23288,
+            "position": 508
+          }
+        }
+      ]
+    },
+    {
+      "gp": "Mexico",
+      "status": "historical_reference_available",
+      "source_year": 2024,
+      "source_meetings": [
+        "Mexico City Grand Prix"
+      ],
+      "race_session_count": 1,
+      "source_session_keys": [
+        "9625"
+      ],
+      "valid_lap_observations": 1191,
+      "median_lap_s": 82.322,
+      "p10_session_median_lap_s": 82.322,
+      "p90_session_median_lap_s": 82.322,
+      "fastest_valid_lap_s": 78.336,
+      "observed_race_laps_median": 71.0,
+      "driver_counts": [
+        20
+      ],
+      "stint_count": 41,
+      "median_stint_laps": 30.0,
+      "pit_stop_observations": 21,
+      "pit_metrics_by_session": {
+        "9625": {
+          "pit_duration_median_s": 22.69,
+          "pit_duration_observations": 21,
+          "lane_duration_median_s": 22.69,
+          "lane_duration_observations": 21,
+          "stop_duration_median_s": 2.9,
+          "stop_duration_observations": 21
+        }
+      },
+      "weather_by_session": {
+        "9625": {
+          "air_temperature_median": 20.0,
+          "track_temperature_median": 36.1,
+          "humidity_median": 51.0,
+          "pressure_median": 785.1,
+          "rainfall_median": 0.0,
+          "wind_speed_median": 2.2
+        }
+      },
+      "stints_by_session": {
+        "9625": {
+          "HARD": {
+            "stint_count": 17,
+            "median_stint_laps": 41.0
+          },
+          "MEDIUM": {
+            "stint_count": 21,
+            "median_stint_laps": 26.0
+          },
+          "SOFT": {
+            "stint_count": 3,
+            "median_stint_laps": 2.0
+          }
+        }
+      },
+      "safety_car_messages_by_session": {
+        "9625": 2
+      },
+      "sessions": [
+        {
+          "session_key": "9625",
+          "date_start": "2024-10-27T20:00:00+00:00",
+          "meeting_name": "Mexico City Grand Prix",
+          "session_name": "Race",
+          "driver_count": 20,
+          "valid_lap_observations": 1191,
+          "median_lap_s": 82.322,
+          "p10_lap_s": 80.748,
+          "p90_lap_s": 86.989,
+          "fastest_valid_lap_s": 78.336,
+          "observed_max_lap_number": 71,
+          "stint_count": 41,
+          "median_stint_laps": 30.0,
+          "stint_compounds": {
+            "HARD": {
+              "stint_count": 17,
+              "median_stint_laps": 41.0
+            },
+            "MEDIUM": {
+              "stint_count": 21,
+              "median_stint_laps": 26.0
+            },
+            "SOFT": {
+              "stint_count": 3,
+              "median_stint_laps": 2.0
+            }
+          },
+          "pit_stop_observations": 21,
+          "pit_metrics": {
+            "pit_duration_median_s": 22.69,
+            "pit_duration_observations": 21,
+            "lane_duration_median_s": 22.69,
+            "lane_duration_observations": 21,
+            "stop_duration_median_s": 2.9,
+            "stop_duration_observations": 21
+          },
+          "weather_observations": 159,
+          "weather_medians": {
+            "air_temperature_median": 20.0,
+            "track_temperature_median": 36.1,
+            "humidity_median": 51.0,
+            "pressure_median": 785.1,
+            "rainfall_median": 0.0,
+            "wind_speed_median": 2.2
+          },
+          "safety_car_message_count": 2,
+          "safety_car_message_examples": [
+            "SAFETY CAR DEPLOYED",
+            "SAFETY CAR IN THIS LAP"
+          ],
+          "virtual_safety_car_message_count": 0,
+          "raw_rows_by_endpoint": {
+            "drivers": 20,
+            "laps": 1216,
+            "stints": 41,
+            "pit": 21,
+            "weather": 159,
+            "race_control": 120,
+            "intervals": 23980,
+            "position": 422
+          }
+        }
+      ]
+    },
+    {
+      "gp": "Canada",
+      "status": "historical_reference_available",
+      "source_year": 2024,
+      "source_meetings": [
+        "Canadian Grand Prix"
+      ],
+      "race_session_count": 1,
+      "source_session_keys": [
+        "9531"
+      ],
+      "valid_lap_observations": 1205,
+      "median_lap_s": 87.904,
+      "p10_session_median_lap_s": 87.904,
+      "p90_session_median_lap_s": 87.904,
+      "fastest_valid_lap_s": 74.856,
+      "observed_race_laps_median": 70.0,
+      "driver_counts": [
+        20
+      ],
+      "stint_count": 62,
+      "median_stint_laps": 20.5,
+      "pit_stop_observations": 42,
+      "pit_metrics_by_session": {
+        "9531": {
+          "pit_duration_median_s": 24.7,
+          "pit_duration_observations": 42,
+          "lane_duration_median_s": 24.7,
+          "lane_duration_observations": 42
+        }
+      },
+      "weather_by_session": {
+        "9531": {
+          "air_temperature_median": 18.0,
+          "track_temperature_median": 25.8,
+          "humidity_median": 73.0,
+          "pressure_median": 996.2,
+          "rainfall_median": 0.0,
+          "wind_speed_median": 1.1
+        }
+      },
+      "stints_by_session": {
+        "9531": {
+          "HARD": {
+            "stint_count": 6,
+            "median_stint_laps": 22.0
+          },
+          "INTERMEDIATE": {
+            "stint_count": 37,
+            "median_stint_laps": 21.0
+          },
+          "MEDIUM": {
+            "stint_count": 17,
+            "median_stint_laps": 18.0
+          },
+          "WET": {
+            "stint_count": 2,
+            "median_stint_laps": 8.5
+          }
+        }
+      },
+      "safety_car_messages_by_session": {
+        "9531": 5
+      },
+      "sessions": [
+        {
+          "session_key": "9531",
+          "date_start": "2024-06-09T18:00:00+00:00",
+          "meeting_name": "Canadian Grand Prix",
+          "session_name": "Race",
+          "driver_count": 20,
+          "valid_lap_observations": 1205,
+          "median_lap_s": 87.904,
+          "p10_lap_s": 78.0216,
+          "p90_lap_s": 103.2132,
+          "fastest_valid_lap_s": 74.856,
+          "observed_max_lap_number": 70,
+          "stint_count": 62,
+          "median_stint_laps": 20.5,
+          "stint_compounds": {
+            "HARD": {
+              "stint_count": 6,
+              "median_stint_laps": 22.0
+            },
+            "INTERMEDIATE": {
+              "stint_count": 37,
+              "median_stint_laps": 21.0
+            },
+            "MEDIUM": {
+              "stint_count": 17,
+              "median_stint_laps": 18.0
+            },
+            "WET": {
+              "stint_count": 2,
+              "median_stint_laps": 8.5
+            }
+          },
+          "pit_stop_observations": 42,
+          "pit_metrics": {
+            "pit_duration_median_s": 24.7,
+            "pit_duration_observations": 42,
+            "lane_duration_median_s": 24.7,
+            "lane_duration_observations": 42
+          },
+          "weather_observations": 113,
+          "weather_medians": {
+            "air_temperature_median": 18.0,
+            "track_temperature_median": 25.8,
+            "humidity_median": 73.0,
+            "pressure_median": 996.2,
+            "rainfall_median": 0.0,
+            "wind_speed_median": 1.1
+          },
+          "safety_car_message_count": 5,
+          "safety_car_message_examples": [
+            "SAFETY CAR DEPLOYED",
+            "SAFETY CAR IN THIS LAP",
+            "SAFETY CAR DEPLOYED",
+            "LAPPED CAR MAY NOW OVERTAKE THE SAFETY CAR: 24",
+            "SAFETY CAR IN THIS LAP"
+          ],
+          "virtual_safety_car_message_count": 0,
+          "raw_rows_by_endpoint": {
+            "drivers": 20,
+            "laps": 1272,
+            "stints": 62,
+            "pit": 42,
+            "weather": 113,
+            "race_control": 130,
+            "intervals": 22351,
+            "position": 406
+          }
+        }
+      ]
+    },
+    {
+      "gp": "Brazil",
+      "status": "historical_reference_available",
+      "source_year": 2024,
+      "source_meetings": [
+        "São Paulo Grand Prix"
+      ],
+      "race_session_count": 1,
+      "source_session_keys": [
+        "9636"
+      ],
+      "valid_lap_observations": 1097,
+      "median_lap_s": 84.874,
+      "p10_session_median_lap_s": 84.874,
+      "p90_session_median_lap_s": 84.874,
+      "fastest_valid_lap_s": 80.472,
+      "observed_race_laps_median": 69.0,
+      "driver_counts": [
+        20
+      ],
+      "stint_count": 54,
+      "median_stint_laps": 27.0,
+      "pit_stop_observations": 35,
+      "pit_metrics_by_session": {
+        "9636": {
+          "pit_duration_median_s": 58.984,
+          "pit_duration_observations": 35,
+          "lane_duration_median_s": 58.984,
+          "lane_duration_observations": 35,
+          "stop_duration_median_s": 3.4,
+          "stop_duration_observations": 12
+        }
+      },
+      "weather_by_session": {
+        "9636": {
+          "air_temperature_median": 22.0,
+          "track_temperature_median": 25.1,
+          "humidity_median": 87.0,
+          "pressure_median": 926.5,
+          "rainfall_median": 1.0,
+          "wind_speed_median": 0.7
+        }
+      },
+      "stints_by_session": {
+        "9636": {
+          "INTERMEDIATE": {
+            "stint_count": 49,
+            "median_stint_laps": 27.0
+          },
+          "WET": {
+            "stint_count": 5,
+            "median_stint_laps": 4.0
+          }
+        }
+      },
+      "safety_car_messages_by_session": {
+        "9636": 3
+      },
+      "sessions": [
+        {
+          "session_key": "9636",
+          "date_start": "2024-11-03T15:30:00+00:00",
+          "meeting_name": "São Paulo Grand Prix",
+          "session_name": "Race",
+          "driver_count": 20,
+          "valid_lap_observations": 1097,
+          "median_lap_s": 84.874,
+          "p10_lap_s": 82.4068,
+          "p90_lap_s": 104.7176,
+          "fastest_valid_lap_s": 80.472,
+          "observed_max_lap_number": 69,
+          "stint_count": 54,
+          "median_stint_laps": 27.0,
+          "stint_compounds": {
+            "INTERMEDIATE": {
+              "stint_count": 49,
+              "median_stint_laps": 27.0
+            },
+            "WET": {
+              "stint_count": 5,
+              "median_stint_laps": 4.0
+            }
+          },
+          "pit_stop_observations": 35,
+          "pit_metrics": {
+            "pit_duration_median_s": 58.984,
+            "pit_duration_observations": 35,
+            "lane_duration_median_s": 58.984,
+            "lane_duration_observations": 35,
+            "stop_duration_median_s": 3.4,
+            "stop_duration_observations": 12
+          },
+          "weather_observations": 201,
+          "weather_medians": {
+            "air_temperature_median": 22.0,
+            "track_temperature_median": 25.1,
+            "humidity_median": 87.0,
+            "pressure_median": 926.5,
+            "rainfall_median": 1.0,
+            "wind_speed_median": 0.7
+          },
+          "safety_car_message_count": 3,
+          "safety_car_message_examples": [
+            "SAFETY CAR DEPLOYED",
+            "SAFETY CAR DEPLOYED",
+            "SAFETY CAR IN THIS LAP"
+          ],
+          "virtual_safety_car_message_count": 2,
+          "raw_rows_by_endpoint": {
+            "drivers": 20,
+            "laps": 1137,
+            "stints": 54,
+            "pit": 35,
+            "weather": 201,
+            "race_control": 111,
+            "intervals": 21060,
+            "position": 360
+          }
+        }
+      ]
+    },
+    {
+      "gp": "Australia",
+      "status": "historical_reference_available",
+      "source_year": 2024,
+      "source_meetings": [
+        "Australian Grand Prix"
+      ],
+      "race_session_count": 1,
+      "source_session_keys": [
+        "9488"
+      ],
+      "valid_lap_observations": 958,
+      "median_lap_s": 82.796,
+      "p10_session_median_lap_s": 82.796,
+      "p90_session_median_lap_s": 82.796,
+      "fastest_valid_lap_s": 79.813,
+      "observed_race_laps_median": 58.0,
+      "driver_counts": [
+        19
+      ],
+      "stint_count": 55,
+      "median_stint_laps": 19.0,
+      "pit_stop_observations": 36,
+      "pit_metrics_by_session": {
+        "9488": {
+          "pit_duration_median_s": 17.95,
+          "pit_duration_observations": 36,
+          "lane_duration_median_s": 17.95,
+          "lane_duration_observations": 36
+        }
+      },
+      "weather_by_session": {
+        "9488": {
+          "air_temperature_median": 20.7,
+          "track_temperature_median": 38.55,
+          "humidity_median": 44.0,
+          "pressure_median": 1020.65,
+          "rainfall_median": 0.0,
+          "wind_speed_median": 0.9
+        }
+      },
+      "stints_by_session": {
+        "9488": {
+          "HARD": {
+            "stint_count": 36,
+            "median_stint_laps": 24.0
+          },
+          "MEDIUM": {
+            "stint_count": 16,
+            "median_stint_laps": 8.0
+          },
+          "SOFT": {
+            "stint_count": 3,
+            "median_stint_laps": 5.0
+          }
+        }
+      },
+      "safety_car_messages_by_session": {
+        "9488": 0
+      },
+      "sessions": [
+        {
+          "session_key": "9488",
+          "date_start": "2024-03-24T04:00:00+00:00",
+          "meeting_name": "Australian Grand Prix",
+          "session_name": "Race",
+          "driver_count": 19,
+          "valid_lap_observations": 958,
+          "median_lap_s": 82.796,
+          "p10_lap_s": 81.0735,
+          "p90_lap_s": 86.5904,
+          "fastest_valid_lap_s": 79.813,
+          "observed_max_lap_number": 58,
+          "stint_count": 55,
+          "median_stint_laps": 19.0,
+          "stint_compounds": {
+            "HARD": {
+              "stint_count": 36,
+              "median_stint_laps": 24.0
+            },
+            "MEDIUM": {
+              "stint_count": 16,
+              "median_stint_laps": 8.0
+            },
+            "SOFT": {
+              "stint_count": 3,
+              "median_stint_laps": 5.0
+            }
+          },
+          "pit_stop_observations": 36,
+          "pit_metrics": {
+            "pit_duration_median_s": 17.95,
+            "pit_duration_observations": 36,
+            "lane_duration_median_s": 17.95,
+            "lane_duration_observations": 36
+          },
+          "weather_observations": 144,
+          "weather_medians": {
+            "air_temperature_median": 20.7,
+            "track_temperature_median": 38.55,
+            "humidity_median": 44.0,
+            "pressure_median": 1020.65,
+            "rainfall_median": 0.0,
+            "wind_speed_median": 0.9
+          },
+          "safety_car_message_count": 0,
+          "safety_car_message_examples": [],
+          "virtual_safety_car_message_count": 3,
+          "raw_rows_by_endpoint": {
+            "drivers": 19,
+            "laps": 998,
+            "stints": 55,
+            "pit": 36,
+            "weather": 144,
+            "race_control": 84,
+            "intervals": 20689,
+            "position": 442
+          }
+        }
+      ]
+    },
+    {
+      "gp": "Silverstone",
+      "status": "historical_reference_available",
+      "source_year": 2024,
+      "source_meetings": [
+        "British Grand Prix"
+      ],
+      "race_session_count": 1,
+      "source_session_keys": [
+        "9558"
+      ],
+      "valid_lap_observations": 914,
+      "median_lap_s": 93.0915,
+      "p10_session_median_lap_s": 93.0915,
+      "p90_session_median_lap_s": 93.0915,
+      "fastest_valid_lap_s": 88.293,
+      "observed_race_laps_median": 52.0,
+      "driver_counts": [
+        20
+      ],
+      "stint_count": 65,
+      "median_stint_laps": 13.0,
+      "pit_stop_observations": 45,
+      "pit_metrics_by_session": {
+        "9558": {
+          "pit_duration_median_s": 29.3,
+          "pit_duration_observations": 45,
+          "lane_duration_median_s": 29.3,
+          "lane_duration_observations": 45
+        }
+      },
+      "weather_by_session": {
+        "9558": {
+          "air_temperature_median": 15.9,
+          "track_temperature_median": 25.4,
+          "humidity_median": 67.0,
+          "pressure_median": 992.0,
+          "rainfall_median": 0.0,
+          "wind_speed_median": 1.4
+        }
+      },
+      "stints_by_session": {
+        "9558": {
+          "HARD": {
+            "stint_count": 3,
+            "median_stint_laps": 14.0
+          },
+          "INTERMEDIATE": {
+            "stint_count": 23,
+            "median_stint_laps": 11.0
+          },
+          "MEDIUM": {
+            "stint_count": 25,
+            "median_stint_laps": 26.0
+          },
+          "SOFT": {
+            "stint_count": 14,
+            "median_stint_laps": 14.0
+          }
+        }
+      },
+      "safety_car_messages_by_session": {
+        "9558": 0
+      },
+      "sessions": [
+        {
+          "session_key": "9558",
+          "date_start": "2024-07-07T14:00:00+00:00",
+          "meeting_name": "British Grand Prix",
+          "session_name": "Race",
+          "driver_count": 20,
+          "valid_lap_observations": 914,
+          "median_lap_s": 93.0915,
+          "p10_lap_s": 90.1613,
+          "p90_lap_s": 104.1096,
+          "fastest_valid_lap_s": 88.293,
+          "observed_max_lap_number": 52,
+          "stint_count": 65,
+          "median_stint_laps": 13.0,
+          "stint_compounds": {
+            "HARD": {
+              "stint_count": 3,
+              "median_stint_laps": 14.0
+            },
+            "INTERMEDIATE": {
+              "stint_count": 23,
+              "median_stint_laps": 11.0
+            },
+            "MEDIUM": {
+              "stint_count": 25,
+              "median_stint_laps": 26.0
+            },
+            "SOFT": {
+              "stint_count": 14,
+              "median_stint_laps": 14.0
+            }
+          },
+          "pit_stop_observations": 45,
+          "pit_metrics": {
+            "pit_duration_median_s": 29.3,
+            "pit_duration_observations": 45,
+            "lane_duration_median_s": 29.3,
+            "lane_duration_observations": 45
+          },
+          "weather_observations": 147,
+          "weather_medians": {
+            "air_temperature_median": 15.9,
+            "track_temperature_median": 25.4,
+            "humidity_median": 67.0,
+            "pressure_median": 992.0,
+            "rainfall_median": 0.0,
+            "wind_speed_median": 1.4
+          },
+          "safety_car_message_count": 0,
+          "safety_car_message_examples": [],
+          "virtual_safety_car_message_count": 0,
+          "raw_rows_by_endpoint": {
+            "drivers": 20,
+            "laps": 962,
+            "stints": 65,
+            "pit": 45,
+            "weather": 147,
+            "race_control": 110,
+            "intervals": 22499,
+            "position": 252
+          }
+        }
+      ]
+    },
+    {
+      "gp": "Monza",
+      "status": "historical_reference_available",
+      "source_year": 2024,
+      "source_meetings": [
+        "Italian Grand Prix"
+      ],
+      "race_session_count": 1,
+      "source_session_keys": [
+        "9590"
+      ],
+      "valid_lap_observations": 978,
+      "median_lap_s": 84.939,
+      "p10_session_median_lap_s": 84.939,
+      "p90_session_median_lap_s": 84.939,
+      "fastest_valid_lap_s": 81.432,
+      "observed_race_laps_median": 53.0,
+      "driver_counts": [
+        20
+      ],
+      "stint_count": 50,
+      "median_stint_laps": 19.0,
+      "pit_stop_observations": 30,
+      "pit_metrics_by_session": {
+        "9590": {
+          "pit_duration_median_s": 24.65,
+          "pit_duration_observations": 30,
+          "lane_duration_median_s": 24.65,
+          "lane_duration_observations": 30
+        }
+      },
+      "weather_by_session": {
+        "9590": {
+          "air_temperature_median": 33.2,
+          "track_temperature_median": 49.5,
+          "humidity_median": 32.0,
+          "pressure_median": 993.1,
+          "rainfall_median": 0.0,
+          "wind_speed_median": 1.5
+        }
+      },
+      "stints_by_session": {
+        "9590": {
+          "HARD": {
+            "stint_count": 30,
+            "median_stint_laps": 22.0
+          },
+          "MEDIUM": {
+            "stint_count": 19,
+            "median_stint_laps": 15.0
+          },
+          "SOFT": {
+            "stint_count": 1,
+            "median_stint_laps": 2.0
+          }
+        }
+      },
+      "safety_car_messages_by_session": {
+        "9590": 0
+      },
+      "sessions": [
+        {
+          "session_key": "9590",
+          "date_start": "2024-09-01T13:00:00+00:00",
+          "meeting_name": "Italian Grand Prix",
+          "session_name": "Race",
+          "driver_count": 20,
+          "valid_lap_observations": 978,
+          "median_lap_s": 84.939,
+          "p10_lap_s": 83.2885,
+          "p90_lap_s": 86.7277,
+          "fastest_valid_lap_s": 81.432,
+          "observed_max_lap_number": 53,
+          "stint_count": 50,
+          "median_stint_laps": 19.0,
+          "stint_compounds": {
+            "HARD": {
+              "stint_count": 30,
+              "median_stint_laps": 22.0
+            },
+            "MEDIUM": {
+              "stint_count": 19,
+              "median_stint_laps": 15.0
+            },
+            "SOFT": {
+              "stint_count": 1,
+              "median_stint_laps": 2.0
+            }
+          },
+          "pit_stop_observations": 30,
+          "pit_metrics": {
+            "pit_duration_median_s": 24.65,
+            "pit_duration_observations": 30,
+            "lane_duration_median_s": 24.65,
+            "lane_duration_observations": 30
+          },
+          "weather_observations": 133,
+          "weather_medians": {
+            "air_temperature_median": 33.2,
+            "track_temperature_median": 49.5,
+            "humidity_median": 32.0,
+            "pressure_median": 993.1,
+            "rainfall_median": 0.0,
+            "wind_speed_median": 1.5
+          },
+          "safety_car_message_count": 0,
+          "safety_car_message_examples": [],
+          "virtual_safety_car_message_count": 0,
+          "raw_rows_by_endpoint": {
+            "drivers": 20,
+            "laps": 1009,
+            "stints": 50,
+            "pit": 30,
+            "weather": 133,
+            "race_control": 61,
+            "intervals": 20444,
+            "position": 482
+          }
+        }
+      ]
+    },
+    {
+      "gp": "Imola",
+      "status": "historical_reference_available",
+      "source_year": 2024,
+      "source_meetings": [
+        "Emilia Romagna Grand Prix"
+      ],
+      "race_session_count": 1,
+      "source_session_keys": [
+        "9515"
+      ],
+      "valid_lap_observations": 1210,
+      "median_lap_s": 82.0155,
+      "p10_session_median_lap_s": 82.0155,
+      "p90_session_median_lap_s": 82.0155,
+      "fastest_valid_lap_s": 78.589,
+      "observed_race_laps_median": 63.0,
+      "driver_counts": [
+        20
+      ],
+      "stint_count": 47,
+      "median_stint_laps": 26.0,
+      "pit_stop_observations": 27,
+      "pit_metrics_by_session": {
+        "9515": {
+          "pit_duration_median_s": 30.1,
+          "pit_duration_observations": 27,
+          "lane_duration_median_s": 30.1,
+          "lane_duration_observations": 27
+        }
+      },
+      "weather_by_session": {
+        "9515": {
+          "air_temperature_median": 25.3,
+          "track_temperature_median": 42.1,
+          "humidity_median": 49.0,
+          "pressure_median": 1006.8,
+          "rainfall_median": 0.0,
+          "wind_speed_median": 2.0
+        }
+      },
+      "stints_by_session": {
+        "9515": {
+          "HARD": {
+            "stint_count": 20,
+            "median_stint_laps": 36.5
+          },
+          "MEDIUM": {
+            "stint_count": 24,
+            "median_stint_laps": 23.0
+          },
+          "SOFT": {
+            "stint_count": 3,
+            "median_stint_laps": 7.0
+          }
+        }
+      },
+      "safety_car_messages_by_session": {
+        "9515": 0
+      },
+      "sessions": [
+        {
+          "session_key": "9515",
+          "date_start": "2024-05-19T13:00:00+00:00",
+          "meeting_name": "Emilia Romagna Grand Prix",
+          "session_name": "Race",
+          "driver_count": 20,
+          "valid_lap_observations": 1210,
+          "median_lap_s": 82.0155,
+          "p10_lap_s": 80.6489,
+          "p90_lap_s": 83.5626,
+          "fastest_valid_lap_s": 78.589,
+          "observed_max_lap_number": 63,
+          "stint_count": 47,
+          "median_stint_laps": 26.0,
+          "stint_compounds": {
+            "HARD": {
+              "stint_count": 20,
+              "median_stint_laps": 36.5
+            },
+            "MEDIUM": {
+              "stint_count": 24,
+              "median_stint_laps": 23.0
+            },
+            "SOFT": {
+              "stint_count": 3,
+              "median_stint_laps": 7.0
+            }
+          },
+          "pit_stop_observations": 27,
+          "pit_metrics": {
+            "pit_duration_median_s": 30.1,
+            "pit_duration_observations": 27,
+            "lane_duration_median_s": 30.1,
+            "lane_duration_observations": 27
+          },
+          "weather_observations": 143,
+          "weather_medians": {
+            "air_temperature_median": 25.3,
+            "track_temperature_median": 42.1,
+            "humidity_median": 49.0,
+            "pressure_median": 1006.8,
+            "rainfall_median": 0.0,
+            "wind_speed_median": 2.0
+          },
+          "safety_car_message_count": 0,
+          "safety_car_message_examples": [],
+          "virtual_safety_car_message_count": 0,
+          "raw_rows_by_endpoint": {
+            "drivers": 20,
+            "laps": 1239,
+            "stints": 47,
+            "pit": 27,
+            "weather": 143,
+            "race_control": 100,
+            "intervals": 23846,
+            "position": 308
+          }
+        }
+      ]
+    },
+    {
+      "gp": "Espagne",
+      "status": "historical_reference_available",
+      "source_year": 2024,
+      "source_meetings": [
+        "Spanish Grand Prix"
+      ],
+      "race_session_count": 1,
+      "source_session_keys": [
+        "9539"
+      ],
+      "valid_lap_observations": 1267,
+      "median_lap_s": 80.815,
+      "p10_session_median_lap_s": 80.815,
+      "p90_session_median_lap_s": 80.815,
+      "fastest_valid_lap_s": 77.115,
+      "observed_race_laps_median": 66.0,
+      "driver_counts": [
+        20
+      ],
+      "stint_count": 62,
+      "median_stint_laps": 21.0,
+      "pit_stop_observations": 42,
+      "pit_metrics_by_session": {
+        "9539": {
+          "pit_duration_median_s": 22.25,
+          "pit_duration_observations": 42,
+          "lane_duration_median_s": 22.25,
+          "lane_duration_observations": 42
+        }
+      },
+      "weather_by_session": {
+        "9539": {
+          "air_temperature_median": 24.1,
+          "track_temperature_median": 41.15,
+          "humidity_median": 63.0,
+          "pressure_median": 1001.3,
+          "rainfall_median": 0.0,
+          "wind_speed_median": 1.95
+        }
+      },
+      "stints_by_session": {
+        "9539": {
+          "HARD": {
+            "stint_count": 13,
+            "median_stint_laps": 28.0
+          },
+          "MEDIUM": {
+            "stint_count": 19,
+            "median_stint_laps": 24.0
+          },
+          "SOFT": {
+            "stint_count": 30,
+            "median_stint_laps": 17.0
+          }
+        }
+      },
+      "safety_car_messages_by_session": {
+        "9539": 0
+      },
+      "sessions": [
+        {
+          "session_key": "9539",
+          "date_start": "2024-06-23T13:00:00+00:00",
+          "meeting_name": "Spanish Grand Prix",
+          "session_name": "Race",
+          "driver_count": 20,
+          "valid_lap_observations": 1267,
+          "median_lap_s": 80.815,
+          "p10_lap_s": 78.9712,
+          "p90_lap_s": 82.6478,
+          "fastest_valid_lap_s": 77.115,
+          "observed_max_lap_number": 66,
+          "stint_count": 62,
+          "median_stint_laps": 21.0,
+          "stint_compounds": {
+            "HARD": {
+              "stint_count": 13,
+              "median_stint_laps": 28.0
+            },
+            "MEDIUM": {
+              "stint_count": 19,
+              "median_stint_laps": 24.0
+            },
+            "SOFT": {
+              "stint_count": 30,
+              "median_stint_laps": 17.0
+            }
+          },
+          "pit_stop_observations": 42,
+          "pit_metrics": {
+            "pit_duration_median_s": 22.25,
+            "pit_duration_observations": 42,
+            "lane_duration_median_s": 22.25,
+            "lane_duration_observations": 42
+          },
+          "weather_observations": 154,
+          "weather_medians": {
+            "air_temperature_median": 24.1,
+            "track_temperature_median": 41.15,
+            "humidity_median": 63.0,
+            "pressure_median": 1001.3,
+            "rainfall_median": 0.0,
+            "wind_speed_median": 1.95
+          },
+          "safety_car_message_count": 0,
+          "safety_car_message_examples": [],
+          "virtual_safety_car_message_count": 0,
+          "raw_rows_by_endpoint": {
+            "drivers": 20,
+            "laps": 1310,
+            "stints": 62,
+            "pit": 42,
+            "weather": 154,
+            "race_control": 107,
+            "intervals": 25994,
+            "position": 744
+          }
+        }
+      ]
+    },
+    {
+      "gp": "Autriche",
+      "status": "historical_reference_available",
+      "source_year": 2024,
+      "source_meetings": [
+        "Austrian Grand Prix"
+      ],
+      "race_session_count": 1,
+      "source_session_keys": [
+        "9550"
+      ],
+      "valid_lap_observations": 1359,
+      "median_lap_s": 71.193,
+      "p10_session_median_lap_s": 71.193,
+      "p90_session_median_lap_s": 71.193,
+      "fastest_valid_lap_s": 67.694,
+      "observed_race_laps_median": 72.0,
+      "driver_counts": [
+        20
+      ],
+      "stint_count": 65,
+      "median_stint_laps": 23.0,
+      "pit_stop_observations": 45,
+      "pit_metrics_by_session": {
+        "9550": {
+          "pit_duration_median_s": 21.6,
+          "pit_duration_observations": 45,
+          "lane_duration_median_s": 21.6,
+          "lane_duration_observations": 45
+        }
+      },
+      "weather_by_session": {
+        "9550": {
+          "air_temperature_median": 29.5,
+          "track_temperature_median": 46.5,
+          "humidity_median": 35.0,
+          "pressure_median": 932.9,
+          "rainfall_median": 0.0,
+          "wind_speed_median": 1.7
+        }
+      },
+      "stints_by_session": {
+        "9550": {
+          "HARD": {
+            "stint_count": 27,
+            "median_stint_laps": 28.0
+          },
+          "MEDIUM": {
+            "stint_count": 36,
+            "median_stint_laps": 20.0
+          },
+          "SOFT": {
+            "stint_count": 2,
+            "median_stint_laps": 4.5
+          }
+        }
+      },
+      "safety_car_messages_by_session": {
+        "9550": 0
+      },
+      "sessions": [
+        {
+          "session_key": "9550",
+          "date_start": "2024-06-30T13:00:00+00:00",
+          "meeting_name": "Austrian Grand Prix",
+          "session_name": "Race",
+          "driver_count": 20,
+          "valid_lap_observations": 1359,
+          "median_lap_s": 71.193,
+          "p10_lap_s": 70.037,
+          "p90_lap_s": 72.6052,
+          "fastest_valid_lap_s": 67.694,
+          "observed_max_lap_number": 72,
+          "stint_count": 65,
+          "median_stint_laps": 23.0,
+          "stint_compounds": {
+            "HARD": {
+              "stint_count": 27,
+              "median_stint_laps": 28.0
+            },
+            "MEDIUM": {
+              "stint_count": 36,
+              "median_stint_laps": 20.0
+            },
+            "SOFT": {
+              "stint_count": 2,
+              "median_stint_laps": 4.5
+            }
+          },
+          "pit_stop_observations": 45,
+          "pit_metrics": {
+            "pit_duration_median_s": 21.6,
+            "pit_duration_observations": 45,
+            "lane_duration_median_s": 21.6,
+            "lane_duration_observations": 45
+          },
+          "weather_observations": 143,
+          "weather_medians": {
+            "air_temperature_median": 29.5,
+            "track_temperature_median": 46.5,
+            "humidity_median": 35.0,
+            "pressure_median": 932.9,
+            "rainfall_median": 0.0,
+            "wind_speed_median": 1.7
+          },
+          "safety_car_message_count": 0,
+          "safety_car_message_examples": [],
+          "virtual_safety_car_message_count": 2,
+          "raw_rows_by_endpoint": {
+            "drivers": 20,
+            "laps": 1407,
+            "stints": 65,
+            "pit": 45,
+            "weather": 143,
+            "race_control": 125,
+            "intervals": 26405,
+            "position": 591
+          }
+        }
+      ]
+    },
+    {
+      "gp": "Hockenheim",
+      "status": "no_2024_historical_reference",
+      "source_year": 2024,
+      "source_meetings": [],
+      "race_session_count": 0,
+      "sessions": [],
+      "note": "No matching 2024 Grand Prix race session; retain the existing simplified circuit profile."
+    },
+    {
+      "gp": "Nürburgring",
+      "status": "no_2024_historical_reference",
+      "source_year": 2024,
+      "source_meetings": [],
+      "race_session_count": 0,
+      "sessions": [],
+      "note": "No matching 2024 Grand Prix race session; retain the existing simplified circuit profile."
+    },
+    {
+      "gp": "Zandvoort",
+      "status": "historical_reference_available",
+      "source_year": 2024,
+      "source_meetings": [
+        "Dutch Grand Prix"
+      ],
+      "race_session_count": 1,
+      "source_session_keys": [
+        "9582"
+      ],
+      "valid_lap_observations": 1399,
+      "median_lap_s": 76.348,
+      "p10_session_median_lap_s": 76.348,
+      "p90_session_median_lap_s": 76.348,
+      "fastest_valid_lap_s": 73.817,
+      "observed_race_laps_median": 72.0,
+      "driver_counts": [
+        20
+      ],
+      "stint_count": 46,
+      "median_stint_laps": 30.0,
+      "pit_stop_observations": 26,
+      "pit_metrics_by_session": {
+        "9582": {
+          "pit_duration_median_s": 21.2,
+          "pit_duration_observations": 26,
+          "lane_duration_median_s": 21.2,
+          "lane_duration_observations": 26
+        }
+      },
+      "weather_by_session": {
+        "9582": {
+          "air_temperature_median": 19.2,
+          "track_temperature_median": 31.3,
+          "humidity_median": 60.0,
+          "pressure_median": 1020.0,
+          "rainfall_median": 0.0,
+          "wind_speed_median": 4.5
+        }
+      },
+      "stints_by_session": {
+        "9582": {
+          "HARD": {
+            "stint_count": 20,
+            "median_stint_laps": 41.0
+          },
+          "MEDIUM": {
+            "stint_count": 20,
+            "median_stint_laps": 27.5
+          },
+          "SOFT": {
+            "stint_count": 6,
+            "median_stint_laps": 18.5
+          }
+        }
+      },
+      "safety_car_messages_by_session": {
+        "9582": 0
+      },
+      "sessions": [
+        {
+          "session_key": "9582",
+          "date_start": "2024-08-25T13:00:00+00:00",
+          "meeting_name": "Dutch Grand Prix",
+          "session_name": "Race",
+          "driver_count": 20,
+          "valid_lap_observations": 1399,
+          "median_lap_s": 76.348,
+          "p10_lap_s": 74.8786,
+          "p90_lap_s": 77.841,
+          "fastest_valid_lap_s": 73.817,
+          "observed_max_lap_number": 72,
+          "stint_count": 46,
+          "median_stint_laps": 30.0,
+          "stint_compounds": {
+            "HARD": {
+              "stint_count": 20,
+              "median_stint_laps": 41.0
+            },
+            "MEDIUM": {
+              "stint_count": 20,
+              "median_stint_laps": 27.5
+            },
+            "SOFT": {
+              "stint_count": 6,
+              "median_stint_laps": 18.5
+            }
+          },
+          "pit_stop_observations": 26,
+          "pit_metrics": {
+            "pit_duration_median_s": 21.2,
+            "pit_duration_observations": 26,
+            "lane_duration_median_s": 21.2,
+            "lane_duration_observations": 26
+          },
+          "weather_observations": 153,
+          "weather_medians": {
+            "air_temperature_median": 19.2,
+            "track_temperature_median": 31.3,
+            "humidity_median": 60.0,
+            "pressure_median": 1020.0,
+            "rainfall_median": 0.0,
+            "wind_speed_median": 4.5
+          },
+          "safety_car_message_count": 0,
+          "safety_car_message_examples": [],
+          "virtual_safety_car_message_count": 0,
+          "raw_rows_by_endpoint": {
+            "drivers": 20,
+            "laps": 1426,
+            "stints": 46,
+            "pit": 26,
+            "weather": 153,
+            "race_control": 84,
+            "intervals": 31069,
+            "position": 540
+          }
+        }
+      ]
+    },
+    {
+      "gp": "Japon",
+      "status": "historical_reference_available",
+      "source_year": 2024,
+      "source_meetings": [
+        "Japanese Grand Prix"
+      ],
+      "race_session_count": 1,
+      "source_session_keys": [
+        "9496"
+      ],
+      "valid_lap_observations": 850,
+      "median_lap_s": 97.561,
+      "p10_session_median_lap_s": 97.561,
+      "p90_session_median_lap_s": 97.561,
+      "fastest_valid_lap_s": 93.706,
+      "observed_race_laps_median": 53.0,
+      "driver_counts": [
+        20
+      ],
+      "stint_count": 74,
+      "median_stint_laps": 14.0,
+      "pit_stop_observations": 54,
+      "pit_metrics_by_session": {
+        "9496": {
+          "pit_duration_median_s": 23.9,
+          "pit_duration_observations": 54,
+          "lane_duration_median_s": 23.9,
+          "lane_duration_observations": 54
+        }
+      },
+      "weather_by_session": {
+        "9496": {
+          "air_temperature_median": 22.1,
+          "track_temperature_median": 39.0,
+          "humidity_median": 42.0,
+          "pressure_median": 1012.3,
+          "rainfall_median": 0.0,
+          "wind_speed_median": 2.2
+        }
+      },
+      "stints_by_session": {
+        "9496": {
+          "HARD": {
+            "stint_count": 29,
+            "median_stint_laps": 19.0
+          },
+          "MEDIUM": {
+            "stint_count": 29,
+            "median_stint_laps": 10.0
+          },
+          "SOFT": {
+            "stint_count": 16,
+            "median_stint_laps": 2.5
+          }
+        }
+      },
+      "safety_car_messages_by_session": {
+        "9496": 1
+      },
+      "sessions": [
+        {
+          "session_key": "9496",
+          "date_start": "2024-04-07T05:00:00+00:00",
+          "meeting_name": "Japanese Grand Prix",
+          "session_name": "Race",
+          "driver_count": 20,
+          "valid_lap_observations": 850,
+          "median_lap_s": 97.561,
+          "p10_lap_s": 95.3169,
+          "p90_lap_s": 100.4204,
+          "fastest_valid_lap_s": 93.706,
+          "observed_max_lap_number": 53,
+          "stint_count": 74,
+          "median_stint_laps": 14.0,
+          "stint_compounds": {
+            "HARD": {
+              "stint_count": 29,
+              "median_stint_laps": 19.0
+            },
+            "MEDIUM": {
+              "stint_count": 29,
+              "median_stint_laps": 10.0
+            },
+            "SOFT": {
+              "stint_count": 16,
+              "median_stint_laps": 2.5
+            }
+          },
+          "pit_stop_observations": 54,
+          "pit_metrics": {
+            "pit_duration_median_s": 23.9,
+            "pit_duration_observations": 54,
+            "lane_duration_median_s": 23.9,
+            "lane_duration_observations": 54
+          },
+          "weather_observations": 181,
+          "weather_medians": {
+            "air_temperature_median": 22.1,
+            "track_temperature_median": 39.0,
+            "humidity_median": 42.0,
+            "pressure_median": 1012.3,
+            "rainfall_median": 0.0,
+            "wind_speed_median": 2.2
+          },
+          "safety_car_message_count": 1,
+          "safety_car_message_examples": [
+            "ALL CARS MAY OVERTAKE THE SAFETY CAR"
+          ],
+          "virtual_safety_car_message_count": 0,
+          "raw_rows_by_endpoint": {
+            "drivers": 20,
+            "laps": 908,
+            "stints": 74,
+            "pit": 54,
+            "weather": 181,
+            "race_control": 70,
+            "intervals": 21163,
+            "position": 443
+          }
+        }
+      ]
+    },
+    {
+      "gp": "Belgique",
+      "status": "historical_reference_available",
+      "source_year": 2024,
+      "source_meetings": [
+        "Belgian Grand Prix"
+      ],
+      "race_session_count": 1,
+      "source_session_keys": [
+        "9574"
+      ],
+      "valid_lap_observations": 807,
+      "median_lap_s": 109.194,
+      "p10_session_median_lap_s": 109.194,
+      "p90_session_median_lap_s": 109.194,
+      "fastest_valid_lap_s": 104.701,
+      "observed_race_laps_median": 44.0,
+      "driver_counts": [
+        20
+      ],
+      "stint_count": 58,
+      "median_stint_laps": 14.0,
+      "pit_stop_observations": 34,
+      "pit_metrics_by_session": {
+        "9574": {
+          "pit_duration_median_s": 23.0,
+          "pit_duration_observations": 34,
+          "lane_duration_median_s": 23.0,
+          "lane_duration_observations": 34
+        }
+      },
+      "weather_by_session": {
+        "9574": {
+          "air_temperature_median": 21.4,
+          "track_temperature_median": 42.6,
+          "humidity_median": 50.0,
+          "pressure_median": 978.1,
+          "rainfall_median": 0.0,
+          "wind_speed_median": 1.6
+        }
+      },
+      "stints_by_session": {
+        "9574": {
+          "HARD": {
+            "stint_count": 27,
+            "median_stint_laps": 19.0
+          },
+          "MEDIUM": {
+            "stint_count": 27,
+            "median_stint_laps": 11.0
+          },
+          "SOFT": {
+            "stint_count": 4,
+            "median_stint_laps": 1.5
+          }
+        }
+      },
+      "safety_car_messages_by_session": {
+        "9574": 0
+      },
+      "sessions": [
+        {
+          "session_key": "9574",
+          "date_start": "2024-07-28T13:00:00+00:00",
+          "meeting_name": "Belgian Grand Prix",
+          "session_name": "Race",
+          "driver_count": 20,
+          "valid_lap_observations": 807,
+          "median_lap_s": 109.194,
+          "p10_lap_s": 107.3134,
+          "p90_lap_s": 111.3904,
+          "fastest_valid_lap_s": 104.701,
+          "observed_max_lap_number": 44,
+          "stint_count": 58,
+          "median_stint_laps": 14.0,
+          "stint_compounds": {
+            "HARD": {
+              "stint_count": 27,
+              "median_stint_laps": 19.0
+            },
+            "MEDIUM": {
+              "stint_count": 27,
+              "median_stint_laps": 11.0
+            },
+            "SOFT": {
+              "stint_count": 4,
+              "median_stint_laps": 1.5
+            }
+          },
+          "pit_stop_observations": 34,
+          "pit_metrics": {
+            "pit_duration_median_s": 23.0,
+            "pit_duration_observations": 34,
+            "lane_duration_median_s": 23.0,
+            "lane_duration_observations": 34
+          },
+          "weather_observations": 137,
+          "weather_medians": {
+            "air_temperature_median": 21.4,
+            "track_temperature_median": 42.6,
+            "humidity_median": 50.0,
+            "pressure_median": 978.1,
+            "rainfall_median": 0.0,
+            "wind_speed_median": 1.6
+          },
+          "safety_car_message_count": 0,
+          "safety_car_message_examples": [],
+          "virtual_safety_car_message_count": 0,
+          "raw_rows_by_endpoint": {
+            "drivers": 20,
+            "laps": 842,
+            "stints": 58,
+            "pit": 34,
+            "weather": 137,
+            "race_control": 23,
+            "intervals": 21488,
+            "position": 539
+          }
+        }
+      ]
+    },
+    {
+      "gp": "Bahreïn",
+      "status": "historical_reference_available",
+      "source_year": 2024,
+      "source_meetings": [
+        "Bahrain Grand Prix"
+      ],
+      "race_session_count": 1,
+      "source_session_keys": [
+        "9472"
+      ],
+      "valid_lap_observations": 1086,
+      "median_lap_s": 96.976,
+      "p10_session_median_lap_s": 96.976,
+      "p90_session_median_lap_s": 96.976,
+      "fastest_valid_lap_s": 92.608,
+      "observed_race_laps_median": 57.0,
+      "driver_counts": [
+        20
+      ],
+      "stint_count": 63,
+      "median_stint_laps": 19.0,
+      "pit_stop_observations": 43,
+      "pit_metrics_by_session": {
+        "9472": {
+          "pit_duration_median_s": 24.8,
+          "pit_duration_observations": 43,
+          "lane_duration_median_s": 24.8,
+          "lane_duration_observations": 43
+        }
+      },
+      "weather_by_session": {
+        "9472": {
+          "air_temperature_median": 18.2,
+          "track_temperature_median": 23.5,
+          "humidity_median": 49.0,
+          "pressure_median": 1017.1,
+          "rainfall_median": 0.0,
+          "wind_speed_median": 0.7
+        }
+      },
+      "stints_by_session": {
+        "9472": {
+          "HARD": {
+            "stint_count": 37,
+            "median_stint_laps": 21.0
+          },
+          "SOFT": {
+            "stint_count": 26,
+            "median_stint_laps": 12.5
+          }
+        }
+      },
+      "safety_car_messages_by_session": {
+        "9472": 0
+      },
+      "sessions": [
+        {
+          "session_key": "9472",
+          "date_start": "2024-03-02T15:00:00+00:00",
+          "meeting_name": "Bahrain Grand Prix",
+          "session_name": "Race",
+          "driver_count": 20,
+          "valid_lap_observations": 1086,
+          "median_lap_s": 96.976,
+          "p10_lap_s": 95.233,
+          "p90_lap_s": 98.916,
+          "fastest_valid_lap_s": 92.608,
+          "observed_max_lap_number": 57,
+          "stint_count": 63,
+          "median_stint_laps": 19.0,
+          "stint_compounds": {
+            "HARD": {
+              "stint_count": 37,
+              "median_stint_laps": 21.0
+            },
+            "SOFT": {
+              "stint_count": 26,
+              "median_stint_laps": 12.5
+            }
+          },
+          "pit_stop_observations": 43,
+          "pit_metrics": {
+            "pit_duration_median_s": 24.8,
+            "pit_duration_observations": 43,
+            "lane_duration_median_s": 24.8,
+            "lane_duration_observations": 43
+          },
+          "weather_observations": 157,
+          "weather_medians": {
+            "air_temperature_median": 18.2,
+            "track_temperature_median": 23.5,
+            "humidity_median": 49.0,
+            "pressure_median": 1017.1,
+            "rainfall_median": 0.0,
+            "wind_speed_median": 0.7
+          },
+          "safety_car_message_count": 0,
+          "safety_car_message_examples": [],
+          "virtual_safety_car_message_count": 0,
+          "raw_rows_by_endpoint": {
+            "drivers": 20,
+            "laps": 1129,
+            "stints": 63,
+            "pit": 43,
+            "weather": 157,
+            "race_control": 71,
+            "intervals": 29844,
+            "position": 698
+          }
+        }
+      ]
+    },
+    {
+      "gp": "États-Unis",
+      "status": "historical_reference_available",
+      "source_year": 2024,
+      "source_meetings": [
+        "United States Grand Prix"
+      ],
+      "race_session_count": 1,
+      "source_session_keys": [
+        "9617"
+      ],
+      "valid_lap_observations": 1034,
+      "median_lap_s": 100.3415,
+      "p10_session_median_lap_s": 100.3415,
+      "p90_session_median_lap_s": 100.3415,
+      "fastest_valid_lap_s": 97.33,
+      "observed_race_laps_median": 56.0,
+      "driver_counts": [
+        20
+      ],
+      "stint_count": 43,
+      "median_stint_laps": 26.0,
+      "pit_stop_observations": 23,
+      "pit_metrics_by_session": {
+        "9617": {
+          "pit_duration_median_s": 24.228,
+          "pit_duration_observations": 23,
+          "lane_duration_median_s": 24.228,
+          "lane_duration_observations": 23,
+          "stop_duration_median_s": 2.8,
+          "stop_duration_observations": 23
+        }
+      },
+      "weather_by_session": {
+        "9617": {
+          "air_temperature_median": 28.2,
+          "track_temperature_median": 46.9,
+          "humidity_median": 36.0,
+          "pressure_median": 1006.4,
+          "rainfall_median": 0.0,
+          "wind_speed_median": 1.4
+        }
+      },
+      "stints_by_session": {
+        "9617": {
+          "HARD": {
+            "stint_count": 20,
+            "median_stint_laps": 29.5
+          },
+          "MEDIUM": {
+            "stint_count": 22,
+            "median_stint_laps": 21.5
+          },
+          "SOFT": {
+            "stint_count": 1,
+            "median_stint_laps": 4.0
+          }
+        }
+      },
+      "safety_car_messages_by_session": {
+        "9617": 2
+      },
+      "sessions": [
+        {
+          "session_key": "9617",
+          "date_start": "2024-10-20T19:00:00+00:00",
+          "meeting_name": "United States Grand Prix",
+          "session_name": "Race",
+          "driver_count": 20,
+          "valid_lap_observations": 1034,
+          "median_lap_s": 100.3415,
+          "p10_lap_s": 98.4803,
+          "p90_lap_s": 102.7668,
+          "fastest_valid_lap_s": 97.33,
+          "observed_max_lap_number": 56,
+          "stint_count": 43,
+          "median_stint_laps": 26.0,
+          "stint_compounds": {
+            "HARD": {
+              "stint_count": 20,
+              "median_stint_laps": 29.5
+            },
+            "MEDIUM": {
+              "stint_count": 22,
+              "median_stint_laps": 21.5
+            },
+            "SOFT": {
+              "stint_count": 1,
+              "median_stint_laps": 4.0
+            }
+          },
+          "pit_stop_observations": 23,
+          "pit_metrics": {
+            "pit_duration_median_s": 24.228,
+            "pit_duration_observations": 23,
+            "lane_duration_median_s": 24.228,
+            "lane_duration_observations": 23,
+            "stop_duration_median_s": 2.8,
+            "stop_duration_observations": 23
+          },
+          "weather_observations": 155,
+          "weather_medians": {
+            "air_temperature_median": 28.2,
+            "track_temperature_median": 46.9,
+            "humidity_median": 36.0,
+            "pressure_median": 1006.4,
+            "rainfall_median": 0.0,
+            "wind_speed_median": 1.4
+          },
+          "safety_car_message_count": 2,
+          "safety_car_message_examples": [
+            "SAFETY CAR DEPLOYED",
+            "SAFETY CAR IN THIS LAP"
+          ],
+          "virtual_safety_car_message_count": 0,
+          "raw_rows_by_endpoint": {
+            "drivers": 20,
+            "laps": 1059,
+            "stints": 43,
+            "pit": 23,
+            "weather": 155,
+            "race_control": 120,
+            "intervals": 21041,
+            "position": 403
+          }
+        }
+      ]
+    },
+    {
+      "gp": "Chine",
+      "status": "historical_reference_available",
+      "source_year": 2024,
+      "source_meetings": [
+        "Chinese Grand Prix"
+      ],
+      "race_session_count": 1,
+      "source_session_keys": [
+        "9673"
+      ],
+      "valid_lap_observations": 989,
+      "median_lap_s": 101.998,
+      "p10_session_median_lap_s": 101.998,
+      "p90_session_median_lap_s": 101.998,
+      "fastest_valid_lap_s": 97.81,
+      "observed_race_laps_median": 56.0,
+      "driver_counts": [
+        20
+      ],
+      "stint_count": 60,
+      "median_stint_laps": 14.0,
+      "pit_stop_observations": 40,
+      "pit_metrics_by_session": {
+        "9673": {
+          "pit_duration_median_s": 22.9,
+          "pit_duration_observations": 40,
+          "lane_duration_median_s": 22.9,
+          "lane_duration_observations": 40
+        }
+      },
+      "weather_by_session": {
+        "9673": {
+          "air_temperature_median": 18.7,
+          "track_temperature_median": 29.9,
+          "humidity_median": 66.0,
+          "pressure_median": 1011.4,
+          "rainfall_median": 0.0,
+          "wind_speed_median": 1.5
+        }
+      },
+      "stints_by_session": {
+        "9673": {
+          "HARD": {
+            "stint_count": 27,
+            "median_stint_laps": 17.0
+          },
+          "MEDIUM": {
+            "stint_count": 27,
+            "median_stint_laps": 12.0
+          },
+          "SOFT": {
+            "stint_count": 6,
+            "median_stint_laps": 10.5
+          }
+        }
+      },
+      "safety_car_messages_by_session": {
+        "9673": 9
+      },
+      "sessions": [
+        {
+          "session_key": "9673",
+          "date_start": "2024-04-21T07:00:00+00:00",
+          "meeting_name": "Chinese Grand Prix",
+          "session_name": "Race",
+          "driver_count": 20,
+          "valid_lap_observations": 989,
+          "median_lap_s": 101.998,
+          "p10_lap_s": 100.001,
+          "p90_lap_s": 137.5826,
+          "fastest_valid_lap_s": 97.81,
+          "observed_max_lap_number": 56,
+          "stint_count": 60,
+          "median_stint_laps": 14.0,
+          "stint_compounds": {
+            "HARD": {
+              "stint_count": 27,
+              "median_stint_laps": 17.0
+            },
+            "MEDIUM": {
+              "stint_count": 27,
+              "median_stint_laps": 12.0
+            },
+            "SOFT": {
+              "stint_count": 6,
+              "median_stint_laps": 10.5
+            }
+          },
+          "pit_stop_observations": 40,
+          "pit_metrics": {
+            "pit_duration_median_s": 22.9,
+            "pit_duration_observations": 40,
+            "lane_duration_median_s": 22.9,
+            "lane_duration_observations": 40
+          },
+          "weather_observations": 165,
+          "weather_medians": {
+            "air_temperature_median": 18.7,
+            "track_temperature_median": 29.9,
+            "humidity_median": 66.0,
+            "pressure_median": 1011.4,
+            "rainfall_median": 0.0,
+            "wind_speed_median": 1.5
+          },
+          "safety_car_message_count": 9,
+          "safety_car_message_examples": [
+            "SAFETY CAR DEPLOYED",
+            "INCIDENT INVOLVING CARS 2 (SAR) AND 27 (HUL) NOTED - SAFETY CAR INFRINGEMENT",
+            "SAFETY CAR IN THIS LAP",
+            "SAFETY CAR DEPLOYED",
+            "SAFETY CAR IN THIS LAP"
+          ],
+          "virtual_safety_car_message_count": 1,
+          "raw_rows_by_endpoint": {
+            "drivers": 20,
+            "laps": 1033,
+            "stints": 60,
+            "pit": 40,
+            "weather": 165,
+            "race_control": 58,
+            "intervals": 21746,
+            "position": 617
+          }
+        }
+      ]
+    }
+  ]
+}
