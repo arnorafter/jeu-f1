@@ -97,6 +97,8 @@ class V111WebServiceTests(unittest.TestCase):
             self.assertIn("api/new-game/circuits", html)
             self.assertIn("api/new-game/car-potential", html)
             self.assertIn("api/new-game/base-chrono-detailed", html)
+            self.assertIn("api/new-game/calibration-evidence", html)
+            self.assertIn("Audit de calibration télémétrique — V134", html)
             self.assertIn("Chronos détaillés par portions — V132", html)
             self.assertIn("Chronos détaillés par portions — V132", html)
             self.assertIn("api/new-game/race-reference", html)
@@ -201,6 +203,18 @@ class V111WebServiceTests(unittest.TestCase):
             urlopen(self.base + "/api/new-game/legacy-reference?gp=Monaco")
         self.assertEqual(caught.exception.code, 404)
         self.assertEqual(json.loads(caught.exception.read())["error"], "unknown_grand_prix")
+
+    def test_calibration_evidence_endpoint_exposes_coverage_and_rejected_fit(self):
+        with urlopen(self.base + "/api/new-game/calibration-evidence") as response:
+            data = json.load(response)
+        self.assertEqual(data["audit_version"], "V134")
+        self.assertEqual(data["coverage"]["telemetry_circuit_count"], 16)
+        self.assertEqual(data["coverage"]["raw_car_data_circuit_count"], 13)
+        self.assertEqual(data["coverage"]["aggregated_only_circuit_count"], 3)
+        self.assertFalse(data["production_policy"]["calibration_ready"])
+        self.assertFalse(data["production_policy"]["simulation_started"])
+        self.assertEqual(data["four_category_global_fit_diagnostic"]["status"],
+                         "rejected_diagnostic_only_not_production")
 
     def test_detailed_portion_chrono_endpoint_returns_16_circuits_and_1350_portions(self):
         with urlopen(self.base + "/api/new-game/base-chrono-detailed?team=Ferrari") as response:
