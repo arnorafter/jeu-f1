@@ -124,11 +124,12 @@ def validate_new_game_draft_v114(payload: Any) -> dict[str, Any]:
         "team_count": len(OFFICIAL_TEAMS),
         "ready_for_simulation": False,
         "missing_engine_inputs": [
-            "approved circuit profile and race distance for each Grand Prix",
+            "race distance and lap-count policy for each Grand Prix (not yet defined in the validated game rules)",
+            "detailed physical circuit inputs beyond the available geometry-only simplified profiles",
             "approved base lap-time and initial fuel data for all 18 cars",
             "explicit dry tyre allocation and pit strategy for each driver",
             "race-specific settings, weather and engine-mode plans",
-            "explicit Safety Car plan or explicit no-Safety-Car decision for each round",
+            "race-specific event and pit plans required by the chosen strategy",
         ],
         "message": (
             "Configuration and official roster validated. The season cannot yet "
