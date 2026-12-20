@@ -13,3 +13,8 @@ Les systèmes distincts de fiabilité/usure moteur, de modes moteur, de consomma
 ## Prochain raccordement
 
 Le chantier V98 documente le contrat de raccordement de la Safety Car à l'orchestration de saison, ainsi que les limites actuelles entre neutralisation physique V91 et contrôle de course V87 : [V98 — contrat de raccordement](V98/README_V98.md). Cette note est une spécification de travail, pas une fonctionnalité livrée.
+
+
+## Suivi du projet
+
+Consulter le [tableau de bord horaire](SUIVI/AVANCEMENT_HORAIRE.md) pour l'avancement, les deltas, les livraisons et les tests.
