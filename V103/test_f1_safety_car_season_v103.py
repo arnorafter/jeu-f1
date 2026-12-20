@@ -1,0 +1,108 @@
+import csv
+import unittest
+from pathlib import Path
+
+from f1_driver_ai_v51 import DriverProfileV51
+from f1_integrated_race_engine_v91 import RaceCarV91, RaceConfigV91, PitPlanV91
+from f1_race_physics_v40 import CircuitProfile, Weather
+from f1_safety_car_orchestration_v98 import SafetyCarPlanV98
+from f1_safety_car_season_v103 import (
+    GrandPrixPlanV103, run_safety_car_season_v103,
+    simulate_classified_safety_car_race_v103,
+)
+
+ROOT = Path(__file__).resolve().parents[1]
+ROSTER = ROOT / "V91" / "V53_official_driver_roster.csv"
+
+
+def official_cars():
+    with ROSTER.open(encoding="utf-8-sig", newline="") as source:
+        rows = list(csv.DictReader(source))
+    return tuple(
+        RaceCarV91(
+            f"CAR-{i:02d}", DriverProfileV51.from_mapping(row),
+            91.0 + (i % 6) * 0.04, 110.0, "Medium",
+            crew_skill=70, pace_variation_s=0.0,
+        )
+        for i, row in enumerate(rows, 1)
+    )
+
+
+def gp_plan(name, cars, safety_car=False):
+    laps = 5 if safety_car else 4
+    cfg = RaceConfigV91(
+        race_laps=laps,
+        circuit=CircuitProfile(f"{name} synthetic V103", 5.0),
+        weather=Weather(air_temp_c=22.0, track_temp_c=30.0),
+        pit_lane_loss_s=18.0,
+        safety_car_laps=(2, 3, 4) if safety_car else (),
+        pit_plans=tuple(PitPlanV91(2, c.car_id, "Soft") for c in cars),
+        seed=20261220,
+    )
+    plan = SafetyCarPlanV98(2, 3, True, 4, 5) if safety_car else None
+    return GrandPrixPlanV103(name, cars, cfg, plan)
+
+
+class V103SafetyCarSeasonTests(unittest.TestCase):
+    def test_safety_car_race_flows_through_v95_points(self):
+        cars = official_cars()
+        result = simulate_classified_safety_car_race_v103(
+            cars, gp_plan("Abu Dhabi", cars, True).config,
+            "Abu Dhabi", SafetyCarPlanV98(2, 3, True, 4, 5),
+        )
+        self.assertEqual(len(result.classified.classification), 18)
+        self.assertEqual(tuple(x.points for x in result.classified.classification[:6]),
+                         (10.0, 6.0, 4.0, 3.0, 2.0, 1.0))
+        self.assertEqual([x.lap for x in result.transitions], [2, 3, 4, 5])
+        self.assertTrue(all(x.safety_car for x in result.classified.race.result.physics_ledger
+                            if x.lap in (2, 3, 4)))
+
+    def test_two_rounds_aggregate_driver_and_constructor_titles(self):
+        cars = official_cars()
+        out = run_safety_car_season_v103((
+            gp_plan("Abu Dhabi", cars, True),
+            gp_plan("Monza", cars, False),
+        ))
+        self.assertEqual(out.championship.completed_grands_prix, 2)
+        self.assertEqual(out.championship.grand_prix, ("Abu Dhabi", "Monza"))
+        self.assertEqual(len(out.classified_races), 2)
+        self.assertEqual(len(out.championship.drivers), 18)
+        self.assertEqual(len(out.championship.teams), 6)
+        self.assertEqual(len(out.safety_car_transitions[0]), 4)
+        self.assertEqual(out.safety_car_transitions[1], ())
+        self.assertEqual(
+            sum(x.points for x in out.championship.drivers),
+            sum(x.points for x in out.championship.teams),
+        )
+
+    def test_rejects_duplicate_round_and_roster_change(self):
+        cars = official_cars()
+        with self.assertRaisesRegex(ValueError, "duplicate Grand Prix"):
+            run_safety_car_season_v103((
+                gp_plan("Monza", cars), gp_plan("Monza", cars)
+            ))
+        changed = list(cars)
+        from dataclasses import replace
+        changed[-1] = replace(changed[-1], profile=replace(changed[-1].profile, team="Ferrari"))
+        with self.assertRaisesRegex(ValueError, "roster differs"):
+            run_safety_car_season_v103((
+                gp_plan("Abu Dhabi", cars), gp_plan("Monza", tuple(changed))
+            ))
+
+    def test_rejects_plan_calendar_mismatch_before_race(self):
+        cars = official_cars()
+        bad = gp_plan("Abu Dhabi", cars, True)
+        cfg = RaceConfigV91(
+            race_laps=5, circuit=bad.config.circuit,
+            weather=bad.config.weather, pit_lane_loss_s=18.0,
+            safety_car_laps=(2, 3), pit_plans=bad.config.pit_plans,
+            seed=bad.config.seed,
+        )
+        with self.assertRaisesRegex(ValueError, "must match the explicit"):
+            simulate_classified_safety_car_race_v103(
+                cars, cfg, "Abu Dhabi", SafetyCarPlanV98(2, 3, True, 4, 5)
+            )
+
+
+if __name__ == "__main__":
+    unittest.main()
