@@ -277,9 +277,16 @@ class F1Handler(SimpleHTTPRequestHandler):
                 })
             except (OSError, ValueError, KeyError, json.JSONDecodeError) as error:
                 return self._json(503, {"error": "legacy_reference_unavailable", "message": str(error)})
+        if path == "/api/new-game/portion-alignment-pilot":
+            try:
+                from V135.f1_cota_portion_alignment_pilot_v135 import build_cota_portion_alignment_pilot_v135
+                return self._json(200, build_cota_portion_alignment_pilot_v135())
+            except (OSError, ValueError, KeyError, TypeError) as error:
+                return self._json(503, {"error": "portion_alignment_pilot_unavailable", "message": str(error)})
         if path == "/api/new-game/calibration-evidence":
             try:
                 from V134.f1_calibration_evidence_audit_v134 import build_calibration_evidence_audit_v134
+                from V135.f1_cota_portion_alignment_pilot_v135 import build_cota_portion_alignment_pilot_v135
                 return self._json(200, build_calibration_evidence_audit_v134())
             except (OSError, ValueError, KeyError, TypeError) as error:
                 return self._json(503, {"error": "calibration_evidence_unavailable", "message": str(error)})
@@ -353,6 +360,7 @@ class F1Handler(SimpleHTTPRequestHandler):
                                           "les rayons sont conservés sans loi vitesse-rayon inventée, et V120 reste séparé. "
                                           "Réglages et pilote non encore raccordés.")
                 report["calibration_evidence"] = build_calibration_evidence_audit_v134()
+                report["cota_alignment_pilot"] = build_cota_portion_alignment_pilot_v135()
                 report["production_generation"]["ready"] = False
                 report["production_generation"]["generated"] = False
                 report["production_generation"]["simulation_started"] = False
