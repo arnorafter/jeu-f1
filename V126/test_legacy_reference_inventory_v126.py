@@ -19,6 +19,12 @@ class V126LegacyReferenceInventoryTests(unittest.TestCase):
         self.assertTrue(all(r["Année"] == 2019 for r in rows if r["Circuit"] == "Hockenheim"))
         self.assertTrue(all(r["Année"] == 2020 for r in rows if r["Circuit"] == "Nürburgring"))
 
+    def test_missing_legacy_lap_time_is_preserved_as_null(self):
+        rows = self.inventory["legacy_qualifying"]["records"]
+        missing = [r for r in rows if r["Circuit"] == "Hockenheim" and r["Temps s"] is None]
+        self.assertEqual(len(missing), 1)
+        self.assertEqual(missing[0]["Pilote"], "VET")
+
     def test_legacy_sources_do_not_claim_sectors_or_continuous_telemetry(self):
         self.assertIn("no sectors", self.inventory["legacy_qualifying"]["data_limit"].lower())
         self.assertFalse(self.inventory["guardrails"]["continuous_telemetry_available_for_legacy_gps"])
