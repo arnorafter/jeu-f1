@@ -84,6 +84,14 @@ class V111WebServiceTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "non-finite elapsed time"):
             service.validate_dashboard(invalid)
 
+    def test_new_game_route_serves_configuration_screen(self):
+        with urlopen(self.base + "/new-game") as response:
+            html = response.read().decode("utf-8")
+            self.assertEqual(response.status, 200)
+            self.assertIn("F1 Manager — Nouvelle partie", html)
+            self.assertIn("Enregistrer ma configuration", html)
+            self.assertIn("Benetton", html)
+
     def test_root_serves_existing_mobile_interface(self):
         with urlopen(self.base + "/") as response:
             html = response.read().decode("utf-8")
