@@ -12,3 +12,20 @@ Tests : `python -m pytest -q V111/test_f1_web_service_v111.py`.
 ## Correctif d'affichage — 20 décembre 2026
 
 L'écran n'affiche maintenant qu'un seul panneau de potentiel statique V120 par écurie et par GP. Le panneau redondant et son ancien chargeur API ont été retirés ; le rendu existant conserve les 18 valeurs et reste en lecture seule. Le test de route V111 vérifie l'unicité du panneau et de l'appel API. Aucun calcul, coefficient, calendrier ou paramètre sportif n'est modifié.
+
+
+
+## Raccordement du chemin Safety Car dynamique — V128
+
+Le backend dispose maintenant d'un précontrôle V128 qui prend les 18 plans
+complets V117, refuse tout événement Safety Car préprogrammé et prépare le
+raccordement au contexte physique V127. La route
+`POST /api/new-game/validate-dynamic-season-inputs` valide les entrées sans
+lancer la simulation ; elle indique explicitement que la source d'incidents
+et la politique Safety Car de production doivent encore être fournies.
+
+L'écran ne demande volontairement pas de saisir à la main des chronos,
+carburants, distances ou stratégies qui n'ont pas de source approuvée. Le
+panneau de préparation V118 affiche maintenant également l'absence de politique
+d'incidents de production. Aucun bouton de lancement ne sera activé sur la base
+de valeurs inventées ou d'événements historiques.
