@@ -1688,3 +1688,18 @@ Synchronisation des documents : continuité [565c739](https://github.com/arnoraf
 - V86 [run 50683183846](https://github.com/arnorafter/jeu-f1/actions/runs/50683183846) : **success, 211/211 tests en 19,32 s**. Le test mis à jour valide la classification partielle des 16 chronos V130 et le maintien du verrouillage de simulation.
 
 Le résultat final est vert. Le delta global reste +0 pt : l'affichage et la qualification « partielle » sont livrés, mais les couches réglages/pilote et les paramètres de course manquants ne sont pas encore raccordés. Historique précédent conservé.
+
+
+
+## Vérification CI et Render — 20 décembre 2026, 22h37
+
+- **211 tests réussis** dans GitHub Actions [run 50683183846](https://github.com/arnorafter/jeu-f1/actions/runs/50683183846), commit `29b3b1c1cf6a445297b348c0552a9bb6791567bf`.
+- Le run UI [50683152127](https://github.com/arnorafter/jeu-f1/actions/runs/50683152127) a également réussi.
+- Render a confirmé le déploiement `dep-dck4kgct0k6s73ebjh30` en état **live**.
+- L'écran Nouvelle partie expose les chronos de base et après correction moteur/châssis pour les 16 circuits, avec détail des quatre portions.
+- Le contrôle readiness reste verrouillé pour les couches et entrées encore manquantes.
+- **Avancement global : 71 % — delta +0 point.** La proximité finale avec 2024 n'est pas encore validée après intégration des réglages et pilotes.
+
+| Date/heure Europe/Paris | Cumul | Delta | Chantier / preuve |
+|---|---:|---:|---|
+| 20/12/2026 22h37 | 71 % | +0 pt | V130/V131/V113 déployés ; 211 tests CI réussis ; Render live |
