@@ -7,7 +7,7 @@ only which already-validated race engine executes each round.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Sequence
+from typing import Any, Mapping, Sequence
 
 from f1_integrated_race_engine_v91 import RaceCarV91, RaceConfigV91
 from f1_integrated_race_v93 import IntegratedRaceV93
@@ -24,6 +24,7 @@ class ClassifiedSafetyCarRaceV103:
     classified: ClassifiedRaceV95
     transitions: tuple
     note: str
+    historical_reference: Mapping[str, Any] | None = None
 
 
 @dataclass(frozen=True)
@@ -32,6 +33,7 @@ class GrandPrixPlanV103:
     cars: tuple[RaceCarV91, ...]
     config: RaceConfigV91
     safety_car_plan: SafetyCarPlanV98 | None = None
+    historical_reference: Mapping[str, Any] | None = None
 
 
 @dataclass(frozen=True)
@@ -39,6 +41,7 @@ class SeasonResultV103:
     classified_races: tuple[ClassifiedRaceV95, ...]
     safety_car_transitions: tuple[tuple, ...]
     championship: SeasonChampionshipV96
+    historical_references: tuple[Mapping[str, Any] | None, ...] = ()
 
 
 def simulate_classified_safety_car_race_v103(
@@ -46,6 +49,7 @@ def simulate_classified_safety_car_race_v103(
     config: RaceConfigV91,
     gp: str,
     safety_car_plan: SafetyCarPlanV98 | None,
+    historical_reference: Mapping[str, Any] | None = None,
 ) -> ClassifiedSafetyCarRaceV103:
     """Apply V92/V94, run V102 and award only the frozen V95 points."""
     if not isinstance(gp, str) or not gp.strip():
@@ -62,7 +66,9 @@ def simulate_classified_safety_car_race_v103(
     return ClassifiedSafetyCarRaceV103(
         classified, live.transitions,
         "V103: V92 vehicle potential + V94 tyre validation + V102 live Safety Car "
-        "+ unchanged V95 classification and points.",
+        "+ unchanged V95 classification and points. Historical telemetry is "
+        "attached as reference metadata only; it does not alter physics or rules.",
+        historical_reference,
     )
 
 
@@ -94,7 +100,8 @@ def run_safety_car_season_v103(
 
     results = tuple(
         simulate_classified_safety_car_race_v103(
-            plan.cars, plan.config, plan.gp, plan.safety_car_plan
+            plan.cars, plan.config, plan.gp, plan.safety_car_plan,
+            plan.historical_reference,
         )
         for plan in plans
     )
@@ -103,7 +110,8 @@ def run_safety_car_season_v103(
         tuple((plan.gp, race) for plan, race in zip(plans, classified))
     )
     return SeasonResultV103(
-        classified, tuple(item.transitions for item in results), championship
+        classified, tuple(item.transitions for item in results), championship,
+        tuple(plan.historical_reference for plan in plans),
     )
 
 
