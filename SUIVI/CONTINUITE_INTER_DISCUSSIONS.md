@@ -103,3 +103,17 @@ ultérieurs ; cette preuve ne valide pas les futures modifications.
   `main`, puis concevoir séparément les critères de production pour le
   générateur d'incidents et la décision Safety Car, sans les activer sans
   validation explicite.
+
+
+## Vérification finale du raccordement V127 — 20 décembre 2026, 20h53
+
+La reprise des tests V127 a révélé puis corrigé l'écart entre l'ancien contrat d'observations V126 et le contexte physique complet V127. Le pont de saison utilise maintenant le module canonique `f1_incident_physical_context_v127.py`, avec les objets d'observation et de décision V127 correspondants.
+
+- Le pont de saison conserve la chaîne V92 → V94 → V127 → V95 → V96.
+- Le test de saison vérifie la classification, le barème existant, les deux championnats et les validations de roster.
+- Le test de contexte vérifie les snapshots de classement, physique et stands du tour précédent.
+- GitHub Actions : [run 50672254362](https://github.com/arnorafter/jeu-f1/actions/runs/50672254362), **26/26 tests réussis**, commit testé `fee6afb49311128afa9828c843422a82ce6613cb`.
+- Les échecs précédents (référence au module transitoire `f1_incident_live_context_v127.py`) sont historiques ; le module canonique physique est maintenant utilisé.
+- Aucun générateur d'incidents de production, seuil ou politique sportive par défaut n'est activé. La définition de ces règles reste un chantier séparé soumis à validation.
+
+À la prochaine reprise, vérifier de nouveau la tête de `main` et les exécutions déclenchées après ce commit. Ne pas repartir d'un ancien SHA.
