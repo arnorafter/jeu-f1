@@ -1250,4 +1250,9 @@ Le seul pont V125 conservé génère des scénarios synthétiques QA, avec grain
 | Date/heure Europe/Paris | Cumul | Delta | Chantier / preuve |
 |---|---:|---:|---|
 | 20/12/2026 20h40 | 71 % | +0 pt | V124 4/4 + V125 6/6 tests ; V102 exercé sur 18 voitures × 20 tours ; Actions run 50670829727 success ; historique read-only / QA synthétique uniquement |
-\n\n## Continuité inter-discussions\n\nLe référentiel commun de reprise pour toutes les conversations F1 est [SUIVI/CONTINUITE_INTER_DISCUSSIONS.md](CONTINUITE_INTER_DISCUSSIONS.md). Toute discussion doit relire ce fichier et vérifier l'état réel de `main` avant de poursuivre.\n
+
+
+
+## Continuité inter-discussions
+
+Le référentiel commun de reprise pour toutes les conversations F1 est [SUIVI/CONTINUITE_INTER_DISCUSSIONS.md](CONTINUITE_INTER_DISCUSSIONS.md). Toute discussion doit relire ce fichier et vérifier l'état réel de `main` avant de poursuivre.
