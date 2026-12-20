@@ -602,3 +602,34 @@ Le service Render F1 n'existe pas encore dans l'espace Render consulté. Render 
 La régression GitHub Actions du commit `4452af99109115c075f520650b25270ce6aa51aa` est terminée avec succès : **122 tests réussis** en 5,79 s. [Run 50651314040](https://github.com/arnorafter/jeu-f1/actions/runs/50651314040).
 
 Les validations renforcées du service V111 et les cas limites ajoutés sont maintenant couverts par la régression intégrée. Le cumul global reste **66 %** et le delta horaire reste **+0 point** : cette correction de robustesse ne constitue pas encore une nouvelle fonctionnalité de gestion jouable.
+
+
+## Relevé horaire — 20 décembre 2026, 18h15 (Europe/Paris)
+
+**Cumul global conservé : 66 %** · **Delta horaire : +0 point**. V113 livre un premier écran fonctionnel de configuration (nom de saison, choix parmi les six écuries, calendrier des 18 manches), sa sauvegarde/restauration locale et son accès depuis le tableau de bord. Le ratio global reste inchangé : le dépôt ne fournit toujours pas de registre exhaustif de tâches pondérées permettant de convertir cette livraison en points de progression sans inventer un dénominateur.
+
+**Barre cumulée :** 66 % réalisés (#00D65A) · 34 % restants ; interface de création en cours d'intégration (#008CFF), autres critères de jeu à réaliser (#FFE600). **Delta pointillé : +0 pt** (gain fonctionnel livré mais non converti en points globaux faute de méthode de calcul documentée). Difficulté #FF7900 : le brouillon d'interface ne contient pas encore les fiches complètes nécessaires à la construction de chaque `GrandPrixPlanV103`. Aucun blocage humain identifié (#FF35A8).
+
+### Chantier réellement livré
+- Nouvelle page `V113/new_game.html`, servie par `/new-game`.
+- Saisie du nom de saison et choix de l'une des six écuries validées.
+- Calendrier des 18 manches préchargé, sélection contrôlée.
+- Sauvegarde/restauration du brouillon dans le navigateur ; aucune simulation fictive ni donnée sportive par défaut n'est produite.
+- Entrée « Nouvelle partie » ajoutée au tableau de bord V105.
+- Route web et test HTTP ajoutés ; workflow de régression étendu à V113.
+
+### Commits
+- [e8197f7](https://github.com/arnorafter/jeu-f1/commit/e8197f7821d779fa26d0273264ac7580d0c5013e) — écran V113.
+- [d95bd4b](https://github.com/arnorafter/jeu-f1/commit/d95bd4bf82c325b3845b5584ab78ebbcea220f99) — note de livraison.
+- [b504738](https://github.com/arnorafter/jeu-f1/commit/b504738bf7e3da27b17dea234bfedd0cfa30a73a) — route `/new-game`.
+- [f14b5ff](https://github.com/arnorafter/jeu-f1/commit/f14b5ff5a4b6edbf6e7204a5190155f1545c864a) — test HTTP.
+- [d76dd46](https://github.com/arnorafter/jeu-f1/commit/d76dd46c96edccfe7728a1c2fc4754a80beace95) — workflow CI.
+- [2f8a65b](https://github.com/arnorafter/jeu-f1/commit/2f8a65b15629813dbc925bc26343de7a17314719) — lien depuis le tableau de bord.
+
+**Tests :** le workflow GitHub Actions doit valider la route et les régressions historiques sur le dernier commit de la branche avant que V113 soit qualifiée de vérifiée. Le résultat CI est à confirmer.
+
+**Prochaine action :** développer le constructeur de configuration GP : transformer le brouillon en plans V103 en récupérant les 18 profils officiels, les données voiture/réglages et les stratégies pneus/Safety Car déjà validées. Refuser toute configuration incomplète ; ne pas inventer les paramètres manquants.
+
+| Date/heure | Cumul | Delta | Chantier / preuve |
+|---|---:|---:|---|
+| 20/12/2026 18h15 | 66 % | +0 pt | V113 écran de configuration ; commits e8197f7, b504738, f14b5ff, d76dd46, 2f8a65b ; CI en attente |
