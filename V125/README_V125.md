@@ -8,7 +8,7 @@ The 2024 deployment laps, call-in laps, durations and incident IDs must not be c
 
 ## Synthetic engine QA
 
-The V125 bridge creates reproducible synthetic Safety Car scenarios from a seed and runs them through V102 for engine regression. Different seeds produce different deployment/duration combinations. The sampling is uniform test-fixture generation only; it is **not** a proposed game probability model and is not calibrated to historical frequency.
+The V125 bridge creates reproducible synthetic Safety Car scenarios from a seed and runs them through V102 for engine regression. Different seeds produce different deployment/duration combinations. The sampling is uniform test-fixture generation only; it is **not** a proposed game probability model and is not calibrated to historical frequency. The fixture reserves distinct deployment, queue, call-in and restart laps so it exercises the current V98 state sequence.
 
 This test harness is not called by the production season builder. It must not be enabled as a gameplay default.
 
