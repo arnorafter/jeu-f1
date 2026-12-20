@@ -25,7 +25,7 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,t
 </style></head>
 <body>
 <header><div class="brand"><div class="mark">F1</div><div><div class="eyebrow">Jeu de gestion & simulation</div><h1>F1 Manager</h1></div></div>
-<div class="actions"><label class="filelabel" for="jsonFile">Importer les résultats V104</label><input id="jsonFile" type="file" accept=".json,application/json"><button id="resetBtn">Réinitialiser</button></div></header>
+<div class="actions"><a href="./new-game" style="color:#8bcaff;text-decoration:none;padding:10px">Nouvelle partie</a><label class="filelabel" for="jsonFile">Importer les résultats V104</label><input id="jsonFile" type="file" accept=".json,application/json"><button id="resetBtn">Réinitialiser</button></div></header>
 <main>
 <section class="topline"><div><div class="eyebrow">Centre de commandement</div><h2 id="pageTitle">Tableau de bord de saison</h2><div class="muted" id="seasonLabel">Aucune saison chargée</div></div><div class="status" id="dataStatus">En attente des données</div></section>
 <div id="emptyState" class="panel empty"><div class="symbol">🏁</div><h3>Votre saison F1 apparaîtra ici</h3><p>Chargez un fichier JSON produit par le moteur V104 pour afficher les classements, les résultats des Grands Prix et les événements de course. Aucune donnée fictive n'est affichée.</p><label class="filelabel" for="jsonFile">Charger un fichier de saison</label></div>
