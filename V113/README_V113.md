@@ -7,3 +7,8 @@ Ajoute un écran accessible sur `/new-game`, avec saisie du nom de saison, choix
 Aucune règle sportive, aucun coefficient et aucune donnée historique ne sont modifiés.
 
 Tests : `python -m pytest -q V111/test_f1_web_service_v111.py`.
+
+
+## Correctif d'affichage — 20 décembre 2026
+
+L'écran n'affiche maintenant qu'un seul panneau de potentiel statique V120 par écurie et par GP. Le panneau redondant et son ancien chargeur API ont été retirés ; le rendu existant conserve les 18 valeurs et reste en lecture seule. Le test de route V111 vérifie l'unicité du panneau et de l'appel API. Aucun calcul, coefficient, calendrier ou paramètre sportif n'est modifié.
