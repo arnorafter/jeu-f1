@@ -13,12 +13,12 @@ import f1_web_service_v111 as service
 
 
 def dashboard():
-    rows = [{"position": i, "driver": f"Driver {i}", "team": f"Team {(i-1)//3+1}"} for i in range(1, 19)]
+    rows = [{"position": i, "driver": f"Driver {i}", "team": f"Team {(i-1)//3+1}", "elapsed_s": 100.0 + i} for i in range(1, 19)]
     return {
         "schema_version": 1,
         "completed_grands_prix": 1,
         "grand_prix_order": ["Abu Dhabi"],
-        "rounds": [{"grand_prix": "Abu Dhabi", "classification": rows}],
+        "rounds": [{"grand_prix": "Abu Dhabi", "classification": rows, "safety_car_laps": [], "safety_car_transitions": []}],
         "driver_championship": [{"driver": f"Driver {i}", "team": f"Team {(i-1)//3+1}"} for i in range(1, 19)],
         "team_championship": [{"team": f"Team {i}"} for i in range(1, 7)],
         "points_totals": {"drivers": 26, "teams": 26},
