@@ -663,3 +663,22 @@ V117 — construire l'adaptateur de configuration vers `RaceCarV91` et `GrandPri
 | Date/heure | Cumul | Delta | Chantier / preuve |
 |---|---:|---:|---|
 | 20/12/2026 18h33 | 66 % | +0 pt | V114–V116 ; 137/137 tests ; Render actif sur commit 40ea827f ; [CI #101](https://github.com/arnorafter/jeu-f1/actions/runs/50657196916) |
+
+
+## Relevé horaire — 20 décembre 2026, 18h35 (Europe/Paris)
+
+**Cumul global conservé : 66 %** · **Delta horaire : +0 point**. Le contrôle du dépôt confirme que V117 est bien présent sur `main` : le constructeur strict produit les 18 plans GP depuis des entrées explicites et refuse les données incomplètes. Le test V117 couvre aussi l'exécution intégrée V103/V110 avec des paramètres synthétiques de test ; cela valide le câblage, pas une saison réelle configurée depuis l'interface.
+
+**Barre cumulée :** 🟩 66 % réalisés (#00D65A) · 🟦 chantier interface/connexion des données de course (#008CFF) · 🟨 travaux restants (#FFE600). **Delta pointillé : +0 pt** (aucun gain de progression globale comptabilisé sans registre pondéré et critères d'acceptation exhaustifs). Difficulté #FF7900 : l'interface V113 ne fournit pas encore les entrées de course requises par V117. Critique #FF35A8 : aucun blocage humain identifié.
+
+**Blocs :** moteur/voiture — tâches présentes V91–V93 et raccordements V114–V117, pourcentage non calculable ; Safety Car/contrôle — V87–V103 présents, déclenchement physique autonome en course non démontré, pourcentage non calculable ; stratégies/week-ends — validation pneus V94 et planification V117, parcours complet de week-end joueur non livré, pourcentage non calculable ; saison/interface — V96–V116 et écran V113 présents, lancement depuis une configuration complète de l'interface non livré, pourcentage non calculable. Les pourcentages par bloc restent volontairement non chiffrés : aucun dénominateur de tâches approuvé n'est disponible.
+
+**Chantier réellement en cours :** raccordement de l'écran Nouvelle partie à des paramètres de course explicites et validés, puis appel au validateur V117. Les paramètres manquants (chronos de base, carburants, tours, températures, arrêts et plans Safety Car) ne sont pas inventés et ne sont pas ajoutés comme valeurs par défaut.
+
+**Commits / tests :** tête de `main` vérifiée : [9aa7548964aab50e89c16e37c339eecfc4ee9bac](https://github.com/arnorafter/jeu-f1/commit/9aa7548964aab50e89c16e37c339eecfc4ee9bac). Le run GitHub Actions [50657611590 — exécution n°110](https://github.com/arnorafter/jeu-f1/actions/runs/50657611590) est encore en cours ; aucun résultat vert n'est revendiqué à cette heure. La dernière régression confirmée documentée précédemment reste 137 tests réussis (run 50657196916, commit 40ea827f).
+
+**Prochaine action :** poursuivre l'interface de préparation de week-end sans valeur implicite : faire saisir/charger les paramètres nécessaires, les valider via V117, puis permettre le lancement V110 uniquement après validation complète.
+
+| Date/heure | Cumul | Delta | Chantier / preuve |
+|---|---:|---:|---|
+| 20/12/2026 18h35 | 66 % | +0 pt | Audit V117 confirmé sur main ; CI #110 en cours ; raccordement UI → V117 à poursuivre |
