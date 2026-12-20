@@ -136,6 +136,12 @@ class F1Handler(SimpleHTTPRequestHandler):
             self.end_headers()
             self.wfile.write(body)
             return
+        if path == "/api/new-game/readiness":
+            try:
+                from V118.f1_new_game_readiness_v118 import build_new_game_readiness_v118
+                return self._json(200, build_new_game_readiness_v118())
+            except (OSError, ValueError, zipfile.BadZipFile) as error:
+                return self._json(503, {"error": "new_game_readiness_unavailable", "message": str(error)})
         if path == "/api/new-game/circuits":
             try:
                 circuits = load_simplified_circuit_geometry_v115()
