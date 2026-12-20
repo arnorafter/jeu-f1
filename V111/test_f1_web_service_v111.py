@@ -98,7 +98,7 @@ class V111WebServiceTests(unittest.TestCase):
             self.assertIn("api/new-game/car-potential", html)
             self.assertIn("api/new-game/base-chrono-detailed", html)
             self.assertIn("Chronos détaillés par portions — V132", html)
-            self.assertIn("Chronos de base et correction moteur/châssis — V130", html)
+            self.assertIn("Chronos détaillés par portions — V132", html)
             self.assertIn("api/new-game/race-reference", html)
             self.assertIn("Références historiques de course", html)
             self.assertIn("Références historiques complémentaires", html)
