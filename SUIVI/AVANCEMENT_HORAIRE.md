@@ -562,3 +562,36 @@ Le serveur V111, les routes API, l'affichage statique de la PWA et l'absence de 
 **Déploiement Render non effectué :** l'appel de création du service a été refusé car le dépôt privé `arnorafter/jeu-f1` n'est pas encore accessible au compte Render via Git Deployment Credentials. Prérequis à effectuer une seule fois : [ouvrir les paramètres Git Deployment Credentials de Render](https://dashboard.render.com/u/settings#account-security), connecter GitHub et autoriser l'accès au dépôt privé. Le blueprint `render.yaml` est déjà présent dans le dépôt. Aucun service ni URL publique n'est revendiqué à ce stade.
 
 **Cumul global conservé : 66 % · delta : +0 point.**
+
+
+## Relevé horaire — 20 décembre 2026, 17h36 (Europe/Paris)
+
+**Cumul global : 66 %** · **Delta de cette heure : +0 point**. Le durcissement V112 est un travail réel et ciblé, mais il n'ajoute pas encore une fonctionnalité de jeu jouable ; aucun gain global n'est donc revendiqué.
+
+**Barre cumulée :** 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩░░░░░░░░  
+16/24 segments verts = environ 66 % réalisés (#00D65A) · 8/24 segments bleus = environ 34 % restant, chantier en cours (#008CFF). Les éléments non commencés restent à distinguer en jaune (#FFE600) dans les prochains relevés détaillés ; difficultés orange (#FF7900) ; critiques rose (#FF35A8). **Delta pointillé : aucun · +0 pt**, car aucune hausse de progression globale n'est démontrée.
+
+### Blocs de travail
+Les pourcentages par bloc restent **non calculables** : le dépôt ne fournit pas encore de registre exhaustif, de dénominateurs et de critères d'acceptation pour chaque bloc. Les tâches réellement documentées sont :
+- **Moteur / voiture :** V91–V93 et V92 potentiel véhicule ; tests présents dans la régression intégrée.
+- **Safety Car / contrôle :** V87–V103, y compris les versions événementielles et l'orchestration de saison ; la limite connue reste l'absence de détection d'incident physique autonome et de déclenchement directement produit par la boucle de course.
+- **Stratégies / week-ends :** V94 et les validations pneus sont intégrés ; le parcours complet de week-end joueur (essais, réglages, qualification, stratégie de course) n'est pas encore démontré.
+- **Saison / interface :** V96–V110 calculent et exportent les résultats ; V105/V111 affichent les données. La création de partie et la gestion jouable depuis le navigateur ne sont pas livrées.
+
+### Chantier réellement réalisé — V112
+Renforcement du contrat d'entrée du service web V111 : rejet des totaux NaN/Infinity, des temps de course non finis, des lignes de classement mal formées et des structures Safety Car incorrectes. Trois tests ciblés supplémentaires vérifient les cas malformés et non finis. Les fixtures de test ont été alignées sur le contrat V104 réel.
+
+**Commits confirmés sur main :**
+- [6cf9b76](https://github.com/arnorafter/jeu-f1/commit/6cf9b763b0feaea4b6cd1498c5cfd5792c832422) — note V112.
+- [2ae60f3](https://github.com/arnorafter/jeu-f1/commit/2ae60f3d33d81c5b46ff5d2c4358d2db6daf708f) — validation stricte du serveur.
+- [f518923](https://github.com/arnorafter/jeu-f1/commit/f51892307f64a7a501cf8ed5357abd3d9caa111c) — tests ciblés.
+- [2f2f586](https://github.com/arnorafter/jeu-f1/commit/2f2f586c0f4cdc90e771cd6a05c26e482c362b45) — documentation de livraison.
+- [34ea9bc](https://github.com/arnorafter/jeu-f1/commit/34ea9bcdac4dd45bda6d936cbabb00aed7255972) — intégration CI.
+- [4452af9](https://github.com/arnorafter/jeu-f1/commit/4452af99109115c075f520650b25270ce6aa51aa) — correction des fixtures après le premier run rouge.
+
+**CI :** run [50651314040](https://github.com/arnorafter/jeu-f1/actions/runs/50651314040), sur le commit 4452af9, en cours au moment de ce relevé. Le premier run V112 a révélé deux défauts de fixtures (120 tests réussis, 2 échoués) ; ils ont été corrigés dans le commit 4452af9. La livraison ne sera considérée validée qu'après le résultat vert du run de reprise.
+
+### Action humaine réellement nécessaire
+Le service Render F1 n'existe pas encore dans l'espace Render consulté. Render refuse de cloner le dépôt privé sans Git Deployment Credentials. Une seule action est requise : [connecter GitHub dans les paramètres Render](https://dashboard.render.com/u/settings#account-security) et autoriser l'accès au dépôt privé `arnorafter/jeu-f1`. Le guide officiel Render décrit ce parcours : [Connect your Git Provider](https://render.com/docs/git-provider). Aucun déploiement HTTPS n'est revendiqué.
+
+**Prochaine action technique :** confirmer la CI V112, puis reprendre la construction de l'écran de configuration de partie en s'appuyant uniquement sur les paramètres validés, sans fabriquer de plans GP ni de valeurs sportives.
