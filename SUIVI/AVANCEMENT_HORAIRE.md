@@ -551,3 +551,14 @@ Commits :
 | Date/heure | Cumul | Delta | Chantier / preuve |
 |---|---:|---:|---|
 | 20/12/2026 19h35 | 66 % | +0 pt | V111 serveur web + API lecture, tests ajoutés à la CI |
+
+
+### Validation V111 — 20 décembre 2026, 19h40
+
+La régression GitHub Actions du commit `338c86a376d9bc3a07daf484b94e314abf51dd4b` est terminée avec succès : **119 tests réussis** en 3,22 s. [Run 50649426507](https://github.com/arnorafter/jeu-f1/actions/runs/50649426507).
+
+Le serveur V111, les routes API, l'affichage statique de la PWA et l'absence de fausses données sont donc couverts par la CI.
+
+**Déploiement Render non effectué :** l'appel de création du service a été refusé car le dépôt privé `arnorafter/jeu-f1` n'est pas encore accessible au compte Render via Git Deployment Credentials. Prérequis à effectuer une seule fois : [ouvrir les paramètres Git Deployment Credentials de Render](https://dashboard.render.com/u/settings#account-security), connecter GitHub et autoriser l'accès au dépôt privé. Le blueprint `render.yaml` est déjà présent dans le dépôt. Aucun service ni URL publique n'est revendiqué à ce stade.
+
+**Cumul global conservé : 66 % · delta : +0 point.**
