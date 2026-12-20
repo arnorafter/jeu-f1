@@ -22,6 +22,12 @@ class V118NewGameReadinessTests(unittest.TestCase):
             ("front_wing", "rear_wing", "ride_height", "engine_race_mode",
              "engine_qualifying_mode", "suspension", "brake_balance", "differential"))
 
+    def test_approved_static_car_potential_is_now_available(self):
+        report = build_new_game_readiness_v118()
+        car = next(item for item in report["checks"] if item["key"] == "car_potential")
+        self.assertEqual(car["status"], "available")
+        self.assertEqual(report["car_potential_cells_count"], 108)
+
     def test_missing_and_partial_inputs_are_explicit(self):
         report = build_new_game_readiness_v118()
         self.assertEqual(set(report["missing_categories"]),
