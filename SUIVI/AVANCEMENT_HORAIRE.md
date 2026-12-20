@@ -1416,3 +1416,21 @@ Les ratios par bloc restent non calculés faute de registre exhaustif pondéré 
 | Date/heure Europe/Paris | Cumul | Delta | Chantier / preuve |
 |---|---:|---:|---|
 | 20/12/2026 20h54 | 71 % | +0 pt | V127 26/26 + V86 success ; Render d58a78f live |
+
+
+## Complément QA du calendrier complet — 20 décembre 2026, 20h55 (Europe/Paris)
+
+Un test additionnel exécute maintenant le pipeline V127 sur les **18 manches du calendrier V92** avec des profils synthétiques de QA. Il vérifie 18 classements, les 18 pilotes, les 6 équipes et la cohérence des totaux de points. Il ne certifie pas les géométries réelles et n'active aucun scénario synthétique en production.
+
+La première exécution a correctement détecté un écart de libellés entre le test et les noms canoniques du calendrier V92 (« Great Britain » au lieu de « Silverstone »). Le test utilise maintenant directement GP_NAMES, sans modifier le calendrier ni aucune règle.
+
+- Commit correctif : [6ff5b92](https://github.com/arnorafter/jeu-f1/commit/6ff5b92cc63ac8af4b8148d9b03cd7f262c2f413).
+- V127 : run 50672438426 en attente.
+- Régression V86 : run 50672438443 en attente.
+- Le dernier cycle V127 déjà validé reste 26/26 tests réussis, run 50672254362.
+
+**Cumul : 71 % · delta : +0 point.** La validation du test 18 GP est en cours ; aucun gain global n'est compté avant la réussite de la nouvelle CI.
+
+| Date/heure Europe/Paris | Cumul | Delta | Chantier / preuve |
+|---|---:|---:|---|
+| 20/12/2026 20h55 | 71 % | +0 pt | QA V127 18 GP ; alias calendrier corrigé dans 6ff5b92 ; CI en attente |
