@@ -1,0 +1,140 @@
+import csv
+import unittest
+from pathlib import Path
+
+from f1_driver_ai_v51 import DriverProfileV51
+from f1_integrated_race_engine_v91 import RaceCarV91, RaceConfigV91, PitPlanV91
+from f1_race_physics_v40 import CircuitProfile, Weather
+from f1_incident_physical_context_v127 import (
+    IncidentObservationV127,
+    SafetyCarDecisionV127,
+    run_incident_driven_race_v127,
+)
+
+ROOT = Path(__file__).resolve().parents[1]
+ROSTER = ROOT / "V91" / "V53_official_driver_roster.csv"
+
+
+def grid():
+    with ROSTER.open(encoding="utf-8-sig", newline="") as source:
+        rows = list(csv.DictReader(source))
+    return tuple(
+        RaceCarV91(
+            f"CAR-{index:02d}", DriverProfileV51.from_mapping(row),
+            91.0 + (index % 6) * 0.04, 110.0, "Medium",
+            crew_skill=70, pace_variation_s=0.0,
+        )
+        for index, row in enumerate(rows, 1)
+    )
+
+
+def config(cars):
+    return RaceConfigV91(
+        race_laps=5,
+        circuit=CircuitProfile("V127 context test circuit", 5.0),
+        weather=Weather(air_temp_c=22.0, track_temp_c=30.0),
+        pit_lane_loss_s=18.0,
+        safety_car_laps=(),
+        pit_plans=tuple(PitPlanV91(2, car.car_id, "Soft") for car in cars),
+        seed=20261220,
+    )
+
+
+class V127IncidentPhysicalContextTests(unittest.TestCase):
+    def test_incident_source_receives_complete_previous_lap_physical_context(self):
+        cars = grid()
+        cfg = config(cars)
+        source_contexts = []
+        policy_contexts = []
+
+        def incident_source(context):
+            source_contexts.append(context)
+            if context.lap == 3:
+                return (IncidentObservationV127(
+                    "engine-inspection-3", 3, "inspection", ("CAR-01",)
+                ),)
+            return ()
+
+        def policy(context):
+            policy_contexts.append(context)
+            return SafetyCarDecisionV127(
+                active=bool(context.incidents.incidents),
+                reason="explicit-test-policy",
+                incident_ids=tuple(x.incident_id for x in context.incidents.incidents),
+            )
+
+        result = run_incident_driven_race_v127(
+            cars, cfg, incident_source=incident_source, safety_car_policy=policy
+        )
+        self.assertEqual([x.lap for x in source_contexts], [1, 2, 3, 4, 5])
+        self.assertEqual(
+            [(len(x.previous_standings), len(x.previous_physics_ledger), len(x.previous_pit_events))
+             for x in source_contexts],
+            [(0, 0, 0), (18, 18, 0), (18, 18, 18), (18, 18, 0), (18, 18, 0)],
+        )
+        lap_three = source_contexts[2]
+        self.assertEqual(len(lap_three.previous_physics_ledger[0].engine_health), 4)
+        self.assertGreaterEqual(lap_three.previous_physics_ledger[0].fuel_after_kg, 0)
+        self.assertGreaterEqual(lap_three.previous_physics_ledger[0].tyre_wear_after, 0)
+        self.assertEqual(lap_three.previous_pit_events[0].lap, 2)
+        self.assertTrue(source_contexts[3].previous_safety_car_active)
+        self.assertEqual(len(result.race.final_standings), 18)
+        self.assertEqual(len(result.race.physics_ledger), 5 * 18)
+        self.assertEqual(
+            [row.lap for row in result.race.physics_ledger if row.safety_car],
+            [3] * 18,
+        )
+        self.assertEqual([x.active for x in result.decisions], [False, False, True, False, False])
+        self.assertEqual(len(policy_contexts), 5)
+        self.assertEqual(cfg.safety_car_laps, ())
+
+    def test_rejects_incident_from_wrong_lap(self):
+        cars = grid()
+        with self.assertRaisesRegex(ValueError, "must match"):
+            run_incident_driven_race_v127(
+                cars, config(cars),
+                incident_source=lambda context: (
+                    IncidentObservationV127("wrong-lap", context.lap + 1, "unknown"),
+                ),
+                safety_car_policy=lambda context: SafetyCarDecisionV127(
+                    False, "explicit-no-deployment"
+                ),
+            )
+
+    def test_rejects_unknown_car_reference(self):
+        cars = grid()
+        with self.assertRaisesRegex(ValueError, "unknown car"):
+            run_incident_driven_race_v127(
+                cars, config(cars),
+                incident_source=lambda context: (
+                    IncidentObservationV127("bad-car", context.lap, "stopped", ("NOT-A-CAR",)),
+                ),
+                safety_car_policy=lambda context: SafetyCarDecisionV127(
+                    False, "explicit-no-deployment"
+                ),
+            )
+
+    def test_rejects_policy_reference_to_nonexistent_incident(self):
+        cars = grid()
+        with self.assertRaisesRegex(ValueError, "outside the current lap"):
+            run_incident_driven_race_v127(
+                cars, config(cars),
+                incident_source=lambda context: (),
+                safety_car_policy=lambda context: SafetyCarDecisionV127(
+                    True, "bad-reference", ("not-in-this-lap",)
+                ),
+            )
+
+    def test_requires_both_explicit_dependencies(self):
+        cars = grid()
+        with self.assertRaisesRegex(TypeError, "callable"):
+            run_incident_driven_race_v127(
+                cars, config(cars), incident_source=None,
+                safety_car_policy=lambda context: SafetyCarDecisionV127(
+                    False, "explicit-no-deployment"
+                ),
+            )
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
