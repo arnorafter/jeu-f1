@@ -3,7 +3,7 @@ on:
   pull_request:
     paths: ["V86/**","V87/**","V88/**","V89/**","V90/**","V91/**","V92/**","V93/**","V94/**","V95/**","V96/**","V97/**","V98/**","V99/**","V100/**","V101/**","V102/**","V103/**","V104/**","V105/**","V106/**","V109/**","V110/**","V111/**","V112/**","V113/**","V114/**","V115/**","V116/**","render.yaml","F1_Race_Physics_V57_research_package.zip",".github/workflows/v86-dependency-regression.yml"]
   push:
-    paths: ["V86/**","V87/**","V88/**","V89/**","V90/**","V91/**","V92/**","V93/**","V94/**","V95/**","V96/**","V97/**","V98/**","V99/**","V100/**","V101/**","V102/**","V103/**","V104/**","V105/**","V106/**","V109/**","V110/**","V111/**","V112/**","render.yaml","F1_Race_Physics_V57_research_package.zip",".github/workflows/v86-dependency-regression.yml"]
+    paths: ["V86/**","V87/**","V88/**","V89/**","V90/**","V91/**","V92/**","V93/**","V94/**","V95/**","V96/**","V97/**","V98/**","V99/**","V100/**","V101/**","V102/**","V103/**","V104/**","V105/**","V106/**","V109/**","V110/**","V111/**","V112/**","V113/**","V114/**","V115/**","V116/**","render.yaml","F1_Race_Physics_V57_research_package.zip",".github/workflows/v86-dependency-regression.yml"]
   workflow_dispatch:
 jobs:
   regression:
