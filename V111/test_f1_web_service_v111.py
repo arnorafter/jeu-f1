@@ -140,6 +140,7 @@ class V111WebServiceTests(unittest.TestCase):
             result = json.load(response)
         self.assertEqual(result["status"], "validated_not_started")
         self.assertTrue(result["ready_for_simulation"])
+        self.assertEqual(result["strategy_scope"], "dry_slicks_only")
         self.assertFalse(result["simulation_started"])
         self.assertEqual(result["driver_count"], 18)
         self.assertEqual(result["grand_prix_count"], 18)
