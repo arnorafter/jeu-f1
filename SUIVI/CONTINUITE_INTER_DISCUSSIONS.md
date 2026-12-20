@@ -186,3 +186,13 @@ Détail de la dernière exécution V127 : run 50672438426, **27 tests réussis e
 - Avancement global maintenu à **71 %**, delta **+0 point** : les interfaces de contexte et l'orchestration 18 manches sont validées, mais le générateur d'incidents et les critères de décision Safety Car de production ne sont pas définis/validés.
 
 À toute reprise dans une autre discussion, commencer par ce fichier et le tableau de bord, vérifier la tête actuelle de `main`, puis les derniers statuts CI et Render. La prochaine étape de fond est le raccordement des entrées Nouvelle partie aux plans GP V127, puis la conception séparée des règles de production avec validation explicite. Les scénarios historiques et QA ne doivent jamais être rejoués dans une partie.
+
+
+## Synchronisation horaire — 20 décembre 2026, 21h18 (Europe/Paris)
+
+- Tête de référence avant ce relevé : `95de315d3f62892e10fe94af9cdbcfee7774aabd`, confirmée identique à `main`.
+- Le tableau de bord horaire conserve l'intégralité de son historique et ajoute le relevé de 21h18 : cumul 71 %, delta +0 point.
+- Les régressions V92/V93 et V124/V126/V127 associées au raccordement V120 sont terminées avec succès : runs 50673232361 et 50673232333.
+- Précision de version : le contrat d'injection d'incidents/Safety Car actuellement présent est **V126** ; il ne s'agit pas de V128. Il impose toujours une source d'incidents et une politique fournies explicitement par l'appelant.
+- Aucun critère de déclenchement, seuil, taux, durée ou règle de production Safety Car n'est activé. Les scénarios historiques et synthétiques restent limités à la QA.
+- Aucun code ni règle sportive n'a été modifié dans ce relevé. La prochaine livraison de fond doit traiter une entrée chronométrage/week-end déjà spécifiée et testable, sans inventer les paramètres manquants.
