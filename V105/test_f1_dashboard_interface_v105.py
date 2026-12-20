@@ -16,6 +16,12 @@ class V105DashboardInterfaceTests(unittest.TestCase):
             self.assertIn('data-tab="' + section + '"', HTML)
             self.assertIn('id="tab-' + section + '"', HTML)
 
+    def test_grand_prix_rows_expand_to_full_18_car_classification(self):
+        self.assertIn('<details class="round-detail">', HTML)
+        self.assertIn("x.classification.map(row=>", HTML)
+        self.assertIn("row.elapsed_s", HTML)
+        self.assertIn("Tours Safety Car :", HTML)
+
     def test_import_contract_fails_closed_on_inconsistent_data(self):
         self.assertIn("p.schema_version!==1", HTML)
         self.assertIn("p.driver_championship.length!==18", HTML)
