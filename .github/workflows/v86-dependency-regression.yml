@@ -33,6 +33,16 @@ jobs:
           PY
           cp runtime/V53_official_driver_roster.csv V86/V53_official_driver_roster.csv
           cp runtime/V53_official_driver_roster.csv V91/V53_official_driver_roster.csv
+      - name: Inspect historical circuit profile contract
+        env:
+          PYTHONPATH: runtime:V91
+        run: |
+          python - <<'PY'
+          from dataclasses import fields
+          from f1_race_physics_v40 import CircuitProfile
+          for item in fields(CircuitProfile):
+              print(f"CircuitProfile.{item.name} default={item.default!r}")
+          PY
       - name: Install test runner
         run: python -m pip install pytest
       - name: Run integrated engine, Safety Car and V92/V93 vehicle regression
