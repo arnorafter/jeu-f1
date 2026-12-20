@@ -96,7 +96,8 @@ class V111WebServiceTests(unittest.TestCase):
             self.assertIn("api/new-game/roster", html)
             self.assertIn("api/new-game/circuits", html)
             self.assertIn("api/new-game/car-potential", html)
-            self.assertIn("api/new-game/base-chrono", html)
+            self.assertIn("api/new-game/base-chrono-detailed", html)
+            self.assertIn("Chronos détaillés par portions — V132", html)
             self.assertIn("Chronos de base et correction moteur/châssis — V130", html)
             self.assertIn("api/new-game/race-reference", html)
             self.assertIn("Références historiques de course", html)
@@ -197,6 +198,19 @@ class V111WebServiceTests(unittest.TestCase):
             urlopen(self.base + "/api/new-game/legacy-reference?gp=Monaco")
         self.assertEqual(caught.exception.code, 404)
         self.assertEqual(json.loads(caught.exception.read())["error"], "unknown_grand_prix")
+
+    def test_detailed_portion_chrono_endpoint_returns_16_circuits_and_1350_portions(self):
+        with urlopen(self.base + "/api/new-game/base-chrono-detailed?team=Ferrari") as response:
+            data = json.load(response)
+        self.assertEqual(data["api_version"], "V133")
+        self.assertEqual(data["portion_count"], 1350)
+        self.assertEqual(data["covered_circuit_count"], 16)
+        self.assertEqual(len(data["results"]), 16)
+        self.assertEqual(data["results"][0]["team"], "Ferrari")
+        self.assertEqual(data["results"][0]["portion_count"], 112)
+        self.assertAlmostEqual(data["results"][0]["base_chrono_s"],
+                               data["results"][0]["best_qualifying_lap_2024_s"] - 1.0, places=10)
+        self.assertFalse(data["simulation_started"])
 
     def test_car_potential_endpoint_returns_selected_team_18_gp_matrix(self):
         with urlopen(self.base + "/api/new-game/car-potential?team=Ferrari") as response:
