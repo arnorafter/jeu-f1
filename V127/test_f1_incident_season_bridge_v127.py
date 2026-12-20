@@ -38,7 +38,7 @@ def plan(gp, cars, *, trigger_lap=3):
         pit_plans=tuple(PitPlanV91(2, car.car_id, "Soft") for car in cars),
         seed=20261220,
     )
-    def source(lap, standings):
+    def source(lap, standings, ledger, pit_events):
         if lap == trigger_lap:
             return (IncidentObservationV126(f"{gp}-incident-{lap}", lap, "car-stopped", ("CAR-01",)),)
         return ()
