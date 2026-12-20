@@ -21,3 +21,8 @@ GET /api/new-game/readiness renvoie les états, leurs sources, les manques et la
 Aucune règle sportive, aucun coefficient, aucune valeur approuvée ni aucun historique ne sont modifiés.
 
 Tests : python -m pytest -q V118/test_f1_new_game_readiness_v118.py
+
+
+## Mise à jour V120
+
+Le potentiel statique moteur/châssis n'est plus un élément partiel : V120 embarque les 18 profils de sollicitation normalisés et les 108 cellules officielles recalculées depuis le classeur figé. Les autres données manquantes (chronos de base, distance/tours, carburant, optima des réglages) continuent de verrouiller la génération complète de saison.
