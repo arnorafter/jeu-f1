@@ -293,6 +293,12 @@ class F1Handler(SimpleHTTPRequestHandler):
                 return self._json(400, {"error": "invalid_car_potential_request", "message": str(error)})
             except (OSError, json.JSONDecodeError) as error:
                 return self._json(503, {"error": "car_potential_unavailable", "message": str(error)})
+        if path == "/api/new-game/source-audit":
+            try:
+                from V129.f1_source_evidence_audit_v129 import build_source_evidence_audit_v129
+                return self._json(200, build_source_evidence_audit_v129())
+            except (OSError, ValueError, KeyError, TypeError, json.JSONDecodeError, zipfile.BadZipFile) as error:
+                return self._json(503, {"error": "source_evidence_audit_unavailable", "message": str(error)})
         if path == "/api/new-game/readiness":
             try:
                 from V118.f1_new_game_readiness_v118 import build_new_game_readiness_v118

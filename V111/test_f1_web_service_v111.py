@@ -107,6 +107,22 @@ class V111WebServiceTests(unittest.TestCase):
             self.assertNotIn("carPotentialRows", html)
             self.assertIn("tyre_management", html)
 
+    def test_source_evidence_audit_endpoint_keeps_historical_data_out_of_game_inputs(self):
+        with urlopen(self.base + "/api/new-game/source-audit") as response:
+            data = json.load(response)
+        self.assertEqual(data["audit_version"], "V129")
+        self.assertEqual(data["historical_reference"]["matched_gp_count"], 16)
+        self.assertEqual(data["historical_reference"]["game_gp_count"], 18)
+        self.assertFalse(data["production_generation"]["ready"])
+        self.assertFalse(data["production_generation"]["generated"])
+        categories = {row["key"]: row for row in data["categories"]}
+        self.assertEqual(categories["car_potential"]["status"], "available")
+        self.assertEqual(categories["base_pace"]["status"], "missing")
+        self.assertEqual(categories["race_distance"]["status"], "missing")
+        self.assertEqual(categories["fuel"]["status"], "missing")
+        self.assertEqual(categories["settings"]["status"], "missing")
+        self.assertEqual(categories["historical_pace_reference"]["status"], "reference_only")
+        self.assertEqual(data["usage_policy"], "historical_reference_only_no_game_input_generation")
     def test_historical_race_reference_endpoint_returns_16_real_gp_profiles(self):
         with urlopen(self.base + "/api/new-game/race-reference") as response:
             data = json.load(response)
