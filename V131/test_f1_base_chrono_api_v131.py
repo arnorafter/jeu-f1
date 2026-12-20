@@ -1,0 +1,64 @@
+import json
+import threading
+import unittest
+from http.server import ThreadingHTTPServer
+from urllib.error import HTTPError
+from urllib.request import urlopen
+from unittest.mock import patch
+
+from V114.f1_new_game_setup_v114 import OFFICIAL_TEAMS
+from V131.f1_base_chrono_api_v131 import build_base_chrono_api_payload_v131
+import f1_web_service_v111 as service
+
+
+class V131BaseChronoApiTests(unittest.TestCase):
+    def test_default_payload_returns_sixteen_base_circuits_without_simulation(self):
+        payload = build_base_chrono_api_payload_v131()
+        self.assertEqual(payload["api_version"], "V131")
+        self.assertEqual(payload["covered_circuit_count"], 16)
+        self.assertEqual(set(payload["missing_circuits"]), {"Hockenheim", "Nürburgring"})
+        self.assertFalse(payload["simulation_started"])
+        self.assertEqual(len(payload["results"]), 16)
+
+    def test_gp_filter_returns_all_six_team_car_chronos(self):
+        payload = build_base_chrono_api_payload_v131(gp="Monza")
+        self.assertEqual(payload["kind"], "all_teams_for_gp")
+        self.assertEqual(len(payload["results"]), 6)
+        self.assertEqual({row["team"] for row in payload["results"]}, set(OFFICIAL_TEAMS))
+        self.assertAlmostEqual(payload["base"]["base_chrono_s"], 78.327)
+
+    def test_team_filter_returns_v120_corrected_chrono(self):
+        payload = build_base_chrono_api_payload_v131(gp="Monza", team="Ferrari")
+        row = payload["result"]
+        self.assertEqual(row["team"], "Ferrari")
+        self.assertAlmostEqual(row["chrono_after_car_s"], row["base_chrono_s"] - row["car_gain_s_per_lap"])
+
+    def test_team_without_gp_and_missing_gp_are_rejected(self):
+        with self.assertRaisesRegex(ValueError, "Grand Prix is required"):
+            build_base_chrono_api_payload_v131(team="Ferrari")
+        with self.assertRaisesRegex(ValueError, "No 2024 qualifying anchor"):
+            build_base_chrono_api_payload_v131(gp="Hockenheim")
+
+    def test_http_endpoint_exposes_base_chronos(self):
+        server = ThreadingHTTPServer(("127.0.0.1", 0), service.F1Handler)
+        thread = threading.Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        try:
+            with urlopen(f"http://127.0.0.1:{server.server_port}/api/new-game/base-chrono") as response:
+                payload = json.load(response)
+            self.assertEqual(payload["api_version"], "V131")
+            self.assertEqual(payload["covered_circuit_count"], 16)
+            with urlopen(f"http://127.0.0.1:{server.server_port}/api/new-game/base-chrono?gp=Monza&team=Ferrari") as response:
+                selected = json.load(response)
+            self.assertEqual(selected["result"]["team"], "Ferrari")
+            with self.assertRaises(HTTPError) as caught:
+                urlopen(f"http://127.0.0.1:{server.server_port}/api/new-game/base-chrono?gp=Hockenheim")
+            self.assertEqual(caught.exception.code, 404)
+        finally:
+            server.shutdown()
+            server.server_close()
+            thread.join(timeout=2)
+
+
+if __name__ == "__main__":
+    unittest.main()
