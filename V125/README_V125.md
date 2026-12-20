@@ -1,6 +1,6 @@
 # V125 — raccordement des fenêtres Safety Car historiques au moteur
 
-V125 relie une fenêtre V124 explicitement sélectionnée à l'adaptateur de calendrier V99 et au plan de contrôle V98. Le plan est ensuite exécutable par le moteur V102 et peut être transmis au parcours de classification/saison V103.
+V125 relie une fenêtre V124 explicitement sélectionnée à l'adaptateur de calendrier V99 et au plan de contrôle V98. Le plan est exécutable par V102 et `attach_historical_safety_car_to_gp_v125` le raccorde directement à un `GrandPrixPlanV103` pour l'orchestration, la classification et le championnat V103.
 
 ## Contrat
 - L'appelant sélectionne l'incident historique ; V125 ne choisit pas entre plusieurs Safety Cars.
@@ -13,5 +13,5 @@ V125 relie une fenêtre V124 explicitement sélectionnée à l'adaptateur de cal
 ## Test reproductible
 
 ```bash
-PYTHONPATH=V91:V98:V99:V101:V102:V124 python -m unittest discover -s V125 -p "test_*.py" -v
+PYTHONPATH=runtime:V91:V92:V94:V95:V96:V98:V99:V101:V102:V103:V124:V125 python -m unittest discover -s V125 -p "test_*.py" -v
 ```
