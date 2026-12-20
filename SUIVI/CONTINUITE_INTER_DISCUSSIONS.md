@@ -369,3 +369,21 @@ Le panneau Nouvelle partie affiche maintenant le volume de géométrie et les 16
 GitHub Actions V86 [run 50683454172](https://github.com/arnorafter/jeu-f1/actions/runs/50683454172) : **214/214 tests réussis en 20,40 s**, commit testé ce212a8fd43a9353ed48a90359c274a8e5976b7c. Render : déploiement dep-dck4m0e7bikc73foa0c0 du même commit confirmé **live** ; build compile V130 et V131.
 
 **Avancement global : 71 % · delta +0 point.** La correction de classification et de readiness est livrée et validée ; l'intégration des 1 350 portions détaillées au modèle de répartition et les couches réglages/pilote restent en développement.
+
+
+## Intégration de la géométrie détaillée V132/V133 — 20 décembre 2026, 22h53 (Europe/Paris)
+
+La source `Geometrie_portions_F1_v2_audit_et_segments.xlsx` est maintenant réellement importée dans le moteur, et non plus seulement recensée dans l'audit :
+
+- **18 circuits et 1 350 portions successives** chargés depuis le classeur source, avec catégorie géométrique, longueur, rayon estimé et indices de points source.
+- V132 calcule les temps bruts de chaque portion à partir de sa longueur et de la vitesse moyenne provisoire de sa catégorie issue du prototype GPS V0 Australie/Zandvoort. Les quatre catégories exclusives restent : lente, moyenne, rapide, ligne droite.
+- Les temps sont normalisés pour totaliser exactement l'ancre de voiture parfaite : meilleur tour qualification 2024 − 1,000 s.
+- Les rayons sont conservés mais aucune loi rayon→vitesse n'a été inventée. Freinage et traction restent des expositions superposées, pas des portions supplémentaires.
+- La correction moteur/châssis V120 est appliquée séparément et n'a pas été modifiée : 0,04 s/point moteur et 0,02 s/point châssis.
+- V133 expose `GET /api/new-game/base-chrono-detailed`. L'écran Nouvelle partie affiche, pour l'écurie choisie et les 16 GP avec ancre, le chrono de base, les gains moteur/châssis, le chrono après voiture, les distances, nombres et temps des quatre catégories.
+- Les réserves géométriques sont visibles : Abu Dhabi +5,029 % vs GeoJSON, Zandvoort +1,350 %, Imola en géométrie grossière de 84 points. Hockenheim et Nürburgring ont une géométrie mais restent sans ancre qualification 2024.
+- Les couches réglages et pilote ne sont toujours pas intégrées. Aucun chrono final complet ni lancement de saison n'est prétendu.
+
+**Validation :** GitHub Actions [run 50684801729](https://github.com/arnorafter/jeu-f1/actions/runs/50684801729), **227 tests réussis en 21,01 s**, commit testé `10fd646816cca9e274e90a5dca8441ba3b80de57`. Render déploiement `dep-dck4s35t4t2c738tf160` confirmé **live** sur ce commit.
+
+**Avancement global maintenu à 71 %, delta +0 point.** La géométrie détaillée et la première ventilation basée sur les distances sont désormais raccordées ; les vitesses de catégorie restent provisoires, et la chaîne réglages/pilote/stratégies doit encore être raccordée et validée.
