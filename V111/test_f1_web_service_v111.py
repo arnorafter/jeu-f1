@@ -95,8 +95,24 @@ class V111WebServiceTests(unittest.TestCase):
             self.assertIn("api/new-game/roster", html)
             self.assertIn("api/new-game/circuits", html)
             self.assertIn("api/new-game/car-potential", html)
+            self.assertIn("api/new-game/race-reference", html)
+            self.assertIn("Références historiques de course", html)
             self.assertIn("Potentiel statique de la voiture par GP", html)
             self.assertIn("tyre_management", html)
+
+    def test_historical_race_reference_endpoint_returns_16_real_gp_profiles(self):
+        with urlopen(self.base + "/api/new-game/race-reference") as response:
+            data = json.load(response)
+        self.assertEqual(data["source_year"], 2024)
+        self.assertEqual(data["game_gp_count"], 18)
+        self.assertEqual(data["matched_gp_count"], 16)
+        self.assertEqual(data["unmatched_gps"], ["Hockenheim", "Nürburgring"])
+        self.assertTrue(all(item["status"] == "historical_reference_available"
+                            for item in data["references"] if item["gp"] not in data["unmatched_gps"]))
+        with urlopen(self.base + "/api/new-game/race-reference?gp=Abu%20Dhabi") as response:
+            selected = json.load(response)
+        self.assertEqual(selected["reference"]["gp"], "Abu Dhabi")
+        self.assertEqual(selected["reference"]["status"], "historical_reference_available")
 
     def test_car_potential_endpoint_returns_selected_team_18_gp_matrix(self):
         with urlopen(self.base + "/api/new-game/car-potential?team=Ferrari") as response:
