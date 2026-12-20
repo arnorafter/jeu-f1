@@ -131,3 +131,22 @@ La reprise des tests V127 a révélé puis corrigé l'écart entre l'ancien cont
   reste +0 point : le contexte incidentiel est raccordé, mais les critères
   de production pour générer et qualifier les incidents ne sont pas définis
   ni validés.
+
+
+## Test de saison sur les 18 manches — 20 décembre 2026, 20h55
+
+Un test QA supplémentaire a été ajouté au pont de saison V127 pour exécuter
+les 18 manches du calendrier V92 avec des profils synthétiques réservés aux
+tests. Il vérifie les 18 classements, les 18 pilotes, les 6 équipes et l'égalité
+des totaux de points. Il ne certifie pas les géométries réelles des circuits.
+
+La première exécution a détecté une différence de libellé dans la liste de
+test. Le test utilise maintenant directement GP_NAMES, sans changer le
+calendrier approuvé. Correctif committé : `6ff5b92cc63ac8af4b8148d9b03cd7f262c2f413`.
+
+- V127 : run 50672438426, en attente au dernier contrôle.
+- Régression V86 : run 50672438443, en attente au dernier contrôle.
+- Dernière preuve V127 précédente : 26/26 tests réussis, run 50672254362.
+
+Ne pas considérer le test 18 GP comme validé tant que les nouveaux workflows
+n'ont pas terminé avec succès.
