@@ -1,12 +1,12 @@
 # V114 — roster officiel et prévalidation de nouvelle partie
 
-V114 ajoute un service de prévalidation qui lit le roster V53 directement depuis le ZIP historique versionné dans le dépôt. Le service vérifie l'intégrité de l'archive, l'unicité des 18 pilotes, la présence des six écuries validées et exactement trois pilotes par écurie.
+V114 ajoute un service de prévalidation qui lit le roster V53 directement depuis le ZIP historique versionné dans le dépôt. Le service vérifie l'intégrité de l'archive, l'unicité des 18 pilotes, la présence des six écuries validées, exactement trois pilotes par écurie et la présence des 12 notes officielles par pilote (réglages, dépassement, défense, qualification, risque, gestion pneus, virages rapides/lents, tactique, pression, sec, pluie).
 
 ## API
 - `GET /api/new-game/roster` : renvoie les 18 identités officielles et les six équipes.
 - `POST /api/new-game/validate` : vérifie le nom de saison, l'écurie sélectionnée et le calendrier complet des 18 GP ; renvoie le roster et la liste explicite des entrées techniques encore manquantes.
 
-L'écran V113 affiche désormais les trois pilotes officiels de l'écurie sélectionnée et ne sauvegarde le brouillon qu'après validation serveur.
+L'écran V113 affiche désormais les trois pilotes officiels de l'écurie sélectionnée avec leurs 12 notes et ne sauvegarde le brouillon qu'après validation serveur.
 
 ## Limite volontaire
 `ready_for_simulation` reste faux. Les sources versionnées consultées ne fournissent pas encore un ensemble complet et vérifié de profils de circuit, distances de course, chronos de base, carburant initial, plans pneus et plans de réglages par GP. V114 n'invente aucune de ces données et ne déclenche pas V103/V110 prématurément.
