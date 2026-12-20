@@ -9,7 +9,7 @@ L'audit sépare trois états :
 
 ## Limites explicitement recensées
 
-- Le potentiel moteur/châssis est documenté dans le référentiel figé, mais la matrice complète des poids normalisés par GP doit être disponible au runtime pour calculer automatiquement les chronos.
+- Le potentiel moteur/châssis est disponible dans les 108 cellules V120 et appliqué au temps de base par l'adaptateur V92/V103. Il ne remplace pas le chrono de base ni la conversion du pilote en secondes.
 - Les chronos de base, la conversion du potentiel pilote en secondes, les distances/nombres de tours, le carburant et les optima des huit réglages ne sont pas générés.
 - V94 valide une stratégie slick explicitement fournie ; il ne choisit pas les arrêts. La physique intermédiaire/pluie n'est pas intégrée.
 - V117 accepte des plans de course explicites mais ne doit pas recevoir de valeurs synthétiques en production.
@@ -26,3 +26,16 @@ Tests : python -m pytest -q V118/test_f1_new_game_readiness_v118.py
 ## Mise à jour V120
 
 Le potentiel statique moteur/châssis n'est plus un élément partiel : V120 embarque les 18 profils de sollicitation normalisés et les 108 cellules officielles recalculées depuis le classeur figé. Les autres données manquantes (chronos de base, distance/tours, carburant, optima des réglages) continuent de verrouiller la génération complète de saison.
+
+
+## Raccordement confirmé V92/V120 — 20 décembre 2026
+
+Le référentiel JSON V120 est désormais la source de vérité utilisée par V92 pour
+appliquer le gain statique moteur/châssis à `base_lap_time_s`. Un test croisé
+recalcule les 108 cellules (18 GP × 6 équipes) et compare les gains moteur,
+châssis et voiture à l'identique entre V92 et V120. V103 et le pont saisonnier
+V127 passent par ce raccordement.
+
+Cela ne lève pas les quatre blocages de production : le chrono de base par GP,
+la conversion pilote en secondes, la distance/tours de course, le carburant et
+les optima de réglage restent à définir à partir de sources approuvées.
