@@ -3,6 +3,10 @@ from __future__ import annotations
 from dataclasses import dataclass, replace
 from typing import Any, Sequence
 
+from V120.f1_car_potential_generator_v120 import (
+    calculate_team_gp_car_potential_v120, get_gp_car_potential_v120,
+)
+
 REFERENCE = 70.0
 ENGINE_COEFFICIENT = 0.04
 CHASSIS_COEFFICIENT = 0.02
@@ -58,12 +62,13 @@ class PreparedGridV92:
     potentials: tuple[VehiclePotentialV92,...]
 
 def calculate_vehicle_potential_v92(gp: str, team: str) -> VehiclePotentialV92:
-    if gp not in GP_NAMES: raise ValueError(f"Unknown GP: {gp!r}")
-    if team not in CHASSIS: raise ValueError(f"Unknown team: {team!r}")
-    i=GP_NAMES.index(gp); w=WEIGHTS[i]; c=CHASSIS[team]; m=MOTOR[c[0]]
-    eg=ENGINE_COEFFICIENT*sum((m[j]-REFERENCE)*w[j] for j in range(4))
-    cg=CHASSIS_COEFFICIENT*sum((c[j+1]-REFERENCE)*w[j+4] for j in range(6))
-    return VehiclePotentialV92(gp,team,c[0],eg,cg,eg+cg)
+    result = calculate_team_gp_car_potential_v120(team, gp)
+    return VehiclePotentialV92(
+        gp, team, result["engine_supplier"],
+        result["engine_gain_s_per_lap"],
+        result["chassis_gain_s_per_lap"],
+        result["car_gain_s_per_lap"],
+    )
 
 def prepare_grid_v92(cars: Sequence[Any], gp: str) -> PreparedGridV92:
     """Return immutable copies of 18 V91 cars with static gain applied once."""
@@ -71,7 +76,16 @@ def prepare_grid_v92(cars: Sequence[Any], gp: str) -> PreparedGridV92:
     if len({c.car_id for c in cars})!=18: raise ValueError("V92 requires unique car IDs")
     teams={c.profile.team for c in cars}
     if teams!=set(CHASSIS): raise ValueError("V92 grid must contain the six official teams")
-    potentials={t:calculate_vehicle_potential_v92(gp,t) for t in teams}
+    raw_potentials = get_gp_car_potential_v120(gp)
+    potentials = {
+        team: VehiclePotentialV92(
+            gp, team, raw_potentials[team]["engine_supplier"],
+            raw_potentials[team]["engine_gain_s_per_lap"],
+            raw_potentials[team]["chassis_gain_s_per_lap"],
+            raw_potentials[team]["car_gain_s_per_lap"],
+        )
+        for team in teams
+    }
     adjusted=tuple(replace(c,base_lap_time_s=c.base_lap_time_s-potentials[c.profile.team].total_gain_s_per_lap) for c in cars)
     if any(c.base_lap_time_s<=0 for c in adjusted): raise ValueError("Non-positive adjusted base lap time")
     return PreparedGridV92(gp,adjusted,tuple(potentials[t] for t in sorted(potentials)))
