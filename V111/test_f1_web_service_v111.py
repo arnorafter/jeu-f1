@@ -97,6 +97,8 @@ class V111WebServiceTests(unittest.TestCase):
             self.assertIn("api/new-game/car-potential", html)
             self.assertIn("api/new-game/race-reference", html)
             self.assertIn("Références historiques de course", html)
+            self.assertIn("Références historiques complémentaires", html)
+            self.assertIn("api/new-game/legacy-reference", html)
             self.assertIn("Potentiel statique de la voiture par GP", html)
             self.assertIn("tyre_management", html)
 
@@ -113,6 +115,40 @@ class V111WebServiceTests(unittest.TestCase):
             selected = json.load(response)
         self.assertEqual(selected["reference"]["gp"], "Abu Dhabi")
         self.assertEqual(selected["reference"]["status"], "historical_reference_available")
+
+    def test_legacy_reference_endpoint_returns_two_german_qualifying_profiles_and_monaco_views(self):
+        with urlopen(self.base + "/api/new-game/legacy-reference") as response:
+            data = json.load(response)
+        self.assertEqual(data["historical_record_count"], 40)
+        self.assertEqual(data["missing_lap_time_count"], 1)
+        self.assertEqual(data["usage_policy"], "read_only_reference_only_no_calendar_or_physics_changes")
+        refs = {row["gp"]: row for row in data["references"]}
+        self.assertEqual(set(refs), {"Hockenheim", "Nürburgring"})
+        self.assertEqual(refs["Hockenheim"]["season"], 2019)
+        self.assertEqual(refs["Hockenheim"]["qualifying_record_count"], 20)
+        self.assertEqual(refs["Hockenheim"]["timed_record_count"], 19)
+        self.assertEqual(refs["Hockenheim"]["pole_driver"], "HAM")
+        self.assertAlmostEqual(refs["Hockenheim"]["pole_lap_s"], 71.767)
+        self.assertEqual(refs["Nürburgring"]["season"], 2020)
+        self.assertEqual(refs["Nürburgring"]["qualifying_record_count"], 20)
+        self.assertEqual(refs["Nürburgring"]["pole_driver"], "BOT")
+        self.assertAlmostEqual(refs["Nürburgring"]["pole_lap_s"], 85.269)
+        self.assertIn("no sectors", data["data_limit"].lower())
+        self.assertEqual(data["monaco"]["status"], "outside_18_gp_calendar")
+        self.assertEqual(data["monaco"]["view_count"], 2)
+        self.assertFalse(data["monaco"]["independent_sources"])
+        self.assertEqual(data["monaco"]["reference_a"]["qualifying_record_count"], 20)
+        self.assertEqual(data["monaco"]["reference_b"]["team_qualifying_count"], 10)
+
+    def test_legacy_reference_endpoint_filters_known_gp_and_rejects_unknown(self):
+        with urlopen(self.base + "/api/new-game/legacy-reference?gp=Hockenheim") as response:
+            selected = json.load(response)
+        self.assertEqual(len(selected["references"]), 1)
+        self.assertEqual(selected["references"][0]["gp"], "Hockenheim")
+        with self.assertRaises(HTTPError) as caught:
+            urlopen(self.base + "/api/new-game/legacy-reference?gp=Monaco")
+        self.assertEqual(caught.exception.code, 404)
+        self.assertEqual(json.loads(caught.exception.read())["error"], "unknown_grand_prix")
 
     def test_car_potential_endpoint_returns_selected_team_18_gp_matrix(self):
         with urlopen(self.base + "/api/new-game/car-potential?team=Ferrari") as response:
