@@ -32,3 +32,8 @@ La livraison additive [V102](V102/README_V102.md) transforme le plan de transiti
 ## Safety Car reliée au championnat
 
 La version additive [V103](V103/README_V103.md) relie le résultat V102 à la classification V95 puis aux classements pilotes et constructeurs V96. Chaque Grand Prix conserve la préparation véhicule V92 et la validation pneus V94. La régression CI V103 doit terminer avant validation de cette livraison.
+
+
+## Données de tableau de bord pour l'interface
+
+La version additive [V104](V104/README_V104.md) expose un contrat JSON déterministe à partir des résultats V103 : classements de chaque GP, championnats pilotes/constructeurs, points, arrêts et événements Safety Car. Ce contrat prépare l'affichage dans la future interface sans recalculer les règles sportives.
