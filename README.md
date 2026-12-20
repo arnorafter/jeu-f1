@@ -22,3 +22,8 @@ Consulter le [tableau de bord horaire](SUIVI/AVANCEMENT_HORAIRE.md) pour l'avanc
 ## Moteur de course événementiel
 
 La livraison additive [V101](V101/README_V101.md) ajoute un point de décision Safety Car à chaque frontière de tour dans une copie du moteur V91. Sans source d'événements, le comportement statique V91 est préservé. Les décisions restent externes et aucune règle de neutralisation ou de relance non validée n'est inventée.
+
+
+## Plan Safety Car raccordé à la course
+
+La livraison additive [V102](V102/README_V102.md) transforme le plan de transitions V98 validé en état Safety Car actif à chaque frontière de tour du moteur V101. La régression globale GitHub Actions confirme **91 tests réussis** ([run 57](https://github.com/arnorafter/jeu-f1/actions/runs/50647487189)). Les limites physiques non couvertes (compression spatiale, vitesse de Safety Car et géométrie des relances) restent explicitement hors périmètre de cette livraison.
