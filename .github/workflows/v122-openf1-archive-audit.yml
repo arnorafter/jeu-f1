@@ -1,0 +1,47 @@
+name: V122 OpenF1 archive audit and calendar coverage
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "V122/**"
+      - ".github/workflows/v122-openf1-archive-audit.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: v122-openf1-archive-audit
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify the archived source exists
+        run: test -s data/openf1-race-2024.zip
+      - name: Run V122 tests
+        run: python -m unittest discover -s V122 -p "test_*.py" -v
+      - name: Audit archive and build coverage report
+        run: python V122/f1_openf1_archive_audit_v122.py --archive data/openf1-race-2024.zip --output data/openf1-race-2024-summary.json
+      - name: Commit audit report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/openf1-race-2024-summary.json
+          if git diff --cached --quiet; then
+            echo "Audit report unchanged."
+          else
+            git commit -m "Add audited OpenF1 race-data coverage report"
+            git push origin HEAD:main
+          fi
