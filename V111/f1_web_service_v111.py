@@ -94,7 +94,7 @@ class F1Handler(SimpleHTTPRequestHandler):
 
     def do_POST(self):
         path = urlparse(self.path).path
-        if path not in ("/api/new-game/validate", "/api/new-game/validate-engine-inputs", "/api/new-game/run-season"):
+        if path not in ("/api/new-game/validate", "/api/new-game/validate-engine-inputs", "/api/new-game/validate-dynamic-season-inputs", "/api/new-game/run-season"):
             return self._json(404, {"error": "not_found"})
         try:
             length = int(self.headers.get("Content-Length", "0"))
@@ -115,6 +115,26 @@ class F1Handler(SimpleHTTPRequestHandler):
                     "grand_prix_count": len(plans),
                     "grand_prix_order": [plan.gp for plan in plans],
                     "message": "All 18 race plans passed validation. No simulation was started.",
+                }
+            elif path == "/api/new-game/validate-dynamic-season-inputs":
+                from V128.f1_dynamic_season_bridge_v128 import prepare_dynamic_season_inputs_v128
+                prepared = prepare_dynamic_season_inputs_v128(payload)
+                result = {
+                    "status": "validated_dynamic_policy_binding_required",
+                    "ready_for_policy_binding": True,
+                    "ready_for_simulation": False,
+                    "simulation_started": False,
+                    "dynamic_safety_car_required": True,
+                    "fixed_safety_car_schedules_allowed": False,
+                    "incident_source_required": True,
+                    "safety_car_policy_required": True,
+                    "driver_count": prepared.driver_count,
+                    "grand_prix_count": len(prepared.rounds),
+                    "grand_prix_order": list(prepared.grand_prix_order),
+                    "message": (
+                        "All 18 race plans passed V128 validation. Explicit production "
+                        "incident and Safety Car policies are still required; no simulation started."
+                    ),
                 }
             else:
                 from V118.f1_new_game_readiness_v118 import build_new_game_readiness_v118
