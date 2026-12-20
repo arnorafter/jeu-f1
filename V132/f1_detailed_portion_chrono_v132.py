@@ -8,7 +8,7 @@ new vehicle coefficient is invented.
 from __future__ import annotations
 
 import base64
-import gzip
+import lzma
 import json
 import math
 from pathlib import Path
@@ -18,7 +18,7 @@ from V114.f1_new_game_setup_v114 import OFFICIAL_GPS, OFFICIAL_TEAMS
 from V120.f1_car_potential_generator_v120 import calculate_team_gp_car_potential_v120
 from V130.f1_circuit_base_chrono_v130 import load_base_chrono_reference_v130
 
-DATA_FILE = Path(__file__).with_name("portion_geometry_v132.json.gz.b64")
+DATA_FILES = tuple(Path(__file__).with_name(f"portion_geometry_v132.part{index}.txt") for index in (1, 2, 3))
 CATEGORY_TO_SEGMENT = {
     "Ligne droite": "straight",
     "Virage rapide": "fast",
@@ -30,8 +30,8 @@ TOLERANCE = 1e-7
 
 
 def load_detailed_portion_geometry_v132() -> dict[str, Any]:
-    encoded = DATA_FILE.read_text(encoding="ascii").strip()
-    payload = json.loads(gzip.decompress(base64.b64decode(encoded)).decode("utf-8"))
+    encoded = "".join(path.read_text(encoding="ascii").strip() for path in DATA_FILES)
+    payload = json.loads(lzma.decompress(base64.b64decode(encoded)).decode("utf-8"))
     if payload.get("schema_version") != 1:
         raise ValueError("V132 unsupported detailed geometry schema")
     metadata = payload.get("circuit_metadata")
