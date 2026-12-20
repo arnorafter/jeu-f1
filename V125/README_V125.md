@@ -1,17 +1,27 @@
-# V125 — raccordement des fenêtres Safety Car historiques au moteur
+# V125 — Safety Car QA scenarios and historical reference separation
 
-V125 relie une fenêtre V124 explicitement sélectionnée à l'adaptateur de calendrier V99 et au plan de contrôle V98. Le plan est exécutable par V102 et `attach_historical_safety_car_to_gp_v125` le raccorde directement à un `GrandPrixPlanV103` pour l'orchestration, la classification et le championnat V103.
+## Non-negotiable data boundary
 
-## Contrat
-- L'appelant sélectionne l'incident historique ; V125 ne choisit pas entre plusieurs Safety Cars.
-- L'appelant fournit explicitement la décision déjà prévue par le jeu concernant la libération des retardataires.
-- Les tours de neutralisation restent exactement ceux de l'intervalle inclusif V124.
-- Le plan V98 existant impose DEPLOY, QUEUE, CALL-IN et RESTART. Les fenêtres trop courtes ou terminant sur le dernier tour sont rejetées : aucun tour de transition n'est inventé.
-- Le config d'origine n'est pas muté ; une copie avec le calendrier Safety Car exact est retournée.
-- Aucun VSC, aucune probabilité, aucun coefficient et aucune règle sportive nouvelle.
+**Historical Safety Cars from V124 are test/reference observations only. They are never replayed as game events.** V125's historical loader exposes read-only samples for aggregate QA and calibration analysis. It deliberately has no method to convert a historical sample into V98/V102/V103 production inputs.
 
-## Test reproductible
+The 2024 deployment laps, call-in laps, durations and incident IDs must not be copied into a playable season. No player-facing calendar or production game configuration may import the V124 event list.
+
+## Synthetic engine QA
+
+The V125 bridge creates reproducible synthetic Safety Car scenarios from a seed and runs them through V102 for engine regression. Different seeds produce different deployment/duration combinations. The sampling is uniform test-fixture generation only; it is **not** a proposed game probability model and is not calibrated to historical frequency.
+
+This test harness is not called by the production season builder. It must not be enabled as a gameplay default.
+
+## Production behavior still to design
+
+The actual game needs a separate incident/event model that decides whether an incident warrants a Safety Car during the race, using game-state inputs and approved game rules. Historical samples can later inform aggregate plausibility checks, never event-by-event replay. No probability, incident threshold or new sporting rule is introduced by V125.
+
+V102 currently activates the Safety Car physics flag for supplied lap intervals. It does not yet implement full field compression, Safety Car vehicle pace, overtaking geometry or restart reordering. The QA tests validate the existing supported behavior only.
+
+## Tests
 
 ```bash
 PYTHONPATH=runtime:V91:V92:V94:V95:V96:V98:V99:V101:V102:V103:V124:V125 python -m unittest discover -s V125 -p "test_*.py" -v
 ```
+
+Workflow: `.github/workflows/v125-safety-car-engine-bridge.yml`.
