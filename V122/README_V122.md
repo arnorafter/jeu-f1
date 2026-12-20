@@ -19,4 +19,4 @@ python V122/f1_openf1_archive_audit_v122.py --archive data/openf1-race-2024.zip 
 Le workflow `.github/workflows/v122-openf1-archive-audit.yml` exécute ces commandes sur GitHub Actions et versionne le rapport généré.
 
 ## Résultat source vérifié
-V121 a collecté 30 sessions de course (24 sessions « Race » et 6 sessions « Sprint »), 240 fichiers endpoint et 663 877 lignes, sans erreur signalée par le collecteur. Le rapport V122 est la référence de couverture à consulter après le succès du workflow de correction des alias.
+V121 a collecté 30 sessions de course (24 sessions « Race » et 6 sessions « Sprint »), 240 fichiers endpoint et 663 877 lignes, sans erreur signalée par le collecteur. Le rapport V122 confirme **16 circuits sur 18** présents dans l'archive 2024 ; seuls Hockenheim et Nürburgring sont absents. La vérification GitHub Actions [run 50664108660](https://github.com/arnorafter/jeu-f1/actions/runs/50664108660) a réussi après correction des alias (tests V122 et génération du rapport).
