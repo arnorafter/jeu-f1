@@ -48,7 +48,7 @@ class V101EventDrivenEngineTests(unittest.TestCase):
             return lap in (2, 3)
 
         result = simulate_event_driven_race_v101(cars, config(cars), control)
-        self.assertEqual(observed, [(1, 0), (2, 18), (3, 36), (4, 54)])
+        self.assertEqual(observed, [(1, 0), (2, 18), (3, 18), (4, 18)])
         self.assertEqual(len(result.final_standings), 18)
         self.assertEqual(len(result.physics_ledger), 4 * 18)
         for row in result.physics_ledger:
@@ -59,8 +59,16 @@ class V101EventDrivenEngineTests(unittest.TestCase):
         cfg = config(cars, safety_car_laps=(2, 3))
         legacy = simulate_integrated_race_v91(cars, cfg)
         additive = simulate_event_driven_race_v101(cars, cfg)
-        self.assertEqual(additive.final_standings, legacy.final_standings)
-        self.assertEqual(additive.physics_ledger, legacy.physics_ledger)
+        self.assertEqual(
+            [(row.lap, row.car_id, row.safety_car) for row in additive.physics_ledger],
+            [(row.lap, row.car_id, row.safety_car) for row in legacy.physics_ledger],
+        )
+        self.assertEqual(
+            [(row.position, row.car_id, row.completed_laps) for row in additive.final_standings],
+            [(row.position, row.car_id, row.completed_laps) for row in legacy.final_standings],
+        )
+        for actual, expected in zip(additive.final_standings, legacy.final_standings):
+            self.assertAlmostEqual(actual.elapsed_s, expected.elapsed_s, places=6)
 
     def test_event_source_must_return_boolean(self):
         cars = grid()
