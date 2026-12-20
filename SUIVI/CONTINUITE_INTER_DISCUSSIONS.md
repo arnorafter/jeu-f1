@@ -150,3 +150,15 @@ calendrier approuvé. Correctif committé : `6ff5b92cc63ac8af4b8148d9b03cd7f262c
 
 Ne pas considérer le test 18 GP comme validé tant que les nouveaux workflows
 n'ont pas terminé avec succès.
+
+
+## Validation des 18 manches V127 — 20 décembre 2026, 20h56
+
+Le test de saison sur les 18 noms canoniques de GP V92 est maintenant vert :
+run GitHub Actions 50672438426, conclusion success, commit testé
+`6ff5b92cc63ac8af4b8148d9b03cd7f262c2f413`. Les profils de 5 km sont des
+fixtures synthétiques de QA uniquement. Ce test prouve le raccordement des
+18 manches au pipeline V127/V95/V96 ; il ne certifie pas les géométries réelles.
+
+La régression générale V86 du même commit (run 50672438443) était encore en
+cours au dernier contrôle. Le cumul reste à 71 %, delta +0 point.
