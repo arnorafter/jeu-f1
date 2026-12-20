@@ -1,26 +1,26 @@
 # Jeu F1 — tableau de bord
 
-Dernier relevé vérifié : **20 décembre 2026 — 19h10 (Europe/Paris)**  
+Dernier relevé vérifié : **20 décembre 2026 — 20h40 (Europe/Paris)**  
 Branche : `main`.
 
 ## Avancement global
 
-**66 % réalisés** — delta du dernier cycle : **+0 point**.
+**71 % réalisés** — delta du dernier cycle : **+0 point**.
 
-`🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩░░░░░░░░`  
+`🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩░░░░░░░`  
 Vert = réalisé (#00D65A) · Bleu = en cours (#008CFF) · Jaune = à faire (#FFE600) · Orange = difficulté (#FF7900) · Rose = critique (#FF35A8).
 
-Les pourcentages par bloc ne sont pas reproduits ici faute de ventilation vérifiée dans le dernier relevé consulté. Le 66 % est le dernier cumul publié ; il ne constitue pas un gain de l'heure.
+Les pourcentages par bloc restent non chiffrés faute de registre pondéré exhaustif. Le cumul de référence est 71 %, confirmé dans le relevé final V125 plus bas ; aucun gain supplémentaire n'est revendiqué dans ce cycle.
 
 ## Dernière livraison technique
 
-- V98 — orchestrateur Safety Car : [commit 528cf58](https://github.com/arnorafter/jeu-f1/commit/528cf584c9f95bd82d686f9da341192fbbd57458).
-- 74 tests réussis sur 74 dans GitHub Actions.
-- La Safety Car est encore à raccorder à la boucle physique de course ; le contrôle est actuellement enregistré après la simulation et la neutralisation physique demeure pilotée par un calendrier statique.
+- V125 — scénarios Safety Car synthétiques réservés à la QA, sans rejeu des tours historiques dans les parties.
+- GitHub Actions : [run 50670829727](https://github.com/arnorafter/jeu-f1/actions/runs/50670829727), conclusion success, 4 tests V124 + 6 tests V125.
+- V126 — contrat d'injection des observations d'incidents et de décision Safety Car dans la boucle V101. La CI est en cours ; ne pas annoncer la validation avant conclusion success.
 
 ## Chantier en cours
 
-V99 — rendre la Safety Car réellement active pendant la simulation, puis raccorder la mécanique aux Grands Prix et aux championnats, sans modifier les coefficients ni les règles sportives validées.
+V126 et la suite : construire le véritable générateur d'incidents et une politique de décision de production, sans inventer de seuil, probabilité ou règle sportive non validée.
 
 ## Historique horaire
 
@@ -1250,3 +1250,4 @@ Le seul pont V125 conservé génère des scénarios synthétiques QA, avec grain
 | Date/heure Europe/Paris | Cumul | Delta | Chantier / preuve |
 |---|---:|---:|---|
 | 20/12/2026 20h40 | 71 % | +0 pt | V124 4/4 + V125 6/6 tests ; V102 exercé sur 18 voitures × 20 tours ; Actions run 50670829727 success ; historique read-only / QA synthétique uniquement |
+\n\n## Continuité inter-discussions\n\nLe référentiel commun de reprise pour toutes les conversations F1 est [SUIVI/CONTINUITE_INTER_DISCUSSIONS.md](CONTINUITE_INTER_DISCUSSIONS.md). Toute discussion doit relire ce fichier et vérifier l'état réel de `main` avant de poursuivre.\n
