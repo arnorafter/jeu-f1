@@ -311,3 +311,14 @@ La tête de `main` a été revérifiée après intégration des changements para
 Le cumul global reste **71 %**, delta **+0 point** : l'interface expose désormais le premier étage de chronométrage mais la chaîne réglages/pilote, les paramètres de course manquants et les validations de production ne sont pas achevés. Les blocs ne sont pas chiffrés séparément faute de registre pondéré de tâches et critères d'acceptation exhaustifs ; aucun pourcentage de bloc n'est inventé.
 
 Prochaine action : vérifier le run 50683152127, puis poursuivre le raccordement des couches réglages et pilote uniquement à partir des modèles/coefficient déjà validés et des données disponibles, sans créer de conversion en secondes non approuvée.
+
+
+## Complément de synchronisation — 20 décembre 2026, 22h39 (Europe/Paris)
+
+La relecture des commits récents a identifié deux livraisons supplémentaires, intégrées sur `main` après l'affichage V130 :
+- [8e5ecd0](https://github.com/arnorafter/jeu-f1/commit/8e5ecd05fdf5aea7c48da021fb8112df9f706285) : l'audit V129 et l'état de préparation V118 signalent maintenant correctement les chronos de base comme **partiels** (16 circuits) et maintiennent le lancement de simulation verrouillé.
+- [29b3b1c](https://github.com/arnorafter/jeu-f1/commit/29b3b1c1cf6a445297b348c0552a9bb6791567bf) : tests de la route Nouvelle partie, de l'audit des sources et de l'état de préparation partiel V130.
+
+Trois exécutions V86 sont en cours sur les commits de l'affichage, de l'audit et des tests : [50683152127](https://github.com/arnorafter/jeu-f1/actions/runs/50683152127), [50683166356](https://github.com/arnorafter/jeu-f1/actions/runs/50683166356), [50683183846](https://github.com/arnorafter/jeu-f1/actions/runs/50683183846). Au dernier contrôle, les trois jobs étaient encore en cours ; aucun résultat final n'est revendiqué.
+
+Les commits de suivi de ce cycle sont [565c739](https://github.com/arnorafter/jeu-f1/commit/565c73984d9d42c5013c4a9d04a0e6534cc68a2e) (continuité) et [8c64d68](https://github.com/arnorafter/jeu-f1/commit/8c64d68e4f45fe471a9ea1f43f7ff15c441babfe) (tableau horaire). Le cumul reste à 71 %, delta +0 point, en attente de preuves CI et d'intégration des couches réglages/pilote.
