@@ -1,6 +1,7 @@
 import unittest
 
 from V114.f1_new_game_setup_v114 import OFFICIAL_GPS, OFFICIAL_TEAMS
+from V92.f1_vehicle_potential_v92 import calculate_vehicle_potential_v92
 from V120.f1_car_potential_generator_v120 import (
     build_car_potential_matrix_v120,
     calculate_team_gp_car_potential_v120,
@@ -34,6 +35,21 @@ class V120CarPotentialTests(unittest.TestCase):
             values = [row["car_gain_s_per_lap"] for row in rows if row["team"] == team]
             self.assertEqual(len(values), 18)
             self.assertAlmostEqual(sum(values) / 18, 0.0, places=12)
+
+    def test_v92_physics_adapter_matches_all_108_frozen_v120_cells(self):
+        for gp in OFFICIAL_GPS:
+            for team in OFFICIAL_TEAMS:
+                v92 = calculate_vehicle_potential_v92(gp, team)
+                v120 = calculate_team_gp_car_potential_v120(team, gp)
+                self.assertAlmostEqual(
+                    v92.engine_gain_s_per_lap, v120["engine_gain_s_per_lap"], places=12
+                )
+                self.assertAlmostEqual(
+                    v92.chassis_gain_s_per_lap, v120["chassis_gain_s_per_lap"], places=12
+                )
+                self.assertAlmostEqual(
+                    v92.total_gain_s_per_lap, v120["car_gain_s_per_lap"], places=12
+                )
 
     def test_selected_team_returns_all_18_gps_in_order(self):
         rows = get_team_car_potential_v120("Ferrari")
