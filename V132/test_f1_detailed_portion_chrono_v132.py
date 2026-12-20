@@ -44,7 +44,10 @@ class V132DetailedPortionChronoTests(unittest.TestCase):
         imola = load_detailed_portion_geometry_v132()["circuit_metadata"]["Imola"]
         self.assertAlmostEqual(abu["source_length_difference_vs_geojson_pct"], 5.029, places=3)
         self.assertAlmostEqual(zand["source_length_difference_vs_geojson_pct"], 1.35, places=2)
+        self.assertTrue(any("layout à contrôler" in item for item in abu["geometry_warnings"]))
+        self.assertTrue(any("layout à contrôler" in item for item in zand["geometry_warnings"]))
         self.assertIn("COARSE", imola["quality_note"])
+        self.assertTrue(any("COARSE" in item for item in calculate_detailed_circuit_base_chrono_v132("Imola")["geometry_warnings"]))
         self.assertEqual(abu["portion_count"], 112)
 
     def test_missing_2024_anchors_are_not_fabricated(self):
