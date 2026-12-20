@@ -1500,3 +1500,42 @@ Vérification d'intégration V120 → V92 et réconciliation des livraisons réc
 | Date/heure Europe/Paris | Cumul | Delta | Chantier / preuve |
 |---|---:|---:|---|
 | 20/12/2026 21h18 | 71 % | +0 pt | Synchronisation `main` = `95de315...` ; V120/V92 + 18 GP QA ; runs 50673232361 et 50673232333 success |
+
+
+## Relevé horaire — 20 décembre 2026, 21h35 (Europe/Paris)
+
+**Tête de `main` au début du cycle :** `6b332bf27be461a2ba47feb8c2a1ab6fe75287e8`. Comparaison effectuée avec la tête courante : trois commits en avance, aucun commit divergent. Les changements de ce cycle ont été appliqués après cette tête, sans retour arrière.
+
+**Avancement global cumulé : 71 % · delta de cette heure : +0 point.**
+
+Barre segmentée (cumul) : 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟦🟨🟨🟨🟨🟨🟨
+- Vert **#00D65A** : 71 % réalisés.
+- Bleu **#008CFF** : raccordement interface de gestion / création de saison, chantier en cours.
+- Jaune **#FFE600** : fonctions de saison encore non livrées.
+- Orange **#FF7900** : chronos de base, distances, carburant et optima de réglage restent absents de la prévalidation V118.
+- Rose **#FF35A8** : aucun blocage critique humain identifié.
+- Delta pointillé : **+0 pt** ; aucun gain global nouveau n'est revendiqué.
+
+### Chantier de code réellement livré
+L'écran Nouvelle partie V113 affichait deux panneaux distincts pour le même potentiel voiture V120 et contenait deux chargeurs API, dont un n'était plus utilisé. Le panneau redondant et le chargeur mort ont été retirés. L'écran conserve un seul affichage des 18 valeurs par écurie, alimenté par l'appel existant.
+
+Le test de route V111 a été renforcé pour vérifier :
+- une seule section « Potentiel statique de la voiture par GP » ;
+- un seul appel de chargement du potentiel voiture ;
+- l'absence des anciens identifiants DOM redondants.
+
+### Commits de ce cycle
+- [3a96a98](https://github.com/arnorafter/jeu-f1/commit/3a96a989011cefa19779dacf4476b72d41212499) — retrait du panneau et du chargeur redondants dans V113.
+- [5a77fa3](https://github.com/arnorafter/jeu-f1/commit/5a77fa38593d98f7343eafc4a71d75513acd2615) — test d'unicité de l'affichage dans V111.
+- [d54d96f](https://github.com/arnorafter/jeu-f1/commit/d54d96f5da14681cbaa7c3cb740658599801f0a7) — note de livraison V113.
+
+**Vérifications :** les fichiers modifiés ont été relus sur `main` ; le panneau unique, l'absence des anciens identifiants et les nouvelles assertions sont présents. Aucun résultat GitHub Actions n'a encore été retourné pour le commit de ce cycle : la validation CI reste à confirmer. Aucun résultat de test n'est annoncé comme réussi avant cette confirmation.
+
+### Progression par blocs
+Les quatre pourcentages de blocs restent **non calculés** : aucun registre exhaustif pondéré de tâches et de critères d'acceptation n'est disponible dans les références centrales. Les blocs suivis sont (1) moteur/voiture, (2) Safety Car/contrôle, (3) stratégies/week-ends, (4) saison/interface. Aucun pourcentage estimatif n'est inventé.
+
+**Prochaine action :** confirmer la régression V86 incluant V111/V113 sur le commit courant, puis reprendre le raccordement des entrées Nouvelle partie aux plans GP V127 avec les seules entrées explicites et validées.
+
+| Date/heure Europe/Paris | Cumul | Delta | Chantier / preuve |
+|---|---:|---:|---|
+| 20/12/2026 21h35 | 71 % | +0 pt | Nettoyage UI V113 ; test d'unicité ajouté à V111 ; commits 3a96a98, 5a77fa3, d54d96f ; CI en attente de confirmation |
