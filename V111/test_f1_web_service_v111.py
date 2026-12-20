@@ -99,6 +99,9 @@ class V111WebServiceTests(unittest.TestCase):
         self.assertEqual(data["team_count"], 6)
         self.assertEqual(len(data["drivers"]), 18)
         self.assertEqual(len(set(row["team"] for row in data["drivers"])), 6)
+        attributes = ("setup", "overtaking", "defense", "qualifying", "risk", "tyre_management", "fast_corner", "slow_corner", "tactics", "pressure", "dry", "wet")
+        for driver in data["drivers"]:
+            self.assertTrue(all(60 <= driver[key] <= 100 for key in attributes))
 
     def test_new_game_validation_endpoint_rejects_incomplete_calendar(self):
         payload = {"schema_version": 1, "seasonName": "Saison test", "team": "Ferrari", "rounds": list(range(17))}
