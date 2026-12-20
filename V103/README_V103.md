@@ -21,3 +21,8 @@ field compression, passing geometry or physical restart reordering.
 
 ## Tests
 `python -m pytest -q V103/test_f1_safety_car_season_v103.py`
+
+
+## Validation complète du calendrier
+
+Le test de saison couvre désormais les **18 Grands Prix du calendrier V92** dans une seule exécution, avec une neutralisation Safety Car V98/V102 sur la première manche et les 17 autres sans plan Safety Car. Il contrôle les 18 classements, les 18 pilotes, les 6 équipes, les départs, les transitions, les lignes du journal physique et l'égalité des totaux pilotes/constructeurs. Résultat CI à suivre dans le tableau de bord.
