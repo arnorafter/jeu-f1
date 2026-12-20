@@ -1,6 +1,6 @@
 # Jeu F1 — tableau de bord
 
-Dernier relevé vérifié : **20 décembre 2026 — 17h37 (Europe/Paris)**  
+Dernier relevé vérifié : **20 décembre 2026 — 19h05 (Europe/Paris)**  
 Branche : `main`.
 
 ## Avancement global
@@ -746,3 +746,44 @@ V119 — constituer le paquet de calibration approuvé et traçable : récupére
 | Date/heure | Cumul | Delta | Chantier / preuve |
 |---|---:|---:|---|
 | 20/12/2026 19h04 | 66 % | +0 pt | V118 audit API + écran ; 149/149 tests ; CI [50660456648](https://github.com/arnorafter/jeu-f1/actions/runs/50660456648) ; backend Render V118 déployé, UI finale en attente |
+
+
+## Relevé horaire — 20 décembre 2026, 19h05 (Europe/Paris)
+
+**Cumul global conservé : 66 %** · **Gain de cette heure : +0 pt**. Aucun point de progression n'est ajouté : le raccordement du lancement est livré, mais la génération des paramètres réels et leur validation de provenance ne sont pas terminées.
+
+**Barre de progression :** 66 % réalisés en vert #00D65A. Le solde de 34 % reste à ventiler entre bleu #008CFF (travail en cours) et jaune #FFE600 (pas commencé) : le dépôt ne fournit pas de dénominateur de tâches approuvé permettant de quantifier cette répartition. Delta pointillé : ···· +0 pt — aucun nouveau point acquis. Difficulté orange #FF7900 : les paramètres de course approuvés ne sont pas encore disponibles. Critique rose #FF35A8 : aucun blocage humain requis identifié à ce stade.
+
+### Chantier réellement livré — V119 raccordé à l'interface
+- Ajout du lanceur V119 : reçoit un payload complet V117, construit les 18 plans, exécute la saison par V110/V103 et vérifie que l'export contient bien les 18 GP.
+- Protection de l'historique : le lancement refuse de remplacer un tableau de saison déjà publié.
+- API POST /api/new-game/run-season ajoutée au service V111 ; réponses de conflit HTTP 409 si un championnat existe déjà.
+- Écran V113 : zone d'import du JSON V117 et bouton « Valider et lancer les 18 GP ». Le bouton n'invente aucune valeur ; il ne fonctionne qu'avec un paquet complet fourni explicitement.
+- Workflow GitHub Actions étendu à V119, avec tests unitaires du lanceur et tests HTTP de lancement/protection.
+
+### Preuves GitHub
+- Lanceur V119 : [575c311](https://github.com/arnorafter/jeu-f1/commit/575c3113b48ad3438b383b6bd520b2860f726a05).
+- Tests V119 : [a75e319](https://github.com/arnorafter/jeu-f1/commit/a75e319b8b6aaabbb574c140ad1c3e739ea0835b).
+- API V111 : [d246828](https://github.com/arnorafter/jeu-f1/commit/d246828771304901311579cf80d269cd5a23140b).
+- Tests API : [c9a7d01](https://github.com/arnorafter/jeu-f1/commit/c9a7d01cfbc9215bf838b0abaee58cfd242a7187).
+- Workflow : [a12ae79](https://github.com/arnorafter/jeu-f1/commit/a12ae79633378955d4a124834f161129bfae1559).
+- Interface : [ed702fc](https://github.com/arnorafter/jeu-f1/commit/ed702fcae6a277b94d079fb800978848d1d271a9).
+- Documentation V119 actualisée : [8282ac9](https://github.com/arnorafter/jeu-f1/commit/8282ac9ad2b820b2912d2cfcc6c73099cd9ace32).
+- GitHub Actions : run [50660689909 — exécution n°124](https://github.com/arnorafter/jeu-f1/actions/runs/50660689909), conclusion **success** sur le commit interface ed702fc.
+
+### État des quatre blocs
+- **Moteur / voiture :** V91–V93 et intégration V114–V119 présents ; génération des chronos de base et calibrations manquantes. Pourcentage non calculable.
+- **Safety Car / contrôle :** chaîne V87–V103 présente ; aucune valeur de calendrier Safety Car n'est inventée par V119. Pourcentage non calculable.
+- **Stratégies / week-ends :** validation sèche V94/V117 ; stratégie de production, pluie et préparation complète de week-end restent à achever. Pourcentage non calculable.
+- **Saison / interface :** V113 est maintenant raccordé à V119/V110 ; le flux accepte un paquet explicite et sait exécuter/publier 18 GP. Le générateur des entrées réelles reste absent. Pourcentage non calculable.
+
+### Pourquoi les 18 GP réels ne sont pas encore lancés
+V118 identifie encore comme manquants les chronos de base, les distances/nombres de tours, le carburant et les optima des huit réglages. Les données synthétiques de V117/V119 sont des fixtures de tests, pas des données de championnat. En outre, le service Render est sur le plan gratuit sans disque persistant configuré : un export local de saison ne doit pas être présenté comme une sauvegarde durable après redémarrage. Aucun faux championnat n'a été publié.
+
+**Chantier lancé :** interface Nouvelle partie → API V119 → constructeur V117 → exécution V110/V103 → export du championnat.
+
+**Étape suivante :** constituer les calibrations réelles traçables depuis les sources validées et définir les paramètres de course qui ne sont pas encore des règles approuvées. Ensuite seulement, générer le payload réel et lancer les 18 GP. Aucun changement des coefficients ou règles figés.
+
+| Date/heure | Cumul | Delta | Chantier / preuve |
+|---|---:|---:|---|
+| 20/12/2026 19h05 | 66 % | +0 pt | V119 raccordé à V113/V111 ; CI #124 réussie ; paramètres de production manquants, aucune simulation réelle lancée |
