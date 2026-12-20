@@ -33,9 +33,14 @@ class V131BaseChronoApiTests(unittest.TestCase):
         self.assertEqual(row["team"], "Ferrari")
         self.assertAlmostEqual(row["chrono_after_car_s"], row["base_chrono_s"] - row["car_gain_s_per_lap"])
 
-    def test_team_without_gp_and_missing_gp_are_rejected(self):
-        with self.assertRaisesRegex(ValueError, "Grand Prix is required"):
-            build_base_chrono_api_payload_v131(team="Ferrari")
+    def test_team_filter_returns_sixteen_chrono_rows(self):
+        payload = build_base_chrono_api_payload_v131(team="Ferrari")
+        self.assertEqual(payload["kind"], "selected_team_season")
+        self.assertEqual(payload["covered_circuit_count"], 16)
+        self.assertEqual(len(payload["results"]), 16)
+        self.assertTrue(all(row["team"] == "Ferrari" for row in payload["results"]))
+
+    def test_missing_gp_is_rejected(self):
         with self.assertRaisesRegex(ValueError, "No 2024 qualifying anchor"):
             build_base_chrono_api_payload_v131(gp="Hockenheim")
 
@@ -48,9 +53,13 @@ class V131BaseChronoApiTests(unittest.TestCase):
                 payload = json.load(response)
             self.assertEqual(payload["api_version"], "V131")
             self.assertEqual(payload["covered_circuit_count"], 16)
-            with urlopen(f"http://127.0.0.1:{server.server_port}/api/new-game/base-chrono?gp=Monza&team=Ferrari") as response:
+            with urlopen(f"http://127.0.0.1:{server.server_port}/api/new-game/base-chrono?team=Ferrari") as response:
                 selected = json.load(response)
-            self.assertEqual(selected["result"]["team"], "Ferrari")
+            self.assertEqual(selected["kind"], "selected_team_season")
+            self.assertEqual(len(selected["results"]), 16)
+            with urlopen(f"http://127.0.0.1:{server.server_port}/api/new-game/base-chrono?gp=Monza&team=Ferrari") as response:
+                single = json.load(response)
+            self.assertEqual(single["result"]["team"], "Ferrari")
             with self.assertRaises(HTTPError) as caught:
                 urlopen(f"http://127.0.0.1:{server.server_port}/api/new-game/base-chrono?gp=Hockenheim")
             self.assertEqual(caught.exception.code, 404)
