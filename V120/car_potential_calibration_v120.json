@@ -1,0 +1,1047 @@
+{
+  "schema_version": 1,
+  "source": {
+    "file": "Notes_figees_moteurs_chassis_F1.xlsx",
+    "approved_date": "2026-12-19",
+    "status": "frozen_approved",
+    "tabs": [
+      "Notes moteur",
+      "Notes chassis",
+      "Règle calcul",
+      "Poids normalisés",
+      "Détail moteur chassis",
+      "Contrôles"
+    ]
+  },
+  "method": {
+    "neutral_point": 70,
+    "engine_coefficient_s_per_point": 0.04,
+    "chassis_coefficient_s_per_point": 0.02,
+    "normalization": "Each GP criterion exposure is divided by its mean across the 18-GP season.",
+    "scope": "static_engine_and_chassis_only",
+    "excluded": [
+      "driver",
+      "settings",
+      "tyres",
+      "fuel",
+      "weather",
+      "traffic",
+      "strategy",
+      "reliability"
+    ]
+  },
+  "engine_notes": {
+    "Ferrari": {
+      "power": 75,
+      "torque": 65,
+      "energy_efficiency": 65,
+      "exploitability": 75
+    },
+    "Honda": {
+      "power": 65,
+      "torque": 65,
+      "energy_efficiency": 75,
+      "exploitability": 75
+    },
+    "Mercedes": {
+      "power": 75,
+      "torque": 65,
+      "energy_efficiency": 75,
+      "exploitability": 65
+    },
+    "Renault": {
+      "power": 65,
+      "torque": 75,
+      "energy_efficiency": 75,
+      "exploitability": 65
+    }
+  },
+  "chassis_teams": {
+    "Ferrari": {
+      "engine": "Ferrari",
+      "notes": {
+        "aerodynamics": 70,
+        "balance": 70,
+        "fast_corners": 65,
+        "slow_corners": 75,
+        "braking": 65,
+        "traction": 75
+      }
+    },
+    "McLaren": {
+      "engine": "Honda",
+      "notes": {
+        "aerodynamics": 75,
+        "balance": 65,
+        "fast_corners": 70,
+        "slow_corners": 65,
+        "braking": 70,
+        "traction": 75
+      }
+    },
+    "Mercedes": {
+      "engine": "Mercedes",
+      "notes": {
+        "aerodynamics": 65,
+        "balance": 75,
+        "fast_corners": 70,
+        "slow_corners": 70,
+        "braking": 65,
+        "traction": 75
+      }
+    },
+    "Benetton": {
+      "engine": "Honda",
+      "notes": {
+        "aerodynamics": 65,
+        "balance": 75,
+        "fast_corners": 75,
+        "slow_corners": 70,
+        "braking": 65,
+        "traction": 70
+      }
+    },
+    "Williams": {
+      "engine": "Renault",
+      "notes": {
+        "aerodynamics": 65,
+        "balance": 65,
+        "fast_corners": 75,
+        "slow_corners": 75,
+        "braking": 70,
+        "traction": 70
+      }
+    },
+    "Red Bull": {
+      "engine": "Renault",
+      "notes": {
+        "aerodynamics": 75,
+        "balance": 70,
+        "fast_corners": 65,
+        "slow_corners": 75,
+        "braking": 70,
+        "traction": 65
+      }
+    }
+  },
+  "grand_prix": [
+    {
+      "gp": "Abu Dhabi",
+      "weights": {
+        "engine": {
+          "power": 1.110389467043844,
+          "torque": 0.7299600020311039,
+          "energy_efficiency": 1.178219289521286,
+          "exploitability": 0.9323893855015493
+        },
+        "chassis": {
+          "aerodynamics": 1.198587095441374,
+          "balance": 0.9149475481675537,
+          "fast_corners": 1.240382915926061,
+          "slow_corners": 0.7567016983809401,
+          "braking": 0.9603380619261173,
+          "traction": 1.050587566314708
+        }
+      },
+      "reference_by_team": {
+        "Ferrari": {
+          "engine_s_per_lap": 0.0269199121986008,
+          "chassis_s_per_lap": -0.03934317131565303,
+          "car_s_per_lap": -0.01242325911705223
+        },
+        "McLaren": {
+          "engine_s_per_lap": 0.05405184118957735,
+          "chassis_s_per_lap": 0.05775254152075874,
+          "car_s_per_lap": 0.1118043827103361
+        },
+        "Mercedes": {
+          "engine_s_per_lap": 0.1252518738064954,
+          "chassis_s_per_lap": -0.01933900428852293,
+          "car_s_per_lap": 0.1059128695179725
+        },
+        "Benetton": {
+          "engine_s_per_lap": 0.05405184118957735,
+          "chassis_s_per_lap": -0.0003594693273876182,
+          "car_s_per_lap": 0.05369237186218973
+        },
+        "Williams": {
+          "engine_s_per_lap": -0.0269199121986008,
+          "chassis_s_per_lap": -0.01164500293019263,
+          "car_s_per_lap": -0.03856491512879343
+        },
+        "Red Bull": {
+          "engine_s_per_lap": -0.0269199121986008,
+          "chassis_s_per_lap": -0.03356816884184551,
+          "car_s_per_lap": -0.0604880810404463
+        }
+      }
+    },
+    {
+      "gp": "Mexico",
+      "weights": {
+        "engine": {
+          "power": 1.075410710622039,
+          "torque": 1.021706649888566,
+          "energy_efficiency": 1.044181497634656,
+          "exploitability": 0.9543046093288993
+        },
+        "chassis": {
+          "aerodynamics": 0.932332016561559,
+          "balance": 0.9748784365834834,
+          "fast_corners": 0.7028109355684466,
+          "slow_corners": 1.170260934888395,
+          "braking": 0.9882852302187851,
+          "traction": 0.8818297303458889
+        }
+      },
+      "reference_by_team": {
+        "Ferrari": {
+          "engine_s_per_lap": -0.007234565514456632,
+          "chassis_s_per_lap": 0.03609944994470518,
+          "car_s_per_lap": 0.02886488443024855
+        },
+        "McLaren": {
+          "engine_s_per_lap": -0.01972625070941002,
+          "chassis_s_per_lap": -0.03309776245644304,
+          "car_s_per_lap": -0.05282401316585306
+        },
+        "Mercedes": {
+          "engine_s_per_lap": 0.02871618980784587,
+          "chassis_s_per_lap": -0.006390907985097194,
+          "car_s_per_lap": 0.02232528182274867
+        },
+        "Benetton": {
+          "engine_s_per_lap": -0.01972625070941002,
+          "chassis_s_per_lap": -0.0242927874628414,
+          "car_s_per_lap": -0.04401903817225142
+        },
+        "Williams": {
+          "engine_s_per_lap": 0.007234565514456632,
+          "chassis_s_per_lap": -0.003413858268820079,
+          "car_s_per_lap": 0.003820707245636553
+        },
+        "Red Bull": {
+          "engine_s_per_lap": 0.007234565514456632,
+          "chassis_s_per_lap": 0.05179522855356183,
+          "car_s_per_lap": 0.05902979406801846
+        }
+      }
+    },
+    {
+      "gp": "Canada",
+      "weights": {
+        "engine": {
+          "power": 0.9690378677390336,
+          "torque": 0.9663565125345246,
+          "energy_efficiency": 1.025128154025097,
+          "exploitability": 1.001769179405849
+        },
+        "chassis": {
+          "aerodynamics": 1.108860986258232,
+          "balance": 0.9773826597479058,
+          "fast_corners": 1.280685209172638,
+          "slow_corners": 1.043420414878794,
+          "braking": 0.9894530077717019,
+          "traction": 1.307553454141171
+        }
+      },
+      "reference_by_team": {
+        "Ferrari": {
+          "engine_s_per_lap": -0.004135523882947867,
+          "chassis_s_per_lap": 0.008083565207562458,
+          "car_s_per_lap": 0.003948041324614591
+        },
+        "McLaren": {
+          "engine_s_per_lap": 0.01830059063147742,
+          "chassis_s_per_lap": 0.03956113657727039,
+          "car_s_per_lap": 0.05786172720874781
+        },
+        "Mercedes": {
+          "engine_s_per_lap": 0.005208065964751413,
+          "chassis_s_per_lap": 0.01866221198591425,
+          "car_s_per_lap": 0.02387027795066566
+        },
+        "Benetton": {
+          "engine_s_per_lap": 0.01830059063147742,
+          "chassis_s_per_lap": 0.01597538748906095,
+          "car_s_per_lap": 0.03427597812053837
+        },
+        "Williams": {
+          "engine_s_per_lap": 0.004135523882947867,
+          "chassis_s_per_lap": 0.02378619780452932,
+          "car_s_per_lap": 0.02792172168747718
+        },
+        "Red Bull": {
+          "engine_s_per_lap": 0.004135523882947867,
+          "chassis_s_per_lap": -0.04359572621767829,
+          "car_s_per_lap": -0.03946020233473042
+        }
+      }
+    },
+    {
+      "gp": "Brazil",
+      "weights": {
+        "engine": {
+          "power": 0.8265736937807219,
+          "torque": 1.278248986107168,
+          "energy_efficiency": 0.7785619728573416,
+          "exploitability": 1.104062228728283
+        },
+        "chassis": {
+          "aerodynamics": 0.8380427704463659,
+          "balance": 1.107172638049696,
+          "fast_corners": 0.9601005290518208,
+          "slow_corners": 1.160396682888911,
+          "braking": 1.04997709580337,
+          "traction": 0.4766468584357918
+        }
+      },
+      "reference_by_team": {
+        "Ferrari": {
+          "engine_s_per_lap": -0.02523500729110083,
+          "chassis_s_per_lap": -0.03730340835304877,
+          "car_s_per_lap": -0.0625384156441496
+        },
+        "McLaren": {
+          "engine_s_per_lap": -0.0444396956604529,
+          "chassis_s_per_lap": -0.09528796920564495,
+          "car_s_per_lap": -0.1397276648660978
+        },
+        "Mercedes": {
+          "engine_s_per_lap": -0.1554351096394774,
+          "chassis_s_per_lap": -0.03042003697642475,
+          "car_s_per_lap": -0.1858551466159022
+        },
+        "Benetton": {
+          "engine_s_per_lap": -0.0444396956604529,
+          "chassis_s_per_lap": 0.01792533008517815,
+          "car_s_per_lap": -0.02651436557527476
+        },
+        "Williams": {
+          "engine_s_per_lap": 0.02523500729110083,
+          "chassis_s_per_lap": 0.01752818034446697,
+          "car_s_per_lap": 0.0427631876355678
+        },
+        "Red Bull": {
+          "engine_s_per_lap": 0.02523500729110083,
+          "chassis_s_per_lap": 0.05616920658476644,
+          "car_s_per_lap": 0.08140421387586727
+        }
+      }
+    },
+    {
+      "gp": "Australia",
+      "weights": {
+        "engine": {
+          "power": 0.9388399680618097,
+          "torque": 1.000103391027093,
+          "energy_efficiency": 0.9709489947459597,
+          "exploitability": 1.030400022575363
+        },
+        "chassis": {
+          "aerodynamics": 1.059854882748453,
+          "balance": 1.01173807752747,
+          "fast_corners": 1.242294491097188,
+          "slow_corners": 0.9516411314534309,
+          "braking": 1.005473738780842,
+          "traction": 0.9030457954034036
+        }
+      },
+      "reference_by_team": {
+        "Ferrari": {
+          "engine_s_per_lap": -0.0003624790271760655,
+          "chassis_s_per_lap": -0.03930813030211958,
+          "car_s_per_lap": -0.03967060932929564
+        },
+        "McLaren": {
+          "engine_s_per_lap": 0.01248113164648396,
+          "chassis_s_per_lap": -0.0000478530829044338,
+          "car_s_per_lap": 0.01243327856357952
+        },
+        "Mercedes": {
+          "engine_s_per_lap": -0.02414289015893742,
+          "chassis_s_per_lap": -0.01505447485984213,
+          "car_s_per_lap": -0.03919736501877955
+        },
+        "Benetton": {
+          "engine_s_per_lap": 0.01248113164648396,
+          "chassis_s_per_lap": 0.01887039470953633,
+          "car_s_per_lap": 0.03135152635602029
+        },
+        "Williams": {
+          "engine_s_per_lap": 0.0003624790271760655,
+          "chassis_s_per_lap": 0.01223426622746956,
+          "car_s_per_lap": 0.01259674525464563
+        },
+        "Red Bull": {
+          "engine_s_per_lap": 0.0003624790271760655,
+          "chassis_s_per_lap": -0.01338442722987078,
+          "car_s_per_lap": -0.01302194820269471
+        }
+      }
+    },
+    {
+      "gp": "Silverstone",
+      "weights": {
+        "engine": {
+          "power": 0.9406522397465609,
+          "torque": 1.089030088583303,
+          "energy_efficiency": 0.9122041079717145,
+          "exploitability": 1.042748766995944
+        },
+        "chassis": {
+          "aerodynamics": 0.926735078579435,
+          "balance": 1.047924614468927,
+          "fast_corners": 0.9565534027215339,
+          "slow_corners": 0.9798731500374409,
+          "braking": 1.022348363278531,
+          "traction": 1.204273546255865
+        }
+      },
+      "reference_by_team": {
+        "Ferrari": {
+          "engine_s_per_lap": -0.003566637962502505,
+          "chassis_s_per_lap": 0.02052449302932404,
+          "car_s_per_lap": 0.01695785506682154
+        },
+        "McLaren": {
+          "engine_s_per_lap": -0.01494589067244104,
+          "chassis_s_per_lap": 0.01032108603289317,
+          "car_s_per_lap": -0.004624804639547869
+        },
+        "Mercedes": {
+          "engine_s_per_lap": -0.05578450157219417,
+          "chassis_s_per_lap": 0.03031147188668255,
+          "car_s_per_lap": -0.02547302968551162
+        },
+        "Benetton": {
+          "engine_s_per_lap": -0.01494589067244104,
+          "chassis_s_per_lap": 0.00553945753324947,
+          "car_s_per_lap": -0.009406433139191567
+        },
+        "Williams": {
+          "engine_s_per_lap": 0.003566637962502505,
+          "chassis_s_per_lap": -0.003823314028938746,
+          "car_s_per_lap": -0.0002566760664362406
+        },
+        "Red Bull": {
+          "engine_s_per_lap": 0.003566637962502505,
+          "chassis_s_per_lap": -0.02542187203605226,
+          "car_s_per_lap": -0.02185523407354975
+        }
+      }
+    },
+    {
+      "gp": "Monza",
+      "weights": {
+        "engine": {
+          "power": 1.191222910666666,
+          "torque": 0.6396104392401678,
+          "energy_efficiency": 1.222885907615669,
+          "exploitability": 0.9057897326342513
+        },
+        "chassis": {
+          "aerodynamics": 1.162264751308471,
+          "balance": 0.908607359727274,
+          "fast_corners": 1.037866915992743,
+          "slow_corners": 0.5482026716044954,
+          "braking": 0.9573814844744705,
+          "traction": 0.4704455807136286
+        }
+      },
+      "reference_by_team": {
+        "Ferrari": {
+          "engine_s_per_lap": 0.04690325928901607,
+          "chassis_s_per_lap": -0.09766001481490894,
+          "car_s_per_lap": -0.05075675552589286
+        },
+        "McLaren": {
+          "engine_s_per_lap": 0.05956845806861733,
+          "chassis_s_per_lap": 0.01759003006903296,
+          "car_s_per_lap": 0.07715848813765029
+        },
+        "Mercedes": {
+          "engine_s_per_lap": 0.1737417292815832,
+          "chassis_s_per_lap": -0.07405932953420384,
+          "car_s_per_lap": 0.0996823997473794
+        },
+        "Benetton": {
+          "engine_s_per_lap": 0.05956845806861733,
+          "chassis_s_per_lap": -0.01731719600629242,
+          "car_s_per_lap": 0.04225126206232491
+        },
+        "Williams": {
+          "engine_s_per_lap": -0.04690325928901607,
+          "chassis_s_per_lap": -0.04848025234385064,
+          "car_s_per_lap": -0.09538351163286671
+        },
+        "Red Bull": {
+          "engine_s_per_lap": -0.04690325928901607,
+          "chassis_s_per_lap": 0.02021549262065946,
+          "car_s_per_lap": -0.02668776666835661
+        }
+      }
+    },
+    {
+      "gp": "Imola",
+      "weights": {
+        "engine": {
+          "power": 1.31642900491061,
+          "torque": 0.4465450461228553,
+          "energy_efficiency": 1.35575852013283,
+          "exploitability": 0.8426729355125135
+        },
+        "chassis": {
+          "aerodynamics": 1.231331888729435,
+          "balance": 0.8530056844146292,
+          "fast_corners": 0.9760018266670539,
+          "slow_corners": 0.3363165098691689,
+          "braking": 0.931453129023899,
+          "traction": 1.113649828305407
+        }
+      },
+      "reference_by_team": {
+        "Ferrari": {
+          "engine_s_per_lap": 0.07135967483348761,
+          "chassis_s_per_lap": -0.0457488617516377,
+          "car_s_per_lap": 0.02561081308184991
+        },
+        "McLaren": {
+          "engine_s_per_lap": 0.08709148092237566,
+          "chassis_s_per_lap": 0.1155659522751044,
+          "car_s_per_lap": 0.20265743319748
+        },
+        "Mercedes": {
+          "engine_s_per_lap": 0.2765939086816143,
+          "chassis_s_per_lap": -0.01961295050332976,
+          "car_s_per_lap": 0.2569809581782845
+        },
+        "Benetton": {
+          "engine_s_per_lap": 0.08709148092237566,
+          "chassis_s_per_lap": -0.03337775066716507,
+          "car_s_per_lap": 0.05371373025521059
+        },
+        "Williams": {
+          "engine_s_per_lap": -0.07135967483348761,
+          "chassis_s_per_lap": -0.07720192366078413,
+          "car_s_per_lap": -0.1485615984942718
+        },
+        "Red Bull": {
+          "engine_s_per_lap": -0.07135967483348761,
+          "chassis_s_per_lap": -0.05220032563738571,
+          "car_s_per_lap": -0.1235600004708733
+        }
+      }
+    },
+    {
+      "gp": "Espagne",
+      "weights": {
+        "engine": {
+          "power": 0.9490771643845097,
+          "torque": 1.265435276566455,
+          "energy_efficiency": 0.8705744338534629,
+          "exploitability": 1.028642273653508
+        },
+        "chassis": {
+          "aerodynamics": 0.7791234802908943,
+          "balance": 1.056835252887794,
+          "fast_corners": 0.5914612621191863,
+          "slow_corners": 1.368274113194776,
+          "braking": 1.026503601388116,
+          "traction": 0.9810777159040777
+        }
+      },
+      "reference_by_team": {
+        "Ferrari": {
+          "engine_s_per_lap": -0.03165805447638004,
+          "chassis_s_per_lap": 0.07313869655915507,
+          "car_s_per_lap": 0.04148064208277503
+        },
+        "McLaren": {
+          "engine_s_per_lap": -0.06305914668879878,
+          "chassis_s_per_lap": -0.06649081698875979,
+          "car_s_per_lap": -0.1295499636775586
+        },
+        "Mercedes": {
+          "engine_s_per_lap": -0.09488519039639816,
+          "chassis_s_per_lap": 0.02322858871128613,
+          "car_s_per_lap": -0.07165660168511202
+        },
+        "Benetton": {
+          "engine_s_per_lap": -0.06305914668879878,
+          "chassis_s_per_lap": -0.01573305666720301,
+          "car_s_per_lap": -0.07879220335600179
+        },
+        "Williams": {
+          "engine_s_per_lap": 0.03165805447638004,
+          "chassis_s_per_lap": 0.01237766421352733,
+          "car_s_per_lap": 0.04403571868990737
+        },
+        "Red Bull": {
+          "engine_s_per_lap": 0.03165805447638004,
+          "chassis_s_per_lap": 0.05748586154624059,
+          "car_s_per_lap": 0.08914391602262065
+        }
+      }
+    },
+    {
+      "gp": "Autriche",
+      "weights": {
+        "engine": {
+          "power": 1.031264149357211,
+          "torque": 0.8988811811364669,
+          "energy_efficiency": 1.057212505536263,
+          "exploitability": 0.9820549087765532
+        },
+        "chassis": {
+          "aerodynamics": 1.076316266483282,
+          "balance": 0.9741301531214642,
+          "fast_corners": 1.115518199487587,
+          "slow_corners": 0.8794305787160768,
+          "braking": 0.9879362882224882,
+          "traction": 0.7190224993680214
+        }
+      },
+      "reference_by_team": {
+        "Ferrari": {
+          "engine_s_per_lap": 0.01144507429220695,
+          "chassis_s_per_lap": -0.05050014096259773,
+          "car_s_per_lap": -0.03905506667039078
+        },
+        "McLaren": {
+          "engine_s_per_lap": 0.02182441676382759,
+          "chassis_s_per_lap": -0.005822196598623777,
+          "car_s_per_lap": 0.01600222016520381
+        },
+        "Mercedes": {
+          "engine_s_per_lap": 0.04150811299609081,
+          "chassis_s_per_lap": -0.03710999022162843,
+          "car_s_per_lap": 0.00439812277446238
+        },
+        "Benetton": {
+          "engine_s_per_lap": 0.02182441676382759,
+          "chassis_s_per_lap": 0.00253957979032815,
+          "car_s_per_lap": 0.02436399655415574
+        },
+        "Williams": {
+          "engine_s_per_lap": -0.01144507429220695,
+          "chassis_s_per_lap": -0.0055497641401082,
+          "car_s_per_lap": -0.01699483843231515
+        },
+        "Red Bull": {
+          "engine_s_per_lap": -0.01144507429220695,
+          "chassis_s_per_lap": 0.01212061463437497,
+          "car_s_per_lap": 0.0006755403421680236
+        }
+      }
+    },
+    {
+      "gp": "Hockenheim",
+      "weights": {
+        "engine": {
+          "power": 0.9663666090653057,
+          "torque": 1.047789472345824,
+          "energy_efficiency": 0.9948510815877408,
+          "exploitability": 1.002480652978823
+        },
+        "chassis": {
+          "aerodynamics": 1.033885815060509,
+          "balance": 0.9895338093132633,
+          "fast_corners": 1.113987163202595,
+          "slow_corners": 1.181547454392986,
+          "braking": 0.9951193716589782,
+          "traction": 0.9347296812448695
+        }
+      },
+      "reference_by_team": {
+        "Ferrari": {
+          "engine_s_per_lap": -0.01475865837788717,
+          "chassis_s_per_lap": 0.0007170600776283016,
+          "car_s_per_lap": -0.01404159830025887
+        },
+        "McLaren": {
+          "engine_s_per_lap": -0.003364869368913115,
+          "chassis_s_per_lap": -0.02024657674008713,
+          "car_s_per_lap": -0.02361144610900025
+        },
+        "Mercedes": {
+          "engine_s_per_lap": -0.01781048693432025,
+          "chassis_s_per_lap": -0.0104741696161354,
+          "car_s_per_lap": -0.02828465655045564
+        },
+        "Benetton": {
+          "engine_s_per_lap": -0.003364869368913115,
+          "chassis_s_per_lap": 0.007451578579637103,
+          "car_s_per_lap": 0.004086709210723988
+        },
+        "Williams": {
+          "engine_s_per_lap": 0.01475865837788717,
+          "chassis_s_per_lap": 0.02721149932218089,
+          "car_s_per_lap": 0.04197015770006807
+        },
+        "Red Bull": {
+          "engine_s_per_lap": 0.01475865837788717,
+          "chassis_s_per_lap": 0.01667164250060306,
+          "car_s_per_lap": 0.03143030087849023
+        }
+      }
+    },
+    {
+      "gp": "Nürburgring",
+      "weights": {
+        "engine": {
+          "power": 0.9075397488834808,
+          "torque": 1.207979410010442,
+          "energy_efficiency": 0.9312409946569539,
+          "exploitability": 1.019858094797739
+        },
+        "chassis": {
+          "aerodynamics": 0.9745717867541391,
+          "balance": 1.00547978428949,
+          "fast_corners": 1.063488875568653,
+          "slow_corners": 1.507415881474219,
+          "braking": 1.002555350968319,
+          "traction": 1.052338035825032
+        }
+      },
+      "reference_by_team": {
+        "Ferrari": {
+          "engine_s_per_lap": -0.04236451219723518,
+          "chassis_s_per_lap": 0.04937096907622784,
+          "car_s_per_lap": 0.007006456878992665
+        },
+        "McLaren": {
+          "engine_s_per_lap": -0.03288401388784594,
+          "chassis_s_per_lap": -0.04859858431845382,
+          "car_s_per_lap": -0.08148259820629976
+        },
+        "Mercedes": {
+          "engine_s_per_lap": -0.07781135225354911,
+          "chassis_s_per_lap": 0.008069068239206315,
+          "car_s_per_lap": -0.06974228401434279
+        },
+        "Benetton": {
+          "engine_s_per_lap": -0.03288401388784594,
+          "chassis_s_per_lap": 0.009184152213568456,
+          "car_s_per_lap": -0.02369986167427748
+        },
+        "Williams": {
+          "engine_s_per_lap": 0.04236451219723518,
+          "chassis_s_per_lap": 0.05908531859992434,
+          "car_s_per_lap": 0.1014498307971595
+        },
+        "Red Bull": {
+          "engine_s_per_lap": 0.04236451219723518,
+          "chassis_s_per_lap": 0.03661607568346736,
+          "car_s_per_lap": 0.07898058788070254
+        }
+      }
+    },
+    {
+      "gp": "Zandvoort",
+      "weights": {
+        "engine": {
+          "power": 0.7106805794876895,
+          "torque": 1.17240215578074,
+          "energy_efficiency": 0.8021059676970863,
+          "exploitability": 1.142120583576702
+        },
+        "chassis": {
+          "aerodynamics": 1.120631312557451,
+          "balance": 1.079437253088187,
+          "fast_corners": 1.774262252769651,
+          "slow_corners": 1.070820236464437,
+          "braking": 1.037043440193232,
+          "traction": 1.14575126075748
+        }
+      },
+      "reference_by_team": {
+        "Ferrari": {
+          "engine_s_per_lap": -0.02434139208268685,
+          "chassis_s_per_lap": -0.05947341957409664,
+          "car_s_per_lap": -0.08381481165678349
+        },
+        "McLaren": {
+          "engine_s_per_lap": 0.01222876320107191,
+          "chassis_s_per_lap": 0.01161250837623072,
+          "car_s_per_lap": 0.02384127157730263
+        },
+        "Mercedes": {
+          "engine_s_per_lap": -0.1603472384345332,
+          "chassis_s_per_lap": 0.006751376109498428,
+          "car_s_per_lap": -0.1535958623250347
+        },
+        "Benetton": {
+          "engine_s_per_lap": 0.01222876320107191,
+          "chassis_s_per_lap": 0.06960247531071549,
+          "car_s_per_lap": 0.0818312385117874
+        },
+        "Williams": {
+          "engine_s_per_lap": 0.02434139208268685,
+          "chassis_s_per_lap": 0.06450139235884489,
+          "car_s_per_lap": 0.08884278444153174
+        },
+        "Red Bull": {
+          "engine_s_per_lap": 0.02434139208268685,
+          "chassis_s_per_lap": -0.07285619645052435,
+          "car_s_per_lap": -0.04851480436783751
+        }
+      }
+    },
+    {
+      "gp": "Japon",
+      "weights": {
+        "engine": {
+          "power": 0.7953483227613762,
+          "torque": 1.161623999857648,
+          "energy_efficiency": 0.7861872049853225,
+          "exploitability": 1.129992853321134
+        },
+        "chassis": {
+          "aerodynamics": 0.9478857088121926,
+          "balance": 1.112790659274977,
+          "fast_corners": 1.279699634431192,
+          "slow_corners": 0.8482969049812354,
+          "braking": 1.052596909872619,
+          "traction": 0.9687853820429618
+        }
+      },
+      "reference_by_team": {
+        "Ferrari": {
+          "engine_s_per_lap": -0.004494005752092088,
+          "chassis_s_per_lap": -0.05152142572796146,
+          "car_s_per_lap": -0.05601543148005354
+        },
+        "McLaren": {
+          "engine_s_per_lap": -0.00815845286251361,
+          "chassis_s_per_lap": -0.004441647340105798,
+          "car_s_per_lap": -0.01260010020261941
+        },
+        "Mercedes": {
+          "engine_s_per_lap": -0.1420162650864167,
+          "chassis_s_per_lap": 0.008109342263312688,
+          "car_s_per_lap": -0.133906922823104
+        },
+        "Benetton": {
+          "engine_s_per_lap": -0.00815845286251361,
+          "chassis_s_per_lap": 0.03920076750213573,
+          "car_s_per_lap": 0.03104231463962212
+        },
+        "Williams": {
+          "engine_s_per_lap": 0.004494005752092088,
+          "chassis_s_per_lap": 0.006732017132525838,
+          "car_s_per_lap": 0.01122602288461793
+        },
+        "Red Bull": {
+          "engine_s_per_lap": 0.004494005752092088,
+          "chassis_s_per_lap": -0.04523024026807262,
+          "car_s_per_lap": -0.04073623451598054
+        }
+      }
+    },
+    {
+      "gp": "Belgique",
+      "weights": {
+        "engine": {
+          "power": 0.964058355570023,
+          "torque": 0.9399961051446135,
+          "energy_efficiency": 1.00095403910712,
+          "exploitability": 1.02000043695144
+        },
+        "chassis": {
+          "aerodynamics": 1.086780680732399,
+          "balance": 1.001189181988789,
+          "fast_corners": 1.262901511824754,
+          "slow_corners": 0.8528809662950819,
+          "braking": 1.00055454324222,
+          "traction": 1.432023383017205
+        }
+      },
+      "reference_by_team": {
+        "Ferrari": {
+          "engine_s_per_lap": 0.008621729653945859,
+          "chassis_s_per_lap": 0.002144829424531237,
+          "car_s_per_lap": 0.0107665590784771
+        },
+        "McLaren": {
+          "engine_s_per_lap": 0.02338000306878481,
+          "chassis_s_per_lap": 0.06647339154657324,
+          "car_s_per_lap": 0.08985339461535805
+        },
+        "Mercedes": {
+          "engine_s_per_lap": 0.001003170516217905,
+          "chassis_s_per_lap": 0.03458773410313749,
+          "car_s_per_lap": 0.03559090461935539
+        },
+        "Benetton": {
+          "engine_s_per_lap": 0.02338000306878481,
+          "chassis_s_per_lap": 0.01767554698389245,
+          "car_s_per_lap": 0.04105555005267727
+        },
+        "Williams": {
+          "engine_s_per_lap": -0.008621729653945859,
+          "chassis_s_per_lap": 0.002781261539864834,
+          "car_s_per_lap": -0.005840468114081026
+        },
+        "Red Bull": {
+          "engine_s_per_lap": -0.008621729653945859,
+          "chassis_s_per_lap": -0.07552632478144782,
+          "car_s_per_lap": -0.08414805443539368
+        }
+      }
+    },
+    {
+      "gp": "Bahreïn",
+      "weights": {
+        "engine": {
+          "power": 1.184658515684337,
+          "torque": 0.8799523124453629,
+          "energy_efficiency": 1.123469349919366,
+          "exploitability": 0.9125596486764774
+        },
+        "chassis": {
+          "aerodynamics": 0.9218589380872728,
+          "balance": 0.9533310035203966,
+          "fast_corners": 0.508143655555677,
+          "slow_corners": 0.9085813801470047,
+          "braking": 0.9782371606171834,
+          "traction": 1.105854030881859
+        }
+      },
+      "reference_by_team": {
+        "Ferrari": {
+          "engine_s_per_lap": 0.01875930039921721,
+          "chassis_s_per_lap": 0.05280545948560036,
+          "car_s_per_lap": 0.07156475988481757
+        },
+        "McLaren": {
+          "engine_s_per_lap": -0.005716365906771366,
+          "chassis_s_per_lap": 0.01658005853017307,
+          "car_s_per_lap": 0.0108636926234017
+        },
+        "Mercedes": {
+          "engine_s_per_lap": 0.1031231808963725,
+          "chassis_s_per_lap": 0.01590889356977997,
+          "car_s_per_lap": 0.1190320744661524
+        },
+        "Benetton": {
+          "engine_s_per_lap": -0.005716365906771366,
+          "chassis_s_per_lap": -0.04386214396283827,
+          "car_s_per_lap": -0.04957850986960963
+        },
+        "Williams": {
+          "engine_s_per_lap": -0.01875930039921721,
+          "chassis_s_per_lap": -0.04584649059049876,
+          "car_s_per_lap": -0.06460579098971597
+        },
+        "Red Bull": {
+          "engine_s_per_lap": -0.01875930039921721,
+          "chassis_s_per_lap": 0.02164426317967413,
+          "car_s_per_lap": 0.002884962780456923
+        }
+      }
+    },
+    {
+      "gp": "États-Unis",
+      "weights": {
+        "engine": {
+          "power": 1.03327221736795,
+          "torque": 1.133670129272785,
+          "energy_efficiency": 0.9555702300685939,
+          "exploitability": 0.9887292256038741
+        },
+        "chassis": {
+          "aerodynamics": 0.8189939382951569,
+          "balance": 1.023472850560522,
+          "fast_corners": 0.5387321272869879,
+          "slow_corners": 1.199624956705424,
+          "braking": 1.010945936599017,
+          "traction": 1.126679444860395
+        }
+      },
+      "reference_by_team": {
+        "Ferrari": {
+          "engine_s_per_lap": -0.01344778327391092,
+          "chassis_s_per_lap": 0.07766263376798138,
+          "car_s_per_lap": 0.06421485049407047
+        },
+        "McLaren": {
+          "engine_s_per_lap": -0.04452857819365356,
+          "chassis_s_per_lap": -0.02774244241103936,
+          "car_s_per_lap": -0.07227102060469291
+        },
+        "Mercedes": {
+          "engine_s_per_lap": -0.02671138148802301,
+          "chassis_s_per_lap": 0.03202124205267434,
+          "car_s_per_lap": 0.005309860564651325
+        },
+        "Benetton": {
+          "engine_s_per_lap": -0.04452857819365356,
+          "chassis_s_per_lap": -0.0267734897046664,
+          "car_s_per_lap": -0.07130206789831996
+        },
+        "Williams": {
+          "engine_s_per_lap": 0.01344778327391092,
+          "chassis_s_per_lap": -0.01041097048632673,
+          "car_s_per_lap": 0.003036812787584187
+        },
+        "Red Bull": {
+          "engine_s_per_lap": 0.01344778327391092,
+          "chassis_s_per_lap": 0.03532073228531974,
+          "car_s_per_lap": 0.04876851555923066
+        }
+      }
+    },
+    {
+      "gp": "Chine",
+      "weights": {
+        "engine": {
+          "power": 1.089178474866834,
+          "torque": 1.120708841904882,
+          "energy_efficiency": 0.9899457480835381,
+          "exploitability": 0.9594244609810993
+        },
+        "chassis": {
+          "aerodynamics": 0.7819426028533786,
+          "balance": 1.008143033268178,
+          "fast_corners": 0.3551090915562318,
+          "slow_corners": 1.236314333627184,
+          "braking": 1.003797285960107,
+          "traction": 1.125706206182235
+        }
+      },
+      "reference_by_team": {
+        "Ferrari": {
+          "engine_s_per_lap": -0.0124103308280973,
+          "chassis_s_per_lap": 0.1003114162293081,
+          "car_s_per_lap": 0.08790108540121078
+        },
+        "McLaren": {
+          "engine_s_per_lap": -0.05210342154141578,
+          "chassis_s_per_lap": -0.03368085578597479,
+          "car_s_per_lap": -0.08578427732739057
+        },
+        "Mercedes": {
+          "engine_s_per_lap": -0.0002018159871218279,
+          "chassis_s_per_lap": 0.03481093506369275,
+          "car_s_per_lap": 0.03460911907657092
+        },
+        "Benetton": {
+          "engine_s_per_lap": -0.05210342154141578,
+          "chassis_s_per_lap": -0.0422487763989076,
+          "car_s_per_lap": -0.09435219794032337
+        },
+        "Williams": {
+          "engine_s_per_lap": 0.0124103308280973,
+          "chassis_s_per_lap": -0.01986622109381402,
+          "car_s_per_lap": -0.007455890265716717
+        },
+        "Red Bull": {
+          "engine_s_per_lap": 0.0124103308280973,
+          "chassis_s_per_lap": 0.05374416387420957,
+          "car_s_per_lap": 0.06615449470230687
+        }
+      }
+    }
+  ]
+}
