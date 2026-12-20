@@ -162,3 +162,9 @@ fixtures synthétiques de QA uniquement. Ce test prouve le raccordement des
 
 La régression générale V86 du même commit (run 50672438443) était encore en
 cours au dernier contrôle. Le cumul reste à 71 %, delta +0 point.
+
+
+La régression globale V86 du même commit est également verte :
+run GitHub Actions 50672438443, conclusion success, commit testé
+`6ff5b92cc63ac8af4b8148d9b03cd7f262c2f413`. Le test de saison 18 GP V127
+et la régression globale sont tous deux validés.
