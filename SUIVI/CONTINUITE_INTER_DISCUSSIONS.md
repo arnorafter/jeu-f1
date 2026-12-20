@@ -387,3 +387,18 @@ La source `Geometrie_portions_F1_v2_audit_et_segments.xlsx` est maintenant réel
 **Validation :** GitHub Actions [run 50684801729](https://github.com/arnorafter/jeu-f1/actions/runs/50684801729), **227 tests réussis en 21,01 s**, commit testé `10fd646816cca9e274e90a5dca8441ba3b80de57`. Render déploiement `dep-dck4s35t4t2c738tf160` confirmé **live** sur ce commit.
 
 **Avancement global maintenu à 71 %, delta +0 point.** La géométrie détaillée et la première ventilation basée sur les distances sont désormais raccordées ; les vitesses de catégorie restent provisoires, et la chaîne réglages/pilote/stratégies doit encore être raccordée et validée.
+
+
+## Audit de calibration télémétrique V134 — 20 décembre 2026, 22h56 (Europe/Paris)
+
+Après le raccordement des 1 350 portions, la calibration des vitesses a été auditée avant toute modification du modèle.
+
+- Le classeur `Calibration_empirique_F1_donnees_reelles_v2.xlsx` recense 16 circuits avec indicateurs télémétriques : 13 avec car_data brut, 3 avec mesures agrégées seulement (Bahreïn, Silverstone, Spa). Hockenheim et Nürburgring n'ont pas de télémétrie continue.
+- Les corrélations géométrie/mesure sont trop faibles pour transformer directement la géométrie en freinage/traction : freinage distance r=0,111 (13 circuits), frein actif temps r=-0,028 (16), pleine charge distance r=-0,385 (13).
+- Un ajustement exploratoire à quatre vitesses constantes sur les 16 ancres qualification, avec cible meilleur tour 2024 −1,000 s, produit RMSE 5,602 s, MAE 5,086 s et erreur maximale 11,019 s. Il est **rejeté**, non injecté dans le jeu.
+- Les vitesses V132 restent donc provisoires et inchangées. Aucun coefficient moteur/châssis, aucune règle de course et aucun seuil de rayon n'ont été modifiés.
+- V134 expose cet audit dans l'API `GET /api/new-game/calibration-evidence` et dans Nouvelle partie. Le readiness reste verrouillé et aucune simulation n'a été lancée.
+
+**Validation :** GitHub Actions [run 50685150475](https://github.com/arnorafter/jeu-f1/actions/runs/50685150475), **232 tests réussis en 19,44 s**. Render déploiement `dep-dck4tdsamepc73815cb0` confirmé **live** sur le commit `c6e294871a5f24f56107869b91a03d1c1b6a8525`.
+
+**Avancement global : 71 %, delta +0.** La prochaine étape est l'alignement des positions/vitesses GPS réelles avec les portions géométriques, puis la validation sur plusieurs circuits indépendants. Aucun coefficient ne sera remplacé sur la base d'un ajustement global qui échoue.
