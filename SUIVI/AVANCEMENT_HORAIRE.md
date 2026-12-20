@@ -454,3 +454,29 @@ V107 et V108 sont validés dans le même lot de régression : classement complet
 Le flux moteur → export automatique → interface reste le chantier technique prioritaire. Aucun hébergement HTTPS public n'est déclaré actif à cette étape.
 
 **Cumul global conservé : 66 % · delta : +0 point.**
+
+
+## Relevé de développement — 20 décembre 2026, 19h00
+
+**Cumul global conservé : 66 % · delta : +0 point.**
+
+### V109 — pont d'export moteur → interface
+- Création d'un adaptateur réutilisable qui accepte un véritable objet de saison V103.
+- Sérialisation par le contrat officiel V104, sans recalcul des classements ou des points.
+- Écriture JSON UTF-8 atomique : l'interface ne peut pas lire un fichier partiellement écrit.
+- Rejet des données incohérentes avant remplacement ; un export antérieur reste intact en cas d'erreur.
+- Trois tests ciblés couvrent l'export, le rejet d'extension incorrecte et la protection d'un export existant.
+
+Limite : ce pont doit encore être appelé par un flux de partie / orchestrateur réel. Aucun plan de saison de jeu inédit n'est inventé et aucune synchronisation serveur n'est prétendue.
+
+La CI globale est configurée pour inclure V109 ; résultat à confirmer.
+
+Commits :
+- [5904d12](https://github.com/arnorafter/jeu-f1/commit/5904d129420d4bb5c778fc38af469bcfd74f358f) — export atomique.
+- [c0d57de](https://github.com/arnorafter/jeu-f1/commit/c0d57de7a0dee9ab7a3ff2f27337b7a08e864f8f) — tests.
+- [a393858](https://github.com/arnorafter/jeu-f1/commit/a393858b364c1ebcc8d42b548f6f0f20199b589b) — documentation.
+- CI : [78b1371](https://github.com/arnorafter/jeu-f1/commit/78b13713ef41df6df73ca2ba243dba277eff43d2).
+
+| Date/heure | Cumul | Delta | Chantier / preuve |
+|---|---:|---:|---|
+| 20/12/2026 19h00 | 66 % | +0 pt | V109 export moteur → JSON UI ; CI en cours |
