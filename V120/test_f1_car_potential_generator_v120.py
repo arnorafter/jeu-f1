@@ -6,6 +6,7 @@ from V120.f1_car_potential_generator_v120 import (
     build_car_potential_matrix_v120,
     calculate_team_gp_car_potential_v120,
     get_team_car_potential_v120,
+    get_gp_car_potential_v120,
     load_car_potential_calibration_v120,
 )
 
@@ -49,6 +50,18 @@ class V120CarPotentialTests(unittest.TestCase):
                 )
                 self.assertAlmostEqual(
                     v92.total_gain_s_per_lap, v120["car_gain_s_per_lap"], places=12
+                )
+
+    def test_per_gp_lookup_returns_all_six_approved_teams(self):
+        for gp in OFFICIAL_GPS:
+            values = get_gp_car_potential_v120(gp)
+            self.assertEqual(set(values), set(OFFICIAL_TEAMS))
+            for team in OFFICIAL_TEAMS:
+                expected = calculate_team_gp_car_potential_v120(team, gp)
+                self.assertAlmostEqual(
+                    values[team]["car_gain_s_per_lap"],
+                    expected["car_gain_s_per_lap"],
+                    places=12,
                 )
 
     def test_selected_team_returns_all_18_gps_in_order(self):
