@@ -21,3 +21,18 @@ result = simulate_integrated_race_v91(prepared.cars, race_config)
 ## Validation
 
 Les tests vérifient les totaux de notes, la moyenne unitaire des poids sur les 18 GP, la reproduction des 108 potentiels du classeur (onglet « Écarts par GP »), le sens du signe et l'absence de mutation de la grille source. Cela valide le raccordement arithmétique, pas les paramètres physiques exploratoires V40/V41 ni l'ensemble du jeu jouable.
+
+
+## Source de vérité V120 (raccordement 20/12/2026)
+
+Le calcul V92 consomme désormais directement le JSON approuvé et figé V120
+(`V120/car_potential_calibration_v120.json`) au lieu de recalculer la matrice
+à partir d'une seconde copie de constantes. Le chargement par GP récupère les
+six valeurs d'écurie en une seule lecture, puis applique chaque gain une seule
+fois à `base_lap_time_s`.
+
+Le test croisé V120 vérifie les 108 cellules (18 GP × 6 équipes) entre l'ancien
+adaptateur V92 et le classeur V120 avant raccordement ; les tests régressifs
+valident ensuite que V92 utilise bien le même résultat. V103 et V127 passent
+par cet adaptateur. Les constantes historiques exportées par V92 sont
+conservées pour compatibilité, mais ne sont plus la source de calcul.
