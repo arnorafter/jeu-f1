@@ -321,3 +321,16 @@ Le premier test avait échoué uniquement sur l'assertion de départs constructe
 |---|---:|---:|---|
 | 20/12/2026 17h48 | 66 % | +0 pt | Saison 18 GP validée : 96 tests, run 50647843706 |
 | 20/12/2026 17h55 | 66 % | +0 pt | V104 contrat JSON interface ajouté ; CI e599891 à confirmer |
+
+
+### Validation V104 — 20 décembre 2026, 18h00 (Europe/Paris)
+
+La régression globale sur le commit `e59989187c132e5b7488b2aaeeb20edfbf064151` est terminée avec succès : **99 tests réussis** en 1,02 s. [Voir le run 50647944050](https://github.com/arnorafter/jeu-f1/actions/runs/50647944050).
+
+V104 est donc validé. Le contrat JSON expose les classements par manche, les championnats pilotes et constructeurs, les points, les arrêts et les tours/transitions Safety Car. Les tests confirment la cohérence des données, la sérialisation déterministe, le aller-retour JSON et le rejet de traces incohérentes.
+
+**Cumul global conservé : 66 % · delta : +0 point.** V104 constitue la couche de données pour l'interface, pas encore l'interface graphique elle-même.
+
+| Date/heure | Cumul | Delta | Chantier / preuve |
+|---|---:|---:|---|
+| 20/12/2026 18h00 | 66 % | +0 pt | V104 validé : 99 tests réussis, run 50647944050 |
