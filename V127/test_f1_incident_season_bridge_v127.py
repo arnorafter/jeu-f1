@@ -106,5 +106,60 @@ class V127IncidentSeasonBridgeTests(unittest.TestCase):
             )
 
 
+    def test_all_18_approved_rounds_flow_through_incident_to_championship_pipeline(self):
+        cars = official_cars()
+        gps = (
+            "Abu Dhabi", "Mexico", "Canada", "Brazil", "Australia",
+            "Great Britain", "Monza", "Imola", "Barcelona-Catalunya",
+            "Red Bull Ring", "Hockenheim", "Nürburgring", "Zandvoort",
+            "Suzuka", "Spa-Francorchamps", "Sakhir", "Austin", "Shanghai",
+        )
+        plans = []
+        for index, gp in enumerate(gps):
+            trigger_lap = 2 + (index % 3)
+            cfg = RaceConfigV91(
+                race_laps=5,
+                circuit=CircuitProfile(f"{gp} QA profile", 5.0),
+                weather=Weather(air_temp_c=22.0, track_temp_c=30.0),
+                pit_lane_loss_s=18.0,
+                safety_car_laps=(),
+                pit_plans=tuple(PitPlanV91(2, car.car_id, "Soft") for car in cars),
+                seed=20261220 + index,
+            )
+
+            def source(context, gp=gp, trigger_lap=trigger_lap):
+                if context.lap == trigger_lap:
+                    return (IncidentObservationV127(
+                        f"{gp}-qa-incident-{trigger_lap}",
+                        trigger_lap,
+                        "qa-only-incident",
+                        ("CAR-01",),
+                    ),)
+                return ()
+
+            def policy(context, gp=gp, trigger_lap=trigger_lap):
+                active = context.race_state.lap == trigger_lap
+                incident_ids = (f"{gp}-qa-incident-{trigger_lap}",) if active else ()
+                return SafetyCarDecisionV127(
+                    active, "18-round QA fixture only", incident_ids
+                )
+
+            plans.append(GrandPrixPlanV127(gp, cars, cfg, source, policy))
+
+        result = run_incident_driven_season_v127(tuple(plans))
+        self.assertEqual(result.championship.completed_grands_prix, 18)
+        self.assertEqual(result.championship.grand_prix, gps)
+        self.assertEqual(len(result.classified_races), 18)
+        self.assertEqual(len(result.incident_results), 18)
+        self.assertEqual(len(result.championship.drivers), 18)
+        self.assertEqual(len(result.championship.teams), 6)
+        self.assertTrue(all(len(item.race.physics_ledger) == 5 * 18
+                            for item in result.incident_results))
+        self.assertEqual(
+            sum(row.points for row in result.championship.drivers),
+            sum(row.points for row in result.championship.teams),
+        )
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
