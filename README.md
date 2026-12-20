@@ -74,9 +74,9 @@ La version additive [V110](V110/README_V110.md) réunit en un seul appel l'exéc
 La livraison additive [V111](V111/README_V111.md) ajoute un serveur web Python sans dépendance applicative, sert l'interface PWA et expose les routes de santé et de lecture du dernier export de championnat. L'interface V105 interroge désormais cette API au démarrage et le service worker ne met pas les réponses API en cache. Le blueprint [Render](render.yaml) décrit le service hébergé. Cette livraison est en lecture seule et n'inclut pas encore la création de partie ni le stockage durable.
 
 
-### Déploiement Render
+### Déploiement Render — actif
 
-L'autorisation d'accès au dépôt privé GitHub a été réalisée côté utilisateur. Le blueprint `render.yaml` est présent. Le statut du service hébergé et son endpoint de santé doivent être vérifiés avant de considérer le déploiement HTTPS comme actif ; aucune intervention humaine supplémentaire n'est actuellement demandée dans le cadre du développement du jeu.
+Le service web F1 est déployé et actif sur [https://jeu-f1-manager-j9um.onrender.com](https://jeu-f1-manager-j9um.onrender.com). Il suit le dépôt privé `arnorafter/jeu-f1`, branche `main`, avec auto-déploiement activé. Le dernier déploiement vérifié est le commit `40ea827f40d9f84e6ef406f202b56bac3ab44fd8` ; Render confirme le build et le déploiement réussis, avec contrôles de santé `/api/health` répétés. Le build restaure les dépendances historiques depuis l'archive versionnée via V116. Aucune intervention humaine supplémentaire n'est attendue.
 
 
 ## Validation stricte de l'API du tableau de bord
