@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "V126/**"
+      - "data/f1-legacy-reference-inventory-v126.json"
       - "V101/**"
       - "V91/**"
       - "F1_Race_Physics_V57_research_package.zip"
