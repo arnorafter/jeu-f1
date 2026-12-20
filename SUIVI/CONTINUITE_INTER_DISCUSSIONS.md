@@ -196,3 +196,14 @@ Détail de la dernière exécution V127 : run 50672438426, **27 tests réussis e
 - Précision de version : le contrat d'injection d'incidents/Safety Car actuellement présent est **V126** ; il ne s'agit pas de V128. Il impose toujours une source d'incidents et une politique fournies explicitement par l'appelant.
 - Aucun critère de déclenchement, seuil, taux, durée ou règle de production Safety Car n'est activé. Les scénarios historiques et synthétiques restent limités à la QA.
 - Aucun code ni règle sportive n'a été modifié dans ce relevé. La prochaine livraison de fond doit traiter une entrée chronométrage/week-end déjà spécifiée et testable, sans inventer les paramètres manquants.
+
+
+## Synchronisation horaire — 20 décembre 2026, 21h35 (Europe/Paris)
+
+- Tête de départ vérifiée : `6b332bf27be461a2ba47feb8c2a1ab6fe75287e8`. Trois commits de ce cycle ont ensuite été ajoutés sur `main`, sans divergence.
+- V113 : retrait du panneau doublon « Potentiel statique moteur / châssis » et du chargeur API devenu inutilisé. Un seul panneau de potentiel V120 reste affiché dans l'écran Nouvelle partie.
+- V111 : le test de route vérifie maintenant l'unicité de la section et de l'appel API, ainsi que l'absence des anciens identifiants DOM.
+- Commits : `3a96a989011cefa19779dacf4476b72d41212499` (UI), `5a77fa38593d98f7343eafc4a71d75513acd2615` (test), `d54d96f5da14681cbaa7c3cb740658599801f0a7` (note V113).
+- Les fichiers ont été relus après commit. Le workflow GitHub Actions n'a pas encore retourné de run associé au commit de test ; ne pas annoncer la CI comme verte tant que le résultat n'est pas disponible.
+- Aucun calcul ni règle sportive n'a changé. Avancement global maintenu à 71 %, delta +0 point.
+- Prochaine action : confirmer la régression V86 V111/V113, puis raccorder les entrées de création de saison aux plans GP V127 sans inventer les paramètres de course absents.
