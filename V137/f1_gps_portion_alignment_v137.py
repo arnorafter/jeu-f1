@@ -74,17 +74,6 @@ def _fit_similarity(source: Sequence[Point], target: Sequence[Point], mirror: bo
     cosine, sine = math.cos(theta), math.sin(theta)
     translation_x = tx - scale * (cosine * sx - sine * sy)
     translation_y = ty - scale * (sine * sx + cosine * sy)
-    squared_error = 0.0
-    for x0, y0 in transformed_source:
-        x = scale * (cosine * x0 - sine * y0) + translation_x
-        y = scale * (sine * x0 + cosine * y0) + translation_y
-        nearest = min(
-            ((x - u) ** 2 + (y - v) ** 2 for u, v in target),
-            default=0.0,
-        )
-        # The nearest-point score is used only as a conservative tie-breaker;
-        # the primary residual is the corresponding-point Procrustes residual.
-        squared_error += nearest
     corresponding_error = 0.0
     for (x0, y0), (u, v) in zip(transformed_source, target):
         x = scale * (cosine * x0 - sine * y0) + translation_x
@@ -92,7 +81,6 @@ def _fit_similarity(source: Sequence[Point], target: Sequence[Point], mirror: bo
         corresponding_error += (x - u) ** 2 + (y - v) ** 2
     return {
         "rmse_m": math.sqrt(corresponding_error / n),
-        "nearest_rmse_m": math.sqrt(squared_error / n),
         "scale": scale,
         "rotation_rad": theta,
         "translation_x_m": translation_x,
@@ -163,8 +151,6 @@ def build_point_to_portion_map_v137(
             if index == end:
                 break
             index = (index + 1) % point_count
-        if sum(1 for _ in ()) != 0:
-            raise AssertionError("unreachable")
     if any(index < 0 for index in mapping):
         raise ValueError("Portion mapping leaves one or more source points unassigned")
     return tuple(mapping)
