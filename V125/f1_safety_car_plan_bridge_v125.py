@@ -37,6 +37,7 @@ def build_historical_safety_car_plan_v125(
     config: RaceConfigV91,
     selected_window: SafetyCarWindowV124 | Mapping[str, Any],
     *,
+    queue_lap: int,
     release_lapped_cars: bool,
 ) -> HistoricalSafetyCarPlanV125:
     """Convert one explicitly selected V124 window into an executable V98 plan.
@@ -46,7 +47,9 @@ def build_historical_safety_car_plan_v125(
     race lap cannot be represented by the existing validated V98 sequence and
     is rejected rather than approximated.
     """
-    if not isinstance(release_lapped_cars, bool):
+    if type(queue_lap) is not int:
+        raise ValueError("V125 requires an explicit integer queue_lap decision")
+    if type(release_lapped_cars) is not bool:
         raise ValueError("V125 requires an explicit boolean release-lapped-cars decision")
     window = (
         selected_window if isinstance(selected_window, SafetyCarWindowV124)
@@ -58,7 +61,7 @@ def build_historical_safety_car_plan_v125(
     interval.validate(config.race_laps)
 
     deploy = window.start_lap
-    queue = deploy + 1
+    queue = queue_lap
     call_in = window.end_lap
     restart = call_in + 1
     if not (deploy < queue < call_in < restart <= config.race_laps):
@@ -89,6 +92,7 @@ def attach_historical_safety_car_to_gp_v125(
     grand_prix_plan,
     selected_window: SafetyCarWindowV124 | Mapping[str, Any],
     *,
+    queue_lap: int,
     release_lapped_cars: bool,
 ):
     """Return a V103 GrandPrixPlanV103 carrying the selected historical SC plan."""
@@ -97,6 +101,7 @@ def attach_historical_safety_car_to_gp_v125(
         raise ValueError("V125 requires an existing V103 GrandPrixPlanV103")
     prepared = build_historical_safety_car_plan_v125(
         grand_prix_plan.config, selected_window,
+        queue_lap=queue_lap,
         release_lapped_cars=release_lapped_cars,
     )
     return replace(
