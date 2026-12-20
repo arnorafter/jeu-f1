@@ -91,6 +91,9 @@ class V111WebServiceTests(unittest.TestCase):
             self.assertIn("F1 Manager — Nouvelle partie", html)
             self.assertIn("Enregistrer ma configuration", html)
             self.assertIn("Benetton", html)
+            self.assertIn("api/new-game/roster", html)
+            self.assertIn("api/new-game/circuits", html)
+            self.assertIn("tyre_management", html)
 
     def test_official_roster_endpoint_reads_committed_historical_archive(self):
         with urlopen(self.base + "/api/new-game/roster") as response:
