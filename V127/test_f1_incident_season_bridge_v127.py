@@ -1,11 +1,14 @@
 import csv
 import unittest
 from pathlib import Path
+from dataclasses import replace
 
 from f1_driver_ai_v51 import DriverProfileV51
 from f1_integrated_race_engine_v91 import RaceCarV91, RaceConfigV91, PitPlanV91
 from f1_race_physics_v40 import CircuitProfile, Weather
-from f1_incident_driven_safety_car_v126 import IncidentObservationV126, SafetyCarDecisionV126
+from f1_incident_physical_context_v127 import (
+    IncidentObservationV127, SafetyCarDecisionV127, SafetyCarPolicyContextV127,
+)
 from f1_season_incident_bridge_v127 import (
     GrandPrixPlanV127, run_incident_driven_season_v127,
     simulate_classified_incident_race_v127,
@@ -38,24 +41,27 @@ def plan(gp, cars, *, trigger_lap=3):
         pit_plans=tuple(PitPlanV91(2, car.car_id, "Soft") for car in cars),
         seed=20261220,
     )
-    def source(lap, standings, ledger, pit_events):
-        if lap == trigger_lap:
-            return (IncidentObservationV126(f"{gp}-incident-{lap}", lap, "car-stopped", ("CAR-01",)),)
+    def source(context):
+        if context.lap == trigger_lap:
+            return (IncidentObservationV127(
+                f"{gp}-incident-{trigger_lap}", trigger_lap, "car-stopped", ("CAR-01",)
+            ),)
         return ()
-    def policy(context):
-        active = context.lap == trigger_lap
+    def policy(context: SafetyCarPolicyContextV127):
+        active = context.race_state.lap == trigger_lap
         incident_ids = (f"{gp}-incident-{trigger_lap}",) if active else ()
-        return SafetyCarDecisionV126(active, "explicit-test-policy", incident_ids)
+        return SafetyCarDecisionV127(active, "explicit-test-policy", incident_ids)
     return GrandPrixPlanV127(gp, cars, cfg, source, policy)
 
 
 class V127IncidentSeasonBridgeTests(unittest.TestCase):
     def test_incident_driven_race_flows_through_frozen_v95_points(self):
         cars = official_cars()
+        p = plan("Abu Dhabi", cars)
         result = simulate_classified_incident_race_v127(
-            cars, plan("Abu Dhabi", cars).config, "Abu Dhabi",
-            incident_source=plan("Abu Dhabi", cars).incident_source,
-            safety_car_policy=plan("Abu Dhabi", cars).safety_car_policy,
+            cars, p.config, "Abu Dhabi",
+            incident_source=p.incident_source,
+            safety_car_policy=p.safety_car_policy,
         )
         self.assertEqual(len(result.classified.classification), 18)
         self.assertEqual(tuple(x.points for x in result.classified.classification[:6]),
@@ -66,7 +72,9 @@ class V127IncidentSeasonBridgeTests(unittest.TestCase):
 
     def test_two_rounds_aggregate_both_championships(self):
         cars = official_cars()
-        result = run_incident_driven_season_v127((plan("Abu Dhabi", cars), plan("Monza", cars, trigger_lap=4)))
+        result = run_incident_driven_season_v127((
+            plan("Abu Dhabi", cars), plan("Monza", cars, trigger_lap=4)
+        ))
         self.assertEqual(result.championship.completed_grands_prix, 2)
         self.assertEqual(result.championship.grand_prix, ("Abu Dhabi", "Monza"))
         self.assertEqual(len(result.classified_races), 2)
@@ -81,17 +89,21 @@ class V127IncidentSeasonBridgeTests(unittest.TestCase):
         cars = official_cars()
         with self.assertRaisesRegex(ValueError, "duplicate Grand Prix"):
             run_incident_driven_season_v127((plan("Monza", cars), plan("Monza", cars)))
-        from dataclasses import replace
         changed = list(cars)
         changed[-1] = replace(changed[-1], profile=replace(changed[-1].profile, team="Ferrari"))
         with self.assertRaisesRegex(ValueError, "roster differs"):
-            run_incident_driven_season_v127((plan("Abu Dhabi", cars), plan("Monza", tuple(changed))))
+            run_incident_driven_season_v127((
+                plan("Abu Dhabi", cars), plan("Monza", tuple(changed))
+            ))
 
     def test_requires_explicit_incident_source_and_policy(self):
         cars = official_cars()
+        p = plan("Abu Dhabi", cars)
         with self.assertRaises(TypeError):
-            simulate_classified_incident_race_v127(cars, plan("Abu Dhabi", cars).config, "Abu Dhabi",
-                                                    incident_source=None, safety_car_policy=lambda c: SafetyCarDecisionV126(False, "no"))
+            simulate_classified_incident_race_v127(
+                cars, p.config, "Abu Dhabi",
+                incident_source=None, safety_car_policy=p.safety_car_policy,
+            )
 
 
 if __name__ == "__main__":
