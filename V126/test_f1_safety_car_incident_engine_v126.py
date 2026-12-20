@@ -5,7 +5,7 @@ from pathlib import Path
 from f1_driver_ai_v51 import DriverProfileV51
 from f1_integrated_race_engine_v91 import RaceCarV91, RaceConfigV91, PitPlanV91
 from f1_race_physics_v40 import CircuitProfile, Weather
-from f1_safety_car_incident_engine_v126 import (
+from f1_incident_driven_safety_car_v126 import (
     IncidentObservationV126,
     SafetyCarDecisionV126,
     run_incident_driven_race_v126,
