@@ -120,6 +120,7 @@ class V111WebServiceTests(unittest.TestCase):
         with urlopen(self.base + "/api/new-game/legacy-reference") as response:
             data = json.load(response)
         self.assertEqual(data["historical_record_count"], 40)
+        self.assertEqual(data["timed_lap_count"], 39)
         self.assertEqual(data["missing_lap_time_count"], 1)
         self.assertEqual(data["usage_policy"], "read_only_reference_only_no_calendar_or_physics_changes")
         refs = {row["gp"]: row for row in data["references"]}
