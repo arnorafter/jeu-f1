@@ -1590,3 +1590,24 @@ Le test traverse les 18 GP avec des fixtures et callbacks QA déterministes. Il 
 | Date/heure Europe/Paris | Cumul | Delta | Chantier / preuve |
 |---|---:|---:|---|
 | 20/12/2026 21h51 | 71 % | +0 pt | V128 Nouvelle partie → V127 dynamique ; V86 195/195 success ; Render 6edceee live |
+
+
+## Audit des sources V129 — 20 décembre 2026, 21h03 (Europe/Paris)
+
+Livraison d'un inventaire automatisé et consultable depuis l'écran Nouvelle partie :
+- Module V129 : sources, niveaux de preuve et limites par catégorie et par GP.
+- API GET /api/new-game/source-audit ; panneau ajouté à l'écran Nouvelle partie.
+- V120 : 108 cellules moteur/châssis approuvées.
+- V115 : 18 profils géométriques simplifiés, sans distances de course.
+- V123 : références descriptives 2024 sur 16/18 GP ; Hockenheim et Nürburgring sans référence 2024.
+- Les données historiques de chronos, tours, relais, pneus, stands et météo restent « référence uniquement ». Elles ne sont jamais injectées dans les paramètres de course.
+- Manquants : chrono de base et conversion pilote/voiture, distances/tours du jeu, carburant, optima des huit réglages, politique de production incidents/Safety Car.
+- Aucun paramètre ni coefficient validé n'a été modifié ; aucune simulation lancée.
+
+**Validation :** [GitHub Actions V86 run 50679407104](https://github.com/arnorafter/jeu-f1/actions/runs/50679407104), **199/199 tests réussis**, 18,55 s, commit `4103e0f0904e35fcc8b08e7db6fa2c8a513dbba7`. Render déployé live sur ce commit ; compilation V128/V129 incluse.
+
+**Avancement : 71 % · delta +0 point.** Le contrôle des sources est livré, mais il ne lève pas les manques de calibration nécessaires à une saison réelle.
+
+| Date/heure Europe/Paris | Cumul | Delta | Chantier / preuve |
+|---|---:|---:|---|
+| 20/12/2026 21h03 | 71 % | +0 pt | V129 audit sources + API/UI ; V86 run 50679407104 : 199/199 success ; Render 4103e0f live |
