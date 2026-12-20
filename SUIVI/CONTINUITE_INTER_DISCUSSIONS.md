@@ -174,3 +174,15 @@ Détail de la dernière exécution V127 : run 50672438426, **27 tests réussis e
 0,40 s**. La régression globale V86 du même commit est également verte
 (run 50672438443). Le commit de code et test validé est
 `6ff5b92cc63ac8af4b8148d9b03cd7f262c2f413`.
+
+
+
+## Confirmation finale du cycle QA 18 GP — 20 décembre 2026, 20h56
+
+- Le test V127 des 18 manches canoniques du calendrier V92 est vert : GitHub Actions run 50672438426, **27 tests réussis**, 0,40 s, commit testé `6ff5b92cc63ac8af4b8148d9b03cd7f262c2f413`.
+- La régression générale V86 est également verte : run 50672438443, **186 tests réussis**, 15,81 s, même commit.
+- Le test 18 GP utilise des profils synthétiques QA de 5 tours par manche. Il vérifie l'orchestration, les classements, les 18 pilotes, les 6 équipes et l'égalité des totaux de points. Il ne constitue pas encore une simulation de 18 courses aux distances réelles et ne certifie pas les géométries réelles.
+- La version de code V127 (contexte physique + pont saison) est déjà déployée live sur Render au commit `d58a78feff1f67cb667c66d319fd01d25002eb87`. Les commits ultérieurs du cycle sont des tests et des mises à jour de suivi ; le déploiement automatique correspondant est encore en file d'attente au dernier contrôle.
+- Avancement global maintenu à **71 %**, delta **+0 point** : les interfaces de contexte et l'orchestration 18 manches sont validées, mais le générateur d'incidents et les critères de décision Safety Car de production ne sont pas définis/validés.
+
+À toute reprise dans une autre discussion, commencer par ce fichier et le tableau de bord, vérifier la tête actuelle de `main`, puis les derniers statuts CI et Render. La prochaine étape de fond est le raccordement des entrées Nouvelle partie aux plans GP V127, puis la conception séparée des règles de production avec validation explicite. Les scénarios historiques et QA ne doivent jamais être rejoués dans une partie.
