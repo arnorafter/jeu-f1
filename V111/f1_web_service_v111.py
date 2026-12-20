@@ -117,6 +117,15 @@ class F1Handler(SimpleHTTPRequestHandler):
                     "message": "All 18 race plans passed validation. No simulation was started.",
                 }
             else:
+                from V118.f1_new_game_readiness_v118 import build_new_game_readiness_v118
+                readiness = build_new_game_readiness_v118()
+                if not readiness["ready_for_simulation"]:
+                    return self._json(423, {
+                        "error": "season_not_ready",
+                        "missing_categories": readiness["missing_categories"],
+                        "partial_categories": readiness["partial_categories"],
+                        "message": readiness["message"],
+                    })
                 from V119.f1_season_launcher_v119 import launch_season_v119
                 launched = launch_season_v119(payload, SEASON_FILE)
                 result = {key: launched[key] for key in (
