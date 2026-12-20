@@ -18,6 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 from V114.f1_new_game_setup_v114 import OFFICIAL_TEAMS, load_official_roster_v114, validate_new_game_draft_v114
+from V115.f1_simplified_circuit_geometry_v115 import load_simplified_circuit_geometry_v115
 
 WEB_ROOT = ROOT / "V105"
 SEASON_FILE = Path(os.environ.get("F1_SEASON_FILE", str(ROOT / "V111" / "data" / "season.json")))
@@ -117,6 +118,15 @@ class F1Handler(SimpleHTTPRequestHandler):
             self.end_headers()
             self.wfile.write(body)
             return
+        if path == "/api/new-game/circuits":
+            try:
+                circuits = load_simplified_circuit_geometry_v115()
+            except (OSError, ValueError, json.JSONDecodeError) as error:
+                return self._json(503, {"error": "circuit_geometry_unavailable", "message": str(error)})
+            return self._json(200, {
+                "profile_scope": "geometry_only_not_race_calibration",
+                "circuit_count": len(circuits), "circuits": list(circuits),
+            })
         if path == "/api/new-game/roster":
             try:
                 roster = load_official_roster_v114()
