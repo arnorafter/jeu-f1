@@ -41,3 +41,24 @@ Les tests couvrent l'appel par tour, la transmission du classement précédent,
 l'effet réel du drapeau Safety Car dans le journal physique des 18 voitures,
 la validation des références d'incident et l'absence de mutation de la
 configuration source.
+
+
+## Inventaire historique complémentaire — sous-périmètre séparé
+
+Le même répertoire V126 contient aussi un validateur distinct des références
+historiques de qualifications Hockenheim 2019 et Nürburgring 2020, ainsi que
+des deux vues Monaco 2024. Ce validateur ne participe pas à la génération
+d'incidents ni à la décision Safety Car.
+
+- Hockenheim 2019 : 20 lignes de qualifications.
+- Nürburgring 2020 : 20 lignes de qualifications.
+- Monaco 2024 : les deux vues proviennent d'un même fonds source ; elles ne
+  doivent pas être comptées comme deux sources indépendantes.
+- Monaco reste hors du calendrier approuvé de 18 GP.
+- Les sources ne fournissent ni secteurs ni télémétrie continue ; les temps
+  manquants restent nuls.
+- Aucune calibration physique, modification de règle ou de coefficient n'est
+  autorisée à partir de ces données.
+
+Les tests du contrat incidents/Safety Car et ceux de l'inventaire historique
+sont séparés. Le workflow commun V126 valide actuellement 12 tests au total.
