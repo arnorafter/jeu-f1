@@ -60,18 +60,14 @@ def _request_json(url: str, *, opener=urllib.request.urlopen,
 
 def _paged_fetch(endpoint: str, filters: dict[str, Any], *,
                  fetch_json: Callable[[str], list[dict[str, Any]]]) -> list[dict[str, Any]]:
-    rows: list[dict[str, Any]] = []
-    offset = 0
-    while True:
-        params = dict(filters)
-        params.update({"limit": PAGE_SIZE, "offset": offset})
-        url = f"{BASE_URL}/{endpoint}?{urllib.parse.urlencode(params)}"
-        page = fetch_json(url)
-        rows.extend(page)
-        if len(page) < PAGE_SIZE:
-            break
-        offset += PAGE_SIZE
-    return rows
+    """Fetch one complete filtered endpoint response.
+
+    OpenF1's documented REST filters are data attributes; limit/offset are not
+    documented pagination parameters and can be interpreted as invalid filters.
+    The collector therefore requests the endpoint's full response directly.
+    """
+    url = f"{BASE_URL}/{endpoint}?{urllib.parse.urlencode(filters)}"
+    return fetch_json(url)
 
 
 def collect_race_data(year: int, output: str | Path, *,
