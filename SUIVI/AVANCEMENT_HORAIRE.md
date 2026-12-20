@@ -269,3 +269,15 @@ Aucune règle sportive, donnée de circuit ou coefficient n'est modifié. Le tes
 | Date/heure | Cumul | Delta | Chantier / preuve |
 |---|---:|---:|---|
 | 20/12/2026 17h40 | 66 % | +0 pt | Test end-to-end 18 GP ajouté, commit eb2cad0 ; CI 50647799218 en attente |
+
+
+### Correction du test saison 18 GP — 20 décembre 2026, 17h45 (Europe/Paris)
+
+La première exécution de la nouvelle preuve complète a révélé une assertion de test erronée, et non un défaut du moteur : le roster officiel comprend **3 pilotes par équipe**, soit **54 départs constructeurs** sur 18 GP (et non 36). L'assertion a été corrigée dans [d569f4d](https://github.com/arnorafter/jeu-f1/commit/d569f4ddb33c6f0a52a25caa0904f88553cdc39b).
+
+Rectification de comptage : le scénario contient 17 manches de 4 tours et une manche Safety Car de 5 tours, soit **73 tours × 18 voitures = 1 314 lignes** de journal physique (et non 1 026 comme indiqué dans le relevé précédent). Le calcul de test était déjà formulé à partir de cette expression ; seule la phrase explicative du tableau de bord était erronée.
+
+- Première exécution : [run 50647799218](https://github.com/arnorafter/jeu-f1/actions/runs/50647799218) — 95 réussis, 1 échec d'assertion sur le nombre de départs constructeurs.
+- Exécution du correctif : [run 50647817596](https://github.com/arnorafter/jeu-f1/actions/runs/50647817596) déclenchée avant le commit de correction du test ; un nouveau run doit être vérifié pour le commit d569f4d.
+
+**Cumul inchangé : 66 % · delta : +0 point.** La saison complète 18 GP ne sera considérée comme validée qu'après la CI du commit d569f4d.
