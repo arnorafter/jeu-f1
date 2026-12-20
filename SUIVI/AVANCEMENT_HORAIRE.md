@@ -296,3 +296,28 @@ Le premier test avait échoué uniquement sur l'assertion de départs constructe
 | Date/heure | Cumul | Delta | Chantier / preuve |
 |---|---:|---:|---|
 | 20/12/2026 17h48 | 66 % | +0 pt | Saison 18 GP V103 validée : 96 tests réussis, run 50647843706 |
+
+
+## Relevé de développement — 20 décembre 2026, 17h55 (Europe/Paris)
+
+**Cumul global conservé : 66 % · delta : +0 point.** La saison V103 sur les 18 GP est validée (96 tests, run 50647843706). Le chantier suivant prépare les données de l'interface.
+
+### V104 — projection des résultats vers un contrat de tableau de bord
+- Produit une structure JSON versionnée à partir des résultats V103, sans recalculer les courses ni les points.
+- Expose le calendrier réalisé, les 18 classements de chaque GP, le championnat pilotes, le championnat constructeurs, les arrêts aux stands et le résumé des tours/événements Safety Car.
+- Vérifie la cohérence du nombre de manches et des traces de transitions.
+- Contrôle l'égalité des totaux de points pilotes/constructeurs dans le payload et refuse les valeurs JSON non finies.
+- Sérialisation déterministe pour permettre à une future interface de consommer un format stable.
+
+### Commits V104
+- [de978fd](https://github.com/arnorafter/jeu-f1/commit/de978fdaf1310a986efa73311f99527c6c409fbf) — projection JSON.
+- [fef871a](https://github.com/arnorafter/jeu-f1/commit/fef871a9e88e30ac21fca9ceaa6e0400e55aff03) — tests du contrat.
+- [8d6843b](https://github.com/arnorafter/jeu-f1/commit/8d6843b2ff4a2e798683ec710ed797206cfbc740) — documentation.
+- [e599891](https://github.com/arnorafter/jeu-f1/commit/e59989187c132e5b7488b2aaeeb20edfbf064151) — ajout à la CI globale.
+
+**CI V104 :** résultat à confirmer après exécution du workflow sur e599891.
+
+| Date/heure | Cumul | Delta | Chantier / preuve |
+|---|---:|---:|---|
+| 20/12/2026 17h48 | 66 % | +0 pt | Saison 18 GP validée : 96 tests, run 50647843706 |
+| 20/12/2026 17h55 | 66 % | +0 pt | V104 contrat JSON interface ajouté ; CI e599891 à confirmer |
