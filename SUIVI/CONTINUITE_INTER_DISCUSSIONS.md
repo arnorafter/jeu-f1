@@ -247,3 +247,32 @@ Détail de la dernière exécution V127 : run 50672438426, **27 tests réussis e
 - Cumul global maintenu à **71 %**, delta **+0 point** : l'architecture et le précontrôle sont raccordés, mais les sources approuvées pour les chronos de base, les distances/tours, le carburant, les réglages et la politique d'incidents de production manquent encore.
 - Ne pas activer le lancement saison via V119/V103 comme substitut au chemin dynamique V128/V127.
 - Prochaine étape : poursuivre l'audit des sources approuvées permettant de générer automatiquement les entrées de course, sans demander de saisie technique manuelle et sans reprendre les valeurs synthétiques des fixtures. Les décisions sportives absentes restent à soumettre à validation explicite.
+
+
+## Audit des sources de données — V129 (20 décembre 2026, 21h03, Europe/Paris)
+
+### Livraison
+- Nouveau module `V129/f1_source_evidence_audit_v129.py` : inventaire en lecture seule des sources approuvées et des références historiques, ventilé par catégorie et par GP.
+- Nouvelle API `GET /api/new-game/source-audit` et panneau visible sur l'écran Nouvelle partie.
+- Le référentiel V120 fournit bien **108 cellules moteur/châssis approuvées** (18 GP × 6 équipes).
+- V115 fournit 18 profils géométriques simplifiés, mais aucune distance/nombre de tours de course approuvé.
+- V123 expose des références descriptives OpenF1 2024 sur **16/18 GP**, avec Hockenheim et Nürburgring explicitement sans référence 2024. Les chronos, tours observés, relais, pneus, arrêts et météo restent des données de contexte historique, jamais des valeurs de simulation.
+- Le code V129 distingue désormais les données disponibles, partielles, « référence uniquement » et manquantes. Il ne génère aucun chrono de base, distance, carburant, réglage, stratégie, météo, incident ou calendrier Safety Car.
+
+### Résultats de l'audit
+- Disponibles : roster/calendrier, potentiel statique moteur/châssis.
+- Partiels : géométrie simplifiée, stratégie slick.
+- Référence uniquement : chronos historiques, durées d'arrêt et météo OpenF1.
+- Toujours manquants pour le lancement complet : chronos de base du jeu, conversion pilote/voiture en secondes, distances/tours de jeu, carburant, optima des huit réglages, politique de production incidents/Safety Car.
+- Les tours observés en 2024 ne sont pas promus en distances de course du jeu ; les médianes de stand et météo ne sont pas utilisées comme défauts.
+- Aucun paramètre, coefficient, pondération ou règle sportive figée n'a été modifié.
+
+### Validation et déploiement
+- GitHub Actions V86 run [50679407104](https://github.com/arnorafter/jeu-f1/actions/runs/50679407104) : **199 tests réussis en 18,55 s**, conclusion success, commit testé `4103e0f0904e35fcc8b08e7db6fa2c8a513dbba7`.
+- Un premier run V86 (50679308698) avait 198/199 tests verts : seule une assertion du nouveau test V129 lisait l'année source au mauvais niveau de la réponse. Assertion corrigée dans le commit suivant ; le run final 199/199 est vert.
+- Render : commit `4103e0f0904e35fcc8b08e7db6fa2c8a513dbba7` déployé **live** ; le build compile désormais aussi V128 et V129.
+- L'API est déployée avec l'écran Nouvelle partie ; aucun lancement de saison n'a été déclenché.
+
+### Avancement et prochaine étape
+- Cumul global conservé à **71 %**, delta **+0 point** : l'audit des sources et sa visibilité dans l'interface sont livrés, mais les dépendances de génération de course ne sont pas encore validées.
+- Prochaine étape de fond : examiner les sources de calibration de chronos pilote/voiture et les tables d'optima des huit réglages, puis définir les règles de distance/carburant manquantes uniquement à partir des décisions déjà validées ou d'une validation explicite. Aucun défaut ne doit être inventé.
