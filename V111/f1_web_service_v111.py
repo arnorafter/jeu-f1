@@ -109,6 +109,7 @@ class F1Handler(SimpleHTTPRequestHandler):
                 result = {
                     "status": "validated_not_started",
                     "ready_for_simulation": True,
+                    "strategy_scope": "dry_slicks_only",
                     "simulation_started": False,
                     "driver_count": len(plans[0].cars),
                     "grand_prix_count": len(plans),
