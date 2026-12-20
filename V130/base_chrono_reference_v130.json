@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "source": {
+    "workbook": "Calibration_empirique_F1_donnees_reelles_v2.xlsx",
+    "sheet": "Tours pilotes 2024",
+    "bahrain_source": "2024 Bahrain GP qualifying classification",
+    "source_year": 2024
+  },
+  "method": {
+    "perfect_car_offset_s": -1,
+    "segment_speed_reference_kmh": {
+      "slow": 139.15,
+      "medium": 220,
+      "fast": 279.8,
+      "straight": 319.4
+    },
+    "segment_speed_reference_origin": "mean of the V0 Australia and Zandvoort estimated GPS segment speeds; provisional allocation speeds only",
+    "segment_speed_reference_status": "provisional_distribution_only",
+    "physical_segments": [
+      "slow",
+      "medium",
+      "fast",
+      "straight"
+    ],
+    "overlay_exposures": [
+      "braking",
+      "traction"
+    ],
+    "overlay_policy": "braking and traction are overlapping exposures and are not added as extra physical segment times"
+  },
+  "circuits": {
+    "Abu Dhabi": {
+      "best_qualifying_lap_s": 82.595,
+      "driver": "NOR"
+    },
+    "Mexico": {
+      "best_qualifying_lap_s": 75.946,
+      "driver": "SAI"
+    },
+    "Canada": {
+      "best_qualifying_lap_s": 71.742,
+      "driver": "RUS"
+    },
+    "Brazil": {
+      "best_qualifying_lap_s": 83.405,
+      "driver": "NOR"
+    },
+    "Australia": {
+      "best_qualifying_lap_s": 75.915,
+      "driver": "VER"
+    },
+    "Silverstone": {
+      "best_qualifying_lap_s": 85.819,
+      "driver": "RUS"
+    },
+    "Monza": {
+      "best_qualifying_lap_s": 79.327,
+      "driver": "NOR"
+    },
+    "Imola": {
+      "best_qualifying_lap_s": 74.746,
+      "driver": "VER"
+    },
+    "Espagne": {
+      "best_qualifying_lap_s": 71.383,
+      "driver": "NOR"
+    },
+    "Autriche": {
+      "best_qualifying_lap_s": 64.314,
+      "driver": "VER"
+    },
+    "Zandvoort": {
+      "best_qualifying_lap_s": 69.673,
+      "driver": "NOR"
+    },
+    "Japon": {
+      "best_qualifying_lap_s": 88.197,
+      "driver": "VER"
+    },
+    "Belgique": {
+      "best_qualifying_lap_s": 113.159,
+      "driver": "VER"
+    },
+    "Bahreïn": {
+      "best_qualifying_lap_s": 89.179,
+      "driver": "VER"
+    },
+    "États-Unis": {
+      "best_qualifying_lap_s": 92.33,
+      "driver": "NOR"
+    },
+    "Chine": {
+      "best_qualifying_lap_s": 93.66,
+      "driver": "VER"
+    }
+  },
+  "missing_circuits": [
+    "Hockenheim",
+    "Nürburgring"
+  ]
+}
