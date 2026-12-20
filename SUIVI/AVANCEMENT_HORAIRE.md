@@ -1,6 +1,6 @@
 # Jeu F1 — tableau de bord
 
-Dernier relevé vérifié : **20 décembre 2026 — 20h52 (Europe/Paris)**  
+Dernier relevé vérifié : **20 décembre 2026 — 20h53 (Europe/Paris)**  
 Branche : `main`.
 
 ## Avancement global
@@ -1373,3 +1373,32 @@ Les ratios par bloc restent **non calculés** : aucun registre exhaustif pondér
 | Date/heure Europe/Paris | Cumul | Delta | Chantier / preuve |
 |---|---:|---:|---|
 | 20/12/2026 20h52 | 71 % | +0 pt | V127 contexte physique + pont saison ; run 50672085483, 26/26 tests success ; workflow contexte complet corrigé, validation courante à confirmer |
+
+
+## Relevé horaire complémentaire — 20 décembre 2026, 20h53 (Europe/Paris)
+
+**Cumul global : 71 % · delta horaire : +0 point.** La fonctionnalité V127 est maintenant raccordée à la chaîne de saison et à la politique d'incident qui reçoit le contexte physique réel du tour précédent. Le gain global reste nul : V127 fournit le contexte et les interfaces d'intégration, mais aucun générateur d'incidents ni critère de déclenchement de production n'est encore approuvé.
+
+**Barre segmentée :** 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩░░░░░░░
+- Vert #00D65A : 71 % réalisés.
+- Bleu #008CFF : intégration V127 et vérification de bout en bout.
+- Jaune #FFE600 : générateur et politique de production, interface de gestion complète et progression saisonnière interactive.
+- Orange #FF7900 : choix des critères sportifs encore à concevoir et valider ; aucune action utilisateur requise à ce stade.
+- Rose #FF35A8 : aucun blocage critique humain identifié.
+- Delta pointillé : **+0 pt**.
+
+### Livraison vérifiée
+- V127 expose à chaque frontière de tour le classement, le journal physique des 18 voitures, les arrêts au stand du tour précédent et l'état Safety Car précédent.
+- Le pont de saison V127 enchaîne V92, V94, V127, V95 et V96. Les barèmes, pondérations et paramètres validés restent inchangés.
+- La source d'incidents et la politique Safety Car restent obligatoires ; aucun comportement de production par défaut n'est activé.
+- GitHub Actions [run 50672254362](https://github.com/arnorafter/jeu-f1/actions/runs/50672254362) : **26 tests réussis**, en 0,17 s, sur le commit testé fee6afb49311128afa9828c843422a82ce6613cb.
+- Les précédentes erreurs CI de V127 provenaient d'une référence à un module transitoire supprimé et d'un contrat de test resté sur l'ancienne signature. Le pont et ses tests utilisent maintenant l'adaptateur physique canonique.
+
+### État par bloc
+Les ratios par bloc restent non calculés faute de registre exhaustif pondéré de tâches et de critères d'acceptation. Les quatre blocs suivis restent moteur / voiture, Safety Car / contrôle, stratégies / week-ends et saison / interface.
+
+**Prochaine action :** poursuivre le raccordement des incidents et de la Safety Car dans les plans GP réels, puis traiter le générateur et la politique de production séparément avec validation explicite des règles.
+
+| Date/heure Europe/Paris | Cumul | Delta | Chantier / preuve |
+|---|---:|---:|---|
+| 20/12/2026 20h53 | 71 % | +0 pt | V127 saison + contexte physique ; 26/26 tests, run 50672254362 success |
