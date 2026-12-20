@@ -332,3 +332,14 @@ Le cycle de régression a terminé :
 - [Run 50683183846](https://github.com/arnorafter/jeu-f1/actions/runs/50683183846) : **success, 211 tests passés en 19,32 s**, incluant les nouveaux tests V111 de l'affichage, de l'audit partiel et du verrouillage de simulation.
 
 Le run final valide le correctif de l'assertion obsolète. La tête `main` reste la série de commits de suivi et de livraison observée précédemment ; aucun coefficient ni aucune règle sportive n'a changé. Cumul maintenu à 71 %, delta +0 point.
+
+
+## Validation finale V130/V131/V113 — 20 décembre 2026, 22h37 (Europe/Paris)
+
+- Le run GitHub Actions [50683183846](https://github.com/arnorafter/jeu-f1/actions/runs/50683183846) est **success** : **211 tests passés** en 19,32 s, commit testé `29b3b1c1cf6a445297b348c0552a9bb6791567bf`.
+- Le run UI [50683152127](https://github.com/arnorafter/jeu-f1/actions/runs/50683152127) est également **success**.
+- Une assertion de l'ancien test V111 attendait encore `base_pace=missing`. Elle a été mise à jour pour refléter le statut réel `partial`; le run final de 211 tests confirme la correction.
+- Render : déploiement `dep-dck4kgct0k6s73ebjh30` observé **live**, avec V130/V131 et l'écran Nouvelle partie enrichi.
+- La page Nouvelle partie affiche les 16 lignes de chronos pour l'écurie choisie : chrono de base, gains moteur/châssis V120 et chrono après voiture, plus la répartition des quatre portions.
+- Le readiness reste verrouillé : réglages, pilote et paramètres de course manquants ne sont pas simulés ni inventés.
+- Cumul global conservé à **71 %**, delta **+0** ; le générateur et l'affichage constituent une étape technique, mais la chaîne complète jusqu'au chrono final n'est pas achevée.
