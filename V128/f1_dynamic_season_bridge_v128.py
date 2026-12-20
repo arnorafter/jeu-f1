@@ -8,10 +8,9 @@ historical or QA incident events.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Callable, Sequence
+from typing import Callable
 
 from f1_integrated_race_engine_v91 import RaceCarV91, RaceConfigV91
-from f1_safety_car_season_v103 import GrandPrixPlanV103
 from V114.f1_new_game_setup_v114 import OFFICIAL_GPS
 from V117.f1_season_plan_builder_v117 import build_season_plans_v117
 from V127.f1_incident_physical_context_v127 import (
