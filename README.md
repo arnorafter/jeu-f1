@@ -76,7 +76,7 @@ La livraison additive [V111](V111/README_V111.md) ajoute un serveur web Python s
 
 ### Déploiement Render — actif
 
-Le service web F1 est déployé et actif sur [https://jeu-f1-manager-j9um.onrender.com](https://jeu-f1-manager-j9um.onrender.com). Il suit le dépôt privé `arnorafter/jeu-f1`, branche `main`, avec auto-déploiement activé. Le dernier déploiement vérifié est le commit `40ea827f40d9f84e6ef406f202b56bac3ab44fd8` ; Render confirme le build et le déploiement réussis, avec contrôles de santé `/api/health` répétés. Le build restaure les dépendances historiques depuis l'archive versionnée via V116. Aucune intervention humaine supplémentaire n'est attendue.
+Le service web F1 est déployé sur [https://jeu-f1-manager-j9um.onrender.com](https://jeu-f1-manager-j9um.onrender.com), avec l'écran de création à [Nouvelle partie](https://jeu-f1-manager-j9um.onrender.com/new-game). Il suit le dépôt privé `arnorafter/jeu-f1`, branche `main`, avec auto-déploiement activé. Render confirme les builds et déploiements réussis ainsi que les contrôles de santé `/api/health`. Le build restaure les dépendances historiques depuis l'archive versionnée via V116. Les routes de prévalidation du roster, des circuits et des plans moteur V117 sont servies par le même service. Aucune intervention humaine supplémentaire n'est attendue.
 
 
 ## Validation stricte de l'API du tableau de bord
