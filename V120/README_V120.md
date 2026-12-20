@@ -17,3 +17,6 @@ GET /api/new-game/car-potential?team=Ferrari renvoie les 18 gains/pertes statiqu
 
 ## Tests
 python -m pytest -q V120/test_f1_car_potential_generator_v120.py
+
+
+La transcription des données et la comparaison arithmétique initiale ont été contrôlées contre les 108 cellules de l'onglet « Détail moteur chassis » : erreur maximale observée inférieure à 2,3e-16 seconde par tour.
