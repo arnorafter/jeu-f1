@@ -1670,3 +1670,12 @@ Les quatre blocs conservent leur état non chiffré individuellement : le dépô
 | Date/heure Europe/Paris | Cumul | Delta | Chantier / preuve |
 |---|---:|---:|---|
 | 20/12/2026 22h35 | 71 % | +0 pt | V130/V131 + UI Nouvelle partie ; run V86 50683152127 queued |
+
+
+### Complément de synchronisation — 20/12/2026 22h39
+
+Les commits [8e5ecd0](https://github.com/arnorafter/jeu-f1/commit/8e5ecd05fdf5aea7c48da021fb8112df9f706285) et [29b3b1c](https://github.com/arnorafter/jeu-f1/commit/29b3b1c1cf6a445297b348c0552a9bb6791567bf) ont été réconciliés : audit V129 et readiness V118 marquent maintenant la couche chrono **partielle** (16 ancres), sans ouvrir la simulation ; les tests V111 couvrent l'affichage et les nouveaux statuts.
+
+CI V86 : runs [50683152127](https://github.com/arnorafter/jeu-f1/actions/runs/50683152127), [50683166356](https://github.com/arnorafter/jeu-f1/actions/runs/50683166356) et [50683183846](https://github.com/arnorafter/jeu-f1/actions/runs/50683183846) étaient encore **en cours** au dernier contrôle. Aucun succès final n'est annoncé. Les relevés précédents sont conservés ; cumul 71 %, delta +0 pt.
+
+Synchronisation des documents : continuité [565c739](https://github.com/arnorafter/jeu-f1/commit/565c73984d9d42c5013c4a9d04a0e6534cc68a2e), tableau horaire [8c64d68](https://github.com/arnorafter/jeu-f1/commit/8c64d68e4f45fe471a9ea1f43f7ff15c441babfe). Le présent complément de continuité est committé séparément ; le dashboard reste le registre cumulatif de l'heure.
