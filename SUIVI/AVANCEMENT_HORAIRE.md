@@ -480,3 +480,12 @@ Commits :
 | Date/heure | Cumul | Delta | Chantier / preuve |
 |---|---:|---:|---|
 | 20/12/2026 19h00 | 66 % | +0 pt | V109 export moteur → JSON UI ; CI en cours |
+
+
+### Validation V109 — 20 décembre 2026, 19h05
+
+La CI globale du commit `78b13713ef41df6df73ca2ba243dba277eff43d2` est terminée avec succès : **111 tests réussis** en 1,18 s. [Run 50648741237](https://github.com/arnorafter/jeu-f1/actions/runs/50648741237).
+
+Le pont d'export V109 est donc validé. La chaîne de sérialisation est testée à partir d'un résultat V103 réel (dans le test), et l'écriture atomique protège les fichiers existants contre les exports invalides. La connexion à un orchestrateur de partie complet et à un hébergement de données reste à faire.
+
+**Cumul global conservé : 66 % · delta : +0 point.**
