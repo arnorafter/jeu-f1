@@ -67,3 +67,33 @@ V99 — adaptateur déterministe qui convertit des intervalles Safety Car explic
 Le run GitHub Actions n°52 est maintenant terminé avec succès : **82 tests réussis**, en 1,04 s. Le commit testé est `5933fc1c7a35980e3599a77512c9bc7079f0ade3`. Voir [les résultats du run 52](https://github.com/arnorafter/jeu-f1/actions/runs/50632138143) et [les logs du job de régression](https://github.com/arnorafter/jeu-f1/actions/runs/50632138143).
 
 Cette réussite confirme l'intégration de la suite de tests V99 à la régression historique. Elle ne transforme pas l'adaptateur de calendrier en Safety Car dynamique ; le cumul reste donc **66 %** et le delta reste **+0 point**.
+
+
+## Relevé horaire — 20 décembre 2026, 15h35 (Europe/Paris)
+
+**Cumul global conservé : 66 %** · **Delta horaire : +0 point**. La livraison V100 ajoute une composition testable entre V99, V98 et V91, mais ne livre pas encore la détection d'incident ni l'intervention dynamique dans la boucle physique. Aucun point global supplémentaire n'est donc acquis.
+
+Barre cumulée : **66 % réalisé** (#00D65A) · **34 % restant** (#008CFF chantier en cours puis #FFE600 travaux non commencés). Delta pointillé : **aucun (+0 pt)**. Orange #FF7900 : la boucle V91 reste fondée sur un calendrier déterminé avant la simulation. Rose #FF35A8 : aucun blocage humain identifié.
+
+### Progression par blocs
+- **Moteur / voiture :** V91, V92 et V93 présents et couverts par la régression historique. Pourcentage de bloc non calculé : aucun inventaire exhaustif de tâches et dénominateur validé dans le dépôt.
+- **Safety Car / contrôle :** V87, V89, V98, V99 et maintenant V100 présents. V100 compose les intervalles explicites V99, le plan de contrôle V98 et le calendrier physique V91. Le déclenchement dynamique pendant la boucle reste à faire. Pourcentage non calculé faute de registre exhaustif.
+- **Stratégies / week-ends :** V94 couvre une validation de stratégie pneus ; l'intégration complète du week-end n'est pas démontrée. Pourcentage non calculé.
+- **Saison / interface :** V96/V97 couvrent classement et orchestration multi-GP ; interface de gestion jouable non livrée. Pourcentage non calculé.
+
+### Chantier réellement livré
+V100 — composition déterministe des intervalles Safety Car V99 avec le plan de contrôle V98. Le module injecte le calendrier résultant dans une copie de la configuration V91, refuse les incohérences avant simulation et conserve le résultat physique ainsi que les événements de contrôle. Les règles sportives et coefficients sont inchangés.
+
+### Commits de ce cycle
+- [2e37acc](https://github.com/arnorafter/jeu-f1/commit/2e37acc80a71c3b4924fdeb9b610ac5c168e21cc) — module de composition V100.
+- [d09345a](https://github.com/arnorafter/jeu-f1/commit/d09345aa95d0f088093ff060db48873a1a8c5d1d) — tests déterministes V100.
+- [8efdaf1](https://github.com/arnorafter/jeu-f1/commit/8efdaf122028ceeb9edbe6cdb76334615783a936) — note de livraison V100.
+- [8e719de](https://github.com/arnorafter/jeu-f1/commit/8e719de398a5c1a2fef6dd64c4844e8441d21a2b) — intégration des tests V100 à la régression GitHub Actions.
+
+**Tests reproductibles :** le workflow `.github/workflows/v86-dependency-regression.yml` exécute maintenant `V100/test_f1_safety_car_controlled_race_v100.py` avec les régressions V86 à V99. Le résultat GitHub Actions de ce cycle doit être confirmé avant de qualifier la livraison de testée.
+
+**Prochaine action :** vérifier l'exécution CI sur le commit 8e719de. Ensuite, concevoir un point d'injection dynamique dans une nouvelle version additive du moteur, sans réécrire V91 ni altérer ses paramètres validés.
+
+| Date/heure | Cumul | Delta | Chantier / commits / tests |
+|---|---:|---:|---|
+| 20/12/2026 15h35 | 66 % | +0 pt | V100 V99→V98→V91 ; commits 2e37acc, d09345a, 8efdaf1, 8e719de ; Actions à confirmer |
