@@ -48,7 +48,7 @@ def build_synthetic_safety_car_scenario_v125(
     # explicitly not a frequency model and must not be used as game balance.
     deploy = rng.randint(1, config.race_laps - 4)
     max_duration = min(5, config.race_laps - deploy - 1)
-    duration = rng.randint(2, max_duration)
+    duration = rng.randint(3, max_duration)
     call_in = deploy + duration - 1
     restart = call_in + 1
     queue = deploy + 1
