@@ -1,0 +1,199 @@
+"""V127 — expose the previous lap's physical state to incident decisions.
+
+This is an additive data-context adapter. It adds no incident probabilities,
+trigger thresholds, retirement rules, Safety Car durations or sporting rules.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass
+from typing import Callable, Sequence
+
+from f1_integrated_race_engine_v91 import (
+    RaceCarV91, RaceConfigV91, RaceResultV91, RaceStandingV91,
+    PhysicsLedgerV91, PitEventV91,
+)
+from f1_event_driven_race_engine_v101 import simulate_event_driven_race_v101
+
+
+@dataclass(frozen=True)
+class RaceLapContextV127:
+    lap: int
+    race_laps: int
+    previous_safety_car_active: bool
+    previous_standings: tuple[RaceStandingV91, ...]
+    previous_physics_ledger: tuple[PhysicsLedgerV91, ...]
+    previous_pit_events: tuple[PitEventV91, ...]
+
+
+@dataclass(frozen=True)
+class IncidentObservationV127:
+    incident_id: str
+    lap: int
+    incident_type: str
+    involved_car_ids: tuple[str, ...] = ()
+
+
+@dataclass(frozen=True)
+class IncidentFrameV127:
+    lap: int
+    incidents: tuple[IncidentObservationV127, ...]
+
+
+@dataclass(frozen=True)
+class SafetyCarPolicyContextV127:
+    race_state: RaceLapContextV127
+    incidents: IncidentFrameV127
+
+
+@dataclass(frozen=True)
+class SafetyCarDecisionV127:
+    active: bool
+    reason: str
+    incident_ids: tuple[str, ...] = ()
+
+
+@dataclass(frozen=True)
+class SafetyCarDecisionRecordV127:
+    lap: int
+    active: bool
+    reason: str
+    incident_ids: tuple[str, ...]
+
+
+@dataclass(frozen=True)
+class IncidentDrivenRaceResultV127:
+    race: RaceResultV91
+    lap_contexts: tuple[RaceLapContextV127, ...]
+    incident_frames: tuple[IncidentFrameV127, ...]
+    decisions: tuple[SafetyCarDecisionRecordV127, ...]
+    note: str
+
+
+IncidentSourceV127 = Callable[
+    [RaceLapContextV127], Sequence[IncidentObservationV127]
+]
+SafetyCarPolicyV127 = Callable[
+    [SafetyCarPolicyContextV127], SafetyCarDecisionV127
+]
+
+
+def run_incident_driven_race_v127(
+    cars: Sequence[RaceCarV91],
+    config: RaceConfigV91,
+    *,
+    incident_source: IncidentSourceV127,
+    safety_car_policy: SafetyCarPolicyV127,
+) -> IncidentDrivenRaceResultV127:
+    """Run V101 with complete previous-lap standings, physics and pit context.
+
+    The incident source and Safety Car policy are mandatory caller-owned
+    dependencies. V127 validates and transports their decisions but does not
+    define how incidents occur or when a Safety Car is warranted.
+    """
+    if not callable(incident_source) or not callable(safety_car_policy):
+        raise TypeError("V127 requires callable incident_source and safety_car_policy")
+
+    known_car_ids = {car.car_id for car in cars}
+    contexts: list[RaceLapContextV127] = []
+    frames: list[IncidentFrameV127] = []
+    decisions: list[SafetyCarDecisionRecordV127] = []
+    previous_active = False
+
+    def event_context_source(
+        lap: int,
+        previous_standings: tuple[RaceStandingV91, ...],
+        previous_physics_ledger: tuple[PhysicsLedgerV91, ...],
+        previous_pit_events: tuple[PitEventV91, ...],
+    ) -> bool:
+        nonlocal previous_active
+        context = RaceLapContextV127(
+            lap=lap,
+            race_laps=config.race_laps,
+            previous_safety_car_active=previous_active,
+            previous_standings=previous_standings,
+            previous_physics_ledger=previous_physics_ledger,
+            previous_pit_events=previous_pit_events,
+        )
+        expected_count = 0 if lap == 1 else len(cars)
+        if (
+            len(previous_standings) != expected_count
+            or len(previous_physics_ledger) != expected_count
+        ):
+            raise ValueError("V127 requires a complete previous-lap snapshot for every car")
+        if any(row.lap != lap - 1 for row in previous_standings):
+            raise ValueError("V127 standings snapshot contains a future or stale lap")
+        if any(row.lap != lap - 1 for row in previous_physics_ledger):
+            raise ValueError("V127 physics ledger contains a future or stale lap")
+        if any(row.lap != lap - 1 for row in previous_pit_events):
+            raise ValueError("V127 pit events contain a future or stale lap")
+
+        raw_incidents = tuple(incident_source(context))
+        incident_ids: set[str] = set()
+        for incident in raw_incidents:
+            if not isinstance(incident, IncidentObservationV127):
+                raise TypeError("V127 incident_source must return IncidentObservationV127 items")
+            if incident.lap != lap:
+                raise ValueError("V127 incident lap must match the current simulation lap")
+            if (
+                not isinstance(incident.incident_id, str)
+                or not incident.incident_id.strip()
+                or incident.incident_id in incident_ids
+            ):
+                raise ValueError("V127 incident IDs must be non-empty and unique per lap")
+            if not isinstance(incident.incident_type, str) or not incident.incident_type.strip():
+                raise ValueError("V127 incident_type must be non-empty")
+            if any(car_id not in known_car_ids for car_id in incident.involved_car_ids):
+                raise ValueError("V127 incident references an unknown car")
+            incident_ids.add(incident.incident_id)
+
+        frame = IncidentFrameV127(lap=lap, incidents=raw_incidents)
+        decision = safety_car_policy(SafetyCarPolicyContextV127(context, frame))
+        if not isinstance(decision, SafetyCarDecisionV127):
+            raise TypeError("V127 safety_car_policy must return SafetyCarDecisionV127")
+        if type(decision.active) is not bool:
+            raise ValueError("V127 Safety Car decision active state must be boolean")
+        if not isinstance(decision.reason, str) or not decision.reason.strip():
+            raise ValueError("V127 Safety Car decision requires an explicit reason")
+        unknown_incidents = set(decision.incident_ids) - incident_ids
+        if unknown_incidents:
+            raise ValueError("V127 decision references incidents outside the current lap")
+
+        contexts.append(context)
+        frames.append(frame)
+        decisions.append(SafetyCarDecisionRecordV127(
+            lap=lap,
+            active=decision.active,
+            reason=decision.reason,
+            incident_ids=tuple(decision.incident_ids),
+        ))
+        previous_active = decision.active
+        return decision.active
+
+    race = simulate_event_driven_race_v101(
+        cars, config, event_context_source=event_context_source
+    )
+    return IncidentDrivenRaceResultV127(
+        race=race,
+        lap_contexts=tuple(contexts),
+        incident_frames=tuple(frames),
+        decisions=tuple(decisions),
+        note=(
+            "V127 supplies previous-lap standings, component engine health, tyre/fuel "
+            "ledger and pit events to an explicit incident source and Safety Car policy. "
+            "No trigger rule, probability, duration or default production policy is defined."
+        ),
+    )
+
+
+__all__ = [
+    "RaceLapContextV127",
+    "IncidentObservationV127",
+    "IncidentFrameV127",
+    "SafetyCarPolicyContextV127",
+    "SafetyCarDecisionV127",
+    "SafetyCarDecisionRecordV127",
+    "IncidentDrivenRaceResultV127",
+    "IncidentSourceV127",
+    "SafetyCarPolicyV127",
+    "run_incident_driven_race_v127",
+]
