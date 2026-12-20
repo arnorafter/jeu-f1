@@ -1627,3 +1627,46 @@ La correction voiture utilise ensuite V120 sans modification : chrono après voi
 **V130 :** 5 tests dédiés passés dans GitHub Actions [run 50682849144](https://github.com/arnorafter/jeu-f1/actions/runs/50682849144).  
 **V131 :** tests API en attente de CI, commit `babaaeea453458c467be74ae8c4923b22b212716`.  
 **Avancement global : 71 % — delta +0.** Les couches réglages et pilote restent à intégrer et la ventilation par portion reste provisoire ; aucun progrès global supplémentaire n'est revendiqué à ce stade.
+
+
+## Relevé horaire — 20/12/2026 22h35 (Europe/Paris)
+
+**Tête de main synchronisée :** `895bb1afcd39f82e2f57b8701aaca7ad351291e9` avant ce relevé ; les livraisons parallèles V130/V131 ont été intégrées et conservées.
+
+**Progression cumulée : 71 % · delta de cette heure : +0 point.**
+
+Barre cumulée (24 segments, 1 segment ≈ 4,17 points) : 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟦🟨🟨🟨🟨🟨🟨
+- Vert **#00D65A** : 71 % réalisés.
+- Bleu **#008CFF** : raccordement du chronométrage aux réglages/pilotes et à l'interface de saison, chantier actif.
+- Jaune **#FFE600** : fonctions de saison restant à développer.
+- Orange **#FF7900** : ventilation des portions encore provisoire ; sources de distances/carburant et politique de production Safety Car manquantes.
+- Rose **#FF35A8** : aucun blocage critique nécessitant une action humaine identifié dans ce cycle.
+- Delta pointillé : **+0 pt** (aucun gain global nouveau comptabilisé).
+
+### Travail réellement livré et synchronisé
+- V130 : chronos de base pour 16 circuits, quatre portions physiques normalisées ; Hockenheim et Nürburgring explicitement sans ancre.
+- V131 : API lecture seule ; l'API expose le tableau des 16 chronos pour une écurie et les filtres GP/écurie.
+- V113 : écran Nouvelle partie enrichi d'un tableau de chronos de base et après correction moteur/châssis V120 pour l'écurie choisie.
+- Coefficients et règles figés inchangés. Les réglages et le pilote ne sont pas présentés comme intégrés.
+
+### Commits constatés sur main
+- `1075e2c16df7f0b54529d6f59a94c18d768d8808` — API matrice 16 GP par écurie.
+- `b75049d46fbe293e00a16995d47a4dd70869c1d4` — tests filtrage équipe / 16 lignes.
+- `895bb1afcd39f82e2f57b8701aaca7ad351291e9` — affichage UI V130.
+- Relevé de continuité committé après synchronisation : commit à confirmer dans le retour GitHub.
+
+### Tests et CI
+- V130 : 5 tests dédiés déjà enregistrés comme réussis dans run [50682849144](https://github.com/arnorafter/jeu-f1/actions/runs/50682849144).
+- V131 : tests API inclus dans la régression V86 ; le run [50683152127](https://github.com/arnorafter/jeu-f1/actions/runs/50683152127) a été déclenché sur le commit UI et était **queued** au relevé. Aucun résultat positif n'est revendiqué à ce stade.
+- Aucun test local indépendant n'a été exécuté dans ce cycle.
+
+### Progression par blocs
+Les quatre blocs conservent leur état non chiffré individuellement : le dépôt ne fournit pas de registre exhaustif pondéré avec dénominateurs et critères d'acceptation. Blocs suivis : (1) moteur/voiture ; (2) Safety Car/contrôle ; (3) stratégies/week-ends ; (4) saison/interface. Le cumul reste à 71 % ; aucun ratio arbitraire n'est substitué à la mesure manquante.
+
+**Chantier lancé :** affichage dans Nouvelle partie des chronos de base V130 et des temps après correction moteur/châssis V120, à partir de la matrice API V131.
+
+**Étape suivante :** contrôler le run V86 50683152127, puis raccorder les réglages et le pilote sans activer de coefficient non validé ni fabriquer de données manquantes.
+
+| Date/heure Europe/Paris | Cumul | Delta | Chantier / preuve |
+|---|---:|---:|---|
+| 20/12/2026 22h35 | 71 % | +0 pt | V130/V131 + UI Nouvelle partie ; run V86 50683152127 queued |
