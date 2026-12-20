@@ -1791,3 +1791,37 @@ V86 run 50683454172 : **214/214 tests réussis en 20,40 s**, commit ce212a8fd43a
 ### Rectification d'horodatage et configuration V138 — 20 décembre 2026, 23h31 (Europe/Paris)
 
 Le relevé V138 précédent a été committé à 23h31 Europe/Paris (22h31 UTC) ; son libellé 23h40 était incorrect et doit être lu comme 23h31. Le test de transformation miroir/rotation a également été corrigé : la coordonnée Y attendue est +3 m après transformation, et non -5 m. Le fichier Render Blueprint inclut maintenant V138 dans la compilation. La validation CI de cette correction reste en attente.
+
+
+## Relevé horaire — 20/12/2026 23h35 (Europe/Paris)
+
+**Tête de main synchronisée avant relevé :** `390c96c60f477b500c3cb61dcf1990902db5055c`.
+
+**Progression cumulée : 71 % · delta de cette heure : +0 point.**
+
+Barre cumulée segmentée (24 segments, environ 4,17 points chacun) :
+🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟦🟨🟨🟨🟨🟨🟨
+
+- Vert **#00D65A** : 71 % réalisés.
+- Bleu **#008CFF** : association des horodatages GPS aux portions (V139), chantier livré techniquement, validation CI en cours.
+- Jaune **#FFE600** : validation multi-circuit sur tours GPS réels, intégration réglages/pilotes et complétion des parcours de week-end.
+- Orange **#FF7900** : vitesses par catégorie V132 encore provisoires ; aucune calibration n'est promue sans validation croisée.
+- Rose **#FF35A8** : aucun blocage critique nécessitant une action humaine identifié.
+- Delta pointillé : `···· +0 pt` — aucun gain global comptabilisé tant que la nouvelle chaîne n'est pas validée sur des données réelles.
+
+### Travail réellement livré
+- V139 : calcul du temps écoulé par portion à partir des horodatages et projections V138 ; conservation du temps total vérifiée par invariant.
+- 4 tests dédiés ajoutés et intégrés au workflow V86.
+- V138 : CI globale confirmée verte, run 50689027890, commit testé `b686e1c5c64bbfbd1a43c101a1495419638a27ec`.
+- V139 : run V86 50689457879 en file d'attente sur `390c96c60f477b500c3cb61dcf1990902db5055c`. Succès non encore revendiqué.
+- Règles, coefficients et pondérations validés inchangés.
+
+### Progression par blocs
+Les quatre blocs restent suivis sans pourcentage individuel : aucun dénominateur pondéré et aucune liste exhaustive de critères d'acceptation par bloc ne permettent un calcul fiable. Les blocs suivis sont (1) moteur/voiture, (2) Safety Car/contrôle, (3) stratégies/week-ends, (4) saison/interface. Aucun chiffre artificiel n'est substitué.
+
+**Chantier lancé :** V139, association des horodatages GPS aux portions projetées V138.
+**Étape suivante :** contrôler le run V86 50689457879, puis exploiter des tours GPS réels sur plusieurs circuits pour mesurer la couverture et les écarts avant toute proposition de calibration.
+
+| Date/heure Europe/Paris | Cumul | Delta | Chantier / preuve |
+|---|---:|---:|---|
+| 20/12/2026 23h35 | 71 % | +0 pt | V139 temps GPS par portion ; 4 tests ajoutés ; V86 run 50689457879 queued ; V138 run 50689027890 success |
