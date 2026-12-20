@@ -60,7 +60,7 @@ jobs:
         run: python -m unittest discover -s V101 -p "test_*.py" -v
       - name: Run V126 incident contract regression
         env:
-          PYTHONPATH: runtime:V91:V101:V126
+          PYTHONPATH: runtime:V91:V92:V93:V94:V95:V96:V101:V126:V127
         run: python -m unittest discover -s V126 -p "test_*.py" -v
       - name: Run V127 full-context tests
         env:
