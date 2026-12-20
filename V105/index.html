@@ -37,12 +37,12 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,t
 <div class="card"><div class="metriclabel">Tours Safety Car</div><div class="metric" id="metricSc">—</div></div>
 </div>
 <nav class="tabs" aria-label="Sections du tableau de bord">
-<button class="tab" data-tab="drivers" aria-selected="true">Pilotes</button><button class="tab" data-tab="teams" aria-selected="false">Constructeurs</button><button class="tab" data-tab="rounds" aria-selected="false">Grands Prix</button><button class="tab" data-tab="events" aria-selected="false">Course & Safety Car</button>
+<button class="tab" data-tab="drivers" aria-selected="true">Pilotes</button><button class="tab" data-tab="teams" aria-selected="false">Constructeurs</button><button class="tab" data-tab="rounds" aria-selected="false">Grands Prix</button><button class="tab" data-tab="events" aria-selected="false">Course & Safety Car</button><button class="tab" data-tab="team" aria-selected="false">Mon écurie</button>
 </nav>
 <section id="tab-drivers" class="panel"><div class="panelhead"><h3>Championnat pilotes</h3><span class="muted" id="driverCount"></span></div><div class="tablewrap"><table><thead><tr><th>Pos.</th><th>Pilote</th><th>Écurie</th><th>Départs</th><th style="text-align:right">Points</th></tr></thead><tbody id="driverRows"></tbody></table></div></section>
 <section id="tab-teams" class="panel hidden"><div class="panelhead"><h3>Championnat constructeurs</h3><span class="muted" id="teamCount"></span></div><div class="tablewrap"><table><thead><tr><th>Pos.</th><th>Écurie</th><th>Départs</th><th style="text-align:right">Points</th></tr></thead><tbody id="teamRows"></tbody></table></div></section>
 <section id="tab-rounds" class="panel hidden"><div class="panelhead"><h3>Calendrier et résultats</h3><span class="muted" id="roundCount"></span></div><div class="panelbody"><div id="roundRows" class="rounds"></div></div></section>
-<section id="tab-events" class="panel hidden"><div class="panelhead"><h3>Événements de course</h3><span class="muted">Données V104</span></div><div class="panelbody"><div id="eventRows" class="rounds"></div></div></section>
+<section id="tab-team" class="panel hidden"><div class="panelhead"><h3>Mon écurie</h3><span class="muted">Vue de gestion</span></div><div class="panelbody"><label for="teamSelect" class="muted">Écurie sélectionnée</label><select id="teamSelect" style="display:block;width:100%;max-width:420px;margin:8px 0 16px;padding:11px;background:var(--panel2);border:1px solid var(--line);border-radius:9px;color:var(--text);font:inherit"></select><div id="teamSummary" class="cards"></div><h3 style="font-size:15px">Pilotes de l’écurie</h3><div class="tablewrap"><table><thead><tr><th>Pilote</th><th>Départs</th><th>Points</th></tr></thead><tbody id="teamDriverRows"></tbody></table></div></div></section><section id="tab-events" class="panel hidden"><div class="panelhead"><h3>Événements de course</h3><span class="muted">Données V104</span></div><div class="panelbody"><div id="eventRows" class="rounds"></div></div></section>
 <div class="notice" id="integrityNotice"></div>
 </div>
 </main>
@@ -70,13 +70,26 @@ function render(p){
  $("driverRows").innerHTML=p.driver_championship.map(x=>'<tr><td class="rank">'+safe(x.rank)+'</td><td><strong>'+safe(x.driver)+'</strong></td><td><span class="teamdot"></span>'+safe(x.team)+'</td><td>'+safe(x.race_starts)+'</td><td class="points">'+safe(x.points)+'</td></tr>').join("");
  $("teamRows").innerHTML=p.team_championship.map(x=>'<tr><td class="rank">'+safe(x.rank)+'</td><td><strong>'+safe(x.team)+'</strong></td><td>'+safe(x.race_starts)+'</td><td class="points">'+safe(x.points)+'</td></tr>').join("");
  $("roundRows").innerHTML=p.rounds.map((x,i)=>'<details class="round-detail"><summary><span><strong>'+safe(i+1)+'. '+safe(x.grand_prix)+'</strong><br><span class="round-meta">'+x.classification.length+' voitures · '+safe(x.pit_stops)+' arrêts</span></span><span class="tag">'+(x.safety_car_laps.length?x.safety_car_laps.length+' tours SC':'Sans SC')+'</span></summary><div class="detail-table"><table><thead><tr><th>Pos.</th><th>Pilote</th><th>Écurie</th><th>Temps</th><th>Points</th></tr></thead><tbody>'+x.classification.map(row=>'<tr><td>'+safe(row.position)+'</td><td class="'+(row.position===1?'winner':'')+'">'+safe(row.driver)+'</td><td>'+safe(row.team)+'</td><td>'+safe(Number(row.elapsed_s).toFixed(3))+' s</td><td class="points">'+safe(row.points)+'</td></tr>').join("")+'</tbody></table><div class="round-meta">Tours Safety Car : '+(x.safety_car_laps.length?safe(x.safety_car_laps.join(", ")):'aucun')+' · Transitions : '+safe(x.safety_car_transitions.length)+'</div></div></details>').join("");
+ const savedTeam=localStorage.getItem("f1-manager-selected-team")||"";
+ const teamNames=p.team_championship.map(x=>x.team);
+ selectedTeam=teamNames.includes(savedTeam)?savedTeam:(teamNames[0]||"");
+ $("teamSelect").innerHTML=teamNames.map(name=>'<option value="'+safe(name)+'">'+safe(name)+'</option>').join("");
+ $("teamSelect").value=selectedTeam;
+ function renderTeam(){
+  selectedTeam=$("teamSelect").value;localStorage.setItem("f1-manager-selected-team",selectedTeam);
+  const team=p.team_championship.find(x=>x.team===selectedTeam);
+  const drivers=p.driver_championship.filter(x=>x.team===selectedTeam);
+  $("teamSummary").innerHTML=team?'<div class="card"><div class="metriclabel">Position constructeurs</div><div class="metric">P'+safe(team.rank)+'</div></div><div class="card"><div class="metriclabel">Points</div><div class="metric">'+safe(team.points)+'</div></div><div class="card"><div class="metriclabel">Départs cumulés</div><div class="metric">'+safe(team.race_starts)+'</div></div>':'';
+  $("teamDriverRows").innerHTML=drivers.map(d=>'<tr><td><strong>'+safe(d.driver)+'</strong></td><td>'+safe(d.race_starts)+'</td><td class="points">'+safe(d.points)+'</td></tr>').join("");
+ }
+ $("teamSelect").onchange=renderTeam;renderTeam();
  $("eventRows").innerHTML=p.rounds.map(x=>'<div class="round"><div><strong>'+safe(x.grand_prix)+'</strong><small>Tours SC : '+(x.safety_car_laps.length?safe(x.safety_car_laps.join(", ")):"aucun")+' · Transitions : '+safe(x.safety_car_transitions.length)+'</small></div><span class="tag">'+(x.safety_car_laps.length?'Safety Car':'Course normale')+'</span></div>').join("");
  $("integrityNotice").textContent="Contrôles réussis : "+p.rounds.length+" manches, 18 pilotes, 6 écuries, 18 voitures par classement. Total points pilotes = constructeurs ("+p.points_totals.drivers+").";
 }
 $("jsonFile").addEventListener("change",async e=>{const f=e.target.files?.[0];if(!f)return;try{render(JSON.parse(await f.text()));}catch(err){$("dataStatus").textContent="Import refusé";alert("Impossible de charger ce fichier : "+err.message);}e.target.value="";});
 try{const saved=localStorage.getItem(STORAGE_KEY);if(saved)render(JSON.parse(saved));}catch(_){localStorage.removeItem(STORAGE_KEY);}
 if("serviceWorker" in navigator && location.protocol!=="file:"){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}
-document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(x=>x.setAttribute("aria-selected",String(x===b)));["drivers","teams","rounds","events"].forEach(t=>$("tab-"+t).classList.toggle("hidden",t!==b.dataset.tab));}));
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(x=>x.setAttribute("aria-selected",String(x===b)));["drivers","teams","rounds","events","team"].forEach(t=>$("tab-"+t).classList.toggle("hidden",t!==b.dataset.tab));}));
 $("resetBtn").addEventListener("click",()=>{payload=null;localStorage.removeItem(STORAGE_KEY);$("dashboard").classList.add("hidden");$("emptyState").classList.remove("hidden");$("seasonLabel").textContent="Aucune saison chargée";$("dataStatus").textContent="En attente des données";});
 })();
 </script></body></html>
