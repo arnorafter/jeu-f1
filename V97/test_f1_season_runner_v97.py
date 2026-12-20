@@ -78,5 +78,31 @@ class V97SeasonRunnerTests(unittest.TestCase):
             run_season_v97((plan("Abu Dhabi", cars[:17]),))
 
 
+    def test_runs_the_complete_frozen_18_round_calendar_end_to_end(self):
+        from f1_vehicle_potential_v92 import GP_NAMES
+
+        cars = official_cars()
+        rounds = tuple(plan(gp, cars) for gp in GP_NAMES)
+        result = run_season_v97(rounds)
+
+        self.assertEqual(len(GP_NAMES), 18)
+        self.assertEqual(result.championship.completed_grands_prix, 18)
+        self.assertEqual(result.championship.grand_prix, GP_NAMES)
+        self.assertEqual(len(result.classified_races), 18)
+        self.assertTrue(all(len(race.classification) == 18 for race in result.classified_races))
+        self.assertEqual(len(result.championship.drivers), 18)
+        self.assertEqual(len(result.championship.teams), 6)
+        self.assertTrue(all(entry.race_starts == 18 for entry in result.championship.drivers))
+        self.assertTrue(all(entry.race_starts == 54 for entry in result.championship.teams))
+        self.assertEqual(
+            sum(entry.points for entry in result.championship.drivers),
+            sum(entry.points for entry in result.championship.teams),
+        )
+        self.assertEqual(
+            sum(len(race.race.result.physics_ledger) for race in result.classified_races),
+            18 * 3 * 18,
+        )
+
+
 if __name__ == "__main__":
     unittest.main()
