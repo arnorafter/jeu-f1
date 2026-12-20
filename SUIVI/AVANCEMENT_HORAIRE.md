@@ -1,6 +1,6 @@
 # Jeu F1 — tableau de bord
 
-Dernier relevé vérifié : **20 décembre 2026 — 20h47 (Europe/Paris)**  
+Dernier relevé vérifié : **20 décembre 2026 — 20h49 (Europe/Paris)**  
 Branche : `main`.
 
 ## Avancement global
@@ -1321,3 +1321,24 @@ Le build Render du commit [525c017](https://github.com/arnorafter/jeu-f1/commit/
 | Date/heure Europe/Paris | Cumul | Delta | Chantier / preuve |
 |---|---:|---:|---|
 | 20/12/2026 20h47 | 71 % | +0 pt | V126 13/13 tests success ; Render build/deploy 525c017 succeeded/live ; déploiement documentaire suivant en cours |
+
+
+## Mise à jour interface et régression globale — 20 décembre 2026, 20h49 (Europe/Paris)
+
+Une autre livraison effectuée sur `main` a amélioré l'affichage des références historiques complémentaires dans l'écran Nouvelle partie :
+- L'API V111 expose les données validées par l'inventaire V126 en lecture seule.
+- L'écran affiche **40 résultats de qualification**, **39 temps mesurés** et **1 temps manquant** conservé sans reconstruction.
+- Les lignes Hockenheim 2019 et Nürburgring 2020 distinguent les chronos mesurés du nombre total de résultats de qualification.
+- Monaco reste explicitement présenté comme deux vues d'une même source et hors du calendrier approuvé.
+
+Preuves :
+- Commit UI : [91f6a293](https://github.com/arnorafter/jeu-f1/commit/91f6a293c6e683084c95e77b62c57e399e65f778).
+- Régression GitHub Actions V86 : [run 50671668584](https://github.com/arnorafter/jeu-f1/actions/runs/50671668584), conclusion success.
+- Render : déploiement du commit 91f6a293 terminé et passé à l'état **live**.
+- Le build Render utilise maintenant `compileall` sur V126 ; le build du commit 525c017 a réussi. Le déploiement du commit documentaire 925b6c est encore en cours lors de ce relevé.
+
+**Avancement global : 71 % · delta : +0 point.** Cette amélioration d'affichage et la régression verte renforcent la traçabilité des références, sans modifier les règles du jeu ni ajouter un moteur d'incidents de production.
+
+| Date/heure Europe/Paris | Cumul | Delta | Chantier / preuve |
+|---|---:|---:|---|
+| 20/12/2026 20h49 | 71 % | +0 pt | UI références historiques 40/39/1 ; V86 regression success ; Render commit 91f6 live |
