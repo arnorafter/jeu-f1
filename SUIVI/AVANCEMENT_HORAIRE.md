@@ -97,3 +97,30 @@ V100 — composition déterministe des intervalles Safety Car V99 avec le plan d
 | Date/heure | Cumul | Delta | Chantier / commits / tests |
 |---|---:|---:|---|
 | 20/12/2026 15h35 | 66 % | +0 pt | V100 V99→V98→V91 ; commits 2e37acc, d09345a, 8efdaf1, 8e719de ; Actions à confirmer |
+
+
+## Relevé horaire — 20 décembre 2026, 16h35 (Europe/Paris)
+
+**Cumul global conservé : 66 %** · **Delta horaire : +0 point**. Le travail de ce cycle corrige le déclenchement CI de V100 et son environnement d'import, mais ne livre pas une fonctionnalité de jeu supplémentaire. Aucun point global n'est ajouté.
+
+Barre cumulée : **66 % réalisé** (#00D65A) · **34 % restant** (bleu #008CFF pour le chantier Safety Car en cours, jaune #FFE600 pour les autres travaux non commencés). Delta pointillé : **aucun (+0 pt)**. Difficulté #FF7900 : V91 ne propose pas de hook d'événement en cours de boucle ; une version additive du moteur est nécessaire. Critique #FF35A8 : aucun blocage humain identifié.
+
+### Progression par blocs documentée
+- **Moteur / voiture :** V91/V92/V93 présents ; pas de nouvelle fonctionnalité moteur validée pendant ce cycle. Pourcentage de bloc non calculé faute de registre exhaustif de tâches et de dénominateurs validés.
+- **Safety Car / contrôle :** V87/V89/V98/V99/V100 présents. V100 compose un calendrier statique ; l'intervention dynamique en cours de simulation reste à développer. Pourcentage de bloc non calculé pour la même raison.
+- **Stratégies / week-ends :** V94/V95 existent ; complétude du week-end non démontrée par une liste exhaustive de critères. Pourcentage non calculé.
+- **Saison / interface :** V96/V97 existent ; interface de gestion jouable non livrée. Pourcentage non calculé.
+
+### Chantier réellement commencé
+Correction de l'intégration continue : le workflow de régression couvrait V100 dans le déclencheur pull_request, mais pas dans le déclencheur push, et son PYTHONPATH n'exposait pas explicitement le dossier V100. Le workflow inclut maintenant V100 dans les deux points. Cela garantit que les tests V100 sont exécutés lors d'un push limité à V100 et que les imports sont explicites.
+
+### Commits et tests
+- [4b8f893](https://github.com/arnorafter/jeu-f1/commit/4b8f893dab539d152c7ab032098ce75fd8574ea4) — ajout de V100 au filtre push et au PYTHONPATH (commit de ce cycle).
+- Vérification antérieure confirmée : [GitHub Actions run 50638384743](https://github.com/arnorafter/jeu-f1/actions/runs/50638384743), commit testé `8e719de398a5c1a2fef6dd64c4844e8441d21a2b`, conclusion **success**. Ce run valide la suite V100 avant la correction CI ; le nouveau commit CI doit encore produire son propre run avant que cette correction soit qualifiée de vérifiée en CI.
+- Le run #53 est donc confirmé réussi, contrairement à la mention « à confirmer » du relevé précédent.
+
+**Prochaine action :** contrôler le run déclenché par le commit 4b8f893. Puis développer un point d'injection événementiel dans une nouvelle version additive du moteur (sans écraser V91), avec tests déterministes sur événement déclenché pendant la boucle, absence d'événement, et préservation de l'état physique entre tours.
+
+| Date/heure | Cumul | Delta | Chantier / preuve |
+|---|---:|---:|---|
+| 20/12/2026 16h35 | 66 % | +0 pt | Correction CI V100 ; commit 4b8f893 ; run de validation du nouveau commit en attente |
