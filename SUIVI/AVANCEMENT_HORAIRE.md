@@ -1616,3 +1616,14 @@ Livraison d'un inventaire automatisé et consultable depuis l'écran Nouvelle pa
 ## Note de continuité — générateur de chronos V129 (20 décembre 2026)
 
 Architecture enregistrée dans `SPECIFICATIONS/ARCHITECTURE_GENERATEUR_CHRONOS_V129.md` et dans `SUIVI/CONTINUITE_INTER_DISCUSSIONS.md`. Ordre de calcul : chrono de base du circuit par portions → gains/pertes moteur/châssis V120 (coefficients figés 0,04 et 0,02) → réglages → pilote → chrono final. Les couches sont séparées, sans double comptage. Objectif de calibration : proximité avec les références 2024 sur les 16 circuits exploitables, à vérifier par tests. Ne pas repartir d'une nouvelle recherche de chronos 2024 pour définir la méthode, ne pas demander à l'utilisateur de rappeler les décisions déjà sauvegardées, ne rien inventer pour les données manquantes. Les coefficients historiques du modèle par portions doivent être retrouvés et vérifiés avant réutilisation. Avancement global conservé à 71 %, delta +0 tant qu'une livraison fonctionnelle n'est pas testée.
+
+
+## Livraison V130/V131 — chronos de base et exposition API
+
+Le générateur V130 calcule le chrono de base de 16 circuits selon le principe sauvegardé : meilleur tour de qualification 2024 − 1,000 s. Le temps est réparti entre quatre portions physiques (ligne droite, virages rapides, moyens, lents), à l'aide de vitesses de répartition provisoires issues du prototype GPS V0 Australie/Zandvoort ; les quatre temps sont normalisés pour totaliser exactement le chrono de base. Freinage et traction restent des expositions superposées. Hockenheim et Nürburgring sont explicitement sans ancre, aucun chrono n'est inventé.
+
+La correction voiture utilise ensuite V120 sans modification : chrono après voiture = chrono de base − gain moteur/châssis. Coefficients conservés : 0,04 s/point moteur et 0,02 s/point châssis. V131 ajoute `GET /api/new-game/base-chrono` (tous les circuits, un GP, ou un GP + écurie), en lecture seule et sans démarrer de simulation.
+
+**V130 :** 5 tests dédiés passés dans GitHub Actions [run 50682849144](https://github.com/arnorafter/jeu-f1/actions/runs/50682849144).  
+**V131 :** tests API en attente de CI, commit `babaaeea453458c467be74ae8c4923b22b212716`.  
+**Avancement global : 71 % — delta +0.** Les couches réglages et pilote restent à intégrer et la ventilation par portion reste provisoire ; aucun progrès global supplémentaire n'est revendiqué à ce stade.
