@@ -9,6 +9,8 @@ from f1_race_physics_v40 import CircuitProfile, Weather
 from f1_safety_car_reference_v124 import SafetyCarWindowV124
 from f1_safety_car_plan_bridge_v125 import build_historical_safety_car_plan_v125
 from f1_safety_car_live_plan_v102 import run_planned_safety_car_race_v102
+from f1_safety_car_season_v103 import GrandPrixPlanV103, run_safety_car_season_v103
+from f1_safety_car_plan_bridge_v125 import attach_historical_safety_car_to_gp_v125
 
 ROOT = Path(__file__).resolve().parents[1]
 ROSTER = ROOT / "V91" / "V53_official_driver_roster.csv"
@@ -104,6 +106,27 @@ class V125HistoricalSafetyCarBridgeTests(unittest.TestCase):
             build_historical_safety_car_plan_v125(
                 config(cars(), laps=6), window(4, 7), release_lapped_cars=True
             )
+
+    def test_selected_v124_window_runs_through_v103_classification_and_season(self):
+        grid = cars()
+        original = GrandPrixPlanV103("Abu Dhabi", grid, config(grid))
+        attached = attach_historical_safety_car_to_gp_v125(
+            original, window(4, 7), release_lapped_cars=True
+        )
+        self.assertEqual(original.config.safety_car_laps, ())
+        self.assertEqual(attached.config.safety_car_laps, (4, 5, 6, 7))
+        self.assertIsNotNone(attached.safety_car_plan)
+        season = run_safety_car_season_v103((attached,))
+        self.assertEqual(season.championship.completed_grands_prix, 1)
+        self.assertEqual(len(season.classified_races[0].classification), 18)
+        self.assertEqual(
+            [event.lap for event in season.safety_car_transitions[0]],
+            [4, 5, 7, 8],
+        )
+        self.assertTrue(all(
+            row.safety_car == (4 <= row.lap <= 7)
+            for row in season.classified_races[0].race.result.physics_ledger
+        ))
 
     def test_mapping_from_v124_json_is_supported(self):
         grid = cars()
