@@ -44,6 +44,16 @@ def gp_plan(name, cars, safety_car=False):
 
 
 class V103SafetyCarSeasonTests(unittest.TestCase):
+    def test_historical_reference_is_carried_without_changing_race_result(self):
+        from dataclasses import replace
+        cars = official_cars()
+        plan = gp_plan("Abu Dhabi", cars, False)
+        reference = {"gp": "Abu Dhabi", "median_lap_s": 92.5, "status": "historical_reference_available"}
+        with_reference = replace(plan, historical_reference=reference)
+        result = run_safety_car_season_v103((with_reference,))
+        self.assertEqual(result.historical_references, (reference,))
+        self.assertEqual(result.championship.completed_grands_prix, 1)
+
     def test_safety_car_race_flows_through_v95_points(self):
         cars = official_cars()
         result = simulate_classified_safety_car_race_v103(
