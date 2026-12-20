@@ -277,6 +277,12 @@ class F1Handler(SimpleHTTPRequestHandler):
                 })
             except (OSError, ValueError, KeyError, json.JSONDecodeError) as error:
                 return self._json(503, {"error": "legacy_reference_unavailable", "message": str(error)})
+        if path == "/api/new-game/calibration-evidence":
+            try:
+                from V134.f1_calibration_evidence_audit_v134 import build_calibration_evidence_audit_v134
+                return self._json(200, build_calibration_evidence_audit_v134())
+            except (OSError, ValueError, KeyError, TypeError) as error:
+                return self._json(503, {"error": "calibration_evidence_unavailable", "message": str(error)})
         if path == "/api/new-game/base-chrono-detailed":
             try:
                 from V133.f1_detailed_chrono_api_v133 import build_detailed_base_chrono_api_payload_v133
@@ -325,6 +331,7 @@ class F1Handler(SimpleHTTPRequestHandler):
                 from V132.f1_detailed_portion_chrono_v132 import (
                     build_detailed_base_chrono_matrix_v132, load_detailed_portion_geometry_v132
                 )
+                from V134.f1_calibration_evidence_audit_v134 import build_calibration_evidence_audit_v134
                 report = build_source_evidence_audit_v129()
                 geometry = load_detailed_portion_geometry_v132()
                 detailed_bases = build_detailed_base_chrono_matrix_v132()
@@ -345,6 +352,7 @@ class F1Handler(SimpleHTTPRequestHandler):
                                           "Les vitesses de catégorie restent provisoires (moyennes GPS V0 Australie/Zandvoort), "
                                           "les rayons sont conservés sans loi vitesse-rayon inventée, et V120 reste séparé. "
                                           "Réglages et pilote non encore raccordés.")
+                report["calibration_evidence"] = build_calibration_evidence_audit_v134()
                 report["production_generation"]["ready"] = False
                 report["production_generation"]["generated"] = False
                 report["production_generation"]["simulation_started"] = False
