@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#10141b">
-<link rel="manifest" href="../V106/manifest.webmanifest">
-<link rel="icon" href="../V106/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
 <title>F1 Manager — Tableau de bord</title>
 <style>
 :root{color-scheme:dark;--bg:#0b0f15;--panel:#141b25;--panel2:#1b2532;--line:#293647;--text:#f2f5f8;--muted:#9aa8b8;--green:#00d65a;--blue:#008cff;--yellow:#ffe600;--orange:#ff7900;--pink:#ff35a8}
@@ -75,7 +75,7 @@ function render(p){
 }
 $("jsonFile").addEventListener("change",async e=>{const f=e.target.files?.[0];if(!f)return;try{render(JSON.parse(await f.text()));}catch(err){$("dataStatus").textContent="Import refusé";alert("Impossible de charger ce fichier : "+err.message);}e.target.value="";});
 try{const saved=localStorage.getItem(STORAGE_KEY);if(saved)render(JSON.parse(saved));}catch(_){localStorage.removeItem(STORAGE_KEY);}
-if("serviceWorker" in navigator && location.protocol!=="file:"){window.addEventListener("load",()=>navigator.serviceWorker.register("../V106/sw.js").catch(()=>{}));}
+if("serviceWorker" in navigator && location.protocol!=="file:"){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}
 document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(x=>x.setAttribute("aria-selected",String(x===b)));["drivers","teams","rounds","events"].forEach(t=>$("tab-"+t).classList.toggle("hidden",t!==b.dataset.tab));}));
 $("resetBtn").addEventListener("click",()=>{payload=null;localStorage.removeItem(STORAGE_KEY);$("dashboard").classList.add("hidden");$("emptyState").classList.remove("hidden");$("seasonLabel").textContent="Aucune saison chargée";$("dataStatus").textContent="En attente des données";});
 })();
