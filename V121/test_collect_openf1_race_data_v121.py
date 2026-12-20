@@ -29,7 +29,7 @@ class V121CollectorTests(unittest.TestCase):
             self.assertTrue(output.exists())
             self.assertEqual(manifest["race_session_count"], 2)
             self.assertEqual(manifest["session_name_filter"], "none; raw session_type=Race records are retained")
-            self.assertEqual(len(manifest["row_counts"]), 8)
+            self.assertEqual(len(manifest["row_counts"]), 16)
             self.assertFalse(manifest["errors"])
             with zipfile.ZipFile(output) as archive:
                 saved = json.loads(archive.read("manifest.json"))
