@@ -1555,3 +1555,19 @@ Vert **#00D65A** réalisé · bleu **#008CFF** en cours · jaune **#FFE600** pas
 | Date/heure Europe/Paris | Cumul | Delta | Chantier / preuve |
 |---|---:|---:|---|
 | 20/12/2026 21h37 | 71 % | +0 pt | Correction test UI V111 après run 50676795804 (187 pass / 1 fail) ; nouveau run 50676870483 en cours |
+
+
+## Validation finale du nettoyage UI — 20 décembre 2026, 21h39 (Europe/Paris)
+
+Le second workflow V86 est terminé avec succès : [run 50676870483](https://github.com/arnorafter/jeu-f1/actions/runs/50676870483), n°191, commit testé `ac4bcceda669c9524773e7cebd2eecc0fe62b410`, **188 tests réussis en 15,84 s**. Le test V111 ancien a été mis à jour pour refléter le panneau V120 unique ; la régression globale est maintenant verte.
+
+La première tentative [run 50676795804](https://github.com/arnorafter/jeu-f1/actions/runs/50676795804) avait échoué uniquement sur cette assertion devenue obsolète (187 réussis, 1 échec). Le correctif de test est inclus dans le commit testé du run 191.
+
+**Cumul global : 71 % · delta : +0 point.** La livraison retire une duplication UI et fiabilise la régression, mais ne rend pas encore le lancement d'une saison réelle possible.
+
+Barre cumulée : 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟦🟨🟨🟨🟨🟨🟨
+Vert **#00D65A** réalisé · bleu **#008CFF** en cours · jaune **#FFE600** pas commencé · orange **#FF7900** difficulté · rose **#FF35A8** critique. Delta pointillé : **+0 pt**.
+
+| Date/heure Europe/Paris | Cumul | Delta | Chantier / preuve |
+|---|---:|---:|---|
+| 20/12/2026 21h39 | 71 % | +0 pt | V113 panneau potentiel unique ; V111 test actualisé ; V86 run 50676870483 : 188/188 success |
