@@ -62,3 +62,8 @@ L'interface [V105](V105/index.html) inclut désormais un écran interactif perme
 ## Export du moteur vers l'interface
 
 La version additive [V109](V109/README_V109.md) ajoute le pont d'export atomique entre un véritable résultat de saison V103 et le JSON V104 attendu par l'interface. L'export est validé avant publication et un fichier précédent reste intact si les données sont incohérentes.
+
+
+## Point d'entrée applicatif de saison
+
+La version additive [V110](V110/README_V110.md) réunit en un seul appel l'exécution d'une saison réellement configurée via V103 et sa publication JSON via V109. Elle ne fabrique pas les paramètres de course. Ce point d'entrée est destiné à être appelé par le futur service web.
