@@ -286,9 +286,12 @@ class V111WebServiceTests(unittest.TestCase):
     def test_new_game_page_displays_v120_car_potential(self):
         with urlopen(self.base + "/new-game") as response:
             html = response.read().decode("utf-8")
-        self.assertIn("Potentiel statique moteur / châssis", html)
+        self.assertIn("Potentiel statique de la voiture par GP", html)
         self.assertIn("/api/new-game/car-potential?team=", html)
-        self.assertIn("data.cell_count", html)
+        self.assertIn("data.results.map", html)
+        self.assertEqual(html.count("Potentiel statique de la voiture par GP"), 1)
+        self.assertNotIn("carPotentialRows", html)
+        self.assertNotIn("carPotentialStatus", html)
 
     def test_root_serves_existing_mobile_interface(self):
         with urlopen(self.base + "/") as response:
