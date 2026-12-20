@@ -296,3 +296,18 @@ La cible est une cohérence avec les références 2024 sur les 16 circuits explo
 - V130 tests : 5 tests dédiés intégrés à la régression, GitHub Actions [run 50682849144](https://github.com/arnorafter/jeu-f1/actions/runs/50682849144), succès.
 - V131 API et tests en cours de validation CI sur le commit `babaaeea453458c467be74ae8c4923b22b212716`.
 - Avancement global maintenu à 71 %, delta +0 : la chaîne réglages/pilote et la validation complète des chronos ne sont pas encore terminées.
+
+
+## Synchronisation — 20 décembre 2026, 22h35 (Europe/Paris) — affichage des chronos V130 dans Nouvelle partie
+
+La tête de `main` a été revérifiée après intégration des changements parallèles : `895bb1afcd39f82e2f57b8701aaca7ad351291e9` (dernier commit observé). Les commits V130/V131 et l'évolution UI sont conservés ; aucune branche ni version historique n'a été réécrite.
+
+- `1075e2c16df7f0b54529d6f59a94c18d768d8808` : l'API V131 expose le tableau des 16 chronos pour une écurie choisie.
+- `b75049d46fbe293e00a16995d47a4dd70869c1d4` : tests du filtrage équipe, 16 lignes et endpoint HTTP.
+- `895bb1afcd39f82e2f57b8701aaca7ad351291e9` : l'écran Nouvelle partie affiche maintenant le chrono de base et le chrono après correction moteur/châssis V120 pour les 16 GP couverts, avec Hockenheim et Nürburgring conservés comme absences explicites.
+- GitHub Actions V86 run [50683152127](https://github.com/arnorafter/jeu-f1/actions/runs/50683152127), déclenché sur le commit UI : **queued** au relevé ; aucune réussite n'est revendiquée avant la fin du workflow.
+- Le modèle V130 garde la base « meilleur tour qualification 2024 − 1,000 s », la ventilation provisoire en quatre portions, et les coefficients V120 inchangés (0,04 s/point moteur ; 0,02 s/point châssis). Aucun effet pilote/réglages n'est prétendu dans l'affichage.
+
+Le cumul global reste **71 %**, delta **+0 point** : l'interface expose désormais le premier étage de chronométrage mais la chaîne réglages/pilote, les paramètres de course manquants et les validations de production ne sont pas achevés. Les blocs ne sont pas chiffrés séparément faute de registre pondéré de tâches et critères d'acceptation exhaustifs ; aucun pourcentage de bloc n'est inventé.
+
+Prochaine action : vérifier le run 50683152127, puis poursuivre le raccordement des couches réglages et pilote uniquement à partir des modèles/coefficient déjà validés et des données disponibles, sans créer de conversion en secondes non approuvée.
