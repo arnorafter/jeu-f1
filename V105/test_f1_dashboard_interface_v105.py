@@ -25,7 +25,8 @@ class V105DashboardInterfaceTests(unittest.TestCase):
 
     def test_no_external_runtime_dependency(self):
         self.assertNotIn("<script src=", HTML)
-        self.assertNotIn("<link rel=", HTML)
+        self.assertNotIn("https://", HTML)
+        self.assertIn('rel="manifest"', HTML)
 
 
 if __name__ == "__main__":
