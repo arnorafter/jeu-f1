@@ -206,3 +206,30 @@ Cette validation confirme le raccordement du plan V98 à la boucle V101 pour l'�
 | Date/heure | Cumul | Delta | Chantier / preuve |
 |---|---:|---:|---|
 | 20/12/2026 17h18 | 66 % | +0 pt | V102 validé : 91 tests réussis, run 50647487189 |
+
+
+## Relevé de développement — 20 décembre 2026, 17h25 (Europe/Paris)
+
+**Cumul conservé : 66 % · delta : +0 point.** La V102 est validée (91 tests, run 57). Le nouveau chantier V103 raccorde maintenant les courses V102 à la classification V95 et à l'agrégation du championnat V96.
+
+### Fonctionnalité V103 ajoutée
+- Préparation véhicule V92 et validation pneus V94 avant la course.
+- Exécution du moteur Safety Car V102 avec plan V98 explicite par Grand Prix.
+- Réutilisation directe de la classification V95, y compris les égalités et le barème historique.
+- Agrégation des points pilotes et constructeurs par V96.
+- Prévalidation des noms de GP et de la stabilité de la grille de 18 voitures sur la saison.
+- Chaque manche peut recevoir un plan Safety Car ou fonctionner sans plan.
+
+Aucune règle de points, aucun coefficient, aucune donnée historique n'a été modifié. Les limites physiques V102 (vitesse propre de Safety Car, compression spatiale, géométrie des dépassements et relance) restent ouvertes.
+
+### Commits V103
+- [e5f15c6](https://github.com/arnorafter/jeu-f1/commit/e5f15c6cecb1e7a1d57ae5dc2ba49bbfcf34348d) — orchestration course/classification/championnat.
+- [3f81b91](https://github.com/arnorafter/jeu-f1/commit/3f81b910f2c3185a523990c438c441a5f9a37451) — 4 tests V103.
+- [daed731](https://github.com/arnorafter/jeu-f1/commit/daed7312de5e65be26c67d3049ec1dd7abba883e) — documentation.
+- [78b5130](https://github.com/arnorafter/jeu-f1/commit/78b5130aeef68dfec2fb61dd3b50aae70990247a) — inclusion dans la régression CI.
+
+**CI V103 :** déclenchée par le commit 78b5130 ; résultat à confirmer. La livraison reste en attente de validation automatisée.
+
+| Date/heure | Cumul | Delta | Chantier / preuve |
+|---|---:|---:|---|
+| 20/12/2026 17h25 | 66 % | +0 pt | V103 ajouté ; commits e5f15c6 / 3f81b91 / daed731 / 78b5130 ; CI en attente |
