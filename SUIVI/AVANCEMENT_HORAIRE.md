@@ -1733,3 +1733,22 @@ V86 run 50683454172 : **214/214 tests réussis en 20,40 s**, commit ce212a8fd43a
 | Date/heure Europe/Paris | Cumul | Delta | Chantier / preuve |
 |---|---:|---:|---|
 | 20/12/2026 21h40 | 71 % | +0 pt | Audit géométrie 18 GP / 1 350 portions ; V130/V131 ; V86 214/214 ; Render ce212a8 live |
+
+
+## V132/V133 — 20 décembre 2026, 22h53 (Europe/Paris)
+
+- Import réel du classeur de géométrie : **18 circuits / 1 350 portions** successives (catégorie, longueur, rayon estimé, indices de points).
+- V132 calcule les temps par portion à partir de sa longueur et des vitesses moyennes provisoires V0 Australie/Zandvoort pour les quatre catégories. Les sommes sont normalisées sur meilleur tour qualification 2024 − 1,000 s.
+- Pas de loi rayon-vitesse inventée. Les rayons sont conservés pour une future calibration ; freinage et traction restent des expositions superposées.
+- V120 applique ensuite les gains/pertes moteur-châssis figés, inchangés.
+- V133 et l'écran Nouvelle partie affichent, pour l'écurie choisie et les 16 GP ancrés, chrono de base, gains moteur/châssis, chrono après voiture et détail des distances/nombres/temps des quatre catégories.
+- Réserves visibles : Abu Dhabi +5,029 %, Zandvoort +1,350 %, Imola GeoJSON grossier de 84 points. Hockenheim et Nürburgring restent sans ancre de qualification 2024.
+- GitHub Actions [run 50684801729](https://github.com/arnorafter/jeu-f1/actions/runs/50684801729) : **227/227 tests réussis en 21,01 s**.
+- Render : déploiement `dep-dck4s35t4t2c738tf160` **live** sur le commit `10fd646816cca9e274e90a5dca8441ba3b80de57`.
+- Les vitesses par catégorie sont encore provisoires ; les réglages, le pilote et les autres éléments de week-end restent en développement. La simulation reste verrouillée.
+
+**Avancement global : 71 % · delta +0 point.** Pas de hausse artificielle tant que les vitesses par portion, les réglages et les pilotes ne sont pas validés ensemble.
+
+| Date/heure Europe/Paris | Cumul | Delta | Chantier / preuve |
+|---|---:|---:|---|
+| 20/12/2026 22h53 | 71 % | +0 pt | V132/V133 : 1 350 portions importées ; 227 tests CI ; Render live |
