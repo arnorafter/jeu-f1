@@ -1183,3 +1183,45 @@ Un moteur d'incidents autonome devra décider pendant la course si un incident d
 | Date | Cumul | Delta | Chantier / preuve |
 |---|---:|---:|---|
 | 20/12/2026 | 71 % | +0 pt | V125 corrigé : historiques read-only ; scénarios QA synthétiques seedés ; aucune réinjection des tours historiques dans les GP |
+
+
+## Relevé horaire — 20 décembre 2026, 20h40 (Europe/Paris)
+
+**Progression globale cumulée : 71 % · delta horaire : +0 point.** La conception a été corrigée : les événements historiques V124 restent des références QA en lecture seule et ne sont jamais rejoués dans une partie. V125 génère uniquement des scénarios synthétiques seedés pour tester la boucle V102 ; ce générateur n'est pas branché à la production.
+
+### Barre segmentée — cumul
+- Réalisé : **71 %** — vert #00D65A.
+- En cours / prochaine étape : **20 %** — bleu #008CFF.
+- Pas commencé : **9 %** — jaune #FFE600.
+- Delta nouveau prouvé : **+0 pt** (aucun segment pointillé).
+- Difficulté : orange #FF7900 — validation CI du générateur QA et conception du vrai moteur d'incidents.
+- Critique : rose #FF35A8 — aucun blocage humain requis identifié.
+
+### État des quatre blocs
+| Bloc | État prouvé | Avancement |
+|---|---|---:|
+| Moteur physique et voiture | V91/V101 exécutent la physique ; V102 transmet le drapeau Safety Car pour les tours fournis. Le générateur d'incidents dynamique de production n'existe pas encore. | Non chiffré |
+| Safety Car et orchestration | V124 fournit des observations historiques read-only ; V125 produit des scénarios synthétiques QA seedés. La décision dynamique de déclenchement en course, la compression du peloton et la relance physique restent à concevoir. | Non chiffré |
+| Stratégies et week-ends | V123 fournit des références de relais, pneus, arrêts et météo ; génération automatique de stratégie de production à poursuivre. | Non chiffré |
+| Interface et gestion de saison | V103/V104/V111/V113 conservent et affichent les références historiques ; aucun changement d'interface dans ce cycle. | Non chiffré |
+
+Les quatre pourcentages par bloc restent non chiffrés : aucun registre exhaustif pondéré de tâches et critères d'acceptation n'est disponible. Le 71 % global est conservé sans extrapolation.
+
+### V125 — QA Safety Car synthétique
+- La séparation est maintenue : les tours/identifiants historiques V124 ne sont pas transformés en plans de course jouables.
+- Le pont V125 construit un scénario QA déterministe par seed et exécute V102 sur une grille de 18 voitures ; les scénarios changent selon le seed.
+- Les règles V98 imposent un tour de file distinct du tour de rentrée. La CI a révélé que certains tirages de durée trop courts produisaient un plan invalide.
+- Correctif committé : durée minimale de scénario QA portée à trois tours pour respecter strictement l'ordre DEPLOY < QUEUE < CALL-IN < RESTART. Ce choix ne change aucune règle de jeu : il ne concerne que les fixtures de test.
+- Les 4 tests V124 ont passé dans le run [50670796488](https://github.com/arnorafter/jeu-f1/actions/runs/50670796488). Les tests V125 de ce run ont échoué sur les durées synthétiques trop courtes ; correctif de génération committé dans le commit 702579baf6dcd799ed242ce418e4263d94ae9e36 (incluant le correctif de code f5633cb).
+- Aucun run V125 post-correctif n'est confirmé vert à l'heure de ce relevé. Ne pas annoncer la CI V125 comme réussie.
+
+### Prochaine étape de fond
+Concevoir un moteur d'incidents de production qui décide pendant la simulation si une Safety Car est déclenchée à partir des états et événements réels du jeu. Les règles de déclenchement, les éventuelles probabilités et les conséquences de course devront être définies et validées séparément avant activation ; les données historiques ne serviront qu'à comparer des agrégats, jamais à imposer des tours d'événements. V102 reste un adaptateur à entrées explicites tant que cette conception n'est pas validée.
+
+### Chantier lancé et prochaine action
+**Chantier lancé :** banc d'essai V125 synthétique et reproductible, séparé des observations historiques.
+**Étape suivante :** confirmer la CI V125 après le correctif de durée minimale ; ensuite, documenter les entrées de simulation disponibles pour le futur moteur d'incidents, sans ajouter de probabilité ni de règle sportive non approuvée.
+
+| Date/heure Europe/Paris | Cumul | Delta | Chantier / preuve |
+|---|---:|---:|---|
+| 20/12/2026 20h40 | 71 % | +0 pt | V124 tests verts (4) ; V125 QA synthétique corrigé pour respecter V98 ; CI V125 post-correctif encore à confirmer ; historique exclu du rejeu en partie |
