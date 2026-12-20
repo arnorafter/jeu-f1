@@ -908,3 +908,27 @@ V121 — construire le générateur du rythme de base en respectant les poids va
 | Interface et gestion de saison | V113 affiche le roster, le calendrier, la préparation V118 et le potentiel V120 ; lancement du championnat encore verrouillé, déploiement Render à confirmer. | Non établi |
 
 Les pourcentages individuels restent volontairement non chiffrés : aucun inventaire pondéré des tâches par bloc n'est encore défini. Les états et les livrables sont conservés sans extrapolation.
+
+
+## Correction et reprise de la collecte de courses — 20 décembre 2026
+
+**Correction importante :** l'utilisateur n'a pas à fournir de ZIP. L'audit des classeurs V66/V67/V71 confirme que l'archive déjà reçue contient 63 fichiers et 12 séances de qualifications 2024, mais aucune séance de course. Les suivis V61 à V79 indiquaient que le kit V8 de collecte des courses n'avait jamais produit son ZIP. La demande faite à l'utilisateur de transmettre ce fichier était donc une mauvaise relance de notre part.
+
+### Reprise autonome V121
+- Reconstitution du collecteur à partir du workflow documenté : API publique OpenF1, découverte des meetings 2024, sessions de type Race, puis récupération des données brutes par session.
+- Endpoints prévus : drivers, laps, stints, pit, weather, race_control, intervals et position.
+- Pagination, temporisation et nouvelles tentatives sur erreurs transitoires ; les absences restent vides et sont signalées, jamais imputées.
+- Archive attendue : data/openf1-race-2024.zip, avec manifeste, sessions, nombres de lignes et erreurs éventuelles.
+- Workflow GitHub Actions V121 créé pour exécuter la collecte, joindre une archive d'exécution et conserver l'archive dans le dépôt.
+- Tests unitaires locaux CI couvrant la collecte, l'archive ZIP et le traitement des données absentes.
+
+### État exact au moment de ce relevé
+- Collecteur V121 et tests committés sur main.
+- Workflow Actions [run #2](https://github.com/arnorafter/jeu-f1/actions/runs/50661814267) : **queued** ; la collecte réelle n'a pas encore démarré.
+- Aucun résultat de collecte n'est donc revendiqué.
+- Les courses 2024 couvrent les circuits du calendrier réel de cette saison ; elles ne créent pas artificiellement de données pour Hockenheim et Nürburgring, absents du calendrier 2024.
+- Après collecte, l'archive devra être contrôlée et rapprochée des 18 GP du jeu avant toute calibration. Les règles et coefficients figés restent inchangés.
+
+| Date | Cumul | Delta | Chantier |
+|---|---:|---:|---|
+| 20/12/2026 | 66 % | +0 pt | V121 collecteur autonome committé ; workflow #2 en attente de runner ; aucune donnée de course encore validée |
