@@ -1,6 +1,6 @@
 # Jeu F1 — tableau de bord
 
-Dernier relevé vérifié : **20 décembre 2026 — 13h35 (Europe/Paris)**  
+Dernier relevé vérifié : **20 décembre 2026 — 17h36 (Europe/Paris)**  
 Branche : `main`.
 
 ## Avancement global
@@ -595,3 +595,10 @@ Renforcement du contrat d'entrée du service web V111 : rejet des totaux NaN/Inf
 Le service Render F1 n'existe pas encore dans l'espace Render consulté. Render refuse de cloner le dépôt privé sans Git Deployment Credentials. Une seule action est requise : [connecter GitHub dans les paramètres Render](https://dashboard.render.com/u/settings#account-security) et autoriser l'accès au dépôt privé `arnorafter/jeu-f1`. Le guide officiel Render décrit ce parcours : [Connect your Git Provider](https://render.com/docs/git-provider). Aucun déploiement HTTPS n'est revendiqué.
 
 **Prochaine action technique :** confirmer la CI V112, puis reprendre la construction de l'écran de configuration de partie en s'appuyant uniquement sur les paramètres validés, sans fabriquer de plans GP ni de valeurs sportives.
+
+
+### Validation V112 — 20 décembre 2026, 17h37 (Europe/Paris)
+
+La régression GitHub Actions du commit `4452af99109115c075f520650b25270ce6aa51aa` est terminée avec succès : **122 tests réussis** en 5,79 s. [Run 50651314040](https://github.com/arnorafter/jeu-f1/actions/runs/50651314040).
+
+Les validations renforcées du service V111 et les cas limites ajoutés sont maintenant couverts par la régression intégrée. Le cumul global reste **66 %** et le delta horaire reste **+0 point** : cette correction de robustesse ne constitue pas encore une nouvelle fonctionnalité de gestion jouable.
