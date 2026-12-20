@@ -988,7 +988,7 @@ Après confirmation du run V122 corrigé, raccorder les événements OpenF1 `rac
 
 ## Livraison V123 — raccordement des références de courses réelles — 20 décembre 2026, 19h58 (Europe/Paris)
 
-<badge>71 % — +5 points</badge>
+**71 % — +5 points**
 
 **Jalon fermé : données de courses réelles collectées, contrôlées, transformées et raccordées au parcours de saison.** Le gain de 5 points correspond à cette livraison autonome, vérifiée de bout en bout ; il ne signifie pas que le moteur physique ou le championnat complet sont terminés.
 
