@@ -1153,3 +1153,33 @@ L'archive 2024 traitée par V121/V124 fournit 16 sessions GP 2024 correspondante
 | Date/heure Europe/Paris | Cumul | Delta | Chantier / preuve |
 |---|---:|---:|---|
 | 20/12/2026 20h35 | 71 % | +0 pt | V125 pont V124→V99/V98/V102 et attache V103 committés ; CI initiale en échec sur dépendance runtime, correctif workflow committé, relance post-correctif à confirmer |
+
+
+## Correction de conception et V125 — 20 décembre 2026
+
+**Règle verrouillée par le propriétaire du jeu : les Safety Cars observées dans les archives historiques ne sont que des références de test et de validation. Elles ne doivent jamais être rejouées aux mêmes tours dans le jeu.** Les événements de jeu devront être générés dynamiquement à partir de la simulation et de règles de déclenchement propres au jeu.
+
+### Correction appliquée
+L'audit du code V125 initial a révélé qu'il pouvait transformer un incident historique V124 en plan V98/V102 exécutable et l'attacher directement à un GP V103. Cette possibilité contredisait la règle ci-dessus. Elle a été supprimée.
+
+- V125 historique : les observations V124 sont désormais des échantillons immuables en lecture seule, sans méthode de conversion vers V98/V102/V103.
+- V125 QA : le pont moteur génère maintenant des scénarios Safety Car synthétiques, reproductibles par seed et variables d'un seed à l'autre, uniquement pour tester la boucle V102.
+- L'échantillonnage uniforme est un générateur de fixtures de test ; ce n'est ni une probabilité de jeu, ni une calibration, ni un réglage de production.
+- Aucun plan V125 de test n'est attaché au constructeur de saison V103. Le générateur QA ne doit pas être appelé par la partie jouable.
+- V102 reste limité aux effets déjà implémentés : état Safety Car et drapeau transmis à la physique. Compression du peloton, vitesse de la Safety Car, géométrie de dépassement et ordre de relance restent à développer.
+
+### Ce qui reste à concevoir pour la vraie mécanique de jeu
+Un moteur d'incidents autonome devra décider pendant la course si un incident déclenche une Safety Car, selon les états de course et des seuils/règles propres au jeu à valider. Les historiques pourront comparer des distributions agrégées (fréquences, durées, diversité par circuit) mais jamais imposer un tour ou un incident à une partie. Aucune nouvelle probabilité ni règle sportive n'est figée dans cette livraison.
+
+### Fichiers V125 corrigés
+- `V125/f1_safety_car_plan_adapter_v125.py` : échantillons historiques en lecture seule.
+- `V125/f1_safety_car_plan_bridge_v125.py` : scénarios synthétiques QA seedés, exécutables via V102.
+- `V125/test_f1_safety_car_plan_adapter_v125.py` et `V125/test_f1_safety_car_plan_bridge_v125.py` : tests de séparation historique/jeu et exécution 18 voitures.
+- `V125/README_V125.md` : frontière historique / test / production explicitée.
+
+### État d'avancement
+**Cumul global conservé : 71 % · delta : +0 point.** La correction empêche une régression de conception et fournit un banc d'essai synthétique ; le véritable générateur d'incidents de production reste à concevoir et valider.
+
+| Date | Cumul | Delta | Chantier / preuve |
+|---|---:|---:|---|
+| 20/12/2026 | 71 % | +0 pt | V125 corrigé : historiques read-only ; scénarios QA synthétiques seedés ; aucune réinjection des tours historiques dans les GP |
