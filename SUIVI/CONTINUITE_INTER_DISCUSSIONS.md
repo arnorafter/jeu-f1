@@ -415,3 +415,19 @@ Après le raccordement des 1 350 portions, la calibration des vitesses a été a
 - Aucun chrono de production, coefficient, réglage, stratégie ou règle sportive n'est modifié. Les résultats restent hors production et ne suffisent pas à calibrer les vitesses de portions.
 
 **Avancement global : 71 %, delta +0 point.** La mesure du temps par portion est désormais implémentée, mais la validation sur des tours GPS réels de plusieurs circuits et l'évaluation de la qualité des données restent à faire.
+
+
+## V140/V141/V142 — inventaire télémétrique et contrôle géométrique multi-circuit — 21 décembre 2026, 07h36 (Europe/Paris)
+
+- L'état de main a été resynchronisé : V140 inclut l'inventaire des tours de qualification secs 2024. Celui-ci documente 13 circuits, 78 tours sélectionnés (six pilotes distincts par circuit), 2 124 tours secs valides et 246 tours humides exclus. Les 78 tours retenus disposent chacun d'au moins 200 échantillons Location et 200 échantillons car_data.
+- L'alias d'archive « austin » pointant en réalité sur Miami est explicitement exclu ; le COTA est rattaché à la vraie session Austin 2024. Les statuts géométriques restent différenciés : Abu Dhabi rejeté, Imola sans centerline TUMFTM, Zandvoort en avertissement ; les autres géométries restent candidates, non certifiées.
+- V141 ajoute les 12 centerlines TUMFTM au dépôt (source commit e59595d1f3573b30d1ded6a08984935b957688e0, licence LGPL-3.0). Le total vérifié est 11 935 points sur les 12 tracés.
+- V142 ajoute un audit structurel : cohérence point_count, unicité des circuits, coordonnées finies, fermeture du tracé, segments non nuls et métriques de longueur. Il ne valide ni alignement GPS ni vitesses de portions.
+- V142 ajouté à la régression V86 et à la compilation Render. Commits : module d022b924, tests f64be480 puis correction du total attendu c9595a45 ; workflow e547ad75 ; Render config 3054d4ab.
+- Régressions V86 sur les commits d'inventaire V140 : [50743735381](https://github.com/arnorafter/jeu-f1/actions/runs/50743735381) et [50743740706](https://github.com/arnorafter/jeu-f1/actions/runs/50743740706), toutes deux success.
+- Régression incluant V142 : run [50744135388](https://github.com/arnorafter/jeu-f1/actions/runs/50744135388), en cours au relevé ; aucun succès V142 revendiqué. Render : déploiement V142 déclenché, statut à confirmer ; le dernier déploiement confirmé live est le commit 9cc6f9d5.
+- L'automatisation horaire est active, prochaine occurrence annoncée à 08h00 Europe/Paris. Son dernier cycle enregistré reste celui de 23h35 la veille et est marqué failed ; ne pas compter les heures manquées comme du travail effectué.
+
+**Avancement global maintenu à 71 %, delta +0 point.** Les outils d'inventaire et de contrôle géométrique sont une étape de qualité des données, pas une calibration multi-circuit ni une chaîne de jeu terminée. Aucun chrono, coefficient, réglage ou règle sportive n'a changé.
+
+**Prochaine action :** terminer la régression V142, puis exploiter les tours GPS réellement disponibles sur les circuits disposant à la fois de données Location/car_data et d'une géométrie exploitable. Mesurer l'alignement et la couverture par portion avant toute comparaison de vitesses ; ne pas promouvoir les vitesses mesurées sans validation croisée.
