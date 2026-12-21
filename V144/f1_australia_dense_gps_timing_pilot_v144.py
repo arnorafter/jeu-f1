@@ -9,7 +9,6 @@ import base64
 import gzip
 import json
 import struct
-import zlib
 from pathlib import Path
 from typing import Any
 
@@ -24,31 +23,10 @@ ROOT = Path(__file__).resolve().parent.parent
 def _load_payload() -> dict[str, Any]:
     encoded = "".join(
         (ROOT / "V144" / f"australia_dense_samples.part{i}.txt").read_text(encoding="ascii").strip()
-        for i in (1, 2)
+        for i in range(1, 5)
     )
-    try:
-        raw = gzip.decompress(base64.b64decode(encoded, validate=True))
-    except (ValueError, OSError, zlib.error):
-        # A one-character transfer overrun can occur when a long base64 block
-        # is copied into the repository. Accept a repair only if gzip CRC and
-        # JSON parsing both succeed; otherwise fail closed.
-        if len(encoded) % 4 != 1:
-            raise
-        repaired = None
-        for index in range(len(encoded)):
-            candidate = encoded[:index] + encoded[index + 1:]
-            try:
-                candidate_raw = gzip.decompress(base64.b64decode(candidate, validate=True))
-                parsed = json.loads(candidate_raw.decode("utf-8"))
-                repaired = parsed
-                break
-            except (ValueError, OSError, zlib.error, UnicodeDecodeError, json.JSONDecodeError):
-                continue
-        if repaired is None:
-            raise ValueError("V144 GPS payload integrity check failed")
-        return repaired
+    raw = gzip.decompress(base64.b64decode(encoded, validate=True))
     return json.loads(raw.decode("utf-8"))
-
 
 def _decode_lap(lap: dict[str, Any]) -> tuple[list[tuple[float, float]], list[float]]:
     count = int(lap["location_sample_count"])
