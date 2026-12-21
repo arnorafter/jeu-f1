@@ -565,3 +565,28 @@ La note précédente indiquant que les séries car_data brutes restaient à réc
 4. Garder les chronos et coefficients hors production tant que les résultats ne sont pas validés sur plusieurs circuits indépendants.
 
 **Aucun changement** des vitesses provisoires V132, coefficients moteur/châssis, pondérations 10/45/45, réglages, règles de course ou simulation.
+
+
+## V147 — allocation exacte des expositions aux portions physiques — 21 décembre 2026
+
+**Rectification de la méthode :** l'implémentation V147 déjà présente sur `main` est plus complète que le premier prototype d'interpolation de centerline envisagé ensuite. La PR #7 qui proposait un module concurrent sous le même numéro a été fermée sans fusion ; aucune duplication V147 n'a été ajoutée. La méthode retenue est celle de `V147/f1_australia_exact_portion_telemetry_v147.py`.
+
+- L'intégralité des positions Location OpenF1 originales des six tours est utilisée (302, 304, 303, 290, 303, 307 points).
+- Les mesures car_data réelles sont converties en points XY via interpolation temporelle des coordonnées GPS transformées, puis projetées sur les segments de centerline.
+- Chaque intervalle car_data valide est réparti entre les portions V132 traversées, au prorata de la distance parcourue. Les intervalles supérieurs à 0,75 s sont exclus ; aucun temps n'est inventé. Conservation vérifiée et absence de double comptage.
+- Les 88 portions physiques du circuit sont conservées. Six pilotes sont comparés sur 80 portions communes.
+- Couverture télémétrique : 98,162 % (pilote 1), 97,763 % (55), 98,592 % (11), 97,349 % (16), 98,224 % (4), 97,895 % (81).
+- RMSE centerline : 10,957709 m ; erreurs moyennes de projection par tour 5,710 à 5,959 m.
+- Expositions par catégorie, agrégées sur les six tours et rapportées au temps effectivement couvert :
+  - Ligne droite : frein actif 9,50 %, accélérateur faible (<50 %) 7,71 %, accélérateur moyen 90,13 %, vitesse moyenne 264,19 km/h.
+  - Virages rapides : frein actif 6,15 %, accélérateur faible 8,90 %, accélérateur moyen 88,72 %, vitesse moyenne 261,66 km/h.
+  - Virages moyens : frein actif 12,27 %, accélérateur faible 20,70 %, accélérateur moyen 73,86 %, vitesse moyenne 214,31 km/h.
+  - Virages lents : frein actif 37,72 %, accélérateur faible 72,89 %, accélérateur moyen 29,47 %, vitesse moyenne 166,88 km/h.
+- Plus grands écarts de temps entre les six pilotes sur une portion commune : index 0 = 0,359 s ; 72 = 0,326 s ; 22 = 0,278 s ; 87 = 0,247 s ; 85 = 0,239 s. Le diagnostic associé est le plus souvent « passage en courbe », puis plus ponctuellement « freinage » ou « remise des gaz ». Ce sont des associations descriptives, pas des causalités.
+- Test V147 activé dans le workflow V86 ; le rapport CI expose maintenant les douze plus grands écarts par portion.
+- GitHub Actions [run 50754267693](https://github.com/arnorafter/jeu-f1/actions/runs/50754267693) : **288 tests réussis en 32,73 s**. PR [#8](https://github.com/arnorafter/jeu-f1/pull/8) fusionnée ; commit `7ff68d0207a7239a49960cfb591408a0e34ad267`.
+
+### Suite immédiate — toujours Australie
+Étendre l'analyse au-delà d'un seul tour par pilote : inventorier les tours secs 2024 disponibles pour chaque pilote, appliquer les mêmes filtres de qualité GPS/car_data, puis comparer la stabilité des temps et expositions par portion entre plusieurs tours d'un même pilote. Ne pas modifier les coefficients ou chronos de production avant cette validation.
+
+**Aucun changement** des vitesses V132, coefficients moteur/châssis, pondérations 10/45/45, réglages, règles de course ou simulation.
