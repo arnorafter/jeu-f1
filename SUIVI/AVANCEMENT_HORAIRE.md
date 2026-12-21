@@ -1825,3 +1825,38 @@ Les quatre blocs restent suivis sans pourcentage individuel : aucun dénominateu
 | Date/heure Europe/Paris | Cumul | Delta | Chantier / preuve |
 |---|---:|---:|---|
 | 20/12/2026 23h35 | 71 % | +0 pt | V139 temps GPS par portion ; 4 tests ajoutés ; V86 run 50689457879 queued ; V138 run 50689027890 success |
+
+
+## Relevé de reprise et V140 — 21 décembre 2026, 07h30 (Europe/Paris)
+
+**Constat de continuité :** l'automatisation « Suivi progression jeu F1 » était en pause. Le dernier cycle enregistré date du 20/12 à 23h35 ; aucun cycle nocturne ultérieur n'est présent dans son historique. Elle a été réactivée à 07h26 ; prochaine exécution prévue à 08h00 Europe/Paris. Les cycles manqués ne sont pas présentés comme du travail effectué.
+
+**Cumul global conservé : 71 % · delta : +0 point.** Les tâches pondérées et critères de clôture par bloc ne permettent toujours pas un recalcul exact ; aucun pourcentage par bloc n'est inventé.
+
+### Travail réellement livré dans ce cycle — V140
+- Remplace le partage forfaitaire 50/50 des intervalles GPS traversant une frontière (V139) par une répartition proportionnelle aux distances réellement parcourues dans chaque portion.
+- Déroule l'abscisse curviligne pour gérer la fermeture circulaire du circuit.
+- Découpe un intervalle sur plusieurs portions traversées et conserve le temps total par invariant numérique.
+- Rejette les horodatages non monotones, projections hors piste, géométries invalides et intervalles supérieurs à un tour.
+- 3 tests dédiés ; ajout à la régression V86 ; compilation V139/V140 ajoutée à Render.
+- Aucun chrono de production, coefficient, réglage ou règle sportive modifié. V140 reste un outil de calibration hors production.
+
+### Commits
+- V140 moteur : `dde097e567a2ff3b3b0021e5f93eb8f2cfc5b5bb`
+- Tests : `400f0c0f2c961463f70e7bddf953a433d73deca7`
+- README : `5c0dca1038829db8b71ea1e96f4d269800463de6`
+- Workflow V86 : `7beb1df720b7100ba41700104e5a4be61e2db846`
+- Correction fixture test : `a857a3aafc0998d854679a46e0622df3e0bfd001`
+- Render compile V139/V140 : `40a2fff9ee25f1e4eb7d85307e318fc41e752cd8`
+
+### Tests et déploiement
+- V139 régression V86 : **success**, run [50689457879](https://github.com/arnorafter/jeu-f1/actions/runs/50689457879).
+- V140 : run [50743013953](https://github.com/arnorafter/jeu-f1/actions/runs/50743013953) en cours ; run [50743030586](https://github.com/arnorafter/jeu-f1/actions/runs/50743030586) en file d'attente après correction de la fixture. Aucun succès V140 revendiqué.
+- Render : compilation V139/V140 incluse dans `render.yaml` ; déploiement automatique à confirmer après le dernier commit.
+
+### Chantier lancé / prochaine étape
+**V140 — temps par portion pondéré par distance GPS.** Après CI verte, brancher l'outil sur les vrais échantillons GPS de COTA, puis comparer V139 et V140 sur les mêmes tours avant d'étendre aux circuits disposant de car_data brut. Ne pas remplacer les vitesses V132 avant validation croisée.
+
+| Date/heure Europe/Paris | Cumul | Delta | Chantier / preuve |
+|---|---:|---:|---|
+| 21/12/2026 07h30 | 71 % | +0 pt | V140 temps par distance ; 3 tests ; V86 50743013953 en cours / 50743030586 queued ; automatisation réactivée |
