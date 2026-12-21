@@ -12,7 +12,7 @@ from typing import Any
 
 
 def audit_tumftm_centerlines_v142(dataset_path: str | Path | None = None) -> dict[str, Any]:
-    path = Path(dataset_path) if dataset_path else Path(__file__).with_name("tumftm_track_centerlines_v141.json")
+    path = Path(dataset_path) if dataset_path else Path(__file__).resolve().parent.parent / "V141" / "tumftm_track_centerlines_v141.json"
     dataset = json.loads(path.read_text(encoding="utf-8"))
     tracks = dataset.get("tracks")
     if not isinstance(tracks, list) or not tracks:
