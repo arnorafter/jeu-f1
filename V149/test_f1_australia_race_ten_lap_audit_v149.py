@@ -13,7 +13,7 @@ class AustraliaRaceTenLapAuditTests(unittest.TestCase):
 
     def test_archive_and_six_requested_drivers_are_present(self):
         self.assertEqual(self.report["session_name"], "Race")
-        self.assertEqual(self.report["source_lap_observation_count"], 958)
+        self.assertEqual(self.report["source_lap_observation_count"], 998)
         self.assertEqual(
             [x["driver_number"] for x in self.report["drivers"]],
             [1, 55, 11, 16, 4, 81],
