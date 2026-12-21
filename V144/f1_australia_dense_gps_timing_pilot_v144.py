@@ -9,6 +9,7 @@ import base64
 import gzip
 import json
 import struct
+import zlib
 from pathlib import Path
 from typing import Any
 
@@ -27,7 +28,7 @@ def _load_payload() -> dict[str, Any]:
     )
     try:
         raw = gzip.decompress(base64.b64decode(encoded, validate=True))
-    except (ValueError, OSError):
+    except (ValueError, OSError, zlib.error):
         # A one-character transfer overrun can occur when a long base64 block
         # is copied into the repository. Accept a repair only if gzip CRC and
         # JSON parsing both succeed; otherwise fail closed.
@@ -41,7 +42,7 @@ def _load_payload() -> dict[str, Any]:
                 parsed = json.loads(candidate_raw.decode("utf-8"))
                 repaired = parsed
                 break
-            except (ValueError, OSError, UnicodeDecodeError, json.JSONDecodeError):
+            except (ValueError, OSError, zlib.error, UnicodeDecodeError, json.JSONDecodeError):
                 continue
         if repaired is None:
             raise ValueError("V144 GPS payload integrity check failed")
