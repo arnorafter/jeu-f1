@@ -14,6 +14,20 @@ class V147AustraliaExactPortionTests(unittest.TestCase):
             "physical_portion_count": cls.report["physical_portion_count"],
             "comparison_portion_count": cls.report["six_pilot_portion_comparison"]["distinct_physical_portions_compared"],
             "precise_mean_category_exposures_per_lap": cls.report["precise_mean_category_exposures_per_lap"],
+            "top_time_gap_portions": [{
+                "portion_index": portion["portion_index"],
+                "fastest_portion_time_s": portion["fastest_portion_time_s"],
+                "max_gap_to_fastest_s": max(driver["gap_to_fastest_s"] for driver in portion["drivers"]),
+                "drivers": [{
+                    "driver_number": driver["driver_number"],
+                    "gap_to_fastest_s": driver["gap_to_fastest_s"],
+                    "dominant_signature": driver["dominant_signature"],
+                } for driver in sorted(portion["drivers"], key=lambda row: row["gap_to_fastest_s"], reverse=True)],
+            } for portion in sorted(
+                cls.report["six_pilot_portion_comparison"]["portions"],
+                key=lambda row: max(driver["gap_to_fastest_s"] for driver in row["drivers"]),
+                reverse=True,
+            )[:12]],
             "laps": [{
                 "driver_number": row["driver_number"],
                 "lap_number": row["lap_number"],
