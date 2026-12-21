@@ -16,3 +16,5 @@ Le test V144 est inclus dans le workflow `V86 dependency regression` et vérifie
 Le chargeur V144 vérifie l'intégrité gzip/JSON du bloc compressé et refuse tout contenu qu'il ne peut pas valider.
 
 Les quatre fragments du jeu de données ont été vérifiés individuellement par empreinte Git avant assemblage et décompression gzip.
+
+La sortie détaillée (résidu d'alignement, ventilation par catégorie et diagnostics par tour) est également publiée dans les logs CI pour permettre l'audit des mesures.
