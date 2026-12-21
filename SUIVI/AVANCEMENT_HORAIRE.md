@@ -2061,3 +2061,33 @@ Barre cumulée segmentée (24 segments) :
 | Date/heure Europe/Paris | Cumul | Delta | Chantier / preuve |
 |---|---:|---:|---|
 | 21/12/2026 08h50 | 71 % | +0 pt | V145/V146 six tours réels ; V147 80 portions communes, 288 tests CI ; PR #5, #6 et #8 fusionnées |
+
+
+## Relevé de reprise — 21/12/2026 08h58 (Europe/Paris)
+
+**Tête de main vérifiée :** 0c99f7db1ed9f9f582ad4f3fd480ab6ec01eb2cb (dernier commit 07h49 UTC / 08h49 Paris). Les commits V145, V146 et V147 des autres discussions sont bien intégrés sur cette branche.
+
+**Progression cumulée : 71 % · delta de cette heure : +0 point.** Aucun pourcentage par bloc n'est calculé : le registre de tâches pondérées et ses dénominateurs ne sont toujours pas définis dans le dépôt. La validation de télémétrie de recherche ne constitue pas un gain de complétude du moteur jouable.
+
+Barre cumulée : 🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟦🟨🟨🟨🟨🟨🟨
+- Vert #00D65A : 71 % réalisés.
+- Bleu #008CFF : analyse multi-tours Australie à lancer.
+- Jaune #FFE600 : autres travaux non livrés.
+- Orange #FF7900 : la comparaison V147 reste limitée à un tour par pilote ; stabilité intra-pilote non démontrée.
+- Rose #FF35A8 : aucun blocage humain identifié.
+- Delta pointillé : ···· +0 pt — aucun nouveau point de progression globale acquis.
+
+### Dernière preuve confirmée
+- V147 exact : **288 tests réussis en 41,56 s**, GitHub Actions [run 50754428786](https://github.com/arnorafter/jeu-f1/actions/runs/50754428786), commit testé 7ff68d0207a7239a49960cfb591408a0e34ad267.
+- Les 6 pilotes sont comparés sur 80 portions physiques communes ; 88 portions existantes sont conservées. Les pertes de télémétrie supérieures à 0,75 s sont exclues.
+- Les données disponibles dans le dépôt pour V144–V147 sont les six tours de référence appariés. L'inventaire de télémétrie du classeur projet décrit 12 séances de qualification 2024, mais l'archive brute complète n'a pas été retrouvée dans la bibliothèque de fichiers consultée pendant cette reprise. Aucun tour supplémentaire n'est donc inventé ni ajouté.
+- Aucun changement des chronos de production, vitesses V132, coefficients moteur/châssis, pondérations 10/45/45, réglages ou règles sportives.
+
+### Chantier réellement examiné
+Préparation de l'extension V147 à plusieurs tours par pilote sur Albert Park. La suite nécessite de retrouver/remettre à disposition l'archive brute complète de télémétrie (Location, car_data et laps), absente des résultats de recherche de la bibliothèque consultée. Le classeur d'inventaire confirme l'existence de la collecte de 12 qualifications, mais ne contient pas les mesures brutes exploitables.
+
+**Prochaine action :** reprendre l'archive brute, inventorier les tours secs complets par pilote, puis créer une version additive V148 et ses tests de stabilité intra-pilote. Tant que les données brutes ne sont pas disponibles, ne pas fabriquer de dataset ni modifier la physique de production.
+
+| Date/heure Europe/Paris | Cumul | Delta | Chantier / preuve |
+|---|---:|---:|---|
+| 21/12/2026 08h58 | 71 % | +0 pt | V147 288/288 tests success ; run 50754428786 ; V148 multi-tours bloqué par l'absence de l'archive brute complète dans la bibliothèque consultée |
