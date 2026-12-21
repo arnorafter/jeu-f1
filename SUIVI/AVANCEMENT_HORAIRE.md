@@ -2033,15 +2033,31 @@ Barre cumulée segmentée (24 segments) :
 - 1 809 positions Location OpenF1 originales au total : 290 à 307 par tour, au lieu des 150 positions du pilote V144.
 - Alignement recalculé avec 300 points : RMSE **10,958 m** ; erreur moyenne de projection par tour entre **5,71 et 5,96 m**.
 - Le RMSE géométrique est presque identique à V144 (10,955 m) : la densification n'améliore donc pas sensiblement l'ajustement global, mais affine le rattachement temporel des car_data aux portions.
-- Les expositions globales restent identiques, car les mêmes mesures car_data sont utilisées. La ventilation des expositions par catégorie est recalculée avec le GPS complet : frein actif 36,78 % du temps de virage lent, 14,73 % moyen, 5,79 % rapide et 9,27 % ligne droite ; accélérateur >=95 respectivement 9,16 %, 47,31 %, 79,88 % et 86,77 %.
+- Les expositions globales restent identiques, car les mêmes mesures car_data sont utilisées. La ventilation V146 par catégorie est remplacée pour l'analyse finale par l'allocation plus précise V147.
 - GitHub Actions [run 50753302367](https://github.com/arnorafter/jeu-f1/actions/runs/50753302367) : **284 tests réussis en 31,06 s**. PR [#6](https://github.com/arnorafter/jeu-f1/pull/6) fusionnée (commit `04e9aec89f0b45c2a6f9167031a91456d4450d16`).
 
+### V147 — allocation exacte des expositions sur les portions physiques
+- V147 était déjà présent sur `main` ; j'ai activé son test dans le workflow V86 et vérifié ses résultats sur les six tours réels.
+- Chaque intervalle car_data est projeté dans le repère du circuit, puis réparti au prorata de la distance entre les portions V132 traversées. Pas de double comptage ; 88 portions physiques existantes.
+- Les six pilotes sont comparés sur **80 portions communes**. Couverture car_data 97,35 % à 98,59 % ; 1,04 s d'interruption exclue sur cinq tours et 1,84 s sur celui du pilote 16.
+- Ventilation moyenne des expositions (sur le temps effectivement couvert, pas sur la totalité officielle du tour) :
+
+| Catégorie | Frein actif | Faible accélérateur (<50 %) | Accélérateur moyen | Vitesse moyenne |
+|---|---:|---:|---:|---:|
+| Lignes droites | 9,50 % | 7,71 % | 90,13 % | 264,2 km/h |
+| Virages rapides | 6,15 % | 8,90 % | 88,72 % | 261,7 km/h |
+| Virages moyens | 12,27 % | 20,70 % | 73,86 % | 214,3 km/h |
+| Virages lents | 37,72 % | 72,89 % | 29,47 % | 166,9 km/h |
+
+- Écarts observés au plus grand entre pilotes sur une portion : **0,359 s** (portion index 0), **0,326 s** (72), **0,278 s** (22), **0,247 s** (87), **0,239 s** (85). La signature diagnostique est le plus souvent « passage en courbe », parfois « freinage » ou « remise des gaz » ; ce classement est descriptif, pas une preuve de causalité.
+- GitHub Actions [run 50754267693](https://github.com/arnorafter/jeu-f1/actions/runs/50754267693) : **288 tests réussis en 32,73 s**. PR [#8](https://github.com/arnorafter/jeu-f1/pull/8) fusionnée (commit `7ff68d0207a7239a49960cfb591408a0e34ad267`).
+
 ### Précautions et suite
-- Freinage et traction sont des expositions superposées aux quatre catégories physiques, jamais ajoutées au chrono du tour.
-- Le rattachement car_data → portion utilise l'échantillon GPS le plus proche dans le temps ; la localisation est plus dense mais reste une approximation. La prochaine amélioration doit tester une interpolation le long de la progression sur la centerline entre deux positions GPS, puis comparer les résultats.
-- Les 88 portions restent une base géométrique ; aucune nouvelle loi de chrono, vitesse V132, coefficient moteur/châssis, poids 10/45/45, réglage ou règle de course n'a été modifié.
-- Aucun déploiement Render n'est nécessaire : V145/V146 sont des utilitaires de recherche hors production.
+- Les expositions freinage/accélérateur restent superposées aux quatre catégories physiques ; elles ne s'ajoutent jamais au chrono.
+- Les signatures V147 décrivent les écarts observés sur six tours de six pilotes, pas une loi universelle ni une estimation causale des secondes perdues.
+- Aucune vitesse V132, coefficient moteur/châssis, pondération 10/45/45, réglage, règle sportive ou donnée de simulation n'a été modifié. Aucun déploiement Render n'est requis pour ces utilitaires hors production.
+- Étape suivante, toujours Australie : élargir l'échantillon à plusieurs tours secs par pilote pour mesurer la stabilité intra-pilote et distinguer un style régulier d'un tour atypique.
 
 | Date/heure Europe/Paris | Cumul | Delta | Chantier / preuve |
 |---|---:|---:|---|
-| 21/12/2026 08h42 | 71 % | +0 pt | V145 six tours car_data réels, 281 tests ; V146 1 809 positions GPS, 284 tests ; PR #5 et #6 fusionnées |
+| 21/12/2026 08h50 | 71 % | +0 pt | V145/V146 six tours réels ; V147 80 portions communes, 288 tests CI ; PR #5, #6 et #8 fusionnées |
