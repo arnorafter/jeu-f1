@@ -1,6 +1,6 @@
 # Jeu F1 — tableau de bord
 
-Dernier relevé vérifié : **20 décembre 2026 — 20h54 (Europe/Paris)**  
+Dernier relevé vérifié : **21 décembre 2026 — 07h20 (Europe/Paris)**  
 Branche : `main`.
 
 ## Avancement global
@@ -14,13 +14,15 @@ Les pourcentages par bloc restent non chiffrés faute de registre pondéré exha
 
 ## Dernière livraison technique
 
-- V125 — scénarios Safety Car synthétiques réservés à la QA, sans rejeu des tours historiques dans les parties.
-- GitHub Actions : [run 50670829727](https://github.com/arnorafter/jeu-f1/actions/runs/50670829727), conclusion success, 4 tests V124 + 6 tests V125.
-- V126 — contrat d'injection des observations d'incidents et de décision Safety Car dans la boucle V101 : **13 tests réussis**, GitHub Actions [run 50671507570](https://github.com/arnorafter/jeu-f1/actions/runs/50671507570), conclusion success. Le run a testé l'état `525c017` de `main`.
+- **V144 — pilote GPS dense sur l'Australie (Albert Park)** : six tours secs de qualification 2024, six pilotes distincts, **150 positions GPS réelles par tour** (échantillonnées parmi 290 à 307 positions originales), soit le double de la densité V143.
+- Alignement sur le centerline TUMFTM : RMSE **10,96 m** ; erreur moyenne de projection des échantillons par tour : **5,71 à 5,84 m**. Chaque tour couvre **88 portions** avec temps attribué.
+- Ventilation moyenne exploratoire : ligne droite **40,866 s**, virages rapides **17,324 s**, moyens **10,236 s**, lents **7,835 s**. Total = durée officielle moyenne des six tours (76,261 s), après réconciliation individuelle.
+- GitHub Actions [run 50750138693](https://github.com/arnorafter/jeu-f1/actions/runs/50750138693) : **275 tests réussis en 24,94 s**. Les trois tests V144 vérifient les six tours, la densité GPS, l'alignement, la couverture et la conservation des temps.
+- PR [#4](https://github.com/arnorafter/jeu-f1/pull/4) fusionnée ; code, données et workflow présents sur `main`.
 
 ## Chantier en cours
 
-V126 et la suite : construire le véritable générateur d'incidents et une politique de décision de production, sans inventer de seuil, probabilité ou règle sportive non validée.
+V144 reste une mesure de recherche. Prochaine étape sur l'Australie : croiser les échantillons `car_data` (freinage et accélérateur) avec les portions, vérifier les expositions par catégorie, puis seulement après validation passer au circuit suivant. Aucun coefficient de production, vitesse provisoire V132, réglage, règle sportive ou simulation n'a été modifié.
 
 ## Historique horaire
 
@@ -2009,3 +2011,5 @@ Barre cumulée segmentée (24 segments) :
 | Date/heure Europe/Paris | Cumul | Delta | Chantier / preuve |
 |---|---:|---:|---|
 | 21/12/2026 07h45 | 71 % | +0 pt | V143 : 18 tours réels sur 3 circuits ; 272 tests CI ; Render live |
+
+| 21/12/2026 07h20 | 71 % | +0 pt | V144 Australie : 6 tours secs, 150 GPS/tour, RMSE 10,96 m ; 275 tests réussis ; [run 50750138693](https://github.com/arnorafter/jeu-f1/actions/runs/50750138693) ; PR #4 fusionnée |
