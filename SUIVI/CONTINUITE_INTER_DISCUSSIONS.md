@@ -431,3 +431,17 @@ Après le raccordement des 1 350 portions, la calibration des vitesses a été a
 **Avancement global maintenu à 71 %, delta +0 point.** Les outils d'inventaire et de contrôle géométrique sont une étape de qualité des données, pas une calibration multi-circuit ni une chaîne de jeu terminée. Aucun chrono, coefficient, réglage ou règle sportive n'a changé.
 
 **Prochaine action :** terminer la régression V142, puis exploiter les tours GPS réellement disponibles sur les circuits disposant à la fois de données Location/car_data et d'une géométrie exploitable. Mesurer l'alignement et la couverture par portion avant toute comparaison de vitesses ; ne pas promouvoir les vitesses mesurées sans validation croisée.
+
+
+## Correctif V142 — chemin de ressource et relance CI — 21 décembre 2026, 07h37 (Europe/Paris)
+
+- Le premier workflow V86 intégrant V142, run 50744135388, a échoué sur 2 tests : le module cherchait le JSON des centerlines dans `V142/` alors que le fichier source immuable est conservé dans `V141/`. Les 266 autres tests ont réussi.
+- Le chemin par défaut du module V142 a été corrigé pour résoudre explicitement `../V141/tumftm_track_centerlines_v141.json`. Le chemin personnalisé fourni à la fonction reste prioritaire.
+- Deux commits correctifs successifs sont visibles sur `main` : `09cde231be7ec7465926304b56a115e91c9fb7a5` puis `8196c100ad786639207d23ac2b7b67c211a760dd`. Le second est la tête vérifiée au moment du relevé.
+- Le workflow V86 relancé après le premier correctif est le run [50744266223](https://github.com/arnorafter/jeu-f1/actions/runs/50744266223), encore en cours au dernier contrôle. Ne pas annoncer V142 validé tant que le run final n'est pas vert sur le code corrigé.
+- Aucun fichier de données, chrono, coefficient, réglage ou règle sportive n'a été modifié. Le dataset V141 reste inchangé.
+- Render continue de compiler V142 via `render.yaml`; le déploiement du correctif et son état live restent à confirmer.
+
+**Progression globale : 71 % · delta +0 point.** La correction de chemin répare l'exécution de l'audit, mais ne valide ni l'alignement GPS ni la calibration multi-circuit.
+
+**Prochaine action :** confirmer le résultat CI sur la tête courante, puis lancer l'alignement des tours réels sur les géométries candidates, sans promouvoir de vitesse de portion avant validation croisée.
