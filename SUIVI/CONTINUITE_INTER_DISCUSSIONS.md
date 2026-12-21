@@ -473,3 +473,17 @@ Après le raccordement des 1 350 portions, la calibration des vitesses a été a
 - Aucun chrono de production, coefficient, réglage ou règle sportive n'a changé. Les deux corrections restent dans la chaîne de recherche/calibration hors production.
 
 **Progression globale : 71 % · delta +0 point.** La prise en charge du sens inverse est testée et déployée, mais aucun gain global n'est compté avant validation des mesures GPS sur plusieurs circuits réels.
+
+
+## V143 — premier calcul réel des temps par portions — 21 décembre 2026, 07h45
+
+- Échantillons réels extraits des archives de qualification 2024 pour **Australie, Austin/COTA et Monza** : six pilotes distincts par circuit, soit 18 tours secs.
+- Chaque tour est représenté par 75 positions GPS interpolées dans l'intervalle officiel. Les coordonnées OpenF1 ont été converties des décimètres en mètres.
+- La géométrie TUMFTM versionnée V141 est alignée sur le premier tour de chaque circuit ; la transformation est réutilisée sur les cinq autres tours.
+- Les positions sont projetées sur les portions détaillées V132 ; V140 répartit le temps entre toutes les portions traversées au prorata de la distance parcourue. Les temps sont remis à l'échelle de la durée officielle de chaque tour et réconciliés.
+- Le test vérifie les 18 tours, la conservation du temps et un résidu d'alignement inférieur à 20 m pour les trois circuits.
+- La ventilation à 75 échantillons par tour reste une première mesure de recherche, pas encore une calibration suffisamment fine pour remplacer les vitesses V132. Les couches freinage/traction, réglages et pilote ne sont pas encore raccordées.
+
+**Validation :** GitHub Actions [run 50745373370](https://github.com/arnorafter/jeu-f1/actions/runs/50745373370), **272 tests réussis en 22,95 s**. Render déploiement `dep-dckclk8m7kps73ajum60` confirmé **live** sur le commit `c26d447e78194a9cded2a4e95869d61c2357c210`.
+
+**Avancement global maintenu à 71 %, delta +0.** Prochaine étape : densifier l'échantillonnage et étendre le traitement aux sept autres circuits éligibles, puis ajouter les expositions freinage/traction. Aucun coefficient de production n'est changé.
