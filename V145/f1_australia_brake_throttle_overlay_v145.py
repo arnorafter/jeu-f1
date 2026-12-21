@@ -68,24 +68,34 @@ def _integrate_lap(
     per_portion: dict[int, dict[str, float]] = {}
     per_category: dict[str, dict[str, float]] = {}
     brake_events = 0
-    previous_braking = False
+    previous_braking = bool(int(samples[0][2]) > 0)
     max_gap = 0.0
+    excluded_gap_s = 0.0
+    excluded_gap_count = 0
+    integrated_coverage_s = 0.0
     for i, (left, right) in enumerate(zip(samples, samples[1:])):
         t0, speed0, brake0, throttle0, _gear0 = left
         t1, speed1, brake1, throttle1, _gear1 = right
         dt = (int(t1) - int(t0)) / 1000.0
-        if dt <= 0 or dt > 1.0:
-            raise ValueError(f"V145 unexpected car_data gap: {dt:.3f}s")
+        if dt <= 0:
+            raise ValueError(f"V145 non-positive car_data interval: {dt:.3f}s")
         max_gap = max(max_gap, dt)
+        braking0, braking1 = int(brake0) > 0, int(brake1) > 0
+        if dt > 0.75:
+            # Do not interpolate control inputs across a long telemetry dropout.
+            excluded_gap_s += dt
+            excluded_gap_count += 1
+            previous_braking = braking1
+            continue
         midpoint = (int(t0) + int(t1)) / 2000.0
         gps_index = _nearest_index(gps_timestamps, midpoint)
         portion_index = gps_portions[gps_index]
         category = str(portions[portion_index]["segment"])
 
-        braking0, braking1 = int(brake0) > 0, int(brake1) > 0
         if braking0 and not previous_braking:
             brake_events += 1
         previous_braking = braking1
+        integrated_coverage_s += dt
 
         # Trapezoidal integration of the original 0–100 telemetry channels.
         exposure = per_portion.setdefault(portion_index, _empty_exposure())
@@ -109,7 +119,8 @@ def _integrate_lap(
 
     first_s, last_s = car_times[0], car_times[-1]
     official = float(lap["official_lap_s"])
-    coverage = last_s - first_s
+    telemetry_span = last_s - first_s
+    coverage = integrated_coverage_s
     category_result = {}
     for category, values in per_category.items():
         category_result[category] = {
@@ -136,8 +147,11 @@ def _integrate_lap(
         "car_data_sample_count": len(samples),
         "telemetry_coverage_s": coverage,
         "telemetry_coverage_pct": 100.0 * coverage / official,
+        "telemetry_span_s": telemetry_span,
         "start_gap_s": first_s,
         "end_gap_s": official - last_s,
+        "excluded_internal_gap_s": excluded_gap_s,
+        "excluded_internal_gap_count": excluded_gap_count,
         "max_car_data_sample_gap_s": max_gap,
         "brake_event_count": brake_events,
         "brake_active_s": total_brake,
