@@ -1,0 +1,74 @@
+import unittest
+
+from V145.f1_brake_throttle_portion_analysis_v145 import (
+    map_car_data_exposure_to_portions_v145,
+    compare_six_pilot_portion_signatures_v145,
+)
+
+
+class V145AustraliaTelemetryTests(unittest.TestCase):
+    def setUp(self):
+        self.track = [(0.0, 0.0), (100.0, 0.0), (100.0, 100.0), (0.0, 100.0)]
+        self.portions = [
+            {"start": 0, "end": 0, "category": "straight", "length_m": 100.0},
+            {"start": 1, "end": 1, "category": "fast", "length_m": 100.0},
+            {"start": 2, "end": 2, "category": "medium", "length_m": 100.0},
+            {"start": 3, "end": 3, "category": "slow", "length_m": 100.0},
+        ]
+        self.alignment = {
+            "scale": 1.0, "rotation_rad": 0.0, "translation_x_m": 0.0,
+            "translation_y_m": 0.0, "mirrored": False, "direction": "forward",
+        }
+
+    def test_intervals_are_allocated_once_without_double_count(self):
+        gps = [(10.0, 0.0), (90.0, 0.0), (100.0, 80.0), (20.0, 100.0)]
+        gps_times = [0.0, 1.0, 2.0, 3.0]
+        car = [
+            {"timestamp_s": 0.0, "brake": 0, "throttle": 100, "speed": 250},
+            {"timestamp_s": 0.5, "brake": 100, "throttle": 20, "speed": 180},
+            {"timestamp_s": 1.5, "brake": 0, "throttle": 45, "speed": 120},
+            {"timestamp_s": 2.5, "brake": 0, "throttle": 95, "speed": 220},
+        ]
+        report = map_car_data_exposure_to_portions_v145(
+            track_points=self.track, gps_points=gps, gps_timestamps_s=gps_times,
+            alignment=self.alignment, portions=self.portions, car_data_samples=car,
+        )
+        self.assertTrue(report["time_conserved"])
+        self.assertAlmostEqual(report["allocated_elapsed_s"], 2.5, places=8)
+        self.assertAlmostEqual(sum(x["duration_s"] for x in report["portions"]), 2.5, places=8)
+        self.assertLessEqual(len({x["portion_index"] for x in report["portions"]}), 4)
+
+    def test_invalid_non_monotonic_car_timestamps_are_rejected(self):
+        gps = [(10.0, 0.0), (90.0, 0.0), (100.0, 80.0)]
+        car = [
+            {"timestamp_s": 0.0, "brake": 0, "throttle": 100, "speed": 200},
+            {"timestamp_s": 0.0, "brake": 0, "throttle": 100, "speed": 200},
+        ]
+        with self.assertRaises(ValueError):
+            map_car_data_exposure_to_portions_v145(
+                track_points=self.track, gps_points=gps, gps_timestamps_s=[0.0, 1.0, 2.0],
+                alignment=self.alignment, portions=self.portions, car_data_samples=car,
+            )
+
+    def test_six_driver_comparison_uses_common_physical_portions(self):
+        reports = []
+        for driver in (1, 55, 11, 16, 4, 81):
+            reports.append({
+                "driver_number": driver,
+                "portion_times_s": {"0": 10.0 + (1 if driver == 81 else 0)},
+                "exposures": {"portions": [{
+                    "portion_index": 0,
+                    "brake_fraction": 0.2 + (0.2 if driver == 81 else 0),
+                    "low_throttle_fraction": 0.1,
+                    "mean_speed_kmh": 200.0 - (20 if driver == 81 else 0),
+                }]},
+            })
+        result = compare_six_pilot_portion_signatures_v145(reports)
+        self.assertEqual(result["distinct_physical_portions_compared"], 1)
+        slow = next(x for x in result["portions"][0]["drivers"] if x["driver_number"] == 81)
+        self.assertEqual(slow["dominant_signature"], "freinage")
+        self.assertAlmostEqual(slow["gap_to_fastest_s"], 1.0)
+
+
+if __name__ == "__main__":
+    unittest.main()
