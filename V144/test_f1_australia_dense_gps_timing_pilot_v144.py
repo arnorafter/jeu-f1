@@ -1,3 +1,4 @@
+import json
 import unittest
 
 from V144.f1_australia_dense_gps_timing_pilot_v144 import build_australia_dense_gps_timing_pilot_v144
@@ -7,6 +8,19 @@ class V144AustraliaDenseGpsTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.report = build_australia_dense_gps_timing_pilot_v144()
+        print("V144_REPORT=" + json.dumps({
+            "alignment": cls.report["alignment"],
+            "mean_category_time_s": cls.report["mean_category_time_s"],
+            "laps": [{
+                "driver_number": row["driver_number"],
+                "official_lap_s": row["official_lap_s"],
+                "gps_sample_count": row["gps_sample_count"],
+                "mean_gps_projection_error_m": row["mean_gps_projection_error_m"],
+                "max_gps_projection_error_m": row["max_gps_projection_error_m"],
+                "portion_count_with_time": row["portion_count_with_time"],
+                "time_scale_to_official_lap": row["time_scale_to_official_lap"],
+            } for row in cls.report["laps"]],
+        }, ensure_ascii=False, sort_keys=True))
 
     def test_six_real_dry_laps_use_150_original_gps_samples_each(self):
         report = self.report
