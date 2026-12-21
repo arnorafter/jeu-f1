@@ -642,3 +642,15 @@ Prochaine étape : contrôler le run V86 50886384825, puis analyser les écarts 
 - Tableau de bord canonique mis à jour dans `SUIVI/AVANCEMENT_HORAIRE.md`, historique conservé.
 - Progression globale maintenue à 71 %, delta +0 point : V154 est un diagnostic de recherche, pas une livraison de fonctionnalité jouable.
 - Prochaine action : vérifier la CI V154, exploiter ses résultats si verts, puis reprendre le raccordement des stratégies/week-ends et de l'interface de gestion jouable.
+
+
+## Confirmation CI V154 — 21 décembre 2026, 21h02 (Europe/Paris)
+
+- GitHub Actions [run 50886811682](https://github.com/arnorafter/jeu-f1/actions/runs/50886811682), workflow V86 : conclusion `success`.
+- **313 tests réussis en 37,13 s** dans le job de régression complet ; les quatre tests V154 sont inclus.
+- Commit d'intégration workflow testé : `a369a9f17c2838b657384e1939c987d5aafac832`.
+- Les modules et tests V154 sont présents sur `main`, ainsi que leur intégration au workflow. Le tableau de bord a été complété avec la preuve CI.
+- V154 reste un diagnostic exploratoire de la réponse observée des pilotes en pleine grille. Les interactions de trafic et de position sont encore couplées ; aucune conversion note→secondes n'est validée.
+- Progression globale maintenue à 71 %, delta +0 point. Aucune règle sportive, aucun coefficient, aucune pondération 10/45/45, aucun réglage ou paramètre de production n'a été modifié.
+
+**Prochaine action de fond :** reprendre les stratégies et le déroulement du week-end dans leur orchestration jouable, puis leur raccordement à l'interface de gestion. Les règles Safety Car et les entrées de production non définies restent fail-closed ; aucune politique par défaut ne doit être inventée.
