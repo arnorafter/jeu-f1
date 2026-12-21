@@ -2013,3 +2013,24 @@ Barre cumulée segmentée (24 segments) :
 | 21/12/2026 07h45 | 71 % | +0 pt | V143 : 18 tours réels sur 3 circuits ; 272 tests CI ; Render live |
 
 | 21/12/2026 07h20 | 71 % | +0 pt | V144 Australie : 6 tours secs, 150 GPS/tour, RMSE 10,96 m ; 275 tests réussis ; [run 50750138693](https://github.com/arnorafter/jeu-f1/actions/runs/50750138693) ; PR #4 fusionnée |
+
+
+## Relevé de reprise — 21/12/2026 08h27+ (Europe/Paris)
+
+**Circuit maintenu : Australie / Albert Park uniquement.**
+
+**Progression cumulée : 71 % · delta +0 point.** La couche V145 est une livraison technique de recherche ; l'analyse empirique des six pilotes n'est pas encore complète.
+
+### Travail lancé et committé
+- V145 ajoute le mapping des mesures car_data (frein, accélérateur, vitesse) sur les portions physiques V132 existantes à partir des horodatages GPS.
+- Les intervalles qui traversent une frontière sont répartis selon la distance parcourue ; chaque durée est affectée une seule fois, sans créer de nouvelles portions.
+- Comparateur six pilotes préparé pour rapprocher les temps de portion et les signatures freinage / faible accélérateur / vitesse en courbe.
+- Tests dédiés et workflow V86 mis à jour. Commits module/tests/workflow : `1b04cff5f6c4eafbec1ca23de21cfc096e412a75`, `57b5ca9ac5185ccea8b0f1085ba00683628f8ee3`, `91a153678aade04c360ff1c62ab77b2b4ec40eeb`, `36ed5114b68b5a4a01f805a07c1308f942e6b2c1`, `9ba12ce7216ae178a7f7c43c799dfbf52ba35a1a`.
+- La preuve CI V145 n'est pas encore disponible ; aucun test vert n'est revendiqué.
+
+### Limite constatée et prochaine tâche
+Le rapport V144 expose les volumes car_data, mais ne renvoie pas les valeurs brutes frein/accélérateur. Il faut d'abord extraire ces séries et harmoniser leurs horodatages avec les GPS, puis exécuter le croisement réel des six pilotes sur les 88 portions. Pas de changement de production ni de progression comptabilisée avant cette validation.
+
+| Date/heure Europe/Paris | Cumul | Delta | Chantier / preuve |
+|---|---:|---:|---|
+| 21/12/2026 08h27+ | 71 % | +0 pt | V145 couche de mapping par portion committée ; CI et raccordement des car_data brutes encore à confirmer |
