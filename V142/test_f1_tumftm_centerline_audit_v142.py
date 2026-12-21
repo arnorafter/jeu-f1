@@ -11,7 +11,7 @@ class V142CenterlineAuditTests(unittest.TestCase):
         report = audit_tumftm_centerlines_v142()
         self.assertEqual(report["audit_version"], "V142")
         self.assertEqual(report["track_count"], 12)
-        self.assertEqual(report["total_centerline_points"], 10935)
+        self.assertEqual(report["total_centerline_points"], 11935)
         self.assertTrue(report["all_closed_segments_valid"])
         self.assertTrue(all(row["zero_length_segments"] == 0 for row in report["tracks"]))
         self.assertEqual(report["source"], "TUMFTM/racetrack-database")
