@@ -9,6 +9,7 @@ class V138Tests(unittest.TestCase):
     def test_projects_samples_to_expected_portions(self):
         result=project_gps_samples_to_portions_v138(track_points=self.track,gps_points=[(2.,.5),(9.5,4.),(4.,9.5)],alignment={"scale":1,"rotation_rad":0,"translation_x_m":0,"translation_y_m":0,"mirrored":False},portions=self.portions)
         self.assertEqual(result["portion_indices"],[0,0,1])
+        self.assertEqual(result["track_direction"], "forward")
         self.assertLess(result["max_error_m"],.6)
         self.assertFalse(result["production_chronos_modified"])
     def test_transform_applies_mirror_rotation_scale_translation(self):
