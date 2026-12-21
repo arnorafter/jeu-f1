@@ -1860,3 +1860,36 @@ Les quatre blocs restent suivis sans pourcentage individuel : aucun dénominateu
 | Date/heure Europe/Paris | Cumul | Delta | Chantier / preuve |
 |---|---:|---:|---|
 | 21/12/2026 07h30 | 71 % | +0 pt | V140 temps par distance ; 3 tests ; V86 50743013953 en cours / 50743030586 queued ; automatisation réactivée |
+
+
+## Relevé horaire — 21/12/2026 07h36 (Europe/Paris)
+
+**Tête de main synchronisée :** `c9595a450d89b2202befe486d96a803cc357918b`.
+
+**Progression cumulée : 71 % · delta de cette heure : +0 point.**
+
+Barre cumulée segmentée :
+🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟦🟨🟨🟨🟨🟨🟨
+
+- Vert #00D65A : 71 % réalisés.
+- Bleu #008CFF : audit d'intégrité des centerlines V142, tests CI en cours.
+- Jaune #FFE600 : alignement GPS multi-circuit et validation des temps/vitesses par portion.
+- Orange #FF7900 : Abu Dhabi rejeté, Imola sans centerline TUMFTM, Zandvoort en avertissement ; aucune géométrie ne doit être présumée validée.
+- Rose #FF35A8 : aucun blocage humain critique identifié.
+- Delta pointillé : ···· +0 pt — pas de hausse avant preuve fonctionnelle multi-circuit.
+
+### Travail réellement livré
+- Inventaire de 13 circuits et 78 tours de qualification secs sélectionnés ; 2 124 tours secs valides, 246 humides exclus. Les six tours sélectionnés par circuit disposent chacun d'au moins 200 échantillons Location et car_data.
+- V141 : 12 centerlines TUMFTM intégrées, 11 935 points au total.
+- V142 : audit structurel de la géométrie fermée, coordonnées, segments et longueurs ; 5 tests dédiés.
+- V86 sur l'inventaire V140 : runs 50743735381 et 50743740706 success.
+- V86 intégrant V142 : run 50744135388 en cours ; aucun succès annoncé avant la fin.
+- Render compile V142 configurée ; dernier déploiement V142 en attente, dernier live confirmé sur 9cc6f9d5.
+- Règles sportives, coefficients et chronos de production inchangés.
+
+**Chantier lancé :** V142, contrôle d'intégrité des centerlines pour préparer une validation multi-circuit reproductible.
+**Étape suivante :** finaliser CI/Render, puis aligner et mesurer les tours réels sur chaque circuit candidat avant toute calibration.
+
+| Date/heure Europe/Paris | Cumul | Delta | Chantier / preuve |
+|---|---:|---:|---|
+| 21/12/2026 07h36 | 71 % | +0 pt | Inventaire 13 GP / 78 tours ; 12 centerlines / 11 935 points ; V142 CI en cours |
