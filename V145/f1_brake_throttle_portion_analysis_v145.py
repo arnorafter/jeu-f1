@@ -61,6 +61,7 @@ def map_car_data_exposure_to_portions_v145(
     alignment: dict[str, Any],
     portions: Sequence[dict[str, Any]],
     car_data_samples: Sequence[dict[str, Any]],
+    max_sample_gap_s: float = 0.75,
 ) -> dict[str, Any]:
     """Project car_data samples through GPS time and allocate each interval once.
 
@@ -90,6 +91,9 @@ def map_car_data_exposure_to_portions_v145(
         raise ValueError("car_data timestamps must be strictly increasing")
     if car_times[0] < gps_times[0] - 1e-9 or car_times[-1] > gps_times[-1] + 1e-9:
         raise ValueError("car_data timestamps must be covered by the GPS time range")
+
+    if not math.isfinite(float(max_sample_gap_s)) or max_sample_gap_s <= 0:
+        raise ValueError("max_sample_gap_s must be finite and positive")
 
     point_map = build_point_to_portion_map_v137(len(track_points), portions)
     transformed_gps = transform_gps_points_v138(gps_points, alignment)
@@ -131,8 +135,14 @@ def map_car_data_exposure_to_portions_v145(
 
     totals: dict[int, dict[str, float | int]] = {}
     interval_count = 0
+    excluded_interval_count = 0
+    excluded_interval_s = 0.0
     for i, (left, right) in enumerate(zip(samples, samples[1:])):
         dt = right["timestamp_s"] - left["timestamp_s"]
+        if dt > max_sample_gap_s:
+            excluded_interval_count += 1
+            excluded_interval_s += dt
+            continue
         start = projected[i]["position_m"]
         end = projected[i + 1]["position_m"]
         if end < start:
@@ -195,7 +205,10 @@ def map_car_data_exposure_to_portions_v145(
             "mean_speed_kmh": float(row["speed_integral_kmh_s"]) / duration if duration else 0.0,
         })
         per_portion.append(row)
-    expected = car_times[-1] - car_times[0]
+    expected = sum(
+        right - left for left, right in zip(car_times, car_times[1:])
+        if right - left <= max_sample_gap_s
+    )
     allocated = sum(float(x["duration_s"]) for x in per_portion)
     if not math.isclose(allocated, expected, rel_tol=1e-10, abs_tol=1e-8):
         raise ArithmeticError("V145 allocation failed to conserve telemetry time")
@@ -203,6 +216,9 @@ def map_car_data_exposure_to_portions_v145(
         "version": "V145",
         "driver_number": samples[0].get("driver_number"),
         "interval_count": interval_count,
+        "excluded_interval_count": excluded_interval_count,
+        "excluded_interval_s": excluded_interval_s,
+        "max_sample_gap_s": max_sample_gap_s,
         "car_data_sample_count": len(samples),
         "portion_count_with_exposure": len(per_portion),
         "elapsed_s": expected,
