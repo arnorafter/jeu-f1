@@ -1,0 +1,27 @@
+name: V132 geometry decode
+on:
+  push:
+    branches:
+      - research/v132-geometry-decode
+    paths:
+      - "V132/**"
+      - "tools/v132_geometry_decode.py"
+      - ".github/workflows/v132-geometry-decode.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  decode:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Decode and summarize committed geometry
+        run: python tools/v132_geometry_decode.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v132-geometry-decoded-summary
+          path: v132_geometry_decoded_summary.json
+          if-no-files-found: error
