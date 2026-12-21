@@ -53,6 +53,6 @@ def project_gps_samples_to_portions_v138(*, track_points: Sequence[tuple[float,f
         error, segment_index, fraction, projected = best
         projections.append({"sample_index":sample_index,"segment_index":segment_index,"segment_fraction":fraction,"portion_index":point_map[segment_index],"distance_to_track_m":error,"projected_x_m":projected[0],"projected_y_m":projected[1]})
     errors = [p["distance_to_track_m"] for p in projections]
-    return {"projections":projections,"sample_count":len(projections),"mean_error_m":sum(errors)/len(errors),"max_error_m":max(errors),"portion_indices":[p["portion_index"] for p in projections],"scope":"offline_calibration_research_only","production_chronos_modified":False}
+    return {"projections":projections,"sample_count":len(projections),"mean_error_m":sum(errors)/len(errors),"max_error_m":max(errors),"portion_indices":[p["portion_index"] for p in projections],"track_direction":alignment.get("direction","forward"),"scope":"offline_calibration_research_only","production_chronos_modified":False}
 
 __all__ = ["transform_gps_points_v138","project_gps_samples_to_portions_v138"]
