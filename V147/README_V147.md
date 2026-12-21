@@ -10,3 +10,6 @@ V147 améliore l'affectation des échantillons car_data aux portions physiques. 
 - Le rapport expose les éventuelles petites corrections monotones appliquées à la progression GPS ; toute progression incohérente de plus de 500 m fait échouer le calcul.
 
 Cette version sert à comparer la sensibilité de la ventilation par portion au choix du rattachement temporel. Aucun coefficient ou chrono de production n'est modifié.
+
+
+Validation CI déclenchée depuis la PR #7 ; les diagnostics par pilote incluent les éventuels pas GPS corrigés pour garantir une progression monotone le long du tour.
