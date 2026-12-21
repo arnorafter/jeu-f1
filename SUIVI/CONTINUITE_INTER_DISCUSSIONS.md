@@ -460,3 +460,16 @@ Après le raccordement des 1 350 portions, la calibration des vitesses a été a
 **Progression globale : 71 % · delta +0 point.** La CI de l'audit V142 est maintenant verte ; le traitement du sens de parcours est une correction de calcul de recherche/calibration, pas une calibration multi-circuit validée.
 
 **Prochaine action :** confirmer les deux nouveaux workflows V86 et le déploiement Render, puis lancer la comparaison des projections/temps par portion sur les tours réels candidats.
+
+
+## Validation finale des corrections de sens GPS — 21 décembre 2026, 07h39 (Europe/Paris)
+
+- Les deux régressions V86 couvrant les tests ajoutés pour le sens de parcours sont maintenant **success** :
+  - V140 allocation inverse : run [50744424303](https://github.com/arnorafter/jeu-f1/actions/runs/50744424303), **269 tests réussis en 22,65 s**.
+  - V138 direction projetée : run [50744431601](https://github.com/arnorafter/jeu-f1/actions/runs/50744431601), **269 tests réussis en 22,17 s**.
+- Le run V86 initial sur la logique V140 (run 50744391752) est également success, **268 tests en 21,70 s**.
+- Les commits de tests dédiés sont `f56e759bfcc48f962f28d97eea12c14a9ae9ea81` (allocation inverse) et `f224b2848cedbc93bccca1146c321e1e62ea3238` (sens projeté).
+- Render confirme le déploiement **live** du code V140 au commit `a714cc53acd487605d7cf6614bc043b8c4fb1068`, déploiement `dep-dckci2ct0k6s73eg2eu0`. Les commits documentaires plus récents ont déclenché des déploiements suivants ; ils ne changent pas le code exécuté.
+- Aucun chrono de production, coefficient, réglage ou règle sportive n'a changé. Les deux corrections restent dans la chaîne de recherche/calibration hors production.
+
+**Progression globale : 71 % · delta +0 point.** La prise en charge du sens inverse est testée et déployée, mais aucun gain global n'est compté avant validation des mesures GPS sur plusieurs circuits réels.
