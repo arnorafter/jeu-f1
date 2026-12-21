@@ -15,7 +15,12 @@ from typing import Any
 
 from V132.f1_detailed_portion_chrono_v132 import load_detailed_portion_geometry_v132
 from V138.f1_gps_sample_projection_v138 import project_gps_samples_to_portions_v138
+from V140.f1_gps_portion_distance_timing_v140 import summarize_gps_portion_timing_by_distance_v140
 from V144.f1_australia_dense_gps_timing_pilot_v144 import _decode_lap, _load_payload
+from V145.f1_brake_throttle_portion_analysis_v145 import (
+    map_car_data_exposure_to_portions_v145,
+    compare_six_pilot_portion_signatures_v145,
+)
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -194,7 +199,9 @@ def build_australia_brake_throttle_overlay_v145() -> dict[str, Any]:
     alignment = align_gps_to_track_v137(track_points, decoded[first_key][0], sample_count=150)
 
     lap_results = []
+    comparison_inputs = []
     category_totals: dict[str, dict[str, float]] = {}
+    precise_category_totals: dict[str, dict[str, float]] = {}
     for key, car_lap in car_by_key.items():
         _gps_points, gps_times = decoded[key]
         gps_projection = project_gps_samples_to_portions_v138(
@@ -203,8 +210,58 @@ def build_australia_brake_throttle_overlay_v145() -> dict[str, Any]:
         result = _integrate_lap(
             car_lap, gps_times, gps_projection["portion_indices"], portions,
         )
+        raw_samples = [
+            {
+                "driver_number": int(car_lap["driver_number"]),
+                "timestamp_s": int(row[0]) / 1000.0,
+                "speed": float(row[1]),
+                "brake": float(row[2]),
+                "throttle": float(row[3]),
+            }
+            for row in car_lap["samples"]
+        ]
+        precise_exposure = map_car_data_exposure_to_portions_v145(
+            track_points=track_points,
+            gps_points=_gps_points,
+            gps_timestamps_s=gps_times,
+            alignment=alignment,
+            portions=portions,
+            car_data_samples=raw_samples,
+            max_sample_gap_s=0.75,
+        )
+        timing = summarize_gps_portion_timing_by_distance_v140(
+            projection_result=gps_projection,
+            timestamps=gps_times,
+            track_points=track_points,
+            portions=portions,
+        )
+        time_scale = float(car_lap["official_lap_s"]) / float(timing["elapsed_s"])
+        portion_times = {
+            str(int(row["portion_index"])): float(row["elapsed_s"]) * time_scale
+            for row in timing["portions"]
+        }
         result["gps_mean_projection_error_m"] = gps_projection["mean_error_m"]
+        result["precise_portion_exposures"] = precise_exposure
+        result["portion_times_s"] = portion_times
+        result["telemetry_coverage_s"] = precise_exposure["elapsed_s"]
+        result["telemetry_coverage_pct"] = 100.0 * precise_exposure["elapsed_s"] / float(car_lap["official_lap_s"])
+        result["excluded_internal_gap_s"] = precise_exposure["excluded_interval_s"]
+        result["excluded_internal_gap_count"] = precise_exposure["excluded_interval_count"]
         lap_results.append(result)
+        comparison_inputs.append({
+            "driver_number": int(car_lap["driver_number"]),
+            "portion_times_s": portion_times,
+            "exposures": precise_exposure,
+        })
+        for portion_row in precise_exposure["portions"]:
+            category = str(portions[int(portion_row["portion_index"])]["segment"])
+            total = precise_category_totals.setdefault(category, {
+                "duration_s": 0.0, "brake_active_s": 0.0,
+                "throttle_integral_pct_s": 0.0, "low_throttle_s": 0.0,
+                "speed_integral_kmh_s": 0.0,
+            })
+            for metric in total:
+                total[metric] += float(portion_row[metric])
         for category, values in result["category_exposures"].items():
             total = category_totals.setdefault(category, _empty_exposure())
             for metric, value in values.items():
@@ -219,6 +276,17 @@ def build_australia_brake_throttle_overlay_v145() -> dict[str, Any]:
             totals["speed_time_integral_kmh_s"] / totals["elapsed_s"]
         )
         mean_categories[category] = mean
+    precise_mean_categories = {}
+    for category, totals in precise_category_totals.items():
+        duration = totals["duration_s"]
+        precise_mean_categories[category] = {
+            **totals,
+            "mean_brake_fraction": totals["brake_active_s"] / duration if duration else 0.0,
+            "mean_throttle_pct": totals["throttle_integral_pct_s"] / duration if duration else 0.0,
+            "low_throttle_fraction": totals["low_throttle_s"] / duration if duration else 0.0,
+            "mean_speed_kmh": totals["speed_integral_kmh_s"] / duration if duration else 0.0,
+        }
+    portion_comparison = compare_six_pilot_portion_signatures_v145(comparison_inputs)
 
     return {
         "pilot_version": "V145",
@@ -229,11 +297,14 @@ def build_australia_brake_throttle_overlay_v145() -> dict[str, Any]:
         "alignment_rmse_m": alignment["rmse_m"],
         "laps": lap_results,
         "mean_category_exposures_per_lap": mean_categories,
+        "precise_mean_category_exposures_per_lap": precise_mean_categories,
+        "six_pilot_portion_comparison": portion_comparison,
         "mean_brake_active_s_per_lap": sum(x["brake_active_s"] for x in lap_results) / lap_count,
         "mean_full_throttle_s_per_lap": sum(x["full_throttle_s"] for x in lap_results) / lap_count,
         "mean_traction_proxy_s_per_lap": sum(x["traction_proxy_s"] for x in lap_results) / lap_count,
         "conclusion": {
             "all_six_laps_have_valid_exposure_bounds": all(x["exposures_within_telemetry_coverage"] for x in lap_results),
+            "all_six_laps_have_conserved_physical_portion_exposure_time": all(x["precise_portion_exposures"]["time_conserved"] for x in lap_results),
             "braking_and_traction_are_overlays_not_extra_track_portions": True,
             "exposure_times_added_to_lap_chrono": False,
             "production_coefficients_changed": False,
