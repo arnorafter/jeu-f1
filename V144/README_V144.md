@@ -1,0 +1,10 @@
+# V144 — Australie : densification GPS réelle
+
+- Circuit traité : Albert Park, Australie.
+- Six tours secs de qualification 2024, six pilotes distincts.
+- 150 positions par tour, prélevées parmi les enregistrements GPS OpenF1 originaux (pas d'interpolation synthétique).
+- Les archives contiennent de 290 à 307 positions GPS et de 284 à 295 mesures car_data par tour sélectionné.
+- Alignement sur le centerline TUMFTM V141, projection sur les portions détaillées V132 et allocation du temps par distance V140.
+- Chaque ventilation est remise à l'échelle de la durée officielle du tour ; les diagnostics vérifient la conservation du temps.
+
+Cette étape est une mesure de recherche. Elle ne modifie aucun chrono de production, coefficient, réglage, règle de course ni donnée de simulation. Les mesures de freinage et d'accélérateur seront croisées dans l'étape suivante avant de généraliser la méthode.
