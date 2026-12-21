@@ -487,3 +487,26 @@ Après le raccordement des 1 350 portions, la calibration des vitesses a été a
 **Validation :** GitHub Actions [run 50745373370](https://github.com/arnorafter/jeu-f1/actions/runs/50745373370), **272 tests réussis en 22,95 s**. Render déploiement `dep-dckclk8m7kps73ajum60` confirmé **live** sur le commit `c26d447e78194a9cded2a4e95869d61c2357c210`.
 
 **Avancement global maintenu à 71 %, delta +0.** Prochaine étape : densifier l'échantillonnage et étendre le traitement aux sept autres circuits éligibles, puis ajouter les expositions freinage/traction. Aucun coefficient de production n'est changé.
+
+
+## V144 — Australie : densification GPS et premiers temps par portions — 21 décembre 2026
+
+- Travail réalisé sur le premier circuit uniquement : Australie / Albert Park.
+- Sources : archives réelles OpenF1 de qualification 2024 ; six tours secs de six pilotes distincts (numéros 1, 55, 11, 16, 4, 81).
+- Les tours retenus comportent respectivement 302, 304, 303, 290, 303 et 307 enregistrements Location originaux. Pour le pilote, 150 positions originales régulièrement espacées ont été conservées par tour (aucune interpolation synthétique) ; les archives associées contiennent 284 à 295 mesures car_data par tour.
+- Coordonnées OpenF1 converties des décimètres en mètres ; temps relatifs en millisecondes ; centerline TUMFTM V141 ; portions successives détaillées V132 ; projection V138 ; allocation distance/temps V140.
+- Alignement du premier tour : sens forward, sans miroir, RMSE **10,955 m**, échelle 0,993991. La transformation est réutilisée sur les cinq autres tours.
+- Projection moyenne par tour : 5,717 m ; 5,838 m ; 5,776 m ; 5,707 m ; 5,814 m ; 5,752 m. Erreur maximale observée par tour : de 21,879 m à 28,133 m.
+- 88 portions reçoivent du temps par tour. Chaque ventilation est recalée sur la durée officielle, avec conservation du temps vérifiée.
+- Temps moyen par catégorie sur les six tours : ligne droite 40,866127 s ; virages rapides 17,323882 s ; virages moyens 10,236072 s ; virages lents 7,834752 s. Somme 76,260834 s, égale à la durée officielle moyenne des six tours.
+- Code : `V144/f1_australia_dense_gps_timing_pilot_v144.py`; tests : `V144/test_f1_australia_dense_gps_timing_pilot_v144.py`; données : `V144/australia_dense_samples.part1.txt` à `part4.txt`.
+- Le workflow `.github/workflows/v86-dependency-regression.yml` inclut V144 dans les déclencheurs, le PYTHONPATH et la liste des tests.
+- GitHub Actions [run 50750138693](https://github.com/arnorafter/jeu-f1/actions/runs/50750138693) : **275 tests réussis en 24,94 s**. La précédente exécution [run 50749040600](https://github.com/arnorafter/jeu-f1/actions/runs/50749040600) a détecté un transfert de données corrompu ; les quatre fragments ont ensuite été recréés et leurs empreintes Git contrôlées avant le run vert.
+- PR [#4](https://github.com/arnorafter/jeu-f1/pull/4) fusionnée ; commit de fusion `c655d3927e73a4143e21721e9ab8a4266bbd4e78`.
+- Aucune vitesse provisoire V132, coefficient moteur/châssis, poids 10/45/45, réglage, règle sportive ou donnée de simulation n'a été remplacé. Aucun chrono final de jeu n'est promu sur cette seule base.
+
+### Suite immédiate
+1. Ajouter une couche d'exposition freinage/accélérateur à partir des 284–295 échantillons car_data par tour.
+2. Associer les mesures aux mêmes portions géométriques en respectant les horodatages et les limites entre portions.
+3. Vérifier la cohérence des expositions sur les six tours ; documenter les limites d'alignement et les portions sous-échantillonnées.
+4. Ne pas modifier les vitesses V132 ni les coefficients avant validation croisée sur plusieurs circuits indépendants.
