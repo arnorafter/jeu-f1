@@ -29,3 +29,5 @@ jobs:
 # Re-run after decoder script correction.
 
 # Full 18-GP geometry and official roster extraction.
+
+# Retry after syntax correction.
