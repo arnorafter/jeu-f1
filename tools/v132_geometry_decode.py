@@ -6,7 +6,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from V132.f1_detailed_portion_chrono_v132 import load_detailed_portion_geometry_v132
 
 from V114.f1_new_game_setup_v114 import OFFICIAL_GPS, load_official_roster_v114
-\nTARGETS = OFFICIAL_GPS
+
+TARGETS = OFFICIAL_GPS
 geometry = load_detailed_portion_geometry_v132()
 out = {
     "source": "V132 committed geometry",
