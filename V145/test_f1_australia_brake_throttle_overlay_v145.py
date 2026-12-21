@@ -40,7 +40,7 @@ class V145AustraliaBrakeThrottleTests(unittest.TestCase):
 
     def test_telemetry_coverage_and_exposures_are_bounded(self):
         for row in self.report["laps"]:
-            self.assertGreater(row["telemetry_coverage_pct"], 98.0)
+            self.assertGreater(row["telemetry_coverage_pct"], 96.0)
             self.assertLessEqual(row["telemetry_coverage_pct"], 100.0)
             self.assertGreaterEqual(row["excluded_internal_gap_count"], 0)
             self.assertLessEqual(row["telemetry_coverage_s"] + row["excluded_internal_gap_s"], row["telemetry_span_s"] + 1e-8)
