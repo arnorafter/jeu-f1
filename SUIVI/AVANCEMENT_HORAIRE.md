@@ -1959,3 +1959,37 @@ Barre cumulée segmentée (24 segments) :
 | Date/heure Europe/Paris | Cumul | Delta | Chantier / preuve |
 |---|---:|---:|---|
 | 21/12/2026 07h38 | 71 % | +0 pt | V142 268/268 success ; V138 direction + V140 sens inverse committés ; V86 50744370693 en cours / 50744391752 queued ; Render V140 en build |
+
+
+## Vérification finale CI / Render — 21/12/2026 07h39 (Europe/Paris)
+
+**Tête de code vérifiée avant suivi :** `a714cc53acd487605d7cf6614bc043b8c4fb1068`. Les commits documentaires de suivi sont postérieurs.
+
+**Progression cumulée : 71 % · delta de cette heure : +0 point.**
+
+Barre cumulée segmentée (24 segments) :
+🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟦🟨🟨🟨🟨🟨🟨
+
+- Vert **#00D65A** : 71 % réalisés.
+- Bleu **#008CFF** : corrections du sens GPS V138/V140 livrées, testées et déployées.
+- Jaune **#FFE600** : alignement multi-circuit sur tours réels, analyse des profils de portion, raccordement des couches réglages/pilotes et week-end jouable.
+- Orange **#FF7900** : Abu Dhabi rejeté, Imola sans centerline TUMFTM, Zandvoort en avertissement.
+- Rose **#FF35A8** : aucun blocage humain critique identifié.
+- Delta pointillé : `···· +0 pt` — validation des outils de calibration, pas encore validation des chronos de production.
+
+### Preuves finales
+- V86 V140 : run [50744391752](https://github.com/arnorafter/jeu-f1/actions/runs/50744391752), **268/268 tests**, success.
+- V86 V140 avec test du sens inverse : run [50744424303](https://github.com/arnorafter/jeu-f1/actions/runs/50744424303), **269/269 tests**, success.
+- V86 V138 avec test du sens propagé : run [50744431601](https://github.com/arnorafter/jeu-f1/actions/runs/50744431601), **269/269 tests**, success.
+- V142 chemin dataset : run [50744266223](https://github.com/arnorafter/jeu-f1/actions/runs/50744266223), **268/268 tests**, success.
+- Render : déploiement du code V140 `a714cc53` confirmé **live** (`dep-dckci2ct0k6s73eg2eu0`). Les commits de suivi documentaire ultérieurs sont dans la file de déploiement.
+- Référentiel de continuité complété par le commit `07910e4396ed6f99b307f2540f3277f7af5f660b`.
+- Aucun changement des règles, pondérations, coefficients, chronos de production ou réglages validés.
+
+**Chantier lancé :** calcul de temps par portion compatible avec le sens réel du parcours.
+
+**Étape suivante :** aligner les tours GPS réels de chaque circuit candidat, mesurer les distances d'écart et la couverture par portion, puis comparer les profils de plusieurs tours/circuits avant toute calibration.
+
+| Date/heure Europe/Paris | Cumul | Delta | Chantier / preuve |
+|---|---:|---:|---|
+| 21/12/2026 07h39 | 71 % | +0 pt | V138/V140 sens GPS : 269/269 success ; V142 268/268 success ; Render V140 live |
