@@ -445,3 +445,18 @@ Après le raccordement des 1 350 portions, la calibration des vitesses a été a
 **Progression globale : 71 % · delta +0 point.** La correction de chemin répare l'exécution de l'audit, mais ne valide ni l'alignement GPS ni la calibration multi-circuit.
 
 **Prochaine action :** confirmer le résultat CI sur la tête courante, puis lancer l'alignement des tours réels sur les géométries candidates, sans promouvoir de vitesse de portion avant validation croisée.
+
+
+## Validation V142 et correction du sens de parcours GPS — 21 décembre 2026, 07h38 (Europe/Paris)
+
+- Le run V86 [50744266223](https://github.com/arnorafter/jeu-f1/actions/runs/50744266223) est maintenant **success : 268 tests réussis en 22,78 s**. Il valide le correctif de résolution du dataset V141 depuis V142. Le run précédent 50744135388 reste un échec historique (266 réussis, 2 échecs de chemin), corrigé par les commits 09cde231 et 8196c100.
+- La tête de code vérifiée avant le présent ajout documentaire est `a714cc53acd487605d7cf6614bc043b8c4fb1068`.
+- V138 transmet désormais le sens d'alignement `forward/reverse` dans le résultat de projection GPS (commit `a79b75b3d74ea9ce086d489e2d3818c26f3385b6`).
+- V140 répartit désormais les distances/temps le long du centerline dans le sens réel du parcours, y compris lorsque le tracé source est parcouru à l'envers (commit `a714cc53acd487605d7cf6614bc043b8c4fb1068`). Cette correction évite d'affecter les intervalles GPS aux portions dans le mauvais ordre.
+- Les workflows V86 associés à ces deux commits restent à confirmer : run [50744370693](https://github.com/arnorafter/jeu-f1/actions/runs/50744370693) en cours sur V138 ; run [50744391752](https://github.com/arnorafter/jeu-f1/actions/runs/50744391752) en file d'attente sur V140.
+- Render : le déploiement du correctif V142 (`8196c100`) est **live**. Le déploiement du dernier commit GPS `a714cc53` est en cours de build (`dep-dckci2ct0k6s73eg2eu0`).
+- Aucun chrono de production, coefficient, réglage ou règle sportive n'a changé. L'audit V142 reste structurel ; les corrections V138/V140 restent des outils hors production.
+
+**Progression globale : 71 % · delta +0 point.** La CI de l'audit V142 est maintenant verte ; le traitement du sens de parcours est une correction de calcul de recherche/calibration, pas une calibration multi-circuit validée.
+
+**Prochaine action :** confirmer les deux nouveaux workflows V86 et le déploiement Render, puis lancer la comparaison des projections/temps par portion sur les tours réels candidats.
