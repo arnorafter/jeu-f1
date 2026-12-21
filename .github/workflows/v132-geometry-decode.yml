@@ -27,3 +27,5 @@ jobs:
           if-no-files-found: error
 
 # Re-run after decoder script correction.
+
+# Full 18-GP geometry and official roster extraction.
