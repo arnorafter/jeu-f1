@@ -8,3 +8,7 @@
 - Chaque ventilation est remise à l'échelle de la durée officielle du tour ; les diagnostics vérifient la conservation du temps.
 
 Cette étape est une mesure de recherche. Elle ne modifie aucun chrono de production, coefficient, réglage, règle de course ni donnée de simulation. Les mesures de freinage et d'accélérateur seront croisées dans l'étape suivante avant de généraliser la méthode.
+
+
+## Validation automatique
+Le test V144 est inclus dans le workflow `V86 dependency regression` et vérifie les six tours, les 150 points GPS par tour, l'alignement géométrique et la conservation des durées officielles.
