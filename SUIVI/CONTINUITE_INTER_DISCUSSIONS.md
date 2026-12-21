@@ -622,3 +622,23 @@ Rectification du relevé précédent : les deux archives brutes sont bien prése
 - Progression globale maintenue à 71 %, delta +0 point jusqu'à la preuve CI.
 
 Prochaine étape : contrôler le run V86 50886384825, puis analyser les écarts cumulés par pilote et identifier les contributions du moteur sans inventer ni figer de coefficient.
+
+
+## Synchronisation horaire — 21 décembre 2026, 21h01 (Europe/Paris)
+
+### Vérification V153
+- La CI annoncée en attente dans le relevé précédent est terminée : GitHub Actions [run 50886384825](https://github.com/arnorafter/jeu-f1/actions/runs/50886384825), workflow V86, conclusion `success`; le job complet de régression a réussi.
+- V153 reste une expérience exploratoire de pleine grille, sans conversion validée note-pilote→secondes et sans modification de production.
+
+### Livraison additive V154
+- Nouveau module `V154/f1_driver_response_decomposition_v154.py` : rejoue exactement le scénario seedé V153 et expose les mesures observées par pilote : chronos des dix tours, modes de conduite, position moyenne avant tour, cumul des deltas physiques intégrés, variation d'usure et santé moteur finale.
+- Nouveau test `V154/test_f1_driver_response_decomposition_v154.py` : quatre tests vérifient la couverture des 18 pilotes/180 tours, la cohérence des chronos, les modes et mesures physiques, le classement et le statut strictement diagnostique.
+- Les interactions de trafic et de position restent couplées ; aucune causalité isolée ni aucun coefficient n'est déduit.
+- Aucun paramètre de production, règle sportive, coefficient, pondération 10/45/45 ou réglage gelé n'a changé.
+- Commits : `56bca71129ad2cf20daeb824aa23909fc564fefb` (module), `7a4c5b5f716879c80ac3989fdcdcb9e623e3448f` (tests), `a369a9f17c2838b657384e1939c987d5aafac832` (workflow).
+- Le workflow V86 inclut V154 dans les chemins surveillés, PYTHONPATH et tests. La CI déclenchée par le commit workflow doit être vérifiée avant de considérer V154 comme validé.
+
+### Suivi
+- Tableau de bord canonique mis à jour dans `SUIVI/AVANCEMENT_HORAIRE.md`, historique conservé.
+- Progression globale maintenue à 71 %, delta +0 point : V154 est un diagnostic de recherche, pas une livraison de fonctionnalité jouable.
+- Prochaine action : vérifier la CI V154, exploiter ses résultats si verts, puis reprendre le raccordement des stratégies/week-ends et de l'interface de gestion jouable.
