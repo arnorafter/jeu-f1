@@ -92,7 +92,7 @@ def _integrate_lap(
         portion_index = gps_portions[gps_index]
         category = str(portions[portion_index]["segment"])
 
-        if braking0 and not previous_braking:
+        if not braking0 and braking1:
             brake_events += 1
         previous_braking = braking1
         integrated_coverage_s += dt
