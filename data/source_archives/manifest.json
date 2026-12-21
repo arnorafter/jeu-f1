@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-21",
+  "storage_note": "Les archives originales sont presentes dans la bibliotheque de fichiers ChatGPT et sont accessibles pour l'analyse. Leur transfert binaire vers GitHub n'est pas realise par le connecteur actuel; ce manifeste ne pretend pas que les ZIP sont deja versionnes dans le depot.",
+  "sources": [
+    {
+      "filename": "DONNEES_F1_COMPLETES_RESULTATS.zip",
+      "original_size_bytes": 47146705,
+      "sha256": "cf65f98ae2b3612ab066eace5baac57573531b94406449a5737bcf3a2f9a5d10",
+      "zip_entries": 1665,
+      "uncompressed_bytes": 53628058,
+      "coverage": "18 circuits, 78 seances inventoriees; 15 seances de qualification 2024 repertoriees.",
+      "telemetry_qualification": "8 seances avec car_data et location OK; Australie et Silverstone avec location seule; Mexique, Bresil, Zandvoort, Spa et Chine en erreur pour les deux flux dans cette archive.",
+      "other_data": "Tours, pilotes, secteurs, stints, pit stops, meteo, race control, positions, resultats et autres flux disponibles selon inventaire; les erreurs et absences doivent rester explicites."
+    },
+    {
+      "filename": "TELEMETRIE_F1_RESULTATS.zip",
+      "original_size_bytes": 50778196,
+      "sha256": "75838d7300ce70f2d9df8c7f91f81635db43925b489dc131535e4e2acfff94de",
+      "zip_entries": 63,
+      "uncompressed_bytes": 51045733,
+      "coverage": "12 qualifications 2024: Abu Dhabi, Mexico, Canada, Bresil, Australie, Imola, Barcelone, Autriche, Zandvoort, Japon, Austin et Chine.",
+      "telemetry_qualification": "Flux drivers, laps, car_data et location disponibles pour les 12 circuits; 19 pilotes a Melbourne, 20 sur les 11 autres; 223 a 425 tours inventories par seance."
+    }
+  ],
+  "usage_policy": [
+    "Ces archives sont des sources brutes de reference; ne jamais modifier leurs originaux.",
+    "Fusionner les doublons par circuit, session_key, driver_number et timestamps; ne jamais compter deux fois une meme mesure.",
+    "Priorite a la telemetrie dediee du second ZIP pour les 12 qualifications qu'il couvre, puis completer avec les flux valides du premier ZIP.",
+    "Ne jamais remplacer une donnee absente ou invalide par une valeur inventee.",
+    "Les resultats derives doivent conserver provenance, filtres, exclusions, couverture et checksums.",
+    "Les donnees historiques servent a la calibration et aux tests; elles ne deviennent pas des evenements preprogrammes dans une partie."
+  ],
+  "planned_repository_paths": {
+    "original_archives": "data/source_archives/",
+    "manifest": "data/source_archives/manifest.json",
+    "archive_readme": "data/source_archives/README.md"
+  }
+}
