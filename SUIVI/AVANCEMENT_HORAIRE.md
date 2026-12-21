@@ -1893,3 +1893,35 @@ Barre cumulée segmentée :
 | Date/heure Europe/Paris | Cumul | Delta | Chantier / preuve |
 |---|---:|---:|---|
 | 21/12/2026 07h36 | 71 % | +0 pt | Inventaire 13 GP / 78 tours ; 12 centerlines / 11 935 points ; V142 CI en cours |
+
+
+## Relevé horaire — 21/12/2026 07h37 (Europe/Paris)
+
+**Tête de main contrôlée :** `8196c100ad786639207d23ac2b7b67c211a760dd` au contrôle de 07h37. Le suivi commun a ensuite été complété par un commit documentaire distinct.
+
+**Progression cumulée : 71 % · delta de cette heure : +0 point.**
+
+Barre cumulée segmentée (24 segments) :
+🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟦🟨🟨🟨🟨🟨🟨
+
+- Vert **#00D65A** : 71 % réalisés, cumul inchangé.
+- Bleu **#008CFF** : correctif de résolution du dataset V141 depuis V142, en attente de preuve CI finale.
+- Jaune **#FFE600** : alignement GPS réel multi-circuit, mesure des profils temporels par portion, intégration réglages/pilotes et week-ends jouables.
+- Orange **#FF7900** : Abu Dhabi reste rejeté par le contrôle géométrique, Imola n'a pas de centerline TUMFTM, Zandvoort reste en avertissement.
+- Rose **#FF35A8** : aucun blocage humain critique identifié.
+- Delta pointillé : `···· +0 pt` — la correction de chemin répare l'accès au fichier, mais ne constitue pas une calibration ni une validation fonctionnelle multi-circuit.
+
+### Travail réellement effectué
+- Analyse des logs du run V86 **50744135388** : 266 tests réussis, 2 échecs dus au chemin par défaut du JSON de centerlines.
+- Correctif de chemin déjà intégré sur `main` : commits `09cde231be7ec7465926304b56a115e91c9fb7a5` et `8196c100ad786639207d23ac2b7b67c211a760dd`. Le dataset source V141 n'a pas été dupliqué ni modifié.
+- Run V86 de suivi **50744266223** déclenché après le premier correctif ; encore en cours au contrôle. Son résultat doit être vérifié avant de marquer V142 comme validé.
+- Référentiel de continuité complété par le commit `358566588b129337af6b1b44a976f21363a37631`.
+- Aucun changement des règles sportives, coefficients, chronos de production ou réglages validés.
+
+**Chantier lancé :** correction et validation de l'audit structurel V142 sur le dataset V141 partagé.
+
+**Étape suivante :** contrôler le run V86 50744266223 et la tête courante de `main`, puis exploiter les tours réels sur les circuits candidats pour mesurer l'alignement GPS et la couverture par portion.
+
+| Date/heure Europe/Paris | Cumul | Delta | Chantier / preuve |
+|---|---:|---:|---|
+| 21/12/2026 07h37 | 71 % | +0 pt | Correctif chemin V142 ; 50744135388 = 266 pass / 2 fail ; 50744266223 en cours ; suivi commun mis à jour |
