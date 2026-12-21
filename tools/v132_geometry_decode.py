@@ -38,7 +38,8 @@ for gp in TARGETS:
         c["radii"].append(row["radius_m"])
     for c in clusters:
         c["distance_m"] = round(c["distance_m"], 3)
-        c["mean_radius_m"] = round(sum(c.pop("radii")) / len(c["radii"]), 3)
+        radii = c.pop("radii")
+        c["mean_radius_m"] = round(sum(radii) / len(radii), 3)
     turns = [c for c in clusters if c["category"] != "Ligne droite"]
     braking_proxies = sum(1 for i,c in enumerate(clusters) if c["category"] != "Ligne droite" and i > 0 and clusters[i-1]["category"] == "Ligne droite")
     traction_proxies = sum(1 for i,c in enumerate(clusters[:-1]) if c["category"] != "Ligne droite" and clusters[i+1]["category"] == "Ligne droite")
