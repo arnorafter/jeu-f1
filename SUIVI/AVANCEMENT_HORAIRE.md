@@ -2015,22 +2015,33 @@ Barre cumulée segmentée (24 segments) :
 | 21/12/2026 07h20 | 71 % | +0 pt | V144 Australie : 6 tours secs, 150 GPS/tour, RMSE 10,96 m ; 275 tests réussis ; [run 50750138693](https://github.com/arnorafter/jeu-f1/actions/runs/50750138693) ; PR #4 fusionnée |
 
 
-## Relevé de reprise — 21/12/2026 08h27+ (Europe/Paris)
+## Relevé de reprise — 21/12/2026 08h42 (Europe/Paris)
 
 **Circuit maintenu : Australie / Albert Park uniquement.**
 
-**Progression cumulée : 71 % · delta +0 point.** La couche V145 est une livraison technique de recherche ; l'analyse empirique des six pilotes n'est pas encore complète.
+**Progression cumulée : 71 % · delta +0 point.** Les outils de mesure progressent, mais les chronos de production et les coefficients de calibration restent non validés.
 
-### Travail lancé et committé
-- V145 ajoute le mapping des mesures car_data (frein, accélérateur, vitesse) sur les portions physiques V132 existantes à partir des horodatages GPS.
-- Les intervalles qui traversent une frontière sont répartis selon la distance parcourue ; chaque durée est affectée une seule fois, sans créer de nouvelles portions.
-- Comparateur six pilotes préparé pour rapprocher les temps de portion et les signatures freinage / faible accélérateur / vitesse en courbe.
-- Tests dédiés et workflow V86 mis à jour. Commits module/tests/workflow : `1b04cff5f6c4eafbec1ca23de21cfc096e412a75`, `57b5ca9ac5185ccea8b0f1085ba00683628f8ee3`, `91a153678aade04c360ff1c62ab77b2b4ec40eeb`, `36ed5114b68b5a4a01f805a07c1308f942e6b2c1`, `9ba12ce7216ae178a7f7c43c799dfbf52ba35a1a`.
-- La preuve CI V145 n'est pas encore disponible ; aucun test vert n'est revendiqué.
+### V145 — car_data réelles décodées et associées aux six tours
+- Source originale retrouvée dans la bibliothèque : `TELEMETRIE_F1_RESULTATS_2.zip`, séance de qualification Australie 2024.
+- Six tours identiques aux références V144 : pilotes 1 (tour 20), 55 (17), 11 (21), 16 (14), 4 (18), 81 (17).
+- 284 à 295 mesures originales car_data par tour. Les canaux vitesse, frein, accélérateur et rapport sont conservés sans interpolation.
+- Intervalles supérieurs à 0,75 s exclus pour ne pas fabriquer de valeurs pendant les pertes de télémétrie. Couverture intégrée : 97,35 % à 98,59 % du tour.
+- Moyennes par tour : frein actif **8,921 s** ; accélérateur >=95 **53,897 s** ; proxy traction (accélérateur >=95 et vitesse <200 km/h) **3,870 s**.
+- GitHub Actions [run 50752499231](https://github.com/arnorafter/jeu-f1/actions/runs/50752499231) : **281 tests réussis**. PR [#5](https://github.com/arnorafter/jeu-f1/pull/5) fusionnée (commit `40e877b8e5558593167bb50813b35292fe99b976`).
 
-### Limite constatée et prochaine tâche
-Le rapport V144 expose les volumes car_data, mais ne renvoie pas les valeurs brutes frein/accélérateur. Il faut d'abord extraire ces séries et harmoniser leurs horodatages avec les GPS, puis exécuter le croisement réel des six pilotes sur les 88 portions. Pas de changement de production ni de progression comptabilisée avant cette validation.
+### V146 — GPS à pleine résolution sur les mêmes six tours
+- 1 809 positions Location OpenF1 originales au total : 290 à 307 par tour, au lieu des 150 positions du pilote V144.
+- Alignement recalculé avec 300 points : RMSE **10,958 m** ; erreur moyenne de projection par tour entre **5,71 et 5,96 m**.
+- Le RMSE géométrique est presque identique à V144 (10,955 m) : la densification n'améliore donc pas sensiblement l'ajustement global, mais affine le rattachement temporel des car_data aux portions.
+- Les expositions globales restent identiques, car les mêmes mesures car_data sont utilisées. La ventilation des expositions par catégorie est recalculée avec le GPS complet : frein actif 36,78 % du temps de virage lent, 14,73 % moyen, 5,79 % rapide et 9,27 % ligne droite ; accélérateur >=95 respectivement 9,16 %, 47,31 %, 79,88 % et 86,77 %.
+- GitHub Actions [run 50753302367](https://github.com/arnorafter/jeu-f1/actions/runs/50753302367) : **284 tests réussis en 31,06 s**. PR [#6](https://github.com/arnorafter/jeu-f1/pull/6) fusionnée (commit `04e9aec89f0b45c2a6f9167031a91456d4450d16`).
+
+### Précautions et suite
+- Freinage et traction sont des expositions superposées aux quatre catégories physiques, jamais ajoutées au chrono du tour.
+- Le rattachement car_data → portion utilise l'échantillon GPS le plus proche dans le temps ; la localisation est plus dense mais reste une approximation. La prochaine amélioration doit tester une interpolation le long de la progression sur la centerline entre deux positions GPS, puis comparer les résultats.
+- Les 88 portions restent une base géométrique ; aucune nouvelle loi de chrono, vitesse V132, coefficient moteur/châssis, poids 10/45/45, réglage ou règle de course n'a été modifié.
+- Aucun déploiement Render n'est nécessaire : V145/V146 sont des utilitaires de recherche hors production.
 
 | Date/heure Europe/Paris | Cumul | Delta | Chantier / preuve |
 |---|---:|---:|---|
-| 21/12/2026 08h27+ | 71 % | +0 pt | V145 couche de mapping par portion committée ; CI et raccordement des car_data brutes encore à confirmer |
+| 21/12/2026 08h42 | 71 % | +0 pt | V145 six tours car_data réels, 281 tests ; V146 1 809 positions GPS, 284 tests ; PR #5 et #6 fusionnées |
