@@ -61,7 +61,7 @@ def build_australia_full_location_overlay_v146() -> dict[str, Any]:
     geometry = load_detailed_portion_geometry_v132()
     track_record = next(row for row in tracks["tracks"] if row["file"] == "Melbourne")
     track_points = [tuple(point) for point in track_record["points"]]
-    raw_portions = geometry["portions_by_gp"]["Australie"]
+    raw_portions = geometry["portions_by_gp"]["Australia"]
     portions = [
         {"start": row["point_start"], "end": row["point_end"], "category": row["segment"],
          "length_m": row["length_m"], "number": row["number"], "segment": row["segment"]}
