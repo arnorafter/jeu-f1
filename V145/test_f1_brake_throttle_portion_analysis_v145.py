@@ -60,7 +60,7 @@ class V145AustraliaTelemetryTests(unittest.TestCase):
                     "portion_index": 0,
                     "brake_fraction": 0.2 + (0.2 if driver == 81 else 0),
                     "low_throttle_fraction": 0.1,
-                    "mean_speed_kmh": 200.0 - (20 if driver == 81 else 0),
+                    "mean_speed_kmh": 200.0,
                 }]},
             })
         result = compare_six_pilot_portion_signatures_v145(reports)
