@@ -22,9 +22,28 @@ def _project(point: tuple[float, float], a: tuple[float, float], b: tuple[float,
     return fraction, math.hypot(point[0] - projected[0], point[1] - projected[1])
 
 
-def _interpolate_point(times: Sequence[float], points: Sequence[tuple[float, float]], target: float):
-    if target < times[0] - 1e-9 or target > times[-1] + 1e-9:
-        raise ValueError("car_data timestamps must be covered by the GPS time range")
+def _interpolate_point(
+    times: Sequence[float],
+    points: Sequence[tuple[float, float]],
+    target: float,
+    max_extrapolation_s: float = 0.75,
+):
+    if target < times[0]:
+        delta = times[0] - target
+        if delta > max_extrapolation_s:
+            raise ValueError("car_data starts too far before the GPS time range")
+        span = times[1] - times[0]
+        f = (target - times[0]) / span
+        return (points[0][0] + f * (points[1][0] - points[0][0]),
+                points[0][1] + f * (points[1][1] - points[0][1]))
+    if target > times[-1]:
+        delta = target - times[-1]
+        if delta > max_extrapolation_s:
+            raise ValueError("car_data ends too far after the GPS time range")
+        span = times[-1] - times[-2]
+        f = (target - times[-2]) / span
+        return (points[-2][0] + f * (points[-1][0] - points[-2][0]),
+                points[-2][1] + f * (points[-1][1] - points[-2][1]))
     lo, hi = 0, len(times) - 1
     while lo + 1 < hi:
         mid = (lo + hi) // 2
@@ -89,8 +108,8 @@ def map_car_data_exposure_to_portions_v145(
     car_times = [x["timestamp_s"] for x in samples]
     if any(b <= a for a, b in zip(car_times, car_times[1:])):
         raise ValueError("car_data timestamps must be strictly increasing")
-    if car_times[0] < gps_times[0] - 1e-9 or car_times[-1] > gps_times[-1] + 1e-9:
-        raise ValueError("car_data timestamps must be covered by the GPS time range")
+    if car_times[0] < gps_times[0] - 0.75 or car_times[-1] > gps_times[-1] + 0.75:
+        raise ValueError("car_data timestamps exceed the 0.75s GPS boundary extrapolation limit")
 
     if not math.isfinite(float(max_sample_gap_s)) or max_sample_gap_s <= 0:
         raise ValueError("max_sample_gap_s must be finite and positive")
