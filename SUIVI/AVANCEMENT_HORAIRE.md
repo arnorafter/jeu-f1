@@ -2171,3 +2171,23 @@ Barre cumulée segmentée (24 segments) :
 | Date/heure Europe/Paris | Cumul | Delta | Chantier / preuve |
 |---|---:|---:|---|
 | 21/12/2026 21h01 | 71 % | +0 pt | V153 CI success ; V154 module + 4 tests ajoutés, workflow raccordé, CI V154 en attente |
+
+
+## Validation CI V154 — 21/12/2026 21h02 (Europe/Paris)
+
+- GitHub Actions [run 50886811682](https://github.com/arnorafter/jeu-f1/actions/runs/50886811682), workflow V86, conclusion `success`.
+- Le job de régression complet a exécuté **313 tests réussis en 37,13 s**, dont les quatre tests V154.
+- Commit d'intégration workflow : `a369a9f17c2838b657384e1939c987d5aafac832`.
+- Les fichiers V154, le workflow et le tableau de bord ont été relus sur `main` après commit.
+- Le diagnostic couvre 18 pilotes et 180 tours simulés. Il expose les modes de conduite et les mesures physiques observées, sans prétendre isoler causalement l'effet pilote.
+- Aucun changement des règles, coefficients, pondérations 10/45/45, réglages ou valeurs de production.
+
+**Progression cumulée : 71 % · delta : +0 point.** La livraison V154 est vérifiée techniquement mais reste un outil de diagnostic, pas une fonctionnalité jouable terminée.
+
+**Chantier clôturé :** V154 — décomposition diagnostique des réponses pilote, CI verte.
+
+**Étape suivante :** reprendre le raccordement opérationnel des stratégies et des week-ends, puis leur exposition dans l'interface de gestion ; ne pas convertir les observations V154 en coefficients sans validation explicite.
+
+| Date/heure Europe/Paris | Cumul | Delta | Chantier / preuve |
+|---|---:|---:|---|
+| 21/12/2026 21h02 | 71 % | +0 pt | V154 validé, 313 tests CI réussis ; run 50886811682 ; aucun changement de règles de production |
