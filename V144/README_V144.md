@@ -14,3 +14,5 @@ Cette étape est une mesure de recherche. Elle ne modifie aucun chrono de produc
 Le test V144 est inclus dans le workflow `V86 dependency regression` et vérifie les six tours, les 150 points GPS par tour, l'alignement géométrique et la conservation des durées officielles.
 
 Le chargeur V144 vérifie l'intégrité gzip/JSON du bloc compressé et refuse tout contenu qu'il ne peut pas valider.
+
+Les quatre fragments du jeu de données ont été vérifiés individuellement par empreinte Git avant assemblage et décompression gzip.
