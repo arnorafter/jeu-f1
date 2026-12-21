@@ -46,6 +46,7 @@ def _empty_exposure() -> dict[str, float]:
         "throttle_input_equivalent_s": 0.0,
         "speed_time_integral_kmh_s": 0.0,
         "sample_interval_count": 0.0,
+        "elapsed_s": 0.0,
     }
 
 
@@ -100,6 +101,7 @@ def _integrate_lap(
             "throttle_input_equivalent_s": dt * (int(throttle0) + int(throttle1)) / 200.0,
             "speed_time_integral_kmh_s": dt * (int(speed0) + int(speed1)) / 2.0,
             "sample_interval_count": 1.0,
+            "elapsed_s": dt,
         }
         for key, value in values.items():
             exposure[key] += value
@@ -112,9 +114,9 @@ def _integrate_lap(
     for category, values in per_category.items():
         category_result[category] = {
             **values,
-            "mean_speed_kmh": values["speed_time_integral_kmh_s"] / coverage if coverage else 0.0,
-            "brake_active_pct_of_category_time": 100.0 * values["brake_active_s"] / coverage if coverage else 0.0,
-            "full_throttle_pct_of_category_time": 100.0 * values["full_throttle_s"] / coverage if coverage else 0.0,
+            "mean_speed_kmh": values["speed_time_integral_kmh_s"] / values["elapsed_s"] if values["elapsed_s"] else 0.0,
+            "brake_active_pct_of_category_time": 100.0 * values["brake_active_s"] / values["elapsed_s"] if values["elapsed_s"] else 0.0,
+            "full_throttle_pct_of_category_time": 100.0 * values["full_throttle_s"] / values["elapsed_s"] if values["elapsed_s"] else 0.0,
         }
     portion_result = [
         {
@@ -200,8 +202,7 @@ def build_australia_brake_throttle_overlay_v145() -> dict[str, Any]:
     for category, totals in category_totals.items():
         mean = {key: value / lap_count for key, value in totals.items()}
         mean["mean_speed_kmh"] = (
-            totals["speed_time_integral_kmh_s"] /
-            sum(row["telemetry_coverage_s"] for row in lap_results)
+            totals["speed_time_integral_kmh_s"] / totals["elapsed_s"]
         )
         mean_categories[category] = mean
 
