@@ -59,7 +59,7 @@ def build_australia_full_location_overlay_v146() -> dict[str, Any]:
 
     tracks = json.loads((ROOT / "V141" / "tumftm_track_centerlines_v141.json").read_text(encoding="utf-8"))
     geometry = load_detailed_portion_geometry_v132()
-    track_record = next(row for row in tracks["tracks"] if row["file"] == "albert_park.csv")
+    track_record = next(row for row in tracks["tracks"] if row["file"] == "Melbourne")
     track_points = [tuple(point) for point in track_record["points"]]
     raw_portions = geometry["portions_by_gp"]["Australie"]
     portions = [
@@ -84,6 +84,7 @@ def build_australia_full_location_overlay_v146() -> dict[str, Any]:
             car_by_key[key], gps_times, projection["portion_indices"], portions,
         )
         result["location_sample_count"] = len(gps_points)
+        result["source_location_sample_count"] = int(location_lap["sample_count"])
         result["gps_mean_projection_error_m"] = projection["mean_error_m"]
         result["gps_max_projection_error_m"] = projection["max_error_m"]
         lap_results.append(result)
