@@ -2109,3 +2109,30 @@ Préparation de l'extension V147 à plusieurs tours par pilote sur Albert Park. 
 - Source : les deux archives originales, et non uniquement les six tours du pilote V147.
 - Livrable de suivi : manifeste de provenance, checksums, couverture, politique de dédoublonnage et configuration Git LFS.
 - Suite immédiate : V148 doit inventorier les tours secs complets par pilote sur les 12 qualifications, réutiliser les données de l'archive globale pour compléter les autres séances, et conserver les exclusions qualité. Les mesures ne seront pas injectées dans les chronos de production avant validation multi-circuits.
+
+
+## Relevé horaire — 21/12/2026 20h59 (Europe/Paris)
+
+**Tête de main vérifiée au relevé :** `a3f2807e8e5a6d795b83fe8eddbc73414f819bb6`. Les changements V148–V152 présents avant cette exécution ont été conservés.
+
+**Progression cumulée : 71 % · delta de cette heure : +0 point.** Le nouveau protocole V153 est committé mais sa CI est encore en attente ; aucun point de progression ne peut être crédité avant validation.
+
+Barre cumulée segmentée (24 segments) :
+🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟦🟨🟨🟨🟨🟨🟨
+- Vert #00D65A : 71 % réalisés.
+- Bleu #008CFF : comparaison chronométrique expérimentale des 18 pilotes dans des conditions voiture identiques (V153), CI en attente.
+- Jaune #FFE600 : séparation des effets pilote/circuit, calibration multi-circuit validée et raccordement complet du week-end jouable.
+- Orange #FF7900 : V40/V41 restent exploratoires ; le temps produit par la course pleine grille inclut des interactions de position/dépassement et ne sépare pas encore les effets propres aux pilotes.
+- Rose #FF35A8 : aucun blocage humain critique identifié.
+- Delta pointillé : `···· +0 pt` — code et test V153 ajoutés, mais aucune preuve CI terminée à cette heure.
+
+### Travail réellement effectué
+- V153 ajoute une expérience pleine grille sur l'Australie : 18 pilotes officiels, même chrono de base voiture, carburant, pneus, stratégie d'arrêt, équipe et variation de rythme ; graine fixe.
+- Les temps de chacun des dix tours, le cumul sur dix tours et l'écart au plus rapide sont conservés par pilote.
+- Aucun coefficient note→secondes, aucune règle sportive gelée et aucun paramètre de production ne sont modifiés.
+- Commits : `99d533478aadccb082af64abb0363de2aa59132e` (module), `89ef65ff975bd6b8871f98bf37d536ae664c154e` (tests), `c8cbd6af1ccf5558b1463c216885bf3d2cd1a66d` (documentation), `a3f2807e8e5a6d795b83fe8eddbc73414f819bb6` (intégration CI).
+- GitHub Actions V86 run [50886384825](https://github.com/arnorafter/jeu-f1/actions/runs/50886384825) déclenché, statut queued au dernier contrôle ; aucune réussite annoncée.
+
+**Chantier lancé :** V153 — comparaison contrôlée des 18 pilotes dans une simulation complète à voiture identique.
+
+**Étape suivante :** contrôler le run 50886384825 et exploiter son tableau de résultats par pilote ; si le test échoue, corriger V153 sans toucher aux règles validées.
