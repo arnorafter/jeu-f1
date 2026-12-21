@@ -510,3 +510,22 @@ Après le raccordement des 1 350 portions, la calibration des vitesses a été a
 2. Associer les mesures aux mêmes portions géométriques en respectant les horodatages et les limites entre portions.
 3. Vérifier la cohérence des expositions sur les six tours ; documenter les limites d'alignement et les portions sous-échantillonnées.
 4. Ne pas modifier les vitesses V132 ni les coefficients avant validation croisée sur plusieurs circuits indépendants.
+
+
+## V145 — couche d'exposition freinage/accélérateur par portion — 21 décembre 2026, 08h27+ (Europe/Paris)
+
+- Travail limité à l'Australie / Albert Park ; aucun passage au circuit suivant.
+- Ajout de `V145/f1_brake_throttle_portion_analysis_v145.py` : rapprochement temporel des mesures GPS et car_data, projection sur la centerline existante, puis ventilation de chaque intervalle télémétrique sur les portions physiques V132 traversées, au prorata de la distance parcourue.
+- La ventilation attribue chaque intervalle une seule fois ; un intervalle franchissant une frontière est partagé entre les portions concernées, sans créer de portion ni dupliquer le temps.
+- Indicateurs exposés par portion : durée couverte, fraction freinée, accélérateur moyen, fraction à faible accélérateur et vitesse moyenne. Comparateur prévu pour les six pilotes : écart de temps à la référence la plus rapide et signature dominante freinage / remise des gaz / passage en courbe.
+- Tests dédiés ajoutés dans `V145/test_f1_brake_throttle_portion_analysis_v145.py` : conservation du temps, absence de double comptage, rejet des horodatages non monotones et comparaison à six pilotes.
+- V145 est ajouté au workflow V86 : PYTHONPATH, liste de tests et filtres de déclenchement push/pull_request. Commits de la livraison : `1b04cff5f6c4eafbec1ca23de21cfc096e412a75` (module), `57b5ca9ac5185ccea8b0f1085ba00683628f8ee3` (tests), `91a153678aade04c360ff1c62ab77b2b4ec40eeb` (fixture), `36ed5114b68b5a4a01f805a07c1308f942e6b2c1` et `9ba12ce7216ae178a7f7c43c799dfbf52ba35a1a` (workflow).
+- **Réserve importante :** V144 calcule les temps GPS et conserve le nombre de mesures car_data par tour, mais son rapport ne décode pas encore les séries brutes frein/accélérateur. Le module V145 est donc la couche de raccordement/test, pas encore le résultat empirique des six pilotes. La récupération et l'association des valeurs car_data brutes à une base de temps commune restent à effectuer avant de publier des portions gagnantes/perdantes.
+- La recherche de runs CI pour les commits V145 ne retourne pas encore de preuve de workflow ; ne pas annoncer les tests verts. Aucun déploiement Render n'est requis pour cet utilitaire hors production.
+- Aucun coefficient, chrono de production, vitesse provisoire V132, pondération 10/45/45, réglage ou règle sportive n'a changé. Aucune progression globale n'est comptabilisée.
+
+### Suite immédiate
+1. Récupérer/décoder les séries car_data brutes des six tours australiens déjà sélectionnés et normaliser leurs horodatages avec les positions GPS.
+2. Alimenter V145 avec les six séries réelles ; vérifier la couverture temporelle et la conservation des intervalles.
+3. Produire le tableau unique des 88 portions, avec temps par portion et indicateurs freinage/traction/vitesse pour les six pilotes.
+4. Ne qualifier les causes que comme signatures relatives aux six tours, sans prétendre à une causalité physique certaine ; garder les résultats hors production jusqu'à validation.
