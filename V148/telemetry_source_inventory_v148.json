@@ -1,0 +1,140 @@
+{
+  "version": "V148",
+  "scope": "source_inventory_only_no_lap_selection_or_production_calibration",
+  "source_archives": [
+    "DONNEES_F1_COMPLETES_RESULTATS.zip",
+    "TELEMETRIE_F1_RESULTATS.zip"
+  ],
+  "summary": {
+    "circuits": 12,
+    "raw_lap_rows": 3673,
+    "candidate_clean_laps_before_weather_filter": 2223,
+    "location_samples": 4434700,
+    "car_data_samples": 4324040
+  },
+  "lap_candidate_rule": "is_pit_out_lap=false; positive lap_duration; all three sector durations present and positive. This is only a structural candidate filter, not a dry-lap or GPS quality gate.",
+  "weather_rule": "weather samples are reported separately; lap-level timestamp matching and rain filtering are still required before selecting calibration laps.",
+  "circuits": [
+    {
+      "circuit": "abu_dhabi",
+      "raw_laps": 261,
+      "candidate_clean_laps": 165,
+      "drivers_with_candidate_clean_laps": 20,
+      "location_samples": 358860,
+      "car_data_samples": 347360,
+      "weather_samples": 81,
+      "wet_weather_samples": 0
+    },
+    {
+      "circuit": "austin",
+      "raw_laps": 318,
+      "candidate_clean_laps": 202,
+      "drivers_with_candidate_clean_laps": 20,
+      "location_samples": 347300,
+      "car_data_samples": 339440,
+      "weather_samples": 75,
+      "wet_weather_samples": 0
+    },
+    {
+      "circuit": "australia",
+      "raw_laps": 316,
+      "candidate_clean_laps": 153,
+      "drivers_with_candidate_clean_laps": 19,
+      "location_samples": 344736,
+      "car_data_samples": 337440,
+      "weather_samples": 78,
+      "wet_weather_samples": 2
+    },
+    {
+      "circuit": "austria",
+      "raw_laps": 320,
+      "candidate_clean_laps": 202,
+      "drivers_with_candidate_clean_laps": 20,
+      "location_samples": 351244,
+      "car_data_samples": 342300,
+      "weather_samples": 76,
+      "wet_weather_samples": 0
+    },
+    {
+      "circuit": "barcelona",
+      "raw_laps": 257,
+      "candidate_clean_laps": 161,
+      "drivers_with_candidate_clean_laps": 20,
+      "location_samples": 351600,
+      "car_data_samples": 340480,
+      "weather_samples": 76,
+      "wet_weather_samples": 0
+    },
+    {
+      "circuit": "brazil",
+      "raw_laps": 425,
+      "candidate_clean_laps": 250,
+      "drivers_with_candidate_clean_laps": 20,
+      "location_samples": 488880,
+      "car_data_samples": 479840,
+      "weather_samples": 107,
+      "wet_weather_samples": 87
+    },
+    {
+      "circuit": "canada",
+      "raw_laps": 408,
+      "candidate_clean_laps": 238,
+      "drivers_with_candidate_clean_laps": 20,
+      "location_samples": 362240,
+      "car_data_samples": 345680,
+      "weather_samples": 78,
+      "wet_weather_samples": 14
+    },
+    {
+      "circuit": "china",
+      "raw_laps": 280,
+      "candidate_clean_laps": 167,
+      "drivers_with_candidate_clean_laps": 20,
+      "location_samples": 397760,
+      "car_data_samples": 391060,
+      "weather_samples": 86,
+      "wet_weather_samples": 0
+    },
+    {
+      "circuit": "imola",
+      "raw_laps": 286,
+      "candidate_clean_laps": 175,
+      "drivers_with_candidate_clean_laps": 20,
+      "location_samples": 344480,
+      "car_data_samples": 333760,
+      "weather_samples": 75,
+      "wet_weather_samples": 0
+    },
+    {
+      "circuit": "japan",
+      "raw_laps": 223,
+      "candidate_clean_laps": 148,
+      "drivers_with_candidate_clean_laps": 20,
+      "location_samples": 352400,
+      "car_data_samples": 345000,
+      "weather_samples": 76,
+      "wet_weather_samples": 0
+    },
+    {
+      "circuit": "mexico",
+      "raw_laps": 289,
+      "candidate_clean_laps": 172,
+      "drivers_with_candidate_clean_laps": 20,
+      "location_samples": 375300,
+      "car_data_samples": 366960,
+      "weather_samples": 81,
+      "wet_weather_samples": 0
+    },
+    {
+      "circuit": "zandvoort",
+      "raw_laps": 290,
+      "candidate_clean_laps": 190,
+      "drivers_with_candidate_clean_laps": 19,
+      "location_samples": 359900,
+      "car_data_samples": 354720,
+      "weather_samples": 79,
+      "wet_weather_samples": 0
+    }
+  ],
+  "production_changes": false
+}
