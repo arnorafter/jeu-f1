@@ -26,6 +26,8 @@ class V145AustraliaBrakeThrottleTests(unittest.TestCase):
                 "brake_event_count": row["brake_event_count"],
             } for row in cls.report["laps"]],
             "mean_category_exposures_per_lap": cls.report["mean_category_exposures_per_lap"],
+            "precise_mean_category_exposures_per_lap": cls.report["precise_mean_category_exposures_per_lap"],
+            "portion_comparison_count": cls.report["six_pilot_portion_comparison"]["distinct_physical_portions_compared"],
         }, ensure_ascii=False, sort_keys=True))
 
     def test_exact_six_v144_laps_use_original_car_data_samples(self):
@@ -45,6 +47,12 @@ class V145AustraliaBrakeThrottleTests(unittest.TestCase):
             self.assertGreaterEqual(row["excluded_internal_gap_count"], 0)
             self.assertLessEqual(row["telemetry_coverage_s"] + row["excluded_internal_gap_s"], row["telemetry_span_s"] + 1e-8)
             self.assertTrue(row["exposures_within_telemetry_coverage"])
+            precise = row["precise_portion_exposures"]
+            self.assertTrue(precise["time_conserved"])
+            self.assertGreaterEqual(precise["excluded_interval_count"], 1)
+            self.assertAlmostEqual(precise["allocated_elapsed_s"], row["telemetry_coverage_s"], places=7)
+            self.assertAlmostEqual(sum(x["duration_s"] for x in precise["portions"]), row["telemetry_coverage_s"], places=7)
+            self.assertAlmostEqual(sum(row["portion_times_s"].values()), row["official_lap_s"], places=5)
             self.assertLessEqual(row["traction_proxy_s"], row["full_throttle_s"] + 1e-8)
             self.assertLessEqual(row["brake_active_s"], row["telemetry_coverage_s"] + 1e-8)
             self.assertGreater(row["brake_event_count"], 0)
@@ -58,6 +66,12 @@ class V145AustraliaBrakeThrottleTests(unittest.TestCase):
         self.assertFalse(conclusion["game_rules_changed"])
         self.assertFalse(conclusion["simulation_started"])
         self.assertGreater(len(self.report["mean_category_exposures_per_lap"]), 0)
+        self.assertGreater(len(self.report["precise_mean_category_exposures_per_lap"]), 0)
+        comparison = self.report["six_pilot_portion_comparison"]
+        self.assertEqual(comparison["driver_count"], 6)
+        self.assertGreater(comparison["distinct_physical_portions_compared"], 0)
+        self.assertTrue(all(len(row["drivers"]) == 6 for row in comparison["portions"]))
+        self.assertTrue(all(row["precise_portion_exposures"]["time_conserved"] for row in self.report["laps"]))
 
 
 if __name__ == "__main__":
