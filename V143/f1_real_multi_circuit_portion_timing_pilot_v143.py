@@ -39,9 +39,9 @@ def _decode_lap(lap: dict[str, Any]) -> tuple[list[tuple[float, float]], list[fl
     points = [(x / 10.0, y / 10.0)]
     timestamps = [t / 1000.0]
     for dx, dy, dt in struct.iter_unpack("<hhh", raw):
-        x += dx
-        y += dy
-        t += dt
+        x -= dx
+        y -= dy
+        t -= dt
         points.append((x / 10.0, y / 10.0))
         timestamps.append(t / 1000.0)
     if len(points) != count or any(b <= a for a, b in zip(timestamps, timestamps[1:])):
