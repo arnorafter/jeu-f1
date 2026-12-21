@@ -590,3 +590,20 @@ La note précédente indiquant que les séries car_data brutes restaient à réc
 Étendre l'analyse au-delà d'un seul tour par pilote : inventorier les tours secs 2024 disponibles pour chaque pilote, appliquer les mêmes filtres de qualité GPS/car_data, puis comparer la stabilité des temps et expositions par portion entre plusieurs tours d'un même pilote. Ne pas modifier les coefficients ou chronos de production avant cette validation.
 
 **Aucun changement** des vitesses V132, coefficients moteur/châssis, pondérations 10/45/45, réglages, règles de course ou simulation.
+
+
+## Sources brutes F1 retrouvées — 21 décembre 2026
+
+Rectification du relevé précédent : les deux archives brutes sont bien présentes dans la bibliothèque de fichiers du projet et ont été matérialisées pour analyse. Elles ne sont donc pas absentes.
+
+- `DONNEES_F1_COMPLETES_RESULTATS.zip` : 47 146 705 octets, SHA-256 `cf65f98ae2b3612ab066eace5baac57573531b94406449a5737bcf3a2f9a5d10`, 1 665 entrées, 18 circuits, 78 séances inventoriées, 15 qualifications 2024 listées.
+- `TELEMETRIE_F1_RESULTATS.zip` : 50 778 196 octets, SHA-256 `75838d7300ce70f2d9df8c7f91f81635db43925b489dc131535e4e2acfff94de`, 63 entrées, 12 qualifications 2024 avec drivers/laps/car_data/location exploitables.
+- L'inventaire exact, les couvertures et la politique de dédoublonnage sont versionnés dans `data/source_archives/manifest.json` et `data/source_archives/README.md`.
+- `.gitattributes` prépare Git LFS pour les ZIP sous `data/source_archives/`.
+
+**Limite de transfert à ne pas masquer :** les deux ZIP binaires ne sont pas encore stockés dans GitHub. Le connecteur GitHub disponible dans cet environnement sait créer/remplacer des fichiers UTF-8 mais ne fournit pas de transfert binaire ni de push Git LFS. Le manifeste et les checksums sont versionnés; les originaux restent accessibles dans la bibliothèque et doivent être utilisés comme sources brutes pour les travaux tant que le transport LFS n'est pas disponible. Ne jamais prétendre que les ZIP eux-mêmes sont déjà dans le dépôt.
+
+### Règle de travail désormais permanente
+À chaque reprise F1, consulter ces deux archives depuis la bibliothèque lorsque les travaux utilisent les données 2024; ne pas se limiter aux six tours déjà extraits dans V144–V147. Priorité au ZIP dédié des 12 qualifications pour les flux GPS/car_data/laps; compléter avec le ZIP global pour les autres séances et événements valides. Fusionner sans doublon par circuit/session/pilote/horodatage, appliquer les filtres météo et qualité, conserver les absences/erreurs, et versionner dans GitHub les scripts, inventaires et résultats dérivés avec leur provenance. Les archives historiques restent des références de calibration, jamais des événements figés de partie.
+
+**Prochaine étape technique :** poursuivre V148 sur l'inventaire multi-tours par pilote en lisant les deux ZIP originaux, puis élargir l'analyse aux autres circuits quand les contrôles d'alignement géométrique sont satisfaits. Ne pas changer les chronos ou coefficients de production avant validation multi-circuits.
