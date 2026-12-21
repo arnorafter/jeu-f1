@@ -15,16 +15,16 @@ class V140DistanceWeightedTimingTests(unittest.TestCase):
     def test_boundary_interval_is_split_by_crossed_distance_not_half(self):
         projection = {"projections": [
             {"segment_index": 0, "segment_fraction": 0.5},
-            {"segment_index": 1, "segment_fraction": 0.5},
+            {"segment_index": 2, "segment_fraction": 0.5},
         ]}
         result = summarize_gps_portion_timing_by_distance_v140(
             projection_result=projection, timestamps=[0, 10],
             track_points=self.track, portions=self.portions,
         )
-        self.assertAlmostEqual(result["portions"][0]["distance_m"], 10.0)
+        self.assertAlmostEqual(result["portions"][0]["distance_m"], 15.0)
         self.assertAlmostEqual(result["portions"][1]["distance_m"], 5.0)
-        self.assertAlmostEqual(result["portions"][0]["elapsed_s"], 20.0 / 3.0)
-        self.assertAlmostEqual(result["portions"][1]["elapsed_s"], 10.0 / 3.0)
+        self.assertAlmostEqual(result["portions"][0]["elapsed_s"], 7.5)
+        self.assertAlmostEqual(result["portions"][1]["elapsed_s"], 2.5)
         self.assertTrue(result["allocation_conserves_elapsed_time"])
         self.assertFalse(result["production_chronos_modified"])
 
