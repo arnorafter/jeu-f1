@@ -11,3 +11,11 @@
 - Couverture réelle, trous temporels et nombre de transitions freinage documentés par tour.
 
 Freinage et traction restent des expositions superposées aux quatre portions physiques. Elles ne s'ajoutent pas au chrono du tour et ne modifient aucune vitesse V132, aucun coefficient de production, réglage, règle sportive ou simulation.
+
+## Résultats de validation
+
+GitHub Actions [run 50752499231](https://github.com/arnorafter/jeu-f1/actions/runs/50752499231) : **281 tests réussis**.
+
+Sur les six tours, la couverture car_data intégrée (après exclusion des interruptions supérieures à 0,75 s) se situe entre 97,35 % et 98,59 % de la durée officielle. Une interruption de 1,84 s est exclue sur le tour du pilote 16 ; les autres tours ont chacun une interruption de 1,04 s.
+
+Moyennes par tour : 8,921 s de frein actif ; 53,897 s à accélérateur >=95 ; 3,870 s selon le proxy traction (<200 km/h et accélérateur >=95). Ce sont des expositions observées, pas des pertes chronométriques. La ventilation par catégorie conserve les quatre portions physiques et n'ajoute aucun temps au chrono.
