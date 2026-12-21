@@ -34,8 +34,10 @@ class V145AustraliaTelemetryTests(unittest.TestCase):
             alignment=self.alignment, portions=self.portions, car_data_samples=car,
         )
         self.assertTrue(report["time_conserved"])
-        self.assertAlmostEqual(report["allocated_elapsed_s"], 2.5, places=8)
-        self.assertAlmostEqual(sum(x["duration_s"] for x in report["portions"]), 2.5, places=8)
+        self.assertAlmostEqual(report["allocated_elapsed_s"], 0.5, places=8)
+        self.assertAlmostEqual(sum(x["duration_s"] for x in report["portions"]), 0.5, places=8)
+        self.assertEqual(report["excluded_interval_count"], 2)
+        self.assertAlmostEqual(report["excluded_interval_s"], 2.0, places=8)
         self.assertLessEqual(len({x["portion_index"] for x in report["portions"]}), 4)
 
     def test_invalid_non_monotonic_car_timestamps_are_rejected(self):
