@@ -40,6 +40,25 @@ class V140DistanceWeightedTimingTests(unittest.TestCase):
         self.assertAlmostEqual(sum(x["distance_m"] for x in result["portions"]), 10.0)
         self.assertAlmostEqual(sum(x["elapsed_s"] for x in result["portions"]), 4.0)
 
+    def test_reverse_direction_splits_elapsed_time_across_the_correct_portions(self):
+        projection = {
+            "track_direction": "reverse",
+            "projections": [
+                {"segment_index": 2, "segment_fraction": 0.5},
+                {"segment_index": 1, "segment_fraction": 0.5},
+            ],
+        }
+        result = summarize_gps_portion_timing_by_distance_v140(
+            projection_result=projection, timestamps=[0, 10],
+            track_points=self.track, portions=self.portions,
+        )
+        rows = {row["portion_index"]: row for row in result["portions"]}
+        self.assertAlmostEqual(rows[1]["distance_m"], 5.0)
+        self.assertAlmostEqual(rows[0]["distance_m"], 5.0)
+        self.assertAlmostEqual(rows[1]["elapsed_s"], 5.0)
+        self.assertAlmostEqual(rows[0]["elapsed_s"], 5.0)
+        self.assertTrue(result["allocation_conserves_elapsed_time"])
+
     def test_rejects_bad_projection_or_time_order(self):
         with self.assertRaisesRegex(ValueError, "strictly increasing"):
             summarize_gps_portion_timing_by_distance_v140(
