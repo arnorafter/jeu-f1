@@ -607,3 +607,18 @@ Rectification du relevé précédent : les deux archives brutes sont bien prése
 À chaque reprise F1, consulter ces deux archives depuis la bibliothèque lorsque les travaux utilisent les données 2024; ne pas se limiter aux six tours déjà extraits dans V144–V147. Priorité au ZIP dédié des 12 qualifications pour les flux GPS/car_data/laps; compléter avec le ZIP global pour les autres séances et événements valides. Fusionner sans doublon par circuit/session/pilote/horodatage, appliquer les filtres météo et qualité, conserver les absences/erreurs, et versionner dans GitHub les scripts, inventaires et résultats dérivés avec leur provenance. Les archives historiques restent des références de calibration, jamais des événements figés de partie.
 
 **Prochaine étape technique :** poursuivre V148 sur l'inventaire multi-tours par pilote en lisant les deux ZIP originaux, puis élargir l'analyse aux autres circuits quand les contrôles d'alignement géométrique sont satisfaits. Ne pas changer les chronos ou coefficients de production avant validation multi-circuits.
+
+
+## V153 — comparaison chronométrique contrôlée des 18 pilotes — 21 décembre 2026
+
+- Le module `V153/f1_full_grid_driver_chrono_experiment_v153.py` étend le protocole V152 à toute la grille officielle de 18 pilotes.
+- Les 18 pilotes reçoivent le même chrono de base voiture (74,9546706093293 s), 40 kg de carburant, pneus Medium au départ, arrêt au tour 5 vers Hard, équipe 70 et variation de rythme nulle. Simulation de 10 tours avec graine fixe.
+- Le résultat conserve, par pilote, les dix chronos de tour, le temps cumulé, le classement et l'écart au pilote le plus rapide.
+- Le protocole est strictement exploratoire : les interactions de course du moteur sont incluses ; il ne constitue pas encore une conversion isolée des notes pilote en secondes.
+- Aucune règle sportive, aucun coefficient validé et aucune valeur de production ne sont modifiés.
+- Tests ajoutés dans `V153/test_f1_full_grid_driver_chrono_experiment_v153.py`; V86 inclut V153 dans son PYTHONPATH et sa liste de tests.
+- Commits : `99d533478aadccb082af64abb0363de2aa59132e`, `89ef65ff975bd6b8871f98bf37d536ae664c154e`, `c8cbd6af1ccf5558b1463c216885bf3d2cd1a66d`, `a3f2807e8e5a6d795b83fe8eddbc73414f819bb6`.
+- GitHub Actions V86 run `50886384825` déclenché ; statut queued au dernier contrôle. Ne pas considérer V153 validé avant la conclusion verte et le contrôle du commit testé.
+- Progression globale maintenue à 71 %, delta +0 point jusqu'à la preuve CI.
+
+Prochaine étape : contrôler le run V86 50886384825, puis analyser les écarts cumulés par pilote et identifier les contributions du moteur sans inventer ni figer de coefficient.
