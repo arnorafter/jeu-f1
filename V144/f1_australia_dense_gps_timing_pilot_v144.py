@@ -25,7 +25,28 @@ def _load_payload() -> dict[str, Any]:
         (ROOT / "V144" / f"australia_dense_samples.part{i}.txt").read_text(encoding="ascii").strip()
         for i in (1, 2)
     )
-    return json.loads(gzip.decompress(base64.b64decode(encoded)).decode("utf-8"))
+    try:
+        raw = gzip.decompress(base64.b64decode(encoded, validate=True))
+    except (ValueError, OSError):
+        # A one-character transfer overrun can occur when a long base64 block
+        # is copied into the repository. Accept a repair only if gzip CRC and
+        # JSON parsing both succeed; otherwise fail closed.
+        if len(encoded) % 4 != 1:
+            raise
+        repaired = None
+        for index in range(len(encoded)):
+            candidate = encoded[:index] + encoded[index + 1:]
+            try:
+                candidate_raw = gzip.decompress(base64.b64decode(candidate, validate=True))
+                parsed = json.loads(candidate_raw.decode("utf-8"))
+                repaired = parsed
+                break
+            except (ValueError, OSError, UnicodeDecodeError, json.JSONDecodeError):
+                continue
+        if repaired is None:
+            raise ValueError("V144 GPS payload integrity check failed")
+        return repaired
+    return json.loads(raw.decode("utf-8"))
 
 
 def _decode_lap(lap: dict[str, Any]) -> tuple[list[tuple[float, float]], list[float]]:
