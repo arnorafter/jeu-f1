@@ -1925,3 +1925,37 @@ Barre cumulée segmentée (24 segments) :
 | Date/heure Europe/Paris | Cumul | Delta | Chantier / preuve |
 |---|---:|---:|---|
 | 21/12/2026 07h37 | 71 % | +0 pt | Correctif chemin V142 ; 50744135388 = 266 pass / 2 fail ; 50744266223 en cours ; suivi commun mis à jour |
+
+
+## Complément de relevé horaire — 21/12/2026 07h38 (Europe/Paris)
+
+**Tête de code vérifiée avant suivi :** `a714cc53acd487605d7cf6614bc043b8c4fb1068`. Le présent ajout documentaire est committé séparément.
+
+**Progression cumulée : 71 % · delta de cette heure : +0 point.**
+
+Barre cumulée segmentée (24 segments) :
+🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟦🟨🟨🟨🟨🟨🟨
+
+- Vert **#00D65A** : 71 % réalisés.
+- Bleu **#008CFF** : propagation du sens de parcours dans la projection V138 et prise en compte du sens inverse dans le calcul distance/temps V140 ; CI et déploiement en cours.
+- Jaune **#FFE600** : alignement réel multi-circuit, mesure croisée des profils de portions, intégration des couches réglages/pilotes et week-end jouable.
+- Orange **#FF7900** : Abu Dhabi rejeté, Imola sans centerline TUMFTM, Zandvoort en avertissement.
+- Rose **#FF35A8** : aucun blocage humain critique identifié.
+- Delta pointillé : `···· +0 pt` — la correction du sens de parcours ne valide pas encore les mesures multi-circuit.
+
+### Travail et preuves
+- V142 : le correctif de chemin du dataset V141 est validé par V86 **268/268 tests**, run [50744266223](https://github.com/arnorafter/jeu-f1/actions/runs/50744266223), 22,78 s.
+- V138 : commit `a79b75b3d74ea9ce086d489e2d3818c26f3385b6`, le résultat de projection transporte maintenant `track_direction`.
+- V140 : commit `a714cc53acd487605d7cf6614bc043b8c4fb1068`, le calcul distance/temps suit le sens de parcours réel, y compris inverse.
+- V86 du commit V138 : run 50744370693 en cours. V86 du commit V140 : run 50744391752 en file d'attente. Aucun succès revendiqué pour ces deux nouveaux changements.
+- Render : V142 correctif `8196c100` live ; déploiement du commit V140 `a714cc53` en build.
+- Le référentiel de continuité a été complété par le commit `7cbecf532803ce3136cfc95d36c9b6d56c427a28`.
+- Aucun changement des règles, pondérations, coefficients, chronos de production ou réglages validés.
+
+**Chantier lancé :** alignement et chronométrage GPS par portion tenant compte du sens réel du tracé.
+
+**Étape suivante :** contrôler les deux runs V86 et Render, puis comparer les résultats par circuit et par tour réel avant toute proposition de calibration.
+
+| Date/heure Europe/Paris | Cumul | Delta | Chantier / preuve |
+|---|---:|---:|---|
+| 21/12/2026 07h38 | 71 % | +0 pt | V142 268/268 success ; V138 direction + V140 sens inverse committés ; V86 50744370693 en cours / 50744391752 queued ; Render V140 en build |
