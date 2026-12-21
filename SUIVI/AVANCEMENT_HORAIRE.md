@@ -2136,3 +2136,38 @@ Barre cumulée segmentée (24 segments) :
 **Chantier lancé :** V153 — comparaison contrôlée des 18 pilotes dans une simulation complète à voiture identique.
 
 **Étape suivante :** contrôler le run 50886384825 et exploiter son tableau de résultats par pilote ; si le test échoue, corriger V153 sans toucher aux règles validées.
+
+
+## Relevé horaire — 21/12/2026 21h01 (Europe/Paris)
+
+**Tête de départ vérifiée :** `a3f2807e8e5a6d795b83fe8eddbc73414f819bb6`. Les changements V153 de la précédente exécution sont conservés.
+
+**V153 — validation confirmée :** GitHub Actions [run 50886384825](https://github.com/arnorafter/jeu-f1/actions/runs/50886384825), workflow V86, conclusion `success`. Le job de régression complet est terminé sans échec. La mention « queued » du relevé précédent est donc remplacée par cette preuve verte.
+
+**Chantier réalisé dans cette exécution — V154 :** ajout d'une décomposition diagnostique des 18 pilotes à partir du même scénario seedé que V153. Le nouveau rapport expose, pour chaque pilote, les dix chronos, les modes de conduite observés, la position moyenne avant tour, le cumul des deltas physiques intégrés, l'usure des pneus et l'état moteur final. Il garde explicitement les interactions de grille et de trafic : ces mesures ne sont pas présentées comme des effets causaux isolés.
+
+- Code : `V154/f1_driver_response_decomposition_v154.py`.
+- Tests : `V154/test_f1_driver_response_decomposition_v154.py` — quatre tests ciblés ajoutés.
+- Commits : `56bca71129ad2cf20daeb824aa23909fc564fefb` (module), `7a4c5b5f716879c80ac3989fdcdcb9e623e3448f` (tests), `a369a9f17c2838b657384e1939c987d5aafac832` (intégration workflow).
+- Le workflow V86 inclut V154 dans ses filtres, son PYTHONPATH et sa commande pytest. La nouvelle exécution CI doit encore terminer avant de qualifier V154 de validé.
+
+**Progression cumulée : 71 % · delta de cette heure : +0 point.** V154 est une mesure diagnostique hors production ; elle n'achève pas encore une tâche du moteur jouable. Aucun delta de progression n'est donc crédité.
+
+Barre cumulée segmentée (24 segments) :
+🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟦🟨🟨🟨🟨🟨🟨
+- Vert `#00D65A` : 71 % réalisés.
+- Bleu `#008CFF` : V154, décomposition des réponses pilote — CI en attente.
+- Jaune `#FFE600` : raccordement complet des week-ends jouables, interface de gestion et progression de saison.
+- Orange `#FF7900` : V153/V154 restent couplés aux interactions de grille ; ils ne fournissent pas encore une conversion isolée note→secondes.
+- Rose `#FF35A8` : aucun blocage humain critique identifié.
+- Delta pointillé : `···· +0 pt` — aucun nouveau point de progression globale acquis.
+
+**Progression par bloc :** non chiffrée dans ce relevé, car le dépôt ne contient pas de registre exhaustif de tâches pondérées et de dénominateurs par bloc. Aucun pourcentage par bloc n'est inventé.
+
+**Chantier lancé :** V154 — décomposition mesurée de la réponse des pilotes sur 18 voitures identiques, sans toucher aux paramètres gelés.
+
+**Étape suivante :** contrôler le run V86 déclenché par le commit d'intégration V154 ; exploiter les métriques par pilote si la CI est verte, puis reprendre le raccordement des stratégies/week-ends et de l'interface de gestion jouable.
+
+| Date/heure Europe/Paris | Cumul | Delta | Chantier / preuve |
+|---|---:|---:|---|
+| 21/12/2026 21h01 | 71 % | +0 pt | V153 CI success ; V154 module + 4 tests ajoutés, workflow raccordé, CI V154 en attente |
