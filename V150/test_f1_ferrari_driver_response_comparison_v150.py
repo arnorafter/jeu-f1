@@ -1,3 +1,4 @@
+import json
 import unittest
 
 from V150.f1_ferrari_driver_response_comparison_v150 import (
@@ -11,6 +12,7 @@ class FerrariDriverResponseComparisonTests(unittest.TestCase):
         cls.report = build_ferrari_driver_response_comparison_v150()
 
     def test_exactly_three_official_ferrari_profiles_with_twelve_attributes(self):
+        print("V150_OFFICIAL_FERRARI_PROFILES=" + json.dumps(self.report["driver_profiles"], ensure_ascii=False))
         profiles = self.report["driver_profiles"]
         self.assertEqual(len(profiles), 3)
         self.assertTrue(all(p["team"] == "Ferrari" for p in profiles))
