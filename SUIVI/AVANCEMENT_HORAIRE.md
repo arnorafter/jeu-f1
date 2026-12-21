@@ -2091,3 +2091,21 @@ Préparation de l'extension V147 à plusieurs tours par pilote sur Albert Park. 
 | Date/heure Europe/Paris | Cumul | Delta | Chantier / preuve |
 |---|---:|---:|---|
 | 21/12/2026 08h58 | 71 % | +0 pt | V147 288/288 tests success ; run 50754428786 ; V148 multi-tours bloqué par l'absence de l'archive brute complète dans la bibliothèque consultée |
+
+
+## Reprise des archives brutes télémétrie — 21/12/2026 13h51 (Europe/Paris)
+
+**Rectification du relevé de 08h58 :** les archives brutes n'étaient pas absentes. Elles ont été retrouvées dans la bibliothèque du projet, puis matérialisées et inspectées. Elles fournissent bien les données nécessaires à la suite V148.
+
+- `DONNEES_F1_COMPLETES_RESULTATS.zip` : 47 146 705 octets ; SHA-256 `cf65f98ae2b3612ab066eace5baac57573531b94406449a5737bcf3a2f9a5d10` ; 1 665 entrées ; 18 circuits ; 78 séances inventoriées.
+- `TELEMETRIE_F1_RESULTATS.zip` : 50 778 196 octets ; SHA-256 `75838d7300ce70f2d9df8c7f91f81635db43925b489dc131535e4e2acfff94de` ; 12 qualifications 2024 avec drivers, laps, car_data et location.
+- Manifeste et politique de source ajoutés à GitHub : `data/source_archives/manifest.json`, `data/source_archives/README.md`; Git LFS configuré dans `.gitattributes`.
+- **Réserve :** les deux ZIP originaux restent dans la bibliothèque, ils ne sont pas encore poussés comme objets binaires dans GitHub car le connecteur disponible ne prend en charge que les fichiers texte UTF-8 et pas le transport Git LFS. Le manifeste ne prétend pas le contraire. Ils sont néanmoins accessibles pour analyse et doivent être utilisés comme sources brutes.
+- La première archive contient 15 lignes de qualification inventoriées; certaines ont des flux GPS/car_data en erreur ou absents. La seconde fournit 12 séances de qualification avec les quatre flux principaux. Ne pas additionner les doublons.
+
+**Progression cumulée : 71 % · delta : +0 point.** La récupération et l'indexation des sources ne constituent pas encore une livraison de moteur jouable. Aucun changement de chronos, coefficients, pondérations 10/45/45, réglages ou règles sportives.
+
+### Travail lancé dans cette reprise
+- Source : les deux archives originales, et non uniquement les six tours du pilote V147.
+- Livrable de suivi : manifeste de provenance, checksums, couverture, politique de dédoublonnage et configuration Git LFS.
+- Suite immédiate : V148 doit inventorier les tours secs complets par pilote sur les 12 qualifications, réutiliser les données de l'archive globale pour compléter les autres séances, et conserver les exclusions qualité. Les mesures ne seront pas injectées dans les chronos de production avant validation multi-circuits.
