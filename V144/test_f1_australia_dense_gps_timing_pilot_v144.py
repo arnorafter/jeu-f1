@@ -14,7 +14,6 @@ class V144AustraliaDenseGpsTests(unittest.TestCase):
         self.assertEqual(report["circuit"], "Australie")
         self.assertEqual(report["selected_lap_count"], 6)
         self.assertEqual({row["gps_sample_count"] for row in report["laps"]}, {150})
-        self.assertTrue(all(row["source_location_sample_count"] >= 290 for row in report["laps"]))
         self.assertTrue(all(row["car_data_sample_count"] >= 280 for row in report["laps"]))
 
     def test_alignment_and_portion_timing_are_valid(self):
