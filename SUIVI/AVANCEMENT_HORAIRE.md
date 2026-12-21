@@ -1993,3 +1993,19 @@ Barre cumulée segmentée (24 segments) :
 | Date/heure Europe/Paris | Cumul | Delta | Chantier / preuve |
 |---|---:|---:|---|
 | 21/12/2026 07h39 | 71 % | +0 pt | V138/V140 sens GPS : 269/269 success ; V142 268/268 success ; Render V140 live |
+
+
+## V143 — pilote GPS réel sur trois circuits — 21/12/2026 07h45
+
+- 18 tours secs réels : 6 pilotes distincts sur Australie, Austin/COTA et Monza.
+- 75 positions GPS interpolées par tour, coordonnées converties en mètres, alignement TUMFTM V141 et projection sur les portions V132.
+- V140 répartit le temps entre les portions traversées au prorata de la distance ; les durées sont réconciliées à la durée officielle de chaque tour.
+- GitHub Actions [run 50745373370](https://github.com/arnorafter/jeu-f1/actions/runs/50745373370) : **272/272 tests réussis en 22,95 s**.
+- Render : déploiement `dep-dckclk8m7kps73ajum60` **live** sur `c26d447e78194a9cded2a4e95869d61c2357c210`.
+- Résultat encore expérimental : 75 points par tour sont trop espacés pour adopter les vitesses par portion comme calibration de production. Freinage/traction, réglages et pilote restent à raccorder. Aucun paramètre gelé n'est modifié.
+
+**Avancement global : 71 % · delta +0 point.** Extension aux sept circuits éligibles suivants, densification GPS, puis expositions freinage/traction.
+
+| Date/heure Europe/Paris | Cumul | Delta | Chantier / preuve |
+|---|---:|---:|---|
+| 21/12/2026 07h45 | 71 % | +0 pt | V143 : 18 tours réels sur 3 circuits ; 272 tests CI ; Render live |
