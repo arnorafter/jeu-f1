@@ -29,7 +29,7 @@ def _load_payload() -> dict[str, Any]:
 
 
 def _decode_lap(lap: dict[str, Any]) -> tuple[list[tuple[float, float]], list[float]]:
-    count = int(lap["sample_count"])
+    count = int(lap["location_sample_count"])
     raw = base64.b64decode(lap["gps_delta_int16_le_b64"])
     if len(raw) != (count - 1) * 6:
         raise ValueError("V144 malformed GPS delta payload")
@@ -86,7 +86,6 @@ def build_australia_dense_gps_timing_pilot_v144() -> dict[str, Any]:
             "lap_number": lap["lap_number"],
             "official_lap_s": official,
             "gps_sample_count": len(gps_points),
-            "source_location_sample_count": lap["source_location_sample_count"],
             "car_data_sample_count": lap["car_data_sample_count"],
             "timed_elapsed_before_scale_s": timing["elapsed_s"],
             "time_scale_to_official_lap": scale,
