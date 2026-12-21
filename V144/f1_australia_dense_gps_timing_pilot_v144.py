@@ -51,7 +51,7 @@ def build_australia_dense_gps_timing_pilot_v144() -> dict[str, Any]:
     payload = _load_payload()
     tracks = json.loads((ROOT / "V141" / "tumftm_track_centerlines_v141.json").read_text(encoding="utf-8"))
     geometry = load_detailed_portion_geometry_v132()
-    track_record = next(row for row in tracks["tracks"] if row["file"] == payload["track_file"])
+    track_record = next(row for row in tracks["tracks"] if row["file"] == payload["track_file"].removesuffix(".csv"))
     track_points = [tuple(point) for point in track_record["points"]]
     raw_portions = geometry["portions_by_gp"][payload["gp"]]
     portions = [
