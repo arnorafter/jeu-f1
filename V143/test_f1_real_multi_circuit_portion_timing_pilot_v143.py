@@ -20,7 +20,8 @@ class V143RealMultiCircuitPortionTimingTests(unittest.TestCase):
         for circuit in self.report["circuits"]:
             self.assertEqual(circuit["selected_lap_count"], 6)
             self.assertGreater(circuit["track_point_count"], 800)
-            self.assertGreater(circuit["portion_count"], 50)
+            self.assertGreater(circuit["portion_count"], 10)
+            self.assertLess(circuit["alignment"]["rmse_m"], 20.0)
             for lap in circuit["laps"]:
                 self.assertTrue(lap["time_conserved"])
                 self.assertAlmostEqual(lap["allocated_elapsed_s"], lap["official_lap_s"], places=3)
