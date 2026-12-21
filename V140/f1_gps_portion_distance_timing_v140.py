@@ -58,6 +58,27 @@ def summarize_gps_portion_timing_by_distance_v140(
         cumulative.append(cumulative[-1] + length)
     track_length = cumulative[-1]
 
+    direction = projection_result.get("track_direction", "forward")
+    if direction not in ("forward", "reverse"):
+        raise ValueError("track_direction must be forward or reverse")
+    if direction == "forward":
+        travel_lengths = segment_lengths
+        travel_cumulative = cumulative
+        travel_portions = [point_map[index] for index in range(len(track_points))]
+    else:
+        # Reverse traversal starts at original point 0, then follows n-1, n-2, ...
+        travel_lengths = [
+            segment_lengths[(len(track_points) - 1 - index) % len(track_points)]
+            for index in range(len(track_points))
+        ]
+        travel_cumulative = [0.0]
+        for length in travel_lengths:
+            travel_cumulative.append(travel_cumulative[-1] + length)
+        travel_portions = [
+            point_map[(len(track_points) - 1 - index) % len(track_points)]
+            for index in range(len(track_points))
+        ]
+
     positions = []
     for projection in projections:
         segment = projection.get("segment_index")
@@ -69,7 +90,14 @@ def summarize_gps_portion_timing_by_distance_v140(
         fraction = float(fraction)
         if not math.isfinite(fraction) or not 0.0 <= fraction <= 1.0:
             raise ValueError("projection segment_fraction must be between zero and one")
-        positions.append(cumulative[segment] + fraction * segment_lengths[segment])
+        if direction == "forward":
+            positions.append(travel_cumulative[segment] + fraction * travel_lengths[segment])
+        else:
+            reverse_segment = (len(track_points) - 1 - segment) % len(track_points)
+            reverse_fraction = 1.0 - fraction
+            positions.append(
+                travel_cumulative[reverse_segment] + reverse_fraction * travel_lengths[reverse_segment]
+            )
 
     totals: dict[int, dict[str, float | int]] = {}
     interval_count = 0
@@ -96,15 +124,15 @@ def summarize_gps_portion_timing_by_distance_v140(
             lo, hi = 0, len(segment_lengths)
             while lo < hi:
                 mid = (lo + hi) // 2
-                if cumulative[mid + 1] <= lap_cursor + 1e-10:
+                if travel_cumulative[mid + 1] <= lap_cursor + 1e-10:
                     lo = mid + 1
                 else:
                     hi = mid
-            segment = min(lo, len(segment_lengths) - 1)
-            boundary = cursor + (cumulative[segment + 1] - lap_cursor)
+            segment = min(lo, len(travel_lengths) - 1)
+            boundary = cursor + (travel_cumulative[segment + 1] - lap_cursor)
             step_end = min(end, boundary)
             step = step_end - cursor
-            portion = point_map[segment]
+            portion = travel_portions[segment]
             interval_distances[portion] = interval_distances.get(portion, 0.0) + step
             cursor = step_end
 
