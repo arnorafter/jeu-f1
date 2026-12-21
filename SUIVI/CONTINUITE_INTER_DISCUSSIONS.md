@@ -529,3 +529,39 @@ Après le raccordement des 1 350 portions, la calibration des vitesses a été a
 2. Alimenter V145 avec les six séries réelles ; vérifier la couverture temporelle et la conservation des intervalles.
 3. Produire le tableau unique des 88 portions, avec temps par portion et indicateurs freinage/traction/vitesse pour les six pilotes.
 4. Ne qualifier les causes que comme signatures relatives aux six tours, sans prétendre à une causalité physique certaine ; garder les résultats hors production jusqu'à validation.
+
+
+## RECTIFICATION — V145 car_data réelles décodées et validées — 21 décembre 2026
+
+La note précédente indiquant que les séries car_data brutes restaient à récupérer est dépassée. L'archive originale `TELEMETRIE_F1_RESULTATS_2.zip` a été retrouvée dans la bibliothèque et extraite ; les mesures réelles ont été intégrées aux six tours V144.
+
+- Source : `TELEMETRIE_F1_RESULTATS/qualifications_2024/australia/car_data.csv.gz`.
+- Six tours strictement appariés par numéro de pilote et numéro de tour : (1,20), (55,17), (11,21), (16,14), (4,18), (81,17).
+- Échantillons originaux par tour : 284, 289, 287, 287, 295, 293.
+- Champs conservés : date relative, vitesse, frein, accélérateur, rapport engagé.
+- Intégration trapézoïdale entre échantillons ; canaux bruts non interpolés.
+- Intervalles supérieurs à 0,75 s exclus au lieu d'inventer une valeur. Couverture réellement intégrée : 98,162 %, 97,763 %, 98,592 %, 97,349 %, 98,224 %, 97,895 %.
+- Moyenne des six tours : frein actif 8,920833 s/tour ; accélérateur >=95 53,896750 s/tour ; proxy traction (accélérateur >=95 et vitesse <200 km/h) 3,870250 s/tour.
+- Les expositions sont superposées aux catégories physiques et ne s'ajoutent pas au temps au tour.
+- V145 module `V145/f1_australia_brake_throttle_overlay_v145.py`, données `V145/australia_car_data.part1.txt` à `part4.txt`, tests `V145/test_f1_australia_brake_throttle_overlay_v145.py`.
+- GitHub Actions [run 50752499231](https://github.com/arnorafter/jeu-f1/actions/runs/50752499231) : **281 tests réussis** ; PR [#5](https://github.com/arnorafter/jeu-f1/pull/5) fusionnée, commit `40e877b8e5558593167bb50813b35292fe99b976`.
+
+## V146 — toutes les positions GPS originales — 21 décembre 2026
+
+- Source : `TELEMETRIE_F1_RESULTATS/qualifications_2024/australia/location.csv.gz`.
+- Les 1 809 positions GPS originales des six tours sont désormais utilisées : 302, 304, 303, 290, 303 et 307 points, contre 150 points retenus dans V144.
+- Alignement recalculé sur 300 points ; RMSE 10,957709 m, sens forward, sans miroir. Projection moyenne par tour : 5,710 à 5,959 m ; maximum par tour : 24,375 à 30,311 m.
+- Le RMSE est quasiment identique au pilote V144 (10,955266 m) : la densification ne résout pas l'erreur géométrique globale. Elle améliore toutefois la résolution temporelle pour associer les car_data aux portions.
+- Expositions globales (inchangées, mêmes car_data) : 8,920833 s de frein actif/tour ; 53,896750 s à accélérateur >=95 ; 3,870250 s de proxy traction.
+- Répartition du frein actif par catégorie : virages lents 36,78 % du temps de catégorie, moyens 14,73 %, rapides 5,79 %, lignes droites 9,27 %. Plein accélérateur >=95 : 9,16 %, 47,31 %, 79,88 %, 86,77 % respectivement.
+- Les pourcentages utilisent seulement les intervalles car_data intégrés après exclusion des pertes de télémétrie. Le mapping actuel choisit la position GPS la plus proche dans le temps ; la prochaine amélioration doit interpoler la progression sur la centerline entre deux positions GPS et comparer l'effet sur les résultats.
+- Code : `V146/f1_australia_full_location_overlay_v146.py`; données : `V146/australia_location.part1.txt` à `part6.txt`; tests : `V146/test_f1_australia_full_location_overlay_v146.py`.
+- GitHub Actions [run 50753302367](https://github.com/arnorafter/jeu-f1/actions/runs/50753302367) : **284 tests réussis en 31,06 s** ; PR [#6](https://github.com/arnorafter/jeu-f1/pull/6) fusionnée, commit `04e9aec89f0b45c2a6f9167031a91456d4450d16`.
+
+### Suite immédiate — toujours Australie
+1. Améliorer le rattachement temporel car_data → portions par interpolation de la position le long de la centerline entre les échantillons GPS encadrants, sans interpolation des canaux car_data.
+2. Comparer les résultats V145 (150 GPS) et V146 (GPS complet) à l'échelle de chaque portion pour repérer les zones sensibles à la résolution.
+3. Vérifier la stabilité des expositions sur les six pilotes et identifier les portions sous-échantillonnées.
+4. Garder les chronos et coefficients hors production tant que les résultats ne sont pas validés sur plusieurs circuits indépendants.
+
+**Aucun changement** des vitesses provisoires V132, coefficients moteur/châssis, pondérations 10/45/45, réglages, règles de course ou simulation.
