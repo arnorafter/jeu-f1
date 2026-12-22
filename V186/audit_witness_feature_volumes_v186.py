@@ -45,7 +45,8 @@ def _load_references(path: Path):
     payload = json.loads(path.read_text(encoding="utf-8"))
     out = {}
     for circuit in payload["circuits"]:
-        key = {"Canada": "canada", "Japon": "japan", "Autriche": "austria"}.get(circuit["circuit"])
+        key = {"Canada": "canada", "Japan": "japan", "Japon": "japan",
+                "Austria": "austria", "Autriche": "austria"}.get(circuit["circuit"])
         if key:
             out[key] = {feature: float(circuit["category_summary"][feature]["distance_m"])
                         for feature in FEATURES}
