@@ -46,10 +46,9 @@ def align_and_project(gps,center,seglen):
         svals.append(best_s);proj_dist.append(bestd)
     s=np.asarray(svals);length=float(cum[-1]);un=np.unwrap(s*2*np.pi/length)*length/(2*np.pi)
     direction=1 if np.median(np.diff(un))>=0 else -1
-    if direction<0:s=(-s)%length
-    un=np.unwrap(s*2*np.pi/length)*length/(2*np.pi)
-    if np.median(np.diff(un))<0:un=-un
-    un=un-un[0];un=np.maximum.accumulate(un)
+    # Keep absolute centreline phase: resetting to zero at the first GPS sample
+    # shifts every portion boundary when the lap begins away from centerline point 0.
+    if direction>0:un=np.maximum.accumulate(un)
     rmse=float(np.sqrt(np.mean(np.asarray(proj_dist)**2)))
     return tr,un,rmse,length,direction
 
