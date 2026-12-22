@@ -1,0 +1,42 @@
+name: V186 witness feature replay
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout project
+        uses: actions/checkout@v4
+      - name: Download original V180 witness telemetry artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: v180-openf1-qualifying-raw.zip
+          run-id: 51137541833
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          repository: ${{ github.repository }}
+          path: /tmp/source
+      - name: Extract witness telemetry
+        run: |
+          unzip -q /tmp/source/v180-openf1-qualifying-raw.zip -d /tmp/v180raw
+          test -d /tmp/v180raw/canada
+          test -d /tmp/v180raw/japan
+          test -d /tmp/v180raw/austria
+      - name: Install numerical dependencies
+        run: python -m pip install numpy scipy
+      - name: Run six-feature witness replay
+        run: |
+          python V186/audit_witness_feature_volumes_v186.py \
+            --raw-root /tmp/v180raw \
+            --repository-root . \
+            --output /tmp/v186-witness-replay.json
+      - name: Upload replay report
+        uses: actions/upload-artifact@v4
+        with:
+          name: v186-witness-feature-replay
+          path: /tmp/v186-witness-replay.json
