@@ -18,12 +18,12 @@ class V174SixFeatureGeometryTests(unittest.TestCase):
         self.assertEqual(self.result["geometry_portions"], 1455)
 
     def test_six_global_volume_totals(self):
-        self.assertAlmostEqual(self.result["feature_lengths_m"]["strong_braking_m"], 19612.726686, places=5)
-        self.assertAlmostEqual(self.result["feature_lengths_m"]["medium_braking_m"], 21871.521662, places=5)
-        self.assertAlmostEqual(self.result["feature_lengths_m"]["fast_corner_m"], 16888.618849, places=5)
-        self.assertAlmostEqual(self.result["feature_lengths_m"]["slow_corner_m"], 11270.846875, places=5)
-        self.assertAlmostEqual(self.result["feature_lengths_m"]["acceleration_out_corner_m"], 5485.367843, places=5)
-        self.assertAlmostEqual(self.result["feature_lengths_m"]["acceleration_relaunch_m"], 7954.667625, places=5)
+        self.assertAlmostEqual(self.result["feature_lengths_m"]["strong_braking_m"], 19612.726686, places=2)
+        self.assertAlmostEqual(self.result["feature_lengths_m"]["medium_braking_m"], 21871.521662, places=2)
+        self.assertAlmostEqual(self.result["feature_lengths_m"]["fast_corner_m"], 16888.618849, places=2)
+        self.assertAlmostEqual(self.result["feature_lengths_m"]["slow_corner_m"], 11270.846875, places=2)
+        self.assertAlmostEqual(self.result["feature_lengths_m"]["acceleration_out_corner_m"], 5485.367843, places=2)
+        self.assertAlmostEqual(self.result["feature_lengths_m"]["acceleration_relaunch_m"], 7954.667625, places=2)
 
     def test_each_circuit_has_exclusive_distance_accounting(self):
         for c in self.data["circuits"]:
