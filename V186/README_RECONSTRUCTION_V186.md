@@ -9,6 +9,7 @@ Reconstruction indépendante du moteur V177/V178 à partir des spécifications c
 - Fenêtre temporelle centrée par intervalle, 0,75–1,25 s, sans trou interne supérieur à 0,75 s. La durée couverte tient compte du demi-pas d'échantillonnage aux deux extrémités : quatre échantillons à 4 Hz couvrent environ 0,96 s, et ne sont plus rejetés à tort pour un écart point-à-point de 0,72 s.
 - Signal d'accélération candidat : pente OLS locale sur la fenêtre d'environ une seconde. Cette méthode reste à confirmer contre la méthode historique.
 - Masques circulaires séparés : 250 m après portion lente (rayon médian <80 m) et 120 m après portion moyenne (80–250 m).
+- Accélération : définition canonique V178 = accélération positive et accélérateur moyen ≥60 % (sortie) ou ≥95 % (relance). Le seuil de 1 m/s², présent dans le code V174 antérieur, est conservé uniquement comme analyse de sensibilité, pas comme règle par défaut.
 - Découpage des intervalles aux frontières physiques des portions et des fenêtres post-virage.
 - Allocation exclusive freinage → virage → accélération, avec conservation des distances.
 - Chevauchements sortie/relance conservés comme ambiguïtés ou comparés selon quatre politiques explicites ; aucune priorité non documentée n'est imposée par défaut.
