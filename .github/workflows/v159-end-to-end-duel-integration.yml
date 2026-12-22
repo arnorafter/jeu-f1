@@ -1,0 +1,31 @@
+name: V159 end-to-end geometric duel integration
+on:
+  pull_request:
+    paths:
+      - "V159/**"
+      - "V158/**"
+      - "V157/**"
+      - "V155/**"
+      - "V92/**"
+      - ".github/workflows/v159-end-to-end-duel-integration.yml"
+  push:
+    paths:
+      - "V159/**"
+      - "V158/**"
+      - "V157/**"
+      - "V155/**"
+      - "V92/**"
+      - ".github/workflows/v159-end-to-end-duel-integration.yml"
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install --upgrade pip
+      - name: Run end-to-end integration tests
+        env:
+          PYTHONPATH: V92:V155:V157:V158:V159
+        run: python -m unittest discover -s V159 -v
