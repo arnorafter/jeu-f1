@@ -22,7 +22,7 @@ TARGETS = {
     "Abu Dhabi": {"circuit": ["yasmarina"], "location": ["abudhabi"], "meeting": ["abudhabigrandprix"]},
     "Mexico": {"circuit": ["rodriguez", "mexicocity"], "location": ["mexicocity"], "meeting": ["mexicocitygrandprix"]},
     "Canada": {"circuit": ["villeneuve", "montreal"], "location": ["montreal"], "meeting": ["canadiangrandprix"]},
-    "Brazil": {"circuit": ["interlagos"], "location": ["saopaulo"], "meeting": ["saopaulogr andprix".replace(" ", "")]},
+    "Brazil": {"circuit": ["interlagos"], "location": ["saopaulo"], "meeting": ["saopaulograndprix"]},
     "Australia": {"circuit": ["albertpark"], "location": ["melbourne"], "meeting": ["australiangrandprix"]},
     "Imola": {"circuit": ["imola"], "location": ["imola"], "meeting": ["emiliaromagnagrandprix"]},
     "Barcelona": {"circuit": ["catalunya"], "location": ["montmelo"], "meeting": ["spanishgrandprix"]},
@@ -112,6 +112,7 @@ class OpenF1Client:
         try:
             content_type = response.headers.get("Content-Type", "").lower()
             if "csv" in content_type:
+                response.encoding = "utf-8"
                 iterator = response.iter_lines(decode_unicode=True)
                 first = next(iterator, None)
                 if first is None:
@@ -192,8 +193,6 @@ def fetch_inventory(out_dir: Path, inventory_path: Path) -> dict[str, Any]:
         folder.mkdir(parents=True, exist_ok=True)
         write_json(folder / "session.json", {"target": target, **session})
 
-        drivers = client.get_json("drivers", {"session_key": session_key})
-        laps = client.get_json("laps", {"session_key": session_key})
         driver_count, driver_bytes = client.save_csv_gz("drivers", {"session_key": session_key}, folder / "drivers.csv.gz")
         lap_count, lap_bytes = client.save_csv_gz("laps", {"session_key": session_key}, folder / "laps.csv.gz")
         car_count, car_bytes = client.save_csv_gz("car_data", {"session_key": session_key}, folder / "car_data.csv.gz")
@@ -207,8 +206,8 @@ def fetch_inventory(out_dir: Path, inventory_path: Path) -> dict[str, Any]:
             "session_key": session_key,
             "date_start": session.get("date_start"),
             "counts": {
-                "drivers": len(drivers),
-                "laps": len(laps),
+                "drivers": driver_count,
+                "laps": lap_count,
                 "drivers_csv": driver_count,
                 "laps_csv": lap_count,
                 "car_data": car_count,
