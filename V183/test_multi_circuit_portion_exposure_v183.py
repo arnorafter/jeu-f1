@@ -1,6 +1,6 @@
 from datetime import datetime, timezone
 
-from multi_circuit_portion_exposure_v183 import CIRCUITS, build_portions, to_timestamp
+from V183.multi_circuit_portion_exposure_v183 import CIRCUITS, build_portions, to_timestamp
 
 
 def test_nine_circuits_match_inventory_names() -> None:
