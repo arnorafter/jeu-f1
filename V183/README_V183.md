@@ -33,7 +33,7 @@ Abu Dhabi, Imola et Zandvoort ne sont pas inclus dans ce lot : la géométrie di
 - Les expositions frein/throttle sont conservées séparément des chronos ; elles ne sont jamais ajoutées au temps au tour.
 
 ## Lecture du rapport
-Le fichier `multi_circuit_portion_exposure_v183.json` contient les résultats par circuit, par tour et par portion :
+Le rapport complet par circuit, tour et portion est conservé dans l'artefact GitHub Actions `v183-nine-circuit-portion-exposure` (7 jours) et dans le dépôt sous forme compressée : `multi_circuit_portion_exposure_v183.json.gz`. Le fichier `multi_circuit_portion_exposure_summary_v183.json` fournit la synthèse lisible sans les milliers de lignes de détail.
 - temps passé, temps frein actif, intégrale accélérateur, temps à faible accélérateur et vitesse moyenne ;
 - temps de passage par portion, comparé entre les six pilotes de référence ;
 - erreurs de projection, couverture, intervalles exclus et contrôle de conservation du temps.
