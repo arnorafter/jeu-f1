@@ -1,0 +1,21 @@
+name: V161 synchronized motion engine
+on:
+  pull_request:
+    paths: ["V161/**", ".github/workflows/v161-motion-engine.yml"]
+  push:
+    paths: ["V161/**", ".github/workflows/v161-motion-engine.yml"]
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install pytest
+        run: python -m pip install pytest
+      - name: Run V161 contract tests
+        env:
+          PYTHONPATH: V161
+        run: python -m pytest -q V161/test_f1_time_step_motion_engine_v161.py
