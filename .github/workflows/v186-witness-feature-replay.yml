@@ -36,6 +36,8 @@ jobs:
       - name: Install numerical dependencies
         run: python -m pip install numpy scipy
       - name: Run six-feature witness replay
+        env:
+          PYTHONPATH: .
         run: |
           python V186/audit_witness_feature_volumes_v186.py \
             --raw-root /tmp/v180raw \
