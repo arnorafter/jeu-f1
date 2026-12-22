@@ -32,7 +32,7 @@ def shape(payload):
         "top_level_keys":sorted(payload.keys()) if isinstance(payload,dict) else [],
         "row_count":len(rows),
         "first_row_keys":sorted(rows[0].keys()) if rows and isinstance(rows[0],dict) else [],
-        "first_rows":rows[:2] if rows and isinstance(rows[0],dict) else [],
+        "first_rows":rows[:2] if rows and isinstance(rows[0],dict) and "samples" not in payload else [],
     }
 
 def get_json(client,url):
