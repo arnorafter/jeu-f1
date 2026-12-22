@@ -1,0 +1,49 @@
+name: V183 nine-circuit portion exposure audit
+on:
+  push:
+    branches: ["v183-nine-circuit-portion-exposure"]
+    paths:
+      - "V183/**"
+      - ".github/workflows/v183-nine-circuit-portion-exposure.yml"
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: read
+jobs:
+  exposure:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install numpy scipy pytest
+      - name: Validate V183 helpers
+        env:
+          PYTHONPATH: .
+        run: python -m pytest -q V183/test_multi_circuit_portion_exposure_v183.py
+      - name: Download V180 raw qualifying telemetry
+        uses: actions/download-artifact@v4
+        with:
+          name: v180-openf1-qualifying-raw
+          path: data/v180-raw
+          run-id: 51137541833
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Run V145/V147 portion exposure mapping across nine circuits
+        env:
+          PYTHONPATH: .
+        run: |
+          python V183/multi_circuit_portion_exposure_v183.py \
+            --raw-root data/v180-raw \
+            --inventory V180/telemetry_inventory_v180.json \
+            --centerlines V141/tumftm_track_centerlines_v141.json \
+            --output V183/multi_circuit_portion_exposure_v183.json
+      - name: Upload V183 exposure report
+        uses: actions/upload-artifact@v4
+        with:
+          name: v183-nine-circuit-portion-exposure
+          path: V183/multi_circuit_portion_exposure_v183.json
+          retention-days: 7
+          if-no-files-found: error
