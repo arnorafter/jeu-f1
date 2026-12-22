@@ -1,31 +1,30 @@
 # V186 — reconstruction du moteur six caractéristiques
 
 ## Objet
-Cette version crée une implémentation explicite et versionnée à partir des définitions écrites V177/V178 retrouvées dans le dépôt. Le moteur historique exact n'ayant pas été retrouvé, cette implémentation est une reconstruction indépendante, pas une récupération du programme d'origine.
+Implémentation indépendante, versionnée à partir des définitions écrites V177/V178. Le moteur historique exact n'a pas été retrouvé : ce code ne prétend donc pas être le générateur d'origine.
 
 ## Règles reprises
 - Fenêtre de freinage centrée d'environ 1 seconde, valide sur 0,75–1,25 s et sans trou interne supérieur à 0,75 s.
 - Frein actif si au moins 50 % des échantillons de la fenêtre ont brake > 0.
-- Seuil fort/moyen gelé à 22,222222 m/s² ; aucune réoptimisation.
-- Virages rapides/lents issus de la classe géométrique fournie.
-- Sortie de virage : accélération positive et hausse d'accélérateur d'au moins 10 points dans la zone post-virage correspondante.
-- Relance : accélération positive et accélérateur moyen au moins 95 % dans la zone relance.
-- Affectation exclusive avec priorité freinage, virage, accélération.
-- Les intervalles dont le trou temporel dépasse 0,75 s sont exclus.
+- Seuil fort/moyen gelé à 22,222222 m/s².
+- Virages rapides/lents issus des catégories géométriques de portions.
+- Sortie de virage : accélération lissée positive et accélérateur moyen ≥60 % dans les 250 m suivant la portion précédente de virage lent (classe de rayon <80 m).
+- Relance : accélération lissée positive et accélérateur moyen ≥95 % dans les 120 m suivant la portion précédente de virage moyen (classe de rayon 80–250 m).
+- Affectation exclusive avec priorité freinage → virage → accélération.
+- Intervalles avec trou supérieur à 0,75 s exclus.
 
-## Entrées attendues
-Le moteur reçoit des échantillons GPS/car_data déjà synchronisés sur un axe temporel commun, avec classes géométriques et zones post-virage issues du classeur. Il calcule la distance de chaque intervalle par vitesse moyenne × durée.
+## Contrat d'entrée
+Les échantillons doivent déjà être synchronisés sur le même axe temporel. Les zones out_corner et relaunch doivent être produites en amont à partir de la géométrie des portions et de la distance parcourue depuis le précédent virage admissible. L'accélération fournie doit être le signal lissé conformément à la fenêtre temporelle V178. Le moteur utilise vitesse moyenne × durée pour la distance de chaque intervalle.
 
-## Limites de cette première version
-- Le lissage temporel historique exact n'est pas documenté assez précisément pour garantir une identité bit à bit.
-- Les règles de frontière entre événements, de projection car_data/GPS et d'allocation sur les portions traversées restent à reproduire.
-- Les six volumes V178 sont conservés comme référence, mais ne sont pas utilisés pour forcer artificiellement les résultats.
-- Cette version ne doit pas produire de secondes pilotes, de classement, de notes ou modifier la formule V4.
-- Aucun travail sur la caractéristique Qualifications n'est inclus.
+## Limites
+- Le lissage temporel historique exact, l'interpolation GPS/car_data et la projection sur portions ne sont pas encore raccordés.
+- Les limites et priorités à l'intérieur d'une portion traversant plusieurs catégories doivent être vérifiées contre le moteur historique absent.
+- Les références V178 sont conservées sans forcer artificiellement les résultats.
+- Pas de secondes pilotes, de classement, de notes, de changement de formule V4 ou de travail sur Qualifications.
 
 ## Validation
-Tests unitaires : `python -m unittest V186.test_reconstructed_six_feature_engine_v186`.
-La reproduction historique reste bloquée jusqu'à traitement des données brutes et comparaison des six volumes sur Canada, Japon et Autriche, puis les sept circuits V178.
+`python -m unittest V186.test_reconstructed_six_feature_engine_v186`
+La reproduction reste bloquée jusqu'à comparer les six volumes par circuit sur Canada, Japon et Autriche, puis les sept circuits V178.
 
-## Conservation des versions
-Chaque itération doit être ajoutée dans un nouveau dossier/version ou dans un nouveau commit identifié. Ne jamais écraser les manifestes V177/V178 ni les seuils validés. Toute évolution des règles exige un nouveau numéro de version et un rapport de différences.
+## Conservation
+Chaque changement est commité avec tests et rapport. Les références V177/V178 ne sont jamais écrasées. Toute évolution des règles reçoit une version distincte.
