@@ -96,6 +96,27 @@ Le JSON V185 annonce 12 circuits / 72 tours passés, mais la CI de la branche ac
 
 ## Derniers contrôles CI et corrections
 
-- V185 : l'échec du run 51158527688 était dû à une dépendance CI manquante (`openpyxl`), pas à un échec numérique de l'algorithme. Le workflow a été corrigé sur la branche V185, commit `9d6a22f0c2e3d563cd52fe9c6fa8d2736e110b8a`. Runs 51159150827 et 51159135319 encore en cours au moment de ce contrôle ; statut final à vérifier.
-- V184 : le diagnostic F1Archive run 51159065645 a réussi et a produit un artefact diagnostic (20 résultats de classification de session). Ce succès confirme l'accès au diagnostic API, pas l'existence des flux GPS/car_data historiques requis. La collecte FastF1 Hockenheim/Nürburgring run 51159039395 était encore en cours au moment du contrôle ; ne pas annoncer de collecte réussie avant inspection de son rapport.
+- V185 : l'échec du run 51158527688 était dû à une dépendance CI manquante (`openpyxl`), pas à un échec numérique de l'algorithme. Le workflow a été corrigé sur la branche V185, commit `9d6a22f0c2e3d563cd52fe9c6fa8d2736e110b8a`. Les runs 51159150827 et 51159135319 sont verts. Après intégration de main dans la branche, le run 51159400638 est également vert.
+- V184 : le diagnostic F1Archive run 51159065645 a réussi et a produit un artefact diagnostic (20 résultats de classification de session). Ce succès confirme l'accès au diagnostic API, pas l'existence des flux GPS/car_data historiques requis. La collecte FastF1 Hockenheim/Nürburgring run 51159039395 a échoué. Le diagnostic F1Archive confirme des résultats de session et classements, mais ne fournit pas les flux GPS/car_data nécessaires ; ce n'est pas une collecte télémétrique exploitable.
 - Les branches de PR sont en avance sur main et en retard de quatre commits de documentation/gouvernance ; elles sont volontairement non fusionnées. Aucune fusion n'est autorisée par cet audit.
+
+
+## Synchronisation des branches actives avec main
+
+Le commit `5fb373e54b9fa230243f3d0bc8f5c61e9224629e` de main a été intégré dans les cinq branches actives V183–V185 via des commits de fusion à deux parents. Comparaison GitHub contrôlée ensuite : les cinq branches sont `ahead` et `behind=0` par rapport à main.
+
+| Branche | Commit de synchronisation |
+|---|---|
+| `v185-densified-centerline-alignment` | `704b06faf597fb2abadec008dc8dd0638865a609` |
+| `v184-historical-circuit-geometry-telemetry` | `fd9cc4d43938c863c5aa73efd122d60ef08805a8` |
+| `v183-nine-circuit-portion-exposure` | `fe397912378809b4f15c2d161119da1475b2c4f4` |
+| `v183-six-feature-reproduction-gate` | `c5dd4304cbdddd11c55229e29798c65414aa851a` |
+| `v183-six-feature-definition-comparison` | `c5b2847e642eaaf79d6c9c6a3fdb3f3796324b83` |
+
+Contrôles CI après synchronisation :
+- V185 run `51159400638` : success.
+- V184 F1Archive diagnostic run `51159440097` : success, diagnostic uniquement.
+- V183 reproduction gate run `51159036924` : en cours au dernier relevé.
+- V183 définition comparative run `51159577742` : queued au dernier relevé.
+
+Les PR #40 à #44 restent des PR de travail non fusionnées. La PR #34 (profils provisoires V179) et la PR #1 (intégration entraînement V116) restent historiques et hors du périmètre de synchronisation actif ; les notes FP/FM/AP/AM provisoires de V179 demeurent exclues.
