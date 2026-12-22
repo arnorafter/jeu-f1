@@ -139,3 +139,25 @@ Aucun code V86/V40/V41, règle, coefficient gelé, note pilote ou mécanique pne
 
 ### Prochaine étape — V169
 Étudier les paramètres moteur et pneus réellement disponibles dans les archives V40/V41 et définir des interfaces de force traçables. Ne raccorder des forces moteur ou pneus que si les modèles et leurs unités permettent une conversion démontrable ; sinon conserver les entrées externes et la limite explicite.
+
+
+## V169 — audit des sources de force V40/V41 et contrat dimensionnel (fusionné)
+
+PR #24 fusionnée dans `main` le 22 décembre 2026.
+Commit de fusion : `92e58b341821dd27f8a822e2e2519880e79cf37e`.
+
+Les sources originales ont été extraites en lecture seule depuis `F1_Race_Physics_V57_research_package.zip` sur la branche d'audit `v169-source-audit`, workflow run `51090748852`. SHA-256 :
+- V40 `f1_race_physics_v40.py` : `4646add0802235264e54d4590f80f88e4f93d22df126de55ce6f52e4c1c9a22e`.
+- V41 `f1_engine_reliability_v41.py` : `924b259fe8c00f8a858c28f2283015624da33407eb761236cd18373aea9a3f2a`.
+- V41 intégration `f1_integrated_physics_v41.py` : `123906024c82dd0b964854a5cafa47b743264fa3a8904e51cd13445f2963d0a0`.
+
+Constat de source : V40 fournit usure, température, carburant, delta de temps au tour et indices de demande du circuit ; V41 fournit santé des quatre composants et indice de risque. Aucun ne fournit couple/puissance moteur, rapport de boîte, rayon de roue, coefficient de friction pneu, charge normale, force de freinage, masse sèche ou surface de traînée. Les indices traction/freinage sont des indices de demande, pas des capacités. Le delta de temps, la santé moteur et l'usure pneu ne sont pas convertibles en newtons.
+
+V169 ajoute une matrice de disponibilité et un contrat dimensionnel externe : force aux roues = couple aux roues / rayon effectif ; limite pneu = coefficient de friction × charge normale ; force utilisable = minimum des deux. Le contrat exige une preuve externe horodatée. Les fixtures de test sont explicitement inéligibles à la physique de course.
+
+CI PR #24 : run `51091235933`, succès, **6 tests passés**. Un premier run a révélé une attente erronée dans un test (calcul N.m / m) ; l'attendu a été corrigé puis la campagne complète a réussi.
+
+Aucune force moteur ou pneu n'est raccordée à V86 faute de sources physiques présentes. Aucun code V40/V41/V86, coefficient gelé, règle, note pilote ou mécanique pneus/trafic n'a été modifié.
+
+### Prochaine étape — V170
+Exploiter les archives de télémétrie synchronisée et inventorier, par pilote/session, quelles sources réelles existent pour vitesse, régime moteur, accélérateur, frein, position GPS et éventuelles mesures complémentaires. Évaluer si un couple aux roues ou une charge normale peut être estimé avec une méthode documentée et des données suffisantes. Sans couple/adhérence directement mesurés ou modèle calibré, ne pas injecter de force calculée dans V86.
