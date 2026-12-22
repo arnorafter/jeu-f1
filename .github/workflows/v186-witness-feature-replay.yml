@@ -15,7 +15,7 @@ on:
       - ".github/workflows/v186-witness-feature-replay.yml"
 
 permissions:
-  contents: read
+  contents: write
   actions: read
 
 jobs:
@@ -51,6 +51,18 @@ jobs:
               --overlap-policy "$policy" \
               --output "/tmp/v186-$policy.json"
           done
+      - name: Preserve replay reports on the V186 branch
+        if: success()
+        run: |
+          mkdir -p V186/replay_reports
+          cp /tmp/v186-*.json V186/replay_reports/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add V186/replay_reports/*.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Record V186 witness replay policy comparisons"
+            git push origin HEAD:${GITHUB_REF_NAME}
+          fi
       - name: Upload replay report
         if: always()
         uses: actions/upload-artifact@v4
