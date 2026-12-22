@@ -1,0 +1,21 @@
+{
+  "archive": "F1_Race_Physics_V57_research_package.zip",
+  "policy": "Exact read-only source copies extracted from the archived package; not production imports and not modified.",
+  "files": {
+    "f1_engine_reliability_v41.py": {
+      "archive_member": "F1_V52_work/f1_engine_reliability_v41.py",
+      "size_bytes": 6527,
+      "sha256": "924b259fe8c00f8a858c28f2283015624da33407eb761236cd18373aea9a3f2a"
+    },
+    "f1_race_physics_v40.py": {
+      "archive_member": "F1_V52_work/f1_race_physics_v40.py",
+      "size_bytes": 14151,
+      "sha256": "4646add0802235264e54d4590f80f88e4f93d22df126de55ce6f52e4c1c9a22e"
+    },
+    "f1_integrated_physics_v41.py": {
+      "archive_member": "F1_V52_work/f1_integrated_physics_v41.py",
+      "size_bytes": 2365,
+      "sha256": "123906024c82dd0b964854a5cafa47b743264fa3a8904e51cd13445f2963d0a0"
+    }
+  }
+}
