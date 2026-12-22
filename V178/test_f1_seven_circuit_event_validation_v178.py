@@ -16,10 +16,21 @@ class V178SevenCircuitValidationTests(unittest.TestCase):
     def test_seven_circuits_and_42_reference_laps(self):
         self.assertEqual(self.result["circuits"], 7)
         self.assertEqual(self.result["laps"], 42)
+        self.assertEqual(sum(len(c["selected_laps"]) for c in self.data["circuits"]), 42)
 
     def test_all_included_circuits_pass_alignment_and_coverage_gates(self):
         self.assertLess(self.result["max_alignment_rmse_m"], 10.0)
         self.assertGreater(self.result["min_mean_coverage_pct"], 97.0)
+
+    def test_all_laps_have_traceable_raw_source_metadata(self):
+        for c in self.data["circuits"]:
+            self.assertEqual(len(c["selected_laps"]), 6)
+            self.assertTrue(c["source_files"])
+            self.assertEqual(c["geometry_source"], "TUMFTM centreline")
+            for lap in c["selected_laps"]:
+                self.assertGreaterEqual(lap["gps_samples"], 250)
+                self.assertGreaterEqual(lap["car_samples"], 240)
+                self.assertGreater(lap["coverage_pct"], 94.0)
 
     def test_fixed_braking_threshold_generalizes_without_retuning(self):
         self.assertAlmostEqual(self.result["strong_medium_threshold_mps2"], 22.222222, places=6)
