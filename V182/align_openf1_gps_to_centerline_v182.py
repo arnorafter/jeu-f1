@@ -79,7 +79,7 @@ def rigid_icp_alignment(points_m: np.ndarray, centerline_m: np.ndarray) -> dict[
     direction = 100.0 * max(float(np.mean(forward < len(centerline_m) / 2)),
                             float(np.mean(backward < len(centerline_m) / 2)))
     return {
-        "alignment_rmse_m": round(float(np.sqrt(np.mean(distances**2)), 3),
+        "alignment_rmse_m": round(float(np.sqrt(np.mean(distances**2))), 3),
         "median_distance_m": round(float(np.median(distances)), 3),
         "p95_distance_m": round(float(np.quantile(distances, 0.95)), 3),
         "centerline_coverage_pct": round(coverage, 3),
