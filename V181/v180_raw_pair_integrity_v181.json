@@ -1,0 +1,182 @@
+{
+  "version": "V181",
+  "source": {
+    "artifact": "v180-openf1-qualifying-raw",
+    "workflow_run_id": 51137541833,
+    "artifact_id": 17582285523,
+    "sha256": "ef674f9e218d89845bc9dfd392f3c8ed910c118112145e555044b79fe98e575d"
+  },
+  "scope": {
+    "circuits": 12,
+    "laps": 72,
+    "laps_per_circuit": 6,
+    "paired_streams": 72
+  },
+  "totals": {
+    "car_data_samples": 21701,
+    "gps_samples": 22087,
+    "car_data_duplicate_timestamps": 0,
+    "gps_duplicate_timestamps": 0
+  },
+  "pair_integrity": {
+    "all_72_pairs_present": true,
+    "all_driver_ids_match_folder": true,
+    "all_timestamps_unique": true,
+    "min_car_samples_per_lap": 240,
+    "min_gps_samples_per_lap": 253,
+    "min_car_sample_overlap_with_gps_pct": 98.75,
+    "median_car_sample_overlap_with_gps_pct": 99.66,
+    "max_car_sample_gap_s": 1.2,
+    "max_gps_sample_gap_s": 1.221,
+    "max_car_gap_p95_s": 0.44,
+    "max_gps_gap_p95_s": 0.421
+  },
+  "circuits": [
+    {
+      "name": "abu_dhabi",
+      "laps": 6,
+      "car_data_samples": 1906,
+      "gps_samples": 1956,
+      "min_common_duration_s": 82.26,
+      "max_common_duration_s": 82.623,
+      "min_car_sample_overlap_pct": 99.377,
+      "max_car_gap_s": 0.96,
+      "max_gps_gap_s": 1
+    },
+    {
+      "name": "austin",
+      "laps": 6,
+      "car_data_samples": 2084,
+      "gps_samples": 2164,
+      "min_common_duration_s": 92,
+      "max_common_duration_s": 92.62,
+      "min_car_sample_overlap_pct": 99.424,
+      "max_car_gap_s": 1.16,
+      "max_gps_gap_s": 1.12
+    },
+    {
+      "name": "australia",
+      "laps": 6,
+      "car_data_samples": 1735,
+      "gps_samples": 1809,
+      "min_common_duration_s": 75.278,
+      "max_common_duration_s": 76,
+      "min_car_sample_overlap_pct": 98.955,
+      "max_car_gap_s": 1.04,
+      "max_gps_gap_s": 1.221
+    },
+    {
+      "name": "austria",
+      "laps": 6,
+      "car_data_samples": 1494,
+      "gps_samples": 1525,
+      "min_common_duration_s": 63.78,
+      "max_common_duration_s": 64.56,
+      "min_car_sample_overlap_pct": 98.75,
+      "max_car_gap_s": 0.48,
+      "max_gps_gap_s": 0.48
+    },
+    {
+      "name": "barcelona",
+      "laps": 6,
+      "car_data_samples": 1629,
+      "gps_samples": 1665,
+      "min_common_duration_s": 71.108,
+      "max_common_duration_s": 71.459,
+      "min_car_sample_overlap_pct": 99.254,
+      "max_car_gap_s": 0.919,
+      "max_gps_gap_s": 0.74
+    },
+    {
+      "name": "brazil",
+      "laps": 6,
+      "car_data_samples": 1944,
+      "gps_samples": 1861,
+      "min_common_duration_s": 82.96,
+      "max_common_duration_s": 83.951,
+      "min_car_sample_overlap_pct": 99.385,
+      "max_car_gap_s": 1.08,
+      "max_gps_gap_s": 1.161
+    },
+    {
+      "name": "canada",
+      "laps": 6,
+      "car_data_samples": 1642,
+      "gps_samples": 1675,
+      "min_common_duration_s": 71.24,
+      "max_common_duration_s": 71.761,
+      "min_car_sample_overlap_pct": 99.27,
+      "max_car_gap_s": 0.64,
+      "max_gps_gap_s": 0.939
+    },
+    {
+      "name": "china",
+      "laps": 6,
+      "car_data_samples": 2186,
+      "gps_samples": 2153,
+      "min_common_duration_s": 93.44,
+      "max_common_duration_s": 94.111,
+      "min_car_sample_overlap_pct": 99.446,
+      "max_car_gap_s": 0.52,
+      "max_gps_gap_s": 0.5
+    },
+    {
+      "name": "imola",
+      "laps": 6,
+      "car_data_samples": 1716,
+      "gps_samples": 1786,
+      "min_common_duration_s": 74.28,
+      "max_common_duration_s": 75.021,
+      "min_car_sample_overlap_pct": 99.643,
+      "max_car_gap_s": 1.2,
+      "max_gps_gap_s": 1.221
+    },
+    {
+      "name": "japan",
+      "laps": 6,
+      "car_data_samples": 2057,
+      "gps_samples": 2085,
+      "min_common_duration_s": 87.6,
+      "max_common_duration_s": 88.481,
+      "min_car_sample_overlap_pct": 99.41,
+      "max_car_gap_s": 0.921,
+      "max_gps_gap_s": 0.939
+    },
+    {
+      "name": "mexico",
+      "laps": 6,
+      "car_data_samples": 1745,
+      "gps_samples": 1746,
+      "min_common_duration_s": 75.395,
+      "max_common_duration_s": 76.519,
+      "min_car_sample_overlap_pct": 99.313,
+      "max_car_gap_s": 0.481,
+      "max_gps_gap_s": 0.521
+    },
+    {
+      "name": "zandvoort",
+      "laps": 6,
+      "car_data_samples": 1563,
+      "gps_samples": 1662,
+      "min_common_duration_s": 69.241,
+      "max_common_duration_s": 70.28,
+      "min_car_sample_overlap_pct": 98.833,
+      "max_car_gap_s": 0.88,
+      "max_gps_gap_s": 0.64
+    }
+  ],
+  "not_validated": [
+    "GPS-to-centreline geometric alignment",
+    "coordinate scale/units and projected distance",
+    "six exclusive feature volumes",
+    "per-feature signal thresholds",
+    "game-driver score mapping",
+    "lap-time effects and coefficients"
+  ],
+  "governance": {
+    "2024_drivers_are_measurement_samples_only": true,
+    "no_game_pilot_scores_calculated": true,
+    "no_coefficients_changed": true,
+    "qualification_characteristic_not_started": true
+  }
+}
