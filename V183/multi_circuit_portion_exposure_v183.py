@@ -88,7 +88,13 @@ def build_circuit(
     raw_slug, track_file, geometry_key = CIRCUITS[circuit_name]
     track_record = next(row for row in tracks["tracks"] if row["file"] == track_file)
     track_points = [tuple(point) for point in track_record["points"]]
-    portions = build_portions(geometry["portions_by_gp"][geometry_key])
+    geometry_candidates = [geometry_key]
+    if circuit_name == "Austin":
+        geometry_candidates += ["USA", "United States", "United States (COTA)"]
+    resolved_key = next((key for key in geometry_candidates if key in geometry["portions_by_gp"]), None)
+    if resolved_key is None:
+        raise KeyError(f"{circuit_name}: geometry key {geometry_key!r} not found; available={list(geometry['portions_by_gp'])}")
+    portions = build_portions(geometry["portions_by_gp"][resolved_key])
 
     inventory_row = next(row for row in inventory["circuits"] if row["circuit"] == circuit_name)
     selected = inventory_row["selected_laps"]
@@ -217,7 +223,7 @@ def build_circuit(
         "circuit": circuit_name,
         "raw_slug": raw_slug,
         "track_file": track_file,
-        "geometry_key": geometry_key,
+        "geometry_key": resolved_key,
         "selected_lap_count": len(lap_results),
         "physical_portion_count": len(portions),
         "alignment": {
