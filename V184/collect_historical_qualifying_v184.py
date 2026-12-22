@@ -113,7 +113,9 @@ def main():
         import fastf1
     except Exception as exc:
         raise SystemExit(f"FastF1 import failed: {exc}")
-    cache_dir = output_dir / "fastf1_cache"\n    cache_dir.mkdir(parents=True, exist_ok=True)\n    fastf1.Cache.enable_cache(str(cache_dir))
+    cache_dir = output_dir / "fastf1_cache"
+    cache_dir.mkdir(parents=True, exist_ok=True)
+    fastf1.Cache.enable_cache(str(cache_dir))
     results = [export_one_session(spec, output_dir, fastf1) for spec in SESSIONS]
     summary = {
         "version": "V184",
