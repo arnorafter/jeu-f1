@@ -149,3 +149,38 @@ def split_interval_at_boundaries(s0_m: float, s1_m: float, distance_m: float,
     if abs(sum(x["distance_m"] for x in pieces)-distance_m) > 1e-8:
         raise ArithmeticError("interval split failed distance conservation")
     return pieces
+
+
+def synchronize_car_data_to_gps_with_mask(car_timestamps_s: Iterable[float],
+                                          gps_timestamps_s: Iterable[float],
+                                          gps_distance_s_m: Iterable[float],
+                                          max_gps_gap_s: float = 0.75):
+    """Interpolate only where GPS brackets are continuous; return values and validity mask.
+
+    Samples outside GPS coverage or bracketed by a gap above the limit are NaN
+    and invalid. Exact GPS timestamps remain usable without interpolation.
+    """
+    car_t = np.asarray(list(car_timestamps_s), dtype=float)
+    gps_t = np.asarray(list(gps_timestamps_s), dtype=float)
+    gps_s = np.asarray(list(gps_distance_s_m), dtype=float)
+    if len(gps_t) < 2 or len(gps_t) != len(gps_s):
+        raise ValueError("GPS timestamps and distances must have equal length >=2")
+    if len(car_t) == 0 or not all(np.isfinite(x).all() for x in (car_t, gps_t, gps_s)):
+        raise ValueError("timestamps and distances must be finite and non-empty")
+    if np.any(np.diff(gps_t) <= 0) or np.any(np.diff(car_t) <= 0):
+        raise ValueError("timestamps must be strictly increasing")
+    if max_gps_gap_s <= 0:
+        raise ValueError("max_gps_gap_s must be positive")
+    valid = (car_t >= gps_t[0]) & (car_t <= gps_t[-1])
+    right = np.searchsorted(gps_t, car_t, side="left")
+    exact = np.zeros(len(car_t), dtype=bool)
+    inside = right < len(gps_t)
+    exact[inside] = gps_t[right[inside]] == car_t[inside]
+    bracketed = valid & ~exact
+    left_index = np.clip(right - 1, 0, len(gps_t)-2)
+    right_index = left_index + 1
+    bracket_gap = gps_t[right_index] - gps_t[left_index]
+    valid &= exact | (bracketed & (bracket_gap <= max_gps_gap_s))
+    result = np.full(len(car_t), np.nan, dtype=float)
+    result[valid] = np.interp(car_t[valid], gps_t, gps_s)
+    return result, valid
