@@ -76,3 +76,22 @@ V165 convertit chaque frame horodatée de V161 en snapshot synchronisé V158 con
 CI GitHub Actions : **5 tests réussis en 0,06 s** (run `51075905734`).
 
 La chaîne producteur V161 → V165 → V158 → V157 est maintenant disponible ; son flux est consommable par V164 (V92/V155). Attention : V161 reste un solveur de mouvement paramétré et explicitement simulé. V165 ne constitue pas encore le raccordement natif au moteur physique V86, qui reste au niveau du tour. La prochaine étape est donc V166 : faire évoluer V86 pour exposer des états dynamiques intra-tour cohérents avec sa physique, sans reconstruire ces états depuis les chronos et sans modifier les règles ni coefficients gelés.
+
+
+## V166 — contrat de liaison V86 / mouvement intra-tour (fusionné)
+
+PR #21 fusionnée dans `main` le 22 décembre 2026.
+Commit de fusion : `b7cfe73e07b7f64eadf07bf7bc2120260fc4f04a`.
+
+Fichiers livrés :
+- `V166/f1_v86_motion_contract_v166.py`
+- `V166/test_f1_v86_motion_contract_v166.py`
+- `V166/README_V166.md`
+- `.github/workflows/v166-v86-motion-contract.yml`
+
+V166 exécute V86 sans le modifier, puis accepte un flux V161→V165 uniquement si les 18 identifiants sont identiques, si la longueur de circuit correspond à celle de V86 (tolérance 0,5 m) et si la provenance reste `SIMULATION_GENERATED`. Les tests CI ont réussi : **4 tests passés en 0,08 s** (run `51078063800`).
+
+Limite explicitement inscrite dans le résultat : `EXTERNAL_PARAMETERIZED_MOTION_NOT_NATIVE_V86_PHYSICS`. Le flux de mouvement conserve son horloge indépendante et n'est pas présenté comme causalement ou temporellement synchronisé avec les chronos/états physiques V86. Aucun mouvement n'est inféré depuis les temps au tour.
+
+### Prochaine étape réelle
+V167 devra définir les états dynamiques manquants du moteur de course (accélération, freinage, vitesse, distance, commandes) et les lois/entrées nécessaires à leur calcul, puis les intégrer à un pas de temps V86. Les paramètres non validés devront rester isolés et étiquetés comme hypothèses ; les règles sportives, coefficients et modèles pneus/trafic gelés restent intouchables.
