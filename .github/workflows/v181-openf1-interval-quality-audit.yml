@@ -18,3 +18,9 @@ jobs:
         env:
           PYTHONPATH: V181
         run: python -m pytest -q V181/test_audit_openf1_raw_quality_v181.py
+      - name: Publish geometry reference for alignment audit
+        uses: actions/upload-artifact@v4
+        with:
+          name: v181-track-centerlines
+          path: V141/tumftm_track_centerlines_v141.json
+          retention-days: 2
