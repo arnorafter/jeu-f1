@@ -53,7 +53,7 @@ def _load_references(path: Path):
     return out
 
 
-def audit(raw_root: Path, repository_root: Path) -> dict:
+def audit(raw_root: Path, repository_root: Path, overlap_policy: str = "preserve") -> dict:
     portions_by_circuit = _load_portions(repository_root / "V186/v178_witness_portions_v186.lzma.b64")
     centerline_payload = json.loads((repository_root / "V141/tumftm_track_centerlines_v141.json").read_text(encoding="utf-8"))
     centerlines = {row["circuit"]: np.asarray(row["points"], dtype=float)
@@ -98,6 +98,7 @@ def audit(raw_root: Path, repository_root: Path) -> dict:
             result = classify_projected_intervals(
                 car_t, speed, throttle, brake, rpm, car_s, portions,
                 projected_length, gps_valid=gps_valid,
+                overlap_policy=overlap_policy,
             )
             for feature in FEATURES:
                 aggregate[feature] += result["feature_distance_m"][feature]
@@ -133,6 +134,7 @@ def audit(raw_root: Path, repository_root: Path) -> dict:
         }
     return {
         "version": "V186 real-data replay",
+        "overlap_policy": overlap_policy,
         "source_geometry_sha256": "91e1d41b22943d239a314f926a954841c601616e7dce7cc2e75670fe4d0d969e",
         "source_v178_archive_sha256": "cf65f98ae2b3612ab066eace5baac57573531b94406449a5737bcf3a2f9a5d10",
         "input_v180_archive_sha256": "ef674f9e218d89845bc9dfd392f3c8ed910c118112145e555044b79fe98e575f",
@@ -149,9 +151,10 @@ def main():
     parser.add_argument("--raw-root", type=Path, required=True)
     parser.add_argument("--repository-root", type=Path, default=Path("."))
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--overlap-policy", choices=["preserve", "nearest_anchor", "out_first", "relaunch_first"], default="preserve")
     args = parser.parse_args()
     try:
-        result = audit(args.raw_root, args.repository_root)
+        result = audit(args.raw_root, args.repository_root, args.overlap_policy)
         args.output.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         print(json.dumps({c: r["comparison"] for c, r in result["results"].items()}, indent=2))
     except Exception as exc:
