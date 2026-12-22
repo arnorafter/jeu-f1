@@ -1,0 +1,20 @@
+name: V158 synchronized runtime progress recorder
+on:
+  pull_request:
+    paths: ["V158/**", "V157/f1_race_progress_stream_v157.py", ".github/workflows/v158-runtime-progress-recorder.yml"]
+  push:
+    paths: ["V158/**", "V157/f1_race_progress_stream_v157.py", ".github/workflows/v158-runtime-progress-recorder.yml"]
+  workflow_dispatch:
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install pytest
+      - name: Validate V158 recorder and V157 handoff
+        env:
+          PYTHONPATH: V92:V157:V158
+        run: python -m pytest -q V158/test_f1_runtime_progress_recorder_v158.py
