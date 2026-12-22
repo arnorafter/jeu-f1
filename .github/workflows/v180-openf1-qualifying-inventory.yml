@@ -1,0 +1,47 @@
+name: V180 OpenF1 missing qualifying telemetry inventory
+on:
+  push:
+    branches: ["v180-download-missing-qualifying-telemetry"]
+    paths:
+      - "V180/**"
+      - ".github/workflows/v180-openf1-qualifying-inventory.yml"
+permissions:
+  contents: write
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install requests pytest
+      - name: Validate session matching
+        env:
+          PYTHONPATH: .
+        run: python -m pytest -q V180/test_f1_v180_session_matching.py
+      - name: Download 12 qualifying sessions from OpenF1
+        env:
+          PYTHONPATH: .
+        run: python V180/fetch_qualifying_telemetry_v180.py --out /tmp/openf1_qualifying_2024_12_circuits --inventory V180/telemetry_inventory_v180.json
+      - name: Upload temporary raw telemetry for audit
+        uses: actions/upload-artifact@v4
+        with:
+          name: v180-openf1-qualifying-raw
+          path: /tmp/openf1_qualifying_2024_12_circuits
+          retention-days: 2
+          if-no-files-found: warn
+      - name: Commit compact inventory only
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add V180/telemetry_inventory_v180.json
+          if git diff --cached --quiet; then
+            echo "No inventory changes"
+          else
+            git commit -m "V180: record OpenF1 qualifying inventory [skip ci]"
+            git push
+          fi
