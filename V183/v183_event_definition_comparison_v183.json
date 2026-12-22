@@ -320,12 +320,43 @@
       }
     }
   ],
-  "decision": "Broad V178-style definition is not reconciled with V178 output on the three overlapping circuits: slow-corner volume is 23-28% higher and acceleration-out differs materially. Keep both definitions as diagnostics; do not lock either yet.",
+  "decision": "Keep both V177 and V178 definitions as diagnostics. Exact selected driver/lap pairs and geometry workbook are shared on the three overlap circuits; the remaining discrepancies therefore require a code-level reproduction of V178 interval allocation and post-corner zone boundaries before any definition is selected.",
   "governance": {
     "game_driver_scores_inferred": false,
     "game_coefficients_modified": false,
     "game_rules_modified": false,
     "qualifications_characteristic_started": false,
     "drivers_2024_instrumentation_only": true
+  },
+  "overlap_reconciliation": {
+    "same_selected_driver_lap_pairs_in_v178_and_v180": true,
+    "geometry_source_sha256_matches_v178": true,
+    "pairs": {
+      "canada": [
+        "63:19",
+        "44:19",
+        "1:26",
+        "4:22",
+        "81:26",
+        "3:24"
+      ],
+      "japan": [
+        "1:11",
+        "11:11",
+        "4:9",
+        "55:8",
+        "14:11",
+        "81:8"
+      ],
+      "austria": [
+        "1:17",
+        "4:19",
+        "81:16",
+        "63:17",
+        "55:17",
+        "44:17"
+      ]
+    },
+    "conclusion": "The overlap differences are not explained by different reference laps or a different geometry workbook. They point to differences in event-window extraction, interval-to-portion assignment, or post-corner zone boundaries. V183 broad output is not yet a faithful reproduction of V178."
   }
 }
