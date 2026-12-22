@@ -35,6 +35,7 @@ Ce document est le point d'entrée de synchronisation. Les résultats expérimen
 
 | PR | Branche | État | Décision / réserve |
 |---|---|---|---|
+| [#44](https://github.com/arnorafter/jeu-f1/pull/44) | `v185-densified-centerline-alignment` | Brouillon, non fusionnée | Audit de centerlines densifiées ; résultat 12/12 exploratoire, revue indépendante requise |
 | [#43](https://github.com/arnorafter/jeu-f1/pull/43) | `v184-historical-circuit-geometry-telemetry` | Brouillon, non fusionnée | Géométries candidates + collecteur ; collecte de télémétrie échouée |
 | [#42](https://github.com/arnorafter/jeu-f1/pull/42) | `v183-nine-circuit-portion-exposure` | Brouillon, non fusionnée | Exposition par portions ; ne valide pas la segmentation événementielle six catégories |
 | [#41](https://github.com/arnorafter/jeu-f1/pull/41) | `v183-six-feature-reproduction-gate` | Brouillon, non fusionnée | Verrou de reproduction ; statut bloqué |
@@ -58,7 +59,7 @@ L'audit complet est archivé dans [V184/collection_run_51157357552_audit.md](V18
 
 ## V185 — branche de recherche non intégrée
 
-Branche : `v185-densified-centerline-alignment`, commit `08ba0738df3365c71f66e3cfd627a21280acea3e`. Pas de PR ouverte et aucun workflow CI enregistré au moment du contrôle.
+Branche : `v185-densified-centerline-alignment`, commit actuel `999001c877983bde6cdbf6776846aa724c0d77f0`. PR brouillon #44 ouverte, non fusionnée. Aucun workflow CI enregistré au moment du contrôle.
 
 Le JSON V185 annonce 12 circuits / 72 tours passés. La méthode densifie les géométries par interpolation linéaire à 1 m et mesure la proximité des points GPS avec les sommets densifiés. Cette opération peut améliorer l'approximation numérique de la distance à la ligne, mais ne remplace pas une meilleure source géométrique et ne rend pas les 84 points initiaux d'Imola plus informatifs. Les géométries Abu Dhabi, Imola et Zandvoort sont explicitement d'origine GeoJSON non officielle dans le rapport. Le statut PASS du rapport est donc un résultat de méthode à auditer, pas une autorisation de déclarer les trois circuits validés. Cette branche doit être comparée et testée avant toute PR ou intégration.
 
