@@ -1,0 +1,322 @@
+{
+  "version": "V183",
+  "source_run_id": 51145620029,
+  "source_artifact": "v180-openf1-qualifying-raw",
+  "artifact_sha256": "0094b6dd006b874685969ee534d69a0508d5c911b171ef2fdd7922a181192dc6",
+  "geometry_workbook": "Calcul_geometrie_portions_18_circuits_v1_2.xlsx",
+  "geometry_sha256": "91e1d41b22943d239a314f926a954841c601616e7dce7cc2e75670fe4d0d969e",
+  "threshold_mps2": 22.222222,
+  "scope": {
+    "circuits": 9,
+    "laps": 54,
+    "new_vs_v178": [
+      "australia",
+      "barcelona",
+      "brazil",
+      "china",
+      "mexico",
+      "austin"
+    ],
+    "overlap_v178": [
+      "austria",
+      "canada",
+      "japan"
+    ]
+  },
+  "definitions": {
+    "strict_v177": "Positive acceleration; throttle rise >=10 points within 120m after radius <50m corner. Relaunch: positive acceleration and throttle >=95 within 120m after radius 50-100m corner.",
+    "broad_v178": "Positive acceleration and throttle >=60 within 250m after radius <80m corner. Relaunch: positive acceleration and throttle >=95 within 120m after radius 80-250m corner.",
+    "allocation": "Each valid car_data interval assigned once; split across centreline portions by GPS progress, weighted by measured-speed distance. Priority braking, corner, acceleration. Strict and broad acceleration definitions evaluated independently."
+  },
+  "global_family_balance": {
+    "strict": {
+      "family1_m": 41335.8,
+      "family2_m": 80178.8,
+      "family1_share_pct": 34.02
+    },
+    "broad": {
+      "family1_m": 66253.9,
+      "family2_m": 101868.1,
+      "family1_share_pct": 39.41
+    }
+  },
+  "circuits": [
+    {
+      "circuit": "australia",
+      "laps": 6,
+      "geometry_length_error_pct": 0.393,
+      "max_alignment_rmse_m": 6.371,
+      "strict": {
+        "strong_braking": 1306.9,
+        "medium_braking": 1845.4,
+        "fast_corner": 6406,
+        "slow_corner": 3433.2,
+        "acceleration_out": 310.5,
+        "acceleration_relaunch": 2477.9
+      },
+      "broad": {
+        "strong_braking": 1306.9,
+        "medium_braking": 1845.4,
+        "fast_corner": 6406,
+        "slow_corner": 3433.2,
+        "acceleration_out": 2565.1,
+        "acceleration_relaunch": 6935.6
+      },
+      "strict_family1_share_pct": 21.94,
+      "broad_family1_share_pct": 25.42,
+      "eligible_distance_m": 15779.9,
+      "strict_assigned_distance_m": 22492.2
+    },
+    {
+      "circuit": "austria",
+      "laps": 6,
+      "geometry_length_error_pct": -0.059,
+      "max_alignment_rmse_m": 4.013,
+      "strict": {
+        "strong_braking": 1288.7,
+        "medium_braking": 2240.3,
+        "fast_corner": 4856.1,
+        "slow_corner": 2695.4,
+        "acceleration_out": 80.3,
+        "acceleration_relaunch": 1286.5
+      },
+      "broad": {
+        "strong_braking": 1288.7,
+        "medium_braking": 2240.3,
+        "fast_corner": 4856.1,
+        "slow_corner": 2695.4,
+        "acceleration_out": 2470.4,
+        "acceleration_relaunch": 3561.7
+      },
+      "strict_family1_share_pct": 29,
+      "broad_family1_share_pct": 35.06,
+      "eligible_distance_m": 12447.4,
+      "strict_assigned_distance_m": 17112.6
+    },
+    {
+      "circuit": "barcelona",
+      "laps": 6,
+      "geometry_length_error_pct": -0.111,
+      "max_alignment_rmse_m": 7.519,
+      "strict": {
+        "strong_braking": 1251.3,
+        "medium_braking": 2313.7,
+        "fast_corner": 2255.8,
+        "slow_corner": 4262.3,
+        "acceleration_out": 158.9,
+        "acceleration_relaunch": 3048.7
+      },
+      "broad": {
+        "strong_braking": 1251.3,
+        "medium_braking": 2313.7,
+        "fast_corner": 2255.8,
+        "slow_corner": 4262.3,
+        "acceleration_out": 2828.4,
+        "acceleration_relaunch": 4889
+      },
+      "strict_family1_share_pct": 28.02,
+      "broad_family1_share_pct": 35.92,
+      "eligible_distance_m": 13290.7,
+      "strict_assigned_distance_m": 17800.5
+    },
+    {
+      "circuit": "brazil",
+      "laps": 6,
+      "geometry_length_error_pct": -0.102,
+      "max_alignment_rmse_m": 3.536,
+      "strict": {
+        "strong_braking": 414.1,
+        "medium_braking": 4598,
+        "fast_corner": 3604.2,
+        "slow_corner": 2899.2,
+        "acceleration_out": 868.5,
+        "acceleration_relaunch": 259.4
+      },
+      "broad": {
+        "strong_braking": 414.1,
+        "medium_braking": 4598,
+        "fast_corner": 3604.2,
+        "slow_corner": 2899.2,
+        "acceleration_out": 2400.6,
+        "acceleration_relaunch": 2308.8
+      },
+      "strict_family1_share_pct": 46.51,
+      "broad_family1_share_pct": 45.69,
+      "eligible_distance_m": 12643.5,
+      "strict_assigned_distance_m": 16224.9
+    },
+    {
+      "circuit": "canada",
+      "laps": 6,
+      "geometry_length_error_pct": -0.08,
+      "max_alignment_rmse_m": 3.145,
+      "strict": {
+        "strong_braking": 2028.1,
+        "medium_braking": 2081,
+        "fast_corner": 5161.5,
+        "slow_corner": 2900.1,
+        "acceleration_out": 203,
+        "acceleration_relaunch": 1457.8
+      },
+      "broad": {
+        "strong_braking": 2028.1,
+        "medium_braking": 2081,
+        "fast_corner": 5161.5,
+        "slow_corner": 2900.1,
+        "acceleration_out": 2886.5,
+        "acceleration_relaunch": 3674.8
+      },
+      "strict_family1_share_pct": 31.18,
+      "broad_family1_share_pct": 37.35,
+      "eligible_distance_m": 13831.5,
+      "strict_assigned_distance_m": 18732.1
+    },
+    {
+      "circuit": "china",
+      "laps": 6,
+      "geometry_length_error_pct": -0.106,
+      "max_alignment_rmse_m": 4.808,
+      "strict": {
+        "strong_braking": 1357.9,
+        "medium_braking": 3963.2,
+        "fast_corner": 1411.3,
+        "slow_corner": 4266.2,
+        "acceleration_out": 389.6,
+        "acceleration_relaunch": 1943.9
+      },
+      "broad": {
+        "strong_braking": 1357.9,
+        "medium_braking": 3963.2,
+        "fast_corner": 1411.3,
+        "slow_corner": 4266.2,
+        "acceleration_out": 4929.9,
+        "acceleration_relaunch": 3967.6
+      },
+      "strict_family1_share_pct": 42.83,
+      "broad_family1_share_pct": 51.52,
+      "eligible_distance_m": 13332.2,
+      "strict_assigned_distance_m": 19896.1
+    },
+    {
+      "circuit": "japan",
+      "laps": 6,
+      "geometry_length_error_pct": -0.071,
+      "max_alignment_rmse_m": 1.815,
+      "strict": {
+        "strong_braking": 891.3,
+        "medium_braking": 3193.5,
+        "fast_corner": 7272,
+        "slow_corner": 3364.8,
+        "acceleration_out": 159.8,
+        "acceleration_relaunch": 1877.3
+      },
+      "broad": {
+        "strong_braking": 891.3,
+        "medium_braking": 3193.5,
+        "fast_corner": 7272,
+        "slow_corner": 3364.8,
+        "acceleration_out": 3653.1,
+        "acceleration_relaunch": 4138.2
+      },
+      "strict_family1_share_pct": 25.33,
+      "broad_family1_share_pct": 34.37,
+      "eligible_distance_m": 16758.7,
+      "strict_assigned_distance_m": 22512.9
+    },
+    {
+      "circuit": "mexico",
+      "laps": 6,
+      "geometry_length_error_pct": -0.158,
+      "max_alignment_rmse_m": 4.116,
+      "strict": {
+        "strong_braking": 1418.9,
+        "medium_braking": 3253.8,
+        "fast_corner": 2241.1,
+        "slow_corner": 2295.9,
+        "acceleration_out": 523.4,
+        "acceleration_relaunch": 193.6
+      },
+      "broad": {
+        "strong_braking": 1418.9,
+        "medium_braking": 3253.8,
+        "fast_corner": 2241.1,
+        "slow_corner": 2295.9,
+        "acceleration_out": 1188.4,
+        "acceleration_relaunch": 1505.3
+      },
+      "strict_family1_share_pct": 52.34,
+      "broad_family1_share_pct": 49.24,
+      "eligible_distance_m": 9926.7,
+      "strict_assigned_distance_m": 11903.4
+    },
+    {
+      "circuit": "austin",
+      "laps": 6,
+      "geometry_length_error_pct": -0.117,
+      "max_alignment_rmse_m": 3.597,
+      "strict": {
+        "strong_braking": 1355.9,
+        "medium_braking": 3578.9,
+        "fast_corner": 1972.9,
+        "slow_corner": 4263.8,
+        "acceleration_out": 260.7,
+        "acceleration_relaunch": 2072
+      },
+      "broad": {
+        "strong_braking": 1355.9,
+        "medium_braking": 3578.9,
+        "fast_corner": 1972.9,
+        "slow_corner": 4263.8,
+        "acceleration_out": 4950.5,
+        "acceleration_relaunch": 5325.3
+      },
+      "strict_family1_share_pct": 38.47,
+      "broad_family1_share_pct": 46.09,
+      "eligible_distance_m": 13504.1,
+      "strict_assigned_distance_m": 21447.3
+    }
+  ],
+  "overlap_crosscheck_v178": [
+    {
+      "circuit": "austria",
+      "delta_pct": {
+        "strong_braking": 5.4,
+        "medium_braking": 15,
+        "fast_corner": 0.3,
+        "slow_corner": 25.2,
+        "acceleration_out": 85.2,
+        "acceleration_relaunch": -29.2
+      }
+    },
+    {
+      "circuit": "canada",
+      "delta_pct": {
+        "strong_braking": -5.1,
+        "medium_braking": 13.5,
+        "fast_corner": -3.6,
+        "slow_corner": 27.8,
+        "acceleration_out": null,
+        "acceleration_relaunch": -38.6
+      }
+    },
+    {
+      "circuit": "japan",
+      "delta_pct": {
+        "strong_braking": 16.8,
+        "medium_braking": 12,
+        "fast_corner": -1.4,
+        "slow_corner": 23.1,
+        "acceleration_out": null,
+        "acceleration_relaunch": 15.7
+      }
+    }
+  ],
+  "decision": "Broad V178-style definition is not reconciled with V178 output on the three overlapping circuits: slow-corner volume is 23-28% higher and acceleration-out differs materially. Keep both definitions as diagnostics; do not lock either yet.",
+  "governance": {
+    "game_driver_scores_inferred": false,
+    "game_coefficients_modified": false,
+    "game_rules_modified": false,
+    "qualifications_characteristic_started": false,
+    "drivers_2024_instrumentation_only": true
+  }
+}
