@@ -28,6 +28,12 @@ The source's geometry flags estimate braking 160 m upstream and traction 120 m d
 - Acceleration relaunch: 7,954.668 m
 - Total exclusive feature exposure: 83,083.750 m (90.09% of 92,221.492 m total centreline distance).
 
+## Family-balance diagnostic
+- Family 1 (strong braking + medium braking + acceleration out of corner): 46,969.616 m, 56.53% of classified volume.
+- Family 2 (fast corners + slow corners + acceleration relaunch): 36,114.133 m, 43.47%.
+- Raw ratio: 1.3006. Equal-volume diagnostic factors would be 0.768883 for family 1 and 1.300588 for family 2.
+- These factors are diagnostic only. They are not pilot coefficients and are not applied to the validated formula.
+
 ## Important limits
 This is a geometry-derived candidate decomposition, not measured braking force, deceleration, throttle or corner speed. The 50 m strong/medium split is provisional and must not be described as a validated physical threshold. The six exact game-driver score values are not in the current V19 12-trait profile source. Therefore V174 calculates no pilot seconds, ranks or coefficients and changes no frozen game parameter.
 
