@@ -27,8 +27,8 @@ def interval_centered_signals(timestamp_s: Iterable[float],
         raise ValueError("telemetry arrays must be finite")
     if np.any(np.diff(t) <= 0):
         raise ValueError("timestamps must be strictly increasing")
-    if np.any(speed < 0) or np.any((brake_values < 0) | (brake_values > 1)):
-        raise ValueError("speed must be non-negative and brake must be in [0, 1]")
+    if np.any(speed < 0) or np.any(brake_values < 0):
+        raise ValueError("speed and brake values must be non-negative")
     if half_window_s <= 0 or min_span_s <= 0 or max_span_s < min_span_s:
         raise ValueError("invalid window configuration")
     if not 0 < brake_majority <= 1:
