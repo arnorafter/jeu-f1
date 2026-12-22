@@ -26,3 +26,4 @@ jobs:
         run: |
           python -m unittest V186.test_reconstructed_six_feature_engine_v186 -v
           python -m unittest V186.test_telemetry_geometry_pipeline_v186 -v
+          python -m unittest V186.test_telemetry_event_window_v186 -v
