@@ -12,6 +12,8 @@ on:
       - "V186/geometry_event_windows_v186.py"
       - "V186/telemetry_event_window_v186.py"
       - "V186/telemetry_geometry_pipeline_v186.py"
+      - "V137/f1_gps_portion_alignment_v137.py"
+      - "V138/f1_gps_sample_projection_v138.py"
       - ".github/workflows/v186-witness-feature-replay.yml"
 
 concurrency:
@@ -58,6 +60,13 @@ jobs:
                 --output "/tmp/v186-$policy-accel-$acceleration_gate.json"
             done
           done
+          python V186/audit_witness_feature_volumes_v186.py \
+            --raw-root /tmp/v180raw \
+            --repository-root . \
+            --overlap-policy preserve \
+            --min-positive-acceleration 0.0 \
+            --alignment-method v137_similarity \
+            --output /tmp/v186-v137-similarity.json
       - name: Preserve replay reports on the V186 branch
         if: success()
         run: |
