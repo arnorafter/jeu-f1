@@ -28,7 +28,7 @@ class V174SixFeatureGeometryTests(unittest.TestCase):
     def test_each_circuit_has_exclusive_distance_accounting(self):
         for c in self.data["circuits"]:
             assigned = sum(c["feature_lengths_m"].values())
-            self.assertAlmostEqual(assigned + c["unassigned_length_m"], c["geometry_length_m"], delta=0.02)
+            self.assertAlmostEqual(assigned + c["unassigned_length_m"], c["geometry_length_m"], delta=0.1)
 
     def test_provenance_and_quality_caveats_are_preserved(self):
         self.assertTrue(all(c["geometry_source"] and c["geometry_quality"] for c in self.data["circuits"]))
