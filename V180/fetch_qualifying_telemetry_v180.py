@@ -39,6 +39,16 @@ def norm(value: Any) -> str:
     return re.sub(r"[^a-z0-9]+", "", str(value or "").lower())
 
 
+def session_label(session: dict[str, Any]) -> str:
+    """Stable human-readable label; OpenF1 sessions may omit meeting_name."""
+    meeting = session.get("meeting_name")
+    if meeting:
+        return str(meeting)
+    circuit = session.get("circuit_short_name") or "Unknown circuit"
+    location = session.get("location")
+    return f"{circuit} — {location}" if location else str(circuit)
+
+
 def match_target(session: dict[str, Any]) -> str | None:
     meeting = norm(session.get("meeting_name"))
     location = norm(session.get("location"))
@@ -258,6 +268,10 @@ def fetch_inventory(out_dir: Path, inventory_path: Path) -> dict[str, Any]:
         row = {
             "circuit": target,
             "meeting_name": session.get("meeting_name"),
+            "meeting_label": session_label(session),
+            "meeting_key": session.get("meeting_key"),
+            "circuit_key": session.get("circuit_key"),
+            "country_code": session.get("country_code"),
             "location": session.get("location"),
             "circuit_short_name": session.get("circuit_short_name"),
             "session_key": session_key,
