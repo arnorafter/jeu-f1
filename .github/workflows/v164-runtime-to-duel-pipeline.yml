@@ -1,0 +1,31 @@
+name: V164 runtime-to-duel pipeline
+on:
+  pull_request:
+    paths:
+      - "V164/**"
+      - "V158/**"
+      - "V157/**"
+      - "V92/**"
+      - "V155/**"
+      - ".github/workflows/v164-runtime-to-duel-pipeline.yml"
+  push:
+    paths:
+      - "V164/**"
+      - "V158/**"
+      - "V157/**"
+      - "V92/**"
+      - "V155/**"
+      - ".github/workflows/v164-runtime-to-duel-pipeline.yml"
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install pytest
+      - name: Test V158 runtime recorder to V92/V155 pipeline
+        env:
+          PYTHONPATH: V158:V157:V92:V155:V164
+        run: python -m pytest -q V164/test_f1_runtime_duel_pipeline_v164.py
