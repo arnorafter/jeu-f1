@@ -27,7 +27,9 @@ Reconstruction indépendante du moteur V177/V178 à partir des spécifications c
 - Les quatre politiques de chevauchement sont enregistrées dans `V186/replay_reports/` : preserve, nearest_anchor, out_first, relaunch_first.
 - Les volumes de virages rapides/lents sont proches des références.
 - Les volumes de freinage et d'accélération ne reproduisent pas encore les références circuit par circuit. Aucune politique testée ne valide les six volumes.
-- L'archive V180 utilisée pour le rejeu est une extraction candidate ; son identité binaire avec l'archive source citée par V178 n'est pas vérifiée. Les identifiants des 18 tours et leurs durées officielles concordent.
+- L'archive V180 utilisée pour le rejeu a été vérifiée contre l'archive source V178 : les 36 fichiers GPS/car_data (18 tours × 2 flux) correspondent exactement, ligne par ligne après tri chronologique, aux enregistrements de l'archive source sélectionnés entre le début officiel du tour et sa durée officielle.
+- SHA-256 archive source V178 : `cf65f98ae2b3612ab066eace5baac57573531b94406449a5737bcf3a2f9a5d10`. SHA-256 extraction V180 : `ef674f9e218d89845bc9dfd392f3c8ed910c118112145e555044b79fe98e575f`.
+- Rapport de preuve et comptes d'échantillons : `V186/v186_witness_source_integrity.json` (18/18 tours, 18/18 GPS et 18/18 car_data exacts).
 
 ## Prochaine étape
 Retrouver l'archive télémétrique exacte ou la méthode historique de calcul, puis résoudre les écarts de freinage et d'événements d'accélération sans ajuster artificiellement les seuils. Reproduire les six volumes sur les sept circuits V178 avant extension aux 18 circuits.
