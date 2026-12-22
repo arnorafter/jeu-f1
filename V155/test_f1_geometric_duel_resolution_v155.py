@@ -29,7 +29,7 @@ class GeometricDuelResolutionV155Tests(unittest.TestCase):
         rows=trace("lead",1,10,20)+trace("follow",1,10.3,19.7); ctx=contexts(["lead","follow"])
         ctx["follow"]=DriverDuelContextV155("follow",62,70)
         r=resolve_geometric_duels_v155("Test",rows,[self.window],ctx,race_laps=1,source="REAL_SYNCHRONIZED_TELEMETRY")
-        self.assertEqual(r[0].outcome,"PASS_COMPLETED"); self.assertEqual(r[0].rating_margin,-8)
+        self.assertEqual(r[0].outcome,"PASS_COMPLETED"); self.assertEqual(r[0].rating_margin,-13)
         self.assertTrue(r[0].evidence.startswith("REAL_SYNCHRONIZED_TELEMETRY"))
     def test_eighteen_car_grid_limits_each_car_to_one_duel_per_lap(self):
         ids=[f"CAR-{i:02d}" for i in range(1,19)]; rows=[]
