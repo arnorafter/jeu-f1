@@ -20,7 +20,7 @@ def rows_from(payload):
     if isinstance(payload,list):
         return payload
     if isinstance(payload,dict):
-        for key in ("laps","rows","data","results","items"):
+        for key in ("laps","rows","data","results","items","samples"):
             if isinstance(payload.get(key),list):
                 return payload[key]
     return []
@@ -44,6 +44,35 @@ def get_json_with_params(client,url,params):
     response=client.get(url,params=params,timeout=45)
     response.raise_for_status()
     return response.json(),response.status_code
+
+def driver_series_summary(payload, driver):
+    drivers=payload.get("drivers",{}) if isinstance(payload,dict) else {}
+    series=drivers.get(str(driver)) if isinstance(drivers,dict) else None
+    if isinstance(series,dict):
+        lengths={key:len(value) for key,value in series.items() if isinstance(value,list)}
+        times=series.get("ts_ns",[])
+        return {
+            "driver_keys":sorted(series.keys()),
+            "array_lengths":lengths,
+            "time_range_ns":[min(times),max(times)] if times else None,
+        }
+    if isinstance(series,list):
+        return {
+            "sample_count":len(series),
+            "sample_keys":sorted(series[0].keys()) if series and isinstance(series[0],dict) else [],
+        }
+    return {"driver_found":False,"available_driver_keys":sorted(drivers.keys())[:30] if isinstance(drivers,dict) else []}
+
+def lap_sample_summary(payload):
+    rows=rows_from(payload)
+    if not rows:
+        return {"sample_count":0,"top_level_keys":sorted(payload.keys()) if isinstance(payload,dict) else []}
+    keys=sorted(rows[0].keys()) if isinstance(rows[0],dict) else []
+    channel_presence={}
+    if isinstance(rows[0],dict):
+        for key in keys:
+            channel_presence[key]=sum(1 for row in rows if row.get(key) is not None)
+    return {"sample_count":len(rows),"sample_keys":keys,"non_null_counts":channel_presence}
 
 def diagnose(spec,client):
     base=f"{BASE}/sessions/{spec['year']}/{spec['event']}/{spec['session']}"
@@ -110,9 +139,12 @@ def diagnose(spec,client):
         lap_payload,lap_status=get_json(client,f"{base}/laps/{driver}/{lap}/telemetry")
         result["sample_lap_endpoint_shapes"]={
             "selected_driver":driver,"lap":lap,
-            "car_telemetry":{"http_status":car_status,**shape(car_payload)},
-            "positions":{"http_status":pos_status,**shape(pos_payload)},
-            "lap_telemetry":{"http_status":lap_status,**shape(lap_payload)}
+            "car_telemetry":{"http_status":car_status,**shape(car_payload),
+                "driver_series":driver_series_summary(car_payload,driver)},
+            "positions":{"http_status":pos_status,**shape(pos_payload),
+                "driver_series":driver_series_summary(pos_payload,driver)},
+            "lap_telemetry":{"http_status":lap_status,**shape(lap_payload),
+                "samples":lap_sample_summary(lap_payload)}
         }
     result["status"]="DIAGNOSED"
     return result
