@@ -1,0 +1,20 @@
+name: V163 longitudinal duel pipeline
+on:
+  push:
+    paths:
+      - "V163/**"
+      - ".github/workflows/v163-longitudinal-duel-pipeline.yml"
+  pull_request:
+    paths:
+      - "V163/**"
+      - ".github/workflows/v163-longitudinal-duel-pipeline.yml"
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install pytest
+      - run: python -m pytest -q V163/test_f1_longitudinal_duel_pipeline_v163.py

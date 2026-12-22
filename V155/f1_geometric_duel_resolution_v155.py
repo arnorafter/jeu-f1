@@ -7,7 +7,12 @@ from __future__ import annotations
 from dataclasses import dataclass
 from math import isfinite
 from typing import Iterable, Mapping, Sequence
-from f1_intralap_window_detector_v92 import TelemetrySampleV92
+
+try:
+    from V92.f1_intralap_window_detector_v92 import TelemetrySampleV92
+except ModuleNotFoundError:
+    # Preserve compatibility with legacy test runners that put V92/ on sys.path.
+    from f1_intralap_window_detector_v92 import TelemetrySampleV92
 
 @dataclass(frozen=True)
 class PassingWindowGeometryV155:
