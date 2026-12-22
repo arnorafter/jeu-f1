@@ -1,0 +1,19 @@
+name: V177 event-based six-feature audit
+on:
+  pull_request:
+    paths: ["V177/**", ".github/workflows/v177-event-based-six-features.yml"]
+  push:
+    paths: ["V177/**", ".github/workflows/v177-event-based-six-features.yml"]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install pytest
+      - name: Validate event-based six-feature segmentation
+        env:
+          PYTHONPATH: .
+        run: python -m pytest -q V177/test_f1_event_based_six_features_v177.py
