@@ -1,0 +1,19 @@
+name: V174 six-feature geometry demand audit
+on:
+  pull_request:
+    paths: ["V174/**", ".github/workflows/v174-six-feature-geometry.yml"]
+  push:
+    paths: ["V174/**", ".github/workflows/v174-six-feature-geometry.yml"]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install pytest
+      - name: Validate exclusive six-feature volumes over 18 circuits
+        env:
+          PYTHONPATH: .
+        run: python -m pytest -q V174/test_f1_six_feature_geometry_demand_v174.py
