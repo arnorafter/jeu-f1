@@ -64,8 +64,9 @@
       },
       "strict_family1_share_pct": 21.94,
       "broad_family1_share_pct": 25.42,
-      "eligible_distance_m": 15779.9,
-      "strict_assigned_distance_m": 22492.2
+      "eligible_distance_m": 29517.9,
+      "strict_assigned_distance_m": 15779.9,
+      "broad_assigned_distance_m": 22492.2
     },
     {
       "circuit": "austria",
@@ -90,8 +91,9 @@
       },
       "strict_family1_share_pct": 29,
       "broad_family1_share_pct": 35.06,
-      "eligible_distance_m": 12447.4,
-      "strict_assigned_distance_m": 17112.6
+      "eligible_distance_m": 25117.2,
+      "strict_assigned_distance_m": 12447.4,
+      "broad_assigned_distance_m": 17112.6
     },
     {
       "circuit": "barcelona",
@@ -116,8 +118,9 @@
       },
       "strict_family1_share_pct": 28.02,
       "broad_family1_share_pct": 35.92,
-      "eligible_distance_m": 13290.7,
-      "strict_assigned_distance_m": 17800.5
+      "eligible_distance_m": 26526.3,
+      "strict_assigned_distance_m": 13290.7,
+      "broad_assigned_distance_m": 17800.5
     },
     {
       "circuit": "brazil",
@@ -142,8 +145,9 @@
       },
       "strict_family1_share_pct": 46.51,
       "broad_family1_share_pct": 45.69,
-      "eligible_distance_m": 12643.5,
-      "strict_assigned_distance_m": 16224.9
+      "eligible_distance_m": 24219.4,
+      "strict_assigned_distance_m": 12643.5,
+      "broad_assigned_distance_m": 16224.9
     },
     {
       "circuit": "canada",
@@ -168,8 +172,9 @@
       },
       "strict_family1_share_pct": 31.18,
       "broad_family1_share_pct": 37.35,
-      "eligible_distance_m": 13831.5,
-      "strict_assigned_distance_m": 18732.1
+      "eligible_distance_m": 24888,
+      "strict_assigned_distance_m": 13831.5,
+      "broad_assigned_distance_m": 18732.1
     },
     {
       "circuit": "china",
@@ -194,8 +199,9 @@
       },
       "strict_family1_share_pct": 42.83,
       "broad_family1_share_pct": 51.52,
-      "eligible_distance_m": 13332.2,
-      "strict_assigned_distance_m": 19896.1
+      "eligible_distance_m": 31370.7,
+      "strict_assigned_distance_m": 13332.2,
+      "broad_assigned_distance_m": 19896.1
     },
     {
       "circuit": "japan",
@@ -220,8 +226,9 @@
       },
       "strict_family1_share_pct": 25.33,
       "broad_family1_share_pct": 34.37,
-      "eligible_distance_m": 16758.7,
-      "strict_assigned_distance_m": 22512.9
+      "eligible_distance_m": 33513.2,
+      "strict_assigned_distance_m": 16758.7,
+      "broad_assigned_distance_m": 22512.9
     },
     {
       "circuit": "mexico",
@@ -246,8 +253,9 @@
       },
       "strict_family1_share_pct": 52.34,
       "broad_family1_share_pct": 49.24,
-      "eligible_distance_m": 9926.7,
-      "strict_assigned_distance_m": 11903.4
+      "eligible_distance_m": 24594.1,
+      "strict_assigned_distance_m": 9926.7,
+      "broad_assigned_distance_m": 11903.4
     },
     {
       "circuit": "austin",
@@ -272,8 +280,9 @@
       },
       "strict_family1_share_pct": 38.47,
       "broad_family1_share_pct": 46.09,
-      "eligible_distance_m": 13504.1,
-      "strict_assigned_distance_m": 21447.3
+      "eligible_distance_m": 30853.5,
+      "strict_assigned_distance_m": 13504.1,
+      "broad_assigned_distance_m": 21447.3
     }
   ],
   "overlap_crosscheck_v178": [
