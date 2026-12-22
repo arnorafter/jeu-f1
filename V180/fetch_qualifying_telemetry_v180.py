@@ -91,6 +91,10 @@ class OpenF1Client:
                     raise RuntimeError(f"OpenF1 {endpoint}: HTTP {response.status_code}")
                 time.sleep(3 * (attempt + 1))
                 continue
+            if response.status_code == 422:
+                detail = response.text[:1200]
+                response.close()
+                raise RuntimeError(f"OpenF1 {endpoint} HTTP 422 for {params}: {detail}")
             response.raise_for_status()
             return response
         raise RuntimeError(f"OpenF1 {endpoint}: retries exhausted")
