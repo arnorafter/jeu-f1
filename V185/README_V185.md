@@ -36,3 +36,16 @@ Tests : PYTHONPATH=. pytest -q V185/test_align_openf1_gps_to_centerline_v185.py
 
 ## Gouvernance
 Aucune note des 18 pilotes du jeu, seconde, coefficient V4, règle sportive ou caractéristique Qualifications n'est modifiée.
+
+
+## Statut de revue (22/12/2026)
+
+Ce résultat reste exploratoire et n'est pas fusionné dans `main`. La densification améliore l'approximation numérique de la distance à la polyligne, mais ne crée aucune information géographique nouvelle. Les sources GeoJSON Abu Dhabi, Imola et Zandvoort restent non officielles et nécessitent une inspection visuelle/layout. Le passage numérique des seuils ne vaut donc pas validation définitive de ces trois géométries.
+
+Avant toute promotion :
+- comparer la recherche du plus proche voisin à une distance point-segment exacte ;
+- vérifier l'ordre et la couverture circulaire avec des cas tests ;
+- ajouter les tests et une CI reproductible ;
+- contrôler visuellement les layouts et documenter les sources.
+
+V185 ne valide pas les six volumes événementiels V178. Le verrou de reproduction V178 sur Canada, Japon et Autriche reste prioritaire. Aucun chiffre V185 ne doit être injecté dans le classeur de suivi ou la formule chronométrique avant revue.
