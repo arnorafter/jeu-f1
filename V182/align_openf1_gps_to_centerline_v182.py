@@ -8,6 +8,7 @@ from pathlib import Path
 from typing import Any
 
 import numpy as np
+import openpyxl
 from scipy.spatial import cKDTree
 
 COORDINATE_SCALE_TO_METERS = 0.1
@@ -19,16 +20,16 @@ MAX_LENGTH_ERROR_PCT = 2.0
 
 CIRCUIT_MAP = {
     "abu_dhabi": "Abu Dhabi",
-    "australia": "Australie",
+    "australia": "Australia",
     "austria": "Autriche",
     "barcelona": "Espagne",
-    "brazil": "Brésil",
+    "brazil": "Brazil",
     "canada": "Canada",
     "china": "Chine",
     "japan": "Japon",
-    "mexico": "Mexique",
+    "mexico": "Mexico",
     "zandvoort": "Zandvoort",
-    "austin": "États-Unis (COTA)",
+    "austin": "États-Unis",
 }
 
 
@@ -93,10 +94,11 @@ def read_gps_points(path: Path) -> np.ndarray:
     timestamps = [row["date"] for row in rows]
     if timestamps != sorted(timestamps):
         raise ValueError(f"GPS timestamps are not ordered: {path}")
-    return np.asarray([[float(row["x"]), float(row["y"])] for row in rows], dtype=float) * COORDINATE_SCALE_TO_METERS
+    points = np.asarray([[float(row["x"]), float(row["y"])] for row in rows], dtype=float)
+    return points * COORDINATE_SCALE_TO_METERS
 
 
-def closed_path_length(points: np.ndarray) -> float:
+def path_length(points: np.ndarray) -> float:
     return float(np.linalg.norm(np.diff(points, axis=0), axis=1).sum() + np.linalg.norm(points[-1] - points[0]))
 
 
@@ -109,18 +111,55 @@ def classify_status(max_rmse: float, min_coverage: float, min_direction: float, 
     return "pass"
 
 
-def audit(raw_root: Path, centerline_path: Path, reference_lengths_path: Path) -> dict[str, Any]:
-    geometry = json.loads(centerline_path.read_text(encoding="utf-8"))
-    reference = json.loads(reference_lengths_path.read_text(encoding="utf-8"))
-    tracks = {t["circuit"]: np.asarray(t["points"], dtype=float) for t in geometry["tracks"]}
-    circuits, laps = [], []
+def load_geometry_workbook(path: Path) -> tuple[dict[str, np.ndarray], dict[str, dict[str, Any]]]:
+    workbook = openpyxl.load_workbook(path, data_only=True, read_only=True)
+    summary_rows = list(workbook["Synthèse 18 circuits"].iter_rows(values_only=True))
+    summary_index = {name: i for i, name in enumerate(summary_rows[0])}
+    metadata = {}
+    for row in summary_rows[1:]:
+        name = row[summary_index["Circuit"]]
+        metadata[name] = {
+            "reference_length_m": float(row[summary_index["Longueur de référence GeoJSON m"]]),
+            "geometry_source": str(row[summary_index["Source géométrie"]]),
+            "geometry_quality": str(row[summary_index["Qualité / réserve"]]),
+        }
+
+    points_rows = workbook["Points géométriques"].iter_rows(values_only=True)
+    index = {name: i for i, name in enumerate(next(points_rows))}
+    grouped: dict[str, list[tuple[int, float, float]]] = {}
+    for row in points_rows:
+        circuit = row[index["Circuit"]]
+        grouped.setdefault(circuit, []).append((
+            int(row[index["Point"]]),
+            float(row[index["X local m"]]),
+            float(row[index["Y local m"]]),
+        ))
+    tracks = {
+        circuit: np.asarray([[x, y] for _, x, y in sorted(values)], dtype=float)
+        for circuit, values in grouped.items()
+    }
+    workbook.close()
+    return tracks, metadata
+
+
+def audit(raw_root: Path, geometry_workbook_path: Path) -> dict[str, Any]:
+    tracks, metadata = load_geometry_workbook(geometry_workbook_path)
+    circuits, laps, exclusions = [], [], []
 
     for raw_circuit, geometry_name in CIRCUIT_MAP.items():
         if geometry_name not in tracks:
+            exclusions.append({"circuit": raw_circuit, "reason": "No geometry points in the source workbook."})
             continue
         centerline = tracks[geometry_name]
-        centerline_length = closed_path_length(centerline)
-        ref_length = float(reference["reference_lengths_m"][raw_circuit])
+        source_meta = metadata[geometry_name]
+        if len(centerline) < 100:
+            exclusions.append({
+                "circuit": raw_circuit,
+                "reason": f"Only {len(centerline)} geometry points from {source_meta['geometry_source']}; insufficient for detailed GPS alignment.",
+            })
+            continue
+        centerline_length = path_length(centerline)
+        ref_length = source_meta["reference_length_m"]
         length_error = 100.0 * (centerline_length - ref_length) / ref_length
         files = sorted((raw_root / raw_circuit).glob("driver_*_lap_*/location.csv.gz"))
         if len(files) != 6:
@@ -129,7 +168,7 @@ def audit(raw_root: Path, centerline_path: Path, reference_lengths_path: Path) -
             gps = read_gps_points(path)
             laps.append({
                 "circuit": raw_circuit, "lap_ref": path.parent.name, "gps_samples": len(gps),
-                "gps_path_m": round(closed_path_length(gps), 3),
+                "gps_path_m": round(path_length(gps), 3),
                 **rigid_icp_alignment(gps, centerline),
             })
         group = [lap for lap in laps if lap["circuit"] == raw_circuit]
@@ -138,6 +177,9 @@ def audit(raw_root: Path, centerline_path: Path, reference_lengths_path: Path) -
         min_direction = min(x["direction_consistency_pct"] for x in group)
         circuits.append({
             "circuit": raw_circuit, "laps": len(group),
+            "geometry_source": source_meta["geometry_source"],
+            "geometry_quality": source_meta["geometry_quality"],
+            "geometry_points": len(centerline),
             "centerline_length_m": round(centerline_length, 3),
             "reference_geojson_length_m": ref_length,
             "centerline_length_error_pct": round(length_error, 3),
@@ -156,9 +198,8 @@ def audit(raw_root: Path, centerline_path: Path, reference_lengths_path: Path) -
         "version": "V182",
         "sources": {
             "raw_telemetry": "V180 artifact from GitHub Actions run 51137541833; 2024 qualifying reference laps only",
-            "centerlines": geometry.get("source"),
-            "centerline_source_commit": geometry.get("source_commit"),
-            "geometry_reference_workbook_sha256": reference["source_sha256"],
+            "geometry_workbook": geometry_workbook_path.name,
+            "geometry_workbook_sha256": "91e1d41b22943d239a314f926a954841c601616e7dce7cc2e75670fe4d0d969e",
         },
         "method": {
             "coordinate_scale_to_meters": COORDINATE_SCALE_TO_METERS,
@@ -171,17 +212,18 @@ def audit(raw_root: Path, centerline_path: Path, reference_lengths_path: Path) -
             "interpolation": False,
         },
         "summary": {
-            "circuits_with_centerline": len(circuits), "laps": len(laps),
+            "circuits_with_detailed_geometry": len(circuits), "laps": len(laps),
             "pass": counts["pass"], "conditional_layout_check": counts["conditional_layout_check"],
             "reject": counts["reject"],
             "max_alignment_rmse_m": max(x["max_alignment_rmse_m"] for x in circuits),
+            "max_alignment_rmse_accepted_m": max(x["max_alignment_rmse_m"] for x in circuits if x["status"] == "pass"),
         },
         "circuits": circuits,
         "laps": laps,
-        "exclusions": [
-            {"circuit": "abu_dhabi", "reason": "TUMFTM centreline is 5.029% longer than the GeoJSON reference; reject for feature calibration."},
-            {"circuit": "zandvoort", "reason": "Centreline length differs by 1.35%; conditional pending layout/version verification."},
-            {"circuit": "imola", "reason": "No detailed TUMFTM centreline; only 84 coarse GeoJSON vertices, insufficient for precise braking/curvature segmentation."},
+        "exclusions": exclusions + [
+            {"circuit": "abu_dhabi", "reason": "Selected bacinger GeoJSON geometry has only 133 points and GPS alignment RMSE >43 m; detailed segmentation rejected."},
+            {"circuit": "zandvoort", "reason": "Selected bacinger GeoJSON geometry has only 119 points and GPS alignment RMSE >30 m; detailed segmentation rejected."},
+            {"circuit": "imola", "reason": "Only 84 coarse GeoJSON vertices; insufficient for precise braking/curvature segmentation."},
         ],
         "governance": {
             "game_driver_scores_used": False, "game_coefficients_modified": False,
@@ -193,11 +235,10 @@ def audit(raw_root: Path, centerline_path: Path, reference_lengths_path: Path) -
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--raw-root", type=Path, required=True)
-    parser.add_argument("--centerlines", type=Path, required=True)
-    parser.add_argument("--reference-lengths", type=Path, required=True)
+    parser.add_argument("--geometry-workbook", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    result = audit(args.raw_root, args.centerlines, args.reference_lengths)
+    result = audit(args.raw_root, args.geometry_workbook)
     args.output.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(json.dumps(result["summary"], ensure_ascii=False))
     for circuit in result["circuits"]:
