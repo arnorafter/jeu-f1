@@ -203,3 +203,15 @@ Conclusion : le moteur historique exact n'est pas récupérable dans les branche
 - Il reste à comparer les conventions de dérivée sur timestamps irréguliers et à associer la fenêtre valide aux intervalles physiques plutôt qu'à des labels ponctuels.
 - Rapport : `V186/V186_BRAKING_SMOOTHING_EXPERIMENT_02.md` sur la branche V186.
 - Aucun changement des notes, coefficients V4, secondes pilote, règles sportives ou caractéristique Qualifications.
+
+
+### V186 — audit des drapeaux géométriques de traction (diagnostic 03, 22/12/2026)
+
+- Lecture directe des onglets `Portions successives` et `Méthode et limites` du classeur géométrique.
+- Le drapeau `Relance/traction présente` est une zone indicative géométrique de 120 m en aval de points de rayon <100 m ; le classeur précise qu'il ne s'agit pas d'une mesure d'accélérateur.
+- Le drapeau `Freinage présent` est une zone indicative géométrique de 160 m en amont de points de rayon <100 m ; ce n'est pas une mesure de freinage.
+- Comptages sur les trois témoins : Canada 85 portions (11 lentes, 26 moyennes, 52 marquées traction) ; Japon 101 (11, 32, 68) ; Autriche 69 (8, 19, 31).
+- Les fenêtres géométriques post-virage existent au Canada et au Japon. Cela ne contredit pas les zéros V178, qui sont des résultats télémétriques après conditions d'accélération/throttle et affectation exclusive.
+- Décision : ne pas utiliser les drapeaux traction comme labels de relance. Recalculer les fenêtres à partir de l'abscisse curviligne, puis évaluer l'accélération lissée et le throttle par intervalle physique.
+- Rapport : `V186/V186_ACCELERATION_GEOMETRY_AUDIT_03.md`.
+- Aucun volume d'accélération validé ; aucune modification des seuils V178, des notes pilotes, coefficients V4 ou règles. Qualifications hors périmètre.
