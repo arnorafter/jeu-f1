@@ -7,7 +7,7 @@ import numpy as np
 import openpyxl
 from V186.telemetry_geometry_pipeline_v186 import (
     align_closed_track, project_to_closed_centerline, unwrap_lap_distance,
-    synchronize_car_data_to_gps,
+    synchronize_car_data_to_gps_with_mask,
 )
 
 COORDINATE_SCALE_TO_METERS = 0.1
@@ -64,10 +64,11 @@ def audit(raw_root: Path, workbook_path: Path) -> dict:
             aligned, _ = align_closed_track(gps_xy, centerlines[geometry_name])
             wrapped, cross_track, _, track_length = project_to_closed_centerline(aligned, centerlines[geometry_name])
             distance, direction = unwrap_lap_distance(wrapped, track_length)
-            overlap = (car_t >= gps_t[0]) & (car_t <= gps_t[-1])
+            synchronized_s, overlap = synchronize_car_data_to_gps_with_mask(
+                car_t, gps_t, distance, max_gps_gap_s=0.75)
             if overlap.sum() < 0.98 * len(car_t):
-                raise ValueError(f"{folder}: less than 98% of car_data samples covered by GPS")
-            synchronized_s = synchronize_car_data_to_gps(car_t[overlap], gps_t, distance, max_gps_gap_s=1.0)
+                raise ValueError(f"{folder}: less than 98% of car_data samples covered by continuous GPS brackets")
+            synchronized_s = synchronized_s[overlap]
             laps.append({
                 "circuit": raw_circuit, "lap": folder, "gps_samples": len(gps), "car_samples": len(car),
                 "gps_coverage_pct": round(100 * distance[-1] / track_length, 3),
