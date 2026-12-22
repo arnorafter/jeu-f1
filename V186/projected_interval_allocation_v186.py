@@ -69,6 +69,12 @@ def classify_projected_intervals(timestamp_s: Iterable[float],
     excluded_gap_s = 0.0
     excluded_gps_intervals = 0
     window_valid_intervals = 0
+    brake_active_intervals = 0
+    braking_candidate_intervals = 0
+    positive_acceleration_intervals = 0
+    weighted_metrics = {key: {"acceleration": 0.0, "deceleration": 0.0,
+                              "throttle": 0.0, "speed": 0.0, "weight": 0.0}
+                        for key in FEATURES}
 
     for i, dt in enumerate(np.diff(t)):
         if dt <= 0 or dt > max_interval_gap_s:
@@ -94,6 +100,12 @@ def classify_projected_intervals(timestamp_s: Iterable[float],
         brake_active = bool(windows["brake_active"][i]) if valid_window else False
         deceleration = -acceleration if valid_window else 0.0
         interval_throttle = (throttle[i] + throttle[i+1]) / 2.0
+        if valid_window and brake_active:
+            brake_active_intervals += 1
+        if valid_window and brake_active and deceleration > 0:
+            braking_candidate_intervals += 1
+        if valid_window and acceleration > 0:
+            positive_acceleration_intervals += 1
 
         for piece in pieces:
             distance = float(piece["distance_m"])
@@ -139,16 +151,35 @@ def classify_projected_intervals(timestamp_s: Iterable[float],
                 totals[feature] += distance
                 counts[feature] += 1
                 classified_distance += distance
+                metrics = weighted_metrics[feature]
+                metrics["throttle"] += interval_throttle * distance
+                metrics["speed"] += mean_speed * distance
+                metrics["weight"] += distance
+                if valid_window:
+                    if feature in {"strong_braking", "medium_braking"}:
+                        metrics["deceleration"] += deceleration * distance
+                    else:
+                        metrics["acceleration"] += acceleration * distance
             elif not (out_candidate and relaunch_candidate):
                 pass
 
     if abs(sum(totals.values()) - classified_distance) > 0.01:
         raise ArithmeticError("six-feature allocation failed distance conservation")
+    feature_means = {}
+    for key, values in weighted_metrics.items():
+        weight = values["weight"]
+        feature_means[key] = {
+            "mean_acceleration_mps2": round(values["acceleration"] / weight, 4) if weight else 0.0,
+            "mean_deceleration_mps2": round(values["deceleration"] / weight, 4) if weight else 0.0,
+            "mean_throttle_pct": round(values["throttle"] / weight, 3) if weight else 0.0,
+            "mean_speed_kmh": round(values["speed"] / weight, 3) if weight else 0.0,
+        }
     return {
-        "version": "V186-projected-interval-allocation-0.2",
+        "version": "V186-projected-interval-allocation-0.3",
         "overlap_policy": overlap_policy,
         "feature_distance_m": {k: round(v, 3) for k, v in totals.items()},
         "feature_piece_count": counts,
+        "feature_means": feature_means,
         "valid_distance_m": round(total_valid_distance, 3),
         "classified_distance_m": round(classified_distance, 3),
         "unclassified_distance_m": round(total_valid_distance-classified_distance, 3),
@@ -156,6 +187,9 @@ def classify_projected_intervals(timestamp_s: Iterable[float],
         "relaunch_candidate_distance_m": round(relaunch_candidate_distance, 3),
         "ambiguous_overlap_distance_m": round(ambiguous_overlap_distance, 3),
         "window_valid_intervals": window_valid_intervals,
+        "brake_active_intervals": brake_active_intervals,
+        "braking_candidate_intervals": braking_candidate_intervals,
+        "positive_acceleration_intervals": positive_acceleration_intervals,
         "excluded_gap_s": round(excluded_gap_s, 3),
         "excluded_gps_intervals": excluded_gps_intervals,
         "historical_reproduction_status": "NOT_YET_REPRODUCED",
