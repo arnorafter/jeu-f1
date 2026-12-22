@@ -18,7 +18,7 @@ def run_scenario(overtake: bool):
     recorder = RaceProgressRecorderV158("Circuit test", 5000.0, CAR_IDS,
                                         provenance="SIMULATION_GENERATED")
     t = 8.0
-    while t <= 14.000001:
+    while t <= 15.000001:
         rows = []
         for car_id in CAR_IDS:
             if car_id == "CAR-01":
