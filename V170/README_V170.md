@@ -1,7 +1,12 @@
 # V170 — Inventaire télémétrie réelle et limites d'identification physique
 
+## Grille cible du jeu — priorité absolue
+La grille de référence du jeu reste celle des **18 pilotes V19**, répartis entre Ferrari, McLaren, Mercedes, Benetton, Williams et Red Bull. Les six pilotes de l'échantillon de télémétrie Australie 2024 ne sont que des références instrumentales pour vérifier les méthodes GPS/car_data ; ils ne sont jamais les pilotes du jeu.
+
+Les six caractéristiques directes du chronométrage pilote à préserver sont : performance freinage, maîtrise freinage, performance virage rapide, performance virage lent, performance accélération et maîtrise accélération. Leurs notes et les coefficients optimisés doivent provenir exclusivement des sources de calibration validées du projet ; aucune valeur n'est reconstituée à partir des pilotes 2024 ni inventée à partir des 12 notes générales V19. Le manifeste `game_roster_18_target_v170.json` fixe ce contrat.
+
 ## Périmètre audité
-V170 exploite les données OpenF1 déjà archivées dans le dépôt, sans inventer de nouveaux enregistrements :
+V170 audite un échantillon de télémétrie de référence, sans le confondre avec la grille du jeu. Les données OpenF1 déjà archivées dans le dépôt sont exploitées sans inventer de nouveaux enregistrements :
 - six tours de qualification Australie 2024, pilotes 1, 55, 11, 16, 4 et 81 ;
 - 284 à 295 échantillons car_data par tour (V145) ;
 - 1 809 positions Location GPS originales cumulées sur les mêmes six tours (V146) ;
