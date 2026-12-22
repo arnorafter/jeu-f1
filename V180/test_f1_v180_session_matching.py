@@ -1,0 +1,47 @@
+import unittest
+from V180.fetch_qualifying_telemetry_v180 import match_target, TARGETS
+
+
+class V180SessionMatchingTests(unittest.TestCase):
+    def test_austin_is_not_matched_from_country_only(self):
+        miami = {
+            "meeting_name": "Miami Grand Prix",
+            "location": "Miami",
+            "country_name": "United States",
+            "circuit_short_name": "Miami",
+        }
+        self.assertIsNone(match_target(miami))
+
+    def test_real_austin_is_matched(self):
+        austin = {
+            "meeting_name": "United States Grand Prix",
+            "location": "Austin",
+            "country_name": "United States",
+            "circuit_short_name": "americas",
+        }
+        self.assertEqual(match_target(austin), "Austin")
+
+    def test_twelve_target_circuits(self):
+        self.assertEqual(len(TARGETS), 12)
+
+    def test_known_2024_meetings_match(self):
+        fixtures = [
+            ({"meeting_name":"Abu Dhabi Grand Prix","location":"Abu Dhabi","circuit_short_name":"yas_marina"},"Abu Dhabi"),
+            ({"meeting_name":"Mexico City Grand Prix","location":"Mexico City","circuit_short_name":"rodriguez"},"Mexico"),
+            ({"meeting_name":"Canadian Grand Prix","location":"Montreal","circuit_short_name":"villeneuve"},"Canada"),
+            ({"meeting_name":"São Paulo Grand Prix","location":"São Paulo","circuit_short_name":"interlagos"},"Brazil"),
+            ({"meeting_name":"Australian Grand Prix","location":"Melbourne","circuit_short_name":"albert_park"},"Australia"),
+            ({"meeting_name":"Emilia Romagna Grand Prix","location":"Imola","circuit_short_name":"imola"},"Imola"),
+            ({"meeting_name":"Spanish Grand Prix","location":"Montmelo","circuit_short_name":"catalunya"},"Barcelona"),
+            ({"meeting_name":"Austrian Grand Prix","location":"Spielberg","circuit_short_name":"red_bull_ring"},"Austria"),
+            ({"meeting_name":"Dutch Grand Prix","location":"Zandvoort","circuit_short_name":"zandvoort"},"Zandvoort"),
+            ({"meeting_name":"Japanese Grand Prix","location":"Suzuka","circuit_short_name":"suzuka"},"Japan"),
+            ({"meeting_name":"Chinese Grand Prix","location":"Shanghai","circuit_short_name":"shanghai"},"China"),
+        ]
+        for session, expected in fixtures:
+            with self.subTest(expected=expected):
+                self.assertEqual(match_target(session), expected)
+
+
+if __name__ == "__main__":
+    unittest.main()
