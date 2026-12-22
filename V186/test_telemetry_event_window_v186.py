@@ -24,9 +24,8 @@ class IntervalCenteredWindowTests(unittest.TestCase):
     def test_gap_over_075_invalidates_windows_crossing_it(self):
         t = np.array([0, .2, .4, .6, .8, 1.0, 2.0, 2.2, 2.4, 2.6, 2.8])
         result = interval_centered_signals(t, np.full(len(t), 200.0), np.ones(len(t)))
-        self.assertFalse(result["window_valid"][4:7].any())
-        self.assertTrue(result["window_valid"][:3].all())
-        self.assertTrue(result["window_valid"][-2:].all())
+        self.assertEqual(result["window_valid"].tolist(),
+                         [False, True, True, True, False, False, False, True, True, False])
 
     def test_requires_strictly_increasing_timestamps(self):
         with self.assertRaisesRegex(ValueError, "strictly increasing"):
