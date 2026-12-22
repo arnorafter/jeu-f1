@@ -1,0 +1,75 @@
+# État central du chantier chronométrique des 18 pilotes
+
+**Mise à jour : 22 décembre 2026**  
+**Dépôt :** `arnorafter/jeu-f1`  
+**Branche de référence :** `main`  
+**Commit de main au contrôle :** `f5dc8be93c7d43cf99064e1c9bcfeb639f806974`
+
+Ce document est le point d'entrée de synchronisation. Les résultats expérimentaux restent dans leurs branches et PR respectives ; ils ne sont pas réputés intégrés à `main tant que leur PR n'est pas fusionnée.
+
+## Règles inviolables
+
+- Les pilotes 2024 sont des instruments de mesure uniquement, jamais les 18 pilotes du jeu.
+- Les six caractéristiques directes au chrono restent : performance freinage (FP), maîtrise freinage (FM), virage rapide (VR), virage lent (VL), performance accélération (AP), maîtrise accélération (AM).
+- Les notes et coefficients V4 gelés ne sont pas modifiés.
+- La formule V4 ne doit pas être recalculée tant que les quatre notes FP/FM/AP/AM de chaque pilote ne sont pas sourcées de manière traçable.
+- La caractéristique « Qualifications » du jeu n'est pas commencée. Elle ne pourra être abordée qu'après clôture et validation de ce chantier de données, segmentation et calibration.
+- Aucun volume exploratoire ne devient une donnée officielle du classeur ou de la formule sans reproduction des références, contrôles qualité et validation explicite.
+
+## État factuel consolidé
+
+| Sujet | État au 22/12/2026 | Référence |
+|---|---|---|
+| Géométrie candidate des 18 circuits | V174 : 1 455 portions, 15 901 points ; géométrie seule, pas une validation télémétrique | V174 sur main |
+| Alignement GPS V182 | 9 acceptés, 2 rejetés (Abu Dhabi, Zandvoort), Imola exclu pour densité initiale insuffisante ; 66 tours / 11 circuits contrôlés | V182 sur main, run 51150181919 réussi |
+| Base GPS/géométrie selon V178 + V182 | 13/18 circuits après dédoublonnage ; ce chiffre ne signifie pas que les six volumes événementiels sont validés sur 13 circuits | V178 + V182 |
+| Segmentation événementielle de référence | 7 circuits / 42 tours selon V178 | V178 sur main |
+| Reproduction du moteur V178 | BLOQUÉE : le prototype V183 ne reproduit pas les volumes de sortie de virage et relance sur Canada, Japon et Autriche | PR #41 |
+| Exposition physique par portions | Un audit distinct V183 annonce 9 circuits / 54 tours / 698 portions, conservation temporelle sur 54 tours ; il s'agit d'une base d'exposition et non de la validation des six catégories V178 | PR #42, branche dédiée |
+| Comparaison de définitions V177/V178 | Analyse exploratoire sur 9 circuits / 54 tours ; divergences persistantes pour les zones d'accélération | PR #40 |
+| Notes pilotes / coefficients V4 | Coefficients retrouvés ; quatre notes pilote FP/FM/AP/AM restent à sourcer ; pas de cumul final certifiable | fichier V183/driver_score_traceability_v183.md |
+| Hockenheim / Nürburgring | Géométries candidates seulement ; collecte FastF1 non acquise | PR #43 |
+| Abu Dhabi / Imola / Zandvoort | V185 exploratoire indique un alignement géométrique amélioré après densification, mais ne constitue pas une validation indépendante : la densification interpole les segments existants et ne crée pas d'information GPS nouvelle ; sources GeoJSON non officielles et qualité visuelle/layout à confirmer | branche V185, sans PR ni CI enregistrée |
+
+## Branches et demandes de fusion ouvertes
+
+| PR | Branche | État | Décision / réserve |
+|---|---|---|---|
+| [#43](https://github.com/arnorafter/jeu-f1/pull/43) | `v184-historical-circuit-geometry-telemetry` | Brouillon, non fusionnée | Géométries candidates + collecteur ; collecte de télémétrie échouée |
+| [#42](https://github.com/arnorafter/jeu-f1/pull/42) | `v183-nine-circuit-portion-exposure` | Brouillon, non fusionnée | Exposition par portions ; ne valide pas la segmentation événementielle six catégories |
+| [#41](https://github.com/arnorafter/jeu-f1/pull/41) | `v183-six-feature-reproduction-gate` | Brouillon, non fusionnée | Verrou de reproduction ; statut bloqué |
+| [#40](https://github.com/arnorafter/jeu-f1/pull/40) | `v183-six-feature-definition-comparison` | Brouillon, non fusionnée | Comparaison exploratoire ; divergences restantes |
+| [#34](https://github.com/arnorafter/jeu-f1/pull/34) | `v179-option-b-18-pilots-seven-gp` | Brouillon, non fusionnée | Notes provisoires exclues ; ne pas utiliser pour FP/FM/AP/AM |
+| [#1](https://github.com/arnorafter/jeu-f1/pull/1) | `dev/v116-practice-integration` | Brouillon, non fusionnée | Ancien chantier distinct ; ne pas confondre avec le chantier télémétrie pilote |
+
+## État de la branche V184 — collecte historique
+
+Commit actuel lors du contrôle : `e8f7f3547163682a84be86aae24bbbd04d8f9875`.
+
+Le run initial `51157357552` a uploadé un artefact, mais ses deux sessions sont en échec avec zéro tour sélectionné :
+- Hockenheim 2019 : `DataNotLoadedError`.
+- Nürburgring 2020 : `DataNotLoadedError`.
+
+Le workflow contenait `continue-on-error: true`, ce qui permettait à GitHub Actions de présenter le job comme réussi malgré l'échec du script. Cette option a été retirée. Les runs de contrôle sur le commit `e8f7f35` sont désormais explicitement en échec :
+- [51157949105](https://github.com/arnorafter/jeu-f1/actions/runs/51157949105) : failure.
+- [51157937977](https://github.com/arnorafter/jeu-f1/actions/runs/51157937977) : failure.
+
+L'audit complet est archivé dans [V184/collection_run_51157357552_audit.md](V184/collection_run_51157357552_audit.md). Ne pas compter les deux circuits comme collectés ni alignés.
+
+## V185 — branche de recherche non intégrée
+
+Branche : `v185-densified-centerline-alignment`, commit `08ba0738df3365c71f66e3cfd627a21280acea3e`. Pas de PR ouverte et aucun workflow CI enregistré au moment du contrôle.
+
+Le JSON V185 annonce 12 circuits / 72 tours passés. La méthode densifie les géométries par interpolation linéaire à 1 m et mesure la proximité des points GPS avec les sommets densifiés. Cette opération peut améliorer l'approximation numérique de la distance à la ligne, mais ne remplace pas une meilleure source géométrique et ne rend pas les 84 points initiaux d'Imola plus informatifs. Les géométries Abu Dhabi, Imola et Zandvoort sont explicitement d'origine GeoJSON non officielle dans le rapport. Le statut PASS du rapport est donc un résultat de méthode à auditer, pas une autorisation de déclarer les trois circuits validés. Cette branche doit être comparée et testée avant toute PR ou intégration.
+
+## Priorités de reprise
+
+1. Retrouver et rétablir le code algorithmique exact qui a produit les références V178 ; le fichier V178 sur main est un validateur de rapport, pas le moteur de segmentation.
+2. Reproduire les références V178 sur Canada, Japon et Autriche, notamment fenêtres de lissage, synchronisation temporelle, frontières de portions, priorité des événements et allocation des intervalles.
+3. Auditer séparément l'exposition physique V183 sur neuf circuits et le résultat exploratoire V185, sans les confondre avec les six volumes finaux.
+4. Réparer la collecte FastF1 V184 seulement après diagnostic de l'indisponibilité des endpoints/données ; exiger six tours valides par session et des flux car_data/position exploitables.
+5. Compléter les sources géométriques manquantes et contrôler layouts, qualité et provenance.
+6. Raccorder les six notes par pilote à des sources approuvées, sans inventer FP/FM/AP/AM.
+7. Recalculer les volumes et la calibration sur le périmètre complet uniquement après les gates précédents.
+
+**Aucun pourcentage global de progression n'est publié ici : les chantiers n'ont pas encore un dénominateur commun vérifié.**
