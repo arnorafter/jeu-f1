@@ -14,13 +14,14 @@ PORTIONS = [
 ]
 
 
-def run(s, speed, throttle=None, brake=None, rpm=None):
+def run(s, speed, throttle=None, brake=None, rpm=None, min_accel=0.0):
     n=len(s); t=np.arange(n)*.25
     return classify_projected_intervals(
         t, speed, throttle if throttle is not None else np.full(n, 20.),
         brake if brake is not None else np.zeros(n),
         rpm if rpm is not None else np.full(n, 10000.),
         s, PORTIONS, 900.0,
+        min_positive_acceleration_mps2=min_accel,
     )
 
 
@@ -46,7 +47,7 @@ class ProjectedIntervalAllocationTests(unittest.TestCase):
         s=np.linspace(170, 212, 9)
         t=np.arange(len(s))*.25
         speed=100+1.8*t
-        result=run(s, speed, throttle=np.full(len(s),100.))
+        result=run(s, speed, throttle=np.full(len(s),100.), min_accel=1.0)
         self.assertEqual(result["feature_distance_m"]["acceleration_out_corner"], 0)
         self.assertEqual(result["feature_distance_m"]["acceleration_relaunch"], 0)
 
