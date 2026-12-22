@@ -109,7 +109,7 @@ def build_circuit(
         raise ValueError(f"{circuit_name}: expected six distinct selected drivers")
 
     decoded: dict[tuple[int, int], tuple[list[tuple[float, float]], list[float]]] = {}
-    raw_laps: dict[tuple[int, int], list[dict[str, float | int]]] = {}
+    raw_laps: dict[tuple[int, int], dict[str, Any]] = {}
     for selected_lap in selected:
         driver = int(selected_lap["driver_number_2024_sample"])
         lap_number = int(selected_lap["lap_number"])
@@ -248,7 +248,7 @@ def build_circuit(
             "scale": float(alignment["scale"]),
         },
         "laps": lap_results,
-        "mean_category_exposures": category_summary,
+        "category_exposure_totals_six_laps": category_summary,
         "six_reference_driver_portion_comparison": comparison,
         "conclusion": {
             "all_six_laps_have_time_conserved_exposures": all(x["time_conserved"] for x in lap_results),
@@ -293,8 +293,15 @@ def build_report(raw_root: Path, inventory_path: Path, centerline_path: Path) ->
                 len({lap["driver_number_2024_reference"] for lap in circuit["laps"]}) == 6
                 for circuit in circuits.values()
             ),
-            "all_laps_have_projection_rmse_under_10m": all(
+            "all_laps_mean_projection_error_under_10m": all(
                 lap["gps_mean_projection_error_m"] < 10 for lap in laps
+            ),
+            "max_alignment_rmse_m": max(c["alignment"]["rmse_m"] for c in circuits.values()),
+            "max_gps_mean_projection_error_m": max(lap["gps_mean_projection_error_m"] for lap in laps),
+            "max_gps_max_projection_error_m": max(lap["gps_max_projection_error_m"] for lap in laps),
+            "min_telemetry_coverage_pct_of_official_lap": min(lap["telemetry_coverage_pct_of_official_lap"] for lap in laps),
+            "invalid_car_data_samples_excluded": sum(
+                circuit["conclusion"]["invalid_car_data_samples_excluded"] for circuit in circuits.values()
             ),
         },
         "circuits": circuits,
