@@ -1,0 +1,24 @@
+name: V186 reconstructed six-feature engine
+on:
+  pull_request:
+    paths:
+      - "V186/**"
+      - ".github/workflows/v186-reconstructed-six-feature-engine.yml"
+  push:
+    branches:
+      - "v186-reconstructed-six-feature-engine"
+    paths:
+      - "V186/**"
+      - ".github/workflows/v186-reconstructed-six-feature-engine.yml"
+jobs:
+  unit-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run reconstruction unit tests
+        env:
+          PYTHONPATH: .
+        run: python -m unittest V186.test_reconstructed_six_feature_engine_v186 -v
