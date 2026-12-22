@@ -287,3 +287,12 @@ Conclusion : le moteur historique exact n'est pas récupérable dans les branche
 - Résultat non conforme : sortie éligible 8,8–10,2 km par six tours au Canada/Japon alors que les références V178 sont à zéro pour ces circuits. Ce n'est pas une nouvelle mesure validée ; cela démontre que l'affectation des ancres/lissage/intervalle ne reproduit pas V178.
 - Détails : `V186/V186_ACCELERATION_INTERVAL_PROBE_10.md` et CSV associé. Aucun seuil ajusté, aucun volume promu.
 - Prochaine action : audit événementiel individuel, chaînage des ancres dans l'ordre du parcours, fenêtres traversant les limites, lissage et affectation des deux catégories. Aucune note pilote/coeff V4 modifiés ; Qualifications non commencée.
+
+
+### V186 — contrôle exact des masques et filtre d'accélération (diagnostic 11, 22/12/2026)
+
+- Masques géométriques circulaires recalculés à 0,25 m, depuis la fin de la portion lente/moyenne précédente, fenêtres limitées à 250 m / 120 m.
+- Par tour : Canada sortie 1 870,0 m, relance 1 987,8 m, intersection 1 539,8 m ; Japon 2 254,5 / 2 983,8 / 1 640,8 m ; Autriche 1 734,5 / 1 843,5 / 1 325,0 m.
+- La sonde télémétrique 10 retient encore presque toute la fenêtre comme accélération éligible. Le choix début/fin d'ancre n'explique pas les zéros sortie V178 Canada/Japon.
+- Le calcul gradient vitesse + moyenne glissante ne peut pas être assimilé au lissage V178 sans preuve. Ne pas modifier seuils ni arbitrer arbitrairement sortie/relance.
+- Rapport : `V186/V186_ACCELERATION_MASK_FILTER_AUDIT_11.md`. Aucune mesure promue, aucun coefficient/score pilote modifié, Qualifications non commencée.
