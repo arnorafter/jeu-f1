@@ -30,7 +30,7 @@ class V176SynchronizedOverlayTests(unittest.TestCase):
 
     def test_2024_samples_are_not_game_pilot_scores(self):
         self.assertFalse(self.data["scope"]["game_driver_scores_used"])
-        self.assertFalse(self.data["conclusion"]["no_2024_driver_used_as_game_driver"])
+        self.assertTrue(self.data["conclusion"]["no_2024_driver_used_as_game_driver"])
 
     def test_no_game_seconds_or_coefficients_are_changed(self):
         self.assertTrue(self.result["pilot_seconds_calculated"] is False)
