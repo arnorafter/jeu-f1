@@ -21,7 +21,6 @@ jobs:
         run: python -m pytest -q V184/test_*.py
       - name: Collect Hockenheim 2019 and Eifel 2020 qualifying streams
         id: collect
-        continue-on-error: true
         run: python V184/collect_historical_qualifying_v184.py --output-dir artifacts/v184_historical
       - name: Upload raw telemetry and collection report
         if: always()
