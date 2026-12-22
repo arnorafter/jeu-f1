@@ -1,0 +1,978 @@
+{
+  "version": "V178",
+  "sources": {
+    "geometry_workbook": "Calcul_geometrie_portions_18_circuits_v1.xlsx",
+    "geometry_sha256": "91e1d41b22943d239a314f926a954841c601616e7dce7cc2e75670fe4d0d969e",
+    "workbook_telemetry": "OpenF1_4_GP_2024_telemetrie.xlsx",
+    "workbook_telemetry_sha256": "d89f7c8e54ce52fa375432026928c88a6918b9f05c4f465253dd27a82b933e36",
+    "archive_telemetry": "DONNEES_F1_COMPLETES_RESULTATS.zip",
+    "archive_telemetry_sha256": "cf65f98ae2b3612ab066eace5baac57573531b94406449a5737bcf3a2f9a5d10"
+  },
+  "scope": {
+    "circuits": 7,
+    "laps": 42,
+    "laps_per_circuit": 6,
+    "circuit_names": [
+      "Bahrain",
+      "Silverstone",
+      "Spa",
+      "Canada",
+      "Japan",
+      "Monza",
+      "Austria"
+    ],
+    "source_year": 2024,
+    "sample_role": "Instrumentation only; 2024 drivers are not game drivers and do not provide game pilot scores.",
+    "game_roster": {
+      "teams": 6,
+      "drivers": 18
+    },
+    "game_scores_used": false
+  },
+  "method": {
+    "braking_threshold_source": "V177 fixed out-of-sample threshold; not retuned on the four added circuits.",
+    "strong_medium_threshold_mps2": 22.222222,
+    "strong_medium_split": "Positive smoothed deceleration while brake-active; top quartile from V177 calibration sample is strong braking, remaining positive deceleration is medium braking.",
+    "smoothing": "Centered approximately 1s speed window; accepted only for 0.75–1.25s windows with no internal telemetry gap >0.75s.",
+    "corner_categories": "Fast and slow corner labels from the geometry portion types; speed/throttle/acceleration measured from car_data.",
+    "acceleration_out_corner": "Positive smoothed acceleration and interval mean throttle ≥60% within 250m after the nearest previous slow-corner portion (radius class <80m).",
+    "acceleration_relaunch": "Positive smoothed acceleration and throttle ≥95% within 120m after the nearest previous medium-corner portion (radius class 80–250m).",
+    "allocation": "Each valid car_data interval is split across crossed physical portions in proportion to measured-speed distance and assigned at most once using braking → corner → acceleration priority.",
+    "limitations": [
+      "The braking threshold remains a relative calibration from a three-circuit sample; V178 tests generalization but does not validate it physically.",
+      "Acceleration-out and relaunch zones are candidate geometry/event definitions, not final game rules.",
+      "Canada and Japan have no eligible acceleration-out portions under the current 250m slow-corner-exit definition; this is reported as zero, not imputed.",
+      "Only seven of the 18 circuits have passed the synchronized raw GPS/car_data quality gate so far.",
+      "The family volume imbalance is diagnostic only; no normalization factor is applied."
+    ]
+  },
+  "global_summary": {
+    "threshold_mps2": 22.222222,
+    "total_laps": 42,
+    "total_car_data_distance_m": 225513.28,
+    "assigned_six_feature_distance_m": 140579.36,
+    "assigned_share_pct": 62.338,
+    "braking_candidate_intervals": 2587,
+    "feature_summary": {
+      "strong_braking": {
+        "distance_m": 9998.355,
+        "duration_s": 150.399,
+        "interval_count": 757,
+        "mean_deceleration_mps2": 29.6369,
+        "mean_acceleration_mps2": 0,
+        "mean_speed_kmh": 239.324,
+        "mean_throttle_pct": 12.01
+      },
+      "medium_braking": {
+        "distance_m": 17039.056,
+        "duration_s": 339.246,
+        "interval_count": 1830,
+        "mean_deceleration_mps2": 12.3818,
+        "mean_acceleration_mps2": 0,
+        "mean_speed_kmh": 180.815,
+        "mean_throttle_pct": 13.282
+      },
+      "fast_corner": {
+        "distance_m": 40658.969,
+        "duration_s": 590.284,
+        "interval_count": 3325,
+        "mean_deceleration_mps2": 0.1672,
+        "mean_acceleration_mps2": 4.2301,
+        "mean_speed_kmh": 247.969,
+        "mean_throttle_pct": 95.37
+      },
+      "slow_corner": {
+        "distance_m": 17615.157,
+        "duration_s": 461.676,
+        "interval_count": 2078,
+        "mean_deceleration_mps2": 1.4918,
+        "mean_acceleration_mps2": 2.4065,
+        "mean_speed_kmh": 137.357,
+        "mean_throttle_pct": 34.022
+      },
+      "acceleration_out_corner": {
+        "distance_m": 6069.987,
+        "duration_s": 79.62,
+        "interval_count": 334,
+        "mean_deceleration_mps2": 0,
+        "mean_acceleration_mps2": 4.1809,
+        "mean_speed_kmh": 274.454,
+        "mean_throttle_pct": 99.675
+      },
+      "acceleration_relaunch": {
+        "distance_m": 49197.836,
+        "duration_s": 690.36,
+        "interval_count": 2988,
+        "mean_deceleration_mps2": 0,
+        "mean_acceleration_mps2": 4.9131,
+        "mean_speed_kmh": 256.55,
+        "mean_throttle_pct": 99.175
+      }
+    },
+    "family_balance": {
+      "family_1_m": 33107.398,
+      "family_2_m": 107471.962,
+      "family_1_share_pct": 23.55068,
+      "family_2_share_pct": 76.44932,
+      "family_2_to_family_1_ratio": 3.24616,
+      "status": "DIAGNOSTIC_ONLY_NOT_APPLIED"
+    }
+  },
+  "circuits": [
+    {
+      "circuit": "Bahrain",
+      "alignment_rmse_m": 6.4218,
+      "mean_lap_coverage_pct": 97.634,
+      "total_car_data_distance_m": 31362.002,
+      "assigned_six_feature_share_pct": 68.03,
+      "category_summary": {
+        "strong_braking": {
+          "distance_m": 2131.468,
+          "duration_s": 33.439,
+          "mean_deceleration_mps2": 29.0151,
+          "mean_acceleration_mps2": 0,
+          "mean_speed_kmh": 229.471,
+          "mean_throttle_pct": 10.15
+        },
+        "medium_braking": {
+          "distance_m": 2539.441,
+          "duration_s": 54.484,
+          "mean_deceleration_mps2": 13.2799,
+          "mean_acceleration_mps2": 0,
+          "mean_speed_kmh": 167.792,
+          "mean_throttle_pct": 13.32
+        },
+        "fast_corner": {
+          "distance_m": 2552.325,
+          "duration_s": 45.546,
+          "mean_deceleration_mps2": 0.1405,
+          "mean_acceleration_mps2": 6.5752,
+          "mean_speed_kmh": 201.739,
+          "mean_throttle_pct": 92.606
+        },
+        "slow_corner": {
+          "distance_m": 2455.66,
+          "duration_s": 71.004,
+          "mean_deceleration_mps2": 1.376,
+          "mean_acceleration_mps2": 2.6565,
+          "mean_speed_kmh": 124.506,
+          "mean_throttle_pct": 32.331
+        },
+        "acceleration_out_corner": {
+          "distance_m": 2117.241,
+          "duration_s": 27.504,
+          "mean_deceleration_mps2": 0,
+          "mean_acceleration_mps2": 4.1817,
+          "mean_speed_kmh": 277.125,
+          "mean_throttle_pct": 99.724
+        },
+        "acceleration_relaunch": {
+          "distance_m": 9539.583,
+          "duration_s": 140.623,
+          "mean_deceleration_mps2": 0,
+          "mean_acceleration_mps2": 5.3283,
+          "mean_speed_kmh": 244.217,
+          "mean_throttle_pct": 99.551
+        }
+      },
+      "braking_candidate_intervals": 445,
+      "selected_laps": [
+        {
+          "driver_number_2024_sample": 16,
+          "lap_number": 12,
+          "official_lap_s": 89.165,
+          "gps_samples": 350,
+          "car_samples": 335,
+          "coverage_pct": 97.3016
+        },
+        {
+          "driver_number_2024_sample": 1,
+          "lap_number": 16,
+          "official_lap_s": 89.179,
+          "gps_samples": 354,
+          "car_samples": 344,
+          "coverage_pct": 98.1846
+        },
+        {
+          "driver_number_2024_sample": 63,
+          "lap_number": 16,
+          "official_lap_s": 89.485,
+          "gps_samples": 355,
+          "car_samples": 344,
+          "coverage_pct": 97.9393
+        },
+        {
+          "driver_number_2024_sample": 55,
+          "lap_number": 17,
+          "official_lap_s": 89.507,
+          "gps_samples": 345,
+          "car_samples": 347,
+          "coverage_pct": 98.1376
+        },
+        {
+          "driver_number_2024_sample": 11,
+          "lap_number": 16,
+          "official_lap_s": 89.537,
+          "gps_samples": 343,
+          "car_samples": 349,
+          "coverage_pct": 99.6247
+        },
+        {
+          "driver_number_2024_sample": 14,
+          "lap_number": 13,
+          "official_lap_s": 89.542,
+          "gps_samples": 343,
+          "car_samples": 344,
+          "coverage_pct": 94.6148
+        }
+      ],
+      "source_kind": "OpenF1_4_GP workbook",
+      "source_files": [
+        "Bahrain_Q_tours",
+        "Bahrain_Q_GPS",
+        "Bahrain_Q_car_data"
+      ],
+      "geometry_source": "TUMFTM centreline"
+    },
+    {
+      "circuit": "Silverstone",
+      "alignment_rmse_m": 5.4341,
+      "mean_lap_coverage_pct": 97.49,
+      "total_car_data_distance_m": 34103.57,
+      "assigned_six_feature_share_pct": 65.466,
+      "category_summary": {
+        "strong_braking": {
+          "distance_m": 724.039,
+          "duration_s": 10.837,
+          "mean_deceleration_mps2": 27.3276,
+          "mean_acceleration_mps2": 0,
+          "mean_speed_kmh": 240.522,
+          "mean_throttle_pct": 13.721
+        },
+        "medium_braking": {
+          "distance_m": 2380.796,
+          "duration_s": 44.722,
+          "mean_deceleration_mps2": 11.6304,
+          "mean_acceleration_mps2": 0,
+          "mean_speed_kmh": 191.648,
+          "mean_throttle_pct": 15.37
+        },
+        "fast_corner": {
+          "distance_m": 5642.061,
+          "duration_s": 79.73,
+          "mean_deceleration_mps2": 0.2415,
+          "mean_acceleration_mps2": 3.2309,
+          "mean_speed_kmh": 254.753,
+          "mean_throttle_pct": 95.921
+        },
+        "slow_corner": {
+          "distance_m": 3162.228,
+          "duration_s": 73.395,
+          "mean_deceleration_mps2": 1.3602,
+          "mean_acceleration_mps2": 3.0507,
+          "mean_speed_kmh": 155.107,
+          "mean_throttle_pct": 43.671
+        },
+        "acceleration_out_corner": {
+          "distance_m": 203.931,
+          "duration_s": 2.659,
+          "mean_deceleration_mps2": 0,
+          "mean_acceleration_mps2": 1.3128,
+          "mean_speed_kmh": 276.094,
+          "mean_throttle_pct": 99.642
+        },
+        "acceleration_relaunch": {
+          "distance_m": 10213.142,
+          "duration_s": 127.412,
+          "mean_deceleration_mps2": 0,
+          "mean_acceleration_mps2": 2.6241,
+          "mean_speed_kmh": 288.571,
+          "mean_throttle_pct": 99.652
+        }
+      },
+      "braking_candidate_intervals": 306,
+      "selected_laps": [
+        {
+          "driver_number_2024_sample": 63,
+          "lap_number": 25,
+          "official_lap_s": 85.819,
+          "gps_samples": 325,
+          "car_samples": 322,
+          "coverage_pct": 99.2787
+        },
+        {
+          "driver_number_2024_sample": 44,
+          "lap_number": 24,
+          "official_lap_s": 85.99,
+          "gps_samples": 329,
+          "car_samples": 333,
+          "coverage_pct": 98.1509
+        },
+        {
+          "driver_number_2024_sample": 4,
+          "lap_number": 19,
+          "official_lap_s": 86.03,
+          "gps_samples": 329,
+          "car_samples": 320,
+          "coverage_pct": 96.3861
+        },
+        {
+          "driver_number_2024_sample": 1,
+          "lap_number": 23,
+          "official_lap_s": 86.203,
+          "gps_samples": 330,
+          "car_samples": 325,
+          "coverage_pct": 97.724
+        },
+        {
+          "driver_number_2024_sample": 81,
+          "lap_number": 20,
+          "official_lap_s": 86.237,
+          "gps_samples": 331,
+          "car_samples": 322,
+          "coverage_pct": 94.9476
+        },
+        {
+          "driver_number_2024_sample": 27,
+          "lap_number": 16,
+          "official_lap_s": 86.338,
+          "gps_samples": 330,
+          "car_samples": 325,
+          "coverage_pct": 98.4503
+        }
+      ],
+      "source_kind": "OpenF1_4_GP workbook",
+      "source_files": [
+        "Silverstone_Q_tours",
+        "Silverstone_Q_GPS",
+        "Silverstone_Q_car_data"
+      ],
+      "geometry_source": "TUMFTM centreline"
+    },
+    {
+      "circuit": "Spa",
+      "alignment_rmse_m": 4.9265,
+      "mean_lap_coverage_pct": 97.608,
+      "total_car_data_distance_m": 40772.159,
+      "assigned_six_feature_share_pct": 61.292,
+      "category_summary": {
+        "strong_braking": {
+          "distance_m": 1508.767,
+          "duration_s": 22.642,
+          "mean_deceleration_mps2": 27.059,
+          "mean_acceleration_mps2": 0,
+          "mean_speed_kmh": 239.889,
+          "mean_throttle_pct": 10.18
+        },
+        "medium_braking": {
+          "distance_m": 3459.883,
+          "duration_s": 74.24,
+          "mean_deceleration_mps2": 11.7319,
+          "mean_acceleration_mps2": 0,
+          "mean_speed_kmh": 167.775,
+          "mean_throttle_pct": 9.57
+        },
+        "fast_corner": {
+          "distance_m": 8909.465,
+          "duration_s": 126.843,
+          "mean_deceleration_mps2": 0.0993,
+          "mean_acceleration_mps2": 3.4018,
+          "mean_speed_kmh": 252.864,
+          "mean_throttle_pct": 92.374
+        },
+        "slow_corner": {
+          "distance_m": 3125.337,
+          "duration_s": 96.154,
+          "mean_deceleration_mps2": 1.4152,
+          "mean_acceleration_mps2": 1.13,
+          "mean_speed_kmh": 117.012,
+          "mean_throttle_pct": 21.185
+        },
+        "acceleration_out_corner": {
+          "distance_m": 1933.476,
+          "duration_s": 25.949,
+          "mean_deceleration_mps2": 0,
+          "mean_acceleration_mps2": 4.0712,
+          "mean_speed_kmh": 268.243,
+          "mean_throttle_pct": 99.489
+        },
+        "acceleration_relaunch": {
+          "distance_m": 6053.113,
+          "duration_s": 93.338,
+          "mean_deceleration_mps2": 0,
+          "mean_acceleration_mps2": 6.1858,
+          "mean_speed_kmh": 233.465,
+          "mean_throttle_pct": 97.14
+        }
+      },
+      "braking_candidate_intervals": 478,
+      "selected_laps": [
+        {
+          "driver_number_2024_sample": 1,
+          "lap_number": 17,
+          "official_lap_s": 113.159,
+          "gps_samples": 422,
+          "car_samples": 420,
+          "coverage_pct": 97.2437
+        },
+        {
+          "driver_number_2024_sample": 16,
+          "lap_number": 21,
+          "official_lap_s": 113.754,
+          "gps_samples": 443,
+          "car_samples": 418,
+          "coverage_pct": 95.6107
+        },
+        {
+          "driver_number_2024_sample": 11,
+          "lap_number": 18,
+          "official_lap_s": 113.765,
+          "gps_samples": 424,
+          "car_samples": 417,
+          "coverage_pct": 97.0421
+        },
+        {
+          "driver_number_2024_sample": 44,
+          "lap_number": 20,
+          "official_lap_s": 113.835,
+          "gps_samples": 429,
+          "car_samples": 424,
+          "coverage_pct": 97.123
+        },
+        {
+          "driver_number_2024_sample": 4,
+          "lap_number": 22,
+          "official_lap_s": 113.981,
+          "gps_samples": 436,
+          "car_samples": 430,
+          "coverage_pct": 99.3499
+        },
+        {
+          "driver_number_2024_sample": 81,
+          "lap_number": 18,
+          "official_lap_s": 114.027,
+          "gps_samples": 445,
+          "car_samples": 427,
+          "coverage_pct": 99.2756
+        }
+      ],
+      "source_kind": "OpenF1_4_GP workbook",
+      "source_files": [
+        "Spa_Q_tours",
+        "Spa_Q_GPS",
+        "Spa_Q_car_data"
+      ],
+      "geometry_source": "TUMFTM centreline"
+    },
+    {
+      "circuit": "Canada",
+      "alignment_rmse_m": 4.5857,
+      "mean_lap_coverage_pct": 98.533,
+      "total_car_data_distance_m": 25481.219,
+      "assigned_six_feature_share_pct": 68.988,
+      "category_summary": {
+        "strong_braking": {
+          "distance_m": 2136.443,
+          "duration_s": 32.403,
+          "mean_deceleration_mps2": 29.9031,
+          "mean_acceleration_mps2": 0,
+          "mean_speed_kmh": 237.361,
+          "mean_throttle_pct": 13.061
+        },
+        "medium_braking": {
+          "distance_m": 1833.672,
+          "duration_s": 43.6,
+          "mean_deceleration_mps2": 12.1809,
+          "mean_acceleration_mps2": 0,
+          "mean_speed_kmh": 151.404,
+          "mean_throttle_pct": 7.647
+        },
+        "fast_corner": {
+          "distance_m": 5355.577,
+          "duration_s": 78.027,
+          "mean_deceleration_mps2": 0.3106,
+          "mean_acceleration_mps2": 4.5122,
+          "mean_speed_kmh": 247.094,
+          "mean_throttle_pct": 97.337
+        },
+        "slow_corner": {
+          "distance_m": 2268.699,
+          "duration_s": 68.544,
+          "mean_deceleration_mps2": 0.9045,
+          "mean_acceleration_mps2": 4.5966,
+          "mean_speed_kmh": 119.154,
+          "mean_throttle_pct": 41.52
+        },
+        "acceleration_out_corner": {
+          "distance_m": 0,
+          "duration_s": 0,
+          "mean_deceleration_mps2": 0,
+          "mean_acceleration_mps2": 0,
+          "mean_speed_kmh": 0,
+          "mean_throttle_pct": 0
+        },
+        "acceleration_relaunch": {
+          "distance_m": 5984.688,
+          "duration_s": 87.468,
+          "mean_deceleration_mps2": 0,
+          "mean_acceleration_mps2": 6.0172,
+          "mean_speed_kmh": 246.317,
+          "mean_throttle_pct": 99.785
+        }
+      },
+      "braking_candidate_intervals": 413,
+      "selected_laps": [
+        {
+          "driver_number_2024_sample": 63,
+          "lap_number": 19,
+          "official_lap_s": 71.742,
+          "gps_samples": 276,
+          "car_samples": 277,
+          "coverage_pct": 98.7441
+        },
+        {
+          "driver_number_2024_sample": 44,
+          "lap_number": 19,
+          "official_lap_s": 71.979,
+          "gps_samples": 274,
+          "car_samples": 278,
+          "coverage_pct": 98.9191
+        },
+        {
+          "driver_number_2024_sample": 1,
+          "lap_number": 26,
+          "official_lap_s": 72,
+          "gps_samples": 286,
+          "car_samples": 273,
+          "coverage_pct": 97.5014
+        },
+        {
+          "driver_number_2024_sample": 4,
+          "lap_number": 22,
+          "official_lap_s": 72.021,
+          "gps_samples": 280,
+          "car_samples": 267,
+          "coverage_pct": 99.2488
+        },
+        {
+          "driver_number_2024_sample": 81,
+          "lap_number": 26,
+          "official_lap_s": 72.103,
+          "gps_samples": 279,
+          "car_samples": 273,
+          "coverage_pct": 99.1373
+        },
+        {
+          "driver_number_2024_sample": 3,
+          "lap_number": 24,
+          "official_lap_s": 72.178,
+          "gps_samples": 280,
+          "car_samples": 274,
+          "coverage_pct": 97.6489
+        }
+      ],
+      "source_kind": "DONNEES_F1_COMPLETES_RESULTATS archive",
+      "source_files": [
+        "DONNEES_F1_COMPLETES/2024/canada/qualifying/laps.csv.gz",
+        "DONNEES_F1_COMPLETES/2024/canada/qualifying/location.csv.gz",
+        "DONNEES_F1_COMPLETES/2024/canada/qualifying/car_data.csv.gz"
+      ],
+      "geometry_source": "TUMFTM centreline"
+    },
+    {
+      "circuit": "Japan",
+      "alignment_rmse_m": 3.313,
+      "mean_lap_coverage_pct": 98.383,
+      "total_car_data_distance_m": 34075.528,
+      "assigned_six_feature_share_pct": 50.761,
+      "category_summary": {
+        "strong_braking": {
+          "distance_m": 763.015,
+          "duration_s": 12.398,
+          "mean_deceleration_mps2": 28.7644,
+          "mean_acceleration_mps2": 0,
+          "mean_speed_kmh": 221.556,
+          "mean_throttle_pct": 8.199
+        },
+        "medium_braking": {
+          "distance_m": 2851.021,
+          "duration_s": 49.841,
+          "mean_deceleration_mps2": 12.5218,
+          "mean_acceleration_mps2": 0,
+          "mean_speed_kmh": 205.928,
+          "mean_throttle_pct": 18.622
+        },
+        "fast_corner": {
+          "distance_m": 7373.436,
+          "duration_s": 103.326,
+          "mean_deceleration_mps2": 0.2042,
+          "mean_acceleration_mps2": 3.3019,
+          "mean_speed_kmh": 256.9,
+          "mean_throttle_pct": 97.299
+        },
+        "slow_corner": {
+          "distance_m": 2733.884,
+          "duration_s": 65.632,
+          "mean_deceleration_mps2": 1.8659,
+          "mean_acceleration_mps2": 2.1299,
+          "mean_speed_kmh": 149.957,
+          "mean_throttle_pct": 35.669
+        },
+        "acceleration_out_corner": {
+          "distance_m": 0,
+          "duration_s": 0,
+          "mean_deceleration_mps2": 0,
+          "mean_acceleration_mps2": 0,
+          "mean_speed_kmh": 0,
+          "mean_throttle_pct": 0
+        },
+        "acceleration_relaunch": {
+          "distance_m": 3575.656,
+          "duration_s": 55.338,
+          "mean_deceleration_mps2": 0,
+          "mean_acceleration_mps2": 6.0294,
+          "mean_speed_kmh": 232.615,
+          "mean_throttle_pct": 99.021
+        }
+      },
+      "braking_candidate_intervals": 339,
+      "selected_laps": [
+        {
+          "driver_number_2024_sample": 1,
+          "lap_number": 11,
+          "official_lap_s": 88.197,
+          "gps_samples": 341,
+          "car_samples": 344,
+          "coverage_pct": 99.3231
+        },
+        {
+          "driver_number_2024_sample": 11,
+          "lap_number": 11,
+          "official_lap_s": 88.263,
+          "gps_samples": 345,
+          "car_samples": 346,
+          "coverage_pct": 99.6125
+        },
+        {
+          "driver_number_2024_sample": 4,
+          "lap_number": 9,
+          "official_lap_s": 88.489,
+          "gps_samples": 351,
+          "car_samples": 339,
+          "coverage_pct": 97.1872
+        },
+        {
+          "driver_number_2024_sample": 55,
+          "lap_number": 8,
+          "official_lap_s": 88.682,
+          "gps_samples": 348,
+          "car_samples": 344,
+          "coverage_pct": 96.66
+        },
+        {
+          "driver_number_2024_sample": 14,
+          "lap_number": 11,
+          "official_lap_s": 88.686,
+          "gps_samples": 346,
+          "car_samples": 339,
+          "coverage_pct": 99.2265
+        },
+        {
+          "driver_number_2024_sample": 81,
+          "lap_number": 8,
+          "official_lap_s": 88.76,
+          "gps_samples": 354,
+          "car_samples": 345,
+          "coverage_pct": 98.2875
+        }
+      ],
+      "source_kind": "DONNEES_F1_COMPLETES_RESULTATS archive",
+      "source_files": [
+        "DONNEES_F1_COMPLETES/2024/japan/qualifying/laps.csv.gz",
+        "DONNEES_F1_COMPLETES/2024/japan/qualifying/location.csv.gz",
+        "DONNEES_F1_COMPLETES/2024/japan/qualifying/car_data.csv.gz"
+      ],
+      "geometry_source": "TUMFTM centreline"
+    },
+    {
+      "circuit": "Monza",
+      "alignment_rmse_m": 3.8339,
+      "mean_lap_coverage_pct": 99.119,
+      "total_car_data_distance_m": 34216.106,
+      "assigned_six_feature_share_pct": 59.971,
+      "category_summary": {
+        "strong_braking": {
+          "distance_m": 1511.442,
+          "duration_s": 20.8,
+          "mean_deceleration_mps2": 32.4698,
+          "mean_acceleration_mps2": 0,
+          "mean_speed_kmh": 261.596,
+          "mean_throttle_pct": 15.108
+        },
+        "medium_braking": {
+          "distance_m": 2026.072,
+          "duration_s": 36.356,
+          "mean_deceleration_mps2": 13.1154,
+          "mean_acceleration_mps2": 0,
+          "mean_speed_kmh": 200.623,
+          "mean_throttle_pct": 14.639
+        },
+        "fast_corner": {
+          "distance_m": 5983.055,
+          "duration_s": 83.737,
+          "mean_deceleration_mps2": 0.0353,
+          "mean_acceleration_mps2": 5.0038,
+          "mean_speed_kmh": 257.222,
+          "mean_throttle_pct": 96.717
+        },
+        "slow_corner": {
+          "distance_m": 1715.831,
+          "duration_s": 40.259,
+          "mean_deceleration_mps2": 1.5368,
+          "mean_acceleration_mps2": 1.6802,
+          "mean_speed_kmh": 153.43,
+          "mean_throttle_pct": 35.067
+        },
+        "acceleration_out_corner": {
+          "distance_m": 481.542,
+          "duration_s": 6.871,
+          "mean_deceleration_mps2": 0,
+          "mean_acceleration_mps2": 5.9814,
+          "mean_speed_kmh": 252.287,
+          "mean_throttle_pct": 99.699
+        },
+        "acceleration_relaunch": {
+          "distance_m": 8801.909,
+          "duration_s": 115.668,
+          "mean_deceleration_mps2": 0,
+          "mean_acceleration_mps2": 4.4528,
+          "mean_speed_kmh": 273.947,
+          "mean_throttle_pct": 99.242
+        }
+      },
+      "braking_candidate_intervals": 318,
+      "selected_laps": [
+        {
+          "driver_number_2024_sample": 4,
+          "lap_number": 11,
+          "official_lap_s": 79.327,
+          "gps_samples": 320,
+          "car_samples": 306,
+          "coverage_pct": 99.2348
+        },
+        {
+          "driver_number_2024_sample": 81,
+          "lap_number": 15,
+          "official_lap_s": 79.436,
+          "gps_samples": 308,
+          "car_samples": 298,
+          "coverage_pct": 97.841
+        },
+        {
+          "driver_number_2024_sample": 63,
+          "lap_number": 17,
+          "official_lap_s": 79.44,
+          "gps_samples": 318,
+          "car_samples": 314,
+          "coverage_pct": 99.4474
+        },
+        {
+          "driver_number_2024_sample": 16,
+          "lap_number": 20,
+          "official_lap_s": 79.461,
+          "gps_samples": 321,
+          "car_samples": 315,
+          "coverage_pct": 99.3695
+        },
+        {
+          "driver_number_2024_sample": 55,
+          "lap_number": 17,
+          "official_lap_s": 79.467,
+          "gps_samples": 320,
+          "car_samples": 315,
+          "coverage_pct": 99.4627
+        },
+        {
+          "driver_number_2024_sample": 44,
+          "lap_number": 17,
+          "official_lap_s": 79.513,
+          "gps_samples": 318,
+          "car_samples": 312,
+          "coverage_pct": 99.3561
+        }
+      ],
+      "source_kind": "DONNEES_F1_COMPLETES_RESULTATS archive",
+      "source_files": [
+        "DONNEES_F1_COMPLETES/2024/monza/qualifying/laps.csv.gz",
+        "DONNEES_F1_COMPLETES/2024/monza/qualifying/location.csv.gz",
+        "DONNEES_F1_COMPLETES/2024/monza/qualifying/car_data.csv.gz"
+      ],
+      "geometry_source": "TUMFTM centreline"
+    },
+    {
+      "circuit": "Austria",
+      "alignment_rmse_m": 4.2709,
+      "mean_lap_coverage_pct": 99.101,
+      "total_car_data_distance_m": 25502.697,
+      "assigned_six_feature_share_pct": 64.822,
+      "category_summary": {
+        "strong_braking": {
+          "distance_m": 1223.181,
+          "duration_s": 17.88,
+          "mean_deceleration_mps2": 32.2913,
+          "mean_acceleration_mps2": 0,
+          "mean_speed_kmh": 246.278,
+          "mean_throttle_pct": 13.906
+        },
+        "medium_braking": {
+          "distance_m": 1948.171,
+          "duration_s": 36.003,
+          "mean_deceleration_mps2": 12.6048,
+          "mean_acceleration_mps2": 0,
+          "mean_speed_kmh": 194.801,
+          "mean_throttle_pct": 16.347
+        },
+        "fast_corner": {
+          "distance_m": 4843.05,
+          "duration_s": 73.076,
+          "mean_deceleration_mps2": 0.1666,
+          "mean_acceleration_mps2": 5.4209,
+          "mean_speed_kmh": 238.587,
+          "mean_throttle_pct": 95.325
+        },
+        "slow_corner": {
+          "distance_m": 2153.519,
+          "duration_s": 46.687,
+          "mean_deceleration_mps2": 2.3297,
+          "mean_acceleration_mps2": 1.4424,
+          "mean_speed_kmh": 166.055,
+          "mean_throttle_pct": 33.634
+        },
+        "acceleration_out_corner": {
+          "distance_m": 1333.795,
+          "duration_s": 16.637,
+          "mean_deceleration_mps2": 0,
+          "mean_acceleration_mps2": 4.0653,
+          "mean_speed_kmh": 288.617,
+          "mean_throttle_pct": 99.878
+        },
+        "acceleration_relaunch": {
+          "distance_m": 5029.746,
+          "duration_s": 70.513,
+          "mean_deceleration_mps2": 0,
+          "mean_acceleration_mps2": 5.0461,
+          "mean_speed_kmh": 256.79,
+          "mean_throttle_pct": 99.512
+        }
+      },
+      "braking_candidate_intervals": 288,
+      "selected_laps": [
+        {
+          "driver_number_2024_sample": 1,
+          "lap_number": 17,
+          "official_lap_s": 64.314,
+          "gps_samples": 255,
+          "car_samples": 240,
+          "coverage_pct": 98.952
+        },
+        {
+          "driver_number_2024_sample": 4,
+          "lap_number": 19,
+          "official_lap_s": 64.718,
+          "gps_samples": 253,
+          "car_samples": 249,
+          "coverage_pct": 98.8288
+        },
+        {
+          "driver_number_2024_sample": 81,
+          "lap_number": 16,
+          "official_lap_s": 64.786,
+          "gps_samples": 254,
+          "car_samples": 247,
+          "coverage_pct": 99.3425
+        },
+        {
+          "driver_number_2024_sample": 63,
+          "lap_number": 17,
+          "official_lap_s": 64.84,
+          "gps_samples": 256,
+          "car_samples": 255,
+          "coverage_pct": 99.0746
+        },
+        {
+          "driver_number_2024_sample": 55,
+          "lap_number": 17,
+          "official_lap_s": 64.851,
+          "gps_samples": 254,
+          "car_samples": 249,
+          "coverage_pct": 99.5513
+        },
+        {
+          "driver_number_2024_sample": 44,
+          "lap_number": 17,
+          "official_lap_s": 64.903,
+          "gps_samples": 253,
+          "car_samples": 254,
+          "coverage_pct": 98.8552
+        }
+      ],
+      "source_kind": "DONNEES_F1_COMPLETES_RESULTATS archive",
+      "source_files": [
+        "DONNEES_F1_COMPLETES/2024/austria/qualifying/laps.csv.gz",
+        "DONNEES_F1_COMPLETES/2024/austria/qualifying/location.csv.gz",
+        "DONNEES_F1_COMPLETES/2024/austria/qualifying/car_data.csv.gz"
+      ],
+      "geometry_source": "TUMFTM centreline"
+    }
+  ],
+  "exclusions": [
+    {
+      "circuit": "Abu Dhabi",
+      "status": "excluded_alignment",
+      "alignment_rmse_m": 81.959,
+      "reason": "Geometry alignment too poor with the available circuit geometry source."
+    },
+    {
+      "circuit": "Imola",
+      "status": "excluded_alignment",
+      "alignment_rmse_m": 88.67,
+      "reason": "Geometry alignment too poor with the available circuit geometry source."
+    },
+    {
+      "circuit": "Spain/Barcelona",
+      "status": "excluded_alignment",
+      "alignment_rmse_m": 10.972,
+      "reason": "Above the current 10m alignment acceptance gate."
+    },
+    {
+      "circuit": "Austin-labelled archive folder",
+      "status": "excluded_wrong_meeting",
+      "reason": "Session metadata identifies Miami, not COTA."
+    },
+    {
+      "circuit": "Brazil",
+      "status": "excluded_session_mismatch",
+      "reason": "Raw car_data/location available in the archive are from the sprint session, not qualifying."
+    },
+    {
+      "circuit": "Mexico, China, Zandvoort, Australia",
+      "status": "raw_car_data_missing",
+      "reason": "The available archive does not contain qualifying car_data for these circuits; no values are imputed."
+    },
+    {
+      "circuit": "Hockenheim, Nürburgring",
+      "status": "no_continuous_telemetry",
+      "reason": "No qualifying GPS/car_data stream available in the current source set."
+    }
+  ],
+  "governance": {
+    "pilot_seconds_calculated": false,
+    "game_driver_scores_inferred": false,
+    "coefficients_modified": false,
+    "game_rules_modified": false,
+    "2024_drivers_used_as_game_drivers": false,
+    "family_normalization_applied": false,
+    "acceleration_zone_rules_validated": false,
+    "note": "V178 is a seven-circuit research validation. It does not produce pilot seconds or change the frozen formula."
+  }
+}
