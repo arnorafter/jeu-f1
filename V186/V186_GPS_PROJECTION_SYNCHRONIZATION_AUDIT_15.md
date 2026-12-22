@@ -8,13 +8,13 @@ Les 18 tours témoins V178 du Canada, du Japon et de l'Autriche ont été retrai
 
 | Circuit | Tours | RMSE transversal maximal | P95 transversal maximal | Couverture GPS minimale | car_data couvert minimal |
 |---|---:|---:|---:|---:|---:|
-| Canada | 6/6 | 3,071 m | 6,910 m | 98,889 % | 99,270 % |
-| Japon | 6/6 | 1,815 m | 4,005 m | 99,394 % | 99,410 % |
+| Canada | 6/6 | 3,071 m | 6,910 m | 98,889 % | 98,540 % |
+| Japon | 6/6 | 1,815 m | 4,005 m | 99,394 % | 99,115 % |
 | Autriche | 6/6 | 4,013 m | 7,682 m | 98,997 % | 98,750 % |
 
 - 18/18 trajectoires progressent dans le même sens après détection automatique du sens.
-- Les timestamps GPS restent ordonnés ; le plus grand intervalle observé est inférieur à 1 seconde.
-- La distance curviligne a été interpolée sur les timestamps car_data uniquement dans la plage réellement couverte par le GPS.
+- Les timestamps GPS restent ordonnés. Les échantillons car_data dans les trous GPS supérieurs à 0,75 s sont exclus, conformément à la règle V176/V177.
+- La distance curviligne a été interpolée sur les timestamps car_data uniquement lorsqu'ils sont encadrés par des points GPS avec un trou ≤0,75 s.
 - Aucun extrapolant GPS n'a été ajouté.
 
 ## Méthode exécutée
