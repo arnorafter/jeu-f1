@@ -42,8 +42,8 @@ def classify_projected_intervals(timestamp_s: Iterable[float],
         raise ValueError("telemetry arrays must be finite")
     if np.any(np.diff(t) <= 0):
         raise ValueError("timestamps must be strictly increasing")
-    if np.any((throttle < 0) | (throttle > 100)) or np.any(brake_values < 0):
-        raise ValueError("throttle must be in [0,100] and brake non-negative")
+    if np.any((throttle < 0) | (throttle > 110)) or np.any(brake_values < 0):
+        raise ValueError("throttle must be in [0,110] and brake non-negative")
     gps_ok = np.ones(n, dtype=bool) if gps_valid is None else np.asarray(list(gps_valid), dtype=bool)
     if len(gps_ok) != n:
         raise ValueError("gps_valid must match the telemetry sample count")
