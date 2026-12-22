@@ -1,0 +1,20 @@
+name: V182 GPS centerline alignment audit
+on:
+  push:
+    branches: ["v182-gps-centerline-alignment-audit"]
+    paths:
+      - "V182/**"
+      - ".github/workflows/v182-gps-centerline-alignment-audit.yml"
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install numpy scipy openpyxl pytest
+      - name: Validate rigid alignment and geometry gates
+        env:
+          PYTHONPATH: V182
+        run: python -m pytest -q V182/test_align_openf1_gps_to_centerline_v182.py
