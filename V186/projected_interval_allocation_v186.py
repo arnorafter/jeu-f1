@@ -72,7 +72,8 @@ def classify_projected_intervals(timestamp_s: Iterable[float],
     brake_active_intervals = 0
     braking_candidate_intervals = 0
     positive_acceleration_intervals = 0
-    weighted_metrics = {key: {"acceleration": 0.0, "deceleration": 0.0,
+    weighted_metrics = {key: {"acceleration": 0.0, "acceleration_weight": 0.0,
+                              "deceleration": 0.0, "deceleration_weight": 0.0,
                               "throttle": 0.0, "speed": 0.0, "weight": 0.0}
                         for key in FEATURES}
 
@@ -158,8 +159,10 @@ def classify_projected_intervals(timestamp_s: Iterable[float],
                 if valid_window:
                     if feature in {"strong_braking", "medium_braking"}:
                         metrics["deceleration"] += deceleration * distance
+                        metrics["deceleration_weight"] += distance
                     else:
                         metrics["acceleration"] += acceleration * distance
+                        metrics["acceleration_weight"] += distance
             elif not (out_candidate and relaunch_candidate):
                 pass
 
@@ -169,8 +172,8 @@ def classify_projected_intervals(timestamp_s: Iterable[float],
     for key, values in weighted_metrics.items():
         weight = values["weight"]
         feature_means[key] = {
-            "mean_acceleration_mps2": round(values["acceleration"] / weight, 4) if weight else 0.0,
-            "mean_deceleration_mps2": round(values["deceleration"] / weight, 4) if weight else 0.0,
+            "mean_acceleration_mps2": round(values["acceleration"] / values["acceleration_weight"], 4) if values["acceleration_weight"] else 0.0,
+            "mean_deceleration_mps2": round(values["deceleration"] / values["deceleration_weight"], 4) if values["deceleration_weight"] else 0.0,
             "mean_throttle_pct": round(values["throttle"] / weight, 3) if weight else 0.0,
             "mean_speed_kmh": round(values["speed"] / weight, 3) if weight else 0.0,
         }
