@@ -84,3 +84,18 @@ Le JSON V185 annonce 12 circuits / 72 tours passés, mais la CI de la branche ac
 - V185 : workflow de tests en échec sur le commit de tête ; son rapport JSON pré-calculé n'est pas accepté comme résultat reproductible.
 - Les PR #40 à #44 restent ouvertes en brouillon. La PR #43 a une branche à réconcilier après les corrections de workflow ; aucune fusion automatique n'a été faite.
 - Le dépôt distant contient les commits de documentation et les branches de travail contrôlées. La synchronisation de dépôt ne signifie pas que les livrables non validés sont prêts à intégrer.
+
+
+## V186 — audit de traçabilité V177/V178 (22/12/2026)
+
+- Audit publié : [V186 — audit de traçabilité du moteur V177/V178](../V186/AUDIT_TRAÇABILITE_MOTEUR_V177_V178.md).
+- Les branches V145–V147 ont été retrouvées. Elles contiennent l'allocation temporelle des signaux car_data aux portions physiques, mais pas la segmentation événementielle six catégories.
+- Le code V177 présent sur main est un validateur de manifeste JSON, pas le moteur de calcul. V178 est également un validateur de rapport. Les méthodes sont décrites dans les README/manifeste, mais le programme ayant produit les distances de référence n'a pas encore été retrouvé.
+- Le calcul V183 est donc un prototype de reconstruction, non une reproduction démontrée du moteur d'origine.
+- Conséquence : le verrou de reproduction Canada/Japon/Autriche reste actif ; aucun volume exploratoire n'est promu.
+
+## Derniers contrôles CI et corrections
+
+- V185 : l'échec du run 51158527688 était dû à une dépendance CI manquante (`openpyxl`), pas à un échec numérique de l'algorithme. Le workflow a été corrigé sur la branche V185, commit `9d6a22f0c2e3d563cd52fe9c6fa8d2736e110b8a`. Runs 51159150827 et 51159135319 encore en cours au moment de ce contrôle ; statut final à vérifier.
+- V184 : le diagnostic F1Archive run 51159065645 a réussi et a produit un artefact diagnostic (20 résultats de classification de session). Ce succès confirme l'accès au diagnostic API, pas l'existence des flux GPS/car_data historiques requis. La collecte FastF1 Hockenheim/Nürburgring run 51159039395 était encore en cours au moment du contrôle ; ne pas annoncer de collecte réussie avant inspection de son rapport.
+- Les branches de PR sont en avance sur main et en retard de quatre commits de documentation/gouvernance ; elles sont volontairement non fusionnées. Aucune fusion n'est autorisée par cet audit.
