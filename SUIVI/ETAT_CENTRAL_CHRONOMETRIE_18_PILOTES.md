@@ -120,3 +120,15 @@ Contrôles CI après synchronisation :
 - V183 définition comparative run `51159577742` : queued au dernier relevé.
 
 Les PR #40 à #44 restent des PR de travail non fusionnées. La PR #34 (profils provisoires V179) et la PR #1 (intégration entraînement V116) restent historiques et hors du périmètre de synchronisation actif ; les notes FP/FM/AP/AM provisoires de V179 demeurent exclues.
+
+
+## Résultat de la recherche historique du moteur V177/V178
+
+Recherche élargie effectuée le 22/12/2026 sur les 51 branches distantes, les commits des répertoires V177/V178 et les PR fusionnées #32 et #33.
+
+- Branche V177 retrouvée : `v177-event-based-braking-acceleration`, PR #32 fusionnée. Son script Python est un validateur JSON, pas le calculateur événementiel. Les cinq commits du dossier V177 et le diff de la PR ne contiennent pas le moteur.
+- Branche V178 retrouvée : `v178-seven-circuit-event-validation`, PR #33 fusionnée. Les commits ajoutent la traçabilité des tours, la réconciliation des volumes, le README, le manifeste et le validateur, mais pas le calculateur.
+- V174 contient bien un pipeline de classification GPS/car_data, mais ses seuils et règles sont différents de V177/V178 ; il ne peut pas être utilisé comme moteur historique.
+- V145 contient la projection et l'allocation des intervalles aux portions, mais pas la classification événementielle.
+
+Conclusion : le moteur historique exact n'est pas récupérable dans les branches/PR contrôlées car il n'a pas été commité dans ces livrables. Il faut reconstruire une implémentation indépendante, explicitement nouvelle, et la faire reproduire les références V178 avant toute validation. Voir le rapport V186.
