@@ -58,3 +58,12 @@ Les RMSE maximaux de projection V183 restent entre 1,815 m et 7,519 m sur les ne
 ## Reproduction
 
 Le script `v183_event_definition_comparison.py` prend l’archive ZIP brute V180 et le classeur géométrique indiqué ci-dessus. Il génère `v183_event_definition_comparison_v183.json`. Le test `test_v183_event_definition_comparison.py` vérifie l’alignement synthétique, les zones post-corner, le seuil gelé et les invariants de non-double-comptage du résultat archivé. Le contrôle CI exécute les tests unitaires ; la reproduction complète nécessite l’artefact V180 et le classeur géométrique référencés ci-dessus.
+
+
+## Découverte de réconciliation sur les circuits communs
+
+J’ai vérifié les six couples pilote/tour 2024 sélectionnés sur Canada, Japon et Autriche : ils sont **identiques** entre V178 et l’inventaire V180 utilisé par V183. Le classeur géométrique est également le même (SHA-256 identique). Les écarts ne viennent donc ni d’une sélection de tours différente, ni d’une autre géométrie.
+
+La divergence se situe dans le traitement : construction des fenêtres temporelles, affectation des intervalles aux portions ou limites exactes des zones post-virage. Exemple : V178 ne détecte aucune sortie de virage au Canada et au Japon, alors que le calcul exploratoire V183 en détecte. Les virages lents restent 23 à 28 % plus élevés dans V183. **V183 ne reproduit donc pas encore fidèlement V178.**
+
+La prochaine étape est de reproduire le traitement V178 à partir des mêmes couples pilote/tour, en auditant chaque intervalle et chaque portion avant de retenir une définition. Les résultats actuels restent exploratoires et ne sont pas injectés dans le calcul des notes pilotes.
