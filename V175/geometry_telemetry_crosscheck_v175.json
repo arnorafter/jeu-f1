@@ -1,0 +1,201 @@
+{
+  "version": "V175",
+  "sources": {
+    "geometry_workbook": "Calcul_geometrie_portions_18_circuits_v1.xlsx",
+    "geometry_sha256": "91e1d41b22943d239a314f926a954841c601616e7dce7cc2e75670fe4d0d969e",
+    "telemetry_workbook": "Calibration_empirique_F1_donnees_reelles_v2.xlsx",
+    "telemetry_sha256": "720a3aebfbdbf94a5abd6075662776e811794b156399d34d12c8b1c4610bf7ac",
+    "telemetry_sheet": "Télémétrie brute 13",
+    "geometry_version": "V174"
+  },
+  "scope": {
+    "continuous_circuits": 13,
+    "circuits_with_aggregate_only_telemetry_excluded": [
+      "Bahreïn",
+      "Silverstone",
+      "Belgique"
+    ],
+    "circuits_without_continuous_telemetry_excluded": [
+      "Hockenheim",
+      "Nürburgring"
+    ],
+    "sample_is_circuit_level": true,
+    "game_driver_scores_used": false,
+    "2024_drivers_substituted_into_game_roster": false
+  },
+  "definitions": {
+    "geometry_braking_exposure_pct": "100 × (strong_braking_m + medium_braking_m) / geometry_length_m from V174 exclusive geometry matrix",
+    "measured_brake_active_distance_pct": "V62/OpenF1 aggregate share of distance travelled with brake > 0",
+    "geometry_acceleration_exposure_pct": "100 × (acceleration_out_corner_m + acceleration_relaunch_m) / geometry_length_m from V174 exclusive geometry matrix",
+    "measured_full_throttle_distance_pct": "V62/OpenF1 aggregate share of distance travelled with throttle ≥95%",
+    "interpretation": "Geometry and telemetry indicators have different operational definitions. Correlation is diagnostic only, not causal or a time coefficient."
+  },
+  "correlations": {
+    "braking": {
+      "n": 13,
+      "pearson_r": -0.047079785,
+      "pearson_p": 0.878613316,
+      "spearman_r": -0.087912088,
+      "spearman_p": 0.775195409
+    },
+    "acceleration": {
+      "n": 13,
+      "pearson_r": 0.470469607,
+      "pearson_p": 0.104698264,
+      "spearman_r": 0.395604396,
+      "spearman_p": 0.180889164
+    }
+  },
+  "rows": [
+    {
+      "circuit": "Brésil",
+      "geometry_circuit": "Brazil",
+      "valid_telemetry_samples": 155487,
+      "real_2024_pilots_in_aggregate": 20,
+      "geometry_braking_exposure_pct": 42.48122678,
+      "measured_brake_active_distance_pct": 21.07316942,
+      "geometry_acceleration_exposure_pct": 12.184565958,
+      "measured_full_throttle_distance_pct": 28.996406374,
+      "telemetry_source": "Archive télémétrie initiale"
+    },
+    {
+      "circuit": "Chine",
+      "geometry_circuit": "Chine",
+      "valid_telemetry_samples": 120471,
+      "real_2024_pilots_in_aggregate": 20,
+      "geometry_braking_exposure_pct": 59.023815317,
+      "measured_brake_active_distance_pct": 15.645962191,
+      "geometry_acceleration_exposure_pct": 18.257847296,
+      "measured_full_throttle_distance_pct": 39.589600592,
+      "telemetry_source": "Archive télémétrie initiale"
+    },
+    {
+      "circuit": "Zandvoort",
+      "geometry_circuit": "Zandvoort",
+      "valid_telemetry_samples": 95905,
+      "real_2024_pilots_in_aggregate": 19,
+      "geometry_braking_exposure_pct": 30.313632888,
+      "measured_brake_active_distance_pct": 17.336940302,
+      "geometry_acceleration_exposure_pct": 13.767361081,
+      "measured_full_throttle_distance_pct": 40.395149946,
+      "telemetry_source": "Archive télémétrie initiale"
+    },
+    {
+      "circuit": "Mexique",
+      "geometry_circuit": "Mexico",
+      "valid_telemetry_samples": 101411,
+      "real_2024_pilots_in_aggregate": 20,
+      "geometry_braking_exposure_pct": 58.316578637,
+      "measured_brake_active_distance_pct": 19.671575941,
+      "geometry_acceleration_exposure_pct": 7.438250249,
+      "measured_full_throttle_distance_pct": 36.878227114,
+      "telemetry_source": "Archive télémétrie initiale"
+    },
+    {
+      "circuit": "Australie",
+      "geometry_circuit": "Australia",
+      "valid_telemetry_samples": 108108,
+      "real_2024_pilots_in_aggregate": 19,
+      "geometry_braking_exposure_pct": 33.507173923,
+      "measured_brake_active_distance_pct": 13.435437257,
+      "geometry_acceleration_exposure_pct": 19.634388113,
+      "measured_full_throttle_distance_pct": 53.62470709,
+      "telemetry_source": "Archive télémétrie initiale"
+    },
+    {
+      "circuit": "Canada",
+      "geometry_circuit": "Canada",
+      "valid_telemetry_samples": 129336,
+      "real_2024_pilots_in_aggregate": 20,
+      "geometry_braking_exposure_pct": 31.330689444,
+      "measured_brake_active_distance_pct": 18.412934289,
+      "geometry_acceleration_exposure_pct": 22.602920717,
+      "measured_full_throttle_distance_pct": 52.250309345,
+      "telemetry_source": "Kit complet v9"
+    },
+    {
+      "circuit": "États-Unis",
+      "geometry_circuit": "États-Unis",
+      "valid_telemetry_samples": 121156,
+      "real_2024_pilots_in_aggregate": 20,
+      "geometry_braking_exposure_pct": 63.930780784,
+      "measured_brake_active_distance_pct": 15.67533755,
+      "geometry_acceleration_exposure_pct": 8.623439572,
+      "measured_full_throttle_distance_pct": 36.960492839,
+      "telemetry_source": "Kit complet v9"
+    },
+    {
+      "circuit": "Autriche",
+      "geometry_circuit": "Autriche",
+      "valid_telemetry_samples": 98924,
+      "real_2024_pilots_in_aggregate": 20,
+      "geometry_braking_exposure_pct": 35.303527906,
+      "measured_brake_active_distance_pct": 15.943825159,
+      "geometry_acceleration_exposure_pct": 18.40037316,
+      "measured_full_throttle_distance_pct": 42.639177736,
+      "telemetry_source": "Kit complet v9"
+    },
+    {
+      "circuit": "Abu Dhabi",
+      "geometry_circuit": "Abu Dhabi",
+      "valid_telemetry_samples": 101241,
+      "real_2024_pilots_in_aggregate": 20,
+      "geometry_braking_exposure_pct": 50.053991735,
+      "measured_brake_active_distance_pct": 14.254728312,
+      "geometry_acceleration_exposure_pct": 11.027258656,
+      "measured_full_throttle_distance_pct": 44.730244372,
+      "telemetry_source": "Kit complet v9"
+    },
+    {
+      "circuit": "Japon",
+      "geometry_circuit": "Japon",
+      "valid_telemetry_samples": 91217,
+      "real_2024_pilots_in_aggregate": 20,
+      "geometry_braking_exposure_pct": 38.60383879,
+      "measured_brake_active_distance_pct": 12.316760378,
+      "geometry_acceleration_exposure_pct": 9.128746355,
+      "measured_full_throttle_distance_pct": 41.812276316,
+      "telemetry_source": "Kit complet v9"
+    },
+    {
+      "circuit": "Imola",
+      "geometry_circuit": "Imola",
+      "valid_telemetry_samples": 102499,
+      "real_2024_pilots_in_aggregate": 20,
+      "geometry_braking_exposure_pct": 41.901209834,
+      "measured_brake_active_distance_pct": 17.108012493,
+      "geometry_acceleration_exposure_pct": 18.069165159,
+      "measured_full_throttle_distance_pct": 40.754959486,
+      "telemetry_source": "Kit complet v9"
+    },
+    {
+      "circuit": "Espagne",
+      "geometry_circuit": "Espagne",
+      "valid_telemetry_samples": 90067,
+      "real_2024_pilots_in_aggregate": 20,
+      "geometry_braking_exposure_pct": 45.151654676,
+      "measured_brake_active_distance_pct": 14.790007831,
+      "geometry_acceleration_exposure_pct": 23.636064371,
+      "measured_full_throttle_distance_pct": 40.125191904,
+      "telemetry_source": "Kit complet v9"
+    },
+    {
+      "circuit": "Monza",
+      "geometry_circuit": "Monza",
+      "valid_telemetry_samples": 103257,
+      "real_2024_pilots_in_aggregate": 20,
+      "geometry_braking_exposure_pct": 57.320070443,
+      "measured_brake_active_distance_pct": 13.565037,
+      "geometry_acceleration_exposure_pct": 10.788985745,
+      "measured_full_throttle_distance_pct": 44.040720658,
+      "telemetry_source": "Kit complet v9"
+    }
+  ],
+  "conclusion": {
+    "geometry_only_braking_is_not_supported_as_a_telemetry_calibration_proxy": true,
+    "acceleration_proxy_is_weak_and_not_statistically_clear_at_n13": true,
+    "coefficients_optimized_or_modified": false,
+    "pilot_seconds_calculated": false,
+    "next_action": "Use synchronized raw GPS/car_data to refine event-level demand categories; do not convert the current geometric volumes into pilot seconds."
+  }
+}
