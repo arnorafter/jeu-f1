@@ -187,6 +187,13 @@ def path_length(x,y):
         return 0.0
     return float(np.linalg.norm(np.diff(points,axis=0),axis=1).sum())
 
+def infer_coordinate_scale(median_raw_ratio):
+    if 0.8 <= median_raw_ratio <= 1.2:
+        return 1.0
+    if 8.0 <= median_raw_ratio <= 12.0:
+        return 0.1
+    return None
+
 def extract_driver_series(payload,driver):
     drivers=payload.get("drivers",{}) if isinstance(payload,dict) else {}
     series=drivers.get(str(driver)) if isinstance(drivers,dict) else None
@@ -210,7 +217,7 @@ def collect_lap(client,base,lap,centerline,index):
         raise ValueError("Position arrays have inconsistent lengths")
     raw_length=path_length(x,y)
     duration_s=(end-start)/1e9
-    common_s=max(0.0,(min(int(car_ts[-1]),int(pos_ts[-1]))-max(int(car_ts[0]),int(pos_ts[0])))/1e9) if len(car_ts) and len(pos_ts) else 0.0
+    common_s=max(0.0,(min(int(np.max(car_ts)),int(np.max(pos_ts)))-max(int(np.min(car_ts)),int(np.min(pos_ts))))/1e9) if len(car_ts) and len(pos_ts) else 0.0
     coverage_pct=100*common_s/duration_s if duration_s>0 else 0.0
     return {
         "driver":driver,"abbreviation":lap.get("abbreviation"),"position":lap["position"],
@@ -244,19 +251,19 @@ def process_session(spec,client,repo_root):
         collected.append(collect_lap(client,base,lap,centerline,index))
     ratios=[x["raw_path_length_ratio"] for x in collected]
     median_ratio=float(np.median(ratios)) if ratios else 0.0
-    if 0.8<=median_ratio<=1.2:
-        scale=1.0
-    elif 8.0<=median_ratio<=12.0:
-        scale=0.1
-    else:
-        scale=None
+    scale=infer_coordinate_scale(median_ratio)
     for row in collected:
         if scale is not None:
             points=row.pop("_raw_xy")*scale
             metrics=align_gps(points,centerline,index)
             row.update({key:round(value,3) for key,value in metrics.items()})
+            row["scaled_path_length_ratio"]=round(row["raw_path_length_ratio"]*scale,4)
             row["status"]="pass" if (
-                metrics["alignment_rmse_m"]<MAX_RMSE_M
+                len(points)>=100
+                and row["car_data_samples"]>=200
+                and row["scaled_path_length_ratio"]>=0.8
+                and row["scaled_path_length_ratio"]<=1.2
+                and metrics["alignment_rmse_m"]<MAX_RMSE_M
                 and metrics["centerline_coverage_pct"]>=MIN_COVERAGE_PCT
                 and metrics["direction_consistency_pct"]>=MIN_DIRECTION_PCT
                 and row["common_time_coverage_pct"]>=95.0
