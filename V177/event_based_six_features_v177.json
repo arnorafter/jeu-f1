@@ -1,0 +1,274 @@
+{
+  "version": "V177",
+  "sources": {
+    "telemetry_workbook": "OpenF1_4_GP_2024_telemetrie.xlsx",
+    "telemetry_sha256": "d89f7c8e54ce52fa375432026928c88a6918b9f05c4f465253dd27a82b933e36",
+    "geometry_workbook": "Calcul_geometrie_portions_18_circuits_v1.xlsx",
+    "geometry_sha256": "91e1d41b22943d239a314f926a954841c601616e7dce7cc2e75670fe4d0d969e",
+    "basis": "V176 synchronized GPS/car_data sample and V174 geometry portions"
+  },
+  "scope": {
+    "circuits": 3,
+    "laps": 18,
+    "laps_per_circuit": 6,
+    "circuits_list": [
+      "Bahrain",
+      "Silverstone",
+      "Spa"
+    ],
+    "source_year": 2024,
+    "sample_role": "Instrumentation only; not the game's driver roster and not a source of game pilot scores.",
+    "game_roster": {
+      "teams": 6,
+      "drivers": 18
+    },
+    "game_scores_used": false
+  },
+  "method": {
+    "smoothing": "Centered approximately 1.0-second window around each car_data interval; accept only 0.75–1.25s windows with no internal sample gap >0.75s.",
+    "brake_active": "At least 50% of samples in the centered window have brake >0.",
+    "strong_medium_split": "75th percentile of positive deceleration values among brake-active windows across the 18-lap sample; top quartile = strong braking, remaining positive-deceleration intervals = medium braking.",
+    "strong_medium_threshold_mps2": 22.222222,
+    "corner_categories": "Fast and slow corner labels come from the geometric portion classes; speed, throttle and acceleration are measured on those portions.",
+    "acceleration_out_corner": "Positive smoothed acceleration and throttle increase ≥10 percentage points inside the V174 post-corner zone tied to radius <50m.",
+    "acceleration_relaunch": "Positive smoothed acceleration and throttle ≥95% inside the V174 post-corner zone tied to radius 50–100m.",
+    "allocation": "Each valid car_data interval is split across crossed physical portions in proportion to measured-speed distance and assigned at most once using braking → corner → acceleration priority.",
+    "limitations": [
+      "The 75th-percentile split is sample-relative, not a validated physical braking threshold.",
+      "The acceleration out-corner/relaunch split still inherits the provisional V174 50m geometry threshold.",
+      "Only three circuits and six fastest clean laps per circuit are covered here.",
+      "Unassigned straight/non-event intervals are excluded from the six-feature volumes.",
+      "No causal pilot skill effects or game lap-time coefficients are inferred."
+    ]
+  },
+  "global_summary": {
+    "braking_candidate_intervals": 1229,
+    "all_car_data_distance_m": 106237.731,
+    "assigned_six_feature_distance_m": 45822.151,
+    "assigned_share_pct": 43.132,
+    "deceleration_threshold_mps2": 22.222222,
+    "feature_summary": {
+      "strong_braking": {
+        "distance_m": 4364.274,
+        "duration_s": 66.918,
+        "mean_deceleration_mps2": 28.0799,
+        "mean_speed_kmh": 234.786,
+        "mean_throttle_pct": 10.738
+      },
+      "medium_braking": {
+        "distance_m": 8380.12,
+        "duration_s": 173.446,
+        "mean_deceleration_mps2": 12.192,
+        "mean_speed_kmh": 173.936,
+        "mean_throttle_pct": 12.243
+      },
+      "fast_corner": {
+        "distance_m": 17103.851,
+        "duration_s": 252.119,
+        "mean_acceleration_mps2": 3.921,
+        "mean_speed_kmh": 244.226,
+        "mean_throttle_pct": 93.538
+      },
+      "slow_corner": {
+        "distance_m": 8743.225,
+        "duration_s": 240.553,
+        "mean_acceleration_mps2": 2.1666,
+        "mean_speed_kmh": 130.847,
+        "mean_throttle_pct": 31.336
+      },
+      "acceleration_out_corner": {
+        "distance_m": 1179.902,
+        "duration_s": 32.111,
+        "mean_acceleration_mps2": 8.9247,
+        "mean_speed_kmh": 132.281,
+        "mean_throttle_pct": 71.465
+      },
+      "acceleration_relaunch": {
+        "distance_m": 6050.78,
+        "duration_s": 96.469,
+        "mean_acceleration_mps2": 5.8192,
+        "mean_speed_kmh": 225.802,
+        "mean_throttle_pct": 96.345
+      }
+    }
+  },
+  "circuits": [
+    {
+      "circuit": "Bahrain",
+      "alignment_rmse_m": 6.4218,
+      "mean_lap_coverage_pct": 97.634,
+      "assigned_share_pct": 35.563,
+      "category_summary": {
+        "strong_braking": {
+          "distance_m": 2131.468,
+          "duration_s": 33.439,
+          "mean_deceleration_mps2": 29.0151,
+          "mean_acceleration_mps2": 0,
+          "mean_speed_kmh": 229.471,
+          "mean_throttle_pct": 10.15
+        },
+        "medium_braking": {
+          "distance_m": 2539.441,
+          "duration_s": 54.484,
+          "mean_deceleration_mps2": 13.2799,
+          "mean_acceleration_mps2": 0,
+          "mean_speed_kmh": 167.792,
+          "mean_throttle_pct": 13.32
+        },
+        "fast_corner": {
+          "distance_m": 2552.325,
+          "duration_s": 45.546,
+          "mean_deceleration_mps2": 0.1405,
+          "mean_acceleration_mps2": 6.5752,
+          "mean_speed_kmh": 201.739,
+          "mean_throttle_pct": 92.606
+        },
+        "slow_corner": {
+          "distance_m": 2455.66,
+          "duration_s": 71.004,
+          "mean_deceleration_mps2": 1.376,
+          "mean_acceleration_mps2": 2.6565,
+          "mean_speed_kmh": 124.506,
+          "mean_throttle_pct": 32.331
+        },
+        "acceleration_out_corner": {
+          "distance_m": 710.305,
+          "duration_s": 16.308,
+          "mean_deceleration_mps2": 0,
+          "mean_acceleration_mps2": 8.3283,
+          "mean_speed_kmh": 156.795,
+          "mean_throttle_pct": 80.131
+        },
+        "acceleration_relaunch": {
+          "distance_m": 764.191,
+          "duration_s": 14.483,
+          "mean_deceleration_mps2": 0,
+          "mean_acceleration_mps2": 8.6919,
+          "mean_speed_kmh": 189.959,
+          "mean_throttle_pct": 95.441
+        }
+      }
+    },
+    {
+      "circuit": "Silverstone",
+      "alignment_rmse_m": 5.4341,
+      "mean_lap_coverage_pct": 97.49,
+      "assigned_share_pct": 42.444,
+      "category_summary": {
+        "strong_braking": {
+          "distance_m": 724.039,
+          "duration_s": 10.837,
+          "mean_deceleration_mps2": 27.3276,
+          "mean_acceleration_mps2": 0,
+          "mean_speed_kmh": 240.522,
+          "mean_throttle_pct": 13.721
+        },
+        "medium_braking": {
+          "distance_m": 2380.796,
+          "duration_s": 44.722,
+          "mean_deceleration_mps2": 11.6304,
+          "mean_acceleration_mps2": 0,
+          "mean_speed_kmh": 191.648,
+          "mean_throttle_pct": 15.37
+        },
+        "fast_corner": {
+          "distance_m": 5642.061,
+          "duration_s": 79.73,
+          "mean_deceleration_mps2": 0.2415,
+          "mean_acceleration_mps2": 3.2309,
+          "mean_speed_kmh": 254.753,
+          "mean_throttle_pct": 95.921
+        },
+        "slow_corner": {
+          "distance_m": 3162.228,
+          "duration_s": 73.395,
+          "mean_deceleration_mps2": 1.3602,
+          "mean_acceleration_mps2": 3.0507,
+          "mean_speed_kmh": 155.107,
+          "mean_throttle_pct": 43.671
+        },
+        "acceleration_out_corner": {
+          "distance_m": 15.967,
+          "duration_s": 0.324,
+          "mean_deceleration_mps2": 0,
+          "mean_acceleration_mps2": 9.7899,
+          "mean_speed_kmh": 177.423,
+          "mean_throttle_pct": 98.505
+        },
+        "acceleration_relaunch": {
+          "distance_m": 2549.98,
+          "duration_s": 37.146,
+          "mean_deceleration_mps2": 0,
+          "mean_acceleration_mps2": 4.0401,
+          "mean_speed_kmh": 247.132,
+          "mean_throttle_pct": 99.148
+        }
+      }
+    },
+    {
+      "circuit": "Spa",
+      "alignment_rmse_m": 4.9265,
+      "mean_lap_coverage_pct": 97.608,
+      "assigned_share_pct": 49.528,
+      "category_summary": {
+        "strong_braking": {
+          "distance_m": 1508.767,
+          "duration_s": 22.642,
+          "mean_deceleration_mps2": 27.059,
+          "mean_acceleration_mps2": 0,
+          "mean_speed_kmh": 239.889,
+          "mean_throttle_pct": 10.18
+        },
+        "medium_braking": {
+          "distance_m": 3459.883,
+          "duration_s": 74.24,
+          "mean_deceleration_mps2": 11.7319,
+          "mean_acceleration_mps2": 0,
+          "mean_speed_kmh": 167.775,
+          "mean_throttle_pct": 9.57
+        },
+        "fast_corner": {
+          "distance_m": 8909.465,
+          "duration_s": 126.843,
+          "mean_deceleration_mps2": 0.0993,
+          "mean_acceleration_mps2": 3.4018,
+          "mean_speed_kmh": 252.864,
+          "mean_throttle_pct": 92.374
+        },
+        "slow_corner": {
+          "distance_m": 3125.337,
+          "duration_s": 96.154,
+          "mean_deceleration_mps2": 1.4152,
+          "mean_acceleration_mps2": 1.13,
+          "mean_speed_kmh": 117.012,
+          "mean_throttle_pct": 21.185
+        },
+        "acceleration_out_corner": {
+          "distance_m": 453.63,
+          "duration_s": 15.478,
+          "mean_deceleration_mps2": 0,
+          "mean_acceleration_mps2": 9.535,
+          "mean_speed_kmh": 105.506,
+          "mean_throttle_pct": 61.769
+        },
+        "acceleration_relaunch": {
+          "distance_m": 2736.609,
+          "duration_s": 44.84,
+          "mean_deceleration_mps2": 0,
+          "mean_acceleration_mps2": 6.3651,
+          "mean_speed_kmh": 219.708,
+          "mean_throttle_pct": 94.314
+        }
+      }
+    }
+  ],
+  "governance": {
+    "pilot_seconds_calculated": false,
+    "game_driver_scores_inferred": false,
+    "coefficients_modified": false,
+    "game_rules_modified": false,
+    "2024_drivers_used_as_game_drivers": false,
+    "acceleration_out_corner_needs_rework": true,
+    "note": "Event-based braking separation is materially more coherent than the geometry-only V174 split. The acceleration-out zone remains too restrictive at Silverstone (15.967m across six laps) and needs refinement before any chrono use."
+  }
+}
