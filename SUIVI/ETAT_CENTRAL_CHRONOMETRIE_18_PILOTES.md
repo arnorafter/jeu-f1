@@ -132,3 +132,17 @@ Recherche élargie effectuée le 22/12/2026 sur les 51 branches distantes, les c
 - V145 contient la projection et l'allocation des intervalles aux portions, mais pas la classification événementielle.
 
 Conclusion : le moteur historique exact n'est pas récupérable dans les branches/PR contrôlées car il n'a pas été commité dans ces livrables. Il faut reconstruire une implémentation indépendante, explicitement nouvelle, et la faire reproduire les références V178 avant toute validation. Voir le rapport V186.
+
+
+## V186 — reconstruction versionnée du moteur six caractéristiques (22/12/2026)
+
+- Branche : `v186-reconstructed-six-feature-engine`.
+- PR brouillon #45 : https://github.com/arnorafter/jeu-f1/pull/45
+- Commit de tête : `14309afba8bd94d5c00b37ec53dadfd9896dd0bc`.
+- Livrables sauvegardés : moteur Python V186 v0.1, tests unitaires, README de reconstruction, copie immuable du manifeste V178 et workflow CI dédié.
+- Le moteur est une reconstruction indépendante des spécifications écrites, pas le moteur historique retrouvé.
+- Les règles reprises incluent le seuil gelé de 22,222222 m/s², les six catégories exclusives, la fenêtre de freinage documentée, les zones d'accélération et l'exclusion des intervalles avec trou supérieur à 0,75 s.
+- La CI n'avait pas encore publié de run au moment de ce contrôle. Ne pas considérer les tests comme passés avant le résultat GitHub Actions.
+- La reproduction des volumes V178 sur Canada, Japon et Autriche reste non démontrée : les données brutes synchronisées et la sémantique exacte des frontières/allocation doivent encore être raccordées. Aucun volume de référence n'est forcé.
+- Aucun changement des notes, coefficients V4, règles sportives ou de la caractéristique Qualifications.
+- Règle de conservation : toute évolution ultérieure doit être commise sur la branche V186 avec tests et rapport; les références V177/V178 ne sont jamais écrasées.
