@@ -1,0 +1,47 @@
+{
+  "version": "V169",
+  "source_archive": "F1_Race_Physics_V57_research_package.zip",
+  "source_snapshot_branch": "v169-source-audit",
+  "source_snapshot_run": "51090748852",
+  "sources": {
+    "f1_race_physics_v40.py": {
+      "archive_member": "F1_V52_work/f1_race_physics_v40.py",
+      "sha256": "4646add0802235264e54d4590f80f88e4f93d22df126de55ce6f52e4c1c9a22e",
+      "bytes": 14151
+    },
+    "f1_engine_reliability_v41.py": {
+      "archive_member": "F1_V52_work/f1_engine_reliability_v41.py",
+      "sha256": "924b259fe8c00f8a858c28f2283015624da33407eb761236cd18373aea9a3f2a",
+      "bytes": 6527
+    },
+    "f1_integrated_physics_v41.py": {
+      "archive_member": "F1_V52_work/f1_integrated_physics_v41.py",
+      "sha256": "123906024c82dd0b964854a5cafa47b743264fa3a8904e51cd13445f2963d0a0",
+      "bytes": 2365
+    }
+  },
+  "available_physical_outputs": [
+    "fuel_mass_kg",
+    "tyre_wear_ratio",
+    "tyre_temperature_c",
+    "tyre_compound",
+    "lap_time_delta_s",
+    "engine_component_health_pct",
+    "engine_risk_index",
+    "circuit_traction_demand_index",
+    "circuit_braking_demand_index"
+  ],
+  "missing_force_inputs": [
+    "wheel_torque_nm",
+    "engine_power_w",
+    "gear_ratio",
+    "effective_wheel_radius_m",
+    "tyre_friction_coefficient",
+    "normal_load_n",
+    "brake_force_n",
+    "dry_vehicle_mass_kg",
+    "aerodynamic_drag_area_m2"
+  ],
+  "decision": "NO_V40_V41_ENGINE_OR_TYRE_FORCE_COUPLING_UNTIL_PHYSICAL_INPUTS_ARE_SOURCED",
+  "governance": "No frozen rules, coefficients, V40/V41/V86 source files or tyre/traffic mechanics modified."
+}
