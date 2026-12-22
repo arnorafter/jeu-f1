@@ -1,0 +1,278 @@
+{
+  "source": "OpenF1 public historical API",
+  "year": 2024,
+  "session_name": "Qualifying",
+  "target_count": 12,
+  "selection_rule": "six fastest valid laps, one best lap per driver; telemetry fetched per driver and lap time window",
+  "circuits": [
+    {
+      "circuit": "Abu Dhabi",
+      "meeting_name": null,
+      "location": "Yas Island",
+      "circuit_short_name": "Yas Marina Circuit",
+      "session_key": 9658,
+      "date_start": "2024-12-07T14:00:00+00:00",
+      "drivers_in_session": 20,
+      "laps_in_session": 261,
+      "selected_laps": [],
+      "counts": {
+        "selected_drivers": 0,
+        "car_data": 0,
+        "location": 0
+      },
+      "bytes": {
+        "car_data": 0,
+        "location": 0
+      },
+      "has_car_data": false,
+      "has_location": false
+    },
+    {
+      "circuit": "Mexico",
+      "meeting_name": null,
+      "location": "Mexico City",
+      "circuit_short_name": "Mexico City",
+      "session_key": 9621,
+      "date_start": "2024-10-26T21:00:00+00:00",
+      "drivers_in_session": 20,
+      "laps_in_session": 289,
+      "selected_laps": [],
+      "counts": {
+        "selected_drivers": 0,
+        "car_data": 0,
+        "location": 0
+      },
+      "bytes": {
+        "car_data": 0,
+        "location": 0
+      },
+      "has_car_data": false,
+      "has_location": false
+    },
+    {
+      "circuit": "Canada",
+      "meeting_name": null,
+      "location": "Montréal",
+      "circuit_short_name": "Montreal",
+      "session_key": 9527,
+      "date_start": "2024-06-08T20:00:00+00:00",
+      "drivers_in_session": 20,
+      "laps_in_session": 408,
+      "selected_laps": [],
+      "counts": {
+        "selected_drivers": 0,
+        "car_data": 0,
+        "location": 0
+      },
+      "bytes": {
+        "car_data": 0,
+        "location": 0
+      },
+      "has_car_data": false,
+      "has_location": false
+    },
+    {
+      "circuit": "Brazil",
+      "meeting_name": null,
+      "location": "São Paulo",
+      "circuit_short_name": "Interlagos",
+      "session_key": 9627,
+      "date_start": "2024-11-03T10:30:00+00:00",
+      "drivers_in_session": 20,
+      "laps_in_session": 425,
+      "selected_laps": [],
+      "counts": {
+        "selected_drivers": 0,
+        "car_data": 0,
+        "location": 0
+      },
+      "bytes": {
+        "car_data": 0,
+        "location": 0
+      },
+      "has_car_data": false,
+      "has_location": false
+    },
+    {
+      "circuit": "Australia",
+      "meeting_name": null,
+      "location": "Melbourne",
+      "circuit_short_name": "Melbourne",
+      "session_key": 9484,
+      "date_start": "2024-03-23T05:00:00+00:00",
+      "drivers_in_session": 19,
+      "laps_in_session": 316,
+      "selected_laps": [],
+      "counts": {
+        "selected_drivers": 0,
+        "car_data": 0,
+        "location": 0
+      },
+      "bytes": {
+        "car_data": 0,
+        "location": 0
+      },
+      "has_car_data": false,
+      "has_location": false
+    },
+    {
+      "circuit": "Imola",
+      "meeting_name": null,
+      "location": "Imola",
+      "circuit_short_name": "Imola",
+      "session_key": 9511,
+      "date_start": "2024-05-18T14:00:00+00:00",
+      "drivers_in_session": 20,
+      "laps_in_session": 286,
+      "selected_laps": [],
+      "counts": {
+        "selected_drivers": 0,
+        "car_data": 0,
+        "location": 0
+      },
+      "bytes": {
+        "car_data": 0,
+        "location": 0
+      },
+      "has_car_data": false,
+      "has_location": false
+    },
+    {
+      "circuit": "Barcelona",
+      "meeting_name": null,
+      "location": "Barcelona",
+      "circuit_short_name": "Catalunya",
+      "session_key": 9535,
+      "date_start": "2024-06-22T14:00:00+00:00",
+      "drivers_in_session": 20,
+      "laps_in_session": 257,
+      "selected_laps": [],
+      "counts": {
+        "selected_drivers": 0,
+        "car_data": 0,
+        "location": 0
+      },
+      "bytes": {
+        "car_data": 0,
+        "location": 0
+      },
+      "has_car_data": false,
+      "has_location": false
+    },
+    {
+      "circuit": "Austria",
+      "meeting_name": null,
+      "location": "Spielberg",
+      "circuit_short_name": "Spielberg",
+      "session_key": 9541,
+      "date_start": "2024-06-29T14:00:00+00:00",
+      "drivers_in_session": 20,
+      "laps_in_session": 320,
+      "selected_laps": [],
+      "counts": {
+        "selected_drivers": 0,
+        "car_data": 0,
+        "location": 0
+      },
+      "bytes": {
+        "car_data": 0,
+        "location": 0
+      },
+      "has_car_data": false,
+      "has_location": false
+    },
+    {
+      "circuit": "Zandvoort",
+      "meeting_name": null,
+      "location": "Zandvoort",
+      "circuit_short_name": "Zandvoort",
+      "session_key": 9578,
+      "date_start": "2024-08-24T13:00:00+00:00",
+      "drivers_in_session": 20,
+      "laps_in_session": 290,
+      "selected_laps": [],
+      "counts": {
+        "selected_drivers": 0,
+        "car_data": 0,
+        "location": 0
+      },
+      "bytes": {
+        "car_data": 0,
+        "location": 0
+      },
+      "has_car_data": false,
+      "has_location": false
+    },
+    {
+      "circuit": "Japan",
+      "meeting_name": null,
+      "location": "Suzuka",
+      "circuit_short_name": "Suzuka",
+      "session_key": 9492,
+      "date_start": "2024-04-06T06:00:00+00:00",
+      "drivers_in_session": 20,
+      "laps_in_session": 223,
+      "selected_laps": [],
+      "counts": {
+        "selected_drivers": 0,
+        "car_data": 0,
+        "location": 0
+      },
+      "bytes": {
+        "car_data": 0,
+        "location": 0
+      },
+      "has_car_data": false,
+      "has_location": false
+    },
+    {
+      "circuit": "Austin",
+      "meeting_name": null,
+      "location": "Austin",
+      "circuit_short_name": "Austin",
+      "session_key": 9608,
+      "date_start": "2024-10-19T22:00:00+00:00",
+      "drivers_in_session": 20,
+      "laps_in_session": 282,
+      "selected_laps": [],
+      "counts": {
+        "selected_drivers": 0,
+        "car_data": 0,
+        "location": 0
+      },
+      "bytes": {
+        "car_data": 0,
+        "location": 0
+      },
+      "has_car_data": false,
+      "has_location": false
+    },
+    {
+      "circuit": "China",
+      "meeting_name": null,
+      "location": "Shanghai",
+      "circuit_short_name": "Shanghai",
+      "session_key": 9664,
+      "date_start": "2024-04-20T07:00:00+00:00",
+      "drivers_in_session": 20,
+      "laps_in_session": 280,
+      "selected_laps": [],
+      "counts": {
+        "selected_drivers": 0,
+        "car_data": 0,
+        "location": 0
+      },
+      "bytes": {
+        "car_data": 0,
+        "location": 0
+      },
+      "has_car_data": false,
+      "has_location": false
+    }
+  ],
+  "missing_targets": [],
+  "miami_rejected": [
+    null
+  ],
+  "raw_data_committed": false
+}
