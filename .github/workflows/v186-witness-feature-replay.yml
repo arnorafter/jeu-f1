@@ -44,13 +44,16 @@ jobs:
         env:
           PYTHONPATH: .
         run: |
-          python V186/audit_witness_feature_volumes_v186.py \
-            --raw-root /tmp/v180raw \
-            --repository-root . \
-            --output /tmp/v186-witness-replay.json
+          for policy in preserve nearest_anchor out_first relaunch_first; do
+            python V186/audit_witness_feature_volumes_v186.py \
+              --raw-root /tmp/v180raw \
+              --repository-root . \
+              --overlap-policy "$policy" \
+              --output "/tmp/v186-$policy.json"
+          done
       - name: Upload replay report
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: v186-witness-feature-replay
-          path: /tmp/v186-witness-replay.json
+          path: /tmp/v186-*.json
