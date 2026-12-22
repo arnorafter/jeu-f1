@@ -35,8 +35,8 @@ def classify_six_features(samples: Iterable[dict[str, Any]]) -> dict[str, Any]:
             raise ValueError(f"sample {i} missing keys: {sorted(missing)}")
         for key in ("timestamp_s", "speed_kmh", "throttle_pct", "brake_pct"):
             row[key] = float(row[key])
-        if not 0 <= row["throttle_pct"] <= 100 or row["brake_pct"] < 0:
-            raise ValueError("throttle_pct must be in [0,100] and brake_pct non-negative")
+        if not 0 <= row["throttle_pct"] <= 110 or row["brake_pct"] < 0:
+            raise ValueError("throttle_pct must be in [0,110] and brake_pct non-negative")
         if row["speed_kmh"] < 0:
             raise ValueError("speed_kmh cannot be negative")
         if row["geometry_class"] not in {"fast_corner", "slow_corner", "other"}:
