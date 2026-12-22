@@ -82,3 +82,37 @@ Le run V185 `51158527688` a échoué avant les tests : import de `openpyxl` manq
 ## Périmètre de cet audit
 
 Aucun fichier de données source n'a été modifié. Aucun résultat expérimental n'a été promu, aucun PR fusionné, aucun paramètre gelé modifié.
+
+
+## Recherche historique complémentaire — branches et PR retrouvées (22/12/2026)
+
+La recherche a été étendue aux 51 branches distantes, à l'historique des commits des répertoires V177/V178 et aux diffs des PR fusionnées.
+
+### Branche et PR V177
+
+- Branche historique retrouvée : `v177-event-based-braking-acceleration`.
+- PR #32 : https://github.com/arnorafter/jeu-f1/pull/32 — fusionnée le 22/12/2026.
+- Commit de tête historique de la PR : `0c107685d1c655609856128a463abc2129788421`.
+- Fichiers V177 effectivement présents dans la PR : workflow CI, README, CSV de résultats, manifeste JSON, script Python de validation et tests.
+- Le script `f1_event_based_six_features_v177.py` (blob `ad9d218ca7ee51148c22f83a1947d51108f6dcd9`) ne fait que valider un manifeste JSON : il ne lit aucune source télémétrique et ne calcule aucun événement.
+- L'historique du dossier V177 contient cinq commits, tous intitulés « segment braking by measured deceleration and audit six features ». Aucun de ces commits n'ajoute de moteur de calcul. Le diff complet de la PR #32 confirme l'absence de ce moteur.
+
+### Branche et PR V178
+
+- Branche historique retrouvée : `v178-seven-circuit-event-validation`.
+- PR #33 : https://github.com/arnorafter/jeu-f1/pull/33 — fusionnée le 22/12/2026.
+- Commit de tête historique : `414f8c751ba1be91e203cf18374305834c45b623`.
+- L'historique du dossier V178 comporte des commits de validation des 42 enregistrements source, des chemins de provenance, des volumes réconciliés et de la documentation des zones d'accélération.
+- Le script Python V178 présent est un validateur du JSON. Le diff de la PR #33 ne contient pas de programme de calcul événementiel.
+
+### Code candidat retrouvé, mais non équivalent
+
+Le script `V174/f1_six_feature_telemetry_exposure_v174.py` (blob `c4029ac50aa5609ce5392f4ddde0336294a3a2c2`) contient une véritable fonction de classification `classify_feature_masks` et un pipeline de traitement GPS/car_data. Mais ses règles diffèrent matériellement de V177/V178 : seuils d'accélération (-15/-4 m/s²), courbure mesurée, seuil de vitesse 160 km/h, accélérateur ≥95 %, mémoire de virage précédente sur 2,5 s et fermeture des trous de 0,45 s. Ce code ne peut donc pas être substitué au calcul V177/V178 ni expliquer ses résultats.
+
+V145 fournit une autre partie réutilisable — projection et allocation des intervalles télémétriques aux portions physiques — mais pas les règles événementielles V177/V178.
+
+## Conclusion renforcée
+
+La branche historique et les PR originales ont bien été retrouvées. En revanche, le moteur qui a généré les résultats V177/V178 **n'a jamais été commité dans ces PR/répertoires** (au vu de leurs diffs et de l'historique de fichiers contrôlés). Il n'est donc pas possible de récupérer un fichier source historique inexistant dans le dépôt. Les seuls éléments récupérables sont les données de référence, leurs manifestes, les définitions écrites et des briques algorithmiques antérieures ou postérieures non équivalentes.
+
+Prochaine action techniquement honnête : reconstruire un moteur versionné à partir de la spécification et le faire reproduire les volumes de référence par circuit et catégorie, en ajoutant des tests de non-régression. Tant que les références ne sont pas reproduites, cette reconstruction reste expérimentale et ne doit pas être présentée comme l'algorithme historique original.
