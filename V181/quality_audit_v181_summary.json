@@ -1,0 +1,32 @@
+{
+  "version": "V181",
+  "method": {
+    "max_gap_s": 0.75,
+    "min_coverage_pct": 94.0,
+    "min_samples_per_stream": 200,
+    "gap_handling": "exclude only intervals wider than max_gap_s; do not interpolate or discard an otherwise valid lap"
+  },
+  "summary": {
+    "circuits": 12,
+    "laps": 72,
+    "valid_laps": 72,
+    "car_data_samples": 21701,
+    "location_samples": 22087,
+    "min_car_coverage_pct": 97.064,
+    "min_location_coverage_pct": 97.041
+  },
+  "circuits_detail": [
+    {"circuit":"abu_dhabi","laps":6,"valid_laps":6,"car_data_samples":1906,"location_samples":1956,"mean_car_coverage_pct":99.806,"mean_location_coverage_pct":99.629,"max_car_gap_s":0.96,"max_location_gap_s":1.0,"laps_with_any_gap_over_limit":2},
+    {"circuit":"austin","laps":6,"valid_laps":6,"car_data_samples":2084,"location_samples":2164,"mean_car_coverage_pct":98.955,"mean_location_coverage_pct":98.991,"max_car_gap_s":1.16,"max_location_gap_s":1.12,"laps_with_any_gap_over_limit":5},
+    {"circuit":"australia","laps":6,"valid_laps":6,"car_data_samples":1735,"location_samples":1809,"mean_car_coverage_pct":98.455,"mean_location_coverage_pct":98.497,"max_car_gap_s":1.04,"max_location_gap_s":1.221,"laps_with_any_gap_over_limit":6},
+    {"circuit":"austria","laps":6,"valid_laps":6,"car_data_samples":1494,"location_samples":1525,"mean_car_coverage_pct":100.0,"mean_location_coverage_pct":100.0,"max_car_gap_s":0.48,"max_location_gap_s":0.48,"laps_with_any_gap_over_limit":0},
+    {"circuit":"barcelona","laps":6,"valid_laps":6,"car_data_samples":1629,"location_samples":1665,"mean_car_coverage_pct":98.556,"mean_location_coverage_pct":100.0,"max_car_gap_s":0.919,"max_location_gap_s":0.74,"laps_with_any_gap_over_limit":5},
+    {"circuit":"brazil","laps":6,"valid_laps":6,"car_data_samples":1944,"location_samples":1861,"mean_car_coverage_pct":98.789,"mean_location_coverage_pct":98.913,"max_car_gap_s":1.08,"max_location_gap_s":1.161,"laps_with_any_gap_over_limit":6},
+    {"circuit":"canada","laps":6,"valid_laps":6,"car_data_samples":1642,"location_samples":1675,"mean_car_coverage_pct":100.0,"mean_location_coverage_pct":99.563,"max_car_gap_s":0.64,"max_location_gap_s":0.939,"laps_with_any_gap_over_limit":2},
+    {"circuit":"china","laps":6,"valid_laps":6,"car_data_samples":2186,"location_samples":2153,"mean_car_coverage_pct":100.0,"mean_location_coverage_pct":100.0,"max_car_gap_s":0.52,"max_location_gap_s":0.5,"laps_with_any_gap_over_limit":0},
+    {"circuit":"imola","laps":6,"valid_laps":6,"car_data_samples":1716,"location_samples":1786,"mean_car_coverage_pct":97.947,"mean_location_coverage_pct":98.106,"max_car_gap_s":1.2,"max_location_gap_s":1.221,"laps_with_any_gap_over_limit":6},
+    {"circuit":"japan","laps":6,"valid_laps":6,"car_data_samples":2057,"location_samples":2085,"mean_car_coverage_pct":99.328,"mean_location_coverage_pct":99.303,"max_car_gap_s":0.921,"max_location_gap_s":0.939,"laps_with_any_gap_over_limit":3},
+    {"circuit":"mexico","laps":6,"valid_laps":6,"car_data_samples":1745,"location_samples":1746,"mean_car_coverage_pct":100.0,"mean_location_coverage_pct":100.0,"max_car_gap_s":0.481,"max_location_gap_s":0.521,"laps_with_any_gap_over_limit":0},
+    {"circuit":"zandvoort","laps":6,"valid_laps":6,"car_data_samples":1563,"location_samples":1662,"mean_car_coverage_pct":99.581,"mean_location_coverage_pct":100.0,"max_car_gap_s":0.88,"max_location_gap_s":0.64,"laps_with_any_gap_over_limit":2}
+  ]
+}
