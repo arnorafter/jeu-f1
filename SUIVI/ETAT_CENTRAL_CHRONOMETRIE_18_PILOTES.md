@@ -258,3 +258,14 @@ Conclusion : le moteur historique exact n'est pas récupérable dans les branche
 - Conclusion : impossible de recalculer indépendamment le percentile avec les sources actuelles. Le seuil reste une constante historique documentée et figée ; aucune substitution par d'autres circuits.
 - Rapport : `V186/V186_V177_RAW_PERCENTILE_REPRODUCIBILITY_AUDIT_07.md`.
 - Prochaine priorité : reconstruction exacte de l'allocation des événements sur les 18 tours V178 Canada/Japon/Autriche, où les flux bruts sont présents.
+
+
+### V186 — changement de définition des accélérations V177 → V178 (diagnostic 08, 22/12/2026)
+
+- V177 utilisait des zones V174 liées aux rayons <50 m (sortie, avec hausse throttle ≥10 points) et 50–100 m (relance, throttle ≥95 %).
+- V177 reconnaissait que la sortie était trop restrictive (15,967 m sur six tours à Silverstone) et devait être retravaillée.
+- V178 remplace cette définition : sortie = accélération lissée positive + throttle moyen ≥60 % dans les 250 m suivant le virage lent précédent (rayon <80 m) ; relance = accélération lissée positive + throttle ≥95 % dans les 120 m suivant le virage moyen précédent (rayon 80–250 m).
+- V178 conserve zéro sortie au Canada et au Japon sans imputation.
+- Le premier classificateur V186 reçoit une zone post_corner_zone déjà construite et ne reconstruit pas les fenêtres V178 depuis les portions/rayons/abscisses curvilignes ; il n'est donc pas une reproduction V178.
+- Rapport : `V186/V186_ACCELERATION_RULES_V177_V178_CHANGE_AUDIT_08.md`.
+- Prochaine tâche : construire directement les masques 250 m / 120 m selon V178 et comparer les deux conventions d'ancrage sur les 18 tours témoins.
