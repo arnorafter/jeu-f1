@@ -108,8 +108,13 @@ class PhysicalMotionBridgeV160:
         for car_id in self.car_ids:
             state = frame.vehicles[car_id]
             total = self.total_distance[car_id]
-            lap = int(total // self.circuit_length_m) + 1
+            lap = int((total + 1e-9) // self.circuit_length_m) + 1
             distance = total - (lap - 1) * self.circuit_length_m
+            if abs(distance - self.circuit_length_m) <= 1e-9:
+                lap += 1
+                distance = 0.0
+            elif abs(distance) <= 1e-9:
+                distance = 0.0
             sample = IntraLapSampleV160(
                 car_id, lap, float(frame.timestamp_s), round(distance, 6),
                 state.speed_kmh, state.throttle_pct, state.brake_pct,
