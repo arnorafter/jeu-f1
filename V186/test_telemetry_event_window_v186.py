@@ -1,0 +1,37 @@
+import unittest
+import numpy as np
+from V186.telemetry_event_window_v186 import interval_centered_signals
+
+
+class IntervalCenteredWindowTests(unittest.TestCase):
+    def test_constant_speed_has_zero_acceleration_and_brake_majority(self):
+        t = np.arange(0, 3.01, .2)
+        result = interval_centered_signals(t, np.full(len(t), 180.0),
+                                           np.r_[np.zeros(2), np.ones(len(t)-2)])
+        self.assertTrue(result["window_valid"][2:-2].all())
+        self.assertTrue(result["brake_active"][2:-2].all())
+        self.assertTrue(np.all(np.abs(result["acceleration_mps2"][2:-2]) < 1e-8))
+
+    def test_linear_speed_ramp_recovers_acceleration(self):
+        t = np.arange(0, 3.01, .2)
+        speed_kmh = (50.0 + 8.0*t) * 3.6
+        result = interval_centered_signals(t, speed_kmh, np.zeros(len(t)))
+        valid = result["window_valid"]
+        self.assertTrue(valid.any())
+        np.testing.assert_allclose(result["acceleration_mps2"][valid], 8.0, atol=1e-8)
+        self.assertFalse(result["brake_active"][valid].any())
+
+    def test_gap_over_075_invalidates_windows_crossing_it(self):
+        t = np.array([0, .2, .4, .6, .8, 1.0, 2.0, 2.2, 2.4, 2.6, 2.8])
+        result = interval_centered_signals(t, np.full(len(t), 200.0), np.ones(len(t)))
+        self.assertFalse(result["window_valid"][4:7].any())
+        self.assertTrue(result["window_valid"][:3].all())
+        self.assertTrue(result["window_valid"][-2:].all())
+
+    def test_requires_strictly_increasing_timestamps(self):
+        with self.assertRaisesRegex(ValueError, "strictly increasing"):
+            interval_centered_signals([0, .2, .2], [100, 101, 102], [0, 0, 0])
+
+
+if __name__ == "__main__":
+    unittest.main()
