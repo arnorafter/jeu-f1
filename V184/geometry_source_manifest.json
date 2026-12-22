@@ -75,7 +75,6 @@
     }
   ],
   "governance": {
-    "no_game_driver_scores": false,
     "game_driver_scores_used": false,
     "pilot_seconds_calculated": false,
     "coefficients_modified": false,
