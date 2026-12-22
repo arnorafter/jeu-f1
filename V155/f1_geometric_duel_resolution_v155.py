@@ -46,21 +46,21 @@ class GeometricDuelResultV155:
     rating_margin: float
     evidence: str
 
-def _crossing_time(rows: Sequence[TelemetrySampleV92], target: float, max_sample_gap_s: float):
+def _crossing_time(rows: Sequence[TelemetrySampleV92], target: float, max_sample_gap_s: float,\n                   max_lateral_error_m: float, minimum_speed_kmh: float):
     ordered=sorted(rows,key=lambda row:row.timestamp_s)
     for a,b in zip(ordered,ordered[1:]):
         dt=b.timestamp_s-a.timestamp_s
         if dt<=0 or dt>max_sample_gap_s: continue
         if a.distance_m<=target<=b.distance_m and b.distance_m>a.distance_m:
             ratio=(target-a.distance_m)/(b.distance_m-a.distance_m)
-            return a.timestamp_s+ratio*dt
+            speed=a.speed_kmh+ratio*(b.speed_kmh-a.speed_kmh)\n            lateral=max(a.lateral_error_m,b.lateral_error_m)\n            if speed < minimum_speed_kmh or lateral > max_lateral_error_m:\n                return None\n            return (a.timestamp_s+ratio*dt, speed, lateral)
     return None
 
 def resolve_geometric_duels_v155(circuit: str, samples: Iterable[TelemetrySampleV92],
         windows: Sequence[PassingWindowGeometryV155], driver_context: Mapping[str,DriverDuelContextV155],
-        *, race_laps: int, max_sample_gap_s: float=0.75, source: str="SIMULATION_GENERATED"):
+        *, race_laps: int, max_sample_gap_s: float=0.75, max_lateral_error_m: float=12.0,\n        minimum_speed_kmh: float=20.0, source: str="SIMULATION_GENERATED"):
     """Resolve duels from entry AND exit crossing order on the same lap."""
-    if race_laps<1 or max_sample_gap_s<=0: raise ValueError("Invalid V155 race distance or sample interval")
+    if not circuit.strip() or race_laps<1 or max_sample_gap_s<=0 or max_lateral_error_m<=0 or minimum_speed_kmh<0:\n        raise ValueError("Invalid V155 circuit, race distance or telemetry quality limits")
     if source not in {"SIMULATION_GENERATED","REAL_SYNCHRONIZED_TELEMETRY"}: raise ValueError("Unknown V155 telemetry provenance")
     by_car_lap={}
     for sample in samples:
