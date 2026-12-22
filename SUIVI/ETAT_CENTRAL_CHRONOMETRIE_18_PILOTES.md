@@ -296,3 +296,13 @@ Conclusion : le moteur historique exact n'est pas récupérable dans les branche
 - La sonde télémétrique 10 retient encore presque toute la fenêtre comme accélération éligible. Le choix début/fin d'ancre n'explique pas les zéros sortie V178 Canada/Japon.
 - Le calcul gradient vitesse + moyenne glissante ne peut pas être assimilé au lissage V178 sans preuve. Ne pas modifier seuils ni arbitrer arbitrairement sortie/relance.
 - Rapport : `V186/V186_ACCELERATION_MASK_FILTER_AUDIT_11.md`. Aucune mesure promue, aucun coefficient/score pilote modifié, Qualifications non commencée.
+
+
+### V186 — comparaison isolée des méthodes d'accélération (diagnostic 12, 22/12/2026)
+
+- Comparaison sur les 18 tours témoins des méthodes gradient brut, lissage vitesse→gradient, gradient→lissage, pente OLS locale et différence arrière→lissage.
+- Sur six tours, distances positives avec throttle moyen ≥60 % : Canada 18,6–19,3 km ; Japon 23,2–23,9 km ; Autriche 18,4–18,9 km. Avec ≥95 % : Canada 17,1–17,8 km ; Japon 21,4–21,9 km ; Autriche 17,4–17,9 km.
+- Les méthodes numériques donnent des résultats proches. Le calcul de dérivée seul n'explique donc pas les zéros sortie V178 Canada/Japon.
+- Le diagnostic n'applique pas les fenêtres géométriques 250/120 m et ne produit pas de volumes de caractéristiques.
+- Rapport : `V186/V186_ACCELERATION_SMOOTHING_COMPARISON_12.md`; script reproductible : `V186/compare_acceleration_smoothing_methods_v186.py`.
+- Prochaine priorité : chaînage des portions/événements dans le sens de parcours et récupération d'éventuelles tables intermédiaires historiques. Aucun seuil, coefficient ou score pilote modifié ; Qualifications non commencée.
