@@ -159,3 +159,13 @@ Conclusion : le moteur historique exact n'est pas récupérable dans les branche
 - Le classeur indique aussi une couverture 2024 de 16 circuits avec au moins un indicateur (13 bruts + 3 agrégés), Hockenheim et Nürburgring restant sans télémétrie continue. Les indicateurs agrégés ne permettent pas de reconstruire les six distances événementielles.
 - La PR #45 reste brouillon et non fusionnée. Sa branche est resynchronisée avec main après le commit `ca21c3324145477ea2002bd9e0cecac982740c54`.
 - Le périmètre de validation reste : reproduction des six volumes V178 circuit par circuit sur Canada, Japon et Autriche, puis les sept circuits témoins V178. Aucun calcul pilote, changement de coefficients, de notes ou de Qualifications.
+
+
+### Synchronisation finale V186 — 22/12/2026 20:28 UTC
+
+- Tête de branche V186 : `c110739784e7b64808ce9eab4ac741b794a001cd`.
+- Comparaison GitHub avec `main` : branche en avance de 10 commits, en retard de 0.
+- PR #45 : ouverte, brouillon, mergeable ; non fusionnée volontairement.
+- CI sur le commit courant : run 51161717012, pull_request, conclusion SUCCESS.
+- Tests de seuils V178 ajoutés : sortie de virage à 60 % (pas une hausse de 10 points), relance à 95 %.
+- Le classeur de calibration V2 retrouvé documente les deux archives sources et une fusion de 13 circuits bruts, mais les ZIP bruts eux-mêmes ne sont pas présents dans les dossiers Library parcourus ni dans les packages V74/V84 inspectés. Les packages V74/V84 contiennent des profils géométriques, scripts et résultats d'audit, pas les flux car_data/location bruts.
