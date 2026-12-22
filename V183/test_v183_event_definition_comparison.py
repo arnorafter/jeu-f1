@@ -11,10 +11,12 @@ def test_kabsch_alignment_and_progress_on_synthetic_track():
     seglen=np.sqrt(np.sum((np.roll(center,-1,axis=0)-center)**2,axis=1))
     angle=np.deg2rad(37)
     rot=np.array([[np.cos(angle),-np.sin(angle)],[np.sin(angle),np.cos(angle)]])
-    gps=center[::2]@rot+np.array([1200.0,-800.0])
+    indices=np.r_[np.arange(60,n,2),np.arange(0,60,2)]
+    gps=center[indices]@rot+np.array([1200.0,-800.0])
     _,progress,rmse,length,direction=align_and_project(gps,center,seglen)
     assert rmse<10.0 and direction==1
-    assert progress[-1]>length*0.95 and np.all(np.diff(progress)>=0)
+    assert 0.1*length<progress[0]<0.5*length
+    assert progress[-1]-progress[0]>length*0.95 and np.all(np.diff(progress)>=0)
 
 def test_post_corner_zones_are_disjoint_and_follow_corner_end():
     points=[{'ds':10.0} for _ in range(12)]
