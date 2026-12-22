@@ -146,3 +146,16 @@ Conclusion : le moteur historique exact n'est pas récupérable dans les branche
 - La reproduction des volumes V178 sur Canada, Japon et Autriche reste non démontrée : les données brutes synchronisées et la sémantique exacte des frontières/allocation doivent encore être raccordées. Aucun volume de référence n'est forcé.
 - Aucun changement des notes, coefficients V4, règles sportives ou de la caractéristique Qualifications.
 - Règle de conservation : toute évolution ultérieure doit être commise sur la branche V186 avec tests et rapport; les références V177/V178 ne sont jamais écrasées.
+
+
+### Contrôle V186 — correction de conformité et nouvelle source documentaire (22/12/2026, 20:26 UTC)
+
+- Les workflows GitHub Actions V186 sur le moteur initial ont passé (run 51160782465, push ; run 51160797703, pull request).
+- Une revue de conformité contre le README V178 a détecté une erreur dans la première implémentation : le seuil de sortie de virage avait été codé comme une hausse de throttle de 10 points. V178 prescrit une accélération positive et un throttle moyen ≥60 % dans les 250 m après le virage lent précédent. Le code a été corrigé et un test de non-régression ajouté.
+- Relance : accélération positive et throttle ≥95 % dans les 120 m après le virage moyen précédent. Les zones doivent être calculées en amont à partir de la distance réelle parcourue et des classes de rayon; elles ne sont pas encore produites par le moteur.
+- Les workflows sur le code corrigé et les tests ajoutés ont passé : run 51161357701 (push), run 51161368137 (pull request), run 51161381518 (push), run 51161392761 (pull request).
+- Nouvelle pièce retrouvée dans la Library : `Calibration_empirique_F1_donnees_reelles_v2.xlsx`. Son inventaire documente la fusion de `TELEMETRIE_F1_RESULTATS.zip` (12 dossiers initiaux, avec un dossier « austin » qui est en réalité Miami) et `DONNEES_F1_COMPLETES_RESULTATS.zip` / Kit v9 (15 dossiers réels, malgré un README annonçant 16; Bahreïn absent). Il indique 13 circuits principaux uniques avec car_data brut après fusion, Miami exclu, et trois circuits (Bahreïn, Silverstone, Spa) avec seuls indicateurs agrégés.
+- Cette pièce est un inventaire et une synthèse de calibration, pas les deux archives brutes elles-mêmes. Les archives brutes ne sont pas encore retrouvées dans la Library consultée. Le moteur ne doit donc pas prétendre avoir traité ces 13 circuits.
+- Le classeur indique aussi une couverture 2024 de 16 circuits avec au moins un indicateur (13 bruts + 3 agrégés), Hockenheim et Nürburgring restant sans télémétrie continue. Les indicateurs agrégés ne permettent pas de reconstruire les six distances événementielles.
+- La PR #45 reste brouillon et non fusionnée. Sa branche est resynchronisée avec main après le commit `ca21c3324145477ea2002bd9e0cecac982740c54`.
+- Le périmètre de validation reste : reproduction des six volumes V178 circuit par circuit sur Canada, Japon et Autriche, puis les sept circuits témoins V178. Aucun calcul pilote, changement de coefficients, de notes ou de Qualifications.
