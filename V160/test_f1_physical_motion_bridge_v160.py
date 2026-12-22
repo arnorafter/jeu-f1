@@ -31,10 +31,14 @@ class PhysicalMotionBridgeTests(unittest.TestCase):
         speeds[IDS[0]] = 720.0
         bridge.push(frame(0.5, speeds))
         samples = bridge.finish().samples
-        self.assertEqual(samples[0].lap, 2)
-        self.assertEqual(samples[0].distance_m, 0.0)
-        self.assertEqual(samples[1].lap, 1)
-        self.assertAlmostEqual(samples[1].distance_m, 37.5)
+        first_tick = samples[:18]
+        second_tick = samples[18:]
+        self.assertEqual(first_tick[0].lap, 1)
+        self.assertAlmostEqual(first_tick[0].distance_m, 37.5)
+        self.assertEqual(second_tick[0].lap, 2)
+        self.assertEqual(second_tick[0].distance_m, 0.0)
+        self.assertEqual(second_tick[1].lap, 1)
+        self.assertAlmostEqual(second_tick[1].distance_m, 37.5)
 
     def test_rejects_unsynchronized_or_incomplete_grid(self):
         bridge = PhysicalMotionBridgeV160(IDS, 1000.0)
