@@ -1,0 +1,20 @@
+name: V181 OpenF1 interval quality audit
+on:
+  push:
+    branches: ["v181-openf1-interval-quality-audit"]
+    paths:
+      - "V181/**"
+      - ".github/workflows/v181-openf1-interval-quality-audit.yml"
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install pytest
+      - name: Validate V181 interval audit
+        env:
+          PYTHONPATH: V181
+        run: python -m pytest -q V181/test_audit_openf1_raw_quality_v181.py
