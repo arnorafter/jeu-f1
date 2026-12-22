@@ -1,0 +1,51 @@
+import unittest
+
+from V186.reconstructed_six_feature_engine_v186 import (
+    BRAKING_SPLIT_MPS2, classify_six_features,
+)
+
+
+def sample(t, **overrides):
+    row = {
+        "timestamp_s": t, "speed_kmh": 100.0, "throttle_pct": 20.0,
+        "brake_pct": 0.0, "deceleration_mps2": 0.0,
+        "acceleration_mps2": 0.0, "geometry_class": "other",
+        "post_corner_zone": "none", "throttle_delta_pct": 0.0,
+    }
+    row.update(overrides)
+    return row
+
+
+class ReconstructedEngineTests(unittest.TestCase):
+    def test_requires_monotonic_timestamps(self):
+        with self.assertRaises(ValueError):
+            classify_six_features([sample(0), sample(1), sample(0.5)])
+
+    def test_exclusive_assignment_and_distance_conservation(self):
+        rows = [sample(t, geometry_class="fast_corner") for t in (0, .25, .5, .75, 1, 1.25, 1.5)]
+        result = classify_six_features(rows)
+        self.assertTrue(result["exclusive_assignment"])
+        self.assertAlmostEqual(
+            sum(result["feature_distance_m"].values()),
+            result["classified_distance_m"], places=2
+        )
+        self.assertGreater(result["feature_distance_m"]["fast_corner"], 0)
+
+    def test_large_telemetry_gap_is_excluded(self):
+        rows = [sample(0), sample(.25), sample(2.0), sample(2.25), sample(2.5)]
+        result = classify_six_features(rows)
+        self.assertGreater(result["excluded_gap_s"], 1.0)
+
+    def test_frozen_braking_threshold_is_not_reoptimized(self):
+        self.assertEqual(BRAKING_SPLIT_MPS2, 22.222222)
+
+    def test_does_not_claim_historical_reproduction(self):
+        rows = [sample(t) for t in (0, .25, .5, .75, 1, 1.25, 1.5)]
+        self.assertEqual(
+            classify_six_features(rows)["historical_reproduction_status"],
+            "NOT_YET_REPRODUCED"
+        )
+
+
+if __name__ == "__main__":
+    unittest.main()
