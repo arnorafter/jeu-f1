@@ -1,0 +1,633 @@
+{
+  "version": "V187",
+  "status": "DIAGNOSTIC_ONLY_NOT_VALIDATED",
+  "scope": {
+    "circuits": 12,
+    "laps": 72,
+    "geometry_alignment_passed": 12
+  },
+  "feature_order": [
+    "strong_braking",
+    "medium_braking",
+    "fast_corner",
+    "slow_corner",
+    "acceleration_out_corner",
+    "acceleration_relaunch"
+  ],
+  "sources": {
+    "raw_artifact": "v180-openf1-qualifying-raw",
+    "raw_workflow_run": 51137541833,
+    "raw_sha256": "ef674f9e218d89845bc9dfd392f3c8ed910c118112145e555044b79fe98e575d",
+    "geometry_workbook": "Calcul_geometrie_portions_18_circuits_v1_2.xlsx",
+    "geometry_sha256": "91e1d41b22943d239a314f926a954841c601616e7dce7cc2e75670fe4d0d969e",
+    "v178_workbook_sha256": "d89f7c8e54ce52fa375432026928c88a6918b9f05c4f465253dd27a82b933e36",
+    "v178_archive_sha256": "cf65f98ae2b3612ab066eace5baac57573531b94406449a5737bcf3a2f9a5d10"
+  },
+  "method": {
+    "alignment": "Rigid 2D point-to-segment ICP; 8 starts; 85% trimmed fit; no scale fitting; first-lap transform applied to six laps.",
+    "window": "Adaptive centred 0.75–1.25 s; maximum internal gap 0.75 s; linear-regression speed slope.",
+    "broad": "V183 broad diagnostic: brake OR endpoints; window mean throttle; medium corners not excluded from acceleration.",
+    "spec": "V178 README literal candidate: brake AND endpoints; interval mean throttle; medium corners excluded from acceleration.",
+    "thresholds": "Strong braking >=22.222222 m/s²; slow corner radius <80 m; medium corner 80–250 m; out zone 250 m; relaunch zone 120 m.",
+    "distance": "Mean adjacent speed ° dt, allocated along projected centreline segments."
+  },
+  "v178_reproduction": {
+    "passed": false,
+    "reason": "Original V178 calculation code and the two source telemetry files are not accessible in the current GitHub/Library workspace. Only V178 report and source hashes are available.",
+    "comparison": {
+      "canada": {
+        "v178_reference_m": [
+          2136.4,
+          1833.7,
+          5355.6,
+          2268.7,
+          0,
+          5984.7
+        ],
+        "broad_candidate_m": [
+          1979.7,
+          2698.3,
+          5234.2,
+          1798.9,
+          2892.2,
+          3928.6
+        ],
+        "spec_candidate_m": [
+          1800.8,
+          1627.2,
+          5347.5,
+          2158.1,
+          1884.4,
+          2746.3
+        ]
+      },
+      "japan": {
+        "v178_reference_m": [
+          763,
+          2851,
+          7373.4,
+          2733.9,
+          0,
+          3575.7
+        ],
+        "broad_candidate_m": [
+          766.6,
+          3845.7,
+          7263.4,
+          2349.3,
+          4148.5,
+          4175.7
+        ],
+        "spec_candidate_m": [
+          766.6,
+          2398.9,
+          7403.6,
+          2820,
+          983,
+          2647.6
+        ]
+      },
+      "austria": {
+        "v178_reference_m": [
+          1223.2,
+          1948.2,
+          4843.1,
+          2153.5,
+          1333.8,
+          5029.7
+        ],
+        "broad_candidate_m": [
+          1415.2,
+          2681.6,
+          4795.2,
+          1687.8,
+          2210.8,
+          4006.2
+        ],
+        "spec_candidate_m": [
+          1215.6,
+          1563.3,
+          4888.4,
+          2085.8,
+          1010.4,
+          2739.9
+        ]
+      }
+    },
+    "warning": "Neither candidate is accepted as a reproduction; retain V178 reference values unchanged."
+  },
+  "global": {
+    "valid_distance_m": 338197.2,
+    "broad_feature_totals_m": {
+      "strong_braking": 15234.5,
+      "medium_braking": 42066.3,
+      "fast_corner": 57783.2,
+      "slow_corner": 28016.4,
+      "acceleration_out_corner": 47365.2,
+      "acceleration_relaunch": 43571.2
+    },
+    "broad_assigned_share_pct": 69.2,
+    "spec_feature_totals_m": {
+      "strong_braking": 14300,
+      "medium_braking": 26638.3,
+      "fast_corner": 59778.9,
+      "slow_corner": 32710.2,
+      "acceleration_out_corner": 19515.7,
+      "acceleration_relaunch": 36389.8
+    },
+    "spec_assigned_share_pct": 55.98
+  },
+  "governance": {
+    "pilot_scores_used": false,
+    "pilot_seconds_calculated": false,
+    "coefficients_modified": false,
+    "qualification_started": false,
+    "candidate_volumes_final": false
+  },
+  "circuits": [
+    {
+      "slug": "abu_dhabi",
+      "name": "Abu Dhabi",
+      "geometry_key": "Abu Dhabi",
+      "laps": 6,
+      "selected_laps": [
+        "16/11",
+        "1/11",
+        "27/16",
+        "4/15",
+        "55/15",
+        "81/15"
+      ],
+      "alignment_rmse_first_lap_m": 3.578,
+      "mean_projection_error_m": 2.884,
+      "max_projection_p95_m": 7.955,
+      "car_data_samples": 1906,
+      "gps_samples": 1956,
+      "valid_interval_pct": 99,
+      "valid_distance_m": 30876.8,
+      "broad_m": [
+        1771.6,
+        2543.1,
+        6041.6,
+        1987.2,
+        5446.2,
+        4472.8
+      ],
+      "broad_share_pct": 72.1,
+      "spec_m": [
+        1701.6,
+        1361.7,
+        6235.6,
+        2294.2,
+        3516.1,
+        4391.1
+      ],
+      "spec_share_pct": 63.16
+    },
+    {
+      "slug": "australia",
+      "name": "Australia",
+      "geometry_key": "Australia",
+      "laps": 6,
+      "selected_laps": [
+        "11/21",
+        "16/14",
+        "1/20",
+        "4/18",
+        "55/17",
+        "81/17"
+      ],
+      "alignment_rmse_first_lap_m": 6.294,
+      "mean_projection_error_m": 4.036,
+      "max_projection_p95_m": 16.702,
+      "car_data_samples": 1735,
+      "gps_samples": 1809,
+      "valid_interval_pct": 97.51,
+      "valid_distance_m": 30140.1,
+      "broad_m": [
+        1328.9,
+        2359.8,
+        6340.5,
+        2473.9,
+        3022,
+        6542.8
+      ],
+      "broad_share_pct": 73.22,
+      "spec_m": [
+        1254.6,
+        1115.9,
+        6429.1,
+        2842.7,
+        1503.6,
+        5442.5
+      ],
+      "spec_share_pct": 61.67
+    },
+    {
+      "slug": "austria",
+      "name": "Austria",
+      "geometry_key": "Autriche",
+      "laps": 6,
+      "selected_laps": [
+        "1/17",
+        "44/17",
+        "4/19",
+        "55/17",
+        "63/17",
+        "81/16"
+      ],
+      "alignment_rmse_first_lap_m": 3.897,
+      "mean_projection_error_m": 3.241,
+      "max_projection_p95_m": 7.554,
+      "car_data_samples": 1494,
+      "gps_samples": 1525,
+      "valid_interval_pct": 98.99,
+      "valid_distance_m": 25364.5,
+      "broad_m": [
+        1415.2,
+        2681.6,
+        4795.2,
+        1687.8,
+        2210.8,
+        4006.2
+      ],
+      "broad_share_pct": 66.22,
+      "spec_m": [
+        1215.6,
+        1563.3,
+        4888.4,
+        2085.8,
+        1010.4,
+        2739.9
+      ],
+      "spec_share_pct": 53.24
+    },
+    {
+      "slug": "barcelona",
+      "name": "Barcelona",
+      "geometry_key": "Espagne",
+      "laps": 6,
+      "selected_laps": [
+        "16/11",
+        "1/11",
+        "44/17",
+        "4/11",
+        "55/11",
+        "63/15"
+      ],
+      "alignment_rmse_first_lap_m": 7.077,
+      "mean_projection_error_m": 3.522,
+      "max_projection_p95_m": 19.424,
+      "car_data_samples": 1629,
+      "gps_samples": 1665,
+      "valid_interval_pct": 97.54,
+      "valid_distance_m": 26710.5,
+      "broad_m": [
+        1089,
+        2947.7,
+        2466.4,
+        2747.2,
+        2772,
+        4896.8
+      ],
+      "broad_share_pct": 63.34,
+      "spec_m": [
+        1021.7,
+        1777.6,
+        2548.4,
+        3181.6,
+        123.7,
+        4113.7
+      ],
+      "spec_share_pct": 47.8
+    },
+    {
+      "slug": "brazil",
+      "name": "Brazil",
+      "geometry_key": "Brazil",
+      "laps": 6,
+      "selected_laps": [
+        "16/28",
+        "22/29",
+        "30/29",
+        "31/30",
+        "4/32",
+        "63/28"
+      ],
+      "alignment_rmse_first_lap_m": 3.492,
+      "mean_projection_error_m": 2.807,
+      "max_projection_p95_m": 6.64,
+      "car_data_samples": 1944,
+      "gps_samples": 1861,
+      "valid_interval_pct": 98.14,
+      "valid_distance_m": 24486.8,
+      "broad_m": [
+        337,
+        5099.6,
+        3705,
+        2054.7,
+        2008.7,
+        2212.8
+      ],
+      "broad_share_pct": 62.96,
+      "spec_m": [
+        314.8,
+        4105.8,
+        3783.4,
+        2430.2,
+        0,
+        1911
+      ],
+      "spec_share_pct": 51.23
+    },
+    {
+      "slug": "canada",
+      "name": "Canada",
+      "geometry_key": "Canada",
+      "laps": 6,
+      "selected_laps": [
+        "1/26",
+        "3/24",
+        "44/19",
+        "4/22",
+        "63/19",
+        "81/26"
+      ],
+      "alignment_rmse_first_lap_m": 2.561,
+      "mean_projection_error_m": 2.085,
+      "max_projection_p95_m": 5.388,
+      "car_data_samples": 1642,
+      "gps_samples": 1675,
+      "valid_interval_pct": 99.14,
+      "valid_distance_m": 25456.4,
+      "broad_m": [
+        1979.7,
+        2698.3,
+        5234.2,
+        1798.9,
+        2892.2,
+        3928.6
+      ],
+      "broad_share_pct": 72.8,
+      "spec_m": [
+        1800.8,
+        1627.2,
+        5347.5,
+        2158.1,
+        1884.4,
+        2746.3
+      ],
+      "spec_share_pct": 61.14
+    },
+    {
+      "slug": "china",
+      "name": "China",
+      "geometry_key": "Chine",
+      "laps": 6,
+      "selected_laps": [
+        "11/18",
+        "14/14",
+        "16/19",
+        "1/17",
+        "4/14",
+        "81/15"
+      ],
+      "alignment_rmse_first_lap_m": 4.676,
+      "mean_projection_error_m": 3.563,
+      "max_projection_p95_m": 9.41,
+      "car_data_samples": 2186,
+      "gps_samples": 2153,
+      "valid_interval_pct": 99.31,
+      "valid_distance_m": 32003,
+      "broad_m": [
+        1379.1,
+        4586.2,
+        1556.2,
+        3126.9,
+        5338.1,
+        4250
+      ],
+      "broad_share_pct": 63.23,
+      "spec_m": [
+        1364,
+        3235.1,
+        1705.1,
+        3557.1,
+        2354.6,
+        3999.1
+      ],
+      "spec_share_pct": 50.67
+    },
+    {
+      "slug": "imola",
+      "name": "Imola",
+      "geometry_key": "Imola",
+      "laps": 6,
+      "selected_laps": [
+        "16/20",
+        "1/17",
+        "4/18",
+        "55/19",
+        "63/17",
+        "81/14"
+      ],
+      "alignment_rmse_first_lap_m": 2.529,
+      "mean_projection_error_m": 2.019,
+      "max_projection_p95_m": 4.773,
+      "car_data_samples": 1716,
+      "gps_samples": 1786,
+      "valid_interval_pct": 97.02,
+      "valid_distance_m": 27780.4,
+      "broad_m": [
+        1338.7,
+        3321.1,
+        7161.6,
+        1618.5,
+        8587.8,
+        0
+      ],
+      "broad_share_pct": 79.29,
+      "spec_m": [
+        1277.1,
+        2035.8,
+        7522.9,
+        1789.1,
+        4977.9,
+        0
+      ],
+      "spec_share_pct": 63.36
+    },
+    {
+      "slug": "japan",
+      "name": "Japan",
+      "geometry_key": "Japon",
+      "laps": 6,
+      "selected_laps": [
+        "11/11",
+        "14/11",
+        "1/11",
+        "4/9",
+        "55/8",
+        "81/8"
+      ],
+      "alignment_rmse_first_lap_m": 1.683,
+      "mean_projection_error_m": 1.302,
+      "max_projection_p95_m": 3.559,
+      "car_data_samples": 2057,
+      "gps_samples": 2085,
+      "valid_interval_pct": 98.68,
+      "valid_distance_m": 33824.1,
+      "broad_m": [
+        766.6,
+        3845.7,
+        7263.4,
+        2349.3,
+        4148.5,
+        4175.7
+      ],
+      "broad_share_pct": 66.67,
+      "spec_m": [
+        766.6,
+        2398.9,
+        7403.6,
+        2820,
+        983,
+        2647.6
+      ],
+      "spec_share_pct": 50.32
+    },
+    {
+      "slug": "mexico",
+      "name": "Mexico",
+      "geometry_key": "Mexico",
+      "laps": 6,
+      "selected_laps": [
+        "16/20",
+        "1/17",
+        "44/15",
+        "4/14",
+        "55/20",
+        "63/18"
+      ],
+      "alignment_rmse_first_lap_m": 3.933,
+      "mean_projection_error_m": 3.16,
+      "max_projection_p95_m": 8.451,
+      "car_data_samples": 1745,
+      "gps_samples": 1746,
+      "valid_interval_pct": 99.25,
+      "valid_distance_m": 25091.9,
+      "broad_m": [
+        1516.7,
+        3878.7,
+        2536.5,
+        2021.5,
+        2657.7,
+        2270.9
+      ],
+      "broad_share_pct": 59.31,
+      "spec_m": [
+        1428.9,
+        2345,
+        2638.9,
+        2598.4,
+        1046.6,
+        1846.7
+      ],
+      "spec_share_pct": 47.44
+    },
+    {
+      "slug": "zandvoort",
+      "name": "Zandvoort",
+      "geometry_key": "Zandvoort",
+      "laps": 6,
+      "selected_laps": [
+        "11/16",
+        "16/23",
+        "1/13",
+        "4/13",
+        "63/17",
+        "81/15"
+      ],
+      "alignment_rmse_first_lap_m": 3.198,
+      "mean_projection_error_m": 2.476,
+      "max_projection_p95_m": 6.568,
+      "car_data_samples": 1563,
+      "gps_samples": 1662,
+      "valid_interval_pct": 98.52,
+      "valid_distance_m": 24740,
+      "broad_m": [
+        945.6,
+        3577.8,
+        8415.9,
+        3415,
+        2984.8,
+        1344.8
+      ],
+      "broad_share_pct": 83.61,
+      "spec_m": [
+        899.2,
+        2145.4,
+        8803,
+        3726.9,
+        420.2,
+        1282
+      ],
+      "spec_share_pct": 69.83
+    },
+    {
+      "slug": "austin",
+      "name": "Austin",
+      "geometry_key": "États-Unis",
+      "laps": 6,
+      "selected_laps": [
+        "16/17",
+        "1/14",
+        "4/13",
+        "55/16",
+        "63/12",
+        "81/16"
+      ],
+      "alignment_rmse_first_lap_m": 3.501,
+      "mean_projection_error_m": 2.713,
+      "max_projection_p95_m": 6.787,
+      "car_data_samples": 2084,
+      "gps_samples": 2164,
+      "valid_interval_pct": 98.03,
+      "valid_distance_m": 31722.7,
+      "broad_m": [
+        1366.4,
+        4526.7,
+        2266.7,
+        2735.5,
+        5296.4,
+        5469.8
+      ],
+      "broad_share_pct": 68.28,
+      "spec_m": [
+        1255.1,
+        2926.6,
+        2473,
+        3226.1,
+        1695.2,
+        5269.9
+      ],
+      "spec_share_pct": 53.1
+    }
+  ],
+  "project_coverage": {
+    "total_circuits": 18,
+    "gps_geometry_base": "18/18 — 16 circuits with 2024 data plus Hockenheim 2018 and Nürburgring 2020",
+    "event_validated_v178": 7,
+    "candidate_event_volumes_v187": 12,
+    "unique_circuits_with_some_event_analysis": 16,
+    "historical_circuits_without_six_feature_volumes": [
+      "Hockenheim",
+      "Nürburgring"
+    ],
+    "layout_review_required": [
+      "Abu Dhabi",
+      "Imola",
+      "Zandvoort"
+    ]
+  }
+}
