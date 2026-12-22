@@ -7,7 +7,7 @@ speed samples with the trapezoidal rule to obtain per-car circuit progress.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from math import isfinite
+from math import floor, isclose, isfinite
 from typing import Mapping, Sequence
 
 @dataclass(frozen=True)
@@ -108,13 +108,14 @@ class PhysicalMotionBridgeV160:
         for car_id in self.car_ids:
             state = frame.vehicles[car_id]
             total = self.total_distance[car_id]
-            lap = int((total + 1e-9) // self.circuit_length_m) + 1
-            distance = total - (lap - 1) * self.circuit_length_m
-            if abs(distance - self.circuit_length_m) <= 1e-9:
-                lap += 1
+            quotient = total / self.circuit_length_m
+            nearest_boundary = round(quotient)
+            if isclose(total, nearest_boundary * self.circuit_length_m, rel_tol=0.0, abs_tol=1e-6):
+                lap = int(nearest_boundary) + 1
                 distance = 0.0
-            elif abs(distance) <= 1e-9:
-                distance = 0.0
+            else:
+                lap = floor(quotient) + 1
+                distance = total - (lap - 1) * self.circuit_length_m
             sample = IntraLapSampleV160(
                 car_id, lap, float(frame.timestamp_s), round(distance, 6),
                 state.speed_kmh, state.throttle_pct, state.brake_pct,
