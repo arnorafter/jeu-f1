@@ -6,7 +6,7 @@ Reconstruction indépendante du moteur V177/V178 à partir des spécifications c
 ## Pipeline désormais raccordé
 - Synchronisation GPS/car_data avec exclusion des trous GPS supérieurs à 0,75 s.
 - Projection GPS sur la centerline et calcul de l'abscisse curviligne orientée.
-- Fenêtre temporelle centrée par intervalle, 0,75–1,25 s, sans trou interne supérieur à 0,75 s.
+- Fenêtre temporelle centrée par intervalle, 0,75–1,25 s, sans trou interne supérieur à 0,75 s. La durée couverte tient compte du demi-pas d'échantillonnage aux deux extrémités : quatre échantillons à 4 Hz couvrent environ 0,96 s, et ne sont plus rejetés à tort pour un écart point-à-point de 0,72 s.
 - Signal d'accélération candidat : pente OLS locale sur la fenêtre d'environ une seconde. Cette méthode reste à confirmer contre la méthode historique.
 - Masques circulaires séparés : 250 m après portion lente (rayon médian <80 m) et 120 m après portion moyenne (80–250 m).
 - Découpage des intervalles aux frontières physiques des portions et des fenêtres post-virage.
