@@ -14,7 +14,7 @@ COORDINATE_SCALE_TO_METERS = 0.1
 WITNESSES = {
     "canada": {"Canada": {"driver_63_lap_19", "driver_44_lap_19", "driver_1_lap_26", "driver_4_lap_22", "driver_81_lap_26", "driver_3_lap_24"}},
     "japan": {"Japon": {"driver_1_lap_11", "driver_11_lap_11", "driver_4_lap_9", "driver_55_lap_8", "driver_14_lap_11", "driver_81_lap_8"}},
-    "austria": {"Autriche": {"driver_1_lap_17", "driver_4_lap_19", "driver_81_lap_16", "driver_63_lap_17", "driver_55_lap_17", "driver_44_lap_16"}},
+    "austria": {"Autriche": {"driver_1_lap_17", "driver_4_lap_19", "driver_81_lap_16", "driver_63_lap_17", "driver_55_lap_17", "driver_44_lap_17"}},
 }
 
 
