@@ -41,7 +41,7 @@ def classify_six_features(samples: Iterable[dict[str, Any]]) -> dict[str, Any]:
             raise ValueError("speed_kmh cannot be negative")
         if row["geometry_class"] not in {"fast_corner", "slow_corner", "other"}:
             raise ValueError("unknown geometry_class")
-        if row["post_corner_zone"] not in {"out_corner", "relaunch", "none"}:
+        if row["post_corner_zone"] not in {"out_corner", "relaunch", "both", "none"}:
             raise ValueError("unknown post_corner_zone")
 
     times = [r["timestamp_s"] for r in rows]
@@ -56,6 +56,7 @@ def classify_six_features(samples: Iterable[dict[str, Any]]) -> dict[str, Any]:
     excluded_gap_s = 0.0
     classified_distance = 0.0
     total_valid_distance = 0.0
+    ambiguous_overlap_distance = 0.0
     for i in range(len(rows)-1):
         left, right = rows[i], rows[i+1]
         dt = right["timestamp_s"] - left["timestamp_s"]
@@ -83,7 +84,11 @@ def classify_six_features(samples: Iterable[dict[str, Any]]) -> dict[str, Any]:
         elif left["geometry_class"] == "slow_corner" or right["geometry_class"] == "slow_corner":
             feature = "slow_corner"
         elif window_valid and acceleration > 0:
-            if "out_corner" in zones and throttle >= 60.0:
+            overlap = ("both" in zones or
+                       ("out_corner" in zones and "relaunch" in zones))
+            if overlap:
+                ambiguous_overlap_distance += distance
+            elif "out_corner" in zones and throttle >= 60.0:
                 feature = "acceleration_out_corner"
             elif "relaunch" in zones and throttle >= 95.0:
                 feature = "acceleration_relaunch"
@@ -103,6 +108,7 @@ def classify_six_features(samples: Iterable[dict[str, Any]]) -> dict[str, Any]:
         "valid_distance_m": round(total_valid_distance, 3),
         "classified_distance_m": round(classified_distance, 3),
         "unclassified_distance_m": round(total_valid_distance-classified_distance, 3),
+        "ambiguous_overlap_distance_m": round(ambiguous_overlap_distance, 3),
         "excluded_gap_s": round(excluded_gap_s, 3),
         "exclusive_assignment": True,
         "historical_reproduction_status": "NOT_YET_REPRODUCED",
