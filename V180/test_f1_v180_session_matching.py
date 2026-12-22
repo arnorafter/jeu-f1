@@ -1,5 +1,5 @@
 import unittest
-from V180.fetch_qualifying_telemetry_v180 import match_target, TARGETS
+from V180.fetch_qualifying_telemetry_v180 import match_target, session_label, TARGETS
 
 
 class V180SessionMatchingTests(unittest.TestCase):
@@ -20,6 +20,14 @@ class V180SessionMatchingTests(unittest.TestCase):
             "circuit_short_name": "americas",
         }
         self.assertEqual(match_target(austin), "Austin")
+
+    def test_session_label_falls_back_to_real_openf1_metadata(self):
+        session = {"circuit_short_name": "Yas Marina Circuit", "location": "Yas Island"}
+        self.assertEqual(session_label(session), "Yas Marina Circuit — Yas Island")
+
+    def test_session_label_prefers_official_meeting_name(self):
+        session = {"meeting_name": "Australian Grand Prix", "circuit_short_name": "Albert Park"}
+        self.assertEqual(session_label(session), "Australian Grand Prix")
 
     def test_twelve_target_circuits(self):
         self.assertEqual(len(TARGETS), 12)
