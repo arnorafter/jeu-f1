@@ -103,7 +103,7 @@ jobs:
                   "conclusion": circuit["conclusion"]
               }
           Path("V183/multi_circuit_portion_exposure_summary_v183.json").write_text(
-              json.dumps(compact, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8"
+              json.dumps(compact, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
           )
           full.unlink()
           PY
