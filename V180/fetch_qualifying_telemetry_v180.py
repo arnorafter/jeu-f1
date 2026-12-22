@@ -106,38 +106,36 @@ class OpenF1Client:
         return payload
 
     def save_csv_gz(self, endpoint: str, params: dict[str, Any], dest: Path) -> tuple[int, int]:
+        # OpenF1 requires the explicit csv=true query flag for CSV streaming.
         dest.parent.mkdir(parents=True, exist_ok=True)
-        response = self.request(endpoint, params, "text/csv", stream=True)
-        count = 0
+        query = dict(params)
+        query["csv"] = "true"
+        response = self.request(endpoint, query, "text/csv,application/json", stream=True)
+        temp = dest.with_suffix(dest.suffix + ".part")
+        source_bytes = 0
         try:
-            content_type = response.headers.get("Content-Type", "").lower()
-            if "csv" in content_type:
-                response.encoding = "utf-8"
-                iterator = response.iter_lines(decode_unicode=True)
-                first = next(iterator, None)
-                if first is None:
-                    dest.with_suffix(dest.suffix + ".EMPTY").write_text("No records returned", encoding="utf-8")
-                    return 0, 0
-                with gzip.open(dest, "wt", encoding="utf-8", newline="") as output:
-                    output.write(first + "\n")
-                    for line in iterator:
-                        if line:
-                            output.write(line + "\n")
-                            count += 1
-            else:
-                payload = response.json()
-                if not payload:
-                    dest.with_suffix(dest.suffix + ".EMPTY").write_text("No records returned", encoding="utf-8")
-                    return 0, 0
-                fields = list(payload[0].keys())
-                with gzip.open(dest, "wt", encoding="utf-8", newline="") as output:
-                    writer = csv.DictWriter(output, fieldnames=fields, extrasaction="ignore")
-                    writer.writeheader()
-                    writer.writerows(payload)
-                count = len(payload)
+            with temp.open("wb") as raw, gzip.GzipFile(fileobj=raw, mode="wb", compresslevel=5) as gz:
+                for chunk in response.iter_content(chunk_size=1024 * 1024):
+                    if chunk:
+                        gz.write(chunk)
+                        source_bytes += len(chunk)
+            if source_bytes == 0:
+                raise RuntimeError(f"OpenF1 {endpoint} returned an empty CSV")
+            with gzip.open(temp, "rb") as check:
+                head = check.read(512).decode("utf-8-sig", errors="replace")
+            if "<html" in head.lower() or head.lstrip().startswith("{"):
+                raise RuntimeError(f"OpenF1 {endpoint} did not return CSV: {head[:160]}")
+            temp.replace(dest)
+            with gzip.open(dest, "rt", encoding="utf-8-sig", newline="") as stream:
+                row_count = max(0, sum(1 for _ in stream) - 1)
+            return row_count, dest.stat().st_size
+        except Exception:
+            if temp.exists():
+                temp.unlink()
+            raise
         finally:
             response.close()
-        return count, dest.stat().st_size if dest.exists() else 0
+
 
 
 def write_json(path: Path, value: Any) -> None:
