@@ -215,3 +215,14 @@ Conclusion : le moteur historique exact n'est pas récupérable dans les branche
 - Décision : ne pas utiliser les drapeaux traction comme labels de relance. Recalculer les fenêtres à partir de l'abscisse curviligne, puis évaluer l'accélération lissée et le throttle par intervalle physique.
 - Rapport : `V186/V186_ACCELERATION_GEOMETRY_AUDIT_03.md`.
 - Aucun volume d'accélération validé ; aucune modification des seuils V178, des notes pilotes, coefficients V4 ou règles. Qualifications hors périmètre.
+
+
+### V186 — sensibilité au point de départ des fenêtres post-virage (diagnostic 04, 22/12/2026)
+
+- Comparaison géométrique circulaire sur Canada, Japon, Autriche, avec fenêtres V178 inchangées (250 m après virage lent <80 m ; 120 m après virage moyen 80–250 m).
+- Convention fin de portion vs début de portion testée séparément ; les fenêtres qui se chevauchent sont réunies sans double comptage.
+- Sortie géométriquement éligible par tour (fin/début) : Canada 1 870/1 820 m ; Japon 2 254/2 185 m ; Autriche 1 735/1 789 m.
+- Relance géométriquement éligible par tour (fin/début) : Canada 1 987/1 809 m ; Japon 2 984/2 973 m ; Autriche 1 843/1 757 m.
+- La convention « fin de portion » est la lecture la plus littérale de « après la portion », mais reste une hypothèse à confronter aux intervalles télémétriques. Aucun volume n'est validé.
+- Rapport : `V186/V186_POST_CORNER_ANCHOR_SENSITIVITY_04.md`.
+- Prochaine étape : appliquer les deux masques aux abscisses curvilignes car_data et mesurer accélération lissée/throttle par intervalle, avec journal des exclusions et de la priorité exclusive.
