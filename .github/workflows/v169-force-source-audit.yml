@@ -1,0 +1,19 @@
+name: V169 V40 V41 force source audit
+on:
+  pull_request:
+    paths: ["V169/**",".github/workflows/v169-force-source-audit.yml"]
+  push:
+    paths: ["V169/**",".github/workflows/v169-force-source-audit.yml"]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install pytest
+      - name: Test dimensional force-source audit
+        env:
+          PYTHONPATH: V169
+        run: python -m pytest -q V169/test_f1_v86_force_source_audit_v169.py
