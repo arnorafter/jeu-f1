@@ -46,10 +46,72 @@ def kabsch(source: np.ndarray, target: np.ndarray) -> tuple[np.ndarray, np.ndarr
     return rotation, target_center - source_center @ rotation
 
 
-def rigid_icp_alignment(points_m: np.ndarray, centerline_m: np.ndarray) -> dict[str, float]:
-    if len(points_m) < 20 or len(centerline_m) < 100:
+def prepare_polyline_index(centerline_m: np.ndarray, max_step_m: float = MAX_CENTERLINE_STEP_M) -> dict[str, Any]:
+    """Build a spatial shortlist; final distances are projected exactly onto original segments."""
+    a = centerline_m
+    b = np.roll(centerline_m, -1, axis=0)
+    vectors = b - a
+    segment_lengths = np.linalg.norm(vectors, axis=1)
+    segment_lengths_sq = segment_lengths ** 2
+    cumulative = np.r_[0.0, np.cumsum(segment_lengths[:-1])]
+    dense_points, dense_segment_ids = [], []
+    for segment_id, (start, end, length) in enumerate(zip(a, b, segment_lengths)):
+        parts = max(1, int(np.ceil(float(length) / max_step_m)))
+        for part in range(parts):
+            dense_points.append(start + (end - start) * (part / parts))
+            dense_segment_ids.append(segment_id)
+    dense_points = np.asarray(dense_points, dtype=float)
+    return {
+        "tree": cKDTree(dense_points),
+        "dense_points": dense_points,
+        "dense_segment_ids": np.asarray(dense_segment_ids, dtype=int),
+        "a": a,
+        "vectors": vectors,
+        "segment_lengths": segment_lengths,
+        "segment_lengths_sq": segment_lengths_sq,
+        "cumulative": cumulative,
+        "total_length": float(segment_lengths.sum()),
+        "segment_count": len(a),
+    }
+
+
+def nearest_points_on_polyline(points_m: np.ndarray, index: dict[str, Any]) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """Return exact point-to-segment distances, projections and along-track positions."""
+    _, nearest_dense = index["tree"].query(points_m, k=1)
+    base_segments = index["dense_segment_ids"][nearest_dense]
+    offsets = np.array([-2, -1, 0, 1, 2], dtype=int)
+    candidates = (base_segments[:, None] + offsets[None, :]) % index["segment_count"]
+    starts = index["a"][candidates]
+    vectors = index["vectors"][candidates]
+    relative = points_m[:, None, :] - starts
+    denominator = index["segment_lengths_sq"][candidates]
+    fraction = np.clip(
+        np.sum(relative * vectors, axis=2) / np.maximum(denominator, 1e-12),
+        0.0, 1.0,
+    )
+    projections = starts + fraction[:, :, None] * vectors
+    distances = np.linalg.norm(points_m[:, None, :] - projections, axis=2)
+    chosen = np.argmin(distances, axis=1)
+    rows = np.arange(len(points_m))
+    segment_ids = candidates[rows, chosen]
+    t = fraction[rows, chosen]
+    nearest = projections[rows, chosen]
+    exact_distances = distances[rows, chosen]
+    progress = np.mod(
+        index["cumulative"][segment_ids] + t * index["segment_lengths"][segment_ids],
+        index["total_length"],
+    )
+    return exact_distances, nearest, progress
+
+
+def rigid_icp_alignment(
+    points_m: np.ndarray,
+    centerline_m: np.ndarray,
+    centerline_index: dict[str, Any] | None = None,
+) -> dict[str, float]:
+    if len(points_m) < 20 or len(centerline_m) < 3:
         raise ValueError("Insufficient GPS or centerline points")
-    tree = cKDTree(centerline_m)
+    index = centerline_index or prepare_polyline_index(centerline_m)
     best = None
     for degrees in range(0, 360, 45):
         angle = np.deg2rad(degrees)
@@ -57,30 +119,33 @@ def rigid_icp_alignment(points_m: np.ndarray, centerline_m: np.ndarray) -> dict[
         transformed = (points_m - points_m.mean(axis=0)) @ r0 + centerline_m.mean(axis=0)
         previous = float("inf")
         for _ in range(25):
-            distances, nearest = tree.query(transformed, k=1)
+            distances, projections, _ = nearest_points_on_polyline(transformed, index)
             keep = distances <= np.quantile(distances, 0.85)
-            rotation, translation = kabsch(points_m[keep], centerline_m[nearest[keep]])
+            rotation, translation = kabsch(points_m[keep], projections[keep])
             transformed = points_m @ rotation + translation
-            distances, _ = tree.query(transformed, k=1)
+            distances, projections, progress = nearest_points_on_polyline(transformed, index)
             trimmed = np.sort(distances)[:max(5, int(0.85 * len(distances)))]
             rmse = float(np.sqrt(np.mean(trimmed**2)))
             if abs(previous - rmse) < 1e-5:
                 break
             previous = rmse
-        distances, nearest = tree.query(transformed, k=1)
+        distances, projections, progress = nearest_points_on_polyline(transformed, index)
         trimmed = np.sort(distances)[:max(5, int(0.85 * len(distances)))]
         score = float(np.sqrt(np.mean(trimmed**2)))
         if best is None or score < best[0]:
-            best = (score, distances, nearest)
+            best = (score, distances, progress)
 
-    _, distances, nearest = best
-    unique = np.sort(np.unique(nearest))
-    gaps = np.diff(np.r_[unique, unique[0] + len(centerline_m)])
-    coverage = 100.0 * (1.0 - float(np.max(gaps)) / len(centerline_m))
-    delta = np.diff(nearest)
-    forward, backward = np.mod(delta, len(centerline_m)), np.mod(-delta, len(centerline_m))
-    direction = 100.0 * max(float(np.mean(forward < len(centerline_m) / 2)),
-                            float(np.mean(backward < len(centerline_m) / 2)))
+    _, distances, progress = best
+    sorted_progress = np.sort(progress)
+    gaps = np.diff(np.r_[sorted_progress, sorted_progress[0] + index["total_length"]])
+    coverage = 100.0 * (1.0 - float(np.max(gaps)) / index["total_length"])
+    delta = np.diff(progress)
+    forward = np.mod(delta, index["total_length"])
+    backward = np.mod(-delta, index["total_length"])
+    direction = 100.0 * max(
+        float(np.mean(forward < index["total_length"] / 2)),
+        float(np.mean(backward < index["total_length"] / 2)),
+    )
     return {
         "alignment_rmse_m": round(float(np.sqrt(np.mean(distances**2))), 3),
         "median_distance_m": round(float(np.median(distances)), 3),
@@ -88,7 +153,6 @@ def rigid_icp_alignment(points_m: np.ndarray, centerline_m: np.ndarray) -> dict[
         "centerline_coverage_pct": round(coverage, 3),
         "direction_consistency_pct": round(direction, 3),
     }
-
 
 def read_gps_points(path: Path) -> np.ndarray:
     with gzip.open(path, "rt", newline="", encoding="utf-8") as handle:
@@ -187,7 +251,7 @@ def audit(raw_root: Path, geometry_workbook_path: Path) -> dict[str, Any]:
             laps.append({
                 "circuit": raw_circuit, "lap_ref": path.parent.name, "gps_samples": len(gps),
                 "gps_path_m": round(path_length(gps), 3),
-                **rigid_icp_alignment(gps, centerline),
+                **rigid_icp_alignment(gps, centerline, centerline_index),
             })
         group = [lap for lap in laps if lap["circuit"] == raw_circuit]
         max_rmse = max(x["alignment_rmse_m"] for x in group)
@@ -198,8 +262,8 @@ def audit(raw_root: Path, geometry_workbook_path: Path) -> dict[str, Any]:
             "geometry_source": source_meta["geometry_source"],
             "geometry_quality": source_meta["geometry_quality"],
             "geometry_points": original_point_count,
-            "densified_geometry_points": len(centerline),
-            "centerline_max_segment_m": MAX_CENTERLINE_STEP_M,
+            "candidate_index_points": len(centerline_index["dense_points"]),
+            "candidate_index_step_m": MAX_CENTERLINE_STEP_M,
             "centerline_length_m": round(centerline_length, 3),
             "reference_geojson_length_m": ref_length,
             "centerline_length_error_pct": round(length_error, 3),
@@ -230,8 +294,8 @@ def audit(raw_root: Path, geometry_workbook_path: Path) -> dict[str, Any]:
             "length_error_status": "pass <=1%; conditional >1% and <=2%; reject >2%",
             "closed_loop_length": True,
             "interpolation": False,
-            "centerline_densification": "Linear interpolation along the original closed polyline; maximum segment length 1.0 m; no smoothing, scaling or geometry deformation.",
-            "distance_metric": "Nearest vertex on the densified polyline, approximating point-to-segment distance with <=0.5 m discretization error.",
+            "candidate_index": "A 1.0 m spatial index only to shortlist nearby original segments; it does not change or replace the geometry.",
+            "distance_metric": "Exact orthogonal point-to-segment projection on the original closed polyline; no nearest-vertex distance approximation.",
         },
         "summary": {
             "circuits_with_detailed_geometry": len(circuits), "laps": len(laps),
