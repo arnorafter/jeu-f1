@@ -1,0 +1,602 @@
+{
+  "version": "V174",
+  "source": {
+    "workbook": "Calcul_geometrie_portions_18_circuits_v1.xlsx",
+    "sha256": "91e1d41b22943d239a314f926a954841c601616e7dce7cc2e75670fe4d0d969e",
+    "sheets": [
+      "Synthèse 18 circuits",
+      "Portions successives",
+      "Points géométriques"
+    ],
+    "geometry_portions": 1455,
+    "geometry_points": 15901
+  },
+  "target_roster": {
+    "teams": 6,
+    "drivers": 18,
+    "game_drivers": [
+      "Michael Schumacher",
+      "Alain Prost",
+      "Charles Leclerc",
+      "Ayrton Senna",
+      "Lewis Hamilton",
+      "Kimi Räikkönen",
+      "George Russell",
+      "Kimi Antonelli",
+      "Mika Häkkinen",
+      "Sebastian Vettel",
+      "Nelson Piquet",
+      "Jenson Button",
+      "Nigel Mansell",
+      "Damon Hill",
+      "Juan Pablo Montoya",
+      "Max Verstappen",
+      "Fernando Alonso",
+      "Lando Norris"
+    ],
+    "six_direct_characteristics": [
+      "braking_performance",
+      "braking_mastery",
+      "fast_corner_performance",
+      "slow_corner_performance",
+      "acceleration_performance",
+      "acceleration_mastery"
+    ],
+    "six_game_driver_scores_available": false
+  },
+  "method": {
+    "status": "GEOMETRY_DERIVED_CANDIDATE_NOT_VALIDATED",
+    "feature_order": [
+      "strong_braking_m",
+      "medium_braking_m",
+      "fast_corner_m",
+      "slow_corner_m",
+      "acceleration_out_corner_m",
+      "acceleration_relaunch_m"
+    ],
+    "radius_thresholds_m": {
+      "tight_corner_limit": 100,
+      "strong_medium_split": 50,
+      "fast_corner_min": 250,
+      "fast_corner_max": 1000,
+      "slow_corner_max": 80
+    },
+    "zone_rules": {
+      "braking": "flagged geometry portion; nearest upcoming tight corner radius <100m within 160m",
+      "traction": "flagged geometry portion; nearest previous tight corner radius <100m within 120m",
+      "strong_braking": "nearest corner radius <50m",
+      "medium_braking": "nearest corner radius 50–100m",
+      "acceleration_out_corner": "previous corner radius <50m",
+      "acceleration_relaunch": "previous corner radius 50–100m"
+    },
+    "exclusive_assignment_priority": [
+      "fast_corner_m",
+      "slow_corner_m",
+      "strong_braking_m",
+      "medium_braking_m",
+      "acceleration_out_corner_m",
+      "acceleration_relaunch_m"
+    ],
+    "limitations": [
+      "All six volumes are geometric proxies, not measured braking, acceleration or corner speeds.",
+      "The 50m strong/medium split is provisional and is not a validated physical threshold.",
+      "The source classifies corners by curvature radius: straight >1000m, fast 250–1000m, medium 80–250m, slow <80m.",
+      "Medium corners and straights outside braking/traction zones remain unassigned to the six direct pilot traits.",
+      "Layout and geometry quality caveats are retained circuit by circuit.",
+      "No 2024 telemetry driver is used as a game driver or as a source of game pilot scores.",
+      "No lap-time coefficients, pilot seconds, rankings or season points are calculated."
+    ]
+  },
+  "circuits": [
+    {
+      "circuit": "Abu Dhabi",
+      "geometry_length_m": 5292.7,
+      "reference_length_m": 5281,
+      "length_delta_pct": 0.222,
+      "geometry_source": "bacinger GeoJSON",
+      "geometry_quality": "Géométrie GPS non officielle; largeur non fournie",
+      "portion_count": 65,
+      "feature_lengths_m": {
+        "strong_braking_m": 1981.487,
+        "medium_braking_m": 667.72,
+        "fast_corner_m": 1206.58,
+        "slow_corner_m": 494.856,
+        "acceleration_out_corner_m": 400.718,
+        "acceleration_relaunch_m": 182.922
+      },
+      "feature_portion_counts": {
+        "strong_braking_m": 12,
+        "medium_braking_m": 7,
+        "fast_corner_m": 23,
+        "slow_corner_m": 12,
+        "acceleration_out_corner_m": 6,
+        "acceleration_relaunch_m": 3
+      },
+      "unassigned_length_m": 358.465,
+      "assigned_share_pct": 93.22718083397886
+    },
+    {
+      "circuit": "Mexico",
+      "geometry_length_m": 4297.2,
+      "reference_length_m": 4304,
+      "length_delta_pct": -0.158,
+      "geometry_source": "TUMFTM centreline",
+      "geometry_quality": "À contrôler visuellement; largeur estimée depuis images satellite",
+      "portion_count": 89,
+      "feature_lengths_m": {
+        "strong_braking_m": 2126.159,
+        "medium_braking_m": 379.821,
+        "fast_corner_m": 555.064,
+        "slow_corner_m": 621.358,
+        "acceleration_out_corner_m": 29.918,
+        "acceleration_relaunch_m": 289.719
+      },
+      "feature_portion_counts": {
+        "strong_braking_m": 24,
+        "medium_braking_m": 15,
+        "fast_corner_m": 30,
+        "slow_corner_m": 12,
+        "acceleration_out_corner_m": 2,
+        "acceleration_relaunch_m": 4
+      },
+      "unassigned_length_m": 295.164,
+      "assigned_share_pct": 93.13124825467746
+    },
+    {
+      "circuit": "Canada",
+      "geometry_length_m": 4357.5,
+      "reference_length_m": 4361,
+      "length_delta_pct": -0.08,
+      "geometry_source": "TUMFTM centreline",
+      "geometry_quality": "À contrôler visuellement; largeur estimée depuis images satellite",
+      "portion_count": 85,
+      "feature_lengths_m": {
+        "strong_braking_m": 965.543,
+        "medium_braking_m": 399.692,
+        "fast_corner_m": 1025.652,
+        "slow_corner_m": 561.786,
+        "acceleration_out_corner_m": 629.93,
+        "acceleration_relaunch_m": 354.992
+      },
+      "feature_portion_counts": {
+        "strong_braking_m": 14,
+        "medium_braking_m": 12,
+        "fast_corner_m": 29,
+        "slow_corner_m": 11,
+        "acceleration_out_corner_m": 9,
+        "acceleration_relaunch_m": 4
+      },
+      "unassigned_length_m": 419.916,
+      "assigned_share_pct": 90.3633734939759
+    },
+    {
+      "circuit": "Brazil",
+      "geometry_length_m": 4304.6,
+      "reference_length_m": 4309,
+      "length_delta_pct": -0.102,
+      "geometry_source": "TUMFTM centreline",
+      "geometry_quality": "À contrôler visuellement; largeur estimée depuis images satellite",
+      "portion_count": 78,
+      "feature_lengths_m": {
+        "strong_braking_m": 364.784,
+        "medium_braking_m": 1463.863,
+        "fast_corner_m": 759.575,
+        "slow_corner_m": 617.183,
+        "acceleration_out_corner_m": 349.544,
+        "acceleration_relaunch_m": 174.953
+      },
+      "feature_portion_counts": {
+        "strong_braking_m": 11,
+        "medium_braking_m": 14,
+        "fast_corner_m": 28,
+        "slow_corner_m": 10,
+        "acceleration_out_corner_m": 6,
+        "acceleration_relaunch_m": 2
+      },
+      "unassigned_length_m": 574.717,
+      "assigned_share_pct": 86.64877108209822
+    },
+    {
+      "circuit": "Australia",
+      "geometry_length_m": 5298.7,
+      "reference_length_m": 5278,
+      "length_delta_pct": 0.393,
+      "geometry_source": "TUMFTM centreline",
+      "geometry_quality": "À contrôler visuellement; largeur estimée depuis images satellite",
+      "portion_count": 103,
+      "feature_lengths_m": {
+        "strong_braking_m": 925.19,
+        "medium_braking_m": 850.255,
+        "fast_corner_m": 1209.806,
+        "slow_corner_m": 623.044,
+        "acceleration_out_corner_m": 245.051,
+        "acceleration_relaunch_m": 795.316
+      },
+      "feature_portion_counts": {
+        "strong_braking_m": 15,
+        "medium_braking_m": 17,
+        "fast_corner_m": 38,
+        "slow_corner_m": 13,
+        "acceleration_out_corner_m": 7,
+        "acceleration_relaunch_m": 6
+      },
+      "unassigned_length_m": 650.073,
+      "assigned_share_pct": 87.73146243418196
+    },
+    {
+      "circuit": "Silverstone",
+      "geometry_length_m": 5886.8,
+      "reference_length_m": 5891,
+      "length_delta_pct": -0.071,
+      "geometry_source": "TUMFTM centreline",
+      "geometry_quality": "À contrôler visuellement; largeur estimée depuis images satellite",
+      "portion_count": 99,
+      "feature_lengths_m": {
+        "strong_braking_m": 289.923,
+        "medium_braking_m": 2365.062,
+        "fast_corner_m": 1034.923,
+        "slow_corner_m": 712.726,
+        "acceleration_out_corner_m": 25.031,
+        "acceleration_relaunch_m": 509.753
+      },
+      "feature_portion_counts": {
+        "strong_braking_m": 7,
+        "medium_braking_m": 23,
+        "fast_corner_m": 37,
+        "slow_corner_m": 12,
+        "acceleration_out_corner_m": 1,
+        "acceleration_relaunch_m": 13
+      },
+      "unassigned_length_m": 949.387,
+      "assigned_share_pct": 83.87261330434193
+    },
+    {
+      "circuit": "Monza",
+      "geometry_length_m": 5790.2,
+      "reference_length_m": 5793,
+      "length_delta_pct": -0.048,
+      "geometry_source": "TUMFTM centreline",
+      "geometry_quality": "À contrôler visuellement; largeur estimée depuis images satellite",
+      "portion_count": 68,
+      "feature_lengths_m": {
+        "strong_braking_m": 1479.959,
+        "medium_braking_m": 1838.988,
+        "fast_corner_m": 1104.471,
+        "slow_corner_m": 392.2,
+        "acceleration_out_corner_m": 64.837,
+        "acceleration_relaunch_m": 559.867
+      },
+      "feature_portion_counts": {
+        "strong_braking_m": 7,
+        "medium_braking_m": 12,
+        "fast_corner_m": 23,
+        "slow_corner_m": 10,
+        "acceleration_out_corner_m": 5,
+        "acceleration_relaunch_m": 5
+      },
+      "unassigned_length_m": 349.88,
+      "assigned_share_pct": 93.95737625643329
+    },
+    {
+      "circuit": "Imola",
+      "geometry_length_m": 4898.2,
+      "reference_length_m": 4909,
+      "length_delta_pct": -0.221,
+      "geometry_source": "bacinger GeoJSON",
+      "geometry_quality": "Géométrie GPS non officielle; largeur non fournie",
+      "portion_count": 54,
+      "feature_lengths_m": {
+        "strong_braking_m": 1547.138,
+        "medium_braking_m": 505.267,
+        "fast_corner_m": 878.623,
+        "slow_corner_m": 203.542,
+        "acceleration_out_corner_m": 869.279,
+        "acceleration_relaunch_m": 15.785
+      },
+      "feature_portion_counts": {
+        "strong_braking_m": 11,
+        "medium_braking_m": 2,
+        "fast_corner_m": 20,
+        "slow_corner_m": 9,
+        "acceleration_out_corner_m": 3,
+        "acceleration_relaunch_m": 1
+      },
+      "unassigned_length_m": 878.527,
+      "assigned_share_pct": 82.06428892246132
+    },
+    {
+      "circuit": "Espagne",
+      "geometry_length_m": 4649.8,
+      "reference_length_m": 4655,
+      "length_delta_pct": -0.111,
+      "geometry_source": "TUMFTM centreline",
+      "geometry_quality": "À contrôler visuellement; largeur estimée depuis images satellite",
+      "portion_count": 79,
+      "feature_lengths_m": {
+        "strong_braking_m": 1499.532,
+        "medium_braking_m": 599.93,
+        "fast_corner_m": 505.456,
+        "slow_corner_m": 786.112,
+        "acceleration_out_corner_m": 239.711,
+        "acceleration_relaunch_m": 859.319
+      },
+      "feature_portion_counts": {
+        "strong_braking_m": 11,
+        "medium_braking_m": 16,
+        "fast_corner_m": 28,
+        "slow_corner_m": 11,
+        "acceleration_out_corner_m": 4,
+        "acceleration_relaunch_m": 7
+      },
+      "unassigned_length_m": 159.784,
+      "assigned_share_pct": 96.56363714568369
+    },
+    {
+      "circuit": "Autriche",
+      "geometry_length_m": 4315.4,
+      "reference_length_m": 4318,
+      "length_delta_pct": -0.059,
+      "geometry_source": "TUMFTM centreline",
+      "geometry_quality": "À contrôler visuellement; largeur estimée depuis images satellite",
+      "portion_count": 69,
+      "feature_lengths_m": {
+        "strong_braking_m": 429.45,
+        "medium_braking_m": 1094.038,
+        "fast_corner_m": 884.752,
+        "slow_corner_m": 468.922,
+        "acceleration_out_corner_m": 244.572,
+        "acceleration_relaunch_m": 549.478
+      },
+      "feature_portion_counts": {
+        "strong_braking_m": 5,
+        "medium_braking_m": 11,
+        "fast_corner_m": 26,
+        "slow_corner_m": 8,
+        "acceleration_out_corner_m": 5,
+        "acceleration_relaunch_m": 7
+      },
+      "unassigned_length_m": 644.235,
+      "assigned_share_pct": 85.07125643045835
+    },
+    {
+      "circuit": "Hockenheim",
+      "geometry_length_m": 4569.2,
+      "reference_length_m": 4574,
+      "length_delta_pct": -0.105,
+      "geometry_source": "TUMFTM centreline",
+      "geometry_quality": "À contrôler visuellement; largeur estimée depuis images satellite",
+      "portion_count": 79,
+      "feature_lengths_m": {
+        "strong_braking_m": 1151.044,
+        "medium_braking_m": 1075.403,
+        "fast_corner_m": 935.491,
+        "slow_corner_m": 667.059,
+        "acceleration_out_corner_m": 74.972,
+        "acceleration_relaunch_m": 480.298
+      },
+      "feature_portion_counts": {
+        "strong_braking_m": 10,
+        "medium_braking_m": 17,
+        "fast_corner_m": 28,
+        "slow_corner_m": 11,
+        "acceleration_out_corner_m": 2,
+        "acceleration_relaunch_m": 6
+      },
+      "unassigned_length_m": 184.935,
+      "assigned_share_pct": 95.95257375470541
+    },
+    {
+      "circuit": "Nürburgring",
+      "geometry_length_m": 5144.1,
+      "reference_length_m": 5148,
+      "length_delta_pct": -0.076,
+      "geometry_source": "TUMFTM centreline",
+      "geometry_quality": "À contrôler visuellement; largeur estimée depuis images satellite",
+      "portion_count": 86,
+      "feature_lengths_m": {
+        "strong_braking_m": 174.838,
+        "medium_braking_m": 1260.49,
+        "fast_corner_m": 1005.453,
+        "slow_corner_m": 958.111,
+        "acceleration_out_corner_m": 460.182,
+        "acceleration_relaunch_m": 770.09
+      },
+      "feature_portion_counts": {
+        "strong_braking_m": 8,
+        "medium_braking_m": 20,
+        "fast_corner_m": 30,
+        "slow_corner_m": 12,
+        "acceleration_out_corner_m": 4,
+        "acceleration_relaunch_m": 5
+      },
+      "unassigned_length_m": 514.94,
+      "assigned_share_pct": 89.98969693435197
+    },
+    {
+      "circuit": "Zandvoort",
+      "geometry_length_m": 4255.4,
+      "reference_length_m": 4259,
+      "length_delta_pct": -0.084,
+      "geometry_source": "bacinger GeoJSON",
+      "geometry_quality": "Géométrie GPS non officielle; largeur non fournie",
+      "portion_count": 48,
+      "feature_lengths_m": {
+        "strong_braking_m": 1032.055,
+        "medium_braking_m": 257.911,
+        "fast_corner_m": 1387.655,
+        "slow_corner_m": 563.033,
+        "acceleration_out_corner_m": 262.126,
+        "acceleration_relaunch_m": 323.73
+      },
+      "feature_portion_counts": {
+        "strong_braking_m": 12,
+        "medium_braking_m": 2,
+        "fast_corner_m": 14,
+        "slow_corner_m": 10,
+        "acceleration_out_corner_m": 3,
+        "acceleration_relaunch_m": 3
+      },
+      "unassigned_length_m": 428.93,
+      "assigned_share_pct": 89.92033651360624
+    },
+    {
+      "circuit": "Japon",
+      "geometry_length_m": 5802.9,
+      "reference_length_m": 5807,
+      "length_delta_pct": -0.071,
+      "geometry_source": "TUMFTM centreline",
+      "geometry_quality": "À contrôler visuellement; largeur estimée depuis images satellite",
+      "portion_count": 101,
+      "feature_lengths_m": {
+        "strong_braking_m": 435.238,
+        "medium_braking_m": 1804.905,
+        "fast_corner_m": 1364.806,
+        "slow_corner_m": 608.226,
+        "acceleration_out_corner_m": 249.892,
+        "acceleration_relaunch_m": 279.84
+      },
+      "feature_portion_counts": {
+        "strong_braking_m": 11,
+        "medium_braking_m": 23,
+        "fast_corner_m": 38,
+        "slow_corner_m": 11,
+        "acceleration_out_corner_m": 4,
+        "acceleration_relaunch_m": 4
+      },
+      "unassigned_length_m": 1059.978,
+      "assigned_share_pct": 81.73365041617122
+    },
+    {
+      "circuit": "Belgique",
+      "geometry_length_m": 7000.1,
+      "reference_length_m": 7004,
+      "length_delta_pct": -0.056,
+      "geometry_source": "TUMFTM centreline",
+      "geometry_quality": "À contrôler visuellement; largeur estimée depuis images satellite",
+      "portion_count": 102,
+      "feature_lengths_m": {
+        "strong_braking_m": 499.998,
+        "medium_braking_m": 1959.054,
+        "fast_corner_m": 1624.762,
+        "slow_corner_m": 737.671,
+        "acceleration_out_corner_m": 160.035,
+        "acceleration_relaunch_m": 589.489
+      },
+      "feature_portion_counts": {
+        "strong_braking_m": 5,
+        "medium_braking_m": 21,
+        "fast_corner_m": 40,
+        "slow_corner_m": 11,
+        "acceleration_out_corner_m": 3,
+        "acceleration_relaunch_m": 8
+      },
+      "unassigned_length_m": 1429.041,
+      "assigned_share_pct": 79.58542020828274
+    },
+    {
+      "circuit": "Bahreïn",
+      "geometry_length_m": 5405.7,
+      "reference_length_m": 5412,
+      "length_delta_pct": -0.116,
+      "geometry_source": "TUMFTM centreline",
+      "geometry_quality": "À contrôler visuellement; largeur estimée depuis images satellite",
+      "portion_count": 77,
+      "feature_lengths_m": {
+        "strong_braking_m": 1759.949,
+        "medium_braking_m": 1564.611,
+        "fast_corner_m": 504.849,
+        "slow_corner_m": 606.866,
+        "acceleration_out_corner_m": 779.804,
+        "acceleration_relaunch_m": 149.771
+      },
+      "feature_portion_counts": {
+        "strong_braking_m": 13,
+        "medium_braking_m": 11,
+        "fast_corner_m": 28,
+        "slow_corner_m": 10,
+        "acceleration_out_corner_m": 9,
+        "acceleration_relaunch_m": 4
+      },
+      "unassigned_length_m": 39.9,
+      "assigned_share_pct": 99.26189022698263
+    },
+    {
+      "circuit": "États-Unis",
+      "geometry_length_m": 5507.5,
+      "reference_length_m": 5514,
+      "length_delta_pct": -0.117,
+      "geometry_source": "TUMFTM centreline",
+      "geometry_quality": "À contrôler visuellement; largeur estimée depuis images satellite",
+      "portion_count": 102,
+      "feature_lengths_m": {
+        "strong_braking_m": 1245.481,
+        "medium_braking_m": 2275.507,
+        "fast_corner_m": 545.317,
+        "slow_corner_m": 816.349,
+        "acceleration_out_corner_m": 160.031,
+        "acceleration_relaunch_m": 314.905
+      },
+      "feature_portion_counts": {
+        "strong_braking_m": 16,
+        "medium_braking_m": 25,
+        "fast_corner_m": 34,
+        "slow_corner_m": 16,
+        "acceleration_out_corner_m": 5,
+        "acceleration_relaunch_m": 5
+      },
+      "unassigned_length_m": 149.947,
+      "assigned_share_pct": 97.27740354062642
+    },
+    {
+      "circuit": "Chine",
+      "geometry_length_m": 5445.2,
+      "reference_length_m": 5451,
+      "length_delta_pct": -0.106,
+      "geometry_source": "TUMFTM centreline",
+      "geometry_quality": "À contrôler visuellement; largeur estimée depuis images satellite",
+      "portion_count": 71,
+      "feature_lengths_m": {
+        "strong_braking_m": 1704.96,
+        "medium_braking_m": 1509.005,
+        "fast_corner_m": 355.385,
+        "slow_corner_m": 831.802,
+        "acceleration_out_corner_m": 239.735,
+        "acceleration_relaunch_m": 754.441
+      },
+      "feature_portion_counts": {
+        "strong_braking_m": 13,
+        "medium_braking_m": 12,
+        "fast_corner_m": 21,
+        "slow_corner_m": 13,
+        "acceleration_out_corner_m": 5,
+        "acceleration_relaunch_m": 6
+      },
+      "unassigned_length_m": 49.922,
+      "assigned_share_pct": 99.08319253654597
+    }
+  ],
+  "global_totals": {
+    "circuits": 18,
+    "portions": 1455,
+    "track_length_m": 92221.491529,
+    "feature_lengths_m": {
+      "strong_braking_m": 19612.726686,
+      "medium_braking_m": 21871.521662,
+      "fast_corner_m": 16888.618849,
+      "slow_corner_m": 11270.846875,
+      "acceleration_out_corner_m": 5485.367843,
+      "acceleration_relaunch_m": 7954.667625
+    },
+    "feature_portion_counts": {
+      "strong_braking_m": 205,
+      "medium_braking_m": 260,
+      "fast_corner_m": 515,
+      "slow_corner_m": 202,
+      "acceleration_out_corner_m": 83,
+      "acceleration_relaunch_m": 93
+    },
+    "assigned_feature_length_m": 83083.749539,
+    "unassigned_length_m": 9137.741989,
+    "assigned_share_pct": 90.091526565
+  }
+}
