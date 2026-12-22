@@ -58,3 +58,21 @@ Tests V164 : **6 réussis en 0,04 s** sur snapshots synthétiques explicites de 
 Workflow CI : `V164 runtime-to-duel pipeline`, push et pull request réussis.
 
 Le raccordement logiciel côté consommateur est maintenant livré. La limite ne change pas : V86 ne publie toujours pas de sous-états intra-tour. La production de ces snapshots depuis un moteur de mouvement réellement exécuté reste le prochain chantier. Aucune donnée n'a été reconstruite depuis les temps au tour.
+
+
+## V165 — producteur de snapshots depuis le moteur de mouvement (fusionné)
+
+PR #20 fusionnée dans `main` le 22 décembre 2026.
+Commit de fusion : `1d449d1f12845222813a6afef314307f916a6063`.
+
+Fichiers livrés :
+- `V165/f1_motion_run_progress_adapter_v165.py`
+- `V165/test_f1_motion_run_progress_adapter_v165.py`
+- `V165/README_V165.md`
+- `.github/workflows/v165-motion-to-progress-stream.yml`
+
+V165 convertit chaque frame horodatée de V161 en snapshot synchronisé V158 contenant les 18 voitures. Il conserve distance intra-tour, vitesse, accélérateur, frein, erreur latérale et provenance. Le numéro de tour par voiture n'avance que lorsqu'un retour de distance modulo circuit est observé. Les frames incomplètes, runs vides et tentatives de requalification de la provenance sont rejetés.
+
+CI GitHub Actions : **5 tests réussis en 0,06 s** (run `51075905734`).
+
+La chaîne producteur V161 → V165 → V158 → V157 est maintenant disponible ; son flux est consommable par V164 (V92/V155). Attention : V161 reste un solveur de mouvement paramétré et explicitement simulé. V165 ne constitue pas encore le raccordement natif au moteur physique V86, qui reste au niveau du tour. La prochaine étape est donc V166 : faire évoluer V86 pour exposer des états dynamiques intra-tour cohérents avec sa physique, sans reconstruire ces états depuis les chronos et sans modifier les règles ni coefficients gelés.
