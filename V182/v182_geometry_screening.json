@@ -1,0 +1,171 @@
+{
+  "version": "V182",
+  "status": "PRELIMINARY_SCREENING_NOT_FINAL_ALIGNMENT",
+  "sources": {
+    "raw_artifact": "v180-openf1-qualifying-raw",
+    "workflow_run_id": 51137541833,
+    "artifact_sha256": "ef674f9e218d89845bc9dfd392f3c8ed910c118112145e555044b79fe98e575d",
+    "geometry_workbook": "Calcul_geometrie_portions_18_circuits_v1.xlsx",
+    "geometry_sha256": "91e1d41b22943d239a314f926a954841c601616e7dce7cc2e75670fe4d0d969e",
+    "geometry_sheet": "Points géométriques",
+    "workbook_geometry_points_all_18_circuits": 15901,
+    "geometry_points_for_12_circuits": 9138
+  },
+  "method": {
+    "coordinate_divisor": 10,
+    "scale_evidence": "Median raw GPS path length / workbook centreline length is 9.75810–9.91439 across 12 six-lap samples.",
+    "alignment": "Divide x/y by 10; resample GPS and closed centreline to 250 equal arc-length points; test both directions and all cyclic shifts; fit 2D similarity Procrustes; report RMSE and p95.",
+    "limitations": [
+      "Global 2D screening only; no local correction.",
+      "No Z alignment.",
+      "No nearest-point ICP or constrained DTW yet.",
+      "Some centreline layouts still need review.",
+      "No feature segmentation or pilot time conversion."
+    ]
+  },
+  "totals": {
+    "circuits": 12,
+    "laps": 72
+  },
+  "circuits": [
+    {
+      "name": "Abu Dhabi",
+      "laps": 6,
+      "reference_length_m": 5292.7,
+      "median_raw_path_ratio": 9.85424,
+      "median_rmse_m": 7.926,
+      "min_rmse_m": 4.943,
+      "max_rmse_m": 12.411,
+      "median_p95_m": 13.2,
+      "status": "PRELIMINARY_MATCH_ONLY"
+    },
+    {
+      "name": "Mexico",
+      "laps": 6,
+      "reference_length_m": 4297.2,
+      "median_raw_path_ratio": 9.84645,
+      "median_rmse_m": 7.345,
+      "min_rmse_m": 6.119,
+      "max_rmse_m": 8.829,
+      "median_p95_m": 12.58,
+      "status": "PRELIMINARY_MATCH_ONLY"
+    },
+    {
+      "name": "Canada",
+      "laps": 6,
+      "reference_length_m": 4357.5,
+      "median_raw_path_ratio": 9.81678,
+      "median_rmse_m": 9.456,
+      "min_rmse_m": 7.049,
+      "max_rmse_m": 12.135,
+      "median_p95_m": 17.55,
+      "status": "PRELIMINARY_MATCH_ONLY"
+    },
+    {
+      "name": "Brazil",
+      "laps": 6,
+      "reference_length_m": 4304.6,
+      "median_raw_path_ratio": 9.7581,
+      "median_rmse_m": 8.734,
+      "min_rmse_m": 6.931,
+      "max_rmse_m": 10.038,
+      "median_p95_m": 17.1,
+      "status": "PRELIMINARY_MATCH_ONLY"
+    },
+    {
+      "name": "Australia",
+      "laps": 6,
+      "reference_length_m": 5298.7,
+      "median_raw_path_ratio": 9.82727,
+      "median_rmse_m": 12.73,
+      "min_rmse_m": 10.532,
+      "max_rmse_m": 14.744,
+      "median_p95_m": 22.99,
+      "status": "REVIEW_LAYOUT_OR_ALIGNMENT"
+    },
+    {
+      "name": "Imola",
+      "laps": 6,
+      "reference_length_m": 4898.2,
+      "median_raw_path_ratio": 9.90157,
+      "median_rmse_m": 8.033,
+      "min_rmse_m": 4.05,
+      "max_rmse_m": 12.115,
+      "median_p95_m": 13.29,
+      "status": "PRELIMINARY_MATCH_ONLY"
+    },
+    {
+      "name": "Barcelona",
+      "laps": 6,
+      "reference_length_m": 4649.8,
+      "median_raw_path_ratio": 9.87619,
+      "median_rmse_m": 14.039,
+      "min_rmse_m": 12.634,
+      "max_rmse_m": 19.211,
+      "median_p95_m": 28.91,
+      "status": "REVIEW_LAYOUT_OR_ALIGNMENT"
+    },
+    {
+      "name": "Austria",
+      "laps": 6,
+      "reference_length_m": 4315.4,
+      "median_raw_path_ratio": 9.89292,
+      "median_rmse_m": 8.518,
+      "min_rmse_m": 5.71,
+      "max_rmse_m": 12.685,
+      "median_p95_m": 13.91,
+      "status": "PRELIMINARY_MATCH_ONLY"
+    },
+    {
+      "name": "Zandvoort",
+      "laps": 6,
+      "reference_length_m": 4255.4,
+      "median_raw_path_ratio": 9.81625,
+      "median_rmse_m": 10.327,
+      "min_rmse_m": 8.711,
+      "max_rmse_m": 15.115,
+      "median_p95_m": 20.25,
+      "status": "REVIEW_LAYOUT_OR_ALIGNMENT"
+    },
+    {
+      "name": "Japan",
+      "laps": 6,
+      "reference_length_m": 5802.9,
+      "median_raw_path_ratio": 9.91439,
+      "median_rmse_m": 6.396,
+      "min_rmse_m": 5.503,
+      "max_rmse_m": 13.626,
+      "median_p95_m": 11.88,
+      "status": "PRELIMINARY_MATCH_ONLY"
+    },
+    {
+      "name": "Austin",
+      "laps": 6,
+      "reference_length_m": 5507.5,
+      "median_raw_path_ratio": 9.82227,
+      "median_rmse_m": 8.302,
+      "min_rmse_m": 5.773,
+      "max_rmse_m": 10.964,
+      "median_p95_m": 13.56,
+      "status": "PRELIMINARY_MATCH_ONLY"
+    },
+    {
+      "name": "China",
+      "laps": 6,
+      "reference_length_m": 5445.2,
+      "median_raw_path_ratio": 9.83428,
+      "median_rmse_m": 11.5,
+      "min_rmse_m": 10.974,
+      "max_rmse_m": 13,
+      "median_p95_m": 24.03,
+      "status": "REVIEW_LAYOUT_OR_ALIGNMENT"
+    }
+  ],
+  "governance": {
+    "2024_drivers_are_measurement_samples_only": true,
+    "game_driver_scores_used": false,
+    "pilot_seconds_calculated": false,
+    "coefficients_modified": false,
+    "qualification_characteristic_started": false
+  }
+}
