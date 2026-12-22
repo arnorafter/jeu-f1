@@ -219,8 +219,9 @@
       "full_throttle_distance_pct": null,
       "distance_below_100_kmh_pct": null,
       "distance_100_199_kmh_pct": null,
-      "distance_200_plus_kmh_pct": 51.87301958,
-      "geometry_braking_estimate_pct": 46.03915165
+      "distance_200_plus_kmh_pct": null,
+      "geometry_braking_estimate_pct": 51.87301958,
+      "geometry_traction_estimate_pct": 46.03915165
     },
     {
       "circuit": "Zandvoort",
