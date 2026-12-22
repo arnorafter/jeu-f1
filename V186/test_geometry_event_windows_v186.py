@@ -20,8 +20,9 @@ class GeometryEventWindowTests(unittest.TestCase):
 
     def test_windows_are_circular_and_use_the_correct_previous_anchor(self):
         x = post_corner_zone_masks([150, 500, 740, 950, 50], self.portions, 1000)
-        self.assertEqual(x["acceleration_out_candidate"].tolist(), [True, False, True, False, False])
+        self.assertEqual(x["acceleration_out_candidate"].tolist(), [True, False, True, True, False])
         self.assertEqual(x["acceleration_relaunch_candidate"].tolist(), [False, True, False, True, False])
+        self.assertEqual(x["overlap_candidate"].tolist(), [False, False, False, True, False])
 
     def test_overlapping_candidates_are_preserved_not_arbitrated(self):
         portions = [
