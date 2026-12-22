@@ -1,0 +1,14 @@
+circuit,geometry_circuit,valid_telemetry_samples,real_2024_pilots_in_aggregate,geometry_braking_exposure_pct,measured_brake_active_distance_pct,geometry_acceleration_exposure_pct,measured_full_throttle_distance_pct,telemetry_source
+Brésil,Brazil,155487,20,42.48122678,21.07316942,12.184565958,28.996406374,Archive télémétrie initiale
+Chine,Chine,120471,20,59.023815317,15.645962191,18.257847296,39.589600592,Archive télémétrie initiale
+Zandvoort,Zandvoort,95905,19,30.313632888,17.336940302,13.767361081,40.395149946,Archive télémétrie initiale
+Mexique,Mexico,101411,20,58.316578637,19.671575941,7.438250249,36.878227114,Archive télémétrie initiale
+Australie,Australia,108108,19,33.507173923,13.435437257,19.634388113,53.62470709,Archive télémétrie initiale
+Canada,Canada,129336,20,31.330689444,18.412934289,22.602920717,52.250309345,Kit complet v9
+États-Unis,États-Unis,121156,20,63.930780784,15.67533755,8.623439572,36.960492839,Kit complet v9
+Autriche,Autriche,98924,20,35.303527906,15.943825159,18.40037316,42.639177736,Kit complet v9
+Abu Dhabi,Abu Dhabi,101241,20,50.053991735,14.254728312,11.027258656,44.730244372,Kit complet v9
+Japon,Japon,91217,20,38.60383879,12.316760378,9.128746355,41.812276316,Kit complet v9
+Imola,Imola,102499,20,41.901209834,17.108012493,18.069165159,40.754959486,Kit complet v9
+Espagne,Espagne,90067,20,45.151654676,14.790007831,23.636064371,40.125191904,Kit complet v9
+Monza,Monza,103257,20,57.320070443,13.565037,10.788985745,44.040720658,Kit complet v9
