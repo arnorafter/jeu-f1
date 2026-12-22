@@ -1,0 +1,20 @@
+name: V157 race progress stream contract
+on:
+  pull_request:
+    paths: ["V157/**",".github/workflows/v157-race-progress-stream.yml"]
+  push:
+    paths: ["V157/**",".github/workflows/v157-race-progress-stream.yml"]
+  workflow_dispatch:
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install pytest
+      - name: Validate V157 contract and V92/V155 handoff
+        env:
+          PYTHONPATH: V92:V155:V157
+        run: python -m pytest -q V157/test_f1_race_progress_stream_v157.py
