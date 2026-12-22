@@ -333,7 +333,7 @@ def main() -> None:
             "laps": circuit["selected_lap_count"],
             "portions": circuit["physical_portion_count"],
             "all_time_conserved": circuit["conclusion"]["all_six_laps_have_time_conserved_exposures"],
-            "category_exposures": circuit["mean_category_exposures"],
+            "category_exposure_totals_six_laps": circuit["category_exposure_totals_six_laps"],
         }, ensure_ascii=False))
 
 
