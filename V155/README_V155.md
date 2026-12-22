@@ -4,7 +4,7 @@ V155 complète le détecteur V92 en vérifiant l'ordre de franchissement à l'en
 
 - Un dépassement n'est déclaré que si la voiture qui était derrière à l'entrée franchit la sortie avant la voiture qui était devant.
 - Si l'ordre ne s'inverse pas, le résultat est « DEFENDED », jamais un dépassement.
-- Si l'écart d'entrée dépasse le seuil de la fenêtre ou si la télémétrie de sortie manque, aucun duel n'est déclaré.
+- Si l'écart d'entrée dépasse le seuil de la fenêtre ou si la télémétrie de sortie manque, aucun duel n'est déclaré.\n- Les franchissements sont aussi filtrés sur l'intervalle maximal entre échantillons, la vitesse minimale et l'erreur latérale maximale de projection.
 - Une voiture ne participe qu'à un duel par tour dans cette version.
 - Les notes d'attaque et de défense sont conservées comme contexte d'analyse ; elles ne forcent pas une permutation et ne changent aucun coefficient gelé.
 - La provenance est explicite : SIMULATION_GENERATED par défaut ; REAL_SYNCHRONIZED_TELEMETRY uniquement pour de vraies traces synchronisées.

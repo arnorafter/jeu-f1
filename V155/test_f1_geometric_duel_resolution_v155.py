@@ -38,6 +38,17 @@ class GeometricDuelResolutionV155Tests(unittest.TestCase):
         self.assertLessEqual(len(r),9)
         involved=[x for item in r for x in (item.attacker_car_id,item.defender_car_id)]
         self.assertEqual(len(involved),len(set(involved)))
+    def test_bad_lateral_projection_at_exit_rejects_duel(self):
+        rows=trace("lead",1,10,20)+trace("follow",1,10.3,19.7)
+        rows=[TelemetrySampleV92(x.car_id,x.lap,x.timestamp_s,x.distance_m,x.speed_kmh,x.throttle_pct,x.brake_pct,
+                                 20 if x.car_id=="follow" and x.distance_m>250 else x.lateral_error_m) for x in rows]
+        self.assertEqual(self.run_rows(rows,["lead","follow"]),[])
+    def test_low_speed_crossing_is_rejected(self):
+        rows=trace("lead",1,10,20)+trace("follow",1,10.3,19.7)
+        rows=[TelemetrySampleV92(x.car_id,x.lap,x.timestamp_s,x.distance_m,
+                                 5 if x.car_id=="follow" and x.distance_m>250 else x.speed_kmh,
+                                 x.throttle_pct,x.brake_pct,x.lateral_error_m) for x in rows]
+        self.assertEqual(self.run_rows(rows,["lead","follow"]),[])
     def test_invalid_window_and_unknown_source_are_rejected(self):
         with self.assertRaises(ValueError): PassingWindowGeometryV155("bad",200,100,.5).validate()
         with self.assertRaises(ValueError): resolve_geometric_duels_v155("Test",[],[self.window],{},race_laps=1,source="GPS-ish")
