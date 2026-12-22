@@ -45,3 +45,16 @@ Cette limite est déjà explicitée dans `V158/README_V158.md`. V161 produit des
 Préparer V164 : définir le producteur de sous-états intra-tour à partir du runtime physique de course, puis le raccorder au collecteur V158 et à la chaîne V163. Avant d'activer le dépassement dans une course V86, établir une correspondance traçable entre les états physiques V86 et les paramètres dynamiques V161. Si une donnée manque, la laisser explicitement manquante ou étiquetée comme hypothèse ; ne pas inventer de télémétrie réelle.
 
 Aucune règle sportive, note pilote, coefficient validé, ni mécanique pneus/trafic gelée n'a été recalibrée dans cette reprise.
+
+## V164 — raccordement du flux runtime aux duels (fusionné)
+
+PR #19 fusionnée dans `main` le 22 décembre 2026.
+Commit de fusion : `326bf32fc8f9a89306501b801cb8ceb1c4b32fc5`.
+
+V164 consomme un `ProgressStreamV157` produit par le collecteur V158, conserve la provenance, détecte les opportunités via V92, puis fait résoudre par V155 exactement la même paire et le même tour.
+
+Tests V164 : **6 réussis en 0,04 s** sur snapshots synthétiques explicites de 18 voitures. Les tests couvrent dépassement, défense, absence d'opportunité, provenance et garde-fous de cohérence.
+
+Workflow CI : `V164 runtime-to-duel pipeline`, push et pull request réussis.
+
+Le raccordement logiciel côté consommateur est maintenant livré. La limite ne change pas : V86 ne publie toujours pas de sous-états intra-tour. La production de ces snapshots depuis un moteur de mouvement réellement exécuté reste le prochain chantier. Aucune donnée n'a été reconstruite depuis les temps au tour.
