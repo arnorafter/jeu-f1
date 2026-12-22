@@ -25,26 +25,29 @@ class ReconstructedEngineTests(unittest.TestCase):
         rows = [sample(t, geometry_class="fast_corner") for t in (0, .25, .5, .75, 1, 1.25, 1.5)]
         result = classify_six_features(rows)
         self.assertTrue(result["exclusive_assignment"])
-        self.assertAlmostEqual(
-            sum(result["feature_distance_m"].values()),
-            result["classified_distance_m"], places=2
-        )
+        self.assertAlmostEqual(sum(result["feature_distance_m"].values()), result["classified_distance_m"], places=2)
         self.assertGreater(result["feature_distance_m"]["fast_corner"], 0)
 
     def test_large_telemetry_gap_is_excluded(self):
         rows = [sample(0), sample(.25), sample(2.0), sample(2.25), sample(2.5)]
-        result = classify_six_features(rows)
-        self.assertGreater(result["excluded_gap_s"], 1.0)
+        self.assertGreater(classify_six_features(rows)["excluded_gap_s"], 1.0)
 
     def test_frozen_braking_threshold_is_not_reoptimized(self):
         self.assertEqual(BRAKING_SPLIT_MPS2, 22.222222)
 
+    def test_acceleration_out_corner_uses_sixty_percent_throttle_not_delta(self):
+        rows = [sample(t, acceleration_mps2=2, throttle_pct=65, throttle_delta_pct=0, post_corner_zone="out_corner") for t in (0, .25, .5, .75, 1, 1.25, 1.5)]
+        result = classify_six_features(rows)
+        self.assertGreater(result["feature_distance_m"]["acceleration_out_corner"], 0)
+
+    def test_relaunch_requires_ninety_five_percent_throttle(self):
+        rows = [sample(t, acceleration_mps2=2, throttle_pct=94, post_corner_zone="relaunch") for t in (0, .25, .5, .75, 1, 1.25, 1.5)]
+        result = classify_six_features(rows)
+        self.assertEqual(result["feature_distance_m"]["acceleration_relaunch"], 0)
+
     def test_does_not_claim_historical_reproduction(self):
         rows = [sample(t) for t in (0, .25, .5, .75, 1, 1.25, 1.5)]
-        self.assertEqual(
-            classify_six_features(rows)["historical_reproduction_status"],
-            "NOT_YET_REPRODUCED"
-        )
+        self.assertEqual(classify_six_features(rows)["historical_reproduction_status"], "NOT_YET_REPRODUCED")
 
 
 if __name__ == "__main__":
