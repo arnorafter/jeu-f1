@@ -278,3 +278,12 @@ Conclusion : le moteur historique exact n'est pas récupérable dans les branche
 - Les fenêtres ne sont pas géométriquement exclusives. La priorité V178 freinage→virage→accélération ne résout pas la priorité entre les deux classes d'accélération.
 - Ne pas forcer de priorité ou ventiler les intersections. Prochaine analyse : conserver les deux distances d'ancrage, accélération lissée et throttle moyen par intervalle, puis tester les affectations candidates contre les références.
 - Rapport : `V186/V186_ACCELERATION_WINDOW_OVERLAP_AUDIT_09.md`. Mesures géométriques seulement, non promues en volumes télémétriques.
+
+
+### V186 — sonde télémétrique des fenêtres d'accélération (diagnostic 10, 22/12/2026)
+
+- 18 tours témoins Canada/Japon/Autriche analysés sur archive brute V180, avec alignement ICP V182, projection GPS sur centreline et interpolation curviligne aux timestamps car_data.
+- Test exploratoire des ancres début/fin de portion, fenêtres 250 m après virage lent et 120 m après virage moyen, accélération lissée >0 et throttle moyen 60 % / 95 %.
+- Résultat non conforme : sortie éligible 8,8–10,2 km par six tours au Canada/Japon alors que les références V178 sont à zéro pour ces circuits. Ce n'est pas une nouvelle mesure validée ; cela démontre que l'affectation des ancres/lissage/intervalle ne reproduit pas V178.
+- Détails : `V186/V186_ACCELERATION_INTERVAL_PROBE_10.md` et CSV associé. Aucun seuil ajusté, aucun volume promu.
+- Prochaine action : audit événementiel individuel, chaînage des ancres dans l'ordre du parcours, fenêtres traversant les limites, lissage et affectation des deux catégories. Aucune note pilote/coeff V4 modifiés ; Qualifications non commencée.
