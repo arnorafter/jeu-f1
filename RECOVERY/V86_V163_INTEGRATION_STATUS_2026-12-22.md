@@ -116,3 +116,26 @@ Aucun fichier V86/V40/V41, règlement, coefficient, note pilote ou modèle pneus
 
 ### Prochaine étape réelle — V168
 Construire le couplage causal : identifier les entrées physiques réellement disponibles dans V40/V41, déterminer quelles grandeurs manquent pour calculer accélération/freinage et vitesse, et ne brancher dans la boucle V86 que les relations physiques justifiables. Toute donnée ou relation non validée restera isolée comme hypothèse ; pas de recalage à partir des chronos de référence.
+
+
+## V168 — bilan des forces longitudinales et liaison carburant V86 (fusionné)
+
+PR #23 fusionnée dans `main` le 22 décembre 2026.
+Commit de fusion : `99da425a31841976252cc8471801f61cb62c63d4`.
+
+Fichiers livrés :
+- `V168/f1_v86_force_balance_v168.py`
+- `V168/test_f1_v86_force_balance_v168.py`
+- `V168/README_V168.md`
+- `.github/workflows/v168-force-balance.yml`
+
+V168 ajoute un intégrateur longitudinal basé sur le bilan des forces : force motrice, freinage, traînée aérodynamique, résistance au roulement et pente, puis accélération, vitesse et distance. Premier couplage causal limité avec V86 : la masse de carburant du ledger V86, par voiture et par tour, contribue à la masse inertielle à chaque frame.
+
+Les forces motrices/freinantes et coefficients véhicule restent des entrées externes explicites ; aucun couple moteur ou force pneu n'est déduit des états V40/V41. Les commandes et l'horloge sont fournies par l'appelant. Les tests utilisent des paramètres synthétiques et ne constituent pas une calibration F1.
+
+CI : workflow réussi sur le commit de tête `6e61407f9c8dcd6def36eb375ddf3bd92dd1a0dc`, 4 tests V168 passés. Un premier run sur le commit intermédiaire précédent a échoué à cause d'une ligne de code invalide ; elle a été corrigée avant le run vert et avant fusion.
+
+Aucun code V86/V40/V41, règle, coefficient gelé, note pilote ou mécanique pneus/trafic n'a été modifié.
+
+### Prochaine étape — V169
+Étudier les paramètres moteur et pneus réellement disponibles dans les archives V40/V41 et définir des interfaces de force traçables. Ne raccorder des forces moteur ou pneus que si les modèles et leurs unités permettent une conversion démontrable ; sinon conserver les entrées externes et la limite explicite.
