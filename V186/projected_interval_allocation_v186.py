@@ -31,7 +31,7 @@ def classify_projected_intervals(timestamp_s: Iterable[float],
                                  gps_valid: Iterable[bool] | None = None,
                                  max_interval_gap_s: float = 0.75,
                                  overlap_policy: str = "preserve",
-                                 min_positive_acceleration_mps2: float = 1.0) -> dict:
+                                 min_positive_acceleration_mps2: float = 0.0) -> dict:
     """Split each valid car_data interval over geometry and allocate it once."""
     t, speed, throttle, brake_values, rpm_values, s = (
         np.asarray(list(x), dtype=float) for x in
