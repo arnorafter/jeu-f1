@@ -1,3 +1,5 @@
+import json
+from pathlib import Path
 import unittest
 
 from V145.f1_australia_brake_throttle_overlay_v145 import _load_car_data
@@ -12,6 +14,17 @@ class V170TelemetryInventoryTests(unittest.TestCase):
     def setUpClass(cls):
         cls.payload = _load_car_data()
         cls.report = build_telemetry_source_inventory_v170(cls.payload)
+
+    def test_game_target_is_our_18_driver_roster_not_2024_sample(self):
+        manifest = json.loads(Path("V170/game_roster_18_target_v170.json").read_text())
+        drivers = [driver for team in manifest["teams"] for driver in team["drivers"]]
+        self.assertEqual(len(drivers), 18)
+        self.assertEqual(len(set(drivers)), 18)
+        self.assertEqual(manifest["target_driver_count"], 18)
+        self.assertEqual(len(manifest["lap_time_direct_characteristics"]), 6)
+        self.assertIn("Michael Schumacher", drivers)
+        self.assertIn("Damon Hill", drivers)
+        self.assertNotIn(1, drivers)
 
     def test_exact_archived_six_laps(self):
         self.assertEqual(self.report["lap_count"], 6)
