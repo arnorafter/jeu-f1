@@ -35,18 +35,18 @@ Les pilotes 2024 sont des instruments de mesure du circuit, pas des pilotes du j
 
 | Mesure | Strict V177 | Large V178 |
 |---|---:|---:|
-| Famille 1 : freinages + sortie de virage | 41 335,8 m (34,02 %) | 66 253,9 m (39,41 %) |
-| Famille 2 : virages + relance | 80 178,8 m (65,98 %) | 101 868,1 m (60,59 %) |
-| Sortie de virage | 2 954,7 m | 27 872,9 m |
-| Relance | 14 617,1 m | 36 306,3 m |
+| Famille 1 : freinages + sortie de virage | 46 186,7 m (39,28 %) | 67 226,8 m (41,19 %) |
+| Famille 2 : virages + relance | 71 397,1 m (60,72 %) | 95 986,3 m (58,81 %) |
+| Sortie de virage | 7 805,6 m | 28 845,8 m |
+| Relance | 13 966,9 m | 38 556,0 m |
 
 Le choix de définition modifie fortement les volumes d’accélération. La famille 2 reste majoritaire en volume brut dans les deux scénarios. Aucun coefficient de normalisation n’est appliqué : ces distances ne sont pas encore des gains/pertes en secondes.
 
 ## Contrôle croisé avec V178
 
-Sur les trois circuits communs, les distances de virage rapide sont proches de V178 (écarts compris entre environ -3,6 % et +0,3 %). Les virages lents sont plus élevés de 23 à 28 % dans V183. Les volumes de sortie de virage et de relance ne se répartissent pas de la même façon, notamment au Canada et au Japon. Le contrôle montre donc que les définitions et/ou les tours de référence ne sont pas encore parfaitement raccordés.
+Sur les trois circuits communs, les distances de virage rapide sont proches de V178 (écarts de -2,7 % à -1,3 %). Les virages lents sont inférieurs de 12 à 16 % dans cette version V183 corrigée. Les freinages restent plus élevés de 5 à 17 % selon la classe. Les sorties de virage restent divergentes : V183 en détecte au Canada et au Japon alors que V178 en avait zéro ; l’Autriche est supérieure de 65 %. Les relances varient de -35,5 % à +24,1 %.
 
-Les RMSE maximaux de projection V183 restent entre 1,815 m et 7,519 m sur les neuf circuits, cohérents avec les ordres de grandeur du contrôle V182. Cela valide l’alignement géométrique pour cette analyse, pas encore l’interprétation finale de chaque événement.
+Les RMSE maximaux de projection V183 restent entre 1,815 m et 7,519 m sur les neuf circuits, cohérents avec les ordres de grandeur du contrôle V182. Une correction importante a été apportée : la progression GPS conserve maintenant sa phase absolue sur la centerline. La remettre artificiellement à zéro au premier point GPS décalait toutes les frontières de portions quand le tour commençait ailleurs que le point 0 du tracé. Cela corrige une partie de l’écart sur les virages, mais pas les zones d’accélération.
 
 ## Décision de gouvernance
 
@@ -64,6 +64,6 @@ Le script `v183_event_definition_comparison.py` prend l’archive ZIP brute V180
 
 J’ai vérifié les six couples pilote/tour 2024 sélectionnés sur Canada, Japon et Autriche : ils sont **identiques** entre V178 et l’inventaire V180 utilisé par V183. Le classeur géométrique est également le même (SHA-256 identique). Les écarts ne viennent donc ni d’une sélection de tours différente, ni d’une autre géométrie.
 
-La divergence se situe dans le traitement : construction des fenêtres temporelles, affectation des intervalles aux portions ou limites exactes des zones post-virage. Exemple : V178 ne détecte aucune sortie de virage au Canada et au Japon, alors que le calcul exploratoire V183 en détecte. Les virages lents restent 23 à 28 % plus élevés dans V183. **V183 ne reproduit donc pas encore fidèlement V178.**
+La divergence se situe dans le traitement : construction des fenêtres temporelles, affectation des intervalles aux portions ou limites exactes des zones post-virage. Exemple : V178 ne détecte aucune sortie de virage au Canada et au Japon, alors que le calcul exploratoire V183 en détecte. Les virages lents sont désormais 12 à 16 % plus bas après correction de la phase GPS. **V183 ne reproduit donc pas encore fidèlement V178.**
 
 La prochaine étape est de reproduire le traitement V178 à partir des mêmes couples pilote/tour, en auditant chaque intervalle et chaque portion avant de retenir une définition. Les résultats actuels restent exploratoires et ne sont pas injectés dans le calcul des notes pilotes.
