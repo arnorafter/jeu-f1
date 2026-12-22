@@ -225,7 +225,14 @@
           "car_samples": 344,
           "coverage_pct": 94.6148
         }
-      ]
+      ],
+      "source_kind": "OpenF1_4_GP workbook",
+      "source_files": [
+        "Bahrain_Q_tours",
+        "Bahrain_Q_GPS",
+        "Bahrain_Q_car_data"
+      ],
+      "geometry_source": "TUMFTM centreline"
     },
     {
       "circuit": "Silverstone",
@@ -333,7 +340,14 @@
           "car_samples": 325,
           "coverage_pct": 98.4503
         }
-      ]
+      ],
+      "source_kind": "OpenF1_4_GP workbook",
+      "source_files": [
+        "Silverstone_Q_tours",
+        "Silverstone_Q_GPS",
+        "Silverstone_Q_car_data"
+      ],
+      "geometry_source": "TUMFTM centreline"
     },
     {
       "circuit": "Spa",
@@ -441,7 +455,14 @@
           "car_samples": 427,
           "coverage_pct": 99.2756
         }
-      ]
+      ],
+      "source_kind": "OpenF1_4_GP workbook",
+      "source_files": [
+        "Spa_Q_tours",
+        "Spa_Q_GPS",
+        "Spa_Q_car_data"
+      ],
+      "geometry_source": "TUMFTM centreline"
     },
     {
       "circuit": "Canada",
@@ -549,7 +570,14 @@
           "car_samples": 274,
           "coverage_pct": 97.6489
         }
-      ]
+      ],
+      "source_kind": "DONNEES_F1_COMPLETES_RESULTATS archive",
+      "source_files": [
+        "DONNEES_F1_COMPLETES/2024/canada/qualifying/laps.csv.gz",
+        "DONNEES_F1_COMPLETES/2024/canada/qualifying/location.csv.gz",
+        "DONNEES_F1_COMPLETES/2024/canada/qualifying/car_data.csv.gz"
+      ],
+      "geometry_source": "TUMFTM centreline"
     },
     {
       "circuit": "Japan",
@@ -657,7 +685,14 @@
           "car_samples": 345,
           "coverage_pct": 98.2875
         }
-      ]
+      ],
+      "source_kind": "DONNEES_F1_COMPLETES_RESULTATS archive",
+      "source_files": [
+        "DONNEES_F1_COMPLETES/2024/japan/qualifying/laps.csv.gz",
+        "DONNEES_F1_COMPLETES/2024/japan/qualifying/location.csv.gz",
+        "DONNEES_F1_COMPLETES/2024/japan/qualifying/car_data.csv.gz"
+      ],
+      "geometry_source": "TUMFTM centreline"
     },
     {
       "circuit": "Monza",
@@ -765,7 +800,14 @@
           "car_samples": 312,
           "coverage_pct": 99.3561
         }
-      ]
+      ],
+      "source_kind": "DONNEES_F1_COMPLETES_RESULTATS archive",
+      "source_files": [
+        "DONNEES_F1_COMPLETES/2024/monza/qualifying/laps.csv.gz",
+        "DONNEES_F1_COMPLETES/2024/monza/qualifying/location.csv.gz",
+        "DONNEES_F1_COMPLETES/2024/monza/qualifying/car_data.csv.gz"
+      ],
+      "geometry_source": "TUMFTM centreline"
     },
     {
       "circuit": "Austria",
@@ -873,7 +915,14 @@
           "car_samples": 254,
           "coverage_pct": 98.8552
         }
-      ]
+      ],
+      "source_kind": "DONNEES_F1_COMPLETES_RESULTATS archive",
+      "source_files": [
+        "DONNEES_F1_COMPLETES/2024/austria/qualifying/laps.csv.gz",
+        "DONNEES_F1_COMPLETES/2024/austria/qualifying/location.csv.gz",
+        "DONNEES_F1_COMPLETES/2024/austria/qualifying/car_data.csv.gz"
+      ],
+      "geometry_source": "TUMFTM centreline"
     }
   ],
   "exclusions": [
