@@ -1,4 +1,6 @@
+import json
 import math
+from pathlib import Path
 import pytest
 
 from V162.f1_geometry_speed_profile_v162 import (
@@ -64,3 +66,20 @@ def test_rejects_point_count_mismatch():
     with pytest.raises(ValueError):
         build_dataset_profiles_v162(
             dataset, max_lateral_accel_mps2=18, max_speed_kmh=300)
+
+
+def test_imported_tumftm_dataset_generates_all_twelve_profiles():
+    root = Path(__file__).resolve().parents[1]
+    dataset = json.loads((root / "V141" / "tumftm_track_centerlines_v141.json")
+                         .read_text(encoding="utf-8"))
+    result = build_dataset_profiles_v162(
+        dataset, max_lateral_accel_mps2=18.0, max_speed_kmh=330.0,
+        smoothing_radius_points=2)
+    assert result["track_count"] == 12
+    assert result["provenance"] == "MODELLED_GEOMETRY_NOT_EMPIRICAL"
+    for track in result["tracks"]:
+        assert track["point_count"] >= 3
+        assert track["circuit_length_m"] > 1000
+        assert track["speed_points"][0]["distance_m"] == 0
+        assert all(0 < p["speed_limit_kmh"] <= 330
+                   for p in track["speed_points"])
