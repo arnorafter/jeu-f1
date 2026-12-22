@@ -1,0 +1,272 @@
+{
+  "version": "V172",
+  "source": "Referentiel_complet_categorisation_portions_18_circuits_F1.xlsx",
+  "source_sheet": "Toutes les portions",
+  "excluded": "Monaco historique (optionnel), hors des 18 circuits validés",
+  "categories": [
+    "braking",
+    "straight",
+    "sequence",
+    "fast_corner",
+    "slow_corner",
+    "relaunch",
+    "special_geometry"
+  ],
+  "circuits": [
+    {
+      "name": "Abu Dhabi – Yas Marina",
+      "portion_count": 9,
+      "dominant_category_counts": {
+        "braking": 2,
+        "straight": 4,
+        "sequence": 1,
+        "fast_corner": 0,
+        "slow_corner": 0,
+        "relaunch": 2,
+        "special_geometry": 0
+      }
+    },
+    {
+      "name": "Australie – Albert Park",
+      "portion_count": 8,
+      "dominant_category_counts": {
+        "braking": 2,
+        "straight": 1,
+        "sequence": 3,
+        "fast_corner": 1,
+        "slow_corner": 0,
+        "relaunch": 1,
+        "special_geometry": 0
+      }
+    },
+    {
+      "name": "Bahreïn – Sakhir",
+      "portion_count": 9,
+      "dominant_category_counts": {
+        "braking": 3,
+        "straight": 3,
+        "sequence": 3,
+        "fast_corner": 0,
+        "slow_corner": 0,
+        "relaunch": 0,
+        "special_geometry": 0
+      }
+    },
+    {
+      "name": "Barcelone-Catalunya",
+      "portion_count": 9,
+      "dominant_category_counts": {
+        "braking": 3,
+        "straight": 2,
+        "sequence": 3,
+        "fast_corner": 0,
+        "slow_corner": 1,
+        "relaunch": 0,
+        "special_geometry": 0
+      }
+    },
+    {
+      "name": "Brésil – Interlagos",
+      "portion_count": 9,
+      "dominant_category_counts": {
+        "braking": 2,
+        "straight": 4,
+        "sequence": 1,
+        "fast_corner": 1,
+        "slow_corner": 1,
+        "relaunch": 0,
+        "special_geometry": 0
+      }
+    },
+    {
+      "name": "Canada – Gilles-Villeneuve",
+      "portion_count": 9,
+      "dominant_category_counts": {
+        "braking": 4,
+        "straight": 4,
+        "sequence": 1,
+        "fast_corner": 0,
+        "slow_corner": 0,
+        "relaunch": 0,
+        "special_geometry": 0
+      }
+    },
+    {
+      "name": "Chine – Shanghai",
+      "portion_count": 9,
+      "dominant_category_counts": {
+        "braking": 4,
+        "straight": 1,
+        "sequence": 1,
+        "fast_corner": 0,
+        "slow_corner": 0,
+        "relaunch": 1,
+        "special_geometry": 2
+      }
+    },
+    {
+      "name": "Hockenheimring",
+      "portion_count": 8,
+      "dominant_category_counts": {
+        "braking": 2,
+        "straight": 4,
+        "sequence": 1,
+        "fast_corner": 0,
+        "slow_corner": 1,
+        "relaunch": 0,
+        "special_geometry": 0
+      }
+    },
+    {
+      "name": "Imola",
+      "portion_count": 9,
+      "dominant_category_counts": {
+        "braking": 5,
+        "straight": 2,
+        "sequence": 1,
+        "fast_corner": 1,
+        "slow_corner": 0,
+        "relaunch": 0,
+        "special_geometry": 0
+      }
+    },
+    {
+      "name": "Mexico – Hermanos Rodríguez",
+      "portion_count": 9,
+      "dominant_category_counts": {
+        "braking": 2,
+        "straight": 1,
+        "sequence": 1,
+        "fast_corner": 0,
+        "slow_corner": 0,
+        "relaunch": 5,
+        "special_geometry": 0
+      }
+    },
+    {
+      "name": "Monza",
+      "portion_count": 9,
+      "dominant_category_counts": {
+        "braking": 3,
+        "straight": 3,
+        "sequence": 1,
+        "fast_corner": 0,
+        "slow_corner": 0,
+        "relaunch": 2,
+        "special_geometry": 0
+      }
+    },
+    {
+      "name": "Nürburgring",
+      "portion_count": 8,
+      "dominant_category_counts": {
+        "braking": 4,
+        "straight": 1,
+        "sequence": 1,
+        "fast_corner": 1,
+        "slow_corner": 0,
+        "relaunch": 0,
+        "special_geometry": 1
+      }
+    },
+    {
+      "name": "Red Bull Ring",
+      "portion_count": 11,
+      "dominant_category_counts": {
+        "braking": 2,
+        "straight": 3,
+        "sequence": 0,
+        "fast_corner": 1,
+        "slow_corner": 0,
+        "relaunch": 3,
+        "special_geometry": 2
+      }
+    },
+    {
+      "name": "Silverstone",
+      "portion_count": 14,
+      "dominant_category_counts": {
+        "braking": 2,
+        "straight": 9,
+        "sequence": 0,
+        "fast_corner": 2,
+        "slow_corner": 1,
+        "relaunch": 0,
+        "special_geometry": 0
+      }
+    },
+    {
+      "name": "Spa",
+      "portion_count": 13,
+      "dominant_category_counts": {
+        "braking": 4,
+        "straight": 4,
+        "sequence": 1,
+        "fast_corner": 4,
+        "slow_corner": 0,
+        "relaunch": 0,
+        "special_geometry": 0
+      }
+    },
+    {
+      "name": "Suzuka",
+      "portion_count": 10,
+      "dominant_category_counts": {
+        "braking": 3,
+        "straight": 3,
+        "sequence": 1,
+        "fast_corner": 2,
+        "slow_corner": 0,
+        "relaunch": 1,
+        "special_geometry": 0
+      }
+    },
+    {
+      "name": "Zandvoort",
+      "portion_count": 9,
+      "dominant_category_counts": {
+        "braking": 3,
+        "straight": 1,
+        "sequence": 1,
+        "fast_corner": 2,
+        "slow_corner": 0,
+        "relaunch": 0,
+        "special_geometry": 2
+      }
+    },
+    {
+      "name": "États-Unis – Austin / COTA",
+      "portion_count": 10,
+      "dominant_category_counts": {
+        "braking": 2,
+        "straight": 1,
+        "sequence": 3,
+        "fast_corner": 1,
+        "slow_corner": 1,
+        "relaunch": 1,
+        "special_geometry": 1
+      }
+    }
+  ],
+  "totals": {
+    "circuits": 18,
+    "portion_records": 172,
+    "category_counts": {
+      "braking": 52,
+      "straight": 51,
+      "sequence": 24,
+      "fast_corner": 16,
+      "slow_corner": 5,
+      "relaunch": 16,
+      "special_geometry": 8
+    }
+  },
+  "limitations": [
+    "Portion lengths are marked 'À mesurer' or are otherwise not numerically measured in the source.",
+    "Counts of qualitative portions are not distance weights, time weights, or physical exposure volumes.",
+    "Complementary categories are not counted as dominant categories.",
+    "This inventory does not calculate driver lap-time effects and does not populate the six direct driver scores.",
+    "The 2024 telemetry driver sample is not the game's 18-driver roster."
+  ],
+  "next_gate": "Join the exact validated six-score source, then replace count-only exposure with measured portion lengths or synchronized GPS/telemetry exposure before calculating pilot×circuit seconds."
+}
