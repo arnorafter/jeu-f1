@@ -1,34 +1,23 @@
-# V184 — récupération des deux circuits historiques et géométries candidates
+# V184 — récupération des deux circuits historiques
 
-## Découverte géométrique
-Le dépôt TUMFTM/racetrack-database contient des centres de piste pour Hockenheim et Nürburgring. Les fichiers sources sont intégrés dans ce dossier avec la licence LGPL-3.0 et leur provenance.
+## Géométrie candidate
+- Hockenheim : centreline TUMFTM de 914 points, longueur fermée 4 569,202 m, concordant avec le classeur (4 569,2 m).
+- Nürburgring : centreline TUMFTM de 1 029 points, longueur fermée 5 144,105 m, concordant avec le classeur (5 144,1 m). Le catalogue TUMFTM l'étiquette DTM : le layout GP 2020 doit être confirmé par GPS.
 
-| Circuit | Points | Longueur calculée fermée | Longueur du classeur | État |
-|---|---:|---:|---:|---|
-| Hockenheim | 914 | 4 569,202 m | 4 569,2 m | Candidat, contrôle GPS à faire |
-| Nürburgring | 1 029 | 5 144,105 m | 5 144,1 m | Candidat, layout GP à confirmer |
+## Source télémétrique de remplacement
+FastF1 n'a pas pu télécharger les flux historiques lors du run 51157917816 : les endpoints F1 Live Timing renvoient des erreurs et le collecteur n'a extrait aucun tour. Ce résultat est conservé comme échec, pas comme validation.
 
-La longueur concorde avec le classeur à moins de 0,01 %. Ce n'est pas une validation GPS : l'alignement spatial et la configuration exacte restent à contrôler. TUMFTM décrit Nürburgring comme circuit DTM dans son catalogue, donc le contrôle contre les tours du GP Eifel 2020 est obligatoire.
+Une source alternative a été identifiée : F1Archive, qui expose une API publique en lecture seule et documente les flux de télémétrie originaux. Les pages de disponibilité indiquent :
+- Hockenheim 2018, qualifications : 680 900 lignes de télémétrie, 34 045 échantillons par pilote.
+- Nürburgring 2020, qualifications : 745 660 lignes, 37 283 échantillons par pilote.
 
-## Sources rejetées
-- Yas Marina TUMFTM : 5 546,57 m, incompatible avec la configuration actuelle de 5 281 m (ancienne configuration pré-2021).
-- Zandvoort TUMFTM : 4 316,48 m, incompatible avec la longueur F1 actuelle de 4 259 m ; le dépôt source le classe DTM.
-- Imola : aucun fichier TUMFTM trouvé.
+Le Hockenheim 2018 est préféré au 2019 (qualifications 2019 sous la pluie) pour disposer d'un échantillon de qualification sec. Le layout est le même que celui de 2019 et correspond à la géométrie de référence.
 
-Ces sources ne remplacent pas les géométries rejetées de V182. Aucune n'est acceptée sur la seule base de sa longueur.
+## Précaution sur les données
+F1Archive précise que la disponibilité publique n'autorise pas automatiquement la redistribution. Le diagnostic et les prochains traitements ne conservent que les résultats dérivés, les schémas et les contrôles de qualité ; aucun flux brut n'est commité ni téléversé dans les artefacts GitHub.
 
-## Données télémétriques historiques
-V180 ne contient pas Hockenheim ni Nürburgring. Une collecte FastF1 est ajoutée pour :
-- Hockenheim — qualifications du GP d'Allemagne 2019.
-- Nürburgring — qualifications du GP de l'Eifel 2020.
+## Étape en cours
+Le diagnostic V184 interroge les métadonnées, la disponibilité, les tours et les résultats des deux sessions. Après confirmation des champs, le collecteur séparera les échantillons car_data et position à partir des endpoints dédiés, puis produira uniquement les indicateurs de qualité et d'alignement.
 
-Le collecteur conserve séparément car_data et position data brutes, sans fusion ni interpolation des bords de tour. Il choisit jusqu'à six tours rapides et précis, puis exporte un manifeste par session. Les deux années restent des échantillons de mesure distincts des pilotes du jeu et de la base 2024 ; leurs résultats ne seront comparés qu'après contrôle qualité.
-
-## Sources et licences
-- TUMFTM racetrack-database : https://github.com/TUMFTM/racetrack-database
-- Commit : e59595d1f3573b30d1ded6a08984935b957688e0
-- Les centres de piste proviennent à l'origine de points GPS OpenStreetMap, lissés par TUMFTM ; les largeurs proviennent d'images satellite. La licence LGPL-3.0 est fournie à côté des CSV.
-- FastF1 : https://docs.fastf1.dev/ ; données de chronométrage et télémétrie disponibles à partir de 2018.
-
-## Règles de gouvernance
-Aucune note des 18 pilotes du jeu, seconde, formule, coefficient ou paramètre gelé n'est modifié. La caractéristique « Qualifications » du jeu reste hors périmètre.
+## Gouvernance
+Aucun score de pilote du jeu, seconde, coefficient ou paramètre sportif n'est modifié. La caractéristique « Qualifications » du jeu reste hors périmètre.
