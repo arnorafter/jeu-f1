@@ -23,14 +23,13 @@ jobs:
       - name: Download original V180 witness telemetry artifact
         uses: actions/download-artifact@v4
         with:
-          name: v180-openf1-qualifying-raw.zip
+          name: v180-openf1-qualifying-raw
           run-id: 51137541833
           github-token: ${{ secrets.GITHUB_TOKEN }}
           repository: ${{ github.repository }}
-          path: /tmp/source
-      - name: Extract witness telemetry
+          path: /tmp/v180raw
+      - name: Verify witness telemetry
         run: |
-          unzip -q /tmp/source/v180-openf1-qualifying-raw.zip -d /tmp/v180raw
           test -d /tmp/v180raw/canada
           test -d /tmp/v180raw/japan
           test -d /tmp/v180raw/austria
