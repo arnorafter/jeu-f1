@@ -2,6 +2,13 @@ name: V186 witness feature replay
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - v186-reconstructed-six-feature-engine
+    paths:
+      - "V186/audit_witness_feature_volumes_v186.py"
+      - "V186/v178_witness_portions_v186.lzma.b64"
+      - ".github/workflows/v186-witness-feature-replay.yml"
 
 permissions:
   contents: read
