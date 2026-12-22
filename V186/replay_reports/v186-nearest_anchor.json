@@ -15,7 +15,7 @@
         "fast_corner": 5386.138,
         "slow_corner": 2032.094,
         "acceleration_out_corner": 2631.961,
-        "acceleration_relaunch": 3719.064
+        "acceleration_relaunch": 3703.12
       },
       "aggregate_candidate_means": {
         "strong_braking": {
@@ -49,10 +49,10 @@
           "mean_speed_kmh": 220.996
         },
         "acceleration_relaunch": {
-          "mean_acceleration_mps2": 7.0587,
+          "mean_acceleration_mps2": 7.0891,
           "mean_deceleration_mps2": 0.0,
-          "mean_throttle_pct": 99.728,
-          "mean_speed_kmh": 225.786
+          "mean_throttle_pct": 99.727,
+          "mean_speed_kmh": 225.876
         }
       },
       "comparison": {
@@ -128,25 +128,25 @@
         },
         "acceleration_relaunch": {
           "reference_v178_m": 5984.688,
-          "candidate_v186_m": 3719.064,
-          "delta_m": -2265.624,
-          "delta_pct": -37.86,
+          "candidate_v186_m": 3703.12,
+          "delta_m": -2281.568,
+          "delta_pct": -38.12,
           "reference_mean_acceleration_mps2": 6.0172,
-          "candidate_mean_acceleration_mps2": 7.0587,
+          "candidate_mean_acceleration_mps2": 7.0891,
           "reference_mean_deceleration_mps2": 0,
           "candidate_mean_deceleration_mps2": 0.0,
           "reference_mean_throttle_pct": 99.785,
-          "candidate_mean_throttle_pct": 99.728,
+          "candidate_mean_throttle_pct": 99.727,
           "reference_mean_speed_kmh": 246.317,
-          "candidate_mean_speed_kmh": 225.786
+          "candidate_mean_speed_kmh": 225.876
         }
       },
       "metrics": {
         "laps": 6,
         "valid_distance_m": 25481.218,
-        "classified_distance_m": 17718.332,
-        "out_candidate_distance_m": 8860.379,
-        "relaunch_candidate_distance_m": 6237.787,
+        "classified_distance_m": 17702.388,
+        "out_candidate_distance_m": 8844.435,
+        "relaunch_candidate_distance_m": 6221.843,
         "ambiguous_overlap_distance_m": 0.0,
         "excluded_gps_intervals": 12,
         "excluded_gap_s": 0.0,
@@ -376,7 +376,7 @@
             "fast_corner": 846.991,
             "slow_corner": 380.439,
             "acceleration_out_corner": 437.025,
-            "acceleration_relaunch": 653.708
+            "acceleration_relaunch": 637.764
           },
           "feature_means": {
             "strong_braking": {
@@ -410,10 +410,10 @@
               "mean_speed_kmh": 223.426
             },
             "acceleration_relaunch": {
-              "mean_acceleration_mps2": 6.7281,
+              "mean_acceleration_mps2": 6.8963,
               "mean_deceleration_mps2": 0.0,
-              "mean_throttle_pct": 100.015,
-              "mean_speed_kmh": 227.504
+              "mean_throttle_pct": 100.016,
+              "mean_speed_kmh": 228.067
             }
           },
           "ambiguous_overlap_distance_m": 0.0
@@ -478,8 +478,8 @@
         "medium_braking": 2823.212,
         "fast_corner": 7434.857,
         "slow_corner": 2497.002,
-        "acceleration_out_corner": 4113.734,
-        "acceleration_relaunch": 4389.006
+        "acceleration_out_corner": 3860.708,
+        "acceleration_relaunch": 3999.133
       },
       "aggregate_candidate_means": {
         "strong_braking": {
@@ -507,16 +507,16 @@
           "mean_speed_kmh": 171.103
         },
         "acceleration_out_corner": {
-          "mean_acceleration_mps2": 4.9664,
+          "mean_acceleration_mps2": 5.2576,
           "mean_deceleration_mps2": 0.0,
-          "mean_throttle_pct": 95.622,
-          "mean_speed_kmh": 225.696
+          "mean_throttle_pct": 95.891,
+          "mean_speed_kmh": 224.719
         },
         "acceleration_relaunch": {
-          "mean_acceleration_mps2": 5.3537,
+          "mean_acceleration_mps2": 5.817,
           "mean_deceleration_mps2": 0.0,
-          "mean_throttle_pct": 99.266,
-          "mean_speed_kmh": 238.01
+          "mean_throttle_pct": 99.26,
+          "mean_speed_kmh": 233.227
         }
       },
       "comparison": {
@@ -578,39 +578,39 @@
         },
         "acceleration_out_corner": {
           "reference_v178_m": 0.0,
-          "candidate_v186_m": 4113.734,
-          "delta_m": 4113.734,
+          "candidate_v186_m": 3860.708,
+          "delta_m": 3860.708,
           "delta_pct": null,
           "reference_mean_acceleration_mps2": 0,
-          "candidate_mean_acceleration_mps2": 4.9664,
+          "candidate_mean_acceleration_mps2": 5.2576,
           "reference_mean_deceleration_mps2": 0,
           "candidate_mean_deceleration_mps2": 0.0,
           "reference_mean_throttle_pct": 0,
-          "candidate_mean_throttle_pct": 95.622,
+          "candidate_mean_throttle_pct": 95.891,
           "reference_mean_speed_kmh": 0,
-          "candidate_mean_speed_kmh": 225.696
+          "candidate_mean_speed_kmh": 224.719
         },
         "acceleration_relaunch": {
           "reference_v178_m": 3575.656,
-          "candidate_v186_m": 4389.006,
-          "delta_m": 813.35,
-          "delta_pct": 22.75,
+          "candidate_v186_m": 3999.133,
+          "delta_m": 423.477,
+          "delta_pct": 11.84,
           "reference_mean_acceleration_mps2": 6.0294,
-          "candidate_mean_acceleration_mps2": 5.3537,
+          "candidate_mean_acceleration_mps2": 5.817,
           "reference_mean_deceleration_mps2": 0,
           "candidate_mean_deceleration_mps2": 0.0,
           "reference_mean_throttle_pct": 99.021,
-          "candidate_mean_throttle_pct": 99.266,
+          "candidate_mean_throttle_pct": 99.26,
           "reference_mean_speed_kmh": 232.615,
-          "candidate_mean_speed_kmh": 238.01
+          "candidate_mean_speed_kmh": 233.227
         }
       },
       "metrics": {
         "laps": 6,
         "valid_distance_m": 34098.838,
-        "classified_distance_m": 22242.769,
-        "out_candidate_distance_m": 8916.205,
-        "relaunch_candidate_distance_m": 8320.089,
+        "classified_distance_m": 21599.87,
+        "out_candidate_distance_m": 8547.701,
+        "relaunch_candidate_distance_m": 7446.768,
         "ambiguous_overlap_distance_m": 0.0,
         "excluded_gps_intervals": 9,
         "excluded_gap_s": 3.563,
@@ -631,8 +631,8 @@
             "medium_braking": 439.932,
             "fast_corner": 1229.81,
             "slow_corner": 438.638,
-            "acceleration_out_corner": 700.389,
-            "acceleration_relaunch": 795.52
+            "acceleration_out_corner": 657.527,
+            "acceleration_relaunch": 738.648
           },
           "feature_means": {
             "strong_braking": {
@@ -660,16 +660,16 @@
               "mean_speed_kmh": 174.996
             },
             "acceleration_out_corner": {
-              "mean_acceleration_mps2": 4.9127,
+              "mean_acceleration_mps2": 5.207,
               "mean_deceleration_mps2": 0.0,
-              "mean_throttle_pct": 97.268,
-              "mean_speed_kmh": 227.972
+              "mean_throttle_pct": 97.409,
+              "mean_speed_kmh": 226.641
             },
             "acceleration_relaunch": {
-              "mean_acceleration_mps2": 5.3013,
+              "mean_acceleration_mps2": 5.6664,
               "mean_deceleration_mps2": 0.0,
-              "mean_throttle_pct": 99.995,
-              "mean_speed_kmh": 239.751
+              "mean_throttle_pct": 100.0,
+              "mean_speed_kmh": 235.706
             }
           },
           "ambiguous_overlap_distance_m": 0.0
@@ -683,8 +683,8 @@
             "medium_braking": 520.21,
             "fast_corner": 1265.013,
             "slow_corner": 397.466,
-            "acceleration_out_corner": 686.434,
-            "acceleration_relaunch": 713.479
+            "acceleration_out_corner": 644.226,
+            "acceleration_relaunch": 603.367
           },
           "feature_means": {
             "strong_braking": {
@@ -712,16 +712,16 @@
               "mean_speed_kmh": 169.508
             },
             "acceleration_out_corner": {
-              "mean_acceleration_mps2": 5.2031,
+              "mean_acceleration_mps2": 5.4998,
               "mean_deceleration_mps2": 0.0,
-              "mean_throttle_pct": 94.602,
-              "mean_speed_kmh": 222.451
+              "mean_throttle_pct": 95.171,
+              "mean_speed_kmh": 221.549
             },
             "acceleration_relaunch": {
-              "mean_acceleration_mps2": 5.1912,
+              "mean_acceleration_mps2": 6.0415,
               "mean_deceleration_mps2": 0.0,
-              "mean_throttle_pct": 99.419,
-              "mean_speed_kmh": 239.098
+              "mean_throttle_pct": 99.418,
+              "mean_speed_kmh": 230.814
             }
           },
           "ambiguous_overlap_distance_m": 0.0
@@ -735,8 +735,8 @@
             "medium_braking": 459.973,
             "fast_corner": 1283.381,
             "slow_corner": 385.084,
-            "acceleration_out_corner": 659.58,
-            "acceleration_relaunch": 806.943
+            "acceleration_out_corner": 605.974,
+            "acceleration_relaunch": 762.971
           },
           "feature_means": {
             "strong_braking": {
@@ -764,16 +764,16 @@
               "mean_speed_kmh": 165.05
             },
             "acceleration_out_corner": {
-              "mean_acceleration_mps2": 4.6276,
+              "mean_acceleration_mps2": 4.9983,
               "mean_deceleration_mps2": 0.0,
-              "mean_throttle_pct": 97.082,
-              "mean_speed_kmh": 229.19
+              "mean_throttle_pct": 97.167,
+              "mean_speed_kmh": 227.68
             },
             "acceleration_relaunch": {
-              "mean_acceleration_mps2": 5.3484,
+              "mean_acceleration_mps2": 5.6224,
               "mean_deceleration_mps2": 0.0,
-              "mean_throttle_pct": 99.884,
-              "mean_speed_kmh": 236.931
+              "mean_throttle_pct": 99.878,
+              "mean_speed_kmh": 233.627
             }
           },
           "ambiguous_overlap_distance_m": 0.0
@@ -787,8 +787,8 @@
             "medium_braking": 386.758,
             "fast_corner": 1253.852,
             "slow_corner": 460.977,
-            "acceleration_out_corner": 723.175,
-            "acceleration_relaunch": 651.683
+            "acceleration_out_corner": 673.398,
+            "acceleration_relaunch": 575.944
           },
           "feature_means": {
             "strong_braking": {
@@ -816,16 +816,16 @@
               "mean_speed_kmh": 177.464
             },
             "acceleration_out_corner": {
-              "mean_acceleration_mps2": 4.8604,
+              "mean_acceleration_mps2": 5.1689,
               "mean_deceleration_mps2": 0.0,
-              "mean_throttle_pct": 95.411,
-              "mean_speed_kmh": 224.46
+              "mean_throttle_pct": 95.745,
+              "mean_speed_kmh": 224.195
             },
             "acceleration_relaunch": {
-              "mean_acceleration_mps2": 5.5008,
+              "mean_acceleration_mps2": 6.1527,
               "mean_deceleration_mps2": 0.0,
-              "mean_throttle_pct": 98.372,
-              "mean_speed_kmh": 236.259
+              "mean_throttle_pct": 98.296,
+              "mean_speed_kmh": 229.953
             }
           },
           "ambiguous_overlap_distance_m": 0.0
@@ -839,8 +839,8 @@
             "medium_braking": 591.322,
             "fast_corner": 1130.813,
             "slow_corner": 354.078,
-            "acceleration_out_corner": 690.539,
-            "acceleration_relaunch": 723.245
+            "acceleration_out_corner": 661.888,
+            "acceleration_relaunch": 670.36
           },
           "feature_means": {
             "strong_braking": {
@@ -868,16 +868,16 @@
               "mean_speed_kmh": 165.125
             },
             "acceleration_out_corner": {
-              "mean_acceleration_mps2": 5.0286,
+              "mean_acceleration_mps2": 5.2348,
               "mean_deceleration_mps2": 0.0,
-              "mean_throttle_pct": 94.628,
-              "mean_speed_kmh": 224.492
+              "mean_throttle_pct": 94.597,
+              "mean_speed_kmh": 223.023
             },
             "acceleration_relaunch": {
-              "mean_acceleration_mps2": 5.5499,
+              "mean_acceleration_mps2": 5.93,
               "mean_deceleration_mps2": 0.0,
-              "mean_throttle_pct": 98.853,
-              "mean_speed_kmh": 238.499
+              "mean_throttle_pct": 98.842,
+              "mean_speed_kmh": 234.031
             }
           },
           "ambiguous_overlap_distance_m": 0.0
@@ -891,8 +891,8 @@
             "medium_braking": 425.017,
             "fast_corner": 1271.988,
             "slow_corner": 460.759,
-            "acceleration_out_corner": 653.617,
-            "acceleration_relaunch": 698.136
+            "acceleration_out_corner": 617.695,
+            "acceleration_relaunch": 647.843
           },
           "feature_means": {
             "strong_braking": {
@@ -920,16 +920,16 @@
               "mean_speed_kmh": 172.064
             },
             "acceleration_out_corner": {
-              "mean_acceleration_mps2": 5.169,
+              "mean_acceleration_mps2": 5.4345,
               "mean_deceleration_mps2": 0.0,
-              "mean_throttle_pct": 94.737,
-              "mean_speed_kmh": 225.777
+              "mean_throttle_pct": 95.318,
+              "mean_speed_kmh": 225.463
             },
             "acceleration_relaunch": {
-              "mean_acceleration_mps2": 5.2453,
+              "mean_acceleration_mps2": 5.5934,
               "mean_deceleration_mps2": 0.0,
-              "mean_throttle_pct": 98.824,
-              "mean_speed_kmh": 237.29
+              "mean_throttle_pct": 98.83,
+              "mean_speed_kmh": 234.256
             }
           },
           "ambiguous_overlap_distance_m": 0.0
@@ -942,8 +942,8 @@
         "medium_braking": 2181.717,
         "fast_corner": 4829.393,
         "slow_corner": 1913.131,
-        "acceleration_out_corner": 2169.178,
-        "acceleration_relaunch": 4059.261
+        "acceleration_out_corner": 2115.095,
+        "acceleration_relaunch": 3995.57
       },
       "aggregate_candidate_means": {
         "strong_braking": {
@@ -971,16 +971,16 @@
           "mean_speed_kmh": 191.802
         },
         "acceleration_out_corner": {
-          "mean_acceleration_mps2": 6.1851,
+          "mean_acceleration_mps2": 6.3329,
           "mean_deceleration_mps2": 0.0,
-          "mean_throttle_pct": 96.626,
-          "mean_speed_kmh": 231.589
+          "mean_throttle_pct": 96.945,
+          "mean_speed_kmh": 231.579
         },
         "acceleration_relaunch": {
-          "mean_acceleration_mps2": 5.8566,
+          "mean_acceleration_mps2": 5.9428,
           "mean_deceleration_mps2": 0.0,
-          "mean_throttle_pct": 99.747,
-          "mean_speed_kmh": 240.71
+          "mean_throttle_pct": 99.743,
+          "mean_speed_kmh": 240.338
         }
       },
       "comparison": {
@@ -1042,39 +1042,39 @@
         },
         "acceleration_out_corner": {
           "reference_v178_m": 1333.795,
-          "candidate_v186_m": 2169.178,
-          "delta_m": 835.383,
-          "delta_pct": 62.63,
+          "candidate_v186_m": 2115.095,
+          "delta_m": 781.3,
+          "delta_pct": 58.58,
           "reference_mean_acceleration_mps2": 4.0653,
-          "candidate_mean_acceleration_mps2": 6.1851,
+          "candidate_mean_acceleration_mps2": 6.3329,
           "reference_mean_deceleration_mps2": 0,
           "candidate_mean_deceleration_mps2": 0.0,
           "reference_mean_throttle_pct": 99.878,
-          "candidate_mean_throttle_pct": 96.626,
+          "candidate_mean_throttle_pct": 96.945,
           "reference_mean_speed_kmh": 288.617,
-          "candidate_mean_speed_kmh": 231.589
+          "candidate_mean_speed_kmh": 231.579
         },
         "acceleration_relaunch": {
           "reference_v178_m": 5029.746,
-          "candidate_v186_m": 4059.261,
-          "delta_m": -970.485,
-          "delta_pct": -19.29,
+          "candidate_v186_m": 3995.57,
+          "delta_m": -1034.176,
+          "delta_pct": -20.56,
           "reference_mean_acceleration_mps2": 5.0461,
-          "candidate_mean_acceleration_mps2": 5.8566,
+          "candidate_mean_acceleration_mps2": 5.9428,
           "reference_mean_deceleration_mps2": 0,
           "candidate_mean_deceleration_mps2": 0.0,
           "reference_mean_throttle_pct": 99.512,
-          "candidate_mean_throttle_pct": 99.747,
+          "candidate_mean_throttle_pct": 99.743,
           "reference_mean_speed_kmh": 256.79,
-          "candidate_mean_speed_kmh": 240.71
+          "candidate_mean_speed_kmh": 240.338
         }
       },
       "metrics": {
         "laps": 6,
         "valid_distance_m": 25502.696,
-        "classified_distance_m": 16232.924,
-        "out_candidate_distance_m": 8096.165,
-        "relaunch_candidate_distance_m": 6355.706,
+        "classified_distance_m": 16115.15,
+        "out_candidate_distance_m": 7970.121,
+        "relaunch_candidate_distance_m": 6274.915,
         "ambiguous_overlap_distance_m": 0.0,
         "excluded_gps_intervals": 8,
         "excluded_gap_s": 0.0,
@@ -1147,8 +1147,8 @@
             "medium_braking": 434.783,
             "fast_corner": 803.384,
             "slow_corner": 285.553,
-            "acceleration_out_corner": 376.187,
-            "acceleration_relaunch": 692.396
+            "acceleration_out_corner": 351.495,
+            "acceleration_relaunch": 654.952
           },
           "feature_means": {
             "strong_braking": {
@@ -1176,16 +1176,16 @@
               "mean_speed_kmh": 189.964
             },
             "acceleration_out_corner": {
-              "mean_acceleration_mps2": 5.9529,
+              "mean_acceleration_mps2": 6.3358,
               "mean_deceleration_mps2": 0.0,
-              "mean_throttle_pct": 97.467,
-              "mean_speed_kmh": 231.096
+              "mean_throttle_pct": 98.036,
+              "mean_speed_kmh": 231.443
             },
             "acceleration_relaunch": {
-              "mean_acceleration_mps2": 5.6601,
+              "mean_acceleration_mps2": 5.9403,
               "mean_deceleration_mps2": 0.0,
-              "mean_throttle_pct": 99.955,
-              "mean_speed_kmh": 241.44
+              "mean_throttle_pct": 99.953,
+              "mean_speed_kmh": 240.423
             }
           },
           "ambiguous_overlap_distance_m": 0.0
@@ -1199,8 +1199,8 @@
             "medium_braking": 288.512,
             "fast_corner": 786.213,
             "slow_corner": 363.684,
-            "acceleration_out_corner": 397.661,
-            "acceleration_relaunch": 714.933
+            "acceleration_out_corner": 385.731,
+            "acceleration_relaunch": 688.686
           },
           "feature_means": {
             "strong_braking": {
@@ -1228,16 +1228,16 @@
               "mean_speed_kmh": 195.836
             },
             "acceleration_out_corner": {
-              "mean_acceleration_mps2": 5.5284,
+              "mean_acceleration_mps2": 5.6994,
               "mean_deceleration_mps2": 0.0,
-              "mean_throttle_pct": 96.663,
-              "mean_speed_kmh": 236.11
+              "mean_throttle_pct": 96.792,
+              "mean_speed_kmh": 235.526
             },
             "acceleration_relaunch": {
-              "mean_acceleration_mps2": 5.7554,
+              "mean_acceleration_mps2": 5.9743,
               "mean_deceleration_mps2": 0.0,
               "mean_throttle_pct": 100.0,
-              "mean_speed_kmh": 241.035
+              "mean_speed_kmh": 239.893
             }
           },
           "ambiguous_overlap_distance_m": 0.0
@@ -1303,7 +1303,7 @@
             "medium_braking": 376.415,
             "fast_corner": 801.844,
             "slow_corner": 334.517,
-            "acceleration_out_corner": 362.05,
+            "acceleration_out_corner": 344.589,
             "acceleration_relaunch": 707.848
           },
           "feature_means": {
@@ -1332,10 +1332,10 @@
               "mean_speed_kmh": 191.334
             },
             "acceleration_out_corner": {
-              "mean_acceleration_mps2": 6.4477,
+              "mean_acceleration_mps2": 6.7469,
               "mean_deceleration_mps2": 0.0,
-              "mean_throttle_pct": 96.096,
-              "mean_speed_kmh": 229.389
+              "mean_throttle_pct": 97.367,
+              "mean_speed_kmh": 229.637
             },
             "acceleration_relaunch": {
               "mean_acceleration_mps2": 6.0762,
