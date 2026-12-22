@@ -48,20 +48,27 @@ def read_location(path: Path) -> tuple[list[tuple[float, float]], list[float]]:
     return points, timestamps
 
 
-def read_car_data(path: Path, driver_number: int) -> list[dict[str, float | int]]:
+def read_car_data(path: Path, driver_number: int) -> tuple[list[dict[str, float | int]], int, int]:
     samples = []
+    raw_count = 0
+    invalid_count = 0
     with gzip.open(path, "rt", newline="", encoding="utf-8") as handle:
         for row in csv.DictReader(handle):
+            raw_count += 1
+            speed, brake, throttle = float(row["speed"]), float(row["brake"]), float(row["throttle"])
+            if speed < 0 or not (0 <= brake <= 100) or not (0 <= throttle <= 100):
+                invalid_count += 1
+                continue
             samples.append({
                 "driver_number": driver_number,
                 "timestamp_s": to_timestamp(row["date"]),
-                "speed": float(row["speed"]),
-                "brake": float(row["brake"]),
-                "throttle": float(row["throttle"]),
+                "speed": speed,
+                "brake": brake,
+                "throttle": throttle,
             })
     if len(samples) < 100 or any(b["timestamp_s"] <= a["timestamp_s"] for a, b in zip(samples, samples[1:])):
-        raise ValueError(f"Invalid car_data stream: {path}")
-    return samples
+        raise ValueError(f"Invalid car_data stream after excluding out-of-range sensor rows: {path}")
+    return samples, raw_count, invalid_count
 
 
 def build_portions(raw_portions: list[dict[str, Any]]) -> list[dict[str, Any]]:
@@ -109,13 +116,17 @@ def build_circuit(
         key = (driver, lap_number)
         lap_dir = raw_root / raw_slug / f"driver_{driver}_lap_{lap_number}"
         gps_points, gps_times = read_location(lap_dir / "location.csv.gz")
-        car_samples = read_car_data(lap_dir / "car_data.csv.gz", driver)
-        if abs(len(gps_points) - int(selected_lap["location_samples"])) > 0:
+        car_samples, raw_car_count, invalid_car_count = read_car_data(lap_dir / "car_data.csv.gz", driver)
+        if len(gps_points) != int(selected_lap["location_samples"]):
             raise ValueError(f"{circuit_name} {key}: GPS sample count differs from inventory")
-        if abs(len(car_samples) - int(selected_lap["car_data_samples"])) > 0:
-            raise ValueError(f"{circuit_name} {key}: car_data sample count differs from inventory")
+        if raw_car_count != int(selected_lap["car_data_samples"]):
+            raise ValueError(f"{circuit_name} {key}: raw car_data sample count differs from inventory")
         decoded[key] = (gps_points, gps_times)
-        raw_laps[key] = car_samples
+        raw_laps[key] = {
+            "samples": car_samples,
+            "raw_count": raw_car_count,
+            "invalid_count": invalid_car_count,
+        }
 
     first_key = next(iter(decoded))
     alignment = align_gps_to_track_v137(track_points, decoded[first_key][0], sample_count=300)
@@ -128,7 +139,8 @@ def build_circuit(
         lap_number = int(selected_lap["lap_number"])
         key = (driver, lap_number)
         gps_points, gps_times = decoded[key]
-        car_samples = raw_laps[key]
+        car_data_record = raw_laps[key]
+        car_samples = car_data_record["samples"]
 
         projection = project_gps_samples_to_portions_v138(
             track_points=track_points,
@@ -183,7 +195,9 @@ def build_circuit(
             "lap_number": lap_number,
             "official_lap_s": official,
             "location_sample_count": len(gps_points),
-            "car_data_sample_count": len(car_samples),
+            "car_data_sample_count": int(car_data_record["raw_count"]),
+            "car_data_valid_sample_count": len(car_samples),
+            "invalid_car_data_samples_excluded": int(car_data_record["invalid_count"]),
             "gps_mean_projection_error_m": float(projection["mean_error_m"]),
             "gps_max_projection_error_m": float(projection["max_error_m"]),
             "telemetry_coverage_s": float(exposure["elapsed_s"]),
@@ -238,6 +252,7 @@ def build_circuit(
         "six_reference_driver_portion_comparison": comparison,
         "conclusion": {
             "all_six_laps_have_time_conserved_exposures": all(x["time_conserved"] for x in lap_results),
+            "invalid_car_data_samples_excluded": sum(x["invalid_car_data_samples_excluded"] for x in lap_results),
             "no_physical_portion_double_counted": all(
                 abs(x["allocated_elapsed_s"] - x["telemetry_coverage_s"]) < 1e-8 for x in lap_results
             ),
