@@ -42,6 +42,14 @@ class ProjectedIntervalAllocationTests(unittest.TestCase):
         self.assertEqual(result["feature_distance_m"]["acceleration_out_corner"], 0)
         self.assertEqual(result["feature_distance_m"]["acceleration_relaunch"], 0)
 
+    def test_low_positive_acceleration_does_not_trigger_exit_or_relaunch(self):
+        s=np.linspace(170, 212, 9)
+        t=np.arange(len(s))*.25
+        speed=100+1.8*t
+        result=run(s, speed, throttle=np.full(len(s),100.))
+        self.assertEqual(result["feature_distance_m"]["acceleration_out_corner"], 0)
+        self.assertEqual(result["feature_distance_m"]["acceleration_relaunch"], 0)
+
     def test_braking_priority_over_corner(self):
         s=np.linspace(95, 125, 9)
         t=np.arange(len(s))*.25
