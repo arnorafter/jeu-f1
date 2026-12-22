@@ -1,0 +1,19 @@
+name: V173 global 18-GP demand audit
+on:
+  pull_request:
+    paths: ["V173/**", ".github/workflows/v173-global-demand-audit.yml"]
+  push:
+    paths: ["V173/**", ".github/workflows/v173-global-demand-audit.yml"]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install pytest
+      - name: Validate season-wide 18-GP evidence totals
+        env:
+          PYTHONPATH: .
+        run: python -m pytest -q V173/test_f1_global_18gp_demand_audit_v173.py
