@@ -116,7 +116,7 @@ Le commit `5fb373e54b9fa230243f3d0bc8f5c61e9224629e` de main a été intégré d
 Contrôles CI après synchronisation :
 - V185 run `51159400638` : success.
 - V184 F1Archive diagnostic run `51159440097` : success, diagnostic uniquement.
-- V183 reproduction gate run `51136924` : en cours au dernier relevé.
+- V183 reproduction gate run `51159036924` : en cours au dernier relevé.
 - V183 définition comparative run `51159577742` : queued au dernier relevé.
 
 Les PR #40 à #44 restent des PR de travail non fusionnées. La PR #34 (profils provisoires V179) et la PR #1 (intégration entraînement V116) restent historiques et hors du périmètre de synchronisation actif ; les notes FP/FM/AP/AM provisoires de V179 demeurent exclues.
