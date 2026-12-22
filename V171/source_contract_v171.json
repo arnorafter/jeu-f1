@@ -1,0 +1,197 @@
+{
+  "version": "V171",
+  "scope": "Driver-characteristics chronometric preparation only; qualification characteristic explicitly out of scope.",
+  "sources": {
+    "pilot_profiles": "F1_Profils_18_pilotes_ROSTER_ACTUEL_16-12-2026.csv",
+    "circuit_evidence": "V66_dossier_circuits_18.csv",
+    "prior_calibration": "Bloc1_socle_chronometrique_pilotes_V4.xlsx (14/12/2026; explicitly non-validated exploratory method)"
+  },
+  "game_roster": [
+    {
+      "team": "Ferrari",
+      "drivers": [
+        "Michael Schumacher",
+        "Alain Prost",
+        "Charles Leclerc"
+      ]
+    },
+    {
+      "team": "McLaren",
+      "drivers": [
+        "Ayrton Senna",
+        "Lewis Hamilton",
+        "Kimi Räikkönen"
+      ]
+    },
+    {
+      "team": "Mercedes",
+      "drivers": [
+        "George Russell",
+        "Kimi Antonelli",
+        "Mika Häkkinen"
+      ]
+    },
+    {
+      "team": "Benetton",
+      "drivers": [
+        "Sebastian Vettel",
+        "Nelson Piquet",
+        "Jenson Button"
+      ]
+    },
+    {
+      "team": "Williams",
+      "drivers": [
+        "Nigel Mansell",
+        "Damon Hill",
+        "Juan Pablo Montoya"
+      ]
+    },
+    {
+      "team": "Red Bull",
+      "drivers": [
+        "Max Verstappen",
+        "Fernando Alonso",
+        "Lando Norris"
+      ]
+    }
+  ],
+  "six_direct_lap_time_characteristics": [
+    "braking_performance",
+    "braking_mastery",
+    "fast_corner_performance",
+    "slow_corner_performance",
+    "acceleration_performance",
+    "acceleration_mastery"
+  ],
+  "pilot_score_source_status": {
+    "current_roster_file_has": 12,
+    "current_roster_file_has_six_direct_scores": false,
+    "six_direct_scores_joined": false,
+    "rule": "Never derive the six direct scores from the 12 general profile traits or from 2024 telemetry drivers. Preserve missing values until the exact validated score source is found."
+  },
+  "circuits": [
+    {
+      "round": 1,
+      "name": "Abu Dhabi",
+      "telemetry_status": "continuous",
+      "race_sim_ready": false
+    },
+    {
+      "round": 2,
+      "name": "Mexique",
+      "telemetry_status": "continuous",
+      "race_sim_ready": false
+    },
+    {
+      "round": 3,
+      "name": "Canada",
+      "telemetry_status": "continuous",
+      "race_sim_ready": false
+    },
+    {
+      "round": 4,
+      "name": "Brésil",
+      "telemetry_status": "continuous",
+      "race_sim_ready": false
+    },
+    {
+      "round": 5,
+      "name": "Australie",
+      "telemetry_status": "continuous",
+      "race_sim_ready": false
+    },
+    {
+      "round": 6,
+      "name": "Grande-Bretagne",
+      "telemetry_status": "aggregate_only",
+      "race_sim_ready": false
+    },
+    {
+      "round": 7,
+      "name": "Italie – Monza",
+      "telemetry_status": "continuous",
+      "race_sim_ready": false
+    },
+    {
+      "round": 8,
+      "name": "Italie – Imola",
+      "telemetry_status": "continuous",
+      "race_sim_ready": false
+    },
+    {
+      "round": 9,
+      "name": "Espagne",
+      "telemetry_status": "continuous",
+      "race_sim_ready": false
+    },
+    {
+      "round": 10,
+      "name": "Autriche",
+      "telemetry_status": "continuous",
+      "race_sim_ready": false
+    },
+    {
+      "round": 11,
+      "name": "Allemagne – Hockenheim",
+      "telemetry_status": "no_telemetry",
+      "race_sim_ready": false
+    },
+    {
+      "round": 12,
+      "name": "Allemagne – Nürburgring",
+      "telemetry_status": "no_telemetry",
+      "race_sim_ready": false
+    },
+    {
+      "round": 13,
+      "name": "Pays-Bas",
+      "telemetry_status": "continuous",
+      "race_sim_ready": false
+    },
+    {
+      "round": 14,
+      "name": "Japon – Suzuka",
+      "telemetry_status": "continuous",
+      "race_sim_ready": false
+    },
+    {
+      "round": 15,
+      "name": "Belgique",
+      "telemetry_status": "aggregate_only",
+      "race_sim_ready": false
+    },
+    {
+      "round": 16,
+      "name": "Bahreïn",
+      "telemetry_status": "aggregate_only",
+      "race_sim_ready": false
+    },
+    {
+      "round": 17,
+      "name": "États-Unis",
+      "telemetry_status": "continuous",
+      "race_sim_ready": false
+    },
+    {
+      "round": 18,
+      "name": "Chine",
+      "telemetry_status": "continuous",
+      "race_sim_ready": false
+    }
+  ],
+  "telemetry_counts": {
+    "circuit_count": 18,
+    "continuous": 13,
+    "aggregate_only": 3,
+    "no_telemetry": 2,
+    "note": "Based on V66_dossier_circuits_18.csv. Continuous qualification telemetry is descriptive evidence; it does not make the circuit race-simulation ready. All 18 rows have race_sim_ready=false."
+  },
+  "governance": [
+    "Game roster is the 18 validated game drivers, not the 2024 telemetry sample.",
+    "Only the six named direct characteristics belong in the lap-time calculation.",
+    "Do not touch qualification characteristic until this driver-characteristics work is completed and validated.",
+    "Do not change frozen coefficients, car parameters, tyres, traffic, sporting rules, or V86.",
+    "Negative lap-time delta means a time gain; preserve the validated sign convention."
+  ]
+}
