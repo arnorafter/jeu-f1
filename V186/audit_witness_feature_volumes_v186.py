@@ -1,0 +1,158 @@
+"""Replay the 18 V178 witness laps against the reconstructed V186 pipeline."""
+from __future__ import annotations
+import argparse, base64, csv, gzip, json, lzma
+from datetime import datetime
+from pathlib import Path
+import numpy as np
+from V186.telemetry_geometry_pipeline_v186 import (
+    align_closed_track, project_to_closed_centerline, unwrap_lap_distance,
+    synchronize_car_data_to_gps_with_mask,
+)
+from V186.projected_interval_allocation_v186 import classify_projected_intervals
+
+WITNESSES = {
+    "canada": "Canada",
+    "japan": "Japon",
+    "austria": "Autriche",
+}
+EXPECTED = {
+    "canada": {"driver_63_lap_19", "driver_44_lap_19", "driver_1_lap_26", "driver_4_lap_22", "driver_81_lap_26", "driver_3_lap_24"},
+    "japan": {"driver_1_lap_11", "driver_11_lap_11", "driver_4_lap_9", "driver_55_lap_8", "driver_14_lap_11", "driver_81_lap_8"},
+    "austria": {"driver_1_lap_17", "driver_4_lap_19", "driver_81_lap_16", "driver_63_lap_17", "driver_55_lap_17", "driver_44_lap_17"},
+}
+FEATURES = ("strong_braking", "medium_braking", "fast_corner", "slow_corner",
+            "acceleration_out_corner", "acceleration_relaunch")
+
+
+def _ts(value: str) -> float:
+    return datetime.fromisoformat(value.replace("Z", "+00:00")).timestamp()
+
+
+def _read_gz(path: Path):
+    with gzip.open(path, "rt", newline="", encoding="utf-8") as handle:
+        return list(csv.DictReader(handle))
+
+
+def _load_portions(path: Path):
+    encoded = path.read_text(encoding="ascii").strip()
+    payload = json.loads(lzma.decompress(base64.b64decode(encoded)).decode("utf-8"))
+    if payload.get("source_sha256") != "91e1d41b22943d239a314f926a954841c601616e7dce7cc2e75670fe4d0d969e":
+        raise ValueError("unexpected geometry workbook fingerprint")
+    return payload["circuits"]
+
+
+def _load_references(path: Path):
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    out = {}
+    for circuit in payload["circuits"]:
+        key = {"Canada": "canada", "Japon": "japan", "Autriche": "austria"}.get(circuit["circuit"])
+        if key:
+            out[key] = {feature: float(circuit["category_summary"][feature]["distance_m"])
+                        for feature in FEATURES}
+    return out
+
+
+def audit(raw_root: Path, repository_root: Path) -> dict:
+    portions_by_circuit = _load_portions(repository_root / "V186/v178_witness_portions_v186.lzma.b64")
+    centerline_payload = json.loads((repository_root / "V141/tumftm_track_centerlines_v141.json").read_text(encoding="utf-8"))
+    centerlines = {row["circuit"]: np.asarray(row["points"], dtype=float)
+                   for row in centerline_payload["tracks"]}
+    references = _load_references(repository_root / "V186/reference_v178_seven_circuit_event_validation.json")
+    results = {}
+    for raw_circuit, geometry_name in WITNESSES.items():
+        expected = EXPECTED[raw_circuit]
+        folders = {p.name for p in (raw_root / raw_circuit).glob("driver_*_lap_*") if p.is_dir()}
+        if folders != expected:
+            raise ValueError(f"{raw_circuit}: witness mismatch; missing={sorted(expected-folders)}, extra={sorted(folders-expected)}")
+        aggregate = {feature: 0.0 for feature in FEATURES}
+        metrics = {"laps": 0, "valid_distance_m": 0.0, "classified_distance_m": 0.0,
+                   "out_candidate_distance_m": 0.0, "relaunch_candidate_distance_m": 0.0,
+                   "ambiguous_overlap_distance_m": 0.0, "excluded_gps_intervals": 0,
+                   "excluded_gap_s": 0.0, "min_gps_coverage_pct": 100.0,
+                   "max_cross_track_rmse_m": 0.0}
+        lap_rows = []
+        line = centerlines[geometry_name]
+        portions = portions_by_circuit[geometry_name]
+        track_length = float(np.linalg.norm(line - np.roll(line, -1, axis=0), axis=1).sum())
+        for folder in sorted(expected):
+            base = raw_root / raw_circuit / folder
+            gps, car = _read_gz(base / "location.csv.gz"), _read_gz(base / "car_data.csv.gz")
+            gps_t = np.asarray([_ts(x["date"]) for x in gps])
+            car_t = np.asarray([_ts(x["date"]) for x in car])
+            gps_xy = np.asarray([[float(x["x"]), float(x["y"])] for x in gps]) * 0.1
+            aligned, _ = align_closed_track(gps_xy, line)
+            wrapped_s, cross_track, _, projected_length = project_to_closed_centerline(aligned, line)
+            if abs(projected_length-track_length) > 1.0:
+                raise ValueError(f"{folder}: projected centerline length mismatch")
+            distance_s, direction = unwrap_lap_distance(wrapped_s, projected_length)
+            if direction != "forward":
+                raise ValueError(f"{folder}: unexpected reverse direction")
+            car_s, gps_valid = synchronize_car_data_to_gps_with_mask(
+                car_t, gps_t, distance_s, max_gps_gap_s=0.75)
+            car_s = car_s + wrapped_s[0]
+            speed = np.asarray([float(x["speed"]) for x in car])
+            throttle = np.asarray([float(x["throttle"]) for x in car])
+            brake = np.asarray([float(x["brake"]) for x in car])
+            rpm = np.asarray([float(x["rpm"]) for x in car])
+            result = classify_projected_intervals(
+                car_t, speed, throttle, brake, rpm, car_s, portions,
+                projected_length, gps_valid=gps_valid,
+            )
+            for feature in FEATURES:
+                aggregate[feature] += result["feature_distance_m"][feature]
+            metrics["laps"] += 1
+            for key in ("valid_distance_m", "classified_distance_m",
+                        "out_candidate_distance_m", "relaunch_candidate_distance_m",
+                        "ambiguous_overlap_distance_m", "excluded_gap_s"):
+                metrics[key] += result[key]
+            metrics["excluded_gps_intervals"] += result["excluded_gps_intervals"]
+            metrics["min_gps_coverage_pct"] = min(
+                metrics["min_gps_coverage_pct"], 100.0 * float(gps_valid.mean()))
+            rmse = float(np.sqrt(np.mean(cross_track**2)))
+            metrics["max_cross_track_rmse_m"] = max(metrics["max_cross_track_rmse_m"], rmse)
+            lap_rows.append({"lap": folder, "gps_coverage_pct": round(100*float(gps_valid.mean()), 3),
+                             "cross_track_rmse_m": round(rmse, 3),
+                             "feature_distance_m": result["feature_distance_m"],
+                             "ambiguous_overlap_distance_m": result["ambiguous_overlap_distance_m"]})
+        comparison = {}
+        for feature in FEATURES:
+            actual = aggregate[feature]
+            reference = references[raw_circuit][feature]
+            comparison[feature] = {
+                "reference_v178_m": round(reference, 3),
+                "candidate_v186_m": round(actual, 3),
+                "delta_m": round(actual-reference, 3),
+                "delta_pct": round(100*(actual-reference)/reference, 2) if reference else None,
+            }
+        results[raw_circuit] = {
+            "aggregate_candidate_distance_m": {k: round(v, 3) for k, v in aggregate.items()},
+            "comparison": comparison,
+            "metrics": {k: round(v, 3) if isinstance(v, float) else v for k, v in metrics.items()},
+            "laps": lap_rows,
+        }
+    return {
+        "version": "V186 real-data replay",
+        "source_geometry_sha256": "91e1d41b22943d239a314f926a954841c601616e7dce7cc2e75670fe4d0d969e",
+        "source_v178_archive_sha256": "cf65f98ae2b3612ab066eace5baac57573531b94406449a5737bcf3a2f9a5d10",
+        "input_v180_archive_sha256": "ef674f9e218d89845bc9dfd392f3c8ed910c118112145e555044b79fe98e575f",
+        "input_archive_identity_verified": False,
+        "results": results,
+        "historical_reproduction_status": "NOT_YET_REPRODUCED",
+        "pilot_seconds_calculated": False,
+        "qualifications_started": False,
+    }
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--raw-root", type=Path, required=True)
+    parser.add_argument("--repository-root", type=Path, default=Path("."))
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args()
+    result = audit(args.raw_root, args.repository_root)
+    args.output.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(json.dumps({c: r["comparison"] for c, r in result["results"].items()}, indent=2))
+
+
+if __name__ == "__main__":
+    main()
