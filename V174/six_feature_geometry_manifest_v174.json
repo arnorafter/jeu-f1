@@ -598,5 +598,22 @@
     "assigned_feature_length_m": 83083.749539,
     "unassigned_length_m": 9137.741989,
     "assigned_share_pct": 90.091526565
+  },
+  "family_balance_diagnostic": {
+    "family_1": {
+      "label": "freinage fort + freinage moyen + accélération en sortie de virage",
+      "total_m": 46969.616191,
+      "share_of_classified_volume_pct": 56.532856,
+      "diagnostic_equalization_factor": 0.768883
+    },
+    "family_2": {
+      "label": "virages rapides + virages lents + accélération relance",
+      "total_m": 36114.133349,
+      "share_of_classified_volume_pct": 43.467144,
+      "diagnostic_equalization_factor": 1.300588
+    },
+    "ratio_family_1_to_family_2": 1.300588,
+    "status": "DIAGNOSTIC_ONLY_NOT_APPLIED",
+    "note": "Factors only show the raw volume ratio. They are not pilot coefficients and are not applied to the validated formula."
   }
 }
