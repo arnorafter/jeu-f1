@@ -3,6 +3,7 @@ from __future__ import annotations
 import argparse
 import csv
 import gzip
+from datetime import datetime, timedelta
 import json
 import re
 import sys
@@ -205,14 +206,15 @@ def fetch_inventory(out_dir: Path, inventory_path: Path) -> dict[str, Any]:
                 continue
             duration = lap.get("lap_duration")
             start = lap.get("date_start")
-            end = lap.get("date_end")
             driver = str(lap.get("driver_number"))
-            if duration is None or start is None or end is None or driver == "None":
+            if duration is None or start is None or driver == "None":
                 continue
             try:
                 duration = float(duration)
+                start_dt = datetime.fromisoformat(str(start).replace("Z", "+00:00"))
             except (TypeError, ValueError):
                 continue
+            lap["_derived_date_end"] = (start_dt + timedelta(seconds=duration)).isoformat()
             current = best_by_driver.get(driver)
             if current is None or duration < float(current["lap_duration"]):
                 best_by_driver[driver] = lap
@@ -231,7 +233,7 @@ def fetch_inventory(out_dir: Path, inventory_path: Path) -> dict[str, Any]:
                 "session_key": session_key,
                 "driver_number": int(driver),
                 "date>": lap["date_start"],
-                "date<": lap["date_end"],
+                "date<": lap["_derived_date_end"],
             }
             car_count, car_bytes = client.save_csv_gz("car_data", query, driver_folder / "car_data.csv.gz")
             loc_count, loc_bytes = client.save_csv_gz("location", query, driver_folder / "location.csv.gz")
@@ -246,7 +248,7 @@ def fetch_inventory(out_dir: Path, inventory_path: Path) -> dict[str, Any]:
                 "lap_number": lap.get("lap_number"),
                 "lap_duration_s": float(lap["lap_duration"]),
                 "date_start": lap["date_start"],
-                "date_end": lap["date_end"],
+                "date_end_derived": lap["_derived_date_end"],
                 "car_data_samples": car_count,
                 "location_samples": loc_count,
                 "car_data_bytes": car_bytes,
