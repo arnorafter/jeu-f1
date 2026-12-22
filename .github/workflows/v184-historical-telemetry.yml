@@ -18,7 +18,7 @@ jobs:
       - name: Install dependencies
         run: python -m pip install "fastf1==3.6.1" pytest
       - name: Test lap selection
-        run: python -m pytest -q V184/test_collect_historical_qualifying_v184.py
+        run: python -m pytest -q V184/test_*.py
       - name: Collect Hockenheim 2019 and Eifel 2020 qualifying streams
         id: collect
         continue-on-error: true
