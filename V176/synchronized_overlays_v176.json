@@ -1,0 +1,444 @@
+{
+  "version": "V176",
+  "sources": {
+    "telemetry_workbook": "OpenF1_4_GP_2024_telemetrie.xlsx",
+    "telemetry_sha256": "d89f7c8e54ce52fa375432026928c88a6918b9f05c4f465253dd27a82b933e36",
+    "telemetry_sheets": [
+      "Bahrain_Q_tours",
+      "Bahrain_Q_GPS",
+      "Bahrain_Q_car_data",
+      "Silverstone_Q_tours",
+      "Silverstone_Q_GPS",
+      "Silverstone_Q_car_data",
+      "Spa_Q_tours",
+      "Spa_Q_GPS",
+      "Spa_Q_car_data"
+    ],
+    "geometry_workbook": "Calcul_geometrie_portions_18_circuits_v1.xlsx",
+    "geometry_sha256": "91e1d41b22943d239a314f926a954841c601616e7dce7cc2e75670fe4d0d969e",
+    "geometry_source_archive": "Geometries_F1_sources.zip",
+    "geometry_source_archive_sha256": "3705434696af50c07e7aa695f104009b0a5e1b9040fde0fe1d15bb17a40b1396",
+    "method_reuse": [
+      "V137 GPS alignment principles",
+      "V138 GPS projection principles",
+      "V140 distance-weighted allocation principles",
+      "V145 brake/throttle integration principles"
+    ],
+    "feature_geometry_basis": "V174 six-feature exclusive geometry assignment"
+  },
+  "scope": {
+    "circuits": [
+      "Bahrain",
+      "Silverstone",
+      "Spa"
+    ],
+    "selected_laps_per_circuit": 6,
+    "total_laps": 18,
+    "selection": "Fastest valid qualifying lap for each driver, then six fastest distinct drivers per circuit; lap must have date_start, lap_duration, all three sector durations and is_pit_out_lap=false.",
+    "source_year": 2024,
+    "role_of_2024_drivers": "Instrumentation samples only; they are not game drivers and do not supply game pilot scores.",
+    "game_roster": {
+      "teams": 6,
+      "drivers": 18
+    },
+    "game_driver_scores_used": false
+  },
+  "method": {
+    "gps_time_alignment": "Filter original GPS samples strictly within the selected lap start/end; align each lap path to the matching centreline with a 300-point similarity fit; transform and project onto centreline.",
+    "car_data_alignment": "Interpolate GPS coordinates at car_data timestamps only across GPS gaps ≤0.75s; project to centreline; allocate each valid car_data interval once across crossed physical portions in proportion to travelled centreline distance.",
+    "integration": "Integrate brake-active time, full-throttle time (throttle ≥95), mean throttle and speed over valid intervals. Intervals >0.75s, intervals crossing GPS gaps >0.75s, and implausible projected jumps are excluded.",
+    "geometry_categories": "The six candidate categories are assigned using V174 geometry zones, then actual brake/throttle telemetry is measured on those portions.",
+    "limitations": [
+      "Only six fastest clean qualifying laps per circuit are sampled; this is a method validation sample, not the full 20-driver session average.",
+      "The 50m strong/medium braking split remains a geometry-only candidate threshold.",
+      "The category exposure mapping is not yet a validated causal driver-skill model.",
+      "The 18 game pilot score table for the six direct traits is not included in this report.",
+      "No pilot lap-time deltas, rankings, coefficients or season totals are calculated."
+    ]
+  },
+  "circuits": [
+    {
+      "circuit": "Bahrain",
+      "geometry_circuit": "Bahreïn",
+      "alignment_rmse_m": 6.421847932,
+      "track_length_m": 5405.749136,
+      "selected_laps": [
+        {
+          "driver_number_2024_sample": 16,
+          "lap_number": 12,
+          "official_lap_s": 89.165,
+          "gps_samples": 350,
+          "car_samples": 335,
+          "telemetry_coverage_pct": 97.301632,
+          "excluded_car_gap_count": 2,
+          "excluded_car_gap_s": 2.201,
+          "excluded_gps_gap_count": 2,
+          "excluded_gps_jump_count": 0
+        },
+        {
+          "driver_number_2024_sample": 1,
+          "lap_number": 16,
+          "official_lap_s": 89.179,
+          "gps_samples": 354,
+          "car_samples": 344,
+          "telemetry_coverage_pct": 98.18455,
+          "excluded_car_gap_count": 1,
+          "excluded_car_gap_s": 1.16,
+          "excluded_gps_gap_count": 1,
+          "excluded_gps_jump_count": 0
+        },
+        {
+          "driver_number_2024_sample": 63,
+          "lap_number": 16,
+          "official_lap_s": 89.485,
+          "gps_samples": 355,
+          "car_samples": 344,
+          "telemetry_coverage_pct": 97.939319,
+          "excluded_car_gap_count": 1,
+          "excluded_car_gap_s": 1.72,
+          "excluded_gps_gap_count": 3,
+          "excluded_gps_jump_count": 0
+        },
+        {
+          "driver_number_2024_sample": 55,
+          "lap_number": 17,
+          "official_lap_s": 89.507,
+          "gps_samples": 345,
+          "car_samples": 347,
+          "telemetry_coverage_pct": 98.137576,
+          "excluded_car_gap_count": 1,
+          "excluded_car_gap_s": 1.16,
+          "excluded_gps_gap_count": 1,
+          "excluded_gps_jump_count": 0
+        },
+        {
+          "driver_number_2024_sample": 11,
+          "lap_number": 16,
+          "official_lap_s": 89.537,
+          "gps_samples": 343,
+          "car_samples": 349,
+          "telemetry_coverage_pct": 99.624736,
+          "excluded_car_gap_count": 0,
+          "excluded_car_gap_s": 0.2,
+          "excluded_gps_gap_count": 1,
+          "excluded_gps_jump_count": 0
+        },
+        {
+          "driver_number_2024_sample": 14,
+          "lap_number": 13,
+          "official_lap_s": 89.542,
+          "gps_samples": 343,
+          "car_samples": 344,
+          "telemetry_coverage_pct": 94.614818,
+          "excluded_car_gap_count": 3,
+          "excluded_car_gap_s": 4.639,
+          "excluded_gps_gap_count": 8,
+          "excluded_gps_jump_count": 0
+        }
+      ],
+      "category_summary": {
+        "strong_braking": {
+          "duration_s": 145.719457,
+          "brake_active_pct_of_time": 28.812852,
+          "full_throttle_pct_of_time": 66.73242,
+          "mean_throttle_pct": 70.098546,
+          "mean_speed_kmh": 252.195305
+        },
+        "medium_braking": {
+          "duration_s": 125.930908,
+          "brake_active_pct_of_time": 7.695306,
+          "full_throttle_pct_of_time": 90.064129,
+          "mean_throttle_pct": 92.359354,
+          "mean_speed_kmh": 258.90732
+        },
+        "fast_corner": {
+          "duration_s": 53.740704,
+          "brake_active_pct_of_time": 15.973105,
+          "full_throttle_pct_of_time": 64.590155,
+          "mean_throttle_pct": 79.966137,
+          "mean_speed_kmh": 201.223029
+        },
+        "slow_corner": {
+          "duration_s": 95.868083,
+          "brake_active_pct_of_time": 33.110331,
+          "full_throttle_pct_of_time": 1.948499,
+          "mean_throttle_pct": 24.203033,
+          "mean_speed_kmh": 123.706408
+        },
+        "acceleration_out_corner": {
+          "duration_s": 79.835837,
+          "brake_active_pct_of_time": 0,
+          "full_throttle_pct_of_time": 86.162872,
+          "mean_throttle_pct": 95.502551,
+          "mean_speed_kmh": 211.443264
+        },
+        "acceleration_relaunch": {
+          "duration_s": 17.133961,
+          "brake_active_pct_of_time": 0,
+          "full_throttle_pct_of_time": 68.600594,
+          "mean_throttle_pct": 91.508728,
+          "mean_speed_kmh": 180.494015
+        }
+      }
+    },
+    {
+      "circuit": "Silverstone",
+      "geometry_circuit": "Silverstone",
+      "alignment_rmse_m": 5.434124825,
+      "track_length_m": 5886.804129,
+      "selected_laps": [
+        {
+          "driver_number_2024_sample": 63,
+          "lap_number": 25,
+          "official_lap_s": 85.819,
+          "gps_samples": 325,
+          "car_samples": 322,
+          "telemetry_coverage_pct": 99.278715,
+          "excluded_car_gap_count": 0,
+          "excluded_car_gap_s": 0,
+          "excluded_gps_gap_count": 0,
+          "excluded_gps_jump_count": 0
+        },
+        {
+          "driver_number_2024_sample": 44,
+          "lap_number": 24,
+          "official_lap_s": 85.99,
+          "gps_samples": 329,
+          "car_samples": 333,
+          "telemetry_coverage_pct": 98.150948,
+          "excluded_car_gap_count": 1,
+          "excluded_car_gap_s": 1.16,
+          "excluded_gps_gap_count": 1,
+          "excluded_gps_jump_count": 0
+        },
+        {
+          "driver_number_2024_sample": 4,
+          "lap_number": 19,
+          "official_lap_s": 86.03,
+          "gps_samples": 329,
+          "car_samples": 320,
+          "telemetry_coverage_pct": 96.386144,
+          "excluded_car_gap_count": 2,
+          "excluded_car_gap_s": 2.88,
+          "excluded_gps_gap_count": 3,
+          "excluded_gps_jump_count": 0
+        },
+        {
+          "driver_number_2024_sample": 1,
+          "lap_number": 23,
+          "official_lap_s": 86.203,
+          "gps_samples": 330,
+          "car_samples": 325,
+          "telemetry_coverage_pct": 97.723977,
+          "excluded_car_gap_count": 1,
+          "excluded_car_gap_s": 1.64,
+          "excluded_gps_gap_count": 3,
+          "excluded_gps_jump_count": 0
+        },
+        {
+          "driver_number_2024_sample": 81,
+          "lap_number": 20,
+          "official_lap_s": 86.237,
+          "gps_samples": 331,
+          "car_samples": 322,
+          "telemetry_coverage_pct": 94.947644,
+          "excluded_car_gap_count": 2,
+          "excluded_car_gap_s": 4.04,
+          "excluded_gps_gap_count": 6,
+          "excluded_gps_jump_count": 0
+        },
+        {
+          "driver_number_2024_sample": 27,
+          "lap_number": 16,
+          "official_lap_s": 86.338,
+          "gps_samples": 330,
+          "car_samples": 325,
+          "telemetry_coverage_pct": 98.450277,
+          "excluded_car_gap_count": 1,
+          "excluded_car_gap_s": 1.24,
+          "excluded_gps_gap_count": 2,
+          "excluded_gps_jump_count": 0
+        }
+      ],
+      "category_summary": {
+        "strong_braking": {
+          "duration_s": 29.47193,
+          "brake_active_pct_of_time": 46.678924,
+          "full_throttle_pct_of_time": 24.243065,
+          "mean_throttle_pct": 43.163794,
+          "mean_speed_kmh": 205.503253
+        },
+        "medium_braking": {
+          "duration_s": 180.010173,
+          "brake_active_pct_of_time": 6.455949,
+          "full_throttle_pct_of_time": 80.666192,
+          "mean_throttle_pct": 87.580736,
+          "mean_speed_kmh": 274.32253
+        },
+        "fast_corner": {
+          "duration_s": 87.125928,
+          "brake_active_pct_of_time": 7.711833,
+          "full_throttle_pct_of_time": 84.415636,
+          "mean_throttle_pct": 90.232477,
+          "mean_speed_kmh": 252.808653
+        },
+        "slow_corner": {
+          "duration_s": 92.911059,
+          "brake_active_pct_of_time": 28.212673,
+          "full_throttle_pct_of_time": 15.335645,
+          "mean_throttle_pct": 34.957496,
+          "mean_speed_kmh": 153.571946
+        },
+        "acceleration_out_corner": {
+          "duration_s": 2.91976,
+          "brake_active_pct_of_time": 0,
+          "full_throttle_pct_of_time": 99.540505,
+          "mean_throttle_pct": 99.507236,
+          "mean_speed_kmh": 187.831447
+        },
+        "acceleration_relaunch": {
+          "duration_s": 43.874714,
+          "brake_active_pct_of_time": 7.083252,
+          "full_throttle_pct_of_time": 90.584974,
+          "mean_throttle_pct": 92.790541,
+          "mean_speed_kmh": 240.797078
+        }
+      }
+    },
+    {
+      "circuit": "Spa",
+      "geometry_circuit": "Belgique",
+      "alignment_rmse_m": 4.926477089,
+      "track_length_m": 7000.04941,
+      "selected_laps": [
+        {
+          "driver_number_2024_sample": 1,
+          "lap_number": 17,
+          "official_lap_s": 113.159,
+          "gps_samples": 422,
+          "car_samples": 420,
+          "telemetry_coverage_pct": 97.243701,
+          "excluded_car_gap_count": 2,
+          "excluded_car_gap_s": 2.881,
+          "excluded_gps_gap_count": 3,
+          "excluded_gps_jump_count": 0
+        },
+        {
+          "driver_number_2024_sample": 16,
+          "lap_number": 21,
+          "official_lap_s": 113.754,
+          "gps_samples": 443,
+          "car_samples": 418,
+          "telemetry_coverage_pct": 95.610704,
+          "excluded_car_gap_count": 2,
+          "excluded_car_gap_s": 4.719,
+          "excluded_gps_gap_count": 8,
+          "excluded_gps_jump_count": 0
+        },
+        {
+          "driver_number_2024_sample": 11,
+          "lap_number": 18,
+          "official_lap_s": 113.765,
+          "gps_samples": 424,
+          "car_samples": 417,
+          "telemetry_coverage_pct": 97.042148,
+          "excluded_car_gap_count": 2,
+          "excluded_car_gap_s": 2.56,
+          "excluded_gps_gap_count": 1,
+          "excluded_gps_jump_count": 0
+        },
+        {
+          "driver_number_2024_sample": 44,
+          "lap_number": 20,
+          "official_lap_s": 113.835,
+          "gps_samples": 429,
+          "car_samples": 424,
+          "telemetry_coverage_pct": 97.123029,
+          "excluded_car_gap_count": 2,
+          "excluded_car_gap_s": 2.88,
+          "excluded_gps_gap_count": 3,
+          "excluded_gps_jump_count": 0
+        },
+        {
+          "driver_number_2024_sample": 4,
+          "lap_number": 22,
+          "official_lap_s": 113.981,
+          "gps_samples": 436,
+          "car_samples": 430,
+          "telemetry_coverage_pct": 99.349892,
+          "excluded_car_gap_count": 0,
+          "excluded_car_gap_s": 0.32,
+          "excluded_gps_gap_count": 1,
+          "excluded_gps_jump_count": 0
+        },
+        {
+          "driver_number_2024_sample": 81,
+          "lap_number": 18,
+          "official_lap_s": 114.027,
+          "gps_samples": 445,
+          "car_samples": 427,
+          "telemetry_coverage_pct": 99.27561,
+          "excluded_car_gap_count": 0,
+          "excluded_car_gap_s": 0.319,
+          "excluded_gps_gap_count": 1,
+          "excluded_gps_jump_count": 0
+        }
+      ],
+      "category_summary": {
+        "strong_braking": {
+          "duration_s": 42.103988,
+          "brake_active_pct_of_time": 49.175079,
+          "full_throttle_pct_of_time": 47.116686,
+          "mean_throttle_pct": 47.998081,
+          "mean_speed_kmh": 228.149891
+        },
+        "medium_braking": {
+          "duration_s": 172.466305,
+          "brake_active_pct_of_time": 16.166809,
+          "full_throttle_pct_of_time": 64.23664,
+          "mean_throttle_pct": 75.741859,
+          "mean_speed_kmh": 242.008748
+        },
+        "fast_corner": {
+          "duration_s": 138.627538,
+          "brake_active_pct_of_time": 9.321503,
+          "full_throttle_pct_of_time": 76.157116,
+          "mean_throttle_pct": 85.068305,
+          "mean_speed_kmh": 247.527256
+        },
+        "slow_corner": {
+          "duration_s": 126.309393,
+          "brake_active_pct_of_time": 28.360661,
+          "full_throttle_pct_of_time": 0.015741,
+          "mean_throttle_pct": 16.427139,
+          "mean_speed_kmh": 118.383241
+        },
+        "acceleration_out_corner": {
+          "duration_s": 25.664503,
+          "brake_active_pct_of_time": 0,
+          "full_throttle_pct_of_time": 42.136571,
+          "mean_throttle_pct": 74.632014,
+          "mean_speed_kmh": 134.457077
+        },
+        "acceleration_relaunch": {
+          "duration_s": 59.137896,
+          "brake_active_pct_of_time": 5.583113,
+          "full_throttle_pct_of_time": 62.535939,
+          "mean_throttle_pct": 85.50991,
+          "mean_speed_kmh": 207.86958
+        }
+      }
+    }
+  ],
+  "conclusion": {
+    "category_mismatch_evidence": {
+      "medium_braking_low_brake_active_bahrain_silverstone": true,
+      "medium_braking_full_throttle_bahrain_silverstone": true,
+      "geometry_50m_split_not_validated": true
+    },
+    "no_driver_scores_or_lap_time_deltas_calculated": true,
+    "no_game_coefficients_or_rules_modified": true,
+    "no_2024_driver_used_as_game_driver": true,
+    "next_step": "Replace the provisional geometric braking split with event-based brake/deceleration segmentation, and refine acceleration-out vs relaunch from synchronized throttle/speed transitions."
+  }
+}
