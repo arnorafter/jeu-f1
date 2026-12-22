@@ -48,7 +48,7 @@ def _load_references(path: Path):
         key = {"Canada": "canada", "Japan": "japan", "Japon": "japan",
                 "Austria": "austria", "Autriche": "austria"}.get(circuit["circuit"])
         if key:
-            out[key] = {feature: float(circuit["category_summary"][feature]["distance_m"])
+            out[key] = {feature: circuit["category_summary"][feature]
                         for feature in FEATURES}
     return out
 
@@ -66,11 +66,16 @@ def audit(raw_root: Path, repository_root: Path, overlap_policy: str = "preserve
         if folders != expected:
             raise ValueError(f"{raw_circuit}: witness mismatch; missing={sorted(expected-folders)}, extra={sorted(folders-expected)}")
         aggregate = {feature: 0.0 for feature in FEATURES}
+        mean_sums = {feature: {"acceleration": 0.0, "deceleration": 0.0,
+                               "throttle": 0.0, "speed": 0.0, "weight": 0.0}
+                     for feature in FEATURES}
         metrics = {"laps": 0, "valid_distance_m": 0.0, "classified_distance_m": 0.0,
                    "out_candidate_distance_m": 0.0, "relaunch_candidate_distance_m": 0.0,
                    "ambiguous_overlap_distance_m": 0.0, "excluded_gps_intervals": 0,
                    "excluded_gap_s": 0.0, "min_gps_coverage_pct": 100.0,
-                   "max_cross_track_rmse_m": 0.0}
+                   "max_cross_track_rmse_m": 0.0, "window_valid_intervals": 0,
+                   "brake_active_intervals": 0, "braking_candidate_intervals": 0,
+                   "positive_acceleration_intervals": 0}
         lap_rows = []
         line = centerlines[geometry_name]
         portions = portions_by_circuit[geometry_name]
@@ -102,10 +107,19 @@ def audit(raw_root: Path, repository_root: Path, overlap_policy: str = "preserve
             )
             for feature in FEATURES:
                 aggregate[feature] += result["feature_distance_m"][feature]
+                d = result["feature_distance_m"][feature]
+                m = result["feature_means"][feature]
+                mean_sums[feature]["throttle"] += m["mean_throttle_pct"] * d
+                mean_sums[feature]["speed"] += m["mean_speed_kmh"] * d
+                mean_sums[feature]["weight"] += d
+                mean_sums[feature]["acceleration"] += m["mean_acceleration_mps2"] * d
+                mean_sums[feature]["deceleration"] += m["mean_deceleration_mps2"] * d
             metrics["laps"] += 1
             for key in ("valid_distance_m", "classified_distance_m",
                         "out_candidate_distance_m", "relaunch_candidate_distance_m",
-                        "ambiguous_overlap_distance_m", "excluded_gap_s"):
+                        "ambiguous_overlap_distance_m", "excluded_gap_s",
+                        "window_valid_intervals", "brake_active_intervals",
+                        "braking_candidate_intervals", "positive_acceleration_intervals"):
                 metrics[key] += result[key]
             metrics["excluded_gps_intervals"] += result["excluded_gps_intervals"]
             metrics["min_gps_coverage_pct"] = min(
@@ -115,19 +129,38 @@ def audit(raw_root: Path, repository_root: Path, overlap_policy: str = "preserve
             lap_rows.append({"lap": folder, "gps_coverage_pct": round(100*float(gps_valid.mean()), 3),
                              "cross_track_rmse_m": round(rmse, 3),
                              "feature_distance_m": result["feature_distance_m"],
+                             "feature_means": result["feature_means"],
                              "ambiguous_overlap_distance_m": result["ambiguous_overlap_distance_m"]})
         comparison = {}
+        candidate_means = {}
         for feature in FEATURES:
+            d = mean_sums[feature]["weight"]
+            candidate_means[feature] = {
+                "mean_acceleration_mps2": round(mean_sums[feature]["acceleration"]/d, 4) if d else 0.0,
+                "mean_deceleration_mps2": round(mean_sums[feature]["deceleration"]/d, 4) if d else 0.0,
+                "mean_throttle_pct": round(mean_sums[feature]["throttle"]/d, 3) if d else 0.0,
+                "mean_speed_kmh": round(mean_sums[feature]["speed"]/d, 3) if d else 0.0,
+            }
             actual = aggregate[feature]
             reference = references[raw_circuit][feature]
+            reference_distance = float(reference["distance_m"])
             comparison[feature] = {
-                "reference_v178_m": round(reference, 3),
+                "reference_v178_m": round(reference_distance, 3),
                 "candidate_v186_m": round(actual, 3),
-                "delta_m": round(actual-reference, 3),
-                "delta_pct": round(100*(actual-reference)/reference, 2) if reference else None,
+                "delta_m": round(actual-reference_distance, 3),
+                "delta_pct": round(100*(actual-reference_distance)/reference_distance, 2) if reference_distance else None,
+                "reference_mean_acceleration_mps2": reference.get("mean_acceleration_mps2", 0),
+                "candidate_mean_acceleration_mps2": candidate_means[feature]["mean_acceleration_mps2"],
+                "reference_mean_deceleration_mps2": reference.get("mean_deceleration_mps2", 0),
+                "candidate_mean_deceleration_mps2": candidate_means[feature]["mean_deceleration_mps2"],
+                "reference_mean_throttle_pct": reference.get("mean_throttle_pct", 0),
+                "candidate_mean_throttle_pct": candidate_means[feature]["mean_throttle_pct"],
+                "reference_mean_speed_kmh": reference.get("mean_speed_kmh", 0),
+                "candidate_mean_speed_kmh": candidate_means[feature]["mean_speed_kmh"],
             }
         results[raw_circuit] = {
             "aggregate_candidate_distance_m": {k: round(v, 3) for k, v in aggregate.items()},
+            "aggregate_candidate_means": candidate_means,
             "comparison": comparison,
             "metrics": {k: round(v, 3) if isinstance(v, float) else v for k, v in metrics.items()},
             "laps": lap_rows,
