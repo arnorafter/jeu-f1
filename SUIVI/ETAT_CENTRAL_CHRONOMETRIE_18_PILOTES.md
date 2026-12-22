@@ -246,3 +246,15 @@ Conclusion : le moteur historique exact n'est pas récupérable dans les branche
 - Limite : les fichiers V177 présents conservent la documentation, les manifestes, les agrégats et un validateur, mais pas le calculateur brut ayant construit les fenêtres et calculé le percentile. La reproduction indépendante du percentile reste à faire.
 - Rapport correctif : `V186/V186_SPECIFICATION_CORRECTION_06.md`. Il supersède explicitement le diagnostic 05 ; ne pas modifier le seuil.
 - Prochaine étape : reconstituer la série V177 brute et vérifier le percentile 22,222222, puis appliquer le même protocole aux 18 tours témoins Canada/Japon/Autriche.
+
+
+### V186 — reproductibilité brute du percentile V177 (diagnostic 07, 22/12/2026)
+
+- Sources contrôlées : README/manifeste/CSV/validateur V177, contrôleur V176, inventaire de provenance V62, archives V180 et V184.
+- Le seuil 22,222222 est bien documenté comme 75e percentile groupé des décélérations positives des fenêtres brake-active sur 18 tours Bahreïn/Silverstone/Spa.
+- Le calculateur historique n'est pas présent ; le validateur V177 contrôle la valeur et les agrégats déjà inscrits, sans recalcul depuis les échantillons bruts.
+- Le classeur cité par V177 est décrit dans l'inventaire V62 comme contenant des indicateurs agrégés pour Bahreïn/Silverstone/Spa, sans car_data brut.
+- L'archive V180 brute ne contient pas Bahreïn, Silverstone ni Spa ; l'artefact V184 téléchargé ne concerne que Hockenheim/Nürburgring.
+- Conclusion : impossible de recalculer indépendamment le percentile avec les sources actuelles. Le seuil reste une constante historique documentée et figée ; aucune substitution par d'autres circuits.
+- Rapport : `V186/V186_V177_RAW_PERCENTILE_REPRODUCIBILITY_AUDIT_07.md`.
+- Prochaine priorité : reconstruction exacte de l'allocation des événements sur les 18 tours V178 Canada/Japon/Autriche, où les flux bruts sont présents.
