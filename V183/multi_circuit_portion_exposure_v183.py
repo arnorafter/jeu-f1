@@ -22,14 +22,14 @@ ROOT = Path(__file__).resolve().parent.parent
 # raw folder, V141 centreline file, V132 official GP geometry key
 CIRCUITS = {
     "Australia": ("australia", "Melbourne", "Australia"),
-    "Austria": ("austria", "Spielberg", "Austria"),
-    "Barcelona": ("barcelona", "Catalunya", "Spain"),
+    "Austria": ("austria", "Spielberg", "Autriche"),
+    "Barcelona": ("barcelona", "Catalunya", "Espagne"),
     "Brazil": ("brazil", "SaoPaulo", "Brazil"),
     "Canada": ("canada", "Montreal", "Canada"),
-    "China": ("china", "Shanghai", "China"),
-    "Japan": ("japan", "Suzuka", "Japan"),
+    "China": ("china", "Shanghai", "Chine"),
+    "Japan": ("japan", "Suzuka", "Japon"),
     "Mexico": ("mexico", "MexicoCity", "Mexico"),
-    "Austin": ("austin", "Austin", "USA"),
+    "Austin": ("austin", "Austin", "États-Unis"),
 }
 
 
@@ -90,7 +90,7 @@ def build_circuit(
     track_points = [tuple(point) for point in track_record["points"]]
     geometry_candidates = [geometry_key]
     if circuit_name == "Austin":
-        geometry_candidates += ["USA", "United States", "United States (COTA)"]
+        geometry_candidates += ["États-Unis", "USA", "United States", "United States (COTA)"]
     resolved_key = next((key for key in geometry_candidates if key in geometry["portions_by_gp"]), None)
     if resolved_key is None:
         raise KeyError(f"{circuit_name}: geometry key {geometry_key!r} not found; available={list(geometry['portions_by_gp'])}")
