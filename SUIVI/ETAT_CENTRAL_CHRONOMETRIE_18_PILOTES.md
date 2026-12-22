@@ -3,7 +3,7 @@
 **Mise à jour : 22 décembre 2026**  
 **Dépôt :** `arnorafter/jeu-f1`  
 **Branche de référence :** `main`  
-**Commit de main au contrôle :** `f5dc8be93c7d43cf99064e1c9bcfeb639f806974`
+**Commit de main au contrôle :** `87e567ddbe0127c63568b185d4834d577fcd3c7d`
 
 Ce document est le point d'entrée de synchronisation. Les résultats expérimentaux restent dans leurs branches et PR respectives ; ils ne sont pas réputés intégrés à `main tant que leur PR n'est pas fusionnée.
 
@@ -51,7 +51,7 @@ Le run initial `51157357552` a uploadé un artefact, mais ses deux sessions sont
 - Hockenheim 2019 : `DataNotLoadedError`.
 - Nürburgring 2020 : `DataNotLoadedError`.
 
-Le workflow contenait `continue-on-error: true`, ce qui permettait à GitHub Actions de présenter le job comme réussi malgré l'échec du script. Cette option a été retirée. Les runs de contrôle sur le commit `e8f7f35` sont désormais explicitement en échec :
+Le workflow contenait `continue-on-error: true`, ce qui permettait à GitHub Actions de présenter le job comme réussi malgré l'échec du script. Cette option a été retirée. Les runs de contrôle sur le commit `e8f7f35` sont explicitement en échec :
 - [51157949105](https://github.com/arnorafter/jeu-f1/actions/runs/51157949105) : failure.
 - [51157937977](https://github.com/arnorafter/jeu-f1/actions/runs/51157937977) : failure.
 
@@ -59,9 +59,9 @@ L'audit complet est archivé dans [V184/collection_run_51157357552_audit.md](V18
 
 ## V185 — branche de recherche non intégrée
 
-Branche : `v185-densified-centerline-alignment`, commit actuel `999001c877983bde6cdbf6776846aa724c0d77f0`. PR brouillon #44 ouverte, non fusionnée. Aucun workflow CI enregistré au moment du contrôle.
+Branche : `v185-densified-centerline-alignment`, commit actuel `999001c877983bde6cdbf6776846aa724c0d77f0`. PR brouillon #44 ouverte, non fusionnée. Les runs 51158527688 et 51158512010 échouent au test de validation du rapport JSON ; aucune CI verte pour le commit actuel.
 
-Le JSON V185 annonce 12 circuits / 72 tours passés. La méthode densifie les géométries par interpolation linéaire à 1 m et mesure la proximité des points GPS avec les sommets densifiés. Cette opération peut améliorer l'approximation numérique de la distance à la ligne, mais ne remplace pas une meilleure source géométrique et ne rend pas les 84 points initiaux d'Imola plus informatifs. Les géométries Abu Dhabi, Imola et Zandvoort sont explicitement d'origine GeoJSON non officielle dans le rapport. Le statut PASS du rapport est donc un résultat de méthode à auditer, pas une autorisation de déclarer les trois circuits validés. Cette branche doit être comparée et testée avant toute PR ou intégration.
+Le JSON V185 annonce 12 circuits / 72 tours passés, mais la CI de la branche actuelle échoue au contrôle du rapport pré-calculé. Le résultat ne peut donc pas être considéré comme reproduit. La méthode densifie les géométries par interpolation linéaire à 1 m et mesure la proximité des points GPS avec les sommets densifiés. Cette opération peut améliorer l'approximation numérique de la distance à la ligne, mais ne remplace pas une meilleure source géométrique et ne rend pas les 84 points initiaux d'Imola plus informatifs. Les géométries Abu Dhabi, Imola et Zandvoort sont explicitement d'origine GeoJSON non officielle dans le rapport. Le statut PASS du rapport est donc un résultat de méthode à auditer, pas une autorisation de déclarer les trois circuits validés. Cette branche doit être comparée et testée avant toute PR ou intégration.
 
 ## Priorités de reprise
 
@@ -74,3 +74,13 @@ Le JSON V185 annonce 12 circuits / 72 tours passés. La méthode densifie les g�
 7. Recalculer les volumes et la calibration sur le périmètre complet uniquement après les gates précédents.
 
 **Aucun pourcentage global de progression n'est publié ici : les chantiers n'ont pas encore un dénominateur commun vérifié.**
+
+
+## Synchronisation GitHub — contrôle final
+
+- Le README de `main` pointe vers ce document central.
+- Les travaux V183/V184/V185 identifiés sont conservés sur leurs branches et référencés par PR ; aucun n'a été présenté comme fusionné.
+- V184 : tests de sélection des tours réussis, collecte Hockenheim/Nürburgring en échec ; l'artefact de collecte ne constitue pas une télémétrie exploitable.
+- V185 : workflow de tests en échec sur le commit de tête ; son rapport JSON pré-calculé n'est pas accepté comme résultat reproductible.
+- Les PR #40 à #44 restent ouvertes en brouillon. La PR #43 a une branche à réconcilier après les corrections de workflow ; aucune fusion automatique n'a été faite.
+- Le dépôt distant contient les commits de documentation et les branches de travail contrôlées. La synchronisation de dépôt ne signifie pas que les livrables non validés sont prêts à intégrer.
