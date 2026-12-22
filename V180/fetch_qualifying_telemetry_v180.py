@@ -163,7 +163,6 @@ def fetch_inventory(out_dir: Path, inventory_path: Path) -> dict[str, Any]:
             continue
         circuit = norm(session.get("circuit_short_name"))
         location = norm(session.get("location"))
-        meeting = norm(session.get("meeting_name"))
         aliases = TARGETS[target]
         score = 3 if any(a in circuit for a in aliases["circuit"]) else 2 if any(a in location for a in aliases["location"]) else 1
         if target == "Austin" and not ("austin" in location or any(a in circuit for a in aliases["circuit"])):
@@ -177,6 +176,7 @@ def fetch_inventory(out_dir: Path, inventory_path: Path) -> dict[str, Any]:
         "year": YEAR,
         "session_name": "Qualifying",
         "target_count": len(TARGETS),
+        "selection_rule": "six fastest valid laps, one best lap per driver; telemetry fetched per driver and lap time window",
         "circuits": [],
         "missing_targets": [],
         "miami_rejected": sorted(set(rejected_miami)),
@@ -195,10 +195,63 @@ def fetch_inventory(out_dir: Path, inventory_path: Path) -> dict[str, Any]:
         folder.mkdir(parents=True, exist_ok=True)
         write_json(folder / "session.json", {"target": target, **session})
 
-        driver_count, driver_bytes = client.save_csv_gz("drivers", {"session_key": session_key}, folder / "drivers.csv.gz")
-        lap_count, lap_bytes = client.save_csv_gz("laps", {"session_key": session_key}, folder / "laps.csv.gz")
-        car_count, car_bytes = client.save_csv_gz("car_data", {"session_key": session_key}, folder / "car_data.csv.gz")
-        loc_count, loc_bytes = client.save_csv_gz("location", {"session_key": session_key}, folder / "location.csv.gz")
+        drivers = client.get_json("drivers", {"session_key": session_key})
+        laps = client.get_json("laps", {"session_key": session_key})
+        driver_names = {str(d.get("driver_number")): d for d in drivers}
+
+        best_by_driver: dict[str, dict[str, Any]] = {}
+        for lap in laps:
+            if lap.get("is_pit_out_lap") is True:
+                continue
+            duration = lap.get("lap_duration")
+            start = lap.get("date_start")
+            end = lap.get("date_end")
+            driver = str(lap.get("driver_number"))
+            if duration is None or start is None or end is None or driver == "None":
+                continue
+            try:
+                duration = float(duration)
+            except (TypeError, ValueError):
+                continue
+            current = best_by_driver.get(driver)
+            if current is None or duration < float(current["lap_duration"]):
+                best_by_driver[driver] = lap
+
+        selected = sorted(best_by_driver.values(), key=lambda x: float(x["lap_duration"]))[:6]
+        write_json(folder / "drivers.json", drivers)
+        write_json(folder / "laps.json", laps)
+
+        selected_rows = []
+        total_car = total_loc = total_bytes_car = total_bytes_loc = 0
+        for lap in selected:
+            driver = str(lap["driver_number"])
+            driver_folder = folder / f"driver_{driver}_lap_{lap.get('lap_number')}"
+            driver_folder.mkdir(parents=True, exist_ok=True)
+            query = {
+                "session_key": session_key,
+                "driver_number": int(driver),
+                "date>": lap["date_start"],
+                "date<": lap["date_end"],
+            }
+            car_count, car_bytes = client.save_csv_gz("car_data", query, driver_folder / "car_data.csv.gz")
+            loc_count, loc_bytes = client.save_csv_gz("location", query, driver_folder / "location.csv.gz")
+            total_car += car_count
+            total_loc += loc_count
+            total_bytes_car += car_bytes
+            total_bytes_loc += loc_bytes
+            meta = driver_names.get(driver, {})
+            selected_rows.append({
+                "driver_number_2024_sample": int(driver),
+                "driver_name_2024_sample": meta.get("full_name") or meta.get("name_acronym"),
+                "lap_number": lap.get("lap_number"),
+                "lap_duration_s": float(lap["lap_duration"]),
+                "date_start": lap["date_start"],
+                "date_end": lap["date_end"],
+                "car_data_samples": car_count,
+                "location_samples": loc_count,
+                "car_data_bytes": car_bytes,
+                "location_bytes": loc_bytes,
+            })
 
         row = {
             "circuit": target,
@@ -207,25 +260,20 @@ def fetch_inventory(out_dir: Path, inventory_path: Path) -> dict[str, Any]:
             "circuit_short_name": session.get("circuit_short_name"),
             "session_key": session_key,
             "date_start": session.get("date_start"),
+            "drivers_in_session": len(drivers),
+            "laps_in_session": len(laps),
+            "selected_laps": selected_rows,
             "counts": {
-                "drivers": driver_count,
-                "laps": lap_count,
-                "drivers_csv": driver_count,
-                "laps_csv": lap_count,
-                "car_data": car_count,
-                "location": loc_count,
+                "selected_drivers": len(selected_rows),
+                "car_data": total_car,
+                "location": total_loc,
             },
-            "bytes": {
-                "drivers": driver_bytes,
-                "laps": lap_bytes,
-                "car_data": car_bytes,
-                "location": loc_bytes,
-            },
-            "has_car_data": car_count > 0,
-            "has_location": loc_count > 0,
+            "bytes": {"car_data": total_bytes_car, "location": total_bytes_loc},
+            "has_car_data": total_car > 0,
+            "has_location": total_loc > 0,
         }
         inventory["circuits"].append(row)
-        print(f"{target}: {row['meeting_name']} | session={session_key} | laps={lap_count} car_data={car_count} location={loc_count}", flush=True)
+        print(f"{target}: {row['meeting_name']} | session={session_key} | selected={len(selected_rows)} | car_data={total_car} location={total_loc}", flush=True)
 
     inventory["circuits"].sort(key=lambda row: list(TARGETS).index(row["circuit"]))
     inventory_path.parent.mkdir(parents=True, exist_ok=True)
