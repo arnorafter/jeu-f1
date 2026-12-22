@@ -1,0 +1,1 @@
+CI clean-checkout fix: the V92 detector workflow sets PYTHONPATH=V92 so the package-local module resolves when invoked from the repository root. The first run failed at import collection only; no detector assertion ran. The workflow file was corrected in commit 35352440a8a7e8e6e049b38fd5bbf9b5b24a0865.

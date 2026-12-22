@@ -1,0 +1,19 @@
+name: V92 intra-lap geometric passing detector
+on:
+  push:
+    paths: ["V92/f1_intralap_window_detector_v92.py","V92/test_f1_intralap_window_detector_v92.py","V92/V92_pass_windows_18.csv",".github/workflows/v92-intralap-detector.yml"]
+  pull_request:
+    paths: ["V92/f1_intralap_window_detector_v92.py","V92/test_f1_intralap_window_detector_v92.py","V92/V92_pass_windows_18.csv",".github/workflows/v92-intralap-detector.yml"]
+  workflow_dispatch:
+jobs:
+  detector-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run V92 detector tests
+        env:
+          PYTHONPATH: V92
+        run: python -m unittest -v V92/test_f1_intralap_window_detector_v92.py
