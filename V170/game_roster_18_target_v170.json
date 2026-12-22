@@ -1,0 +1,66 @@
+{
+  "version": "V170",
+  "target_grid": "GAME_ROSTER_V19",
+  "purpose": "The 2024 telemetry samples are method-validation references only. They are never substituted for the game's 18 drivers.",
+  "teams": [
+    {
+      "team": "Ferrari",
+      "drivers": [
+        "Michael Schumacher",
+        "Alain Prost",
+        "Charles Leclerc"
+      ]
+    },
+    {
+      "team": "McLaren",
+      "drivers": [
+        "Ayrton Senna",
+        "Lewis Hamilton",
+        "Kimi Räikkönen"
+      ]
+    },
+    {
+      "team": "Mercedes",
+      "drivers": [
+        "George Russell",
+        "Kimi Antonelli",
+        "Mika Häkkinen"
+      ]
+    },
+    {
+      "team": "Benetton",
+      "drivers": [
+        "Sebastian Vettel",
+        "Nelson Piquet",
+        "Jenson Button"
+      ]
+    },
+    {
+      "team": "Williams",
+      "drivers": [
+        "Nigel Mansell",
+        "Damon Hill",
+        "Juan Pablo Montoya"
+      ]
+    },
+    {
+      "team": "Red Bull",
+      "drivers": [
+        "Max Verstappen",
+        "Fernando Alonso",
+        "Lando Norris"
+      ]
+    }
+  ],
+  "target_driver_count": 18,
+  "lap_time_direct_characteristics": [
+    "braking_performance",
+    "braking_mastery",
+    "fast_corner_performance",
+    "slow_corner_performance",
+    "acceleration_performance",
+    "acceleration_mastery"
+  ],
+  "source_values_policy": "Do not infer or fabricate these six scores from the 2024 reference telemetry or from the 12-trait V19 workbook. Join the exact validated V4/V5 pilot score source when located; otherwise mark values missing.",
+  "frozen_governance": "Do not modify the six pilot characteristics, their validated scores, optimized coefficients, V4 calculation, car parameters, tyres, traffic, sporting rules, or V86."
+}
