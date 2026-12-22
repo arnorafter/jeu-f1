@@ -40,6 +40,11 @@ def get_json(client,url):
     response.raise_for_status()
     return response.json(),response.status_code
 
+def get_json_with_params(client,url,params):
+    response=client.get(url,params=params,timeout=45)
+    response.raise_for_status()
+    return response.json(),response.status_code
+
 def diagnose(spec,client):
     base=f"{BASE}/sessions/{spec['year']}/{spec['event']}/{spec['session']}"
     result={**spec,"status":"FAILED","endpoints":{}}
@@ -55,8 +60,60 @@ def diagnose(spec,client):
             result["telemetry_availability"]=payload
         if name=="laps":
             result["lap_rows_shape"]=shape(payload)
+            lap_rows=rows_from(payload)
         if name=="results":
             result["results_shape"]=shape(payload)
+            result_rows=rows_from(payload)
+    # Select one fastest valid lap for each of the six highest qualifying positions.
+    top_drivers=sorted(
+        [row for row in result_rows if row.get("position") is not None and row.get("driver_number") is not None],
+        key=lambda row:int(row["position"])
+    )[:6]
+    selected=[]
+    for driver_row in top_drivers:
+        driver=str(driver_row["driver_number"])
+        candidates=[
+            row for row in lap_rows
+            if str(row.get("driver"))==driver
+            and row.get("lap_time_ns") is not None
+            and not row.get("deleted",False)
+            and row.get("pit_in_ns") is None
+            and row.get("pit_out_ns") is None
+        ]
+        if not candidates:
+            selected.append({"driver":driver,"position":driver_row["position"],"status":"NO_VALID_TIMED_LAP"})
+            continue
+        best=min(candidates,key=lambda row:int(row["lap_time_ns"]))
+        selected.append({
+            "driver":driver,
+            "abbreviation":driver_row.get("abbreviation"),
+            "position":driver_row["position"],
+            "lap":best.get("lap"),
+            "lap_time_ns":best.get("lap_time_ns"),
+            "start_ns":best.get("start_ns"),
+            "end_ns":best.get("end_ns"),
+            "is_accurate":best.get("is_accurate"),
+            "track_status":best.get("track_status"),
+        })
+    result["selected_best_laps"]=selected
+    # Inspect the three telemetry access patterns using the first selected lap.
+    chosen=next((x for x in selected if x.get("lap") is not None),None)
+    if chosen:
+        driver=chosen["driver"]; start=int(chosen["start_ns"]); end=int(chosen["end_ns"]); lap=int(chosen["lap"])
+        car_url=f"{base}/telemetry"
+        car_payload,car_status=get_json_with_params(client,car_url,{
+            "drivers":driver,"from_ns":start,"to_ns":end,"channels":"speed,throttle,brake"
+        })
+        pos_payload,pos_status=get_json_with_params(client,f"{base}/positions",{
+            "from_ns":start,"to_ns":end
+        })
+        lap_payload,lap_status=get_json(client,f"{base}/laps/{driver}/{lap}/telemetry")
+        result["sample_lap_endpoint_shapes"]={
+            "selected_driver":driver,"lap":lap,
+            "car_telemetry":{"http_status":car_status,**shape(car_payload)},
+            "positions":{"http_status":pos_status,**shape(pos_payload)},
+            "lap_telemetry":{"http_status":lap_status,**shape(lap_payload)}
+        }
     result["status"]="DIAGNOSED"
     return result
 
