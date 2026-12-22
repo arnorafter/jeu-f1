@@ -14,6 +14,10 @@ on:
       - "V186/telemetry_geometry_pipeline_v186.py"
       - ".github/workflows/v186-witness-feature-replay.yml"
 
+concurrency:
+  group: v186-witness-replay-${{ github.ref }}
+  cancel-in-progress: false
+
 permissions:
   contents: write
   actions: read
@@ -61,6 +65,7 @@ jobs:
           git add V186/replay_reports/*.json
           if ! git diff --cached --quiet; then
             git commit -m "Record V186 witness replay policy comparisons"
+            git pull --rebase origin "${GITHUB_REF_NAME}"
             git push origin HEAD:${GITHUB_REF_NAME}
           fi
       - name: Upload replay report
