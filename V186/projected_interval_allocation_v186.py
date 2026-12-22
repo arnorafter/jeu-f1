@@ -30,7 +30,8 @@ def classify_projected_intervals(timestamp_s: Iterable[float],
                                  track_length_m: float,
                                  gps_valid: Iterable[bool] | None = None,
                                  max_interval_gap_s: float = 0.75,
-                                 overlap_policy: str = "preserve") -> dict:
+                                 overlap_policy: str = "preserve",
+                                 min_positive_acceleration_mps2: float = 1.0) -> dict:
     """Split each valid car_data interval over geometry and allocate it once."""
     t, speed, throttle, brake_values, rpm_values, s = (
         np.asarray(list(x), dtype=float) for x in
@@ -47,6 +48,8 @@ def classify_projected_intervals(timestamp_s: Iterable[float],
         raise ValueError("throttle must be in [0,110] and brake non-negative")
     if overlap_policy not in {"preserve", "nearest_anchor", "out_first", "relaunch_first"}:
         raise ValueError("unknown overlap_policy")
+    if not np.isfinite(min_positive_acceleration_mps2) or min_positive_acceleration_mps2 < 0:
+        raise ValueError("minimum positive acceleration must be finite and non-negative")
     gps_ok = np.ones(n, dtype=bool) if gps_valid is None else np.asarray(list(gps_valid), dtype=bool)
     if len(gps_ok) != n:
         raise ValueError("gps_valid must match the telemetry sample count")
@@ -116,8 +119,8 @@ def classify_projected_intervals(timestamp_s: Iterable[float],
             out_zone = bool(zones["acceleration_out_candidate"][0])
             relaunch_zone = bool(zones["acceleration_relaunch_candidate"][0])
 
-            out_candidate = valid_window and acceleration > 0 and out_zone and interval_throttle >= 60.0
-            relaunch_candidate = valid_window and acceleration > 0 and relaunch_zone and interval_throttle >= 95.0
+            out_candidate = valid_window and acceleration >= min_positive_acceleration_mps2 and out_zone and interval_throttle >= 60.0
+            relaunch_candidate = valid_window and acceleration >= min_positive_acceleration_mps2 and relaunch_zone and interval_throttle >= 95.0
             if out_candidate:
                 out_candidate_distance += distance
             if relaunch_candidate:
@@ -197,6 +200,7 @@ def classify_projected_intervals(timestamp_s: Iterable[float],
         "excluded_gps_intervals": excluded_gps_intervals,
         "historical_reproduction_status": "NOT_YET_REPRODUCED",
         "braking_split_mps2": BRAKING_SPLIT_MPS2,
+        "minimum_positive_acceleration_mps2": min_positive_acceleration_mps2,
         "acceleration_derivative": "interval-centred local OLS candidate",
     }
 
