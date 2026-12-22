@@ -2,9 +2,8 @@
   "version": "V182",
   "sources": {
     "raw_telemetry": "V180 artifact from GitHub Actions run 51137541833; 2024 qualifying reference laps only",
-    "centerlines": "TUMFTM/racetrack-database",
-    "centerline_source_commit": "e59595d1f3573b30d1ded6a08984935b957688e0",
-    "geometry_reference_workbook_sha256": "a5361cfbe6fbe4db4cbdfa5da310bb143c776e349d6256757c57550245cea328"
+    "geometry_workbook": "Calcul_geometrie_portions_18_circuits_v1.xlsx",
+    "geometry_workbook_sha256": "91e1d41b22943d239a314f926a954841c601616e7dce7cc2e75670fe4d0d969e"
   },
   "method": {
     "coordinate_scale_to_meters": 0.1,
@@ -17,30 +16,31 @@
     "interpolation": false
   },
   "summary": {
-    "circuits_with_centerline": 11,
+    "circuits_with_detailed_geometry": 11,
     "laps": 66,
     "pass": 9,
-    "conditional_layout_check": 1,
-    "reject": 1,
-    "max_alignment_rmse_m": 9.76
+    "conditional_layout_check": 0,
+    "reject": 2,
+    "max_alignment_rmse_m": 43.695,
+    "max_alignment_rmse_accepted_m": 7.653
   },
   "circuits": [
-    {"circuit":"abu_dhabi","laps":6,"centerline_length_m":5546.57,"reference_geojson_length_m":5281.0,"centerline_length_error_pct":5.029,"median_gps_path_length_m":5232.734,"median_alignment_rmse_m":8.98,"max_alignment_rmse_m":9.76,"median_p95_distance_m":18.3,"max_p95_distance_m":21.985,"min_centerline_coverage_pct":97.477,"min_direction_consistency_pct":99.695,"status":"reject"},
-    {"circuit":"australia","laps":6,"centerline_length_m":5298.735,"reference_geojson_length_m":5278.0,"centerline_length_error_pct":0.393,"median_gps_path_length_m":5239.732,"median_alignment_rmse_m":6.301,"max_alignment_rmse_m":6.496,"median_p95_distance_m":15.942,"max_p95_distance_m":16.725,"min_centerline_coverage_pct":98.585,"min_direction_consistency_pct":100.0,"status":"pass"},
-    {"circuit":"austria","laps":6,"centerline_length_m":4315.447,"reference_geojson_length_m":4318.0,"centerline_length_error_pct":-0.059,"median_gps_path_length_m":4292.083,"median_alignment_rmse_m":4.13,"max_alignment_rmse_m":4.344,"median_p95_distance_m":7.294,"max_p95_distance_m":8.198,"min_centerline_coverage_pct":98.958,"min_direction_consistency_pct":100.0,"status":"pass"},
-    {"circuit":"barcelona","laps":6,"centerline_length_m":4649.844,"reference_geojson_length_m":4655.0,"centerline_length_error_pct":-0.111,"median_gps_path_length_m":4612.586,"median_alignment_rmse_m":7.347,"max_alignment_rmse_m":7.653,"median_p95_distance_m":18.033,"max_p95_distance_m":19.826,"min_centerline_coverage_pct":97.852,"min_direction_consistency_pct":100.0,"status":"pass"},
-    {"circuit":"brazil","laps":6,"centerline_length_m":4304.618,"reference_geojson_length_m":4309.0,"centerline_length_error_pct":-0.102,"median_gps_path_length_m":4229.851,"median_alignment_rmse_m":3.758,"max_alignment_rmse_m":3.819,"median_p95_distance_m":6.784,"max_p95_distance_m":7.042,"min_centerline_coverage_pct":97.68,"min_direction_consistency_pct":100.0,"status":"pass"},
-    {"circuit":"canada","laps":6,"centerline_length_m":4357.511,"reference_geojson_length_m":4361.0,"centerline_length_error_pct":-0.08,"median_gps_path_length_m":4312.761,"median_alignment_rmse_m":3.28,"max_alignment_rmse_m":3.837,"median_p95_distance_m":6.597,"max_p95_distance_m":8.068,"min_centerline_coverage_pct":98.509,"min_direction_consistency_pct":100.0,"status":"pass"},
-    {"circuit":"china","laps":6,"centerline_length_m":5445.249,"reference_geojson_length_m":5451.0,"centerline_length_error_pct":-0.106,"median_gps_path_length_m":5371.943,"median_alignment_rmse_m":4.947,"max_alignment_rmse_m":5.034,"median_p95_distance_m":9.349,"max_p95_distance_m":9.611,"min_centerline_coverage_pct":98.991,"min_direction_consistency_pct":100.0,"status":"pass"},
-    {"circuit":"japan","laps":6,"centerline_length_m":5802.884,"reference_geojson_length_m":5807.0,"centerline_length_error_pct":-0.071,"median_gps_path_length_m":5771.474,"median_alignment_rmse_m":2.28,"max_alignment_rmse_m":2.316,"median_p95_distance_m":4.043,"max_p95_distance_m":4.335,"min_centerline_coverage_pct":98.622,"min_direction_consistency_pct":99.714,"status":"pass"},
-    {"circuit":"mexico","laps":6,"centerline_length_m":4297.202,"reference_geojson_length_m":4304.0,"centerline_length_error_pct":-0.158,"median_gps_path_length_m":4245.088,"median_alignment_rmse_m":4.287,"max_alignment_rmse_m":4.37,"median_p95_distance_m":8.704,"max_p95_distance_m":8.871,"min_centerline_coverage_pct":98.953,"min_direction_consistency_pct":100.0,"status":"pass"},
-    {"circuit":"zandvoort","laps":6,"centerline_length_m":4316.484,"reference_geojson_length_m":4259.0,"centerline_length_error_pct":1.35,"median_gps_path_length_m":4211.151,"median_alignment_rmse_m":4.249,"max_alignment_rmse_m":4.355,"median_p95_distance_m":8.174,"max_p95_distance_m":8.413,"min_centerline_coverage_pct":98.727,"min_direction_consistency_pct":99.636,"status":"conditional_layout_check"},
-    {"circuit":"austin","laps":6,"centerline_length_m":5507.537,"reference_geojson_length_m":5514.0,"centerline_length_error_pct":-0.117,"median_gps_path_length_m":5425.176,"median_alignment_rmse_m":3.793,"max_alignment_rmse_m":3.873,"median_p95_distance_m":6.938,"max_p95_distance_m":7.364,"min_centerline_coverage_pct":98.367,"min_direction_consistency_pct":100.0,"status":"pass"}
+    {"circuit":"abu_dhabi","laps":6,"geometry_source":"bacinger GeoJSON","geometry_points":133,"centerline_length_m":5292.749,"reference_geojson_length_m":5281.0,"centerline_length_error_pct":0.222,"median_alignment_rmse_m":43.131,"max_alignment_rmse_m":43.695,"median_p95_distance_m":98.852,"max_p95_distance_m":101.383,"min_centerline_coverage_pct":97.744,"min_direction_consistency_pct":99.689,"status":"reject"},
+    {"circuit":"australia","laps":6,"geometry_source":"TUMFTM centreline","geometry_points":1060,"centerline_length_m":5298.735,"reference_geojson_length_m":5278.0,"centerline_length_error_pct":0.393,"median_alignment_rmse_m":6.306,"max_alignment_rmse_m":6.481,"median_p95_distance_m":15.928,"max_p95_distance_m":16.633,"min_centerline_coverage_pct":98.585,"min_direction_consistency_pct":100.0,"status":"pass"},
+    {"circuit":"austria","laps":6,"geometry_source":"TUMFTM centreline","geometry_points":864,"centerline_length_m":4315.448,"reference_geojson_length_m":4318.0,"centerline_length_error_pct":-0.059,"median_alignment_rmse_m":4.13,"max_alignment_rmse_m":4.344,"median_p95_distance_m":7.294,"max_p95_distance_m":8.198,"min_centerline_coverage_pct":98.958,"min_direction_consistency_pct":100.0,"status":"pass"},
+    {"circuit":"barcelona","laps":6,"geometry_source":"TUMFTM centreline","geometry_points":931,"centerline_length_m":4649.844,"reference_geojson_length_m":4655.0,"centerline_length_error_pct":-0.111,"median_alignment_rmse_m":7.347,"max_alignment_rmse_m":7.653,"median_p95_distance_m":18.033,"max_p95_distance_m":19.826,"min_centerline_coverage_pct":97.852,"min_direction_consistency_pct":100.0,"status":"pass"},
+    {"circuit":"brazil","laps":6,"geometry_source":"TUMFTM centreline","geometry_points":862,"centerline_length_m":4304.618,"reference_geojson_length_m":4309.0,"centerline_length_error_pct":-0.102,"median_alignment_rmse_m":3.771,"max_alignment_rmse_m":3.819,"median_p95_distance_m":6.81,"max_p95_distance_m":7.042,"min_centerline_coverage_pct":97.68,"min_direction_consistency_pct":100.0,"status":"pass"},
+    {"circuit":"canada","laps":6,"geometry_source":"TUMFTM centreline","geometry_points":872,"centerline_length_m":4357.512,"reference_geojson_length_m":4361.0,"centerline_length_error_pct":-0.08,"median_alignment_rmse_m":3.28,"max_alignment_rmse_m":3.839,"median_p95_distance_m":6.597,"max_p95_distance_m":8.024,"min_centerline_coverage_pct":98.509,"min_direction_consistency_pct":100.0,"status":"pass"},
+    {"circuit":"china","laps":6,"geometry_source":"TUMFTM centreline","geometry_points":1090,"centerline_length_m":5445.25,"reference_geojson_length_m":5451.0,"centerline_length_error_pct":-0.105,"median_alignment_rmse_m":4.947,"max_alignment_rmse_m":5.034,"median_p95_distance_m":9.349,"max_p95_distance_m":9.611,"min_centerline_coverage_pct":98.991,"min_direction_consistency_pct":100.0,"status":"pass"},
+    {"circuit":"japan","laps":6,"geometry_source":"TUMFTM centreline","geometry_points":1161,"centerline_length_m":5802.883,"reference_geojson_length_m":5807.0,"centerline_length_error_pct":-0.071,"median_alignment_rmse_m":2.28,"max_alignment_rmse_m":2.316,"median_p95_distance_m":4.043,"max_p95_distance_m":4.335,"min_centerline_coverage_pct":98.622,"min_direction_consistency_pct":99.714,"status":"pass"},
+    {"circuit":"mexico","laps":6,"geometry_source":"TUMFTM centreline","geometry_points":860,"centerline_length_m":4297.203,"reference_geojson_length_m":4304.0,"centerline_length_error_pct":-0.158,"median_alignment_rmse_m":4.287,"max_alignment_rmse_m":4.369,"median_p95_distance_m":8.704,"max_p95_distance_m":8.871,"min_centerline_coverage_pct":98.953,"min_direction_consistency_pct":100.0,"status":"pass"},
+    {"circuit":"zandvoort","laps":6,"geometry_source":"bacinger GeoJSON","geometry_points":119,"centerline_length_m":4255.44,"reference_geojson_length_m":4259.0,"centerline_length_error_pct":-0.084,"median_alignment_rmse_m":29.713,"max_alignment_rmse_m":30.949,"median_p95_distance_m":75.035,"max_p95_distance_m":81.493,"min_centerline_coverage_pct":98.319,"min_direction_consistency_pct":98.141,"status":"reject"},
+    {"circuit":"austin","laps":6,"geometry_source":"TUMFTM centreline","geometry_points":1102,"centerline_length_m":5507.538,"reference_geojson_length_m":5514.0,"centerline_length_error_pct":-0.117,"median_alignment_rmse_m":3.793,"max_alignment_rmse_m":3.873,"median_p95_distance_m":6.938,"max_p95_distance_m":7.363,"min_centerline_coverage_pct":98.367,"min_direction_consistency_pct":100.0,"status":"pass"}
   ],
   "exclusions": [
-    {"circuit":"abu_dhabi","reason":"TUMFTM centreline length differs from GeoJSON reference by about 5.03%; reject for feature calibration."},
-    {"circuit":"zandvoort","reason":"Centreline length differs by 1.35%; conditional pending layout/version verification."},
-    {"circuit":"imola","reason":"No detailed TUMFTM centreline; only 84 coarse GeoJSON vertices, insufficient for precise braking/curvature segmentation."}
+    {"circuit":"abu_dhabi","reason":"Selected bacinger GeoJSON geometry has only 133 points and GPS alignment RMSE >43 m; detailed segmentation rejected."},
+    {"circuit":"zandvoort","reason":"Selected bacinger GeoJSON geometry has only 119 points and GPS alignment RMSE >30 m; detailed segmentation rejected."},
+    {"circuit":"imola","reason":"Only 84 coarse GeoJSON vertices; insufficient for precise braking/curvature segmentation."}
   ],
   "governance": {
     "game_driver_scores_used": false,
