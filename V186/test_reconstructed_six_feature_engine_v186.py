@@ -52,6 +52,16 @@ class ReconstructedEngineTests(unittest.TestCase):
         result = classify_six_features(rows)
         self.assertGreater(result["feature_distance_m"]["strong_braking"], 0)
 
+
+    def test_overlapping_post_corner_windows_are_not_arbitrarily_assigned(self):
+        rows = [sample(t, speed_kmh=100 + 7.2*t, throttle_pct=100,
+                       post_corner_zone="both")
+                for t in (0, .25, .5, .75, 1, 1.25, 1.5)]
+        result = classify_six_features(rows)
+        self.assertGreater(result["ambiguous_overlap_distance_m"], 0)
+        self.assertEqual(result["feature_distance_m"]["acceleration_out_corner"], 0)
+        self.assertEqual(result["feature_distance_m"]["acceleration_relaunch"], 0)
+
     def test_does_not_claim_historical_reproduction(self):
         rows = [sample(t) for t in (0, .25, .5, .75, 1, 1.25, 1.5)]
         self.assertEqual(classify_six_features(rows)["historical_reproduction_status"], "NOT_YET_REPRODUCED")
