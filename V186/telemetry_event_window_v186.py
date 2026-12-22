@@ -44,9 +44,14 @@ def interval_centered_signals(timestamp_s: Iterable[float],
         sample_count[i] = len(ids)
         if len(ids) < 2:
             continue
-        span = float(t[ids[-1]] - t[ids[0]])
         gaps = np.diff(t[ids])
-        if not min_span_s <= span <= max_span_s or np.any(gaps > max_internal_gap_s):
+        # Include half a local sample period at each edge: four 4-Hz samples
+        # span 0.72s point-to-point but represent about 0.96s of the window.
+        # Without this support correction, ordinary 4-Hz windows were rejected.
+        support_span = float(t[ids[-1]] - t[ids[0]])
+        if len(gaps):
+            support_span += 0.5 * float(gaps[0]) + 0.5 * float(gaps[-1])
+        if not min_span_s <= support_span <= max_span_s or np.any(gaps > max_internal_gap_s):
             continue
         valid[i] = True
         brake_active[i] = float(np.mean(brake_values[ids] > 0)) >= brake_majority
