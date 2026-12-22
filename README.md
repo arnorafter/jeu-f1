@@ -15,6 +15,10 @@ Les systèmes distincts de fiabilité/usure moteur, de modes moteur, de consomma
 Le chantier V98 documente le contrat de raccordement de la Safety Car à l'orchestration de saison, ainsi que les limites actuelles entre neutralisation physique V91 et contrôle de course V87 : [V98 — contrat de raccordement](V98/README_V98.md). Cette note est une spécification de travail, pas une fonctionnalité livrée.
 
 
+## Référentiel central du chantier chronométrique des pilotes
+
+Le document [État central — chronométrie des 18 pilotes](SUIVI/ETAT_CENTRAL_CHRONOMETRIE_18_PILOTES.md) recense les validations, blocages, branches et PR ouvertes. Il distingue les résultats intégrés à `main` des travaux exploratoires non fusionnés. Il fait foi pour éviter les confusions de versions.
+
 ## Suivi du projet
 
 Consulter le [tableau de bord horaire](SUIVI/AVANCEMENT_HORAIRE.md) pour l'avancement, les deltas, les livraisons et les tests.
