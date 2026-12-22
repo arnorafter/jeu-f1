@@ -1,4 +1,4 @@
-name: V186 witness feature replay
+name: V186 witness feature replay v2
 
 on:
   workflow_dispatch:
