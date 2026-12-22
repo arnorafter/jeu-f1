@@ -1,0 +1,20 @@
+name: V162 geometry speed profiles
+on:
+  push:
+    paths:
+      - "V162/**"
+      - ".github/workflows/v162-geometry-speed-profiles.yml"
+  pull_request:
+    paths:
+      - "V162/**"
+      - ".github/workflows/v162-geometry-speed-profiles.yml"
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install pytest
+      - run: python -m pytest -q V162/test_f1_geometry_speed_profile_v162.py
