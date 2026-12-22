@@ -236,3 +236,13 @@ Conclusion : le moteur historique exact n'est pas récupérable dans les branche
 - Action : retrouver la calibration V177 et identifier le sens exact de 22.222222 avant de verrouiller la classification freinage.
 - Rapport : `V186/V186_SPECIFICATION_CONTRADICTION_AUDIT_05.md`.
 - CI du commit précédent : succès. Ce succès valide les tests existants, pas la reproduction historique des volumes.
+
+
+### V186 — correction de provenance du seuil freinage (diagnostic 06, 22/12/2026)
+
+- Relecture directe de V177 (README, manifeste JSON, validateur) corrige le diagnostic 05 : le seuil 22,222222 m/s² est bien le 75e percentile groupé des décélérations positives des fenêtres brake-active sur les 18 tours V177 (Bahreïn, Silverstone, Spa).
+- V178 le réutilise sans réoptimisation sur sept circuits. Il n'y a donc pas de contradiction entre la définition par quartile et le seuil numérique ; le seuil est issu du quartile V177 puis figé pour V178.
+- Définition V177 : fenêtre centrée ~1 s, durée 0,75–1,25 s, aucun trou interne >0,75 s ; brake-active si au moins 50 % des échantillons ont brake >0.
+- Limite : les fichiers V177 présents conservent la documentation, les manifestes, les agrégats et un validateur, mais pas le calculateur brut ayant construit les fenêtres et calculé le percentile. La reproduction indépendante du percentile reste à faire.
+- Rapport correctif : `V186/V186_SPECIFICATION_CORRECTION_06.md`. Il supersède explicitement le diagnostic 05 ; ne pas modifier le seuil.
+- Prochaine étape : reconstituer la série V177 brute et vérifier le percentile 22,222222, puis appliquer le même protocole aux 18 tours témoins Canada/Japon/Autriche.
