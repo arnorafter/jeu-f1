@@ -1,48 +1,50 @@
 # V178 — validation event-based sur sept circuits
 
-## Scope and sample
-- 7 circuits, 42 qualifying reference laps (six fastest valid laps per circuit): Bahrain, Silverstone, Spa, Canada, Japan, Monza, Austria.
-- 2024 drivers are measurement samples only. The game roster remains 18 drivers / 6 teams; no game pilot score is inferred.
-- The V177 braking threshold of 22.2222 m/s² is reused unchanged on the four added circuits. It is not re-optimized.
+## Périmètre
+- 7 circuits, 42 tours de référence (six meilleurs tours valides par circuit) : Bahreïn, Silverstone, Spa, Canada, Japon, Monza et Autriche.
+- Les pilotes 2024 ne sont que des échantillons de mesure. Le jeu conserve ses 18 pilotes et ses six notes directes ; aucune note du jeu n'est inférée à partir de ces pilotes.
+- Le seuil de freinage V177 de 22,2222 m/s² est réutilisé sans réoptimisation sur les quatre circuits ajoutés.
 
-## Quality gates
-- GPS-to-centreline RMSE: 3.31–6.42m across all seven circuits.
-- Mean car_data interval coverage: 97.49–99.12% per circuit.
-- Four new raw-archive circuits pass: Canada, Japan, Monza and Austria.
+## Contrôle qualité
+- Erreur quadratique d'alignement GPS/centreline : 3,31 à 6,42 m.
+- Couverture moyenne des intervalles car_data : 97,49 à 99,12 % par circuit.
+- Les quatre nouveaux circuits Canada, Japon, Monza et Autriche passent les contrôles.
 
-## Global six-feature event volumes
-- Strong braking: 9,998m; mean deceleration 29.64m/s².
-- Medium braking: 17,039m; mean deceleration 12.38m/s².
-- Fast corners: 40,659m; mean speed 248.0km/h.
-- Slow corners: 17,615m; mean speed 137.4km/h.
-- Acceleration out of corner: 6,070m; mean positive acceleration 4.18m/s².
-- Acceleration relaunch: 49,198m; mean positive acceleration 4.91m/s².
+## Volumes globaux mesurés sur les 42 tours
+- Freinage fort : 9 998 m ; décélération moyenne 29,64 m/s².
+- Freinage moyen : 17 039 m ; décélération moyenne 12,38 m/s².
+- Virages rapides : 40 659 m ; vitesse moyenne 248,0 km/h.
+- Virages lents : 17 615 m ; vitesse moyenne 137,4 km/h.
+- Accélération sortie de virage : 6 070 m ; accélération moyenne 4,18 m/s².
+- Relance : 49 198 m ; accélération moyenne 4,91 m/s².
 
-The strong/medium braking separation and fast/slow speed ordering remain consistent across all seven circuits using the fixed V177 threshold.
+La séparation freinage fort/moyen et l'ordre des vitesses virage rapide/virage lent restent cohérents sur les sept circuits avec le seuil V177 inchangé.
 
-## Family balance — diagnostic only
-Using the current event definitions and measured distance volumes:
-- Family 1 (strong braking + medium braking + acceleration out of corner): 33,107m, 23.55%.
-- Family 2 (fast corners + slow corners + acceleration relaunch): 107,472m, 76.45%.
-- Ratio family 2 / family 1: 3.245.
+## Définition provisoire des zones d'accélération
+- Sortie de virage : accélération positive et accélération moyenne de l'accélérateur ≥60 % dans les 250 m suivant le virage lent précédent.
+- Relance : accélération positive et accélérateur ≥95 % dans les 120 m suivant le virage moyen précédent.
+- Canada et Japon n'ont aucun événement « sortie de virage » sous cette définition. Les volumes restent à zéro, sans imputation.
 
-This imbalance is a diagnostic of exposure definitions, not a reason to alter frozen coefficients automatically. No family normalization is applied. The final formula must preserve the validated optimized coefficients unless explicitly authorized.
+Ces zones restent des hypothèses de recherche, pas des règles de jeu validées.
 
-## Acceleration zone definition and caveat
-- Acceleration out of corner: positive acceleration and mean throttle ≥60% within 250m after the nearest previous slow-corner portion.
-- Acceleration relaunch: positive acceleration and throttle ≥95% within 120m after the nearest previous medium-corner portion.
-- These are candidate zones. Canada and Japan have zero out-of-corner events under this definition; no values are imputed.
+## Équilibre des deux familles — diagnostic uniquement
+Avec les définitions actuelles :
+- Famille 1 (freinage fort + freinage moyen + accélération sortie de virage) : 33 107 m, soit 23,55 %.
+- Famille 2 (virages rapides + virages lents + relance) : 107 472 m, soit 76,45 %.
+- Rapport famille 2 / famille 1 : 3,246.
 
-## Excluded data
-- Abu Dhabi and Imola: GPS-to-geometry alignment RMSE >80m with available geometry source.
-- Spain/Barcelona: RMSE 10.97m, above the 10m gate.
-- Austin-labelled folder: session metadata identifies Miami.
-- Brazil: raw car_data/location found only for sprint, not qualifying.
-- Mexico, China, Zandvoort and Australia: no qualifying car_data in the available raw archive.
-- Hockenheim and Nürburgring: no continuous qualifying GPS/car_data.
+Cet écart montre que les volumes bruts ne sont pas équilibrés. Il ne justifie pas une modification automatique des coefficients optimisés : aucune normalisation n'est appliquée et aucun coefficient gelé n'est touché.
 
-## Governance
-No pilot lap-time deltas, rankings, game driver scores, coefficients or sporting rules are changed. This is a research validation layer only.
+## Données exclues
+- Abu Dhabi et Imola : alignement GPS/géométrie supérieur à 80 m avec la géométrie disponible.
+- Espagne/Barcelone : 10,97 m, au-dessus du seuil d'acceptation de 10 m.
+- Dossier d'archive étiqueté Austin : les métadonnées identifient Miami.
+- Brésil : les flux car_data/location disponibles proviennent du sprint, pas des qualifications.
+- Mexique, Chine, Zandvoort et Australie : pas de car_data de qualification dans l'archive brute disponible.
+- Hockenheim et Nürburgring : pas de flux GPS/car_data continu de qualification.
+
+## Gouvernance
+Aucun temps pilote, classement, score des 18 pilotes du jeu, coefficient ou règle sportive n'est modifié. V178 est une couche de validation télémétrique uniquement.
 
 ## Tests
 `PYTHONPATH=. python -m pytest -q V178/test_f1_seven_circuit_event_validation_v178.py`
