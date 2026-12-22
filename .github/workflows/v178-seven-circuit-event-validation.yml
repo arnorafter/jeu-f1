@@ -1,0 +1,19 @@
+name: V178 seven-circuit event validation
+on:
+  pull_request:
+    paths: ["V178/**", ".github/workflows/v178-seven-circuit-event-validation.yml"]
+  push:
+    paths: ["V178/**", ".github/workflows/v178-seven-circuit-event-validation.yml"]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install pytest
+      - name: Validate seven-circuit event-based telemetry
+        env:
+          PYTHONPATH: .
+        run: python -m pytest -q V178/test_f1_seven_circuit_event_validation_v178.py
