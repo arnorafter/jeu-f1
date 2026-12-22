@@ -306,3 +306,13 @@ Conclusion : le moteur historique exact n'est pas récupérable dans les branche
 - Le diagnostic n'applique pas les fenêtres géométriques 250/120 m et ne produit pas de volumes de caractéristiques.
 - Rapport : `V186/V186_ACCELERATION_SMOOTHING_COMPARISON_12.md`; script reproductible : `V186/compare_acceleration_smoothing_methods_v186.py`.
 - Prochaine priorité : chaînage des portions/événements dans le sens de parcours et récupération d'éventuelles tables intermédiaires historiques. Aucun seuil, coefficient ou score pilote modifié ; Qualifications non commencée.
+
+
+### V186 — récupération du lissage V174 (diagnostic 13, 22/12/2026)
+
+- Découverte dans `V174/f1_six_feature_telemetry_exposure_v174.py` : médiane glissante centrée sur 5 échantillons de vitesse (m/s), puis `numpy.gradient(smoothed_speed, time_s)`.
+- Ce code est une piste historique vérifiable, mais ne prouve pas que le générateur V178 l'a repris à l'identique.
+- Test exploratoire sur 18 tours témoins, hors masques géométriques : accélération positive + throttle ≥60 % : Canada 19 276,4 m ; Japon 23 306,0 m ; Autriche 18 938,5 m. Avec throttle ≥95 % : 17 801,3 m ; 21 348,0 m ; 17 848,1 m.
+- Le lissage V174 seul ne résout pas les zéros sortie V178 Canada/Japon. Les fenêtres 250/120 m et l'affectation exacte restent à intégrer/valider.
+- Rapport : `V186/V186_V174_MEDIAN5_ACCELERATION_PROBE_13.md`; script : `V186/v174_median5_acceleration_probe_v186.py`.
+- Aucun seuil/coefficient/score pilote modifié ; aucune caractéristique Qualifications commencée.
