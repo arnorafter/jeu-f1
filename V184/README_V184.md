@@ -1,24 +1,36 @@
-# V184 — récupération des deux circuits historiques
+# V184 — récupération et alignement des deux circuits historiques
 
-## Géométrie candidate
-- Hockenheim : centreline TUMFTM de 914 points, longueur fermée 4 569,202 m, concordant avec le classeur (4 569,2 m).
-- Nürburgring : centreline TUMFTM de 1 029 points, longueur fermée 5 144,105 m, concordant avec le classeur (5 144,1 m). Le catalogue TUMFTM l'étiquette DTM : le layout GP 2020 doit être confirmé par GPS.
+## Résultat
+**Les deux derniers circuits manquants passent le contrôle GPS/centreline : 12/12 tours.**
 
-## Source télémétrique
+- Hockenheim : qualifications 2018, 6/6 tours acceptés ; RMSE maximal 1,998 m ; couverture minimale 95,645 % ; direction 100 %.
+- Nürburgring : qualifications GP de l'Eifel 2020, 6/6 tours acceptés ; RMSE maximal 5,219 m ; couverture minimale 99,235 % ; direction 100 %.
+- Couverture temporelle car_data/positions minimale : 99,302 %.
+- Coordonnées brutes environ 10 fois plus grandes que les mètres ; facteur fixe de conversion retenu : 0,1. Après conversion, les rapports de longueur par tour sont tous compris entre 0,9558 et 1,0019.
+- Les longueurs des deux centrelines TUMFTM concordent avec le classeur à moins de 0,01 %.
+
+Le catalogue TUMFTM étiquette Nürburgring « DTM » ; le passage des six tours du GP Eifel 2020 sur cette géométrie confirme que le tracé GP est bien celui représenté.
+
+## Couverture du projet
+En dédoublonnant les circuits déjà traités par V178, V185 et V184, les 18 circuits disposent maintenant d'une base GPS/centreline alignée :
+- 16 circuits avec échantillons de qualifications 2024 ;
+- Hockenheim avec qualifications 2018 ;
+- Nürburgring avec qualifications 2020.
+
+Cela ferme le chantier de couverture GPS/géométrie, **pas encore la validation des six volumes événementiels sur les 18 GP**.
+
+## Sources et collecte
 FastF1 n'a pas pu télécharger les flux historiques lors du run 51157917816 : les endpoints F1 Live Timing renvoyaient des erreurs et le collecteur n'a extrait aucun tour. Cet essai reste archivé comme échec.
 
-La source alternative F1Archive est maintenant interrogée avec succès :
-- Hockenheim 2018, qualifications : 680 900 lignes de télémétrie, 34 045 échantillons par pilote, 286 lignes de tours.
-- Nürburgring 2020, qualifications : 745 660 lignes, 37 283 échantillons par pilote, 302 lignes de tours.
+La source alternative F1Archive a été utilisée via son API publique en lecture seule :
+- Hockenheim 2018 : 680 900 lignes de télémétrie, 34 045 échantillons par pilote.
+- Nürburgring 2020 : 745 660 lignes, 37 283 échantillons par pilote.
 - Les six pilotes de tête ont chacun un tour précis, non supprimé, sous statut de piste verte.
-- Sur le premier tour contrôlé : Hockenheim fournit 533 échantillons car_data et 240 positions ; Nürburgring fournit 741 échantillons car_data et 389 positions.
 
-Le Hockenheim 2018 est préféré au 2019 (qualifications 2019 sous la pluie) pour disposer d'un échantillon de qualification sec. Le layout est le même que celui de 2019 et correspond à la géométrie de référence.
+Le collecteur récupère séparément les canaux vitesse/accélérateur/frein et les positions GPS, puis effectue l'alignement exact point-segment. Les données brutes sont traitées en mémoire et ne sont ni commitées ni téléversées. Seuls les indicateurs dérivés sont conservés dans v184_historical_alignment_summary.json.
 
-## Traitement en cours
-Le collecteur V184 télécharge en mémoire, pour les six tours de chaque circuit, les canaux car_data (vitesse, accélérateur, frein) et les positions GPS séparément. Il détermine l'échelle des coordonnées par comparaison de la longueur GPS brute à la longueur de référence, puis réalise l'alignement rigide exact point-segment.
-
-**Aucun échantillon brut n'est écrit dans le dépôt ou l'artefact GitHub.** Seuls les comptes d'échantillons, rapports de couverture, ratios de longueur et métriques d'alignement sont conservés. Les années 2018 et 2020 restent identifiées séparément des données 2024.
+## Précautions
+Les pilotes 2018 et 2020 sont uniquement des instruments de mesure. Leurs temps et leurs caractéristiques ne sont pas comparés aux pilotes 2024 et ne servent pas à modifier les notes du jeu ou les coefficients. Les différences de génération de voiture devront être prises en compte si des signaux car_data sont utilisés pour classer les événements physiques.
 
 ## Sources
 - F1Archive Hockenheim 2018 qualifying : https://www.f1archive.org/seasons/2018/german/qualifying?tab=data
