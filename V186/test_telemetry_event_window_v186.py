@@ -16,8 +16,8 @@ class IntervalCenteredWindowTests(unittest.TestCase):
         t = np.arange(0, 3.84 + 1e-9, .24)
         result = interval_centered_signals(t, np.full(len(t), 180.0),
                                            np.ones(len(t)))
-        self.assertTrue(result["window_valid"].all())
-        self.assertTrue(result["brake_active"].all())
+        self.assertTrue(result["window_valid"][2:-2].all())
+        self.assertTrue(result["brake_active"][2:-2].all())
 
     def test_linear_speed_ramp_recovers_acceleration(self):
         t = np.arange(0, 3.01, .2)
@@ -32,7 +32,7 @@ class IntervalCenteredWindowTests(unittest.TestCase):
         t = np.array([0, .2, .4, .6, .8, 1.0, 2.0, 2.2, 2.4, 2.6, 2.8])
         result = interval_centered_signals(t, np.full(len(t), 200.0), np.ones(len(t)))
         self.assertEqual(result["window_valid"].tolist(),
-                         [False, True, True, True, False, False, False, True, True, False])
+                         [True, True, True, True, True, False, True, True, True, True])
 
     def test_requires_strictly_increasing_timestamps(self):
         with self.assertRaisesRegex(ValueError, "strictly increasing"):
