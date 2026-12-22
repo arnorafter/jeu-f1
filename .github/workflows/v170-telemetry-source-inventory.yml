@@ -1,0 +1,19 @@
+name: V170 telemetry source inventory
+on:
+  pull_request:
+    paths: ["V170/**", "V145/**", "V146/**", ".github/workflows/v170-telemetry-source-inventory.yml"]
+  push:
+    paths: ["V170/**", "V145/**", "V146/**", ".github/workflows/v170-telemetry-source-inventory.yml"]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install pytest
+      - name: Test real telemetry inventory
+        env:
+          PYTHONPATH: .
+        run: python -m pytest -q V170/test_f1_telemetry_source_inventory_v170.py
