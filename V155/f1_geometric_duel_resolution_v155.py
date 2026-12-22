@@ -46,21 +46,28 @@ class GeometricDuelResultV155:
     rating_margin: float
     evidence: str
 
-def _crossing_time(rows: Sequence[TelemetrySampleV92], target: float, max_sample_gap_s: float,\n                   max_lateral_error_m: float, minimum_speed_kmh: float):
+def _crossing_time(rows: Sequence[TelemetrySampleV92], target: float, max_sample_gap_s: float,
+                   max_lateral_error_m: float, minimum_speed_kmh: float):
     ordered=sorted(rows,key=lambda row:row.timestamp_s)
     for a,b in zip(ordered,ordered[1:]):
         dt=b.timestamp_s-a.timestamp_s
         if dt<=0 or dt>max_sample_gap_s: continue
         if a.distance_m<=target<=b.distance_m and b.distance_m>a.distance_m:
             ratio=(target-a.distance_m)/(b.distance_m-a.distance_m)
-            speed=a.speed_kmh+ratio*(b.speed_kmh-a.speed_kmh)\n            lateral=max(a.lateral_error_m,b.lateral_error_m)\n            if speed < minimum_speed_kmh or lateral > max_lateral_error_m:\n                return None\n            return (a.timestamp_s+ratio*dt, speed, lateral)
+            speed=a.speed_kmh+ratio*(b.speed_kmh-a.speed_kmh)
+            lateral=max(a.lateral_error_m,b.lateral_error_m)
+            if speed < minimum_speed_kmh or lateral > max_lateral_error_m:
+                return None
+            return (a.timestamp_s+ratio*dt, speed, lateral)
     return None
 
 def resolve_geometric_duels_v155(circuit: str, samples: Iterable[TelemetrySampleV92],
         windows: Sequence[PassingWindowGeometryV155], driver_context: Mapping[str,DriverDuelContextV155],
-        *, race_laps: int, max_sample_gap_s: float=0.75, max_lateral_error_m: float=12.0,\n        minimum_speed_kmh: float=20.0, source: str="SIMULATION_GENERATED"):
+        *, race_laps: int, max_sample_gap_s: float=0.75, max_lateral_error_m: float=12.0,
+        minimum_speed_kmh: float=20.0, source: str="SIMULATION_GENERATED"):
     """Resolve duels from entry AND exit crossing order on the same lap."""
-    if not circuit.strip() or race_laps<1 or max_sample_gap_s<=0 or max_lateral_error_m<=0 or minimum_speed_kmh<0:\n        raise ValueError("Invalid V155 circuit, race distance or telemetry quality limits")
+    if not circuit.strip() or race_laps<1 or max_sample_gap_s<=0 or max_lateral_error_m<=0 or minimum_speed_kmh<0:
+        raise ValueError("Invalid V155 circuit, race distance or telemetry quality limits")
     if source not in {"SIMULATION_GENERATED","REAL_SYNCHRONIZED_TELEMETRY"}: raise ValueError("Unknown V155 telemetry provenance")
     by_car_lap={}
     for sample in samples:
@@ -77,9 +84,9 @@ def resolve_geometric_duels_v155(circuit: str, samples: Iterable[TelemetrySample
             crossings={}
             for (car_id,sample_lap),rows in by_car_lap.items():
                 if sample_lap!=lap: continue
-                entry=_crossing_time(rows,window.entry_distance_m,max_sample_gap_s)
-                exit_=_crossing_time(rows,window.exit_distance_m,max_sample_gap_s)
-                if entry is not None and exit_ is not None and exit_>entry: crossings[car_id]=(entry,exit_)
+                entry=_crossing_time(rows,window.entry_distance_m,max_sample_gap_s,max_lateral_error_m,minimum_speed_kmh)
+                exit_=_crossing_time(rows,window.exit_distance_m,max_sample_gap_s,max_lateral_error_m,minimum_speed_kmh)
+                if entry is not None and exit_ is not None and exit_[0]>entry[0]: crossings[car_id]=(entry[0],exit_[0])
             ordered=sorted(crossings.items(),key=lambda item:item[1][0])
             for (ahead_id,ahead_times),(behind_id,behind_times) in zip(ordered,ordered[1:]):
                 entry_gap=behind_times[0]-ahead_times[0]
