@@ -29,7 +29,11 @@ def run_case(attacker_accel, defender_accel, opportunity=OPPORTUNITY):
         if cid == "CAR-01":
             accel, distance = defender_accel, 900.0
         elif cid == "CAR-02":
-            accel, distance = attacker_accel, 870.0
+            # Keep both cases inside the V92 entry-gap threshold. The faster
+            # attacker starts farther back so the pass occurs within, not
+            # before, the measured V92/V155 window.
+            initial_gap_m = 50.0 if attacker_accel > defender_accel else 20.0
+            accel, distance = attacker_accel, 900.0 - initial_gap_m
         else:
             accel, distance = 1.0, 100.0
         cars.append(CarDynamicsV161(
