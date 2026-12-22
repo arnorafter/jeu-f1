@@ -8,6 +8,10 @@ on:
     paths:
       - "V186/audit_witness_feature_volumes_v186.py"
       - "V186/v178_witness_portions_v186.lzma.b64"
+      - "V186/projected_interval_allocation_v186.py"
+      - "V186/geometry_event_windows_v186.py"
+      - "V186/telemetry_event_window_v186.py"
+      - "V186/telemetry_geometry_pipeline_v186.py"
       - ".github/workflows/v186-witness-feature-replay.yml"
 
 permissions:
