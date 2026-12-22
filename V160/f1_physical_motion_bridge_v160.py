@@ -21,14 +21,12 @@ class VehicleMotionStateV160:
         values = (self.speed_kmh, self.throttle_pct, self.brake_pct, self.lateral_error_m)
         if not all(isfinite(float(v)) for v in values):
             raise ValueError("Motion state values must be finite")
-        if self.speed_kmh <= 0:
-            raise ValueError("Race motion speed must be positive")
+        if self.speed_kmh < 0:
+            raise ValueError("Race motion speed cannot be negative")
         if not 0 <= self.throttle_pct <= 100 or not 0 <= self.brake_pct <= 100:
             raise ValueError("Throttle and brake must be percentages in 0..100")
         if self.lateral_error_m < 0:
             raise ValueError("Lateral projection error cannot be negative")
-        if self.throttle_pct > 0 and self.brake_pct > 0:
-            raise ValueError("Throttle and brake cannot both be active in the same motion sample")
 
 @dataclass(frozen=True)
 class SynchronizedMotionFrameV160:
