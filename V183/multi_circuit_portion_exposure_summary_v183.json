@@ -1,0 +1,1337 @@
+{
+  "version": "V183",
+  "method": "Generalized V147 pipeline: V137 alignment, V138 projection, V140 distance-based portion timing, V145 GPS/car_data interpolation and physical interval splitting; max car_data gap 0.75 s.",
+  "source": {
+    "raw_telemetry": "V180 artifact from GitHub Actions run 51137541833",
+    "inventory": "V180/telemetry_inventory_v180.json",
+    "centerlines": "V141/tumftm_track_centerlines_v141.json",
+    "portion_geometry": "V132/f1_detailed_portion_chrono_v132.py and portion_geometry_v132.part1-3.txt"
+  },
+  "summary": {
+    "circuits": 9,
+    "selected_laps": 54,
+    "physical_portions": 698,
+    "all_laps_time_conserved": true,
+    "all_circuits_six_distinct_reference_drivers": true,
+    "all_laps_mean_projection_error_under_10m": true,
+    "max_alignment_rmse_m": 10.9716453950437,
+    "max_gps_mean_projection_error_m": 5.959218283431483,
+    "max_gps_max_projection_error_m": 39.272074539338405,
+    "min_telemetry_coverage_pct_of_official_lap": 97.34876271088085,
+    "invalid_car_data_samples_excluded": 1
+  },
+  "governance": {
+    "reference_drivers_are_instrumentation_only": true,
+    "game_driver_scores_modified": false,
+    "coefficients_modified": false,
+    "sporting_rules_modified": false,
+    "telemetry_exposures_added_to_lap_times": false
+  },
+  "circuits": {
+    "Australia": {
+      "raw_slug": "australia",
+      "track_file": "Melbourne",
+      "geometry_key": "Australia",
+      "selected_lap_count": 6,
+      "physical_portion_count": 88,
+      "alignment": {
+        "rmse_m": 10.957709164157508,
+        "sample_count": 300,
+        "direction": "forward",
+        "mirrored": false,
+        "scale": 0.9936592096186209
+      },
+      "lap_quality": {
+        "min_coverage_pct": 97.34876271088085,
+        "median_coverage_pct": 98.1624187833038,
+        "max_mean_projection_error_m": 5.959218283431483,
+        "max_projection_error_m": 30.310525127809623,
+        "invalid_car_data_samples_excluded": 0,
+        "all_time_conserved": true
+      },
+      "selected_laps": [
+        {
+          "driver_number_2024_reference": 1,
+          "lap_number": 20,
+          "official_lap_s": 75.915,
+          "coverage_pct": 98.1624187833038,
+          "mean_projection_error_m": 5.7098600377822155,
+          "max_projection_error_m": 26.2233277458491,
+          "invalid_sensor_samples_excluded": 0,
+          "time_conserved": true
+        },
+        {
+          "driver_number_2024_reference": 55,
+          "lap_number": 17,
+          "official_lap_s": 76.185,
+          "coverage_pct": 97.76333916990777,
+          "mean_projection_error_m": 5.959218283431483,
+          "max_projection_error_m": 28.068553974357094,
+          "invalid_sensor_samples_excluded": 0,
+          "time_conserved": true
+        },
+        {
+          "driver_number_2024_reference": 11,
+          "lap_number": 21,
+          "official_lap_s": 76.274,
+          "coverage_pct": 98.59191867174098,
+          "mean_projection_error_m": 5.87054304316295,
+          "max_projection_error_m": 30.06301538764323,
+          "invalid_sensor_samples_excluded": 0,
+          "time_conserved": true
+        },
+        {
+          "driver_number_2024_reference": 16,
+          "lap_number": 14,
+          "official_lap_s": 76.304,
+          "coverage_pct": 97.34876271088085,
+          "mean_projection_error_m": 5.759712012687114,
+          "max_projection_error_m": 30.310525127809623,
+          "invalid_sensor_samples_excluded": 0,
+          "time_conserved": true
+        },
+        {
+          "driver_number_2024_reference": 4,
+          "lap_number": 18,
+          "official_lap_s": 76.315,
+          "coverage_pct": 98.22446444099715,
+          "mean_projection_error_m": 5.8891807248116725,
+          "max_projection_error_m": 27.355094826358457,
+          "invalid_sensor_samples_excluded": 0,
+          "time_conserved": true
+        },
+        {
+          "driver_number_2024_reference": 81,
+          "lap_number": 17,
+          "official_lap_s": 76.572,
+          "coverage_pct": 97.89479187973015,
+          "mean_projection_error_m": 5.818133953380793,
+          "max_projection_error_m": 24.374934164666143,
+          "invalid_sensor_samples_excluded": 0,
+          "time_conserved": true
+        }
+      ],
+      "category_exposure_totals_six_laps": {
+        "straight": {
+          "duration_s": 241.26905021547896,
+          "brake_active_s": 22.924254567407072,
+          "throttle_integral_pct_s": 21745.011534064608,
+          "low_throttle_s": 18.60391171549032,
+          "speed_integral_kmh_s": 63740.31613972365,
+          "brake_active_pct_of_time": 9.501531401119733,
+          "mean_throttle_pct": 90.12764593985013,
+          "low_throttle_pct_of_time": 7.710857111127616,
+          "mean_speed_kmh": 264.187702827183
+        },
+        "fast": {
+          "duration_s": 102.10464434722643,
+          "brake_active_s": 6.282073829898571,
+          "throttle_integral_pct_s": 9058.631652473861,
+          "low_throttle_s": 9.09238050035997,
+          "speed_integral_kmh_s": 26716.874110451274,
+          "brake_active_pct_of_time": 6.152583822274698,
+          "mean_throttle_pct": 88.71909510470697,
+          "low_throttle_pct_of_time": 8.90496270614252,
+          "mean_speed_kmh": 261.66169307240733
+        },
+        "medium": {
+          "duration_s": 60.099201559807796,
+          "brake_active_s": 7.3721319417932305,
+          "throttle_integral_pct_s": 4438.765803324598,
+          "low_throttle_s": 12.43973891215884,
+          "speed_integral_kmh_s": 12879.698280744902,
+          "brake_active_pct_of_time": 12.266605463064005,
+          "mean_throttle_pct": 73.85731737063686,
+          "low_throttle_pct_of_time": 20.698675838113118,
+          "mean_speed_kmh": 214.3073110202247
+        },
+        "slow": {
+          "duration_s": 44.92910406631439,
+          "brake_active_s": 16.946539517849978,
+          "throttle_integral_pct_s": 1323.8380068973024,
+          "low_throttle_s": 32.747969173351954,
+          "speed_integral_kmh_s": 7497.648495247126,
+          "brake_active_pct_of_time": 37.71840073382557,
+          "mean_throttle_pct": 29.465043525981425,
+          "low_throttle_pct_of_time": 72.88809749025188,
+          "mean_speed_kmh": 166.8773204153094
+        }
+      },
+      "comparison_summary": {
+        "driver_count": 6,
+        "distinct_physical_portions_compared": 80,
+        "interpretation": "dominant_signature ranks observable differences; it is not a causal time-loss estimate.",
+        "production_chronos_modified": false
+      },
+      "conclusion": {
+        "all_six_laps_have_time_conserved_exposures": true,
+        "invalid_car_data_samples_excluded": 0,
+        "no_physical_portion_double_counted": true,
+        "all_six_reference_drivers_compared_on_common_portions": true,
+        "exposure_times_added_to_lap_chrono": false,
+        "production_coefficients_changed": false,
+        "game_rules_changed": false
+      }
+    },
+    "Austria": {
+      "raw_slug": "austria",
+      "track_file": "Spielberg",
+      "geometry_key": "Autriche",
+      "selected_lap_count": 6,
+      "physical_portion_count": 58,
+      "alignment": {
+        "rmse_m": 4.27088668984793,
+        "sample_count": 300,
+        "direction": "forward",
+        "mirrored": false,
+        "scale": 0.9989783343782049
+      },
+      "lap_quality": {
+        "min_coverage_pct": 99.38656957752423,
+        "median_coverage_pct": 99.55127936531144,
+        "max_mean_projection_error_m": 3.120765846887522,
+        "max_projection_error_m": 8.991596562027086,
+        "invalid_car_data_samples_excluded": 0,
+        "all_time_conserved": true
+      },
+      "selected_laps": [
+        {
+          "driver_number_2024_reference": 1,
+          "lap_number": 17,
+          "official_lap_s": 64.314,
+          "coverage_pct": 99.88493915962026,
+          "mean_projection_error_m": 3.066737265428001,
+          "max_projection_error_m": 8.966614041913047,
+          "invalid_sensor_samples_excluded": 0,
+          "time_conserved": true
+        },
+        {
+          "driver_number_2024_reference": 4,
+          "lap_number": 19,
+          "official_lap_s": 64.718,
+          "coverage_pct": 99.38656957752423,
+          "mean_projection_error_m": 2.991035071409917,
+          "max_projection_error_m": 8.991596562027086,
+          "invalid_sensor_samples_excluded": 0,
+          "time_conserved": true
+        },
+        {
+          "driver_number_2024_reference": 81,
+          "lap_number": 16,
+          "official_lap_s": 64.786,
+          "coverage_pct": 99.7129007881835,
+          "mean_projection_error_m": 3.0495664345349556,
+          "max_projection_error_m": 8.277286060902926,
+          "invalid_sensor_samples_excluded": 0,
+          "time_conserved": true
+        },
+        {
+          "driver_number_2024_reference": 63,
+          "lap_number": 17,
+          "official_lap_s": 64.84,
+          "coverage_pct": 99.44478719783079,
+          "mean_projection_error_m": 3.0758411609737366,
+          "max_projection_error_m": 8.957094677928376,
+          "invalid_sensor_samples_excluded": 0,
+          "time_conserved": true
+        },
+        {
+          "driver_number_2024_reference": 55,
+          "lap_number": 17,
+          "official_lap_s": 64.851,
+          "coverage_pct": 99.55127936531144,
+          "mean_projection_error_m": 3.120765846887522,
+          "max_projection_error_m": 8.821110730342111,
+          "invalid_sensor_samples_excluded": 0,
+          "time_conserved": true
+        },
+        {
+          "driver_number_2024_reference": 44,
+          "lap_number": 17,
+          "official_lap_s": 64.903,
+          "coverage_pct": 99.40988857360446,
+          "mean_projection_error_m": 3.0152932722985484,
+          "max_projection_error_m": 8.91156925539073,
+          "invalid_sensor_samples_excluded": 0,
+          "time_conserved": true
+        }
+      ],
+      "category_exposure_totals_six_laps": {
+        "straight": {
+          "duration_s": 212.84924329718564,
+          "brake_active_s": 26.363872242675736,
+          "throttle_integral_pct_s": 18696.435782942015,
+          "low_throttle_s": 22.723798165391624,
+          "speed_integral_kmh_s": 57595.35277621494,
+          "brake_active_pct_of_time": 12.386171467786621,
+          "mean_throttle_pct": 87.83886422766167,
+          "low_throttle_pct_of_time": 10.67600608458075,
+          "mean_speed_kmh": 270.59223647696416
+        },
+        "fast": {
+          "duration_s": 85.6492683819227,
+          "brake_active_s": 7.298844824825479,
+          "throttle_integral_pct_s": 7548.156081174148,
+          "low_throttle_s": 8.547082640705439,
+          "speed_integral_kmh_s": 18853.95253072285,
+          "brake_active_pct_of_time": 8.521783037630696,
+          "mean_throttle_pct": 88.12866967544672,
+          "low_throttle_pct_of_time": 9.979165966243562,
+          "mean_speed_kmh": 220.12975576919467
+        },
+        "medium": {
+          "duration_s": 58.86651829355449,
+          "brake_active_s": 13.73395983766587,
+          "throttle_integral_pct_s": 3020.349764133692,
+          "low_throttle_s": 27.65718257622923,
+          "speed_integral_kmh_s": 12407.681192882053,
+          "brake_active_pct_of_time": 23.330681405646597,
+          "mean_throttle_pct": 51.30844921168713,
+          "low_throttle_pct_of_time": 46.982874778339855,
+          "mean_speed_kmh": 210.77654246523724
+        },
+        "slow": {
+          "duration_s": 29.355969983468064,
+          "brake_active_s": 10.844322793471834,
+          "throttle_integral_pct_s": 330.71193203094987,
+          "low_throttle_s": 27.51293564874061,
+          "speed_integral_kmh_s": 3478.4065160416703,
+          "brake_active_pct_of_time": 36.940774907382924,
+          "mean_throttle_pct": 11.265576719733385,
+          "low_throttle_pct_of_time": 93.72177333685323,
+          "mean_speed_kmh": 118.49060065126613
+        }
+      },
+      "comparison_summary": {
+        "driver_count": 6,
+        "distinct_physical_portions_compared": 58,
+        "interpretation": "dominant_signature ranks observable differences; it is not a causal time-loss estimate.",
+        "production_chronos_modified": false
+      },
+      "conclusion": {
+        "all_six_laps_have_time_conserved_exposures": true,
+        "invalid_car_data_samples_excluded": 0,
+        "no_physical_portion_double_counted": true,
+        "all_six_reference_drivers_compared_on_common_portions": true,
+        "exposure_times_added_to_lap_chrono": false,
+        "production_coefficients_changed": false,
+        "game_rules_changed": false
+      }
+    },
+    "Barcelona": {
+      "raw_slug": "barcelona",
+      "track_file": "Catalunya",
+      "geometry_key": "Espagne",
+      "selected_lap_count": 6,
+      "physical_portion_count": 72,
+      "alignment": {
+        "rmse_m": 10.9716453950437,
+        "sample_count": 300,
+        "direction": "forward",
+        "mirrored": false,
+        "scale": 0.9978500764378422
+      },
+      "lap_quality": {
+        "min_coverage_pct": 97.47128283497587,
+        "median_coverage_pct": 98.37121657509931,
+        "max_mean_projection_error_m": 3.90547677749874,
+        "max_projection_error_m": 39.272074539338405,
+        "invalid_car_data_samples_excluded": 0,
+        "all_time_conserved": true
+      },
+      "selected_laps": [
+        {
+          "driver_number_2024_reference": 4,
+          "lap_number": 11,
+          "official_lap_s": 71.383,
+          "coverage_pct": 98.62292122346898,
+          "mean_projection_error_m": 3.824994971472307,
+          "max_projection_error_m": 37.40227903768708,
+          "invalid_sensor_samples_excluded": 0,
+          "time_conserved": true
+        },
+        {
+          "driver_number_2024_reference": 1,
+          "lap_number": 11,
+          "official_lap_s": 71.403,
+          "coverage_pct": 98.37121657509931,
+          "mean_projection_error_m": 3.861871099565546,
+          "max_projection_error_m": 37.86846865902562,
+          "invalid_sensor_samples_excluded": 0,
+          "time_conserved": true
+        },
+        {
+          "driver_number_2024_reference": 44,
+          "lap_number": 17,
+          "official_lap_s": 71.701,
+          "coverage_pct": 98.24270231201966,
+          "mean_projection_error_m": 3.6699540008505527,
+          "max_projection_error_m": 37.47445042751209,
+          "invalid_sensor_samples_excluded": 0,
+          "time_conserved": true
+        },
+        {
+          "driver_number_2024_reference": 63,
+          "lap_number": 15,
+          "official_lap_s": 71.703,
+          "coverage_pct": 99.63460383072007,
+          "mean_projection_error_m": 3.90547677749874,
+          "max_projection_error_m": 37.79236198127121,
+          "invalid_sensor_samples_excluded": 0,
+          "time_conserved": true
+        },
+        {
+          "driver_number_2024_reference": 16,
+          "lap_number": 11,
+          "official_lap_s": 71.731,
+          "coverage_pct": 97.47668339406411,
+          "mean_projection_error_m": 3.792886139894031,
+          "max_projection_error_m": 36.62237498462473,
+          "invalid_sensor_samples_excluded": 0,
+          "time_conserved": true
+        },
+        {
+          "driver_number_2024_reference": 55,
+          "lap_number": 11,
+          "official_lap_s": 71.736,
+          "coverage_pct": 97.47128283497587,
+          "mean_projection_error_m": 3.7649173969445284,
+          "max_projection_error_m": 39.272074539338405,
+          "invalid_sensor_samples_excluded": 0,
+          "time_conserved": true
+        }
+      ],
+      "category_exposure_totals_six_laps": {
+        "straight": {
+          "duration_s": 186.69915978609578,
+          "brake_active_s": 13.64439457368688,
+          "throttle_integral_pct_s": 17396.765240927347,
+          "low_throttle_s": 9.076340035825055,
+          "speed_integral_kmh_s": 50608.57661326967,
+          "brake_active_pct_of_time": 7.308224948264085,
+          "mean_throttle_pct": 93.1807366506582,
+          "low_throttle_pct_of_time": 4.861478780206598,
+          "mean_speed_kmh": 271.07018944944764
+        },
+        "fast": {
+          "duration_s": 58.88021766198327,
+          "brake_active_s": 7.821384032762861,
+          "throttle_integral_pct_s": 5036.808990661398,
+          "low_throttle_s": 7.323655584980626,
+          "speed_integral_kmh_s": 13812.555502720887,
+          "brake_active_pct_of_time": 13.28355149375209,
+          "mean_throttle_pct": 85.54331472713756,
+          "low_throttle_pct_of_time": 12.43822777120818,
+          "mean_speed_kmh": 234.58737163669034
+        },
+        "medium": {
+          "duration_s": 109.3688577453063,
+          "brake_active_s": 16.524356453473736,
+          "throttle_integral_pct_s": 8304.584441836194,
+          "low_throttle_s": 20.795351537531705,
+          "speed_integral_kmh_s": 22866.589295372967,
+          "brake_active_pct_of_time": 15.108831521268128,
+          "mean_throttle_pct": 75.93189334733265,
+          "low_throttle_pct_of_time": 19.01396061569836,
+          "mean_speed_kmh": 209.07770060672792
+        },
+        "slow": {
+          "duration_s": 67.41676362405856,
+          "brake_active_s": 23.766864075093913,
+          "throttle_integral_pct_s": 2466.3237697885247,
+          "low_throttle_s": 43.71965184984133,
+          "speed_integral_kmh_s": 11156.884772284564,
+          "brake_active_pct_of_time": 35.253641375647994,
+          "mean_throttle_pct": 36.58324187054842,
+          "low_throttle_pct_of_time": 64.84982295151201,
+          "mean_speed_kmh": 165.49125428950558
+        }
+      },
+      "comparison_summary": {
+        "driver_count": 6,
+        "distinct_physical_portions_compared": 69,
+        "interpretation": "dominant_signature ranks observable differences; it is not a causal time-loss estimate.",
+        "production_chronos_modified": false
+      },
+      "conclusion": {
+        "all_six_laps_have_time_conserved_exposures": true,
+        "invalid_car_data_samples_excluded": 0,
+        "no_physical_portion_double_counted": true,
+        "all_six_reference_drivers_compared_on_common_portions": true,
+        "exposure_times_added_to_lap_chrono": false,
+        "production_coefficients_changed": false,
+        "game_rules_changed": false
+      }
+    },
+    "Brazil": {
+      "raw_slug": "brazil",
+      "track_file": "SaoPaulo",
+      "geometry_key": "Brazil",
+      "selected_lap_count": 6,
+      "physical_portion_count": 78,
+      "alignment": {
+        "rmse_m": 6.313185050052111,
+        "sample_count": 300,
+        "direction": "forward",
+        "mirrored": false,
+        "scale": 1.0025675569035186
+      },
+      "lap_quality": {
+        "min_coverage_pct": 97.86453715304374,
+        "median_coverage_pct": 98.43402302607765,
+        "max_mean_projection_error_m": 3.045592906641577,
+        "max_projection_error_m": 8.3897374470347,
+        "invalid_car_data_samples_excluded": 0,
+        "all_time_conserved": true
+      },
+      "selected_laps": [
+        {
+          "driver_number_2024_reference": 4,
+          "lap_number": 32,
+          "official_lap_s": 83.405,
+          "coverage_pct": 98.17157258490609,
+          "mean_projection_error_m": 2.9779175097538744,
+          "max_projection_error_m": 8.363601476492768,
+          "invalid_sensor_samples_excluded": 0,
+          "time_conserved": true
+        },
+        {
+          "driver_number_2024_reference": 63,
+          "lap_number": 28,
+          "official_lap_s": 83.578,
+          "coverage_pct": 98.44695997727673,
+          "mean_projection_error_m": 3.045592906641577,
+          "max_projection_error_m": 8.339576060537613,
+          "invalid_sensor_samples_excluded": 0,
+          "time_conserved": true
+        },
+        {
+          "driver_number_2024_reference": 22,
+          "lap_number": 29,
+          "official_lap_s": 84.111,
+          "coverage_pct": 98.63275905133422,
+          "mean_projection_error_m": 2.9904519087903365,
+          "max_projection_error_m": 8.299709056221396,
+          "invalid_sensor_samples_excluded": 0,
+          "time_conserved": true
+        },
+        {
+          "driver_number_2024_reference": 31,
+          "lap_number": 30,
+          "official_lap_s": 84.475,
+          "coverage_pct": 98.39597528733668,
+          "mean_projection_error_m": 2.984952138010237,
+          "max_projection_error_m": 8.361297442824029,
+          "invalid_sensor_samples_excluded": 0,
+          "time_conserved": true
+        },
+        {
+          "driver_number_2024_reference": 30,
+          "lap_number": 29,
+          "official_lap_s": 84.484,
+          "coverage_pct": 98.43402302607765,
+          "mean_projection_error_m": 2.961457414399349,
+          "max_projection_error_m": 8.389281041243088,
+          "invalid_sensor_samples_excluded": 0,
+          "time_conserved": true
+        },
+        {
+          "driver_number_2024_reference": 16,
+          "lap_number": 28,
+          "official_lap_s": 84.525,
+          "coverage_pct": 97.86453715304374,
+          "mean_projection_error_m": 3.027124254719977,
+          "max_projection_error_m": 8.3897374470347,
+          "invalid_sensor_samples_excluded": 0,
+          "time_conserved": true
+        }
+      ],
+      "category_exposure_totals_six_laps": {
+        "straight": {
+          "duration_s": 170.78443248220574,
+          "brake_active_s": 39.50215644996742,
+          "throttle_integral_pct_s": 12272.14292822028,
+          "low_throttle_s": 41.24455685110719,
+          "speed_integral_kmh_s": 41039.885411936935,
+          "brake_active_pct_of_time": 23.12983442099338,
+          "mean_throttle_pct": 71.85750334415832,
+          "low_throttle_pct_of_time": 24.150068159991406,
+          "mean_speed_kmh": 240.30226183649927
+        },
+        "fast": {
+          "duration_s": 106.17514860806536,
+          "brake_active_s": 17.763379518603898,
+          "throttle_integral_pct_s": 7336.3144141512075,
+          "low_throttle_s": 24.25529289762438,
+          "speed_integral_kmh_s": 20163.112621020493,
+          "brake_active_pct_of_time": 16.730261037048873,
+          "mean_throttle_pct": 69.0963423204846,
+          "low_throttle_pct_of_time": 22.844604613797436,
+          "mean_speed_kmh": 189.90425617816229
+        },
+        "medium": {
+          "duration_s": 124.03409627502995,
+          "brake_active_s": 25.572399298037826,
+          "throttle_integral_pct_s": 6197.420984835712,
+          "low_throttle_s": 56.959102149542474,
+          "speed_integral_kmh_s": 19619.966601266045,
+          "brake_active_pct_of_time": 20.617233539827836,
+          "mean_throttle_pct": 49.96546248939254,
+          "low_throttle_pct_of_time": 45.92213259106017,
+          "mean_speed_kmh": 158.18204179729133
+        },
+        "slow": {
+          "duration_s": 95.12832309055528,
+          "brake_active_s": 28.704064073448208,
+          "throttle_integral_pct_s": 987.3577337697826,
+          "low_throttle_s": 94.50204782897507,
+          "speed_integral_kmh_s": 9135.496436075657,
+          "brake_active_pct_of_time": 30.17404611045652,
+          "mean_throttle_pct": 10.379219371184432,
+          "low_throttle_pct_of_time": 99.34165215864886,
+          "mean_speed_kmh": 96.03340140222302
+        }
+      },
+      "comparison_summary": {
+        "driver_count": 6,
+        "distinct_physical_portions_compared": 76,
+        "interpretation": "dominant_signature ranks observable differences; it is not a causal time-loss estimate.",
+        "production_chronos_modified": false
+      },
+      "conclusion": {
+        "all_six_laps_have_time_conserved_exposures": true,
+        "invalid_car_data_samples_excluded": 0,
+        "no_physical_portion_double_counted": true,
+        "all_six_reference_drivers_compared_on_common_portions": true,
+        "exposure_times_added_to_lap_chrono": false,
+        "production_coefficients_changed": false,
+        "game_rules_changed": false
+      }
+    },
+    "Canada": {
+      "raw_slug": "canada",
+      "track_file": "Montreal",
+      "geometry_key": "Canada",
+      "selected_lap_count": 6,
+      "physical_portion_count": 60,
+      "alignment": {
+        "rmse_m": 4.585495455106403,
+        "sample_count": 300,
+        "direction": "forward",
+        "mirrored": false,
+        "scale": 1.0011342772121863
+      },
+      "lap_quality": {
+        "min_coverage_pct": 99.13734544334191,
+        "median_coverage_pct": 99.47484692837064,
+        "max_mean_projection_error_m": 2.4273325884699894,
+        "max_projection_error_m": 7.48262780516375,
+        "invalid_car_data_samples_excluded": 1,
+        "all_time_conserved": true
+      },
+      "selected_laps": [
+        {
+          "driver_number_2024_reference": 63,
+          "lap_number": 19,
+          "official_lap_s": 71.742,
+          "coverage_pct": 99.46893041877165,
+          "mean_projection_error_m": 2.4273325884699894,
+          "max_projection_error_m": 7.48262780516375,
+          "invalid_sensor_samples_excluded": 1,
+          "time_conserved": true
+        },
+        {
+          "driver_number_2024_reference": 44,
+          "lap_number": 19,
+          "official_lap_s": 71.979,
+          "coverage_pct": 99.47484692837064,
+          "mean_projection_error_m": 2.3578253253562726,
+          "max_projection_error_m": 7.22908708135163,
+          "invalid_sensor_samples_excluded": 0,
+          "time_conserved": true
+        },
+        {
+          "driver_number_2024_reference": 1,
+          "lap_number": 26,
+          "official_lap_s": 72.0,
+          "coverage_pct": 99.6124999390708,
+          "mean_projection_error_m": 2.3551562168663733,
+          "max_projection_error_m": 7.201669706934378,
+          "invalid_sensor_samples_excluded": 0,
+          "time_conserved": true
+        },
+        {
+          "driver_number_2024_reference": 4,
+          "lap_number": 22,
+          "official_lap_s": 72.021,
+          "coverage_pct": 99.24882989774497,
+          "mean_projection_error_m": 2.367463058915282,
+          "max_projection_error_m": 7.071595035337463,
+          "invalid_sensor_samples_excluded": 0,
+          "time_conserved": true
+        },
+        {
+          "driver_number_2024_reference": 81,
+          "lap_number": 26,
+          "official_lap_s": 72.103,
+          "coverage_pct": 99.13734544334191,
+          "mean_projection_error_m": 2.3990281481135174,
+          "max_projection_error_m": 7.451179178335775,
+          "invalid_sensor_samples_excluded": 0,
+          "time_conserved": true
+        },
+        {
+          "driver_number_2024_reference": 3,
+          "lap_number": 24,
+          "official_lap_s": 72.178,
+          "coverage_pct": 99.81019131781676,
+          "mean_projection_error_m": 2.3382504967888478,
+          "max_projection_error_m": 7.439068597251052,
+          "invalid_sensor_samples_excluded": 0,
+          "time_conserved": true
+        }
+      ],
+      "category_exposure_totals_six_laps": {
+        "straight": {
+          "duration_s": 234.71103778809442,
+          "brake_active_s": 32.15545486514406,
+          "throttle_integral_pct_s": 20321.10914564995,
+          "low_throttle_s": 29.0755923790411,
+          "speed_integral_kmh_s": 61561.54965565324,
+          "brake_active_pct_of_time": 13.700018187544789,
+          "mean_throttle_pct": 86.57926502798978,
+          "low_throttle_pct_of_time": 12.387824898670335,
+          "mean_speed_kmh": 262.28655556980334
+        },
+        "fast": {
+          "duration_s": 56.962178833000834,
+          "brake_active_s": 7.8448797007103535,
+          "throttle_integral_pct_s": 4825.63412558969,
+          "low_throttle_s": 7.904242361335711,
+          "speed_integral_kmh_s": 12135.223170416122,
+          "brake_active_pct_of_time": 13.772085024538159,
+          "mean_throttle_pct": 84.71645966593496,
+          "low_throttle_pct_of_time": 13.876299192327272,
+          "mean_speed_kmh": 213.04001038994008
+        },
+        "medium": {
+          "duration_s": 51.75205843053397,
+          "brake_active_s": 9.323723753007604,
+          "throttle_integral_pct_s": 3526.0898184151097,
+          "low_throttle_s": 13.498313607577204,
+          "speed_integral_kmh_s": 8800.840136366083,
+          "brake_active_pct_of_time": 18.01614087587009,
+          "mean_throttle_pct": 68.13429118279669,
+          "low_throttle_pct_of_time": 26.082660317165534,
+          "mean_speed_kmh": 170.05777940561188
+        },
+        "slow": {
+          "duration_s": 86.25972489115037,
+          "brake_active_s": 27.578441833725872,
+          "throttle_integral_pct_s": 2377.194877440625,
+          "low_throttle_s": 61.759852044959786,
+          "speed_integral_kmh_s": 10160.334000517181,
+          "brake_active_pct_of_time": 31.97140017375041,
+          "mean_throttle_pct": 27.558572444328632,
+          "low_throttle_pct_of_time": 71.59755276624573,
+          "mean_speed_kmh": 117.78769307852916
+        }
+      },
+      "comparison_summary": {
+        "driver_count": 6,
+        "distinct_physical_portions_compared": 60,
+        "interpretation": "dominant_signature ranks observable differences; it is not a causal time-loss estimate.",
+        "production_chronos_modified": false
+      },
+      "conclusion": {
+        "all_six_laps_have_time_conserved_exposures": true,
+        "invalid_car_data_samples_excluded": 1,
+        "no_physical_portion_double_counted": true,
+        "all_six_reference_drivers_compared_on_common_portions": true,
+        "exposure_times_added_to_lap_chrono": false,
+        "production_coefficients_changed": false,
+        "game_rules_changed": false
+      }
+    },
+    "China": {
+      "raw_slug": "china",
+      "track_file": "Shanghai",
+      "geometry_key": "Chine",
+      "selected_lap_count": 6,
+      "physical_portion_count": 66,
+      "alignment": {
+        "rmse_m": 8.147978916031944,
+        "sample_count": 300,
+        "direction": "forward",
+        "mirrored": false,
+        "scale": 0.99880707856122
+      },
+      "lap_quality": {
+        "min_coverage_pct": 99.59353934056644,
+        "median_coverage_pct": 99.80781552324737,
+        "max_mean_projection_error_m": 3.705057692687214,
+        "max_projection_error_m": 18.11059299793949,
+        "invalid_car_data_samples_excluded": 0,
+        "all_time_conserved": true
+      },
+      "selected_laps": [
+        {
+          "driver_number_2024_reference": 1,
+          "lap_number": 17,
+          "official_lap_s": 93.66,
+          "coverage_pct": 99.80781552324737,
+          "mean_projection_error_m": 3.521634266365718,
+          "max_projection_error_m": 18.03070029803144,
+          "invalid_sensor_samples_excluded": 0,
+          "time_conserved": true
+        },
+        {
+          "driver_number_2024_reference": 11,
+          "lap_number": 18,
+          "official_lap_s": 93.982,
+          "coverage_pct": 99.59353934056644,
+          "mean_projection_error_m": 3.641731168797706,
+          "max_projection_error_m": 17.954775478982178,
+          "invalid_sensor_samples_excluded": 0,
+          "time_conserved": true
+        },
+        {
+          "driver_number_2024_reference": 14,
+          "lap_number": 14,
+          "official_lap_s": 94.148,
+          "coverage_pct": 99.67391749340408,
+          "mean_projection_error_m": 3.705057692687214,
+          "max_projection_error_m": 18.079867154459645,
+          "invalid_sensor_samples_excluded": 0,
+          "time_conserved": true
+        },
+        {
+          "driver_number_2024_reference": 4,
+          "lap_number": 14,
+          "official_lap_s": 94.165,
+          "coverage_pct": 99.82477565974618,
+          "mean_projection_error_m": 3.5772983354398016,
+          "max_projection_error_m": 18.11059299793949,
+          "invalid_sensor_samples_excluded": 0,
+          "time_conserved": true
+        },
+        {
+          "driver_number_2024_reference": 81,
+          "lap_number": 15,
+          "official_lap_s": 94.273,
+          "coverage_pct": 99.92256536620636,
+          "mean_projection_error_m": 3.6415489989024663,
+          "max_projection_error_m": 18.094584243482764,
+          "invalid_sensor_samples_excluded": 0,
+          "time_conserved": true
+        },
+        {
+          "driver_number_2024_reference": 16,
+          "lap_number": 19,
+          "official_lap_s": 94.289,
+          "coverage_pct": 99.69349552970124,
+          "mean_projection_error_m": 3.6051921639827276,
+          "max_projection_error_m": 18.04181543151935,
+          "invalid_sensor_samples_excluded": 0,
+          "time_conserved": true
+        }
+      ],
+      "category_exposure_totals_six_laps": {
+        "straight": {
+          "duration_s": 261.98027515094543,
+          "brake_active_s": 35.878633238401015,
+          "throttle_integral_pct_s": 22515.884136775567,
+          "low_throttle_s": 34.60360254606532,
+          "speed_integral_kmh_s": 69052.5515628192,
+          "brake_active_pct_of_time": 13.69516587373946,
+          "mean_throttle_pct": 85.9449594966742,
+          "low_throttle_pct_of_time": 13.20847629697607,
+          "mean_speed_kmh": 263.5792008502668
+        },
+        "fast": {
+          "duration_s": 56.89478123392191,
+          "brake_active_s": 9.444542510396428,
+          "throttle_integral_pct_s": 4301.672750725409,
+          "low_throttle_s": 9.863800534485165,
+          "speed_integral_kmh_s": 10211.092741912677,
+          "brake_active_pct_of_time": 16.600015512082475,
+          "mean_throttle_pct": 75.60751016932741,
+          "low_throttle_pct_of_time": 17.336916182048963,
+          "mean_speed_kmh": 179.47327541220247
+        },
+        "medium": {
+          "duration_s": 136.28675226504106,
+          "brake_active_s": 32.01925159899266,
+          "throttle_integral_pct_s": 8286.013705990186,
+          "low_throttle_s": 49.829632485002605,
+          "speed_integral_kmh_s": 25815.513572387288,
+          "brake_active_pct_of_time": 23.494030833403258,
+          "mean_throttle_pct": 60.79837965377676,
+          "low_throttle_pct_of_time": 36.56234495051829,
+          "mean_speed_kmh": 189.42056467955933
+        },
+        "slow": {
+          "duration_s": 107.95919140158999,
+          "brake_active_s": 26.896572376597998,
+          "throttle_integral_pct_s": 1993.928440317537,
+          "low_throttle_s": 98.66396392327749,
+          "speed_integral_kmh_s": 11211.981660096075,
+          "brake_active_pct_of_time": 24.913647487917245,
+          "mean_throttle_pct": 18.46927912696622,
+          "low_throttle_pct_of_time": 91.39005455891586,
+          "mean_speed_kmh": 103.85388695983646
+        }
+      },
+      "comparison_summary": {
+        "driver_count": 6,
+        "distinct_physical_portions_compared": 66,
+        "interpretation": "dominant_signature ranks observable differences; it is not a causal time-loss estimate.",
+        "production_chronos_modified": false
+      },
+      "conclusion": {
+        "all_six_laps_have_time_conserved_exposures": true,
+        "invalid_car_data_samples_excluded": 0,
+        "no_physical_portion_double_counted": true,
+        "all_six_reference_drivers_compared_on_common_portions": true,
+        "exposure_times_added_to_lap_chrono": false,
+        "production_coefficients_changed": false,
+        "game_rules_changed": false
+      }
+    },
+    "Japan": {
+      "raw_slug": "japan",
+      "track_file": "Suzuka",
+      "geometry_key": "Japon",
+      "selected_lap_count": 6,
+      "physical_portion_count": 96,
+      "alignment": {
+        "rmse_m": 3.3129199868763926,
+        "sample_count": 300,
+        "direction": "forward",
+        "mirrored": false,
+        "scale": 1.0008028022654618
+      },
+      "lap_quality": {
+        "min_coverage_pct": 97.78647286108894,
+        "median_coverage_pct": 99.32310611997298,
+        "max_mean_projection_error_m": 1.5019978400432963,
+        "max_projection_error_m": 4.828034528589741,
+        "invalid_car_data_samples_excluded": 0,
+        "all_time_conserved": true
+      },
+      "selected_laps": [
+        {
+          "driver_number_2024_reference": 1,
+          "lap_number": 11,
+          "official_lap_s": 88.197,
+          "coverage_pct": 99.32310611997298,
+          "mean_projection_error_m": 1.440757822660794,
+          "max_projection_error_m": 4.828034528589741,
+          "invalid_sensor_samples_excluded": 0,
+          "time_conserved": true
+        },
+        {
+          "driver_number_2024_reference": 11,
+          "lap_number": 11,
+          "official_lap_s": 88.263,
+          "coverage_pct": 99.61252167251814,
+          "mean_projection_error_m": 1.4734819650699036,
+          "max_projection_error_m": 4.79281013529906,
+          "invalid_sensor_samples_excluded": 0,
+          "time_conserved": true
+        },
+        {
+          "driver_number_2024_reference": 4,
+          "lap_number": 9,
+          "official_lap_s": 88.489,
+          "coverage_pct": 98.76933866962834,
+          "mean_projection_error_m": 1.4528873364704937,
+          "max_projection_error_m": 4.798397794258207,
+          "invalid_sensor_samples_excluded": 0,
+          "time_conserved": true
+        },
+        {
+          "driver_number_2024_reference": 55,
+          "lap_number": 8,
+          "official_lap_s": 88.682,
+          "coverage_pct": 97.78647286108894,
+          "mean_projection_error_m": 1.4735319056594065,
+          "max_projection_error_m": 4.758025943148746,
+          "invalid_sensor_samples_excluded": 0,
+          "time_conserved": true
+        },
+        {
+          "driver_number_2024_reference": 14,
+          "lap_number": 11,
+          "official_lap_s": 88.686,
+          "coverage_pct": 99.85905341172098,
+          "mean_projection_error_m": 1.5019978400432963,
+          "max_projection_error_m": 4.595753704922803,
+          "invalid_sensor_samples_excluded": 0,
+          "time_conserved": true
+        },
+        {
+          "driver_number_2024_reference": 81,
+          "lap_number": 8,
+          "official_lap_s": 88.76,
+          "coverage_pct": 98.64803959303688,
+          "mean_projection_error_m": 1.4942170512419766,
+          "max_projection_error_m": 4.695215333569343,
+          "invalid_sensor_samples_excluded": 0,
+          "time_conserved": true
+        }
+      ],
+      "category_exposure_totals_six_laps": {
+        "straight": {
+          "duration_s": 208.24990137087923,
+          "brake_active_s": 14.123271540103048,
+          "throttle_integral_pct_s": 19322.492461717982,
+          "low_throttle_s": 13.284528719811135,
+          "speed_integral_kmh_s": 56039.695298688945,
+          "brake_active_pct_of_time": 6.781886304450363,
+          "mean_throttle_pct": 92.78512179127475,
+          "low_throttle_pct_of_time": 6.379128456897693,
+          "mean_speed_kmh": 269.09830415182756
+        },
+        "fast": {
+          "duration_s": 134.86634566882756,
+          "brake_active_s": 13.629052326309267,
+          "throttle_integral_pct_s": 11807.375147976392,
+          "low_throttle_s": 13.266384840378695,
+          "speed_integral_kmh_s": 33123.94572872438,
+          "brake_active_pct_of_time": 10.105599183191503,
+          "mean_throttle_pct": 87.54871416899005,
+          "low_throttle_pct_of_time": 9.836690372670958,
+          "mean_speed_kmh": 245.60571849453254
+        },
+        "medium": {
+          "duration_s": 130.505709556488,
+          "brake_active_s": 23.48943460481997,
+          "throttle_integral_pct_s": 7962.709121650883,
+          "low_throttle_s": 48.0322359097375,
+          "speed_integral_kmh_s": 27959.237261596696,
+          "brake_active_pct_of_time": 17.998779275364058,
+          "mean_throttle_pct": 61.014258676585406,
+          "low_throttle_pct_of_time": 36.80470078510034,
+          "mean_speed_kmh": 214.23765562911896
+        },
+        "slow": {
+          "duration_s": 52.13904332178919,
+          "brake_active_s": 14.658741707104816,
+          "throttle_integral_pct_s": 1107.5827448157393,
+          "low_throttle_s": 44.49285074369568,
+          "speed_integral_kmh_s": 6393.526174877184,
+          "brake_active_pct_of_time": 28.114711688579927,
+          "mean_throttle_pct": 21.242866655224464,
+          "low_throttle_pct_of_time": 85.33499640393647,
+          "mean_speed_kmh": 122.6245394534367
+        }
+      },
+      "comparison_summary": {
+        "driver_count": 6,
+        "distinct_physical_portions_compared": 93,
+        "interpretation": "dominant_signature ranks observable differences; it is not a causal time-loss estimate.",
+        "production_chronos_modified": false
+      },
+      "conclusion": {
+        "all_six_laps_have_time_conserved_exposures": true,
+        "invalid_car_data_samples_excluded": 0,
+        "no_physical_portion_double_counted": true,
+        "all_six_reference_drivers_compared_on_common_portions": true,
+        "exposure_times_added_to_lap_chrono": false,
+        "production_coefficients_changed": false,
+        "game_rules_changed": false
+      }
+    },
+    "Mexico": {
+      "raw_slug": "mexico",
+      "track_file": "MexicoCity",
+      "geometry_key": "Mexico",
+      "selected_lap_count": 6,
+      "physical_portion_count": 82,
+      "alignment": {
+        "rmse_m": 5.536926210768155,
+        "sample_count": 300,
+        "direction": "forward",
+        "mirrored": false,
+        "scale": 0.9994887821673343
+      },
+      "lap_quality": {
+        "min_coverage_pct": 99.54441301007633,
+        "median_coverage_pct": 99.77550511349463,
+        "max_mean_projection_error_m": 3.0954049118771345,
+        "max_projection_error_m": 9.826283791811987,
+        "invalid_car_data_samples_excluded": 0,
+        "all_time_conserved": true
+      },
+      "selected_laps": [
+        {
+          "driver_number_2024_reference": 55,
+          "lap_number": 20,
+          "official_lap_s": 75.946,
+          "coverage_pct": 99.54441301007633,
+          "mean_projection_error_m": 3.04681297327204,
+          "max_projection_error_m": 9.412999658447118,
+          "invalid_sensor_samples_excluded": 0,
+          "time_conserved": true
+        },
+        {
+          "driver_number_2024_reference": 1,
+          "lap_number": 17,
+          "official_lap_s": 76.171,
+          "coverage_pct": 99.77550511349463,
+          "mean_projection_error_m": 3.0328296571275817,
+          "max_projection_error_m": 9.137677860083256,
+          "invalid_sensor_samples_excluded": 0,
+          "time_conserved": true
+        },
+        {
+          "driver_number_2024_reference": 4,
+          "lap_number": 14,
+          "official_lap_s": 76.26,
+          "coverage_pct": 99.6590611067401,
+          "mean_projection_error_m": 3.0919107790520344,
+          "max_projection_error_m": 9.116384543625763,
+          "invalid_sensor_samples_excluded": 0,
+          "time_conserved": true
+        },
+        {
+          "driver_number_2024_reference": 16,
+          "lap_number": 20,
+          "official_lap_s": 76.265,
+          "coverage_pct": 99.86363340110331,
+          "mean_projection_error_m": 3.001941311791117,
+          "max_projection_error_m": 9.006357671443999,
+          "invalid_sensor_samples_excluded": 0,
+          "time_conserved": true
+        },
+        {
+          "driver_number_2024_reference": 63,
+          "lap_number": 18,
+          "official_lap_s": 76.356,
+          "coverage_pct": 99.74330777650832,
+          "mean_projection_error_m": 3.0954049118771345,
+          "max_projection_error_m": 9.826283791811987,
+          "invalid_sensor_samples_excluded": 0,
+          "time_conserved": true
+        },
+        {
+          "driver_number_2024_reference": 44,
+          "lap_number": 15,
+          "official_lap_s": 76.651,
+          "coverage_pct": 99.93476937100873,
+          "mean_projection_error_m": 3.0870688441398166,
+          "max_projection_error_m": 8.69048400302172,
+          "invalid_sensor_samples_excluded": 0,
+          "time_conserved": true
+        }
+      ],
+      "category_exposure_totals_six_laps": {
+        "straight": {
+          "duration_s": 216.7305750323236,
+          "brake_active_s": 36.9271623020214,
+          "throttle_integral_pct_s": 17700.402973845714,
+          "low_throttle_s": 32.930675679426926,
+          "speed_integral_kmh_s": 56651.79357966554,
+          "brake_active_pct_of_time": 17.03828003802141,
+          "mean_throttle_pct": 81.6700780275503,
+          "low_throttle_pct_of_time": 15.1942916565951,
+          "mean_speed_kmh": 261.39271568497605
+        },
+        "fast": {
+          "duration_s": 67.30470367878259,
+          "brake_active_s": 11.984209112723967,
+          "throttle_integral_pct_s": 4869.658091757708,
+          "low_throttle_s": 15.812766431313456,
+          "speed_integral_kmh_s": 12061.733826396108,
+          "brake_active_pct_of_time": 17.8059013080566,
+          "mean_throttle_pct": 72.35241856198586,
+          "low_throttle_pct_of_time": 23.494296188838785,
+          "mean_speed_kmh": 179.2108599714183
+        },
+        "medium": {
+          "duration_s": 78.59571311648385,
+          "brake_active_s": 16.50266072684508,
+          "throttle_integral_pct_s": 4501.584703682356,
+          "low_throttle_s": 29.437414019567242,
+          "speed_integral_kmh_s": 12505.491811667964,
+          "brake_active_pct_of_time": 20.99689674217611,
+          "mean_throttle_pct": 57.27519383927112,
+          "low_throttle_pct_of_time": 37.454223458649864,
+          "mean_speed_kmh": 159.1116272860077
+        },
+        "slow": {
+          "duration_s": 93.89100824679645,
+          "brake_active_s": 32.97096868333784,
+          "throttle_integral_pct_s": 1673.3187454465815,
+          "low_throttle_s": 83.34614358168272,
+          "speed_integral_kmh_s": 10028.731270313236,
+          "brake_active_pct_of_time": 35.1162153852606,
+          "mean_throttle_pct": 17.82192753802572,
+          "low_throttle_pct_of_time": 88.76903671393526,
+          "mean_speed_kmh": 106.81247818696649
+        }
+      },
+      "comparison_summary": {
+        "driver_count": 6,
+        "distinct_physical_portions_compared": 82,
+        "interpretation": "dominant_signature ranks observable differences; it is not a causal time-loss estimate.",
+        "production_chronos_modified": false
+      },
+      "conclusion": {
+        "all_six_laps_have_time_conserved_exposures": true,
+        "invalid_car_data_samples_excluded": 0,
+        "no_physical_portion_double_counted": true,
+        "all_six_reference_drivers_compared_on_common_portions": true,
+        "exposure_times_added_to_lap_chrono": false,
+        "production_coefficients_changed": false,
+        "game_rules_changed": false
+      }
+    },
+    "Austin": {
+      "raw_slug": "austin",
+      "track_file": "Austin",
+      "geometry_key": "États-Unis",
+      "selected_lap_count": 6,
+      "physical_portion_count": 98,
+      "alignment": {
+        "rmse_m": 4.9942931763804035,
+        "sample_count": 300,
+        "direction": "forward",
+        "mirrored": false,
+        "scale": 1.00055358370018
+      },
+      "lap_quality": {
+        "min_coverage_pct": 98.26403069147915,
+        "median_coverage_pct": 98.59064024196253,
+        "max_mean_projection_error_m": 2.8920031846485323,
+        "max_projection_error_m": 9.346935911549904,
+        "invalid_car_data_samples_excluded": 0,
+        "all_time_conserved": true
+      },
+      "selected_laps": [
+        {
+          "driver_number_2024_reference": 4,
+          "lap_number": 13,
+          "official_lap_s": 92.33,
+          "coverage_pct": 98.43062931004188,
+          "mean_projection_error_m": 2.792615764456135,
+          "max_projection_error_m": 8.310689343822826,
+          "invalid_sensor_samples_excluded": 0,
+          "time_conserved": true
+        },
+        {
+          "driver_number_2024_reference": 1,
+          "lap_number": 14,
+          "official_lap_s": 92.361,
+          "coverage_pct": 99.6091423869382,
+          "mean_projection_error_m": 2.8526878682073127,
+          "max_projection_error_m": 8.2620143549061,
+          "invalid_sensor_samples_excluded": 0,
+          "time_conserved": true
+        },
+        {
+          "driver_number_2024_reference": 55,
+          "lap_number": 16,
+          "official_lap_s": 92.652,
+          "coverage_pct": 98.47601753995399,
+          "mean_projection_error_m": 2.8150727836273077,
+          "max_projection_error_m": 8.543559052714109,
+          "invalid_sensor_samples_excluded": 0,
+          "time_conserved": true
+        },
+        {
+          "driver_number_2024_reference": 16,
+          "lap_number": 17,
+          "official_lap_s": 92.74,
+          "coverage_pct": 98.59930988218807,
+          "mean_projection_error_m": 2.8477738052245143,
+          "max_projection_error_m": 9.237702354127283,
+          "invalid_sensor_samples_excluded": 0,
+          "time_conserved": true
+        },
+        {
+          "driver_number_2024_reference": 81,
+          "lap_number": 16,
+          "official_lap_s": 92.95,
+          "coverage_pct": 98.59064024196253,
+          "mean_projection_error_m": 2.8920031846485323,
+          "max_projection_error_m": 9.346935911549904,
+          "invalid_sensor_samples_excluded": 0,
+          "time_conserved": true
+        },
+        {
+          "driver_number_2024_reference": 63,
+          "lap_number": 12,
+          "official_lap_s": 92.974,
+          "coverage_pct": 98.26403069147915,
+          "mean_projection_error_m": 2.8465739926102205,
+          "max_projection_error_m": 9.218861077765277,
+          "invalid_sensor_samples_excluded": 0,
+          "time_conserved": true
+        }
+      ],
+      "category_exposure_totals_six_laps": {
+        "straight": {
+          "duration_s": 271.6131178695851,
+          "brake_active_s": 26.037639897140348,
+          "throttle_integral_pct_s": 24524.851536803795,
+          "low_throttle_s": 19.620446957824893,
+          "speed_integral_kmh_s": 65712.80187610586,
+          "brake_active_pct_of_time": 9.586296899563704,
+          "mean_throttle_pct": 90.29332503954905,
+          "low_throttle_pct_of_time": 7.223674287795496,
+          "mean_speed_kmh": 241.9353026522741
+        },
+        "fast": {
+          "duration_s": 82.48031060561996,
+          "brake_active_s": 21.011389948969825,
+          "throttle_integral_pct_s": 5458.721187383992,
+          "low_throttle_s": 22.531532747537504,
+          "speed_integral_kmh_s": 16704.937302623373,
+          "brake_active_pct_of_time": 25.47443116386394,
+          "mean_throttle_pct": 66.18211240116318,
+          "low_throttle_pct_of_time": 27.317468353474254,
+          "mean_speed_kmh": 202.53242476859864
+        },
+        "medium": {
+          "duration_s": 114.45833194289376,
+          "brake_active_s": 24.5751435594709,
+          "throttle_integral_pct_s": 7495.411903319006,
+          "low_throttle_s": 37.28711896105484,
+          "speed_integral_kmh_s": 23595.23806640057,
+          "brake_active_pct_of_time": 21.470820989888335,
+          "mean_throttle_pct": 65.4859438896826,
+          "low_throttle_pct_of_time": 32.577024606350506,
+          "mean_speed_kmh": 206.146967773153
+        },
+        "slow": {
+          "duration_s": 80.01023937972217,
+          "brake_active_s": 30.118325945920407,
+          "throttle_integral_pct_s": 1686.6413534664505,
+          "low_throttle_s": 66.2029017703656,
+          "speed_integral_kmh_s": 10073.872178397925,
+          "brake_active_pct_of_time": 37.643089408820856,
+          "mean_throttle_pct": 21.08031880096979,
+          "low_throttle_pct_of_time": 82.74303674579943,
+          "mean_speed_kmh": 125.9072870734474
+        }
+      },
+      "comparison_summary": {
+        "driver_count": 6,
+        "distinct_physical_portions_compared": 96,
+        "interpretation": "dominant_signature ranks observable differences; it is not a causal time-loss estimate.",
+        "production_chronos_modified": false
+      },
+      "conclusion": {
+        "all_six_laps_have_time_conserved_exposures": true,
+        "invalid_car_data_samples_excluded": 0,
+        "no_physical_portion_double_counted": true,
+        "all_six_reference_drivers_compared_on_common_portions": true,
+        "exposure_times_added_to_lap_chrono": false,
+        "production_coefficients_changed": false,
+        "game_rules_changed": false
+      }
+    }
+  }
+}
