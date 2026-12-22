@@ -1,0 +1,213 @@
+{
+  "version": "V181",
+  "source_run_id": 51145620029,
+  "source_artifact": "v180-openf1-qualifying-raw",
+  "artifact_sha256": "0094b6dd006b874685969ee534d69a0508d5c911b171ef2fdd7922a181192dc6",
+  "coordinate_scale_note": "OpenF1 documents x/y as arbitrary-origin Cartesian coordinates but does not state units. 0.1 m per coordinate unit is an empirical working hypothesis only; sampled lap paths fall 0.93–2.52% below reference lengths.",
+  "coverage_rule": "Usable time-span share counts adjacent sample intervals <=0.75 s; larger gaps are excluded, not bridged.",
+  "totals": {
+    "circuits": 12,
+    "laps": 72,
+    "location_samples": 22087,
+    "car_data_samples": 21701
+  },
+  "geometry_gate": {
+    "pass_under_1pct": [
+      "Mexico",
+      "Canada",
+      "Brazil",
+      "Australia",
+      "Barcelona",
+      "Austria",
+      "Japan",
+      "Austin",
+      "China"
+    ],
+    "already_in_v178": [
+      "Canada",
+      "Austria",
+      "Japan"
+    ],
+    "new_candidates": [
+      "Mexico",
+      "Brazil",
+      "Australia",
+      "Barcelona",
+      "Austin",
+      "China"
+    ],
+    "hold": [
+      "Zandvoort"
+    ],
+    "exclude": [
+      "Abu Dhabi",
+      "Imola"
+    ],
+    "potential_total_if_alignment_passes": 13
+  },
+  "circuits": [
+    {
+      "circuit": "Abu Dhabi",
+      "laps": 6,
+      "location_samples": 1956,
+      "car_data_samples": 1906,
+      "median_gps_path_m": 5215.6,
+      "reference_length_m": 5281,
+      "centerline_delta_pct": 5.029,
+      "location_usable_span_pct": 99.63,
+      "car_data_usable_span_pct": 99.81,
+      "speed_correlation": 0.758,
+      "speed_mae_ms": 9.93
+    },
+    {
+      "circuit": "Austin",
+      "laps": 6,
+      "location_samples": 2164,
+      "car_data_samples": 2084,
+      "median_gps_path_m": 5409.6,
+      "reference_length_m": 5514,
+      "centerline_delta_pct": -0.117,
+      "location_usable_span_pct": 98.99,
+      "car_data_usable_span_pct": 98.95,
+      "speed_correlation": 0.807,
+      "speed_mae_ms": 8.6
+    },
+    {
+      "circuit": "Australia",
+      "laps": 6,
+      "location_samples": 1809,
+      "car_data_samples": 1735,
+      "median_gps_path_m": 5207.2,
+      "reference_length_m": 5278,
+      "centerline_delta_pct": 0.393,
+      "location_usable_span_pct": 98.5,
+      "car_data_usable_span_pct": 98.45,
+      "speed_correlation": 0.685,
+      "speed_mae_ms": 10.58
+    },
+    {
+      "circuit": "Austria",
+      "laps": 6,
+      "location_samples": 1525,
+      "car_data_samples": 1494,
+      "median_gps_path_m": 4269.2,
+      "reference_length_m": 4318,
+      "centerline_delta_pct": -0.059,
+      "location_usable_span_pct": 100,
+      "car_data_usable_span_pct": 100,
+      "speed_correlation": 0.739,
+      "speed_mae_ms": 10.09
+    },
+    {
+      "circuit": "Barcelona",
+      "laps": 6,
+      "location_samples": 1665,
+      "car_data_samples": 1629,
+      "median_gps_path_m": 4592.2,
+      "reference_length_m": 4655,
+      "centerline_delta_pct": -0.111,
+      "location_usable_span_pct": 100,
+      "car_data_usable_span_pct": 98.56,
+      "speed_correlation": 0.718,
+      "speed_mae_ms": 9.81
+    },
+    {
+      "circuit": "Brazil",
+      "laps": 6,
+      "location_samples": 1861,
+      "car_data_samples": 1944,
+      "median_gps_path_m": 4200.5,
+      "reference_length_m": 4309,
+      "centerline_delta_pct": -0.102,
+      "location_usable_span_pct": 98.91,
+      "car_data_usable_span_pct": 98.79,
+      "speed_correlation": 0.791,
+      "speed_mae_ms": 10.08
+    },
+    {
+      "circuit": "Canada",
+      "laps": 6,
+      "location_samples": 1675,
+      "car_data_samples": 1642,
+      "median_gps_path_m": 4277.7,
+      "reference_length_m": 4361,
+      "centerline_delta_pct": -0.08,
+      "location_usable_span_pct": 99.56,
+      "car_data_usable_span_pct": 100,
+      "speed_correlation": 0.798,
+      "speed_mae_ms": 9.36
+    },
+    {
+      "circuit": "China",
+      "laps": 6,
+      "location_samples": 2153,
+      "car_data_samples": 2186,
+      "median_gps_path_m": 5355,
+      "reference_length_m": 5451,
+      "centerline_delta_pct": -0.106,
+      "location_usable_span_pct": 100,
+      "car_data_usable_span_pct": 100,
+      "speed_correlation": 0.787,
+      "speed_mae_ms": 11.18
+    },
+    {
+      "circuit": "Imola",
+      "laps": 6,
+      "location_samples": 1786,
+      "car_data_samples": 1716,
+      "median_gps_path_m": 4850,
+      "reference_length_m": 4909,
+      "centerline_delta_pct": -0.333,
+      "location_usable_span_pct": 98.11,
+      "car_data_usable_span_pct": 97.95,
+      "speed_correlation": 0.749,
+      "speed_mae_ms": 9.14
+    },
+    {
+      "circuit": "Japan",
+      "laps": 6,
+      "location_samples": 2085,
+      "car_data_samples": 2057,
+      "median_gps_path_m": 5753.2,
+      "reference_length_m": 5807,
+      "centerline_delta_pct": -0.071,
+      "location_usable_span_pct": 99.3,
+      "car_data_usable_span_pct": 99.33,
+      "speed_correlation": 0.737,
+      "speed_mae_ms": 9.86
+    },
+    {
+      "circuit": "Mexico",
+      "laps": 6,
+      "location_samples": 1746,
+      "car_data_samples": 1745,
+      "median_gps_path_m": 4231.2,
+      "reference_length_m": 4304,
+      "centerline_delta_pct": -0.158,
+      "location_usable_span_pct": 100,
+      "car_data_usable_span_pct": 100,
+      "speed_correlation": 0.828,
+      "speed_mae_ms": 9.6
+    },
+    {
+      "circuit": "Zandvoort",
+      "laps": 6,
+      "location_samples": 1662,
+      "car_data_samples": 1563,
+      "median_gps_path_m": 4177.2,
+      "reference_length_m": 4259,
+      "centerline_delta_pct": 1.35,
+      "location_usable_span_pct": 100,
+      "car_data_usable_span_pct": 99.58,
+      "speed_correlation": 0.745,
+      "speed_mae_ms": 9.67
+    }
+  ],
+  "limitations": [
+    "No GPS-to-centreline projection or per-segment allocation validated in V181.",
+    "GPS path is a sampled chord sum, not a precise circuit-length measurement.",
+    "Speed agreement is diagnostic only, not a driver-performance calibration.",
+    "2024 driver identities are telemetry references only, never game-pilot ratings.",
+    "Abu Dhabi centerline mismatch +5.029%; Zandvoort +1.35%; Imola only 84 coarse geometry points."
+  ]
+}
