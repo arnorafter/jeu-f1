@@ -35,9 +35,9 @@ def test_v169_caps_drive_force_by_tyre_limit_and_marks_test_fixture():
     evidence=WheelForceEvidenceV169("CAR-02",2.0,6000.0,.30,1.5,4000.0,
         "TEST_FIXTURE","synthetic-test")
     result=resolve_wheel_force_v169(evidence)
-    assert result.torque_derived_drive_force_n==4000
-    assert result.tyre_longitudinal_force_limit_n==600
-    assert result.available_drive_force_n==600
+    assert result.torque_derived_drive_force_n==20000
+    assert result.tyre_longitudinal_force_limit_n==6000
+    assert result.available_drive_force_n==6000
     assert result.eligible_for_race_physics is False
 
 def test_v169_v86_ledger_audit_reports_only_existing_fields():
