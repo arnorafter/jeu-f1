@@ -269,3 +269,12 @@ Conclusion : le moteur historique exact n'est pas récupérable dans les branche
 - Le premier classificateur V186 reçoit une zone post_corner_zone déjà construite et ne reconstruit pas les fenêtres V178 depuis les portions/rayons/abscisses curvilignes ; il n'est donc pas une reproduction V178.
 - Rapport : `V186/V186_ACCELERATION_RULES_V177_V178_CHANGE_AUDIT_08.md`.
 - Prochaine tâche : construire directement les masques 250 m / 120 m selon V178 et comparer les deux conventions d'ancrage sur les 18 tours témoins.
+
+
+### V186 — chevauchement des fenêtres d'accélération (diagnostic 09, 22/12/2026)
+
+- Audit géométrique des fenêtres V178 : après portion lente (<80 m), 250 m ; après portion moyenne (80–250 m), 120 m.
+- Approximation par portions : Canada 2 014,5 m sortie candidate / 1 762,5 m relance candidate / 1 339,3 m de portions communes ; Japon 2 344,0 / 3 222,7 / 1 934,1 m ; Autriche 1 828,0 / 1 907,7 / 1 433,5 m.
+- Les fenêtres ne sont pas géométriquement exclusives. La priorité V178 freinage→virage→accélération ne résout pas la priorité entre les deux classes d'accélération.
+- Ne pas forcer de priorité ou ventiler les intersections. Prochaine analyse : conserver les deux distances d'ancrage, accélération lissée et throttle moyen par intervalle, puis tester les affectations candidates contre les références.
+- Rapport : `V186/V186_ACCELERATION_WINDOW_OVERLAP_AUDIT_09.md`. Mesures géométriques seulement, non promues en volumes télémétriques.
