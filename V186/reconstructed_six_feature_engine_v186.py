@@ -110,9 +110,8 @@ def classify_six_features(samples: Iterable[dict[str, Any]]) -> dict[str, Any]:
         else:
             accel = (left["acceleration_mps2"] + right["acceleration_mps2"]) / 2.0
             throttle = (left["throttle_pct"] + right["throttle_pct"]) / 2.0
-            throttle_delta = max(left["throttle_delta_pct"], right["throttle_delta_pct"])
             zones = {left["post_corner_zone"], right["post_corner_zone"]}
-            if accel > 0 and "out_corner" in zones and throttle_delta >= 10.0:
+            if accel > 0 and "out_corner" in zones and throttle >= 60.0:
                 feature = "acceleration_out_corner"
             elif accel > 0 and "relaunch" in zones and throttle >= 95.0:
                 feature = "acceleration_relaunch"
