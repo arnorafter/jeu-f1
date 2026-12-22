@@ -1,0 +1,23 @@
+name: V155 geometric duel resolver
+on:
+  pull_request:
+    paths: ["V155/**","V92/f1_intralap_window_detector_v92.py",".github/workflows/v155-geometric-duels.yml"]
+  push:
+    paths: ["V155/**","V92/f1_intralap_window_detector_v92.py",".github/workflows/v155-geometric-duels.yml"]
+  workflow_dispatch:
+jobs:
+  v155-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Restore V92 detector module
+        run: |
+          mkdir -p runtime
+          cp V92/f1_intralap_window_detector_v92.py runtime/
+      - name: Run V155 tests
+        env:
+          PYTHONPATH: runtime:V92:V155
+        run: python -m unittest discover -s V155 -p "test_*.py" -v
