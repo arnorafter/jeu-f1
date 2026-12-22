@@ -25,7 +25,7 @@ class PhysicalMotionBridgeTests(unittest.TestCase):
         self.assertEqual(result.provenance, "SIMULATION_GENERATED")
 
     def test_each_car_gets_its_own_distance_and_lap_counter(self):
-        bridge = PhysicalMotionBridgeV160(IDS, 100.0)
+        bridge = PhysicalMotionBridgeV160(IDS, 100.0, {**{car: 0.0 for car in IDS}, IDS[0]: 37.5})
         bridge.push(frame(0.0))
         speeds = {car: 360.0 for car in IDS}
         speeds[IDS[0]] = 720.0
@@ -51,11 +51,18 @@ class PhysicalMotionBridgeTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "exceeds 0.75"):
             bridge.push(frame(0.8))
 
+    def test_accepts_zero_speed_and_blended_throttle_brake(self):
+        bridge = PhysicalMotionBridgeV160(IDS, 1000.0)
+        vehicles = dict(frame(0.0).vehicles)
+        vehicles[IDS[0]] = VehicleMotionStateV160(0.0, 5.0, 10.0, 0.0)
+        snapshot = bridge.push(SynchronizedMotionFrameV160(0.0, vehicles))
+        self.assertEqual(snapshot[0].speed_kmh, 0.0)
+
     def test_rejects_invalid_controls(self):
         bridge = PhysicalMotionBridgeV160(IDS, 1000.0)
         bad = dict(frame(0.0).vehicles)
-        bad[IDS[0]] = VehicleMotionStateV160(100.0, 50.0, 20.0, 0.0)
-        with self.assertRaisesRegex(ValueError, "both be active"):
+        bad[IDS[0]] = VehicleMotionStateV160(100.0, 101.0, 0.0, 0.0)
+        with self.assertRaisesRegex(ValueError, "percentages"):
             bridge.push(SynchronizedMotionFrameV160(0.0, bad))
 
     def test_does_not_infer_progress_from_lap_time(self):
