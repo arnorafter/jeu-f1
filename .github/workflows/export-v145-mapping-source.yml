@@ -1,0 +1,26 @@
+name: Export V145 mapping source for local extension
+on:
+  push:
+    branches: ["v184-source-export"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Package validated mapping modules and geometry parts
+        uses: actions/upload-artifact@v4
+        with:
+          name: v145-mapping-source
+          path: |
+            V132/f1_detailed_portion_chrono_v132.py
+            V132/portion_geometry_v132.part*.txt
+            V137/f1_gps_portion_alignment_v137.py
+            V138/f1_gps_sample_projection_v138.py
+            V140/f1_gps_portion_distance_timing_v140.py
+            V145/f1_brake_throttle_portion_analysis_v145.py
+            V141/tumftm_track_centerlines_v141.json
+          retention-days: 7
+          if-no-files-found: error
