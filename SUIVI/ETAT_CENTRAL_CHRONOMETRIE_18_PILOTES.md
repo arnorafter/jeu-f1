@@ -192,3 +192,14 @@ Conclusion : le moteur historique exact n'est pas récupérable dans les branche
 - Accélérations : écarts majeurs (sortie de virage non nulle au Canada/Japon alors que V178 indique zéro ; relance fortement sous-estimée). Les zones post-corner, le mapping des portions moyennes et le lissage restent incorrects ou incomplets.
 - Rapport détaillé : `V186/V186_WITNESS_REPRODUCTION_DIAGNOSTIC_01.md` sur la branche V186.
 - Aucun volume prototype n'est promu en référence ; aucun coefficient, note, seconde pilote ou règle sportive n'a changé ; Qualifications non traitée.
+
+
+### V186 — expérience isolée de lissage du freinage (22/12/2026)
+
+- Deux méthodes candidates ont été testées sur les mêmes 18 tours : pente OLS de la vitesse sur fenêtre centrée ~1 s ; dérivée numérique de vitesse puis moyenne centrée ~1 s.
+- La pente OLS sous-estime le freinage fort de 68 à 78 % sur Canada, Japon et Autriche : candidate écartée comme reproduction de V178.
+- Dérivée + moyenne centrée : plus proche pour le freinage fort, mais le freinage moyen reste surévalué (+0,8 à +1,1 km par circuit). Candidate non validée.
+- Le seuil fort/moyen 22,222222 m/s² est conservé. Aucun seuil n'a été retouché pour faire correspondre les totaux.
+- Il reste à comparer les conventions de dérivée sur timestamps irréguliers et à associer la fenêtre valide aux intervalles physiques plutôt qu'à des labels ponctuels.
+- Rapport : `V186/V186_BRAKING_SMOOTHING_EXPERIMENT_02.md` sur la branche V186.
+- Aucun changement des notes, coefficients V4, secondes pilote, règles sportives ou caractéristique Qualifications.
