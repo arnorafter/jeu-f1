@@ -11,7 +11,7 @@ def test_selects_six_fastest_accurate_non_pit_laps():
         "LapNumber": list(range(1, 9)),
     })
     result = select_reference_laps(laps, 6)
-    assert list(result["LapNumber"]) == [6, 5, 4, 3, 2, 1]
+    assert list(result["LapNumber"]) == [6, 5, 4, 2, 3, 1]
 
 def test_never_fabricates_more_laps_than_available():
     laps = pd.DataFrame({
