@@ -2,7 +2,7 @@ import unittest
 import numpy as np
 from V186.telemetry_geometry_pipeline_v186 import (
     align_closed_track, project_to_closed_centerline, unwrap_lap_distance,
-    synchronize_car_data_to_gps, split_interval_at_boundaries,
+    synchronize_car_data_to_gps, synchronize_car_data_to_gps_with_mask, split_interval_at_boundaries,
 )
 
 def track(n=500):
