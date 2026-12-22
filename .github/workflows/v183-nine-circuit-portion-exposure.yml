@@ -48,14 +48,74 @@ jobs:
           retention-days: 7
           if-no-files-found: error
 
+      - name: Compress full report and build compact summary
+        run: |
+          python - <<'PY'
+          import gzip, json
+          from pathlib import Path
+          full = Path("V183/multi_circuit_portion_exposure_v183.json")
+          report = json.loads(full.read_text(encoding="utf-8"))
+          with gzip.open("V183/multi_circuit_portion_exposure_v183.json.gz", "wt", encoding="utf-8") as out:
+              json.dump(report, out, ensure_ascii=False, separators=(",", ":"))
+          compact = {
+              "version": report["version"],
+              "method": report["method"],
+              "source": report["source"],
+              "summary": report["summary"],
+              "governance": report["governance"],
+              "circuits": {}
+          }
+          for name, circuit in report["circuits"].items():
+              laps = circuit["laps"]
+              comparison = circuit["six_reference_driver_portion_comparison"]
+              compact["circuits"][name] = {
+                  "raw_slug": circuit["raw_slug"],
+                  "track_file": circuit["track_file"],
+                  "geometry_key": circuit["geometry_key"],
+                  "selected_lap_count": circuit["selected_lap_count"],
+                  "physical_portion_count": circuit["physical_portion_count"],
+                  "alignment": circuit["alignment"],
+                  "lap_quality": {
+                      "min_coverage_pct": min(x["telemetry_coverage_pct_of_official_lap"] for x in laps),
+                      "median_coverage_pct": sorted(x["telemetry_coverage_pct_of_official_lap"] for x in laps)[len(laps)//2],
+                      "max_mean_projection_error_m": max(x["gps_mean_projection_error_m"] for x in laps),
+                      "max_projection_error_m": max(x["gps_max_projection_error_m"] for x in laps),
+                      "invalid_car_data_samples_excluded": sum(x["invalid_car_data_samples_excluded"] for x in laps),
+                      "all_time_conserved": all(x["time_conserved"] for x in laps)
+                  },
+                  "selected_laps": [{
+                      "driver_number_2024_reference": x["driver_number_2024_reference"],
+                      "lap_number": x["lap_number"],
+                      "official_lap_s": x["official_lap_s"],
+                      "coverage_pct": x["telemetry_coverage_pct_of_official_lap"],
+                      "mean_projection_error_m": x["gps_mean_projection_error_m"],
+                      "max_projection_error_m": x["gps_max_projection_error_m"],
+                      "invalid_sensor_samples_excluded": x["invalid_car_data_samples_excluded"],
+                      "time_conserved": x["time_conserved"]
+                  } for x in laps],
+                  "category_exposure_totals_six_laps": circuit["category_exposure_totals_six_laps"],
+                  "comparison_summary": {
+                      "driver_count": comparison["driver_count"],
+                      "distinct_physical_portions_compared": comparison["distinct_physical_portions_compared"],
+                      "interpretation": comparison["interpretation"],
+                      "production_chronos_modified": comparison["production_chronos_modified"]
+                  },
+                  "conclusion": circuit["conclusion"]
+              }
+          Path("V183/multi_circuit_portion_exposure_summary_v183.json").write_text(
+              json.dumps(compact, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8"
+          )
+          full.unlink()
+          PY
       - name: Commit verified V183 exposure report
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add V183/multi_circuit_portion_exposure_v183.json
+          git add V183/multi_circuit_portion_exposure_v183.json.gz V183/multi_circuit_portion_exposure_summary_v183.json
+          git rm --ignore-unmatch V183/multi_circuit_portion_exposure_v183.json
           if git diff --cached --quiet; then
             echo "No report changes to commit."
           else
-            git commit -m "V183: publish nine-circuit portion exposure audit"
+            git commit -m "V183: publish compressed nine-circuit exposure audit"
             git push origin HEAD:${GITHUB_REF_NAME}
           fi
