@@ -1,0 +1,19 @@
+name: V171 driver and circuit source audit
+on:
+  pull_request:
+    paths: ["V171/**", ".github/workflows/v171-driver-circuit-source-audit.yml"]
+  push:
+    paths: ["V171/**", ".github/workflows/v171-driver-circuit-source-audit.yml"]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install pytest
+      - name: Validate 18-driver and 18-circuit source contract
+        env:
+          PYTHONPATH: .
+        run: python -m pytest -q V171/test_f1_driver_circuit_source_audit_v171.py
