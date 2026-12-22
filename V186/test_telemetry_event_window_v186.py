@@ -12,6 +12,13 @@ class IntervalCenteredWindowTests(unittest.TestCase):
         self.assertTrue(result["brake_active"][2:-2].all())
         self.assertTrue(np.all(np.abs(result["acceleration_mps2"][2:-2]) < 1e-8))
 
+    def test_four_sample_4hz_window_counts_sample_support_at_edges(self):
+        t = np.arange(0, 3.84 + 1e-9, .24)
+        result = interval_centered_signals(t, np.full(len(t), 180.0),
+                                           np.ones(len(t)))
+        self.assertTrue(result["window_valid"].all())
+        self.assertTrue(result["brake_active"].all())
+
     def test_linear_speed_ramp_recovers_acceleration(self):
         t = np.arange(0, 3.01, .2)
         speed_kmh = (50.0 + 8.0*t) * 3.6
