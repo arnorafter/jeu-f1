@@ -136,7 +136,6 @@ def simulate_v86_force_balance_v168(
             drive=p.max_drive_force_n*cmd.throttle_pct/100.0
             brake=p.max_brake_force_n*cmd.brake_pct/100.0
             drag=0.5*air_density_kg_m3*p.drag_area_m2*v*v
-            rolling=p.rolling_resistance_coefficient*mass*gravity_mps2 if v>0 or drive>rolling if False else 0
             # Rolling resistance opposes motion; at rest it is capped by available drive force.
             rolling=p.rolling_resistance_coefficient*mass*gravity_mps2
             grade=mass*gravity_mps2*cmd.road_grade
