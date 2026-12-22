@@ -23,7 +23,7 @@ OPPORTUNITY = PassWindowV92(
 GEOMETRY = PassingWindowGeometryV155("TEST-01", 1000.0, 1060.0, 1.5)
 
 
-def run_case(attacker_accel, defender_accel):
+def run_case(attacker_accel, defender_accel, opportunity=OPPORTUNITY):
     cars = []
     for cid in CAR_IDS:
         if cid == "CAR-01":
@@ -41,7 +41,7 @@ def run_case(attacker_accel, defender_accel):
         cid: DriverDuelContextV155(cid, 80.0, 70.0) for cid in CAR_IDS
     }
     return run_duel_pipeline_v163(
-        CIRCUIT, TRACK, cars, [OPPORTUNITY], [GEOMETRY], contexts,
+        CIRCUIT, TRACK, cars, [opportunity], [GEOMETRY], contexts,
         duration_s=8.0, dt_s=0.05,
     )
 
@@ -65,6 +65,16 @@ class LongitudinalDuelPipelineV163Tests(unittest.TestCase):
         self.assertEqual(len(result.detected_opportunities), 1)
         self.assertEqual(len(result.resolved_duels), 1)
         self.assertEqual(result.resolved_duels[0].outcome, "DEFENDED")
+
+    def test_no_v92_opportunity_means_no_v155_duel(self):
+        strict_window = PassWindowV92(
+            CIRCUIT, "TEST-01", 1000.0, 0.8, 0.001, 0.15,
+            True, "MODEL_ESTIMATE_NOT_EMPIRICAL",
+        )
+        result = run_case(attacker_accel=8.0, defender_accel=1.0,
+                          opportunity=strict_window)
+        self.assertEqual(result.detected_opportunities, ())
+        self.assertEqual(result.resolved_duels, ())
 
     def test_requires_context_for_all_eighteen_cars(self):
         cars = [CarDynamicsV161(cid, 3, 8, 300) for cid in CAR_IDS]
