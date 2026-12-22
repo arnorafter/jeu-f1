@@ -82,6 +82,7 @@ def classify_projected_intervals(timestamp_s: Iterable[float],
         if s1 <= s0:
             raise ValueError("projected curvilinear distance must increase within each valid interval")
         interval_distance = mean_speed / 3.6 * float(dt)
+        total_valid_distance += interval_distance
         pieces = split_interval_at_boundaries(s0, s1, interval_distance, boundaries, track_length_m)
         valid_window = bool(window_valid[i])
         if valid_window:
