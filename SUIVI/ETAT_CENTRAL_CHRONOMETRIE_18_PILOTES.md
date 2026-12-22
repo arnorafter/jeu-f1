@@ -226,3 +226,13 @@ Conclusion : le moteur historique exact n'est pas récupérable dans les branche
 - La convention « fin de portion » est la lecture la plus littérale de « après la portion », mais reste une hypothèse à confronter aux intervalles télémétriques. Aucun volume n'est validé.
 - Rapport : `V186/V186_POST_CORNER_ANCHOR_SENSITIVITY_04.md`.
 - Prochaine étape : appliquer les deux masques aux abscisses curvilignes car_data et mesurer accélération lissée/throttle par intervalle, avec journal des exclusions et de la priorité exclusive.
+
+
+### V186 — audit de cohérence freinage (diagnostic 05, 22/12/2026)
+
+- Relecture du manifeste de référence V178 : il indique un seuil numérique `22.222222` mais décrit explicitement la séparation fort/moyen comme le quartile supérieur de la calibration V177, les autres décélérations positives frein-actif étant classées moyennes.
+- Le rôle exact du champ numérique n'est pas expliqué dans le manifeste. Le code V186 qui l'utilise comme seuil direct fort/moyen n'est donc pas démontré conforme à la définition textuelle V178.
+- Les expériences de lissage et les volumes fort/moyen précédents restent exploratoires ; ne pas les présenter comme reproduction.
+- Action : retrouver la calibration V177 et identifier le sens exact de 22.222222 avant de verrouiller la classification freinage.
+- Rapport : `V186/V186_SPECIFICATION_CONTRADICTION_AUDIT_05.md`.
+- CI du commit précédent : succès. Ce succès valide les tests existants, pas la reproduction historique des volumes.
