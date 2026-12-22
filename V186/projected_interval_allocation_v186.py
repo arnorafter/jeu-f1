@@ -29,7 +29,8 @@ def classify_projected_intervals(timestamp_s: Iterable[float],
                                  portions: Iterable[dict],
                                  track_length_m: float,
                                  gps_valid: Iterable[bool] | None = None,
-                                 max_interval_gap_s: float = 0.75) -> dict:
+                                 max_interval_gap_s: float = 0.75,
+                                 overlap_policy: str = "preserve") -> dict:
     """Split each valid car_data interval over geometry and allocate it once."""
     t, speed, throttle, brake_values, rpm_values, s = (
         np.asarray(list(x), dtype=float) for x in
@@ -44,6 +45,8 @@ def classify_projected_intervals(timestamp_s: Iterable[float],
         raise ValueError("timestamps must be strictly increasing")
     if np.any((throttle < 0) | (throttle > 110)) or np.any(brake_values < 0):
         raise ValueError("throttle must be in [0,110] and brake non-negative")
+    if overlap_policy not in {"preserve", "nearest_anchor", "out_first", "relaunch_first"}:
+        raise ValueError("unknown overlap_policy")
     gps_ok = np.ones(n, dtype=bool) if gps_valid is None else np.asarray(list(gps_valid), dtype=bool)
     if len(gps_ok) != n:
         raise ValueError("gps_valid must match the telemetry sample count")
@@ -115,7 +118,18 @@ def classify_projected_intervals(timestamp_s: Iterable[float],
             elif geometry == "slow_corner":
                 feature = "slow_corner"
             elif out_candidate and relaunch_candidate:
-                ambiguous_overlap_distance += distance
+                if overlap_policy == "nearest_anchor":
+                    if (float(zones["distance_since_slow_anchor_m"][0]) <=
+                            float(zones["distance_since_medium_anchor_m"][0])):
+                        feature = "acceleration_out_corner"
+                    else:
+                        feature = "acceleration_relaunch"
+                elif overlap_policy == "out_first":
+                    feature = "acceleration_out_corner"
+                elif overlap_policy == "relaunch_first":
+                    feature = "acceleration_relaunch"
+                else:
+                    ambiguous_overlap_distance += distance
             elif out_candidate:
                 feature = "acceleration_out_corner"
             elif relaunch_candidate:
@@ -131,7 +145,8 @@ def classify_projected_intervals(timestamp_s: Iterable[float],
     if abs(sum(totals.values()) - classified_distance) > 0.01:
         raise ArithmeticError("six-feature allocation failed distance conservation")
     return {
-        "version": "V186-projected-interval-allocation-0.1",
+        "version": "V186-projected-interval-allocation-0.2",
+        "overlap_policy": overlap_policy,
         "feature_distance_m": {k: round(v, 3) for k, v in totals.items()},
         "feature_piece_count": counts,
         "valid_distance_m": round(total_valid_distance, 3),
