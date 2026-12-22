@@ -182,3 +182,13 @@ Conclusion : le moteur historique exact n'est pas récupérable dans les branche
 - Ce contrôle valide la récupération des bons tours et leur alignement géométrique uniquement. Les volumes des six caractéristiques ne sont pas recalculés ni validés. La synchronisation temporelle GPS/car_data, la projection sur portions, le lissage et l'allocation unique restent à implémenter et comparer aux références.
 - Rapport détaillé : `V186/V186_SOURCE_RECONCILIATION_18_REFERENCE_LAPS.md` sur la branche V186.
 - Aucun score pilote, seconde pilote, coefficient V4, note ou règle sportive modifié ; aucune caractéristique Qualifications traitée.
+
+
+### V186 — premier diagnostic de reproduction sur 18 tours (22/12/2026)
+
+- Un premier pipeline indépendant a été exécuté sur les 18 couples exacts récupérés : projection GPS sur les segments de centerline, abscisse curviligne, interpolation temporelle vers car_data, lissage candidat, découpage sur les portions et allocation exclusive.
+- Les catégories virage rapide/lent sont très proches des références V178 : écarts cumulés par circuit de -0,7 % à -3,7 % au Canada, -0,1 % à +0,1 % au Japon et -1,8 % à -1,8 % en Autriche. C'est un diagnostic prometteur de la projection et de l'allocation géométrique, pas une validation complète.
+- Freinage : les totaux et la séparation fort/moyen restent à réconcilier ; le seuil gelé n'a pas été modifié.
+- Accélérations : écarts majeurs (sortie de virage non nulle au Canada/Japon alors que V178 indique zéro ; relance fortement sous-estimée). Les zones post-corner, le mapping des portions moyennes et le lissage restent incorrects ou incomplets.
+- Rapport détaillé : `V186/V186_WITNESS_REPRODUCTION_DIAGNOSTIC_01.md` sur la branche V186.
+- Aucun volume prototype n'est promu en référence ; aucun coefficient, note, seconde pilote ou règle sportive n'a changé ; Qualifications non traitée.
