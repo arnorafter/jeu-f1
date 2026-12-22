@@ -1,0 +1,54 @@
+name: V169 read-only V40 V41 source audit
+on:
+  push:
+    paths:
+      - ".github/workflows/v169-source-audit.yml"
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: v169-source-audit
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Extract exact historical source files without modifying originals
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+          from hashlib import sha256
+          import json
+          archive=Path("F1_Race_Physics_V57_research_package.zip")
+          wanted={"f1_race_physics_v40.py","f1_engine_reliability_v41.py","f1_integrated_physics_v41.py"}
+          out=Path("V169/source_audit")
+          out.mkdir(parents=True,exist_ok=True)
+          with ZipFile(archive) as z:
+              bad=z.testzip()
+              if bad: raise SystemExit(f"Archive integrity failure: {bad}")
+              found={}
+              for name in z.namelist():
+                  base=Path(name).name
+                  if base in wanted:
+                      data=z.read(name)
+                      target=out/base
+                      target.write_bytes(data)
+                      found[base]={"archive_member":name,"size_bytes":len(data),"sha256":sha256(data).hexdigest()}
+              missing=sorted(wanted-found.keys())
+              if missing: raise SystemExit(f"Missing archived source modules: {missing}")
+          (out/"SOURCE_MANIFEST.json").write_text(json.dumps({
+              "archive":"F1_Race_Physics_V57_research_package.zip",
+              "policy":"Exact read-only source copies extracted from the archived package; not production imports and not modified.",
+              "files":found
+          },indent=2),encoding="utf-8")
+          PY
+      - name: Commit source audit snapshot
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add V169/source_audit
+          git commit -m "V169: preserve exact V40 V41 source audit snapshot"
+          git push origin v169-source-audit
