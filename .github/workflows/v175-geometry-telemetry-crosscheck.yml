@@ -1,0 +1,19 @@
+name: V175 geometry telemetry cross-check
+on:
+  pull_request:
+    paths: ["V175/**", ".github/workflows/v175-geometry-telemetry-crosscheck.yml"]
+  push:
+    paths: ["V175/**", ".github/workflows/v175-geometry-telemetry-crosscheck.yml"]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install pytest
+      - name: Validate geometry-to-telemetry diagnostic
+        env:
+          PYTHONPATH: .
+        run: python -m pytest -q V175/test_f1_geometry_telemetry_crosscheck_v175.py
