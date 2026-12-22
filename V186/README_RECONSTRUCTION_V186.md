@@ -1,30 +1,39 @@
 # V186 — reconstruction du moteur six caractéristiques
 
 ## Objet
-Implémentation indépendante, versionnée à partir des définitions écrites V177/V178. Le moteur historique exact n'a pas été retrouvé : ce code ne prétend donc pas être le générateur d'origine.
+Reconstruction indépendante du moteur V177/V178 à partir des spécifications conservées. Le générateur historique exact n'a pas été retrouvé : aucune équivalence historique n'est revendiquée.
 
-## Règles reprises
-- Fenêtre de freinage centrée d'environ 1 seconde, valide sur 0,75–1,25 s et sans trou interne supérieur à 0,75 s.
-- Frein actif si au moins 50 % des échantillons de la fenêtre ont brake > 0.
-- Seuil fort/moyen gelé à 22,222222 m/s².
-- Virages rapides/lents issus des catégories géométriques de portions.
-- Sortie de virage : accélération lissée positive et accélérateur moyen ≥60 % dans les 250 m suivant la portion précédente de virage lent (classe de rayon <80 m).
-- Relance : accélération lissée positive et accélérateur moyen ≥95 % dans les 120 m suivant la portion précédente de virage moyen (classe de rayon 80–250 m).
-- Affectation exclusive avec priorité freinage → virage → accélération.
-- Intervalles avec trou supérieur à 0,75 s exclus.
+## Pipeline désormais raccordé
+- Synchronisation GPS/car_data avec exclusion des trous GPS supérieurs à 0,75 s.
+- Projection GPS sur la centerline et calcul de l'abscisse curviligne orientée.
+- Fenêtre temporelle centrée par intervalle, 0,75–1,25 s, sans trou interne supérieur à 0,75 s.
+- Signal d'accélération candidat : pente OLS locale sur la fenêtre d'environ une seconde. Cette méthode reste à confirmer contre la méthode historique.
+- Masques circulaires séparés : 250 m après portion lente (rayon médian <80 m) et 120 m après portion moyenne (80–250 m).
+- Découpage des intervalles aux frontières physiques des portions et des fenêtres post-virage.
+- Allocation exclusive freinage → virage → accélération, avec conservation des distances.
+- Chevauchements sortie/relance conservés comme ambiguïtés ou comparés selon quatre politiques explicites ; aucune priorité non documentée n'est imposée par défaut.
 
-## Contrat d'entrée
-Les échantillons doivent déjà être synchronisés sur le même axe temporel. Les zones out_corner et relaunch doivent être produites en amont à partir de la géométrie des portions et de la distance parcourue depuis le précédent virage admissible. L'accélération fournie doit être le signal lissé conformément à la fenêtre temporelle V178. Le moteur utilise vitesse moyenne × durée pour la distance de chaque intervalle.
+## Paramètres conservés
+- Seuil freinage fort/moyen : 22,222222 m/s².
+- Frein actif : au moins 50 % des échantillons de la fenêtre avec brake >0.
+- Sortie : accélération positive et throttle moyen ≥60 %.
+- Relance : accélération positive et throttle moyen ≥95 %.
+- Intervalle car_data supérieur à 0,75 s exclu.
+- Distance d'intervalle : vitesse moyenne × durée, répartie au prorata de la distance curviligne traversée.
 
-## Limites
-- Le lissage temporel historique exact, l'interpolation GPS/car_data et la projection sur portions ne sont pas encore raccordés.
-- Les limites et priorités à l'intérieur d'une portion traversant plusieurs catégories doivent être vérifiées contre le moteur historique absent.
-- Les références V178 sont conservées sans forcer artificiellement les résultats.
-- Pas de secondes pilotes, de classement, de notes, de changement de formule V4 ou de travail sur Qualifications.
+## Rejeu réel des témoins V178
+- 18/18 tours témoins retrouvés : six au Canada, six au Japon, six en Autriche.
+- Géométrie source conservée depuis le classeur V178, SHA-256 `91e1d41b22943d239a314f926a954841c601616e7dce7cc2e75670fe4d0d969e`.
+- Les quatre politiques de chevauchement sont enregistrées dans `V186/replay_reports/` : preserve, nearest_anchor, out_first, relaunch_first.
+- Les volumes de virages rapides/lents sont proches des références.
+- Les volumes de freinage et d'accélération ne reproduisent pas encore les références circuit par circuit. Aucune politique testée ne valide les six volumes.
+- L'archive V180 utilisée pour le rejeu est une extraction candidate ; son identité binaire avec l'archive source citée par V178 n'est pas vérifiée. Les identifiants des 18 tours et leurs durées officielles concordent.
 
-## Validation
-`python -m unittest V186.test_reconstructed_six_feature_engine_v186`
-La reproduction reste bloquée jusqu'à comparer les six volumes par circuit sur Canada, Japon et Autriche, puis les sept circuits V178.
+## Prochaine étape
+Retrouver l'archive télémétrique exacte ou la méthode historique de calcul, puis résoudre les écarts de freinage et d'événements d'accélération sans ajuster artificiellement les seuils. Reproduire les six volumes sur les sept circuits V178 avant extension aux 18 circuits.
 
-## Conservation
-Chaque changement est commité avec tests et rapport. Les références V177/V178 ne sont jamais écrasées. Toute évolution des règles reçoit une version distincte.
+## Garde-fous
+Aucun temps pilote, classement ou score des 18 pilotes du jeu n'est calculé. Aucun coefficient V4, aucune note pilote et aucune règle sportive n'est modifié. Les règles pneus restent gelées. Qualifications reste hors périmètre.
+
+## Tests
+Les tests unitaires V186 sont exécutés dans GitHub Actions. Le moteur ne sera déclaré validé qu'après reproduction vérifiable des six volumes sur les sept circuits V178.
