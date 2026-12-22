@@ -54,7 +54,7 @@ def _load_references(path: Path):
 
 
 def audit(raw_root: Path, repository_root: Path, overlap_policy: str = "preserve",
-          min_positive_acceleration_mps2: float = 1.0) -> dict:
+          min_positive_acceleration_mps2: float = 0.0) -> dict:
     portions_by_circuit = _load_portions(repository_root / "V186/v178_witness_portions_v186.lzma.b64")
     centerline_payload = json.loads((repository_root / "V141/tumftm_track_centerlines_v141.json").read_text(encoding="utf-8"))
     centerlines = {row["circuit"]: np.asarray(row["points"], dtype=float)
@@ -190,7 +190,7 @@ def main():
     parser.add_argument("--repository-root", type=Path, default=Path("."))
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--overlap-policy", choices=["preserve", "nearest_anchor", "out_first", "relaunch_first"], default="preserve")
-    parser.add_argument("--min-positive-acceleration", type=float, default=1.0)
+    parser.add_argument("--min-positive-acceleration", type=float, default=0.0)
     args = parser.parse_args()
     try:
         result = audit(args.raw_root, args.repository_root, args.overlap_policy, args.min_positive_acceleration)
