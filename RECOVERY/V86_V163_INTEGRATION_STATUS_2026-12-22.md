@@ -95,3 +95,24 @@ Limite explicitement inscrite dans le résultat : `EXTERNAL_PARAMETERIZED_MOTION
 
 ### Prochaine étape réelle
 V167 devra définir les états dynamiques manquants du moteur de course (accélération, freinage, vitesse, distance, commandes) et les lois/entrées nécessaires à leur calcul, puis les intégrer à un pas de temps V86. Les paramètres non validés devront rester isolés et étiquetés comme hypothèses ; les règles sportives, coefficients et modèles pneus/trafic gelés restent intouchables.
+
+
+## V167 — fondation cinématique à pas de temps (fusionné)
+
+PR #22 fusionnée dans `main` le 22 décembre 2026.
+Commit de fusion : `96357aaddcf44433e8ce29838406acf91cea221f`.
+
+Fichiers livrés :
+- `V167/f1_v86_time_step_runtime_v167.py`
+- `V167/test_f1_v86_time_step_runtime_v167.py`
+- `V167/README_V167.md`
+- `.github/workflows/v167-v86-time-step.yml`
+
+V167 exécute V86 et enrichit le flux paramétré V161 avec accélération (différence finie de vitesse), distance absolue (intégration trapézoïdale des vitesses), compteur de tours, états par voiture et validations strictes sur les 18 identifiants, les horodatages et le circuit. CI PR #22 : workflow `51079140936`, job terminé avec succès ; les 4 tests V167 sont passés.
+
+**Limite maintenue explicitement :** V86 et V161 ont toujours des horloges indépendantes. V167 ne calcule pas encore les forces ni la dynamique depuis les états pneus/carburant/moteur V40/V41. Aucun chrono V86 n'est utilisé pour inférer une vitesse ou une trajectoire. Les paramètres V161 restent externes et paramétrés ; les tests sont synthétiques. Le statut retourné est `NO_CAUSAL_V86_FORCE_TYRE_OR_ENGINE_COUPLING`.
+
+Aucun fichier V86/V40/V41, règlement, coefficient, note pilote ou modèle pneus/trafic gelé n'a été modifié.
+
+### Prochaine étape réelle — V168
+Construire le couplage causal : identifier les entrées physiques réellement disponibles dans V40/V41, déterminer quelles grandeurs manquent pour calculer accélération/freinage et vitesse, et ne brancher dans la boucle V86 que les relations physiques justifiables. Toute donnée ou relation non validée restera isolée comme hypothèse ; pas de recalage à partir des chronos de référence.
