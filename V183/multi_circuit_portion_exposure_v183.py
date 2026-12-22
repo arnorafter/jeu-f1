@@ -23,13 +23,13 @@ ROOT = Path(__file__).resolve().parent.parent
 CIRCUITS = {
     "Australia": ("australia", "Melbourne", "Australia"),
     "Austria": ("austria", "Spielberg", "Austria"),
-    "Spain": ("barcelona", "Catalunya", "Spain"),
+    "Barcelona": ("barcelona", "Catalunya", "Spain"),
     "Brazil": ("brazil", "SaoPaulo", "Brazil"),
     "Canada": ("canada", "Montreal", "Canada"),
     "China": ("china", "Shanghai", "China"),
     "Japan": ("japan", "Suzuka", "Japan"),
     "Mexico": ("mexico", "MexicoCity", "Mexico"),
-    "United States": ("austin", "Austin", "USA"),
+    "Austin": ("austin", "Austin", "USA"),
 }
 
 
