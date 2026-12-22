@@ -169,3 +169,16 @@ Conclusion : le moteur historique exact n'est pas récupérable dans les branche
 - CI sur le commit courant : run 51161717012, pull_request, conclusion SUCCESS.
 - Tests de seuils V178 ajoutés : sortie de virage à 60 % (pas une hausse de 10 points), relance à 95 %.
 - Le classeur de calibration V2 retrouvé documente les deux archives sources et une fusion de 13 circuits bruts, mais les ZIP bruts eux-mêmes ne sont pas présents dans les dossiers Library parcourus ni dans les packages V74/V84 inspectés. Les packages V74/V84 contiennent des profils géométriques, scripts et résultats d'audit, pas les flux car_data/location bruts.
+
+
+### V186 — récupération des 18 tours témoins et alignement GPS (22/12/2026)
+
+- Contrôle croisé du manifeste V178 et de l'artefact brut V180 (workflow 51137541833) : les 18 couples pilote/tour sont tous présents dans V180, sans manque ni tour supplémentaire parmi les trois circuits témoins.
+- Canada : 6/6 couples exacts ; RMSE maximal 3,839 m ; couverture centerline minimale 98,509 % ; direction minimale 100 %.
+- Japon : 6/6 ; RMSE maximal 2,316 m ; couverture minimale 98,622 % ; direction minimale 99,714 %.
+- Autriche : 6/6 ; RMSE maximal 4,344 m ; couverture minimale 98,958 % ; direction minimale 100 %.
+- Les 18 tours passent les critères GPS/centerline RMSE <10 m, couverture ≥95 %, direction ≥95 %. Méthode : coordonnées x/y ×0,1 m, ICP rigide 2D multi-départs, ajustement robuste 85 %, sans ajustement d'échelle ni interpolation.
+- Réserve : SHA-256 V180 = ef674f9e218d89845bc9dfd392f3c8ed910c118112145e555044b79fe98e575f, différent du SHA du ZIP mentionné dans V178 (cf65f98ae2b3612ab066eace5baac57573531b94406449a5737bcf3a2f9a5d10). Les couples et tours concordent, mais l'identité binaire des archives n'est pas prouvée.
+- Ce contrôle valide la récupération des bons tours et leur alignement géométrique uniquement. Les volumes des six caractéristiques ne sont pas recalculés ni validés. La synchronisation temporelle GPS/car_data, la projection sur portions, le lissage et l'allocation unique restent à implémenter et comparer aux références.
+- Rapport détaillé : `V186/V186_SOURCE_RECONCILIATION_18_REFERENCE_LAPS.md` sur la branche V186.
+- Aucun score pilote, seconde pilote, coefficient V4, note ou règle sportive modifié ; aucune caractéristique Qualifications traitée.
