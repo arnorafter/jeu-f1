@@ -28,3 +28,4 @@ jobs:
           python -m unittest V186.test_telemetry_geometry_pipeline_v186 -v
           python -m unittest V186.test_telemetry_event_window_v186 -v
           python -m unittest V186.test_geometry_event_windows_v186 -v
+          python -m unittest V186.test_projected_interval_allocation_v186 -v
