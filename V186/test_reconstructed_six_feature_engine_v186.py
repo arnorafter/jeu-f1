@@ -36,14 +36,21 @@ class ReconstructedEngineTests(unittest.TestCase):
         self.assertEqual(BRAKING_SPLIT_MPS2, 22.222222)
 
     def test_acceleration_out_corner_uses_sixty_percent_throttle_not_delta(self):
-        rows = [sample(t, acceleration_mps2=2, throttle_pct=65, throttle_delta_pct=0, post_corner_zone="out_corner") for t in (0, .25, .5, .75, 1, 1.25, 1.5)]
+        rows = [sample(t, speed_kmh=100 + 7.2*t, throttle_pct=65, post_corner_zone="out_corner") for t in (0, .25, .5, .75, 1, 1.25, 1.5)]
         result = classify_six_features(rows)
         self.assertGreater(result["feature_distance_m"]["acceleration_out_corner"], 0)
 
     def test_relaunch_requires_ninety_five_percent_throttle(self):
-        rows = [sample(t, acceleration_mps2=2, throttle_pct=94, post_corner_zone="relaunch") for t in (0, .25, .5, .75, 1, 1.25, 1.5)]
+        rows = [sample(t, speed_kmh=100 + 7.2*t, throttle_pct=94, post_corner_zone="relaunch") for t in (0, .25, .5, .75, 1, 1.25, 1.5)]
         result = classify_six_features(rows)
         self.assertEqual(result["feature_distance_m"]["acceleration_relaunch"], 0)
+
+
+    def test_interval_centered_brake_majority_classifies_strong_braking(self):
+        rows = [sample(t, speed_kmh=250 - 90*t, brake_pct=100)
+                for t in (0, .25, .5, .75, 1, 1.25, 1.5)]
+        result = classify_six_features(rows)
+        self.assertGreater(result["feature_distance_m"]["strong_braking"], 0)
 
     def test_does_not_claim_historical_reproduction(self):
         rows = [sample(t) for t in (0, .25, .5, .75, 1, 1.25, 1.5)]
