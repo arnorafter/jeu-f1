@@ -51,7 +51,8 @@ class RuntimeProgressRecorderV158Tests(unittest.TestCase):
         next_lap = {cid: 1 for cid in CAR_IDS}
         next_lap["CAR-01"] = 2
         first_dist = {cid: 4900.0 for cid in CAR_IDS}
-        next_dist = {cid: 50.0 for cid in CAR_IDS}
+        next_dist = {cid: 4950.0 for cid in CAR_IDS}
+        next_dist["CAR-01"] = 50.0
         self.recorder.record_snapshot(snapshot(10.0, first_dist, first_lap))
         self.recorder.record_snapshot(snapshot(10.2, next_dist, next_lap))
         stream = self.recorder.build_stream()
