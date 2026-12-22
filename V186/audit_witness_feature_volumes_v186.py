@@ -1,6 +1,6 @@
 """Replay the 18 V178 witness laps against the reconstructed V186 pipeline."""
 from __future__ import annotations
-import argparse, base64, csv, gzip, json, lzma
+import argparse, base64, csv, gzip, json, lzma, traceback
 from datetime import datetime
 from pathlib import Path
 import numpy as np
@@ -149,9 +149,16 @@ def main():
     parser.add_argument("--repository-root", type=Path, default=Path("."))
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    result = audit(args.raw_root, args.repository_root)
-    args.output.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(json.dumps({c: r["comparison"] for c, r in result["results"].items()}, indent=2))
+    try:
+        result = audit(args.raw_root, args.repository_root)
+        args.output.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        print(json.dumps({c: r["comparison"] for c, r in result["results"].items()}, indent=2))
+    except Exception as exc:
+        error = {"version": "V186 real-data replay", "status": "FAILED",
+                 "error": repr(exc), "traceback": traceback.format_exc()}
+        args.output.write_text(json.dumps(error, indent=2) + "\n", encoding="utf-8")
+        print(error["traceback"])
+        raise
 
 
 if __name__ == "__main__":
