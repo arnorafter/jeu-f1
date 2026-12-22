@@ -25,6 +25,9 @@ V160 est le pont cinématique et l'adaptateur vers V92. Il ne constitue pas enco
 
 En conséquence, V160 est testable et opérationnel dès qu'un solveur de mouvement fournit les frames. Il n'est pas encore connecté à la boucle de course V86 et ne permet pas de déclarer les dépassements actifs dans le jeu. Il serait incorrect de fabriquer les vitesses à partir du chrono moyen ou de répartir arbitrairement la longueur du tour.
 
+## Validation logicielle
+La campagne CI V160 couvre l'intégration trapézoïdale, les compteurs individuels, le passage de ligne, les contrôles de cohérence et la conversion vers V92.
+
 ## Prochaine étape nécessaire
 Développer le solveur longitudinal / latéral par pas de temps à partir de paramètres physiques de véhicule et de la géométrie détaillée du circuit, puis l'appeler depuis la course V86. Il faudra des entrées versionnées : masse, limites d'accélération/freinage, puissance/traction, adhérence, courbure et coordonnées du tracé. Les valeurs non présentes dans les sources ne doivent pas être devinées.
 
