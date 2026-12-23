@@ -69,6 +69,15 @@ jobs:
               --medium-braking-min "$medium_min" \
               --output "/tmp/v186-medium-braking-min-${medium_min}.json"
           done
+          for medium_max in 20.0 21.0; do
+            python V186/audit_witness_feature_volumes_v186.py \
+              --raw-root /tmp/v180raw \
+              --repository-root . \
+              --overlap-policy preserve \
+              --min-positive-acceleration 0.0 \
+              --medium-braking-max "$medium_max" \
+              --output "/tmp/v186-medium-braking-max-${medium_max}.json"
+          done
           python V186/audit_witness_feature_volumes_v186.py \
             --raw-root /tmp/v180raw \
             --repository-root . \
