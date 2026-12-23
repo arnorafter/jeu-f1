@@ -166,13 +166,13 @@ def main():
             for z in r["zones"]:
                 for e in z["events"]:
                     w.writerow({"circuit":r["circuit"],"driver_number":r["driver_number"],"zone":z["zone"],"lap_number":e["lap_number"],"zone_progress_pct":z["progress_pct"],"event_progress_pct":e["progress_pct"],"onset_speed_kmh":e["onset_speed_kmh"],"duration_s":e["duration_s"],"gps_coverage_points":e["gps_coverage_points"]})
-    fields = ["circuit","driver_number","selected_laps","gps_usable_laps","mapped_braking_events","repeatable_zones_3plus_laps"]
+    fields = ["circuit","driver_number","selected_laps","gps_usable_laps","mapped_braking_events","repeatable_zones_3plus_laps","duplicate_lap_events_in_zones"]
     with (out/"spatial_repeated_lap_braking.csv").open("w", newline="") as f:
         w=csv.DictWriter(f, fieldnames=fields); w.writeheader()
         for r in results: w.writerow({k:r.get(k) for k in fields})
     lines=["# V186 — Freinages répétés géolocalisés", "", "Comparaison des freinages par position GPS sur le tour. Chaque début d'événement est associé au point GPS temporellement le plus proche, uniquement si l'écart est inférieur ou égal à 0,75 s. Aucun point GPS n'est extrapolé.", "", "## Couverture"]
     for c,m in circuit_meta.items(): lines.append(f"- {c} : {m['drivers_with_data']} pilotes, {m['gps_records']} points GPS bruts.")
-    lines += ["", "## Zones répétées"]
+    lines += ["", "## Zones répétées", "Le rapport JSON et le CSV d'événements détaillent les observations par tour. Le nombre d'événements multiples provenant d'un même tour dans une zone est comptabilisé séparément ; ces doublons ne doivent pas être interprétés comme des tours indépendants."]
     for r in results: lines.append(f"- {r['circuit']} / pilote {r['driver_number']} : {r['gps_usable_laps']} tours GPS exploitables, {r['mapped_braking_events']} freinages géolocalisés, {r['repeatable_zones_3plus_laps']} zones retrouvées sur au moins 3 tours.")
     lines += ["", "## Limites et décision", "La position GPS permet de comparer des freinages situés au même endroit, mais les différences restent influencées par les pneus, le carburant, le trafic, les réglages et l'évolution de piste. La vitesse OpenF1 est quantifiée et le canal brake est binaire. Les résultats restent exploratoires : aucune note 60–100 ni aucun effet chronométrique ne sont calculés."]
     (out/"SPATIAL_REPEATED_LAP_BRAKING_AUDIT.md").write_text("\n".join(lines)+"\n")
