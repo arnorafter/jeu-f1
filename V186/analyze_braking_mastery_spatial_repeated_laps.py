@@ -80,12 +80,21 @@ def nearest_progress(track, t):
     return best[1] if abs(best[0]-t) <= MAX_GPS_DELTA_S else None
 
 def cluster_events(items):
-    items = sorted(items, key=lambda x: x["progress"])
+    # A braking zone may contribute at most one observation per lap.
+    # Otherwise two threshold-crossing fragments from one lap can falsely
+    # satisfy the minimum-repeat requirement.
+    items = sorted(items, key=lambda x: (x["progress"], x["lap_number"]))
     clusters = []
     for item in items:
-        target = next((c for c in clusters if abs(statistics.median(x["progress"] for x in c)-item["progress"]) <= CLUSTER_PROGRESS), None)
-        if target is None: clusters.append([item])
-        else: target.append(item)
+        target = next((
+            c for c in clusters
+            if all(x["lap_number"] != item["lap_number"] for x in c)
+            and abs(statistics.median(x["progress"] for x in c)-item["progress"]) <= CLUSTER_PROGRESS
+        ), None)
+        if target is None:
+            clusters.append([item])
+        else:
+            target.append(item)
     return sorted(clusters, key=lambda c: statistics.median(x["progress"] for x in c))
 
 def cv(values):
