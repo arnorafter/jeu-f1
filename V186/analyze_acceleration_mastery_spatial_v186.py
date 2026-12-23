@@ -55,9 +55,12 @@ def main():
         fit,icp=align(xy,line); s,err,length=project(fit,line)
         ds=(np.diff(s)+length/2)%length-length/2
         direction="forward" if np.median(ds)>0 else "reverse"
-        if direction=="reverse": ds=-ds
-        if np.any(ds<=0): raise ValueError(f"{key}: ambiguous/reversing projection")
-        sd=np.r_[0,np.cumsum(ds)]
+        if direction=="reverse": s=(-s)%length
+        sd=np.unwrap(s*2*np.pi/length)*length/(2*np.pi)
+        sd=sd-sd[0]
+        if np.any(np.diff(sd)<=0):
+            # Keep the spatial projection for event matching; quality gate remains in lap diagnostics.
+            direction="forward_with_local_projection_noise"
         gaps=np.diff(gt); idx=np.searchsorted(gt,ct,side="right")-1
         valid=(idx>=0)&(idx<len(gt)-1)
         valid[valid.copy()] &= gaps[idx[valid]]<=.75
@@ -85,7 +88,7 @@ def main():
         lap_rows.append({"lap":key,"gps_n":len(gps),"car_n":len(car),"centerline_m":round(length,1),"projected_m":round(float(sd[-1]),1),"coverage_pct":round(float(sd[-1]/length*100),2),"projection_rmse_m":round(float(np.sqrt(np.mean(err**2))),2),"projection_p95_m":round(float(np.quantile(err,.95)),2),"max_gps_gap_s":round(float(gaps.max()),3),"car_samples_valid_pct":round(float(valid.mean()*100),2),"direction":direction})
     # Assign same-corner groups by circular distance on each circuit; 100m neighbourhood is only an exploratory bin.
     for e in events:
-        peers=[p for p in events if p["circuit"]==e["circuit"] and p["lap"]!=e["lap"] and min(abs(p["s_m"]-e["s_m"]), next((x["centerline_m"] for x in lap_rows if x["lap"]==e["lap"]),0)*1000-abs(p["s_m"]-e["s_m"]))<=100]
+        peers=[p for p in events if p["circuit"]==e["circuit"] and p["lap"]!=e["lap"] and min(abs(p["s_m"]-e["s_m"]), next((x["centerline_m"] for x in lap_rows if x["lap"]==e["lap"]),0)-abs(p["s_m"]-e["s_m"]))<=100]
         e["same_zone_peer_events"]=len(peers)
     out={"status":"SPATIAL_EVENT_DIAGNOSTIC_NOT_PILOT_VALIDATION","centerline_source":"TUMFTM/racetrack-database commit e59595d1f3573b30d1ded6a08984935b957688e0 (LGPL-3.0; original centerlines from OpenStreetMap)","thresholds":{"throttle_start_pct":20,"throttle_target_pct":95,"duration_s":[.2,3],"gps_gap_max_s":.75,"median_filter_kernel":3,"spatial_peer_radius_m":100},"lap_quality":lap_rows,"events":events,"summary":{}}
     for c in TRACKS:
