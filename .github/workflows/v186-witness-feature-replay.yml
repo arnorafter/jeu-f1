@@ -75,12 +75,12 @@ jobs:
             --speed-filter median5 \
             --output /tmp/v186-median5-speed-filter.json
           for medium_min in 20.0 21.0; do
-            python V186/audit_witness_feature_volumes_v186.py \\
-              --raw-root /tmp/v180raw \\
-              --repository-root . \\
-              --overlap-policy preserve \\
-              --min-positive-acceleration 0.0 \\
-              --medium-braking-min "$medium_min" \\
+            python V186/audit_witness_feature_volumes_v186.py \
+              --raw-root /tmp/v180raw \
+              --repository-root . \
+              --overlap-policy preserve \
+              --min-positive-acceleration 0.0 \
+              --medium-braking-min "$medium_min" \
               --output "/tmp/v186-medium-braking-min-${medium_min}.json"
           done
       - name: Preserve replay reports on the V186 branch
