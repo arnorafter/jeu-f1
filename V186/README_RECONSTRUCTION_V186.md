@@ -40,3 +40,19 @@ Aucun temps pilote, classement ou score des 18 pilotes du jeu n'est calculé. Au
 
 ## Tests
 Les tests unitaires V186 sont exécutés dans GitHub Actions. Le moteur ne sera déclaré validé qu'après reproduction vérifiable des six volumes sur les sept circuits V178.
+
+## Comparaison méthodologique V174 — non substituable à V178 (23/12/2026)
+
+Le code historique V174 a été retrouvé dans `V174/f1_six_feature_telemetry_exposure_v174.py` et relu. Il ne constitue pas le générateur V178 : ses définitions diffèrent matériellement et ne doivent pas être importées comme correctif de segmentation.
+
+| Élément | V174 | Référence V178 conservée |
+|---|---|---|
+| Courbure virage | Courbure GPS calculée dynamiquement après lissage spatial 7 points, puis médiane 5 points ; seuil 0,0015 m⁻¹ | Types et portions géométriques issus du classeur de portions |
+| Freinage fort/moyen | Accélération ≤ −15 m/s² ; moyen entre −15 et −4 m/s², frein actif | Décélération lissée positive ; fort au seuil relatif top-quartile V177 (seuil de calibration 22,222222 m/s²), moyen = reste du freinage candidat |
+| Sortie de virage | Accélération ≥ 1 m/s² et accélérateur ≥95 %, mémoire de virage lent 2,5 s | Accélération positive, accélérateur moyen ≥60 %, zone géométrique de 250 m après portion lente (rayon <80 m) |
+| Relance | Accélération ≥1 m/s² et accélérateur ≥95 %, mémoire de virage rapide 2,5 s | Accélération positive, accélérateur moyen ≥95 %, zone géométrique de 120 m après portion moyenne (rayon 80–250 m) |
+| Exclusivité | Masques exclusifs par ordre fixe des six clés | Allocation d'intervalles sur portions physiques, priorité freinage → virage → accélération |
+
+Conclusion : le lissage médian V174 (fenêtre 5 points) est une piste de sensibilité possible, mais ses classes et seuils ne reproduisent pas la définition V178. Le substituer au moteur V186 ou reprendre ses seuils ferait dériver les règles validées. Aucun changement de code actif, de seuil, de volume de référence, de coefficient V4 ou de note pilote n'est donc autorisé sur cette seule base.
+
+La prochaine comparaison recevable doit isoler uniquement le filtre/lissage du signal de vitesse, en gardant strictement identiques les fenêtres temporelles, seuils V178, géométrie, synchronisation et allocation. Elle devra être rejouée sur les 18 tours témoins et comparer les six volumes et leurs statistiques de signal. Les données sources brutes et le générateur exact V178 restent nécessaires pour établir la reproduction historique.
