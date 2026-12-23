@@ -79,4 +79,5 @@ def interval_centered_signals(timestamp_s: Iterable[float],
         "brake_active": brake_active,
         "window_valid": valid,
         "window_sample_count": sample_count,
+        "speed_filter": speed_filter,
     }
