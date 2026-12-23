@@ -648,7 +648,7 @@
         "window_valid_intervals": 1831,
         "brake_active_intervals": 255,
         "braking_candidate_intervals": 254,
-        "positive_acceleration_intervals": 1270
+        "positive_acceleration_intervals": 1269
       },
       "laps": [
         {
@@ -1159,7 +1159,7 @@
           "feature_means": {
             "strong_braking": {
               "mean_acceleration_mps2": 0.0,
-              "mean_deceleration_mps2": 30.2787,
+              "mean_deceleration_mps2": 30.2786,
               "mean_throttle_pct": 15.934,
               "mean_speed_kmh": 233.21
             },
