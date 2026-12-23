@@ -3,6 +3,7 @@
   "overlap_policy": "out_first",
   "minimum_positive_acceleration_mps2": 0.0,
   "alignment_method": "rigid_icp",
+  "speed_filter": "none",
   "source_geometry_sha256": "91e1d41b22943d239a314f926a954841c601616e7dce7cc2e75670fe4d0d969e",
   "source_v178_archive_sha256": "cf65f98ae2b3612ab066eace5baac57573531b94406449a5737bcf3a2f9a5d10",
   "input_v180_archive_sha256": "ef674f9e218d89845bc9dfd392f3c8ed910c118112145e555044b79fe98e575f",
