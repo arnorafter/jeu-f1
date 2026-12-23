@@ -31,7 +31,8 @@ def classify_projected_intervals(timestamp_s: Iterable[float],
                                  gps_valid: Iterable[bool] | None = None,
                                  max_interval_gap_s: float = 0.75,
                                  overlap_policy: str = "preserve",
-                                 min_positive_acceleration_mps2: float = 0.0) -> dict:
+                                 min_positive_acceleration_mps2: float = 0.0,
+                                 speed_filter: str = "none") -> dict:
     """Split each valid car_data interval over geometry and allocate it once."""
     t, speed, throttle, brake_values, rpm_values, s = (
         np.asarray(list(x), dtype=float) for x in
@@ -54,7 +55,7 @@ def classify_projected_intervals(timestamp_s: Iterable[float],
     if len(gps_ok) != n:
         raise ValueError("gps_valid must match the telemetry sample count")
 
-    windows = interval_centered_signals(t, speed, brake_values)
+    windows = interval_centered_signals(t, speed, brake_values, speed_filter=speed_filter)
     window_valid = windows["window_valid"].copy()
     for i, center in enumerate(windows["interval_center_s"]):
         ids = np.flatnonzero((t >= center-0.5) & (t <= center+0.5))
@@ -201,7 +202,7 @@ def classify_projected_intervals(timestamp_s: Iterable[float],
         "historical_reproduction_status": "NOT_YET_REPRODUCED",
         "braking_split_mps2": BRAKING_SPLIT_MPS2,
         "minimum_positive_acceleration_mps2": min_positive_acceleration_mps2,
-        "acceleration_derivative": "interval-centred local OLS candidate",
+        "acceleration_derivative": "interval-centred local OLS candidate",\n        "speed_filter": speed_filter,
     }
 
 
