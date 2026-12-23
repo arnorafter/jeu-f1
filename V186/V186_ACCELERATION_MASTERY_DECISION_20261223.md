@@ -47,3 +47,14 @@ Aucun indicateur ne doit récompenser simplement le fait d'accélérer plus tôt
 Le signal throttle offre une base exploitable. Les simples comptages de transitions ne suffisent pas à noter la maîtrise. La prochaine étape est l'analyse des événements de remise des gaz sur portions GPS homologues, avec un journal par tour et une comparaison de robustesse des indicateurs.
 
 Aucun coefficient V4, note pilote gelée, paramètre voiture, règle pneus/trafic ou règle sportive n'est modifié. Aucune conversion en secondes n'est proposée à ce stade.
+
+
+## 6. Audit événementiel réel complémentaire — 18 tours
+
+Rapport détaillé : `V186/V186_ACCELERATION_MASTERY_EVENT_AUDIT_20261223.md`.
+
+Sonde exploratoire exécutée sur les séries GPS + car_data horodatées : 114 remises de gaz candidates (Bahreïn 33, Silverstone 40, Spa 41). Pentes médianes observées : 55,66 / 83,62 / 50,66 points throttle par seconde. Le GPS le plus proche dans le temps est à 0,228 s au maximum des bornes détectées.
+
+Ce résultat établit la faisabilité d'une détection événementielle, mais pas la comparabilité des événements : les différences entre circuits sont trop fortes pour interpréter les pentes comme une note pilote. Les positions GPS n'ont pas encore été projetées sur la centerline dans cette sonde.
+
+**Statut actualisé : méthode candidate et faisabilité établies ; critère non validé pour le scoring pilote.** Deux voies de clôture sont proposées dans le rapport d'audit : clôture technique provisoire sans note pilote, ou poursuite de la validation spatiale et statistique.
