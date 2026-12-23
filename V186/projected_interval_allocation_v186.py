@@ -15,7 +15,7 @@ from V186.telemetry_geometry_pipeline_v186 import split_interval_at_boundaries
 
 FEATURES = (
     "strong_braking", "medium_braking", "fast_corner",
-    "slow_corner", "acceleration_out_corner", "acceleration_relaunch",
+    "slow_corner", "acceleration_performance",
 )
 BRAKING_SPLIT_MPS2 = 22.222222
 
@@ -144,23 +144,12 @@ def classify_projected_intervals(timestamp_s: Iterable[float],
                 feature = "fast_corner"
             elif geometry == "slow_corner":
                 feature = "slow_corner"
-            elif out_candidate and relaunch_candidate:
-                if overlap_policy == "nearest_anchor":
-                    if (float(zones["distance_since_slow_anchor_m"][0]) <=
-                            float(zones["distance_since_medium_anchor_m"][0])):
-                        feature = "acceleration_out_corner"
-                    else:
-                        feature = "acceleration_relaunch"
-                elif overlap_policy == "out_first":
-                    feature = "acceleration_out_corner"
-                elif overlap_policy == "relaunch_first":
-                    feature = "acceleration_relaunch"
-                else:
+            elif out_candidate or relaunch_candidate:
+                # Option A: one pilot characteristic. The union of the two
+                # historical candidate windows is counted once, including overlap.
+                feature = "acceleration_performance"
+                if out_candidate and relaunch_candidate:
                     ambiguous_overlap_distance += distance
-            elif out_candidate:
-                feature = "acceleration_out_corner"
-            elif relaunch_candidate:
-                feature = "acceleration_relaunch"
 
             if feature:
                 totals[feature] += distance
@@ -193,7 +182,7 @@ def classify_projected_intervals(timestamp_s: Iterable[float],
         }
     return {
         "version": "V186-projected-interval-allocation-0.3",
-        "overlap_policy": overlap_policy,
+        "overlap_policy": "union_once_option_a",
         "feature_distance_m": {k: round(v, 3) for k, v in totals.items()},
         "feature_piece_count": counts,
         "feature_means": feature_means,
@@ -202,6 +191,7 @@ def classify_projected_intervals(timestamp_s: Iterable[float],
         "unclassified_distance_m": round(total_valid_distance-classified_distance, 3),
         "out_candidate_distance_m": round(out_candidate_distance, 3),
         "relaunch_candidate_distance_m": round(relaunch_candidate_distance, 3),
+        "acceleration_union_distance_m": round(totals["acceleration_performance"], 3),
         "ambiguous_overlap_distance_m": round(ambiguous_overlap_distance, 3),
         "window_valid_intervals": window_valid_intervals,
         "brake_active_intervals": brake_active_intervals,
