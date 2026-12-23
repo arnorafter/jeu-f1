@@ -67,6 +67,13 @@ jobs:
             --min-positive-acceleration 0.0 \
             --alignment-method v137_similarity \
             --output /tmp/v186-v137-similarity.json
+          python V186/audit_witness_feature_volumes_v186.py \
+            --raw-root /tmp/v180raw \
+            --repository-root . \
+            --overlap-policy preserve \
+            --min-positive-acceleration 0.0 \
+            --speed-filter median5 \
+            --output /tmp/v186-median5-speed-filter.json
       - name: Preserve replay reports on the V186 branch
         if: success()
         run: |
