@@ -131,7 +131,8 @@ def audit(raw_root: Path, repository_root: Path, overlap_policy: str = "preserve
                 car_t, speed, throttle, brake, rpm, car_s, lap_portions,
                 projected_length, gps_valid=gps_valid,
                 overlap_policy=overlap_policy,
-                min_positive_acceleration_mps2=min_positive_acceleration_mps2,\n                speed_filter=speed_filter,
+                min_positive_acceleration_mps2=min_positive_acceleration_mps2,
+                speed_filter=speed_filter,
             )
             for feature in FEATURES:
                 aggregate[feature] += result["feature_distance_m"][feature]
