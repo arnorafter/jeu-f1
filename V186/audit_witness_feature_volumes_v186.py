@@ -67,6 +67,7 @@ def _reverse_portion_orientation(portions: list[dict], track_length_m: float) ->
 
 def audit(raw_root: Path, repository_root: Path, overlap_policy: str = "preserve",
           min_positive_acceleration_mps2: float = 0.0,
+          medium_braking_min_mps2: float = 0.0,
           alignment_method: str = "rigid_icp", speed_filter: str = "none") -> dict:
     if alignment_method not in {"rigid_icp", "v137_similarity"}:
         raise ValueError("unknown alignment_method")
@@ -132,6 +133,7 @@ def audit(raw_root: Path, repository_root: Path, overlap_policy: str = "preserve
                 projected_length, gps_valid=gps_valid,
                 overlap_policy=overlap_policy,
                 min_positive_acceleration_mps2=min_positive_acceleration_mps2,
+                medium_braking_min_mps2=medium_braking_min_mps2,
                 speed_filter=speed_filter,
             )
             for feature in FEATURES:
@@ -203,6 +205,7 @@ def audit(raw_root: Path, repository_root: Path, overlap_policy: str = "preserve
         "version": "V186 real-data replay",
         "overlap_policy": overlap_policy,
         "minimum_positive_acceleration_mps2": min_positive_acceleration_mps2,
+        "medium_braking_min_mps2": medium_braking_min_mps2,
         "alignment_method": alignment_method,
         "speed_filter": speed_filter,
         "source_geometry_sha256": "91e1d41b22943d239a314f926a954841c601616e7dce7cc2e75670fe4d0d969e",
@@ -225,12 +228,13 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--overlap-policy", choices=["preserve", "nearest_anchor", "out_first", "relaunch_first"], default="preserve")
     parser.add_argument("--min-positive-acceleration", type=float, default=0.0)
+    parser.add_argument("--medium-braking-min", type=float, default=0.0)
     parser.add_argument("--alignment-method", choices=["rigid_icp", "v137_similarity"], default="rigid_icp")
     parser.add_argument("--speed-filter", choices=["none", "median5"], default="none")
     args = parser.parse_args()
     try:
         result = audit(args.raw_root, args.repository_root, args.overlap_policy,
-                       args.min_positive_acceleration, args.alignment_method, args.speed_filter)
+                       args.min_positive_acceleration, args.medium_braking_min, args.alignment_method, args.speed_filter)
         args.output.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         print(json.dumps({c: r["comparison"] for c, r in result["results"].items()}, indent=2))
     except Exception as exc:
