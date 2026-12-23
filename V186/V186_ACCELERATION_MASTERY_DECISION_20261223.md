@@ -149,3 +149,12 @@ Une seconde anomalie a été identifiée dans le détecteur d'événements : la 
 Correction enregistrée au commit `288e749f28c109445b184fed1940424cc5f6dcd1` : la fenêtre est désormais suivie jusqu'au premier échantillon à 95 % sans imposer de monotonie ; les inversions peuvent être mesurées réellement. L'événement est également rejeté si le frein est actif à n'importe quel échantillon de la fenêtre, au lieu du test précédent qui vérifiait seulement qu'au moins un échantillon était à zéro.
 
 Il s'agit d'une correction statique du code, non d'une validation par exécution. Les comptages précédents (y compris les 90–91 événements de l'audit temporel) ne sont pas recalculés par cette correction et ne doivent pas être présentés comme résultats du détecteur spatial corrigé.
+
+
+## 12. Replay spatial indépendant — 23 décembre 2026
+
+Un replay indépendant en JavaScript a été exécuté directement sur les 18 tours témoins et les trois centerlines, sans GitHub Actions, Render ni service payant. Le résultat brut est archivé dans `V186/acceleration_mastery_spatial_diagnostic_independent_js_20261223.json` (commit `81bfc30a261c0e30446627caa797d29d4eaf5712`). Il s'agit d'une réimplémentation exploratoire de l'alignement/projection, pas de l'exécution du script Python SciPy de référence.
+
+Le détecteur a produit 98 événements candidats (Bahreïn 37, Silverstone 28, Spa 33), avec couverture car_data valide de 97,67 % à 98,45 %. Mais le contrôle géométrique échoue : RMSE de projection maximal par circuit de 18,74 m à 20,53 m et P95 jusqu'à 32,02 m. Ces erreurs sont trop élevées pour identifier des portions homologues ou comparer les pilotes. Le diagnostic d'inversions médian est nul sur les trois circuits ; il doit être traité comme un signal d'alerte, pas comme une preuve de qualité.
+
+**Conclusion : le calcul a enfin été exécuté indépendamment, mais le critère 6 n'est pas validable.** Les 98 événements ne sont ni un score ni une mesure pilote. La couverture temporelle élevée ne compense pas une projection géométrique imprécise. Le JSON est conservé comme diagnostic d'échec de QA, sans modifier les coefficients V4 ni les notes gelées.
