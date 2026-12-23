@@ -1,0 +1,507 @@
+{
+  "method": "time-align GPS position with speed and binary brake channel; evaluate jerk of longitudinal deceleration only while brake>=50 and deceleration>0; median smoothing widths 3/5/7; rank stability within each circuit",
+  "lap_results": [
+    {
+      "circuit": "Bahrain",
+      "driver_number": 16,
+      "lap_start": "2024-03-01T16:38:38.918000+00:00",
+      "car_samples": 335,
+      "gps_samples": 350,
+      "aligned_samples": 335,
+      "brake_active_decel_samples": 60,
+      "median_braking_deceleration_mps2": 17.609127551508806,
+      "jerk_by_window": {
+        "3": {
+          "median_abs_jerk_mps3": 17.36123045858255,
+          "n": 51
+        },
+        "5": {
+          "median_abs_jerk_mps3": 9.469697328873794,
+          "n": 51
+        },
+        "7": {
+          "median_abs_jerk_mps3": 4.890506614373663,
+          "n": 51
+        }
+      }
+    },
+    {
+      "circuit": "Bahrain",
+      "driver_number": 1,
+      "lap_start": "2024-03-01T16:59:09.939000+00:00",
+      "car_samples": 344,
+      "gps_samples": 354,
+      "aligned_samples": 344,
+      "brake_active_decel_samples": 67,
+      "median_braking_deceleration_mps2": 15.625003259629691,
+      "jerk_by_window": {
+        "3": {
+          "median_abs_jerk_mps3": 14.467596233566706,
+          "n": 59
+        },
+        "5": {
+          "median_abs_jerk_mps3": 6.764011349060853,
+          "n": 59
+        },
+        "7": {
+          "median_abs_jerk_mps3": 0.0,
+          "n": 59
+        }
+      }
+    },
+    {
+      "circuit": "Bahrain",
+      "driver_number": 63,
+      "lap_start": "2024-03-01T16:58:54.111000+00:00",
+      "car_samples": 344,
+      "gps_samples": 355,
+      "aligned_samples": 344,
+      "brake_active_decel_samples": 66,
+      "median_braking_deceleration_mps2": 13.888902134378124,
+      "jerk_by_window": {
+        "3": {
+          "median_abs_jerk_mps3": 12.630421099250565,
+          "n": 58
+        },
+        "5": {
+          "median_abs_jerk_mps3": 7.8555757153572,
+          "n": 58
+        },
+        "7": {
+          "median_abs_jerk_mps3": 1.0333847965457148,
+          "n": 58
+        }
+      }
+    },
+    {
+      "circuit": "Bahrain",
+      "driver_number": 55,
+      "lap_start": "2024-03-01T16:59:32.678000+00:00",
+      "car_samples": 347,
+      "gps_samples": 345,
+      "aligned_samples": 347,
+      "brake_active_decel_samples": 67,
+      "median_braking_deceleration_mps2": 14.880953901479206,
+      "jerk_by_window": {
+        "3": {
+          "median_abs_jerk_mps3": 14.467596233566711,
+          "n": 59
+        },
+        "5": {
+          "median_abs_jerk_mps3": 7.716044681391673,
+          "n": 59
+        },
+        "7": {
+          "median_abs_jerk_mps3": 0.0,
+          "n": 59
+        }
+      }
+    },
+    {
+      "circuit": "Bahrain",
+      "driver_number": 11,
+      "lap_start": "2024-03-01T16:59:39.962000+00:00",
+      "car_samples": 349,
+      "gps_samples": 343,
+      "aligned_samples": 349,
+      "brake_active_decel_samples": 71,
+      "median_braking_deceleration_mps2": 17.361114732921862,
+      "jerk_by_window": {
+        "3": {
+          "median_abs_jerk_mps3": 11.573995543853517,
+          "n": 63
+        },
+        "5": {
+          "median_abs_jerk_mps3": 7.8913909225280925,
+          "n": 63
+        },
+        "7": {
+          "median_abs_jerk_mps3": 0.0,
+          "n": 63
+        }
+      }
+    },
+    {
+      "circuit": "Bahrain",
+      "driver_number": 14,
+      "lap_start": "2024-03-01T16:55:21.490000+00:00",
+      "car_samples": 344,
+      "gps_samples": 343,
+      "aligned_samples": 344,
+      "brake_active_decel_samples": 59,
+      "median_braking_deceleration_mps2": 18.308088347606247,
+      "jerk_by_window": {
+        "3": {
+          "median_abs_jerk_mps3": 11.923619784902526,
+          "n": 51
+        },
+        "5": {
+          "median_abs_jerk_mps3": 1.7343870237451815,
+          "n": 51
+        },
+        "7": {
+          "median_abs_jerk_mps3": 0.17275732199435534,
+          "n": 51
+        }
+      }
+    },
+    {
+      "circuit": "Silverstone",
+      "driver_number": 63,
+      "lap_start": "2024-07-06T15:08:48.984000+00:00",
+      "car_samples": 322,
+      "gps_samples": 325,
+      "aligned_samples": 322,
+      "brake_active_decel_samples": 43,
+      "median_braking_deceleration_mps2": 13.194449163147178,
+      "jerk_by_window": {
+        "3": {
+          "median_abs_jerk_mps3": 9.94504311015111,
+          "n": 36
+        },
+        "5": {
+          "median_abs_jerk_mps3": 5.405653010416826,
+          "n": 36
+        },
+        "7": {
+          "median_abs_jerk_mps3": 3.736031787150217,
+          "n": 36
+        }
+      }
+    },
+    {
+      "circuit": "Silverstone",
+      "driver_number": 44,
+      "lap_start": "2024-07-06T15:08:37.366000+00:00",
+      "car_samples": 333,
+      "gps_samples": 329,
+      "aligned_samples": 333,
+      "brake_active_decel_samples": 44,
+      "median_braking_deceleration_mps2": 13.869655327548704,
+      "jerk_by_window": {
+        "3": {
+          "median_abs_jerk_mps3": 9.645066437026095,
+          "n": 37
+        },
+        "5": {
+          "median_abs_jerk_mps3": 4.451560960659344,
+          "n": 37
+        },
+        "7": {
+          "median_abs_jerk_mps3": 4.208709593417654,
+          "n": 37
+        }
+      }
+    },
+    {
+      "circuit": "Silverstone",
+      "driver_number": 4,
+      "lap_start": "2024-07-06T15:00:21.699000+00:00",
+      "car_samples": 320,
+      "gps_samples": 329,
+      "aligned_samples": 320,
+      "brake_active_decel_samples": 45,
+      "median_braking_deceleration_mps2": 13.888881438312284,
+      "jerk_by_window": {
+        "3": {
+          "median_abs_jerk_mps3": 7.6097254115963695,
+          "n": 38
+        },
+        "5": {
+          "median_abs_jerk_mps3": 2.8530395186013546,
+          "n": 38
+        },
+        "7": {
+          "median_abs_jerk_mps3": 3.276799623830116,
+          "n": 38
+        }
+      }
+    },
+    {
+      "circuit": "Silverstone",
+      "driver_number": 1,
+      "lap_start": "2024-07-06T15:08:25.755000+00:00",
+      "car_samples": 325,
+      "gps_samples": 330,
+      "aligned_samples": 325,
+      "brake_active_decel_samples": 48,
+      "median_braking_deceleration_mps2": 13.392854076463795,
+      "jerk_by_window": {
+        "3": {
+          "median_abs_jerk_mps3": 6.313129557102716,
+          "n": 41
+        },
+        "5": {
+          "median_abs_jerk_mps3": 4.640946749735071,
+          "n": 41
+        },
+        "7": {
+          "median_abs_jerk_mps3": 3.3068817984613186,
+          "n": 41
+        }
+      }
+    },
+    {
+      "circuit": "Silverstone",
+      "driver_number": 81,
+      "lap_start": "2024-07-06T15:00:09.356000+00:00",
+      "car_samples": 322,
+      "gps_samples": 331,
+      "aligned_samples": 322,
+      "brake_active_decel_samples": 40,
+      "median_braking_deceleration_mps2": 10.664688064267523,
+      "jerk_by_window": {
+        "3": {
+          "median_abs_jerk_mps3": 5.5189231806376275,
+          "n": 32
+        },
+        "5": {
+          "median_abs_jerk_mps3": 5.401791958531668,
+          "n": 32
+        },
+        "7": {
+          "median_abs_jerk_mps3": 0.4853209449506594,
+          "n": 32
+        }
+      }
+    },
+    {
+      "circuit": "Silverstone",
+      "driver_number": 27,
+      "lap_start": "2024-07-06T15:08:16.833000+00:00",
+      "car_samples": 325,
+      "gps_samples": 330,
+      "aligned_samples": 325,
+      "brake_active_decel_samples": 48,
+      "median_braking_deceleration_mps2": 13.020836049691402,
+      "jerk_by_window": {
+        "3": {
+          "median_abs_jerk_mps3": 11.337632671176658,
+          "n": 40
+        },
+        "5": {
+          "median_abs_jerk_mps3": 5.523999857881984,
+          "n": 40
+        },
+        "7": {
+          "median_abs_jerk_mps3": 2.567962648230568,
+          "n": 40
+        }
+      }
+    },
+    {
+      "circuit": "Spa",
+      "driver_number": 1,
+      "lap_start": "2024-07-27T14:51:26.347000+00:00",
+      "car_samples": 420,
+      "gps_samples": 422,
+      "aligned_samples": 420,
+      "brake_active_decel_samples": 63,
+      "median_braking_deceleration_mps2": 12.152771258523243,
+      "jerk_by_window": {
+        "3": {
+          "median_abs_jerk_mps3": 9.787790517000186,
+          "n": 54
+        },
+        "5": {
+          "median_abs_jerk_mps3": 3.7667888903138955,
+          "n": 54
+        },
+        "7": {
+          "median_abs_jerk_mps3": 3.4976154696393764,
+          "n": 54
+        }
+      }
+    },
+    {
+      "circuit": "Spa",
+      "driver_number": 16,
+      "lap_start": "2024-07-27T14:58:36.369000+00:00",
+      "car_samples": 418,
+      "gps_samples": 443,
+      "aligned_samples": 418,
+      "brake_active_decel_samples": 72,
+      "median_braking_deceleration_mps2": 12.494288412747615,
+      "jerk_by_window": {
+        "3": {
+          "median_abs_jerk_mps3": 4.133617441601802,
+          "n": 63
+        },
+        "5": {
+          "median_abs_jerk_mps3": 4.133601661453219,
+          "n": 63
+        },
+        "7": {
+          "median_abs_jerk_mps3": 1.0493006952809987,
+          "n": 63
+        }
+      }
+    },
+    {
+      "circuit": "Spa",
+      "driver_number": 11,
+      "lap_start": "2024-07-27T14:51:14.858000+00:00",
+      "car_samples": 417,
+      "gps_samples": 424,
+      "aligned_samples": 417,
+      "brake_active_decel_samples": 70,
+      "median_braking_deceleration_mps2": 12.584646727595363,
+      "jerk_by_window": {
+        "3": {
+          "median_abs_jerk_mps3": 6.566045015319672,
+          "n": 62
+        },
+        "5": {
+          "median_abs_jerk_mps3": 4.859618385910504,
+          "n": 62
+        },
+        "7": {
+          "median_abs_jerk_mps3": 0.3857649863814352,
+          "n": 62
+        }
+      }
+    },
+    {
+      "circuit": "Spa",
+      "driver_number": 44,
+      "lap_start": "2024-07-27T14:54:40.054000+00:00",
+      "car_samples": 424,
+      "gps_samples": 429,
+      "aligned_samples": 424,
+      "brake_active_decel_samples": 74,
+      "median_braking_deceleration_mps2": 12.125213709004843,
+      "jerk_by_window": {
+        "3": {
+          "median_abs_jerk_mps3": 9.189282954477934,
+          "n": 63
+        },
+        "5": {
+          "median_abs_jerk_mps3": 6.613722861858096,
+          "n": 63
+        },
+        "7": {
+          "median_abs_jerk_mps3": 0.8346788338106891,
+          "n": 63
+        }
+      }
+    },
+    {
+      "circuit": "Spa",
+      "driver_number": 4,
+      "lap_start": "2024-07-27T14:54:59.817000+00:00",
+      "car_samples": 430,
+      "gps_samples": 436,
+      "aligned_samples": 430,
+      "brake_active_decel_samples": 76,
+      "median_braking_deceleration_mps2": 11.47558039166783,
+      "jerk_by_window": {
+        "3": {
+          "median_abs_jerk_mps3": 9.018778925928837,
+          "n": 68
+        },
+        "5": {
+          "median_abs_jerk_mps3": 2.9673260473796352,
+          "n": 68
+        },
+        "7": {
+          "median_abs_jerk_mps3": 1.8367556191822219,
+          "n": 68
+        }
+      }
+    },
+    {
+      "circuit": "Spa",
+      "driver_number": 81,
+      "lap_start": "2024-07-27T14:50:22.266000+00:00",
+      "car_samples": 427,
+      "gps_samples": 445,
+      "aligned_samples": 427,
+      "brake_active_decel_samples": 69,
+      "median_braking_deceleration_mps2": 13.888888336994032,
+      "jerk_by_window": {
+        "3": {
+          "median_abs_jerk_mps3": 6.0407485910377945,
+          "n": 61
+        },
+        "5": {
+          "median_abs_jerk_mps3": 4.832608874410285,
+          "n": 61
+        },
+        "7": {
+          "median_abs_jerk_mps3": 4.443039076816096,
+          "n": 61
+        }
+      }
+    }
+  ],
+  "circuit_rank_stability": {
+    "Bahrain": {
+      "laps": 6,
+      "valid_laps": 6,
+      "rank_stability": [
+        {
+          "windows": "3-5",
+          "pairwise_order_agreement": 0.6,
+          "pairs": 15
+        },
+        {
+          "windows": "3-7",
+          "pairwise_order_agreement": 0.5333333333333333,
+          "pairs": 15
+        },
+        {
+          "windows": "5-7",
+          "pairwise_order_agreement": 0.5333333333333333,
+          "pairs": 15
+        }
+      ]
+    },
+    "Silverstone": {
+      "laps": 6,
+      "valid_laps": 6,
+      "rank_stability": [
+        {
+          "windows": "3-5",
+          "pairwise_order_agreement": 0.6666666666666666,
+          "pairs": 15
+        },
+        {
+          "windows": "3-7",
+          "pairwise_order_agreement": 0.6,
+          "pairs": 15
+        },
+        {
+          "windows": "5-7",
+          "pairwise_order_agreement": 0.4,
+          "pairs": 15
+        }
+      ]
+    },
+    "Spa": {
+      "laps": 6,
+      "valid_laps": 6,
+      "rank_stability": [
+        {
+          "windows": "3-5",
+          "pairwise_order_agreement": 0.5333333333333333,
+          "pairs": 15
+        },
+        {
+          "windows": "3-7",
+          "pairwise_order_agreement": 0.5333333333333333,
+          "pairs": 15
+        },
+        {
+          "windows": "5-7",
+          "pairwise_order_agreement": 0.3333333333333333,
+          "pairs": 15
+        }
+      ]
+    }
+  },
+  "summary": {
+    "laps": 18,
+    "with_gps": 18,
+    "with_braking_decel": 18
+  }
+}
