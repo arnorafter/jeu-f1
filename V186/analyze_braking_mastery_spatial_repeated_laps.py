@@ -105,6 +105,7 @@ def main():
             gps_records_total += len(gps)
             car = get_json("car_data", {"session_key": session, "driver_number": driver_no})
             driver_events, usable_laps = [], 0
+            diagnostic_done = False
             for lap in chosen:
                 start = ts(lap["date_start"]); end = start + float(lap["lap_duration"])
                 lap_car = []
@@ -114,6 +115,23 @@ def main():
                         if start <= t <= end: lap_car.append({**s, "t": t})
                     except (KeyError, ValueError, TypeError): pass
                 track = gps_track(gps, start, end)
+                if not diagnostic_done:
+                    raw_in_window = []
+                    for p in gps:
+                        try:
+                            pt = ts(p["date"])
+                            if start <= pt <= end and p.get("x") is not None and p.get("y") is not None:
+                                raw_in_window.append((pt, float(p["x"]), float(p["y"])))
+                        except (KeyError, ValueError, TypeError):
+                            pass
+                    print("GPS_DIAG", circuit, driver_no, "lap", lap.get("lap_number"),
+                          "lap_start_end", round(start,3), round(end,3),
+                          "gps_total", len(gps), "gps_window", len(raw_in_window),
+                          "gps_track", len(track),
+                          "gps_first", gps[0] if gps else None,
+                          "gps_window_first_last", (raw_in_window[0], raw_in_window[-1]) if raw_in_window else None,
+                          flush=True)
+                    diagnostic_done = True
                 if len(track) < 10: continue
                 usable_laps += 1
                 for ev in events(lap_car):
