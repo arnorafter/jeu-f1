@@ -129,3 +129,28 @@ Exécuter le replay sur les 18 tours témoins et contrôler :
 4. écarts par circuit, sans utiliser les numéros de pilotes 2024 comme roster du jeu.
 
 La conversion pilote en secondes ne sera publiée que lorsque les 18 pilotes du jeu auront des données/notes et que les portions de référence seront homologues. Les pilotes OpenF1 2024 ne servent qu'à valider l'instrumentation.
+
+
+## 10. Replay corrigé de l'union — 18 tours témoins
+
+Replay GitHub Actions : run `51380442759`, commit testé `10b8e5f942826665e8612ce392f8f3603e2aabfd`. Le job `replay` est terminé avec conclusion `success`. L'archive brute des témoins a été vérifiée avant calcul.
+
+Résultats au seuil d'accélération positive de 1,0 m/s² :
+
+| Circuit | Tours | Distance `acceleration_performance` (m) | Candidats sortie (m) | Candidats relance (m) | Intersection diagnostique (m) |
+|---|---:|---:|---:|---:|---:|
+| Canada | 6 | 6 450,435 | 9 025,909 | 6 271,753 | 4 149,305 |
+| Japon | 6 | 7 997,578 | 8 748,155 | 7 565,980 | 2 819,061 |
+| Autriche | 6 | 6 113,165 | 7 970,807 | 6 266,345 | 3 918,580 |
+
+Les distances « sortie » et « relance » sont des diagnostics qui se recouvrent ; elles ne doivent pas être additionnées. La distance publiée pour la caractéristique est la distance effectivement allouée après l'ordre de priorité des autres familles et l'union sans doublon.
+
+Qualité GPS minimale observée : Canada 98,54 %, Japon 99,115 %, Autriche 98,75 %. RMSE cross-track maximal : Canada 3,07 m, Japon 1,815 m, Autriche 4,013 m. Les 18 tours témoins ont été vérifiés contre l'archive source.
+
+### Décision de clôture technique
+
+**VALIDÉ :** définition unifiée Option A, intégration de `acceleration_performance`, absence de double comptage, exécution du replay corrigé et contrôle des trois circuits témoins.
+
+**NON VALIDÉ / NON CALCULÉ :** conversion en secondes et classement des 18 pilotes du jeu. Le replay utilise les 18 tours témoins OpenF1 pour valider l'instrumentation ; il ne constitue pas un jeu de données nominatif des 18 pilotes du jeu. La référence V178 sortie/relance demeure non comparable à la caractéristique unifiée. Aucun gain en secondes n'est donc publié.
+
+Le critère 5 est clôturé pour sa définition et son allocation technique, mais reste ouvert pour la calibration pilote en secondes dès que des données homologues des pilotes du jeu seront disponibles. Aucun coefficient V4 ni aucune note pilote gelée n'a été modifié.
