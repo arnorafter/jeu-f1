@@ -48,14 +48,15 @@ def _load_references(path: Path):
     out = {}
     for circuit in payload["circuits"]:
         key = {"Canada": "canada", "Japan": "japan", "Japon": "japan",
-                "Austria": "austria", "Autriche": "austria"}.get(circuit["circuit"])
-        if key:
-                out[key]["acceleration_reference_families_unresolved"] = {
+               "Austria": "austria", "Autriche": "austria"}.get(circuit["circuit"])
+        if key is not None:
+            out[key] = {feature: circuit["category_summary"][feature]
+                        for feature in ("strong_braking", "medium_braking", "fast_corner", "slow_corner")}
+            out[key]["acceleration_reference_families_unresolved"] = {
                 "acceleration_out_corner": circuit["category_summary"]["acceleration_out_corner"],
                 "acceleration_relaunch": circuit["category_summary"]["acceleration_relaunch"],
             }
     return out
-
 
 def _reverse_portion_orientation(portions: list[dict], track_length_m: float) -> list[dict]:
     reversed_rows = []
