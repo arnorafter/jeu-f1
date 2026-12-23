@@ -7,6 +7,7 @@ implementation. It is not labelled as the missing historical generator.
 from __future__ import annotations
 from typing import Iterable
 import numpy as np
+from scipy.signal import medfilt
 
 
 def interval_centered_signals(timestamp_s: Iterable[float],
@@ -16,7 +17,8 @@ def interval_centered_signals(timestamp_s: Iterable[float],
                               min_span_s: float = 0.75,
                               max_span_s: float = 1.25,
                               max_internal_gap_s: float = 0.75,
-                              brake_majority: float = 0.5) -> dict[str, np.ndarray]:
+                              brake_majority: float = 0.5,
+                              speed_filter: str = "none") -> dict[str, np.ndarray]:
     """Build one centred ~1s evidence window per adjacent car_data interval."""
     t = np.asarray(list(timestamp_s), dtype=float)
     speed = np.asarray(list(speed_kmh), dtype=float)
@@ -33,6 +35,12 @@ def interval_centered_signals(timestamp_s: Iterable[float],
         raise ValueError("invalid window configuration")
     if not 0 < brake_majority <= 1:
         raise ValueError("brake_majority must be in (0, 1]")
+
+    if speed_filter not in {"none", "median5"}:
+        raise ValueError("speed_filter must be none or median5")
+    # Experimental only: median-filter speed before differentiation. The
+    # default path is byte-for-byte equivalent in its numerical operations.
+    filtered_speed = medfilt(speed / 3.6, kernel_size=5) if speed_filter == "median5" else speed / 3.6
 
     centers = (t[:-1] + t[1:]) / 2.0
     acceleration = np.full(len(centers), np.nan)
@@ -55,7 +63,7 @@ def interval_centered_signals(timestamp_s: Iterable[float],
             continue
         valid[i] = True
         brake_active[i] = float(np.mean(brake_values[ids] > 0)) >= brake_majority
-        acceleration[i] = float(np.polyfit(t[ids], speed[ids] / 3.6, 1)[0])
+        acceleration[i] = float(np.polyfit(t[ids], filtered_speed[ids], 1)[0])
 
     return {
         "interval_center_s": centers,
