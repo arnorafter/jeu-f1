@@ -59,3 +59,37 @@ Aucun seuil 250 m / 120 m / 60 % / 95 %, aucune note pilote, aucun coefficient V
 ## 6. Suite séquentielle
 
 Le critère 6 (maîtrise accélération) ne commence pas avant clôture du critère 5. Les règles de maîtrise devront mesurer la progressivité et la coordination de l'accélérateur, sans recompter la performance pure déjà mesurée ici.
+
+
+## 7. Résultat du replay réel complémentaire — 18 tours
+
+Le replay a été vérifié sur l'archive brute V180, dont les 18 paires GPS/car_data sont identiques aux témoins source (contrôle d'intégrité V186). Les comparaisons ci-dessous utilisent le filtre d'accélération minimale 1 m/s². Elles sont des diagnostics, pas des volumes validés.
+
+| Circuit | Politique de chevauchement | Sortie V186 / V178 (m) | Relance V186 / V178 (m) | Distance ambiguë (m) |
+|---|---|---:|---:|---:|
+| Canada | conserver le chevauchement | 2 102 / 0 | 151 / 5 985 | 4 081 |
+| Japon | conserver le chevauchement | 3 628 / 0 | 1 487 / 3 576 | 2 745 |
+| Autriche | conserver le chevauchement | 1 743 / 1 334 | 448 / 5 030 | 3 919 |
+| Canada | ancre la plus proche | 2 632 / 0 | 3 703 / 5 985 | 0 |
+| Japon | ancre la plus proche | 3 861 / 0 | 3 999 / 3 576 | 0 |
+| Autriche | ancre la plus proche | 2 115 / 1 334 | 3 996 / 5 030 | 0 |
+| Canada | sortie prioritaire | 6 184 / 0 | 151 / 5 985 | 0 |
+| Japon | sortie prioritaire | 6 373 / 0 | 1 487 / 3 576 | 0 |
+| Autriche | sortie prioritaire | 5 662 / 1 334 | 448 / 5 030 | 0 |
+| Canada | relance prioritaire | 2 102 / 0 | 4 233 / 5 985 | 0 |
+| Japon | relance prioritaire | 3 628 / 0 | 4 231 / 3 576 | 0 |
+| Autriche | relance prioritaire | 1 743 / 1 334 | 4 367 / 5 030 | 0 |
+
+**Constat : aucune politique ne reproduit les références.** Supprimer l'ambiguïté par une priorité arbitraire ne résout pas l'écart : elle déplace simplement plusieurs kilomètres d'une catégorie vers l'autre. Les sorties Canada/Japon restent non nulles alors que la référence V178 est nulle. Le critère ne peut donc pas être clôturé sur la séparation actuelle sortie/relance.
+
+## 8. Arbitrage demandé
+
+Deux voies propres sont possibles :
+
+**Option A — recommandée : une seule caractéristique « performance accélération ».**  
+Conserver les fenêtres post-virage comme zones candidates, mais réunir les portions admissibles en un ensemble unique pour mesurer la performance pure. Comparer les temps de parcours sur portions homologues, sans chercher à reconstituer artificiellement la distinction sortie/relance. Cela correspond à la caractéristique unique du jeu et évite une priorité arbitraire entre deux masques qui se chevauchent. Les volumes V178 restent des références historiques non reproduites, non des cibles forcées.
+
+**Option B — conserver deux sous-familles distinctes.**  
+Ne pas calculer la caractéristique tant que le générateur V178 ou une table historique d'événements ne permet pas de retrouver l'affectation exacte. Cela préserve strictement la séparation historique, mais bloque la conversion en secondes et retarde la clôture du critère.
+
+Aucune des deux options ne change les coefficients V4, les notes des 18 pilotes du jeu ou les seuils géométriques/télémétriques. Aucun résultat pilote n'est calculé avant l'arbitrage.
