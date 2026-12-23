@@ -71,7 +71,7 @@ def gps_track(points, start, end):
         if i and row[3] == clean[i-1][3]:
             total += math.hypot(row[1]-clean[i-1][1], row[2]-clean[i-1][2])
         dist.append((row[0], total))
-    if total < 1000: return []
+    if total <= 0: return []
     return [(t, d/total) for t, d in dist]
 
 def nearest_progress(track, t):
