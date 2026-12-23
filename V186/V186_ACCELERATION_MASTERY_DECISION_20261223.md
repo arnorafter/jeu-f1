@@ -140,3 +140,12 @@ Une revue ciblée du script spatial a identifié un défaut dans le comptage des
 Commit du correctif : `435fe1a28326ea9a76e7ca499f7f60dedb555bcd`.
 
 Ce correctif est une revue/correction statique. Le script spatial complet n'a toujours pas été exécuté ; aucune métrique géométrique, répétabilité spatiale ou mesure pilote nouvelle n'est donc revendiquée. Le voisinage de 100 m reste exploratoire et ne définit pas à lui seul l'identité d'un virage.
+
+
+## 11. Correction de la fenêtre de remise des gaz — revue statique
+
+Une seconde anomalie a été identifiée dans le détecteur d'événements : la boucle de recherche imposait une progression du throttle sans baisse supérieure à 1 point avant d'atteindre 95 %. Or le diagnostic calculait ensuite les inversions de commande (baisses supérieures à 2 points) sur cette même fenêtre. Cette condition rendait donc le diagnostic d'inversions artificiellement nul ou presque par construction.
+
+Correction enregistrée au commit `288e749f28c109445b184fed1940424cc5f6dcd1` : la fenêtre est désormais suivie jusqu'au premier échantillon à 95 % sans imposer de monotonie ; les inversions peuvent être mesurées réellement. L'événement est également rejeté si le frein est actif à n'importe quel échantillon de la fenêtre, au lieu du test précédent qui vérifiait seulement qu'au moins un échantillon était à zéro.
+
+Il s'agit d'une correction statique du code, non d'une validation par exécution. Les comptages précédents (y compris les 90–91 événements de l'audit temporel) ne sont pas recalculés par cette correction et ne doivent pas être présentés comme résultats du détecteur spatial corrigé.
