@@ -99,3 +99,4 @@ def main():
         w=csv.DictWriter(f,fieldnames=list(events[0]) if events else []); w.writeheader(); w.writerows(events)
     print(json.dumps(out["summary"],indent=2,ensure_ascii=False))
 if __name__=="__main__": main()
+
