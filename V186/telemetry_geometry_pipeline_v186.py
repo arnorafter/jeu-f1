@@ -127,7 +127,7 @@ def unwrap_lap_distance(wrapped_s_m: Iterable[float], track_length_m: float):
 def synchronize_car_data_to_gps(car_timestamps_s: Iterable[float],
                                 gps_timestamps_s: Iterable[float],
                                 gps_distance_s_m: Iterable[float],
-                                max_gps_gap_s: float = 1.0):
+                                max_gps_gap_s: float = 0.75):
     """Interpolate curvilinear distance onto car_data times; never extrapolate."""
     car_t, gps_t, gps_s = (np.asarray(list(x), float) for x in
                            (car_timestamps_s, gps_timestamps_s, gps_distance_s_m))
