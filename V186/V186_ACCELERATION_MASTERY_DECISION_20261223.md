@@ -120,3 +120,14 @@ La revue statique du script `analyze_acceleration_mastery_spatial_v186.py` a ré
 Commit : `e665f62feecb8e753c4a08a5db6a297c55e25b8b`.
 
 Ce correctif est une correction de code issue de revue statique. Il n'est pas encore validé par exécution : les runs GitHub Actions précédents échouent avant attribution d'un runner (runner_id=0, aucune étape exécutée). Aucun résultat spatial, score pilote ou conversion en secondes n'est donc revendiqué.
+
+
+## 9. Audit temporel indépendant exécuté sans GitHub Actions — 23/12/2026
+
+Un replay temporel indépendant des 18 tours témoins a été exécuté dans l'environnement disponible, sans service payant ni runner GitHub Actions. Il vérifie la continuité GPS ≤0,75 s et compare la détection des remises de gaz avec des médianes glissantes de largeur 1, 3 et 5.
+
+Résultats : 91, 91 et 90 événements candidats respectivement. Couverture car_data valide minimale : 97,67 %. La stabilité du total est encourageante mais la répartition par tour varie avec le lissage ; l'identité et la localisation des événements ne sont donc pas encore validées.
+
+Rapport détaillé : `V186/V186_ACCELERATION_MASTERY_TEMPORAL_ROBUSTNESS_20261223.md`.
+
+**Décision inchangée :** signal temporel exploitable et audit de robustesse réalisé ; pas de score pilote, classement ou conversion en secondes. Le calcul spatial centerline n'a pas été exécuté et reste à vérifier. Aucun paramètre gelé ni coefficient V4 modifié.
