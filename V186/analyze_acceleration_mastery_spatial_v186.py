@@ -76,10 +76,14 @@ def main():
             if not (valid[i-1] and valid[i] and valid[i+1] and throttle[i-1]<20<=throttle[i] and brake[i-1]==0 and brake[i]==0):
                 i+=1; continue
             j=i+1
-            while j<len(car) and valid[j] and ct[j]-ct[i]<=3 and smooth[j]>=smooth[j-1]-1:
-                if smooth[j]>=95: break
+            # Follow the full response window to the first 95% sample.
+            # Do not impose monotonic throttle here: doing so would make the
+            # subsequent reversal diagnostic artificially zero by construction.
+            while j<len(car) and valid[j] and ct[j]-ct[i]<=3 and smooth[j]<95:
                 j+=1
-            if j<len(car) and valid[j] and .2<=ct[j]-ct[i]<=3 and smooth[j]>=95 and np.nanmin(brake[i-1:j+1])==0:
+            # Exclude brake-overlap events so this criterion does not absorb
+            # braking behaviour already measured by the separate brake criteria.
+            if j<len(car) and valid[j] and .2<=ct[j]-ct[i]<=3 and smooth[j]>=95 and np.max(brake[i-1:j+1])==0:
                 vals=smooth[i-1:j+1]; reversals=int(np.sum(np.diff(vals)<-2))
                 dt=ct[j]-ct[i-1]; rise=float(vals[-1]-vals[0])
                 events.append({"circuit":circuit,"lap":key,"driver_number":int(key.rsplit("_",1)[1]),"s_m":float(cs[i]),"duration_s":float(ct[j]-ct[i-1]),"rise_pct":rise,"slope_pct_s":rise/dt,"reversals":reversals,"throttle_sd":float(np.std(vals)),"gear_changes":int(np.sum(np.diff(gear[i-1:j+1])!=0)),"speed_entry_kmh":float(speed[i]),"drs":int(np.max(drs[i-1:j+1])),"brake_overlap_pct":float(np.mean(brake[i-1:j+1]>0)*100),"gps_error_m":float(np.interp(ct[i],gt,err))})
