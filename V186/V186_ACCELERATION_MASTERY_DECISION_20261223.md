@@ -112,3 +112,11 @@ Les déclenchements Actions ont échoué avant la création du runner (jobs term
 Relancer le workflow lorsque l'exécution GitHub Actions est disponible, contrôler les 18 projections (couverture, erreur transversale, sens et continuité), puis examiner les événements comparables. Les événements ne seront agrégés en score que si les fenêtres sont homologues et si les indicateurs résistent aux tests de lissage et aux facteurs contextuels.
 
 **Statut : dépendance géométrique résolue et versionnée ; exécution statistique en attente de runner GitHub Actions.** Aucun score pilote ni conversion en secondes n'a été calculé. Aucun coefficient V4, note gelée ou mécanisme pneus/trafic n'a été modifié.
+
+## Correctif du 23 décembre 2026 — appel de projection spatiale
+
+La revue statique du script `analyze_acceleration_mastery_spatial_v186.py` a révélé un défaut bloquant avant calcul : `align()` renvoie le score d'ajustement et les coordonnées GPS alignées, mais l'appelant transmettait le score scalaire à `project()` au lieu des coordonnées. Le point d'entrée a été corrigé pour projeter les coordonnées alignées et conserver le score d'ajustement dans les diagnostics (`alignment_fit_score_m`).
+
+Commit : `e665f62feecb8e753c4a08a5db6a297c55e25b8b`.
+
+Ce correctif est une correction de code issue de revue statique. Il n'est pas encore validé par exécution : les runs GitHub Actions précédents échouent avant attribution d'un runner (runner_id=0, aucune étape exécutée). Aucun résultat spatial, score pilote ou conversion en secondes n'est donc revendiqué.
