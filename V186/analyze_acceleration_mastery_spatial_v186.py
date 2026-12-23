@@ -52,7 +52,7 @@ def main():
         gps=obj["location"]; car=obj["car_data"]; line=line_map[circuit]
         gt=np.array([ts(x["date"]) for x in gps]); ct=np.array([ts(x["date"]) for x in car])
         xy=np.array([[float(x["x"]),float(x["y"])] for x in gps])*.1
-        fit,icp=align(xy,line); s,err,length=project(fit,line)
+        fit_score,aligned=align(xy,line); s,err,length=project(aligned,line)
         ds=(np.diff(s)+length/2)%length-length/2
         direction="forward" if np.median(ds)>0 else "reverse"
         if direction=="reverse": s=(-s)%length
@@ -85,7 +85,7 @@ def main():
                 events.append({"circuit":circuit,"lap":key,"driver_number":int(key.rsplit("_",1)[1]),"s_m":float(cs[i]),"duration_s":float(ct[j]-ct[i-1]),"rise_pct":rise,"slope_pct_s":rise/dt,"reversals":reversals,"throttle_sd":float(np.std(vals)),"gear_changes":int(np.sum(np.diff(gear[i-1:j+1])!=0)),"speed_entry_kmh":float(speed[i]),"drs":int(np.max(drs[i-1:j+1])),"brake_overlap_pct":float(np.mean(brake[i-1:j+1]>0)*100),"gps_error_m":float(np.interp(ct[i],gt,err))})
                 i=j+1
             else: i+=1
-        lap_rows.append({"lap":key,"gps_n":len(gps),"car_n":len(car),"centerline_m":round(length,1),"projected_m":round(float(sd[-1]),1),"coverage_pct":round(float(sd[-1]/length*100),2),"projection_rmse_m":round(float(np.sqrt(np.mean(err**2))),2),"projection_p95_m":round(float(np.quantile(err,.95)),2),"max_gps_gap_s":round(float(gaps.max()),3),"car_samples_valid_pct":round(float(valid.mean()*100),2),"direction":direction})
+        lap_rows.append({"lap":key,"gps_n":len(gps),"car_n":len(car),"centerline_m":round(length,1),"projected_m":round(float(sd[-1]),1),"coverage_pct":round(float(sd[-1]/length*100),2),"alignment_fit_score_m":round(float(fit_score),3),"projection_rmse_m":round(float(np.sqrt(np.mean(err**2))),2),"projection_p95_m":round(float(np.quantile(err,.95)),2),"max_gps_gap_s":round(float(gaps.max()),3),"car_samples_valid_pct":round(float(valid.mean()*100),2),"direction":direction})
     # Assign same-corner groups by circular distance on each circuit; 100m neighbourhood is only an exploratory bin.
     for e in events:
         peers=[p for p in events if p["circuit"]==e["circuit"] and p["lap"]!=e["lap"] and min(abs(p["s_m"]-e["s_m"]), next((x["centerline_m"] for x in lap_rows if x["lap"]==e["lap"]),0)-abs(p["s_m"]-e["s_m"]))<=100]
