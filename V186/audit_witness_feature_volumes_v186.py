@@ -23,7 +23,7 @@ EXPECTED = {
     "austria": {"driver_1_lap_17", "driver_4_lap_19", "driver_81_lap_16", "driver_63_lap_17", "driver_55_lap_17", "driver_44_lap_17"},
 }
 FEATURES = ("strong_braking", "medium_braking", "fast_corner", "slow_corner",
-            "acceleration_out_corner", "acceleration_relaunch")
+            "acceleration_performance")
 
 
 def _ts(value: str) -> float:
@@ -51,7 +51,11 @@ def _load_references(path: Path):
                 "Austria": "austria", "Autriche": "austria"}.get(circuit["circuit"])
         if key:
             out[key] = {feature: circuit["category_summary"][feature]
-                        for feature in FEATURES}
+                        for feature in ("strong_braking", "medium_braking", "fast_corner", "slow_corner")}
+        out[key]["acceleration_reference_families_unresolved"] = {
+            "acceleration_out_corner": circuit["category_summary"]["acceleration_out_corner"],
+            "acceleration_relaunch": circuit["category_summary"]["acceleration_relaunch"],
+        }
     return out
 
 
@@ -180,22 +184,35 @@ def audit(raw_root: Path, repository_root: Path, overlap_policy: str = "preserve
                 "mean_speed_kmh": round(mean_sums[feature]["speed"]/d, 3) if d else 0.0,
             }
             actual = aggregate[feature]
-            reference = references[raw_circuit][feature]
-            reference_distance = float(reference["distance_m"])
-            comparison[feature] = {
-                "reference_v178_m": round(reference_distance, 3),
-                "candidate_v186_m": round(actual, 3),
-                "delta_m": round(actual-reference_distance, 3),
-                "delta_pct": round(100*(actual-reference_distance)/reference_distance, 2) if reference_distance else None,
-                "reference_mean_acceleration_mps2": reference.get("mean_acceleration_mps2", 0),
-                "candidate_mean_acceleration_mps2": candidate_means[feature]["mean_acceleration_mps2"],
-                "reference_mean_deceleration_mps2": reference.get("mean_deceleration_mps2", 0),
-                "candidate_mean_deceleration_mps2": candidate_means[feature]["mean_deceleration_mps2"],
-                "reference_mean_throttle_pct": reference.get("mean_throttle_pct", 0),
-                "candidate_mean_throttle_pct": candidate_means[feature]["mean_throttle_pct"],
-                "reference_mean_speed_kmh": reference.get("mean_speed_kmh", 0),
-                "candidate_mean_speed_kmh": candidate_means[feature]["mean_speed_kmh"],
-            }
+            if feature == "acceleration_performance":
+                comparison[feature] = {
+                    "reference_v178_m": None,
+                    "candidate_v186_m": round(actual, 3),
+                    "delta_m": None,
+                    "delta_pct": None,
+                    "reference_families_v178_unresolved": references[raw_circuit]["acceleration_reference_families_unresolved"],
+                    "candidate_mean_acceleration_mps2": candidate_means[feature]["mean_acceleration_mps2"],
+                    "candidate_mean_throttle_pct": candidate_means[feature]["mean_throttle_pct"],
+                    "candidate_mean_speed_kmh": candidate_means[feature]["mean_speed_kmh"],
+                    "comparison_status": "NOT_COMPARABLE_TO_SEPARATE_V178_FAMILIES",
+                }
+            else:
+                reference = references[raw_circuit][feature]
+                reference_distance = float(reference["distance_m"])
+                comparison[feature] = {
+                    "reference_v178_m": round(reference_distance, 3),
+                    "candidate_v186_m": round(actual, 3),
+                    "delta_m": round(actual-reference_distance, 3),
+                    "delta_pct": round(100*(actual-reference_distance)/reference_distance, 2) if reference_distance else None,
+                    "reference_mean_acceleration_mps2": reference.get("mean_acceleration_mps2", 0),
+                    "candidate_mean_acceleration_mps2": candidate_means[feature]["mean_acceleration_mps2"],
+                    "reference_mean_deceleration_mps2": reference.get("mean_deceleration_mps2", 0),
+                    "candidate_mean_deceleration_mps2": candidate_means[feature]["mean_deceleration_mps2"],
+                    "reference_mean_throttle_pct": reference.get("mean_throttle_pct", 0),
+                    "candidate_mean_throttle_pct": candidate_means[feature]["mean_throttle_pct"],
+                    "reference_mean_speed_kmh": reference.get("mean_speed_kmh", 0),
+                    "candidate_mean_speed_kmh": candidate_means[feature]["mean_speed_kmh"],
+                }
         results[raw_circuit] = {
             "aggregate_candidate_distance_m": {k: round(v, 3) for k, v in aggregate.items()},
             "aggregate_candidate_means": candidate_means,
