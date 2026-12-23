@@ -58,3 +58,33 @@ Sonde exploratoire exécutée sur les séries GPS + car_data horodatées : 114 r
 Ce résultat établit la faisabilité d'une détection événementielle, mais pas la comparabilité des événements : les différences entre circuits sont trop fortes pour interpréter les pentes comme une note pilote. Les positions GPS n'ont pas encore été projetées sur la centerline dans cette sonde.
 
 **Statut actualisé : méthode candidate et faisabilité établies ; critère non validé pour le scoring pilote.** Deux voies de clôture sont proposées dans le rapport d'audit : clôture technique provisoire sans note pilote, ou poursuite de la validation spatiale et statistique.
+
+## 7. Poursuite de la validation complète — option B (23 décembre 2026)
+
+### 7.1 Contrôle des références géométriques réellement disponibles
+
+L'inventaire de la branche active a été repris avant toute projection spatiale :
+
+- Le pipeline V186 de projection/synchronisation existe et sait effectuer l'alignement rigide, la projection segmentaire sur centerline, le déroulement curviligne et la synchronisation car_data sans extrapolation.
+- La bibliothèque V141 de centerlines TUMFTM contient 12 circuits : Abu Dhabi, Australie, Autriche, Espagne, Brésil, Canada, Chine, Japon, Mexique, Zandvoort, COTA et Monza.
+- Elle ne contient aucune centerline pour Bahreïn, Silverstone ou Spa, qui sont précisément les trois circuits du jeu de données événementiel du critère 6.
+- Le pipeline d'audit V182 s'appuie sur le classeur géométrique Calcul_geometrie_portions_18_circuits_v1.xlsx. Ce classeur est référencé dans les manifestes, mais il n'est pas présent comme fichier exploitable dans l'arbre Git de la branche active. Le manifeste V174 décrit la source et son SHA-256, mais ne contient pas les coordonnées détaillées nécessaires à la projection.
+
+### 7.2 Décision méthodologique
+
+La projection spatiale demandée ne peut donc pas être exécutée de façon reproductible avec les références géométriques actuellement versionnées pour ces trois circuits. Il serait méthodologiquement incorrect de remplacer silencieusement les centerlines manquantes par une trajectoire d'un pilote témoin, puis de présenter les résultats comme une comparaison indépendante sur portions homologues : cela introduirait un biais de référence et ne garantirait pas une couverture complète des zones.
+
+Les 18 tours sont des témoins OpenF1 2024, et non les 18 pilotes du jeu. Ils peuvent servir à valider l'instrumentation et la stabilité d'une méthode, mais pas à attribuer directement des notes aux 18 pilotes du jeu.
+
+### 7.3 Résultat de cette étape
+
+- Projection centerline sur les trois circuits : bloquée par absence des trois géométries de référence versionnées.
+- Comparaison statistique de fenêtres homologues : non exécutée, car les bornes spatiales ne peuvent pas être garanties.
+- Robustesse au lissage et répétabilité intra-pilote : non validables proprement tant que les mêmes fenêtres spatiales ne sont pas construites.
+- Aucun score, classement ou temps gagné/perdu n'est produit.
+
+### 7.4 Prochaine condition nécessaire
+
+Récupérer et versionner les géométries détaillées de Bahreïn, Silverstone et Spa, avec leur provenance, leur longueur de référence et leurs contrôles de qualité. Ensuite seulement, reprendre le pipeline V186 sur les 18 tours : projection, synchronisation masquée à 0,75 s, détection des fenêtres homologues, neutralisation des facteurs contextuels, puis tests de robustesse et de répétabilité.
+
+**Statut option B : validation complète engagée ; étape spatiale identifiée comme bloquée par une dépendance géométrique absente.** Cette réserve est factuelle et ne vaut ni validation ni rejet de la caractéristique. Aucun coefficient V4, aucune note pilote gelée et aucune règle pneus/trafic n'a été modifié.
