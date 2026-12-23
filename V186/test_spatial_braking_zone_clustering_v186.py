@@ -24,6 +24,25 @@ class SpatialBrakingClusterTests(unittest.TestCase):
         )
         self.assertEqual(sorted(event["lap_number"] for event in repeated_zone), [1, 2, 3, 4])
 
+
+    def test_two_distinct_nearby_braking_zones_remain_separate(self):
+        events = []
+        for lap in (1, 2, 3, 4):
+            events.append({"lap_number": lap, "progress": 0.200 + lap * 0.0001})
+            events.append({"lap_number": lap, "progress": 0.221 + lap * 0.0001})
+
+        clusters = cluster_events(events)
+
+        self.assertEqual(len(clusters), 2)
+        self.assertTrue(all(len(cluster) == 4 for cluster in clusters))
+        centers = [sum(event["progress"] for event in cluster) / len(cluster) for cluster in clusters]
+        self.assertGreater(centers[1] - centers[0], 0.018)
+        for cluster in clusters:
+            self.assertEqual(
+                len({event["lap_number"] for event in cluster}),
+                len(cluster),
+            )
+
     def test_same_lap_events_cannot_create_three_lap_repeatability(self):
         events = [
             {"lap_number": 7, "progress": 0.300},
