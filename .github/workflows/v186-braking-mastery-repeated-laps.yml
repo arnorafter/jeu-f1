@@ -5,6 +5,10 @@ on:
     paths:
       - "V186/inventory_braking_mastery_repeated_laps.py"
       - ".github/workflows/v186-braking-mastery-repeated-laps.yml"
+  pull_request:
+    paths:
+      - "V186/inventory_braking_mastery_repeated_laps.py"
+      - ".github/workflows/v186-braking-mastery-repeated-laps.yml"
   workflow_dispatch:
 permissions:
   contents: write
@@ -27,6 +31,7 @@ jobs:
           path: V186/braking_mastery_repeated_laps/
           retention-days: 30
       - name: Commit inventory
+        if: github.event_name == 'push'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
