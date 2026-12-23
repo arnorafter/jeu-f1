@@ -154,3 +154,28 @@ Qualité GPS minimale observée : Canada 98,54 %, Japon 99,115 %, Autriche 98,75
 **NON VALIDÉ / NON CALCULÉ :** conversion en secondes et classement des 18 pilotes du jeu. Le replay utilise les 18 tours témoins OpenF1 pour valider l'instrumentation ; il ne constitue pas un jeu de données nominatif des 18 pilotes du jeu. La référence V178 sortie/relance demeure non comparable à la caractéristique unifiée. Aucun gain en secondes n'est donc publié.
 
 Le critère 5 est clôturé pour sa définition et son allocation technique, mais reste ouvert pour la calibration pilote en secondes dès que des données homologues des pilotes du jeu seront disponibles. Aucun coefficient V4 ni aucune note pilote gelée n'a été modifié.
+
+
+## 11. Clôture opérationnelle du critère 5 — replay final
+
+Replay final contrôlé : GitHub Actions run `51380442759`, job `replay`, conclusion `success`. Les étapes de vérification des témoins, d'exécution du replay, de sauvegarde des rapports et d'upload sont toutes réussies.
+
+Résultats Option A, seuil d'accélération positive `1.0 m/s²`, six tours par circuit :
+
+| Circuit | Distance allouée à `acceleration_performance` | Distance ambiguë sortie/relance | Couverture GPS minimale |
+|---|---:|---:|---:|
+| Canada | 6 450,435 m | 4 149,305 m | 98,540 % |
+| Japon | 7 997,578 m | 2 819,061 m | 99,115 % |
+| Autriche | 6 113,165 m | 3 918,580 m | 98,750 % |
+
+Les rapports `preserve`, `nearest_anchor`, `out_first` et `relaunch_first` donnent la même distance allouée pour l'union Option A. L'intersection reste un diagnostic et n'est pas ajoutée une seconde fois. Les données sources des 18 tours ont été vérifiées par l'étape dédiée du workflow.
+
+### Décision
+
+**CRITÈRE 5 — CLÔTURÉ POUR LA DÉFINITION, L'ALLOCATION ET LE REPLAY TECHNIQUE.**
+
+La caractéristique unique `acceleration_performance` est implémentée et son replay témoin est exécuté avec succès. Le périmètre de calcul de la caractéristique est figé pour la suite du moteur.
+
+**Réserve conservée, sans bloquer le passage au critère 6 :** les distances de témoins ne sont pas des gains/pertes en secondes pour les 18 pilotes du jeu. Les pilotes OpenF1 utilisés ici servent uniquement à valider l'instrumentation. La conversion pilote en secondes reste une tâche de calibration distincte, qui exigera des données homologues et traçables. Aucune valeur n'est inventée et aucun coefficient V4 ou score gelé n'est modifié.
+
+Le critère 6, `acceleration_mastery`, peut donc commencer sur une base de séparation fonctionnelle : il devra mesurer le contrôle/progressivité de l'accélérateur, et non la performance pure déjà isolée ici.
