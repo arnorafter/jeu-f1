@@ -7,6 +7,25 @@ from typing import Iterable
 import numpy as np
 from scipy.spatial import cKDTree
 
+# Empirical conversion required to align the OpenF1 raw X/Y coordinates with
+# the supplied circuit-centreline workbook. The physical unit is not asserted.
+OPENF1_GPS_XY_TO_GEOMETRY_SCALE = 0.1
+
+
+def openf1_gps_xy_to_geometry_units(raw_xy: np.ndarray,
+                                    scale: float = OPENF1_GPS_XY_TO_GEOMETRY_SCALE) -> np.ndarray:
+    """Convert raw OpenF1 X/Y to the geometry workbook's coordinate scale.
+
+    The default 0.1 factor is empirically established for the inspected source
+    workbook; callers using already-converted coordinates must not call this.
+    """
+    xy = np.asarray(raw_xy, dtype=float)
+    if xy.ndim != 2 or xy.shape[1] != 2 or len(xy) == 0:
+        raise ValueError("raw GPS coordinates must be a non-empty Nx2 array")
+    if not np.isfinite(xy).all() or not np.isfinite(scale) or scale <= 0:
+        raise ValueError("GPS coordinates and scale must be finite; scale must be positive")
+    return xy * float(scale)
+
 
 def _kabsch(source: np.ndarray, target: np.ndarray):
     sc, tc = source.mean(axis=0), target.mean(axis=0)
