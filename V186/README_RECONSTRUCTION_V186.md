@@ -56,3 +56,10 @@ Le code historique V174 a été retrouvé dans `V174/f1_six_feature_telemetry_ex
 Conclusion : le lissage médian V174 (fenêtre 5 points) est une piste de sensibilité possible, mais ses classes et seuils ne reproduisent pas la définition V178. Le substituer au moteur V186 ou reprendre ses seuils ferait dériver les règles validées. Aucun changement de code actif, de seuil, de volume de référence, de coefficient V4 ou de note pilote n'est donc autorisé sur cette seule base.
 
 La prochaine comparaison recevable doit isoler uniquement le filtre/lissage du signal de vitesse, en gardant strictement identiques les fenêtres temporelles, seuils V178, géométrie, synchronisation et allocation. Elle devra être rejouée sur les 18 tours témoins et comparer les six volumes et leurs statistiques de signal. Les données sources brutes et le générateur exact V178 restent nécessaires pour établir la reproduction historique.
+
+
+## Test expérimental isolé — filtre médian vitesse 5 points (23/12/2026)
+
+Une option strictement expérimentale `--speed-filter median5` a été ajoutée au rejeu V186. Elle applique un filtre médian de cinq échantillons à la vitesse (en m/s) avant le calcul de la pente OLS locale. L'option par défaut reste `none`, sans changement du chemin numérique existant. Le filtre ne change ni les fenêtres temporelles, ni les seuils V178, ni la géométrie, ni la synchronisation, ni l'allocation des portions. Il ne reprend aucun seuil ou masque de classes V174.
+
+Cette option est une expérience de robustesse du signal, pas une validation historique. Des tests unitaires vérifient son caractère opt-in, le rejet des valeurs d'option inconnues et la suppression d'une pointe artificielle isolée. Le rejeu complet des 18 tours témoins avec `median5` doit encore être exécuté et comparé aux références V178 ; aucun gain de fidélité n'est présumé avant lecture des résultats.
