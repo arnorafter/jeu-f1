@@ -2,6 +2,7 @@
   "version": "V186 real-data replay",
   "overlap_policy": "relaunch_first",
   "minimum_positive_acceleration_mps2": 0.0,
+  "medium_braking_min_mps2": 0.0,
   "alignment_method": "rigid_icp",
   "speed_filter": "none",
   "source_geometry_sha256": "91e1d41b22943d239a314f926a954841c601616e7dce7cc2e75670fe4d0d969e",
