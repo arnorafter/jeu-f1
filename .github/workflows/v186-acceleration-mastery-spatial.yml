@@ -5,6 +5,10 @@ on:
     paths:
       - "V186/analyze_acceleration_mastery_spatial_v186.py"
       - ".github/workflows/v186-acceleration-mastery-spatial.yml"
+  pull_request:
+    paths:
+      - "V186/analyze_acceleration_mastery_spatial_v186.py"
+      - ".github/workflows/v186-acceleration-mastery-spatial.yml"
   workflow_dispatch:
 permissions:
   contents: write
