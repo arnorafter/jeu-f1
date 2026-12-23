@@ -29,6 +29,7 @@ jobs:
           python -m unittest V186.test_telemetry_event_window_v186 -v
           python -m unittest V186.test_geometry_event_windows_v186 -v
           python -m unittest V186.test_projected_interval_allocation_v186 -v
+          python -m unittest V186.test_spatial_braking_zone_clustering_v186 -v
 
   spatial-braking-analysis:
     runs-on: ubuntu-latest
