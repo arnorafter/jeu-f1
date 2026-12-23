@@ -67,7 +67,7 @@ def _reverse_portion_orientation(portions: list[dict], track_length_m: float) ->
 
 def audit(raw_root: Path, repository_root: Path, overlap_policy: str = "preserve",
           min_positive_acceleration_mps2: float = 0.0,
-          alignment_method: str = "rigid_icp") -> dict:
+          alignment_method: str = "rigid_icp", speed_filter: str = "none") -> dict:
     if alignment_method not in {"rigid_icp", "v137_similarity"}:
         raise ValueError("unknown alignment_method")
     portions_by_circuit = _load_portions(repository_root / "V186/v178_witness_portions_v186.lzma.b64")
@@ -131,7 +131,7 @@ def audit(raw_root: Path, repository_root: Path, overlap_policy: str = "preserve
                 car_t, speed, throttle, brake, rpm, car_s, lap_portions,
                 projected_length, gps_valid=gps_valid,
                 overlap_policy=overlap_policy,
-                min_positive_acceleration_mps2=min_positive_acceleration_mps2,
+                min_positive_acceleration_mps2=min_positive_acceleration_mps2,\n                speed_filter=speed_filter,
             )
             for feature in FEATURES:
                 aggregate[feature] += result["feature_distance_m"][feature]
@@ -202,7 +202,7 @@ def audit(raw_root: Path, repository_root: Path, overlap_policy: str = "preserve
         "version": "V186 real-data replay",
         "overlap_policy": overlap_policy,
         "minimum_positive_acceleration_mps2": min_positive_acceleration_mps2,
-        "alignment_method": alignment_method,
+        "alignment_method": alignment_method,\n        "speed_filter": speed_filter,
         "source_geometry_sha256": "91e1d41b22943d239a314f926a954841c601616e7dce7cc2e75670fe4d0d969e",
         "source_v178_archive_sha256": "cf65f98ae2b3612ab066eace5baac57573531b94406449a5737bcf3a2f9a5d10",
         "input_v180_archive_sha256": "ef674f9e218d89845bc9dfd392f3c8ed910c118112145e555044b79fe98e575f",
@@ -223,11 +223,11 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--overlap-policy", choices=["preserve", "nearest_anchor", "out_first", "relaunch_first"], default="preserve")
     parser.add_argument("--min-positive-acceleration", type=float, default=0.0)
-    parser.add_argument("--alignment-method", choices=["rigid_icp", "v137_similarity"], default="rigid_icp")
+    parser.add_argument("--alignment-method", choices=["rigid_icp", "v137_similarity"], default="rigid_icp")\n    parser.add_argument("--speed-filter", choices=["none", "median5"], default="none")
     args = parser.parse_args()
     try:
         result = audit(args.raw_root, args.repository_root, args.overlap_policy,
-                       args.min_positive_acceleration, args.alignment_method)
+                       args.min_positive_acceleration, args.alignment_method, args.speed_filter)
         args.output.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         print(json.dumps({c: r["comparison"] for c, r in result["results"].items()}, indent=2))
     except Exception as exc:
