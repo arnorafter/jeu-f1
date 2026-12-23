@@ -93,3 +93,39 @@ Conserver les fenêtres post-virage comme zones candidates, mais réunir les por
 Ne pas calculer la caractéristique tant que le générateur V178 ou une table historique d'événements ne permet pas de retrouver l'affectation exacte. Cela préserve strictement la séparation historique, mais bloque la conversion en secondes et retarde la clôture du critère.
 
 Aucune des deux options ne change les coefficients V4, les notes des 18 pilotes du jeu ou les seuils géométriques/télémétriques. Aucun résultat pilote n'est calculé avant l'arbitrage.
+
+## 9. Arbitrage utilisateur — option A validée
+
+**Validation utilisateur : 23 décembre 2026.** Les deux sous-familles historiques « sortie » et « relance » sont réunies pour mesurer l'unique caractéristique pilote « performance accélération ».
+
+### Règle d'allocation V186 retenue
+
+- Une portion est candidate si elle appartient à l'union des deux fenêtres géométriques V178 et satisfait le signal télémétrique d'accélération positive ainsi que le seuil d'accélérateur correspondant à au moins une des fenêtres.
+- Si les deux fenêtres se chevauchent, la portion est affectée **une seule fois** à `acceleration_performance`.
+- Aucune priorité « sortie d'abord », « relance d'abord » ou ancre la plus proche n'est appliquée.
+- Les distances candidates sortie, relance et chevauchement restent publiées comme diagnostics séparés ; elles ne sont pas additionnées pour calculer la distance de la caractéristique.
+- Les fenêtres historiques et seuils 250 m / 120 m / 60 % / 95 % restent inchangés. Cette décision ne prétend pas reproduire les volumes historiques V178 séparés.
+
+### Implémentation
+
+Le moteur `V186/projected_interval_allocation_v186.py` alloue désormais l'union sous la clé unique `acceleration_performance`, avec le mode `union_once_option_a`. Le contrôle de conservation de distance continue de s'appliquer. Le test de chevauchement vérifie que l'intersection est comptée une seule fois dans la caractéristique unifiée.
+
+Commits :
+- `6022136dd9e5de2a517cd105d418ea36e6c3de6b` — moteur unifié.
+- `9982ae9860861cce388e7871f06b68f5a2c722ef` — test de non-double-comptage.
+
+### Statut après arbitrage
+
+**RÈGLE D'ALLOCATION OPTION A IMPLÉMENTÉE — validation numérique pilote encore à faire.**
+
+Les tests automatisés n'ont pas été lancés : aucun workflow GitHub Actions n'a été associé au commit de test (recherche événement `push` : zéro run). Le test est ajouté au dépôt mais ne doit pas être annoncé comme exécuté.
+
+### Étape suivante obligatoire
+
+Exécuter le replay sur les 18 tours témoins et contrôler :
+1. conservation de distance intervalle par intervalle ;
+2. absence de double comptage dans l'union ;
+3. couverture et temps mesuré sur les portions communes ;
+4. écarts par circuit, sans utiliser les numéros de pilotes 2024 comme roster du jeu.
+
+La conversion pilote en secondes ne sera publiée que lorsque les 18 pilotes du jeu auront des données/notes et que les portions de référence seront homologues. Les pilotes OpenF1 2024 ne servent qu'à valider l'instrumentation.
