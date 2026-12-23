@@ -1,6 +1,6 @@
 {
   "version": "V186 real-data replay",
   "status": "FAILED",
-  "error": "KeyError(None)",
-  "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/jeu-f1/jeu-f1/V186/audit_witness_feature_volumes_v186.py\", line 257, in main\n    result = audit(args.raw_root, args.repository_root, args.overlap_policy,\n                   args.min_positive_acceleration, args.medium_braking_min, args.medium_braking_max, args.alignment_method, args.speed_filter)\n  File \"/home/runner/work/jeu-f1/jeu-f1/V186/audit_witness_feature_volumes_v186.py\", line 83, in audit\n    references = _load_references(repository_root / \"V186/reference_v178_seven_circuit_event_validation.json\")\n  File \"/home/runner/work/jeu-f1/jeu-f1/V186/audit_witness_feature_volumes_v186.py\", line 55, in _load_references\n    out[key][\"acceleration_reference_families_unresolved\"] = {\n    ~~~^^^^^\nKeyError: None\n"
+  "error": "KeyError('canada')",
+  "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/jeu-f1/jeu-f1/V186/audit_witness_feature_volumes_v186.py\", line 255, in main\n    result = audit(args.raw_root, args.repository_root, args.overlap_policy,\n                   args.min_positive_acceleration, args.medium_braking_min, args.medium_braking_max, args.alignment_method, args.speed_filter)\n  File \"/home/runner/work/jeu-f1/jeu-f1/V186/audit_witness_feature_volumes_v186.py\", line 81, in audit\n    references = _load_references(repository_root / \"V186/reference_v178_seven_circuit_event_validation.json\")\n  File \"/home/runner/work/jeu-f1/jeu-f1/V186/audit_witness_feature_volumes_v186.py\", line 53, in _load_references\n    out[key][\"acceleration_reference_families_unresolved\"] = {\n    ~~~^^^^^\nKeyError: 'canada'\n"
 }
