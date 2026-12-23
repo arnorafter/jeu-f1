@@ -1,5 +1,10 @@
 name: V186 acceleration mastery spatial diagnostic
 on:
+  push:
+    branches: ["v186-reconstructed-six-feature-engine"]
+    paths:
+      - "V186/analyze_acceleration_mastery_spatial_v186.py"
+      - ".github/workflows/v186-acceleration-mastery-spatial.yml"
   workflow_dispatch:
 permissions:
   contents: write
