@@ -154,14 +154,39 @@ def main():
                     if progress is None: continue
                     speeds = [float(x["speed"]) for x in ev if x.get("speed") is not None]
                     if speeds:
-                        driver_events.append({"lap_number": int(lap.get("lap_number") or 0), "progress": progress, "onset_speed_kmh": speeds[0], "duration_s": max(0.0, t1-t0), "gps_coverage_points": len(track)})
+                        # Preserve the raw in-event telemetry profile for a separate
+                        # mastery-quality audit. The binary brake channel cannot by
+                        # itself grade finesse; throttle overlap and speed evolution
+                        # are retained as observations, not converted into a score.
+                        profile = []
+                        for sample in ev:
+                            sample_progress = nearest_progress(track, sample["t"])
+                            profile.append({
+                                "elapsed_s": round(sample["t"] - t0, 3),
+                                "progress_pct": round(sample_progress * 100, 4) if sample_progress is not None else None,
+                                "speed_kmh": float(sample["speed"]) if sample.get("speed") is not None else None,
+                                "throttle_pct": float(sample["throttle"]) if sample.get("throttle") is not None else None,
+                                "brake": float(sample.get("brake") or 0),
+                                "n_gear": int(sample["n_gear"]) if sample.get("n_gear") is not None else None,
+                            })
+                        throttle_values = [p["throttle_pct"] for p in profile if p["throttle_pct"] is not None]
+                        overlap_pct = (sum(v > 5 for v in throttle_values) / len(throttle_values) * 100) if throttle_values else None
+                        driver_events.append({
+                            "lap_number": int(lap.get("lap_number") or 0),
+                            "progress": progress,
+                            "onset_speed_kmh": speeds[0],
+                            "duration_s": max(0.0, t1-t0),
+                            "gps_coverage_points": len(track),
+                            "brake_throttle_overlap_pct": round(overlap_pct, 2) if overlap_pct is not None else None,
+                            "profile": profile,
+                        })
             valid_clusters = []
             for idx, cluster in enumerate(cluster_events(driver_events), 1):
                 lap_ids = sorted(set(x["lap_number"] for x in cluster))
                 if len(lap_ids) < 3: continue
                 a, d = cv([x["onset_speed_kmh"] for x in cluster]), cv([x["duration_s"] for x in cluster])
                 lap_event_counts = {lap: sum(1 for x in cluster if x["lap_number"] == lap) for lap in lap_ids}
-                valid_clusters.append({"zone": idx, "progress_pct": round(statistics.median(x["progress"] for x in cluster)*100, 2), "laps_observed": len(lap_ids), "event_count": len(cluster), "duplicate_lap_events": sum(n - 1 for n in lap_event_counts.values()), "max_events_same_lap": max(lap_event_counts.values()), "lap_numbers": lap_ids, "onset_speed_cv_pct": round(a, 2) if a is not None else None, "duration_cv_pct": round(d, 2) if d is not None else None, "median_onset_speed_kmh": round(statistics.median(x["onset_speed_kmh"] for x in cluster), 1), "median_duration_s": round(statistics.median(x["duration_s"] for x in cluster), 3), "events": [{"lap_number": x["lap_number"], "progress_pct": round(x["progress"]*100, 3), "onset_speed_kmh": x["onset_speed_kmh"], "duration_s": round(x["duration_s"], 3), "gps_coverage_points": x["gps_coverage_points"]} for x in sorted(cluster, key=lambda x: (x["lap_number"], x["progress"]))]})
+                valid_clusters.append({"zone": idx, "progress_pct": round(statistics.median(x["progress"] for x in cluster)*100, 2), "laps_observed": len(lap_ids), "event_count": len(cluster), "duplicate_lap_events": sum(n - 1 for n in lap_event_counts.values()), "max_events_same_lap": max(lap_event_counts.values()), "lap_numbers": lap_ids, "onset_speed_cv_pct": round(a, 2) if a is not None else None, "duration_cv_pct": round(d, 2) if d is not None else None, "median_onset_speed_kmh": round(statistics.median(x["onset_speed_kmh"] for x in cluster), 1), "median_duration_s": round(statistics.median(x["duration_s"] for x in cluster), 3), "median_brake_throttle_overlap_pct": round(statistics.median([x["brake_throttle_overlap_pct"] for x in cluster if x["brake_throttle_overlap_pct"] is not None]), 2) if any(x["brake_throttle_overlap_pct"] is not None for x in cluster) else None, "events": [{"lap_number": x["lap_number"], "progress_pct": round(x["progress"]*100, 3), "onset_speed_kmh": x["onset_speed_kmh"], "duration_s": round(x["duration_s"], 3), "gps_coverage_points": x["gps_coverage_points"], "brake_throttle_overlap_pct": x["brake_throttle_overlap_pct"], "profile": x["profile"]} for x in sorted(cluster, key=lambda x: (x["lap_number"], x["progress"]))]})
             results.append({"circuit": circuit, "session_key": session, "driver_number": driver_no, "selected_laps": len(chosen), "gps_usable_laps": usable_laps, "mapped_braking_events": len(driver_events), "repeatable_zones_3plus_laps": len(valid_clusters), "duplicate_lap_events_in_zones": sum(z["duplicate_lap_events"] for z in valid_clusters), "zones": valid_clusters})
             circuit_count += 1
         circuit_meta[circuit] = {"session_key": session, "lap_records": len(laps), "drivers_with_data": circuit_count, "gps_records": gps_records_total}
