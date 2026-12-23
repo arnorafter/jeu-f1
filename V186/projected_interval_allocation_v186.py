@@ -32,6 +32,7 @@ def classify_projected_intervals(timestamp_s: Iterable[float],
                                  max_interval_gap_s: float = 0.75,
                                  overlap_policy: str = "preserve",
                                  min_positive_acceleration_mps2: float = 0.0,
+                                 medium_braking_min_mps2: float = 0.0,
                                  speed_filter: str = "none") -> dict:
     """Split each valid car_data interval over geometry and allocate it once."""
     t, speed, throttle, brake_values, rpm_values, s = (
@@ -51,6 +52,8 @@ def classify_projected_intervals(timestamp_s: Iterable[float],
         raise ValueError("unknown overlap_policy")
     if not np.isfinite(min_positive_acceleration_mps2) or min_positive_acceleration_mps2 < 0:
         raise ValueError("minimum positive acceleration must be finite and non-negative")
+    if not np.isfinite(medium_braking_min_mps2) or medium_braking_min_mps2 < 0 or medium_braking_min_mps2 >= BRAKING_SPLIT_MPS2:
+        raise ValueError("medium braking minimum must be in [0, braking split)")
     gps_ok = np.ones(n, dtype=bool) if gps_valid is None else np.asarray(list(gps_valid), dtype=bool)
     if len(gps_ok) != n:
         raise ValueError("gps_valid must match the telemetry sample count")
@@ -129,7 +132,7 @@ def classify_projected_intervals(timestamp_s: Iterable[float],
 
             feature = None
             if brake_active and deceleration > 0:
-                feature = "strong_braking" if deceleration >= BRAKING_SPLIT_MPS2 else "medium_braking"
+                feature = "strong_braking" if deceleration >= BRAKING_SPLIT_MPS2 else ("medium_braking" if deceleration >= medium_braking_min_mps2 else None)
             elif geometry == "fast_corner":
                 feature = "fast_corner"
             elif geometry == "slow_corner":
@@ -201,6 +204,7 @@ def classify_projected_intervals(timestamp_s: Iterable[float],
         "excluded_gps_intervals": excluded_gps_intervals,
         "historical_reproduction_status": "NOT_YET_REPRODUCED",
         "braking_split_mps2": BRAKING_SPLIT_MPS2,
+        "medium_braking_min_mps2": medium_braking_min_mps2,
         "minimum_positive_acceleration_mps2": min_positive_acceleration_mps2,
         "acceleration_derivative": "interval-centred local OLS candidate",
         "speed_filter": speed_filter,
