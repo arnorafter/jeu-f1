@@ -202,7 +202,8 @@ def classify_projected_intervals(timestamp_s: Iterable[float],
         "historical_reproduction_status": "NOT_YET_REPRODUCED",
         "braking_split_mps2": BRAKING_SPLIT_MPS2,
         "minimum_positive_acceleration_mps2": min_positive_acceleration_mps2,
-        "acceleration_derivative": "interval-centred local OLS candidate",\n        "speed_filter": speed_filter,
+        "acceleration_derivative": "interval-centred local OLS candidate",
+        "speed_filter": speed_filter,
     }
 
 
