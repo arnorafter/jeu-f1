@@ -1,0 +1,26 @@
+name: V186 braking mastery spatial repeated laps
+on:
+  push:
+    branches: ["v186-reconstructed-six-feature-engine"]
+    paths:
+      - "V186/analyze_braking_mastery_spatial_repeated_laps.py"
+      - ".github/workflows/v186-braking-mastery-spatial-repeated-laps.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install requests
+      - run: python V186/analyze_braking_mastery_spatial_repeated_laps.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v186-braking-mastery-spatial-repeated-laps
+          path: V186/braking_mastery_spatial_repeated_laps/
+          retention-days: 30
