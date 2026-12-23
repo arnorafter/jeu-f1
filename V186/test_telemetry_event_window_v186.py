@@ -34,6 +34,24 @@ class IntervalCenteredWindowTests(unittest.TestCase):
         self.assertEqual(result["window_valid"].tolist(),
                          [True, True, True, True, True, False, True, True, True, True])
 
+    def test_median5_filter_is_opt_in_and_suppresses_single_speed_spike(self):
+        t = np.arange(0, 4.01, .2)
+        speed = np.full(len(t), 180.0)
+        speed[len(speed)//2] += 90.0
+        brake = np.zeros(len(t))
+        baseline = interval_centered_signals(t, speed, brake)
+        filtered = interval_centered_signals(t, speed, brake, speed_filter="median5")
+        self.assertEqual(baseline["speed_filter"], "none")
+        self.assertEqual(filtered["speed_filter"], "median5")
+        self.assertGreater(np.max(np.abs(baseline["acceleration_mps2"])),
+                           np.max(np.abs(filtered["acceleration_mps2"])))
+        np.testing.assert_allclose(filtered["acceleration_mps2"][filtered["window_valid"]], 0.0, atol=1e-8)
+
+    def test_unknown_speed_filter_is_rejected(self):
+        with self.assertRaisesRegex(ValueError, "speed_filter"):
+            interval_centered_signals([0, .2, .4], [100, 101, 102], [0, 0, 0],
+                                      speed_filter="median7")
+
     def test_requires_strictly_increasing_timestamps(self):
         with self.assertRaisesRegex(ValueError, "strictly increasing"):
             interval_centered_signals([0, .2, .2], [100, 101, 102], [0, 0, 0])
