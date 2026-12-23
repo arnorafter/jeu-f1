@@ -203,7 +203,8 @@ def audit(raw_root: Path, repository_root: Path, overlap_policy: str = "preserve
         "version": "V186 real-data replay",
         "overlap_policy": overlap_policy,
         "minimum_positive_acceleration_mps2": min_positive_acceleration_mps2,
-        "alignment_method": alignment_method,\n        "speed_filter": speed_filter,
+        "alignment_method": alignment_method,
+        "speed_filter": speed_filter,
         "source_geometry_sha256": "91e1d41b22943d239a314f926a954841c601616e7dce7cc2e75670fe4d0d969e",
         "source_v178_archive_sha256": "cf65f98ae2b3612ab066eace5baac57573531b94406449a5737bcf3a2f9a5d10",
         "input_v180_archive_sha256": "ef674f9e218d89845bc9dfd392f3c8ed910c118112145e555044b79fe98e575f",
@@ -224,7 +225,8 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--overlap-policy", choices=["preserve", "nearest_anchor", "out_first", "relaunch_first"], default="preserve")
     parser.add_argument("--min-positive-acceleration", type=float, default=0.0)
-    parser.add_argument("--alignment-method", choices=["rigid_icp", "v137_similarity"], default="rigid_icp")\n    parser.add_argument("--speed-filter", choices=["none", "median5"], default="none")
+    parser.add_argument("--alignment-method", choices=["rigid_icp", "v137_similarity"], default="rigid_icp")
+    parser.add_argument("--speed-filter", choices=["none", "median5"], default="none")
     args = parser.parse_args()
     try:
         result = audit(args.raw_root, args.repository_root, args.overlap_policy,
