@@ -131,3 +131,12 @@ Résultats : 91, 91 et 90 événements candidats respectivement. Couverture car_
 Rapport détaillé : `V186/V186_ACCELERATION_MASTERY_TEMPORAL_ROBUSTNESS_20261223.md`.
 
 **Décision inchangée :** signal temporel exploitable et audit de robustesse réalisé ; pas de score pilote, classement ou conversion en secondes. Le calcul spatial centerline n'a pas été exécuté et reste à vérifier. Aucun paramètre gelé ni coefficient V4 modifié.
+
+
+## 10. Revue statique du calcul spatial — 23 décembre 2026
+
+Une revue ciblée du script spatial a identifié un défaut dans le comptage des répétitions spatiales : la distance circulaire pouvait devenir négative lorsque l'écart de coordonnées dépassait une longueur de tour, et le compteur comptait des événements plutôt que des tours distincts. Le script a été corrigé pour normaliser l'écart modulo la longueur du circuit, appliquer la distance circulaire minimale et compter les tours témoins distincts dans le voisinage de 100 m.
+
+Commit du correctif : `435fe1a28326ea9a76e7ca499f7f60dedb555bcd`.
+
+Ce correctif est une revue/correction statique. Le script spatial complet n'a toujours pas été exécuté ; aucune métrique géométrique, répétabilité spatiale ou mesure pilote nouvelle n'est donc revendiquée. Le voisinage de 100 m reste exploratoire et ne définit pas à lui seul l'identité d'un virage.
