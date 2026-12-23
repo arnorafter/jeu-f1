@@ -151,13 +151,20 @@ def main():
                 lap_ids = sorted(set(x["lap_number"] for x in cluster))
                 if len(lap_ids) < 3: continue
                 a, d = cv([x["onset_speed_kmh"] for x in cluster]), cv([x["duration_s"] for x in cluster])
-                valid_clusters.append({"zone": idx, "progress_pct": round(statistics.median(x["progress"] for x in cluster)*100, 2), "laps_observed": len(lap_ids), "lap_numbers": lap_ids, "onset_speed_cv_pct": round(a, 2) if a is not None else None, "duration_cv_pct": round(d, 2) if d is not None else None, "median_onset_speed_kmh": round(statistics.median(x["onset_speed_kmh"] for x in cluster), 1), "median_duration_s": round(statistics.median(x["duration_s"] for x in cluster), 3)})
+                valid_clusters.append({"zone": idx, "progress_pct": round(statistics.median(x["progress"] for x in cluster)*100, 2), "laps_observed": len(lap_ids), "lap_numbers": lap_ids, "onset_speed_cv_pct": round(a, 2) if a is not None else None, "duration_cv_pct": round(d, 2) if d is not None else None, "median_onset_speed_kmh": round(statistics.median(x["onset_speed_kmh"] for x in cluster), 1), "median_duration_s": round(statistics.median(x["duration_s"] for x in cluster), 3), "events": [{"lap_number": x["lap_number"], "progress_pct": round(x["progress"]*100, 3), "onset_speed_kmh": x["onset_speed_kmh"], "duration_s": round(x["duration_s"], 3), "gps_coverage_points": x["gps_coverage_points"]} for x in sorted(cluster, key=lambda x: x["lap_number"])]})
             results.append({"circuit": circuit, "session_key": session, "driver_number": driver_no, "selected_laps": len(chosen), "gps_usable_laps": usable_laps, "mapped_braking_events": len(driver_events), "repeatable_zones_3plus_laps": len(valid_clusters), "zones": valid_clusters})
             circuit_count += 1
         circuit_meta[circuit] = {"session_key": session, "lap_records": len(laps), "drivers_with_data": circuit_count, "gps_records": gps_records_total}
         print(circuit, "drivers", circuit_count, "GPS records", gps_records_total, flush=True)
     summary = {"method": "GPS-mapped repeated-lap braking events; event onset matched to nearest in-lap GPS sample; no extrapolation; position expressed as cumulative GPS path fraction.", "thresholds": {"max_gps_time_difference_s": MAX_GPS_DELTA_S, "zone_cluster_tolerance_lap_fraction": CLUSTER_PROGRESS, "minimum_laps_per_zone": 3}, "circuits": circuit_meta, "driver_circuit_results": results, "decision": "Exploratory spatial repeatability only. No driver score, lap-time coefficient, or change to frozen parameters."}
     (out/"spatial_repeated_lap_braking.json").write_text(json.dumps(summary, indent=2))
+    event_fields = ["circuit","driver_number","zone","lap_number","zone_progress_pct","event_progress_pct","onset_speed_kmh","duration_s","gps_coverage_points"]
+    with (out/"spatial_braking_zone_events.csv").open("w", newline="") as f:
+        w=csv.DictWriter(f, fieldnames=event_fields); w.writeheader()
+        for r in results:
+            for z in r["zones"]:
+                for e in z["events"]:
+                    w.writerow({"circuit":r["circuit"],"driver_number":r["driver_number"],"zone":z["zone"],"lap_number":e["lap_number"],"zone_progress_pct":z["progress_pct"],"event_progress_pct":e["progress_pct"],"onset_speed_kmh":e["onset_speed_kmh"],"duration_s":e["duration_s"],"gps_coverage_points":e["gps_coverage_points"]})
     fields = ["circuit","driver_number","selected_laps","gps_usable_laps","mapped_braking_events","repeatable_zones_3plus_laps"]
     with (out/"spatial_repeated_lap_braking.csv").open("w", newline="") as f:
         w=csv.DictWriter(f, fieldnames=fields); w.writeheader()
