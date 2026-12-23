@@ -43,8 +43,8 @@ class IntervalCenteredWindowTests(unittest.TestCase):
         filtered = interval_centered_signals(t, speed, brake, speed_filter="median5")
         self.assertEqual(baseline["speed_filter"], "none")
         self.assertEqual(filtered["speed_filter"], "median5")
-        self.assertGreater(np.max(np.abs(baseline["acceleration_mps2"])),
-                           np.max(np.abs(filtered["acceleration_mps2"])))
+        self.assertGreater(np.nanmax(np.abs(baseline["acceleration_mps2"])),
+                           np.nanmax(np.abs(filtered["acceleration_mps2"])))
         np.testing.assert_allclose(filtered["acceleration_mps2"][filtered["window_valid"]], 0.0, atol=1e-8)
 
     def test_unknown_speed_filter_is_rejected(self):
