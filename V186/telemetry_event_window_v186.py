@@ -7,7 +7,6 @@ implementation. It is not labelled as the missing historical generator.
 from __future__ import annotations
 from typing import Iterable
 import numpy as np
-from scipy.signal import medfilt
 
 
 def interval_centered_signals(timestamp_s: Iterable[float],
@@ -40,7 +39,16 @@ def interval_centered_signals(timestamp_s: Iterable[float],
         raise ValueError("speed_filter must be none or median5")
     # Experimental only: median-filter speed before differentiation. The
     # default path is byte-for-byte equivalent in its numerical operations.
-    filtered_speed = medfilt(speed / 3.6, kernel_size=5) if speed_filter == "median5" else speed / 3.6
+    speed_mps = speed / 3.6
+    if speed_filter == "median5":
+        # Match pandas rolling(5, center=True, min_periods=1): truncated
+        # windows at both ends, rather than zero-padding the signal.
+        filtered_speed = np.asarray([
+            np.median(speed_mps[max(0, i-2):min(len(speed_mps), i+3)])
+            for i in range(len(speed_mps))
+        ], dtype=float)
+    else:
+        filtered_speed = speed_mps
 
     centers = (t[:-1] + t[1:]) / 2.0
     acceleration = np.full(len(centers), np.nan)
