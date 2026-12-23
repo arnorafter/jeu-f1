@@ -34,14 +34,17 @@ class ProjectedIntervalAllocationTests(unittest.TestCase):
         self.assertAlmostEqual(result["classified_distance_m"] + result["unclassified_distance_m"],
                                result["valid_distance_m"], places=2)
 
-    def test_overlapping_acceleration_windows_are_reported_not_assigned(self):
+    def test_overlapping_acceleration_windows_are_unified_and_counted_once(self):
         s=np.linspace(170, 212, 9)
         t=np.arange(len(s))*.25
         speed=100+7.2*t
         result=run(s, speed, throttle=np.full(len(s),100.))
         self.assertGreater(result["ambiguous_overlap_distance_m"], 0)
-        self.assertEqual(result["feature_distance_m"]["acceleration_out_corner"], 0)
-        self.assertEqual(result["feature_distance_m"]["acceleration_relaunch"], 0)
+        self.assertGreater(result["feature_distance_m"]["acceleration_performance"], 0)
+        self.assertAlmostEqual(
+            result["feature_distance_m"]["acceleration_performance"],
+            result["acceleration_union_distance_m"], places=2)
+        self.assertEqual(result["overlap_policy"], "union_once_option_a")
 
     def test_low_positive_acceleration_does_not_trigger_exit_or_relaunch(self):
         s=np.linspace(170, 212, 9)
