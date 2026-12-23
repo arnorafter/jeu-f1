@@ -88,3 +88,27 @@ Les 18 tours sont des témoins OpenF1 2024, et non les 18 pilotes du jeu. Ils pe
 Récupérer et versionner les géométries détaillées de Bahreïn, Silverstone et Spa, avec leur provenance, leur longueur de référence et leurs contrôles de qualité. Ensuite seulement, reprendre le pipeline V186 sur les 18 tours : projection, synchronisation masquée à 0,75 s, détection des fenêtres homologues, neutralisation des facteurs contextuels, puis tests de robustesse et de répétabilité.
 
 **Statut option B : validation complète engagée ; étape spatiale identifiée comme bloquée par une dépendance géométrique absente.** Cette réserve est factuelle et ne vaut ni validation ni rejet de la caractéristique. Aucun coefficient V4, aucune note pilote gelée et aucune règle pneus/trafic n'a été modifié.
+
+## 8. Géométries récupérées et intégrées — option B
+
+Les trois centerlines manquantes ont été récupérées depuis le dépôt public TUMFTM/racetrack-database, commit source e59595d1f3573b30d1ded6a08984935b957688e0, puis ajoutées à cette branche sous `V186/reference_centerlines_tumftm/` :
+
+| Fichier | Points | Longueur fermée recalculée |
+|---|---:|---:|
+| Sakhir.csv (Bahreïn) | 1 082 | 5 405,7 m |
+| Silverstone.csv | 1 178 | 5 886,8 m |
+| Spa.csv | 1 401 | 7 000,1 m |
+
+Les longueurs sont cohérentes avec les références V115 à l'arrondi affiché. Les fichiers contiennent également les largeurs droite/gauche de piste. Attribution : TUMFTM/racetrack-database ; centerlines originales issues d'OpenStreetMap ; licence LGPL-3.0. Les données TUMFTM précisent que les centerlines sont lissées et que leur qualité doit être contrôlée pour chaque circuit.
+
+Un script d'analyse spatiale a été ajouté : `V186/analyze_acceleration_mastery_spatial_v186.py`. Il lit les 18 tours GPS/car_data déjà versionnés, aligne les trajectoires, projette les points sur les centerlines, synchronise les échantillons car_data avec un masque de continuité GPS de 0,75 s, puis calcule des diagnostics événementiels (progressivité, inversions de commande, variabilité throttle, changements de rapport, DRS et frein résiduel). Un workflow GitHub Actions dédié est également versionné.
+
+### État d'exécution
+
+Les déclenchements Actions ont échoué avant la création du runner (jobs terminés en échec avec `runner_id=0` et sans étapes exécutées). Aucun artefact d'analyse n'a donc été produit ; il serait faux de présenter des métriques spatiales calculées comme résultats.
+
+### Prochaine opération technique
+
+Relancer le workflow lorsque l'exécution GitHub Actions est disponible, contrôler les 18 projections (couverture, erreur transversale, sens et continuité), puis examiner les événements comparables. Les événements ne seront agrégés en score que si les fenêtres sont homologues et si les indicateurs résistent aux tests de lissage et aux facteurs contextuels.
+
+**Statut : dépendance géométrique résolue et versionnée ; exécution statistique en attente de runner GitHub Actions.** Aucun score pilote ni conversion en secondes n'a été calculé. Aucun coefficient V4, note gelée ou mécanisme pneus/trafic n'a été modifié.
