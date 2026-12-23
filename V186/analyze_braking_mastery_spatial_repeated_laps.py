@@ -54,12 +54,22 @@ def gps_track(points, start, end):
     rows.sort()
     if len(rows) < 10: return []
     clean = []
-    for row in rows:
+    rejected_dt = rejected_step = 0
+    max_dt = max_step = 0.0
+    raw_path = 0.0
+    for i, row in enumerate(rows):
+        if i:
+            raw_path += math.hypot(row[1]-rows[i-1][1], row[2]-rows[i-1][2])
         if clean and row[0] <= clean[-1][0]: continue
         if clean:
             dt = row[0] - clean[-1][0]
             step = math.hypot(row[1]-clean[-1][1], row[2]-clean[-1][2])
-            if dt > 2.0 or step > 100: continue
+            max_dt = max(max_dt, dt); max_step = max(max_step, step)
+            if dt > 2.0:
+                rejected_dt += 1
+                continue
+            # OpenF1 GPS coordinates are track-relative; avoid arbitrary distance cutoffs.
+            # Keep points with valid time continuity, then inspect the resulting path length.
         clean.append(row)
     if len(clean) < 10: return []
     dist, total = [], 0.0
