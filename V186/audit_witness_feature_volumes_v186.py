@@ -267,3 +267,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# Replay runner aligned with the validated single acceleration feature.
