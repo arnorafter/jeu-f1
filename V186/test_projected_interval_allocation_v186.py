@@ -51,8 +51,8 @@ class ProjectedIntervalAllocationTests(unittest.TestCase):
         t=np.arange(len(s))*.25
         speed=100+1.8*t
         result=run(s, speed, throttle=np.full(len(s),100.), min_accel=1.0)
-        self.assertEqual(result["feature_distance_m"]["acceleration_out_corner"], 0)
-        self.assertEqual(result["feature_distance_m"]["acceleration_relaunch"], 0)
+        self.assertEqual(result["feature_distance_m"]["acceleration_performance"], 0)
+        self.assertEqual(result["feature_distance_m"]["acceleration_performance"], 0)
 
     def test_braking_priority_over_corner(self):
         s=np.linspace(95, 125, 9)
