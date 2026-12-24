@@ -2237,3 +2237,11 @@ Barre cumulée segmentée (24 segments) :
 **Chantier lancé :** V187 — formation de grille stricte depuis le classement de qualification.
 
 **Étape suivante :** attendre la CI V86 de V187 ; puis compléter la tâche 54 uniquement à partir d'une spécification explicite de la procédure d'envol. En parallèle, reprendre la première dépendance non bloquée du moteur tour par tour V91/V101/V127. Aucun travail graphique.
+
+
+### Complément CI V187 — 24/12/2026 14h09 (Europe/Paris)
+
+- Le premier run V86 `51591357585` s'est terminé en échec. L'API GitHub ne fournit pas les étapes ni les logs (job retourné sans steps/logs, endpoint de logs BlobNotFound) ; la cause du run ne peut donc pas être attribuée à V187 sur cette seule preuve.
+- Le job a été relancé : tentative 2, job `159457973868`, statut `queued` au contrôle.
+- Exécution locale reproductible du seul module V187 : `PYTHONPATH=/tmp/v187 python -m pytest -q` — **8 tests réussis** en 0,07 s. Cette preuve cible confirme le module et les tests V187, mais ne remplace pas la régression GitHub globale.
+- Aucun pourcentage de tâche n'est crédité avant la CI globale verte. Tâche 54 reste partiellement en cours ; tour de formation/envol/incidents toujours hors implémentation faute de spécification détaillée.
