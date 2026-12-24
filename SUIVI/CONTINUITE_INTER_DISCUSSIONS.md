@@ -824,3 +824,12 @@ Prochaine étape : contrôler le run V86 50886384825, puis analyser les écarts 
 - Commits : `303e29d7a856f5a82b5c050d569bd0286388f487` (moteur) et `ef8713b54f531f913ad47f3ce9c3fcc8407738a1` (tests). PR #47 ouverte, non fusionnée.
 - Aucun run de validation n'est encore associé au dernier commit ; aucun test n'est déclaré réussi. Progression fonctionnelle certifiée : +0 pt en attente d'exécution.
 - Aucun changement de règle sportive, coefficient, pondération ou graphisme.
+
+
+## Raccordement décision Safety Car → physique V127 — 24 décembre 2026, 18h25 Europe/Paris
+
+- V127 ferme maintenant explicitement la boucle de contrôle : après la simulation V101, chaque tour doit présenter exactement une ligne de registre physique par voiture, et le drapeau Safety Car de chacune des 18 lignes doit être identique à la décision prise pour ce tour. Une désynchronisation fait échouer la course au lieu de produire un résultat incohérent.
+- Test ciblé renforcé : la décision active du tour 3 doit apparaître sur les 18 lignes physiques du tour 3, et sur aucune autre ligne des cinq tours du scénario. Cela vérifie le passage effectif de la décision jusqu'au modèle physique V40/V41.
+- Commits PR #47 : moteur `4e4f65d2a8c90cf41bf8fbc5e3cf552a80519dab`, test `df1c85a17d2676c2e110f1c94199f9f6a52278ad`. PR ouverte, brouillon, non fusionnée.
+- Aucun run CI associé au dernier commit à l'instant du contrôle ; test non déclaré réussi. Progression fonctionnelle certifiée : +0 pt en attente d'exécution.
+- Aucune règle sportive, probabilité d'incident, durée Safety Car, pondération ou coefficient n'a été ajouté ou modifié.
