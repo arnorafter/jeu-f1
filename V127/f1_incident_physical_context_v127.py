@@ -203,6 +203,20 @@ def run_incident_driven_race_v127(
     race = simulate_event_driven_race_v101(
         cars, config, event_context_source=event_context_source
     )
+
+    # Close the control-to-physics loop: each lap's explicit Safety Car
+    # decision must be reflected by all 18 physical ledger rows for that lap.
+    decisions_by_lap = {item.lap: item.active for item in decisions}
+    ledger_by_lap: dict[int, list[PhysicsLedgerV91]] = {}
+    for row in race.physics_ledger:
+        ledger_by_lap.setdefault(row.lap, []).append(row)
+    for lap in range(1, config.race_laps + 1):
+        lap_rows = ledger_by_lap.get(lap, [])
+        if len(lap_rows) != len(cars):
+            raise ValueError("V127 physical ledger must contain one row per car and lap")
+        if any(row.safety_car is not decisions_by_lap[lap] for row in lap_rows):
+            raise ValueError("V127 Safety Car decision was not synchronized with lap physics")
+
     return IncidentDrivenRaceResultV127(
         race=race,
         lap_contexts=tuple(contexts),
