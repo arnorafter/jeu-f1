@@ -2373,3 +2373,13 @@ Barre cumulée segmentée (24 segments) :
 **Chantier lancé :** vérification du contrat et de l'état CI du test d'intégration 70 tours × 18 voitures.
 
 **Étape suivante :** reprendre dès qu'un runner est attribué ; sinon reproduire le workflow complet dans un environnement local disposant de `F1_Race_Physics_V57_research_package.zip`. Ne pas fusionner PR #47 avant exécution réussie et régression V86 verte.
+
+
+## Relevé complémentaire — 24 décembre 2026, 16h15 (Europe/Paris)
+
+- **Tâche 55 : toujours en cours ; delta certifié : +0 point.**
+- PR #47 conserve le test d'intégration synthétique 70 tours × 18 voitures, tête `efc6b468dc8449a613c2d4f7f533a68f67a6b7e4`.
+- Relance du job acceptée ; run `51611838980`, job `159538562478` : terminé en échec avant toute étape (`steps=null`, aucun log disponible). Le test Python n'a donc pas été lancé ; aucune conclusion sur sa réussite ou son échec fonctionnel.
+- Archive runtime du dépôt vérifiée : 186 092 octets décodés, 147 entrées. Cette vérification confirme la présence de l'archive, pas l'exécution du moteur.
+- Aucun changement des règles, coefficients, moteur ou interface. PR non fusionnée ; aucune progression fonctionnelle revendiquée.
+- **Prochaine action :** résoudre l'absence de runner par une exécution réelle non payante ou une reproduction locale complète, puis corriger uniquement les erreurs reproduites.
