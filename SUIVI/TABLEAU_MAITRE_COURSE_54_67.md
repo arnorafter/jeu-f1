@@ -57,3 +57,10 @@ Ce document est une vue de synchronisation du tableau maître, pas un remplaceme
 - Run `51611838980`, job recréé `159538562478` : échec avant la première étape, sans logs ni étapes (`steps=null`). La suite pytest n'a pas été exécutée. Le statut logiciel de la tâche 55 ne change pas.
 - Archive runtime historique vérifiée présente (186 092 octets décodés, 147 entrées) ; cela n'apporte aucune preuve d'exécution.
 - Aucun gain de progression, aucune fusion, aucun changement de règle ou de moteur. Ne pas modifier encore les labels de runner sans diagnostic nouveau.
+
+
+## Ajout de robustesse — tâche 55 — 24/12/2026
+
+- V127 vérifie désormais que chaque voiture est présente exactement une fois dans le classement et le registre physique du tour précédent, que les deux ensembles d'identifiants correspondent et que les événements de stand sont cohérents.
+- Changement isolé sur la branche de travail, commit `6c0f554b7848668ecd1e4dbda3620473da25d60d`, PR #47 ouverte en brouillon.
+- État : code renforcé ; validation d'exécution toujours en attente. Ne pas convertir ce changement en pourcentage de progression fonctionnelle avant test exécuté.
