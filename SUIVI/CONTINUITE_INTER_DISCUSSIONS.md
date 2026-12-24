@@ -654,3 +654,15 @@ Prochaine étape : contrôler le run V86 50886384825, puis analyser les écarts 
 - Progression globale maintenue à 71 %, delta +0 point. Aucune règle sportive, aucun coefficient, aucune pondération 10/45/45, aucun réglage ou paramètre de production n'a été modifié.
 
 **Prochaine action de fond :** reprendre les stratégies et le déroulement du week-end dans leur orchestration jouable, puis leur raccordement à l'interface de gestion. Les règles Safety Car et les entrées de production non définies restent fail-closed ; aucune politique par défaut ne doit être inventée.
+
+
+## Synchronisation inter-discussions — 24 décembre 2026, 13h28 (Europe/Paris)
+
+- Tableau de bord horaire actualisé dans `SUIVI/AVANCEMENT_HORAIRE.md`, relevé daté du 24/12/2026 13h28, commit `f049c4021022faf4b7f21582c4f707c2de6a3492`.
+- La tête de main observée avant ce relevé était `40874512fc00c4c3ad04ec139da8f2f5fe1f7a03`. La comparaison depuis `b5e2d416e2288ce1e5f915f0697da837c6b84595` montrait 26 commits d'avance sur main et aucun commit en retard ; tous les changements récents sont conservés.
+- Le tableau de bord historique n'avait pas été actualisé depuis V154 (21/12). Son 71 % est historique et ne doit pas être repris comme avancement courant : le référentiel central du 22/12 ne publie pas de pourcentage global faute de dénominateur commun vérifié.
+- Le référentiel central `SUIVI/ETAT_CENTRAL_CHRONOMETRIE_18_PILOTES.md` décrit les travaux V183–V186 et leurs réserves. Les PR #40–#44 restent non fusionnées ; ne pas promouvoir leurs résultats exploratoires.
+- Le workflow V186 spatial présent sur main déclenche sur la branche `v186-reconstructed-six-feature-engine` et checkout cette branche. Il ne valide pas, à lui seul, l'état de main.
+- Aucun changement de règle sportive, coefficient, pondération ou paramètre de course n'a été effectué.
+- Le tableau maître des tâches 54–67 n'a pas été retrouvé dans les documents synchronisés consultés pendant cette reprise. Ne pas inventer son contenu ni reclasser ces tâches. Avant la prochaine modification du moteur de course, retrouver le véritable tableau maître et les spécifications correspondantes sur main.
+- Prochaine action : localiser le tableau maître 54–67 dans le dépôt, puis reprendre la première tâche de course ouverte à partir du code réellement présent. Le moteur graphique reste interdit jusqu'à validation complète du moteur de course.
