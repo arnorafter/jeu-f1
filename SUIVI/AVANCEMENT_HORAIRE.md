@@ -2191,3 +2191,24 @@ Barre cumulée segmentée (24 segments) :
 | Date/heure Europe/Paris | Cumul | Delta | Chantier / preuve |
 |---|---:|---:|---|
 | 21/12/2026 21h02 | 71 % | +0 pt | V154 validé, 313 tests CI réussis ; run 50886811682 ; aucun changement de règles de production |
+
+
+## Synchronisation de reprise — 24/12/2026 13h28 (Europe/Paris)
+
+**Tête de main contrôlée :** `40874512fc00c4c3ad04ec139da8f2f5fe1f7a03` (dernier commit repéré sur main : ajout du workflow spatial V186). Le point de comparaison antérieur `b5e2d416e2288ce1e5f915f0697da837c6b84595` est derrière main de 26 commits, sans divergence. Les commits postérieurs des autres discussions sont donc à conserver.
+
+**État du tableau de bord :** ce fichier n'avait plus été actualisé depuis le relevé V154 du 21/12. Son chiffre de 71 % est un relevé historique, pas une mesure courante certifiée. Le référentiel central daté du 22/12 ne publie aucun pourcentage global et précise que les tâches de chronométrie/calibration n'ont pas de dénominateur commun vérifié. Aucun pourcentage par bloc ne peut donc être calculé honnêtement à cette reprise.
+
+**Barre de progression :** non recalculable à partir du registre actuel. La barre historique 71 % ci-dessus est conservée à titre d'archive, sans la présenter comme l'état actuel. Delta acquis et prouvé dans cette reprise : `···· +0 pt`.
+
+**Travail de synchronisation réellement effectué :**
+- Relecture de `SUIVI/CONTINUITE_INTER_DISCUSSIONS.md` et de ce tableau de bord sur `main`.
+- Contrôle des commits récents et comparaison : main a avancé de 26 commits depuis `b5e2d416`; les changements V183–V186 présents sur main ne doivent pas être écrasés.
+- Relecture de `SUIVI/ETAT_CENTRAL_CHRONOMETRIE_18_PILOTES.md` : les PR #40–#44 sont des branches de recherche non fusionnées ; V184 a des collectes télémétriques échouées ; V185 ne peut pas être accepté sur son rapport pré-calculé ; V186 est une reconstruction qui ne reproduit pas encore les volumes V178.
+- Contrôle du workflow `.github/workflows/v186-acceleration-mastery-spatial.yml` : le déclencheur push cible la branche `v186-reconstructed-six-feature-engine` et le job checkout explicitement cette branche. Le commit de workflow présent sur main ne constitue donc pas une exécution validant le contenu de main ; aucun run push n'est associé au SHA contrôlé.
+
+**Livraison moteur de course :** aucune modification de code ni de règle sportive n'est revendiquée dans ce relevé. La feuille de route 54–67 et son tableau maître ne sont pas retrouvés dans les documents synchronisés consultés sur main ; les tâches ne sont donc ni reclassées ni déclarées terminées. Aucune règle validée n'a été modifiée.
+
+**Chantier lancé :** réconciliation du registre commun avec l'état réel de main et séparation des preuves validées des recherches non fusionnées.
+
+**Étape suivante :** retrouver le tableau maître 54–67 réellement présent sur main, puis reprendre la première tâche de course encore ouverte à partir de son code et de ses tests. Ne pas commencer le moteur graphique.
