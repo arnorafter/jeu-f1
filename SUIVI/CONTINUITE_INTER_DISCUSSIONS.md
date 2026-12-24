@@ -833,3 +833,14 @@ Prochaine étape : contrôler le run V86 50886384825, puis analyser les écarts 
 - Commits PR #47 : moteur `4e4f65d2a8c90cf41bf8fbc5e3cf552a80519dab`, test `df1c85a17d2676c2e110f1c94199f9f6a52278ad`. PR ouverte, brouillon, non fusionnée.
 - Aucun run CI associé au dernier commit à l'instant du contrôle ; test non déclaré réussi. Progression fonctionnelle certifiée : +0 pt en attente d'exécution.
 - Aucune règle sportive, probabilité d'incident, durée Safety Car, pondération ou coefficient n'a été ajouté ou modifié.
+
+
+## Synchronisation horaire — 24 décembre 2026, 22h57 (Europe/Paris)
+
+- Tête de départ de `main` vérifiée avant cette synchronisation : `982a0ba2eccc8fcc493f94e3d7280d1e1f14d29a`. Les derniers commits de `main` sont des mises à jour de suivi V127 ; aucune modification concurrente du moteur n'a été écrasée.
+- PR #47 reste ouverte et en brouillon, branche `work/v127-70-lap-integration-qa`, tête `df1c85a17d2676c2e110f1c94199f9f6a52278ad`. Elle contient le test d'intégration 70 tours × 18 voitures et les validations V127 ajoutées depuis le dernier relevé.
+- Le workflow V86 est **actif**. Le commit `efc6b468dc8449a613c2d4f7f533a68f67a6b7e4` avait déjà remplacé le runner générique par `ubuntu-24.04`. Malgré ce correctif, les deux derniers runs [51633851250](https://github.com/arnorafter/jeu-f1/actions/runs/51633851250) et [51633847516](https://github.com/arnorafter/jeu-f1/actions/runs/51633847516) échouent avant la première étape : `runner_id=0`, `runner_name=""`, `steps=[]`. Aucun test Python n'a démarré ; il n'existe donc ni succès ni échec fonctionnel du test 70 tours à déduire.
+- Aucun merge de PR #47, aucun changement de règle sportive, coefficient, pondération ou moteur graphique. Tâche 55 reste **en cours / non validée** ; progression fonctionnelle certifiée : **+0 point**.
+- Conclusion vérifiable : le blocage est l'absence d'attribution d'un runner GitHub Actions, même après épinglage sur `ubuntu-24.04`. L'API ne fournit ni étapes ni logs permettant d'établir la cause racine (quota, disponibilité ou configuration ne sont pas démontrés).
+- Les trois documents de synchronisation sont actualisés dans ce cycle. Le tableau de bord conserve le cumul de référence à 71 %, sans delta revendiqué.
+- Prochaine action : obtenir une exécution réelle sur runner attribué, puis traiter les éventuelles erreurs Python du test long et la régression V86 avant toute fusion. Ne pas modifier le moteur à l'aveugle et ne pas démarrer la tâche 54 tant que la tâche 55 est bloquante.
