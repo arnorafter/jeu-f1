@@ -136,5 +136,43 @@ class V127IncidentPhysicalContextTests(unittest.TestCase):
             )
 
 
+    def test_seventy_lap_18_car_loop_keeps_context_and_physics_synchronized(self):
+        # Synthetic integration acceptance: this checks loop depth and data
+        # hand-off only; it does not define incident probabilities or race rules.
+        from dataclasses import replace
+
+        cars = tuple(replace(car, initial_fuel_kg=500.0) for car in grid())
+        cfg = replace(
+            config(cars),
+            race_laps=70,
+            pit_plans=tuple(PitPlanV91(35, car.car_id, "Soft") for car in cars),
+        )
+        seen = []
+
+        def source(context):
+            seen.append(context)
+            return ()
+
+        def policy(context):
+            return SafetyCarDecisionV127(False, "explicit-qa-no-deployment")
+
+        result = run_incident_driven_race_v127(
+            cars, cfg, incident_source=source, safety_car_policy=policy
+        )
+
+        self.assertEqual(len(seen), 70)
+        self.assertEqual([len(x.previous_standings) for x in seen],
+                         [0] + [18] * 69)
+        self.assertEqual([len(x.previous_physics_ledger) for x in seen],
+                         [0] + [18] * 69)
+        self.assertEqual(len(result.race.final_standings), 18)
+        self.assertEqual(len(result.race.physics_ledger), 70 * 18)
+        self.assertEqual(len(result.race.decisions), 70 * 18)
+        self.assertEqual(len(result.race.pit_events), 18)
+        self.assertEqual(len(result.decisions), 70)
+        self.assertTrue(all(not row.safety_car for row in result.race.physics_ledger))
+        self.assertEqual(result.race.final_standings[0].completed_laps, 70)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
