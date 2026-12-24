@@ -23,6 +23,8 @@ Le document [État central — chronométrie des 18 pilotes](SUIVI/ETAT_CENTRAL_
 
 Consulter le [tableau de bord horaire](SUIVI/AVANCEMENT_HORAIRE.md) pour l'avancement, les deltas, les livraisons et les tests.
 
+Consulter également le [tableau maître synchronisé des tâches du moteur de course 54 à 67](SUIVI/TABLEAU_MAITRE_COURSE_54_67.md), qui distingue les règles définies des fonctionnalités réellement implémentées et testées.
+
 ## Moteur de course événementiel
 
 La livraison additive [V101](V101/README_V101.md) ajoute un point de décision Safety Car à chaque frontière de tour dans une copie du moteur V91. Sans source d'événements, le comportement statique V91 est préservé. Les décisions restent externes et aucune règle de neutralisation ou de relance non validée n'est inventée.
