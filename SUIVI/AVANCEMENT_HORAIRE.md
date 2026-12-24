@@ -2383,3 +2383,13 @@ Barre cumulée segmentée (24 segments) :
 - Archive runtime du dépôt vérifiée : 186 092 octets décodés, 147 entrées. Cette vérification confirme la présence de l'archive, pas l'exécution du moteur.
 - Aucun changement des règles, coefficients, moteur ou interface. PR non fusionnée ; aucune progression fonctionnelle revendiquée.
 - **Prochaine action :** résoudre l'absence de runner par une exécution réelle non payante ou une reproduction locale complète, puis corriger uniquement les erreurs reproduites.
+
+
+## Travail de développement — 24/12/2026
+
+**Tâche 55 — intégrité des données inter-tours V127.**
+
+- Ajout dans l'adaptateur V127 du contrôle d'identité des 18 voitures entre classement et registre physique du tour précédent.
+- Détection ajoutée des voitures manquantes/dupliquées, des identifiants désalignés et des événements d'arrêt au stand invalides ou dupliqués.
+- Commit `6c0f554b7848668ecd1e4dbda3620473da25d60d`, PR #47 actualisée.
+- Le test 70 tours × 18 voitures couvre ce chemin, mais l'exécution CI n'a toujours pas lancé d'étape ; aucune réussite de test ni progression fonctionnelle certifiée n'est revendiquée à ce stade.
