@@ -788,3 +788,10 @@ Prochaine étape : contrôler le run V86 50886384825, puis analyser les écarts 
 - L'archive runtime historique est bien présente dans le dépôt et récupérable via l'API GitHub (186 092 octets décodés). Elle contient les modules V39–V57 ; le workflow les extrait avant les tests. La récupération de l'archive confirme la disponibilité de la dépendance, mais ne remplace pas son exécution.
 - Aucun nouveau changement du moteur et aucun pourcentage gagné. Le test 70 tours × 18 voitures reste non exécuté ; PR #47 non fusionnée.
 - Ne plus modifier les étiquettes de runner à l'aveugle. Prochaine voie : obtenir une exécution réelle sur un runner autorisé ou préparer une reproduction locale complète à partir des sources privées ; ne pas activer de service payant.
+
+
+## Renforcement V127 — 24 décembre 2026
+
+- Sur la branche de travail `work/v127-70-lap-integration-qa`, ajout d'un contrôle d'intégrité des instantanés de course : chaque voiture doit apparaître exactement une fois dans le classement et le registre physique du tour précédent ; les identifiants doivent correspondre ; les arrêts au stand doivent référencer des voitures connues et ne pas être dupliqués sur le même tour.
+- Commit de code : `6c0f554b7848668ecd1e4dbda3620473da25d60d` (PR #47 mise à jour, toujours ouverte et en brouillon).
+- Le test d'intégration 70 tours × 18 voitures exerce désormais ces contrôles sur toute la durée de course. L'exécution GitHub Actions associée reste sans étape (`steps=null`) : le test n'est pas encore déclaré réussi. Aucun changement de règle, coefficient ou pondération.
