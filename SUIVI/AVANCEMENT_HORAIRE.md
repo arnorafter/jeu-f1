@@ -2403,3 +2403,13 @@ Barre cumulée segmentée (24 segments) :
 - Le test d'intégration existant couvre bien le premier tour vide et les tours suivants complets. Il n'a toutefois pas pu être exécuté : le run Actions `51617241777` se termine encore avant toute étape (`steps=null`, aucun log). Aucun résultat de test n'est revendiqué.
 - PR #47 ouverte, non fusionnée. Aucun changement de règle sportive, coefficient, pondération ou visuel. Progression fonctionnelle certifiée : +0 pt tant que la régression n'a pas réellement tourné.
 - Suite : obtenir une exécution réelle de la suite, puis poursuivre le raccordement des événements à la boucle physique.
+
+
+## Durcissement des décisions Safety Car — 24 décembre 2026, 16hxx Europe/Paris
+
+- Sur la branche de la PR #47, V127 valide maintenant aussi le format des références d'incidents renvoyées par la politique Safety Car : conteneur tuple obligatoire, identifiants non vides, chaînes de caractères et références uniques, puis contrôle d'appartenance aux incidents du tour courant.
+- Deux tests ciblés ajoutés : rejet des références dupliquées et rejet d'un conteneur de type liste. Le test existant continue de couvrir la référence vers un incident inexistant.
+- Commits : `eacf724e8a89945e55cf97b0178225af3240ca9d` (validation) et `106e912119eae67cbe3d6465a41a725e83482b75` (tests).
+- PR #47 toujours ouverte, non fusionnée. Aucune exécution pytest observée pour le dernier commit ; aucun succès de test revendiqué. La progression fonctionnelle certifiée reste inchangée.
+- Aucun paramètre sportif, coefficient, pondération ou règle de course modifié.
+- Prochaine étape : obtenir un runner effectif, puis continuer le raccordement des décisions d'incident et Safety Car à la boucle physique.
