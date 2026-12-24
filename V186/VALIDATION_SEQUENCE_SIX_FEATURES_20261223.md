@@ -135,3 +135,14 @@ Rapport : `V186/ACCELERATION_MASTERY_COMPARABILITY_SCREEN_20261224.md` (commit `
 ## Décision de fiabilité finale — critère 6 — 24 décembre 2026
 
 Rapport : `V186/ACCELERATION_MASTERY_FINAL_RELIABILITY_DECISION_20261224.md`. Verdict : la mesure actuelle n'est pas fiable pour un score pilote ou un gain en secondes. Malgré des groupes candidats trouvés en variant rayon (100/150/200 m), tolérance vitesse (10/20/30 km/h), rapport et DRS brut, la projection indépendante atteint 15,75 m RMS et 30,04 m d'erreur au point événementiel ; le DRS brut n'est pas décodé et les effets voiture/pilote ne sont pas séparés. Recommandation : Option A, sortir ce critère du calcul chronométrique et le conserver descriptif. Option B : nouvelle définition « stabilité de remise des gaz », à valider séparément. Aucune modification des coefficients V4 ou autres paramètres gelés.
+
+
+## Décision utilisateur — clôture du critère 6 — 24 décembre 2026
+
+L'utilisateur choisit explicitement l'Option A : la mesure actuelle de maîtrise de l'accélération est retirée du calcul chronométrique. Le critère 6 est clôturé comme **non mesurable de façon fiable avec les données actuellement archivées** ; il peut rester une information descriptive/comportementale, sans score pilote, classement ni gain en secondes. Cette décision ne valide pas la caractéristique et ne crée pas de remplacement.
+
+Aucun coefficient V4, note pilote, règle sportive, paramètre pneus/trafic ou autre caractéristique n'est modifié. La porte Qualifications reste fermée.
+
+## Reprise de la séquence — prochain chantier
+
+Conformément à l'ordre obligatoire, le prochain critère à traiter est **2 — maîtrise freinage**. La méthode Option 1 reste la méthode de travail retenue ; son statut reste NON VALIDÉ tant qu'une mesure de qualité discriminante, reproductible et non redondante avec la performance de freinage n'est pas démontrée. Aucun score pilote ni conversion chronométrique ne doit être produit avant cette validation.
