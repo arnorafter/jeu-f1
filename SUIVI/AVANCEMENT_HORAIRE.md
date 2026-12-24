@@ -2314,3 +2314,18 @@ Barre cumulée segmentée (24 segments) :
 - Aucun changement de règle, coefficient, pondération ou moteur graphique.
 
 **Prochaine action :** obtenir un diagnostic exploitable du workflow (ou reproduire le job dans un environnement contrôlé), corriger la cause réelle, puis exécuter et valider le test 70 tours avant fusion.
+
+ 
+## Reprise — 24/12/2026 15h53 (Europe/Paris)
+
+**Tâche 55 — diagnostic de la validation longue V127.**
+
+- Relecture préalable effectuée des trois références communes sur `main`. Tête au début de la reprise : `33b03c0edc6f4c3ae4e79d280a8946d4a02177f9`.
+- Relecture du contrat V127/V101/V91 : le callback de contexte est bien appelé au début de chaque tour et reçoit les standings, le journal physique et les arrêts du tour précédent. Le moteur V101 transmet le booléen Safety Car renvoyé à la physique du tour courant.
+- Le test long candidat est cohérent avec les interfaces visibles : 18 voitures obligatoires, un arrêt Soft planifié au tour 35 par voiture, deux composés utilisés, dépendances incident et politique Safety Car explicitement injectées.
+- Nouvelle tentative du job échoué de la PR #47 : run 51607907627, tentative 2. Échec à nouveau. GitHub renvoie une liste d'étapes vide et BlobNotFound pour les logs du job 159515426285. L'échec semble se produire avant qu'un diagnostic de pas d'exécution soit disponible ; cause non prouvée.
+- La PR #47 reste brouillon, ouverte, non fusionnée. Aucun changement de code moteur sur `main`.
+- **Delta fonctionnel certifié : +0 pt.** Pas de promotion de tâche ni de pourcentage sur une CI rouge.
+- L'automatisation horaire est toujours active ; prochain passage prévu à 16h00 Europe/Paris. Son dernier résultat consulté est historique et ne remplace pas le présent contrôle.
+
+**Suite :** poursuivre le diagnostic de l'environnement Actions (job sans étapes/logs), sans modifier le moteur à l'aveugle. Une fois la CI exécutable, valider le test long ; ensuite seulement intégrer ou corriger le code selon les résultats.
