@@ -743,3 +743,16 @@ Prochaine étape : contrôler le run V86 50886384825, puis analyser les écarts 
 - PR #47 toujours ouverte en brouillon, non fusionnée. Aucun changement de code moteur sur main ; delta certifié +0 pt.
 - Automatisation horaire vérifiée active, prochain passage 16h00 Europe/Paris. Dernier résultat consulté non synchronisé à la tête actuelle ; ne pas le considérer comme preuve de travail sur ce checkpoint.
 - Prochaine action : rétablir un chemin de diagnostic/exécution CI exploitable, puis valider le test long avant toute fusion.
+
+
+### Diagnostic runner GitHub Actions — 24 décembre 2026 16h00 Europe/Paris
+
+- Synchronisation de reprise : tête de `main` vérifiée à `e886a55d618badcdabfe1e78c90c4c1963402a20`. Les trois documents communs ont été relus avant cette action.
+- PR #47 est toujours ouverte en brouillon, tête `837c1bbb20fedb64e83a3f022d08e9b4b5f510f5`, base déclarée `2e5ca7c706ede6d6c22c1794579056a5b20c9126` (donc en retard de commits documentaires sur main).
+- Diagnostic nouveau des deux tentatives du run Actions `51607907627` : tentative 1, job `159512566058`, lancé 14:47:11Z et terminé 14:47:18Z ; tentative 2, job `159515426285`, lancé 14:52:18Z et terminé 14:52:26Z. Pour les deux, GitHub expose `steps: []`, `runner_id: 0`, `runner_name: ""`, aucun log exploitable. Le workflow `460309599` est actif.
+- Cette preuve localise le blocage avant l'exécution des étapes sur un runner. Elle ne permet pas de conclure à une erreur du test Python, ni d'identifier la cause racine côté service GitHub (quota, capacité ou autre). Aucun changement du code moteur ne sera fait sur cette seule base.
+- Le workflow YAML a été relu sur main : job `regression`, runner `ubuntu-latest`, checkout/setup Python, restauration de l'archive runtime, puis pytest. Aucun défaut syntaxique évident n'a été établi par cette lecture.
+- PR #47 reste non fusionnée ; aucune validation logicielle créditée. Delta fonctionnel certifié : +0 pt. Aucun paramètre sportif, coefficient, pondération ou règle modifié.
+- Tête de main contrôlée après les relevés précédents : `e886a55d618badcdabfe1e78c90c4c1963402a20`.
+
+**Suite :** faire exécuter le workflow sur un runner disponible (ou obtenir le diagnostic de l'onglet Actions côté GitHub), puis corriger uniquement une cause observée. Le test 70 tours ne sera promu qu'après exécution réelle et verte.
