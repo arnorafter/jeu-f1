@@ -2300,3 +2300,17 @@ Barre cumulée segmentée (24 segments) :
 
 **Prochaine action :** obtenir un diagnostic exploitable du run V86 (logs GitHub indisponibles), puis reprendre la première intégration manquante de la tâche 55 avec tests de bout en bout. Le moteur graphique reste interdit.
 
+
+
+## Relevé de travail — 24/12/2026 15h48 (Europe/Paris)
+
+**Chantier : tâche 55 — validation longue de la boucle V127/V101/V91.**
+
+- Ajout candidat sur branche `work/v127-70-lap-integration-qa`, commit `837c1bbb20fedb64e83a3f022d08e9b4b5f510f5`, PR brouillon [#47](https://github.com/arnorafter/jeu-f1/pull/47).
+- Le test ajouté exécute une course synthétique de **70 tours × 18 voitures** et vérifie les snapshots précédents, les journaux physiques, les décisions de contrôle et les 18 arrêts planifiés. Il ne définit aucune probabilité, politique de production ou règle sportive.
+- GitHub Actions V86 : run [51607907627](https://github.com/arnorafter/jeu-f1/actions/runs/51607907627), **échec**. Le run parallèle associé au commit est également en échec ; les jobs ne renvoient ni étapes ni logs exploitables. Cause indéterminée.
+- La PR reste ouverte en brouillon et **n'est pas fusionnée**. Le test n'est donc pas encore une preuve acceptée sur `main`.
+- **Progression moteur certifiée : +0 pt**. Aucun pourcentage ni statut de tâche n'est promu sur la base d'un test en échec.
+- Aucun changement de règle, coefficient, pondération ou moteur graphique.
+
+**Prochaine action :** obtenir un diagnostic exploitable du workflow (ou reproduire le job dans un environnement contrôlé), corriger la cause réelle, puis exécuter et valider le test 70 tours avant fusion.
