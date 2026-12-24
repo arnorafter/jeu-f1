@@ -688,3 +688,9 @@ Prochaine étape : contrôler le run V86 50886384825, puis analyser les écarts 
 - Relance de la tentative 2 demandée avec succès ; job `159457973868` en attente au dernier contrôle.
 - Test ciblé local V187 : **8/8 tests réussis** (0,07 s). La CI globale reste nécessaire pour la validation de livraison.
 - Tâche 54 reste partiellement en cours : grille construite, envol/formation/incidents non implémentés faute de détails dans la spécification disponible.
+
+
+### État final CI V187 — 24 décembre 2026, 14h10 Europe/Paris
+
+- La deuxième tentative du run V86 `51591357585` est aussi en échec. Aucun détail d'étape/log n'est fourni par l'API GitHub ; la cause reste inconnue et n'est pas imputée au code V187.
+- Les 8 tests ciblés V187 passent localement. La régression globale reste non validée ; la tâche 54 demeure partiellement en cours, sans statut « Fait ».
