@@ -111,3 +111,12 @@ Ce document est une vue de synchronisation du tableau maître, pas un remplaceme
 - Les runs [51633851250](https://github.com/arnorafter/jeu-f1/actions/runs/51633851250) et [51633847516](https://github.com/arnorafter/jeu-f1/actions/runs/51633847516) sont en échec avant exécution : job terminé avec `runner_id=0`, `steps=[]`. Le test 70 tours × 18 voitures n'a pas été lancé ; aucun résultat pytest n'est revendiqué.
 - Tâche 55 reste en cours. Aucun statut logiciel n'est promu et le delta certifié reste +0 point. Les tâches 54 et 56–67 ne sont pas démarrées dans ce cycle, conformément à l'ordre de dépendance.
 - Action de sortie : obtenir un runner réellement attribué ou une reproduction locale complète, puis valider le test long et la régression avant fusion. Aucune règle sportive ni valeur validée n'est modifiée.
+
+
+## Contrôle de synchronisation — 24 décembre 2026, 23h56 (Europe/Paris)
+
+- Tête de `main` vérifiée : `62d65321d5741810e4a7cde031cb0c74c07b213e`.
+- PR #47 toujours ouverte et en brouillon, tête `df1c85a17d2676c2e110f1c94199f9f6a52278ad`. La comparaison avec `main` montre 27 commits d'avance sur la branche de base de la PR ; ces commits portent uniquement sur les trois documents de suivi, sans modification moteur concurrente à intégrer.
+- Dernier run vérifié : [51633851250](https://github.com/arnorafter/jeu-f1/actions/runs/51633851250), conclusion failure avant attribution du runner (`runner_id=0`, `steps=[]`). Le test long n'a pas démarré.
+- **Tâche 55 : reste en cours / non validée.** Aucun statut des tâches 54 et 56–67 n'est modifié. Aucun changement de règle sportive, coefficient, pondération ou visuel.
+- Prochaine preuve de sortie inchangée : exécution effective du test 70 tours × 18 voitures, puis régression V86 verte. Ne pas fusionner PR #47 avant ces preuves.
