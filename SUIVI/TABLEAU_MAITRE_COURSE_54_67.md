@@ -48,3 +48,12 @@ Ce document est une vue de synchronisation du tableau maître, pas un remplaceme
 - **Tâche 55 : inchangée, en cours.** Le test V127 de 70 tours × 18 voitures reste candidat dans la PR #47, ouverte et non fusionnée.
 - Runs `51610596801` (push) et `51610604311` (PR) : échecs avant étapes ; le job PR `159521629232` indique `runner_id=0`, `steps=null`, logs absents. Aucune erreur de test Python n'a été exécutée/observée.
 - Aucun statut logiciel n'est promu ; delta certifié +0 pt. Aucun changement de règle ni de code moteur. Le blocage reste l'absence d'attribution d'un runner GitHub ; prochaine preuve requise : exécution effective du test long puis régression V86 verte.
+
+
+## Synchronisation après nouvelle tentative — 24/12/2026 16h15 Europe/Paris
+
+- Tête de `main` avant ce relevé : `36df78a4a8621cf5428f9eb15a404b3829fc0343`.
+- PR #47 : tête `efc6b468dc8449a613c2d4f7f533a68f67a6b7e4`, ouverte en brouillon.
+- Run `51611838980`, job recréé `159538562478` : échec avant la première étape, sans logs ni étapes (`steps=null`). La suite pytest n'a pas été exécutée. Le statut logiciel de la tâche 55 ne change pas.
+- Archive runtime historique vérifiée présente (186 092 octets décodés, 147 entrées) ; cela n'apporte aucune preuve d'exécution.
+- Aucun gain de progression, aucune fusion, aucun changement de règle ou de moteur. Ne pas modifier encore les labels de runner sans diagnostic nouveau.
