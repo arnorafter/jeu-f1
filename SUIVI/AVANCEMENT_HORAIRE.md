@@ -2413,3 +2413,12 @@ Barre cumulée segmentée (24 segments) :
 - PR #47 toujours ouverte, non fusionnée. Aucune exécution pytest observée pour le dernier commit ; aucun succès de test revendiqué. La progression fonctionnelle certifiée reste inchangée.
 - Aucun paramètre sportif, coefficient, pondération ou règle de course modifié.
 - Prochaine étape : obtenir un runner effectif, puis continuer le raccordement des décisions d'incident et Safety Car à la boucle physique.
+
+
+## Durcissement V127 — 24 décembre 2026, 18h20 Europe/Paris
+
+- V127 valide maintenant la structure des identifiants de voitures impliquées dans chaque incident : tuple obligatoire, chaînes non vides, identifiants uniques et voitures connues.
+- Deux tests ciblés ajoutés : rejet d'une liste à la place du tuple et rejet d'une voiture dupliquée dans un même incident.
+- Commits : `303e29d7a856f5a82b5c050d569bd0286388f487` (moteur) et `ef8713b54f531f913ad47f3ce9c3fcc8407738a1` (tests). PR #47 ouverte, non fusionnée.
+- Aucun run de validation n'est encore associé au dernier commit ; aucun test n'est déclaré réussi. Progression fonctionnelle certifiée : +0 pt en attente d'exécution.
+- Aucun changement de règle sportive, coefficient, pondération ou graphisme.
