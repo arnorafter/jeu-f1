@@ -180,3 +180,16 @@ Dernier test réalisé sur l'archive de 259 tours répétés (artefact 176614961
 Conformément à l'instruction utilisateur « essaie encore une fois sinon A », ce dernier essai est rejeté et l'option A est appliquée : **critère 2 clôturé comme non mesurable avec la télémétrie disponible, conservé en descriptif uniquement**. Aucun score pilote, classement ou gain/perte en secondes. Les coefficients V4, les notes pilotes et les paramètres gelés restent inchangés.
 
 **Prochain chantier autorisé : critère 3 — performance en virage rapide.** Reprendre la méthode déjà retenue sur portions géométriques homologues et calculer les écarts pilote sur distance réelle, sans coefficient arbitraire. Le critère 3 reste NON VALIDÉ jusqu'à preuve chiffrée et contrôles. Qualifications toujours fermées.
+
+
+## Décision utilisateur — ouverture des qualifications — 24 décembre 2026
+
+L'utilisateur confirme que, du point de vue des règles du jeu, les six critères sont considérés comme valides et demande de passer au critère Qualifications afin de ne plus bloquer l'avancement.
+
+Cette décision clôt la porte de séquencement au niveau conception/acceptation utilisateur : les six critères restent ceux définis dans les décisions V186 et les exclusions déjà actées restent applicables (maîtrise freinage et maîtrise accélération descriptives, sans score ni conversion chronométrique). Elle n'autorise aucune modification des coefficients V4, des notes pilotes, des paramètres pneus/trafic ou des règles déjà gelées.
+
+Important : cette acceptation de conception n'efface pas les réserves de reproductibilité télémétrique consignées plus haut. Les mesures exploratoires ne sont pas requalifiées rétroactivement en preuves expérimentales. Pour le jeu, on avance sur les six critères retenus ; les audits de données restent des travaux de fiabilité séparés et ne bloquent plus l'ouverture des qualifications.
+
+**Statut : six critères acceptés pour poursuivre la conception du jeu ; porte Qualifications ouverte.**
+
+Travail suivant : spécifier et implémenter le calcul des qualifications sur la base des caractéristiques pilotes et des réglages déjà validés, sans toucher aux six critères ni aux coefficients gelés.
