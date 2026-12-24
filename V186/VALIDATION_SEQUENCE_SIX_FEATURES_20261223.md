@@ -164,3 +164,10 @@ Rejeu JavaScript indépendant sur les 6 546 échantillons du fichier brut `V186/
 Test de robustesse du jerk par lissage médian 3/5/7 échantillons : accord des rangs 3–5 / 3–7 / 5–7 : Bahreïn 53,3 / 60,0 / 26,7 % ; Silverstone 100 / 60 / 60 % ; Spa 53,3 / 46,7 / 80 %. La hiérarchie reste fortement dépendante du lissage. Le proxy jerk est donc rejeté comme score chronométrique.
 
 Rapport : `V186/V186_BRAKING_MASTERY_TIMESTAMPED_REPLAY_RESULT_20261224.md`. Rejeu effectué en JavaScript indépendant ; il ne constitue pas l'exécution du script Python par Actions. Les données sont des pilotes OpenF1 2024 et ne correspondent pas automatiquement aux 18 pilotes du jeu. **Critère 2 : NON VALIDÉ.** Aucun score, conversion en secondes ou paramètre gelé modifié.
+
+
+## Test ciblé relâchement / ré-appui — 24 décembre 2026
+
+Sur les 112 épisodes de freinage des 18 tours archivés, 8 transitions throttle <=5 % vers >5 % sont détectées pendant frein actif : Bahreïn 2, Silverstone 1, Spa 5. Les chevauchements frein/gaz médians par tour sont respectivement 7,14 %, 0 % et 9,09 %. Ces événements sont trop rares et non homologués par virage pour qualifier une maîtrise ; le chevauchement peut être volontaire et dépend du contexte de conduite.
+
+Rapport : `V186/V186_BRAKING_MASTERY_RELEASE_REAPPLICATION_TEST_20261224.md`. Conclusion : le proxy ré-appui/relâchement reste descriptif, non validé, sans score ni conversion chronométrique. Les trois voies testées avec cette télémétrie ne donnent pas de mesure fiable à ce stade. Aucun paramètre gelé modifié.
