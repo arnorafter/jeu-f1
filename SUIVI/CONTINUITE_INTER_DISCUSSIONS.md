@@ -694,3 +694,19 @@ Prochaine étape : contrôler le run V86 50886384825, puis analyser les écarts 
 
 - La deuxième tentative du run V86 `51591357585` est aussi en échec. Aucun détail d'étape/log n'est fourni par l'API GitHub ; la cause reste inconnue et n'est pas imputée au code V187.
 - Les 8 tests ciblés V187 passent localement. La régression globale reste non validée ; la tâche 54 demeure partiellement en cours, sans statut « Fait ».
+
+
+## Synchronisation du moteur de course et du registre commun — 24 décembre 2026, 15h43 Europe/Paris
+
+- La tête de main au début de cette exécution était `387429046a923a4c68cb3934d02b3829e7b9204b`. Les commits déjà intégrés par les autres conversations ont été conservés.
+- Le classeur source `Suivi_projet_F1_maj_16-12-2026_V25_2.xlsx`, onglet « Suivi global », a été retrouvé dans la bibliothèque et relu. Il confirme les tâches 54 à 67 et distingue les mécaniques définies du travail logiciel restant.
+- Nouveau registre GitHub : `SUIVI/TABLEAU_MAITRE_COURSE_54_67.md`. Il détaille pour chaque tâche le statut du classeur, les preuves logicielles réellement trouvées sur main et la prochaine preuve de sortie. Il ne remplace pas le classeur source.
+- README mis à jour avec un lien vers ce registre et conserve le lien au tableau de bord.
+- Correction CI : `fb2b71816a0692f6fe1df07543453a245a8ef37b` ajoute `V187/**` au filtre push et retire son doublon du filtre pull_request. Le module et test V187 restent dans PYTHONPATH/pytest.
+- Le registre confirme que V187 ne couvre que la construction de grille ; la tâche 54 reste partielle. V86/V91 constituent le socle de simulation ; V101 ajoute une source d'événements par tour ; V127 expose le contexte physique incident. L'intégration en direct reste incomplète. V98/V102 documentent une orchestration Safety Car post-simulation, pas encore une neutralisation physique pilotée en direct.
+- V95 implémente la classification et les points d'un GP ; la validation bout en bout avec abandons et pénalités reste à effectuer. La cible de durée 70 tours / 10–15 minutes n'est pas prouvée par les tests courts. Le rapport final reste à livrer.
+- Le run V86 `51591357585` a échoué sur deux tentatives ; logs indisponibles (BlobNotFound). Les 8 tests ciblés V187 sont consignés comme réussis. Après correction du filtre push, aucun nouveau run n'était encore visible au contrôle ; ne pas revendiquer de CI verte.
+- Tableau de bord horaire mis à jour à 15h43, commit `5f1bab1dafd39d6d81190c5eebe922eb97f2b834`. Aucun pourcentage logiciel artificiel ; delta certifié +0 point, aucune tâche 54–67 déclarée terminée de bout en bout.
+- Aucune règle sportive, aucun coefficient, aucune valeur gelée, aucune pondération et aucun module historique n'a été modifié. Aucun travail graphique commencé.
+- Prochaine action : reprendre la tâche 55 sur le moteur V86/V91/V101/V127, implémenter la première intégration manquante sans modifier les règles, et établir une régression bout en bout. Ensuite poursuivre 54 et les systèmes 56–67 dans l'ordre des dépendances.
+
