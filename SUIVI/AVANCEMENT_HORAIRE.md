@@ -2343,3 +2343,17 @@ Barre cumulée segmentée (24 segments) :
 - Aucun changement de code, règle, coefficient, pondération ou graphisme lors de ce diagnostic.
 
 **Prochaine action :** obtenir un lancement réel sur runner disponible, puis traiter la première erreur de test révélée. Ne pas relancer à l'aveugle et ne pas fusionner avant CI verte.
+
+
+## Relevé de travail — 24/12/2026 16h02 (Europe/Paris)
+
+**Tâche 55 — durcissement des assertions d'intégration V127 sur 70 tours.**
+
+- PR #47 réalignée sur la tête de `main` ; ouverte, brouillon, non fusionnée ; état de fusion calculable (`mergeable=true`).
+- Commit candidat : `c940b91695c965e7fc4ec0e3cd6355fe5bbe9c6d`.
+- Test renforcé : contrôle des 70 frontières de tour, complétude et unicité des 18 standings et des 18 lignes physiques précédentes, cohérence du numéro de tour, présence des 18 arrêts au tour 35, passage au composé Soft, carburant restant non négatif et classement final de 18 voitures sur 70 tours avec un arrêt chacune.
+- Deux exécutions créées (push `51610596801`, PR `51610604311`) : échec toutes deux en 5–6 secondes avant étapes. Détail GitHub : `steps=[]`, `runner_id=0`, aucun runner/runner group attribué. Le code de test n'a donc toujours pas été exécuté par Actions.
+- **Progression fonctionnelle certifiée : +0 pt.** La qualité de l'acceptance test progresse, mais pas de progression du moteur créditée sans exécution réussie. Aucun merge.
+- Aucune règle, coefficient, pondération ni graphisme modifié.
+
+**Suite :** faire exécuter les tests sur un runner disponible ou reproduire le workflow avec l'archive runtime complète. Ne pas relancer à l'aveugle et ne pas fusionner avant CI verte.
