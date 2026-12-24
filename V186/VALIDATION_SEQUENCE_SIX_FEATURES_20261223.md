@@ -113,3 +113,15 @@ Rapport complémentaire : `V186/ACCELERATION_MASTERY_PYTHON_PARITY_RECHECK_20261
 - **Statut inchangé : critère 6 NON VALIDÉ.** Aucun gain en secondes, classement ou coefficient pilote produit.
 
 La porte Qualifications reste fermée tant que les six caractéristiques ne sont pas clôturées.
+
+
+## Analyse critique du signal de maîtrise accélération — 24 décembre 2026
+
+Rapport : `V186/ACCELERATION_MASTERY_SIGNAL_CRITIQUE_20261224.md` (commit `40fabac46a82465b3a0878270addeb869419e5cf`).
+
+- Le détecteur identifie une fenêtre 20 % → 95 %, mais la forme intermédiaire de la commande ne conditionne pas la sélection.
+- Pas de seuil de résidu GPS maximal appliqué par événement.
+- Nombre d'événements par tour variable : aucun usage comme score pilote.
+- Comparaison de maîtrise à établir sur des passages homologues : zone, vitesse d'entrée, rapport, accélération longitudinale et DRS, avec répétabilité sur plusieurs tours.
+- Aucun score, classement ou gain chronométrique autorisé.
+- **Critère 6 NON VALIDÉ ; porte Qualifications fermée.**
