@@ -99,3 +99,17 @@ Rapport complémentaire : `V186/ACCELERATION_MASTERY_SPATIAL_RECHECK_20261223.md
 ### Garde-fous inchangés
 
 Coefficients V4, notes pilotes gelées, paramètres pneus/trafic et règles sportives inchangés. Aucun service payant ni modification de Render production. Cette synchronisation est documentaire : elle ne transforme aucun diagnostic exploratoire en validation.
+
+
+## Mise à jour du critère 6 — 24 décembre 2026
+
+Rapport complémentaire : `V186/ACCELERATION_MASTERY_PYTHON_PARITY_RECHECK_20261224.md` (commit `09f8516e0a67edcb144d7d3201d0d453f1ac3391`).
+
+- Contre-vérification indépendante des étapes ICP, projection segmentée, sens de progression, synchronisation et détection : 18 tours.
+- RMSE segment max : Bahreïn 3,48 m ; Silverstone 4,34 m ; Spa 3,22 m.
+- Couverture car_data valide minimale : 97,67 % ; 98,45 % ; 98,33 %.
+- 98 événements candidats reproduits (37/28/33), sans score pilote.
+- **Réserve :** réimplémentation JavaScript, ICP échantillonné, pas une exécution NumPy/SciPy du script Python officiel. Inversions médianes de throttle nulles ; le signal de maîtrise reste à qualifier.
+- **Statut inchangé : critère 6 NON VALIDÉ.** Aucun gain en secondes, classement ou coefficient pilote produit.
+
+La porte Qualifications reste fermée tant que les six caractéristiques ne sont pas clôturées.
