@@ -720,3 +720,16 @@ Prochaine étape : contrôler le run V86 50886384825, puis analyser les écarts 
 - Tête de main observée avant ce complément : `046708d6c87395efa1169a722387304d587e97d9`. Aucun changement de règle sportive, coefficient, valeur gelée ou moteur graphique.
 - Prochaine action : récupérer un diagnostic CI accessible, puis poursuivre la tâche 55 avec une intégration réelle et des tests de bout en bout.
 
+
+
+### Complément tâche 55 — test longue durée en validation, 24 décembre 2026 15h48 Europe/Paris
+
+- Vérification de reprise : la tête de `main` était `2e5ca7c706ede6d6c22c1794579056a5b20c9126` ; les trois documents communs ont été relus avant action.
+- Le code V101 accepte déjà une source d'événements par frontière de tour ; V127 lui raccorde explicitement le producteur d'incidents et la politique Safety Car en leur transmettant les 18 snapshots physiques précédents. Les deux dépendances restent externes et obligatoires : aucune règle de déclenchement n'est inventée.
+- Pour fermer une lacune de preuve de la tâche 55, un test candidat de 70 tours × 18 voitures a été ajouté dans la branche `work/v127-70-lap-integration-qa`, commit `837c1bbb20fedb64e83a3f022d08e9b4b5f510f5`, PR brouillon #47.
+- Le test vérifie la continuité des 70 appels, 18 snapshots par tour après le premier, 1 260 lignes physiques et décisions, ainsi que 18 arrêts planifiés. Fixture synthétique QA uniquement ; elle ne prouve pas la cible de durée réelle 10–15 minutes.
+- La régression V86 du PR (#47) a échoué (run 51607907627) ; l'API GitHub ne fournit pas les étapes ni les logs du job. Un second run lié au même commit a également échoué sans diagnostic. La cause n'est pas attribuée au test sans preuve.
+- PR laissée ouverte en brouillon, non fusionnée. Aucun changement sur `main` au code du moteur. Delta certifié +0 pt ; tâche 55 reste en cours.
+- Aucun paramètre sportif, coefficient, règle, pondération ou module graphique modifié.
+
+**Étape suivante :** obtenir un diagnostic CI accessible ou reproduire le workflow dans un environnement contrôlé, corriger la cause constatée, puis relancer le test long. Ne pas fusionner tant que la validation n'est pas verte.
