@@ -2212,3 +2212,28 @@ Barre cumulée segmentée (24 segments) :
 **Chantier lancé :** réconciliation du registre commun avec l'état réel de main et séparation des preuves validées des recherches non fusionnées.
 
 **Étape suivante :** retrouver le tableau maître 54–67 réellement présent sur main, puis reprendre la première tâche de course encore ouverte à partir de son code et de ses tests. Ne pas commencer le moteur graphique.
+
+
+## Livraison horaire — 24/12/2026 14h04 (Europe/Paris)
+
+**Tête de main au départ :** `b36215295a10147e484a44ebec6d2564856e5447`. Les commits documentaires des autres discussions (12h30 UTC) ont été conservés. Après cette livraison, tête de main contrôlée : `6646eb352609b2904408310a0b80c674b7da9456`.
+
+**Tableau maître retrouvé :** `Suivi_projet_F1_maj_16-12-2026_V25_2.xlsx`, onglet « Suivi global ». Les tâches 54–67 correspondent bien au chantier course indiqué dans la demande. La tâche 54 (départ/grille) est « Non commencé » dans le classeur ; la tâche 55 (moteur tour par tour) est « En cours ». Les tâches 56–64 sont documentées comme mécaniques définies, avec calcul/implémentation encore à réaliser selon les commentaires ; la tâche 65 (classement/points) et 67 (rapport) sont non commencées ; la tâche 66 (rythme) est marquée « Fait » mais reste à vérifier en test.
+
+**Chantier livré — V187, première sous-partie de la tâche 54 :** construction déterministe de la grille de 18 voitures à partir de l'ordre final de qualification déjà établi.
+- Module : `V187/f1_starting_grid_v187.py`.
+- Tests : `V187/test_f1_starting_grid_v187.py` (7 cas de test, dont ordre exact, roster complet, doublons, positions invalides et source incorrecte).
+- Documentation : `V187/README_V187.md`.
+- Le workflow V86 a été raccordé à V187 : déclencheurs push/PR, PYTHONPATH et commande pytest.
+- Commits : `7a9b377434ec8903278a5fe9feeff812a528119f` (module), `1b5ba5107058dabe35acccb74571295bf5983c85` (tests), `6613659f868acba6f056fbcd908b5a6ad8ca5df2` (README), `bff9828be6a5bd75580cbe9ff50d5a2b7bfe69c2` / `943daa244317bf4ecf983f7fb74cd488be9eda9e` / `6646eb352609b2904408310a0b80c674b7da9456` (raccordement CI).
+- GitHub Actions : run `51591357585`, workflow V86, statut `queued` au contrôle. La livraison n'est pas encore déclarée CI-validée.
+
+**Limites conservées volontairement :** V187 ne simule pas encore tour de formation, feux, réaction au départ, envol ni incidents de départ. Le classeur ne donne pas les séquences/paramètres détaillés nécessaires ; aucune règle ou probabilité n'a été inventée. La tâche 54 reste donc partiellement en cours, non terminée.
+
+**Progression :** aucun pourcentage global ou par bloc recalculé : le dénominateur pondéré commun n'est pas vérifié. Delta global acquis : `···· +0 pt` (aucune tâche complète clôturée). Le 71 % visible dans les anciens relevés reste historique, pas un cumul actuel certifié.
+
+**Barre de progression :** non recalculable de façon fiable à cette reprise ; aucun segment chiffré n'est ajouté artificiellement. Palette conservée : vert `#00D65A` réalisé, bleu `#008CFF` en cours, jaune `#FFE600` pas commencé, orange `#FF7900` difficulté, rose `#FF35A8` critique.
+
+**Chantier lancé :** V187 — formation de grille stricte depuis le classement de qualification.
+
+**Étape suivante :** attendre la CI V86 de V187 ; puis compléter la tâche 54 uniquement à partir d'une spécification explicite de la procédure d'envol. En parallèle, reprendre la première dépendance non bloquée du moteur tour par tour V91/V101/V127. Aucun travail graphique.
