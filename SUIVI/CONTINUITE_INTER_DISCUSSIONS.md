@@ -769,3 +769,12 @@ Prochaine étape : contrôler le run V86 50886384825, puis analyser les écarts 
 - Automatisation horaire `Suivi progression jeu F1` confirmée active ; son dernier résultat reste ancien et ne couvre pas ce commit.
 
 **Suite immédiate :** conserver le test renforcé, obtenir un runner effectif (ou exécuter le même environnement de test localement avec l'archive runtime complète), puis traiter toute vraie erreur révélée. Ne fusionner qu'après validation verte.
+
+
+### Contrôle complémentaire — 24 décembre 2026 16h04 Europe/Paris
+
+- Tête de `main` après le relevé horaire : `589856917b6283b6e40dd4fa7a1ac1e0f6740d52`.
+- Contrôle frais de PR #47 : tête candidate `c940b91695c965e7fc4ec0e3cd6355fe5bbe9c6d`, PR ouverte/brouillon/non fusionnée. La base SHA exposée par la PR (`7b4390cff37f31027c46ff374dc6dfff5490a0fb`) est derrière `main` ; aucun rebase ou changement de base n'a été effectué ici.
+- Le run PR `51610604311` et le run push `51610596801` sont tous deux en échec avant étapes. Le job PR `159521629232` expose `runner_id=0`, `steps=null`, sans logs. Aucun échec Python n'est disponible à diagnostiquer.
+- Le contrat V127/V101/V91 et le test long candidat ont été relus. Aucun défaut de code n'est démontré ; pas de modification moteur ni de retry identique supplémentaire.
+- Progression fonctionnelle certifiée : +0 pt. Tâche 55 en cours ; PR non fusionnée. Prochaine étape : obtenir un runner effectif ou une reproduction complète avec l'archive runtime.
