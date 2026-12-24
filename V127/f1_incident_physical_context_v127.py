@@ -159,6 +159,13 @@ def run_incident_driven_race_v127(
                 raise ValueError("V127 incident IDs must be non-empty and unique per lap")
             if not isinstance(incident.incident_type, str) or not incident.incident_type.strip():
                 raise ValueError("V127 incident_type must be non-empty")
+            if not isinstance(incident.involved_car_ids, tuple):
+                raise TypeError("V127 incident involved_car_ids must be a tuple")
+            if any(not isinstance(car_id, str) or not car_id.strip()
+                   for car_id in incident.involved_car_ids):
+                raise ValueError("V127 incident car IDs must be non-empty strings")
+            if len(set(incident.involved_car_ids)) != len(incident.involved_car_ids):
+                raise ValueError("V127 incident car IDs must be unique")
             if any(car_id not in known_car_ids for car_id in incident.involved_car_ids):
                 raise ValueError("V127 incident references an unknown car")
             incident_ids.add(incident.incident_id)
