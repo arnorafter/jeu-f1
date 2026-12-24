@@ -85,6 +85,14 @@ class V127IncidentPhysicalContextTests(unittest.TestCase):
             [3] * 18,
         )
         self.assertEqual([x.active for x in result.decisions], [False, False, True, False, False])
+        decision_by_lap = {item.lap: item.active for item in result.decisions}
+        for row in result.race.physics_ledger:
+            self.assertEqual(row.safety_car, decision_by_lap[row.lap])
+        self.assertEqual(
+            [sum(row.safety_car for row in result.race.physics_ledger if row.lap == lap)
+             for lap in range(1, 6)],
+            [0, 0, 18, 0, 0],
+        )
         self.assertEqual(len(policy_contexts), 5)
         self.assertEqual(cfg.safety_car_laps, ())
 
