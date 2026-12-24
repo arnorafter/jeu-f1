@@ -844,3 +844,13 @@ Prochaine étape : contrôler le run V86 50886384825, puis analyser les écarts 
 - Conclusion vérifiable : le blocage est l'absence d'attribution d'un runner GitHub Actions, même après épinglage sur `ubuntu-24.04`. L'API ne fournit ni étapes ni logs permettant d'établir la cause racine (quota, disponibilité ou configuration ne sont pas démontrés).
 - Les trois documents de synchronisation sont actualisés dans ce cycle. Le tableau de bord conserve le cumul de référence à 71 %, sans delta revendiqué.
 - Prochaine action : obtenir une exécution réelle sur runner attribué, puis traiter les éventuelles erreurs Python du test long et la régression V86 avant toute fusion. Ne pas modifier le moteur à l'aveugle et ne pas démarrer la tâche 54 tant que la tâche 55 est bloquante.
+
+
+## Synchronisation horaire — 24 décembre 2026, 23h56 (Europe/Paris)
+
+- Tête de `main` relue : `62d65321d5741810e4a7cde031cb0c74c07b213e`. Les commits récents de `main` sont des synchronisations documentaires ; aucun changement concurrent du moteur n'a été trouvé dans le diff de 27 commits entre la base actuelle de PR #47 et `main`.
+- PR #47 reste ouverte, en brouillon, branche `work/v127-70-lap-integration-qa`, tête `df1c85a17d2676c2e110f1c94199f9f6a52278ad`.
+- Nouveau contrôle du run [51633851250](https://github.com/arnorafter/jeu-f1/actions/runs/51633851250) : job terminé en échec avant toute étape, `runner_id=0`, `runner_name=""`, `steps=[]`. Aucun test Python n'a été lancé ; ce résultat ne démontre ni réussite ni échec fonctionnel du moteur.
+- Le workflow est déjà épinglé sur `ubuntu-24.04`. Les données accessibles ne démontrent pas la cause racine de l'absence de runner. Ne pas modifier les labels à l'aveugle et ne pas activer de service payant.
+- Aucun code moteur, aucune règle sportive, aucun coefficient et aucune pondération modifiés. Tâche 55 reste en cours ; progression certifiée 71 %, delta +0 point. Les tâches dépendantes ne sont pas promues.
+- Prochaine action : obtenir une exécution réelle sur runner attribué ou reproduire le workflow complet localement avec l'archive runtime, puis traiter les erreurs effectivement observées. Ne pas fusionner PR #47 avant le test long et la régression V86 verts.
