@@ -1,7 +1,9 @@
 # Jeu F1 — tableau de bord
 
-Dernier relevé vérifié : **21 décembre 2026 — 07h20 (Europe/Paris)**  
+Dernier relevé vérifié : **24 décembre 2026 — 22h57 (Europe/Paris)**  
 Branche : `main`.
+
+**État au 24/12/2026 22h57 :** tâche 55 toujours en cours ; PR #47 non fusionnée ; workflow V86 actif mais jobs sans runner (`runner_id=0`, `steps=[]`). Cumul conservé : **71 %** · delta : **+0 pt**. Prochaine étape : obtenir un runner effectif et exécuter le test 70 tours × 18 voitures.
 
 ## Avancement global
 
@@ -2431,3 +2433,34 @@ Barre cumulée segmentée (24 segments) :
 - Commits PR #47 : moteur `4e4f65d2a8c90cf41bf8fbc5e3cf552a80519dab`, test `df1c85a17d2676c2e110f1c94199f9f6a52278ad`. PR ouverte, brouillon, non fusionnée.
 - Aucun run CI associé au dernier commit à l'instant du contrôle ; test non déclaré réussi. Progression fonctionnelle certifiée : +0 pt en attente d'exécution.
 - Aucune règle sportive, probabilité d'incident, durée Safety Car, pondération ou coefficient n'a été ajouté ou modifié.
+
+
+## Relevé horaire — 24 décembre 2026, 22h57 (Europe/Paris)
+
+**Cumul global conservé : 71 %** · **Delta horaire certifié : +0 point**.
+
+Barre de suivi : 🟩 **71 % réalisé** (#00D65A) · 🟦 **tâche 55 en cours / prochaine preuve : exécution du test long** (#008CFF) · 🟨 tâches restantes non commencées selon leur dépendance (#FFE600). Aucun segment orange/rose n'est ajouté : le blocage observé est technique, sans preuve de défaillance du moteur.
+
+### Travail réellement effectué
+- Relecture des trois documents de référence sur `main`, contrôle de la tête `982a0ba2eccc8fcc493f94e3d7280d1e1f14d29a`, des commits récents, de la PR #47 et des derniers runs Actions.
+- Vérification que le workflow V86 est actif et que la branche PR utilise `ubuntu-24.04` depuis le commit `efc6b468dc8449a613c2d4f7f533a68f67a6b7e4`.
+- Deux derniers runs contrôlés : [51633851250](https://github.com/arnorafter/jeu-f1/actions/runs/51633851250) et [51633847516](https://github.com/arnorafter/jeu-f1/actions/runs/51633847516). Les jobs se terminent avec `runner_id=0` et `steps=[]` ; aucun test Python n'a commencé.
+- PR #47 reste en brouillon, non fusionnée ; tête `df1c85a17d2676c2e110f1c94199f9f6a52278ad`. Aucun code moteur ou règle sportive modifié dans ce cycle.
+
+### État par bloc
+- **Tâche 55 — simulation tour par tour :** en cours, intégration test long non validée.
+- **Tâche 54 et tâches 56–67 :** inchangées ; aucune tâche dépendante n'est promue.
+- **Pourcentages détaillés par bloc :** non calculés, faute de dénominateurs pondérés exhaustifs dans le référentiel.
+
+### Preuves et commits
+- Tête de départ de `main` : `982a0ba2eccc8fcc493f94e3d7280d1e1f14d29a`.
+- PR #47 : [branche et historique](https://github.com/arnorafter/jeu-f1/pull/47).
+- Workflow V86 : [configuration](https://github.com/arnorafter/jeu-f1/blob/main/.github/workflows/v86-dependency-regression.yml), état actif.
+- Runs en échec avant étapes : [51633851250](https://github.com/arnorafter/jeu-f1/actions/runs/51633851250) et [51633847516](https://github.com/arnorafter/jeu-f1/actions/runs/51633847516). Aucun résultat de test fonctionnel n'est revendiqué.
+- Les documents continuité, tableau maître 54–67 et tableau horaire ont été synchronisés sur `main` dans ce cycle.
+
+### Blocage et prochaine action
+Le runner GitHub Actions n'est pas attribué malgré le pin `ubuntu-24.04`. Les données accessibles ne permettent pas d'identifier la cause racine ; aucun quota ou paramètre de facturation n'est supposé. Prochaine action : obtenir une exécution avec un runner effectif ou une reproduction locale complète de l'archive runtime, puis corriger les erreurs effectivement observées. Ne pas fusionner PR #47 avant test long et régression V86 verts.
+
+**Chantier lancé :** diagnostic de l'exécution CI de la tâche 55 et synchronisation des preuves.
+**Étape suivante :** exécuter et valider le test 70 tours × 18 voitures ; ensuite poursuivre l'intégration de la boucle de course.
