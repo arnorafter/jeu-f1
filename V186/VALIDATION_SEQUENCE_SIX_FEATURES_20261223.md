@@ -171,3 +171,12 @@ Rapport : `V186/V186_BRAKING_MASTERY_TIMESTAMPED_REPLAY_RESULT_20261224.md`. Rej
 Sur les 112 épisodes de freinage des 18 tours archivés, 8 transitions throttle <=5 % vers >5 % sont détectées pendant frein actif : Bahreïn 2, Silverstone 1, Spa 5. Les chevauchements frein/gaz médians par tour sont respectivement 7,14 %, 0 % et 9,09 %. Ces événements sont trop rares et non homologués par virage pour qualifier une maîtrise ; le chevauchement peut être volontaire et dépend du contexte de conduite.
 
 Rapport : `V186/V186_BRAKING_MASTERY_RELEASE_REAPPLICATION_TEST_20261224.md`. Conclusion : le proxy ré-appui/relâchement reste descriptif, non validé, sans score ni conversion chronométrique. Les trois voies testées avec cette télémétrie ne donnent pas de mesure fiable à ce stade. Aucun paramètre gelé modifié.
+
+
+## Décision utilisateur — clôture du critère 2 — 24 décembre 2026
+
+Dernier test réalisé sur l'archive de 259 tours répétés (artefact 17661496141). Le taux de chevauchement frein/gaz présente une dispersion intra-pilote importante (CV médian 37,05 à 49,49 % selon le circuit), les ré-appuis sont rares (médiane nulle par tour) et les positions GPS synchronisées avec car_data sont absentes de cette archive. Les passages ne peuvent donc pas être homologués dans les mêmes virages. Rapport : `V186/V186_BRAKING_MASTERY_REPEATED_LAP_RELEASE_TEST_20261224.md`.
+
+Conformément à l'instruction utilisateur « essaie encore une fois sinon A », ce dernier essai est rejeté et l'option A est appliquée : **critère 2 clôturé comme non mesurable avec la télémétrie disponible, conservé en descriptif uniquement**. Aucun score pilote, classement ou gain/perte en secondes. Les coefficients V4, les notes pilotes et les paramètres gelés restent inchangés.
+
+**Prochain chantier autorisé : critère 3 — performance en virage rapide.** Reprendre la méthode déjà retenue sur portions géométriques homologues et calculer les écarts pilote sur distance réelle, sans coefficient arbitraire. Le critère 3 reste NON VALIDÉ jusqu'à preuve chiffrée et contrôles. Qualifications toujours fermées.
