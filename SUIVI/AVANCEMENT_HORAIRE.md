@@ -2252,3 +2252,39 @@ Barre cumulée segmentée (24 segments) :
 - La tentative 2 du run V86 `51591357585` est également terminée en échec. Les deux tentatives ne fournissent aucun log/étape exploitable via l'API ; la cause reste indéterminée.
 - Les 8 tests V187 ciblés passent localement. Le contrôle de régression complet reste non validé ; ne pas fusionner/annoncer V187 comme terminé.
 - Delta global maintenu à +0 pt. Aucun statut de tâche n'est marqué « Fait ».
+
+
+## Synchronisation complète du moteur de course — 24/12/2026 15h43 (Europe/Paris)
+
+**Tête de main contrôlée avant synchronisation :** `387429046a923a4c68cb3934d02b3829e7b9204b`.  
+**Livraisons de synchronisation :**
+- `fb2b71816a0692f6fe1df07543453a245a8ef37b` — correction du workflow de régression : V187 ajouté aux déclencheurs push, doublon retiré des chemins pull request.
+- `0d8157feb14a514bfd877078fc72dbfc5a656aea` — création de `SUIVI/TABLEAU_MAITRE_COURSE_54_67.md`, registre de synchronisation des 14 tâches de course.
+- `2af6bd1fefd17a0b11624e6c11b7819498b4c8e3` — lien vers le registre ajouté au README.
+- Les changements V187 et les PR de recherche V183–V186 sont conservés ; aucune PR exploratoire n'a été fusionnée.
+
+**Référence de tâches retrouvée et contrôlée :** classeur `Suivi_projet_F1_maj_16-12-2026_V25_2.xlsx`, onglet « Suivi global ». Le statut « Fait » de ce classeur désigne une mécanique définie/validée, pas nécessairement son code. Le nouveau registre sépare donc statut de spécification et preuve logicielle.
+
+**État moteur de course 54–67 :**
+- 54 départ/grille : V187 ne couvre que la formation stricte des 18 places ; départ/envol reste partiel.
+- 55 simulation tour par tour : V86/V91 constituent le socle, V101 ajoute l'injection événementielle, V127 le contexte incident ; l'intégration complète n'est pas validée.
+- 56–64 : règles déjà définies conservées. Le registre identifie, tâche par tâche, ce qui est présent, partiel ou non prouvé en code ; aucun statut « Fait » logiciel n'est attribué par simple existence d'une spécification.
+- 65 classement/points : V95 implémente le barème GP ; raccordement bout en bout avec abandons/pénalités reste à vérifier.
+- 66 rythme : cible de 70 tours en 10–15 minutes non démontrée par les tests courts actuellement cités.
+- 67 rapport : livraison complète non démontrée.
+
+**Progression :** aucun pourcentage logiciel global certifié n'est recalculé : le classeur de référence est daté du 16/12, son estimation est une estimation de définition des tâches (Fait=100 %, En cours=50 %, Non commencé=0 %) et ne mesure pas l'intégration logicielle actuelle. Pour les tâches 54–67, **0/14 n'est déclaré entièrement terminé et validé de bout en bout dans ce relevé** ; plusieurs sous-fonctions existent, elles sont détaillées dans le registre. Delta logiciel certifié : `···· +0 pt`.
+
+**Barre de statut (sans faux pourcentage) :**
+- Vert `#00D65A` : aucune tâche 54–67 clôturée de bout en bout dans ce relevé.
+- Bleu `#008CFF` : tâches 54 et 55 partiellement implémentées ; plusieurs sous-systèmes 56–65 disposent de composants mais restent à intégrer/vérifier.
+- Jaune `#FFE600` : tâche 67 et validations de sortie non réalisées.
+- Orange `#FF7900` : régression globale V187 en échec, logs inaccessibles ; le workflow a été corrigé mais aucun nouveau run n'est encore remonté.
+- Rose `#FF35A8` : aucun blocage nécessitant actuellement une intervention humaine identifiée.
+
+**Tests et CI :** les 8 tests ciblés V187 sont consignés comme réussis dans l'historique ; le run global `51591357585` a échoué deux fois sans logs accessibles. Le workflow corrigé a été relu sur main ; aucun run n'était encore associé au commit correctif lors du contrôle. Aucune validation CI verte n'est revendiquée.
+
+**Chantier réellement effectué :** synchronisation du registre, correction du déclencheur CI, mise à jour des liens de référence. Aucun changement de règle sportive ni de moteur graphique.
+
+**Prochaine action de fond :** reprendre la tâche 55 en inspectant les contrats V86/V91/V101/V127, identifier le premier point d'intégration manquant qui peut être implémenté sans inventer de règle, puis ajouter les tests de bout en bout. Le départ V187 reste à compléter à partir des paramètres historiques validés.
+
