@@ -64,3 +64,13 @@ Ce document est une vue de synchronisation du tableau maître, pas un remplaceme
 - V127 vérifie désormais que chaque voiture est présente exactement une fois dans le classement et le registre physique du tour précédent, que les deux ensembles d'identifiants correspondent et que les événements de stand sont cohérents.
 - Changement isolé sur la branche de travail, commit `6c0f554b7848668ecd1e4dbda3620473da25d60d`, PR #47 ouverte en brouillon.
 - État : code renforcé ; validation d'exécution toujours en attente. Ne pas convertir ce changement en pourcentage de progression fonctionnelle avant test exécuté.
+
+
+## Correction V127 — 24 décembre 2026, 16h41 Europe/Paris
+
+- Reprise effectuée après relecture des trois documents de continuité et contrôle de la PR #47.
+- Un défaut concret a été repéré dans le nouveau contrôle d'identité : au tour 1, le moteur fournit normalement des instantanés précédents vides, mais le contrôle exigeait déjà les 18 identifiants. Cela aurait rejeté toute course dès son premier tour.
+- Correction appliquée sur `work/v127-70-lap-integration-qa`, commit `d4d419228a4f526c6fe59d6ca4b454826621b57a` : zéro voiture attendue dans les instantanés du tour 1 ; les 18 voitures sont exigées à partir du tour 2.
+- Le test d'intégration existant couvre bien le premier tour vide et les tours suivants complets. Il n'a toutefois pas pu être exécuté : le run Actions `51617241777` se termine encore avant toute étape (`steps=null`, aucun log). Aucun résultat de test n'est revendiqué.
+- PR #47 ouverte, non fusionnée. Aucun changement de règle sportive, coefficient, pondération ou visuel. Progression fonctionnelle certifiée : +0 pt tant que la régression n'a pas réellement tourné.
+- Suite : obtenir une exécution réelle de la suite, puis poursuivre le raccordement des événements à la boucle physique.
