@@ -2357,3 +2357,19 @@ Barre cumulée segmentée (24 segments) :
 - Aucune règle, coefficient, pondération ni graphisme modifié.
 
 **Suite :** faire exécuter les tests sur un runner disponible ou reproduire le workflow avec l'archive runtime complète. Ne pas relancer à l'aveugle et ne pas fusionner avant CI verte.
+
+
+## Relevé de travail — 24/12/2026 16h04 (Europe/Paris)
+
+**Tâche 55 — contrôle postérieur des exécutions V127 longue durée.**
+
+- Synchronisation relue avant action : continuité, tableau horaire et registre 54–67 sur `main`. Tête de départ vérifiée : `69fa00260ab5967daa6c9abdf43c8ccfdab9325d`.
+- Contrôle frais de PR #47 : toujours ouverte, brouillon, non fusionnée ; commit candidat `c940b91695c965e7fc4ec0e3cd6355fe5bbe9c6d`. La base enregistrée par GitHub est antérieure à la tête actuelle de `main` ; aucune modification de base ni fusion n'est faite dans ce relevé.
+- Dernier run V86 PR `51610604311` : échec. Son job `159521629232` est terminé en échec avec `runner_id=0`, `steps=null` et aucune URL de logs. Le run push associé `51610596801` est également en échec. Cela confirme à nouveau un échec avant disponibilité d'un runner ; aucune erreur Python du test n'est observée et aucune cause racine côté code ne peut être affirmée.
+- Les interfaces V127/V101/V91 et le test long candidat ont été relus sur leurs sources actuelles. Aucun défaut démontré ne justifie une modification de code à l'aveugle. Le test de 70 tours n'a toujours pas été exécuté par CI ; les 8 tests V187 ciblés antérieurs ne couvrent pas ce chantier.
+- **Progression fonctionnelle certifiée : +0 pt.** Tâche 55 reste en cours ; aucun merge, aucune règle sportive modifiée, aucun travail graphique.
+- **Blocage technique précis :** les jobs GitHub Actions sont terminés avant attribution d'un runner (`runner_id=0`, aucune étape, logs indisponibles). Une exécution sur runner réellement attribué ou une reproduction locale avec l'archive runtime complète est nécessaire pour obtenir une erreur testable.
+
+**Chantier lancé :** vérification du contrat et de l'état CI du test d'intégration 70 tours × 18 voitures.
+
+**Étape suivante :** reprendre dès qu'un runner est attribué ; sinon reproduire le workflow complet dans un environnement local disposant de `F1_Race_Physics_V57_research_package.zip`. Ne pas fusionner PR #47 avant exécution réussie et régression V86 verte.
