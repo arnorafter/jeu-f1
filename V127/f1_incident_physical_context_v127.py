@@ -127,6 +127,22 @@ def run_incident_driven_race_v127(
         if any(row.lap != lap - 1 for row in previous_pit_events):
             raise ValueError("V127 pit events contain a future or stale lap")
 
+        # A complete row count is not enough: reject duplicate, missing or
+        # mismatched car identities before incident logic consumes the snapshot.
+        expected_ids = known_car_ids
+        standings_ids = {row.car_id for row in previous_standings}
+        ledger_ids = {row.car_id for row in previous_physics_ledger}
+        if len(standings_ids) != expected_count or standings_ids != expected_ids:
+            raise ValueError("V127 standings snapshot must contain each race car exactly once")
+        if len(ledger_ids) != expected_count or ledger_ids != expected_ids:
+            raise ValueError("V127 physics ledger must contain each race car exactly once")
+        if standings_ids != ledger_ids:
+            raise ValueError("V127 standings and physics ledger car identities must match")
+        if any(event.car_id not in expected_ids for event in previous_pit_events):
+            raise ValueError("V127 pit events reference an unknown car")
+        if len({event.car_id for event in previous_pit_events}) != len(previous_pit_events):
+            raise ValueError("V127 previous-lap pit events contain duplicate car entries")
+
         raw_incidents = tuple(incident_source(context))
         incident_ids: set[str] = set()
         for incident in raw_incidents:
