@@ -130,3 +130,8 @@ Rapport : `V186/ACCELERATION_MASTERY_SIGNAL_CRITIQUE_20261224.md` (commit `40fab
 ## Criblage de comparabilité — critère 6 — 24 décembre 2026
 
 Rapport : `V186/ACCELERATION_MASTERY_COMPARABILITY_SCREEN_20261224.md` (commit `fdce06592fc7812087e224d23dcec78fe90da07f`). Un premier criblage indépendant sur 18 tours détecte 98 événements candidats (37 Bahreïn, 28 Silverstone, 33 Spa). Les plages de vitesse d'entrée sont larges et les rapports multiples ; l'état DRS reste à décoder. L'alignement simplifié atteint une RMS maximale de 9,73 m : insuffisant pour certifier les passages homologues. Cette étape ne valide pas le critère 6 et ne produit aucun score pilote ni gain chronométrique. Le prochain test doit comparer des groupes spatiaux répétés avec tolérances de vitesse, rapport, DRS et résidu GPS contrôlées, puis tester la sensibilité des rayons 100/150/200 m.
+
+
+## Décision de fiabilité finale — critère 6 — 24 décembre 2026
+
+Rapport : `V186/ACCELERATION_MASTERY_FINAL_RELIABILITY_DECISION_20261224.md`. Verdict : la mesure actuelle n'est pas fiable pour un score pilote ou un gain en secondes. Malgré des groupes candidats trouvés en variant rayon (100/150/200 m), tolérance vitesse (10/20/30 km/h), rapport et DRS brut, la projection indépendante atteint 15,75 m RMS et 30,04 m d'erreur au point événementiel ; le DRS brut n'est pas décodé et les effets voiture/pilote ne sont pas séparés. Recommandation : Option A, sortir ce critère du calcul chronométrique et le conserver descriptif. Option B : nouvelle définition « stabilité de remise des gaz », à valider séparément. Aucune modification des coefficients V4 ou autres paramètres gelés.
