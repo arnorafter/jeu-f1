@@ -756,3 +756,16 @@ Prochaine étape : contrôler le run V86 50886384825, puis analyser les écarts 
 - Tête de main contrôlée après les relevés précédents : `e886a55d618badcdabfe1e78c90c4c1963402a20`.
 
 **Suite :** faire exécuter le workflow sur un runner disponible (ou obtenir le diagnostic de l'onglet Actions côté GitHub), puis corriger uniquement une cause observée. Le test 70 tours ne sera promu qu'après exécution réelle et verte.
+
+
+### Renforcement du test long V127 et nouvelle preuve Actions — 24 décembre 2026 16h02 Europe/Paris
+
+- Synchronisation de reprise effectuée : les trois documents ont été relus sur `main`, tête avant cette livraison `7b4390cff37f31027c46ff374dc6dfff5490a0fb`.
+- PR #47 réalignée sur `main` (base SHA `7b4390cff37f31027c46ff374dc6dfff5490a0fb`) ; toujours brouillon et non fusionnée. Le contrôle GitHub indique `mergeable=true`.
+- Test 70 tours renforcé dans `V127/test_f1_incident_physical_context_v127.py`, commit `c940b91695c965e7fc4ec0e3cd6355fe5bbe9c6d`. Ajout de vérifications à chaque tour : snapshots standings/physique complets et sans doublons, données du tour précédent uniquement, Safety Car inactive selon la politique injectée, 18 arrêts bien au tour 35 et passage à Soft, carburant physique non négatif, 18 voitures classées avec 70 tours et un arrêt chacune.
+- Deux nouveaux runs ont bien été créés automatiquement sur le commit candidat : push `51610596801` et pull_request `51610604311`. Les deux terminent en échec après environ 5–6 secondes. L'API détaillée montre pour les deux `steps=[]`, `runner_id=0`, `runner_name=""`, `runner_group_id=0`, aucun runner attribué. Ce résultat répété sur push et PR confirme que les étapes pytest ne démarrent pas ; il ne valide ni n'invalide les assertions Python.
+- Le workflow est déclenché, le commit est bien sur la tête de la PR, mais le runner GitHub ne prend pas le job. Cause racine côté service GitHub non exposée par les API disponibles. Ne pas modifier le moteur pour contourner ce problème, ne pas multiplier les retries identiques.
+- Delta moteur certifié : +0 pt tant que le test n'a pas été exécuté. PR #47 reste non fusionnée. Aucun changement de règle, coefficient, pondération ou graphisme.
+- Automatisation horaire `Suivi progression jeu F1` confirmée active ; son dernier résultat reste ancien et ne couvre pas ce commit.
+
+**Suite immédiate :** conserver le test renforcé, obtenir un runner effectif (ou exécuter le même environnement de test localement avec l'archive runtime complète), puis traiter toute vraie erreur révélée. Ne fusionner qu'après validation verte.
