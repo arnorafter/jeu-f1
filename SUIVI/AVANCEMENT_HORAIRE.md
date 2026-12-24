@@ -2288,3 +2288,15 @@ Barre cumulée segmentée (24 segments) :
 
 **Prochaine action de fond :** reprendre la tâche 55 en inspectant les contrats V86/V91/V101/V127, identifier le premier point d'intégration manquant qui peut être implémenté sans inventer de règle, puis ajouter les tests de bout en bout. Le départ V187 reste à compléter à partir des paramètres historiques validés.
 
+
+
+### Complément de synchronisation — automatisation et contrôle CI, 24/12/2026 15h45 Europe/Paris
+
+- Automatisation « Suivi progression jeu F1 » réactivée, cadence horaire conservée, fuseau Europe/Paris. Son instruction impose désormais la lecture préalable du registre `SUIVI/TABLEAU_MAITRE_COURSE_54_67.md` en plus de la continuité et du tableau de bord.
+- Exécution immédiate demandée après réactivation ; le travail de cette conversation reste le point de contrôle visible.
+- Le commit CI `fb2b71816a0692f6fe1df07543453a245a8ef37b` a bien déclenché le run GitHub Actions `51607116687`, mais celui-ci a échoué. Le job `159509908808` est terminé en échec ; l'API renvoie BlobNotFound pour les logs. Aucune cause technique n'est donc attribuée au code ou au workflow.
+- Tête de main contrôlée après les livraisons documentaires : `046708d6c87395efa1169a722387304d587e97d9`.
+- Delta de progression logicielle certifiée : `···· +0 pt`. Le correctif CI est livré, mais sa régression reste rouge/non diagnostiquable. Aucune règle modifiée.
+
+**Prochaine action :** obtenir un diagnostic exploitable du run V86 (logs GitHub indisponibles), puis reprendre la première intégration manquante de la tâche 55 avec tests de bout en bout. Le moteur graphique reste interdit.
+
