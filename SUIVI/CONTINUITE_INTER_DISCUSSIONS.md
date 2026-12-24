@@ -680,3 +680,11 @@ Prochaine étape : contrôler le run V86 50886384825, puis analyser les écarts 
 - La livraison ne traite que la construction de grille. Le tour de formation, les feux, la réaction, l'envol et les incidents de départ ne sont pas détaillés dans le classeur consulté ; aucune règle, séquence, probabilité ou pénalité n'est inventée. Tâche 54 reste partiellement en cours.
 - Aucun pourcentage global/par bloc n'est recalculé : absence de dénominateur pondéré vérifié. Delta global `+0 pt` tant qu'une tâche complète n'est pas clôturée. Le 71 % des relevés anciens reste historique.
 - Prochaine action : contrôler le run V86 V187, puis reprendre la procédure d'envol si sa spécification est retrouvée ; poursuivre le moteur tour par tour V91/V101/V127 selon les dépendances. Aucun graphisme.
+
+
+### Complément validation V187 — 24 décembre 2026, 14h09 Europe/Paris
+
+- Run V86 initial `51591357585` : conclusion failure. Les logs et les étapes ne sont pas disponibles via l'API GitHub (réponse BlobNotFound ; liste des jobs sans steps), donc aucune cause n'est inventée.
+- Relance de la tentative 2 demandée avec succès ; job `159457973868` en attente au dernier contrôle.
+- Test ciblé local V187 : **8/8 tests réussis** (0,07 s). La CI globale reste nécessaire pour la validation de livraison.
+- Tâche 54 reste partiellement en cours : grille construite, envol/formation/incidents non implémentés faute de détails dans la spécification disponible.
