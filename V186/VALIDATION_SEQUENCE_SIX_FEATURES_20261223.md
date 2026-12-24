@@ -66,3 +66,36 @@ La validation de la performance freinage reste bloquée tant que ces résultats 
 ## Garde-fous
 
 Aucun changement des coefficients V4, des notes pilotes, des règles sportives ou des mécanismes pneus/trafic gelés. Aucun résultat exploratoire n'est promu en règle. Aucune caractéristique Qualifications n'est commencée.
+
+
+---
+
+## Synchronisation documentaire — 24 décembre 2026
+
+Cette mise à jour complète le relevé historique ci-dessus sans effacer les diagnostics antérieurs. Elle référence les décisions et replays effectivement présents sur la branche au commit précédent `820bcca5687bd1a422b1fb9630f6fbe72b8bf872`.
+
+| N° | Caractéristique | État synchronisé | Ce qui est acquis / reste à faire |
+|---:|---|---|---|
+| 1 | Performance freinage | Acceptée opérationnellement par l'utilisateur pour poursuivre, avec réserve | Base OLS centrée et seuil 22,222222 m/s² conservés. Le rejeu documenté reste à 17/18 tours ; ne pas prétendre à une reproduction historique complète ni recalibrer sans demande. |
+| 2 | Maîtrise freinage | Méthode Option 1 retenue ; mesure non validée | Profils spatiaux et épisodes archivés. Répétabilité ≠ qualité ; aucun score pilote validé. |
+| 3 | Performance virage rapide | Classification géométrique validée | Validation des portions sur 18 tours. Conversion en secondes / mesure comparative pilote reste distincte et non validée. |
+| 4 | Performance virage lent | Non validée | Rayon <80 m retenu, mais volumes V178/V186 divergent d'environ 13,5 à 18,5 % ; méthode de conversion définie, calcul pilote non réalisé. |
+| 5 | Performance accélération | Clôturée techniquement pour définition, allocation Option A et replay | Union sortie + relance sans double comptage. Pas de conversion pilote en secondes ni de score validé. |
+| 6 | Maîtrise accélération | En cours — NON VALIDÉE | Alignement/projection segmentée prometteurs sur 18 tours ; contrôle indépendant JS uniquement. Exécution Python/SciPy de référence, synchronisation des portions et validation du signal encore requises. |
+
+### Dernier état vérifié du critère 6
+
+Rapport complémentaire : `V186/ACCELERATION_MASTERY_SPATIAL_RECHECK_20261223.md`, commit `820bcca5687bd1a422b1fb9630f6fbe72b8bf872`.
+
+- RMSE maximale par circuit : Bahreïn 3,32 m ; Silverstone 4,22 m ; Spa 2,74 m.
+- Progression GPS : 99,34 à 99,95 % du tour ; un échantillon local non monotone sur Spa_11.
+- Couverture car_data valide minimale : 97,67 à 98,45 %.
+- 98 événements candidats : diagnostic uniquement, aucun score ou temps pilote.
+
+### Porte Qualifications
+
+**Qualifications : NON OUVERTES.** Le critère 6 n'est pas clôturé et le critère 4 reste non validé. Ne pas créer de branche de calcul, modifier les règles de qualification ou commencer leur calibration avant clôture explicite des six caractéristiques.
+
+### Garde-fous inchangés
+
+Coefficients V4, notes pilotes gelées, paramètres pneus/trafic et règles sportives inchangés. Aucun service payant ni modification de Render production. Cette synchronisation est documentaire : elle ne transforme aucun diagnostic exploratoire en validation.
