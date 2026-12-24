@@ -733,3 +733,13 @@ Prochaine étape : contrôler le run V86 50886384825, puis analyser les écarts 
 - Aucun paramètre sportif, coefficient, règle, pondération ou module graphique modifié.
 
 **Étape suivante :** obtenir un diagnostic CI accessible ou reproduire le workflow dans un environnement contrôlé, corriger la cause constatée, puis relancer le test long. Ne pas fusionner tant que la validation n'est pas verte.
+
+ 
+### Reprise diagnostic V127 — 24 décembre 2026 15h53 Europe/Paris
+
+- Relecture des trois documents de synchronisation avant action ; tête initiale `33b03c0edc6f4c3ae4e79d280a8946d4a02177f9`.
+- Contrats relus : V127 fournit à V101 un contexte complet du tour précédent ; V101 transmet l'état Safety Car à la boucle physique. Le nouveau test 70 tours est conforme aux interfaces et garde les décisions externes explicites.
+- Relance de la tentative échouée du workflow PR #47 : tentative 2 également en échec, sans étapes disponibles et sans logs (BlobNotFound). Cause non démontrée ; ne pas corriger le moteur sur une supposition.
+- PR #47 toujours ouverte en brouillon, non fusionnée. Aucun changement de code moteur sur main ; delta certifié +0 pt.
+- Automatisation horaire vérifiée active, prochain passage 16h00 Europe/Paris. Dernier résultat consulté non synchronisé à la tête actuelle ; ne pas le considérer comme preuve de travail sur ce checkpoint.
+- Prochaine action : rétablir un chemin de diagnostic/exécution CI exploitable, puis valider le test long avant toute fusion.
