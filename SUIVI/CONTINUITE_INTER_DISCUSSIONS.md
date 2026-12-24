@@ -666,3 +666,17 @@ Prochaine étape : contrôler le run V86 50886384825, puis analyser les écarts 
 - Aucun changement de règle sportive, coefficient, pondération ou paramètre de course n'a été effectué.
 - Le tableau maître des tâches 54–67 n'a pas été retrouvé dans les documents synchronisés consultés pendant cette reprise. Ne pas inventer son contenu ni reclasser ces tâches. Avant la prochaine modification du moteur de course, retrouver le véritable tableau maître et les spécifications correspondantes sur main.
 - Prochaine action : localiser le tableau maître 54–67 dans le dépôt, puis reprendre la première tâche de course ouverte à partir du code réellement présent. Le moteur graphique reste interdit jusqu'à validation complète du moteur de course.
+
+
+## Livraison additive V187 — grille de départ (24 décembre 2026, 14h04 Europe/Paris)
+
+- La tête de `main` a été contrôlée avant travail : `b36215295a10147e484a44ebec6d2564856e5447`. Les commits synchronisés à 12h30 UTC et les recherches V186 déjà présents ont été conservés.
+- Le tableau maître a été retrouvé : `Suivi_projet_F1_maj_16-12-2026_V25_2.xlsx`, onglet « Suivi global ». La tâche 54 est « Départ de course et grille » ; la tâche 55 est le moteur tour par tour ; les mécaniques suivantes sont définies mais leur calcul/implémentation reste à réaliser. Le moteur graphique reste hors périmètre.
+- V187 ajoute `build_starting_grid_v187`, qui transfère strictement l'ordre de qualification aux positions 1–18, contrôle l'identité complète du roster et refuse doublons, absences, extras, positions invalides et sources non qualificatives.
+- Fichiers : `V187/f1_starting_grid_v187.py`, `V187/test_f1_starting_grid_v187.py`, `V187/README_V187.md`.
+- Le workflow `.github/workflows/v86-dependency-regression.yml` inclut désormais V187 dans les filtres push/PR, PYTHONPATH et la commande pytest.
+- Commits V187 : `7a9b377434ec8903278a5fe9feeff812a528119f`, `1b5ba5107058dabe35acccb74571295bf5983c85`, `6613659f868acba6f056fbcd908b5a6ad8ca5df2`, puis commits CI `bff9828be6a5bd75580cbe9ff50d5a2b7bfe69c2`, `943daa244317bf4ecf983f7fb74cd488be9eda9e`, `6646eb352609b2904408310a0b80c674b7da9456`.
+- CI V86 run `51591357585` était `queued` au contrôle ; ne pas annoncer V187 validé avant conclusion verte.
+- La livraison ne traite que la construction de grille. Le tour de formation, les feux, la réaction, l'envol et les incidents de départ ne sont pas détaillés dans le classeur consulté ; aucune règle, séquence, probabilité ou pénalité n'est inventée. Tâche 54 reste partiellement en cours.
+- Aucun pourcentage global/par bloc n'est recalculé : absence de dénominateur pondéré vérifié. Delta global `+0 pt` tant qu'une tâche complète n'est pas clôturée. Le 71 % des relevés anciens reste historique.
+- Prochaine action : contrôler le run V86 V187, puis reprendre la procédure d'envol si sa spécification est retrouvée ; poursuivre le moteur tour par tour V91/V101/V127 selon les dépendances. Aucun graphisme.
