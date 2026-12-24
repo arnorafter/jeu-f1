@@ -125,3 +125,8 @@ Rapport : `V186/ACCELERATION_MASTERY_SIGNAL_CRITIQUE_20261224.md` (commit `40fab
 - Comparaison de maîtrise à établir sur des passages homologues : zone, vitesse d'entrée, rapport, accélération longitudinale et DRS, avec répétabilité sur plusieurs tours.
 - Aucun score, classement ou gain chronométrique autorisé.
 - **Critère 6 NON VALIDÉ ; porte Qualifications fermée.**
+
+
+## Criblage de comparabilité — critère 6 — 24 décembre 2026
+
+Rapport : `V186/ACCELERATION_MASTERY_COMPARABILITY_SCREEN_20261224.md` (commit `fdce06592fc7812087e224d23dcec78fe90da07f`). Un premier criblage indépendant sur 18 tours détecte 98 événements candidats (37 Bahreïn, 28 Silverstone, 33 Spa). Les plages de vitesse d'entrée sont larges et les rapports multiples ; l'état DRS reste à décoder. L'alignement simplifié atteint une RMS maximale de 9,73 m : insuffisant pour certifier les passages homologues. Cette étape ne valide pas le critère 6 et ne produit aucun score pilote ni gain chronométrique. Le prochain test doit comparer des groupes spatiaux répétés avec tolérances de vitesse, rapport, DRS et résidu GPS contrôlées, puis tester la sensibilité des rayons 100/150/200 m.
