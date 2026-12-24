@@ -710,3 +710,13 @@ Prochaine étape : contrôler le run V86 50886384825, puis analyser les écarts 
 - Aucune règle sportive, aucun coefficient, aucune valeur gelée, aucune pondération et aucun module historique n'a été modifié. Aucun travail graphique commencé.
 - Prochaine action : reprendre la tâche 55 sur le moteur V86/V91/V101/V127, implémenter la première intégration manquante sans modifier les règles, et établir une régression bout en bout. Ensuite poursuivre 54 et les systèmes 56–67 dans l'ordre des dépendances.
 
+
+
+### Complément — automatisation horaire réactivée et CI, 24 décembre 2026 15h45 Europe/Paris
+
+- L'automatisation « Suivi progression jeu F1 » a été réactivée avec sa cadence horaire Europe/Paris. Son prompt a été synchronisé pour lire aussi `SUIVI/TABLEAU_MAITRE_COURSE_54_67.md` avant tout travail. Une exécution immédiate a été demandée.
+- Le correctif CI `fb2b71816a0692f6fe1df07543453a245a8ef37b` a déclenché GitHub Actions run `51607116687`, qui a échoué. Job `159509908808` terminé en échec ; téléchargement des logs renvoie BlobNotFound. Ne pas supposer la cause ni annoncer une CI verte.
+- Tableau de bord horaire mis à jour avec ce résultat et l'état de l'automatisation.
+- Tête de main observée avant ce complément : `046708d6c87395efa1169a722387304d587e97d9`. Aucun changement de règle sportive, coefficient, valeur gelée ou moteur graphique.
+- Prochaine action : récupérer un diagnostic CI accessible, puis poursuivre la tâche 55 avec une intégration réelle et des tests de bout en bout.
+
