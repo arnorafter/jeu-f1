@@ -2245,3 +2245,10 @@ Barre cumulée segmentée (24 segments) :
 - Le job a été relancé : tentative 2, job `159457973868`, statut `queued` au contrôle.
 - Exécution locale reproductible du seul module V187 : `PYTHONPATH=/tmp/v187 python -m pytest -q` — **8 tests réussis** en 0,07 s. Cette preuve cible confirme le module et les tests V187, mais ne remplace pas la régression GitHub globale.
 - Aucun pourcentage de tâche n'est crédité avant la CI globale verte. Tâche 54 reste partiellement en cours ; tour de formation/envol/incidents toujours hors implémentation faute de spécification détaillée.
+
+
+### État final CI V187 — 24/12/2026 14h10 (Europe/Paris)
+
+- La tentative 2 du run V86 `51591357585` est également terminée en échec. Les deux tentatives ne fournissent aucun log/étape exploitable via l'API ; la cause reste indéterminée.
+- Les 8 tests V187 ciblés passent localement. Le contrôle de régression complet reste non validé ; ne pas fusionner/annoncer V187 comme terminé.
+- Delta global maintenu à +0 pt. Aucun statut de tâche n'est marqué « Fait ».
