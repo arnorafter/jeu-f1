@@ -125,6 +125,30 @@ class V127IncidentPhysicalContextTests(unittest.TestCase):
                 ),
             )
 
+    def test_rejects_duplicate_incident_ids_in_safety_car_decision(self):
+        cars = grid()
+        with self.assertRaisesRegex(ValueError, "must be unique"):
+            run_incident_driven_race_v127(
+                cars, config(cars),
+                incident_source=lambda context: (
+                    IncidentObservationV127("incident-1", context.lap, "inspection"),
+                ),
+                safety_car_policy=lambda context: SafetyCarDecisionV127(
+                    True, "duplicate-reference", ("incident-1", "incident-1")
+                ),
+            )
+
+    def test_rejects_non_tuple_safety_car_incident_ids(self):
+        cars = grid()
+        with self.assertRaisesRegex(TypeError, "must be a tuple"):
+            run_incident_driven_race_v127(
+                cars, config(cars),
+                incident_source=lambda context: (),
+                safety_car_policy=lambda context: SafetyCarDecisionV127(
+                    True, "invalid-reference-container", ["incident-1"]
+                ),
+            )
+
     def test_requires_both_explicit_dependencies(self):
         cars = grid()
         with self.assertRaisesRegex(TypeError, "callable"):
