@@ -778,3 +778,13 @@ Prochaine étape : contrôler le run V86 50886384825, puis analyser les écarts 
 - Le run PR `51610604311` et le run push `51610596801` sont tous deux en échec avant étapes. Le job PR `159521629232` expose `runner_id=0`, `steps=null`, sans logs. Aucun échec Python n'est disponible à diagnostiquer.
 - Le contrat V127/V101/V91 et le test long candidat ont été relus. Aucun défaut de code n'est démontré ; pas de modification moteur ni de retry identique supplémentaire.
 - Progression fonctionnelle certifiée : +0 pt. Tâche 55 en cours ; PR non fusionnée. Prochaine étape : obtenir un runner effectif ou une reproduction complète avec l'archive runtime.
+
+
+## Reprise des tests V127 — 24 décembre 2026, 16h15 (Europe/Paris)
+
+- `main` vérifié : `36df78a4a8621cf5428f9eb15a404b3829fc0343`.
+- PR #47 : ouverte en brouillon, branche `work/v127-70-lap-integration-qa`, tête `efc6b468dc8449a613c2d4f7f533a68f67a6b7e4`, base `main`.
+- Nouvelle tentative du job GitHub Actions `159525763033` acceptée par l'API ; run `51611838980` reparti en file d'attente puis terminé en échec. Le job recréé `159538562478` ne contient toujours aucune étape (`steps=null`, `logs_url=null`). Aucun runner n'a exécuté le workflow ; ce résultat ne constitue donc ni un échec pytest ni une validation du test.
+- L'archive runtime historique est bien présente dans le dépôt et récupérable via l'API GitHub (186 092 octets décodés). Elle contient les modules V39–V57 ; le workflow les extrait avant les tests. La récupération de l'archive confirme la disponibilité de la dépendance, mais ne remplace pas son exécution.
+- Aucun nouveau changement du moteur et aucun pourcentage gagné. Le test 70 tours × 18 voitures reste non exécuté ; PR #47 non fusionnée.
+- Ne plus modifier les étiquettes de runner à l'aveugle. Prochaine voie : obtenir une exécution réelle sur un runner autorisé ou préparer une reproduction locale complète à partir des sources privées ; ne pas activer de service payant.
