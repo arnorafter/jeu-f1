@@ -2464,3 +2464,28 @@ Le runner GitHub Actions n'est pas attribué malgré le pin `ubuntu-24.04`. Les 
 
 **Chantier lancé :** diagnostic de l'exécution CI de la tâche 55 et synchronisation des preuves.
 **Étape suivante :** exécuter et valider le test 70 tours × 18 voitures ; ensuite poursuivre l'intégration de la boucle de course.
+
+
+## Relevé horaire — 24 décembre 2026, 23h56 (Europe/Paris)
+
+**Cumul global conservé : 71 %** · **Delta horaire certifié : +0 point**.
+
+Barre de suivi : 🟩 réalisé **71 %** (#00D65A) · 🟦 tâche 55 en cours / prochaine preuve : exécution réelle du test long (#008CFF) · 🟨 tâches dépendantes non commencées (#FFE600). Aucun nouveau segment orange ou rose n'est ajouté : aucune nouvelle difficulté fonctionnelle n'est démontrée.
+
+### Travail effectué
+- Relecture des trois documents canoniques sur `main`, vérification de la tête actuelle et des commits récents.
+- Tête de `main` au contrôle : `62d65321d5741810e4a7cde031cb0c74c07b213e`.
+- PR #47 vérifiée : ouverte, en brouillon, branche `work/v127-70-lap-integration-qa`, tête `df1c85a17d2676c2e110f1c94199f9f6a52278ad`. La branche de PR est en retard de 27 commits de suivi sur `main` ; le diff de ces commits concerne uniquement les trois documents de synchronisation.
+- Run le plus récent contrôlé : [51633851250](https://github.com/arnorafter/jeu-f1/actions/runs/51633851250), commit testé `df1c85a17d2676c2e110f1c94199f9f6a52278ad`. Le job échoue avant attribution d'un runner : `runner_id=0`, `runner_name=""`, `steps=[]`. Aucun test Python n'a démarré.
+- Aucun changement de code moteur ou de règle sportive effectué dans ce relevé ; aucune preuve de test n'est inventée.
+
+### État par tâche
+- **55 — simulation tour par tour :** en cours, test d'intégration 70 tours × 18 voitures non exécuté ; PR #47 non fusionnée.
+- **54 et 56–67 :** statuts inchangés ; aucune tâche dépendante n'est promue.
+- Progression fonctionnelle certifiée : **71 % cumulés, +0 point**. Les pourcentages par bloc ne sont pas recalculés sans dénominateurs pondérés exhaustifs.
+
+### Blocage et prochaine action
+Le workflow actif utilise déjà `ubuntu-24.04`, mais GitHub ne fournit toujours aucun runner ni aucune étape. L'API ne permet pas de déterminer la cause racine. Prochaine action : obtenir un runner effectivement attribué ou une reproduction locale complète avec l'archive runtime, puis exécuter le test long et la régression V86 avant toute fusion.
+
+**Chantier lancé :** synchronisation des preuves et vérification de l'échec pré-runner de la tâche 55.  
+**Étape suivante :** exécution réelle et validation du test 70 tours × 18 voitures ; aucune tâche dépendante ni aucun travail graphique avant cela.
