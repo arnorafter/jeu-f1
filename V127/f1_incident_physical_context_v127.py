@@ -129,7 +129,8 @@ def run_incident_driven_race_v127(
 
         # A complete row count is not enough: reject duplicate, missing or
         # mismatched car identities before incident logic consumes the snapshot.
-        expected_ids = known_car_ids
+        # Lap 1 has no previous-lap rows; all race cars are expected from lap 2 onward.
+        expected_ids = set() if lap == 1 else known_car_ids
         standings_ids = {row.car_id for row in previous_standings}
         ledger_ids = {row.car_id for row in previous_physics_ledger}
         if len(standings_ids) != expected_count or standings_ids != expected_ids:
