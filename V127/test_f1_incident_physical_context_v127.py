@@ -161,17 +161,43 @@ class V127IncidentPhysicalContextTests(unittest.TestCase):
         )
 
         self.assertEqual(len(seen), 70)
+        self.assertEqual([context.lap for context in seen], list(range(1, 71)))
         self.assertEqual([len(x.previous_standings) for x in seen],
                          [0] + [18] * 69)
         self.assertEqual([len(x.previous_physics_ledger) for x in seen],
                          [0] + [18] * 69)
+        for lap, context in enumerate(seen, start=1):
+            if lap == 1:
+                self.assertEqual(context.previous_standings, ())
+                self.assertEqual(context.previous_physics_ledger, ())
+            else:
+                self.assertTrue(all(row.lap == lap - 1
+                                    for row in context.previous_standings))
+                self.assertTrue(all(row.lap == lap - 1
+                                    for row in context.previous_physics_ledger))
+                self.assertEqual(len({row.car_id for row in context.previous_standings}), 18)
+                self.assertEqual(len({row.car_id for row in context.previous_physics_ledger}), 18)
+            expected_pits = 18 if lap == 36 else 0
+            self.assertEqual(len(context.previous_pit_events), expected_pits)
+            self.assertFalse(context.previous_safety_car_active)
+
         self.assertEqual(len(result.race.final_standings), 18)
         self.assertEqual(len(result.race.physics_ledger), 70 * 18)
         self.assertEqual(len(result.race.decisions), 70 * 18)
         self.assertEqual(len(result.race.pit_events), 18)
         self.assertEqual(len(result.decisions), 70)
+        self.assertEqual({event.lap for event in result.race.pit_events}, {35})
+        self.assertEqual({event.car_id for event in result.race.pit_events},
+                         {car.car_id for car in cars})
+        self.assertTrue(all(event.compound_fitted == "Soft"
+                            for event in result.race.pit_events))
+        self.assertTrue(all(row.fuel_after_kg >= 0
+                            for row in result.race.physics_ledger))
         self.assertTrue(all(not row.safety_car for row in result.race.physics_ledger))
-        self.assertEqual(result.race.final_standings[0].completed_laps, 70)
+        self.assertTrue(all(row.completed_laps == 70
+                            and row.pit_stops == 1
+                            and row.compound == "Soft"
+                            for row in result.race.final_standings))
 
 
 if __name__ == "__main__":
