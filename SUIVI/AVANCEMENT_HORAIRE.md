@@ -2329,3 +2329,17 @@ Barre cumulée segmentée (24 segments) :
 - L'automatisation horaire est toujours active ; prochain passage prévu à 16h00 Europe/Paris. Son dernier résultat consulté est historique et ne remplace pas le présent contrôle.
 
 **Suite :** poursuivre le diagnostic de l'environnement Actions (job sans étapes/logs), sans modifier le moteur à l'aveugle. Une fois la CI exécutable, valider le test long ; ensuite seulement intégrer ou corriger le code selon les résultats.
+
+
+## Relevé de travail — 24/12/2026 16h00 (Europe/Paris)
+
+**Tâche 55 — diagnostic du lancement GitHub Actions pour la validation V127 longue.**
+
+- Relecture des trois documents de synchronisation effectuée ; tête de `main` au contrôle : `e886a55d618badcdabfe1e78c90c4c1963402a20`.
+- PR #47 : ouverte, brouillon, non fusionnée ; branche `work/v127-70-lap-integration-qa`, commit candidat `837c1bbb20fedb64e83a3f022d08e9b4b5f510f5`. Sa base est `2e5ca7c706ede6d6c22c1794579056a5b20c9126`, antérieure à la tête main actuelle.
+- Run Actions `51607907627`, deux tentatives en échec. Tentative 1 : job `159512566058`, 7 secondes ; tentative 2 : job `159515426285`, 8 secondes. Dans les deux cas, `steps=[]`, `runner_id=0`, aucun runner nommé et logs indisponibles. Le workflow lui-même est actif.
+- Conclusion limitée aux preuves : le job échoue avant l'exécution des étapes sur runner. La cause racine GitHub n'est pas visible via l'API ; impossible d'attribuer l'échec au code ou à un quota précis.
+- **Progression moteur certifiée : +0 pt.** Test 70 tours toujours candidat, non exécuté/validé ; tâche 55 reste en cours. Aucun merge.
+- Aucun changement de code, règle, coefficient, pondération ou graphisme lors de ce diagnostic.
+
+**Prochaine action :** obtenir un lancement réel sur runner disponible, puis traiter la première erreur de test révélée. Ne pas relancer à l'aveugle et ne pas fusionner avant CI verte.
