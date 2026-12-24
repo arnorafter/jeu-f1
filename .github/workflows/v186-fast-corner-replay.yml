@@ -1,0 +1,48 @@
+name: V186 fast-corner telemetry replay
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - v186-reconstructed-six-feature-engine
+    paths:
+      - "V143/**"
+      - "V144/**"
+      - ".github/workflows/v186-fast-corner-replay.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Run V143 and V144 real telemetry pilots
+        env:
+          PYTHONPATH: .
+        run: |
+          python - <<'PY'
+          import json
+          from V143.f1_real_multi_circuit_portion_timing_pilot_v143 import build_real_multi_circuit_portion_timing_pilot_v143
+          from V144.f1_australia_dense_gps_timing_pilot_v144 import build_australia_dense_gps_timing_pilot_v144
+          a = build_real_multi_circuit_portion_timing_pilot_v143()
+          b = build_australia_dense_gps_timing_pilot_v144()
+          with open('/tmp/v186-fast-corner-replay.json', 'w') as f:
+              json.dump({'V143': a, 'V144': b}, f, indent=2)
+          print(json.dumps({
+              'V143_circuits': [x['circuit'] for x in a['circuits']],
+              'V143_laps': a['conclusion']['selected_laps_processed'],
+              'V143_category_means': {x['circuit']: x['mean_category_time_s'] for x in a['circuits']},
+              'V144_circuit': b['circuit'],
+              'V144_laps': b['selected_lap_count'],
+              'V144_category_means': b['mean_category_time_s'],
+              'V144_all_laps_reconcile': b['conclusion']['all_laps_reconcile_to_official_duration']
+          }, indent=2))
+          PY
+      - name: Upload replay
+        uses: actions/upload-artifact@v4
+        with:
+          name: v186-fast-corner-replay
+          path: /tmp/v186-fast-corner-replay.json
