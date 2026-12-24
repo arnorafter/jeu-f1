@@ -155,3 +155,12 @@ Conformément à l'ordre obligatoire, le prochain critère à traiter est **2 �
 L'audit du précédent test spatial avait identifié une compression fautive de la série temporelle (échantillons non actifs supprimés avant dérivation) et une interpolation GPS aux extrémités. Un nouveau probe horodaté a été ajouté : `V186/braking_mastery_timestamped_probe_v186.py`, avec tests unitaires dans `V186/test_braking_mastery_timestamped_probe_v186.py`. Il conserve les échantillons, coupe les épisodes aux relâchements et trous >0,75 s, et ne calcule les dérivées qu'entre échantillons réellement consécutifs, sans interpolation ni extrapolation.
 
 Rapport : `V186/V186_BRAKING_MASTERY_TIMESTAMPED_PROBE_20261224.md`. Les tests sont ajoutés mais non exécutés ; aucun succès de test n'est revendiqué. **Critère 2 : NON VALIDÉ**, en attente du rejeu sur les flux bruts archivés et de la vérification de robustesse. Aucun score pilote ni conversion en secondes. Aucun paramètre gelé modifié.
+
+
+## Résultat du rejeu réel horodaté — 24 décembre 2026
+
+Rejeu JavaScript indépendant sur les 6 546 échantillons du fichier brut `V186/raw_braking_mastery_18_laps/raw_car_data_18_laps.json` : 18 tours, 112 événements retenus, 911 échantillons actifs, 3 coupures de trous temporels >0,75 s. Les périodes non freinées ne sont pas compressées et les dérivées ne traversent pas les coupures.
+
+Test de robustesse du jerk par lissage médian 3/5/7 échantillons : accord des rangs 3–5 / 3–7 / 5–7 : Bahreïn 53,3 / 60,0 / 26,7 % ; Silverstone 100 / 60 / 60 % ; Spa 53,3 / 46,7 / 80 %. La hiérarchie reste fortement dépendante du lissage. Le proxy jerk est donc rejeté comme score chronométrique.
+
+Rapport : `V186/V186_BRAKING_MASTERY_TIMESTAMPED_REPLAY_RESULT_20261224.md`. Rejeu effectué en JavaScript indépendant ; il ne constitue pas l'exécution du script Python par Actions. Les données sont des pilotes OpenF1 2024 et ne correspondent pas automatiquement aux 18 pilotes du jeu. **Critère 2 : NON VALIDÉ.** Aucun score, conversion en secondes ou paramètre gelé modifié.
