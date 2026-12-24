@@ -88,6 +88,37 @@ class V127IncidentPhysicalContextTests(unittest.TestCase):
         self.assertEqual(len(policy_contexts), 5)
         self.assertEqual(cfg.safety_car_laps, ())
 
+    def test_rejects_non_tuple_incident_car_ids(self):
+        cars = grid()
+        with self.assertRaisesRegex(TypeError, "must be a tuple"):
+            run_incident_driven_race_v127(
+                cars, config(cars),
+                incident_source=lambda context: (
+                    IncidentObservationV127(
+                        "bad-container", context.lap, "inspection", ["CAR-01"]
+                    ),
+                ),
+                safety_car_policy=lambda context: SafetyCarDecisionV127(
+                    False, "explicit-no-deployment"
+                ),
+            )
+
+    def test_rejects_duplicate_car_ids_inside_incident(self):
+        cars = grid()
+        with self.assertRaisesRegex(ValueError, "must be unique"):
+            run_incident_driven_race_v127(
+                cars, config(cars),
+                incident_source=lambda context: (
+                    IncidentObservationV127(
+                        "duplicate-car", context.lap, "collision",
+                        ("CAR-01", "CAR-01")
+                    ),
+                ),
+                safety_car_policy=lambda context: SafetyCarDecisionV127(
+                    False, "explicit-no-deployment"
+                ),
+            )
+
     def test_rejects_incident_from_wrong_lap(self):
         cars = grid()
         with self.assertRaisesRegex(ValueError, "must match"):
