@@ -171,6 +171,13 @@ def run_incident_driven_race_v127(
             raise ValueError("V127 Safety Car decision active state must be boolean")
         if not isinstance(decision.reason, str) or not decision.reason.strip():
             raise ValueError("V127 Safety Car decision requires an explicit reason")
+        if not isinstance(decision.incident_ids, tuple):
+            raise TypeError("V127 decision incident_ids must be a tuple")
+        if any(not isinstance(item, str) or not item.strip()
+               for item in decision.incident_ids):
+            raise ValueError("V127 decision incident IDs must be non-empty strings")
+        if len(set(decision.incident_ids)) != len(decision.incident_ids):
+            raise ValueError("V127 decision incident IDs must be unique")
         unknown_incidents = set(decision.incident_ids) - incident_ids
         if unknown_incidents:
             raise ValueError("V127 decision references incidents outside the current lap")
