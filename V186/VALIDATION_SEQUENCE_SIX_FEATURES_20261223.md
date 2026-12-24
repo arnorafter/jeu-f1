@@ -146,3 +146,12 @@ Aucun coefficient V4, note pilote, règle sportive, paramètre pneus/trafic ou a
 ## Reprise de la séquence — prochain chantier
 
 Conformément à l'ordre obligatoire, le prochain critère à traiter est **2 — maîtrise freinage**. La méthode Option 1 reste la méthode de travail retenue ; son statut reste NON VALIDÉ tant qu'une mesure de qualité discriminante, reproductible et non redondante avec la performance de freinage n'est pas démontrée. Aucun score pilote ni conversion chronométrique ne doit être produit avant cette validation.
+
+
+## Reprise du critère 2 — 24 décembre 2026
+
+À la suite de la décision utilisateur de clôturer le critère 6 en descriptif uniquement, le travail reprend sur le critère 2 dans l'ordre officiel.
+
+L'audit du précédent test spatial avait identifié une compression fautive de la série temporelle (échantillons non actifs supprimés avant dérivation) et une interpolation GPS aux extrémités. Un nouveau probe horodaté a été ajouté : `V186/braking_mastery_timestamped_probe_v186.py`, avec tests unitaires dans `V186/test_braking_mastery_timestamped_probe_v186.py`. Il conserve les échantillons, coupe les épisodes aux relâchements et trous >0,75 s, et ne calcule les dérivées qu'entre échantillons réellement consécutifs, sans interpolation ni extrapolation.
+
+Rapport : `V186/V186_BRAKING_MASTERY_TIMESTAMPED_PROBE_20261224.md`. Les tests sont ajoutés mais non exécutés ; aucun succès de test n'est revendiqué. **Critère 2 : NON VALIDÉ**, en attente du rejeu sur les flux bruts archivés et de la vérification de robustesse. Aucun score pilote ni conversion en secondes. Aucun paramètre gelé modifié.
