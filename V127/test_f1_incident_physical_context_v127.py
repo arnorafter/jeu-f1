@@ -1,5 +1,6 @@
 import csv
 import unittest
+from dataclasses import replace
 from pathlib import Path
 
 from f1_driver_ai_v51 import DriverProfileV51
@@ -230,8 +231,6 @@ class V127IncidentPhysicalContextTests(unittest.TestCase):
     def test_seventy_lap_18_car_loop_keeps_context_and_physics_synchronized(self):
         # Synthetic integration acceptance: this checks loop depth and data
         # hand-off only; it does not define incident probabilities or race rules.
-        from dataclasses import replace
-
         cars = tuple(replace(car, initial_fuel_kg=500.0) for car in grid())
         cfg = replace(
             config(cars),
