@@ -854,3 +854,14 @@ Prochaine étape : contrôler le run V86 50886384825, puis analyser les écarts 
 - Le workflow est déjà épinglé sur `ubuntu-24.04`. Les données accessibles ne démontrent pas la cause racine de l'absence de runner. Ne pas modifier les labels à l'aveugle et ne pas activer de service payant.
 - Aucun code moteur, aucune règle sportive, aucun coefficient et aucune pondération modifiés. Tâche 55 reste en cours ; progression certifiée 71 %, delta +0 point. Les tâches dépendantes ne sont pas promues.
 - Prochaine action : obtenir une exécution réelle sur runner attribué ou reproduire le workflow complet localement avec l'archive runtime, puis traiter les erreurs effectivement observées. Ne pas fusionner PR #47 avant le test long et la régression V86 verts.
+
+
+## Synchronisation inter-discussions — 25 décembre 2026, 07h53 (Europe/Paris)
+
+- Tête de référence de `main` au début du contrôle : `2982adc4708e5b4182150ac7c88e021e8ec93171` (dernier commit observé dans l'historique récent). Les trois derniers commits de suivi sont `86e2f87`, `4a84bd7` et `2982adc`; ils mettent à jour le tableau horaire, le tableau maître et la continuité.
+- Les trois documents canoniques ont été relus sur `main` avant toute écriture.
+- Contrôle du workflow `.github/workflows/v86-dependency-regression.yml` présent sur `main` : la valeur réelle de `runs-on` est `ubuntu-latest`, et non `ubuntu-24.04`. La mention antérieure d'un épinglage `ubuntu-24.04` concerne la branche de travail/PR #47 et ne décrit pas le fichier actuellement présent sur `main`. Aucun changement de runner n'est effectué à l'aveugle.
+- PR #47 est toujours ouverte et en brouillon. Le run connu `51633851250` est en échec ; son job ne fournit ni étapes ni logs (`steps=null`, `logs_url=null`). Le test 70 tours × 18 voitures n'a donc pas de preuve d'exécution dans ce contrôle. Le second run `51633847516` présente la même absence d'étapes et de logs.
+- Tâche 55 reste en cours/non validée ; tâches 54 et 56–67 inchangées. Progression fonctionnelle certifiée : 71 %, delta +0 point. Aucune règle sportive, aucun coefficient, aucune pondération et aucun graphisme modifiés.
+- Le blocage reste l'absence de preuve d'exécution CI, sans cause racine démontrée par les métadonnées disponibles. Ne pas fusionner la PR #47 ni promouvoir la tâche 55 sans test long exécuté et régression V86 verte.
+- Prochaine action : rétablir une exécution réelle du workflow V86 sur la PR #47 (en commençant par comparer sa configuration effective au workflow de `main`), puis corriger uniquement les erreurs reproduites.
