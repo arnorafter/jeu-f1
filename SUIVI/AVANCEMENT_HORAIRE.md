@@ -2551,3 +2551,36 @@ Le job de PR échoue toujours avant attribution d'un runner, même avec le label
 
 **Chantier lancé :** contrôle comparatif main/PR #47 et diagnostic du dernier job V86.
 **Étape suivante :** exécuter réellement le test 70 tours × 18 voitures, puis la régression V86 verte ; aucune tâche dépendante ni aucun travail graphique avant cela.
+
+ 
+## Relevé horaire — 25 décembre 2026, 08h18 (Europe/Paris)
+
+**Progression cumulée : 71 %** · **Gain de cette heure : +0 point certifié**.
+
+Barre segmentée : 🟩 **71 % réalisé** (#00D65A) · 🟦 **tâche 55 en cours : obtenir une exécution du test long** (#008CFF) · 🟨 **tâches dépendantes non commencées** (#FFE600). Delta nouvellement acquis : ···· **+0 pt**. Aucun segment orange/rose ajouté : aucune défaillance fonctionnelle du moteur n'a été observée, le test n'a pas démarré.
+
+### Travail réellement effectué
+- Reprise depuis la tête réelle de `main` : `e14b844ac8ffafb85ef79a3d75bcea77a50b8c78`. Relecture des trois référentiels obligatoires et des trois commits de synchronisation de 08h00.
+- Relecture du workflow et des fichiers V127 de la branche PR #47. Le scénario 70 tours × 18 voitures est effectivement présent dans le test ; il vérifie 70 contextes, 1 260 lignes physiques/décisions, les arrêts au tour 35 et la synchronisation des états.
+- Relance du job échoué du run `51743104853` via GitHub Actions : demande acceptée. Résultat du nouvel essai : job `159968529378`, échec avant toute étape, aucun runner attribué, `steps=[]`, logs indisponibles (BlobNotFound).
+- Comparaison des runners : PR #47 `ubuntu-24.04`, `main` `ubuntu-latest`. Le retry n'a pas corrigé l'attribution de runner.
+- Tentative de clone local en lecture seule : bloquée avant téléchargement, résolution DNS de `github.com` indisponible dans l'environnement. Aucun test local n'a donc été exécuté.
+- Aucun code moteur ni aucune règle sportive modifiés. Les trois documents de suivi sont synchronisés par ajouts append-only.
+
+### État par tâche
+- **55 — simulation tour par tour :** en cours, test d'intégration 70 tours × 18 voitures présent mais non exécuté/validé.
+- **54 et 56–67 :** statuts inchangés ; aucune tâche dépendante promue.
+- **Cumul global : 71 %. Delta : +0 point.** Les pourcentages par bloc ne sont pas recalculés sans dénominateurs pondérés exhaustifs.
+
+### Preuves
+- Tête de départ `main` : `e14b844ac8ffafb85ef79a3d75bcea77a50b8c78`.
+- PR #47 : https://github.com/arnorafter/jeu-f1/pull/47
+- Run relancé : https://github.com/arnorafter/jeu-f1/actions/runs/51743104853
+- Job sans runner/étapes : `159968529378`.
+- Workflow V86 sur `main` : https://github.com/arnorafter/jeu-f1/blob/main/.github/workflows/v86-dependency-regression.yml
+
+### Blocage et prochaine action
+L'échec survient avant le checkout et avant toute étape pytest ; les données GitHub ne permettent pas d'identifier une cause racine. Le clone local est aussi indisponible à cause du DNS de l'environnement. La prochaine action utile est d'obtenir un runner réellement attribué ou de disposer d'un environnement local ayant le dépôt complet et l'archive runtime. Ne pas modifier le code à l'aveugle, ne pas fusionner la PR, ne pas activer de service payant.
+
+**Chantier lancé :** relance du job V86 et vérification de la présence du test d'intégration long.
+**Étape suivante :** exécuter effectivement le test 70 tours × 18 voitures, analyser ses résultats, puis obtenir la régression V86 verte avant toute validation de la tâche 55.
