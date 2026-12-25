@@ -2608,3 +2608,25 @@ Le blocage est l'absence d'environnement d'exécution effectif, sans cause racin
 
 **Chantier lancé :** revue statique ciblée V127 et contrôle de divergence PR/main.
 **Étape suivante :** exécution réelle du test long et de la régression V86, puis validation documentée de la tâche 55.
+
+
+## Relevé horaire — 25 décembre 2026, 08h31 (Europe/Paris)
+
+**Progression cumulée : 71 %** · **Gain fonctionnel certifié : +0 point**.
+
+### Travail réellement effectué
+- Reprise depuis les trois fichiers canoniques et vérification de la tête main : `9b2b5df78cd06966b00294958c8eec504b3f3ff3`.
+- Revue de la PR #47 et du diff V127 ; le test 70 tours × 18 voitures est bien présent, mais sa présence ne constitue pas une preuve d'exécution.
+- Correction ciblée du workflow CI de la PR : `ubuntu-24.04` remplacé par `ubuntu-latest`, aligné sur main. Commit : `593879079e35e0ab96623448a052ec929de989f5`.
+- Deux runs déclenchés automatiquement : `51747870651` et `51747875880`. Les deux terminent en échec avant la première étape. Jobs sans runner enregistré, `steps=null`, `logs_url=null`; logs introuvables (BlobNotFound). Le réalignement du runner n'a pas suffi.
+- Le workflow GitHub est actif. Les paramètres Actions/quotas ne sont pas accessibles via la connexion actuelle ; aucune cause racine n'est affirmée. Pas de relance identique supplémentaire.
+- Aucun test pytest n'a démarré ; aucune modification du moteur, des règles sportives, coefficients, pondérations ou visuels. Aucun service payant.
+
+### État et prochaine action
+- Tâche 55 : en cours/non validée ; test 70 × 18 non exécuté.
+- Tâches 54 et 56–67 : statuts inchangés.
+- Progression fonctionnelle : 71 %, delta +0 point.
+- Obtenir un runner effectif ou un environnement local complet. Si l'échec persiste, le propriétaire du dépôt devra vérifier dans GitHub les permissions et quotas Actions (accès administrateur requis). Ne pas contourner les permissions ni activer de service payant.
+
+**Chantier lancé :** réalignement du runner CI sur le workflow de référence et contrôle des deux nouveaux runs.
+**Étape suivante :** faire exécuter le test 70 tours × 18 voitures, puis la régression V86 ; ne valider la tâche 55 qu'avec les deux preuves vertes.
