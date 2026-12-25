@@ -887,3 +887,14 @@ Prochaine étape : contrôler le run V86 50886384825, puis analyser les écarts 
 - Configuration runner confirmée par lecture des deux fichiers : PR #47 = `ubuntu-24.04`, `main` = `ubuntu-latest`. La relance ne résout pas le défaut d'attribution ; aucune cause racine n'est démontrée. Un clone local a également échoué avant récupération des sources, faute de résolution DNS vers github.com dans l'environnement de travail.
 - Aucun changement de code, aucune règle sportive ou valeur validée modifiée. Tâche 55 reste en cours/non validée ; tâches 54 et 56–67 inchangées ; progression fonctionnelle certifiée 71 %, delta +0.
 - Prochaine action : rétablir une exécution avec runner attribué ou une reproduction dans un environnement disposant du dépôt et de l'archive runtime. Ne pas modifier le moteur à l'aveugle, ne pas fusionner PR #47, ne pas activer de service payant.
+
+
+## Reprise et contrôle statique V127 — 25 décembre 2026, 08h28 (Europe/Paris)
+
+- Tête réelle de `main` au début du cycle : `05deb02fbae5e96ac57457ddf075d25663c03303`. Les trois documents canoniques ont été relus avant écriture.
+- PR #47 relue : toujours ouverte/en brouillon, non fusionnée, tête `78d43ce45cadb4550b95054754eea08514c2a5fd`. Comparaison avec main : branche divergente, 14 commits propres et 45 commits de retard. Les 45 commits depuis l'ancêtre commun ne touchent qu'aux trois fichiers de suivi ; le diff de la PR reste limité au workflow V86 et aux deux fichiers V127.
+- Contrôle du run `51743104853` : job `159968529378`, terminé en échec, `steps=null`, `logs_url=null`. Aucun runner attribué et aucun test pytest lancé. Pas de nouvelle relance identique : le dernier retry a déjà échoué avant exécution.
+- Relecture statique du diff V127 : contrôles d'identifiants de voitures, snapshots complets et identités concordantes, références d'incidents/décisions, puis contrôle de propagation Safety Car vers chaque ligne physique. Le test long décrit bien 70 tours × 18 voitures et les 18 arrêts au tour 35. Aucun défaut déterministe supplémentaire n'est démontré par cette lecture ; cela ne vaut ni exécution ni validation.
+- Le workflow V86 sur main utilise `ubuntu-latest`, tandis que celui de la PR utilise `ubuntu-24.04`. Le job échoue avant attribution d'un runner ; aucune cause racine n'est démontrée. Le clone local demeure indisponible dans l'environnement de travail (DNS GitHub), et aucun test local n'a été exécuté.
+- Tâche 55 reste en cours/non validée ; tâches 54 et 56–67 inchangées. Progression fonctionnelle certifiée : 71 %, delta +0 point. Aucun code moteur, règle sportive, coefficient, pondération ou visuel modifié. PR non fusionnée.
+- Prochaine action : rétablir un environnement d'exécution non payant avec runner réellement attribué ou dépôt/runtime disponibles localement ; exécuter le test long puis la régression V86. Ensuite seulement, réaligner la branche PR et statuer sur la fusion.
