@@ -2630,3 +2630,35 @@ Le blocage est l'absence d'environnement d'exécution effectif, sans cause racin
 
 **Chantier lancé :** réalignement du runner CI sur le workflow de référence et contrôle des deux nouveaux runs.
 **Étape suivante :** faire exécuter le test 70 tours × 18 voitures, puis la régression V86 ; ne valider la tâche 55 qu'avec les deux preuves vertes.
+
+
+## Relevé horaire — 25 décembre 2026, 09h04 (Europe/Paris)
+
+**Progression cumulée : 71 %** · **Gain fonctionnel certifié : +0 point**.
+
+Barre segmentée : 🟩 **71 % réalisé** (#00D65A) · 🟦 **tâche 55 en cours : exécution réelle du test d'intégration 70 tours × 18 voitures** (#008CFF) · 🟨 **tâches dépendantes 54 et 56–67 non promues** (#FFE600). Delta nouvellement acquis : ···· **+0 pt**.
+
+### Travail réellement effectué
+- Relecture des trois documents canoniques sur `main`, contrôle de la tête et des commits récents ; tête de départ `5808229b3c8faf04d135d0e8a4ecbc06cef513f2`.
+- Vérification du code V127 actuellement présent sur `main` et de la PR #47. Les changements de la PR (+51 lignes moteur, +154 lignes de tests) ne sont pas présents sur `main` ; PR ouverte/en brouillon, tête `593879079e35e0ab96623448a052ec929de989f5`.
+- Contrôle des runs push `51747870651` et pull_request `51747875880` : jobs `159973692783` et `159973708472`, tous deux en échec avant attribution d'un runner (`runner_id=0`, `steps=[]`). Aucun test n'a été exécuté.
+- Vérification du workflow V86 de `main` : événement `workflow_dispatch` déclaré et runner `ubuntu-latest`. L'action de dispatch manuel n'est pas exposée par la connexion GitHub disponible ; aucune fausse exécution n'a été annoncée.
+- Aucun changement de code ni de règle : la preuve de test reste absente. Aucun pourcentage n'est promu.
+
+### État par tâche
+- **55 — simulation tour par tour :** en cours, non validée ; test 70 tours × 18 voitures non exécuté.
+- **54 et 56–67 :** statuts inchangés ; aucune dépendance commencée/promue.
+- **Cumul global : 71 %. Delta : +0 point.**
+
+### Preuves
+- Tête de départ `main` : `5808229b3c8faf04d135d0e8a4ecbc06cef513f2`.
+- PR #47 : https://github.com/arnorafter/jeu-f1/pull/47
+- Run push : https://github.com/arnorafter/jeu-f1/actions/runs/51747870651
+- Run pull_request : https://github.com/arnorafter/jeu-f1/actions/runs/51747875880
+- Workflow V86 : https://github.com/arnorafter/jeu-f1/blob/main/.github/workflows/v86-dependency-regression.yml
+
+### Blocage et prochaine action
+Le runner GitHub n'est pas attribué aux deux exécutions PR. La prochaine preuve requise est une exécution réelle du test long puis une régression V86 verte. Ne pas fusionner PR #47 ni modifier une règle en attendant.
+
+**Chantier lancé :** synchronisation des sources V127 et diagnostic des deux échecs pré-runner.
+**Étape suivante :** exécuter le test 70 tours × 18 voitures sur un runner effectif, puis corriger les défauts reproduits.
