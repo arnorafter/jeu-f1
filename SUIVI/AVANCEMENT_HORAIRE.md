@@ -2520,3 +2520,34 @@ Les métadonnées des runs ne permettent pas d'identifier la cause racine de l'�
 
 **Chantier lancé :** synchronisation des preuves et clarification de la divergence de configuration CI entre `main` et PR #47.
 **Étape suivante :** obtenir une exécution réelle du test 70 tours × 18 voitures, puis la régression V86 verte avant fusion ou promotion de la tâche 55.
+
+
+## Relevé horaire — 25 décembre 2026, 08h00 (Europe/Paris)
+
+**Progression cumulée : 71 %** · **Gain de cette heure : +0 point certifié**.
+
+Barre segmentée : 🟩 **71 % réalisé** (#00D65A) · 🟦 **tâche 55 en cours / prochaine preuve : exécution effective du test long** (#008CFF) · 🟨 tâches dépendantes non commencées (#FFE600). Delta nouvellement acquis : ···· +0 pt. Aucun segment orange/rose ajouté : aucune nouvelle défaillance fonctionnelle du moteur n'a été observée.
+
+### Travail réellement effectué
+- Relecture des trois documents canoniques et vérification de la tête de main : da4e9e6fb30275b168e6363e4701b5f2ffd0fc59.
+- Comparaison de la tête main, de la base de PR #47 et de sa tête actuelle. main a avancé de 33 commits documentaires depuis la base PR ; la branche PR est divergente et en retard de 39 commits sur main. Les trois fichiers techniques modifiés par la PR ne chevauchent pas les trois documents de suivi modifiés sur main.
+- Contrôle frais du run PR 51743104853, commit testé 78d43ce45cadb4550b95054754eea08514c2a5fd. Le job 159958430193 termine en échec avant toute étape : runner_id=0, labels ubuntu-24.04, steps=[]. Les logs renvoient BlobNotFound ; aucun test Python n'a démarré.
+- Vérification de la divergence de workflow : main utilise ubuntu-latest, la branche PR utilise ubuntu-24.04. Aucun changement de label ni retry identique supplémentaire n'est fait sans diagnostic.
+- Aucun code moteur ni aucune règle sportive modifiés ; aucune preuve de test n'est revendiquée.
+
+### État par tâche
+- **55 — simulation tour par tour :** en cours, test d'intégration 70 tours × 18 voitures non exécuté/validé.
+- **54 et 56–67 :** statuts inchangés ; aucune tâche dépendante promue.
+- **Cumul global : 71 %. Delta : +0 point.** Les pourcentages par bloc ne sont pas recalculés sans dénominateurs pondérés exhaustifs.
+
+### Preuves et commits
+- Tête de départ main : da4e9e6fb30275b168e6363e4701b5f2ffd0fc59.
+- PR #47 : https://github.com/arnorafter/jeu-f1/pull/47 — tête 78d43ce45cadb4550b95054754eea08514c2a5fd.
+- Run PR : https://github.com/arnorafter/jeu-f1/actions/runs/51743104853 — job sans runner/étapes, test non exécuté.
+- Workflow V86 sur main : https://github.com/arnorafter/jeu-f1/blob/main/.github/workflows/v86-dependency-regression.yml.
+
+### Blocage et prochaine action
+Le job de PR échoue toujours avant attribution d'un runner, même avec le label ubuntu-24.04. Les métadonnées et l'absence de logs ne permettent pas d'identifier la cause racine. Prochaine action : obtenir un runner effectif ou reproduire le workflow complet localement avec l'archive runtime ; réaligner ensuite la PR avec la tête de main avant toute fusion. Aucun service payant ni modification sportive n'est nécessaire ou autorisé pour ce diagnostic.
+
+**Chantier lancé :** contrôle comparatif main/PR #47 et diagnostic du dernier job V86.
+**Étape suivante :** exécuter réellement le test 70 tours × 18 voitures, puis la régression V86 verte ; aucune tâche dépendante ni aucun travail graphique avant cela.
