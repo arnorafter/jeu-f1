@@ -129,3 +129,14 @@ Ce document est une vue de synchronisation du tableau maître, pas un remplaceme
 - PR #47 reste ouverte/en brouillon. Run `51633851250` : job terminé en échec, métadonnées sans étapes ni logs (`steps=null`, `logs_url=null`). Run `51633847516` : même constat. Aucun test de 70 tours × 18 voitures n'est considéré comme exécuté.
 - **Tâche 55 : en cours, non validée.** Les statuts logiciels des tâches 54 et 56–67 restent inchangés. Aucun delta fonctionnel n'est certifié.
 - Aucun paramètre sportif, coefficient, pondération ou règle validée modifié. Ne pas fusionner PR #47 avant exécution réelle du test long et régression V86 verte.
+
+
+## Contrôle de synchronisation — 25 décembre 2026, 08h00 Europe/Paris
+
+- Tête de main au début du contrôle : da4e9e6fb30275b168e6363e4701b5f2ffd0fc59.
+- PR #47 : ouverte/en brouillon, tête 78d43ce45cadb4550b95054754eea08514c2a5fd, base enregistrée 7b4390cff37f31027c46ff374dc6dfff5490a0fb. Son diff est limité au workflow V86 et aux deux fichiers V127 (moteur et tests).
+- Comparaison : main a 33 commits documentaires supplémentaires depuis la base de PR ; la branche PR est divergente et en retard de 39 commits par rapport à la tête actuelle de main. Les trois fichiers techniques de la PR ne sont pas modifiés dans ces commits documentaires. Aucune fusion/rebase n'est réalisée ici.
+- Nouveau run 51743104853, job 159958430193 : échec pré-exécution, runner_id=0, labels ubuntu-24.04, aucune étape et aucun log exploitable. Le test 70 tours × 18 voitures n'a pas démarré.
+- Le workflow V86 de main utilise ubuntu-latest, tandis que le workflow de la PR utilise ubuntu-24.04. Le changement de label sur la PR n'a pas supprimé l'absence de runner ; aucune cause racine n'est démontrée.
+- **Tâche 55 : en cours, non validée.** Tâches 54 et 56–67 inchangées. Progression fonctionnelle certifiée : 71 %, delta +0 point. Aucun paramètre sportif ou règle validée modifié.
+- Prochaine preuve de sortie : exécution effective du test long, puis régression V86 verte ; synchroniser la branche de PR avec la tête courante de main avant toute fusion.
