@@ -2584,3 +2584,27 @@ L'échec survient avant le checkout et avant toute étape pytest ; les données 
 
 **Chantier lancé :** relance du job V86 et vérification de la présence du test d'intégration long.
 **Étape suivante :** exécuter effectivement le test 70 tours × 18 voitures, analyser ses résultats, puis obtenir la régression V86 verte avant toute validation de la tâche 55.
+
+
+## Relevé horaire — 25 décembre 2026, 08h28 (Europe/Paris)
+
+**Progression cumulée : 71 %** · **Gain fonctionnel certifié : +0 point**.
+
+### Travail réellement effectué
+- Relecture des trois documents canoniques sur main et vérification de la tête : `05deb02fbae5e96ac57457ddf075d25663c03303`.
+- Contrôle de PR #47 et comparaison de branches : 14 commits propres / 45 commits de retard ; les 45 commits de main depuis l'ancêtre commun ne modifient que les trois documents de suivi. Le diff de la PR reste limité au workflow V86 et aux deux fichiers V127.
+- Vérification du dernier job CI : `159968529378`, échec avant runner, sans étapes ni logs. Aucun test n'a démarré ; pas de retry identique supplémentaire.
+- Revue statique ciblée des contrôles V127 et du test long : les validations d'identité/snapshot et la cohérence Safety Car → registre physique sont présentes ; le test 70 × 18 et les 18 arrêts au tour 35 sont bien décrits. Aucun défaut certain supplémentaire établi sans exécution.
+- Workflow main : `ubuntu-latest` ; workflow PR : `ubuntu-24.04`. Le job échoue avant attribution d'un runner, donc le changement de label ne démontre pas de solution. Le clone local reste bloqué par le DNS GitHub ; aucun test local exécuté.
+- Aucun code moteur ni aucune règle sportive modifiés. Aucun résultat de test revendiqué.
+
+### État par tâche
+- **55 — simulation tour par tour :** en cours, non validée ; test long présent mais non exécuté.
+- **54 et 56–67 :** statuts inchangés.
+- **Cumul : 71 %. Delta : +0 point.**
+
+### Blocage et prochaine action
+Le blocage est l'absence d'environnement d'exécution effectif, sans cause racine prouvée. Obtenir un runner non payant réellement attribué ou un environnement local avec dépôt et runtime complets ; lancer le test 70 tours × 18 voitures puis la régression V86. Réaligner ensuite la PR avec main et ne fusionner qu'après preuves vertes. Aucun service payant, changement sportif ou travail graphique.
+
+**Chantier lancé :** revue statique ciblée V127 et contrôle de divergence PR/main.
+**Étape suivante :** exécution réelle du test long et de la régression V86, puis validation documentée de la tâche 55.
