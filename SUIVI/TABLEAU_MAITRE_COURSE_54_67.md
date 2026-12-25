@@ -140,3 +140,11 @@ Ce document est une vue de synchronisation du tableau maître, pas un remplaceme
 - Le workflow V86 de main utilise ubuntu-latest, tandis que le workflow de la PR utilise ubuntu-24.04. Le changement de label sur la PR n'a pas supprimé l'absence de runner ; aucune cause racine n'est démontrée.
 - **Tâche 55 : en cours, non validée.** Tâches 54 et 56–67 inchangées. Progression fonctionnelle certifiée : 71 %, delta +0 point. Aucun paramètre sportif ou règle validée modifié.
 - Prochaine preuve de sortie : exécution effective du test long, puis régression V86 verte ; synchroniser la branche de PR avec la tête courante de main avant toute fusion.
+
+ 
+## Preuve complémentaire tâche 55 — 25 décembre 2026, 08h18 (Europe/Paris)
+
+- Le test d'acceptation 70 tours × 18 voitures est présent dans `V127/test_f1_incident_physical_context_v127.py`. Il contrôle 70 contextes, 18 voitures, 1 260 lignes de registre physique/décisions, 18 arrêts au tour 35, snapshots et état Safety Car. Présence du test ≠ exécution validée.
+- Relance du run `51743104853` acceptée ; nouvel essai job `159968529378` terminé en échec avant la première étape : `steps=[]`, runner non attribué, logs indisponibles (BlobNotFound). Aucun test Python exécuté.
+- Runner : PR #47 `ubuntu-24.04` ; workflow `main` `ubuntu-latest`. La relance n'a pas supprimé le problème. Clone local impossible dans l'environnement courant (résolution DNS github.com indisponible).
+- **Tâche 55 : en cours / non validée.** Tâches 54 et 56–67 inchangées. Aucun delta fonctionnel certifié. Aucun changement de règle ou de code de production.
