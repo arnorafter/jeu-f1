@@ -156,3 +156,11 @@ Ce document est une vue de synchronisation du tableau maître, pas un remplaceme
 - Revue statique du code V127 : les gardes d'identité voiture/snapshot, de références d'incidents et de décisions, ainsi que le contrôle final de propagation Safety Car dans le registre physique sont présents. Le test vérifie les 70 contextes, 1 260 lignes physiques/décisions et 18 arrêts au tour 35. Aucun défaut additionnel n'est prouvé par inspection seule.
 - PR #47 : tête `78d43ce45cadb4550b95054754eea08514c2a5fd`, 14 commits d'avance et 45 de retard sur main ; les 45 commits de main depuis l'ancêtre commun concernent exclusivement les trois fichiers de suivi. Le diff PR reste limité à son workflow et aux deux fichiers V127.
 - Ne pas promouvoir la tâche 55 ni fusionner la PR sans exécution effective du test long et régression V86 verte. Progression fonctionnelle certifiée inchangée : 71 %, delta +0 point. Aucun paramètre sportif modifié.
+
+
+## Vérification après réalignement du runner — 25 décembre 2026, 08h31 (Europe/Paris)
+
+- Workflow V86 de la PR #47 réaligné de `ubuntu-24.04` vers `ubuntu-latest`, identique au workflow de référence sur main. Commit PR : `593879079e35e0ab96623448a052ec929de989f5`.
+- Deux nouveaux runs ont été créés : `51747870651` (push) et `51747875880` (pull_request). Tous deux échouent avant la première étape ; jobs `159973692783` et `159973708472`, `steps=null`, `logs_url=null`, runner non enregistré. Téléchargement de logs indisponible (BlobNotFound). Le changement de label n'a donc pas corrigé l'incident d'exécution.
+- Cause racine non démontrée ; paramètres d'administration/permissions Actions non accessibles par la connexion. Ne pas répéter des retries identiques ni modifier les droits.
+- **Tâche 55 : en cours/non validée.** Test 70 tours × 18 voitures toujours non exécuté. Progression globale certifiée 71 %, delta +0. Aucun paramètre sportif modifié. PR #47 reste ouverte en brouillon.
