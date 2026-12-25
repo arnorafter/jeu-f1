@@ -908,3 +908,14 @@ Prochaine étape : contrôler le run V86 50886384825, puis analyser les écarts 
 - Le dernier commit de `main` avant ce relevé reste `9b2b5df78cd06966b00294958c8eec504b3f3ff3`. La branche PR a avancé à `593879079e35e0ab96623448a052ec929de989f5` ; PR #47 toujours ouverte en brouillon.
 - Le test 70 tours × 18 voitures n'a toujours pas été exécuté. Tâche 55 en cours/non validée ; progression fonctionnelle 71 %, delta +0. Aucun changement de code moteur, de règle sportive, coefficient, pondération ou visuel. Aucun service payant activé.
 - Suite : obtenir un runner effectif ou un environnement local avec dépôt et runtime. Une action sur les paramètres Actions/quotas du dépôt nécessiterait l'accès administrateur GitHub du propriétaire ; ne pas contourner ni modifier les permissions sans autorisation.
+
+
+## Synchronisation horaire — 25 décembre 2026, 09h04 (Europe/Paris)
+
+- Tête de départ de `main` vérifiée : `5808229b3c8faf04d135d0e8a4ecbc06cef513f2` (commit documentaire de 08h31).
+- PR #47 relue : ouverte, en brouillon, tête `593879079e35e0ab96623448a052ec929de989f5`. Son diff courant porte sur `V127/f1_incident_physical_context_v127.py` (+51/-1) et `V127/test_f1_incident_physical_context_v127.py` (+154/0). Ces changements ne sont pas présents sur `main` et ne sont pas fusionnés.
+- Contrôle frais des deux runs déclenchés sur la tête PR : push `51747870651`, pull_request `51747875880`. Les jobs `159973692783` et `159973708472` sont en échec avant attribution du runner : `runner_id=0`, `steps=[]`. Aucun test Python n'a démarré.
+- Le workflow V86 sur `main` expose `workflow_dispatch`, utilise `ubuntu-latest` et contient déjà le test V127 courant. La connexion GitHub disponible ne fournit pas d'action de dispatch manuel ; aucune exécution n'a donc été simulée ou revendiquée.
+- Tâche 55 : toujours en cours/non validée. Tâches 54 et 56–67 inchangées. Progression globale certifiée : 71 %, delta +0 point.
+- Aucun code moteur, règle sportive, coefficient, pondération ou visuel modifié. Aucun service payant ni canal e-mail utilisé.
+- Prochaine action : obtenir une attribution effective de runner pour exécuter le test d'acceptation 70 tours × 18 voitures puis la régression V86 ; corriger uniquement les échecs effectivement reproduits.
