@@ -40,7 +40,35 @@ def config(cars):
     )
 
 
+def replace_car_id(car, car_id):
+    return replace(car, car_id=car_id)
+
+
 class V127IncidentPhysicalContextTests(unittest.TestCase):
+    def test_rejects_duplicate_race_car_ids_before_simulation(self):
+        cars = grid()
+        duplicated = (cars[0],) + cars[1:-1] + (replace_car_id(cars[-1], cars[0].car_id),)
+        with self.assertRaisesRegex(ValueError, "race car IDs must be unique"):
+            run_incident_driven_race_v127(
+                duplicated, config(duplicated),
+                incident_source=lambda context: (),
+                safety_car_policy=lambda context: SafetyCarDecisionV127(
+                    False, "explicit-no-deployment"
+                ),
+            )
+
+    def test_rejects_blank_race_car_id_before_simulation(self):
+        cars = grid()
+        invalid = (replace_car_id(cars[0], " "),) + cars[1:]
+        with self.assertRaisesRegex(ValueError, "non-empty strings"):
+            run_incident_driven_race_v127(
+                invalid, config(invalid),
+                incident_source=lambda context: (),
+                safety_car_policy=lambda context: SafetyCarDecisionV127(
+                    False, "explicit-no-deployment"
+                ),
+            )
+
     def test_incident_source_receives_complete_previous_lap_physical_context(self):
         cars = grid()
         cfg = config(cars)
