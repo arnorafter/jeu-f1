@@ -148,3 +148,11 @@ Ce document est une vue de synchronisation du tableau maître, pas un remplaceme
 - Relance du run `51743104853` acceptée ; nouvel essai job `159968529378` terminé en échec avant la première étape : `steps=[]`, runner non attribué, logs indisponibles (BlobNotFound). Aucun test Python exécuté.
 - Runner : PR #47 `ubuntu-24.04` ; workflow `main` `ubuntu-latest`. La relance n'a pas supprimé le problème. Clone local impossible dans l'environnement courant (résolution DNS github.com indisponible).
 - **Tâche 55 : en cours / non validée.** Tâches 54 et 56–67 inchangées. Aucun delta fonctionnel certifié. Aucun changement de règle ou de code de production.
+
+
+## Contrôle de reprise V127 — 25 décembre 2026, 08h28 (Europe/Paris)
+
+- Tâche 55 : toujours en cours/non validée. Le test d'acceptation 70 tours × 18 voitures est présent sur la branche PR #47, mais aucune exécution n'est attestée : le job GitHub échoue avant runner, sans étape ni log.
+- Revue statique du code V127 : les gardes d'identité voiture/snapshot, de références d'incidents et de décisions, ainsi que le contrôle final de propagation Safety Car dans le registre physique sont présents. Le test vérifie les 70 contextes, 1 260 lignes physiques/décisions et 18 arrêts au tour 35. Aucun défaut additionnel n'est prouvé par inspection seule.
+- PR #47 : tête `78d43ce45cadb4550b95054754eea08514c2a5fd`, 14 commits d'avance et 45 de retard sur main ; les 45 commits de main depuis l'ancêtre commun concernent exclusivement les trois fichiers de suivi. Le diff PR reste limité à son workflow et aux deux fichiers V127.
+- Ne pas promouvoir la tâche 55 ni fusionner la PR sans exécution effective du test long et régression V86 verte. Progression fonctionnelle certifiée inchangée : 71 %, delta +0 point. Aucun paramètre sportif modifié.
