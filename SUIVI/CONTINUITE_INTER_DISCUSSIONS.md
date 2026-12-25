@@ -876,3 +876,14 @@ Prochaine étape : contrôler le run V86 50886384825, puis analyser les écarts 
 - Distinction confirmée : le workflow de main utilise ubuntu-latest ; le workflow modifié dans la PR utilise ubuntu-24.04. Le nouvel échec pré-runner sur la PR persiste malgré ce changement de label ; aucune cause racine supplémentaire n'est démontrée.
 - Tâche 55 reste en cours/non validée ; tâches 54 et 56–67 inchangées. Progression fonctionnelle certifiée : 71 %, delta +0 point. Aucune règle sportive, aucun coefficient, aucune pondération ni aucun visuel modifiés.
 - Prochaine action : obtenir un runner réellement attribué ou une reproduction locale complète avec l'archive runtime, puis exécuter le test 70 tours × 18 voitures et la régression V86. Avant fusion, réaligner la branche PR avec la tête courante de main sans écraser ses trois fichiers techniques.
+
+ 
+## Reprise et nouvelle tentative CI — 25 décembre 2026, 08h18 (Europe/Paris)
+
+- Tête de `main` au début du cycle : `e14b844ac8ffafb85ef79a3d75bcea77a50b8c78`. Les trois commits immédiatement précédents (`3840b2d`, `2722ec1`, `e14b844`) sont les synchronisations documentaires de 08h00 ; aucun code moteur n'y est modifié.
+- Branche PR #47 : `work/v127-70-lap-integration-qa`, tête vérifiée dans le relevé précédent `78d43ce45cadb4550b95054754eea08514c2a5fd`. Diff confirmé limité à `.github/workflows/v86-dependency-regression.yml`, `V127/f1_incident_physical_context_v127.py` et son test.
+- Le test V127 contient bien le scénario synthétique 70 tours × 18 voitures : 70 contextes, 1 260 lignes physiques et décisions, 18 arrêts planifiés au tour 35, cohérence des snapshots et propagation Safety Car. Ce scénario est présent dans le code ; il n'est pas déclaré exécuté.
+- Nouvelle action : relance des jobs échoués du run `51743104853`, acceptée par GitHub. Le nouvel essai a échoué de nouveau avant démarrage : job `159968529378`, `steps=[]`, aucun runner attribué et aucun log téléchargeable (BlobNotFound). Aucun test Python n'a démarré.
+- Configuration runner confirmée par lecture des deux fichiers : PR #47 = `ubuntu-24.04`, `main` = `ubuntu-latest`. La relance ne résout pas le défaut d'attribution ; aucune cause racine n'est démontrée. Un clone local a également échoué avant récupération des sources, faute de résolution DNS vers github.com dans l'environnement de travail.
+- Aucun changement de code, aucune règle sportive ou valeur validée modifiée. Tâche 55 reste en cours/non validée ; tâches 54 et 56–67 inchangées ; progression fonctionnelle certifiée 71 %, delta +0.
+- Prochaine action : rétablir une exécution avec runner attribué ou une reproduction dans un environnement disposant du dépôt et de l'archive runtime. Ne pas modifier le moteur à l'aveugle, ne pas fusionner PR #47, ne pas activer de service payant.
