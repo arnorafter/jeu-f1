@@ -2489,3 +2489,34 @@ Le workflow actif utilise déjà `ubuntu-24.04`, mais GitHub ne fournit toujours
 
 **Chantier lancé :** synchronisation des preuves et vérification de l'échec pré-runner de la tâche 55.  
 **Étape suivante :** exécution réelle et validation du test 70 tours × 18 voitures ; aucune tâche dépendante ni aucun travail graphique avant cela.
+
+
+## Relevé horaire — 25 décembre 2026, 07h53 (Europe/Paris)
+
+**Progression cumulée : 71 %** · **Gain de cette heure : +0 point certifié**.
+
+Barre segmentée : 🟩 **71 % réalisé** (#00D65A) · 🟦 **tâche 55 en cours / prochaine preuve : exécution effective du test long** (#008CFF) · 🟨 tâches dépendantes non commencées (#FFE600). Aucun nouveau segment orange ou rose : aucune nouvelle difficulté fonctionnelle n'est démontrée.
+
+### Travail réellement effectué
+- Relecture sur `main` des documents `SUIVI/CONTINUITE_INTER_DISCUSSIONS.md`, `SUIVI/AVANCEMENT_HORAIRE.md` et `SUIVI/TABLEAU_MAITRE_COURSE_54_67.md`.
+- Vérification des commits récents ; tête de départ retenue : `2982adc4708e5b4182150ac7c88e021e8ec93171`.
+- Contrôle du workflow V86 sur `main` : `runs-on: ubuntu-latest`. La configuration `ubuntu-24.04` rapportée antérieurement concerne la branche de travail de PR #47, pas le fichier de workflow actuel sur `main`. Aucune modification du runner n'a été faite sans diagnostic.
+- Contrôle de PR #47 : ouverte, en brouillon. Runs `51633851250` et `51633847516` terminés en échec ; leurs jobs ne fournissent aucune étape ni aucun log (`steps=null`, `logs_url=null`). Le test 70 tours × 18 voitures n'a pas de preuve d'exécution.
+- Les trois documents de suivi ont été synchronisés par ajouts append-only. Aucun code moteur ni aucune règle sportive modifiés.
+
+### État par tâche
+- **55 — simulation tour par tour :** en cours, intégration 70 tours × 18 voitures non validée.
+- **54 et 56–67 :** statuts inchangés ; aucune tâche dépendante promue.
+- **Cumul global : 71 %. Delta : +0 point.** Les pourcentages par bloc ne sont pas recalculés sans dénominateurs pondérés exhaustifs.
+
+### Preuves et commits
+- Tête de départ : `2982adc4708e5b4182150ac7c88e021e8ec93171`.
+- PR #47 : https://github.com/arnorafter/jeu-f1/pull/47
+- Workflow V86 sur `main` : https://github.com/arnorafter/jeu-f1/blob/main/.github/workflows/v86-dependency-regression.yml
+- Runs sans étapes/logs : https://github.com/arnorafter/jeu-f1/actions/runs/51633851250 et https://github.com/arnorafter/jeu-f1/actions/runs/51633847516
+
+### Blocage et prochaine action
+Les métadonnées des runs ne permettent pas d'identifier la cause racine de l'échec pré-exécution. L'écart entre le workflow V86 de `main` (`ubuntu-latest`) et la configuration annoncée sur la branche PR (`ubuntu-24.04`) est désormais explicitement documenté ; il faut comparer la configuration réellement utilisée par le run avant toute modification. Ne pas activer de service payant et ne pas changer les règles.
+
+**Chantier lancé :** synchronisation des preuves et clarification de la divergence de configuration CI entre `main` et PR #47.
+**Étape suivante :** obtenir une exécution réelle du test 70 tours × 18 voitures, puis la régression V86 verte avant fusion ou promotion de la tâche 55.
