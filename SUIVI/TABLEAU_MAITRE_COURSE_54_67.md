@@ -120,3 +120,12 @@ Ce document est une vue de synchronisation du tableau maître, pas un remplaceme
 - Dernier run vérifié : [51633851250](https://github.com/arnorafter/jeu-f1/actions/runs/51633851250), conclusion failure avant attribution du runner (`runner_id=0`, `steps=[]`). Le test long n'a pas démarré.
 - **Tâche 55 : reste en cours / non validée.** Aucun statut des tâches 54 et 56–67 n'est modifié. Aucun changement de règle sportive, coefficient, pondération ou visuel.
 - Prochaine preuve de sortie inchangée : exécution effective du test 70 tours × 18 voitures, puis régression V86 verte. Ne pas fusionner PR #47 avant ces preuves.
+
+
+## Synchronisation de preuve — 25 décembre 2026, 07h53 (Europe/Paris)
+
+- Tête de départ de `main` : `2982adc4708e5b4182150ac7c88e021e8ec93171`.
+- Le fichier workflow V86 réellement présent sur `main` utilise `runs-on: ubuntu-latest`. L'indication `ubuntu-24.04` des relevés précédents ne doit pas être attribuée au workflow de `main` : elle concernait la configuration rapportée sur la branche de travail de la PR #47.
+- PR #47 reste ouverte/en brouillon. Run `51633851250` : job terminé en échec, métadonnées sans étapes ni logs (`steps=null`, `logs_url=null`). Run `51633847516` : même constat. Aucun test de 70 tours × 18 voitures n'est considéré comme exécuté.
+- **Tâche 55 : en cours, non validée.** Les statuts logiciels des tâches 54 et 56–67 restent inchangés. Aucun delta fonctionnel n'est certifié.
+- Aucun paramètre sportif, coefficient, pondération ou règle validée modifié. Ne pas fusionner PR #47 avant exécution réelle du test long et régression V86 verte.
