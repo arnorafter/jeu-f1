@@ -164,3 +164,14 @@ Ce document est une vue de synchronisation du tableau maître, pas un remplaceme
 - Deux nouveaux runs ont été créés : `51747870651` (push) et `51747875880` (pull_request). Tous deux échouent avant la première étape ; jobs `159973692783` et `159973708472`, `steps=null`, `logs_url=null`, runner non enregistré. Téléchargement de logs indisponible (BlobNotFound). Le changement de label n'a donc pas corrigé l'incident d'exécution.
 - Cause racine non démontrée ; paramètres d'administration/permissions Actions non accessibles par la connexion. Ne pas répéter des retries identiques ni modifier les droits.
 - **Tâche 55 : en cours/non validée.** Test 70 tours × 18 voitures toujours non exécuté. Progression globale certifiée 71 %, delta +0. Aucun paramètre sportif modifié. PR #47 reste ouverte en brouillon.
+
+
+## Synchronisation de preuve — 25/12/2026 09h04 Europe/Paris
+
+- Tête de départ de `main` : `5808229b3c8faf04d135d0e8a4ecbc06cef513f2`.
+- PR #47 reste ouverte/en brouillon, tête `593879079e35e0ab96623448a052ec929de989f5`. Diff courant : uniquement les deux fichiers V127 (moteur +51/-1 ; tests +154/0). Ces changements ne sont pas présents sur `main`.
+- Runs frais `51747870651` (push) et `51747875880` (pull_request) : jobs `159973692783` et `159973708472`, échec pré-exécution, `runner_id=0`, `steps=[]`. Le test 70 tours × 18 voitures n'a pas démarré.
+- Le workflow V86 de `main` a un déclencheur manuel `workflow_dispatch`, mais aucune action de dispatch n'est exposée par la connexion disponible. Aucune exécution manuelle n'est prétendue.
+- **Tâche 55 : en cours/non validée.** Tâches 54 et 56–67 inchangées. Progression certifiée 71 %, delta +0 point.
+- Aucun code de production, règle sportive, coefficient, pondération ou visuel modifié. Aucune fusion de PR effectuée.
+- Prochaine preuve de sortie : exécuter effectivement le test long, puis la régression V86 complète ; ne corriger que les défauts reproduits.
