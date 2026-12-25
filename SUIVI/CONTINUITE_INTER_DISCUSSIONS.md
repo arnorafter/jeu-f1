@@ -898,3 +898,13 @@ Prochaine étape : contrôler le run V86 50886384825, puis analyser les écarts 
 - Le workflow V86 sur main utilise `ubuntu-latest`, tandis que celui de la PR utilise `ubuntu-24.04`. Le job échoue avant attribution d'un runner ; aucune cause racine n'est démontrée. Le clone local demeure indisponible dans l'environnement de travail (DNS GitHub), et aucun test local n'a été exécuté.
 - Tâche 55 reste en cours/non validée ; tâches 54 et 56–67 inchangées. Progression fonctionnelle certifiée : 71 %, delta +0 point. Aucun code moteur, règle sportive, coefficient, pondération ou visuel modifié. PR non fusionnée.
 - Prochaine action : rétablir un environnement d'exécution non payant avec runner réellement attribué ou dépôt/runtime disponibles localement ; exécuter le test long puis la régression V86. Ensuite seulement, réaligner la branche PR et statuer sur la fusion.
+
+
+## Correction du workflow V86 et nouvelle preuve CI — 25 décembre 2026, 08h31 (Europe/Paris)
+
+- La PR #47 utilisait `ubuntu-24.04`, contrairement au workflow V86 de `main` qui utilise `ubuntu-latest`. Le workflow de la branche PR a été réaligné sur le runner de référence, sans toucher au moteur ni aux règles : commit `593879079e35e0ab96623448a052ec929de989f5`.
+- Cette modification a déclenché deux exécutions (événements push et pull_request) : runs `51747870651` et `51747875880`. Les deux ont échoué en quelques secondes avant la première étape. Le job `159973692783` / `159973708472` expose `steps=null`, `logs_url=null`, sans runner enregistré ; la récupération des logs renvoie BlobNotFound. Le réalignement du label n'a donc pas résolu le blocage.
+- Le workflow est actif sur GitHub. Les paramètres de permission Actions du dépôt ne sont pas lisibles avec les accès disponibles ; ne pas prétendre avoir identifié la cause racine. Aucune nouvelle relance identique.
+- Le dernier commit de `main` avant ce relevé reste `9b2b5df78cd06966b00294958c8eec504b3f3ff3`. La branche PR a avancé à `593879079e35e0ab96623448a052ec929de989f5` ; PR #47 toujours ouverte en brouillon.
+- Le test 70 tours × 18 voitures n'a toujours pas été exécuté. Tâche 55 en cours/non validée ; progression fonctionnelle 71 %, delta +0. Aucun changement de code moteur, de règle sportive, coefficient, pondération ou visuel. Aucun service payant activé.
+- Suite : obtenir un runner effectif ou un environnement local avec dépôt et runtime. Une action sur les paramètres Actions/quotas du dépôt nécessiterait l'accès administrateur GitHub du propriétaire ; ne pas contourner ni modifier les permissions sans autorisation.
