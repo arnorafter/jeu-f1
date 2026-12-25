@@ -93,7 +93,12 @@ def run_incident_driven_race_v127(
     if not callable(incident_source) or not callable(safety_car_policy):
         raise TypeError("V127 requires callable incident_source and safety_car_policy")
 
-    known_car_ids = {car.car_id for car in cars}
+    car_ids = [car.car_id for car in cars]
+    if any(not isinstance(car_id, str) or not car_id.strip() for car_id in car_ids):
+        raise ValueError("V127 race car IDs must be non-empty strings")
+    if len(set(car_ids)) != len(car_ids):
+        raise ValueError("V127 race car IDs must be unique")
+    known_car_ids = set(car_ids)
     contexts: list[RaceLapContextV127] = []
     frames: list[IncidentFrameV127] = []
     decisions: list[SafetyCarDecisionRecordV127] = []
