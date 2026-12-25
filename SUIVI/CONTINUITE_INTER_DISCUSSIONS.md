@@ -865,3 +865,14 @@ Prochaine étape : contrôler le run V86 50886384825, puis analyser les écarts 
 - Tâche 55 reste en cours/non validée ; tâches 54 et 56–67 inchangées. Progression fonctionnelle certifiée : 71 %, delta +0 point. Aucune règle sportive, aucun coefficient, aucune pondération et aucun graphisme modifiés.
 - Le blocage reste l'absence de preuve d'exécution CI, sans cause racine démontrée par les métadonnées disponibles. Ne pas fusionner la PR #47 ni promouvoir la tâche 55 sans test long exécuté et régression V86 verte.
 - Prochaine action : rétablir une exécution réelle du workflow V86 sur la PR #47 (en commençant par comparer sa configuration effective au workflow de `main`), puis corriger uniquement les erreurs reproduites.
+
+
+## Synchronisation inter-discussions — 25 décembre 2026, 08h00 (Europe/Paris)
+
+- Tête de main vérifiée au début du cycle : da4e9e6fb30275b168e6363e4701b5f2ffd0fc59. Les trois commits immédiatement précédents publient les mises à jour des documents canoniques ; aucune modification moteur n'est identifiée dans ces commits.
+- PR #47 relue : ouverte, en brouillon, tête 78d43ce45cadb4550b95054754eea08514c2a5fd, base enregistrée 7b4390cff37f31027c46ff374dc6dfff5490a0fb, état mergeable annoncé par GitHub. Le diff PR reste limité au workflow V86, au module V127 et à son test.
+- Comparaison fraîche : depuis la base de PR, main a avancé de 33 commits portant uniquement sur les trois documents de suivi. La branche PR et main sont divergentes ; la PR est en retard de 39 commits par rapport à la tête actuelle de main. Les modifications documentaires de main ne chevauchent pas les trois fichiers techniques de la PR. Aucun rebase/merge n'est effectué dans ce relevé afin de ne pas réécrire la branche de travail sans nécessité.
+- Nouveau run PR 51743104853, commit testé 78d43ce45cadb4550b95054754eea08514c2a5fd, job 159958430193 : échec après environ 2 secondes, runner_id=0, runner_name vide, steps=[], labels ubuntu-24.04. Les logs restent indisponibles (réponse BlobNotFound). Aucun test pytest n'a démarré.
+- Distinction confirmée : le workflow de main utilise ubuntu-latest ; le workflow modifié dans la PR utilise ubuntu-24.04. Le nouvel échec pré-runner sur la PR persiste malgré ce changement de label ; aucune cause racine supplémentaire n'est démontrée.
+- Tâche 55 reste en cours/non validée ; tâches 54 et 56–67 inchangées. Progression fonctionnelle certifiée : 71 %, delta +0 point. Aucune règle sportive, aucun coefficient, aucune pondération ni aucun visuel modifiés.
+- Prochaine action : obtenir un runner réellement attribué ou une reproduction locale complète avec l'archive runtime, puis exécuter le test 70 tours × 18 voitures et la régression V86. Avant fusion, réaligner la branche PR avec la tête courante de main sans écraser ses trois fichiers techniques.
