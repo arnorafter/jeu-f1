@@ -3561,3 +3561,16 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Service Render `jeu-f1-manager-j9um` (offre Free, région Frankfurt, branche `main`) : déploiement du commit `7ff5468744666da2e0c27171bae2031bc566b7d7` confirmé `live` après build, y compris le sync Blueprint.
 - La régression post-fusion du commit V261 a également réussi : **500 tests réussis, 1 ignoré et 5 sous-tests réussis** ; audit GPS/V198 réussi.
 - Aucun changement de plan payant ni dépense n'a été demandé ou appliqué.
+
+
+## V264 — inventaire détaillé des entrées de création de saison — 26 décembre 2026
+
+- PR [#127](https://github.com/arnorafter/jeu-f1/pull/127), branche `feature/v264-v117-input-manifest`.
+- Nouveau rapport champ par champ du contrat V117 : 6 champs pour chacun des 18 pilotes et 8 champs pour chacun des 18 GP.
+- La page Nouvelle partie affiche maintenant la provenance et le statut des entrées : disponibles, calculables au lancement, ou bloquées par l'absence de source/règle approuvée.
+- **198 occurrences de champs restent à résoudre.** Aucun chrono, carburant, nombre de tours, météo, compétence d'équipe, stratégie ou effet Safety Car n'est rempli par une valeur de démonstration.
+- L'API GET `/api/new-game/input-manifest`, les tests V264, le workflow V86 et la compilation Render ont été ajoutés/mis à jour.
+- Run V86 [52018998691](https://github.com/arnorafter/jeu-f1/actions/runs/52018998691) en cours ; ne pas annoncer la validation avant son résultat final.
+- PR #127 ouverte, non fusionnée. Avancement global inchangé ; aucune règle sportive ou calibration modifiée.
+- La livraison V263 STOP/RELEASE est validée en CI (502 réussis, 1 ignoré, 5 sous-tests ; audit GPS réussi) dans la PR #126, qui reste également ouverte et non fusionnée.
+
