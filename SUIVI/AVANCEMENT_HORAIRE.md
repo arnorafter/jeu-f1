@@ -2742,3 +2742,14 @@ Le runner GitHub n'est pas attribué aux deux exécutions PR. La prochaine preuv
 - **Livrable :** diagnostic confirmé et suivi synchronisé ; aucun code moteur ni règle sportive modifiés.
 - **Avancement :** 76 %, delta +0 point. Tâche 56 toujours partielle ; ne pas passer à la tâche 57.
 - **Prochaine étape nécessaire :** obtenir/valider une source de télémétrie de course synchronisée et les paramètres physiques intra-tour approuvés, puis développer le producteur et valider empiriquement les fenêtres. Aucun service payant ni donnée fabriquée.
+
+
+## 26/12/2026 09h30 — Tâche 56 : V189 intégré, V190 en collecte
+
+- V189 fusionné sur `main` : PR #49, commit `c90121d442306bcc9790ebee2d33df237b80c2eb`. Collecte OpenF1 2024 : 16 sessions sur 18 cibles ; Hockenheim et Nürburgring non couverts. Workflow `51921398734` vert, 5 tests passés, artefact complet téléversé.
+- V190 créé sur branche `work/v190-overtake-telemetry-correlation`, PR brouillon #50. Il prélève les trois premiers événements par circuit et récupère position, location et car_data pour les deux pilotes dans une fenêtre technique ±3 s, plus pit et Race Control. Cette fenêtre n'est pas un seuil de validation.
+- Tests V190 : 6 passés sur le run `51921943826`. La collecte réelle 2024 est toujours en cours au relevé ; ne pas annoncer son succès avant le statut final et la présence de l'artefact.
+- Aucun événement n'est promu en dépassement confirmé : location n'indique pas le placement latéral et les changements de classement peuvent provenir des stands/pénalités. V92 reste verrouillé par V188.
+- Travail lancé dans ce cycle : V189 fusionné et testé ; V190 livré en PR avec collecte télémétrique réelle en cours. Aucun paramètre sportif touché.
+- Avancement global : 76 %, delta +0 point. Tâche 56 partielle ; tâche 57 non démarrée.
+- Prochaine action : vérifier le run V190, puis analyser la couverture et définir les preuves géométriques manquantes avant toute calibration.
