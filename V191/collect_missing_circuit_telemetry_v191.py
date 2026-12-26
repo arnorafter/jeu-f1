@@ -22,7 +22,7 @@ REQUEST_GAP_SECONDS = 1.1
 TARGETS = {
     "Germany Hockenheim": {
         "year": 2019, "round": 11, "event": "German Grand Prix",
-        "expected_circuit_id": "hockenheim",
+        "expected_circuit_id": "hockenheimring",
     },
     "Germany Nürburgring": {
         "year": 2020, "round": 11, "event": "Eifel Grand Prix",
