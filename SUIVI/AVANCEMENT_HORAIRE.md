@@ -3380,3 +3380,12 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Vérification post-fusion : les modules et le workflow V244 sont présents sur `main`. Les empreintes des trois JSON V238/V239/V240 sont identiques à celles relevées avant V244 ; les archives n'ont pas été modifiées.
 - Les valeurs moteur dans les tests sont synthétiques et réservées aux tests. Aucun fichier de calibration moteur réel n'a été ajouté. Le calcul réel reste bloqué tant que les 216 cibles n'ont pas été calibrées et approuvées.
 - Avancement global maintenu à **76 %**, delta **+0 pt** : la lecture des vrais optima partagés est maintenant raccordée au résolveur, mais la calibration moteur et l'intégration finale dans les écrans et le moteur de course restent à faire.
+
+
+## Fusion V245 — état de disponibilité des réglages visible dans l'application — 26 décembre 2026
+
+- PR [#111](https://github.com/arnorafter/jeu-f1/pull/111) fusionnée dans `main` ; commit [cf3fdf0e](https://github.com/arnorafter/jeu-f1/commit/cf3fdf0ec91c68c09497146de7c1d2355c390bd2).
+- La batterie générale de la PR a terminé avec succès : run [51997882321](https://github.com/arnorafter/jeu-f1/actions/runs/51997882321), **412 tests réussis, 1 ignoré et 5 sous-tests réussis**. Le journal confirme le test HTTP réel de `/api/new-game/setup-optima-status` et la batterie moteur complète.
+- Vérification après fusion : le module V245, le service API et l'écran de nouvelle partie sont présents sur `main`. Le workflow post-fusion n'a pas produit de run associé au commit de fusion dans la consultation effectuée ; le succès certifié est celui de la PR avant fusion.
+- L'écran peut désormais afficher le statut des réglages sans révéler les optima : 324 cibles communes chargées, 216 cibles moteur distinctes attendues, calcul bloqué tant que leur calibration n'est pas approuvée.
+- Avancement global maintenu à **76 %**, delta **+0 pt** : la visibilité du blocage est meilleure, mais les optima moteur et leur raccordement au calcul de course restent à terminer.
