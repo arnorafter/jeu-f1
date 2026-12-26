@@ -29,6 +29,6 @@ def build_engine_session_targets_v251(snapshots: dict[str, dict[str, Any]]) -> d
     return {
         "version":"V251_ENGINE_SESSION_CALIBRATION","season":2027,
         "unit":"setup_points_0_100",
-        "calibration_rule":"engine_race_mode retains its source target in RACE and is 7 points lower in QUALIFYING; engine_qualifying_mode retains its source target in QUALIFYING and is 7 points lower in RACE.",
+        "calibration_rule":"engine_race_mode retains the dry/wet/soaked source target in RACE and is 7 points lower in QUALIFYING; engine_qualifying_mode retains its source target in QUALIFYING and is 7 points lower in RACE.",
         "source_snapshots":expected,"records":records,
     }
