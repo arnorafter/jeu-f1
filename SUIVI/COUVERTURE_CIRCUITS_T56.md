@@ -61,3 +61,10 @@ Cette table garantit qu'aucun circuit n'est oublié dans le périmètre ; elle n
 - V194, run [51931731435](https://github.com/arnorafter/jeu-f1/actions/runs/51931731435), artefact [17905727310](https://github.com/arnorafter/jeu-f1/actions/runs/51931731435/artifacts/17905727310) : 31 écarts longitudinaux comparés à l'heure des candidats ; 12 événements sans géométrie et 5 sans tour apparié. Les 31 paires utilisent un horodatage commun exact.
 - V195, run [51932125806](https://github.com/arnorafter/jeu-f1/actions/runs/51932125806), artefact [17905412907](https://github.com/arnorafter/jeu-f1/actions/runs/51932125806/artifacts/17905412907) : 31 candidats encadrés par des échantillons communs avant/après ; 30 sans changement de signe, 1 positif vers négatif, 0 négatif vers positif. Aucun dépassement confirmé.
 - Ces résultats restent longitudinaux et diagnostiques ; ils ne renseignent pas la position latérale. La tâche 56 n'est pas terminée.
+
+
+## Actualisation V196 / V197 — 26 décembre 2026
+
+- V196, run [51932792219](https://github.com/arnorafter/jeu-f1/actions/runs/51932792219), artefact [17905852727](https://github.com/arnorafter/jeu-f1/actions/runs/51932792219/artifacts/17905852727) : 48 candidats joints au contexte stands/Race Control ; arrêts et messages sont conservés avec offsets temporels exacts, sans seuil de proximité.
+- V197, run [51933177372](https://github.com/arnorafter/jeu-f1/actions/runs/51933177372), artefact [17906073910](https://github.com/arnorafter/jeu-f1/actions/runs/51933177372/artifacts/17906073910) : 48/48 snapshots de position communs au timestamp candidat ; 7 ont un snapshot commun suivant, avec 5 inversions de rang et 2 rangs inchangés. 41 n'ont pas de snapshot postérieur commun dans la capture.
+- Le recoupement GPS/positions donne 1 concordance, 2 désaccords et 2 événements non comparables. Aucun dépassement confirmé ; aucun des 18 circuits n'est retiré du périmètre.
