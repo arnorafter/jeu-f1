@@ -86,6 +86,22 @@ class V111WebServiceTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "non-finite elapsed time"):
             service.validate_dashboard(invalid)
 
+    def test_live_race_route_serves_dedicated_screen(self):
+        with urlopen(self.base + "/race") as response:
+            html = response.read().decode("utf-8")
+            self.assertEqual(response.status, 200)
+            self.assertIn("Grand Prix en direct", html)
+            self.assertIn("/api/race/session", html)
+            self.assertIn("Ingénieur de course", html)
+            self.assertIn("Appliquer le moteur", html)
+            self.assertIn("STOP et RELEASE", html)
+
+    def test_unknown_live_race_session_returns_404(self):
+        with self.assertRaises(HTTPError) as caught:
+            urlopen(self.base + "/api/race/session/missing-session")
+        self.assertEqual(caught.exception.code, 404)
+        self.assertEqual(json.loads(caught.exception.read())["error"], "unknown_race_session")
+
     def test_new_game_route_serves_configuration_screen(self):
         with urlopen(self.base + "/new-game") as response:
             html = response.read().decode("utf-8")
