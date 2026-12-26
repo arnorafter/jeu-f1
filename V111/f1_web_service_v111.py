@@ -126,7 +126,7 @@ class F1Handler(SimpleHTTPRequestHandler):
             except (UnicodeDecodeError, json.JSONDecodeError, TypeError, ValueError) as error:
                 return self._json(400, {"error": "invalid_race_request", "message": str(error)})
             return self._json(200, result)
-        if path not in ("/api/new-game/seeds", "/api/new-game/validate", "/api/new-game/validate-engine-inputs", "/api/new-game/validate-dynamic-season-inputs", "/api/new-game/free-practice/plan", "/api/new-game/ai-practice/plan", "/api/new-game/tyre-window", "/api/new-game/run-season"):
+        if path not in ("/api/new-game/seeds", "/api/new-game/validate", "/api/new-game/validate-engine-inputs", "/api/new-game/validate-dynamic-season-inputs", "/api/new-game/free-practice/plan", "/api/new-game/free-practice/session", "/api/new-game/free-practice/classification", "/api/new-game/ai-practice/plan", "/api/new-game/tyre-window", "/api/new-game/run-season"):
             return self._json(404, {"error": "not_found"})
         try:
             length = int(self.headers.get("Content-Length", "0"))
@@ -169,6 +169,18 @@ class F1Handler(SimpleHTTPRequestHandler):
                 )
                 from V246.practice_race_setup_bridge_v246 import attach_practice_race_setup_status_v246
                 result = attach_practice_race_setup_status_v246(result)
+            elif path == "/api/new-game/free-practice/session":
+                if not isinstance(payload, dict) or payload.get("schema_version") != 1:
+                    raise ValueError("Unsupported free-practice session schema")
+                from V266.free_practice_session_v266 import validate_practice_sessions_v266
+                result = validate_practice_sessions_v266(payload.get("sessions"))
+            elif path == "/api/new-game/free-practice/classification":
+                if not isinstance(payload, dict) or payload.get("schema_version") != 1:
+                    raise ValueError("Unsupported free-practice classification schema")
+                from V266.free_practice_session_v266 import build_public_practice_classification_v266
+                result = build_public_practice_classification_v266(
+                    payload.get("rows"), payload.get("session"),
+                )
             elif path == "/api/new-game/ai-practice/plan":
                 if not isinstance(payload, dict) or payload.get("schema_version") != 1:
                     raise ValueError("Unsupported opponent practice plan schema")
