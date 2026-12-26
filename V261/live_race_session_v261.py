@@ -135,7 +135,10 @@ def _build_live_state(session: _Session, lap: int, standings, ledger, pits, conf
         "pit_lane_loss_s": config.pit_lane_loss_s,
         "stint_history": [{
             "lap": event.lap, "compound_before": event.compound_before,
-            "compound_fitted": event.compound_fitted, "total_loss_s": event.total_loss_s,
+            "compound_fitted": event.compound_fitted,
+            "pit_lane_loss_s": event.pit_lane_loss_s,
+            "tyre_change_s": event.tyre_change_s,
+            "total_loss_s": event.total_loss_s,
         } for event in pits if event.car_id == session.player_car_id],
         "rival_pit_stops": [{
             "lap": event.lap, "driver": event.driver, "team": event.team,
