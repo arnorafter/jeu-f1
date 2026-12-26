@@ -2822,3 +2822,19 @@ Le runner GitHub n'est pas attribué aux deux exécutions PR. La prochaine preuv
 - Travail de ce passage : inspection réelle des artefacts V197 et V195 ; vérification du désaccord des deux cas ; revue du code V198 et de son workflow ; PR rendue prête pour revue ; relevé append-only ajouté sur la branche V198.
 - Avancement global maintenu à 76 %, delta +0 point. Tâche 56 toujours partielle ; tâche 57 non démarrée. Aucun coefficient, règle, pondération ou calendrier modifié.
 - Prochaine action : vérifier le déclenchement CI V198, corriger toute régression, inspecter l'artefact pointwise pour Australie 20/23 et Abu Dhabi 63/10, puis mettre à jour le suivi avec les résultats réellement observés.
+
+
+## Clôture de l'audit V198 — 26 décembre 2026, 11h24 Europe/Paris
+
+- V198 a été complété par la mesure explicite du décalage temporel signé et absolu entre les échantillons GPS retenus pour les deux pilotes. Le test unitaire correspondant est inclus.
+- PR #59 : https://github.com/arnorafter/jeu-f1/pull/59. Branche `work/v198-position-gps-pointwise-audit`, toujours distincte de main à l'heure de ce relevé.
+- CI V198 : run **51933897986**, conclusion success. Étapes toutes vertes : installation, **3 tests unitaires**, téléchargement des artefacts V190/V192, audit point par point, téléversement de l'artefact **17906527073**.
+- Régression V86 élargie : run **51933898029**, conclusion success, **337 tests passed, 1 skipped**. Le job a aussi exécuté les téléchargements V190/V192 et l'audit V198 ; artefact V198 produit.
+- Résultat V198 inspecté : 18 circuits, 48 candidats conservés ; 31 candidats comparables avec les géométries V141, 12 sans centerline et 5 sans correspondance de tour. 35 comparaisons point par point : 23 accords, 12 désaccords. 0 dépassement confirmé.
+- Les 35 paires GPS comparées utilisent le même timestamp entre les deux pilotes (skew relatif max 0,000 s). Le décalage individuel GPS/snapshot de position atteint 0,187 s. Ce constat ne résout pas la différence de timestamp entre le flux de classement et le GPS.
+- Australie 20/23 : au timestamp candidat, rang attaquant devant mais GPS défenseur devant (échantillon GPS à -0,088 s ; écart -2,934 m). Au snapshot suivant à +0,388 s, rang et GPS indiquent défenseur devant (GPS à -0,016 s ; écart -4,281 m).
+- Abu Dhabi 63/10 : au timestamp candidat, rang et GPS indiquent attaquant devant (GPS à -0,012 s ; +1,272 m). Au snapshot suivant à +0,047 s, le rang s'inverse, mais le GPS disponible reste l'échantillon de -0,059 s ; aucune preuve GPS postérieure n'est disponible pour ce changement.
+- La revue ne permet toujours pas d'inférer le placement latéral ni de distinguer de façon certaine un dépassement en piste d'un changement de classement dû à une autre cause. Tous les candidats restent non confirmés. Aucune règle, seuil, fenêtre, coefficient, pondération ou donnée sportive validée n'a été modifié.
+- Travail réalisé dans ce passage : revue des artefacts V197/V195 ; renforcement V198 sur le skew temporel des paires GPS ; intégration V198 à la régression V86 existante pour déclencher une CI applicable à la PR ; PR #59 rendue prête pour revue ; tests et audit réels exécutés avec succès ; résultats V198 documentés dans `V198/README_V198.md` et dans le présent suivi.
+- Avancement global maintenu à **76 %**, delta **+0 point** : le diagnostic de la tâche 56 est amélioré, mais les critères empiriques permettant de confirmer un dépassement ne sont toujours pas établis. Tâche 56 partielle ; tâche 57 non démarrée.
+- Prochaine action : examiner la provenance et le timing des événements de classement face aux flux GPS, puis chercher une preuve latérale indépendante ou une source de positions suffisamment dense. Ne pas promouvoir les 12 désaccords ni les autres candidats automatiquement.
