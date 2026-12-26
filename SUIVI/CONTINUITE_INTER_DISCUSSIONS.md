@@ -1404,3 +1404,17 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Limites restantes : sessions mémoire non persistantes, course sèche uniquement, animation de stand STOP/RELEASE et caméras/animation continue non raccordées. Aucun optimum, coefficient ou paramètre sportif n'a été changé.
 - Le tableau `SUIVI/AVANCEMENT_HORAIRE.md` porte le relevé détaillé. Avancement global maintenu à 81 %, delta +0 pt.
 
+
+
+
+## Reprise — V262 validation et V263 arrêt au stand interactif — 26 décembre 2026
+
+- PR [#125](https://github.com/arnorafter/jeu-f1/pull/125), V262 — séparation affichée entre perte de voie des stands et changement de pneus : le correctif du snapshot final est sur la branche `feature/v262-pit-stop-time-breakdown`. La régression générale [run 52017616501](https://github.com/arnorafter/jeu-f1/actions/runs/52017616501) est terminée avec succès : étape intégrée réussie, audit GPS V198 réussi et artefact publié. La PR reste ouverte et non fusionnée ; ne pas la déclarer intégrée à main.
+- Le test ayant échoué avant le correctif vérifiait un arrêt du dernier tour : l'historique des stands n'était pas reconstruit dans le snapshot final. Le correctif reconstruit le snapshot terminal à partir du classement officiel, du registre physique et des événements de stand. Il ne modifie aucun temps ni coefficient.
+- Nouvelle branche additive `feature/v263-live-pit-stop-controls`, PR [#126](https://github.com/arnorafter/jeu-f1/pull/126), basée sur main au SHA `15bdc4fe950050c7b6a9a05c01a831fa513533d3`.
+- V263 ajoute un callback facultatif à V101 : à l'arrivée réelle du pilote dans la zone de stand, le moteur attend STOP ; après le changement de pneus, le signal mécanicien rend RELEASE disponible ; le moteur ne reprend qu'après ce clic.
+- La perte de voie des stands et le changement de pneus restent calculés par le modèle existant et sont ajoutés une seule fois au chrono. L'attente des clics ne rajoute aucune durée simulée. Les arrêts des autres voitures gardent leur fonctionnement automatique. Sans callback, le comportement historique de V101 reste inchangé.
+- L'écran `/race` expose les boutons STOP et RELEASE uniquement dans leur phase autorisée. L'API ajoute l'action de stand ; le test V263 vérifie une course réelle à 18 voitures et le rejet d'un RELEASE prématuré.
+- Le workflow V86 a été étendu pour exécuter le test V263. Run push [52018055636](https://github.com/arnorafter/jeu-f1/actions/runs/52018055636) lancé ; résultat final à confirmer. PR #126 ouverte, non fusionnée.
+- Aucun barème, coefficient, calendrier, optimum caché, règle sportive ou résultat historique n'a été modifié. Ne pas augmenter le pourcentage global avant réussite CI, revue et intégration effective.
+- Prochaine action : examiner les résultats CI V263, corriger toute régression, puis poursuivre le raccordement du formulaire Nouvelle partie au contrat V117. Les entrées encore non validées ne doivent jamais être remplacées par des valeurs inventées.
