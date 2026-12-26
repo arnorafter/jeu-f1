@@ -308,3 +308,15 @@ PR #48 fusionnée sur `main` (`7e5cceaf9f9c01166c4f13ffe08e690cca186a69`). V164 
 - Audit V198 : 48/48 snapshots de position communs à l'horodatage candidat ; 35 comparaisons position/GPS possibles, 23 accords, 12 désaccords ; aucun dépassement confirmé.
 - Avancement global maintenu à 76 %, delta +0 point. Tâche 56 partielle ; tâche 57 non démarrée. Aucun coefficient ou règlement sportif modifié.
 - Prochaine action : traiter les 12 désaccords comme ambigus et investiguer la précision temporelle et géométrique avant toute utilisation pour le moteur.
+
+
+## Complément d'audit tâche 56 — V198 à V200 — 26 décembre 2026
+
+Les versions V198, V199 et V200 ajoutent des diagnostics sur les flux historiques ; elles ne livrent pas encore le producteur natif intra-tour du moteur.
+
+- V198 compare 35 snapshots de position et GPS : 23 accords, 12 désaccords.
+- V199 encadre les snapshots par les horodatages GPS communs : 23 accords, 11 désaccords stables, 1 bracket traversant un changement d'ordre longitudinal.
+- V200 mesure la résolution temporelle : largeur des 35 brackets, médiane 0,320 s, P95 0,440 s, min 0,160 s, max 0,440 s. Les distributions d'accords et de désaccords se chevauchent ; aucun seuil temporel ne peut être retenu.
+- CI V200 pré-fusion : run 51935454018 success, 5 tests unitaires, artefact 17907630182. PR #61 fusionnée sur main, commit 87da429f45c740643524bf2233bd13c1410da894.
+- Ces audits ne fournissent pas de position latérale fiable ni de preuve suffisante pour confirmer un dépassement. Aucun candidat n'est promu ; aucun coefficient/règle sportive modifié.
+- Statut tâche 56 inchangé : partiel. Le producteur natif de snapshots intra-tour V86/V101 reste le chantier structurant ; il doit s'appuyer sur des règles déjà approuvées et une télémétrie synchronisée, sans interpolation ni coefficient inventé.
