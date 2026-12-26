@@ -82,6 +82,11 @@ class LivePitStopV263Tests(unittest.TestCase):
         deadline = time.time() + 8
         state = get_live_race_v261(sid)
         while state["status"] in ("starting", "running") and time.time() < deadline:
+            pit = (state["snapshot"].get("pit_interaction") or {})
+            if pit.get("waiting_for") == "STOP":
+                press_pit_action_v263(sid, "STOP")
+            elif pit.get("waiting_for") == "RELEASE":
+                press_pit_action_v263(sid, "RELEASE")
             time.sleep(0.03)
             state = get_live_race_v261(sid)
         self.assertEqual(state["status"], "completed", state["error"])
