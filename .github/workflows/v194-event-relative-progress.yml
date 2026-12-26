@@ -1,0 +1,42 @@
+name: V194 event relative progress diagnostics
+on:
+  pull_request:
+    paths:
+      - "V194/**"
+      - ".github/workflows/v194-event-relative-progress.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: v194-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: python -m pip install numpy scipy pytest
+      - name: Unit tests
+        run: PYTHONPATH=. pytest -q V194/test_compare_event_relative_progress_v194.py
+      - name: Download verified V192 evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 51929022085 --repo "$GITHUB_REPOSITORY" \
+            --name v192-full-lap-overtake-telemetry-2024 --dir V192
+          test -s V192/full_lap_overtake_telemetry_v192.json
+      - name: Compare event-time longitudinal progress
+        run: python -m V194.compare_event_relative_progress_v194 --v192 V192/full_lap_overtake_telemetry_v192.json
+      - name: Upload event diagnostics
+        uses: actions/upload-artifact@v4
+        with:
+          name: v194-event-relative-progress-diagnostics
+          path: V194/event_relative_progress_v194.json
+          if-no-files-found: error
+          retention-days: 30
