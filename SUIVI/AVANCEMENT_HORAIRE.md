@@ -2984,3 +2984,12 @@ Le runner GitHub n'est pas attribué aux deux exécutions PR. La prochaine preuv
 - Le README V205 existant a été conservé intégralement ; l'analyse de phase de départ a été ajoutée à sa suite. Le diff final de la PR #68 est additif : **6 fichiers, 467 ajouts, 0 suppression** au dernier contrôle.
 - Après les tests verts sur `e8321527fc06684bd7211c23e077eaa598f9ef99`, les commits suivants ont porté uniquement sur la correction de médiane documentaire, la conservation additive du README et le présent suivi. Aucun code exécuté par les tests n'a changé après le commit testé.
 - Tête de branche PR au moment de cet addendum : `630a118662b2f8d299a949995519d3fa76cf96d8`. `main` reste sur `c1f691138a1cf90a8d7622525dfbc6b3da1275c4` tant que la PR n'est pas fusionnée.
+
+
+### Rectificatif append-only — fusion V205 phase de départ
+
+- Rectificatif au statut provisoire inscrit dans l'addendum précédent : la PR [#68](https://github.com/arnorafter/jeu-f1/pull/68) a depuis été **fusionnée** sur `main`.
+- Commit de fusion vérifié : `c03da0216ca88856464f21fa45645f15fcc40dba`. Le commit précédent `c1f691138a1cf90a8d7622525dfbc6b3da1275c4` n'est plus la tête de `main`.
+- La PR finale conserve le README V205 initial et ajoute le complément de phase de départ. Le diff annoncé par GitHub avant fusion était de 6 fichiers, 467 ajouts et 0 suppression.
+- Les preuves CI restent celles du commit de code `e8321527fc06684bd7211c23e077eaa598f9ef99` : V205 phase de départ 6/6, V205 forensics 5/5, workflow combiné V204/V205 vert. Les commits postérieurs à ce commit de test n'ont modifié que la documentation et le suivi.
+- Aucun changement de règle sportive, coefficient, pondération, calibration ou calendrier. Progression maintenue à 76 %, delta +0 point.
