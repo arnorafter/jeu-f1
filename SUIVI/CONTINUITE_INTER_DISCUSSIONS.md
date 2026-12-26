@@ -1142,3 +1142,16 @@ Prochaine étape : contrôler le run V86 50886384825, puis analyser les écarts 
 - Le workflow V203 ne se déclenche pas sur push ; aucun run post-fusion distinct n'est revendiqué.
 - Avancement global maintenu à 76 %, delta +0 point ; tâche 56 partielle ; tâche 57 non démarrée.
 - Suite : recouper ces distances avec les rangs aux timestamps enregistrés et documenter la quantification/incertitude de la source avant toute conclusion sur un dépassement.
+
+
+## Reprise tâche 56 — V204 fusionné — 26 décembre 2026
+
+- V204 PR #65 fusionnée par squash sur `main` : commit `e6a7e1999045976784f2da768779a3eb6a3e1976`.
+- CI pré-fusion sur la tête finale : run `51937685237`, conclusion success ; 5 tests unitaires ; téléchargements V190/V192 vérifiés ; audit complet ; artefact V204 `17908451180`.
+- 48/48 candidats ont un snapshot de position commun à l'horodatage exact de l'événement. 7/48 ont un snapshot commun suivant : 5 changements d'ordre en faveur du défenseur, 2 ordres inchangés ; 41 n'ont pas de snapshot postérieur.
+- Les 5 changements sont : Bahreïn 4/11 (+1,894 s), Japon 44/81 (+0,035 s, GPS absent), Australie 20/23 (+0,388 s), Espagne 55/44 (+2,643 s), Abu Dhabi 63/10 (+0,047 s).
+- 43 événements disposent d'un bracket GPS autour du snapshot candidat (86 distances : médiane 6,903 m, min 0, max 41,348 m). Six des sept événements avec snapshot suivant ont un bracket GPS (12 distances : médiane 6,700 m, min 0, max 29,611 m).
+- Ces changements de rang et distances point-à-point restent des indices séparés, non une preuve de dépassement en piste. Aucun seuil, interpolation ou paramètre sportif modifié.
+- Le workflow V204 ne se déclenche pas sur push ; aucun run post-fusion distinct n'est revendiqué. La CI PR pré-fusion est la preuve de validation.
+- Avancement global maintenu à 76 %, delta +0 point ; tâche 56 partielle ; tâche 57 non démarrée.
+- Suite : examiner individuellement les cinq changements de rang avec la chronologie GPS/position et les sources de contexte, sans automatiser leur confirmation.
