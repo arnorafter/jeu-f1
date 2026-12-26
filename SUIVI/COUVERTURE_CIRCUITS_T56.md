@@ -68,3 +68,10 @@ Cette table garantit qu'aucun circuit n'est oublié dans le périmètre ; elle n
 - V196, run [51932792219](https://github.com/arnorafter/jeu-f1/actions/runs/51932792219), artefact [17905852727](https://github.com/arnorafter/jeu-f1/actions/runs/51932792219/artifacts/17905852727) : 48 candidats joints au contexte stands/Race Control ; arrêts et messages sont conservés avec offsets temporels exacts, sans seuil de proximité.
 - V197, run [51933177372](https://github.com/arnorafter/jeu-f1/actions/runs/51933177372), artefact [17906073910](https://github.com/arnorafter/jeu-f1/actions/runs/51933177372/artifacts/17906073910) : 48/48 snapshots de position communs au timestamp candidat ; 7 ont un snapshot commun suivant, avec 5 inversions de rang et 2 rangs inchangés. 41 n'ont pas de snapshot postérieur commun dans la capture.
 - Le recoupement GPS/positions donne 1 concordance, 2 désaccords et 2 événements non comparables. Aucun dépassement confirmé ; aucun des 18 circuits n'est retiré du périmètre.
+
+
+## V198 post-fusion — 26 décembre 2026
+
+- PR [#59](https://github.com/arnorafter/jeu-f1/pull/59) fusionnée sur main, commit c270f726d00c14ae012e613cbea3133cd099d66e.
+- Régression V86 post-fusion [run 51934165374](https://github.com/arnorafter/jeu-f1/actions/runs/51934165374) : succès, 337 passed / 1 skipped. Artefact [17906678026](https://github.com/arnorafter/jeu-f1/actions/runs/51934165374/artifacts/17906678026).
+- 48 snapshots exacts au timestamp candidat ; 35 comparaisons GPS/rang, 23 accords et 12 désaccords. Ces résultats restent diagnostiques ; aucun dépassement n'est confirmé.
