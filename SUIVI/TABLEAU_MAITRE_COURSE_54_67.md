@@ -412,3 +412,14 @@ V205 ajoute une expertise ciblée des cinq changements de rang relevés par V204
 - Le module enregistre les cinq feux, l'extinction observée, le délai variable, le statut déclaré du tour de formation et les mouvements des 18 voitures. Il détecte l'anticipation stricte avant extinction et mesure les réactions positives sans les classer.
 - Aucun seuil de réaction, délai, pénalité, bonus ou probabilité d'incident ajouté. Les événements manquants restent manquants. Les tests utilisent des fixtures synthétiques.
 - Tâche 54 reste partielle ; avancement global 76 %, delta +0 point. Les règles numériques manquantes doivent être retrouvées ou validées explicitement. La tâche 56 reste ensuite dans l'ordre de reprise ; tâche 57 non démarrée.
+
+
+## Livraison V208 — validation stricte des horodatages du départ — 26 décembre 2026
+
+- PR #72 fusionnée par squash sur `main` : commit `ed7dfb422b74e4f54c0c21f35fc7cd832df8e903`.
+- CI PR run `51940789235` : conclusion `success`. Le job a exécuté les tests V208, V207 et V187 ; les trois suites se sont terminées avec succès.
+- Le nouvel adaptateur refuse les booléens, les chaînes numériques, NaN et les valeurs infinies pour les horodatages des feux, de l'extinction et des mouvements. Il exige exactement cinq horodatages de feux et une correspondance voiture → mouvement ; `None` reste une mesure manquante.
+- Le résultat validé est transmis à l'enregistreur de départ existant. Les règles d'interprétation de celui-ci et la grille des 18 voitures restent inchangées.
+- Aucun délai, seuil de réaction, règle de départ tardif, bonus, pénalité ou probabilité d'incident n'est ajouté. Aucune règle sportive, note, coefficient, pondération ou calendrier modifié.
+- La tâche départ reste partielle : les mesures sont désormais mieux contrôlées, mais la simulation du tour de formation et les critères validés de réaction/envol/incidents restent à terminer. Avancement global maintenu à 76 %, delta +0 point.
+- Prochaine étape : poursuivre l'assemblage de la procédure de départ avec les seules règles disponibles, puis identifier précisément les paramètres manquants à faire valider. Ne pas inventer de valeurs.
