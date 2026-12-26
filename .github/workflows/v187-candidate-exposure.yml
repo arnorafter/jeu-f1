@@ -1,0 +1,17 @@
+name: V187 candidate exposure report checks
+on:
+  pull_request:
+    paths: ["V187/**", ".github/workflows/v187-candidate-exposure.yml"]
+  push:
+    branches: ["v187-twelve-circuit-candidate-exposure"]
+    paths: ["V187/**", ".github/workflows/v187-candidate-exposure.yml"]
+jobs:
+  report-invariants:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install pytest
+      - run: python -m pytest -q V187/test_v187_candidate_exposure.py
