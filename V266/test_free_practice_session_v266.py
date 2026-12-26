@@ -79,6 +79,15 @@ class FreePracticeSessionV266Tests(unittest.TestCase):
         self.assertNotIn("programme", data["classification"][0])
         self.assertNotIn("technical_program", data["classification"][0])
 
+    def test_new_game_screen_exposes_each_session_choice_and_classification_hook(self):
+        with urlopen(self.base + "/new-game") as response:
+            html = response.read().decode("utf-8")
+        for field in ("fpOrientation1", "fpOrientation2", "fpOrientation3",
+                      "fpFuel1", "fpFuel2", "fpFuel3",
+                      "fpTyre1", "fpTyre2", "fpTyre3",
+                      "fpSaveSessionChoices", "displayFreePracticeClassificationV266"):
+            self.assertIn(field, html)
+
     def test_api_rejects_bad_fuel(self):
         invalid = choices()
         invalid[0]["fuel_percent"] = 80
