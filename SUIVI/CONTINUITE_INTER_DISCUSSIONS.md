@@ -1255,3 +1255,13 @@ Prochaine étape : contrôler le run V86 50886384825, puis analyser les écarts 
 - Tâche 54 toujours **partielle** : grille, enregistrement et contrôle des horodatages, puis ordre de mouvement observé sont disponibles. La simulation physique du tour de formation, les critères approuvés de réaction/envol et les incidents de départ ne sont pas livrés faute de paramètres validés retrouvés.
 - Avancement global conservé à **76 %**, delta **+0 point**. Aucun règlement, coefficient, pondération, calibration, note pilote ou calendrier modifié.
 - Prochaine étape : retrouver la spécification validée du tour de formation, de la réaction tardive, du mauvais envol et des incidents ; ne pas coder de seuil ni de pénalité par défaut.
+
+
+## Livraison candidate V210 — procédure de départ — 26 décembre 2026
+
+- Paramètres expressément validés par l'utilisateur : un tour de formation ; ordre de grille conservé et poleman en tête ; dépassement interdit sauf rétablissement de l'ordre après retard ; pré-départ bleu 5 s ; cinq feux rouges espacés d'une seconde ; extinction aléatoire 1–3 s ; catégories de réaction 0–0,20 / 0,21–0,30 / 0,31–0,40 / 0,41–0,50 / 0,51–0,65 / >0,65 s ; faux départ sanctionné de 5 s ; réaction lente sans pénalité.
+- PR [#74](https://github.com/arnorafter/jeu-f1/pull/74), branche `feature/v210-start-procedure`, tête `69d33139668804cfbe44bf8816070f5eaf3daf87`, base main `3a77df7755f8d3726a747088a804f862c71c413e). État au relevé : ouverte, non fusionnée.
+- V210 est additif et réutilise V187/V207/V208/V209. La génération du délai est déterministe à seed donnée ; les mouvements sont mesurés à partir des timestamps fournis. Aucun attribut pilote supplémentaire ni inférence de places gagnées.
+- CI dédiée : run [51942191139](https://github.com/arnorafter/jeu-f1/actions/runs/51942191139), success, **35 tests passés** (grille V187, ordre V209, procédure V210).
+- Réserve explicite : V210 construit un plan d'un tour de formation mais ne simule pas encore sa trajectoire physique dans la boucle moteur (`physical_lap_simulated=false`). Les incidents aléatoires de départ ne sont pas activés faute de probabilités/conséquences approuvées. Ne pas déclarer la tâche 54 terminée ni augmenter le cumul de progression sur cette seule livraison.
+- À la reprise : vérifier l'état réel de main et de la PR #74, les derniers commits et le run CI ; ne fusionner qu'après vérification du diff final. Ensuite traiter l'intégration physique du tour de formation et les incidents selon des règles validées, sans modifier les seuils approuvés.
