@@ -140,17 +140,18 @@ class V111WebServiceTests(unittest.TestCase):
         self.assertFalse(result["setup_integration"]["setup_penalty_applied_to_race"])
         self.assertFalse(result["setup_integration"]["hidden_optima_exposed"])
 
-    def test_setup_optima_status_reports_real_shared_targets_and_engine_blocker(self):
+    def test_setup_optima_status_reports_approved_engine_calibration_without_exposing_targets(self):
         with urlopen(self.base + "/api/new-game/setup-optima-status") as response:
             data = json.load(response)
         self.assertEqual(data["version"], "V245")
         self.assertEqual(data["official_gp_count"], 18)
         self.assertEqual(data["shared_targets_loaded"], 324)
         self.assertEqual(data["engine_targets_required"], 216)
-        self.assertEqual(data["engine_targets_approved"], 0)
-        self.assertFalse(data["ready_for_penalty_calculation"])
+        self.assertEqual(data["engine_targets_approved"], 216)
+        self.assertEqual(data["engine_calibration_status"], "APPROVED")
+        self.assertTrue(data["ready_for_penalty_calculation"])
         self.assertFalse(data["hidden_optima_exposed"])
-        self.assertIn("modes moteur", data["message"])
+        self.assertIn("prêt", data["message"])
 
     def test_source_evidence_audit_endpoint_keeps_historical_data_out_of_game_inputs(self):
         try:
