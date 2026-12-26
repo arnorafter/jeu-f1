@@ -17,6 +17,7 @@ from f1_event_driven_race_engine_v101 import (
 from V258.live_grand_prix_interaction_v258 import (
     RaceSignalV258, answer_engineer_question_v258, select_next_flash_v258,
 )
+from V263.live_pit_stop_controller_v263 import LivePitStopControllerV263
 
 
 def _standing(row: Any) -> dict[str, Any]:
@@ -66,6 +67,7 @@ class _Session:
     lock: RLock = field(default_factory=RLock)
     wake: Event = field(default_factory=Event)
     thread: Thread | None = None
+    pit_controller: LivePitStopControllerV263 | None = None
 
 
 _SESSIONS: dict[str, _Session] = {}
@@ -193,7 +195,8 @@ def start_live_race_v261(payload: Mapping[str, Any], gp: str, player_driver: str
                 raise RuntimeError("A Grand Prix is already in progress on this server")
         sid = uuid4().hex
         session = _Session(sid, gp, player_driver, player_car.car_id,
-                           plan.config.race_laps, float(tick_seconds))
+                           plan.config.race_laps, float(tick_seconds),
+                           pit_controller=LivePitStopControllerV263(player_car.car_id))
         _SESSIONS[sid] = session
         _ACTIVE_SESSION = sid
 
@@ -224,8 +227,10 @@ def start_live_race_v261(payload: Mapping[str, Any], gp: str, player_driver: str
 
     def run():
         try:
-            result = simulate_event_driven_race_v101(plan.cars, plan.config,
-                                                      lap_control_source=lap_control)
+            result = simulate_event_driven_race_v101(
+                plan.cars, plan.config, lap_control_source=lap_control,
+                pit_stop_interaction_source=session.pit_controller.engine_callback,
+            )
             with session.lock:
                 session.final_classification = [_standing(row) for row in result.final_standings]
                 session.status = "completed"
@@ -257,11 +262,14 @@ def get_live_race_v261(session_id: str) -> dict[str, Any]:
     if session is None:
         raise KeyError("Unknown race session")
     with session.lock:
+        snapshot = dict(session.snapshot)
+        if session.pit_controller is not None:
+            snapshot["pit_interaction"] = session.pit_controller.snapshot()
         return {
             "session_id": session.session_id, "gp": session.gp,
             "player_driver": session.player_driver, "status": session.status,
             "current_lap": session.current_lap, "race_laps": session.race_laps,
-            "waiting_for_player": session.waiting, "snapshot": dict(session.snapshot),
+            "waiting_for_player": session.waiting, "snapshot": snapshot,
             "final_classification": list(session.final_classification),
             "error": session.error,
         }
@@ -297,6 +305,18 @@ def queue_player_command_v261(session_id: str, command: Mapping[str, Any]) -> di
                 "commands": list(session.commands.get(target_lap, {}).keys())}
 
 
+def press_pit_action_v263(session_id: str, action: str) -> dict[str, Any]:
+    """Accept STOP/RELEASE only when the real pit sequence exposes that control."""
+    with _SESSIONS_LOCK:
+        session = _SESSIONS.get(session_id)
+    if session is None:
+        raise KeyError("Unknown race session")
+    with session.lock:
+        if session.status != "running" or session.pit_controller is None:
+            raise ValueError("No live pit-stop action is currently available")
+        return session.pit_controller.act(action)
+
+
 def ask_race_engineer_v261(session_id: str, topic: str) -> dict[str, Any]:
     with _SESSIONS_LOCK:
         session = _SESSIONS.get(session_id)
@@ -312,4 +332,5 @@ def ask_race_engineer_v261(session_id: str, topic: str) -> dict[str, Any]:
 __all__ = [
     "start_live_race_v261", "get_live_race_v261",
     "queue_player_command_v261", "ask_race_engineer_v261",
+    "press_pit_action_v263",
 ]
