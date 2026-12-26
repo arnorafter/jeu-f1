@@ -258,8 +258,9 @@ def audit_joint_alignment(
                 "independent_alignment_comparison": {
                     "available": independent_sample is not None,
                     "independent_absolute_lateral_difference_m": (
-                        independent_sample.get("absolute_lateral_difference_m")
-                        if independent_sample else None
+                        abs(float(independent_sample["attacker_minus_defender_lateral_m"]))
+                        if independent_sample and independent_sample.get("attacker_minus_defender_lateral_m") is not None
+                        else None
                     ),
                     "shared_absolute_lateral_difference_m": nearest_record["absolute_lateral_difference_m"],
                     "absolute_difference_delta_shared_minus_independent_m": (
