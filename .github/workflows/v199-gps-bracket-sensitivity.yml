@@ -1,0 +1,49 @@
+name: V199 GPS bracket sensitivity
+on:
+  pull_request:
+    paths:
+      - "V199/**"
+      - ".github/workflows/v199-gps-bracket-sensitivity.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: v199-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: python -m pip install numpy scipy pytest
+      - name: Unit tests
+        run: PYTHONPATH=. pytest -q V199/test_audit_gps_bracket_sensitivity_v199.py
+      - name: Download verified V190 position context
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 51921943826 --repo "$GITHUB_REPOSITORY" \
+            --name v190-overtake-telemetry-context-2024 --dir V190
+          test -s V190/overtake_telemetry_context_v190.json
+      - name: Download verified V192 full-lap GPS
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 51929022085 --repo "$GITHUB_REPOSITORY" \
+            --name v192-full-lap-overtake-telemetry-2024 --dir V192
+          test -s V192/full_lap_overtake_telemetry_v192.json
+      - name: Bracket position snapshots with common GPS timestamps
+        run: python -m V199.audit_gps_bracket_sensitivity_v199 --v190 V190/overtake_telemetry_context_v190.json --v192 V192/full_lap_overtake_telemetry_v192.json
+      - name: Upload GPS bracket sensitivity audit
+        uses: actions/upload-artifact@v4
+        with:
+          name: v199-gps-bracket-sensitivity
+          path: V199/gps_bracket_sensitivity_v199.json
+          if-no-files-found: error
+          retention-days: 30
