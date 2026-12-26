@@ -1,0 +1,20 @@
+name: V212 formation lap kinematics
+on:
+  pull_request:
+    paths:
+      - "V212/**"
+      - ".github/workflows/v212-formation-lap-kinematics.yml"
+  push:
+    branches: [main]
+    paths:
+      - "V212/**"
+      - ".github/workflows/v212-formation-lap-kinematics.yml"
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m unittest discover -s V212 -p "test_*.py" -v
