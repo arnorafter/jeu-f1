@@ -62,5 +62,5 @@ def test_v207_rejects_non_slot_objects():
     grid = StartingGridV187(tuple([object()] + [
         StartingGridSlotV187(i, car) for i, car in enumerate(IDS[1:], 2)
     ]))
-    with pytest.raises(ValueError, match="slot instances"):
+    with pytest.raises(ValueError, match="StartingGridSlotV187 instances"):
         validate_starting_grid_v207(grid, IDS)
