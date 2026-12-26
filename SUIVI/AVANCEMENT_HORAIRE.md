@@ -3184,3 +3184,17 @@ V210 détecte le faux départ et calcule une pénalité de 5,0 secondes par voit
 ### Prochaine action — V216
 
 Composer explicitement la séquence V214 de formation/départ avec les snapshots V215 : capturer l'état V91 au terme du tour de formation, ne libérer la procédure V210 qu'après validation V214, puis reprendre V91 au tour global suivant. Garder distinctes les données cinématiques V161/V212 et la physique par tour V91 tant qu'une synchronisation temporelle réelle n'existe pas. Tester une course complète de 18 voitures avant toute clôture de la tâche 54.
+
+
+
+## Livraison V216 — orchestration formation → départ → course complète — 26 décembre 2026 — 13h38 Europe/Paris
+
+- PR [#81](https://github.com/arnorafter/jeu-f1/pull/81) fusionnée sur `main` par squash : commit [8ec307b953c7cb85a125a695acce3150569c4090](https://github.com/arnorafter/jeu-f1/commit/8ec307b953c7cb85a125a695acce3150569c4090).
+- V216 compose V92 (potentiel appliqué une fois), V94 (validation pneus), V91 (tour de formation physique et course complète), V214/V212 (formation cinématique puis départ V210), V215 (snapshots réels) et V211/V95 (pénalité et classement).
+- La formation V91 avance les états physiques pneus, carburant et moteur. Le chrono officiel de course repart à zéro ; le temps physique cumulé est conservé séparément. La grille de départ est conservée en cas d'égalité.
+- V216 compare les 18 durées de formation V91 et V212 à 1 microseconde près. Toute différence ou longueur de circuit incohérente bloque le départ et la course. Les faux départs sont transmis à V211/V95 avec la pénalité approuvée de 5 secondes.
+- Tests ciblés V216 inclus dans la suite globale : le log CI confirme **347 tests réussis, 1 ignoré** en 36,49 s sur la tête finale de PR ; après fusion, la régression V86 du commit main confirme de nouveau **347 réussis, 1 ignoré** en 37,90 s (run [51948804180](https://github.com/arnorafter/jeu-f1/actions/runs/51948804180)). Le workflow V211 post-fusion est également vert : **47 tests réussis** (run [51948804209](https://github.com/arnorafter/jeu-f1/actions/runs/51948804209)). Le workflow V127 post-fusion est vert : **35 tests réussis** (run [51948804167](https://github.com/arnorafter/jeu-f1/actions/runs/51948804167)). V125 et V126 sont également en succès sur main (runs [51948804264](https://github.com/arnorafter/jeu-f1/actions/runs/51948804264) et [51948804232](https://github.com/arnorafter/jeu-f1/actions/runs/51948804232)).
+- **Limite majeure toujours explicite :** le modèle cinématique V161/V212 et le modèle physique par tour V91 ne sont pas couplés causalement à chaque pas de temps à l'intérieur du tour. V216 exige seulement une égalité de durée à la frontière du tour et transfère le snapshot V91 exact. Aucune simulation synchronisée instantanée n'est revendiquée.
+- Aucun règlement, seuil, barème, coefficient, pondération, note, réglage, calibration ou calendrier gelé n'a été modifié.
+- **Tâche 54 : encore partielle**, car la synchronisation intra-tour et la validation complète des règles de départ restant à retrouver/valider ne sont pas résolues. **Progression globale maintenue à 76 %, delta +0 pt**. La tâche 56 reste interdite avant clôture formelle de la tâche 54.
+- Prochaine action : vérifier le raccordement des 18 vitesses/positions de formation avec le départ, puis rechercher les paramètres validés manquants de la tâche 54. Ne pas inventer de seuil ou de chronologie et ne pas ouvrir la tâche 56.
