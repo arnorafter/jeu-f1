@@ -1,5 +1,11 @@
 name: V127 incident-driven season bridge
 on:
+  pull_request:
+    paths:
+      - "V127/**"
+      - "V91/**"
+      - "V215/**"
+      - ".github/workflows/v127-incident-season-bridge.yml"
   push:
     branches: [main]
     paths:
@@ -12,6 +18,7 @@ on:
       - "V95/**"
       - "V96/**"
       - "V91/**"
+      - "V215/**"
       - "V86/**"
       - "F1_Race_Physics_V57_research_package.zip"
       - ".github/workflows/v127-incident-season-bridge.yml"
@@ -25,7 +32,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: main
+          ref: ${{ github.event.pull_request.head.sha || 'main' }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -50,6 +57,6 @@ jobs:
         run: python -m pip install pytest
       - name: Run V124, V126 and V127 regressions
         env:
-          PYTHONPATH: runtime:V86:V87:V88:V89:V90:V91:V92:V93:V94:V95:V96:V97:V98:V99:V100:V101:V102:V103:V124:V126:V127
+          PYTHONPATH: runtime:V215:V86:V87:V88:V89:V90:V91:V92:V93:V94:V95:V96:V97:V98:V99:V100:V101:V102:V103:V124:V126:V127
         run: |
           python -m pytest -q V124 V126/test_f1_safety_car_incident_engine_v126.py V126/test_legacy_reference_inventory_v126.py V127/test_f1_incident_season_bridge_v127.py V127/test_f1_incident_physical_context_v127.py

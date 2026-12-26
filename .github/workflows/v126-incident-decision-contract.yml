@@ -1,6 +1,12 @@
 name: V126 production incident decision contract
 
 on:
+  pull_request:
+    paths:
+      - "V126/**"
+      - "V91/**"
+      - "V215/**"
+      - ".github/workflows/v126-incident-decision-contract.yml"
   push:
     branches: [main]
     paths:
@@ -8,6 +14,7 @@ on:
       - "data/f1-legacy-reference-inventory-v126.json"
       - "V101/**"
       - "V91/**"
+      - "V215/**"
       - "F1_Race_Physics_V57_research_package.zip"
       - ".github/workflows/v126-incident-decision-contract.yml"
   workflow_dispatch:
@@ -22,7 +29,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: main
+          ref: ${{ github.event.pull_request.head.sha || 'main' }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -58,5 +65,5 @@ jobs:
           PY
       - name: Run V126 incident-driven contract tests
         env:
-          PYTHONPATH: runtime:V91:V101:V126
+          PYTHONPATH: runtime:V215:V91:V101:V126
         run: python -m unittest discover -s V126 -p "test_*.py" -v

@@ -1,6 +1,12 @@
 name: V125 historical Safety Car engine bridge
 
 on:
+  pull_request:
+    paths:
+      - "V125/**"
+      - "V91/**"
+      - "V215/**"
+      - ".github/workflows/v125-safety-car-engine-bridge.yml"
   push:
     branches: [main]
     paths:
@@ -14,6 +20,7 @@ on:
       - "V89/**"
       - "V90/**"
       - "V91/**"
+      - "V215/**"
       - "V92/**"
       - "V94/**"
       - "V95/**"
@@ -34,7 +41,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: main
+          ref: ${{ github.event.pull_request.head.sha || 'main' }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -67,9 +74,9 @@ jobs:
           cp runtime/V53_official_driver_roster.csv V91/V53_official_driver_roster.csv
       - name: Run V124 extraction tests
         env:
-          PYTHONPATH: runtime:V87:V88:V89:V90:V91:V98:V99:V124:V125
+          PYTHONPATH: runtime:V215:V87:V88:V89:V90:V91:V98:V99:V124:V125
         run: python -m unittest discover -s V124 -p "test_*.py" -v
       - name: Run V125 bridge and adapter tests
         env:
-          PYTHONPATH: runtime:V87:V88:V89:V90:V91:V92:V94:V95:V96:V98:V99:V101:V102:V103:V124:V125
+          PYTHONPATH: runtime:V215:V87:V88:V89:V90:V91:V92:V94:V95:V96:V98:V99:V101:V102:V103:V124:V125
         run: python -m unittest discover -s V125 -p "test_*.py" -v
