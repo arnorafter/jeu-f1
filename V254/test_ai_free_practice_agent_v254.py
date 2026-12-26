@@ -47,6 +47,19 @@ class AIFreePracticeAgentV254Tests(unittest.TestCase):
                 ordered[-1]["estimated_setup_error_radius_points"],
             )
 
+    def test_rivals_use_same_three_session_widths_and_two_teammate_clues(self):
+        result = build_opponent_practice_plan_v254("Monza", "Ferrari")
+        for team in result["teams"]:
+            for driver in team["drivers"]:
+                self.assertEqual(len(driver["teammate_feedback_parameters"]), 2)
+                self.assertTrue(set(driver["teammate_feedback_parameters"]).issubset(
+                    set(driver["information_width_points"])
+                ))
+                self.assertTrue(all(
+                    driver["per_parameter_error_radius_points"][key] >= 0
+                    for key in driver["selected_setup"]
+                ))
+
     def test_invalid_team_and_circuit_are_rejected(self):
         with self.assertRaises(AIFreePracticeError):
             build_opponent_practice_plan_v254("Monza", "Audi")
