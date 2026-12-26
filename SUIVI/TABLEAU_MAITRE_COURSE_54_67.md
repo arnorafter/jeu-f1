@@ -387,3 +387,12 @@ V205 ajoute une expertise ciblée des cinq changements de rang relevés par V204
 - Toutes les lignes gardent `pass_confirmed=false`. Aucun changement de règle sportive, coefficient, pondération ou calendrier.
 - Tâche 56 toujours partielle ; avancement global 76 %, delta +0 point. Le producteur natif intra-tour reste à construire/valider.
 - Suite : analyser les sources de chacun des cinq cas puis revenir au producteur natif de snapshots intra-tour.
+
+
+## Addendum append-only — V206 et ordre de reprise — 26 décembre 2026
+
+- V206 PR #69 fusionnée sur main, commit 4b3ff2ad6a7b145857828e917c9e085820c3d7c1. CI PR run 51939709094 : success, 22 tests passés (6 V206, 4 V168, 12 V86).
+- La correction ajoute une affectation du numéro de tour par voiture dans chaque frame et associe chaque masse carburant à la ligne V86 exacte (car_id, lap). V168 reste inchangé ; ses équations de force sont conservées.
+- Les paramètres physiques nécessaires aux forces restent externes. La livraison ne valide ni une calibration physique, ni un moteur de course entièrement couplé. Aucune règle sportive, coefficient, pondération, note pilote ou calendrier modifié.
+- Avancement global maintenu à 76 %, delta +0 point ; tâche 56 partielle.
+- L'ordre de reprise est celui du dernier fichier de continuité sur main : tâche 54 d'abord, avec recherche des paramètres de départ validés ; ne pas inventer timing, seuil, pénalité ou aléa. Tâche 56 ensuite ; tâche 57 non démarrée.
