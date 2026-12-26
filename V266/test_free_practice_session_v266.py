@@ -88,6 +88,8 @@ class FreePracticeSessionV266Tests(unittest.TestCase):
         self.assertEqual([x["position"] for x in result["classification"]],list(range(1,19)))
         self.assertEqual(result["classification"][-1]["status"],"no_time")
         self.assertTrue(result["complete_classification"])
+        self.assertEqual(result["classification"][0]["gap_to_leader_s"],0.0)
+        self.assertIsNone(result["classification"][-1]["gap_to_leader_s"])
     def test_public_classification_shows_tyres_but_never_private_choices(self):
         result=build_public_practice_classification_v266(rows(),1)
         for row in result["classification"]:
