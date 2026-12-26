@@ -1353,3 +1353,13 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Les incidents de départ ne disposent toujours pas de taxonomie exhaustive, de probabilités ni de conséquences validées. Le mauvais envol ne doit pas recevoir de distance perdue inventée.
 - Tâche 54 partielle ; tâche 56 à ne pas démarrer avant sa clôture. Progression globale 76 %, delta +0 pt.
 - Prochaine étape : raccorder V217 à l'orchestration complète en conservant l'absence d'effet sportif automatique, puis réexaminer les dernières lacunes de la tâche 54.
+
+
+
+## Livraison V218 — orchestration avec incidents — 26 décembre 2026
+
+- PR #83 fusionnée sur main : `5dd97b7c1d507883e14721dc828089eebe027392`.
+- V218 compose V216 et V217 : après la course complète, les observations externes sont attachées au résultat et reliées à la procédure V210 de la même simulation.
+- Les observations n'altèrent ni la physique, ni les pénalités, ni le classement. Le test compare les résultats V218 à V216 seul.
+- CI PR #83 : run 51949798107, **363 passed, 1 skipped**. CI post-fusion main run 51950005502 encore en cours lors du relevé documentaire ; confirmer son résultat à la prochaine reprise.
+- Tâche 54 partielle ; aucune probabilité ni conséquence d'incident n'est inventée. Progression globale 76 %, delta +0 pt. Ne pas démarrer tâche 56.
