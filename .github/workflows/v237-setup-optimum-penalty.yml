@@ -1,0 +1,21 @@
+name: V237 approved setup optimum penalty contract
+on:
+  pull_request:
+    paths:
+      - "V237/**"
+      - ".github/workflows/v237-setup-optimum-penalty.yml"
+  push:
+    paths:
+      - "V237/**"
+      - ".github/workflows/v237-setup-optimum-penalty.yml"
+  workflow_dispatch:
+jobs:
+  v237-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run V237 unit tests
+        run: python -m unittest V237.test_setup_optimum_penalty_v237 -v
