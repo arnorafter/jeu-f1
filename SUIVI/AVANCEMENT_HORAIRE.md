@@ -3370,3 +3370,13 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Avant fusion, workflow global sur la branche PR terminé avec succès : run [51996769243](https://github.com/arnorafter/jeu-f1/actions/runs/51996769243), **401 tests réussis, 1 ignoré, 5 sous-tests réussis**. Le journal confirme l'exécution de `V242/test_session_specific_setup_optima_v242.py` en plus des tests V237/V238/V239-V240.
 - Les étapes d'audit GPS et de génération d'artefact V198 ont également terminé avec succès. Aucun run post-fusion n'a été émis par le filtre du workflow pour ce commit ; le succès mentionné est celui du commit de PR avant fusion.
 - Avancement global maintenu à **76 %**, delta **+0 pt** : la régression protège désormais V242, mais les cibles moteur distinctes et le raccordement aux écrans et à la course ne sont pas encore livrés.
+
+
+## Fusion V244 — lecture des vrais référentiels météo — 26 décembre 2026
+
+- PR [#110](https://github.com/arnorafter/jeu-f1/pull/110) fusionnée dans `main` ; commit [63780075](https://github.com/arnorafter/jeu-f1/commit/63780075534d0b71031f5efa540d0b56aac6cbdc).
+- Le workflow global de la PR a réussi : run [51997360984](https://github.com/arnorafter/jeu-f1/actions/runs/51997360984), **408 tests réussis, 1 ignoré, 5 sous-tests réussis**. Le journal confirme l'exécution du test V244, de la suite globale, de l'audit GPS et de l'upload de l'artefact V198.
+- V244 lit maintenant les vrais snapshots JSON V238/V239/V240 et extrait **324 cibles approuvées réelles** pour les six réglages non moteur (18 GP × 3 météos × 6 réglages). Il exige une calibration moteur distincte, approuvée et complète de **216 valeurs** avant tout calcul (18 GP × 3 météos × 2 modes moteur × 2 séances).
+- Vérification post-fusion : les modules et le workflow V244 sont présents sur `main`. Les empreintes des trois JSON V238/V239/V240 sont identiques à celles relevées avant V244 ; les archives n'ont pas été modifiées.
+- Les valeurs moteur dans les tests sont synthétiques et réservées aux tests. Aucun fichier de calibration moteur réel n'a été ajouté. Le calcul réel reste bloqué tant que les 216 cibles n'ont pas été calibrées et approuvées.
+- Avancement global maintenu à **76 %**, delta **+0 pt** : la lecture des vrais optima partagés est maintenant raccordée au résolveur, mais la calibration moteur et l'intégration finale dans les écrans et le moteur de course restent à faire.
