@@ -3055,3 +3055,15 @@ Le runner GitHub n'est pas attribué aux deux exécutions PR. La prochaine preuv
 - Aucun délai, seuil de réaction, règle de départ tardif, bonus, pénalité ou probabilité d'incident n'est ajouté. Aucune règle sportive, note, coefficient, pondération ou calendrier modifié.
 - La tâche départ reste partielle : les mesures sont désormais mieux contrôlées, mais la simulation du tour de formation et les critères validés de réaction/envol/incidents restent à terminer. Avancement global maintenu à 76 %, delta +0 point.
 - Prochaine étape : poursuivre l'assemblage de la procédure de départ avec les seules règles disponibles, puis identifier précisément les paramètres manquants à faire valider. Ne pas inventer de valeurs.
+
+
+## Livraison V209 — ordre observé des premiers mouvements au départ — 26 décembre 2026 — 12h29 Europe/Paris
+
+- PR [#73](https://github.com/arnorafter/jeu-f1/pull/73) fusionnée par squash sur `main` : commit `1003a25584761f10ba583647bc316f82827f85fa`.
+- CI finale : run [51941266820](https://github.com/arnorafter/jeu-f1/actions/runs/51941266820), conclusion `success`, **40 tests passés** en 0,07 s (V209 + V208 + V207 + V187).
+- V209 calcule l'ordre chronologique des premiers mouvements horodatés pour les 18 voitures. Des timestamps identiques partagent le même rang de compétition (ex. 1, 1, 3) ; une mesure manquante reste sans rang.
+- La détection d'anticipation V207 est conservée. V209 n'infère ni position sur la piste, ni places gagnées, ni envol bon/tardif ; aucun seuil, délai, bonus, pénalité ou incident n'est ajouté.
+- La CI a d'abord révélé une fixture d'égalité incorrecte ; le cas de test a été corrigé puis la suite complète a réussi sur la tête finale de PR. Les échecs initiaux ne sont pas présentés comme des échecs du code livré.
+- Tâche 54 toujours **partielle** : grille, enregistrement et contrôle des horodatages, puis ordre de mouvement observé sont disponibles. La simulation physique du tour de formation, les critères approuvés de réaction/envol et les incidents de départ ne sont pas livrés faute de paramètres validés retrouvés.
+- Avancement global conservé à **76 %**, delta **+0 point**. Aucun règlement, coefficient, pondération, calibration, note pilote ou calendrier modifié.
+- Prochaine étape : retrouver la spécification validée du tour de formation, de la réaction tardive, du mauvais envol et des incidents ; ne pas coder de seuil ni de pénalité par défaut.
