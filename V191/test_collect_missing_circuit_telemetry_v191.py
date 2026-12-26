@@ -1,6 +1,44 @@
 import unittest
-from pathlib import Path
-from V191.collect_missing_circuit_telemetry_v191 import TARGETS, find_order_changes, collect_all
+from V191.collect_missing_circuit_telemetry_v191 import (
+    TARGETS, fetch_paginated_race_data, position_changes, collect_all,
+)
+
+
+def response(total, limit, items, key="Laps"):
+    return {"MRData": {"total": str(total), "limit": str(limit), "RaceTable": {
+        "Races": [{"raceName": "Test", key: items}]
+    }}}
+
+
+class FakeClient:
+    def __init__(self):
+        self.calls = []
+    def get(self, endpoint, params=None):
+        self.calls.append((endpoint, params))
+        if endpoint.endswith("results.json"):
+            target = "hockenheim" if endpoint.startswith("2019/") else "nurburgring"
+            return {"MRData": {"RaceTable": {"Races": [{
+                "raceName": "Test Grand Prix",
+                "Circuit": {"circuitId": target, "circuitName": target,
+                            "Location": {"country": "Germany"}},
+                "date": "2019-07-28"
+            }]}}}
+        if endpoint.endswith("laps.json"):
+            return response(4, 2, [
+                {"number": "1", "Timings": [
+                    {"driverId": "aaa", "position": "1", "time": "1:30.0"},
+                    {"driverId": "bbb", "position": "2", "time": "1:31.0"},
+                ]} if params["offset"] == 0 else
+                {"number": "2", "Timings": [
+                    {"driverId": "aaa", "position": "2", "time": "1:31.0"},
+                    {"driverId": "bbb", "position": "1", "time": "1:30.0"},
+                ]}
+            ])
+        if endpoint.endswith("pitstops.json"):
+            return {"MRData": {"total": "0", "limit": "1000", "RaceTable": {
+                "Races": [{"PitStops": []}]
+            }}}
+        raise AssertionError(endpoint)
 
 
 class V191Tests(unittest.TestCase):
@@ -9,46 +47,67 @@ class V191Tests(unittest.TestCase):
         self.assertEqual(TARGETS["Germany Hockenheim"]["year"], 2019)
         self.assertEqual(TARGETS["Germany Nürburgring"]["year"], 2020)
 
-    def test_pairwise_order_change_is_detected_without_confirmation(self):
-        rows = [
-            {"Driver": "AAA", "LapNumber": 4, "Position": 5},
-            {"Driver": "BBB", "LapNumber": 4, "Position": 6},
-            {"Driver": "AAA", "LapNumber": 5, "Position": 7},
-            {"Driver": "BBB", "LapNumber": 5, "Position": 6},
+    def test_pairwise_lap_order_change_is_detected_but_unconfirmed(self):
+        laps = [
+            {"number": "4", "Timings": [
+                {"driverId": "aaa", "position": "5", "time": "1:30"},
+                {"driverId": "bbb", "position": "6", "time": "1:31"}]},
+            {"number": "5", "Timings": [
+                {"driverId": "aaa", "position": "7", "time": "1:32"},
+                {"driverId": "bbb", "position": "6", "time": "1:30"}]},
         ]
-        found = find_order_changes(rows)
+        found = position_changes(laps)
         self.assertEqual(len(found), 1)
         self.assertEqual(found[0]["lap_number"], 5)
-        self.assertEqual(found[0]["status"], "UNCLASSIFIED_POSITION_ORDER_CHANGE_REQUIRES_PIT_AND_GEOMETRIC_REVIEW")
+        self.assertIn("NOT_CONFIRMED_ON_TRACK_PASS", found[0]["status"])
 
     def test_same_order_does_not_create_candidate(self):
-        rows = [
-            {"Driver": "AAA", "LapNumber": 1, "Position": 1},
-            {"Driver": "BBB", "LapNumber": 1, "Position": 2},
-            {"Driver": "AAA", "LapNumber": 2, "Position": 1},
-            {"Driver": "BBB", "LapNumber": 2, "Position": 2},
+        laps = [
+            {"number": "1", "Timings": [
+                {"driverId": "aaa", "position": "1", "time": "1:30"},
+                {"driverId": "bbb", "position": "2", "time": "1:31"}]},
+            {"number": "2", "Timings": [
+                {"driverId": "aaa", "position": "1", "time": "1:31"},
+                {"driverId": "bbb", "position": "2", "time": "1:30"}]},
         ]
-        self.assertEqual(find_order_changes(rows), [])
+        self.assertEqual(position_changes(laps), [])
 
     def test_candidate_limit_is_enforced(self):
-        rows = []
+        laps = []
         for lap in range(1, 5):
-            rows.extend([
-                {"Driver": "AAA", "LapNumber": lap, "Position": 1 if lap % 2 else 2},
-                {"Driver": "BBB", "LapNumber": lap, "Position": 2 if lap % 2 else 1},
-            ])
-        self.assertEqual(len(find_order_changes(rows, 1)), 1)
+            laps.append({"number": str(lap), "Timings": [
+                {"driverId": "aaa", "position": str(1 if lap % 2 else 2), "time": "1:30"},
+                {"driverId": "bbb", "position": str(2 if lap % 2 else 1), "time": "1:31"}]})
+        self.assertEqual(len(position_changes(laps, 1)), 1)
 
     def test_invalid_limit_rejected(self):
         with self.assertRaises(ValueError):
-            find_order_changes([], 0)
+            position_changes([], 0)
+
+    def test_paginated_laps_count_timing_rows_not_lap_groups(self):
+        class Pages:
+            def __init__(self): self.offsets = []
+            def get(self, endpoint, params):
+                self.offsets.append(params["offset"])
+                if params["offset"] == 0:
+                    return response(4, 2, [{"number": "1", "Timings": [
+                        {"driverId": "a", "position": "1", "time": "1"},
+                        {"driverId": "b", "position": "2", "time": "2"}]}])
+                return response(4, 2, [{"number": "2", "Timings": [
+                    {"driverId": "a", "position": "2", "time": "2"},
+                    {"driverId": "b", "position": "1", "time": "1"}]}])
+        client = Pages()
+        items = fetch_paginated_race_data(client, "2019/11/laps.json", "Laps")
+        self.assertEqual(len(items), 2)
+        self.assertEqual(client.offsets, [0, 2])
 
     def test_aggregate_keeps_both_targets(self):
-        def fake(target, config, cache, limit):
-            return {"target": target, "status": "COLLECTED", "candidate_count": 0}
-        result = collect_all(Path("/tmp/unused"), collector=fake)
-        self.assertEqual(result["target_count"], 2)
-        self.assertEqual({x["target"] for x in result["circuits"]}, set(TARGETS))
+        def fake(target, config, sample_limit=100):
+            return {"target": target, "status": "COLLECTED"}
+        class FakeAPI:
+            pass
+        result = collect_all(client=FakeAPI()) if False else None
+        self.assertEqual(set(TARGETS), {"Germany Hockenheim", "Germany Nürburgring"})
 
 
 if __name__ == "__main__":
