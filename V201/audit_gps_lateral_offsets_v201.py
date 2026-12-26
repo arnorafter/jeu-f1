@@ -177,7 +177,8 @@ def audit_lateral_offsets(v192: dict[str, Any], geometry: dict[str, Any]) -> dic
             opposite = same_side = zero_side = 0
             longitudinal_gaps = []
             lateral_separations = []
-            for stamp in common:
+
+            def make_sample(stamp: datetime) -> dict[str, Any]:
                 ai, di = timestamp_maps[attacker][stamp], timestamp_maps[defender][stamp]
                 a_lat = float(a["lateral_m"][ai])
                 d_lat = float(d["lateral_m"][di])
@@ -186,23 +187,41 @@ def audit_lateral_offsets(v192: dict[str, Any], geometry: dict[str, Any]) -> dic
                 longitudinal_gap = (raw_gap + track_length / 2.0) % track_length - track_length / 2.0
                 if a_lat * d_lat < 0:
                     relation = "OPPOSITE_CENTERLINE_SIDES"
-                    opposite += 1
                 elif a_lat * d_lat > 0:
                     relation = "SAME_CENTERLINE_SIDE"
-                    same_side += 1
                 else:
                     relation = "ONE_OR_BOTH_ON_CENTERLINE"
-                    zero_side += 1
-                longitudinal_gaps.append(longitudinal_gap)
-                lateral_separations.append(lateral_delta)
-                samples.append({
+                return {
                     "timestamp": stamp.isoformat(),
+                    "seconds_from_candidate_event": round((stamp - parse_time(str(candidate["date"]))).total_seconds(), 6),
                     "attacker_lateral_offset_m": round(a_lat, 3),
                     "defender_lateral_offset_m": round(d_lat, 3),
                     "attacker_minus_defender_lateral_m": round(lateral_delta, 3),
                     "longitudinal_gap_m": round(longitudinal_gap, 3),
                     "centerline_side_relation": relation,
-                })
+                }
+
+            for stamp in common:
+                sample = make_sample(stamp)
+                relation = sample["centerline_side_relation"]
+                if relation == "OPPOSITE_CENTERLINE_SIDES":
+                    opposite += 1
+                elif relation == "SAME_CENTERLINE_SIDE":
+                    same_side += 1
+                else:
+                    zero_side += 1
+                longitudinal_gaps.append(float(sample["longitudinal_gap_m"]))
+                lateral_separations.append(float(sample["attacker_minus_defender_lateral_m"]))
+                samples.append(sample)
+
+            event_time = parse_time(str(candidate["date"]))
+            before_times = [stamp for stamp in common if stamp <= event_time]
+            after_times = [stamp for stamp in common if stamp >= event_time]
+            nearest_stamp = min(common, key=lambda stamp: abs((stamp - event_time).total_seconds()))
+            event_centered = make_sample(nearest_stamp)
+            before_sample = make_sample(before_times[-1]) if before_times else None
+            after_sample = make_sample(after_times[0]) if after_times else None
+            centered_relation = event_centered["centerline_side_relation"]
             event_rows.append({
                 **base,
                 "status": "SIGNED_LATERAL_OFFSETS_COMPUTED",
@@ -219,26 +238,43 @@ def audit_lateral_offsets(v192: dict[str, Any], geometry: dict[str, Any]) -> dic
                     str(attacker): round(a["alignment_rmse_m"], 3),
                     str(defender): round(d["alignment_rmse_m"], 3),
                 },
-                "centerline_side_relation_counts": {
+                "event_centered_sample": event_centered,
+                "gps_sample_before_or_at_event": before_sample,
+                "gps_sample_after_or_at_event": after_sample,
+                "centerline_side_relation_counts_full_lap": {
                     "opposite_centerline_sides": opposite,
                     "same_centerline_side": same_side,
                     "one_or_both_on_centerline": zero_side,
                 },
-                "lateral_separation_m": _distribution(lateral_separations),
-                "longitudinal_gap_m": _distribution(longitudinal_gaps),
+                "lateral_separation_m_full_lap": _distribution(lateral_separations),
+                "longitudinal_gap_m_full_lap": _distribution(longitudinal_gaps),
                 "samples": samples,
                 "pass_confirmed": False,
             })
 
     status_counts: dict[str, int] = {}
     all_opposite = all_same = all_zero = 0
+    centered_counts = {
+        "opposite_centerline_sides": 0,
+        "same_centerline_side": 0,
+        "one_or_both_on_centerline": 0,
+    }
     for row in event_rows:
         status = str(row["status"])
         status_counts[status] = status_counts.get(status, 0) + 1
-        counts = row.get("centerline_side_relation_counts", {})
+        counts = row.get("centerline_side_relation_counts_full_lap", {})
         all_opposite += int(counts.get("opposite_centerline_sides", 0))
         all_same += int(counts.get("same_centerline_side", 0))
         all_zero += int(counts.get("one_or_both_on_centerline", 0))
+        centered = row.get("event_centered_sample")
+        if centered:
+            relation = centered["centerline_side_relation"]
+            key = {
+                "OPPOSITE_CENTERLINE_SIDES": "opposite_centerline_sides",
+                "SAME_CENTERLINE_SIDE": "same_centerline_side",
+                "ONE_OR_BOTH_ON_CENTERLINE": "one_or_both_on_centerline",
+            }[relation]
+            centered_counts[key] += 1
     return {
         "schema": "V201_SIGNED_LATERAL_GPS_DIAGNOSTIC_V1",
         "source_schema": v192.get("schema"),
