@@ -1265,3 +1265,13 @@ Prochaine étape : contrôler le run V86 50886384825, puis analyser les écarts 
 - CI dédiée : run [51942191139](https://github.com/arnorafter/jeu-f1/actions/runs/51942191139), success, **35 tests passés** (grille V187, ordre V209, procédure V210).
 - Réserve explicite : V210 construit un plan d'un tour de formation mais ne simule pas encore sa trajectoire physique dans la boucle moteur (`physical_lap_simulated=false`). Les incidents aléatoires de départ ne sont pas activés faute de probabilités/conséquences approuvées. Ne pas déclarer la tâche 54 terminée ni augmenter le cumul de progression sur cette seule livraison.
 - À la reprise : vérifier l'état réel de main et de la PR #74, les derniers commits et le run CI ; ne fusionner qu'après vérification du diff final. Ensuite traiter l'intégration physique du tour de formation et les incidents selon des règles validées, sans modifier les seuils approuvés.
+
+
+### Rectificatif — intégration finale V210 — 26 décembre 2026
+
+- PR [#74](https://github.com/arnorafter/jeu-f1/pull/74) fusionnée par squash sur `main`, commit `af0b516038481a7ee6cb0d3437e510e35600a23d`.
+- La CI post-fusion sur main est verte : run [51942308619](https://github.com/arnorafter/jeu-f1/actions/runs/51942308619), **35 tests réussis** en 0,08 s. Les 35 tests incluent V187, V209 et V210.
+- Les fichiers `V210/f1_start_procedure_v210.py`, `V210/test_f1_start_procedure_v210.py` et `.github/workflows/v210-start-procedure.yml` sont confirmés présents sur main.
+- La PR est donc intégrée ; les mentions « PR ouverte/non fusionnée » dans l'entrée candidate ci-dessus sont historiques et rectifiées ici.
+- Tâche 54 toujours partielle : V210 encode le plan de formation mais ne simule pas encore sa trajectoire physique dans la boucle moteur ; incidents aléatoires non activés. Avancement global maintenu à 76 %, delta +0 point.
+- Prochaine étape dans l'ordre : intégrer le tour de formation à la boucle physique sans modifier les règles gelées, puis traiter les incidents de départ sans inventer de probabilités/conséquences. La tâche 56 reste après clôture de la tâche 54.
