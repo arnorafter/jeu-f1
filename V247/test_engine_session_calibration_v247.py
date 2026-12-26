@@ -13,7 +13,7 @@ from V244.setup_optima_snapshot_adapter_v244 import (
 )
 
 ROOT = Path(__file__).resolve().parents[1]
-CALIBRATION = ROOT / "V244" / "engine_session_targets_2027.json"
+CALIBRATION = ROOT / "V251" / "engine_session_targets_2027.json"
 WEATHERS = ("DRY", "WET", "SOAKED")
 
 
@@ -87,7 +87,7 @@ class EngineSessionCalibrationV247Tests(unittest.TestCase):
         )
         self.assertEqual(
             self.payload["calibration_rule"],
-            "For each GP and weather: engine_race_mode retains its V238/V239/V240 target in RACE and is 7 points lower in QUALIFYING; engine_qualifying_mode retains its source target in QUALIFYING and is 7 points lower in RACE.",
+            "engine_race_mode retains the dry/wet/soaked source target in RACE and is 7 points lower in QUALIFYING; engine_qualifying_mode retains its source target in QUALIFYING and is 7 points lower in RACE.",
         )
 
 

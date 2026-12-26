@@ -1,4 +1,4 @@
-"""V244 — bridge approved V238/V239/V240 snapshots into V242.
+"""V244 — bridge approved V248/V249/V250 snapshots into V242.
 
 The six non-engine controls are loaded from the actual committed snapshots.
 Engine session targets are deliberately a separate, complete, approved input;
@@ -23,9 +23,9 @@ from V242.session_specific_setup_optima_v242 import (
 )
 
 VERSION = "V244"
-EXPECTED_SNAPSHOT_VERSIONS = {"DRY": "V238", "WET": "V239", "SOAKED": "V240"}
+EXPECTED_SNAPSHOT_VERSIONS = {"DRY": "V248", "WET": "V249", "SOAKED": "V250"}
 UNIT = "setup_points_0_100"
-ENGINE_CALIBRATION_VERSION = "V244_ENGINE_CALIBRATION"
+ENGINE_CALIBRATION_VERSION = "V251_ENGINE_SESSION_CALIBRATION"
 _ENGINE_FIELDS = {"gp", "season", "weather", "session", "parameter", "optimal_value", "status"}
 
 
@@ -37,9 +37,9 @@ def load_seed_snapshots_v244(root: str | Path | None = None) -> dict[str, dict[s
     """Read the exact committed dry, wet and soaked JSON snapshots."""
     repository_root = Path(root) if root is not None else Path(__file__).resolve().parents[1]
     paths = {
-        "DRY": repository_root / "V238" / "seasonal_optima_2027.json",
-        "WET": repository_root / "V239" / "optima_wet_2027.json",
-        "SOAKED": repository_root / "V240" / "optima_soaked_2027.json",
+        "DRY": repository_root / "V248" / "seasonal_optima_2027.json",
+        "WET": repository_root / "V249" / "optima_wet_2027.json",
+        "SOAKED": repository_root / "V250" / "optima_soaked_2027.json",
     }
     snapshots: dict[str, dict[str, Any]] = {}
     for weather, path in paths.items():
@@ -70,7 +70,7 @@ def _validate_snapshot(snapshot: Mapping[str, Any], weather: str, season: int) -
         for target in targets:
             value = target.get("optimal_value")
             if target.get("session") != "ALL_SESSIONS":
-                raise SnapshotAdapterError("Legacy source snapshots must remain ALL_SESSIONS archives")
+                raise SnapshotAdapterError("Source snapshots must remain ALL_SESSIONS archives")
             if target.get("status") != "APPROVED" or target.get("unit") != UNIT:
                 raise SnapshotAdapterError("Source snapshot contains an unapproved target or invalid unit")
             if isinstance(value, bool) or not isinstance(value, int) or not 0 <= value <= 100:
