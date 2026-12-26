@@ -19,9 +19,9 @@ class PracticeRaceSetupBridgeV246Tests(unittest.TestCase):
         self.assertEqual(status["engine_calibration_status"], "APPROVED")
         self.assertTrue(status["setup_penalty_calculation_available"])
         self.assertFalse(status["setup_penalty_applied_to_race"])
-        self.assertEqual(status["race_engine_integration"], "NOT_CONNECTED")
+        self.assertEqual(status["race_engine_integration"], "V253_AVAILABLE_NOT_BOUND_TO_V119")
         self.assertFalse(status["hidden_optima_exposed"])
-        self.assertIn("chronos de course", status["message"])
+        self.assertIn("moteur de saison", status["message"])
 
     def test_attach_preserves_existing_response_and_adds_status(self):
         original = {"version": "V236", "session_count": 3}
