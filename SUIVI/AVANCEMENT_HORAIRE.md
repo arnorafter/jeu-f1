@@ -2933,3 +2933,18 @@ Le runner GitHub n'est pas attribué aux deux exécutions PR. La prochaine preuv
 - Le workflow V203 ne se déclenche pas sur push ; la preuve est la CI PR pré-fusion. Aucun run V203 post-fusion distinct n'est revendiqué.
 - Avancement global maintenu à **76 %**, delta **+0 point**. Tâche 56 partielle ; tâche 57 non démarrée.
 - Prochaine action : confronter les distances GPS brutes aux changements de rang enregistrés et examiner la précision/quantification de la source, sans fixer de seuil de proximité ni assimiler la distance entre points à un chevauchement des voitures.
+
+
+## Livraison V204 — recoupement rangs / GPS — 26 décembre 2026, 11h57 Europe/Paris
+
+- V204 PR #65 fusionnée par squash sur `main` : commit `e6a7e1999045976784f2da768779a3eb6a3e1976`.
+- CI pré-fusion sur la tête finale de PR : run `51937685237`, conclusion **success**. Les 5 tests unitaires sont passés ; les artefacts V190 et V192 vérifiés ont été téléchargés ; l'audit complet a réussi ; artefact V204 `17908451180` publié.
+- 48/48 candidats disposent d'un snapshot de position commun exactement au timestamp de l'événement.
+- 7/48 événements disposent d'un snapshot de position commun suivant : 5 inversions d'ordre en faveur du défenseur, 2 ordres inchangés ; 41 n'ont pas de snapshot commun postérieur dans la capture.
+- Les cinq inversions suivantes sont conservées sans promotion : Bahreïn 4/11 (+1,894 s), Japon 44/81 (+0,035 s, sans GPS apparié), Australie 20/23 (+0,388 s), Espagne 55/44 (+2,643 s), Abu Dhabi 63/10 (+0,047 s).
+- Pour les 43 événements avec GPS apparié, les brackets autour du snapshot candidat fournissent 86 mesures de distance : médiane 6,903 m, min 0 m, max 41,348 m. Pour les snapshots de position suivants, 6 événements ont des brackets GPS (12 mesures) : médiane 6,700 m, min 0 m, max 29,611 m.
+- Les distances GPS sont des distances point-à-point, pas entre carrosseries. Les changements de rang sont rares et ne prouvent pas à eux seuls un dépassement en piste. Aucun seuil ni interpolation.
+- Aucun dépassement confirmé ; `pass_confirmed=false` partout. Aucun règlement, coefficient, pondération ou calendrier modifié.
+- Le workflow V204 est déclenché sur pull_request/workflow_dispatch, pas sur push : le run cité est la CI PR pré-fusion ; aucun run V204 post-fusion distinct n'est revendiqué.
+- Avancement global maintenu à **76 %**, delta **+0 point**. Tâche 56 partielle ; tâche 57 non démarrée.
+- Prochaine action : traiter les cinq inversions comme cas d'étude individuels, vérifier la qualité des flux et la chronologie, sans classifier automatiquement un dépassement.
