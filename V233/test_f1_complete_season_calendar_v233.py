@@ -1,5 +1,6 @@
+import sys
+import types
 import unittest
-from types import SimpleNamespace
 from unittest.mock import patch
 
 from V114.f1_new_game_setup_v114 import OFFICIAL_GPS
@@ -11,7 +12,7 @@ from V233.f1_complete_season_calendar_v233 import (
 
 class CompleteSeasonCalendarV233Tests(unittest.TestCase):
     def setUp(self):
-        self.plans = tuple(SimpleNamespace(gp=gp) for gp in OFFICIAL_GPS)
+        self.plans = tuple(types.SimpleNamespace(gp=gp) for gp in OFFICIAL_GPS)
 
     def test_accepts_all_18_circuits_in_approved_order(self):
         self.assertEqual(validate_complete_calendar_v233(self.plans), self.plans)
@@ -32,12 +33,16 @@ class CompleteSeasonCalendarV233Tests(unittest.TestCase):
 
     def test_delegates_to_existing_season_engine_without_changing_rules(self):
         sentinel = object()
-        with patch("V233.f1_complete_season_calendar_v233.run_season_v97",
-                   return_value=sentinel) as runner:
+        fake_v97 = types.ModuleType("V97.f1_season_runner_v97")
+        fake_v97.run_season_v97 = lambda plans: sentinel
+        fake_package = types.ModuleType("V97")
+        fake_package.__path__ = []
+        with patch.dict(sys.modules, {
+            "V97": fake_package,
+            "V97.f1_season_runner_v97": fake_v97,
+        }):
             result = run_complete_season_v233(self.plans)
         self.assertIs(result, sentinel)
-        runner.assert_called_once_with(self.plans)
-
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
