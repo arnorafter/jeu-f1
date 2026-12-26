@@ -1089,3 +1089,15 @@ Prochaine étape : contrôler le run V86 50886384825, puis analyser les écarts 
 - Ces 11 désaccords stables peuvent refléter un passage très bref entre les échantillons, une limite de projection ou un décalage entre sources. Ils restent non résolus ; aucun dépassement n'est confirmé.
 - Aucune interpolation, fenêtre fixe, seuil, règle sportive ou coefficient ajouté. Avancement global maintenu à 76 %, delta +0 point ; tâche 56 partielle ; tâche 57 non démarrée.
 - Prochaine étape : examiner les 11 désaccords stables, comparer les instants GPS aux changements de rang enregistrés et chercher une source indépendante de placement latéral ou des snapshots plus denses. Ne pas promouvoir automatiquement les candidats.
+
+
+## Reprise tâche 56 — V200 fusionné — 26 décembre 2026
+
+- V200 PR #61 fusionnée par squash sur `main` : commit `87da429f45c740643524bf2233bd13c1410da894`.
+- CI V200 pré-fusion : run `51935454018`, conclusion success ; 5 tests unitaires réussis ; artefact V199 téléchargé ; analyse temporelle exécutée ; artefact V200 `17907630182` publié.
+- V200 analyse 35 snapshots avec bracket GPS complet parmi 48 candidats conservés. Répartition : 23 brackets qui soutiennent le rang, 11 désaccords stables, 1 bracket traversant un changement d'ordre longitudinal.
+- Largeur des brackets : 0,160 s minimum, 0,320 s médiane, 0,440 s P95 nearest-rank et maximum. Désaccords stables : médiane 0,300 s ; accords : médiane 0,360 s. Les distributions se chevauchent ; la largeur temporelle seule ne permet pas de séparer les groupes ni de justifier un seuil.
+- Aucun dépassement confirmé ; aucune interpolation GPS ; aucun seuil, règle sportive, coefficient, pondération ou calendrier modifié.
+- Le workflow V200 ne possède pas de déclencheur push ; le run cité est la CI de PR avant fusion. Aucun run V200 post-fusion distinct n'est revendiqué.
+- Avancement global maintenu à 76 %, delta +0 point ; tâche 56 partielle ; tâche 57 non démarrée.
+- Prochaine action : rechercher et auditer une preuve indépendante de position latérale ou une source de positions plus dense. Ne pas convertir les distributions V200 en seuils décisionnels.
