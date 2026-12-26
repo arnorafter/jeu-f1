@@ -37,6 +37,14 @@ def gps_order(attacker_minus_defender_progress_m: float) -> str:
     return "SAME_POSITION"
 
 
+def gps_pair_sample_offsets_s(attacker_gps: dict[str, Any], defender_gps: dict[str, Any]) -> tuple[float, float]:
+    """Return signed and absolute time skew between the two selected GPS samples."""
+    attacker_time = parse_time(str(attacker_gps["gps_sample_timestamp"]))
+    defender_time = parse_time(str(defender_gps["gps_sample_timestamp"]))
+    signed = (attacker_time - defender_time).total_seconds()
+    return round(signed, 6), round(abs(signed), 6)
+
+
 def nearest_recorded_sample(
     rows: list[dict[str, Any]], projection: dict[str, Any], target_time: datetime
 ) -> dict[str, Any]:
@@ -170,6 +178,7 @@ def audit_position_gps(v190: dict[str, Any], v192: dict[str, Any], geometry: dic
                         rank_d = defender_pos_map[stamp]
                         p_order = position_order(rank_a, rank_d)
                         g_order = gps_order(gps_gap)
+                        gps_pair_signed_skew_s, gps_pair_skew_s = gps_pair_sample_offsets_s(a, d)
                         snapshot_rows.append({
                             "position_timestamp": stamp.isoformat(),
                             "seconds_from_candidate_event": round(
@@ -182,6 +191,8 @@ def audit_position_gps(v190: dict[str, Any], v192: dict[str, Any], geometry: dic
                             "defender_gps": d,
                             "attacker_minus_defender_gps_progress_m": round(gps_gap, 3),
                             "gps_order": g_order,
+                            "gps_attacker_minus_defender_sample_time_s": gps_pair_signed_skew_s,
+                            "gps_pair_sample_skew_s": gps_pair_skew_s,
                             "cross_source_agreement": p_order == g_order,
                         })
 
