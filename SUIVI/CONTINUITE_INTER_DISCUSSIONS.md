@@ -1101,3 +1101,17 @@ Prochaine étape : contrôler le run V86 50886384825, puis analyser les écarts 
 - Le workflow V200 ne possède pas de déclencheur push ; le run cité est la CI de PR avant fusion. Aucun run V200 post-fusion distinct n'est revendiqué.
 - Avancement global maintenu à 76 %, delta +0 point ; tâche 56 partielle ; tâche 57 non démarrée.
 - Prochaine action : rechercher et auditer une preuve indépendante de position latérale ou une source de positions plus dense. Ne pas convertir les distributions V200 en seuils décisionnels.
+
+
+## Reprise tâche 56 — V201 fusionné — 26 décembre 2026
+
+- V201 PR #62 fusionnée par squash sur `main` : commit `c9f0d48ecc06a7446e844022606f4a00cf7ff2c0`.
+- CI pré-fusion sur le commit final de PR : run `51936297270`, conclusion success ; 5 tests unitaires réussis ; téléchargement V192, audit complet et artefact V201 `17906394826` publiés.
+- Couverture : 48 candidats sur les 18 circuits ; 31 comparaisons latérales possibles, 12 sans centerline V141 et 5 sans correspondance de tour ; 11 773 timestamps GPS communs exacts.
+- À l'échantillon commun le plus proche de l'événement, les 31 paires sont du même côté de la centerline. Différence latérale absolue médiane : 0,490 m ; maximum : 1,996 m. Décalage temporel absolu médian du point retenu : 0,059 s ; maximum : 0,187 s.
+- La RMSE combinée des alignements indépendants est supérieure à la différence latérale pour les 31 cas (médiane RMSE combinée 5,478 m). Cette méthode ne résout donc pas le placement latéral ; elle ne permet ni de confirmer ni d'exclure un duel côte à côte.
+- Les offsets de signes opposés sur le tour complet (3 012/11 773 timestamps) ne doivent pas être lus comme une présence simultanée côte à côte au moment de l'événement.
+- Aucun événement n'est promu ; `pass_confirmed=false` partout. Aucun seuil, interpolation, coefficient, pondération ou règle sportive ajouté/modifié. Les 18 circuits restent conservés.
+- Le workflow V201 ne se déclenche pas sur push ; aucun run post-fusion distinct n'est annoncé. La CI PR pré-fusion est la preuve de validation.
+- Avancement global : 76 %, delta +0 point ; tâche 56 partielle ; tâche 57 non démarrée.
+- Suite recommandée : tester un recalage rigide partagé des deux trajectoires d'une même séance, plutôt qu'un alignement indépendant par pilote, afin de ne pas perdre leur position relative. Ce recalage commun reste à vérifier expérimentalement avant toute conclusion.
