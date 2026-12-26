@@ -52,3 +52,13 @@ Le classement doit inclure tous les pilotes, même ceux qui n'ont pas réalisé 
 - Le contrat de classement accepte les 18 pilotes, trie les temps, calcule les écarts au meilleur temps et conserve les pilotes sans temps.
 - Le rendu HTML du classement complet est exposé pour les données chronométrées d'une séance.
 - La boucle physique d'essais libres n'est pas encore raccordée : aucun chrono ni effet de carburant/programme n'est simulé à ce stade.
+
+
+## Implémentation physique V267 — 27 décembre 2026
+
+- Chaque séance dure 60 minutes et utilise le moteur physique V40/V41 tour par tour. Le classement retient le meilleur tour de chaque pilote sur la séance.
+- Les huit réglages saisis (0 à 100) sont appliqués par séance. Les trois pilotes de l'écurie du joueur partagent le même jeu de réglages pour cette séance ; les adversaires utilisent les estimations imparfaites V254.
+- L'orientation course/qualification sélectionne la cible approuvée V244/V251 correspondante. Le malus linéaire V237 est appliqué en interne à chaque tour ; les optima restent cachés.
+- Le modèle V40 ne contient pas de capacité de réservoir. Pour convertir les pourcentages sans inventer une masse de réservoir, V267 définit 100 % comme la consommation V40 de 305 km plus deux tours de marge ; 10/25/50 % sont des fractions de cette charge de référence. Cette convention est explicite dans l'interface et pourra être ajustée si une capacité officielle différente est validée.
+- Les pneus Soft/Medium/Hard sont simulés et leur composé est public. Les choix d'essence, d'orientation et de programme technique restent privés.
+- Limites : simulation sèche uniquement ; Hockenheim et Nürburgring restent au calendrier mais leur simulation est bloquée faute d'ancre de chrono approuvée ; pas encore de ravitaillement ni de passage aux stands en essais.
