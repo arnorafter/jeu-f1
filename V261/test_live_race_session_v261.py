@@ -10,6 +10,15 @@ from V261.live_race_session_v261 import (
 
 
 class LiveGrandPrixSessionV261Tests(unittest.TestCase):
+    def wait_for_finish(self, session_id):
+        deadline = time.time() + 8
+        state = get_live_race_v261(session_id)
+        while state["status"] in ("starting", "running") and time.time() < deadline:
+            time.sleep(0.03)
+            state = get_live_race_v261(session_id)
+        self.assertEqual(state["status"], "completed", state["error"])
+        return state
+
     def test_runs_real_18_car_race_and_applies_player_commands(self):
         payload = synthetic_complete_input()
         driver = load_driver_profiles_v116()[0].driver
@@ -46,6 +55,7 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
         self.assertIn("tyre_states", answer["facts"])
         self.assertFalse(answer["forecast_invented"])
         self.assertFalse(answer["hidden_optima_accessed"])
+        self.wait_for_finish(sid)
 
     def test_rejects_unknown_session_and_invalid_command(self):
         with self.assertRaises(KeyError):
@@ -55,6 +65,7 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
         sid = start_live_race_v261(payload, "Abu Dhabi", driver, tick_seconds=0.15)["session_id"]
         with self.assertRaises(ValueError):
             queue_player_command_v261(sid, {"engine_mode": "CHEAT"})
+        self.wait_for_finish(sid)
 
 
 if __name__ == "__main__":
