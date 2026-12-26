@@ -1,7 +1,7 @@
 import pytest
 
 from f1_starting_grid_v187 import StartingGridV187, StartingGridSlotV187
-from f1_starting_grid_v207 import build_starting_grid_v207, validate_starting_grid_v207
+from f1_starting_grid_input_contract_v207 import build_starting_grid_v207, validate_starting_grid_v207
 
 IDS = tuple(f"C{i:02d}" for i in range(18))
 
