@@ -8,6 +8,7 @@ It adds no dynamics, calibration, or sporting rule.
 from __future__ import annotations
 
 from math import isclose, isfinite
+from numbers import Real
 from typing import Sequence
 
 from f1_time_step_motion_engine_v161 import (
@@ -27,9 +28,9 @@ def simulate_exact_motion_v221(
     max_lateral_error_m: float = 0.0,
 ) -> MotionRunV161:
     """Run V161 only when the requested horizon is exactly representable in steps."""
-    if isinstance(duration_s, bool) or not isfinite(float(duration_s)) or duration_s <= 0:
+    if not isinstance(duration_s, Real) or isinstance(duration_s, bool) or not isfinite(float(duration_s)) or duration_s <= 0:
         raise ValueError("V221 duration must be finite and positive")
-    if isinstance(dt_s, bool) or not isfinite(float(dt_s)) or not 0 < dt_s <= 0.25:
+    if not isinstance(dt_s, Real) or isinstance(dt_s, bool) or not isfinite(float(dt_s)) or not 0 < dt_s <= 0.25:
         raise ValueError("V221 timestep must be finite and in (0, 0.25]")
     steps = round(float(duration_s) / float(dt_s))
     if steps < 1 or not isclose(
