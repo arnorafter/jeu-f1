@@ -36,6 +36,7 @@ def run(**overrides):
         grid=GRID,
         expected_car_ids=IDS,
         motion_run=make_motion(),
+        track_length_m=1000.0,
         grid_gaps_m=[10.0] * 17,
         max_duration_s=20.0,
         player_car_id=IDS[0],
@@ -51,6 +52,7 @@ def test_v214_runs_formation_and_only_then_evaluates_start():
     assert result.formation_lap.car_order == IDS
     assert len(result.formation_lap.cars) == 18
     assert result.formation_lap.cars[-1].finish_time_s >= result.formation_lap.cars[0].finish_time_s
+    assert result.formation_lap.physical_lap_simulated is True
     assert result.start_procedure.formation_lap.physical_lap_simulated is False
     assert result.bridge_status == "V161_SPEED_SAMPLES_TO_V212_FORMATION_TO_V210_START"
     assert "V91 tyre, fuel and engine states are not causally advanced" in result.limitation
