@@ -25,6 +25,10 @@ from f1_engine_reliability_v41 import (
     EngineState, EngineLapConditions, EngineWearConfig,
 )
 from f1_integrated_physics_v41 import simulate_integrated_lap
+from f1_physics_state_snapshot_v215 import (
+    RacePhysicsSnapshotV215, clone_snapshot_v215, create_snapshot_v215,
+    validate_snapshot_v215,
+)
 
 SLICK_COMPOUNDS = ("Soft", "Medium", "Hard")
 ENGINE_MODES = ("Economy", "Normal", "Performance")
@@ -53,6 +57,7 @@ class RaceCarV91:
     crew_skill: int = 70
     pace_variation_s: float = 0.0
     initial_engine_state: EngineState = field(default_factory=EngineState, compare=False)
+    initial_state: RacePhysicsSnapshotV215 | None = field(default=None, compare=False)
 
     def validate(self, race_laps: int) -> None:
         self.profile.validate()
@@ -63,12 +68,18 @@ class RaceCarV91:
         if not 0 <= self.crew_skill <= 100 or self.pace_variation_s < 0:
             raise ValueError("Invalid crew skill or pace variation")
         self.initial_engine_state.validate()
+        if self.initial_state is not None:
+            validate_snapshot_v215(self.initial_state, self.car_id)
+            if self.initial_state.tyre_state.compound != self.starting_compound:
+                raise ValueError("V91 starting compound must match the restored V215 tyre state")
 
 
 @dataclass(frozen=True)
 class RaceConfigV91:
     race_laps: int
     circuit: CircuitProfile
+    start_lap: int = 1
+    end_lap: int | None = None
     weather: Weather = Weather()
     pit_lane_loss_s: float = 0.0
     safety_car_laps: Tuple[int, ...] = ()
@@ -83,8 +94,13 @@ class RaceConfigV91:
     require_two_slick_compounds: bool = True
 
     def validate(self, cars: Sequence[RaceCarV91]) -> None:
-        if self.race_laps < 2 or self.pit_lane_loss_s < 0:
+        if self.race_laps < (2 if self.require_two_slick_compounds else 1) or self.pit_lane_loss_s < 0:
             raise ValueError("Invalid race distance or pit-lane loss")
+        final_lap = self.race_laps if self.end_lap is None else self.end_lap
+        if (not isinstance(self.start_lap, int) or isinstance(self.start_lap, bool)
+                or not isinstance(final_lap, int) or isinstance(final_lap, bool)
+                or not 1 <= self.start_lap <= final_lap <= self.race_laps):
+            raise ValueError("V91 segment lap range must be within the complete race distance")
         self.circuit.validate(); self.weather.validate()
         if self.weather.rain_intensity > 0:
             raise ValueError("V91 dry integration is fail-closed: intermediate/wet tyre physics is not integrated")
@@ -197,6 +213,7 @@ class RaceResultV91:
     physics_ledger: Tuple[PhysicsLedgerV91, ...]
     pit_events: Tuple[PitEventV91, ...]
     note: str
+    final_states: Tuple[RacePhysicsSnapshotV215, ...] = ()
 
 
 @dataclass
@@ -210,6 +227,19 @@ class _CarState:
     stops: int = 0
     last_mode: str = "NORMAL"
     lap_completion_times: list[float] = field(default_factory=list)
+
+
+def _initial_car_state_v91(car: RaceCarV91) -> _CarState:
+    if car.initial_state is None:
+        return _CarState(car, TyreState(car.starting_compound),
+                         deepcopy(car.initial_engine_state), car.initial_fuel_kg)
+    snapshot = clone_snapshot_v215(car.initial_state)
+    return _CarState(
+        car, snapshot.tyre_state, snapshot.engine_state, snapshot.fuel_kg,
+        elapsed_s=snapshot.elapsed_s, last_lap_s=snapshot.last_lap_s,
+        stops=snapshot.stops, last_mode=snapshot.last_mode,
+        lap_completion_times=list(snapshot.lap_completion_times),
+    )
 
 
 def _expected_fuel_burn(config: RaceConfigV91, engine_mode: str) -> float:
@@ -230,19 +260,20 @@ def simulate_integrated_race_v91(cars: Sequence[RaceCarV91], config: RaceConfigV
     """
     config.validate(cars)
     by_id = {c.car_id: c for c in cars}
-    states = {
-        c.car_id: _CarState(c, TyreState(c.starting_compound),
-                            deepcopy(c.initial_engine_state), c.initial_fuel_kg)
-        for c in cars
-    }
+    states = {c.car_id: _initial_car_state_v91(c) for c in cars}
     pit_by_key = {(p.car_id, p.lap): p for p in config.pit_plans}
     decisions: list[DriverDecisionLogV91] = []
     ledger: list[PhysicsLedgerV91] = []
     pit_events: list[PitEventV91] = []
     standings: list[RaceStandingV91] = []
-    compounds_used: Dict[str, set[str]] = {c.car_id: {c.starting_compound} for c in cars}
+    compounds_used: Dict[str, set[str]] = {
+        c.car_id: (set(c.initial_state.compounds_used) if c.initial_state is not None
+                   else {c.starting_compound})
+        for c in cars
+    }
+    final_lap = config.race_laps if config.end_lap is None else config.end_lap
 
-    for lap in range(1, config.race_laps + 1):
+    for lap in range(config.start_lap, final_lap + 1):
         order_before = sorted(cars, key=lambda c: (states[c.car_id].elapsed_s, c.car_id))
         position_before = {c.car_id: i + 1 for i, c in enumerate(order_before)}
         gaps: Dict[str, Tuple[float | None, float | None]] = {}
@@ -378,12 +409,24 @@ def simulate_integrated_race_v91(cars: Sequence[RaceCarV91], config: RaceConfigV
         missing = [by_id[cid].profile.driver for cid, used in compounds_used.items() if len(used) < 2]
         if missing:
             raise ValueError("Validated race rule not met: each driver must use at least two slick compounds; missing: " + ", ".join(missing))
-    final = tuple(row for row in standings if row.lap == config.race_laps)
+    final = tuple(row for row in standings if row.lap == final_lap)
+    final_states = tuple(
+        create_snapshot_v215(
+            car_id=car.car_id, tyre_state=states[car.car_id].tyre,
+            engine_state=states[car.car_id].engine, fuel_kg=states[car.car_id].fuel_kg,
+            elapsed_s=states[car.car_id].elapsed_s, last_lap_s=states[car.car_id].last_lap_s,
+            stops=states[car.car_id].stops, last_mode=states[car.car_id].last_mode,
+            lap_completion_times=states[car.car_id].lap_completion_times,
+            compounds_used=compounds_used[car.car_id],
+        )
+        for car in cars
+    )
     return RaceResultV91(
         final, tuple(standings), tuple(decisions), tuple(ledger), tuple(pit_events),
         "V91 integrated physical race prototype: 18 driver profiles; V40 tyre/fuel/temperature and V41 engine health advance per car on the same lap. "
         "No failure probability, wet/intermediate physics, geometric passing, or full Safety Car field compression is claimed. "
         "All V40/V41 calibration seeds remain exploratory; frozen sporting rules and coefficients are unchanged.",
+        final_states,
     )
 
 
