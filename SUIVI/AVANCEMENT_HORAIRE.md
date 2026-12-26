@@ -3352,3 +3352,13 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Correction du relevé précédent : PR #108 n'est plus ouverte et son CI n'est plus en attente ; elle est fusionnée et les 5 tests V242 sont verts.
 - La calibration des deux cibles moteur par séance reste à produire et à approuver. Aucune valeur n'a été inventée ; l'exécution réelle du malus reste volontairement bloquée tant que ces cibles manquent.
 - Progression globale maintenue à **76 %**, delta **+0 pt** : le résolveur est livré et testé, mais les données moteur de séance et le branchement complet à l'interface d'essais libres/course restent nécessaires.
+
+
+## Intégration de la régression globale V241 et préparation V243 — 26 décembre 2026
+
+- PR [#107](https://github.com/arnorafter/jeu-f1/pull/107) fusionnée par squash dans `main` ; commit [c2539863](https://github.com/arnorafter/jeu-f1/commit/c25398637e470de383cb03067c17731eb0d9f96c).
+- Audit du fichier workflow de la PR et des logs du job : la batterie générale inclut bien V237, V238 et V239/V240. Le run PR [51995705754](https://github.com/arnorafter/jeu-f1/actions/runs/51995705754) a terminé avec succès : **396 tests réussis, 1 ignoré, 5 sous-tests réussis**.
+- Après fusion, le workflow V86 sur `main` contient bien les imports et appels de tests V237, V238 et V239/V240. Aucun résultat post-fusion n'est revendiqué à ce stade.
+- PR [#109](https://github.com/arnorafter/jeu-f1/pull/109) ouverte : elle ajoute V242 à la régression générale (déclenchement sur V242, chemin d'import et exécution de son test). Le run push [51996769243](https://github.com/arnorafter/jeu-f1/actions/runs/51996769243) est en cours au moment du relevé ; résultat à contrôler avant fusion.
+- V242 est déjà fusionnée (PR #108, commit fe09448c) et ses tests dédiés ont réussi (5/5). Les cibles moteur distinctes qualification/course restent à calibrer et approuver ; aucune valeur n'a été créée artificiellement.
+- Avancement global conservé à **76 %**, delta **+0 pt**. Ces livraisons renforcent les fondations et les tests, sans encore raccorder les optima approuvés à l'écran d'essais libres et au moteur de course.
