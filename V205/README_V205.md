@@ -14,7 +14,7 @@ Examiner les cinq événements V204 où l'ordre relatif des deux pilotes change 
 
 ## Résultat observé — collecte V190/V192/V204
 - 5 inversions étudiées ; les 5 disposent d'un message SESSION STARTED.
-- Écarts exacts candidat/début de séance : Bahreïn 6,919 s ; Japon 8,250 s ; Australie 10,439 s ; Espagne 10,483 s ; Abu Dhabi 8,194 s. Min 6,919 s ; médiane 8,194 s ; max 10,483 s.
+- Écarts exacts candidat/début de séance : Bahreïn 6,919 s ; Japon 8,250 s ; Australie 10,439 s ; Espagne 10,483 s ; Abu Dhabi 8,194 s. Min 6,919 s ; médiane 8,250 s ; max 10,483 s.
 - Japon : drapeau rouge 33,695 s après le candidat, puis séance abortée 34,168 s après le candidat. Les deux pilotes n'ont pas de tour V192 apparié ; pas de GPS exploitable.
 - Bahreïn : double jaune secteur 2 à +9,740 s, puis secteur clear à +13,740 s ; les positions du pilote 4 passent de 1 à 7 et celles du pilote 11 de 6 à 4 en moins de 2 s. Les arrêts aux stands connus sont bien plus tardifs.
 - Australie : les deux pilotes sont en freinage (brake=100) dans les échantillons voiture voisins ; l'ordre passe de 13/13 à 14/14, puis revient à 13/13 au snapshot suivant. Les arrêts aux stands connus sont plus tardifs.
