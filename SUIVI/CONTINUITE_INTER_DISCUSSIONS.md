@@ -1363,3 +1363,12 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Les observations n'altèrent ni la physique, ni les pénalités, ni le classement. Le test compare les résultats V218 à V216 seul.
 - CI PR #83 : run 51949798107, **363 passed, 1 skipped**. CI post-fusion main run 51950005502 encore en cours lors du relevé documentaire ; confirmer son résultat à la prochaine reprise.
 - Tâche 54 partielle ; aucune probabilité ni conséquence d'incident n'est inventée. Progression globale 76 %, delta +0 pt. Ne pas démarrer tâche 56.
+
+
+
+## Vérification post-fusion V218 — 26 décembre 2026
+
+- Le run post-fusion main [51950005502](https://github.com/arnorafter/jeu-f1/actions/runs/51950005502), sur le commit de fusion V218 `5dd97b7c1d507883e14721dc828089eebe027392`, est terminé avec succès.
+- Résultat : **363 tests réussis, 1 ignoré** en 35,12 s.
+- La régression V86 exécute désormais les tests V216, V217 et V218 dans le même ensemble. Les tests de V218 confirment que le registre d'incidents est attaché au résultat de course sans altérer la classification ni les pénalités.
+- Tâche 54 reste partielle ; progression globale 76 %, delta +0 pt.
