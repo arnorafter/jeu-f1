@@ -12,6 +12,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
 jobs:
   collect-and-test:
     runs-on: ubuntu-latest
@@ -25,8 +26,13 @@ jobs:
         run: python -m pip install requests pytest
       - name: Unit tests
         run: PYTHONPATH=. pytest -q V192/test_collect_full_lap_overtake_telemetry_v192.py
-      - name: Collect V190 six-second event context
-        run: python -m V190.collect_overtake_telemetry_context_v190 --year 2024 --sample-per-circuit 3
+      - name: Download verified V190 source artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 51921943826 --repo "$GITHUB_REPOSITORY" \
+            --name v190-overtake-telemetry-context-2024 --dir V190
+          test -s V190/overtake_telemetry_context_v190.json
       - name: Expand candidates to full-lap GPS and position
         run: python -m V192.collect_full_lap_overtake_telemetry_v192
       - name: Upload full-lap evidence
