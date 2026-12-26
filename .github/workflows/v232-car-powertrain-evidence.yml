@@ -1,0 +1,27 @@
+name: V232 car powertrain evidence register
+
+on:
+  pull_request:
+    paths:
+      - "V232/**"
+      - "V120/**"
+      - "V114/**"
+      - "V228/**"
+      - "V230/**"
+      - ".github/workflows/v232-car-powertrain-evidence.yml"
+  push:
+    branches: [main]
+    paths:
+      - "V232/**"
+      - ".github/workflows/v232-car-powertrain-evidence.yml"
+
+jobs:
+  powertrain-evidence:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate 18 car evidence dossiers
+        run: PYTHONPATH=. python -m unittest V232.test_f1_car_powertrain_evidence_register_v232 -v
