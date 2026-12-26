@@ -1,6 +1,7 @@
 import unittest
+from unittest.mock import patch
 from V191.collect_missing_circuit_telemetry_v191 import (
-    TARGETS, fetch_paginated_race_data, position_changes, collect_all,
+    TARGETS, fetch_paginated_race_data, position_changes, JolpicaClient,
 )
 
 
@@ -100,6 +101,36 @@ class V191Tests(unittest.TestCase):
         items = fetch_paginated_race_data(client, "2019/11/laps.json", "Laps")
         self.assertEqual(len(items), 2)
         self.assertEqual(client.offsets, [0, 2])
+
+
+    def test_rate_limit_retry_honors_retry_after(self):
+        class FakeResponse:
+            def __init__(self, status, payload=None):
+                self.status_code = status
+                self.headers = {"Retry-After": "1"} if status == 429 else {}
+                self._payload = payload or {"MRData": {}}
+            def raise_for_status(self):
+                if self.status_code >= 400:
+                    raise RuntimeError("HTTP error")
+            def json(self):
+                return self._payload
+
+        class FakeSession:
+            def __init__(self):
+                self.headers = {}
+                self.responses = [FakeResponse(429), FakeResponse(200)]
+                self.calls = 0
+            def get(self, *args, **kwargs):
+                self.calls += 1
+                return self.responses.pop(0)
+
+        client = JolpicaClient(gap_seconds=0)
+        client.session = FakeSession()
+        with patch("V191.collect_missing_circuit_telemetry_v191.time.sleep") as sleeper:
+            payload = client.get("2019/11/results.json")
+        self.assertIn("MRData", payload)
+        self.assertEqual(client.session.calls, 2)
+        sleeper.assert_called_once_with(1.0)
 
     def test_aggregate_keeps_both_targets(self):
         def fake(target, config, sample_limit=100):
