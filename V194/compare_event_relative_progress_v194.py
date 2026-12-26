@@ -87,23 +87,52 @@ def align_and_project(gps_raw: np.ndarray, centerline: np.ndarray) -> dict[str, 
             best = (score, transformed.copy(), distances.copy(), nearest.copy())
 
     assert best is not None
-    _, transformed, distances, nearest = best
-    delta = np.diff(nearest)
-    n = len(centerline)
-    forward = np.mod(delta, n)
-    backward = np.mod(-delta, n)
-    forward_score = float(np.mean(forward <= n / 2))
-    backward_score = float(np.mean(backward <= n / 2))
-    direction = "FORWARD" if forward_score >= backward_score else "REVERSE"
+    _, transformed, _, _ = best
 
-    segment_lengths = np.linalg.norm(np.diff(centerline, axis=0), axis=1)
-    cumulative = np.r_[0.0, np.cumsum(segment_lengths)]
-    track_length = float(cumulative[-1] + np.linalg.norm(centerline[-1] - centerline[0]))
+    # Project onto line segments, not only centerline vertices. This avoids
+    # quantizing progress to the roughly 5 m spacing between stored vertices.
+    segment_starts = centerline
+    segment_ends = np.roll(centerline, -1, axis=0)
+    segment_vectors = segment_ends - segment_starts
+    segment_lengths = np.linalg.norm(segment_vectors, axis=1)
+    cumulative = np.r_[0.0, np.cumsum(segment_lengths[:-1])]
+    track_length = float(segment_lengths.sum())
+    midpoint_tree = cKDTree((segment_starts + segment_ends) / 2.0)
+    candidate_count = min(12, len(centerline))
+    _, candidates = midpoint_tree.query(transformed, k=candidate_count)
+    if candidate_count == 1:
+        candidates = candidates[:, None]
+
+    progress_raw = np.empty(len(transformed), dtype=float)
+    distances = np.empty(len(transformed), dtype=float)
+    for row_index, point in enumerate(transformed):
+        best_distance = float("inf")
+        best_progress = 0.0
+        for segment_index in np.atleast_1d(candidates[row_index]):
+            vector = segment_vectors[int(segment_index)]
+            denominator = float(np.dot(vector, vector))
+            fraction = 0.0 if denominator == 0 else float(
+                np.clip(np.dot(point - segment_starts[int(segment_index)], vector) / denominator, 0.0, 1.0)
+            )
+            projected = segment_starts[int(segment_index)] + fraction * vector
+            distance = float(np.linalg.norm(point - projected))
+            if distance < best_distance:
+                best_distance = distance
+                best_progress = float(cumulative[int(segment_index)] + fraction * segment_lengths[int(segment_index)])
+        distances[row_index] = best_distance
+        progress_raw[row_index] = best_progress
+
+    delta = np.diff(progress_raw)
+    forward = np.mod(delta, track_length)
+    backward = np.mod(-delta, track_length)
+    forward_score = float(np.mean(forward <= track_length / 2))
+    backward_score = float(np.mean(backward <= track_length / 2))
+    direction = "FORWARD" if forward_score >= backward_score else "REVERSE"
     if direction == "FORWARD":
-        progress = np.mod(cumulative[nearest], track_length)
+        progress = np.mod(progress_raw, track_length)
         consistency = forward_score
     else:
-        progress = np.mod(-cumulative[nearest], track_length)
+        progress = np.mod(-progress_raw, track_length)
         consistency = backward_score
 
     return {
