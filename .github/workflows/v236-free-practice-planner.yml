@@ -24,4 +24,4 @@ jobs:
           python-version: "3.12"
       - name: Test free-practice planning and game screen
         run: |
-          PYTHONPATH=V91:V92:V93:V94:V95:V96:V97:V111:V114:V115:V120:V130:V132:V229:V236:V254:V255 python -m pytest -q -s V236/test_free_practice_planner_v236.py V254/test_ai_free_practice_agent_v254.py V254/test_opponent_wet_tyre_api_v254_v255.py V255/test_wet_tyre_windows_v255.py
+          PYTHONPATH=V91:V92:V93:V94:V95:V96:V97:V111:V114:V115:V120:V130:V132:V229:V236:V254:V255 python -m unittest V236.test_free_practice_planner_v236 V254.test_ai_free_practice_agent_v254 V254.test_opponent_wet_tyre_api_v254_v255 V255.test_wet_tyre_windows_v255 -v
