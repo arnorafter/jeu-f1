@@ -1,0 +1,26 @@
+name: V225 V91 race grid bridge
+
+on:
+  pull_request:
+    paths:
+      - "V225/**"
+      - "V224/**"
+      - "V114/**"
+      - "V91/**"
+      - ".github/workflows/v225-v91-grid-bridge.yml"
+  push:
+    branches: [main]
+    paths:
+      - "V225/**"
+      - ".github/workflows/v225-v91-grid-bridge.yml"
+
+jobs:
+  v91-grid-bridge:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate official grid bridge
+        run: python -m unittest V225.test_f1_race_grid_adapter_v225 -v
