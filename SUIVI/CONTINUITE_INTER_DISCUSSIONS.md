@@ -1155,3 +1155,14 @@ Prochaine étape : contrôler le run V86 50886384825, puis analyser les écarts 
 - Le workflow V204 ne se déclenche pas sur push ; aucun run post-fusion distinct n'est revendiqué. La CI PR pré-fusion est la preuve de validation.
 - Avancement global maintenu à 76 %, delta +0 point ; tâche 56 partielle ; tâche 57 non démarrée.
 - Suite : examiner individuellement les cinq changements de rang avec la chronologie GPS/position et les sources de contexte, sans automatiser leur confirmation.
+
+
+## Reprise tâche 56 — V205 fusionné — 26 décembre 2026
+
+- Dépôt de référence confirmé : `arnorafter/jeu-f1`, branche `main`.
+- V205 PR #66 fusionnée par squash : commit `120a7c8e9aff0b1e8593e6e25ba1b37d295a51dd`.
+- CI dédiée PR : run `51938641379`, conclusion success ; 5 tests unitaires ; artefact source V204 téléchargé ; audit V205 exécuté ; artefact `17908296737` publié.
+- V205 cible uniquement les inversions V204 vers `DEFENDER_AHEAD`, contrôle le délai jusqu'au snapshot commun suivant et distingue la disponibilité des brackets GPS autour des deux snapshots.
+- Aucun seuil, interpolation, calcul GPS supplémentaire, dimension physique ou règle sportive n'est introduit. Le statut `pass_confirmed=false` reste imposé.
+- Avancement global maintenu à 76 %, delta +0 point ; tâche 56 partielle. La livraison ne remplace pas le producteur natif intra-tour, toujours prioritaire à terme.
+- À la prochaine reprise : consulter l'artefact V205, examiner les cinq cas et leur chronologie source ; ne promouvoir aucun dépassement sur ces seuls diagnostics.
