@@ -444,3 +444,11 @@ V205 ajoute une expertise ciblée des cinq changements de rang relevés par V204
 | 54 — Départ de course et grille | **Partiel, enrichi par V210** | PR [#74](https://github.com/arnorafter/jeu-f1/pull/74), branche `feature/v210-start-procedure`, CI [51942191139](https://github.com/arnorafter/jeu-f1/actions/runs/51942191139) : 35 tests passés. Plan de tour de formation d'un tour en ordre de grille, séquence bleue/rouge et extinction seedée, classement des réactions, faux départ à 5 s. Le tour n'est pas encore physiquement simulé dans la boucle moteur ; incidents aléatoires non activés. PR non fusionnée au relevé. |
 - Les règles V210 ci-dessus sont celles explicitement validées le 26/12/2026 ; elles remplacent les mentions antérieures indiquant que les seuils et pénalités de départ restaient à faire valider.
 - Le statut de la tâche reste partiel tant que la formation physique et les incidents de départ ne sont pas raccordés/testés. Avancement global conservé à 76 %, delta +0 point.
+
+
+## Rectificatif — intégration V210 sur main — 26 décembre 2026
+
+- PR [#74](https://github.com/arnorafter/jeu-f1/pull/74) fusionnée par squash : commit `af0b516038481a7ee6cb0d3437e510e35600a23d`.
+- CI post-fusion [run 51942308619](https://github.com/arnorafter/jeu-f1/actions/runs/51942308619) : success, **35 tests passés** en 0,08 s.
+- V210 est maintenant présent sur `main`. Les paramètres approuvés sont intégrés et testés.
+- Réserve inchangée : le tour de formation est représenté par un plan d'un tour, mais sa trajectoire physique n'est pas encore raccordée à la boucle de course ; incidents aléatoires non activés. Tâche 54 partielle ; avancement global 76 %, delta +0 point.
