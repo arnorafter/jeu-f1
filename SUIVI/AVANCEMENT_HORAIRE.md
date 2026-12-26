@@ -3342,3 +3342,13 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Workflow V242 dédié ajouté. Résultat CI de la PR #108 : en attente de vérification ; aucune réussite de test n'est revendiquée à ce relevé.
 - PR #107 (régression globale) reste ouverte ; son run 51995705754 est terminé avec conclusion GitHub `success`, mais le relevé de jobs consulté ne montre pas explicitement une étape de tests V237/V238/V239/V240. Ne pas considérer leur couverture globale comme acquise avant audit du diff et des logs.
 - Avancement global maintenu à **76 %**, delta **+0 pt** : V242 constitue un contrat de résolution testable, mais les cibles moteur approuvées et le branchement complet à l'interface d'essais libres/course restent à faire.
+
+
+## Confirmation de fusion V242 — 26 décembre 2026
+
+- PR [#108](https://github.com/arnorafter/jeu-f1/pull/108) fusionnée par squash dans `main` ; commit de fusion : [fe09448c](https://github.com/arnorafter/jeu-f1/commit/fe09448c48f2f35297fc76d470bf142d5466ffdb).
+- Le workflow V242 sur la branche de livraison a terminé avec succès : run [51996605670](https://github.com/arnorafter/jeu-f1/actions/runs/51996605670), **5 tests réussis, 0 échec**. Les tests couvrent les 18 identifiants de GP du référentiel V238 et les trois météos, avec des valeurs synthétiques de test uniquement.
+- Vérification post-fusion : le résolveur, les tests, le README et le workflow V242 sont présents sur `main`. Les fichiers V238/V239/V240 sont inchangés.
+- Correction du relevé précédent : PR #108 n'est plus ouverte et son CI n'est plus en attente ; elle est fusionnée et les 5 tests V242 sont verts.
+- La calibration des deux cibles moteur par séance reste à produire et à approuver. Aucune valeur n'a été inventée ; l'exécution réelle du malus reste volontairement bloquée tant que ces cibles manquent.
+- Progression globale maintenue à **76 %**, delta **+0 pt** : le résolveur est livré et testé, mais les données moteur de séance et le branchement complet à l'interface d'essais libres/course restent nécessaires.
