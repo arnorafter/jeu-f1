@@ -570,3 +570,13 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - **CI post-fusion V217 :** commit `39b143c018414ada730fd172ed88d46b70ff7dc0`, run V86 [51949499367](https://github.com/arnorafter/jeu-f1/actions/runs/51949499367), **360 tests passés, 1 ignoré**.
 - **Limites non closes :** V91 et V161/V212 ne partagent pas encore une intégration causale à chaque pas de temps à l'intérieur du tour ; les incidents ne disposent pas d'une taxonomie, de probabilités ni de conséquences approuvées. Le registre V217 ne constitue pas un générateur ou une politique de sanctions. Le mauvais envol ne doit pas recevoir de perte de distance chiffrée sans modèle validé.
 - **Statut :** tâche 54 partielle ; tâche 56 reste gelée jusqu'à clôture de la tâche 54. Progression globale 76 %, delta +0 pt.
+
+
+
+## Livraison V218 — rattachement du registre à la course — 26 décembre 2026
+
+- PR #83 fusionnée sur main : `5dd97b7c1d507883e14721dc828089eebe027392`.
+- V218 exécute V216 puis associe les observations V217 au résultat de la procédure de départ réelle de cette simulation.
+- Les tests PR #83 confirment **363 tests passés, 1 ignoré** (run 51949798107). Le contrôle post-fusion main run 51950005502 était encore en cours au moment de ce relevé.
+- Le test d'intégration compare la classification et les pénalités de V218 à V216 seul : les observations d'incident ne changent aucun résultat sportif.
+- Tâche 54 partielle ; aucune probabilité ni conséquence d'incident validée. Progression 76 %, delta +0 pt ; tâche 56 non reprise.
