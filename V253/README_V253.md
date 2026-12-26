@@ -14,3 +14,5 @@ Cette version ne modifie pas encore le contrat HTTP/UI de V119 : l'écran doit
 encore fournir les huit réglages de chaque pilote pour chaque GP avant que le
 lanceur puisse l'activer. L'intégration V253 est testée au niveau du vrai chemin
 V103 → V102 → V101 → V91, mais le parcours complet depuis l'interface reste à faire.
+
+Test de régression : `python -m pytest -q V253/test_live_season_setup_penalty_v253.py`.
