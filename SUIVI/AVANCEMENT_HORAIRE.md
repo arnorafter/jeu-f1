@@ -2948,3 +2948,15 @@ Le runner GitHub n'est pas attribué aux deux exécutions PR. La prochaine preuv
 - Le workflow V204 est déclenché sur pull_request/workflow_dispatch, pas sur push : le run cité est la CI PR pré-fusion ; aucun run V204 post-fusion distinct n'est revendiqué.
 - Avancement global maintenu à **76 %**, delta **+0 point**. Tâche 56 partielle ; tâche 57 non démarrée.
 - Prochaine action : traiter les cinq inversions comme cas d'étude individuels, vérifier la qualité des flux et la chronologie, sans classifier automatiquement un dépassement.
+
+
+## Livraison V205 — expertise ciblée des inversions de rang — 26 décembre 2026
+
+- V205 PR #66 fusionnée par squash sur `main` : commit `120a7c8e9aff0b1e8593e6e25ba1b37d295a51dd`.
+- CI dédiée PR : run `51938641379`, conclusion **success**. Les 5 tests unitaires sont réussis ; le diagnostic source V204 a été téléchargé ; l'audit V205 a été exécuté ; artefact `v205-rank-reversal-forensics` publié : `17908296737`.
+- Le code isole les changements d'ordre où le défenseur passe devant, contrôle la stricte chronologie du snapshot suivant et distingue la disponibilité des brackets GPS événement/snapshot suivant.
+- Les distances GPS sont reprises telles quelles de V204 : aucun recalcul, aucune interpolation, aucun seuil. Le cas sans GPS reste explicitement sans preuve GPS.
+- `pass_confirmed=false` est conservé dans tous les cas, y compris si une distance est nulle. Aucun dépassement n'est promu.
+- Aucun règlement, coefficient, pondération, calibration ou calendrier modifié.
+- Avancement global maintenu à **76 %**, delta **+0 point** : V205 améliore l'analyse des preuves mais ne livre pas encore le producteur natif intra-tour attendu par la tâche 56.
+- Prochaine priorité : exploiter les cinq fiches V205 et confronter les flux sources/horodatages individuels ; ensuite reprendre le chantier structurant du producteur natif de snapshots intra-tour, sans inventer de règle sportive.
