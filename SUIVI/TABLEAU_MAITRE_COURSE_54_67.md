@@ -452,3 +452,8 @@ V205 ajoute une expertise ciblée des cinq changements de rang relevés par V204
 - CI post-fusion [run 51942308619](https://github.com/arnorafter/jeu-f1/actions/runs/51942308619) : success, **35 tests passés** en 0,08 s.
 - V210 est maintenant présent sur `main`. Les paramètres approuvés sont intégrés et testés.
 - Réserve inchangée : le tour de formation est représenté par un plan d'un tour, mais sa trajectoire physique n'est pas encore raccordée à la boucle de course ; incidents aléatoires non activés. Tâche 54 partielle ; avancement global 76 %, delta +0 point.
+
+
+### Précision de périmètre V210 — application de la pénalité — 26 décembre 2026
+
+V210 détecte le faux départ et calcule une pénalité de 5,0 secondes par voiture concernée dans son rapport de départ. Cette valeur n'est pas encore raccordée au classement officiel final V95 : il ne faut donc pas prétendre qu'elle modifie déjà le résultat de course. Le raccordement au registre central des pénalités et à la classification finale reste une sous-tâche de la tâche 54, à tester sur une course complète. Les autres limites (trajectoire physique du tour de formation et incidents) demeurent inchangées.
