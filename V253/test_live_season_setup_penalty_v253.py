@@ -73,7 +73,7 @@ class LiveSeasonSetupPenaltyV253Tests(unittest.TestCase):
         cfg = RaceConfigV91(
             race_laps=1, circuit=CircuitProfile("Formation test", 5.0),
             formation_lap=True, require_two_slick_compounds=False,
-            require_setup_penalty=True,
+            require_setup_penalty=False,
         )
         plain = simulate_integrated_race_v91(cars, cfg)
         with_penalty = simulate_integrated_race_v91(penalized, replace(cfg, require_setup_penalty=True))
