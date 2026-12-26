@@ -71,6 +71,7 @@ def run_formation_then_start_v214(
     expected_car_ids: Sequence[str],
     motion_run: MotionRunV161,
     *,
+    track_length_m: float,
     grid_gaps_m: Sequence[float],
     max_duration_s: float,
     player_car_id: str,
@@ -94,9 +95,9 @@ def run_formation_then_start_v214(
     if set(movement_timestamps_s) != set(ids):
         raise ValueError("V214 movement timestamps must cover the exact 18 grid cars")
 
-    track_length_m = float(motion_run.circuit_length_m)
-    if not isfinite(track_length_m) or track_length_m <= 0:
-        raise ValueError("V214 requires a positive finite circuit length")
+    if isinstance(track_length_m, bool) or not isfinite(float(track_length_m)) or float(track_length_m) <= 0:
+        raise ValueError("V214 requires a positive finite authoritative circuit length")
+    track_length_m = float(track_length_m)
     _validate_motion_run(motion_run, set(ids), track_length_m)
 
     speed_samples = {
