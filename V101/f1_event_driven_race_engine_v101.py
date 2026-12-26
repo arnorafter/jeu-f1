@@ -244,6 +244,7 @@ def simulate_event_driven_race_v101(
     config: RaceConfigV91,
     event_source=None,
     event_context_source=None,
+    lap_control_source=None,
 ) -> RaceResultV91:
     """Run 18 driver profiles with a per-lap, externally decided control state.
 
@@ -254,6 +255,9 @@ def simulate_event_driven_race_v101(
     restart ordering and passing geometry remain outside this release. The
     optional event_context_source receives the previous lap's standings,
     physics ledger and pit events; it is mutually exclusive with event_source.
+    The optional lap_control_source receives only completed prior-lap records
+    and may return current-lap player engine modes and a pit compound to fit
+    at the end of the current lap. It cannot change race-control state.
     """
     if event_source is not None and event_context_source is not None:
         raise ValueError("V101 accepts either event_source or event_context_source, not both")
@@ -261,6 +265,8 @@ def simulate_event_driven_race_v101(
         raise TypeError("V101 event_source must be callable")
     if event_context_source is not None and not callable(event_context_source):
         raise TypeError("V101 event_context_source must be callable")
+    if lap_control_source is not None and not callable(lap_control_source):
+        raise TypeError("V101 lap_control_source must be callable")
     config.validate(cars)
     by_id = {c.car_id: c for c in cars}
     states = {
@@ -293,6 +299,35 @@ def simulate_event_driven_race_v101(
                 safety_car_active = event_source(lap, previous_snapshot)
             if not isinstance(safety_car_active, bool):
                 raise ValueError("V101 event source must return a boolean Safety Car state")
+        dynamic_pit_compounds: Dict[str, str] = {}
+        dynamic_engine_modes: Dict[str, str] = {}
+        if lap_control_source is not None:
+            previous_snapshot = tuple(row for row in standings if row.lap == lap - 1)
+            previous_ledger = tuple(row for row in ledger if row.lap == lap - 1)
+            previous_pit_events = tuple(row for row in pit_events if row.lap == lap - 1)
+            directives = lap_control_source(
+                lap, previous_snapshot, previous_ledger, previous_pit_events
+            )
+            if not isinstance(directives, Mapping):
+                raise ValueError("V101 lap control source must return a mapping")
+            if set(directives) - {"pit_compounds", "engine_modes"}:
+                raise ValueError("V101 lap control source returned unsupported directives")
+            pit_choices = directives.get("pit_compounds", {})
+            engine_choices = directives.get("engine_modes", {})
+            if not isinstance(pit_choices, Mapping) or not isinstance(engine_choices, Mapping):
+                raise ValueError("V101 lap control choices must be mappings")
+            known_ids = set(by_id)
+            for car_id, compound in pit_choices.items():
+                if car_id not in known_ids or compound not in SLICK_COMPOUNDS:
+                    raise ValueError("V101 lap control contains an unknown car or invalid pit compound")
+                if (car_id, lap) in pit_by_key:
+                    raise ValueError("V101 lap control duplicates an existing pit plan")
+                dynamic_pit_compounds[car_id] = compound
+            for car_id, mode in engine_choices.items():
+                if car_id not in known_ids or mode not in ENGINE_MODES:
+                    raise ValueError("V101 lap control contains an unknown car or invalid engine mode")
+                dynamic_engine_modes[car_id] = mode
+
         order_before = sorted(cars, key=lambda c: (states[c.car_id].elapsed_s, c.car_id))
         position_before = {c.car_id: i + 1 for i, c in enumerate(order_before)}
         gaps: Dict[str, Tuple[float | None, float | None]] = {}
@@ -303,7 +338,9 @@ def simulate_event_driven_race_v101(
 
         for car in cars:
             st = states[car.car_id]
-            engine_mode = config.engine_mode_by_car_lap.get((car.car_id, lap), "Normal")
+            engine_mode = dynamic_engine_modes.get(
+                car.car_id, config.engine_mode_by_car_lap.get((car.car_id, lap), "Normal")
+            )
             expected_burn = _expected_fuel_burn(config, engine_mode)
             fuel_margin_laps = st.fuel_kg / max(expected_burn, 1e-9)
             rain = float(config.rain_by_lap.get(lap, 0.0))
@@ -383,6 +420,11 @@ def simulate_event_driven_race_v101(
             ))
 
             plan = pit_by_key.get((car.car_id, lap))
+            dynamic_compound = dynamic_pit_compounds.get(car.car_id)
+            if plan is not None and dynamic_compound is not None:
+                raise ValueError("V101 cannot combine static and interactive pit plans for one car/lap")
+            if dynamic_compound is not None:
+                plan = PitPlanV91(lap, car.car_id, dynamic_compound)
             if plan is not None:
                 old_compound = st.tyre.compound
                 st.stops += 1
