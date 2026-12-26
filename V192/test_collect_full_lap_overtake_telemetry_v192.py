@@ -69,6 +69,8 @@ class V192FullLapEvidenceTests(unittest.TestCase):
         self.assertEqual(event["driver_laps"]["14"]["lap_number"], 5)
         self.assertEqual(len(event["location_samples_by_driver"]["14"]), 25)
         self.assertEqual(len(event["position_samples_by_driver"]["3"]), 3)
+        lap_requests = [params for endpoint, params in client.calls if endpoint == "laps"]
+        self.assertEqual({params["driver_number"] for params in lap_requests}, {14, 3})
         self.assertFalse(event["quality"]["location_interpolated"])
         self.assertEqual(result["status_counts"]["FULL_LAP_SAMPLES_COLLECTED"], 1)
 
