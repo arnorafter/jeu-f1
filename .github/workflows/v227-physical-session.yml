@@ -60,7 +60,7 @@ jobs:
         run: python -m pip install numpy scipy
       - name: Validate end-to-end physical session and adjacent adapters
         env:
-          PYTHONPATH: .:runtime:V161:V92
+          PYTHONPATH: .:runtime:V161:V92:V215
         run: |
           python -m unittest V227.test_f1_official_physical_session_v227 -v
           python -m unittest V223.test_f1_circuit_motion_profile_adapter_v223 -v
