@@ -1340,3 +1340,16 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - CI après fusion : V86 347 passed / 1 skipped (run 51948804180) ; V211 47 passed (run 51948804209) ; V127 35 passed (run 51948804167) ; V125/V126 success (runs 51948804264/51948804232).
 - Limite : la cinématique V161/V212 n'est pas couplée pas-à-pas à la physique V91. La synchronisation est contrôlée à la frontière du tour seulement. Ne pas déclarer la tâche 54 terminée.
 - Progression globale 76 %, delta +0 pt. Aucun autre bloc démarré ; tâche 56 reste après clôture de la tâche 54.
+
+
+
+## Livraison V217 — registre d'incidents de départ — 26 décembre 2026
+
+- PR #82 fusionnée sur main : `39b143c018414ada730fd172ed88d46b70ff7dc0`.
+- V217 enregistre uniquement les incidents explicitement transmis par une source externe. Le registre valide les IDs d'événement, les timestamps, les voitures concernées et la provenance ; il ne crée aucun incident et n'applique aucune conséquence.
+- CI V86 post-fusion main : run 51949499367, **360 passed, 1 skipped**.
+- V216 reste la dernière orchestration complète formation → départ → course : formation physique V91, vérification cinématique V212/V214, transfert des snapshots V215, départ V210, pénalité V211 et classification V95.
+- Limite : V91 et V161/V212 ne sont pas synchronisés causalement à chaque pas de temps à l'intérieur du tour. V216 contrôle les temps à la frontière du tour et restaure le snapshot physique réel. Ne pas prétendre à un couplage instantané.
+- Les incidents de départ ne disposent toujours pas de taxonomie exhaustive, de probabilités ni de conséquences validées. Le mauvais envol ne doit pas recevoir de distance perdue inventée.
+- Tâche 54 partielle ; tâche 56 à ne pas démarrer avant sa clôture. Progression globale 76 %, delta +0 pt.
+- Prochaine étape : raccorder V217 à l'orchestration complète en conservant l'absence d'effet sportif automatique, puis réexaminer les dernières lacunes de la tâche 54.
