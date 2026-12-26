@@ -2729,3 +2729,16 @@ Le runner GitHub n'est pas attribué aux deux exécutions PR. La prochaine preuv
 - V164 refuse les fenêtres dont le statut n'est pas exactement `EMPIRICALLY_VALIDATED`. Les 18 fenêtres V92 du catalogue, marquées `MODEL_ESTIMATE_NOT_EMPIRICAL`, sont donc refusées par défaut. L'option `allow_unvalidated_windows=True` est réservée aux tests/recherches.
 - CI PR sur le SHA final : 8 tests réussis (`51920046183` push et `51920041711` pull_request). CI post-fusion main `51920126270` à contrôler.
 - Aucun paramètre sportif ou coefficient modifié. Tâche 56 non terminée ; avancement global maintenu à **76 %**, delta **+0 pt**.
+
+
+## Reprise tâche 56 — contrôle CI et audit du producteur intra-tour — 26/12/2026 09h15 Europe/Paris
+
+- Tête de `main` avant travail : `902eb858a8adeb5027ef5105464d9007183d8838`.
+- CI V188 post-fusion vérifiée verte : run [51920126270](https://github.com/arnorafter/jeu-f1/actions/runs/51920126270), commit `7e5cceaf9f9c01166c4f13ffe08e690cca186a69`. Runs PR finaux : `51920046183` et `51920041711`, succès.
+- Audit de code : V86/V101 appellent `simulate_integrated_lap` une fois par tour et ne publient pas de positions/vitesses/commandes horodatées en cours de tour. V164 est un consommateur de flux V157/V158 ; les tests qui l'alimentent construisent des snapshots synthétiques.
+- Le producteur natif ne peut pas être ajouté sans définir une dynamique intra-tour absente du moteur actuel : accélération, freinage, trajectoire et évolution latérale ne sont pas calculés par les équations de tour existantes. Les déduire par interpolation du temps de tour serait une fausse télémétrie et est explicitement écarté.
+- Les 18 fenêtres V92 restent `MODEL_ESTIMATE_NOT_EMPIRICAL` et sont correctement rejetées par V164. La preuve CI valide le verrou, pas les fenêtres.
+- **Travail lancé :** audit croisé des boucles V86/V101, du contrat V158 et du consommateur V164 ; vérification de la CI post-fusion.
+- **Livrable :** diagnostic confirmé et suivi synchronisé ; aucun code moteur ni règle sportive modifiés.
+- **Avancement :** 76 %, delta +0 point. Tâche 56 toujours partielle ; ne pas passer à la tâche 57.
+- **Prochaine étape nécessaire :** obtenir/valider une source de télémétrie de course synchronisée et les paramètres physiques intra-tour approuvés, puis développer le producteur et valider empiriquement les fenêtres. Aucun service payant ni donnée fabriquée.
