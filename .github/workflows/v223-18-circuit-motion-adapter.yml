@@ -1,0 +1,32 @@
+name: V223 18-circuit motion profile adapter
+
+on:
+  push:
+    paths:
+      - "V223/**"
+      - "V130/base_chrono_reference_v130.json"
+      - "V132/**"
+      - "V161/f1_time_step_motion_engine_v161.py"
+      - "V114/f1_new_game_setup_v114.py"
+      - ".github/workflows/v223-18-circuit-motion-adapter.yml"
+  pull_request:
+    paths:
+      - "V223/**"
+      - "V130/base_chrono_reference_v130.json"
+      - "V132/**"
+      - "V161/f1_time_step_motion_engine_v161.py"
+      - "V114/f1_new_game_setup_v114.py"
+      - ".github/workflows/v223-18-circuit-motion-adapter.yml"
+
+jobs:
+  adapter:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run 18-circuit adapter tests
+        run: python -m unittest V223.test_f1_circuit_motion_profile_adapter_v223
+      - name: Print all 18 circuit profiles
+        run: python -c "from V223.f1_circuit_motion_profile_adapter_v223 import build_circuit_motion_profile_manifest_v223; import json; print(json.dumps(build_circuit_motion_profile_manifest_v223(), indent=2, ensure_ascii=False))"
