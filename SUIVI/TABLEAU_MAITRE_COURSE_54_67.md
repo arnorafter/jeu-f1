@@ -589,3 +589,11 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Résultat : **363 tests réussis, 1 ignoré** en 35,12 s.
 - La régression V86 exécute désormais les tests V216, V217 et V218 dans le même ensemble. Les tests de V218 confirment que le registre d'incidents est attaché au résultat de course sans altérer la classification ni les pénalités.
 - Tâche 54 reste partielle ; progression globale 76 %, delta +0 pt.
+
+
+## Livraison V219 — vérification post-fusion
+
+- PR #84 fusionnée sur main ; commit `d4e08ea297ba75c56f727668966b923974b7d33d`.
+- V219 prévalide les observations avant toute simulation V216/V218. Les entrées invalides sont rejetées sans lancer la course ; les entrées valides sont normalisées puis déléguées au pipeline existant.
+- Régression V86 étendue à V219. CI post-fusion main run [51951937233](https://github.com/arnorafter/jeu-f1/actions/runs/51951937233) : success ; toutes les étapes sont vertes.
+- Aucun paramètre ni résultat sportif modifié. Tâche 54 partielle ; tâche 56 non démarrée ; progression globale 76 %, delta +0 pt.
