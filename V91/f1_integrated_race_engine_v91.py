@@ -92,6 +92,8 @@ class RaceConfigV91:
     require_two_slick_compounds: bool = True
     start_lap: int = 1
     end_lap: int | None = None
+    formation_lap: bool = False
+    starting_order: Tuple[str, ...] = ()
 
     def validate(self, cars: Sequence[RaceCarV91]) -> None:
         if self.race_laps < (2 if self.require_two_slick_compounds else 1) or self.pit_lane_loss_s < 0:
@@ -101,6 +103,12 @@ class RaceConfigV91:
                 or not isinstance(final_lap, int) or isinstance(final_lap, bool)
                 or not 1 <= self.start_lap <= final_lap <= self.race_laps):
             raise ValueError("V91 segment lap range must be within the complete race distance")
+        if self.formation_lap:
+            if self.start_lap != 1 or final_lap != 1 or self.require_two_slick_compounds:
+                raise ValueError("V91 formation phase must be exactly one non-classified physical lap")
+            if (self.pit_plans or self.safety_car_laps or self.rain_by_lap
+                    or self.engine_mode_by_car_lap or self.traffic_intensity_by_car_lap):
+                raise ValueError("V91 formation phase cannot contain race pit, Safety Car, weather or per-lap race schedules")
         self.circuit.validate(); self.weather.validate()
         if self.weather.rain_intensity > 0:
             raise ValueError("V91 dry integration is fail-closed: intermediate/wet tyre physics is not integrated")
@@ -122,6 +130,9 @@ class RaceConfigV91:
             if rain > 0:
                 raise ValueError("V91 dry integration is fail-closed: intermediate/wet tyre physics is not integrated")
         known_ids = {c.car_id for c in cars}
+        if self.starting_order and (len(self.starting_order) != 18
+                or len(set(self.starting_order)) != 18 or set(self.starting_order) != known_ids):
+            raise ValueError("V91 starting_order must contain each of the 18 car IDs exactly once")
         for key, mode in self.engine_mode_by_car_lap.items():
             if len(key) != 2 or key[0] not in known_ids or not 1 <= key[1] <= self.race_laps or mode not in ENGINE_MODES:
                 raise ValueError("Invalid per-car engine mode schedule")
@@ -223,6 +234,7 @@ class _CarState:
     engine: EngineState
     fuel_kg: float
     elapsed_s: float = 0.0
+    race_elapsed_s: float = 0.0
     last_lap_s: float = 0.0
     stops: int = 0
     last_mode: str = "NORMAL"
@@ -236,7 +248,8 @@ def _initial_car_state_v91(car: RaceCarV91) -> _CarState:
     snapshot = clone_snapshot_v215(car.initial_state)
     return _CarState(
         car, snapshot.tyre_state, snapshot.engine_state, snapshot.fuel_kg,
-        elapsed_s=snapshot.elapsed_s, last_lap_s=snapshot.last_lap_s,
+        elapsed_s=snapshot.elapsed_s, race_elapsed_s=snapshot.race_elapsed_s,
+        last_lap_s=snapshot.last_lap_s,
         stops=snapshot.stops, last_mode=snapshot.last_mode,
         lap_completion_times=list(snapshot.lap_completion_times),
     )
@@ -262,6 +275,9 @@ def simulate_integrated_race_v91(cars: Sequence[RaceCarV91], config: RaceConfigV
     by_id = {c.car_id: c for c in cars}
     states = {c.car_id: _initial_car_state_v91(c) for c in cars}
     pit_by_key = {(p.car_id, p.lap): p for p in config.pit_plans}
+    order_rank = {car_id: index for index, car_id in enumerate(config.starting_order)}
+    def grid_tie_key(car_id: str):
+        return order_rank.get(car_id, car_id)
     decisions: list[DriverDecisionLogV91] = []
     ledger: list[PhysicsLedgerV91] = []
     pit_events: list[PitEventV91] = []
@@ -274,12 +290,12 @@ def simulate_integrated_race_v91(cars: Sequence[RaceCarV91], config: RaceConfigV
     final_lap = config.race_laps if config.end_lap is None else config.end_lap
 
     for lap in range(config.start_lap, final_lap + 1):
-        order_before = sorted(cars, key=lambda c: (states[c.car_id].elapsed_s, c.car_id))
+        order_before = sorted(cars, key=lambda c: (states[c.car_id].race_elapsed_s, grid_tie_key(c.car_id)))
         position_before = {c.car_id: i + 1 for i, c in enumerate(order_before)}
         gaps: Dict[str, Tuple[float | None, float | None]] = {}
         for i, car in enumerate(order_before):
-            ahead = None if i == 0 else states[car.car_id].elapsed_s - states[order_before[i-1].car_id].elapsed_s
-            behind = None if i == 17 else states[order_before[i+1].car_id].elapsed_s - states[car.car_id].elapsed_s
+            ahead = None if i == 0 else states[car.car_id].race_elapsed_s - states[order_before[i-1].car_id].race_elapsed_s
+            behind = None if i == 17 else states[order_before[i+1].car_id].race_elapsed_s - states[car.car_id].race_elapsed_s
             gaps[car.car_id] = (ahead, behind)
 
         for car in cars:
@@ -338,7 +354,9 @@ def simulate_integrated_race_v91(cars: Sequence[RaceCarV91], config: RaceConfigV
             noise = rng.uniform(-car.pace_variation_s, car.pace_variation_s)
             st.last_lap_s = max(1.0, car.base_lap_time_s + phys.total_physics_delta_s + noise)
             st.elapsed_s += st.last_lap_s
-            st.lap_completion_times.append(st.elapsed_s)
+            if not config.formation_lap:
+                st.race_elapsed_s += st.last_lap_s
+                st.lap_completion_times.append(st.race_elapsed_s)
             st.last_mode = decision.driving_mode
             ledger.append(PhysicsLedgerV91(
                 lap, car.car_id, car.profile.driver, st.tyre.compound,
@@ -360,6 +378,7 @@ def simulate_integrated_race_v91(cars: Sequence[RaceCarV91], config: RaceConfigV
                 )
                 total_loss = config.pit_lane_loss_s + pit.tyre_change_s
                 st.elapsed_s += total_loss
+                st.race_elapsed_s += total_loss
                 st.tyre = TyreState(plan.compound)
                 compounds_used[car.car_id].add(plan.compound)
                 pit_events.append(PitEventV91(
@@ -371,7 +390,7 @@ def simulate_integrated_race_v91(cars: Sequence[RaceCarV91], config: RaceConfigV
         # Freeze the classification at the leader's end-of-lap race clock.
         # A car only receives credit for lap crossings whose cumulative time
         # is at or before that clock; slower cars can therefore be genuinely lapped.
-        leader_clock = min(states[c.car_id].elapsed_s for c in cars)
+        leader_clock = min(states[c.car_id].race_elapsed_s for c in cars)
         completed_laps_by_id = {
             c.car_id: sum(t <= leader_clock for t in states[c.car_id].lap_completion_times)
             for c in cars
@@ -390,16 +409,16 @@ def simulate_integrated_race_v91(cars: Sequence[RaceCarV91], config: RaceConfigV
             progress_laps_by_id[c.car_id] = completed + fraction
         order_after = sorted(
             cars,
-            key=lambda c: (-progress_laps_by_id[c.car_id], states[c.car_id].elapsed_s, c.car_id),
+            key=lambda c: (-progress_laps_by_id[c.car_id], states[c.car_id].race_elapsed_s, grid_tie_key(c.car_id)),
         )
-        leader = states[order_after[0].car_id].elapsed_s
+        leader = states[order_after[0].car_id].race_elapsed_s
         for pos, car in enumerate(order_after, 1):
             st = states[car.car_id]
             rubber = max(0.0, min(100.0, 100.0 * (1.0 - st.tyre.wear)))
             from f1_engine_reliability_v41 import weighted_engine_health
             standings.append(RaceStandingV91(
                 lap, completed_laps_by_id[car.car_id], round(progress_laps_by_id[car.car_id], 6), pos, car.car_id, car.profile.driver, car.profile.team,
-                round(st.elapsed_s, 3), round(st.elapsed_s - leader, 3),
+                round(st.race_elapsed_s, 3), round(st.race_elapsed_s - leader, 3),
                 round(st.last_lap_s, 3), round(rubber, 3), st.tyre.compound,
                 round(st.fuel_kg, 3), st.stops, round(weighted_engine_health(st.engine), 4),
                 st.last_mode,
@@ -418,6 +437,7 @@ def simulate_integrated_race_v91(cars: Sequence[RaceCarV91], config: RaceConfigV
             stops=states[car.car_id].stops, last_mode=states[car.car_id].last_mode,
             lap_completion_times=states[car.car_id].lap_completion_times,
             compounds_used=compounds_used[car.car_id],
+            race_elapsed_s=states[car.car_id].race_elapsed_s,
         )
         for car in cars
     )

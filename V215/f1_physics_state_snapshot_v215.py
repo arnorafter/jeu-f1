@@ -30,6 +30,7 @@ class RacePhysicsSnapshotV215:
     lap_completion_times: Tuple[float, ...]
     compounds_used: Tuple[str, ...]
     schema: str = "V215"
+    race_elapsed_s: float = 0.0
 
 
 def validate_snapshot_v215(snapshot: RacePhysicsSnapshotV215, expected_car_id: str | None = None) -> None:
@@ -49,6 +50,7 @@ def validate_snapshot_v215(snapshot: RacePhysicsSnapshotV215, expected_car_id: s
         raise ValueError("V215 snapshot requires the V41 engine state")
     snapshot.engine_state.validate()
     for name, value in (("fuel", snapshot.fuel_kg), ("elapsed time", snapshot.elapsed_s),
+                        ("race elapsed time", snapshot.race_elapsed_s),
                         ("last lap", snapshot.last_lap_s)):
         if isinstance(value, bool) or not isfinite(float(value)) or float(value) < 0:
             raise ValueError(f"V215 snapshot {name} must be finite and non-negative")
@@ -56,13 +58,15 @@ def validate_snapshot_v215(snapshot: RacePhysicsSnapshotV215, expected_car_id: s
         raise ValueError("V215 snapshot stop count must be a non-negative integer")
     if not isinstance(snapshot.last_mode, str) or not snapshot.last_mode:
         raise ValueError("V215 snapshot requires the last driving mode")
+    if float(snapshot.race_elapsed_s) > float(snapshot.elapsed_s) + 1e-8:
+        raise ValueError("V215 race clock cannot exceed the cumulative physical clock")
     previous = 0.0
     for crossing in snapshot.lap_completion_times:
         if isinstance(crossing, bool) or not isfinite(float(crossing)) or float(crossing) <= previous:
             raise ValueError("V215 lap completion times must be finite and strictly increasing")
         previous = float(crossing)
-    if previous > float(snapshot.elapsed_s) + 1e-8:
-        raise ValueError("V215 lap completion cannot occur after the car race clock")
+    if previous > float(snapshot.race_elapsed_s) + 1e-8:
+        raise ValueError("V215 lap completion cannot occur after the official race clock")
     if not snapshot.compounds_used or any(c not in SLICK_COMPOUNDS for c in snapshot.compounds_used):
         raise ValueError("V215 snapshot must preserve the slick compounds already used")
     if snapshot.tyre_state.compound not in snapshot.compounds_used:
@@ -73,6 +77,7 @@ def create_snapshot_v215(
     *, car_id: str, tyre_state: TyreState, engine_state: EngineState,
     fuel_kg: float, elapsed_s: float, last_lap_s: float, stops: int,
     last_mode: str, lap_completion_times: Sequence[float], compounds_used: Sequence[str],
+    race_elapsed_s: float | None = None,
 ) -> RacePhysicsSnapshotV215:
     snapshot = RacePhysicsSnapshotV215(
         car_id=car_id,
@@ -85,6 +90,7 @@ def create_snapshot_v215(
         last_mode=last_mode,
         lap_completion_times=tuple(float(x) for x in lap_completion_times),
         compounds_used=tuple(sorted(set(compounds_used))),
+        race_elapsed_s=float(elapsed_s if race_elapsed_s is None else race_elapsed_s),
     )
     validate_snapshot_v215(snapshot, car_id)
     return snapshot

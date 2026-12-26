@@ -53,7 +53,7 @@ def state_signature(snapshot):
     return (
         tyre.compound, tyre.wear, tyre.temperature_c,
         tuple(sorted(engine.health.items())),
-        snapshot.fuel_kg, snapshot.elapsed_s, snapshot.last_lap_s,
+        snapshot.fuel_kg, snapshot.elapsed_s, snapshot.race_elapsed_s, snapshot.last_lap_s,
         snapshot.stops, snapshot.last_mode, snapshot.lap_completion_times,
         snapshot.compounds_used,
     )
