@@ -1372,3 +1372,14 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Résultat : **363 tests réussis, 1 ignoré** en 35,12 s.
 - La régression V86 exécute désormais les tests V216, V217 et V218 dans le même ensemble. Les tests de V218 confirment que le registre d'incidents est attaché au résultat de course sans altérer la classification ni les pénalités.
 - Tâche 54 reste partielle ; progression globale 76 %, delta +0 pt.
+
+
+## Livraison V219 — prévalidation des observations avant simulation — 26 décembre 2026
+
+- Branche de travail : `feature/v219-incident-preflight-validation`, créée depuis `main` au commit `847e5a9af4b1227af9e7380d28b9946b03f0b36b`.
+- V219 ajoute un contrôle d'entrée des observations d'incidents avant d'appeler l'orchestration V218 : grille de 18 IDs, unicité des événements, codes, horodatages finis et non négatifs, provenance, détails et voitures affectées.
+- Les observations valides sont normalisées dans l'ordre officiel de grille ; les observations invalides sont rejetées avant le lancement de la simulation complète. V218/V217 conservent leur validation finale.
+- Aucun incident n'est généré ; aucun effet sportif, règle de départ, pénalité, classement, coefficient ou paramètre validé n'est modifié.
+- Tests ajoutés : normalisation, doublons, voiture inconnue, NaN, booléen utilisé comme timestamp, et preuve que l'orchestration ne démarre pas sur entrée invalide.
+- Workflow V86 étendu à V219. Résultat CI à confirmer après exécution sur la branche.
+- Tâche 54 toujours partielle ; synchronisation causale intra-tour V91/V161/V212 et politique d'incidents validée restent hors de portée de cette livraison. Progression globale inchangée à 76 %, delta +0 pt. Tâche 56 non démarrée.
