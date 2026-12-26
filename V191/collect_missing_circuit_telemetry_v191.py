@@ -75,14 +75,16 @@ def fetch_paginated_race_data(client: JolpicaClient, endpoint: str,
                 raise ValueError(f"{endpoint}: no {collection_name} returned at offset {offset}/{expected_total}")
             break
         all_items.extend(items)
-        page_count = len(items)
-        if page_count == 0:
-            break
-        offset += page_count
-        if offset < expected_total and page_count < int(mr.get("limit", PAGE_SIZE)):
-            raise ValueError(f"{endpoint}: pagination stopped early at {offset}/{expected_total}")
-    if expected_total is not None and len(all_items) != expected_total:
-        raise ValueError(f"{endpoint}: retrieved {len(all_items)} of {expected_total} records")
+        page_limit = int(mr.get("limit", PAGE_SIZE))
+        if page_limit < 1:
+            raise ValueError(f"{endpoint}: invalid pagination limit {page_limit}")
+        offset += page_limit
+    if collection_name == "Laps":
+        retrieved_total = sum(len(item.get("Timings", [])) for item in all_items)
+    else:
+        retrieved_total = len(all_items)
+    if expected_total is not None and retrieved_total != expected_total:
+        raise ValueError(f"{endpoint}: retrieved {retrieved_total} records of {expected_total}")
     return all_items
 
 
