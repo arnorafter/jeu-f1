@@ -2960,3 +2960,20 @@ Le runner GitHub n'est pas attribué aux deux exécutions PR. La prochaine preuv
 - Aucun règlement, coefficient, pondération, calibration ou calendrier modifié.
 - Avancement global maintenu à **76 %**, delta **+0 point** : V205 améliore l'analyse des preuves mais ne livre pas encore le producteur natif intra-tour attendu par la tâche 56.
 - Prochaine priorité : exploiter les cinq fiches V205 et confronter les flux sources/horodatages individuels ; ensuite reprendre le chantier structurant du producteur natif de snapshots intra-tour, sans inventer de règle sportive.
+
+
+## Relevé complémentaire — V205 analyse de phase de départ — 26 décembre 2026
+
+- Travail conduit dans la PR [#68](https://github.com/arnorafter/jeu-f1/pull/68), branche `work/v205-start-phase-case-review-main`, sans modification de `main`.
+- Correction de robustesse : les échantillons de télémétrie voiture et les chronologies de positions sont désormais triés explicitement par horodatage avant sélection ; l'ordre de retour des sources n'est plus supposé. Un test dédié utilise volontairement des lignes désordonnées.
+- Correction CI : l'artefact V204 téléchargé est isolé dans `V204/verified-source/` pour ne pas entrer en collision avec le fichier V204 que le workflow vient de recalculer.
+- Correction de concurrence : le workflow V205 de phase de départ utilise désormais un groupe de concurrence propre à son workflow ; il ne s'annule plus à cause du workflow V205 de forensics.
+- CI sur le commit testé `e8321527fc06684bd7211c23e077eaa598f9ef99` :
+  - V205 phase de départ : run [51939204845](https://github.com/arnorafter/jeu-f1/actions/runs/51939204845), **6 tests réussis**, téléchargements V190/V192/V204 réussis, audit exécuté et artefact publié.
+  - V205 forensics : run [51939204883](https://github.com/arnorafter/jeu-f1/actions/runs/51939204883), **5 tests réussis**, audit et artefact publiés.
+  - Workflow combiné V204/V205 : run [51939204804](https://github.com/arnorafter/jeu-f1/actions/runs/51939204804), tests V204 et V205 réussis, audit V204/V205 exécuté et artefacts publiés.
+- Résultat V205 phase de départ : 5 inversions étudiées ; 5 horodatages SESSION STARTED retrouvés ; écarts min 6,919 s, médiane calculée 8,250 s, max 10,483 s ; 4 événements avec correspondance de tour GPS ; 0 dépassement confirmé.
+- Une erreur initiale CI V204 a été diagnostiquée dans les logs : extraction de l'artefact sur un fichier déjà créé par l'audit du workflow. Le répertoire isolé corrige cette collision ; le run combiné ultérieur est vert.
+- La médiane documentaire a été rectifiée de 8,194 s à 8,250 s pour correspondre au calcul effectif sur les cinq valeurs.
+- Aucun coefficient, règle sportive, pondération, calibration ou calendrier modifié. Progression globale maintenue à **76 %**, delta **+0 point** : cette livraison améliore la qualité des audits mais ne livre pas le producteur natif intra-tour de la tâche 56.
+- État au dernier contrôle : PR #68 ouverte ; commit de branche ultérieur `8a8135aad333fea12fd23dc295d1bf965d3ffdcc` ne modifie que la correction documentaire de médiane. Le dernier cycle CI vert couvre le code et les workflows au commit `e8321527fc06684bd7211c23e077eaa598f9ef99`. La fusion sur `main` n'est pas revendiquée.
