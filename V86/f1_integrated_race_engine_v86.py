@@ -10,6 +10,7 @@ from __future__ import annotations
 
 from copy import deepcopy
 from dataclasses import dataclass, field
+import math
 from random import Random
 from typing import Dict, Mapping, Sequence, Tuple
 
@@ -53,6 +54,7 @@ class RaceCarV86:
     crew_skill: int = 70
     pace_variation_s: float = 0.0
     initial_engine_state: EngineState = field(default_factory=EngineState, compare=False)
+    setup_penalty_seconds_per_lap: float | None = None
 
     def validate(self, race_laps: int) -> None:
         self.profile.validate()
@@ -62,6 +64,9 @@ class RaceCarV86:
             raise ValueError("V86 currently supports dry slick compounds only")
         if not 0 <= self.crew_skill <= 100 or self.pace_variation_s < 0:
             raise ValueError("Invalid crew skill or pace variation")
+        penalty = self.setup_penalty_seconds_per_lap
+        if penalty is not None and (isinstance(penalty, bool) or not isinstance(penalty, (int, float)) or not math.isfinite(penalty) or penalty < 0):
+            raise ValueError("Setup penalty must be a finite non-negative number of seconds per lap")
         self.initial_engine_state.validate()
 
 
@@ -81,6 +86,7 @@ class RaceConfigV86:
     physics_config: PhysicsConfig = field(default_factory=PhysicsConfig)
     engine_config: EngineWearConfig = field(default_factory=EngineWearConfig)
     require_two_slick_compounds: bool = True
+    require_setup_penalty: bool = False
 
     def validate(self, cars: Sequence[RaceCarV86]) -> None:
         if self.race_laps < 2 or self.pit_lane_loss_s < 0:
@@ -96,6 +102,8 @@ class RaceConfigV86:
         validate_roster_v51([c.profile for c in cars])
         for car in cars:
             car.validate(self.race_laps)
+        if self.require_setup_penalty and any(car.setup_penalty_seconds_per_lap is None for car in cars):
+            raise ValueError("Approved setup penalty is required for every car; race start blocked")
         if any(not 1 <= lap <= self.race_laps for lap in self.safety_car_laps):
             raise ValueError("Safety Car lap outside race distance")
         if len(set(self.safety_car_laps)) != len(self.safety_car_laps):
@@ -302,7 +310,8 @@ def simulate_integrated_race_v86(cars: Sequence[RaceCarV86], config: RaceConfigV
             st.fuel_kg = phys.fuel_after_kg
             rng = Random(f"{config.seed}:{car.car_id}:{lap}")
             noise = rng.uniform(-car.pace_variation_s, car.pace_variation_s)
-            st.last_lap_s = max(1.0, car.base_lap_time_s + phys.total_physics_delta_s + noise)
+            setup_penalty = car.setup_penalty_seconds_per_lap or 0.0
+            st.last_lap_s = max(1.0, car.base_lap_time_s + phys.total_physics_delta_s + noise + setup_penalty)
             st.elapsed_s += st.last_lap_s
             st.last_mode = decision.driving_mode
             ledger.append(PhysicsLedgerV86(
