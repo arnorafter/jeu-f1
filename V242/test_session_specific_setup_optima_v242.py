@@ -12,9 +12,9 @@ from V242.session_specific_setup_optima_v242 import (
 )
 
 GPS = [
-    "Abu Dhabi", "Mexico", "Canada", "Brazil", "Australia", "Great Britain",
-    "Italy", "Imola", "Spain", "Austria", "Germany", "Nürburgring",
-    "Netherlands", "Japan", "Belgium", "Bahrain", "USA", "China",
+    "Abu Dhabi", "Mexico", "Canada", "Brazil", "Australia", "Silverstone",
+    "Monza", "Imola", "Espagne", "Autriche", "Hockenheim", "Nürburgring",
+    "Zandvoort", "Japon", "Belgique", "Bahreïn", "États-Unis", "Chine",
 ]
 WEATHERS = ("DRY", "WET", "SOAKED")
 
