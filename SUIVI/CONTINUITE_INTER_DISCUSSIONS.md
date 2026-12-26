@@ -1025,3 +1025,10 @@ Prochaine étape : contrôler le run V86 50886384825, puis analyser les écarts 
 - Travail réalisé dans ce cycle : V190 intégré ; V191 intégré ; collecte historique des deux circuits allemands réussie ; 8 tests V191 verts sur le code final ; vérification des artefacts V190 et V191 ; les workflows de collecte V191 sont désormais déclenchés manuellement, tandis que les tests unitaires restent automatiques.
 - Avancement global maintenu à 76 %, delta +0 point. Tâche 56 toujours en cours. Tâche 57 non démarrée.
 - Prochaine étape : reprendre le producteur natif de snapshots intra-tour et la qualification géométrique/empirique des candidats, sans interpoler de télémétrie absente et sans modifier les règles validées.
+
+
+### Correction de référence d'artefact — 26 décembre 2026
+
+- V190 (workflow 51921943826) : artefact correct = 17902446818, URL https://github.com/arnorafter/jeu-f1/actions/runs/51921943826/artifacts/17902446818.
+- V191 (workflow 51923414425) : artefact correct = 17902333794, URL https://github.com/arnorafter/jeu-f1/actions/runs/51923414425/artifacts/17902333794.
+- Les deux collectes sont terminées avec succès. Cette correction rectifie uniquement la référence d'artefact V190 dans le relevé précédent ; elle ne change ni les résultats, ni les statuts, ni la progression.
