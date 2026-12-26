@@ -284,10 +284,13 @@ class V127IncidentPhysicalContextTests(unittest.TestCase):
         self.assertTrue(all(row.fuel_after_kg >= 0
                             for row in result.race.physics_ledger))
         self.assertTrue(all(not row.safety_car for row in result.race.physics_ledger))
-        self.assertTrue(all(row.completed_laps == 70
-                            and row.pit_stops == 1
-                            and row.compound == "Soft"
-                            for row in result.race.final_standings))
+        # The classification is frozen at the leader's finish clock:
+        # cars still on the same lap may correctly have 69 completed laps.
+        completed = [row.completed_laps for row in result.race.final_standings]
+        self.assertEqual(max(completed), 70)
+        self.assertTrue(all(69 <= laps <= 70 for laps in completed), completed)
+        self.assertTrue(all(row.pit_stops == 1 for row in result.race.final_standings))
+        self.assertTrue(all(row.compound == "Soft" for row in result.race.final_standings))
 
 
 if __name__ == "__main__":
