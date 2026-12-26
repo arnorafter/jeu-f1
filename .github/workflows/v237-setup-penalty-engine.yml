@@ -1,0 +1,18 @@
+name: V237 setup penalty engine
+on:
+  push:
+    branches: [main, "feature/v237-setup-penalty-engine"]
+    paths: ["V237/**", ".github/workflows/v237-setup-penalty-engine.yml"]
+  pull_request:
+    paths: ["V237/**", ".github/workflows/v237-setup-penalty-engine.yml"]
+  workflow_dispatch:
+jobs:
+  setup-penalty:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run V237 setup penalty tests
+        run: PYTHONPATH=. python -m unittest V237.test_setup_penalty_engine_v237 -v
