@@ -86,3 +86,10 @@ def test_v217_requires_complete_start_procedure_evidence():
 def test_v217_rejects_noncanonical_observation_objects():
     with pytest.raises(ValueError, match="StartIncidentObservationV217"):
         record_start_incidents_v217(GRID, IDS, start_result(), ({"event": "stop"},))
+
+
+@pytest.mark.parametrize("affected", [None, "CAR-01"])
+def test_v217_rejects_malformed_affected_car_collection(affected):
+    item = StartIncidentObservationV217("evt", "OBSERVED_STOP", 18.0, affected, "SOURCE")
+    with pytest.raises(ValueError, match="affected_car_ids must be a sequence"):
+        record_start_incidents_v217(GRID, IDS, start_result(), (item,))
