@@ -3574,3 +3574,14 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - PR #127 ouverte, non fusionnée. Avancement global inchangé ; aucune règle sportive ou calibration modifiée.
 - La livraison V263 STOP/RELEASE est validée en CI (502 réussis, 1 ignoré, 5 sous-tests ; audit GPS réussi) dans la PR #126, qui reste également ouverte et non fusionnée.
 
+
+
+## V264 — validation finale du manifeste V117 — 26 décembre 2026
+
+- PR [#127](https://github.com/arnorafter/jeu-f1/pull/127), inventaire des entrées exactes attendues pour créer une saison.
+- Régression générale V86 [run 52018998691](https://github.com/arnorafter/jeu-f1/actions/runs/52018998691) : **503 réussis, 1 ignoré et 5 sous-tests réussis** en 40,15 s.
+- Téléchargement des références V190/V192, audit GPS V198 et artefact : succès.
+- PR #127 ouverte, mergeable, non fusionnée. L'écran Nouvelle partie expose les champs manquants et leurs sources ; aucune valeur non approuvée n'est ajoutée.
+- 198 occurrences de champs restent à résoudre. Avancement global inchangé jusqu'à intégration des champs auto-calculables et résolution des décisions stratégiques/météo.
+- Prochaine priorité : calculer uniquement les entrées dérivables des règles validées, en commençant par le carburant avec la marge approuvée et la graine technique. Les chronos, distances, météo et stratégies restent bloquants tant que leurs sources ne sont pas validées.
+
