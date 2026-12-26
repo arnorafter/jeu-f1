@@ -94,7 +94,7 @@ class F1Handler(SimpleHTTPRequestHandler):
 
     def do_POST(self):
         path = urlparse(self.path).path
-        if path not in ("/api/new-game/validate", "/api/new-game/validate-engine-inputs", "/api/new-game/validate-dynamic-season-inputs", "/api/new-game/run-season"):
+        if path not in ("/api/new-game/validate", "/api/new-game/validate-engine-inputs", "/api/new-game/validate-dynamic-season-inputs", "/api/new-game/free-practice/plan", "/api/new-game/run-season"):
             return self._json(404, {"error": "not_found"})
         try:
             length = int(self.headers.get("Content-Length", "0"))
@@ -116,6 +116,14 @@ class F1Handler(SimpleHTTPRequestHandler):
                     "grand_prix_order": [plan.gp for plan in plans],
                     "message": "All 18 race plans passed validation. No simulation was started.",
                 }
+            elif path == "/api/new-game/free-practice/plan":
+                if not isinstance(payload, dict) or payload.get("schema_version") != 1:
+                    raise ValueError("Unsupported free-practice plan schema")
+                from V236.free_practice_planner_v236 import build_free_practice_report_v236
+                result = build_free_practice_report_v236(
+                    payload.get("programs"),
+                    payload.get("teammate_parameters", []),
+                )
             elif path == "/api/new-game/validate-dynamic-season-inputs":
                 from V128.f1_dynamic_season_bridge_v128 import prepare_dynamic_season_inputs_v128
                 prepared = prepare_dynamic_season_inputs_v128(payload)
