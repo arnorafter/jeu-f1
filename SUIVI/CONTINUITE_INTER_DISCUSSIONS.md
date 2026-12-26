@@ -1079,3 +1079,13 @@ Prochaine étape : contrôler le run V86 50886384825, puis analyser les écarts 
 - Audit V198 : 48/48 snapshots de position communs à l'horodatage candidat ; 35 comparaisons position/GPS possibles, 23 accords, 12 désaccords ; aucun dépassement confirmé.
 - Avancement global maintenu à 76 %, delta +0 point. Tâche 56 partielle ; tâche 57 non démarrée. Aucun coefficient ou règlement sportif modifié.
 - Prochaine action : traiter les 12 désaccords comme ambigus et investiguer la précision temporelle et géométrique avant toute utilisation pour le moteur.
+
+
+## Reprise tâche 56 — V199 fusionné — 26 décembre 2026
+
+- PR #60 fusionnée sur main : commit ed43835e40ef80e617122ea1fa48d2b33db4ba48. CI V199 run 51934553362 réussie, artefact 17905844256 ; la relance après mise à jour documentaire run 51934704299 est également verte.
+- 48 candidats conservés ; 31 événements ont une géométrie et deux tours GPS appariés ; 12 restent sans centerline V141 et 5 sans correspondance de tour.
+- 35 snapshots de position disposent d'un bracket GPS commun complet : 23 brackets soutiennent le rang enregistré, 11 le contredisent de façon stable de part et d'autre du snapshot, 1 traverse un changement d'ordre longitudinal.
+- Ces 11 désaccords stables peuvent refléter un passage très bref entre les échantillons, une limite de projection ou un décalage entre sources. Ils restent non résolus ; aucun dépassement n'est confirmé.
+- Aucune interpolation, fenêtre fixe, seuil, règle sportive ou coefficient ajouté. Avancement global maintenu à 76 %, delta +0 point ; tâche 56 partielle ; tâche 57 non démarrée.
+- Prochaine étape : examiner les 11 désaccords stables, comparer les instants GPS aux changements de rang enregistrés et chercher une source indépendante de placement latéral ou des snapshots plus denses. Ne pas promouvoir automatiquement les candidats.
