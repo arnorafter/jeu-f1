@@ -1,12 +1,10 @@
-# V266 — intégration des choix d'essais libres
+# V266 — choix et confidentialité des essais libres
 
 - Le formulaire Nouvelle partie propose, pour chacune des trois séances, un programme technique, une orientation course/qualification, une charge d'essence (10/25/50/100 %) et un composé de pneus.
 - L'API valide les trois choix indépendamment. L'orientation, le programme technique et le carburant sont explicitement privés ; le composé de pneus est public.
-- L'API de classement accepte les données de chronométrage réelles des 18 pilotes, trie les temps, calcule l'écart au meilleur temps et conserve les pilotes sans temps.
-- L'écran expose window.displayFreePracticeClassificationV266(session, rows) pour afficher le classement complet lorsqu'une séance lui transmet ses données chronométrées.
-- Tests couvrent la validation, les endpoints, la confidentialité, le tri, les écarts et la présence des 18 pilotes.
-- Aucune consommation, masse de carburant, incidence chronométrique ni temps de tour n'est inventé.
+- Le contrat de classement accepte les données de chronométrage des 18 pilotes, trie les meilleurs temps, calcule les écarts et conserve les pilotes sans temps.
+- Depuis V267, la page Nouvelle partie transmet chaque séance au moteur physique V40/V41 ; le classement complet est affiché automatiquement après chacune.
+- Les choix privés ne figurent jamais dans la projection publique. Le composé de pneus reste visible.
+- Les tests V266 couvrent la validation, les endpoints, la confidentialité, le tri, les écarts, les 18 pilotes et le nouveau raccordement UI.
 
-## Limite d'intégration restante
-
-Le formulaire et les contrats API sont raccordés. La boucle physique qui exécute réellement les trois séances et appelle le rendu de classement à la fin de chacune n'est pas encore reliée au moteur de course. Les effets du carburant et de l'orientation sur les chronos restent bloqués jusqu'à validation des sources physiques et des calibrations.
+Voir `V267/README_V267.md` pour le détail de la simulation physique, la référence carburant et les limites encore bloquantes.
