@@ -1,0 +1,25 @@
+name: V236 free-practice planning
+on:
+  push:
+    paths:
+      - "V236/**"
+      - "V111/f1_web_service_v111.py"
+      - "V113/new_game.html"
+      - ".github/workflows/v236-free-practice-planner.yml"
+  pull_request:
+    paths:
+      - "V236/**"
+      - "V111/f1_web_service_v111.py"
+      - "V113/new_game.html"
+      - ".github/workflows/v236-free-practice-planner.yml"
+jobs:
+  free-practice-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Test free-practice planning and game screen
+        run: |
+          PYTHONPATH=V91:V92:V93:V94:V95:V96:V97:V111:V114:V115:V120:V130:V132:V229:V236 python -m unittest V236.test_free_practice_planner_v236 -v
