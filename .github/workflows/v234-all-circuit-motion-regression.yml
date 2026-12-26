@@ -1,0 +1,33 @@
+name: V234 all-circuit motion regression
+on:
+  push:
+    paths:
+      - "V234/**"
+      - "V227/**"
+      - "V223/**"
+      - "V224/**"
+      - "V161/**"
+      - "V160/**"
+      - "V92/**"
+      - ".github/workflows/v234-all-circuit-motion-regression.yml"
+  pull_request:
+    paths:
+      - "V234/**"
+      - "V227/**"
+      - "V223/**"
+      - "V224/**"
+      - "V161/**"
+      - "V160/**"
+      - "V92/**"
+      - ".github/workflows/v234-all-circuit-motion-regression.yml"
+jobs:
+  all-circuit-motion-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run all 18 circuit motion regressions
+        run: |
+          PYTHONPATH=V91:V92:V93:V94:V95:V96:V97:V114:V115:V120:V130:V132:V160:V161:V223:V224:V227:V234 python -m unittest V234.test_all_circuit_motion_regression_v234 -v
