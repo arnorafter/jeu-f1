@@ -117,6 +117,8 @@ class F1Handler(SimpleHTTPRequestHandler):
                     "message": "All 18 race plans passed validation. No simulation was started.",
                 }
             elif path == "/api/new-game/free-practice/plan":
+                if not isinstance(payload, dict) or payload.get("schema_version") != 1:
+                    raise ValueError("Unsupported free-practice plan schema")
                 from V236.free_practice_planner_v236 import build_free_practice_report_v236
                 result = build_free_practice_report_v236(
                     payload.get("programs"),
