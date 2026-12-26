@@ -3246,3 +3246,15 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - CI PR [run 51958053369](https://github.com/arnorafter/jeu-f1/actions/runs/51958053369) : succès confirmé ; le journal du job indique **376 tests réussis, 1 ignoré en 38,08 s**. Le run post-fusion déclenché sur `push` n'est pas retourné par l'API au contrôle de 16h05 ; aucun succès post-fusion n'est revendiqué.
 - Relecture du tableau maître : tâche 55 terminée ; tâche 54 toujours partielle. V216 garantit une égalité de durée à la frontière du tour mais documente explicitement l'absence de couplage causal V91/V161 à chaque pas de temps. V161/V160/V212/V214 restent des modèles/bridges distincts ; V91 fait évoluer pneus, carburant et moteur par tour. La synchronisation intra-tour demeure la prochaine priorité technique, sous réserve de ne pas inventer de paramètres dynamiques ni de règles de départ non validées.
 - Aucun pourcentage global supplémentaire acquis : **76 % conservés, delta +0 pt**. Tâche 56 maintenue gelée. Aucun paramètre, tableau, version antérieure ou résultat n'a été remplacé.
+
+
+## Relevé horaire — 26 décembre 2026, 18h55 Europe/Paris — V229
+
+- Vérification initiale : dépôt public `arnorafter/jeu-f1`, branche de référence `main`, dernier commit `e18686584c7366b61774cf8791c93b6c51939c68` (V228). Aucun fichier antérieur n'a été remplacé.
+- Relecture effectuée : README, continuité, suivi horaire, V224, V227, V228, audits V168/V169/V206. Le registre V228 contient bien 18 fiches et 13 champs physiques manquants ; les profils de vitesse V223 sont provisoires et les paramètres physiques V161/V168 restent externes.
+- Recherche publique récente effectuée sur les spécifications techniques F1 2026. Les données consultées concernent une génération différente et ne sont pas applicables aux voitures et motorisations définies dans ce jeu ; aucune valeur n'a été injectée.
+- V229 ajoute une ingestion contrôlée : unités exactes, voiture officielle, valeur finie et bornée, type de source reconnu, référence, date et approbation obligatoires. Doublons, sources synthétiques/non approuvées, NaN, booléens, unités incorrectes et écrasements sont rejetés. Les états de préparation mouvement et forces sont séparés.
+- PR [#94](https://github.com/arnorafter/jeu-f1/pull/94) ouverte depuis `feature/v229-validated-physical-evidence-ingestion`, 4 fichiers ajoutés. CI PR run 51985984669 observé en file d'attente au relevé ; résultat à confirmer avant fusion.
+- Aucun chiffre physique n'a été fabriqué. Aucune note pilote, valeur moteur/châssis V120, règle sportive, coefficient, pondération, calendrier ou version historique n'a été modifié.
+- Progression globale inchangée : **76 %**, delta **+0 pt** (aucune clôture de tâche maître démontrée par cette livraison).
+- Prochaine priorité : obtenir des spécifications documentaires réellement applicables à chacune des six écuries/18 voitures, les faire valider, puis seulement renseigner V229 et préparer les adaptateurs V161/V168. Ne pas utiliser les fiches techniques 2026 d'autres voitures comme substitut.
