@@ -94,7 +94,7 @@ class F1Handler(SimpleHTTPRequestHandler):
 
     def do_POST(self):
         path = urlparse(self.path).path
-        if path not in ("/api/new-game/validate", "/api/new-game/validate-engine-inputs", "/api/new-game/validate-dynamic-season-inputs", "/api/new-game/free-practice/plan", "/api/new-game/run-season"):
+        if path not in ("/api/new-game/validate", "/api/new-game/validate-engine-inputs", "/api/new-game/validate-dynamic-season-inputs", "/api/new-game/free-practice/plan", "/api/new-game/ai-practice/plan", "/api/new-game/tyre-window", "/api/new-game/run-season"):
             return self._json(404, {"error": "not_found"})
         try:
             length = int(self.headers.get("Content-Length", "0"))
@@ -130,6 +130,28 @@ class F1Handler(SimpleHTTPRequestHandler):
                 )
                 from V246.practice_race_setup_bridge_v246 import attach_practice_race_setup_status_v246
                 result = attach_practice_race_setup_status_v246(result)
+            elif path == "/api/new-game/ai-practice/plan":
+                if not isinstance(payload, dict) or payload.get("schema_version") != 1:
+                    raise ValueError("Unsupported opponent practice plan schema")
+                from V254.ai_free_practice_agent_v254 import build_opponent_practice_plan_v254
+                result = build_opponent_practice_plan_v254(
+                    payload.get("gp"), payload.get("player_team"),
+                    season=payload.get("season", 2027), seed=payload.get("seed", 20261226),
+                )
+            elif path == "/api/new-game/tyre-window":
+                if not isinstance(payload, dict) or payload.get("schema_version") != 1:
+                    raise ValueError("Unsupported wet tyre window schema")
+                from V255.wet_tyre_windows_v255 import (
+                    assess_tyre_windows_by_portion_v255, expand_segment_wetness_v255,
+                )
+                gp = payload.get("gp")
+                if "wetness_by_portion" in payload:
+                    wetness = payload.get("wetness_by_portion")
+                elif "wetness_by_segment" in payload:
+                    wetness = expand_segment_wetness_v255(gp, payload.get("wetness_by_segment"))
+                else:
+                    raise ValueError("Provide wetness_by_portion or wetness_by_segment")
+                result = assess_tyre_windows_by_portion_v255(gp, wetness)
             elif path == "/api/new-game/validate-dynamic-season-inputs":
                 from V128.f1_dynamic_season_bridge_v128 import prepare_dynamic_season_inputs_v128
                 prepared = prepare_dynamic_season_inputs_v128(payload)
