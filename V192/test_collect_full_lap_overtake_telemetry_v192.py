@@ -1,4 +1,7 @@
 import unittest
+from types import SimpleNamespace
+
+import requests
 
 from V192.collect_full_lap_overtake_telemetry_v192 import (
     collect_full_lap_evidence, select_lap_for_event,
@@ -93,6 +96,46 @@ class V192FullLapEvidenceTests(unittest.TestCase):
         result = collect_full_lap_evidence(MissingLapClient(), source)
         self.assertEqual(result["circuits"][0]["events"][0]["status"],
                          "NO_LAP_MATCH_FOR_EVENT_TIMESTAMP")
+
+    def test_openf1_404_for_filtered_driver_laps_is_recorded_as_missing(self):
+        class NotFoundLapClient(FakeClient):
+            def get(self, endpoint, params):
+                if endpoint == "laps":
+                    response = SimpleNamespace(status_code=404)
+                    raise requests.HTTPError("404 Client Error", response=response)
+                raise AssertionError("No telemetry request should follow missing laps")
+        source = {
+            "schema": "V190", "year": 2024, "sampled_candidate_count": 1,
+            "circuits": [{
+                "target": "Canada", "status": "SAMPLED", "session": {"session_key": 9636},
+                "sampled_events": [{"candidate": {
+                    "date": EVENT, "overtaking_driver_number": 23,
+                    "overtaken_driver_number": 3,
+                }}],
+            }],
+        }
+        result = collect_full_lap_evidence(NotFoundLapClient(), source)
+        event = result["circuits"][0]["events"][0]
+        self.assertEqual(event["status"], "NO_LAP_MATCH_FOR_EVENT_TIMESTAMP")
+        self.assertEqual(event["missing_driver_numbers"], [23, 3])
+
+    def test_non_404_http_error_is_not_silently_suppressed(self):
+        class RateLimitedLapClient(FakeClient):
+            def get(self, endpoint, params):
+                if endpoint == "laps":
+                    response = SimpleNamespace(status_code=429)
+                    raise requests.HTTPError("429 Too Many Requests", response=response)
+                raise AssertionError(endpoint)
+        source = {
+            "schema": "V190", "year": 2024, "sampled_candidate_count": 1,
+            "circuits": [{"target": "Canada", "status": "SAMPLED",
+                "session": {"session_key": 9636}, "sampled_events": [{"candidate": {
+                    "date": EVENT, "overtaking_driver_number": 23,
+                    "overtaken_driver_number": 3,
+                }}]}],
+        }
+        with self.assertRaises(requests.HTTPError):
+            collect_full_lap_evidence(RateLimitedLapClient(), source)
 
     def test_unavailable_circuit_remains_explicit(self):
         result = collect_full_lap_evidence(FakeClient(), {
