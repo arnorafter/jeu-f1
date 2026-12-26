@@ -3,7 +3,7 @@ import json
 import unittest
 from pathlib import Path
 from V248.full_scale_setup_optima_v248 import (
-    build_initial_season_v248, build_weather_snapshot_v248,
+    build_initial_season_v248, build_next_season_v248, build_weather_snapshot_v248,
     validate_full_scale_snapshots_v248,
 )
 ROOT = Path(__file__).resolve().parents[1]
@@ -41,6 +41,17 @@ class FullScaleSetupOptimaV248Tests(unittest.TestCase):
             values = {t["parameter"]:t["optimal_value"] for t in c["targets"]}
             for p in ("front_wing","rear_wing","ride_height"):
                 self.assertGreater(values[p], by_gp[c["gp"]][p])
+    def test_each_control_changes_by_two_to_eight_points_without_mutating_history(self):
+        import copy
+        previous = read(ROOT/"V248"/"seasonal_optima_2027.json")
+        before = copy.deepcopy(previous)
+        following = build_next_season_v248(previous, 2028)
+        self.assertEqual(previous, before)
+        old = {c["gp"]:{t["parameter"]:t["optimal_value"] for t in c["targets"]} for c in previous["circuits"]}
+        for circuit in following["circuits"]:
+            for target in circuit["targets"]:
+                delta = target["optimal_value"] - old[circuit["gp"]][target["parameter"]]
+                self.assertIn(abs(delta), range(2,9))
     def test_all_values_remain_integer_points_on_full_slider_scale(self):
         for path in ("V248/seasonal_optima_2027.json","V249/optima_wet_2027.json","V250/optima_soaked_2027.json"):
             snapshot=read(ROOT/path)
