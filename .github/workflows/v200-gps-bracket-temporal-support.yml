@@ -1,0 +1,42 @@
+name: V200 GPS bracket temporal support
+on:
+  pull_request:
+    paths:
+      - "V200/**"
+      - ".github/workflows/v200-gps-bracket-temporal-support.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: v200-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Unit tests
+        run: PYTHONPATH=. python -m unittest -v V200.test_audit_gps_bracket_temporal_support_v200
+      - name: Download verified V199 GPS bracket artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 51934553362 --repo "$GITHUB_REPOSITORY" \
+            --name v199-gps-bracket-sensitivity --dir V199_INPUT
+          test -n "$(find V199_INPUT -name gps_bracket_sensitivity_v199.json -print -quit)"
+      - name: Analyze temporal support of GPS brackets
+        run: |
+          INPUT="$(find V199_INPUT -name gps_bracket_sensitivity_v199.json -print -quit)"
+          python -m V200.audit_gps_bracket_temporal_support_v200 --v199 "$INPUT"
+      - name: Upload V200 temporal support audit
+        uses: actions/upload-artifact@v4
+        with:
+          name: v200-gps-bracket-temporal-support
+          path: V200/gps_bracket_temporal_support_v200.json
+          if-no-files-found: error
+          retention-days: 30
