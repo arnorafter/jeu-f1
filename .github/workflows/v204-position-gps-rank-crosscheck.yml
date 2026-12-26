@@ -3,6 +3,8 @@ on:
   pull_request:
     paths:
       - "V204/**"
+      - "V205/**"
+      - ".github/workflows/v205-start-phase-rank-review.yml"
       - ".github/workflows/v204-position-gps-rank-crosscheck.yml"
   workflow_dispatch:
 permissions:
@@ -40,6 +42,24 @@ jobs:
           test -s V192/full_lap_overtake_telemetry_v192.json
       - name: Run rank GPS crosscheck
         run: python -m V204.audit_position_gps_rank_crosscheck_v204 --v190 V190/overtake_telemetry_context_v190.json --v192 V192/full_lap_overtake_telemetry_v192.json
+      - name: V205 unit tests
+        run: PYTHONPATH=. pytest -q V205/test_start_phase_rank_reversals_v205.py
+      - name: Download verified V204 rank crosscheck
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 51937685237 --repo "$GITHUB_REPOSITORY" \
+            --name v204-position-gps-rank-crosscheck --dir V204
+          test -s V204/position_gps_rank_crosscheck_v204.json
+      - name: Run V205 start phase review
+        run: python -m V205.audit_start_phase_rank_reversals_v205 --v190 V190/overtake_telemetry_context_v190.json --v192 V192/full_lap_overtake_telemetry_v192.json --v204 V204/position_gps_rank_crosscheck_v204.json
+      - name: Upload V205 review
+        uses: actions/upload-artifact@v4
+        with:
+          name: v205-start-phase-rank-review
+          path: V205/start_phase_rank_reversal_review_v205.json
+          if-no-files-found: error
+          retention-days: 30
       - name: Upload V204 diagnostic
         uses: actions/upload-artifact@v4
         with:
