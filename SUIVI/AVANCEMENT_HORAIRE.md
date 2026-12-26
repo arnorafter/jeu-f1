@@ -3423,3 +3423,16 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Vérification post-fusion : les quatre fichiers JSON, les modules de calibration, l'adaptateur et le workflow sont présents sur `main`. Le workflow post-fusion [run 52005779590](https://github.com/arnorafter/jeu-f1/actions/runs/52005779590) était encore en cours lors de cette mise à jour.
 - Les snapshots V238/V239/V240 et l'ancienne calibration V244 ont été conservés sans écrasement. Le premier passage CI avait révélé une différence de métadonnée dans le test de reproductibilité ; elle a été corrigée et la seconde exécution complète a réussi.
 - Le calcul du malus n'est toujours pas injecté dans la boucle des chronos de course V86 : cette livraison corrige et élargit la calibration, mais ne revendique pas encore son application en course. Avancement global conservé à **76 %**, delta **+0 pt**.
+
+
+
+## Intégration V252 — malus de réglage appliqué à chaque tour dans V86 — 26 décembre 2026 — 21h50 Europe/Paris
+
+- PR [#116](https://github.com/arnorafter/jeu-f1/pull/116) fusionnée par squash dans `main` ; commit de fusion [5666d3fd](https://github.com/arnorafter/jeu-f1/commit/5666d3fd7b23a9de072049506ff9ab1168d67c1c).
+- V252 charge les snapshots approuvés V248/V249/V250 et la calibration moteur V251, calcule le malus RACE pour les huit réglages de chacun des 18 pilotes et le transmet au moteur V86.
+- Le moteur ajoute le malus au chrono de chaque tour avant l'accumulation du temps total. Un mode strict bloque le départ si une seule voiture ne possède pas de malus approuvé. Les simulations historiques restent compatibles lorsqu'elles n'activent pas ce mode.
+- Les optima cachés et les écarts par paramètre ne sont pas exposés. L'intégration V86 est explicitement limitée au sec ; la physique des pneus pluie/intermédiaires reste non intégrée.
+- Batterie générale de la PR réussie : [run 52006631462](https://github.com/arnorafter/jeu-f1/actions/runs/52006631462), **434 tests réussis, 1 ignoré et 5 sous-tests réussis** en 40,00 s. Les étapes d'audit GPS/V198 et de publication de l'artefact ont également réussi.
+- Vérification post-fusion : le moteur V86 modifié, le module V252, ses tests et le workflow de régression sont présents sur `main`.
+- **Limite restante importante :** le lanceur de saison actuellement utilisé par l'API (V119/V103, construit à partir des plans V117/V91) n'est pas encore raccordé à cette nouvelle intégration V86. V252 est une intégration réelle et testée dans V86, mais le parcours complet depuis l'écran de nouvelle partie jusqu'aux chronos de la saison n'est donc pas encore validé.
+- Avancement global conservé à **76 %**, delta **+0 pt** : la brique de calcul et d'application par tour est livrée dans V86 ; son branchement au lanceur et au flux réel de la saison reste à faire.
