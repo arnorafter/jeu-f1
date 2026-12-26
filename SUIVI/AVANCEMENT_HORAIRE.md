@@ -3269,3 +3269,17 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Ces deux livraisons rendent les réglages et les essais libres consultables/interactifs ; elles ne rendent pas encore la saison simulable de bout en bout.
 - Prochaine priorité : raccorder les optima cachés par GP/session et le calcul du malus chronométrique validé (`0,00526316 s) par point d'écart), sans confondre recommandations provisoires et optima approuvés.
 - Les règles, notes, pondérations et coefficients figés restent inchangés. Ne pas modifier artificiellement le pourcentage global de la tâche 54 : ces livraisons UI sont distinctes de sa clôture.
+
+
+
+## Livraison V238 — optima de réglage par circuit et par saison — 26 décembre 2026
+
+- Nouvelle branche additive : `feature/v238-seasonal-setup-optima`, créée depuis `main` au commit de référence `0153b2590f996c603ed0596bb6721d1150195c3b`.
+- À la demande de l'utilisateur, V238 définit 144 optima internes par saison (18 GP × 8 paramètres validés) sur une échelle abstraite de jeu de 0 à 100 points. Les valeurs sont des cibles de conception, pas des unités physiques ni des mesures télémétriques.
+- Le snapshot initial 2027 est archivé dans `V238/seasonal_optima_2027.json`. Les valeurs sont dérivées des profils géométriques simplifiés V115 : charge aéro adaptée au tracé, compromis hauteur de caisse, modes moteur, suspension, freinage et différentiel. Exemple de cohérence : Monza reçoit moins d'appui que Zandvoort.
+- Le générateur des saisons suivantes exige le snapshot immédiatement précédent. Chaque paramètre de chaque GP évolue individuellement de 2 à 8 points par saison, à la hausse ou à la baisse, de façon déterministe et reproductible. Les limites 0–100 sont respectées ; l'objet de la saison précédente n'est jamais muté.
+- Ajout de 7 tests ciblés couvrant les 18 circuits, les 144 valeurs, l'ordre officiel, la cohérence Monza/Zandvoort, les variations annuelles 2–8, le déterminisme, l'absence de mutation et le rejet des années sautées.
+- Workflow GitHub Actions dédié créé : `.github/workflows/v238-seasonal-setup-optima.yml`. Les tests sont déclenchés sur les changements V238 et ses dépendances.
+- **État CI au moment de ce relevé : en attente de retour GitHub Actions.** Aucun résultat de test n'est annoncé avant lecture du run.
+- V229, V235, V236 et V237 restent intacts. Le coefficient de malus V237 (0,00526316 s/point), les règles sportives, les notes, pondérations et le calendrier ne sont pas modifiés. V238 ne raccorde pas encore les optima au calcul de performance ou à l'écran joueur.
+- Progression globale conservée à **76 %**, delta **+0 pt** : registre et génération annuelle livrés en branche, intégration fonctionnelle à poursuivre après validation CI. Aucun autre projet ni tâche de course sans rapport n'est démarré.
