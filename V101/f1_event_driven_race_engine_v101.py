@@ -199,6 +199,17 @@ class RaceResultV91:
     note: str
 
 
+@dataclass(frozen=True)
+class _LapFinishSnapshot:
+    elapsed_s: float
+    last_lap_s: float
+    tyre: TyreState
+    engine: EngineState
+    fuel_kg: float
+    stops: int
+    last_mode: str
+
+
 @dataclass
 class _CarState:
     car: RaceCarV91
@@ -210,6 +221,7 @@ class _CarState:
     stops: int = 0
     last_mode: str = "NORMAL"
     lap_completion_times: list[float] = field(default_factory=list)
+    finish_snapshots: list[_LapFinishSnapshot] = field(default_factory=list)
 
 
 def _expected_fuel_burn(config: RaceConfigV91, engine_mode: str) -> float:
@@ -347,6 +359,19 @@ def simulate_event_driven_race_v101(
                 eng.weighted_engine_health, eng.risk_index, safety_car,
                 tuple(phys.warnings) + tuple(eng.warnings),
             ))
+            # Keep the exact car state at every line crossing, before a planned
+            # stop is applied. The final classification may use a crossing
+            # after the leader's scheduled finish, so later simulated state
+            # must not leak into that car's official result.
+            st.finish_snapshots.append(_LapFinishSnapshot(
+                elapsed_s=st.elapsed_s,
+                last_lap_s=st.last_lap_s,
+                tyre=deepcopy(st.tyre),
+                engine=deepcopy(st.engine),
+                fuel_kg=st.fuel_kg,
+                stops=st.stops,
+                last_mode=st.last_mode,
+            ))
 
             plan = pit_by_key.get((car.car_id, lap))
             if plan is not None:
@@ -408,9 +433,54 @@ def simulate_event_driven_race_v101(
         missing = [by_id[cid].profile.driver for cid, used in compounds_used.items() if len(used) < 2]
         if missing:
             raise ValueError("Validated race rule not met: each driver must use at least two slick compounds; missing: " + ", ".join(missing))
-    final = tuple(row for row in standings if row.lap == config.race_laps)
+
+    # The race is not classified at the leader's finish instant. That instant
+    # starts the finish phase: every other car is classified at its first line
+    # crossing at or after the leader's scheduled-distance crossing. This is
+    # the crossing that actually completes that driver's race, whether it is
+    # lap 68, 69, 70, or another lap for a more heavily lapped car.
+    leader_finish_time = min(states[c.car_id].lap_completion_times[-1] for c in cars)
+    finish_records = []
+    for car in cars:
+        st = states[car.car_id]
+        finish_index = next(
+            (index for index, crossing in enumerate(st.lap_completion_times)
+             if crossing >= leader_finish_time - 1e-9),
+            None,
+        )
+        if finish_index is None:
+            raise RuntimeError(f"No finish-line crossing recorded after leader finish for {car.car_id}")
+        finish_records.append((car, finish_index, st.finish_snapshots[finish_index]))
+
+    finish_records.sort(key=lambda item: (item[2].elapsed_s, item[0].car_id))
+    from f1_engine_reliability_v41 import weighted_engine_health
+    final_rows = []
+    for position, (car, finish_index, snapshot) in enumerate(finish_records, 1):
+        rubber = max(0.0, min(100.0, 100.0 * (1.0 - snapshot.tyre.wear)))
+        final_rows.append(RaceStandingV91(
+            lap=finish_index + 1,
+            completed_laps=finish_index + 1,
+            progress_laps=float(finish_index + 1),
+            position=position,
+            car_id=car.car_id,
+            driver=car.profile.driver,
+            team=car.profile.team,
+            elapsed_s=round(snapshot.elapsed_s, 3),
+            gap_to_leader_s=round(snapshot.elapsed_s - leader_finish_time, 3),
+            last_lap_s=round(snapshot.last_lap_s, 3),
+            rubber_remaining_percent=round(rubber, 3),
+            compound=snapshot.tyre.compound,
+            fuel_remaining_kg=round(snapshot.fuel_kg, 3),
+            pit_stops=snapshot.stops,
+            engine_health=round(weighted_engine_health(snapshot.engine), 4),
+            last_driving_mode=snapshot.last_mode,
+        ))
+    final = tuple(final_rows)
+    # The last lap snapshot exposed to consumers is the official finish order,
+    # not the provisional interpolation at the leader's finish instant.
+    lap_standings = tuple(row for row in standings if row.lap != config.race_laps) + final
     return RaceResultV91(
-        final, tuple(standings), tuple(decisions), tuple(ledger), tuple(pit_events),
+        final, lap_standings, tuple(decisions), tuple(ledger), tuple(pit_events),
         "V91 integrated physical race prototype: 18 driver profiles; V40 tyre/fuel/temperature and V41 engine health advance per car on the same lap. "
         "No failure probability, wet/intermediate physics, geometric passing, or full Safety Car field compression is claimed. "
         "All V40/V41 calibration seeds remain exploratory; frozen sporting rules and coefficients are unchanged.",
