@@ -1,0 +1,24 @@
+name: V233 complete season calendar
+on:
+  push:
+    paths:
+      - "V233/**"
+      - "V114/**"
+      - "V97/**"
+      - ".github/workflows/v233-complete-season-calendar.yml"
+  pull_request:
+    paths:
+      - "V233/**"
+      - "V114/**"
+      - "V97/**"
+      - ".github/workflows/v233-complete-season-calendar.yml"
+jobs:
+  calendar-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate full 18-GP calendar
+        run: python -m unittest V233.test_f1_complete_season_calendar_v233 -v
