@@ -428,6 +428,12 @@ class F1Handler(SimpleHTTPRequestHandler):
                 "profile_scope": "geometry_only_not_race_calibration",
                 "circuit_count": len(circuits), "circuits": list(circuits),
             })
+        if path == "/api/new-game/setup-optima-status":
+            try:
+                from V245.setup_optima_readiness_v245 import build_setup_optima_readiness_report_v245
+                return self._json(200, build_setup_optima_readiness_report_v245())
+            except (OSError, ValueError, KeyError, TypeError, json.JSONDecodeError) as error:
+                return self._json(503, {"error": "setup_optima_status_unavailable", "message": str(error)})
         if path == "/api/new-game/setup-baselines":
             try:
                 from V229.f1_realistic_circuit_setup_speed_envelopes_v229 import (
