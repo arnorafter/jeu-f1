@@ -3309,3 +3309,16 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Aucun règlement, barème, coefficient, pondération, note, historique saisonnier ou résultat antérieur n'a été modifié. Progression globale maintenue à **76 %**, delta **+0 pt** : moteur V237 restauré et testé, mais raccordement aux optima de séance et aux essais libres non terminé.
 
 | 26/12/2026 20h15 | 76 % | +0 pt | V237 restaurée, PR #106 fusionnée, CI PR 7/7 ; PR #105 météo 6/6 encore ouverte |
+
+
+
+## Intégration des référentiels météo V239/V240 — 26 décembre 2026, 20h16 (Europe/Paris)
+
+- PR [#105](https://github.com/arnorafter/jeu-f1/pull/105) fusionnée par squash dans `main` ; commit [724fdeb](https://github.com/arnorafter/jeu-f1/commit/724fdeb9f24a114fb1af00302e5d71459f7d7a12).
+- Les deux référentiels sont désormais publiés : **V239 piste humide** et **V240 piste détrempée**, chacun avec 18 GP × 8 paramètres. Contrôle de cohérence réalisé sur les 18 GP et l'ordre officiel : appui avant/arrière supérieur au sec en humide, puis encore supérieur en détrempé ; hauteur de caisse plus élevée en détrempé ; ajustements de moteur, suspension, freinage et différentiel respectent les sens et amplitudes documentés.
+- CI PR [run 51995036777](https://github.com/arnorafter/jeu-f1/actions/runs/51995036777) : **6 tests réussis, 0 échec**. La nouvelle exécution post-fusion main [run 51995600251](https://github.com/arnorafter/jeu-f1/actions/runs/51995600251) est déclenchée et encore en cours à l'heure du relevé ; résultat à confirmer.
+- Le référentiel sec V238 reste inchangé. Les snapshots 2027 sont des points de jeu abstraits 0–100 dérivés des profils géométriques simplifiés, pas des mesures télémétriques.
+- **Raccordement joueur/course non encore effectué :** V238/V239/V240 utilisent actuellement `ALL_SESSIONS` pour leurs lignes de cible, alors que la spécification validée demande des optima distincts qualification/course. Le moteur V237 est maintenant présent sur `main`, mais il attend des optima de séance déjà résolus. Il faut d'abord créer les deux cibles de séance sans inventer leur écart, puis relier les trois programmes d'essais libres, le calcul du malus et les résultats de course.
+- Aucun coefficient, règle, barème, historique ou paramètre figé n'a été changé. Avancement global maintenu à **76 %**, delta **+0 pt** : référentiels météo fusionnés et testés sur PR, intégration fonctionnelle à poursuivre.
+
+| 26/12/2026 20h16 | 76 % | +0 pt | V239/V240 fusionnées, PR #105, CI PR 6/6 ; CI post-fusion en cours |
