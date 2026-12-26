@@ -95,6 +95,7 @@ class V111WebServiceTests(unittest.TestCase):
             self.assertIn("Benetton", html)
             self.assertIn("api/new-game/roster", html)
             self.assertIn("api/new-game/setup-optima-status", html)
+            self.assertIn('id="fpSetupStatus"', html)
             self.assertIn('id="setupOptimaStatus"', html)
             self.assertIn("api/new-game/circuits", html)
             self.assertIn("api/new-game/car-potential", html)
@@ -117,6 +118,27 @@ class V111WebServiceTests(unittest.TestCase):
             self.assertNotIn("carPotentialStatus", html)
             self.assertNotIn("carPotentialRows", html)
             self.assertIn("tyre_management", html)
+
+    def test_free_practice_plan_includes_setup_race_integration_status(self):
+        payload = {
+            "schema_version": 1,
+            "programs": ["aerodynamics", "mechanical_grip", "braking"],
+            "teammate_parameters": [],
+        }
+        request = Request(
+            self.base + "/api/new-game/free-practice/plan",
+            data=json.dumps(payload).encode(),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with urlopen(request) as response:
+            result = json.load(response)
+        self.assertEqual(result["version"], "V236")
+        self.assertEqual(result["session_count"], 3)
+        self.assertIn("setup_integration", result)
+        self.assertTrue(result["setup_integration"]["free_practice_feedback_available"])
+        self.assertFalse(result["setup_integration"]["setup_penalty_applied_to_race"])
+        self.assertFalse(result["setup_integration"]["hidden_optima_exposed"])
 
     def test_setup_optima_status_reports_real_shared_targets_and_engine_blocker(self):
         with urlopen(self.base + "/api/new-game/setup-optima-status") as response:
