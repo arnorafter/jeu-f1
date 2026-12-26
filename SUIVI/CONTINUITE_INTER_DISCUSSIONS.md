@@ -1202,3 +1202,14 @@ Prochaine étape : contrôler le run V86 50886384825, puis analyser les écarts 
 - Les seules règles qualitatives conservées dans la continuité restent : cinq feux, extinction après un délai variable, réaction du joueur, faux départ en cas d'anticipation, envol dégradé si retard. Ne pas ajouter de valeurs par défaut.
 - État tâche 54 : grille V187 testée dans la régression globale ; séquence de départ, tour de formation, réaction, envol et incidents restent partiels. Aucun statut « terminé » et aucun gain de pourcentage.
 - Prochaine action : poursuivre la recherche de la spécification historique des timings/thresholds. Tant qu'elle n'est pas retrouvée, limiter le code à des contrats sans seuils ni pénalités inventés ou attendre validation explicite.
+
+
+## Tâche 54 — V207 fusionné — 26 décembre 2026
+
+- V207 PR #71 fusionnée par squash sur main : commit c52f01a5caa8101b073b82c094ea79b44acf822a.
+- CI PR V207 run 51940241954 : success ; 16 tests réussis en 0,04 s, incluant la régression V187 de grille et les tests V207.
+- V207 ajoute un enregistreur des événements de départ : cinq horodatages de feux, extinction réellement observée, délai variable observé, statut déclaré du tour de formation et timestamps de mouvement des 18 voitures.
+- Un mouvement strictement antérieur à l'extinction est enregistré comme anticipation. Les réactions positives sont mesurées mais non classées bonnes/tardives ; les mesures manquantes restent manquantes.
+- Aucun délai minimal/maximal, seuil de réaction, seuil d'envol tardif, bonus, pénalité ou probabilité d'incident n'est inventé. Aucune procédure de tour de formation n'est simulée. Fixtures synthétiques uniquement.
+- Tâche 54 progresse techniquement mais reste partielle : V187 grille et V207 journal d'événements livrés ; la simulation de formation, l'interprétation de la réaction, l'envol tardif et les incidents attendent la spécification validée. Avancement global maintenu à 76 %, delta +0 point.
+- Suite : retrouver ou faire valider les valeurs de timing/réaction/pénalité avant de coder la classification. Ensuite poursuivre les sous-étapes de départ, puis reprendre la tâche 56. La tâche 57 reste non démarrée.
