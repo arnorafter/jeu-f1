@@ -123,7 +123,11 @@ def test_v216_runs_18_car_formation_into_same_physical_state_then_full_race():
     assert all(formation_states[cid].elapsed_s == pytest.approx(FORMATION_S) for cid in IDS)
     assert all(race_states[cid].elapsed_s > formation_states[cid].elapsed_s for cid in IDS)
     assert all(race_states[cid].race_elapsed_s > 0.0 for cid in IDS)
-    assert all(row.completed_laps == 4 for row in result.integrated_race.result.final_standings)
+    assert all(row.lap == 4 and row.progress_laps > 3.0 for row in result.integrated_race.result.final_standings)
+    race_rows = {row.car_id: row for row in result.integrated_race.result.final_standings}
+    assert all(race_states[cid].elapsed_s - race_rows[cid].elapsed_s == pytest.approx(FORMATION_S) for cid in IDS)
+    first_lap_positions = {row.car_id: row.position_before_lap for row in result.integrated_race.result.decisions if row.lap == 1}
+    assert first_lap_positions == {cid: i for i, cid in enumerate(IDS, 1)}
     assert result.integration_status == "V91_FORMATION_STATE_TO_V214_V212_TO_V91_RACE_TO_V211_V95"
 
 
@@ -162,3 +166,16 @@ def test_v91_formation_phase_cannot_apply_race_pit_or_safety_car_schedules():
     )
     with pytest.raises(ValueError, match="cannot contain race pit"):
         simulate_integrated_race_v91(cars, config)
+
+
+def test_v216_false_start_is_applied_to_official_v95_classification():
+    signal = build_start_signal_v210(seed=42)
+    samples = {
+        cid: signal.lights_out_timestamp_s - 0.01 if cid == IDS[0]
+        else signal.lights_out_timestamp_s + 0.25 + i / 1000.0
+        for i, cid in enumerate(IDS)
+    }
+    result = run(movement_timestamps_s=samples)
+    assert len(result.classification.applied_penalties) == 1
+    assert result.classification.applied_penalties[0].car_id == IDS[0]
+    assert result.classification.applied_penalties[0].seconds == 5.0
