@@ -3593,3 +3593,10 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Six tests unitaires ajoutés ; régression V86 et contrôles connexes en cours au moment de cette note.
 - Aucun paramètre sportif, chrono, carburant ou stratégie modifié. Pas de simulation, fusion, déploiement ou dépense.
 - Prochaine priorité : calcul carburant adossé au vrai modèle V40 et aux profils de circuits, sans inventer de consommation ni confondre réserve de 1–2 tours et consommation moyenne.
+
+## Règles complémentaires essais libres — 26 décembre 2026
+
+- Règle enregistrée : avant chaque séance, choix indépendant de l'orientation course/qualification, du carburant (10/25/50/100 %) et du programme technique existant.
+- Transparence : pneus utilisés visibles des concurrents ; carburant, orientation et programme technique cachés.
+- Classement complet des 18 pilotes après chacune des trois séances.
+- Référence détaillée ajoutée : `SPECIFICATIONS/ESSAIS_LIBRES_STRATEGIE_REFERENCE.md`.
