@@ -34,17 +34,6 @@ jobs:
           PY
           cp runtime/V53_official_driver_roster.csv V86/V53_official_driver_roster.csv
           cp runtime/V53_official_driver_roster.csv V91/V53_official_driver_roster.csv
-      - name: Inspect exact V40 fuel model before free-practice binding
-        env:
-          PYTHONPATH: runtime
-        run: |
-          python - <<'PY'
-          from dataclasses import asdict
-          from f1_race_physics_v40 import PhysicsConfig
-          values = asdict(PhysicsConfig())
-          print("V267_PHYSICS_CONFIG_FIELDS", sorted(values))
-          print("V267_PHYSICS_FUEL_FIELDS", {key: value for key, value in values.items() if "fuel" in key.lower() or "tank" in key.lower() or "capacity" in key.lower()})
-          PY
       - name: Install test runner
         run: python -m pip install pytest numpy scipy
       - name: Run integrated engine, Safety Car and V92/V93 vehicle regression
