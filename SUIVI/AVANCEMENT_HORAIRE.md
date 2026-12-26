@@ -2867,3 +2867,17 @@ Le runner GitHub n'est pas attribué aux deux exécutions PR. La prochaine preuv
 - Branche de travail : `work/v200-gps-bracket-density-audit`. Fichiers V200 ajoutés : analyse, 5 tests unitaires, README et workflow dédié téléchargeant l'artefact V199 et publiant l'artefact V200. PR et CI à vérifier avant toute fusion.
 - Avancement global maintenu à 76 %, delta +0 point : diagnostic temporel supplémentaire, sans preuve suffisante pour clôturer la tâche 56. Tâche 56 partielle ; tâche 57 non démarrée.
 - Prochaine action : vérifier la CI V200 et examiner les distributions réelles. Les écarts descriptifs ne doivent pas être convertis en seuils décisionnels sans validation empirique.
+
+
+## Résultats CI V200 — 26 décembre 2026, 11h37 Europe/Paris
+
+- PR #61 ouverte : https://github.com/arnorafter/jeu-f1/pull/61 ; branche `work/v200-gps-bracket-density-audit`. Pas de fusion effectuée.
+- Workflow V200 run `51935454018` : conclusion **success**. Les 5 tests unitaires sont verts ; téléchargement de l'artefact V199 `17905844256` réussi ; analyse complète terminée ; artefact V200 `17907630182` publié.
+- Résultat inspecté dans les logs du job : 48 événements, 35 snapshots analysés, 35 brackets complets et aucun incomplet. Statuts : 23 accords, 11 désaccords stables, 1 bracket traversant un changement d'ordre.
+- Largeur des brackets GPS : minimum 0,160 s ; médiane 0,320 s ; P95 nearest-rank 0,440 s ; maximum 0,440 s.
+- Désaccords stables : médiane 0,300 s (0,200–0,360 s). Accords : médiane 0,360 s (0,160–0,440 s). Le bracket traversant un changement d'ordre : 0,320 s.
+- Les distributions d'accords et de désaccords se chevauchent. La largeur temporelle seule ne sépare pas les deux groupes ; aucun seuil temporel ne serait justifié. Les 11 désaccords restent non résolus. Aucun dépassement confirmé.
+- Aucun seuil ajouté, aucune interpolation, aucune règle sportive, coefficient, pondération ou calendrier modifié. Les 18 circuits restent dans le périmètre et les absences de données restent celles de V199.
+- Travail de ce passage : audit de la tête réelle main et des fichiers de continuité/règles ; V200 développé sur branche dédiée ; 5 tests automatisés réussis ; artefact V199 consommé et artefact V200 produit ; résultats documentés dans `V200/README_V200.md` et dans ce suivi append-only.
+- Avancement global maintenu à **76 %**, delta **+0 point** : cette mesure caractérise la résolution temporelle mais ne produit pas la preuve latérale indépendante nécessaire à la tâche 56. Tâche 56 partielle ; tâche 57 non démarrée.
+- Prochaine action : rechercher une preuve indépendante de position latérale ou une source de positions plus dense ; les largeurs observées ne doivent pas devenir un seuil de validation.
