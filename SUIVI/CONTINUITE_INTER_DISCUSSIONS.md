@@ -1070,3 +1070,12 @@ Prochaine étape : contrôler le run V86 50886384825, puis analyser les écarts 
 - Travail réalisé : V196 et V197 fusionnés sur main ; artefacts inspectés ; tests V196 (3) et V197 (3) verts ; les 18 circuits restent dans le périmètre.
 - Avancement global maintenu à 76 %, delta +0 point. Tâche 56 toujours partielle ; tâche 57 non démarrée.
 - Prochaine étape : investiguer les deux désaccords GPS/positions (Australie 20/23 et Abu Dhabi 63/10), vérifier la qualité d'alignement et les flux sources ; ne pas modifier les coefficients ou règles et ne pas confirmer automatiquement les événements.
+
+
+## Correction post-fusion V198 — 26 décembre 2026, 11h24 Europe/Paris
+
+- PR #59 fusionnée : commit c270f726d00c14ae012e613cbea3133cd099d66e. Main actuel vérifié : 4aa35b4bbe9290b4d7844c2bf3cf26aea4c47d88.
+- Régression V86 post-fusion : run 51934165374 terminé avec succès ; **337 tests passés, 1 ignoré en 37,18 s**. Les étapes moteur/Safety Car/V92/V93 et audit V198 ont toutes réussi. Artefact V198 post-fusion : 17906678026.
+- Audit V198 : 48/48 snapshots de position communs à l'horodatage candidat ; 35 comparaisons position/GPS possibles, 23 accords, 12 désaccords ; aucun dépassement confirmé.
+- Avancement global maintenu à 76 %, delta +0 point. Tâche 56 partielle ; tâche 57 non démarrée. Aucun coefficient ou règlement sportif modifié.
+- Prochaine action : traiter les 12 désaccords comme ambigus et investiguer la précision temporelle et géométrique avant toute utilisation pour le moteur.
