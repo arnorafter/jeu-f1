@@ -28,9 +28,9 @@ def build_practice_race_setup_status_v246() -> dict[str, Any]:
         "race_engine_integration": "V253_AVAILABLE_NOT_BOUND_TO_V119",
         "hidden_optima_exposed": False,
         "message": (
-            "Les essais libres fournissent leurs indications. Les malus de réglage "
-            "ne sont pas encore appliqués aux chronos de course : le raccordement "
-            "au moteur de course reste à terminer."
+            "Les essais libres fournissent leurs indications. V253 sait appliquer le malus "
+            "à chaque tour dans le moteur de saison ; le lanceur V119 doit encore "
+            "recevoir les réglages choisis pour chaque pilote."
             if calibration_ready else
             "Les essais libres fournissent leurs indications. Le calcul du temps "
             "perdu ou gagné attend la validation des deux modes moteur pour chaque "
