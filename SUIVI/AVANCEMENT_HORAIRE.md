@@ -2919,3 +2919,17 @@ Le runner GitHub n'est pas attribué aux deux exécutions PR. La prochaine preuv
 - Le workflow V202 est déclenché sur pull_request/workflow_dispatch, pas sur push : le run cité est la CI PR pré-fusion ; aucun run V202 post-fusion distinct n'est revendiqué.
 - Avancement global maintenu à **76 %**, delta **+0 point**. Tâche 56 partielle ; tâche 57 non démarrée.
 - Prochaine piste : mesurer directement la distance GPS brute entre les deux pilotes aux timestamps strictement communs (coordonnées d'une même séance), sans dépendre de la projection sur centerline. Cela restera une mesure de séparation, pas une preuve de chevauchement des carrosseries.
+
+
+## Livraison V203 — distance GPS brute entre pilotes — 26 décembre 2026, 11h53 Europe/Paris
+
+- V203 PR #64 fusionnée par squash sur `main` : commit `f44b5da19375bdfd3230b4b96b0779b824ce2817`.
+- CI pré-fusion sur la tête finale de PR : run `51937252386`, conclusion **success**. Les 5 tests unitaires sont passés ; les artefacts V192 et V202 vérifiés ont été téléchargés ; l'audit complet a réussi ; artefact V203 `17907494649` publié.
+- 48 candidats conservés sur les 18 circuits : 43 événements disposent de deux tours GPS et de timestamps communs exacts ; 5 restent sans correspondance de tour. Cette mesure brute n'exige pas de centerline et inclut donc les 12 événements que V141 ne pouvait pas projeter.
+- Distance euclidienne brute au timestamp commun le plus proche de l'événement : minimum 0,141 m, médiane 7,852 m, maximum 41,348 m. L'échantillon retenu est à une distance temporelle absolue médiane de 0,065 s, maximum 0,194 s du timestamp candidat.
+- Contrôle croisé des 31 événements avec centerline : la distance GPS brute correspond à la distance reconstruite avec les composantes longitudinales/latérales V202 à une différence absolue médiane de 0,001 m, maximum 1,372 m.
+- Cette mesure est la distance entre deux points GPS, pas entre les carrosseries. Elle ne sépare pas à elle seule longitudinal et latéral et ne permet pas de confirmer un chevauchement physique. Les coordonnées sont quantifiées et l'incertitude GPS/carrosserie n'est pas calibrée.
+- Aucun dépassement confirmé ; `pass_confirmed=false` partout. Aucun seuil, interpolation, largeur/longueur de voiture, règle sportive, coefficient, pondération ou calendrier ajouté/modifié.
+- Le workflow V203 ne se déclenche pas sur push ; la preuve est la CI PR pré-fusion. Aucun run V203 post-fusion distinct n'est revendiqué.
+- Avancement global maintenu à **76 %**, delta **+0 point**. Tâche 56 partielle ; tâche 57 non démarrée.
+- Prochaine action : confronter les distances GPS brutes aux changements de rang enregistrés et examiner la précision/quantification de la source, sans fixer de seuil de proximité ni assimiler la distance entre points à un chevauchement des voitures.
