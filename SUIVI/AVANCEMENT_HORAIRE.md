@@ -3488,3 +3488,18 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Vérification post-fusion : modules V257/V254/V255, raccord V119, réponse API V111, écran V113 et workflow présents sur `main`. Régression générale post-fusion [run 52011756589](https://github.com/arnorafter/jeu-f1/actions/runs/52011756589) : **469 tests réussis, 1 ignoré et 5 sous-tests réussis** en 49,59 s. Workflows ciblés post-fusion V236 [run 52011756722](https://github.com/arnorafter/jeu-f1/actions/runs/52011756722) et V235 [run 52011756650](https://github.com/arnorafter/jeu-f1/actions/runs/52011756650) réussis.
 - **Limites restantes :** l'écran ne collecte pas encore toutes les 8 valeurs de l'équipe humaine pour chacun des 18 GP ; le contrat V119/V257 les exige et refuse de les inventer. Les courses humides restent bloquées tant que la physique intermédiaire/pluie et la température de ces gommes ne sont pas implémentées et calibrées. V255 ne donne donc qu'une préférence d'humidité provisoire, pas une recommandation finale.
 - **Avancement global : 81 % (+5 points)**. Cette hausse correspond à l'intégration effective et testée des cinq équipes IA dans le moteur de saison. Le raccord de saisie joueur, la température et la physique des pneus intermédiaires/pluie restent ouverts.
+
+
+## V258 — interactions de course en direct — 26 décembre 2026
+
+- PR [#121](https://github.com/arnorafter/jeu-f1/pull/121) fusionnée dans `main` ; commit [11514efc](https://github.com/arnorafter/jeu-f1/commit/11514efcf853e4af32600d17b177efbe7ebeb159).
+- Nouvelle brique `V258/live_grand_prix_interaction_v258.py` :
+  - Flashs d'événement limités à un à la fois, dédoublonnés et déclenchés uniquement par un signal observé ; un tour sans événement ne génère aucun flash.
+  - Radio ingénieur : demandes sur les concurrents, la météo, les pneus, la stratégie et le timing des stands ; réponse limitée aux données réellement disponibles, sans météo future inventée ni accès aux optima cachés.
+  - Arrêt manuel : appel aux stands, bouton STOP activé uniquement lorsque le repère de la zone d'arrêt est visible, puis bouton RELEASE verrouillé jusqu'à la fin du service et au signal du mécanicien.
+  - Caméra dédiée aux tentatives de dépassement et de défense (vue embarquée immersive ou TV), ainsi qu'à l'entrée, l'arrêt et la sortie des stands.
+- **Tests de la PR :** régression générale [run 52013403811](https://github.com/arnorafter/jeu-f1/actions/runs/52013403811) réussie : **482 tests réussis, 1 ignoré et 5 sous-tests réussis** en 40,36 s. Les tests V258 vérifient les tours calmes, la priorité et l'anti-répétition des flashs, les réponses factuelles de l'ingénieur, les deux boutons des stands et les vues caméra.
+- Après fusion, les trois fichiers V258 et le workflow de régression ont été relus sur `main`.
+- **Limite explicite :** V258 fournit les règles d'interaction et les machines d'état testées ; elles ne sont pas encore reliées à la boucle de course V101/V103 ni à une interface graphique de course en direct. Les dépassements réels, leurs seuils, les signaux météo/Safety Car et la chronologie des arrêts doivent encore être fournis par le moteur, sans fréquence artificielle ni coefficients inventés.
+- **Avancement global : inchangé.** Une brique logique testée n'est pas comptée comme une fonctionnalité de course terminée tant que le joueur ne peut pas l'utiliser de bout en bout.
+- **Prochaine étape :** raccorder V258 à un vrai déroulement de course interactif : génération d'événements à partir de la situation réelle, réponses radio alimentées par les états V101, séquence de stand pilotable et bascule caméra sur les duels. Conserver les tours calmes possibles.
