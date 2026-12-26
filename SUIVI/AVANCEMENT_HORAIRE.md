@@ -3561,3 +3561,22 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Service Render `jeu-f1-manager-j9um` (offre Free, région Frankfurt, branche `main`) : déploiement du commit `7ff5468744666da2e0c27171bae2031bc566b7d7` confirmé `live` après build, y compris le sync Blueprint.
 - La régression post-fusion du commit V261 a également réussi : **500 tests réussis, 1 ignoré et 5 sous-tests réussis** ; audit GPS/V198 réussi.
 - Aucun changement de plan payant ni dépense n'a été demandé ou appliqué.
+
+
+## V262 — correction de l'historique final des arrêts au stand — 26 décembre 2026
+
+- PR [#125](https://github.com/arnorafter/jeu-f1/pull/125), branche `feature/v262-pit-stop-time-breakdown`.
+- Le snapshot de fin de course est reconstruit à partir du classement officiel et des registres physiques/arrêts complets. Cela conserve aussi l'arrêt effectué au dernier tour, qui n'avait pas de frontière de tour suivante pour rafraîchir l'écran.
+- Régression générale [run 52017616501](https://github.com/arnorafter/jeu-f1/actions/runs/52017616501) : **succès** ; tests intégrés, audit GPS V198 et publication de l'artefact réussis.
+- PR #125 encore ouverte et non fusionnée. Aucun pourcentage global ajouté.
+
+## V263 — commandes STOP / RELEASE reliées au moteur de course — 26 décembre 2026
+
+- PR [#126](https://github.com/arnorafter/jeu-f1/pull/126), branche `feature/v263-live-pit-stop-controls`.
+- Ajout d'un point de contrôle facultatif dans V101 au véritable événement d'arrivée au box et après le service pneumatique.
+- Le serveur suspend la course du joueur jusqu'au clic STOP, effectue ensuite le changement de pneus avec la durée calculée par le modèle, affiche le signal du mécanicien, puis attend RELEASE avant de reprendre. Les arrêts des adversaires restent automatiques.
+- L'écran de Grand Prix affiche les deux boutons seulement dans les phases autorisées et montre le temps de voie des stands, le temps de changement et leur total. Les clics n'ajoutent aucune durée fictive au chrono.
+- Test d'intégration V263 ajouté sur une course de 18 voitures ; le workflow V86 a été étendu pour l'exécuter. Run [52018055636](https://github.com/arnorafter/jeu-f1/actions/runs/52018055636) en cours au moment de ce relevé ; validation non acquise.
+- PR #126 ouverte, non fusionnée. **Avancement global inchangé** jusqu'à réussite des contrôles et intégration effective ; aucun coefficient, règle, calibration ou donnée figée modifié.
+- Prochaine tâche : finaliser la validation V263, puis connecter le formulaire Nouvelle partie à la génération des entrées V117 sans inventer les chronos, carburants, distances ou stratégies manquants.
+
