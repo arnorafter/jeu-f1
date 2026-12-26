@@ -6,8 +6,10 @@ from dataclasses import replace
 from V103.test_f1_safety_car_season_v103 import official_cars, gp_plan
 from V103.f1_safety_car_season_v103 import run_safety_car_season_v103
 from V237.setup_penalty_engine_v237 import PARAMETER_ORDER
+from V114.f1_new_game_setup_v114 import OFFICIAL_GPS
 from V253.live_season_setup_penalty_v253 import (
     LiveSeasonSetupError, prepare_grand_prix_plan_v253,
+    prepare_season_plans_v253,
 )
 
 
@@ -78,6 +80,45 @@ class LiveSeasonSetupPenaltyV253Tests(unittest.TestCase):
         plain = simulate_integrated_race_v91(cars, cfg)
         with_penalty = simulate_integrated_race_v91(penalized, replace(cfg, require_setup_penalty=True))
         self.assertEqual(plain.final_standings, with_penalty.final_standings)
+
+
+    def test_season_adapter_prepares_all_18_rounds_in_official_order(self):
+        cars = official_cars()
+        plans = tuple(gp_plan(gp, cars) for gp in OFFICIAL_GPS)
+        setups = {gp: setups_for(cars) for gp in OFFICIAL_GPS}
+        prepared = prepare_season_plans_v253(plans, setups)
+        self.assertEqual(tuple(plan.gp for plan in prepared), OFFICIAL_GPS)
+        self.assertEqual(len(prepared), 18)
+        for plan in prepared:
+            self.assertTrue(plan.config.require_setup_penalty)
+            self.assertEqual(len(plan.cars), 18)
+            self.assertTrue(all(
+                car.setup_penalty_seconds_per_lap is not None
+                for car in plan.cars
+            ))
+
+    def test_season_adapter_rejects_missing_round_before_preparation(self):
+        cars = official_cars()
+        plans = tuple(gp_plan(gp, cars) for gp in OFFICIAL_GPS[:-1])
+        setups = {gp: setups_for(cars) for gp in OFFICIAL_GPS}
+        with self.assertRaisesRegex(LiveSeasonSetupError, "complete official 18-GP order"):
+            prepare_season_plans_v253(plans, setups)
+
+    def test_season_adapter_rejects_missing_driver_setup_in_any_round(self):
+        cars = official_cars()
+        plans = tuple(gp_plan(gp, cars) for gp in OFFICIAL_GPS)
+        setups = {gp: setups_for(cars) for gp in OFFICIAL_GPS}
+        setups[OFFICIAL_GPS[-1]].pop(cars[-1].profile.driver)
+        with self.assertRaisesRegex(LiveSeasonSetupError, "every driver"):
+            prepare_season_plans_v253(plans, setups)
+
+    def test_season_adapter_rejects_incomplete_weather_map(self):
+        cars = official_cars()
+        plans = tuple(gp_plan(gp, cars) for gp in OFFICIAL_GPS)
+        setups = {gp: setups_for(cars) for gp in OFFICIAL_GPS}
+        weather = {gp: "DRY" for gp in OFFICIAL_GPS[:-1]}
+        with self.assertRaisesRegex(LiveSeasonSetupError, "Weather selections"):
+            prepare_season_plans_v253(plans, setups, weather_by_gp=weather)
 
 
 if __name__ == "__main__":
