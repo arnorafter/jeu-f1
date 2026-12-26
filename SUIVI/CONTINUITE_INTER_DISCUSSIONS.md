@@ -1329,3 +1329,14 @@ V210 détecte le faux départ et calcule une pénalité de 5,0 secondes par voit
 ### Prochaine action — V216
 
 Composer explicitement la séquence V214 de formation/départ avec les snapshots V215 : capturer l'état V91 au terme du tour de formation, ne libérer la procédure V210 qu'après validation V214, puis reprendre V91 au tour global suivant. Garder distinctes les données cinématiques V161/V212 et la physique par tour V91 tant qu'une synchronisation temporelle réelle n'existe pas. Tester une course complète de 18 voitures avant toute clôture de la tâche 54.
+
+
+
+## Livraison V216 — intégration formation et course — 26 décembre 2026
+
+- PR #81 fusionnée sur main : `8ec307b953c7cb85a125a695acce3150569c4090`.
+- V216 relie la formation physique V91, la formation cinématique V214/V212, le départ V210, les snapshots V215, puis la course V91 et le classement V211/V95.
+- Contrôle strict des 18 durées V91/V212 (tolérance 1e-6 s) ; toute divergence empêche le départ. La course reprend les états pneus/carburant/moteur capturés au terme de la formation. Le chrono officiel commence après la formation et le temps physique cumulé est gardé à part.
+- CI après fusion : V86 347 passed / 1 skipped (run 51948804180) ; V211 47 passed (run 51948804209) ; V127 35 passed (run 51948804167) ; V125/V126 success (runs 51948804264/51948804232).
+- Limite : la cinématique V161/V212 n'est pas couplée pas-à-pas à la physique V91. La synchronisation est contrôlée à la frontière du tour seulement. Ne pas déclarer la tâche 54 terminée.
+- Progression globale 76 %, delta +0 pt. Aucun autre bloc démarré ; tâche 56 reste après clôture de la tâche 54.
