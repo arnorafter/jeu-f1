@@ -3389,3 +3389,12 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Vérification après fusion : le module V245, le service API et l'écran de nouvelle partie sont présents sur `main`. Le workflow post-fusion n'a pas produit de run associé au commit de fusion dans la consultation effectuée ; le succès certifié est celui de la PR avant fusion.
 - L'écran peut désormais afficher le statut des réglages sans révéler les optima : 324 cibles communes chargées, 216 cibles moteur distinctes attendues, calcul bloqué tant que leur calibration n'est pas approuvée.
 - Avancement global maintenu à **76 %**, delta **+0 pt** : la visibilité du blocage est meilleure, mais les optima moteur et leur raccordement au calcul de course restent à terminer.
+
+
+## Fusion V246 — raccord essais libres / prévol course / état des réglages — 26 décembre 2026
+
+- PR [#112](https://github.com/arnorafter/jeu-f1/pull/112) fusionnée dans `main` ; commit [75c1833b](https://github.com/arnorafter/jeu-f1/commit/75c1833b815956fab9ef2835a2dad91b801d8039).
+- Batterie générale de la PR réussie : run [51998565938](https://github.com/arnorafter/jeu-f1/actions/runs/51998565938), **416 tests réussis, 1 ignoré et 5 sous-tests réussis**. Les workflows ciblés V235 (recommandations circuit) et V236 (essais libres) ont aussi terminé avec succès.
+- V246 expose un état commun dans les réponses des essais libres, de la validation de nouvelle partie et du prévol des 18 plans de course. L'écran des essais libres affiche maintenant explicitement que les retours sont actifs mais que le malus de réglage n'est pas encore appliqué aux chronos.
+- Vérification post-fusion : module, tests, service, écran et workflow présents sur `main`. Trois workflows post-fusion sont en file d'attente au moment de la vérification ; les résultats certifiés ci-dessus sont ceux du commit PR avant fusion.
+- Avancement global maintenu à **76 %**, delta **+0 pt** : le raccord de statut est livré, mais pas le calcul de malus moteur ni son application aux chronos de course.
