@@ -46,3 +46,11 @@ Dernière vérification : 26 décembre 2026. Aucun des 18 circuits validés du j
 Aucun changement de position n'est automatiquement qualifié de dépassement en piste. Les changements peuvent être dus aux arrêts, abandons, pénalités ou à d'autres événements. Les données Jolpica ne contiennent ni GPS, ni vitesse instantanée, ni placement latéral. La géométrie des dépassements et les 18 fenêtres V92 ne sont donc pas validées empiriquement.
 
 Cette table garantit qu'aucun circuit n'est oublié dans le périmètre ; elle ne prétend pas que la calibration physique de la tâche 56 est terminée.
+
+
+## Actualisation V192 / V193 — 26 décembre 2026
+
+- V192, run [51929022085](https://github.com/arnorafter/jeu-f1/actions/runs/51929022085), artefact [17905391329](https://github.com/arnorafter/jeu-f1/actions/runs/51929022085/artifacts/17905391329) : 48 candidats sur 16 sessions OpenF1, 43 paires de tours complets exploitables, 5 sans correspondance (Japon 3, Brésil 2), 33 331 échantillons GPS et 331 échantillons position. Hockenheim et Nürburgring restent représentés dans les 18 cibles, sans séance OpenF1 2024.
+- V193, run [51930959778](https://github.com/arnorafter/jeu-f1/actions/runs/51930959778), artefact [17905611578](https://github.com/arnorafter/jeu-f1/actions/runs/51930959778/artifacts/17905611578) : 12 géométries V141 disponibles, 11 circuits avec tours GPS appariés et géométrie, 52 alignements de tours pilote. Le Japon a une géométrie mais aucun tour apparié. Bahreïn, Grande-Bretagne, Belgique et Imola ont des tours GPS mais pas de centerline V141. Hockenheim et Nürburgring n'ont ni séance OpenF1 2024 ni centerline V141.
+- Les 52 alignements restent DIAGNOSTIC_ONLY ; RMSE médiane 4,136 m, maximum 9,600 m. Aucun dépassement n'est confirmé et aucun des 18 circuits n'est retiré du périmètre.
+- La présence d'une ligne de couverture ne signifie pas que le circuit est calibré ou que la tâche 56 est terminée.
