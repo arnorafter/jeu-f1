@@ -333,3 +333,17 @@ V201 ajoute le diagnostic des offsets latéraux signés sur les 31 événements 
 - Aucun dépassement confirmé ; aucune interpolation, seuil, règle sportive ou coefficient modifié.
 - Avancement global maintenu à 76 %, delta +0 point ; tâche 56 partielle.
 - Piste suivante : tester un alignement rigide commun aux deux pilotes d'une même séance, pour préserver leur position relative et réduire les erreurs de recalage indépendant.
+
+
+## Complément d'audit tâche 56 — V202 — 26 décembre 2026
+
+V202 applique une seule transformation rigide ICP aux nuages GPS bruts combinés des deux pilotes, puis projette séparément leurs trajectoires ordonnées. Cette méthode préserve la géométrie XY relative pendant le recalage.
+
+- 31 événements calculés parmi 48 candidats conservés ; 12 circuits/événements sans centerline V141 et 5 sans correspondance de tour.
+- Au timestamp GPS commun le plus proche du candidat, les 31 paires restent du même côté de la centerline.
+- Différence latérale absolue médiane : 0,235 m, maximum 1,779 m ; V201 indépendant : médiane 0,490 m, maximum 1,996 m.
+- RMSE partagée médiane : 3,842 m, maximum 9,118 m ; elle est plus faible que la RMSE combinée indépendante dans les 31 cas, mais dépasse encore la différence latérale mesurée pour chacun des 31 événements.
+- PR #63 fusionnée sur main, commit `dbacd4656139770e42864e32f19f6e2c4968e2d1`. CI PR run `51936903145` success, 5 tests, artefact `17907374853`.
+- Aucun dépassement confirmé ; aucun seuil, interpolation, règle sportive ou coefficient modifié.
+- Avancement global maintenu à 76 %, delta +0 point ; tâche 56 partielle.
+- Piste suivante : calculer la distance GPS brute entre les deux voitures aux timestamps strictement communs, sans projection sur centerline, tout en conservant la réserve sur l'incertitude et l'absence de dimensions physiques validées.
