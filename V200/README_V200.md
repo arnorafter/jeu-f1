@@ -24,3 +24,13 @@ Quantifier la largeur temporelle des brackets GPS communs produits par V199, pou
 `PYTHONPATH=. python -m unittest -v V200.test_audit_gps_bracket_temporal_support_v200`
 
 La CI télécharge l'artefact V199 vérifié, exécute les tests et produit un nouvel artefact V200.
+
+
+## Résultat observé — run 51935454018
+- CI dédiée terminée avec succès : 5 tests unitaires passés ; téléchargement de l'artefact V199 réussi ; analyse V200 exécutée ; artefact V200 téléversé : [17907630182](https://github.com/arnorafter/jeu-f1/actions/runs/51935454018/artifacts/17907630182).
+- 48 événements conservés ; 35 snapshots de position analysés ; 35 brackets complets, 0 incomplet.
+- Statuts : 23 brackets concordants, 11 désaccords stables, 1 bracket traversant un changement d'ordre longitudinal.
+- Largeur des brackets : min 0,160 s ; médiane 0,320 s ; P95 nearest-rank 0,440 s ; max 0,440 s.
+- Désaccords stables (11) : médiane 0,300 s, min 0,200 s, max 0,360 s. Brackets concordants (23) : médiane 0,360 s, min 0,160 s, max 0,440 s. Le seul bracket traversant un changement d'ordre mesure 0,320 s.
+- Les distributions se chevauchent : la largeur temporelle seule ne sépare pas les désaccords des accords. Aucun seuil ne peut être justifié par ces résultats. Les 11 désaccords restent donc ambigus.
+- Aucun dépassement confirmé ; aucune interpolation, règle sportive, coefficient ou pondération modifié.
