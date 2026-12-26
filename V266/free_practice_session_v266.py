@@ -103,7 +103,7 @@ def build_public_practice_classification_v266(rows: Any, session: Any) -> dict[s
         "version": VERSION, "session": session, "driver_count": 18,
         "classification": classification,
         "public_fields": ["position", "driver", "team", "elapsed_s", "gap_to_leader_s", "last_lap_s", "tyre_compound", "status"],
-        "private_fields": ["programme", "fuel_percent"],
+        "private_fields": ["programme", "technical_program", "fuel_percent"],
         "complete_classification": True,
     }
 
