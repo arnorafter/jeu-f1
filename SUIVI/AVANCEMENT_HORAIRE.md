@@ -2810,3 +2810,15 @@ Le runner GitHub n'est pas attribué aux deux exécutions PR. La prochaine preuv
 - Travail réalisé : V196 et V197 fusionnés sur main ; artefacts inspectés ; tests V196 (3) et V197 (3) verts ; les 18 circuits restent dans le périmètre.
 - Avancement global maintenu à 76 %, delta +0 point. Tâche 56 toujours partielle ; tâche 57 non démarrée.
 - Prochaine étape : investiguer les deux désaccords GPS/positions (Australie 20/23 et Abu Dhabi 63/10), vérifier la qualité d'alignement et les flux sources ; ne pas modifier les coefficients ou règles et ne pas confirmer automatiquement les événements.
+
+
+## Reprise tâche 56 — V198 en revue, 26 décembre 2026, 11h18 Europe/Paris
+
+- Référence vérifiée : `main` était à `3fda1a4ef097aeb2e80297a32b1f1abd835466ac`. La branche `work/v198-position-gps-pointwise-audit` est en avance de 5 commits, sans retard sur main ; comparaison GitHub : 4 fichiers ajoutés pour V198 et sa CI. Aucun fichier existant de règles sportives n'est remplacé.
+- V198 compare chaque timestamp commun exact du flux de positions V190 au plus proche échantillon GPS enregistré de chaque pilote, après projection sur les centerlines V141 disponibles. Les offsets temporels individuels, distances à la centerline et erreurs d'alignement sont conservés. Aucun GPS ni rang interpolé, aucun seuil, aucune inférence latérale ; `pass_confirmed=false` reste imposé.
+- Le cas Australie 20/23 (positions : inversion 0,388 s après l'événement ; GPS V195 : écart longitudinal -2,934 m puis -3,565 m) et Abu Dhabi 63/10 (inversion de rang 0,047 s après ; GPS V195 : +1,272 m puis +0,644 m) motivent le contrôle point par point. Ces valeurs confirment un désaccord entre sources, pas un dépassement.
+- PR #59 V198 existante retrouvée et passée de brouillon à prête pour revue : https://github.com/arnorafter/jeu-f1/pull/59. Elle n'est pas fusionnée.
+- Contrôle CI du SHA de tête de PR `16f1ad4f7a47e66f1a9dc810411fe394de19fd4` : aucune exécution pull_request ou push n'est encore retournée par l'API GitHub au moment de ce relevé. Les tests et l'audit complet V198 ne sont donc pas déclarés réussis. Pas de fusion avant preuve CI et inspection de l'artefact.
+- Travail de ce passage : inspection réelle des artefacts V197 et V195 ; vérification du désaccord des deux cas ; revue du code V198 et de son workflow ; PR rendue prête pour revue ; relevé append-only ajouté sur la branche V198.
+- Avancement global maintenu à 76 %, delta +0 point. Tâche 56 toujours partielle ; tâche 57 non démarrée. Aucun coefficient, règle, pondération ou calendrier modifié.
+- Prochaine action : vérifier le déclenchement CI V198, corriger toute régression, inspecter l'artefact pointwise pour Australie 20/23 et Abu Dhabi 63/10, puis mettre à jour le suivi avec les résultats réellement observés.
