@@ -1275,3 +1275,8 @@ Prochaine étape : contrôler le run V86 50886384825, puis analyser les écarts 
 - La PR est donc intégrée ; les mentions « PR ouverte/non fusionnée » dans l'entrée candidate ci-dessus sont historiques et rectifiées ici.
 - Tâche 54 toujours partielle : V210 encode le plan de formation mais ne simule pas encore sa trajectoire physique dans la boucle moteur ; incidents aléatoires non activés. Avancement global maintenu à 76 %, delta +0 point.
 - Prochaine étape dans l'ordre : intégrer le tour de formation à la boucle physique sans modifier les règles gelées, puis traiter les incidents de départ sans inventer de probabilités/conséquences. La tâche 56 reste après clôture de la tâche 54.
+
+
+### Précision de périmètre V210 — application de la pénalité — 26 décembre 2026
+
+V210 détecte le faux départ et calcule une pénalité de 5,0 secondes par voiture concernée dans son rapport de départ. Cette valeur n'est pas encore raccordée au classement officiel final V95 : il ne faut donc pas prétendre qu'elle modifie déjà le résultat de course. Le raccordement au registre central des pénalités et à la classification finale reste une sous-tâche de la tâche 54, à tester sur une course complète. Les autres limites (trajectoire physique du tour de formation et incidents) demeurent inchangées.
