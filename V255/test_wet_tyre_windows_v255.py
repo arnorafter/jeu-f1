@@ -31,6 +31,15 @@ class WetTyreWindowsV255Tests(unittest.TestCase):
         self.assertEqual(result["recommended_compounds"], ["INTERMEDIATE", "WET"])
         self.assertEqual(result["decision_status"], "AMBIGUOUS")
 
+    def test_continuous_values_are_valid_inside_open_transition_bands(self):
+        for value, expected in ((20.5, "DRY"), (29.5, "INTERMEDIATE"),
+                                (60.5, "INTERMEDIATE"), (69.5, "WET")):
+            result = assess_tyre_windows_by_portion_v255(
+                "Abu Dhabi", [value] * len(self.portions)
+            )
+            self.assertEqual(result["recommended_compounds"], [expected])
+            self.assertEqual(result["transition_portion_count"], len(self.portions))
+
     def test_each_portion_can_have_a_different_wetness_level(self):
         values = [10 if i % 2 == 0 else 80 for i in range(len(self.portions))]
         result = assess_tyre_windows_by_portion_v255("Abu Dhabi", values)
