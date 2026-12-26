@@ -2847,3 +2847,12 @@ Le runner GitHub n'est pas attribué aux deux exécutions PR. La prochaine preuv
 - Le suivi append-only et le README V198 ont été fusionnés avec le code et les workflows. Main est maintenant à `c270f726d00c14ae012e613cbea3133cd099d66e`.
 - CI post-fusion main : run V86 `51934165374` déclenché sur le commit fusionné ; statut encore en cours au moment de ce relevé. Ne pas annoncer la validation post-fusion avant sa conclusion.
 - Aucun dépassement confirmé ; tâche 56 partielle ; avancement global 76 %, delta +0 point. Aucune règle sportive ni coefficient modifié.
+
+
+## Correction post-fusion V198 — 26 décembre 2026, 11h24 Europe/Paris
+
+- PR #59 fusionnée : commit c270f726d00c14ae012e613cbea3133cd099d66e. Main actuel vérifié : 4aa35b4bbe9290b4d7844c2bf3cf26aea4c47d88.
+- Régression V86 post-fusion : run 51934165374 terminé avec succès ; **337 tests passés, 1 ignoré en 37,18 s**. Les étapes moteur/Safety Car/V92/V93 et audit V198 ont toutes réussi. Artefact V198 post-fusion : 17906678026.
+- Audit V198 : 48/48 snapshots de position communs à l'horodatage candidat ; 35 comparaisons position/GPS possibles, 23 accords, 12 désaccords ; aucun dépassement confirmé.
+- Avancement global maintenu à 76 %, delta +0 point. Tâche 56 partielle ; tâche 57 non démarrée. Aucun coefficient ou règlement sportif modifié.
+- Prochaine action : traiter les 12 désaccords comme ambigus et investiguer la précision temporelle et géométrique avant toute utilisation pour le moteur.
