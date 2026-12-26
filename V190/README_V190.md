@@ -17,3 +17,14 @@ PYTHONPATH=. pytest -q V190/test_collect_overtake_telemetry_context_v190.py
 python -m V190.collect_overtake_telemetry_context_v190 --year 2024 --sample-per-circuit 3
 ```
 Le collecteur applique 2,1 secondes entre requêtes et produit un artefact JSON. Le prélèvement est volontairement borné et non exhaustif ; les candidats non prélevés restent non examinés.
+
+
+## Collecte réelle vérifiée — 26 décembre 2026
+
+Workflow complet : [51921943826](https://github.com/arnorafter/jeu-f1/actions/runs/51921943826), succès, 6 tests passés. Artefact : [v190-overtake-telemetry-context-2024](https://github.com/arnorafter/jeu-f1/actions/runs/51921943826/artifacts/17902446818).
+
+- 16 sessions de course 2024 couvertes sur les 18 circuits cibles.
+- 48 candidats échantillonnés (3 par session couverte).
+- 2 150 échantillons location et 2 158 échantillons car_data.
+- Inspection de l'artefact : pour les 48 candidats, les deux pilotes sont présents dans les flux position, location et car_data.
+- Hockenheim et Nürburgring restent explicitement dans les 18 cibles ; leur complément historique est fourni par V191/Jolpica.
