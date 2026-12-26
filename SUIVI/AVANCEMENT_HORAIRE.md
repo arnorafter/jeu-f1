@@ -3436,3 +3436,16 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Vérification post-fusion : le moteur V86 modifié, le module V252, ses tests et le workflow de régression sont présents sur `main`.
 - **Limite restante importante :** le lanceur de saison actuellement utilisé par l'API (V119/V103, construit à partir des plans V117/V91) n'est pas encore raccordé à cette nouvelle intégration V86. V252 est une intégration réelle et testée dans V86, mais le parcours complet depuis l'écran de nouvelle partie jusqu'aux chronos de la saison n'est donc pas encore validé.
 - Avancement global conservé à **76 %**, delta **+0 pt** : la brique de calcul et d'application par tour est livrée dans V86 ; son branchement au lanceur et au flux réel de la saison reste à faire.
+
+
+
+## Intégration V253 — raccord au moteur de saison V91/V101 — 26 décembre 2026 — 21h58 Europe/Paris
+
+- PR [#117](https://github.com/arnorafter/jeu-f1/pull/117) fusionnée par squash dans `main` ; commit de fusion [0472733d](https://github.com/arnorafter/jeu-f1/commit/0472733d2e54feea13ea7ba23f3be2cbe01e75a8).
+- Audit du flux réel : le lanceur V119 construit des plans V103 ; ceux-ci passent par V102 puis le moteur événementiel V101, qui porte sa propre boucle physique. Le simple raccord V91 ne suffisait donc pas ; V101 a également été corrigé pour ajouter le malus au chrono de chaque tour.
+- V253 prépare un plan V103 avec les optima approuvés V248–V251 pour les 18 pilotes et le GP concerné. Le verrou strict empêche une course de démarrer si un malus manque. Les tours de formation restent non pénalisés.
+- Test de bout en bout réussi dans le vrai chemin V103 → V102 → V101 : le malus est bien visible dans le chrono du premier tour et dans le temps cumulé. Le test vérifie également le verrou de sécurité, l'exhaustivité des 18 réglages, le refus de la météo non sèche et l'absence de malus pendant la formation.
+- CI générale de la PR réussie : [run 52007536456](https://github.com/arnorafter/jeu-f1/actions/runs/52007536456), **439 tests réussis, 1 ignoré et 5 sous-tests réussis** en 40,16 s. Les workflows spécialisés V125, V126, V127, V211, V225 et V227 ont également réussi.
+- Vérification post-fusion : les fichiers V91, V101, V253, ses tests et le workflow de régression sont présents sur `main`. Le workflow post-fusion V86 [run 52007691438](https://github.com/arnorafter/jeu-f1/actions/runs/52007691438) est encore en file d'attente au moment de ce relevé.
+- **Limite restante :** le contrat HTTP et l'écran de nouvelle partie V119 ne transmettent pas encore les réglages choisis pour chaque pilote et chaque GP. V253 sait préparer les plans du moteur actif, mais l'interface doit encore fournir les réglages des 18 pilotes. Il faut définir la logique de choix des réglages pour les cinq équipes adverses avant d'automatiser cette saisie sans inventer leur comportement.
+- Avancement global maintenu à **76 %**, delta **+0 pt** : le calcul par tour est désormais raccordé et testé dans le moteur réellement utilisé par la saison ; le branchement UI/API complet et les choix IA des équipes adverses restent à terminer.
