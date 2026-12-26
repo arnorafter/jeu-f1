@@ -3079,3 +3079,12 @@ Le runner GitHub n'est pas attribué aux deux exécutions PR. La prochaine preuv
 - CI dédiée [run 51942191139](https://github.com/arnorafter/jeu-f1/actions/runs/51942191139) : conclusion `success`, **35 tests passés** en 0,10 s (V187 + V209 + V210).
 - Limites restantes : le plan de formation n'est pas une simulation physique complète ; les incidents aléatoires de départ restent non activés car aucune probabilité ni conséquence n'a été validée. La tâche 54 reste donc **partielle**.
 - Avancement global maintenu à **76 %**, delta **+0 point**. Aucun autre bloc n'est commencé ; tâche 56 reste après clôture de la tâche 54.
+
+
+### Rectificatif final — V210 fusionnée sur main — 26 décembre 2026 — 12h41 Europe/Paris
+
+- La PR [#74](https://github.com/arnorafter/jeu-f1/pull/74) a été fusionnée par squash. Commit main : [af0b516038481a7ee6cb0d3437e510e35600a23d](https://github.com/arnorafter/jeu-f1/commit/af0b516038481a7ee6cb0d3437e510e35600a23d).
+- Vérification post-fusion : les trois fichiers V210 et le workflow dédié sont présents sur `main`.
+- CI post-fusion sur main : [run 51942308619](https://github.com/arnorafter/jeu-f1/actions/runs/51942308619), conclusion `success`, **35 tests passés** en 0,08 s. La CI PR précédente était également verte (run 51942191139, 35 tests).
+- La tâche 54 demeure **partielle** : le plan du tour de formation est construit mais sa trajectoire n'est pas encore simulée physiquement dans la boucle ; les incidents aléatoires de départ ne sont pas activés. Pas de hausse artificielle du cumul : **76 %**, delta **+0 point**.
+- Aucune mise à jour Render n'est nécessaire : livraison limitée au moteur Python et aux tests, sans changement de l'interface web.
