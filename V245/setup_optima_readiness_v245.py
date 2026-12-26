@@ -32,7 +32,7 @@ def build_setup_optima_readiness_report_v245(
     shared_records = build_shared_target_records_v244(snapshots, season=SEED_SEASON)
     source_path = (
         Path(calibration_path) if calibration_path is not None
-        else repository_root / "V244" / "engine_session_targets_2027.json"
+        else repository_root / "V251" / "engine_session_targets_2027.json"
     )
 
     calibration_status = "MISSING"
