@@ -1,7 +1,15 @@
 # V199 — sensibilité temporelle des comparaisons GPS/positions
 
-## Objectif
-V199 encadre chaque snapshot de rang V190 par les deux timestamps GPS communs les plus proches disponibles pour les deux pilotes. Le but est de distinguer un désaccord stable d'un désaccord pouvant provenir d'un changement d'ordre entre deux mesures GPS.
+## Résultat vérifié — run V199
+- CI réussie : [exécution 51934553362](https://github.com/arnorafter/jeu-f1/actions/runs/51934553362), tests et audit terminés avec succès.
+- Artefact : [17905844256](https://github.com/arnorafter/jeu-f1/actions/runs/51934553362/artifacts/17905844256).
+- 48 candidats conservés ; 31 événements ont une géométrie et deux tours GPS appariés, 12 sont sans centerline V141 et 5 sans correspondance de tour.
+- 35 snapshots de position disposent d'un bracket GPS commun complet.
+- 23 brackets concordent avec le rang enregistré.
+- 11 brackets montrent le même ordre GPS contradictoire de part et d'autre du snapshot de rang.
+- 1 bracket traverse un changement d'ordre longitudinal entre les deux mesures GPS (Espagne, pilote 55 / pilote 44).
+- Les 11 désaccords stables peuvent correspondre à un changement de rang bref entre les échantillons GPS, à une limite de projection ou à un décalage entre les flux. Les 41 événements sans snapshot position postérieur ne permettent pas de trancher.
+- Aucun dépassement confirmé ; `confirmed_passes=0`.
 
 ## Méthode
 - Pour chaque snapshot de position, chercher le dernier timestamp GPS commun inférieur ou égal, puis le premier supérieur ou égal.
