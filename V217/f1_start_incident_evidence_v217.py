@@ -7,6 +7,7 @@ classifying, escalating or penalizing them.
 """
 from __future__ import annotations
 
+from collections.abc import Sequence as SequenceABC
 from dataclasses import dataclass
 from math import isfinite
 from typing import Sequence
@@ -82,6 +83,8 @@ def record_start_incidents_v217(
         if not isinstance(item.details, str):
             raise ValueError("V217 incident details must be text")
 
+        if isinstance(item.affected_car_ids, (str, bytes)) or not isinstance(item.affected_car_ids, SequenceABC):
+            raise ValueError("V217 affected_car_ids must be a sequence of car IDs")
         car_ids = tuple(item.affected_car_ids)
         if len(set(car_ids)) != len(car_ids):
             raise ValueError("V217 affected car IDs must not contain duplicates")
