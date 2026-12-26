@@ -1,0 +1,29 @@
+name: V238 seasonal setup optima
+on:
+  push:
+    branches: [main, "feature/v238-seasonal-setup-optima"]
+    paths:
+      - "V238/**"
+      - "V229/**"
+      - "V115/**"
+      - "V114/**"
+      - ".github/workflows/v238-seasonal-setup-optima.yml"
+  pull_request:
+    paths:
+      - "V238/**"
+      - "V229/**"
+      - "V115/**"
+      - "V114/**"
+      - ".github/workflows/v238-seasonal-setup-optima.yml"
+  workflow_dispatch:
+jobs:
+  seasonal-setup-optima:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run V238 seasonal setup tests
+        run: |
+          PYTHONPATH=V91:V92:V93:V94:V95:V96:V97:V111:V114:V115:V120:V130:V132:V229:V236:V237:V238 python -m unittest V238.test_seasonal_setup_optima_v238 -v
