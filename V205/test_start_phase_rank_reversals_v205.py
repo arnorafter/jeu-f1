@@ -27,6 +27,17 @@ class StartPhaseReviewTests(unittest.TestCase):
         self.assertEqual(result["before_or_at"]["speed"], 100)
         self.assertEqual(result["after_or_at"]["speed"], 120)
 
+    def test_nearest_rows_sorts_unsorted_source_samples(self) -> None:
+        target = datetime(2024, 1, 1, 0, 0, 1, tzinfo=timezone.utc)
+        rows = [
+            {"date": "2024-01-01T00:00:02Z", "speed": 120},
+            {"date": "2024-01-01T00:00:00Z", "speed": 100},
+            {"date": "2024-01-01T00:00:03Z", "speed": 130},
+        ]
+        result = nearest_rows(rows, target)
+        self.assertEqual(result["before_or_at"]["speed"], 100)
+        self.assertEqual(result["after_or_at"]["speed"], 120)
+
     def test_build_review_extracts_start_offset_and_rank_reversal(self) -> None:
         candidate = {
             "date": "2024-01-01T00:00:10Z",
