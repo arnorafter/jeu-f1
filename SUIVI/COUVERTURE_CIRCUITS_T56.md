@@ -1,0 +1,48 @@
+# Couverture des 18 circuits — tâche 56
+
+Dernière vérification : 26 décembre 2026. Aucun des 18 circuits validés du jeu n'est supprimé ou remplacé.
+
+| # | Circuit du jeu | Source réellement collectée | Granularité disponible |
+|---:|---|---|---|
+| 1 | Bahreïn — Sakhir | OpenF1, course 2024 | Candidats + position, localisation et car_data synchronisés |
+| 2 | Chine — Shanghai | OpenF1, course 2024 | Candidats + position, localisation et car_data synchronisés |
+| 3 | Japon — Suzuka | OpenF1, course 2024 | Candidats + position, localisation et car_data synchronisés |
+| 4 | Australie — Albert Park | OpenF1, course 2024 | Candidats + position, localisation et car_data synchronisés |
+| 5 | Canada — Montréal | OpenF1, course 2024 | Candidats + position, localisation et car_data synchronisés |
+| 6 | Espagne — Barcelone-Catalogne | OpenF1, course 2024 | Candidats + position, localisation et car_data synchronisés |
+| 7 | Autriche — Red Bull Ring | OpenF1, course 2024 | Candidats + position, localisation et car_data synchronisés |
+| 8 | Grande-Bretagne — Silverstone | OpenF1, course 2024 | Candidats + position, localisation et car_data synchronisés |
+| 9 | Belgique — Spa-Francorchamps | OpenF1, course 2024 | Candidats + position, localisation et car_data synchronisés |
+| 10 | Pays-Bas — Zandvoort | OpenF1, course 2024 | Candidats + position, localisation et car_data synchronisés |
+| 11 | Italie — Monza | OpenF1, course 2024 | Candidats + position, localisation et car_data synchronisés |
+| 12 | Italie — Imola | OpenF1, course 2024 | Candidats + position, localisation et car_data synchronisés |
+| 13 | États-Unis — Austin | OpenF1, course 2024 | Candidats + position, localisation et car_data synchronisés |
+| 14 | Mexique — Hermanos Rodríguez | OpenF1, course 2024 | Candidats + position, localisation et car_data synchronisés |
+| 15 | Brésil — Interlagos | OpenF1, course 2024 | Candidats + position, localisation et car_data synchronisés |
+| 16 | Abu Dhabi — Yas Marina | OpenF1, course 2024 | Candidats + position, localisation et car_data synchronisés |
+| 17 | Allemagne — Hockenheimring | Jolpica, Grand Prix d'Allemagne 2019 | Positions et temps au tour par fin de tour + arrêts |
+| 18 | Allemagne — Nürburgring | Jolpica, Grand Prix de l'Eifel 2020 | Positions et temps au tour par fin de tour + arrêts |
+
+## Résultats vérifiés
+
+### OpenF1 / V190
+- Workflow : [51921943826](https://github.com/arnorafter/jeu-f1/actions/runs/51921943826), succès.
+- 6 tests unitaires réussis.
+- 16 sessions de course, 48 événements candidats échantillonnés (3 par circuit).
+- 2 150 échantillons location et 2 158 échantillons car_data.
+- Inspection de l'artefact : les 48 candidats disposent des deux pilotes dans les flux position, location et car_data.
+- Artefact : [17902446818](https://github.com/arnorafter/jeu-f1/actions/runs/51921943826/artifacts/17902446818).
+
+### Jolpica / V191
+- Workflow : [51923414425](https://github.com/arnorafter/jeu-f1/actions/runs/51923414425), succès, 8 tests réussis.
+- Hockenheim : 73 tours, 78 arrêts, 100 changements d'ordre candidats extraits.
+- Nürburgring : 68 tours, 33 arrêts, 100 changements d'ordre candidats extraits.
+- Artefact : [17902333794](https://github.com/arnorafter/jeu-f1/actions/runs/51923414425/artifacts/17902333794).
+
+## Interprétation et limites
+
+**18/18 circuits sont représentés par au moins une source historique**, mais les niveaux de données ne sont pas identiques. OpenF1 fournit des flux position/localisation/car_data sur les 16 courses 2024 correspondantes. Pour Hockenheim et Nürburgring, Jolpica fournit uniquement les positions et temps au tour à la fin de chaque tour, plus les arrêts.
+
+Aucun changement de position n'est automatiquement qualifié de dépassement en piste. Les changements peuvent être dus aux arrêts, abandons, pénalités ou à d'autres événements. Les données Jolpica ne contiennent ni GPS, ni vitesse instantanée, ni placement latéral. La géométrie des dépassements et les 18 fenêtres V92 ne sont donc pas validées empiriquement.
+
+Cette table garantit qu'aucun circuit n'est oublié dans le périmètre ; elle ne prétend pas que la calibration physique de la tâche 56 est terminée.
