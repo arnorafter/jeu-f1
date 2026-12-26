@@ -40,6 +40,18 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
         self.assertEqual(state["snapshot"]["lap"], state["race_laps"])
         self.assertFalse(state["snapshot"]["future_information_used"])
         self.assertFalse(state["snapshot"]["hidden_optima_accessed"])
+        pit_stops = state["snapshot"]["stint_history"]
+        self.assertEqual(len(pit_stops), 1)
+        pit_stop = pit_stops[0]
+        self.assertEqual(pit_stop["lap"], 2)
+        self.assertEqual(pit_stop["compound_fitted"], "Hard")
+        self.assertEqual(pit_stop["pit_lane_loss_s"], 18.0)
+        self.assertGreater(pit_stop["tyre_change_s"], 0)
+        self.assertAlmostEqual(
+            pit_stop["total_loss_s"],
+            pit_stop["pit_lane_loss_s"] + pit_stop["tyre_change_s"],
+            places=3,
+        )
 
     def test_engineer_answers_only_from_completed_lap_observations(self):
         payload = synthetic_complete_input()
