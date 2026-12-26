@@ -4,19 +4,15 @@ on:
     paths:
       - "V233/**"
       - "V114/**"
-      - "V97/**"
       - ".github/workflows/v233-complete-season-calendar.yml"
   pull_request:
     paths:
       - "V233/**"
       - "V114/**"
-      - "V97/**"
       - ".github/workflows/v233-complete-season-calendar.yml"
 jobs:
   calendar-tests:
     runs-on: ubuntu-latest
-    env:
-      PYTHONPATH: V91:V92:V93:V94:V95:V96:V97:V114:V120
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
