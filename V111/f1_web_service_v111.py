@@ -420,6 +420,26 @@ class F1Handler(SimpleHTTPRequestHandler):
                 "profile_scope": "geometry_only_not_race_calibration",
                 "circuit_count": len(circuits), "circuits": list(circuits),
             })
+        if path == "/api/new-game/setup-baselines":
+            try:
+                from V229.f1_realistic_circuit_setup_speed_envelopes_v229 import (
+                    build_all_realistic_circuit_profiles_v229,
+                )
+                profiles = build_all_realistic_circuit_profiles_v229()
+                gp = parse_qs(urlparse(self.path).query).get("gp", [None])[0]
+                if gp:
+                    selected = [item for item in profiles if item["gp"] == gp]
+                    if not selected:
+                        return self._json(404, {"error": "unknown_grand_prix", "gp": gp})
+                    profiles = tuple(selected)
+                return self._json(200, {
+                    "source": "V229 circuit geometry and provisional game-design baselines",
+                    "circuit_count": len(profiles),
+                    "profiles": list(profiles),
+                    "usage_policy": "provisional_recommendations_only_not_applied_to_race_engine",
+                })
+            except (OSError, ValueError, KeyError, TypeError, json.JSONDecodeError) as error:
+                return self._json(503, {"error": "setup_baselines_unavailable", "message": str(error)})
         if path == "/api/new-game/roster":
             try:
                 roster = load_official_roster_v114()
