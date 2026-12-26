@@ -70,7 +70,7 @@ def build_initial_season_v248(geometries: list[dict[str, Any]]) -> dict[str, Any
     return {
         "version": "V248", "season": 2027, "weather": "DRY",
         "unit": "setup_points_0_100",
-        "derivation": "Each control is independently normalized across the 18 official circuit geometry profiles into a broad parameter-specific game range; not physical measurements.",
+        "derivation": "geometry metrics normalized per control across all 18 official circuits into a broad parameter-specific game range; not physical measurements",
         "annual_change_rule": "each parameter per circuit changes independently by 2..8 points per season; prior snapshots immutable",
         "circuits": circuits,
     }
