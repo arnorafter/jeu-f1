@@ -85,7 +85,7 @@ class FreePracticeSessionV266Tests(unittest.TestCase):
         for field in ("fpOrientation1", "fpOrientation2", "fpOrientation3",
                       "fpFuel1", "fpFuel2", "fpFuel3",
                       "fpTyre1", "fpTyre2", "fpTyre3",
-                      "fpSaveSessionChoices", "displayFreePracticeClassificationV266"):
+                      "fpSaveSessionChoices", "fpRenderClassificationV267", "./api/new-game/free-practice/simulate"):
             self.assertIn(field, html)
 
     def test_api_rejects_bad_fuel(self):
