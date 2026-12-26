@@ -103,6 +103,8 @@ class F1Handler(SimpleHTTPRequestHandler):
             payload = json.loads(self.rfile.read(length).decode("utf-8"))
             if path == "/api/new-game/validate":
                 result = validate_new_game_draft_v114(payload)
+                from V246.practice_race_setup_bridge_v246 import attach_practice_race_setup_status_v246
+                result = attach_practice_race_setup_status_v246(result)
             elif path == "/api/new-game/validate-engine-inputs":
                 from V117.f1_season_plan_builder_v117 import build_season_plans_v117
                 plans = build_season_plans_v117(payload)
@@ -116,6 +118,8 @@ class F1Handler(SimpleHTTPRequestHandler):
                     "grand_prix_order": [plan.gp for plan in plans],
                     "message": "All 18 race plans passed validation. No simulation was started.",
                 }
+                from V246.practice_race_setup_bridge_v246 import attach_practice_race_setup_status_v246
+                result = attach_practice_race_setup_status_v246(result)
             elif path == "/api/new-game/free-practice/plan":
                 if not isinstance(payload, dict) or payload.get("schema_version") != 1:
                     raise ValueError("Unsupported free-practice plan schema")
@@ -124,6 +128,8 @@ class F1Handler(SimpleHTTPRequestHandler):
                     payload.get("programs"),
                     payload.get("teammate_parameters", []),
                 )
+                from V246.practice_race_setup_bridge_v246 import attach_practice_race_setup_status_v246
+                result = attach_practice_race_setup_status_v246(result)
             elif path == "/api/new-game/validate-dynamic-season-inputs":
                 from V128.f1_dynamic_season_bridge_v128 import prepare_dynamic_season_inputs_v128
                 prepared = prepare_dynamic_season_inputs_v128(payload)
