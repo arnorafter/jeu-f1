@@ -102,7 +102,7 @@ async function refresh(){
   if(p.player){$("position").textContent="P"+p.player.position;$("gap").textContent=p.player.gap_to_leader_s===0?"Leader":"+"+Number(p.player.gap_to_leader_s).toFixed(3)+" s";}
   const tyreTemp=p.player_physics?.tyre_temperature_after_c;$("tyreTemp").textContent=tyreTemp==null?"—":Number(tyreTemp).toFixed(1)+" °C";
   $("rows").innerHTML=rows.length?rows.map(r=>'<tr class="'+(r.car_id===p.player?.car_id?'me':'')+'"><td class="pos">'+safe(r.position)+'</td><td><strong>'+safe(r.driver)+'</strong></td><td>'+safe(r.team)+'</td><td class="gap">'+(r.position===1?'Leader':'+'+Number(r.gap_to_leader_s).toFixed(3)+' s')+'</td><td>'+Number(r.last_lap_s).toFixed(3)+' s</td><td>'+safe(r.compound)+'</td><td>'+Number(r.rubber_remaining_percent).toFixed(1)+' %</td></tr>').join(""):'<tr><td colspan="7" class="quiet">La première boucle démarre…</td></tr>';
-  const pitStops=p.stint_history||[];
+  const pitStops=p.engineer_state?.stint_history||[];
   $("pitRows").innerHTML=pitStops.length?pitStops.map(stop=>'<tr><td>'+safe(stop.lap)+'</td><td>'+safe(stop.compound_before)+'</td><td>'+safe(stop.compound_fitted)+'</td><td>'+Number(stop.pit_lane_loss_s).toFixed(3)+' s</td><td>'+Number(stop.tyre_change_s).toFixed(3)+' s</td><td><strong>'+Number(stop.total_loss_s).toFixed(3)+' s</strong></td></tr>').join(""):'<tr><td colspan="6" class="quiet">Aucun arrêt enregistré pour le moment.</td></tr>';
   $("updated").textContent=p.waiting_for_player?"Fenêtre de commande ouverte":"Actualisation automatique";
   if(p.next_flash&&p.next_flash.event_id!==lastFlash){lastFlash=p.next_flash.event_id;$("flash").classList.remove("hidden");$("flashType").textContent=p.next_flash.kind;$("flashMessage").textContent=p.next_flash.message;}
