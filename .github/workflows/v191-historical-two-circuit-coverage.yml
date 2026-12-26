@@ -1,0 +1,37 @@
+name: V191 historical telemetry for Hockenheim and Nürburgring
+
+on:
+  push:
+    paths:
+      - "V191/**"
+      - ".github/workflows/v191-historical-two-circuit-coverage.yml"
+  pull_request:
+    paths:
+      - "V191/**"
+      - ".github/workflows/v191-historical-two-circuit-coverage.yml"
+  workflow_dispatch:
+
+jobs:
+  collect-and-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: python -m pip install requests pytest
+      - name: Unit tests
+        run: PYTHONPATH=. pytest -q V191/test_collect_missing_circuit_telemetry_v191.py
+      - name: Collect public Hockenheim and Nürburgring lap-position evidence
+        if: github.event_name == 'workflow_dispatch'
+        run: python -m V191.collect_missing_circuit_telemetry_v191
+      - name: Upload evidence
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@v4
+        with:
+          name: v191-hockenheim-nurburgring-telemetry
+          path: V191/missing_circuit_telemetry_v191.json
+          if-no-files-found: error
+          retention-days: 30
