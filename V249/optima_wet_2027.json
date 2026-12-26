@@ -1390,13 +1390,13 @@
           "gp": "Japon",
           "session": "ALL_SESSIONS",
           "parameter": "engine_race_mode",
-          "optimal_value": 6,
+          "optimal_value": 7,
           "unit": "setup_points_0_100",
           "status": "APPROVED",
           "source": "V249_WEATHER_RULES_FROM_V248",
           "source_date": "2026-12-26",
           "annual_delta_points": null,
-          "weather_adjustment_points": -4
+          "weather_adjustment_points": -3
         },
         {
           "gp": "Japon",
