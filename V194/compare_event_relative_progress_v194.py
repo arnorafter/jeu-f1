@@ -172,6 +172,8 @@ def compare_event_progress(v192: dict[str, Any], geometry: dict[str, Any]) -> di
                 "defender_driver_number": defender,
                 "source_position_after": candidate.get("position"),
                 "source_event_type": "OPENF1_CANDIDATE_NOT_CONFIRMED",
+                "lateral_position_available": False,
+                "pass_confirmed": False,
             }
             if centerline is None:
                 event_rows.append({**base, "status": "NO_CENTERLINE_IN_V141"})
