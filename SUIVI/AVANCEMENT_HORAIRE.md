@@ -3246,3 +3246,26 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - CI PR [run 51958053369](https://github.com/arnorafter/jeu-f1/actions/runs/51958053369) : succès confirmé ; le journal du job indique **376 tests réussis, 1 ignoré en 38,08 s**. Le run post-fusion déclenché sur `push` n'est pas retourné par l'API au contrôle de 16h05 ; aucun succès post-fusion n'est revendiqué.
 - Relecture du tableau maître : tâche 55 terminée ; tâche 54 toujours partielle. V216 garantit une égalité de durée à la frontière du tour mais documente explicitement l'absence de couplage causal V91/V161 à chaque pas de temps. V161/V160/V212/V214 restent des modèles/bridges distincts ; V91 fait évoluer pneus, carburant et moteur par tour. La synchronisation intra-tour demeure la prochaine priorité technique, sous réserve de ne pas inventer de paramètres dynamiques ni de règles de départ non validées.
 - Aucun pourcentage global supplémentaire acquis : **76 % conservés, delta +0 pt**. Tâche 56 maintenue gelée. Aucun paramètre, tableau, version antérieure ou résultat n'a été remplacé.
+
+
+## Livraisons interface — V235 et V236 — 26 décembre 2026, 18h38 (Europe/Paris)
+
+### V235 — réglages conseillés visibles par circuit
+- PR [#101](https://github.com/arnorafter/jeu-f1/pull/101) fusionnée sur main ; commit `668b5cd781b8e91d020e7bbc8c0ece5743686d10`.
+- Écran « Nouvelle partie » : sélection d'un des 18 GP et consultation des huit recommandations de départ V229 et des plages de vitesse lentes/moyennes/rapides et ligne droite.
+- Les recommandations restent provisoires et ne sont pas injectées dans les performances en course.
+- Tests ciblés V235 et régression V86 avant fusion : succès. Contrôles post-fusion V235 run `51990472777` et V86 run `51990472751` : succès.
+- Déploiement Render du commit V235 : live.
+
+### V236 — planificateur interactif des essais libres
+- PR [#102](https://github.com/arnorafter/jeu-f1/pull/102) fusionnée sur main ; commit `806c8f860c9fb723e8a2eec29a8abba62a2986e9`.
+- L'écran permet de choisir les programmes des trois séances, compte les tests de chaque paramètre et applique les plages d'information validées : 70 / 30 / 13 / 5 points.
+- Les deux retours des coéquipiers ne peuvent être attribués qu'à deux paramètres non testés ; la plage correspondante est de 30 points.
+- Les optima restent cachés. Aucun malus chronométrique ni effet physique n'est calculé à ce stade ; aucune valeur cible n'est inventée.
+- Tests ciblés V236 post-fusion run `51991013856` : succès. Régression globale V86 post-fusion run `51991013876` : succès.
+- Déploiement Render du commit V236 : live sur le service gratuit existant, auto-déploiement main activé.
+
+### Limites et prochaine priorité
+- Ces deux livraisons rendent les réglages et les essais libres consultables/interactifs ; elles ne rendent pas encore la saison simulable de bout en bout.
+- Prochaine priorité : raccorder les optima cachés par GP/session et le calcul du malus chronométrique validé (`0,00526316 s) par point d'écart), sans confondre recommandations provisoires et optima approuvés.
+- Les règles, notes, pondérations et coefficients figés restent inchangés. Ne pas modifier artificiellement le pourcentage global de la tâche 54 : ces livraisons UI sont distinctes de sa clôture.
