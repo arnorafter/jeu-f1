@@ -1429,3 +1429,15 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Nouvelle régression générale [run 52018473630](https://github.com/arnorafter/jeu-f1/actions/runs/52018473630) lancée sur le commit qui inclut les correctifs de tests et le build Render ; résultat final encore en attente au moment de ce relevé.
 - Ne pas déclarer V263 validée ni fusionner avant le succès de cette exécution.
 
+
+
+## Vérification finale V263 — 26 décembre 2026
+
+- La cause du dernier échec était confirmée : la transition V258 SERVICE_COMPLETED remettait les compteurs d'interaction et l'historique à zéro. Le contrôleur V263 conserve maintenant les compteurs STOP/RELEASE et la trace des phases tout en utilisant les transitions V258 validées.
+- Régression générale V86 [run 52018623368](https://github.com/arnorafter/jeu-f1/actions/runs/52018623368) sur le commit V263 : **502 tests réussis, 1 ignoré, 5 sous-tests réussis** en 42,45 s.
+- Téléchargement des deux jeux de données de référence V190/V192, audit GPS V198 et publication de l'artifact : **tous réussis**.
+- Le build Render inclut la compilation V263, mais aucune modification de production n'est déployée depuis la branche de PR.
+- PR [#126](https://github.com/arnorafter/jeu-f1/pull/126) ouverte et vérifiée mergeable, mais non fusionnée. Ne pas annoncer V263 comme intégrée à main.
+- La séquence STOP/RELEASE est désormais couverte de bout en bout par le moteur, l'API, l'écran et un test d'intégration sur 18 voitures. Aucun chrono supplémentaire n'est ajouté par l'attente des clics.
+- Prochaine priorité après revue/intégration : poursuivre le raccordement du formulaire Nouvelle partie au payload V117 en séparant strictement les données disponibles des entrées qui nécessitent encore une source ou une validation explicite.
+
