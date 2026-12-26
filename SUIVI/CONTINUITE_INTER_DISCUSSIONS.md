@@ -1470,3 +1470,11 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Les pneus Soft/Medium/Hard sont simulés et visibles ; carburant, orientation et programme restent cachés. Les pneus intermédiaires/pluie sont bloqués car le modèle physique n'est pas intégré.
 - Hockenheim et Nürburgring restent dans le calendrier officiel de 18 GP mais ne sont pas simulables tant qu'une ancre chronométrique approuvée n'existe pas. V126 interdit d'utiliser leurs seuls classements historiques comme calibration physique.
 - Tests V267 ajoutés et régression V86 étendue ; résultat de la dernière exécution en attente de vérification. Render reste sur l'offre gratuite ; aucun service payant, facturation ou dépense.
+
+
+### Validation V267 — résultat final
+
+- Régression V86 terminée avec succès sur la tête de branche V267 : 529 tests réussis, 1 ignoré, 30 sous-tests réussis (44,06 s). Audit GPS V198 et publication de l'artefact réussis.
+- Contrôles complémentaires V235 (recommandations de réglage visibles) et V236 (planification des essais libres) réussis sur la même tête de branche.
+- Le formulaire contient 24 curseurs de réglage (8 paramètres × 3 séances), tous bornés de 0 à 100, et trois zones de classement indépendantes.
+- PR n°131 prête pour revue, ouverte et non fusionnée. PR n°130 et les PR précédentes restent également non fusionnées. Aucun déploiement, service payant ou dépense.
