@@ -1,4 +1,7 @@
 import unittest
+import inspect
+
+import V254.ai_free_practice_agent_v254 as ai_module
 
 from V114.f1_new_game_setup_v114 import OFFICIAL_TEAMS, OFFICIAL_GPS
 from V254.ai_free_practice_agent_v254 import (
@@ -46,6 +49,32 @@ class AIFreePracticeAgentV254Tests(unittest.TestCase):
                 ordered[0]["estimated_setup_error_radius_points"],
                 ordered[-1]["estimated_setup_error_radius_points"],
             )
+
+    def test_rivals_use_same_three_session_widths_and_two_teammate_clues(self):
+        result = build_opponent_practice_plan_v254("Monza", "Ferrari")
+        for team in result["teams"]:
+            for driver in team["drivers"]:
+                self.assertEqual(len(driver["teammate_feedback_parameters"]), 2)
+                self.assertTrue(set(driver["teammate_feedback_parameters"]).issubset(
+                    set(driver["information_width_points"])
+                ))
+                self.assertTrue(all(
+                    driver["per_parameter_error_radius_points"][key] >= 0
+                    for key in driver["selected_setup"]
+                ))
+
+    def test_ai_module_has_no_hidden_optima_or_calibration_imports(self):
+        source = inspect.getsource(ai_module)
+        imports = [
+            line.strip() for line in source.splitlines()
+            if line.strip().startswith(("from ", "import "))
+        ]
+        self.assertTrue(all(
+            not any(secret in line for secret in ("V238", "V239", "V240", "V244", "V248", "V249", "V250", "V251"))
+            for line in imports
+        ))
+        self.assertIn("public circuit geometry", source)
+        self.assertIn("same three-session information widths", source)
 
     def test_invalid_team_and_circuit_are_rejected(self):
         with self.assertRaises(AIFreePracticeError):

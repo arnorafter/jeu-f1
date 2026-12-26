@@ -11,6 +11,15 @@ class WetTyreWindowsV255Tests(unittest.TestCase):
     def setUp(self):
         self.portions = load_detailed_portion_geometry_v132()["portions_by_gp"]["Abu Dhabi"]
 
+    def test_humidity_result_is_not_misrepresented_as_final_without_temperature(self):
+        result = assess_tyre_windows_by_portion_v255(
+            "Abu Dhabi", [25] * len(self.portions)
+        )
+        self.assertFalse(result["tyre_temperature_assessed"])
+        self.assertEqual(result["temperature_status"], "NOT_ASSESSED")
+        self.assertFalse(result["final_tyre_choice_available"])
+        self.assertIn("cold intermediate", result["temperature_policy"])
+
     def test_approved_optimal_windows_are_exact(self):
         result = assess_tyre_windows_by_portion_v255("Abu Dhabi", [10] * len(self.portions))
         self.assertEqual(result["recommended_compounds"], ["DRY"])

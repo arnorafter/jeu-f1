@@ -186,7 +186,7 @@ class F1Handler(SimpleHTTPRequestHandler):
                 launched = launch_season_v119(payload, SEASON_FILE)
                 result = {key: launched[key] for key in (
                     "status", "simulation_started", "completed_grands_prix",
-                    "driver_count", "grand_prix_order", "message"
+                    "driver_count", "grand_prix_order", "opponent_ai", "message"
                 )}
         except FileExistsError as error:
             return self._json(409, {"error": "season_already_published", "message": str(error)})

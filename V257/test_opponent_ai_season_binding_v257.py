@@ -1,0 +1,78 @@
+from __future__ import annotations
+
+import unittest
+
+from V114.f1_new_game_setup_v114 import OFFICIAL_GPS
+from V116.f1_simplified_engine_inputs_v116 import load_driver_profiles_v116
+from V117.fixtures_v117 import synthetic_complete_input
+from V257.opponent_ai_season_binding_v257 import (
+    OpponentSeasonBindingError, prepare_opponent_ai_season_v257,
+)
+
+
+def ai_payload():
+    payload = synthetic_complete_input()
+    payload["player_team"] = "Ferrari"
+    payload["opponent_ai_enabled"] = True
+    payload["opponent_ai_seed"] = 2027
+    player_drivers = [
+        profile.driver for profile in load_driver_profiles_v116()
+        if profile.team == "Ferrari"
+    ]
+    parameters = (
+        "front_wing", "rear_wing", "ride_height", "engine_race_mode",
+        "engine_qualifying_mode", "suspension", "brake_balance", "differential",
+    )
+    payload["player_setups_by_gp"] = {
+        gp: {
+            driver: {parameter: 50 for parameter in parameters}
+            for driver in player_drivers
+        }
+        for gp in OFFICIAL_GPS
+    }
+    return payload
+
+
+class OpponentAISeasonBindingV257Tests(unittest.TestCase):
+    def test_all_five_rival_teams_are_bound_to_all_18_real_race_plans(self):
+        plans, report = prepare_opponent_ai_season_v257(ai_payload())
+        self.assertEqual(len(plans), 18)
+        self.assertEqual(tuple(plan.gp for plan in plans), OFFICIAL_GPS)
+        self.assertEqual(report["rival_team_count"], 5)
+        self.assertEqual(report["rival_driver_count"], 15)
+        self.assertEqual(report["human_driver_count"], 3)
+        self.assertTrue(report["all_18_drivers_have_approved_race_setup_penalty"])
+        for plan in plans:
+            self.assertEqual(len(plan.cars), 18)
+            self.assertTrue(plan.config.require_setup_penalty)
+            self.assertTrue(all(car.setup_penalty_seconds_per_lap is not None
+                                for car in plan.cars))
+
+    def test_ai_uses_three_sessions_and_two_teammate_clues_without_hidden_optima(self):
+        _, report = prepare_opponent_ai_season_v257(ai_payload())
+        for gp in report["practice_by_gp"]:
+            self.assertEqual(gp["rival_driver_count"], 15)
+            for team in gp["rival_decisions"]:
+                for driver in team["drivers"]:
+                    self.assertEqual(len(driver["sessions"]), 3)
+                    self.assertEqual(len(driver["teammate_feedback_parameters"]), 2)
+                    self.assertEqual(len(driver["selected_setup"]), 8)
+            self.assertFalse(gp["hidden_optima_read"])
+        self.assertFalse(report["hidden_optima_exposed"])
+        self.assertTrue(report["rivals_use_same_information_policy_as_human"])
+
+    def test_missing_human_setup_blocks_binding_instead_of_guessing(self):
+        payload = ai_payload()
+        payload["player_setups_by_gp"].pop(OFFICIAL_GPS[-1])
+        with self.assertRaisesRegex(OpponentSeasonBindingError, "all 18 Grand Prix"):
+            prepare_opponent_ai_season_v257(payload)
+
+    def test_opponent_ai_cannot_receive_another_team_as_player(self):
+        payload = ai_payload()
+        payload["player_team"] = "A fictional team"
+        with self.assertRaisesRegex(OpponentSeasonBindingError, "six official"):
+            prepare_opponent_ai_season_v257(payload)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
