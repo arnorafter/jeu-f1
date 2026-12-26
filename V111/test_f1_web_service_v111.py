@@ -94,6 +94,8 @@ class V111WebServiceTests(unittest.TestCase):
             self.assertIn("Enregistrer ma configuration", html)
             self.assertIn("Benetton", html)
             self.assertIn("api/new-game/roster", html)
+            self.assertIn("api/new-game/setup-optima-status", html)
+            self.assertIn('id="setupOptimaStatus"', html)
             self.assertIn("api/new-game/circuits", html)
             self.assertIn("api/new-game/car-potential", html)
             self.assertIn("api/new-game/base-chrono-detailed", html)
@@ -115,6 +117,18 @@ class V111WebServiceTests(unittest.TestCase):
             self.assertNotIn("carPotentialStatus", html)
             self.assertNotIn("carPotentialRows", html)
             self.assertIn("tyre_management", html)
+
+    def test_setup_optima_status_reports_real_shared_targets_and_engine_blocker(self):
+        with urlopen(self.base + "/api/new-game/setup-optima-status") as response:
+            data = json.load(response)
+        self.assertEqual(data["version"], "V245")
+        self.assertEqual(data["official_gp_count"], 18)
+        self.assertEqual(data["shared_targets_loaded"], 324)
+        self.assertEqual(data["engine_targets_required"], 216)
+        self.assertEqual(data["engine_targets_approved"], 0)
+        self.assertFalse(data["ready_for_penalty_calculation"])
+        self.assertFalse(data["hidden_optima_exposed"])
+        self.assertIn("modes moteur", data["message"])
 
     def test_source_evidence_audit_endpoint_keeps_historical_data_out_of_game_inputs(self):
         try:
