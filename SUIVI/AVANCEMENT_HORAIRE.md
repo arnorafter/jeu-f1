@@ -3221,3 +3221,12 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Tests de la PR #83 : **363 tests réussis, 1 ignoré** en 38,69 s (run [51949798107](https://github.com/arnorafter/jeu-f1/actions/runs/51949798107)). Le run post-fusion main [51950005502](https://github.com/arnorafter/jeu-f1/actions/runs/51950005502) était encore en cours au moment de ce relevé ; ne pas le présenter comme vert avant son résultat final.
 - Les tests V218 vérifient le chemin complet sur 18 voitures, la conservation d'un incident explicite, l'absence d'incident inventé lorsque le registre est vide, le rejet d'une voiture inconnue et l'identité du classement/pénalités par rapport à V216 seul.
 - Aucune taxonomie, probabilité ou conséquence d'incident n'est inventée. Tâche 54 toujours partielle ; progression globale maintenue à 76 %, delta +0 pt. Tâche 56 non reprise.
+
+
+
+## Vérification post-fusion V218 — 26 décembre 2026
+
+- Le run post-fusion main [51950005502](https://github.com/arnorafter/jeu-f1/actions/runs/51950005502), sur le commit de fusion V218 `5dd97b7c1d507883e14721dc828089eebe027392`, est terminé avec succès.
+- Résultat : **363 tests réussis, 1 ignoré** en 35,12 s.
+- La régression V86 exécute désormais les tests V216, V217 et V218 dans le même ensemble. Les tests de V218 confirment que le registre d'incidents est attaché au résultat de course sans altérer la classification ni les pénalités.
+- Tâche 54 reste partielle ; progression globale 76 %, delta +0 pt.
