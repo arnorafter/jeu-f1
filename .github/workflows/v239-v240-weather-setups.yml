@@ -1,0 +1,18 @@
+name: V239 V240 weather setup tests
+on:
+  push:
+    branches: [main, "feature/v239-v240-weather-setups"]
+    paths: ["V239/**", ".github/workflows/v239-v240-weather-setups.yml"]
+  pull_request:
+    paths: ["V239/**", ".github/workflows/v239-v240-weather-setups.yml"]
+  workflow_dispatch:
+jobs:
+  weather-setups:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run weather setup tests
+        run: PYTHONPATH=. python -m unittest V239.test_weather_setup_optima_v239_v240 -v
