@@ -1447,3 +1447,14 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - À la fin de chaque séance, classement complet des 18 pilotes avec position, pilote, écurie, meilleur temps et écart au meilleur temps. Les pilotes sans temps restent présents avec un statut explicite.
 - Règles consignées dans `SPECIFICATIONS/ESSAIS_LIBRES_STRATEGIE_REFERENCE.md`. Les programmes et paramètres déjà validés ne sont pas remplacés.
 - La charge de carburant devra être raccordée au modèle physique réel ; ne pas inventer masse, consommation ou coefficient.
+
+
+## V266 — intégration des choix d'essais libres — 27 décembre 2026
+
+- Branche `feature/v266-free-practice-session-inputs`, issue de la branche de travail V265 ; PR à ouvrir après contrôle des fichiers.
+- Formulaire : chaque séance possède un programme technique, une orientation course/qualification, une charge d'essence (10/25/50/100 %) et un type de pneus.
+- API V266 : validation des trois séances et projection publique des classements de 18 pilotes ; l'orientation, le programme technique et le carburant sont exclus des données publiques, tandis que les pneus restent visibles.
+- Le classement est trié par temps, indique l'écart au meilleur temps et conserve les pilotes sans temps. Un point de raccordement d'affichage est fourni pour les chronos réels.
+- Tests V266 ajoutés pour les choix, la confidentialité, le tri, les écarts, les 18 pilotes et les endpoints.
+- Limite restante clairement identifiée : la boucle physique qui exécute les trois séances et transmet leurs chronos réels n'est pas encore reliée. Aucun chrono, consommation ou effet de performance n'est inventé.
+- Compilation Render gratuite et régression V86 étendues à V266. Aucun merge, déploiement, activation de facturation ou dépense.
