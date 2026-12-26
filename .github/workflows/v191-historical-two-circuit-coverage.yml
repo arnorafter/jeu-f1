@@ -21,10 +21,10 @@ jobs:
         with:
           python-version: "3.11"
       - name: Install dependencies
-        run: python -m pip install fastf1 pytest
+        run: python -m pip install requests pytest
       - name: Unit tests
         run: PYTHONPATH=. pytest -q V191/test_collect_missing_circuit_telemetry_v191.py
-      - name: Collect Hockenheim and Nürburgring historical telemetry
+      - name: Collect public Hockenheim and Nürburgring lap-position evidence
         run: python -m V191.collect_missing_circuit_telemetry_v191
       - name: Upload evidence
         uses: actions/upload-artifact@v4
