@@ -80,7 +80,7 @@ def collect_full_lap_evidence(
         raise ValueError("Invalid V192 quality limits")
     circuits_out = []
     lap_cache: dict[tuple[int, int, int], dict[str, Any]] = {}
-    session_laps: dict[int, list[dict[str, Any]]] = {}
+    driver_laps_cache: dict[tuple[int, int], list[dict[str, Any]]] = {}
     location_cache: dict[tuple[int, int, int], list[dict[str, Any]]] = {}
     position_cache: dict[tuple[int, int, int], list[dict[str, Any]]] = {}
 
@@ -95,9 +95,6 @@ def collect_full_lap_evidence(
 
         session = circuit["session"]
         session_key = int(session["session_key"])
-        if session_key not in session_laps:
-            session_laps[session_key] = client.get("laps", {"session_key": session_key})
-        laps = session_laps[session_key]
         events_out = []
 
         for event in circuit.get("sampled_events", []):
@@ -110,8 +107,16 @@ def collect_full_lap_evidence(
             driver_laps: dict[str, Any] = {}
             missing = []
             for driver in pair:
+                driver_cache_key = (session_key, driver)
+                if driver_cache_key not in driver_laps_cache:
+                    # Filter by driver: a full-race session can exceed the API's
+                    # default page size when all drivers' laps are requested.
+                    driver_laps_cache[driver_cache_key] = client.get(
+                        "laps", {"session_key": session_key, "driver_number": driver}
+                    )
                 selected = select_lap_for_event(
-                    laps, driver, event_date, boundary_tolerance_s
+                    driver_laps_cache[driver_cache_key], driver, event_date,
+                    boundary_tolerance_s
                 )
                 driver_laps[str(driver)] = selected
                 if selected is None:
