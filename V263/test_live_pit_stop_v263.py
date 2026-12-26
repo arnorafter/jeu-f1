@@ -75,6 +75,7 @@ class LivePitStopV263Tests(unittest.TestCase):
         driver = load_driver_profiles_v116()[0].driver
         started = start_live_race_v261(payload, "Abu Dhabi", driver, tick_seconds=0.2)
         sid = started["session_id"]
+        self.wait_for(sid, lambda s: s["status"] == "running" and s["waiting_for_player"])
         with self.assertRaises(RaceInteractionError):
             press_pit_action_v263(sid, "STOP")
         # Let the session finish so this test never leaks a running worker.
