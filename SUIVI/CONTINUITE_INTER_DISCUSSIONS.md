@@ -1129,3 +1129,16 @@ Prochaine étape : contrôler le run V86 50886384825, puis analyser les écarts 
 - Le workflow V202 ne se déclenche pas sur push ; aucun run post-fusion distinct n'est revendiqué. La CI PR pré-fusion est la preuve de validation.
 - Avancement global maintenu à 76 %, delta +0 point ; tâche 56 partielle ; tâche 57 non démarrée.
 - Suite : mesurer la distance GPS brute entre les deux voitures aux timestamps strictement communs, puis confronter cette séparation à l'écart longitudinal et à l'incertitude des flux. Ne pas déduire le chevauchement des voitures sans modèle de largeur/longueur validé.
+
+
+## Reprise tâche 56 — V203 fusionné — 26 décembre 2026
+
+- V203 PR #64 fusionnée par squash sur `main` : commit `f44b5da19375bdfd3230b4b96b0779b824ce2817`.
+- CI pré-fusion sur la tête finale : run `51937252386`, conclusion success ; 5 tests unitaires ; téléchargements V192/V202 vérifiés ; audit complet ; artefact V203 `17907494649`.
+- 43 événements sur 48 ont deux tours GPS et des timestamps strictement communs ; 5 n'ont pas de tour apparié. La distance brute est calculable même sans centerline V141, ce qui inclut 12 événements non projetables par V202.
+- Distance GPS brute au timestamp commun le plus proche : min 0,141 m ; médiane 7,852 m ; max 41,348 m. Décalage temporel absolu de l'échantillon retenu : médiane 0,065 s ; max 0,194 s.
+- Sur les 31 événements projetés par V202, la distance brute concorde avec la distance reconstruite à partir des composantes longitudinales et latérales : différence absolue médiane 0,001 m ; maximum 1,372 m.
+- La distance brute est une séparation point-à-point, pas une mesure de chevauchement des carrosseries. Aucun seuil de proximité, dimension de voiture ou règle sportive n'est inféré. Aucun dépassement confirmé.
+- Le workflow V203 ne se déclenche pas sur push ; aucun run post-fusion distinct n'est revendiqué.
+- Avancement global maintenu à 76 %, delta +0 point ; tâche 56 partielle ; tâche 57 non démarrée.
+- Suite : recouper ces distances avec les rangs aux timestamps enregistrés et documenter la quantification/incertitude de la source avant toute conclusion sur un dépassement.
