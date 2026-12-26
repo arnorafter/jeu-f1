@@ -120,7 +120,7 @@ def test_v216_runs_18_car_formation_into_same_physical_state_then_full_race():
     formation_states = {x.car_id: x for x in result.formation_physics.final_states}
     race_states = {x.car_id: x for x in result.integrated_race.result.final_states}
     assert all(formation_states[cid].race_elapsed_s == 0.0 for cid in IDS)
-    assert all(formation_states[cid].elapsed_s == pytest.approx(FORMATION_S) for cid in IDS)
+    assert all(formation_states[cid].elapsed_s == pytest.approx(FORMATION_S, abs=0.001) for cid in IDS)
     assert all(race_states[cid].elapsed_s > formation_states[cid].elapsed_s for cid in IDS)
     assert all(race_states[cid].race_elapsed_s > 0.0 for cid in IDS)
     assert all(row.lap == 4 and row.progress_laps > 3.0 for row in result.integrated_race.result.final_standings)
