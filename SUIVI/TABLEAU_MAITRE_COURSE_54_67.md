@@ -234,3 +234,11 @@ PR #48 fusionnée sur `main` (`7e5cceaf9f9c01166c4f13ffe08e690cca186a69`). V164 
 - `main` vérifiée à `902eb858a8adeb5027ef5105464d9007183d8838`.
 - CI post-fusion V188 : run `51920126270`, succès ; PR : `51920046183` et `51920041711`, succès.
 - Le producteur natif de snapshots intra-tour et la validation empirique des fenêtres restent absents. Tâche 56 maintenue partielle ; avancement global 76 %, delta +0.
+
+
+## Suivi complémentaire tâche 56 — 26 décembre 2026, 09h30 Europe/Paris
+
+- V189 intégré : PR #49 fusionnée, commit `c90121d442306bcc9790ebee2d33df237b80c2eb`. Collecteur d'événements OpenF1 historiques + pit/Race Control. CI `51921398734` : succès, 5 tests passés, 16 sessions de course 2024 récupérées sur 18 cibles ; Hockenheim et Nürburgring absents de la source.
+- V190 en cours : PR #50 brouillon, branche `work/v190-overtake-telemetry-correlation`, tête `1d088f5e745d8da5836dc784d58471db59031b72`. Les 6 tests unitaires sont verts ; collecte réelle des données position/location/car_data autour de 3 événements par circuit en cours via run `51921943826`.
+- Garde-fou : aucun événement n'est confirmé par le seul flux OpenF1 ; la position et la télémétrie sont des éléments de contexte. Les coordonnées location ne contiennent pas la position latérale. Aucun coefficient ou statut V92 modifié.
+- Tâche 56 reste partielle ; 76 %, delta +0. Ne pas démarrer la tâche 57.
