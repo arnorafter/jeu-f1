@@ -2856,3 +2856,14 @@ Le runner GitHub n'est pas attribué aux deux exécutions PR. La prochaine preuv
 - Audit V198 : 48/48 snapshots de position communs à l'horodatage candidat ; 35 comparaisons position/GPS possibles, 23 accords, 12 désaccords ; aucun dépassement confirmé.
 - Avancement global maintenu à 76 %, delta +0 point. Tâche 56 partielle ; tâche 57 non démarrée. Aucun coefficient ou règlement sportif modifié.
 - Prochaine action : traiter les 12 désaccords comme ambigus et investiguer la précision temporelle et géométrique avant toute utilisation pour le moteur.
+
+
+## Reprise tâche 56 — V200 en revue — 26 décembre 2026
+
+- Référence relue : dépôt `arnorafter/jeu-f1`, branche `main`. Les livraisons V198 et V199 sont déjà fusionnées ; PR #60 / commit V199 `ed43835e40ef80e617122ea1fa48d2b33db4ba48`. La CI V199 run `51934553362` est terminée avec succès ; l'artefact source est `17905844256`.
+- V199 a produit 35 brackets GPS complets sur les snapshots de position comparables : 23 soutiennent le rang, 11 le contredisent de façon stable, 1 traverse un changement d'ordre longitudinal. 48 candidats conservés ; 12 sans centerline V141 et 5 sans tour apparié. Aucun dépassement confirmé.
+- V200 ajoute une analyse descriptive de la résolution temporelle de ces brackets : offsets avant/après, largeur totale, distributions globales, par statut et par circuit, conservation des lignes individuelles et rejet des brackets qui n'encadrent pas le snapshot. L'entrée est l'artefact V199 vérifié ; aucune nouvelle collecte réseau n'est déclenchée.
+- Garde-fous : aucun seuil ajouté, aucune interpolation, aucune promotion de candidat ; `pass_confirmed=false` partout. Aucun paramètre sportif, coefficient, pondération ou calendrier modifié.
+- Branche de travail : `work/v200-gps-bracket-density-audit`. Fichiers V200 ajoutés : analyse, 5 tests unitaires, README et workflow dédié téléchargeant l'artefact V199 et publiant l'artefact V200. PR et CI à vérifier avant toute fusion.
+- Avancement global maintenu à 76 %, delta +0 point : diagnostic temporel supplémentaire, sans preuve suffisante pour clôturer la tâche 56. Tâche 56 partielle ; tâche 57 non démarrée.
+- Prochaine action : vérifier la CI V200 et examiner les distributions réelles. Les écarts descriptifs ne doivent pas être convertis en seuils décisionnels sans validation empirique.
