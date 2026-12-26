@@ -1,9 +1,9 @@
 # Jeu F1 — tableau de bord
 
-Dernier relevé vérifié : **26 décembre 2026 — 09h02 (Europe/Paris)**  
+Dernier relevé vérifié : **26 décembre 2026 — audit de la tâche 56**  
 Branche : `main`.
 
-**État au 26/12/2026 09h02 :** tâche 55 terminée et intégrée sur main ; PR #47 fusionnée ; classement final par tours décroissants puis temps de franchissement. CI main V86/V125/V126/V127 verte. Cumul : **76 %** · delta : **+5 pt**. Prochaine tâche : 56 — dépassements et défense.
+**État au 26/12/2026 :** tâche 55 terminée et intégrée sur main ; CI main V86/V125/V126/V127 verte. Tâche 56 en audit d'intégration : V155/V163/V164 existent, mais le raccordement au runtime natif V86/V101 et les fenêtres empiriques restent à prouver. Cumul : **76 %** · delta de cet audit : **+0 pt**.
 
 ## Avancement global
 
@@ -2709,3 +2709,15 @@ Le runner GitHub n'est pas attribué aux deux exécutions PR. La prochaine preuv
 - Preuve CI sur le commit fusionné b026d16ded0224108395fed3e66a6efdaa054a80 : V86 51918752241 **334 passed, 1 skipped** ; V125 51918752173 success ; V126 51918752219 success ; V127 bridge 51918752272 success. Tous les quatre workflows sont terminés verts sur main.
 - **Tâche 55 : terminée et intégrée sur main.** Progression moteur mise à jour de 71 % à **76 %** (+5 points pour cette livraison majeure vérifiée). La tâche suivante est la 56 — dépassements et défense. Aucun développement de la tâche 56 n'a été commencé dans ce cycle.
 - Les trois documents de référence ont été mis à jour ; le dernier commit documentaire sur main est celui du tableau maître. À la prochaine reprise, relire les trois documents et vérifier la tête actuelle de main avant toute modification.
+
+
+## Audit d'intégration — tâche 56 — 26 décembre 2026
+
+- Règles retrouvées dans le classeur V25.2 : attaquant = patienter/préparer, attaquer ou tout donner ; défenseur = intelligente, ferme ou maximale. Les choix sont validés, mais leurs coefficients et gains chronométriques ne le sont pas.
+- V155 : résolution géométrique entrée/sortie, sans permutation forcée par les notes pilote.
+- V163 : chaîne V161→V160→V92→V155 testée sur des scénarios synthétiques ; pas une calibration F1.
+- V164 : consommateur du flux V158 ; il ne génère pas les états de mouvement.
+- V92 : 18 fenêtres de catalogue, toutes étiquetées `MODEL_ESTIMATE_NOT_EMPIRICAL`.
+- Limite de raccordement confirmée : V86/V101 ne publient pas de snapshots intra-tour synchronisés. Les extraits GPS/car_data haute fréquence répertoriés par V170 se limitent à six tours de qualification en Australie et ne valident pas des dépassements en course sur les 18 GP.
+- Décision : tâche 56 maintenue partielle, aucun coefficient/gain/zone inventé, aucun changement sportif. Avancement global maintenu à 76 %, delta +0 point.
+- Prochaine action : produire des états intra-tour depuis le runtime de course, avec provenance et unités, puis valider les fenêtres avant raccordement effectif au classement.
