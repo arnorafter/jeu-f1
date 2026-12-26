@@ -14,7 +14,7 @@ LIGHTS = (1.0, 2.0, 3.0, 4.0, 5.0)
 
 
 def make_movements():
-    return {car_id: 5.2 + index * 0.01 for index, car_id in enumerate(CAR_IDS)}
+    return {car_id: 7.2 + index * 0.01 for index, car_id in enumerate(CAR_IDS)}
 
 
 def record(**overrides):
@@ -36,7 +36,7 @@ def test_v207_records_five_lights_variable_delay_and_all_18_reactions():
     assert len(result.lights_on_timestamps_s) == 5
     assert result.variable_lights_out_delay_s == pytest.approx(2.0)
     assert len(result.cars) == 18
-    assert result.cars[0].reaction_time_s == pytest.approx(0.0) if result.cars[0].movement_timestamp_s == 7.0 else result.cars[0].reaction_time_s is not None
+    assert result.cars[0].reaction_time_s == pytest.approx(0.2)
     assert result.penalties_applied == ()
     assert result.launch_quality_status == "NOT_CLASSIFIED_NO_VALIDATED_REACTION_THRESHOLD"
 
