@@ -8,6 +8,7 @@ from __future__ import annotations
 from collections.abc import Sequence
 
 from f1_starting_grid_v187 import (
+    StartingGridSlotV187,
     StartingGridV187,
     build_starting_grid_v187,
 )
