@@ -1304,3 +1304,28 @@ V210 détecte le faux départ et calcule une pénalité de 5,0 secondes par voit
 - V210, V211, V95 et les moteurs historiques restent inchangés. Aucun autre bloc démarré ; tâche 56 reste après clôture de la tâche 54.
 - Avancement global maintenu à **76 %**, delta **+0 point** : livraison technique utile, mais pas encore intégration complète du tour de formation dans la course réelle.
 - Prochaine étape : construire l'adaptateur entre le modèle de véhicule du moteur de course et V212, en identifiant les vrais champs d'état à préserver et sans substituer de paramètres arbitraires. Vérifier ensuite une course complète avant de clore la tâche 54.
+
+
+## Livraison V215 — continuité d'état physique V91 entre segments — 26 décembre 2026 — 13h24 Europe/Paris
+
+- PR [#79](https://github.com/arnorafter/jeu-f1/pull/79) fusionnée par squash sur main : commit [a664b26ede93b4b995c548f5d463303a3841b802](https://github.com/arnorafter/jeu-f1/commit/a664b26ede93b4b995c548f5d463303a3841b802).
+- Nouveau contrat RacePhysicsSnapshotV215 : copie profonde des objets réels TyreState V40 et EngineState V41, plus carburant, horloge cumulée, dernier tour, arrêts, mode, temps de franchissement et composés déjà utilisés. Le snapshot est associé à un identifiant voiture et ne peut pas être restauré sur une autre voiture.
+- V91 accepte désormais un snapshot initial par voiture et restitue 18 snapshots finaux. Les champs start_lap et end_lap permettent de découper une course en segments tout en conservant race_laps et l'index global du tour pour les décisions IA. Ces champs ont été ajoutés en fin de configuration pour préserver l'ordre des paramètres positionnels existants.
+- Test de référence V215 : une course V91 complète de 4 tours est comparée à la même course coupée après le premier tour, avec capture puis restauration des 18 états. Les ledgers physiques, décisions, arrêts, classement final et états finaux sont identiques. Les copies profondes des objets pneus/moteur et le rejet d'un snapshot attribué à une autre voiture sont aussi testés.
+- CI PR V215 [run 51946834255](https://github.com/arnorafter/jeu-f1/actions/runs/51946834255) : **341 tests réussis, 1 ignoré** en 37,43 s. Régression V211 [run 51946834145](https://github.com/arnorafter/jeu-f1/actions/runs/51946834145) : **47 tests réussis**. Contrôles post-fusion main : V86 run 51947010667 et V211 run 51947010537, tous deux success.
+- Première régression détectée : les workflows V211 puis V125/V126/V127 n'avaient pas encore V215 dans leur PYTHONPATH. Les erreurs d'import ont été identifiées dans les logs, sans être masquées, puis corrigées dans le PR #80 ci-dessous.
+- Limite conservée : V215 assure la continuité carburant/pneus/moteur à chaque frontière de tour dans V91. Il ne convertit pas les temps moyens en vitesse instantanée et ne raccorde pas encore causalement les vitesses V161/V212/V214 à la physique V91. Ne pas déclarer la tâche 54 terminée.
+- Aucun règlement, seuil de départ, pénalité, coefficient, pondération, note, réglage, calibration ou calendrier gelé n'a été modifié. Tâche 54 toujours partielle ; progression globale maintenue à **76 %**, delta **+0 point**. Aucun autre bloc démarré ; tâche 56 reste après clôture de la tâche 54.
+
+
+## Correctif CI V215 — dépendances des workflows V125 à V127 — 26 décembre 2026 — 13h24 Europe/Paris
+
+- PR [#80](https://github.com/arnorafter/jeu-f1/pull/80) fusionnée par squash sur main : commit [9d9643c9a71cc6ccdda742c789e5c203888d592d](https://github.com/arnorafter/jeu-f1/commit/9d9643c9a71cc6ccdda742c789e5c203888d592d).
+- Ajout de V215 aux chemins d'import et aux filtres de déclenchement des workflows V125, V126 et V127. Ces trois workflows exécutent désormais aussi leurs tests sur la tête d'une pull request, au lieu de ne vérifier que main.
+- CI PR #80 : V125 **10 tests réussis** (4 V124 + 6 V125), V126 **13 tests réussis**, V127 **35 tests réussis**. Contrôles post-fusion main 51947249272 (V125), 51947249255 (V126) et 51947249316 (V127) : tous success.
+- La chaîne de dépendances V91 → V215 est donc couverte par les workflows V86/V91, V211, V125, V126 et V127. Les échecs initiaux liés au chemin d'import sont corrigés et les exécutions finales sont vertes.
+- Aucun code métier ni paramètre sportif modifié dans ce correctif. Avancement global maintenu à **76 %**, delta **+0 point** ; tâche 54 partielle.
+
+### Prochaine action — V216
+
+Composer explicitement la séquence V214 de formation/départ avec les snapshots V215 : capturer l'état V91 au terme du tour de formation, ne libérer la procédure V210 qu'après validation V214, puis reprendre V91 au tour global suivant. Garder distinctes les données cinématiques V161/V212 et la physique par tour V91 tant qu'une synchronisation temporelle réelle n'existe pas. Tester une course complète de 18 voitures avant toute clôture de la tâche 54.
