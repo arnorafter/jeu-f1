@@ -9,6 +9,11 @@ on:
       - "V91/**"
       - "V215/**"
       - "F1_Race_Physics_V57_research_package.zip"
+      - "V227/**"
+      - "V223/**"
+      - "V160/**"
+      - "V161/**"
+      - "V92/**"
       - ".github/workflows/v225-v91-grid-bridge.yml"
   push:
     branches: [main]
@@ -52,5 +57,9 @@ jobs:
         run: python -m pip install numpy scipy
       - name: Validate official grid bridge
         env:
-          PYTHONPATH: runtime:V91:V215:V114:V115:V120:V224:V225
-        run: python -m unittest V225.test_f1_race_grid_adapter_v225 -v
+          PYTHONPATH: .:runtime:V161:V92
+        run: |
+          python -m unittest V225.test_f1_race_grid_adapter_v225 -v
+          python -m unittest V227.test_f1_official_physical_session_v227 -v
+          python -m unittest V223.test_f1_circuit_motion_profile_adapter_v223 -v
+          python -m unittest V160.test_f1_physical_motion_bridge_v160 -v
