@@ -3013,3 +3013,14 @@ Le runner GitHub n'est pas attribué aux deux exécutions PR. La prochaine preuv
 - Recherche des paramètres historiques dans le classeur V69 et le classeur source V25_2 : aucune durée, aucun seuil de réaction/faux départ et aucune pénalité de départ chiffrés retrouvés. Les fichiers décrivent seulement la formation de grille, l'envol et les incidents possibles ; les règles qualitatives restent celles du fichier de continuité.
 - Tâche 54 non clôturée ; progression globale inchangée à 76 %, delta +0 point. Aucun timing, seuil ou pénalité inventé.
 - Suite : rechercher une spécification historique supplémentaire ou obtenir la validation explicite des paramètres manquants avant tout codage décisionnel.
+
+
+## Livraison V207 — enregistrement des événements de départ — 26 décembre 2026, 12h20 Europe/Paris
+
+- PR #71 fusionnée par squash sur main : commit c52f01a5caa8101b073b82c094ea79b44acf822a.
+- CI PR run 51940241954 : conclusion success ; **16 tests passés** en 0,04 s. La commande inclut les tests V187 de grille et les tests V207.
+- V207 enregistre cinq horodatages de feux, l'extinction réellement observée, le délai variable, le statut fourni du tour de formation et les timestamps de mouvement des 18 voitures.
+- L'anticipation est signalée uniquement si le mouvement précède strictement l'extinction. Les réactions positives sont conservées sans classement bonne/tardive ; les valeurs absentes ne sont pas imputées.
+- Aucun délai, seuil, bonus, pénalité ou taux d'incident inventé. Aucune procédure de tour de formation prétendue livrée. Tests synthétiques, non calibration F1.
+- Tâche 54 toujours partielle ; avancement global maintenu à **76 %**, delta **+0 point**. Aucun règlement, coefficient, pondération ou calendrier modifié.
+- Prochaine étape : retrouver/faire valider les paramètres numériques historiques de départ, puis seulement coder les classifications et incidents. La tâche 56 reste après la tâche 54.
