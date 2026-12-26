@@ -1115,3 +1115,17 @@ Prochaine étape : contrôler le run V86 50886384825, puis analyser les écarts 
 - Le workflow V201 ne se déclenche pas sur push ; aucun run post-fusion distinct n'est annoncé. La CI PR pré-fusion est la preuve de validation.
 - Avancement global : 76 %, delta +0 point ; tâche 56 partielle ; tâche 57 non démarrée.
 - Suite recommandée : tester un recalage rigide partagé des deux trajectoires d'une même séance, plutôt qu'un alignement indépendant par pilote, afin de ne pas perdre leur position relative. Ce recalage commun reste à vérifier expérimentalement avant toute conclusion.
+
+
+## Reprise tâche 56 — V202 fusionné — 26 décembre 2026
+
+- V202 PR #63 fusionnée par squash sur `main` : commit `dbacd4656139770e42864e32f19f6e2c4968e2d1`.
+- CI pré-fusion sur la tête finale : run `51936903145`, conclusion success ; 5 tests unitaires ; téléchargements V192/V201 vérifiés ; audit complet ; artefact V202 `17907374853`.
+- Couverture : 48 candidats sur les 18 circuits ; 31 comparaisons par alignement partagé, 12 sans centerline V141 et 5 sans tour apparié.
+- Différence latérale absolue médiane au timestamp le plus proche : 0,235 m (max 1,779 m), contre 0,490 m avec l'alignement indépendant V201.
+- RMSE partagée médiane 3,842 m (max 9,118 m), contre 5,478 m pour la RMSE combinée indépendante médiane. Le recalage partagé est meilleur pour les 31 paires, mais l'erreur reste supérieure à l'écart latéral mesuré pour les 31 cas.
+- Les 31 paires restent du même côté de la centerline au point événementiel. Aucun dépassement confirmé ; la preuve latérale reste insuffisante.
+- Aucun seuil, interpolation GPS, règle sportive, coefficient, pondération ou calendrier modifié. `pass_confirmed=false` partout.
+- Le workflow V202 ne se déclenche pas sur push ; aucun run post-fusion distinct n'est revendiqué. La CI PR pré-fusion est la preuve de validation.
+- Avancement global maintenu à 76 %, delta +0 point ; tâche 56 partielle ; tâche 57 non démarrée.
+- Suite : mesurer la distance GPS brute entre les deux voitures aux timestamps strictement communs, puis confronter cette séparation à l'écart longitudinal et à l'incertitude des flux. Ne pas déduire le chevauchement des voitures sans modèle de largeur/longueur validé.
