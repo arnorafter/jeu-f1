@@ -2838,3 +2838,12 @@ Le runner GitHub n'est pas attribué aux deux exécutions PR. La prochaine preuv
 - Travail réalisé dans ce passage : revue des artefacts V197/V195 ; renforcement V198 sur le skew temporel des paires GPS ; intégration V198 à la régression V86 existante pour déclencher une CI applicable à la PR ; PR #59 rendue prête pour revue ; tests et audit réels exécutés avec succès ; résultats V198 documentés dans `V198/README_V198.md` et dans le présent suivi.
 - Avancement global maintenu à **76 %**, delta **+0 point** : le diagnostic de la tâche 56 est amélioré, mais les critères empiriques permettant de confirmer un dépassement ne sont toujours pas établis. Tâche 56 partielle ; tâche 57 non démarrée.
 - Prochaine action : examiner la provenance et le timing des événements de classement face aux flux GPS, puis chercher une preuve latérale indépendante ou une source de positions suffisamment dense. Ne pas promouvoir les 12 désaccords ni les autres candidats automatiquement.
+
+
+## Intégration V198 sur main — 26 décembre 2026, 11h26 Europe/Paris
+
+- PR #59 fusionnée par squash : https://github.com/arnorafter/jeu-f1/pull/59. Commit main : `c270f726d00c14ae012e613cbea3133cd099d66e`.
+- Preuve pré-fusion sur le commit de code/workflow V198 : run V198 `51933897986` success (3 tests unitaires, téléchargement V190/V192, audit, artefact `17906527073`) ; régression V86 `51933898029` success (**337 passed, 1 skipped**) avec l'audit V198 complet.
+- Le suivi append-only et le README V198 ont été fusionnés avec le code et les workflows. Main est maintenant à `c270f726d00c14ae012e613cbea3133cd099d66e`.
+- CI post-fusion main : run V86 `51934165374` déclenché sur le commit fusionné ; statut encore en cours au moment de ce relevé. Ne pas annoncer la validation post-fusion avant sa conclusion.
+- Aucun dépassement confirmé ; tâche 56 partielle ; avancement global 76 %, delta +0 point. Aucune règle sportive ni coefficient modifié.
