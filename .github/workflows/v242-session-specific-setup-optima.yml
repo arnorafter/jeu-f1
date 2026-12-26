@@ -1,0 +1,23 @@
+name: V242 session-specific setup optima
+on:
+  pull_request:
+    paths:
+      - "V242/**"
+      - "V237/**"
+      - ".github/workflows/v242-session-specific-setup-optima.yml"
+  push:
+    paths:
+      - "V242/**"
+      - "V237/**"
+      - ".github/workflows/v242-session-specific-setup-optima.yml"
+  workflow_dispatch:
+jobs:
+  v242-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run V242 session routing and V237 integration tests
+        run: python -m unittest V242.test_session_specific_setup_optima_v242 -v
