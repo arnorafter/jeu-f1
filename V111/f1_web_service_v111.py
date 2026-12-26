@@ -100,6 +100,8 @@ class F1Handler(SimpleHTTPRequestHandler):
                 if length <= 0 or length > 1048576:
                     return self._json(413, {"error": "invalid_request_size"})
                 payload = json.loads(self.rfile.read(length).decode("utf-8"))
+                if not isinstance(payload, dict):
+                    raise ValueError("Race API payload must be a JSON object")
                 from V261.live_race_session_v261 import (
                     ask_race_engineer_v261, queue_player_command_v261,
                     start_live_race_v261,
