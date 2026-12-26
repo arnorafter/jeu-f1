@@ -298,7 +298,8 @@ def audit_lateral_offsets(v192: dict[str, Any], geometry: dict[str, Any]) -> dic
             "exact_common_gps_samples": sum(
                 int(row.get("common_exact_gps_timestamp_count", 0)) for row in event_rows
             ),
-            "centerline_side_relation_counts": {
+            "event_centered_side_relation_counts": centered_counts,
+            "full_lap_side_relation_counts": {
                 "opposite_centerline_sides": all_opposite,
                 "same_centerline_side": all_same,
                 "one_or_both_on_centerline": all_zero,
