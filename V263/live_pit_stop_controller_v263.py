@@ -6,6 +6,7 @@ remain the only time added to the race clock; button waits add no invented time.
 """
 from __future__ import annotations
 
+from dataclasses import replace
 from threading import Event, RLock
 from typing import Any, Mapping
 
@@ -63,7 +64,19 @@ class LivePitStopControllerV263:
     def service_completed(self, event: Mapping[str, Any]) -> None:
         with self._lock:
             self._event = dict(event)
+            # V258's SERVICE_COMPLETED transition resets optional counters and
+            # history to their dataclass defaults; retain this live stop's audit
+            # trail while still using its validated phase transition.
+            prior_stop_presses = self._state.stop_button_presses
+            prior_release_presses = self._state.release_button_presses
+            prior_history = self._state.history
             self._state = pit_interaction_v258(self._state, "SERVICE_COMPLETED")
+            self._state = replace(
+                self._state,
+                stop_button_presses=prior_stop_presses,
+                release_button_presses=prior_release_presses,
+                history=prior_history + ("SERVICE_COMPLETED",),
+            )
             self._state = pit_interaction_v258(self._state, "PITMAN_RELEASE_SIGNAL")
             self._waiting_for = "RELEASE"
             self._action_ready.clear()
