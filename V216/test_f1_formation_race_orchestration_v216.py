@@ -125,7 +125,7 @@ def test_v216_runs_18_car_formation_into_same_physical_state_then_full_race():
     assert all(race_states[cid].race_elapsed_s > 0.0 for cid in IDS)
     assert all(row.lap == 4 and row.progress_laps > 3.0 for row in result.integrated_race.result.final_standings)
     race_rows = {row.car_id: row for row in result.integrated_race.result.final_standings}
-    assert all(race_states[cid].elapsed_s - race_rows[cid].elapsed_s == pytest.approx(FORMATION_S, abs=0.001) for cid in IDS)
+    assert all(race_states[cid].elapsed_s - race_rows[cid].elapsed_s == pytest.approx(formation_states[cid].elapsed_s, abs=0.001) for cid in IDS)
     first_lap_positions = {row.car_id: row.position_before_lap for row in result.integrated_race.result.decisions if row.lap == 1}
     assert first_lap_positions == {cid: i for i, cid in enumerate(IDS, 1)}
     assert result.integration_status == "V91_FORMATION_STATE_TO_V214_V212_TO_V91_RACE_TO_V211_V95"
