@@ -1166,3 +1166,17 @@ Prochaine étape : contrôler le run V86 50886384825, puis analyser les écarts 
 - Aucun seuil, interpolation, calcul GPS supplémentaire, dimension physique ou règle sportive n'est introduit. Le statut `pass_confirmed=false` reste imposé.
 - Avancement global maintenu à 76 %, delta +0 point ; tâche 56 partielle. La livraison ne remplace pas le producteur natif intra-tour, toujours prioritaire à terme.
 - À la prochaine reprise : consulter l'artefact V205, examiner les cinq cas et leur chronologie source ; ne promouvoir aucun dépassement sur ces seuls diagnostics.
+
+
+## Reprise V205 phase de départ — 26 décembre 2026
+
+- La PR #68 est fusionnée sur `main` : commit `c03da0216ca88856464f21fa45645f15fcc40dba`. Le dernier commit de suivi du tableau horaire est `5b057f9922c70134560b6cbba20cb41d9978e5f6`.
+- V205 conserve les cinq inversions V204 et ajoute une expertise de contexte : message SESSION STARTED, chronologie des positions, échantillons voiture, Race Control, arrêts aux stands et correspondances GPS.
+- Résultat : 5 cas, 5 timestamps SESSION STARTED ; décalages min 6,919 s, médiane 8,250 s, max 10,483 s ; 4 correspondances de tours GPS ; aucun dépassement confirmé.
+- Robustesse ajoutée : tri chronologique explicite des lignes source ; test de flux désordonnés. Le README V205 initial a été conservé et le complément ajouté à sa suite.
+- Corrections CI : artefact V204 téléchargé dans un répertoire isolé pour éviter la collision avec le résultat V204 recalculé ; groupe de concurrence du workflow V205 de phase de départ rendu unique.
+- Preuves CI pré-fusion sur le commit de code `e8321527fc06684bd7211c23e077eaa598f9ef99` : V205 phase de départ run 51939204845 (6 tests, audit et artefact réussis) ; V205 forensics run 51939204883 (5 tests, audit et artefact réussis) ; workflow combiné V204/V205 run 51939204804 (tests et artefacts réussis). Les commits suivants jusqu'à la fusion ont uniquement modifié documentation et suivi.
+- Aucune règle sportive, pénalité, coefficient, pondération, calibration ou calendrier n'a été modifié. Avancement global maintenu à 76 %, delta +0 point.
+- État de la tâche 54 selon `SUIVI/TABLEAU_MAITRE_COURSE_54_67.md` : grille de 18 voitures livrée par V187 ; tour de formation, séquence des feux, réaction, envol et incidents restent partiels. Les paramètres numériques et seuils historiques doivent être retrouvés avant tout codage ; aucune valeur ne doit être inventée.
+- La recherche dans les fichiers de spécification actuellement recensés n'a pas fait ressortir les paramètres validés de départ. Le contexte des conversations antérieures consulté pour ces règles n'a pas retourné de décision exploitable.
+- Ordre de reprise : compléter la tâche 54 uniquement à partir des paramètres validés retrouvés ; ne pas créer de timing, seuil de faux départ, pénalité ou aléa par défaut. Ensuite reprendre le producteur natif intra-tour de la tâche 56, sans interpolation ni coefficient non approuvé. Le tableau maître reste la référence pour les dépendances.
