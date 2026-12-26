@@ -1192,3 +1192,13 @@ Prochaine étape : contrôler le run V86 50886384825, puis analyser les écarts 
 - Les équations de force V168 sont conservées. Masse sèche, forces, aérodynamique, commandes et paramètres restent externes ; aucun couple, grip ou freinage n'est inféré depuis V40/V41. Aucune règle sportive, note, coefficient, pondération, calibration ou calendrier modifié.
 - Cette correction fiabilise une liaison carburant/tour mais ne livre pas le producteur natif intra-tour de V86 ; la tâche 56 reste partielle. Avancement global maintenu à 76 %, delta +0 point.
 - Ordre de reprise faisant foi sur main : traiter d'abord la tâche 54 selon le dernier relevé de continuité ; retrouver les paramètres validés de départ avant codage, sans inventer timing, seuil de faux départ, pénalité ou aléa. Reprendre ensuite le producteur natif intra-tour de la tâche 56. La tâche 57 reste non démarrée.
+
+
+## Contrôle tâche 54 — régression globale V187 vérifiée — 26 décembre 2026
+
+- Le workflow V86 dependency regression sur main a été retrouvé et vérifié : run 51934165374, commit testé c270f726d00c14ae012e613cbea3133cd099d66e, conclusion success.
+- Les logs montrent que la commande pytest inclut explicitement V187/test_f1_starting_grid_v187.py. Résultat global : 337 tests passés, 1 ignoré, 37,18 s. La grille de 18 voitures bénéficie donc d'une régression globale verte ; cela ne valide pas les sous-étapes de départ encore absentes.
+- Audit des sources de spécification : le classeur de suivi V69 ne décrit la tâche 54 que comme « formation de grille, envol et incidents possibles » ; aucun temps chiffré de feux, seuil de réaction, seuil de faux départ ou pénalité détaillée n'y est consigné. Les recherches dans le classeur source V25_2 n'ont pas fait apparaître de règle numérique supplémentaire.
+- Les seules règles qualitatives conservées dans la continuité restent : cinq feux, extinction après un délai variable, réaction du joueur, faux départ en cas d'anticipation, envol dégradé si retard. Ne pas ajouter de valeurs par défaut.
+- État tâche 54 : grille V187 testée dans la régression globale ; séquence de départ, tour de formation, réaction, envol et incidents restent partiels. Aucun statut « terminé » et aucun gain de pourcentage.
+- Prochaine action : poursuivre la recherche de la spécification historique des timings/thresholds. Tant qu'elle n'est pas retrouvée, limiter le code à des contrats sans seuils ni pénalités inventés ou attendre validation explicite.
