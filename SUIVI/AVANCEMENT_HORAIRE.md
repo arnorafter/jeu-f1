@@ -2673,3 +2673,15 @@ Le runner GitHub n'est pas attribué aux deux exécutions PR. La prochaine preuv
 - Deux nouveaux runs sur ce commit : `51917802411` (push) et `51917806595` (pull_request). À l'instant du relevé, les deux runners ont passé checkout, setup Python, restauration de l'archive runtime et installation de pytest ; l'étape complète de tests est encore en cours. Aucun succès final n'est revendiqué.
 - PR #47 reste ouverte/en brouillon. Aucun code moteur, règle sportive, coefficient, pondération ou visuel modifié. Tâche 55 non validée ; progression certifiée maintenue à 71 %, delta +0 jusqu'à résultat vert.
 - Suite obligatoire : récupérer les conclusions et logs des deux runs 51917802411/51917806595 ; corriger uniquement tout échec reproductible, relancer jusqu'à V127 70×18 et régression V86 vertes. Ne pas fusionner ni démarrer les tâches dépendantes avant ces preuves.
+
+
+## Validation réussie du test 70 tours × 18 voitures — 26 décembre 2026, 08h51 Europe/Paris
+
+- Sur le commit PR `431f6dc27d95132e0cf5943c1dc0eca38529001a`, les deux exécutions complètes de la régression V86 ont terminé en succès :
+  - push : [run 51917802411](https://github.com/arnorafter/jeu-f1/actions/runs/51917802411), **333 tests réussis, 1 ignoré, 0 échec**, 43,16 s ;
+  - pull_request : [run 51917806595](https://github.com/arnorafter/jeu-f1/actions/runs/51917806595), **333 tests réussis, 1 ignoré, 0 échec**, 43,09 s.
+- Le scénario d'acceptation V127 70 tours × 18 voitures fait partie de la commande pytest V86 et passe dans les deux exécutions. Il vérifie 70 contextes, 18 voitures, 1 260 lignes physiques et décisions, 18 arrêts au tour 35, les snapshots inter-tours et la cohérence de l'état Safety Car avec la physique. Un autre test V127 vérifie également une activation Safety Car sur un scénario court.
+- L'échec initial du run `51747870651` était une assertion trop stricte sur les tours complétés à l'horloge d'arrivée du leader ; correction limitée au test. Aucun code moteur, aucune règle sportive, aucun coefficient ou pondération n'a été changé pour obtenir le vert.
+- PR #47 demeure ouverte/en brouillon, tête `431f6dc27d95132e0cf5943c1dc0eca38529001a`, non fusionnée. Le diff reste limité aux deux fichiers V127 ; la branche est en avance de 16 commits et en retard de 57 commits documentaires sur main, sans autre fichier de code dans le diff. Le code de la PR n'est donc pas encore intégré à main.
+- Tâche 55 : test d'intégration accepté sur la branche PR, intégration main en attente. Progression globale maintenue à 71 %, delta +0 point tant que le code n'est pas intégré et que l'état main n'est pas revérifié.
+- Aucune tâche 54 ou 56–67 n'est démarrée dans ce cycle. Aucune fusion n'est effectuée. Prochaine étape avant tout développement dépendant : décider l'intégration de PR #47, puis vérifier le run déclenché sur main. Ne pas présenter ces tests synthétiques comme la validation des politiques de production d'incidents/Safety Car (tâche 59) ni de toutes les mécaniques 54–67.
