@@ -1,6 +1,12 @@
 name: V125 historical Safety Car engine bridge
 
 on:
+  pull_request:
+    paths:
+      - "V125/**"
+      - "V91/**"
+      - "V215/**"
+      - ".github/workflows/v125-safety-car-engine-bridge.yml"
   push:
     branches: [main]
     paths:
@@ -35,7 +41,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: main
+          ref: ${{ github.event.pull_request.head.sha || 'main' }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
