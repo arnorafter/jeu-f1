@@ -1,5 +1,11 @@
 name: V127 incident-driven season bridge
 on:
+  pull_request:
+    paths:
+      - "V127/**"
+      - "V91/**"
+      - "V215/**"
+      - ".github/workflows/v127-incident-season-bridge.yml"
   push:
     branches: [main]
     paths:
@@ -26,7 +32,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: main
+          ref: ${{ github.event.pull_request.head.sha || 'main' }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
