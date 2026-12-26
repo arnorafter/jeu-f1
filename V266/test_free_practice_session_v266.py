@@ -91,6 +91,13 @@ class FreePracticeSessionV266Tests(unittest.TestCase):
             urlopen(request)
         self.assertEqual(caught.exception.code, 400)
 
+    def test_all_four_fuel_percentages_are_accepted(self):
+        for fuel in (10, 25, 50, 100):
+            selected = choices()
+            selected[0]["fuel_percent"] = fuel
+            with self.subTest(fuel=fuel):
+                self.assertEqual(validate_practice_sessions_v266(selected)["sessions"][0]["fuel_percent"], fuel)
+
     def test_three_sessions_accept_approved_choices(self):
         result = validate_practice_sessions_v266(choices())
         self.assertEqual(result["session_count"], 3)
@@ -115,7 +122,7 @@ class FreePracticeSessionV266Tests(unittest.TestCase):
                 validate_practice_sessions_v266(invalid)
 
     def test_public_classification_is_complete_sorted_and_keeps_no_time(self):
-        result = build_public_practice_classification_v266(rows(), 2)
+        result = build_public_practice_classification_v266(list(reversed(rows())), 2)
         classification = result["classification"]
         self.assertEqual(len(classification), 18)
         self.assertEqual([x["position"] for x in classification], list(range(1, 19)))
