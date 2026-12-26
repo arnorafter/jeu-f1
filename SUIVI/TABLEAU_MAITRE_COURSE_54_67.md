@@ -320,3 +320,16 @@ Les versions V198, V199 et V200 ajoutent des diagnostics sur les flux historique
 - CI V200 pré-fusion : run 51935454018 success, 5 tests unitaires, artefact 17907630182. PR #61 fusionnée sur main, commit 87da429f45c740643524bf2233bd13c1410da894.
 - Ces audits ne fournissent pas de position latérale fiable ni de preuve suffisante pour confirmer un dépassement. Aucun candidat n'est promu ; aucun coefficient/règle sportive modifié.
 - Statut tâche 56 inchangé : partiel. Le producteur natif de snapshots intra-tour V86/V101 reste le chantier structurant ; il doit s'appuyer sur des règles déjà approuvées et une télémétrie synchronisée, sans interpolation ni coefficient inventé.
+
+
+## Complément tâche 56 — V201 — 26 décembre 2026
+
+V201 ajoute le diagnostic des offsets latéraux signés sur les 31 événements comparables. L'audit conserve les 48 candidats et les 18 circuits ; 12 événements n'ont pas de centerline V141 et 5 n'ont pas de tour apparié. Les 31 événements exploitables totalisent 11 773 timestamps GPS communs.
+
+À l'échantillon GPS commun le plus proche du timestamp candidat, les 31 paires se trouvent du même côté de la centerline. La différence latérale absolue médiane est 0,490 m (maximum 1,996 m), alors que la RMSE combinée des deux alignements indépendants est médiane 5,478 m et supérieure à cette différence pour chacun des 31 événements. Ce diagnostic ne permet donc pas d'établir la position côte à côte. Les 3 012 timestamps de signes latéraux opposés sur le tour complet ne sont pas des preuves contemporaines de l'événement.
+
+- PR #62 fusionnée sur main, commit `c9f0d48ecc06a7446e844022606f4a00cf7ff2c0`.
+- CI PR run `51936297270` success ; 5 tests unitaires ; artefact V201 `17906394826`.
+- Aucun dépassement confirmé ; aucune interpolation, seuil, règle sportive ou coefficient modifié.
+- Avancement global maintenu à 76 %, delta +0 point ; tâche 56 partielle.
+- Piste suivante : tester un alignement rigide commun aux deux pilotes d'une même séance, pour préserver leur position relative et réduire les erreurs de recalage indépendant.
