@@ -82,7 +82,7 @@ def simulate_formation_lap_v212(
     for i in range(1, 18):
         progress[i] = progress[i - 1] - gaps[i - 1]
 
-    finish_times: dict[str, float] = {}
+    finish_targets = [start + track for start in progress]\n    finish_times: dict[str, float] = {}
     elapsed = 0.0
     step_index = 0
     while len(finish_times) < 18:
@@ -101,8 +101,8 @@ def simulate_formation_lap_v212(
         next_elapsed = elapsed + dt
 
         for i, car_id in enumerate(order):
-            if car_id not in finish_times and previous[i] < track <= progress[i]:
-                fraction = (track - previous[i]) / (progress[i] - previous[i])
+            if car_id not in finish_times and previous[i] < finish_targets[i] <= progress[i]:
+                fraction = (finish_targets[i] - previous[i]) / (progress[i] - previous[i])
                 finish_times[car_id] = elapsed + fraction * dt
 
         elapsed = next_elapsed
