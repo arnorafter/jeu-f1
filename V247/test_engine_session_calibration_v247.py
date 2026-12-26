@@ -87,7 +87,7 @@ class EngineSessionCalibrationV247Tests(unittest.TestCase):
         )
         self.assertEqual(
             self.payload["calibration_rule"],
-            "For each GP and weather: engine_race_mode retains its V238/V239/V240 target in RACE and is 7 points lower in QUALIFYING; engine_qualifying_mode retains its source target in QUALIFYING and is 7 points lower in RACE.",
+            "For each GP and weather: engine_race_mode retains its V248/V249/V250 target in RACE and is 7 points lower in QUALIFYING; engine_qualifying_mode retains its source target in QUALIFYING and is 7 points lower in RACE.",
         )
 
 
