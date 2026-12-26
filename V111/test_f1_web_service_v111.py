@@ -94,6 +94,8 @@ class V111WebServiceTests(unittest.TestCase):
             self.assertIn("Enregistrer ma configuration", html)
             self.assertIn("Benetton", html)
             self.assertIn("api/new-game/roster", html)
+            self.assertIn("api/new-game/setup-optima-status", html)
+            self.assertIn('id="setupOptimaStatus"', html)
             self.assertIn("api/new-game/circuits", html)
             self.assertIn("api/new-game/car-potential", html)
             self.assertIn("api/new-game/base-chrono-detailed", html)
