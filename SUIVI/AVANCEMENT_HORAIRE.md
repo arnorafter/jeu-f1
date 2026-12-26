@@ -3322,3 +3322,11 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Aucun coefficient, règle, barème, historique ou paramètre figé n'a été changé. Avancement global maintenu à **76 %**, delta **+0 pt** : référentiels météo fusionnés et testés sur PR, intégration fonctionnelle à poursuivre.
 
 | 26/12/2026 20h16 | 76 % | +0 pt | V239/V240 fusionnées, PR #105, CI PR 6/6 ; CI post-fusion en cours |
+
+
+
+## Confirmation post-fusion V239/V240 — 26 décembre 2026
+
+- Le workflow post-fusion sur `main` [run 51995600251](https://github.com/arnorafter/jeu-f1/actions/runs/51995600251) est terminé avec succès : **6 tests réussis, 0 échec**.
+- Les fichiers V239/V240 et leur workflow dédié sont bien présents sur `main`. Les tests couvrent les 18 × 8 cibles, la progression d'appui entre sec/humide/détrempé, l'évolution annuelle 2–8 points et l'immuabilité des saisons antérieures.
+- Le cumul reste **76 %**, delta **+0 pt** : le référentiel météo est désormais livré et validé, mais les cibles qualification/course et le raccordement aux essais libres restent à terminer.
