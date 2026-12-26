@@ -1180,3 +1180,15 @@ Prochaine étape : contrôler le run V86 50886384825, puis analyser les écarts 
 - État de la tâche 54 selon `SUIVI/TABLEAU_MAITRE_COURSE_54_67.md` : grille de 18 voitures livrée par V187 ; tour de formation, séquence des feux, réaction, envol et incidents restent partiels. Les paramètres numériques et seuils historiques doivent être retrouvés avant tout codage ; aucune valeur ne doit être inventée.
 - La recherche dans les fichiers de spécification actuellement recensés n'a pas fait ressortir les paramètres validés de départ. Le contexte des conversations antérieures consulté pour ces règles n'a pas retourné de décision exploitable.
 - Ordre de reprise : compléter la tâche 54 uniquement à partir des paramètres validés retrouvés ; ne pas créer de timing, seuil de faux départ, pénalité ou aléa par défaut. Ensuite reprendre le producteur natif intra-tour de la tâche 56, sans interpolation ni coefficient non approuvé. Le tableau maître reste la référence pour les dépendances.
+
+
+## Reprise après V205 — V206 fusionné — 26 décembre 2026
+
+- Main vérifiée : 4b3ff2ad6a7b145857828e917c9e085820c3d7c1. V205 phase de départ PR #68 est fusionnée (commit c03da0216ca88856464f21fa45645f15fcc40dba).
+- V206 PR #69 fusionnée par squash : commit 4b3ff2ad6a7b145857828e917c9e085820c3d7c1.
+- V206 corrige de façon additive l'affectation du carburant dans les frames à pas de temps : un timestamp commun porte désormais un numéro de tour par voiture, et le carburant est lu depuis la ligne exacte (car_id, lap) du ledger V86. V168 n'est pas modifié.
+- Garde-fous V206 : exactement 18 voitures, affectation et commandes complètes, tours entiers dans la course, tours par voiture monotones, ligne de ledger présente, horloge strictement croissante et pas de temps constant.
+- CI PR V206 : run 51939709094, conclusion success ; 22 tests réussis (6 V206, 4 V168, 12 V86). C'est la preuve pré-fusion ; aucun run post-fusion distinct n'est revendiqué.
+- Les équations de force V168 sont conservées. Masse sèche, forces, aérodynamique, commandes et paramètres restent externes ; aucun couple, grip ou freinage n'est inféré depuis V40/V41. Aucune règle sportive, note, coefficient, pondération, calibration ou calendrier modifié.
+- Cette correction fiabilise une liaison carburant/tour mais ne livre pas le producteur natif intra-tour de V86 ; la tâche 56 reste partielle. Avancement global maintenu à 76 %, delta +0 point.
+- Ordre de reprise faisant foi sur main : traiter d'abord la tâche 54 selon le dernier relevé de continuité ; retrouver les paramètres validés de départ avant codage, sans inventer timing, seuil de faux départ, pénalité ou aléa. Reprendre ensuite le producteur natif intra-tour de la tâche 56. La tâche 57 reste non démarrée.
