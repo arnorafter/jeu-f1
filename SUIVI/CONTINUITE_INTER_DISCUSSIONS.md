@@ -1224,3 +1224,11 @@ Prochaine étape : contrôler le run V86 50886384825, puis analyser les écarts 
 - Les premiers runs CI ont révélé puis permis de corriger : import de module erroné, import du type de slot absent, puis assertion de message trop stricte. Les trois échecs sont documentés dans le tableau de bord. Le dernier commit de branche est `66e7a634e2627a5d1d87923d473500c668e2a64b` ; aucun résultat vert sur cette tête n'est encore disponible.
 - PR #70 reste ouverte/non fusionnée. Main n'a pas reçu le code V207. Avancement fonctionnel certifié inchangé : 76 %, delta +0 point.
 - Prochaine étape : obtenir et vérifier une exécution verte des 23 tests V207+V187 sur la tête courante de la PR ; si elle réussit, fusionner. Ensuite reprendre la recherche des paramètres historiques de départ. Ne pas inventer timing, réaction, seuil, pénalité ni aléa.
+
+
+### Rectificatif append-only — synchronisation V207 — 26 décembre 2026
+
+- Le dépôt contenait déjà V207 sur main au commit `c52f01a5caa8101b073b82c094ea79b44acf822a`, PR #71 fusionnée, CI run `51940241954` success (16 tests). Cette livraison est l'enregistreur d'événements de départ, et non le validateur de grille dupliqué.
+- La PR #70 créée lors de cette reprise a été fermée sans fusion après détection du doublon. Aucun code de cette PR n'est dans main.
+- La dernière entrée provisoire « Reprise V207 » et son relevé V207 candidat doivent être lus avec ce rectificatif ; ils ne décrivent pas l'état final du dépôt.
+- La prochaine version libre est V208. Cible technique proposée : durcir la validation des horodatages fournis à l'enregistreur V207 (types numériques stricts, booléens/chaînes/valeurs non finies refusés), sans ajouter de seuils, délais par défaut, pénalités ou règles sportives.
