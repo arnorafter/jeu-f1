@@ -3103,3 +3103,17 @@ V210 détecte le faux départ et calcule une pénalité de 5,0 secondes par voit
 - V211 applique exactement +5,0 s au temps final des voitures signalées en faux départ, recalcule l'ordre et les écarts, puis appelle le classement V95 inchangé. Le barème 10/6/4/3/2/1 et le partage en cas d'égalité restent inchangés. Les traces tour par tour et le ledger physique restent inchangés.
 - Limite : V211 est un pont de classification pour un résultat V93 déjà simulé. Il n'orchestre pas encore la séquence V210 dans V103 ; le tour de formation n'est toujours pas simulé physiquement dans la boucle de course. Les flux V161/V167 ne sont pas une physique causalement synchronisée avec V86/V91 et ne sont pas utilisés comme substitut.
 - Tâche 54 toujours **partielle**. Avancement global conservé à **76 %**, delta **+0 point**. Aucun autre bloc démarré ; tâche 56 après clôture de la tâche 54.
+
+
+
+## Livraison V212 — noyau cinématique du tour de formation — 26 décembre 2026
+
+- PR [#76](https://github.com/arnorafter/jeu-f1/pull/76) fusionnée par squash sur `main` : commit [fe61e0efbfd68ddaa321b3af351a1f3f7e7e6daa](https://github.com/arnorafter/jeu-f1/commit/fe61e0efbfd68ddaa321b3af351a1f3f7e7e6daa).
+- Fichiers présents sur `main` : `V212/f1_formation_lap_kinematics_v212.py`, tests, README et workflow `.github/workflows/v212-formation-lap-kinematics.yml`.
+- CI de la PR [run 51944100509](https://github.com/arnorafter/jeu-f1/actions/runs/51944100509) : success, **9 tests passés**. Le contrôle initial avait détecté une erreur de syntaxe ; elle a été corrigée, puis la tête finale de PR a passé les 9 tests.
+- V212 simule la progression cinématique d'un tour pour exactement 18 voitures, avec ordre de grille conservé, 17 écarts adjacents explicitement fournis, vitesses échantillonnées par voiture, pas de temps et durée maximale explicites. Le poursuivant ne peut pas dépasser son prédécesseur. Les temps de franchissement sont interpolés dans le pas de temps.
+- Chaque voiture parcourt une longueur de circuit complète depuis son emplacement de grille. Aucun espacement, vitesse, longueur de circuit, consommation, réglage ou paramètre sportif n'est inventé : ces valeurs sont des entrées obligatoires.
+- **Limite majeure conservée honnêtement :** V212 est un noyau cinématique isolé. Il n'est pas encore raccordé à l'état interne ni à la boucle historique V86/V91/V103, et ne transmet donc pas encore le carburant, les pneus ou l'état moteur au départ V210. La tâche 54 n'est pas clôturée.
+- V210, V211, V95 et les moteurs historiques restent inchangés. Aucun autre bloc démarré ; tâche 56 reste après clôture de la tâche 54.
+- Avancement global maintenu à **76 %**, delta **+0 point** : livraison technique utile, mais pas encore intégration complète du tour de formation dans la course réelle.
+- Prochaine étape : construire l'adaptateur entre le modèle de véhicule du moteur de course et V212, en identifiant les vrais champs d'état à préserver et sans substituer de paramètres arbitraires. Vérifier ensuite une course complète avant de clore la tâche 54.
