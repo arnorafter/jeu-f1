@@ -228,6 +228,52 @@ class V127IncidentPhysicalContextTests(unittest.TestCase):
             )
 
 
+    def test_finish_order_prioritizes_laps_over_crossing_time(self):
+        # CAR-03 crosses the line for lap 69 before CAR-02 crosses for lap 70.
+        # CAR-03 must still be classified behind CAR-02 because it completed
+        # fewer laps when the finish phase was complete.
+        cars = grid()
+        base_times = {
+            "CAR-01": 70.0,
+            "CAR-02": 70.8,
+            "CAR-03": 71.2,
+            "CAR-04": 72.4,
+        }
+        cars = tuple(
+            replace(car, base_lap_time_s=base_times.get(car.car_id, 75.0),
+                    initial_fuel_kg=500.0)
+            for car in cars
+        )
+        cfg = replace(
+            config(cars),
+            race_laps=70,
+            pit_plans=tuple(PitPlanV91(35, car.car_id, "Soft") for car in cars),
+        )
+        result = run_incident_driven_race_v127(
+            cars, cfg,
+            incident_source=lambda context: (),
+            safety_car_policy=lambda context: SafetyCarDecisionV127(
+                False, "explicit-finish-order-test"
+            ),
+        )
+
+        standings = result.race.final_standings
+        by_id = {row.car_id: row for row in standings}
+        self.assertEqual(len(standings), 18)
+        self.assertEqual(by_id["CAR-01"].completed_laps, 70)
+        self.assertEqual(by_id["CAR-02"].completed_laps, 70)
+        self.assertEqual(by_id["CAR-03"].completed_laps, 69)
+        self.assertEqual(by_id["CAR-04"].completed_laps, 68)
+        self.assertLess(by_id["CAR-03"].elapsed_s, by_id["CAR-02"].elapsed_s)
+        self.assertLess(by_id["CAR-02"].position, by_id["CAR-03"].position)
+        self.assertLess(by_id["CAR-03"].position, by_id["CAR-04"].position)
+        completed = [row.completed_laps for row in standings]
+        self.assertEqual(completed, sorted(completed, reverse=True))
+        for lap_count in set(completed):
+            same_lap = [row.elapsed_s for row in standings
+                        if row.completed_laps == lap_count]
+            self.assertEqual(same_lap, sorted(same_lap))
+
     def test_seventy_lap_18_car_loop_keeps_context_and_physics_synchronized(self):
         # Synthetic integration acceptance: this checks loop depth and data
         # hand-off only; it does not define incident probabilities or race rules.
