@@ -13,7 +13,7 @@ from V244.setup_optima_snapshot_adapter_v244 import (
 )
 
 ROOT = Path(__file__).resolve().parents[1]
-CALIBRATION = ROOT / "V244" / "engine_session_targets_2027.json"
+CALIBRATION = ROOT / "V251" / "engine_session_targets_2027.json"
 WEATHERS = ("DRY", "WET", "SOAKED")
 
 
