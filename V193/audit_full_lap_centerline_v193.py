@@ -8,6 +8,7 @@ for circuits with a checked-in centerline; missing geometry remains explicit.
 
 import argparse
 import json
+from datetime import datetime
 from pathlib import Path
 from typing import Any
 
@@ -191,7 +192,7 @@ def audit_full_lap_geometry(v192: dict[str, Any], geometry: dict[str, Any]) -> d
             rows = item["location_samples"]
             gps_raw = np.asarray([[float(row["x"]), float(row["y"])] for row in rows], dtype=float)
             gps_m = gps_raw * GPS_COORDINATE_SCALE_TO_METERS
-            timestamps = [str(row["date"]) for row in rows]
+            timestamps = [datetime.fromisoformat(str(row["date"]).replace("Z", "+00:00")) for row in rows]
             ordered = timestamps == sorted(timestamps)
             if not ordered:
                 raise ValueError(f"Unordered GPS timestamps for {target}, driver {item['driver_number']}")
