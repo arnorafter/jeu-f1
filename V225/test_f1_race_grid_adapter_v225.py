@@ -2,8 +2,13 @@
 import unittest
 
 from V114.f1_new_game_setup_v114 import OFFICIAL_TEAMS
+from f1_race_physics_v40 import CircuitProfile, Weather
+from V91.f1_integrated_race_engine_v91 import RaceConfigV91
 from V224.f1_vehicle_input_contract_v224 import build_vehicle_input_contract_v224
-from V225.f1_race_grid_adapter_v225 import build_v91_race_grid_v225
+from V225.f1_race_grid_adapter_v225 import (
+    build_v91_race_grid_v225,
+    simulate_official_grid_v225,
+)
 
 
 def explicit_test_inputs():
@@ -64,6 +69,22 @@ class V225RaceGridAdapterTests(unittest.TestCase):
         cars = build_v91_race_grid_v225(explicit_test_inputs())
         self.assertTrue(all(car.crew_skill == 70 for car in cars))
         self.assertTrue(all(car.pace_variation_s == 0.0 for car in cars))
+
+
+    def test_runs_all_18_official_drivers_through_real_v91_race_engine(self):
+        # Synthetic race settings validate integration only; they are not game calibration.
+        config = RaceConfigV91(
+            race_laps=2,
+            circuit=CircuitProfile("Synthetic integration circuit", 5.0),
+            weather=Weather(air_temp_c=22.0, track_temp_c=30.0),
+            require_two_slick_compounds=False,
+            seed=20261226,
+        )
+        result = simulate_official_grid_v225(explicit_test_inputs(), config)
+        self.assertEqual(len(result.final_standings), 18)
+        self.assertEqual(len(result.lap_standings), 36)
+        self.assertEqual({row.car_id for row in result.final_standings}, set(explicit_test_inputs()))
+        self.assertEqual({row.position for row in result.final_standings}, set(range(1, 19)))
 
 
 if __name__ == "__main__":
