@@ -5,18 +5,26 @@ on:
       - "V91/**"
       - "V93/**"
       - "V95/**"
+      - "V187/**"
+      - "V207/**"
+      - "V208/**"
       - "V209/**"
       - "V210/**"
       - "V211/**"
+      - "F1_Race_Physics_V57_research_package.zip"
       - ".github/workflows/v211-start-penalty-classification.yml"
   push:
     paths:
       - "V91/**"
       - "V93/**"
       - "V95/**"
+      - "V187/**"
+      - "V207/**"
+      - "V208/**"
       - "V209/**"
       - "V210/**"
       - "V211/**"
+      - "F1_Race_Physics_V57_research_package.zip"
       - ".github/workflows/v211-start-penalty-classification.yml"
   workflow_dispatch:
 jobs:
@@ -27,10 +35,28 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install pytest
-        run: python -m pip install pytest
+      - name: Restore historical runtime modules from committed source archive
+        run: |
+          mkdir -p runtime
+          python - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+          archive = Path("F1_Race_Physics_V57_research_package.zip")
+          required = {"f1_driver_ai_v51.py","f1_race_field_v50.py","f1_race_physics_v40.py","f1_engine_reliability_v41.py","f1_integrated_physics_v41.py","f1_official_driver_roster_v53.py","V53_official_driver_roster.csv"}
+          with ZipFile(archive) as source:
+              damaged = source.testzip()
+              if damaged: raise SystemExit(f"Corrupt source archive member: {damaged}")
+              members = {Path(name).name:name for name in source.namelist()}
+              missing = sorted(required-members.keys())
+              if missing: raise SystemExit(f"Missing historical runtime modules: {missing}")
+              for name in sorted(required):
+                  (Path("runtime")/name).write_bytes(source.read(members[name]))
+          PY
+          cp runtime/V53_official_driver_roster.csv V91/V53_official_driver_roster.csv
+      - name: Install test runner and runtime dependencies
+        run: python -m pip install pytest numpy scipy
       - name: Test V95, V210 and V211
         env:
-          PYTHONPATH: V91:V92:V93:V94:V95:V207:V208:V209:V210:V211:runtime
+          PYTHONPATH: runtime:V91:V92:V93:V94:V95:V187:V207:V208:V209:V210:V211
         run: |
-          python -m pytest -q V95/test_f1_race_classification_v95.py V210/test_f1_start_procedure_v210.py V211/test_f1_start_penalty_classification_v211.py
+          python -m pytest -q V95/test_f1_race_classification_v95.py V187/test_f1_starting_grid_v187.py V209/test_f1_start_movement_order_v209.py V210/test_f1_start_procedure_v210.py V211/test_f1_start_penalty_classification_v211.py
