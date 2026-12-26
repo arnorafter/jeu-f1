@@ -59,12 +59,7 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
         self.assertEqual(state["snapshot"]["pit_interaction"]["waiting_for"], "RELEASE")
         press_pit_action_v263(sid, "RELEASE")
 
-        deadline = time.time() + 8
-        state = get_live_race_v261(sid)
-        while state["status"] in ("starting", "running") and time.time() < deadline:
-            time.sleep(0.03)
-            state = get_live_race_v261(sid)
-        self.assertEqual(state["status"], "completed", state["error"])
+        state = self.wait_for_finish(sid)
         self.assertEqual(len(state["final_classification"]), 18)
         self.assertEqual(state["snapshot"]["lap"], state["race_laps"])
         self.assertFalse(state["snapshot"]["future_information_used"])
