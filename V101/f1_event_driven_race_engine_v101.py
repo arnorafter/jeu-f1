@@ -452,7 +452,9 @@ def simulate_event_driven_race_v101(
             raise RuntimeError(f"No finish-line crossing recorded after leader finish for {car.car_id}")
         finish_records.append((car, finish_index, st.finish_snapshots[finish_index]))
 
-    finish_records.sort(key=lambda item: (item[2].elapsed_s, item[0].car_id))
+    # Race classification is grouped by completed laps first. Only drivers
+    # on the same lap are ordered by their actual finish-line crossing time.
+    finish_records.sort(key=lambda item: (-(item[1] + 1), item[2].elapsed_s, item[0].car_id))
     from f1_engine_reliability_v41 import weighted_engine_health
     final_rows = []
     for position, (car, finish_index, snapshot) in enumerate(finish_records, 1):
