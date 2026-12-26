@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 
 from f1_driver_ai_v51 import DriverProfileV51
-from f1_integrated_race_engine_v91 import RaceCarV91, RaceConfigV91
+from f1_integrated_race_engine_v91 import RaceCarV91, RaceConfigV91, PitPlanV91
 from f1_race_physics_v40 import CircuitProfile, Weather
 from f1_event_driven_race_engine_v101 import simulate_event_driven_race_v101
 
@@ -69,8 +69,18 @@ class LiveLapControlV260Tests(unittest.TestCase):
         result = simulate_event_driven_race_v101(
             cars, config, lap_control_source=control
         )
+        baseline = simulate_event_driven_race_v101(cars, config)
         self.assertEqual(observed_calls[0], (1, ()))
         self.assertEqual(len(result.final_standings), 18)
+        controlled_fuel = next(
+            row.fuel_after_kg for row in result.physics_ledger
+            if row.car_id == "CAR-01" and row.lap == 1
+        )
+        baseline_fuel = next(
+            row.fuel_after_kg for row in baseline.physics_ledger
+            if row.car_id == "CAR-01" and row.lap == 1
+        )
+        self.assertLess(controlled_fuel, baseline_fuel)
 
     def test_callback_cannot_receive_future_lap_observations(self):
         cars, config = build_race()
@@ -104,6 +114,20 @@ class LiveLapControlV260Tests(unittest.TestCase):
             simulate_event_driven_race_v101(
                 cars, config,
                 lap_control_source=lambda *args: {"future_weather": "sunny"},
+            )
+        cars, config = build_race()
+        config = RaceConfigV91(
+            race_laps=config.race_laps, circuit=config.circuit, weather=config.weather,
+            pit_lane_loss_s=config.pit_lane_loss_s,
+            pit_plans=(PitPlanV91(2, "CAR-01", "Soft"),),
+            require_two_slick_compounds=False, seed=config.seed,
+        )
+        with self.assertRaises(ValueError):
+            simulate_event_driven_race_v101(
+                cars, config,
+                lap_control_source=lambda lap, *args: (
+                    {"pit_compounds": {"CAR-01": "Hard"}} if lap == 2 else {}
+                ),
             )
 
 
