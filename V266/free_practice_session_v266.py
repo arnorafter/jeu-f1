@@ -12,6 +12,7 @@ from typing import Any
 VERSION = "V266"
 FUEL_PERCENTAGES = (10, 25, 50, 100)
 PROGRAMMES = ("race", "qualifying")
+TECHNICAL_PROGRAMS = ("aerodynamics", "mechanical_grip", "braking", "speed_traction")
 TYRE_COMPOUNDS = ("soft", "medium", "hard", "intermediate", "wet")
 
 
@@ -29,11 +30,14 @@ def validate_practice_sessions_v266(sessions: Any) -> dict[str, Any]:
         session = item.get("session")
         programme = item.get("programme")
         fuel = item.get("fuel_percent")
+        technical_program = item.get("technical_program")
         tyre = item.get("tyre_compound")
         if type(session) is not int or session != expected:
             raise FreePracticeSessionError("sessions must be numbered 1, 2 and 3 in order")
         if programme not in PROGRAMMES:
             raise FreePracticeSessionError("programme must be race or qualifying")
+        if technical_program not in TECHNICAL_PROGRAMS:
+            raise FreePracticeSessionError("unknown technical programme")
         if type(fuel) is not int or fuel not in FUEL_PERCENTAGES:
             raise FreePracticeSessionError("fuel_percent must be 10, 25, 50 or 100")
         if tyre not in TYRE_COMPOUNDS:
@@ -41,6 +45,7 @@ def validate_practice_sessions_v266(sessions: Any) -> dict[str, Any]:
         normalized.append({
             "session": session,
             "programme": programme,
+            "technical_program": technical_program,
             "fuel_percent": fuel,
             "tyre_compound": tyre,
         })
@@ -48,7 +53,7 @@ def validate_practice_sessions_v266(sessions: Any) -> dict[str, Any]:
         "version": VERSION,
         "session_count": 3,
         "sessions": normalized,
-        "private_fields": ["programme", "fuel_percent"],
+        "private_fields": ["programme", "technical_program", "fuel_percent"],
         "public_choice_fields": ["session", "tyre_compound"],
         "lap_time_effect": "not_calibrated_not_applied",
         "ready_for_timing_engine": True,
@@ -104,7 +109,7 @@ def build_public_practice_classification_v266(rows: Any, session: Any) -> dict[s
 
 
 __all__ = [
-    "VERSION", "FUEL_PERCENTAGES", "PROGRAMMES", "TYRE_COMPOUNDS",
+    "VERSION", "FUEL_PERCENTAGES", "PROGRAMMES", "TECHNICAL_PROGRAMS", "TYRE_COMPOUNDS",
     "FreePracticeSessionError", "validate_practice_sessions_v266",
     "build_public_practice_classification_v266",
 ]
