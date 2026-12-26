@@ -73,8 +73,8 @@ _ROUND_FIELDS = (
     },
     {
         "key": "seed", "label": "Graine de simulation",
-        "status": "auto_assignable", "source": "Identifiant de saison à générer au lancement",
-        "detail": "Paramètre technique déterministe, générable sans modifier les règles sportives.",
+        "status": "auto_assignable", "source": "V265 — graines déterministes par saison et par GP",
+        "detail": "POST /api/new-game/seeds génère les 18 graines depuis le nom de saison ; toute graine fournie est conservée.",
     },
     {
         "key": "pit_plans", "label": "Stratégie d'arrêts et composés",
