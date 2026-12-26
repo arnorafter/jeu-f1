@@ -5,10 +5,10 @@
 V214 compose trois contrats existants sans les réécrire :
 
 1. **V161** fournit les échantillons de vitesse synchronisés des 18 voitures sur une horloge explicite.
-2. **V212** consomme ces échantillons, les 17 espacements réels fournis, la longueur du circuit et la durée maximale pour simuler un tour complet en conservant l'ordre de grille.
+2. **V212** consomme ces échantillons, les 17 espacements réels fournis, la longueur du circuit faisant autorité et la durée maximale pour simuler un tour complet en conservant l'ordre de grille.
 3. **V210** n'évalue le départ arrêté qu'après réussite du tour V212. Il conserve les cinq feux rouges, la temporisation validée, les catégories de réaction et la pénalité approuvée de 5 secondes en cas de faux départ.
 
-Les identifiants, l'ordre de grille, la couverture des 18 voitures, la longueur du circuit, la cadence et les vitesses sont contrôlés strictement. Aucune valeur manquante n'est remplacée par une valeur inventée.
+Les identifiants, l'ordre de grille, la couverture des 18 voitures, la longueur du circuit fournie séparément du profil V161, la cadence et les vitesses sont contrôlées strictement. Aucune valeur manquante n'est remplacée par une valeur inventée.
 
 ## Limite importante — physique V91
 
