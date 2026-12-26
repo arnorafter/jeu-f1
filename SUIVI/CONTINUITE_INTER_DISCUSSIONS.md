@@ -1213,3 +1213,14 @@ Prochaine étape : contrôler le run V86 50886384825, puis analyser les écarts 
 - Aucun délai minimal/maximal, seuil de réaction, seuil d'envol tardif, bonus, pénalité ou probabilité d'incident n'est inventé. Aucune procédure de tour de formation n'est simulée. Fixtures synthétiques uniquement.
 - Tâche 54 progresse techniquement mais reste partielle : V187 grille et V207 journal d'événements livrés ; la simulation de formation, l'interprétation de la réaction, l'envol tardif et les incidents attendent la spécification validée. Avancement global maintenu à 76 %, delta +0 point.
 - Suite : retrouver ou faire valider les valeurs de timing/réaction/pénalité avant de coder la classification. Ensuite poursuivre les sous-étapes de départ, puis reprendre la tâche 56. La tâche 57 reste non démarrée.
+
+
+## Reprise V207 — 26 décembre 2026
+
+- Relecture de la continuité, du tableau maître 54–67, du suivi horaire, de la tête de main et des derniers commits avant toute écriture.
+- État réel de main à la reprise : `7da4e0ab8c2fa1ef505887b42c887957219b940d`, puis commits de suivi concurrents apparus pendant la reprise ; tête vérifiée avant le relevé V207 : `bc2365cf913d2ec8ac48e521c374bc406a28caca`.
+- La dernière consigne de continuité et la dernière livraison V206 priorisent la tâche 54. La recherche dans le dépôt et les contextes conversationnels n'a pas retrouvé les valeurs numériques validées de la séquence de départ ; ne pas coder de seuil ni de durée supposés.
+- PR #70 propose V207, un validateur strict de la frontière d'entrée de grille V187. Il ne modifie pas V187 et ne simule pas encore le tour de formation, les cinq feux, la réaction, l'envol ou les incidents.
+- Les premiers runs CI ont révélé puis permis de corriger : import de module erroné, import du type de slot absent, puis assertion de message trop stricte. Les trois échecs sont documentés dans le tableau de bord. Le dernier commit de branche est `66e7a634e2627a5d1d87923d473500c668e2a64b` ; aucun résultat vert sur cette tête n'est encore disponible.
+- PR #70 reste ouverte/non fusionnée. Main n'a pas reçu le code V207. Avancement fonctionnel certifié inchangé : 76 %, delta +0 point.
+- Prochaine étape : obtenir et vérifier une exécution verte des 23 tests V207+V187 sur la tête courante de la PR ; si elle réussit, fusionner. Ensuite reprendre la recherche des paramètres historiques de départ. Ne pas inventer timing, réaction, seuil, pénalité ni aléa.
