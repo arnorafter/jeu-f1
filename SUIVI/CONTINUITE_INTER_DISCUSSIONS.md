@@ -1404,3 +1404,16 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Limites restantes : sessions mémoire non persistantes, course sèche uniquement, animation de stand STOP/RELEASE et caméras/animation continue non raccordées. Aucun optimum, coefficient ou paramètre sportif n'a été changé.
 - Le tableau `SUIVI/AVANCEMENT_HORAIRE.md` porte le relevé détaillé. Avancement global maintenu à 81 %, delta +0 pt.
 
+
+
+## V264 — inventaire champ par champ des entrées Nouvelle partie — 26 décembre 2026
+
+- Nouvelle branche additive `feature/v264-v117-input-manifest`, PR [#127](https://github.com/arnorafter/jeu-f1/pull/127), basée sur main.
+- V264 détaille le contrat exact du générateur V117 pour chacun des 18 pilotes et des 18 GP : 6 champs pilote et 8 champs de manche.
+- Les sources disponibles (identité des pilotes, écuries, calendrier et graine technique générable) sont séparées des champs qui restent bloquants : chronos individuels, carburant calculé, pneus de départ, compétence stands, dispersion de rythme, nombre exact de tours, températures, perte de voie des stands, stratégies et politique Safety Car dynamique.
+- Le rapport recense 198 occurrences de champs encore à résoudre ; il ne remplit aucune valeur et ne lance aucune simulation. La page Nouvelle partie affiche maintenant ces explications via l'API `/api/new-game/input-manifest`.
+- Tests V264 ajoutés, workflow V86 et build Render étendus. CI push [run 52018998691](https://github.com/arnorafter/jeu-f1/actions/runs/52018998691) en cours ; validation finale à confirmer.
+- PR #127 ouverte, non fusionnée. Aucun pourcentage global augmenté.
+- La PR V263 #126 a par ailleurs passé sa régression générale (502 tests réussis, 1 ignoré, 5 sous-tests) et l'audit GPS V198 ; elle reste ouverte et non fusionnée.
+- Prochaine action : vérifier la CI V264, puis utiliser ce manifeste pour raccorder progressivement les entrées réellement calculables, sans transformer les champs expérimentaux en valeurs de production.
+
