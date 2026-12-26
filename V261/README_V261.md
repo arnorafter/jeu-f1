@@ -1,0 +1,33 @@
+# V261 — véritable session de Grand Prix interactive
+
+## Ce qui est raccordé
+
+- Écran dédié accessible à `/race`, également lié depuis le tableau de bord.
+- Import du fichier JSON complet de nouvelle partie (18 pilotes et 18 GP), choix du Grand Prix et du pilote humain.
+- Démarrage d'une simulation d'un seul GP avec les 18 voitures du plan validé V117, ou les plans enrichis par les cinq IA via V257 si l'option IA est activée.
+- La simulation tourne dans un worker serveur et utilise le moteur physique réel V101.
+- Publication à chaque fin de tour des 18 positions, écarts, temps du dernier tour, composé, usure, carburant et données physiques disponibles.
+- Le moteur avance automatiquement après une courte fenêtre de commande ; il ne demande pas une validation obligatoire à chaque tour.
+- Le joueur peut régler le mode moteur et choisir le composé au prochain arrêt ; le choix de composé remplace celui du prochain arrêt prévu ou programme un arrêt au tour choisi.
+- Radio ingénieur à la demande : concurrents, météo observée, pneus, stratégie et arrêts. Les réponses sont tirées des données observées, sans météo future ni optimum caché.
+- Un seul GP actif par processus serveur. Une nouvelle session concurrente est refusée.
+
+## API
+
+- `GET /race` : écran de course.
+- `POST /api/race/session` : démarre une course à partir du brouillon complet fourni.
+- `GET /api/race/session/{session_id}` : état et classement courant.
+- `POST /api/race/session/{session_id}/command` : commande moteur, choix de pneu ou accélération.
+- `POST /api/race/session/{session_id}/engineer` : question à l'ingénieur.
+
+## Limites à ne pas masquer
+
+- Les sessions sont conservées en mémoire du processus : un redémarrage du serveur interrompt la course ; il n'y a pas encore de reprise après redémarrage ni de stockage multi-utilisateur.
+- La simulation V101 actuelle est sèche. Les pneus intermédiaires/pluie et leur température ne sont pas activés.
+- Les flashs sont limités aux faits confirmés disponibles dans les données de fin de tour. Il n'y a pas encore de détection géométrique des occasions de dépassement ou des défenses.
+- Les commandes STOP au repère du box et RELEASE au signal du mécanicien, l'animation de service aux stands et les caméras immersives/TV ne sont pas encore raccordées à la physique du pit stop.
+- Le moteur V101 accepte les commandes entre tours, mais le tour complet se calcule dans le worker serveur ; cette version ne simule pas encore l'animation graphique continue de la voiture sur le circuit.
+
+## Tests
+
+`python -m pytest -q V260/test_live_lap_control_v260.py V261/test_live_race_session_v261.py V111/test_f1_web_service_v111.py`
