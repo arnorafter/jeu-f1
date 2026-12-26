@@ -41,10 +41,28 @@ def build_stream(attacker_speed_mps: float, provenance: str = "SIMULATION_GENERA
 
 
 class RuntimeDuelPipelineV164Tests(unittest.TestCase):
+
+    def test_rejects_unvalidated_window_in_production_mode(self):
+        with self.assertRaisesRegex(ValueError, "empirical validation required"):
+            resolve_runtime_duels_v164(
+                CIRCUIT, build_stream(65.0), [WINDOW], [GEOMETRY], CONTEXT,
+            )
+
+    def test_rejects_estimated_catalogue_window(self):
+        estimated = PassWindowV92(
+            CIRCUIT, "ESTIMATED-W1", 1000.0, 0.8, 1.5, 0.1, True,
+            "MODEL_ESTIMATE_NOT_EMPIRICAL",
+        )
+        with self.assertRaisesRegex(ValueError, "ESTIMATED-W1"):
+            resolve_runtime_duels_v164(
+                CIRCUIT, build_stream(65.0), [estimated], [GEOMETRY], CONTEXT,
+            )
+
     def test_runtime_stream_confirms_measured_pass(self):
         stream = build_stream(65.0)
         result = resolve_runtime_duels_v164(
             CIRCUIT, stream, [WINDOW], [GEOMETRY], CONTEXT,
+            allow_unvalidated_windows=True,
         )
         self.assertEqual(result.provenance, "SIMULATION_GENERATED")
         self.assertEqual(result.input_tick_count, 13 * 18)
@@ -70,6 +88,7 @@ class RuntimeDuelPipelineV164Tests(unittest.TestCase):
         )
         result = resolve_runtime_duels_v164(
             CIRCUIT, build_stream(65.0), [narrow], [GEOMETRY], CONTEXT,
+            allow_unvalidated_windows=True,
         )
         self.assertEqual(result.detected_opportunities, ())
         self.assertEqual(result.resolved_duels, ())
@@ -90,7 +109,7 @@ class RuntimeDuelPipelineV164Tests(unittest.TestCase):
     def test_preserves_real_telemetry_provenance(self):
         result = resolve_runtime_duels_v164(
             CIRCUIT, build_stream(65.0, "REAL_SYNCHRONIZED_TELEMETRY"),
-            [WINDOW], [GEOMETRY], CONTEXT,
+            [WINDOW], [GEOMETRY], CONTEXT, allow_unvalidated_windows=True,
         )
         self.assertEqual(result.provenance, "REAL_SYNCHRONIZED_TELEMETRY")
         self.assertTrue(result.resolved_duels[0].evidence.startswith("REAL_SYNCHRONIZED_TELEMETRY"))
