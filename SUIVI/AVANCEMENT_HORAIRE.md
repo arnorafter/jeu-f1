@@ -2891,3 +2891,17 @@ Le runner GitHub n'est pas attribué aux deux exécutions PR. La prochaine preuv
 - Résultat : 35 brackets GPS complets ; largeur médiane 0,320 s, P95 nearest-rank 0,440 s, min 0,160 s, max 0,440 s. Désaccords stables : médiane 0,300 s ; accords : médiane 0,360 s. Les distributions se chevauchent ; la largeur seule ne distingue pas les groupes et ne justifie aucun seuil.
 - 23 accords, 11 désaccords stables, 1 bracket traversant un changement d'ordre ; 48 candidats conservés. Aucun dépassement confirmé.
 - Avancement global maintenu à 76 %, delta +0 point. Tâche 56 partielle ; tâche 57 non démarrée. Aucun paramètre sportif modifié.
+
+
+## Livraison V201 — diagnostic latéral GPS — 26 décembre 2026, 11h43 Europe/Paris
+
+- Dépôt vérifié : `arnorafter/jeu-f1`, branche `main`. V201 PR #62 fusionnée par squash ; commit main `c9f0d48ecc06a7446e844022606f4a00cf7ff2c0`.
+- CI PR V201 sur la tête finale avant fusion : run `51936297270`, conclusion **success**. Les 5 tests unitaires sont passés ; l'artefact V192 vérifié a été téléchargé ; l'audit latéral a été exécuté ; artefact V201 `17906394826` publié.
+- 48 candidats conservés sur les 18 circuits : 31 événements avec centerline et tours GPS appariés, 12 sans centerline V141, 5 sans correspondance de tour. Les 31 événements fournissent 11 773 timestamps GPS exactement communs.
+- Le timestamp commun le plus proche de chaque candidat est à une distance temporelle absolue médiane de 0,059 s, maximum 0,187 s.
+- Au point commun le plus proche de l'événement, les 31 paires sont du même côté de la centerline. La différence latérale absolue attaquant/défenseur a une médiane de 0,490 m et un maximum de 1,996 m. L'erreur quadratique d'alignement combinée médiane est 5,478 m ; elle dépasse la différence latérale pour les 31 événements. La précision actuelle ne permet donc pas de conclure sur une position côte à côte.
+- Les 3 012 timestamps de tour complet montrant des offsets de signes opposés ne sont pas une preuve de position simultanée au moment du candidat. Ils décrivent les tours entiers.
+- Tous les événements restent `pass_confirmed=false`. Aucun dépassement confirmé ; aucun seuil, interpolation, règle sportive, coefficient, pondération ou calendrier modifié.
+- Le workflow V201 est déclenché sur pull_request/workflow_dispatch, pas sur push : la preuve disponible est la CI PR pré-fusion. Aucun run V201 post-fusion distinct n'est revendiqué.
+- Avancement global maintenu à **76 %**, delta **+0 point**. Tâche 56 partielle ; tâche 57 non démarrée.
+- Prochaine piste technique : mesurer les offsets latéraux après un alignement rigide commun aux deux pilotes d'une même séance. L'alignement V194/V201 est indépendant par pilote et peut introduire des décalages relatifs ; un recalage partagé pourrait préserver la géométrie relative des deux trajectoires. Cette hypothèse doit être testée avant toute interprétation, sans changer de règle sportive.
