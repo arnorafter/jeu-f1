@@ -139,6 +139,15 @@ def assess_tyre_windows_by_portion_v255(
         "portions": rows,
         "wet_physics_integrated": False,
         "lap_time_delta_calculated": False,
+        "tyre_temperature_assessed": False,
+        "temperature_status": "NOT_ASSESSED",
+        "final_tyre_choice_available": False,
+        "temperature_policy": (
+            "Humidity-window fit is preliminary only. A cold intermediate or wet tyre "
+            "may be below its operating range; no final compound choice is issued "
+            "until compound-specific temperature ranges are sourced from the approved "
+            "physical model and validated."
+        ),
         "policy": "user_approved_wetness_windows_and_intentional_transition_gaps; no seconds invented",
     }
 
