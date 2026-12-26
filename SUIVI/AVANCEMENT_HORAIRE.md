@@ -3553,3 +3553,11 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
   4. La séquence manuelle STOP au repère du box puis RELEASE au signal mécanicien, l'animation des stands, les caméras immersives/TV et la détection géométrique des duels ne sont pas encore reliées à la session.
 - Aucun pourcentage global augmenté à cette étape : le moteur et l'écran de session sont reliés et testés, mais la création complète des entrées, les commandes de stand et les vues d'action restent nécessaires pour une expérience de bout en bout.
 - Prochaine priorité : raccorder le formulaire de nouvelle partie au contrat V117 avec collecte explicite des entrées manquantes, sans inventer de chronos, carburant, météo ou stratégie ; puis raccorder la séquence STOP/RELEASE et les caméras aux événements réels.
+
+
+## Vérification de déploiement V261 — 26 décembre 2026
+
+- Le build Render a été étendu pour compiler les modules V101 et V237–V261, en particulier le nouveau service de session et l'écran de course.
+- Service Render `jeu-f1-manager-j9um` (offre Free, région Frankfurt, branche `main`) : déploiement du commit `7ff5468744666da2e0c27171bae2031bc566b7d7` confirmé `live` après build, y compris le sync Blueprint.
+- La régression post-fusion du commit V261 a également réussi : **500 tests réussis, 1 ignoré et 5 sous-tests réussis** ; audit GPS/V198 réussi.
+- Aucun changement de plan payant ni dépense n'a été demandé ou appliqué.
