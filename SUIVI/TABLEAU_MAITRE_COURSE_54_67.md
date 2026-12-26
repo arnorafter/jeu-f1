@@ -597,3 +597,12 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - V219 prévalide les observations avant toute simulation V216/V218. Les entrées invalides sont rejetées sans lancer la course ; les entrées valides sont normalisées puis déléguées au pipeline existant.
 - Régression V86 étendue à V219. CI post-fusion main run [51951937233](https://github.com/arnorafter/jeu-f1/actions/runs/51951937233) : success ; toutes les étapes sont vertes.
 - Aucun paramètre ni résultat sportif modifié. Tâche 54 partielle ; tâche 56 non démarrée ; progression globale 76 %, delta +0 pt.
+
+
+## Livraison candidate V221 — contrat de durée exacte V161 — 26 décembre 2026
+
+- Branche additive : `feature/v221-exact-motion-duration-contract`, issue de `main` après V220.
+- Défaut reproductible dans V161 : `int(duration_s / dt_s)` tronque une durée qui n'est pas un multiple du pas. V221 refuse ces horizons avant exécution et vérifie ensuite le nombre de frames, l'horodatage final, la cadence et les 18 voitures à chaque frame.
+- V161 et V91 ne sont pas modifiés ; aucun coefficient, paramètre physique, chrono ou règlement sportif n'est changé. V221 ne revendique pas le couplage causal V91/V161.
+- Tests dédiés ajoutés et inclus dans le workflow V86. Résultat CI à confirmer avant fusion ; aucun résultat local n'est revendiqué.
+- Tâche 54 reste partielle ; avancement global conservé à 76 %, delta +0 point. Tâche 56 reste gelée.
