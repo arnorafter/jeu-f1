@@ -39,6 +39,12 @@ def validate_snapshot_v215(snapshot: RacePhysicsSnapshotV215, expected_car_id: s
         raise ValueError("V215 snapshot car ID does not match the receiving car")
     if not isinstance(snapshot.tyre_state, TyreState) or snapshot.tyre_state.compound not in SLICK_COMPOUNDS:
         raise ValueError("V215 snapshot requires a valid dry slick tyre state")
+    tyre_wear = getattr(snapshot.tyre_state, "wear", None)
+    tyre_temp = getattr(snapshot.tyre_state, "temperature_c", None)
+    if tyre_wear is None or not isfinite(float(tyre_wear)) or float(tyre_wear) < 0:
+        raise ValueError("V215 snapshot tyre wear must be finite and non-negative")
+    if tyre_temp is not None and not isfinite(float(tyre_temp)):
+        raise ValueError("V215 snapshot tyre temperature must be finite when present")
     if not isinstance(snapshot.engine_state, EngineState):
         raise ValueError("V215 snapshot requires the V41 engine state")
     snapshot.engine_state.validate()
