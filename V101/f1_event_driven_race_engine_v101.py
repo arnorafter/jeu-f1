@@ -320,8 +320,8 @@ def simulate_event_driven_race_v101(
             for car_id, compound in pit_choices.items():
                 if car_id not in known_ids or compound not in SLICK_COMPOUNDS:
                     raise ValueError("V101 lap control contains an unknown car or invalid pit compound")
-                if (car_id, lap) in pit_by_key:
-                    raise ValueError("V101 lap control duplicates an existing pit plan")
+                # A player command may replace the compound of a pre-planned
+                # stop on this lap; the stop itself remains on the validated lap.
                 dynamic_pit_compounds[car_id] = compound
             for car_id, mode in engine_choices.items():
                 if car_id not in known_ids or mode not in ENGINE_MODES:
@@ -421,9 +421,9 @@ def simulate_event_driven_race_v101(
 
             plan = pit_by_key.get((car.car_id, lap))
             dynamic_compound = dynamic_pit_compounds.get(car.car_id)
-            if plan is not None and dynamic_compound is not None:
-                raise ValueError("V101 cannot combine static and interactive pit plans for one car/lap")
             if dynamic_compound is not None:
+                # The player's live choice replaces the compound of an existing
+                # planned stop, or adds a stop on the selected lap.
                 plan = PitPlanV91(lap, car.car_id, dynamic_compound)
             if plan is not None:
                 old_compound = st.tyre.compound
