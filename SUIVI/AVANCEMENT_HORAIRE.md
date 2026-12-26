@@ -3580,3 +3580,13 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - PR #126 ouverte, non fusionnée. **Avancement global inchangé** jusqu'à réussite des contrôles et intégration effective ; aucun coefficient, règle, calibration ou donnée figée modifié.
 - Prochaine tâche : finaliser la validation V263, puis connecter le formulaire Nouvelle partie à la génération des entrées V117 sans inventer les chronos, carburants, distances ou stratégies manquants.
 
+
+
+## V263 — suivi des corrections de régression — 26 décembre 2026
+
+- Run V86 [52018122109](https://github.com/arnorafter/jeu-f1/actions/runs/52018122109) : 497 réussis, 5 échoués. Cause : les anciens tests de session ne validaient pas STOP/RELEASE, laissant le worker bloqué et les tests suivants sans session disponible.
+- Run V86 [52018254290](https://github.com/arnorafter/jeu-f1/actions/runs/52018254290) : 499 réussis, 3 échoués. Cause affinée : un test ne gérait pas un second arrêt programmé pour le même pilote après le premier RELEASE.
+- Les tests V261 et V263 ont été corrigés pour gérer toutes les séquences d'arrêt et attendre la fin effective de chaque session. Le build Render compile maintenant aussi le nouveau module V263.
+- Nouvelle régression V86 [run 52018473630](https://github.com/arnorafter/jeu-f1/actions/runs/52018473630) en cours ; aucun succès final revendiqué.
+- La fonctionnalité n'est pas encore comptabilisée comme terminée. Aucun pourcentage global augmenté, aucun changement de règle sportive, coefficient ou calibration.
+
