@@ -1,0 +1,24 @@
+name: V230 regulatory and measured vehicle evidence
+
+on:
+  pull_request:
+    paths:
+      - "V230/**"
+      - "V178/seven_circuit_event_validation_v178.csv"
+      - ".github/workflows/v230-vehicle-evidence.yml"
+  push:
+    branches: [main]
+    paths:
+      - "V230/**"
+      - ".github/workflows/v230-vehicle-evidence.yml"
+
+jobs:
+  vehicle-evidence:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate sourced regulatory facts and measured telemetry
+        run: PYTHONPATH=. python -m unittest V230.test_f1_regulatory_and_measured_vehicle_baseline_v230 -v
