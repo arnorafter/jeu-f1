@@ -44,3 +44,11 @@ Le classement doit inclure tous les pilotes, même ceux qui n'ont pas réalisé 
 - Ne jamais afficher à la concurrence la quantité d'essence ou l'orientation de programme du joueur.
 - Ne pas fabriquer de chronos, consommation, masse de carburant, usure ou effet de pneus. Utiliser les modèles validés et signaler toute donnée physique manquante.
 - Les règles précédemment validées sur les trois séances, les quatre programmes, les huit paramètres, les plages d'information et les optima cachés restent inchangées.
+
+## État du raccordement logiciel — V266
+
+- Le formulaire Nouvelle partie comporte désormais les choix par séance : orientation course/qualification, carburant 10/25/50/100 %, programme technique et type de pneus.
+- Le serveur valide les trois séances et sépare explicitement les informations privées (orientation, programme technique, carburant) des pneus publics.
+- Le contrat de classement accepte les 18 pilotes, trie les temps, calcule les écarts au meilleur temps et conserve les pilotes sans temps.
+- Le rendu HTML du classement complet est exposé pour les données chronométrées d'une séance.
+- La boucle physique d'essais libres n'est pas encore raccordée : aucun chrono ni effet de carburant/programme n'est simulé à ce stade.
