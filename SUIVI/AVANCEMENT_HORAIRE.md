@@ -3561,3 +3561,13 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Service Render `jeu-f1-manager-j9um` (offre Free, région Frankfurt, branche `main`) : déploiement du commit `7ff5468744666da2e0c27171bae2031bc566b7d7` confirmé `live` après build, y compris le sync Blueprint.
 - La régression post-fusion du commit V261 a également réussi : **500 tests réussis, 1 ignoré et 5 sous-tests réussis** ; audit GPS/V198 réussi.
 - Aucun changement de plan payant ni dépense n'a été demandé ou appliqué.
+
+
+## V262 — contrat de confidentialité des essais libres — 27 décembre 2026
+
+- Branche additive : `feature/v262-free-practice-privacy-contract`, PR brouillon [#129](https://github.com/arnorafter/jeu-f1/pull/129).
+- Ajout de `V262/free_practice_contract_v262.py` : validation des choix par séance (programme course/qualification, carburant 10/25/50/100 %, composé) et projection d'un classement public complet de 18 pilotes.
+- La projection expose les pneus, les chronos et les identités ; elle exclut le programme et le carburant. Les pilotes sans temps restent présents en fin de classement.
+- Test ciblé : 5 tests réussis dans un environnement Python local isolé à partir du contenu relu sur la branche GitHub. Vérification CI GitHub : aucun workflow/run associé remonté pour la tête PR au moment du relevé ; le test n'est donc pas présenté comme une CI verte ni comme un test effectué sur un clone du dépôt.
+- Limite : V262 est un contrat de données testé, pas encore une simulation de séance ni un raccordement UI/moteur. Aucun chrono, coefficient de carburant ou effet de programme n'est inventé.
+- Avancement global : inchangé ; aucun pourcentage supplémentaire revendiqué. Aucun paramètre, tableau, règle ou résultat historique n'a été remplacé.
