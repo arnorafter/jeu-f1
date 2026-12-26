@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "reference_era": "2024 FIA Formula One technical regulations",
+  "regulatory_constraints": {
+    "minimum_car_mass_without_fuel_kg": {
+      "value": 798,
+      "meaning": "FIA minimum mass of the car without fuel, measured with dry-weather tyres as prescribed; NOT the dry chassis mass input of the game physics model.",
+      "source": "FIA 2024 Formula 1 Technical Regulations, Issue 7, Article 4.1, 31 July 2024",
+      "url": "https://api.fia.com/sites/default/files/fia_2024_formula_1_technical_regulations_-_issue_7_-_2024-07-31.pdf"
+    },
+    "minimum_power_unit_mass_kg": {
+      "value": 151,
+      "meaning": "Regulatory lower bound for the complete 2024 power unit; NOT the mass of the ICE alone.",
+      "source": "FIA 2024 Formula 1 Technical Regulations, Issue 7, Article 5.5.1",
+      "url": "https://api.fia.com/sites/default/files/fia_2024_formula_1_technical_regulations_-_issue_7_-_2024-07-31.pdf"
+    },
+    "ice_displacement_l": {
+      "value": 1.6,
+      "source": "FIA 2024 Formula 1 Technical Regulations, Issue 7, Article 5.2.2",
+      "url": "https://api.fia.com/sites/default/files/fia_2024_formula_1_technical_regulations_-_issue_7_-_2024-07-31.pdf"
+    },
+    "ice_cylinders": {
+      "value": 6,
+      "configuration": "V90",
+      "source": "FIA 2024 Formula 1 Technical Regulations, Issue 7, Article 5.2.7",
+      "url": "https://api.fia.com/sites/default/files/fia_2024_formula_1_technical_regulations_-_issue_7_-_2024-07-31.pdf"
+    },
+    "maximum_fuel_mass_flow_kg_per_hour": {
+      "value": 100,
+      "source": "FIA 2024 Formula 1 Technical Regulations, Issue 7, Article 5.2.3",
+      "url": "https://api.fia.com/sites/default/files/fia_2024_formula_1_technical_regulations_-_issue_7_-_2024-07-31.pdf"
+    },
+    "maximum_mguk_power_kw": {
+      "value": 120,
+      "source": "FIA 2024 Formula 1 Technical Regulations, Issue 7, Article 5.3.2 and energy-flow diagram",
+      "url": "https://api.fia.com/sites/default/files/fia_2024_formula_1_technical_regulations_-_issue_7_-_2024-07-31.pdf"
+    },
+    "minimum_front_axle_mass_fraction": {
+      "value": 0.446,
+      "meaning": "Regulatory qualifying-session minimum fraction; not a full measured weight distribution.",
+      "source": "FIA 2024 Formula 1 Technical Regulations, Issue 7, Article 4.2",
+      "url": "https://api.fia.com/sites/default/files/fia_2024_formula_1_technical_regulations_-_issue_7_-_2024-07-31.pdf"
+    },
+    "minimum_rear_axle_mass_fraction": {
+      "value": 0.539,
+      "meaning": "Regulatory qualifying-session minimum fraction; not a full measured weight distribution.",
+      "source": "FIA 2024 Formula 1 Technical Regulations, Issue 7, Article 4.2",
+      "url": "https://api.fia.com/sites/default/files/fia_2024_formula_1_technical_regulations_-_issue_7_-_2024-07-31.pdf"
+    }
+  },
+  "not_published_as_team_specific_public_values": [
+    "homologated engine maximum power and torque curves by supplier",
+    "wheel torque maps and gearbox ratios",
+    "effective tyre rolling radius under load",
+    "team-specific dry car mass separated from driver and tyres",
+    "team-specific drag area and downforce maps",
+    "brake torque and tyre friction/load maps"
+  ],
+  "observed_fia_race_speed_traps": [
+    {
+      "event": "2024 Australian Grand Prix",
+      "circuit": "Australia",
+      "session": "Race",
+      "speed_trap_kmh": 326.8,
+      "driver": "Nico Hulkenberg",
+      "interpretation": "Observed event speed trap, affected by setup, DRS, tow, wind and operating conditions; not a controlled terminal-speed specification.",
+      "source": "FIA 2024 Australian Grand Prix Race Maximum Speeds",
+      "url": "https://api.fia.com/sites/default/files/2024_03_aus_f1_r0_timing_racemaximumspeeds_v01.pdf"
+    },
+    {
+      "event": "2024 Italian Grand Prix",
+      "circuit": "Monza",
+      "session": "Race",
+      "speed_trap_kmh": 357.1,
+      "driver": "Kevin Magnussen",
+      "interpretation": "Observed event speed trap, affected by setup, DRS, tow, wind and operating conditions; not a controlled terminal-speed specification.",
+      "source": "FIA 2024 Italian Grand Prix Race Maximum Speeds",
+      "url": "https://api.fia.com/sites/default/files/fia_2024_16_ita_f1_r0_timing_racemaximumspeeds_v01.pdf"
+    }
+  ],
+  "prohibitions": [
+    "Do not set the game's dry_vehicle_mass_kg to 798: the FIA figure includes the regulated complete car mass definition and is not the dry chassis-only input.",
+    "Do not invent team-specific power, torque, drag, downforce, brake force or tyre friction.",
+    "Do not treat an observed race speed trap as a no-DRS, no-tow vehicle maximum.",
+    "Do not transfer 2024 telemetry driver measurements to the game's mixed-era 18-driver roster."
+  ]
+}
