@@ -463,6 +463,12 @@ class F1Handler(SimpleHTTPRequestHandler):
                 return self._json(200, report)
             except (OSError, ValueError, KeyError, TypeError, json.JSONDecodeError, zipfile.BadZipFile) as error:
                 return self._json(503, {"error": "source_evidence_audit_unavailable", "message": str(error)})
+        if path == "/api/new-game/input-manifest":
+            try:
+                from V264.f1_v117_input_manifest_v264 import build_v117_input_manifest_v264
+                return self._json(200, build_v117_input_manifest_v264())
+            except (OSError, ValueError, KeyError, TypeError) as error:
+                return self._json(503, {"error": "v117_input_manifest_unavailable", "message": str(error)})
         if path == "/api/new-game/readiness":
             try:
                 from V118.f1_new_game_readiness_v118 import build_new_game_readiness_v118
