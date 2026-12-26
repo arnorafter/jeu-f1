@@ -13,6 +13,8 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
+import requests
+
 from V189.collect_race_overtake_evidence_v189 import Client
 
 
@@ -68,6 +70,21 @@ def _ordered_records(records: list[dict[str, Any]]) -> list[dict[str, Any]]:
     return sorted(records, key=lambda row: parse_utc(str(row["date"])))
 
 
+def _get_driver_laps(client: Client, session_key: int, driver: int) -> list[dict[str, Any]]:
+    """Treat OpenF1's 404 for an empty filtered result as no lap records.
+
+    Other HTTP errors (including rate limits and server errors) still fail the
+    collection so an incomplete response can never masquerade as valid data.
+    """
+    try:
+        return client.get("laps", {"session_key": session_key, "driver_number": driver})
+    except requests.HTTPError as exc:
+        response = getattr(exc, "response", None)
+        if response is not None and response.status_code == 404:
+            return []
+        raise
+
+
 def collect_full_lap_evidence(
     client: Client,
     v190: dict[str, Any],
@@ -111,8 +128,8 @@ def collect_full_lap_evidence(
                 if driver_cache_key not in driver_laps_cache:
                     # Filter by driver: a full-race session can exceed the API's
                     # default page size when all drivers' laps are requested.
-                    driver_laps_cache[driver_cache_key] = client.get(
-                        "laps", {"session_key": session_key, "driver_number": driver}
+                    driver_laps_cache[driver_cache_key] = _get_driver_laps(
+                        client, session_key, driver
                     )
                 selected = select_lap_for_event(
                     driver_laps_cache[driver_cache_key], driver, event_date,
