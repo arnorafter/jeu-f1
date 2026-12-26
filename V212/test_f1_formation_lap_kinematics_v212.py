@@ -27,7 +27,7 @@ class FormationLapV212Tests(unittest.TestCase):
         self.assertTrue(result.physical_lap_simulated)
         self.assertFalse(result.overtaking_occurred)
         self.assertEqual([x.grid_position for x in result.cars], list(range(1, 19)))
-        self.assertTrue(all(x.finish_progress_m == 1000.0 for x in result.cars))
+        self.assertEqual([x.finish_progress_m for x in result.cars], [1000.0 - 10.0 * i for i in range(18)])
         self.assertTrue(all(result.cars[i].finish_time_s <= result.cars[i+1].finish_time_s
                             for i in range(17)))
 
