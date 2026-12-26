@@ -109,9 +109,9 @@ def build_opponent_practice_plan_v254(
             tactics = int(driver["tactics"])
             risk = int(driver["risk"])
             # Low setup skill permits large errors; elite setup skill can be precise.
-            error_radius = max(4, min(42, round(42 - .78 * (setup_skill - 60) + .08 * (risk - 80))))
+            error_radius = max(4, min(42, round(42 - .78 * (setup_skill - 60))))
             scores = _programme_scores(geometry, tactics)
-            choice_noise = max(1.0, (100 - setup_skill) * .22)
+            choice_noise = max(1.0, (100 - setup_skill) * .22 + (risk - 80) * .04)
             sessions = []
             for index in range(3):
                 adjusted = {
