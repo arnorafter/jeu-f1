@@ -26,7 +26,7 @@ class JointProjectionTests(unittest.TestCase):
         self.assertTrue(np.allclose(result["lateral_m"], [-1.5, -1.5, -1.5]))
 
     def test_longitudinal_progress_is_monotonic_for_forward_samples(self) -> None:
-        points = np.asarray([[1.0, 2.0], [3.0, 2.0], [5.0, 2.0]])
+        points = np.asarray([[2.0, 1.0], [4.0, 1.0], [6.0, 1.0]])
         result = project_lap_points(points, self.centerline)
         self.assertEqual(result["direction"], "FORWARD")
         self.assertTrue(np.all(np.diff(result["progress_m"]) > 0))
