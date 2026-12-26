@@ -18,8 +18,8 @@ TYRE_WINDOWS = {
     "INTERMEDIATE": (30, 60),
     "WET": (70, 100),
 }
-TRANSITION_BANDS = ((21, 29, ("DRY", "INTERMEDIATE")),
-                    (61, 69, ("INTERMEDIATE", "WET")))
+TRANSITION_BANDS = ((20, 30, ("DRY", "INTERMEDIATE")),
+                    (60, 70, ("INTERMEDIATE", "WET")))
 
 
 class WetTyreWindowError(ValueError):
@@ -41,7 +41,7 @@ def _distance_to_window(value: float, window: tuple[int, int]) -> float:
 
 def _portion_candidates(value: float) -> tuple[str, ...]:
     for low, high, pair in TRANSITION_BANDS:
-        if low <= value <= high:
+        if low < value < high:
             distances = {name: _distance_to_window(value, TYRE_WINDOWS[name]) for name in pair}
             best = min(distances.values())
             return tuple(name for name in pair if abs(distances[name] - best) <= 1e-9)
@@ -126,7 +126,7 @@ def assess_tyre_windows_by_portion_v255(
         "total_track_length_m": round(total_length, 3),
         "tyre_windows": {name: list(bounds) for name, bounds in TYRE_WINDOWS.items()},
         "transition_bands": [
-            {"range": [low, high], "between": list(pair)}
+            {"open_interval": [low, high], "integer_values": [low + 1, high - 1], "between": list(pair)}
             for low, high, pair in TRANSITION_BANDS
         ],
         "recommended_compounds": recommended,
