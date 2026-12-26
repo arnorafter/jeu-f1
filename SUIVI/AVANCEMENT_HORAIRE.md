@@ -3283,3 +3283,15 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - **État CI au moment de ce relevé : en attente de retour GitHub Actions.** Aucun résultat de test n'est annoncé avant lecture du run.
 - V229, V235, V236 et V237 restent intacts. Le coefficient de malus V237 (0,00526316 s/point), les règles sportives, les notes, pondérations et le calendrier ne sont pas modifiés. V238 ne raccorde pas encore les optima au calcul de performance ou à l'écran joueur.
 - Progression globale conservée à **76 %**, delta **+0 pt** : registre et génération annuelle livrés en branche, intégration fonctionnelle à poursuivre après validation CI. Aucun autre projet ni tâche de course sans rapport n'est démarré.
+
+
+
+## Vérification et fusion V238 — 26 décembre 2026
+
+- PR [#104](https://github.com/arnorafter/jeu-f1/pull/104) fusionnée par squash dans `main` ; commit : `097aa08b6e9ff58b225a727269c9f4483f421ee0`.
+- Workflow V238 [run 51994394487](https://github.com/arnorafter/jeu-f1/actions/runs/51994394487) : **7 tests réussis, 0 échec**.
+- Régression générale V86 [run 51994394558](https://github.com/arnorafter/jeu-f1/actions/runs/51994394558) : **383 tests réussis, 1 ignoré**, conclusion du workflow `success`. L'étape moteur et l'audit V198 ont terminé avec succès.
+- Les sept fichiers V238 et les modifications de raccordement CI sont intégrés dans `main`. Les fichiers historiques V229/V235/V236/V237 et les anciens relevés n'ont pas été remplacés.
+- Le snapshot 2027 constitue l'archive de départ. Les snapshots 2028 et suivants devront être ajoutés sous de nouveaux noms après génération depuis la saison immédiatement précédente.
+- Limite restante : V238 n'est pas encore raccordé à l'interface d'essais libres ni au calcul de malus V237. Prochaine priorité : adapter le registre V238 au contrat V237 (résolution par GP/séance sans exposer la cible), puis brancher le calcul du malus au résultat des essais libres. Ne pas appliquer les optima directement à la performance course avant cette intégration et ses tests.
+- Avancement global du projet maintenu à **76 %**, delta **+0 pt** : V238 est une livraison technique validée, mais ne clôture pas à elle seule une tâche métier du tableau maître.
