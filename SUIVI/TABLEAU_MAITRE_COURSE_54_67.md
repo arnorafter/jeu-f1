@@ -548,3 +548,14 @@ V210 détecte le faux départ et calcule une pénalité de 5,0 secondes par voit
 ### Prochaine action — V216
 
 Composer explicitement la séquence V214 de formation/départ avec les snapshots V215 : capturer l'état V91 au terme du tour de formation, ne libérer la procédure V210 qu'après validation V214, puis reprendre V91 au tour global suivant. Garder distinctes les données cinématiques V161/V212 et la physique par tour V91 tant qu'une synchronisation temporelle réelle n'existe pas. Tester une course complète de 18 voitures avant toute clôture de la tâche 54.
+
+
+
+## Livraison V216 — vérification sur main — 26 décembre 2026
+
+- PR #81 fusionnée par squash ; commit main : `8ec307b953c7cb85a125a695acce3150569c4090`.
+- V216 orchestre le tour de formation physique V91, la validation de mouvement V214/V212, le départ V210, la reprise des snapshots V215 et la course complète V91, puis le classement V211/V95.
+- CI après fusion : V86 run 51948804180 **347 passed, 1 skipped** ; V211 run 51948804209 **47 passed** ; V127 run 51948804167 **35 passed** ; V125 run 51948804264 success ; V126 run 51948804232 success.
+- Le test V216 vérifie la grille de 18 voitures, la continuité d'état physique, le départ et le classement, le rejet des durées incohérentes et le rejet d'une longueur de circuit divergente.
+- Limite : V91 et V161/V212 ne sont pas synchronisés causalement à chaque pas de temps durant le tour ; V216 contrôle les durées à la frontière et transfère le snapshot physique réel. Tâche 54 non clôturée.
+- Aucun changement des règles gelées. Avancement global maintenu à 76 %, delta +0 point ; ne pas démarrer la tâche 56.
