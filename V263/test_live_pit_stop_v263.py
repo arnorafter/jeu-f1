@@ -23,6 +23,20 @@ class LivePitStopV263Tests(unittest.TestCase):
             state = get_live_race_v261(session_id)
         self.fail("Timed out waiting for live pit state: " + repr(state))
 
+    def wait_for_finish(self, session_id, timeout=8):
+        deadline = time.time() + timeout
+        state = get_live_race_v261(session_id)
+        while state["status"] in ("starting", "running") and time.time() < deadline:
+            pit = (state["snapshot"].get("pit_interaction") or {})
+            if pit.get("waiting_for") == "STOP":
+                press_pit_action_v263(session_id, "STOP")
+            elif pit.get("waiting_for") == "RELEASE":
+                press_pit_action_v263(session_id, "RELEASE")
+            time.sleep(0.03)
+            state = get_live_race_v261(session_id)
+        self.assertEqual(state["status"], "completed", state["error"])
+        return state
+
     def test_stop_and_release_pause_real_player_pit_event(self):
         payload = synthetic_complete_input()
         driver = load_driver_profiles_v116()[0].driver
@@ -66,7 +80,7 @@ class LivePitStopV263Tests(unittest.TestCase):
         self.assertEqual(released["phase"], "RELEASED")
         self.assertEqual(released["release_button_presses"], 1)
 
-        final = self.wait_for(sid, lambda s: s["status"] == "completed")
+        final = self.wait_for_finish(sid)
         self.assertEqual(len(final["final_classification"]), 18)
         self.assertFalse(final["snapshot"]["future_information_used"])
 
