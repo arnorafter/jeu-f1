@@ -1,13 +1,13 @@
 # Jeu F1 — tableau de bord
 
-Dernier relevé vérifié : **26 décembre 2026 — livraison V188 intégrée**  
+Dernier relevé vérifié : **26 décembre 2026 — V216 et V217 intégrées**  
 Branche : `main`.
 
-**État au 26/12/2026 :** tâche 55 terminée et intégrée sur main ; CI main V86/V125/V126/V127 verte. Tâche 56 partielle : V188 bloque désormais les fenêtres V92 non empiriquement validées ; le producteur de snapshots intra-tour V86/V101 et la validation empirique restent à faire. Cumul : **76 %** · delta de cet audit : **+0 pt**.
+**État au 26/12/2026 :** tâche 55 terminée ; tâche 54 toujours partielle mais renforcée par V187/V207–V212/V214–V217. V216 relie la formation physique V91, les états V215, le contrôle V212/V214, le départ V210 et le classement V211/V95. V217 conserve les incidents explicitement observés sans inventer leur fréquence ni leurs conséquences. Limites restantes : pas de couplage causal V91/V161 à chaque pas de temps, ni de politique validée pour les incidents de départ. La tâche 56 existante reste gelée jusqu'à la clôture de la tâche 54. Cumul : **76 %** · delta de cet audit : **+0 pt**.
 
 ## Avancement global
 
-**76 % réalisés** — delta du dernier cycle : **+5 points**.
+**76 % réalisés** — delta du cycle actuel : **+0 point** (aucune clôture de tâche complète revendiquée).
 
 `🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩░░░░░░`  
 Vert = réalisé (#00D65A) · Bleu = en cours (#008CFF) · Jaune = à faire (#FFE600) · Orange = difficulté (#FF7900) · Rose = critique (#FF35A8).
@@ -3198,3 +3198,16 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Aucun règlement, seuil, barème, coefficient, pondération, note, réglage, calibration ou calendrier gelé n'a été modifié.
 - **Tâche 54 : encore partielle**, car la synchronisation intra-tour et la validation complète des règles de départ restant à retrouver/valider ne sont pas résolues. **Progression globale maintenue à 76 %, delta +0 pt**. La tâche 56 reste interdite avant clôture formelle de la tâche 54.
 - Prochaine action : vérifier le raccordement des 18 vitesses/positions de formation avec le départ, puis rechercher les paramètres validés manquants de la tâche 54. Ne pas inventer de seuil ou de chronologie et ne pas ouvrir la tâche 56.
+
+
+
+## Livraison V217 — registre des incidents observés au départ — 26 décembre 2026 — 13h45 Europe/Paris
+
+- PR [#82](https://github.com/arnorafter/jeu-f1/pull/82) fusionnée par squash sur `main` : commit [39b143c018414ada730fd172ed88d46b70ff7dc0](https://github.com/arnorafter/jeu-f1/commit/39b143c018414ada730fd172ed88d46b70ff7dc0).
+- V217 ajoute un registre d'observations explicites : identifiant événement, code source, horodatage, voitures concernées, provenance et détail. Il valide la grille et le contexte V210 sur exactement 18 voitures, rejette les timestamps invalides, identifiants dupliqués et voitures inconnues, puis trie les événements de façon déterministe.
+- V217 ne génère aucun incident et n'applique aucune sanction, abandon, neutralisation ou tour supplémentaire : aucune taxonomie, probabilité ni matrice de conséquences n'a été validée. Les faits fournis restent distincts des décisions sportives.
+- CI sur la tête finale de PR : **360 tests réussis, 1 ignoré** en 32,36 s. CI post-fusion sur main, commit `39b143c018414ada730fd172ed88d46b70ff7dc0`, run [51949499367](https://github.com/arnorafter/jeu-f1/actions/runs/51949499367) : **360 tests réussis, 1 ignoré** en 32,10 s.
+- Fichiers V217 confirmés sur main : `V217/f1_start_incident_evidence_v217.py`, tests et README. Workflow V86 inclut le test V217 dans sa régression.
+- Aucun paramètre de départ V210, pénalité V211, barème V95, règle, coefficient, pondération, note, réglage, calibration ou calendrier gelé n'a été modifié.
+- **Tâche 54 toujours partielle** : le registre d'incidents est un réceptacle de faits externes, pas un générateur ni un moteur de conséquences. Le couplage V91/V161 reste limité à une vérification de durée à la frontière du tour. **Cumul global maintenu à 76 %, delta +0 pt** ; tâche 56 non reprise.
+- Prochaine action : raccorder le registre V217 à l'orchestration complète sans lui attribuer d'effet sportif, puis auditer ce qui manque encore à la tâche 54. Les probabilités et conséquences d'incidents restent en attente d'une spécification approuvée.
