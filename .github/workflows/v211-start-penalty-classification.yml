@@ -57,6 +57,6 @@ jobs:
         run: python -m pip install pytest numpy scipy
       - name: Test V95, V210 and V211
         env:
-          PYTHONPATH: runtime:V91:V92:V93:V94:V95:V187:V207:V208:V209:V210:V211
+          PYTHONPATH: runtime:V215:V91:V92:V93:V94:V95:V187:V207:V208:V209:V210:V211
         run: |
           python -m pytest -q V95/test_f1_race_classification_v95.py V187/test_f1_starting_grid_v187.py V209/test_f1_start_movement_order_v209.py V210/test_f1_start_procedure_v210.py V211/test_f1_start_penalty_classification_v211.py
