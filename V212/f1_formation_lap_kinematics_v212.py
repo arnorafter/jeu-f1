@@ -113,7 +113,7 @@ def simulate_formation_lap_v212(
             car_id=car_id,
             grid_position=i + 1,
             finish_time_s=round(finish_times[car_id], 9),
-            finish_progress_m=track,
+            finish_progress_m=finish_targets[i],
         )
         for i, car_id in enumerate(order)
     )
