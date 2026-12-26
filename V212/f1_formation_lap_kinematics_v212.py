@@ -66,6 +66,8 @@ def simulate_formation_lap_v212(
     if len(grid_gaps_m) != 17:
         raise ValueError("V212 requires exactly 17 adjacent-car grid gaps")
     gaps = tuple(_positive_finite(x, "grid gap") for x in grid_gaps_m)
+    if sum(gaps) >= track:
+        raise ValueError("V212 total grid gaps must be smaller than track_length_m")
 
     if set(speed_samples_mps) != set(order):
         raise ValueError("V212 speed samples must cover exactly the 18 grid cars")

@@ -7,6 +7,7 @@
 - Vitesses par voiture fournies comme échantillons externes ; le dernier échantillon est maintenu si la séquence est épuisée.
 - Temps de franchissement de la ligne calculé par interpolation dans le pas de temps.
 - Garde-fou de durée maximale, validations strictes et résultat immuable.
+- Contrôle géométrique : la somme des 17 espacements doit rester strictement inférieure à la longueur du circuit, afin que chaque ligne d'arrivée individuelle soit atteignable.
 
 ## Limites importantes
 V212 est un noyau cinématique exécutable avec des entrées explicites. Il ne prétend pas encore être raccordé à la boucle historique V86/V91/V103 : aucune donnée de vitesse, distance de circuit, espacement ou état de véhicule n'est fabriquée pour simuler cette jonction. Le raccordement moteur doit fournir ces entrées depuis le modèle de course et récupérer l'état de fin de formation avant le départ V210.
