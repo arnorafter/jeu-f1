@@ -3463,3 +3463,12 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Vérification post-fusion : modules V254/V255, API V111, écran V113, état V118/V246 et workflows présents sur `main`. Les tests ciblés post-fusion [run 52010343933](https://github.com/arnorafter/jeu-f1/actions/runs/52010343933) ont également réussi, **22/22**. La régression générale post-fusion [run 52010343951](https://github.com/arnorafter/jeu-f1/actions/runs/52010343951) était encore en cours lors de ce relevé.
 - **Limites à ne pas masquer :** V254 est une prévisualisation de décisions IA ; ses réglages ne sont pas encore automatiquement injectés par V119 dans les plans de saison. Pour les pneus, V255 classe les fenêtres d'utilisation, mais ne calcule aucun écart chronométrique : aucun coefficient en secondes n'a été validé. La physique intermédiaire/pluie de V91/V101 reste bloquée ; aucun départ humide n'est activé.
 - Avancement global maintenu à **76 %**, delta **+0 pt** : les décisions IA et l'analyse des pneus sont maintenant visibles et testées, mais leur raccord au lancement complet d'une saison et la physique humide restent à terminer.
+
+
+
+### Confirmation post-fusion V254–V255 — 26 décembre 2026
+
+- Le workflow général post-fusion [run 52010343951](https://github.com/arnorafter/jeu-f1/actions/runs/52010343951) est terminé avec succès : **461 tests réussis, 1 ignoré et 5 sous-tests réussis** en 44,49 s ; audit GPS/V198 et publication de l'artefact réussis.
+- Le workflow ciblé post-fusion [run 52010343933](https://github.com/arnorafter/jeu-f1/actions/runs/52010343933) est également terminé avec succès : **22 tests réussis**.
+- Le workflow de recommandations visibles V235 [run 52010343986](https://github.com/arnorafter/jeu-f1/actions/runs/52010343986) a aussi réussi.
+- Les modules et les deux aperçus interactifs sont donc confirmés sur `main`. Les limites fonctionnelles notées dans le relevé V254–V255 restent inchangées : les choix adverses ne sont pas encore injectés automatiquement par V119 ; la physique pluie/intermédiaire et les écarts de chrono associés restent à implémenter et calibrer.
