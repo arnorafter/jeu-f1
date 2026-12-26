@@ -1458,3 +1458,15 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Tests V266 ajoutés pour les choix, la confidentialité, le tri, les écarts, les 18 pilotes et les endpoints.
 - Limite restante clairement identifiée : la boucle physique qui exécute les trois séances et transmet leurs chronos réels n'est pas encore reliée. Aucun chrono, consommation ou effet de performance n'est inventé.
 - Compilation Render gratuite et régression V86 étendues à V266. Aucun merge, déploiement, activation de facturation ou dépense.
+
+
+## V267 — raccordement physique des essais libres — 27 décembre 2026
+
+- Branche feature/v267-physical-free-practice-simulation, PR n°131 empilée sur V266 ; aucun merge ni déploiement.
+- Nouveau simulateur V267 : trois séances de 60 minutes, 18 pilotes, meilleur tour par pilote, classement complet après chaque séance.
+- Les chronos utilisent les bases V132 équipe/circuit, les deltas physiques V40/V41 et le malus de réglage V237 résolu par les cibles approuvées V244/V251. Orientation course/qualification choisit la bonne cible ; les optima ne sont jamais renvoyés au joueur.
+- Les réglages 0–100 sont configurables séparément pour chaque séance. Les trois pilotes de l'écurie du joueur partagent le même jeu de huit valeurs pendant une séance ; les 15 adversaires utilisent leurs réglages imparfaits V254.
+- Le carburant est consommé par V40 et pèse sur les chronos. Le runtime V40 n'a pas de capacité de réservoir : V267 définit explicitement 100 % comme le carburant V40 pour 305 km + 2 tours de marge ; les quatre pourcentages sont appliqués à cette référence. Pas de masse de réservoir inventée.
+- Les pneus Soft/Medium/Hard sont simulés et visibles ; carburant, orientation et programme restent cachés. Les pneus intermédiaires/pluie sont bloqués car le modèle physique n'est pas intégré.
+- Hockenheim et Nürburgring restent dans le calendrier officiel de 18 GP mais ne sont pas simulables tant qu'une ancre chronométrique approuvée n'existe pas. V126 interdit d'utiliser leurs seuls classements historiques comme calibration physique.
+- Tests V267 ajoutés et régression V86 étendue ; résultat de la dernière exécution en attente de vérification. Render reste sur l'offre gratuite ; aucun service payant, facturation ou dépense.
