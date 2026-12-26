@@ -3600,3 +3600,12 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Transparence : pneus utilisés visibles des concurrents ; carburant, orientation et programme technique cachés.
 - Classement complet des 18 pilotes après chacune des trois séances.
 - Référence détaillée ajoutée : `SPECIFICATIONS/ESSAIS_LIBRES_STRATEGIE_REFERENCE.md`.
+
+
+## V266 — 27 décembre 2026
+
+- Choix par séance ajoutés au formulaire : orientation course/qualification, carburant 10/25/50/100 %, programme technique et pneus.
+- API V266 créée pour valider les choix privés et préparer le classement public complet des 18 pilotes avec écarts au leader ; pneus visibles, données privées exclues.
+- Affichage du classement complet prêt à recevoir les chronos de la boucle d'essais. La boucle physique elle-même reste à raccorder : pas de faux chronos ni d'effets inventés.
+- Tests V266 ajoutés ; CI à vérifier après ouverture de la PR.
+- Aucun merge ni déploiement ; offre gratuite conservée.
