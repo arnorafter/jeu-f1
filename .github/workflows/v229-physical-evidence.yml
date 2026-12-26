@@ -1,0 +1,28 @@
+name: V229 validated physical evidence ingestion
+
+on:
+  pull_request:
+    paths:
+      - "V229/**"
+      - "V228/**"
+      - "V120/**"
+      - "V114/**"
+      - ".github/workflows/v229-physical-evidence.yml"
+  push:
+    branches: [main]
+    paths:
+      - "V229/**"
+      - ".github/workflows/v229-physical-evidence.yml"
+
+jobs:
+  evidence-ingestion:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate physical evidence ingestion and V228 dependencies
+        run: |
+          python -m unittest V229.test_f1_validated_physical_evidence_v229 -v
+          python -m unittest V228.test_f1_vehicle_physical_characteristics_register_v228 -v
