@@ -347,6 +347,8 @@ class V111WebServiceTests(unittest.TestCase):
         self.assertEqual(result["team_count"], 6)
         self.assertFalse(result["ready_for_simulation"])
         self.assertTrue(result["missing_engine_inputs"])
+        self.assertIn("setup_integration", result)
+        self.assertFalse(result["setup_integration"]["setup_penalty_applied_to_race"])
 
     def test_engine_input_validation_endpoint_builds_18_plans_without_running(self):
         payload = synthetic_complete_input()
@@ -359,6 +361,8 @@ class V111WebServiceTests(unittest.TestCase):
         self.assertFalse(result["simulation_started"])
         self.assertEqual(result["driver_count"], 18)
         self.assertEqual(result["grand_prix_count"], 18)
+        self.assertIn("setup_integration", result)
+        self.assertFalse(result["setup_integration"]["setup_penalty_applied_to_race"])
 
     def test_dynamic_season_preflight_accepts_18_rounds_without_fixed_safety_car(self):
         payload = copy.deepcopy(synthetic_complete_input())
