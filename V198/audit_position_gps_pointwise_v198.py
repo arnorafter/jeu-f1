@@ -118,6 +118,16 @@ def audit_position_gps(v190: dict[str, Any], v192: dict[str, Any], geometry: dic
             common_position_times = sorted(
                 set(attacker_pos_map) & set(defender_pos_map)
             )
+            event_time_position_snapshot = None
+            if event_time in attacker_pos_map and event_time in defender_pos_map:
+                event_time_position_snapshot = {
+                    "timestamp": event_time.isoformat(),
+                    "attacker_position": attacker_pos_map[event_time],
+                    "defender_position": defender_pos_map[event_time],
+                    "position_order": position_order(
+                        attacker_pos_map[event_time], defender_pos_map[event_time]
+                    ),
+                }
             snapshot_rows = []
 
             if full_event is not None and full_event.get("status") == "FULL_LAP_SAMPLES_COLLECTED" and centerline is not None:
@@ -194,6 +204,7 @@ def audit_position_gps(v190: dict[str, Any], v192: dict[str, Any], geometry: dic
                 "defender_driver_number": defender,
                 "status": status,
                 "position_snapshot_count": len(common_position_times),
+                "event_time_position_snapshot": event_time_position_snapshot,
                 "pointwise_comparison_count": len(snapshot_rows),
                 "snapshots": snapshot_rows,
                 "pass_confirmed": False,
