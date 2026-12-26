@@ -18,4 +18,4 @@ Les règles déjà approuvées de V210 (tour de formation, séquence de départ,
 
 ## Tests
 
-Les tests couvrent l'enregistrement trié, la conservation de la grille, l'absence d'effet automatique, le registre vide, les identifiants dupliqués, les voitures inconnues, les horodatages invalides et le contrôle de couverture des 18 voitures.
+Les 13 cas de test couvrent l'enregistrement trié, la conservation de la grille, l'absence d'effet automatique, le registre vide, les identifiants dupliqués, les voitures inconnues, les horodatages invalides, les collections de voitures mal formées et le contrôle de couverture des 18 voitures.
