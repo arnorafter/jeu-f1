@@ -8,7 +8,7 @@ from V266.free_practice_session_v266 import (
 )
 
 def choices():
-    return [{"session":i,"programme":"race" if i%2 else "qualifying",
+    return [{"session":i,"programme":"race" if i%2 else "qualifying","technical_program":("aerodynamics","mechanical_grip","braking")[i-1],
              "fuel_percent":(10,25,50,100)[i-1],"tyre_compound":("soft","medium","hard")[i-1]}
             for i in range(1,4)]
 
@@ -72,7 +72,7 @@ class FreePracticeSessionV266Tests(unittest.TestCase):
         result=validate_practice_sessions_v266(choices())
         self.assertEqual(result["session_count"],3)
         self.assertEqual([x["fuel_percent"] for x in result["sessions"]],[10,25,50])
-        self.assertEqual(result["private_fields"],["programme","fuel_percent"])
+        self.assertEqual(result["private_fields"],["programme","technical_program","fuel_percent"])
     def test_rejects_bad_session_order_fuel_programme_or_tyre(self):
         for mutate in (
             lambda x:x[0].update(session=2),
