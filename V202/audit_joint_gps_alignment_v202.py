@@ -19,7 +19,6 @@ import numpy as np
 from scipy.spatial import cKDTree
 
 from V194.compare_event_relative_progress_v194 import CENTERLINE_MAP, align_and_project, parse_time
-from V201.audit_gps_lateral_offsets_v201 import audit_lateral_offsets
 
 
 def project_lap_points(
