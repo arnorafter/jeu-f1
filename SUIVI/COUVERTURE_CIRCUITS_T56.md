@@ -54,3 +54,10 @@ Cette table garantit qu'aucun circuit n'est oublié dans le périmètre ; elle n
 - V193, run [51930959778](https://github.com/arnorafter/jeu-f1/actions/runs/51930959778), artefact [17905611578](https://github.com/arnorafter/jeu-f1/actions/runs/51930959778/artifacts/17905611578) : 12 géométries V141 disponibles, 11 circuits avec tours GPS appariés et géométrie, 52 alignements de tours pilote. Le Japon a une géométrie mais aucun tour apparié. Bahreïn, Grande-Bretagne, Belgique et Imola ont des tours GPS mais pas de centerline V141. Hockenheim et Nürburgring n'ont ni séance OpenF1 2024 ni centerline V141.
 - Les 52 alignements restent DIAGNOSTIC_ONLY ; RMSE médiane 4,136 m, maximum 9,600 m. Aucun dépassement n'est confirmé et aucun des 18 circuits n'est retiré du périmètre.
 - La présence d'une ligne de couverture ne signifie pas que le circuit est calibré ou que la tâche 56 est terminée.
+
+
+## Actualisation V194 / V195 — 26 décembre 2026
+
+- V194, run [51931731435](https://github.com/arnorafter/jeu-f1/actions/runs/51931731435), artefact [17905727310](https://github.com/arnorafter/jeu-f1/actions/runs/51931731435/artifacts/17905727310) : 31 écarts longitudinaux comparés à l'heure des candidats ; 12 événements sans géométrie et 5 sans tour apparié. Les 31 paires utilisent un horodatage commun exact.
+- V195, run [51932125806](https://github.com/arnorafter/jeu-f1/actions/runs/51932125806), artefact [17905412907](https://github.com/arnorafter/jeu-f1/actions/runs/51932125806/artifacts/17905412907) : 31 candidats encadrés par des échantillons communs avant/après ; 30 sans changement de signe, 1 positif vers négatif, 0 négatif vers positif. Aucun dépassement confirmé.
+- Ces résultats restent longitudinaux et diagnostiques ; ils ne renseignent pas la position latérale. La tâche 56 n'est pas terminée.
