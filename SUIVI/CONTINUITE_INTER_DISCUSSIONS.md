@@ -1439,3 +1439,11 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Six tests unitaires V265 ajoutés. Régression V86 et contrôles d'intégration déclenchés ; résultats à consigner après leur achèvement.
 - Render reste sur l'offre gratuite ; aucun déploiement, aucune fusion et aucune dépense ne sont effectués.
 - Suite : raccorder les entrées carburant uniquement après extraction et vérification de la consommation réelle V40 et des conditions de course. La marge de 1 à 2 tours reste une règle de réserve, pas une constante de consommation.
+
+## Complément validé — stratégie des essais libres — 26 décembre 2026
+
+- Avant chacune des trois séances, le joueur choisit l'orientation (plutôt course ou plutôt qualification), la charge d'essence (10 %, 25 %, 50 % ou 100 % du réservoir) et le programme technique parmi les quatre programmes déjà validés.
+- Les concurrents voient les pneus utilisés (tendre, medium, dur, intermédiaire ou pluie), ainsi que les chronos et classements. Ils ne voient ni la charge d'essence ni l'orientation course/qualification ni le programme technique.
+- À la fin de chaque séance, classement complet des 18 pilotes avec position, pilote, écurie, meilleur temps et écart au meilleur temps. Les pilotes sans temps restent présents avec un statut explicite.
+- Règles consignées dans `SPECIFICATIONS/ESSAIS_LIBRES_STRATEGIE_REFERENCE.md`. Les programmes et paramètres déjà validés ne sont pas remplacés.
+- La charge de carburant devra être raccordée au modèle physique réel ; ne pas inventer masse, consommation ou coefficient.
