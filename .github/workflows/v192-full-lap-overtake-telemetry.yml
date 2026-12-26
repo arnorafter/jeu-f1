@@ -1,10 +1,5 @@
 name: V192 full-lap overtake telemetry
 on:
-  push:
-    branches: [work/v192-full-lap-overtake-telemetry]
-    paths:
-      - "V192/**"
-      - ".github/workflows/v192-full-lap-overtake-telemetry.yml"
   pull_request:
     paths:
       - "V192/**"
@@ -13,6 +8,9 @@ on:
 permissions:
   contents: read
   actions: read
+concurrency:
+  group: v192-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   collect-and-test:
     runs-on: ubuntu-latest
