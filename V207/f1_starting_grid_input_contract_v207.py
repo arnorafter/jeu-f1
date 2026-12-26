@@ -52,6 +52,8 @@ def validate_starting_grid_v207(
     if not isinstance(grid.slots, tuple) or len(grid.slots) != 18:
         raise ValueError("V207 grid must contain exactly 18 tuple slots")
     for slot in grid.slots:
+        if not isinstance(slot, StartingGridSlotV187):
+            raise ValueError("V207 grid slots must be StartingGridSlotV187 instances")
         if isinstance(slot.position, bool) or not isinstance(slot.position, int):
             raise ValueError("V207 grid positions must be integers, not booleans")
         if not isinstance(slot.car_id, str) or not slot.car_id.strip():
