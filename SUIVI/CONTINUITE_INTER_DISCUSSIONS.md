@@ -1418,3 +1418,14 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Le workflow V86 a été étendu pour exécuter le test V263. Run push [52018055636](https://github.com/arnorafter/jeu-f1/actions/runs/52018055636) lancé ; résultat final à confirmer. PR #126 ouverte, non fusionnée.
 - Aucun barème, coefficient, calendrier, optimum caché, règle sportive ou résultat historique n'a été modifié. Ne pas augmenter le pourcentage global avant réussite CI, revue et intégration effective.
 - Prochaine action : examiner les résultats CI V263, corriger toute régression, puis poursuivre le raccordement du formulaire Nouvelle partie au contrat V117. Les entrées encore non validées ne doivent jamais être remplacées par des valeurs inventées.
+
+
+## Diagnostic CI V263 — correction des tests de session — 26 décembre 2026
+
+- Première exécution V86 PR #126 [run 52018122109](https://github.com/arnorafter/jeu-f1/actions/runs/52018122109) : échec **497 réussis, 5 échoués**. Les tests V261 historiques n'envoyaient pas STOP/RELEASE alors que la nouvelle session suspend désormais le moteur sur un vrai arrêt ; les sessions restaient actives et provoquaient des échecs en cascade.
+- Deuxième exécution V86 [run 52018254290](https://github.com/arnorafter/jeu-f1/actions/runs/52018254290) : **499 réussis, 3 échoués**. Le test V261 gérait le premier arrêt, mais pas un arrêt ultérieur planifié pour le même pilote ; le worker restait donc suspendu.
+- Correctifs de tests : le test de session V261 utilise maintenant le contrôleur STOP/RELEASE et son attente de fin sait aussi traiter les arrêts ultérieurs ; les tests V263 libèrent également les sessions de test après les assertions de phase.
+- Le build Render a été mis à jour pour compiler le nouveau dossier V263. Aucun déploiement n'est déclenché depuis cette branche.
+- Nouvelle régression générale [run 52018473630](https://github.com/arnorafter/jeu-f1/actions/runs/52018473630) lancée sur le commit qui inclut les correctifs de tests et le build Render ; résultat final encore en attente au moment de ce relevé.
+- Ne pas déclarer V263 validée ni fusionner avant le succès de cette exécution.
+
