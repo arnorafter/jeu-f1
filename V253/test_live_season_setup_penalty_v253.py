@@ -76,7 +76,7 @@ class LiveSeasonSetupPenaltyV253Tests(unittest.TestCase):
             require_setup_penalty=True,
         )
         plain = simulate_integrated_race_v91(cars, cfg)
-        with_penalty = simulate_integrated_race_v91(penalized, cfg)
+        with_penalty = simulate_integrated_race_v91(penalized, replace(cfg, require_setup_penalty=True))
         self.assertEqual(plain.final_standings, with_penalty.final_standings)
 
 
