@@ -66,8 +66,7 @@ class LiveSeasonSetupPenaltyV253Tests(unittest.TestCase):
 
     def test_formation_lap_does_not_consume_race_setup_penalty(self):
         from f1_integrated_race_engine_v91 import simulate_integrated_race_v91
-        from V91.test_f1_integrated_race_engine_v91 import official_cars as v91_cars
-        cars = v91_cars()
+        cars = official_cars()
         penalized = tuple(replace(c, setup_penalty_seconds_per_lap=0.25) for c in cars)
         from f1_race_physics_v40 import CircuitProfile
         from f1_integrated_race_engine_v91 import RaceConfigV91
