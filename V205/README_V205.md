@@ -1,4 +1,29 @@
-# V205 — examen des inversions de classement en phase de départ
+# V205 — expertise des inversions de rang V204
+
+## Objectif
+Isoler les événements V204 où le classement passe de l'attaquant devant au défenseur devant, puis documenter la chronologie et la disponibilité des brackets GPS déjà calculés par V204.
+
+## Méthode
+- Ne retenir que les changements d'ordre vers `DEFENDER_AHEAD`.
+- Calculer le délai entre le timestamp candidat et le premier snapshot commun suivant.
+- Réutiliser les deux échantillons exacts avant/après des brackets V204, sans recalcul, interpolation ni seuil.
+- Distinguer les cas avec deux brackets GPS, un seul ou aucun.
+- Conserver séparément le changement de rang et les distances point-à-point.
+
+## Garde-fous
+- Aucun seuil spatial ou temporel.
+- Aucune dimension de voiture, largeur de piste ou hypothèse de chevauchement.
+- Aucun changement de règle sportive, coefficient, pondération ou calendrier.
+- `pass_confirmed=false` partout, y compris si une distance mesurée vaut zéro.
+- Le cas Japon sans GPS apparié reste explicitement sans preuve GPS.
+
+## Tests
+`PYTHONPATH=. pytest -q V205/test_rank_reversal_forensics_v205.py`
+
+## Exécution
+`python -m V205.audit_rank_reversal_forensics_v205 --v204 V204/position_gps_rank_crosscheck_v204.json`
+
+## Analyse complémentaire des inversions en phase de départ
 
 ## Objectif
 Examiner les cinq événements V204 où l'ordre relatif des deux pilotes change au premier snapshot de classement commun suivant. V205 croise le flux de position, l'horodatage de démarrage de séance, la télémétrie voiture, les messages Race Control et les arrêts aux stands.
@@ -31,3 +56,4 @@ Aucun seuil de départ n'est créé. La fenêtre ±60 s est uniquement une fenê
 
 ## Exécution
 `python -m V205.audit_start_phase_rank_reversals_v205 --v190 V190/overtake_telemetry_context_v190.json --v192 V192/full_lap_overtake_telemetry_v192.json --v204 V204/position_gps_rank_crosscheck_v204.json`
+
