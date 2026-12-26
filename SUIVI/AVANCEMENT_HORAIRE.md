@@ -3585,3 +3585,11 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - 198 occurrences de champs restent à résoudre. Avancement global inchangé jusqu'à intégration des champs auto-calculables et résolution des décisions stratégiques/météo.
 - Prochaine priorité : calculer uniquement les entrées dérivables des règles validées, en commençant par le carburant avec la marge approuvée et la graine technique. Les chronos, distances, météo et stratégies restent bloquants tant que leurs sources ne sont pas validées.
 
+
+## V265 — 26 décembre 2026
+
+- PR [#128](https://github.com/arnorafter/jeu-f1/pull/128) : génération déterministe des 18 graines de GP, à partir de l'identité de saison ; graines déjà fournies conservées.
+- Nouvelle partie raccordée : les graines sont générées après validation et conservées dans le brouillon local.
+- Six tests unitaires ajoutés ; régression V86 et contrôles connexes en cours au moment de cette note.
+- Aucun paramètre sportif, chrono, carburant ou stratégie modifié. Pas de simulation, fusion, déploiement ou dépense.
+- Prochaine priorité : calcul carburant adossé au vrai modèle V40 et aux profils de circuits, sans inventer de consommation ni confondre réserve de 1–2 tours et consommation moyenne.
