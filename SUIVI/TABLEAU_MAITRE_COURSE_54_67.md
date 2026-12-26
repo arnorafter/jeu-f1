@@ -374,3 +374,16 @@ V204 croise les snapshots de classement V190 et les brackets de distance GPS bru
 - Aucun changement de rang n'est promu en dépassement confirmé. Aucun seuil, interpolation, règlement ou coefficient modifié.
 - Avancement global maintenu à 76 %, delta +0 point ; tâche 56 partielle.
 - Prochaine action : étudier les cinq inversions et les sources de données correspondantes individuellement.
+
+
+## Complément d'audit tâche 56 — V205 — 26 décembre 2026
+
+V205 ajoute une expertise ciblée des cinq changements de rang relevés par V204, sans les requalifier en dépassements.
+
+- PR #66 fusionnée sur main, commit `120a7c8e9aff0b1e8593e6e25ba1b37d295a51dd`.
+- CI PR run `51938641379` : success ; 5 tests unitaires ; artefact V204 téléchargé ; audit V205 exécuté ; artefact `17908296737` publié.
+- Le diagnostic mesure le délai vers le premier snapshot commun suivant et classe la disponibilité des brackets GPS événement/snapshot suivant. Il n'interpole aucune mesure et ne définit aucun seuil.
+- Le cas Japon sans données GPS appariées demeure explicitement sans support GPS ; aucune donnée n'est imputée.
+- Toutes les lignes gardent `pass_confirmed=false`. Aucun changement de règle sportive, coefficient, pondération ou calendrier.
+- Tâche 56 toujours partielle ; avancement global 76 %, delta +0 point. Le producteur natif intra-tour reste à construire/valider.
+- Suite : analyser les sources de chacun des cinq cas puis revenir au producteur natif de snapshots intra-tour.
