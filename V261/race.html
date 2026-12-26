@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="fr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10141b">
+<title>F1 Manager — Grand Prix en direct</title>
+<style>
+:root{color-scheme:dark;--bg:#090d13;--panel:#141c27;--panel2:#1d2938;--line:#304155;--text:#f4f7fb;--muted:#9aabba;--red:#e10600;--green:#00d66a;--blue:#178cff;--yellow:#ffdf4d}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 75% -10%,#25374b 0,transparent 36%),var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:18px clamp(14px,4vw,36px);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{display:flex;gap:12px;align-items:center}.mark{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#e10600,#710000);display:grid;place-items:center;font-weight:900}.eyebrow{font-size:11px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}h1{font-size:20px;margin:2px 0}main{max-width:1450px;margin:auto;padding:20px clamp(12px,3vw,34px) 40px}
+button,input,select{font:inherit;color:inherit}button,.file{border:1px solid var(--line);background:var(--panel2);padding:10px 13px;border-radius:10px;cursor:pointer}button.primary,.file{background:var(--red);border-color:var(--red);font-weight:750}.file input{max-width:220px}
+.setup{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px}.setupgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:end}.field{display:grid;gap:6px}.field label{font-size:12px;color:var(--muted)}select{background:#0d141e;border:1px solid var(--line);border-radius:9px;padding:10px;width:100%}.hint{color:var(--muted);font-size:12px;margin:12px 0 0}
+.grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(290px,.8fr);gap:14px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;overflow:hidden;min-width:0}.head{padding:14px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px}.head h2,.head h3{margin:0;font-size:16px}.body{padding:15px 16px}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-bottom:14px}.metric{background:var(--panel2);padding:12px;border-radius:11px}.metric small{display:block;color:var(--muted);font-size:11px}.metric strong{display:block;font-size:23px;margin-top:3px;font-variant-numeric:tabular-nums}
+.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);font-size:13px}th{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}tr:last-child td{border-bottom:0}.me{background:#25354a}.pos{color:var(--muted);width:35px}.gap{text-align:right;font-variant-numeric:tabular-nums}
+.flash{background:#332a14;border:1px solid #80651f;padding:14px;border-radius:12px;margin-bottom:12px}.flash strong{display:block;color:var(--yellow);font-size:12px;text-transform:uppercase}.flash p{margin:5px 0 0}.quiet{color:var(--muted);font-size:13px}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:10px}.controls button{width:100%}.radio{display:grid;gap:6px;margin-bottom:12px}.radio label{font-size:12px;color:var(--muted)}.engineer{display:flex;flex-wrap:wrap;gap:7px}.engineer button{padding:8px 10px;font-size:12px}.answer{background:#0e1621;border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:10px;white-space:pre-wrap;font-size:12px;max-height:230px;overflow:auto}
+.notice{border:1px dashed #42566c;border-radius:11px;padding:12px;color:var(--muted);font-size:12px;margin-top:13px}.status{border:1px solid var(--line);border-radius:99px;padding:6px 10px;color:var(--muted);font-size:12px}.hidden{display:none!important}.error{color:#ff8585}.success{color:var(--green)}
+@media(max-width:900px){.grid{grid-template-columns:1fr}.setupgrid{grid-template-columns:1fr 1fr}}@media(max-width:520px){.metrics{grid-template-columns:1fr 1fr}.setupgrid{grid-template-columns:1fr}.head{align-items:flex-start}}
+</style></head><body>
+<header><div class="brand"><div class="mark">F1</div><div><div class="eyebrow">F1 Manager</div><h1>Grand Prix en direct</h1></div></div><div><span class="status" id="status">En attente d'une course</span> <a href="/" style="color:#9aabba;margin-left:10px">Tableau de bord</a></div></header>
+<main>
+<section class="setup" id="setup">
+ <div class="head" style="padding:0 0 13px;border:0"><h2>Préparer le Grand Prix</h2><span class="quiet">Tes données de nouvelle partie</span></div>
+ <div class="setupgrid">
+  <div class="field"><label>Importer le fichier de configuration JSON complet</label><input id="payloadFile" type="file" accept=".json,application/json"></div>
+  <div class="field"><label>Grand Prix</label><select id="gp" disabled><option>Importe d'abord ta configuration</option></select></div>
+  <div class="field"><label>Ton pilote</label><select id="driver" disabled><option>Importe d'abord ta configuration</option></select></div>
+  <button class="primary" id="start" disabled>Lancer le Grand Prix</button>
+ </div>
+ <p class="hint">Le fichier doit être celui de ta configuration de nouvelle partie complète : 18 pilotes et les 18 Grands Prix. Rien n'est inventé si une donnée manque. Une seule course peut être active sur le serveur à la fois.</p>
+</section>
+<section id="race" class="hidden">
+ <div id="flash" class="flash hidden"><strong id="flashType">Événement</strong><p id="flashMessage"></p></div>
+ <div class="metrics">
+  <div class="metric"><small>Tour</small><strong id="lap">—</strong></div>
+  <div class="metric"><small>Grand Prix</small><strong id="gpName" style="font-size:16px">—</strong></div>
+  <div class="metric"><small>Position</small><strong id="position">—</strong></div>
+  <div class="metric"><small>Écart au leader</small><strong id="gap">—</strong></div>
+ </div>
+ <div class="grid">
+  <section class="panel"><div class="head"><h2>Classement de la course</h2><span class="quiet" id="updated">En attente des premières données</span></div><div class="body tablewrap"><table><thead><tr><th>Pos.</th><th>Pilote</th><th>Écurie</th><th>Écart</th><th>Dernier tour</th><th>Pneu</th><th>Usure restante</th></tr></thead><tbody id="rows"><tr><td colspan="7" class="quiet">La course va démarrer…</td></tr></tbody></table></div></section>
+  <aside style="display:grid;gap:14px;align-content:start">
+   <section class="panel"><div class="head"><h3>Commandes de course</h3><span class="quiet">Application au prochain tour</span></div><div class="body">
+    <div class="radio"><label for="engine">Mode moteur</label><select id="engine"><option value="Economy">Économie</option><option value="Normal" selected>Normal</option><option value="Performance">Performance</option></select></div>
+    <div class="radio"><label for="compound">Composé au prochain arrêt</label><select id="compound"><option>Soft</option><option selected>Medium</option><option>Hard</option></select></div>
+    <div class="controls"><button id="sendEngine">Appliquer le moteur</button><button id="sendPit">Choisir le pneu</button></div>
+    <p class="hint">Le choix de pneu remplace le composé du prochain arrêt prévu, ou programme un arrêt à la fin du tour ciblé. Le moteur applique réellement le choix dans la simulation.</p>
+   </div></section>
+   <section class="panel"><div class="head"><h3>Ingénieur de course</h3><span class="quiet">Faits observés uniquement</span></div><div class="body">
+    <div class="engineer"><button data-topic="RIVALS">Concurrents</button><button data-topic="WEATHER">Météo</button><button data-topic="TYRES">Pneus</button><button data-topic="STRATEGY">Stratégie</button><button data-topic="PIT_TIMING">Arrêts</button></div>
+    <div class="answer" id="engineerAnswer">Demande une information à ton ingénieur.</div>
+   </div></section>
+  </aside>
+ </div>
+ <div class="notice">Cette première version fait tourner le véritable moteur physique sur 18 voitures et accepte tes commandes entre les tours. La course sèche est la seule activée. La séquence visuelle d'arrêt avec boutons STOP et RELEASE, les caméras embarquées/TV et les duels de dépassement en direct restent à raccorder : ils ne sont pas simulés ici.</div>
+</section>
+<p id="message" class="quiet" aria-live="polite"></p>
+</main>
+<script>
+(()=> {
+const $=id=>document.getElementById(id);
+let payload=null,sessionId=null,timer=null,lastFlash=null;
+const safe=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+async function api(url,body){
+ const r=await fetch(url,{method:body===undefined?"GET":"POST",headers:body===undefined?{}:{"Content-Type":"application/json"},body:body===undefined?undefined:JSON.stringify(body),cache:"no-store"});
+ const d=await r.json();if(!r.ok)throw Error(d.message||d.error||"Erreur serveur");return d;
+}
+$("payloadFile").addEventListener("change",async e=>{
+ const file=e.target.files?.[0];if(!file)return;
+ try{
+  payload=JSON.parse(await file.text());
+  if(payload.schema_version!==1||!Array.isArray(payload.rounds)||payload.rounds.length!==18||!Array.isArray(payload.drivers)||payload.drivers.length!==18)throw Error("Le fichier ne contient pas une configuration complète de 18 pilotes et 18 GP.");
+  $("gp").innerHTML=payload.rounds.map(x=>'<option value="'+safe(x.gp)+'">'+safe(x.gp)+'</option>').join("");
+  const roster=await api("/api/new-game/roster");
+  $("driver").innerHTML=roster.drivers.map(x=>'<option value="'+safe(x.driver)+'">'+safe(x.driver)+' — '+safe(x.team)+'</option>').join("");
+  $("gp").disabled=$("driver").disabled=$("start").disabled=false;
+  $("message").textContent="Configuration importée. Choisis le GP et ton pilote.";
+ }catch(err){payload=null;$("message").textContent="Import refusé : "+err.message;$("message").className="quiet error";}
+ e.target.value="";
+});
+$("start").addEventListener("click",async()=>{
+ if(!payload)return;
+ $("start").disabled=true;$("message").textContent="Préparation et validation du Grand Prix…";
+ try{
+  const result=await api("/api/race/session",{payload,gp:$("gp").value,player_driver:$("driver").value});
+  sessionId=result.session_id;$("setup").classList.add("hidden");$("race").classList.remove("hidden");$("gpName").textContent=result.gp;
+  $("status").textContent="Course en préparation";await refresh();timer=setInterval(refresh,700);
+ }catch(err){$("message").textContent=err.message;$("start").disabled=false;}
+});
+async function refresh(){
+ if(!sessionId)return;
+ try{
+  const s=await api("/api/race/session/"+sessionId);$("status").textContent=s.status==="completed"?"Course terminée":s.status==="error"?"Erreur de course":s.waiting_for_player?"Course en direct":"Tour en cours";
+  const p=s.snapshot||{},rows=p.standings||[];
+  $("lap").textContent=(p.lap??0)+" / "+s.race_laps;
+  $("gpName").textContent=s.gp;
+  if(p.player){$("position").textContent="P"+p.player.position;$("gap").textContent=p.player.gap_to_leader_s===0?"Leader":"+"+Number(p.player.gap_to_leader_s).toFixed(3)+" s";}
+  $("rows").innerHTML=rows.length?rows.map(r=>'<tr class="'+(r.car_id===p.player?.car_id?'me':'')+'"><td class="pos">'+safe(r.position)+'</td><td><strong>'+safe(r.driver)+'</strong></td><td>'+safe(r.team)+'</td><td class="gap">'+(r.position===1?'Leader':'+'+Number(r.gap_to_leader_s).toFixed(3)+' s')+'</td><td>'+Number(r.last_lap_s).toFixed(3)+' s</td><td>'+safe(r.compound)+'</td><td>'+Number(r.rubber_remaining_percent).toFixed(1)+' %</td></tr>').join(""):'<tr><td colspan="7" class="quiet">La première boucle démarre…</td></tr>';
+  $("updated").textContent=p.waiting_for_player?"Fenêtre de commande ouverte":"Actualisation automatique";
+  if(p.next_flash&&p.next_flash.event_id!==lastFlash){lastFlash=p.next_flash.event_id;$("flash").classList.remove("hidden");$("flashType").textContent=p.next_flash.kind;$("flashMessage").textContent=p.next_flash.message;}
+  if(s.status==="completed"||s.status==="error"){clearInterval(timer);$("status").textContent=s.status==="completed"?"Course terminée":"Erreur de course";if(s.error)$("message").textContent=s.error;}
+ }catch(err){$("message").textContent=err.message;}
+}
+async function command(data){try{const r=await api("/api/race/session/"+sessionId+"/command",data);$("message").textContent="Commande acceptée pour le tour "+r.applies_on_lap+".";}catch(err){$("message").textContent=err.message;}}
+$("sendEngine").addEventListener("click",()=>command({engine_mode:$("engine").value}));
+$("sendPit").addEventListener("click",()=>command({pit_compound:$("compound").value}));
+document.querySelectorAll("[data-topic]").forEach(b=>b.addEventListener("click",async()=>{
+ try{const r=await api("/api/race/session/"+sessionId+"/engineer",{topic:b.dataset.topic});$("engineerAnswer").textContent=JSON.stringify(r.facts||r.message,null,2);}catch(err){$("engineerAnswer").textContent=err.message;}
+}));
+})();
+</script></body></html>
