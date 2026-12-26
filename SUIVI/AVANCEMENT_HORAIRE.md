@@ -3449,3 +3449,13 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Vérification post-fusion : les fichiers V91, V101, V253, ses tests et le workflow de régression sont présents sur `main`. Le workflow post-fusion V86 [run 52007691438](https://github.com/arnorafter/jeu-f1/actions/runs/52007691438) est encore en file d'attente au moment de ce relevé.
 - **Limite restante :** le contrat HTTP et l'écran de nouvelle partie V119 ne transmettent pas encore les réglages choisis pour chaque pilote et chaque GP. V253 sait préparer les plans du moteur actif, mais l'interface doit encore fournir les réglages des 18 pilotes. Il faut définir la logique de choix des réglages pour les cinq équipes adverses avant d'automatiser cette saisie sans inventer leur comportement.
 - Avancement global maintenu à **76 %**, delta **+0 pt** : le calcul par tour est désormais raccordé et testé dans le moteur réellement utilisé par la saison ; le branchement UI/API complet et les choix IA des équipes adverses restent à terminer.
+
+
+## Préparation V254 — couverture du contrat saison complet — 26 décembre 2026 — 22h00 Europe/Paris
+
+- Branche feature/v254-season-plan-contract-tests créée depuis main au commit de référence a299256c0a80d345cfcc5542b0a2c143d6bafb5d.
+- Ajout de quatre tests à V253/test_live_season_setup_penalty_v253.py pour exercer prepare_season_plans_v253 sur les 18 GP officiels : couverture complète et ordre, refus d'une manche absente, refus d'un réglage pilote manquant et refus d'une carte météo incomplète.
+- Aucun moteur, optimum, coefficient, réglage, calendrier ou résultat historique n'est modifié. Les tests ciblent uniquement les garde-fous du contrat déjà livré.
+- Commit initial de branche : 57ef60e8c2d2e5fd6051745e02913488e876155b. PR #118 ouverte vers main.
+- Contrôle GitHub Actions au relevé : aucun run PR n'est encore remonté et le statut du commit est pending sans check associé. Aucun test local n'a été exécuté dans cet environnement ; la validation automatisée reste donc à confirmer.
+- Avancement global maintenu à 76 %, delta +0 pt. La suite prioritaire reste le raccord réel des réglages joueur/équipes IA au contrat V253 et à l'interface de saison, sans inventer le comportement des cinq équipes adverses.
