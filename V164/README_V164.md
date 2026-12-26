@@ -35,3 +35,19 @@ Ces tests valident l'adaptateur et les contrats, pas une calibration empirique d
 Le moteur V86 actuel ne publie que des états par tour. Il n'expose pas encore les sous-états intra-tour (distance horodatée, vitesse, accélérateur, frein, erreur latérale). V164 ferme donc le raccordement côté consommateur : dès qu'un moteur runtime émettra des snapshots synchronisés valides, le flux sera exploitable par V92/V155 sans nouvel adaptateur.
 
 Le prochain chantier moteur est de produire ces snapshots depuis un véritable pas de simulation de course. Les temps au tour V86 ne doivent jamais servir à les fabriquer.
+
+
+## Correctif V188 — verrou de validation des fenêtres
+
+Le consommateur V164 refuse désormais par défaut toute fenêtre dont le champ
+`calibration_status` n'est pas exactement `EMPIRICALLY_VALIDATED`. Les 18
+entrées actuelles du catalogue V92 portent `MODEL_ESTIMATE_NOT_EMPIRICAL` :
+elles sont donc bloquées en mode course normal, même si leur booléen
+`race_eligible` est à vrai. Ce booléen ne peut plus, à lui seul, promouvoir
+une estimation au rang de fenêtre validée.
+
+Le paramètre `allow_unvalidated_windows=True` est réservé aux tests et
+explorations explicites ; il n'est pas activé par défaut. Les tests synthétiques
+l'emploient uniquement pour continuer à vérifier le contrat géométrique.
+Aucun gain relatif, seuil, note pilote ou résultat sportif n'est recalibré.
+
