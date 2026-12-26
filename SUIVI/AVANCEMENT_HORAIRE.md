@@ -3237,3 +3237,12 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 **Cumul global conservé : 76 %** · **Delta : +0 point**. Livraison V219 fusionnée et vérifiée : prévalidation des observations d'incidents avant simulation, normalisation selon la grille officielle et rejet des entrées invalides avant lancement du moteur. PR #84, commit `d4e08ea297ba75c56f727668966b923974b7d33d`, CI post-fusion run 51951937233 : success. Les paramètres sportifs, pénalités, chronos et classement restent inchangés. Tâche 54 partielle ; priorité suivante : étudier une interface temporelle commune V91/V161 pour un couplage causal intra-tour, sans inventer de physique ni modifier les règles gelées. Tâche 56 reste gelée.
 
 | 26/12/2026 14h08 | 76 % | +0 pt | V219 fusionnée, PR #84, CI post-fusion 51951937233 success |
+
+
+## Relevé horaire — 26 décembre 2026, 16h05 (Europe/Paris)
+
+- Vérification du dépôt : branche de référence `main`, dernier commit avant intervention `6db42bf4ac8637c738f336b4349c5bc4b675e7f2`. Branche de travail V220 : `feature/v220-strict-incident-identifiers`, tête PR `5565e1350581570c111c5435e2edac732496d46b`.
+- PR [#85](https://github.com/arnorafter/jeu-f1/pull/85) fusionnée en squash sur `main` : commit [31c75a7d992328b36d6274c6c93dcab38248ece6](https://github.com/arnorafter/jeu-f1/commit/31c75a7d992328b36d6274c6c93dcab38248ece6). V220 ajoute le contrôle strict des types d'identifiants de grille et d'incidents avant délégation à V219 ; aucune règle sportive, pénalité, physique ou classification n'est modifiée.
+- CI PR [run 51958053369](https://github.com/arnorafter/jeu-f1/actions/runs/51958053369) : succès confirmé ; le journal du job indique **376 tests réussis, 1 ignoré en 38,08 s**. Le run post-fusion déclenché sur `push` n'est pas retourné par l'API au contrôle de 16h05 ; aucun succès post-fusion n'est revendiqué.
+- Relecture du tableau maître : tâche 55 terminée ; tâche 54 toujours partielle. V216 garantit une égalité de durée à la frontière du tour mais documente explicitement l'absence de couplage causal V91/V161 à chaque pas de temps. V161/V160/V212/V214 restent des modèles/bridges distincts ; V91 fait évoluer pneus, carburant et moteur par tour. La synchronisation intra-tour demeure la prochaine priorité technique, sous réserve de ne pas inventer de paramètres dynamiques ni de règles de départ non validées.
+- Aucun pourcentage global supplémentaire acquis : **76 % conservés, delta +0 pt**. Tâche 56 maintenue gelée. Aucun paramètre, tableau, version antérieure ou résultat n'a été remplacé.
