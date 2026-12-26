@@ -57,3 +57,10 @@ def test_v207_rejects_invalid_grid_car_id_type():
     slots[0] = StartingGridSlotV187(1, None)
     with pytest.raises(ValueError, match="non-empty strings"):
         validate_starting_grid_v207(StartingGridV187(tuple(slots)), IDS)
+
+def test_v207_rejects_non_slot_objects():
+    grid = StartingGridV187(tuple([object()] + [
+        StartingGridSlotV187(i, car) for i, car in enumerate(IDS[1:], 2)
+    ]))
+    with pytest.raises(ValueError, match="slot instances"):
+        validate_starting_grid_v207(grid, IDS)
