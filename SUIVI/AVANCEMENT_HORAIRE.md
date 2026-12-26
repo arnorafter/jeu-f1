@@ -3136,3 +3136,14 @@ V210 détecte le faux départ et calcule une pénalité de 5,0 secondes par voit
 - Analyse du log : le premier cas du nouveau test utilisait des espacements totalisant 220 m sur un circuit de 1 000 m ; la fixture n'était donc pas invalide et l'attente de rejet était incorrecte. Le second cas (170 m sur 170 m) était correctement construit.
 - Correction limitée au test : le premier cas utilise maintenant une longueur de 219 m pour tester strictement le dépassement ; le second conserve l'égalité. Le code de production n'a pas été modifié après ce run.
 - Nouveau run CI à attendre. La PR reste ouverte ; aucune fusion ni validation n'est annoncée à ce stade. Progression 76 %, delta +0 point.
+
+
+### Livraison V213 fusionnée — 26 décembre 2026 — 13h05 Europe/Paris
+
+- PR [#77](https://github.com/arnorafter/jeu-f1/pull/77) fusionnée par squash sur `main` : commit [99bcd5b43faaed5de3fc2700597fcf5b833cb329](https://github.com/arnorafter/jeu-f1/commit/99bcd5b43faaed5de3fc2700597fcf5b833cb329).
+- Correctif présent sur `main` : V212 rejette désormais les grilles dont la somme des 17 espacements est égale ou supérieure à la longueur du circuit.
+- CI PR [run 51945022175](https://github.com/arnorafter/jeu-f1/actions/runs/51945022175) : conclusion `success`, **10/10 tests V212 réussis** en 0,009 s. Le premier run [51944962462](https://github.com/arnorafter/jeu-f1/actions/runs/51944962462) avait échoué à cause d'une fixture erronée ; la fixture a été corrigée et le nouveau run est vert.
+- Contrôle post-fusion : PR #77 fermée et fusionnée ; code, tests, README et les deux suivis sont présents sur `main`. Aucun run `push` associé au commit de fusion n'était retourné au contrôle ; la preuve CI annoncée reste donc celle de la PR.
+- Aucun paramètre sportif, vitesse, espacement, longueur de circuit, carburant, pneu, état moteur, coefficient ou règle validée n'a été changé. V210, V211, V91 et V95 restent intacts.
+- Tâche 54 toujours partielle ; progression globale maintenue à **76 %**, delta **+0 point**. Aucun autre bloc commencé ; tâche 56 reste après clôture de la tâche 54.
+- Prochaine étape : concevoir l'adaptateur de formation à partir des états réels V91. Le moteur fournit des chronos de tour moyens et les états de carburant/pneus/moteur par fin de tour, mais pas de vitesses instantanées ni de restauration complète de l'état de pneu. Ne pas simuler le raccordement par des vitesses ou états inventés.
