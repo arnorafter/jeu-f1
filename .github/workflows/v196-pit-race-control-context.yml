@@ -1,0 +1,49 @@
+name: V196 pit and race-control context
+on:
+  pull_request:
+    paths:
+      - "V196/**"
+      - ".github/workflows/v196-pit-race-control-context.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: v196-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: python -m pip install pytest
+      - name: Unit tests
+        run: PYTHONPATH=. pytest -q V196/test_audit_pit_race_control_context_v196.py
+      - name: Download verified V190 context
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 51921943826 --repo "$GITHUB_REPOSITORY" \
+            --name v190-overtake-telemetry-context-2024 --dir V190
+          test -s V190/overtake_telemetry_context_v190.json
+      - name: Download verified V195 transitions
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 51932125806 --repo "$GITHUB_REPOSITORY" \
+            --name v195-bracketed-longitudinal-transitions --dir V195
+          test -s V195/bracketed_order_transitions_v195.json
+      - name: Join pit and race-control context
+        run: python -m V196.audit_pit_race_control_context_v196 --v190 V190/overtake_telemetry_context_v190.json --v195 V195/bracketed_order_transitions_v195.json
+      - name: Upload joined context
+        uses: actions/upload-artifact@v4
+        with:
+          name: v196-pit-race-control-context
+          path: V196/pit_race_control_context_v196.json
+          if-no-files-found: error
+          retention-days: 30
