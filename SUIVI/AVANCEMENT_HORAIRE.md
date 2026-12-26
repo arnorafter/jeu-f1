@@ -3,7 +3,7 @@
 Dernier relevé vérifié : **26 décembre 2026 — V216 et V217 intégrées**  
 Branche : `main`.
 
-**État au 26/12/2026 :** tâche 55 terminée ; tâche 54 toujours partielle mais renforcée par V187/V207–V212/V214–V217. V216 relie la formation physique V91, les états V215, le contrôle V212/V214, le départ V210 et le classement V211/V95. V217 conserve les incidents explicitement observés sans inventer leur fréquence ni leurs conséquences. Limites restantes : pas de couplage causal V91/V161 à chaque pas de temps, ni de politique validée pour les incidents de départ. La tâche 56 existante reste gelée jusqu'à la clôture de la tâche 54. Cumul : **76 %** · delta de cet audit : **+0 pt**.
+**État au 26/12/2026 :** tâche 55 terminée ; tâche 54 toujours partielle mais renforcée par V187/V207–V212/V214–V218. V216 relie la formation physique V91, les états V215, le contrôle V212/V214, le départ V210 et le classement V211/V95. V217 conserve les incidents explicitement observés sans inventer leur fréquence ni leurs conséquences. Limites restantes : pas de couplage causal V91/V161 à chaque pas de temps, ni de politique validée pour les incidents de départ. La tâche 56 existante reste gelée jusqu'à la clôture de la tâche 54. Cumul : **76 %** · delta de cet audit : **+0 pt**.
 
 ## Avancement global
 
@@ -3211,3 +3211,13 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Aucun paramètre de départ V210, pénalité V211, barème V95, règle, coefficient, pondération, note, réglage, calibration ou calendrier gelé n'a été modifié.
 - **Tâche 54 toujours partielle** : le registre d'incidents est un réceptacle de faits externes, pas un générateur ni un moteur de conséquences. Le couplage V91/V161 reste limité à une vérification de durée à la frontière du tour. **Cumul global maintenu à 76 %, delta +0 pt** ; tâche 56 non reprise.
 - Prochaine action : raccorder le registre V217 à l'orchestration complète sans lui attribuer d'effet sportif, puis auditer ce qui manque encore à la tâche 54. Les probabilités et conséquences d'incidents restent en attente d'une spécification approuvée.
+
+
+
+## Livraison V218 — rattachement des incidents au résultat complet — 26 décembre 2026
+
+- PR [#83](https://github.com/arnorafter/jeu-f1/pull/83) fusionnée sur `main` : commit [5dd97b7c1d507883e14721dc828089eebe027392](https://github.com/arnorafter/jeu-f1/commit/5dd97b7c1d507883e14721dc828089eebe027392).
+- V218 exécute l'orchestration complète V216 puis attache au résultat le registre V217 provenant de la procédure V210 effectivement exécutée. Les observations ne modifient ni la physique, ni les pénalités, ni le classement.
+- Tests de la PR #83 : **363 tests réussis, 1 ignoré** en 38,69 s (run [51949798107](https://github.com/arnorafter/jeu-f1/actions/runs/51949798107)). Le run post-fusion main [51950005502](https://github.com/arnorafter/jeu-f1/actions/runs/51950005502) était encore en cours au moment de ce relevé ; ne pas le présenter comme vert avant son résultat final.
+- Les tests V218 vérifient le chemin complet sur 18 voitures, la conservation d'un incident explicite, l'absence d'incident inventé lorsque le registre est vide, le rejet d'une voiture inconnue et l'identité du classement/pénalités par rapport à V216 seul.
+- Aucune taxonomie, probabilité ou conséquence d'incident n'est inventée. Tâche 54 toujours partielle ; progression globale maintenue à 76 %, delta +0 pt. Tâche 56 non reprise.
