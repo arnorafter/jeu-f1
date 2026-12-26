@@ -3295,3 +3295,17 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Le snapshot 2027 constitue l'archive de départ. Les snapshots 2028 et suivants devront être ajoutés sous de nouveaux noms après génération depuis la saison immédiatement précédente.
 - Limite restante : V238 n'est pas encore raccordé à l'interface d'essais libres ni au calcul de malus V237. Prochaine priorité : adapter le registre V238 au contrat V237 (résolution par GP/séance sans exposer la cible), puis brancher le calcul du malus au résultat des essais libres. Ne pas appliquer les optima directement à la performance course avant cette intégration et ses tests.
 - Avancement global du projet maintenu à **76 %**, delta **+0 pt** : V238 est une livraison technique validée, mais ne clôture pas à elle seule une tâche métier du tableau maître.
+
+
+
+## Restauration V237 — moteur de calcul du malus des réglages — 26 décembre 2026, 20h15 (Europe/Paris)
+
+- Audit réel de l'arborescence `main` : aucun dossier ni module V237 n'était présent, malgré les références historiques au coefficient et à l'intégration V237. La spécification de référence `SPECIFICATIONS/REGLAGES_ESSAIS_LIBRES_REFERENCE.md` était bien présente et reste la source de vérité.
+- PR [#106](https://github.com/arnorafter/jeu-f1/pull/106) fusionnée par squash dans `main` ; commit [5e1cc1a](https://github.com/arnorafter/jeu-f1/commit/5e1cc1a717f5791275873f2f57861f09e5466eb0).
+- Restauration additive de `V237/setup_penalty_engine_v237.py` : somme des écarts absolus sur les huit paramètres × **0,00526316 seconde par point et par tour**. Validation stricte des huit valeurs entières 0–100 et de la séance (qualification/course). Le résultat ne renvoie ni optimum caché ni détail d'écart par paramètre.
+- Workflow PR [run 51995395764](https://github.com/arnorafter/jeu-f1/actions/runs/51995395764) : **7 tests réussis, 0 échec**. Les tests couvrent l'égalité parfaite, un écart de 5 points, le scénario de calibration à 285 points (1,5000006 s/tour), la symétrie, les séances, les entrées invalides et la non-divulgation des optima.
+- **Limite d'intégration conservée volontairement :** les snapshots V238/V239/V240 sont actuellement déclarés `ALL_SESSIONS`, tandis que la spécification exige des optima distincts qualification/course. V237 reçoit donc des optima déjà résolus par son appelant ; aucune valeur de séance n'est inventée et aucun branchement joueur/course n'est revendiqué à ce stade.
+- V239/V240 : PR [#105](https://github.com/arnorafter/jeu-f1/pull/105) toujours ouverte. Son workflow [run 51995036777](https://github.com/arnorafter/jeu-f1/actions/runs/51995036777) confirme **6 tests réussis, 0 échec** sur les 18 circuits et les deux états météo. Ces fichiers ne sont pas encore intégrés à `main`.
+- Aucun règlement, barème, coefficient, pondération, note, historique saisonnier ou résultat antérieur n'a été modifié. Progression globale maintenue à **76 %**, delta **+0 pt** : moteur V237 restauré et testé, mais raccordement aux optima de séance et aux essais libres non terminé.
+
+| 26/12/2026 20h15 | 76 % | +0 pt | V237 restaurée, PR #106 fusionnée, CI PR 7/7 ; PR #105 météo 6/6 encore ouverte |
