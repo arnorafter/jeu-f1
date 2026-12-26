@@ -3410,3 +3410,16 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - La PR #113 est devenue redondante après cette fusion et a été fermée sans modification supplémentaire.
 - Audit des données : les snapshots V238/V239/V240 sont acceptés par le validateur sur 0–100, mais leurs optima existants ne couvrent pas réellement cette échelle. La recalibration complète reste un chantier distinct ; les snapshots historiques n'ont pas été modifiés.
 - Aucun malus n'est encore raccordé à la boucle de course V86. Avancement global conservé à **76 %**, delta **+0 pt** : la disponibilité de calibration est corrigée, mais aucun gain gameplay complet n'est revendiqué.
+
+
+## Fusion V248–V251 — recalibration complète des optima sur l'échelle 0–100 — 26 décembre 2026
+
+- PR [#115](https://github.com/arnorafter/jeu-f1/pull/115) fusionnée par squash dans `main` ; commit [d68837a3](https://github.com/arnorafter/jeu-f1/commit/d68837a38bd5215c5a6ef7601500db70ca811867).
+- Nouveaux snapshots immuables : V248 sec, V249 humide et V250 détrempé, soit 18 GP × 8 réglages × 3 météos = **432 optima**. V251 ajoute **216 cibles moteur** (18 GP × 3 météos × 2 modes × 2 séances).
+- Les données utilisent désormais réellement l'échelle complète : sur les 432 optima météo, minimum **0**, maximum **100**, 45 valeurs sous 20 et 40 au-dessus de 80. En sec, on trouve notamment 10 et 95. Les valeurs sont des points abstraits de réglage, normalisés séparément par paramètre à partir des profils géométriques des 18 circuits, et non des mesures physiques.
+- Les règles météo sont conservées : davantage d'appui et de hauteur de caisse en piste détrempée ; les modes moteur sont réduits et restent compatibles avec l'écart de 7 points entre séances. Les six réglages non moteur gardent la même cible en qualification et en course.
+- Le résolveur V244 et l'état de disponibilité V245 lisent maintenant les nouveaux snapshots et la calibration V251. Le statut joueur reste limité aux nombres et à la disponibilité ; aucun optimum caché n'est exposé.
+- CI complète de la PR réussie : [run 52005609572](https://github.com/arnorafter/jeu-f1/actions/runs/52005609572), **429 tests réussis, 1 ignoré et 5 sous-tests réussis** en 39,73 s ; audit GPS/V198 et publication de l'artefact également réussis.
+- Vérification post-fusion : les quatre fichiers JSON, les modules de calibration, l'adaptateur et le workflow sont présents sur `main`. Le workflow post-fusion [run 52005779590](https://github.com/arnorafter/jeu-f1/actions/runs/52005779590) était encore en cours lors de cette mise à jour.
+- Les snapshots V238/V239/V240 et l'ancienne calibration V244 ont été conservés sans écrasement. Le premier passage CI avait révélé une différence de métadonnée dans le test de reproductibilité ; elle a été corrigée et la seconde exécution complète a réussi.
+- Le calcul du malus n'est toujours pas injecté dans la boucle des chronos de course V86 : cette livraison corrige et élargit la calibration, mais ne revendique pas encore son application en course. Avancement global conservé à **76 %**, delta **+0 pt**.
