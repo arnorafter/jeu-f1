@@ -18,11 +18,12 @@ import requests
 
 BASE_URL = "https://api.jolpi.ca/ergast/f1/"
 PAGE_SIZE = 1000
-REQUEST_GAP_SECONDS = 1.1
+REQUEST_GAP_SECONDS = 3.0
+MAX_RATE_LIMIT_RETRIES = 5
 TARGETS = {
     "Germany Hockenheim": {
         "year": 2019, "round": 11, "event": "German Grand Prix",
-        "expected_circuit_id": "hockenheim",
+        "expected_circuit_id": "hockenheimring",
     },
     "Germany Nürburgring": {
         "year": 2020, "round": 11, "event": "Eifel Grand Prix",
@@ -42,9 +43,30 @@ class JolpicaClient:
         delay = self.gap_seconds - (time.monotonic() - self.last_request)
         if delay > 0:
             time.sleep(delay)
-        response = self.session.get(urljoin(BASE_URL, endpoint.lstrip("/")),
-                                    params=params or {}, timeout=60)
-        self.last_request = time.monotonic()
+        response = None
+        for attempt in range(MAX_RATE_LIMIT_RETRIES + 1):
+            response = self.session.get(urljoin(BASE_URL, endpoint.lstrip("/")),
+                                        params=params or {}, timeout=60)
+            self.last_request = time.monotonic()
+            if response.status_code != 429:
+                break
+            if attempt >= MAX_RATE_LIMIT_RETRIES:
+                response.raise_for_status()
+            retry_after = response.headers.get("Retry-After")
+            reset_at = response.headers.get("X-RateLimit-Reset")
+            if retry_after:
+                try:
+                    wait_seconds = max(float(retry_after), 1.0)
+                except ValueError:
+                    wait_seconds = 60.0
+            elif reset_at:
+                try:
+                    wait_seconds = max(float(reset_at) - time.time() + 1.0, 1.0)
+                except ValueError:
+                    wait_seconds = 60.0
+            else:
+                wait_seconds = min(30.0 * (2 ** attempt), 300.0)
+            time.sleep(wait_seconds)
         response.raise_for_status()
         payload = response.json()
         if not isinstance(payload, dict) or "MRData" not in payload:
