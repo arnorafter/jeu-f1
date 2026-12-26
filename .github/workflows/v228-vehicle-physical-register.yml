@@ -1,0 +1,25 @@
+name: V228 vehicle physical characteristics register
+
+on:
+  pull_request:
+    paths:
+      - "V228/**"
+      - "V120/**"
+      - "V114/**"
+      - ".github/workflows/v228-vehicle-physical-register.yml"
+  push:
+    branches: [main]
+    paths:
+      - "V228/**"
+      - ".github/workflows/v228-vehicle-physical-register.yml"
+
+jobs:
+  vehicle-register:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate official vehicle characteristics register
+        run: python -m unittest V228.test_f1_vehicle_physical_characteristics_register_v228 -v
