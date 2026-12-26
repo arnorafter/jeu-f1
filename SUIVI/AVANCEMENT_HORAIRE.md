@@ -3503,3 +3503,17 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - **Limite explicite :** V258 fournit les règles d'interaction et les machines d'état testées ; elles ne sont pas encore reliées à la boucle de course V101/V103 ni à une interface graphique de course en direct. Les dépassements réels, leurs seuils, les signaux météo/Safety Car et la chronologie des arrêts doivent encore être fournis par le moteur, sans fréquence artificielle ni coefficients inventés.
 - **Avancement global : inchangé.** Une brique logique testée n'est pas comptée comme une fonctionnalité de course terminée tant que le joueur ne peut pas l'utiliser de bout en bout.
 - **Prochaine étape :** raccorder V258 à un vrai déroulement de course interactif : génération d'événements à partir de la situation réelle, réponses radio alimentées par les états V101, séquence de stand pilotable et bascule caméra sur les duels. Conserver les tours calmes possibles.
+
+
+## V260 — point d'entrée des décisions joueur entre les tours — 26 décembre 2026
+
+- PR [#123](https://github.com/arnorafter/jeu-f1/pull/123) fusionnée dans `main`, commit [409a376a](https://github.com/arnorafter/jeu-f1/commit/409a376acb4baf57014b7426202e52bbca7e9d73).
+- Modification additive de `V101/f1_event_driven_race_engine_v101.py` : nouveau callback facultatif `lap_control_source`, appelé au début de chaque tour et alimenté uniquement par les classements, données physiques et arrêts des tours déjà terminés.
+- Le callback peut fournir un mode moteur pour le tour qui commence et un composé slick pour un arrêt à la fin de ce tour. Les choix sont réellement appliqués par le moteur physique V101.
+- Si le callback renvoie un objet vide, la simulation poursuit normalement : aucune décision joueur n'est imposée à chaque tour.
+- Garde-fous : refus des voitures inconnues, modes moteur invalides, composés non slick, directives non autorisées et doubles arrêts sur le même tour. Les anciennes utilisations de V101 restent compatibles sans callback.
+- Tests PR #123 : régression générale [run 52014527940](https://github.com/arnorafter/jeu-f1/actions/runs/52014527940) réussie : **494 tests réussis, 1 ignoré et 5 sous-tests réussis** en 49,44 s ; audit GPS/V198 et artefact réussis.
+- Les workflows post-fusion sont lancés sur `main` : régression générale [run 52014714732](https://github.com/arnorafter/jeu-f1/actions/runs/52014714732) et workflows complémentaires V125/V126/V127 en attente de vérification finale.
+- **Limite explicite :** ce point d'entrée permet à la simulation d'accepter les décisions par tour ; il ne constitue pas encore une session web interactive qui attend les clics. L'interface, le déclenchement sélectif des pauses sur événements significatifs, la caméra d'action et les commandes STOP/RELEASE restent à raccorder.
+- **Avancement global : inchangé** tant que les décisions ne sont pas utilisables de bout en bout dans l'écran de course.
+- **Prochaine étape :** construire la session de course interactive et son interface, avec pause uniquement lorsqu'un événement pertinent nécessite une décision, informations ingénieur à la demande, et poursuite automatique des tours calmes.
