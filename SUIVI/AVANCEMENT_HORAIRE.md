@@ -3590,3 +3590,17 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Nouvelle régression V86 [run 52018473630](https://github.com/arnorafter/jeu-f1/actions/runs/52018473630) en cours ; aucun succès final revendiqué.
 - La fonctionnalité n'est pas encore comptabilisée comme terminée. Aucun pourcentage global augmenté, aucun changement de règle sportive, coefficient ou calibration.
 
+
+
+## V263 — validation finale des arrêts au stand STOP / RELEASE — 26 décembre 2026
+
+- PR [#126](https://github.com/arnorafter/jeu-f1/pull/126), branche `feature/v263-live-pit-stop-controls`.
+- V101 suspend maintenant la simulation à l'arrivée réelle du pilote dans la zone de stand ; STOP autorise le changement de pneus ; le signal mécanicien rend RELEASE disponible ; le moteur reprend après ce clic.
+- Les temps de voie des stands et de changement restent séparés et sont ajoutés une seule fois. L'attente des clics n'ajoute aucune seconde fictive.
+- Correctif complémentaire : les compteurs STOP/RELEASE et l'historique de phases sont conservés après le service pneumatique.
+- Régression générale V86 [run 52018623368](https://github.com/arnorafter/jeu-f1/actions/runs/52018623368) : **502 réussis, 1 ignoré et 5 sous-tests réussis** en 42,45 s.
+- Audit GPS V198, téléchargements des références V190/V192 et téléversement de l'artefact : tous réussis.
+- Le build Render compile V263 ; aucun déploiement n'a été lancé depuis cette branche. PR #126 ouverte et non fusionnée.
+- Avancement global non augmenté : la livraison est validée en CI mais pas encore intégrée à `main`. Aucun coefficient, barème ou paramètre de course modifié.
+- Prochaine priorité : raccorder le formulaire Nouvelle partie au générateur V117, en utilisant les données approuvées déjà disponibles et en laissant explicitement à fournir les valeurs encore sans source validée.
+
