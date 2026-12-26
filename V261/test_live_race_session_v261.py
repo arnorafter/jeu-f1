@@ -22,13 +22,22 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
     def test_runs_real_18_car_race_and_applies_player_commands(self):
         payload = synthetic_complete_input()
         driver = load_driver_profiles_v116()[0].driver
-        started = start_live_race_v261(payload, "Abu Dhabi", driver, tick_seconds=0.15)
+        started = start_live_race_v261(payload, "Abu Dhabi", driver, tick_seconds=0.2)
         sid = started["session_id"]
+
+        deadline = time.time() + 5
+        state = get_live_race_v261(sid)
+        while not (
+            state["current_lap"] == 2 and state["waiting_for_player"]
+        ) and state["status"] in ("starting", "running") and time.time() < deadline:
+            time.sleep(0.01)
+            state = get_live_race_v261(sid)
+        self.assertEqual(state["current_lap"], 2, state["error"])
         accepted = queue_player_command_v261(
             sid, {"engine_mode": "Performance", "pit_compound": "Hard"}
         )
         self.assertTrue(accepted["accepted"])
-        self.assertEqual(accepted["applies_on_lap"], 1)
+        self.assertEqual(accepted["applies_on_lap"], 2)
 
         deadline = time.time() + 8
         state = get_live_race_v261(sid)
