@@ -1,0 +1,26 @@
+name: V231 empirical circuit reference integration
+
+on:
+  pull_request:
+    paths:
+      - "V231/**"
+      - "V229/**"
+      - "V230/**"
+      - "V178/seven_circuit_event_validation_v178.csv"
+      - ".github/workflows/v231-empirical-circuit-reference.yml"
+  push:
+    branches: [main]
+    paths:
+      - "V231/**"
+      - ".github/workflows/v231-empirical-circuit-reference.yml"
+
+jobs:
+  empirical-circuit-reference:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate empirical circuit references
+        run: PYTHONPATH=. python -m unittest V231.test_f1_empirical_circuit_reference_integration_v231 -v
