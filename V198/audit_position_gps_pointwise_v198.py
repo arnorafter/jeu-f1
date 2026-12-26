@@ -246,8 +246,7 @@ def audit_position_gps(v190: dict[str, Any], v192: dict[str, Any], geometry: dic
             "pointwise_position_gps_comparisons": sum(len(row["snapshots"]) for row in event_rows),
             "cross_source_agreement_counts": agreement_counts,
             "events_with_exact_event_time_position_snapshot": sum(
-                any(snapshot["seconds_from_candidate_event"] == 0 for snapshot in row["snapshots"])
-                for row in event_rows
+                row["event_time_position_snapshot"] is not None for row in event_rows
             ),
             "confirmed_passes": 0,
         },
