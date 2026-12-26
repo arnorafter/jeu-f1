@@ -3362,3 +3362,11 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - PR [#109](https://github.com/arnorafter/jeu-f1/pull/109) ouverte : elle ajoute V242 à la régression générale (déclenchement sur V242, chemin d'import et exécution de son test). Le run push [51996769243](https://github.com/arnorafter/jeu-f1/actions/runs/51996769243) est en cours au moment du relevé ; résultat à contrôler avant fusion.
 - V242 est déjà fusionnée (PR #108, commit fe09448c) et ses tests dédiés ont réussi (5/5). Les cibles moteur distinctes qualification/course restent à calibrer et approuver ; aucune valeur n'a été créée artificiellement.
 - Avancement global conservé à **76 %**, delta **+0 pt**. Ces livraisons renforcent les fondations et les tests, sans encore raccorder les optima approuvés à l'écran d'essais libres et au moteur de course.
+
+
+## Fusion V243 et régression globale — 26 décembre 2026
+
+- PR [#109](https://github.com/arnorafter/jeu-f1/pull/109) fusionnée dans `main` par squash ; commit [2f1d5079](https://github.com/arnorafter/jeu-f1/commit/2f1d50796031a756a53d818ddca6c183c8d00805).
+- Avant fusion, workflow global sur la branche PR terminé avec succès : run [51996769243](https://github.com/arnorafter/jeu-f1/actions/runs/51996769243), **401 tests réussis, 1 ignoré, 5 sous-tests réussis**. Le journal confirme l'exécution de `V242/test_session_specific_setup_optima_v242.py` en plus des tests V237/V238/V239-V240.
+- Les étapes d'audit GPS et de génération d'artefact V198 ont également terminé avec succès. Aucun run post-fusion n'a été émis par le filtre du workflow pour ce commit ; le succès mentionné est celui du commit de PR avant fusion.
+- Avancement global maintenu à **76 %**, delta **+0 pt** : la régression protège désormais V242, mais les cibles moteur distinctes et le raccordement aux écrans et à la course ne sont pas encore livrés.
