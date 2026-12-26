@@ -274,3 +274,15 @@ PR #48 fusionnée sur `main` (`7e5cceaf9f9c01166c4f13ffe08e690cca186a69`). V164 
 - Travail réalisé : V192 et V193 fusionnés sur main ; artefacts V192 et V193 inspectés ; tests V192 (7) et V193 (3) verts ; les 18 circuits sont maintenus dans les inventaires.
 - Avancement global maintenu à 76 %, delta +0 point. Tâche 56 toujours partielle ; tâche 57 non démarrée.
 - Prochaine étape de la tâche 56 : construire une comparaison événementielle des progressions longitudinales synchronisées des deux pilotes, puis croiser avec les arrêts et neutralisations. Ne pas déduire le placement latéral et ne confirmer aucun dépassement sans preuves suffisantes.
+
+
+## Reprise tâche 56 — V194 et V195 fusionnés — 26 décembre 2026
+
+- Main vérifiée avant cette mise à jour : 09fec2b2c5d9eadd54e85fb27636b0a46b20f90a. V194 PR #55 fusionnée (squash e1c9664b027889b3d141a01f9969c269a6c4c224) ; V195 PR #56 fusionnée (squash 09fec2b2c5d9eadd54e85fb27636b0a46b20f90a).
+- V194 : run 51931731435 réussi, artefact 17905727310. Sur 48 candidats, 31 comparaisons longitudinales possibles, 12 sans géométrie V141, 5 sans tour apparié. Les 31 paires utilisent un horodatage GPS identique ; décalage échantillon/événement médian absolu 0,059 s, maximum 0,187 s. Écart longitudinal circulaire signé : -19,681 m à +40,228 m, médiane +4,511 m. Toutes les lignes restent pass_confirmed=false.
+- V195 : run 51932125806 réussi, artefact 17905412907. Les 31 événements comparables sont encadrés par le dernier horodatage commun strictement avant et le premier strictement après l'événement. Chaque paire dispose de 297 à 504 horodatages communs sur le tour (médiane 360). Écart temporel absolu avant : médiane 0,120 s, max 0,366 s ; après : médiane 0,188 s, max 0,369 s.
+- Résultat V195 : 30 cas sans changement de signe longitudinal ; 1 changement positif vers négatif ; 0 changement négatif vers positif. Le seul changement de signe est dans le sens opposé à celui attendu pour l'attaquant déclaré. Il reste non classé ; cela peut être une reprise de position, un événement source qui n'est pas un dépassement en piste ou une limite de projection. Aucun dépassement confirmé.
+- Les flux GPS n'indiquent pas la position latérale ; les flux position restent clairsemés. Les contrôles stands, neutralisations, pénalités et abandon doivent encore être croisés. Aucune fenêtre temporelle fixe, aucun seuil, aucun coefficient, aucune règle sportive n'a été ajouté ou modifié.
+- Travail réalisé : V194 et V195 fusionnés sur main ; artefacts inspectés ; tests V194 (3) et V195 (3) verts ; les 18 circuits restent dans le périmètre.
+- Avancement global maintenu à 76 %, delta +0 point. Tâche 56 toujours partielle ; tâche 57 non démarrée.
+- Prochaine étape : recouper les 31 événements avec les flux position, stands et race control, en commençant par l'unique changement de signe inverse (Espagne, pilote 55 / pilote 44), sans en tirer de conclusion automatique. Continuer à documenter les circuits sans centerline sans extrapoler de géométrie.
