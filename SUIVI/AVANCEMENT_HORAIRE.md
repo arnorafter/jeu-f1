@@ -3004,3 +3004,12 @@ Le runner GitHub n'est pas attribué aux deux exécutions PR. La prochaine preuv
 - V168 reste inchangé ; ses équations de force sont conservées. Les paramètres physiques restent externes et non calibrés. Aucune règle, coefficient, note, pondération ou calendrier modifié.
 - V206 est un correctif de liaison, pas une validation physique finale ni un producteur natif complet. Avancement global maintenu à 76 %, delta +0 point ; tâche 56 partielle.
 - Prochaine priorité selon la continuité main : tâche 54 — retrouver les paramètres historiques validés du départ, sans créer de valeurs par défaut. Ensuite seulement, tâche 56.
+
+
+## Contrôle tâche 54 — preuve CI V187 et recherche des paramètres — 26 décembre 2026, 12h20 Europe/Paris
+
+- Run global V86 dependency regression 51934165374, commit c270f726d00c14ae012e613cbea3133cd099d66e : **success**, 337 passed, 1 skipped, 37,18 s. La commande exécutée inclut V187/test_f1_starting_grid_v187.py.
+- La réussite confirme la régression de la grille existante V187 ; elle ne couvre pas la séquence de feux, le tour de formation, le temps de réaction, l'envol ni les incidents.
+- Recherche des paramètres historiques dans le classeur V69 et le classeur source V25_2 : aucune durée, aucun seuil de réaction/faux départ et aucune pénalité de départ chiffrés retrouvés. Les fichiers décrivent seulement la formation de grille, l'envol et les incidents possibles ; les règles qualitatives restent celles du fichier de continuité.
+- Tâche 54 non clôturée ; progression globale inchangée à 76 %, delta +0 point. Aucun timing, seuil ou pénalité inventé.
+- Suite : rechercher une spécification historique supplémentaire ou obtenir la validation explicite des paramètres manquants avant tout codage décisionnel.
