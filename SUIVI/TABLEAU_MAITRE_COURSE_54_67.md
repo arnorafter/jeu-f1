@@ -360,3 +360,17 @@ V203 calcule la distance euclidienne entre les deux points GPS bruts aux timesta
 - Cette distance est entre deux points GPS, pas entre carrosseries ; elle ne permet pas d'établir le chevauchement physique. Aucun dépassement confirmé, aucun seuil ou paramètre sportif modifié.
 - Avancement global maintenu à 76 %, delta +0 point ; tâche 56 partielle.
 - Prochaine action : recouper les distances brutes et les changements de rang, puis examiner l'incertitude/quantification GPS. Pas de seuil sans validation.
+
+
+## Complément d'audit tâche 56 — V204 — 26 décembre 2026
+
+V204 croise les snapshots de classement V190 et les brackets de distance GPS brute V192.
+
+- 48/48 candidats ont un snapshot de position commun à l'horodatage candidat.
+- 7/48 ont un snapshot commun suivant ; 5 montrent le défenseur devant, 2 conservent l'ordre ; 41 ne disposent pas de snapshot postérieur.
+- Les cinq inversions : Bahreïn 4/11, Japon 44/81, Australie 20/23, Espagne 55/44, Abu Dhabi 63/10. Le Japon n'a pas de tour GPS apparié.
+- 43 candidats disposent de brackets GPS autour de l'événement : 86 distances, médiane 6,903 m. Six des sept snapshots suivants ont aussi un bracket GPS : 12 distances, médiane 6,700 m.
+- PR #65 fusionnée sur main, commit `e6a7e1999045976784f2da768779a3eb6a3e1976`. CI run `51937685237` success, 5 tests, artefact `17908451180`.
+- Aucun changement de rang n'est promu en dépassement confirmé. Aucun seuil, interpolation, règlement ou coefficient modifié.
+- Avancement global maintenu à 76 %, delta +0 point ; tâche 56 partielle.
+- Prochaine action : étudier les cinq inversions et les sources de données correspondantes individuellement.
