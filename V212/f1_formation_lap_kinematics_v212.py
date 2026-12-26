@@ -76,13 +76,14 @@ def simulate_formation_lap_v212(
             raise ValueError(f"V212 requires at least one speed sample for {car_id}")
         speeds[car_id] = tuple(_positive_finite(x, f"speed sample for {car_id}") for x in samples)
 
-    # Unwrapped progress allows the pole car to continue after crossing the
-    # timing line, so the remaining cars can cross without losing convoy order.
+    # Unwrapped progress retains the convoy after the pole car crosses the line.
     progress = [0.0] * 18
     for i in range(1, 18):
         progress[i] = progress[i - 1] - gaps[i - 1]
+    # Each car returns to its own grid slot after travelling exactly one lap.
+    finish_targets = [start + track for start in progress]
 
-    finish_targets = [start + track for start in progress]\n    finish_times: dict[str, float] = {}
+    finish_times: dict[str, float] = {}
     elapsed = 0.0
     step_index = 0
     while len(finish_times) < 18:
@@ -98,14 +99,14 @@ def simulate_formation_lap_v212(
         for i in range(1, 18):
             proposed[i] = min(proposed[i], proposed[i - 1] - gaps[i - 1])
         progress = proposed
-        next_elapsed = elapsed + dt
 
         for i, car_id in enumerate(order):
-            if car_id not in finish_times and previous[i] < finish_targets[i] <= progress[i]:
-                fraction = (finish_targets[i] - previous[i]) / (progress[i] - previous[i])
+            target = finish_targets[i]
+            if car_id not in finish_times and previous[i] < target <= progress[i]:
+                fraction = (target - previous[i]) / (progress[i] - previous[i])
                 finish_times[car_id] = elapsed + fraction * dt
 
-        elapsed = next_elapsed
+        elapsed += dt
         step_index += 1
 
     results = tuple(
