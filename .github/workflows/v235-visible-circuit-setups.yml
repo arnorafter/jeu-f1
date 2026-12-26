@@ -1,0 +1,27 @@
+name: V235 visible circuit setup recommendations
+on:
+  push:
+    paths:
+      - "V235/**"
+      - "V111/f1_web_service_v111.py"
+      - "V113/new_game.html"
+      - "V229/**"
+      - ".github/workflows/v235-visible-circuit-setups.yml"
+  pull_request:
+    paths:
+      - "V235/**"
+      - "V111/f1_web_service_v111.py"
+      - "V113/new_game.html"
+      - "V229/**"
+      - ".github/workflows/v235-visible-circuit-setups.yml"
+jobs:
+  setup-recommendation-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Test setup recommendations API and screen
+        run: |
+          PYTHONPATH=V91:V92:V93:V94:V95:V96:V97:V111:V114:V115:V120:V130:V132:V229:V235 python -m unittest V235.test_circuit_setup_api_v235 -v
