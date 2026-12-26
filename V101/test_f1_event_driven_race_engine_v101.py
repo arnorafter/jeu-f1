@@ -63,10 +63,15 @@ class V101EventDrivenEngineTests(unittest.TestCase):
             [(row.lap, row.car_id, row.safety_car) for row in additive.physics_ledger],
             [(row.lap, row.car_id, row.safety_car) for row in legacy.physics_ledger],
         )
+        # V101 intentionally applies the finish-phase rule: each driver is
+        # classified at their first line crossing after the leader finishes.
+        # In this close-pace four-lap case, all 18 drivers complete lap four.
         self.assertEqual(
-            [(row.position, row.car_id, row.completed_laps) for row in additive.final_standings],
-            [(row.position, row.car_id, row.completed_laps) for row in legacy.final_standings],
+            [(row.position, row.car_id) for row in additive.final_standings],
+            [(row.position, row.car_id) for row in legacy.final_standings],
         )
+        self.assertTrue(all(row.completed_laps == cfg.race_laps
+                            for row in additive.final_standings))
         for actual, expected in zip(additive.final_standings, legacy.final_standings):
             self.assertAlmostEqual(actual.elapsed_s, expected.elapsed_s, places=6)
 
