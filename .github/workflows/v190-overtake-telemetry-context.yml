@@ -1,0 +1,27 @@
+name: V190 overtake telemetry context
+on:
+  push:
+    branches: [work/v190-overtake-telemetry-correlation]
+    paths:
+      - "V190/**"
+      - ".github/workflows/v190-overtake-telemetry-context.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  correlate-and-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install requests pytest
+      - run: PYTHONPATH=. pytest -q V190/test_collect_overtake_telemetry_context_v190.py
+      - run: python -m V190.collect_overtake_telemetry_context_v190 --year 2024 --sample-per-circuit 3
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v190-overtake-telemetry-context-2024
+          path: V190/overtake_telemetry_context_v190.json
+          if-no-files-found: error
