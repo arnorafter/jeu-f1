@@ -25,7 +25,7 @@ def build_practice_race_setup_status_v246() -> dict[str, Any]:
         "engine_calibration_status": readiness["engine_calibration_status"],
         "setup_penalty_calculation_available": calibration_ready,
         "setup_penalty_applied_to_race": False,
-        "race_engine_integration": "NOT_CONNECTED",
+        "race_engine_integration": "V253_AVAILABLE_NOT_BOUND_TO_V119",
         "hidden_optima_exposed": False,
         "message": (
             "Les essais libres fournissent leurs indications. Les malus de réglage "
