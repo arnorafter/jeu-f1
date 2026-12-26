@@ -435,3 +435,12 @@ V205 ajoute une expertise ciblée des cinq changements de rang relevés par V204
 - Tâche 54 toujours **partielle** : grille, enregistrement et contrôle des horodatages, puis ordre de mouvement observé sont disponibles. La simulation physique du tour de formation, les critères approuvés de réaction/envol et les incidents de départ ne sont pas livrés faute de paramètres validés retrouvés.
 - Avancement global conservé à **76 %**, delta **+0 point**. Aucun règlement, coefficient, pondération, calibration, note pilote ou calendrier modifié.
 - Prochaine étape : retrouver la spécification validée du tour de formation, de la réaction tardive, du mauvais envol et des incidents ; ne pas coder de seuil ni de pénalité par défaut.
+
+
+## Mise à jour candidate tâche 54 — V210 — 26 décembre 2026
+
+| Tâche | État logiciel constaté sur la branche candidate | Preuve / réserve |
+|---:|---|---|
+| 54 — Départ de course et grille | **Partiel, enrichi par V210** | PR [#74](https://github.com/arnorafter/jeu-f1/pull/74), branche `feature/v210-start-procedure`, CI [51942191139](https://github.com/arnorafter/jeu-f1/actions/runs/51942191139) : 35 tests passés. Plan de tour de formation d'un tour en ordre de grille, séquence bleue/rouge et extinction seedée, classement des réactions, faux départ à 5 s. Le tour n'est pas encore physiquement simulé dans la boucle moteur ; incidents aléatoires non activés. PR non fusionnée au relevé. |
+- Les règles V210 ci-dessus sont celles explicitement validées le 26/12/2026 ; elles remplacent les mentions antérieures indiquant que les seuils et pénalités de départ restaient à faire valider.
+- Le statut de la tâche reste partiel tant que la formation physique et les incidents de départ ne sont pas raccordés/testés. Avancement global conservé à 76 %, delta +0 point.

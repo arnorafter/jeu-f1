@@ -3067,3 +3067,15 @@ Le runner GitHub n'est pas attribué aux deux exécutions PR. La prochaine preuv
 - Tâche 54 toujours **partielle** : grille, enregistrement et contrôle des horodatages, puis ordre de mouvement observé sont disponibles. La simulation physique du tour de formation, les critères approuvés de réaction/envol et les incidents de départ ne sont pas livrés faute de paramètres validés retrouvés.
 - Avancement global conservé à **76 %**, delta **+0 point**. Aucun règlement, coefficient, pondération, calibration, note pilote ou calendrier modifié.
 - Prochaine étape : retrouver la spécification validée du tour de formation, de la réaction tardive, du mauvais envol et des incidents ; ne pas coder de seuil ni de pénalité par défaut.
+
+
+## Livraison candidate V210 — procédure de départ validée — 26 décembre 2026 — 12h38 Europe/Paris
+
+- PR [#74](https://github.com/arnorafter/jeu-f1/pull/74) ouverte depuis `feature/v210-start-procedure`, tête `69d33139668804cfbe44bf8816070f5eaf3daf87`. La livraison n'est pas encore fusionnée sur `main`.
+- V210 ajoute le plan d'un tour de formation en ordre de grille, poleman en tête, dépassement interdit sauf rétablissement de l'ordre après retard. Le champ `physical_lap_simulated=false` indique explicitement que la trajectoire physique du tour n'est pas encore intégrée à la boucle de course.
+- Séquence reproductible : pré-départ bleu 5 s ; cinq feux rouges espacés d'une seconde ; extinction après un délai pseudo-aléatoire seedé de 1 à 3 s.
+- Réactions classées selon les seuils validés : 0–0,20 exceptionnelle ; 0,21–0,30 excellente ; 0,31–0,40 bonne ; 0,41–0,50 moyenne ; 0,51–0,65 lente ; >0,65 mauvaise.
+- Anticipation avant extinction : faux départ et pénalité fixe de 5 s. Une réaction lente ne reçoit aucune pénalité. Aucun 13e attribut pilote ajouté ; aucune place gagnée n'est déduite des seuls horodatages.
+- CI dédiée [run 51942191139](https://github.com/arnorafter/jeu-f1/actions/runs/51942191139) : conclusion `success`, **35 tests passés** en 0,10 s (V187 + V209 + V210).
+- Limites restantes : le plan de formation n'est pas une simulation physique complète ; les incidents aléatoires de départ restent non activés car aucune probabilité ni conséquence n'a été validée. La tâche 54 reste donc **partielle**.
+- Avancement global maintenu à **76 %**, delta **+0 point**. Aucun autre bloc n'est commencé ; tâche 56 reste après clôture de la tâche 54.
