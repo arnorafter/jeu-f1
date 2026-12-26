@@ -77,6 +77,7 @@ class RuntimeDuelPipelineV164Tests(unittest.TestCase):
         stream = build_stream(40.0)
         result = resolve_runtime_duels_v164(
             CIRCUIT, stream, [WINDOW], [GEOMETRY], CONTEXT,
+            allow_unvalidated_windows=True,
         )
         self.assertEqual(len(result.detected_opportunities), 1)
         self.assertEqual(len(result.resolved_duels), 1)
