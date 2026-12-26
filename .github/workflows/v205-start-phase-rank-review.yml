@@ -1,0 +1,51 @@
+name: V205 start phase rank reversal review
+on:
+  pull_request:
+    paths:
+      - "V205/**"
+      - ".github/workflows/v205-start-phase-rank-review.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: v205-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Unit tests
+        run: PYTHONPATH=. pytest -q V205/test_start_phase_rank_reversals_v205.py
+      - name: Download verified V190 context
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 51921943826 --repo "$GITHUB_REPOSITORY" --name v190-overtake-telemetry-context-2024 --dir V190
+          test -s V190/overtake_telemetry_context_v190.json
+      - name: Download verified V192 GPS
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 51929022085 --repo "$GITHUB_REPOSITORY" --name v192-full-lap-overtake-telemetry-2024 --dir V192
+          test -s V192/full_lap_overtake_telemetry_v192.json
+      - name: Download verified V204 rank crosscheck
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 51937685237 --repo "$GITHUB_REPOSITORY" --name v204-position-gps-rank-crosscheck --dir V204
+          test -s V204/position_gps_rank_crosscheck_v204.json
+      - name: Run V205 review
+        run: python -m V205.audit_start_phase_rank_reversals_v205 --v190 V190/overtake_telemetry_context_v190.json --v192 V192/full_lap_overtake_telemetry_v192.json --v204 V204/position_gps_rank_crosscheck_v204.json
+      - name: Upload V205 review
+        uses: actions/upload-artifact@v4
+        with:
+          name: v205-start-phase-rank-review
+          path: V205/start_phase_rank_reversal_review_v205.json
+          if-no-files-found: error
+          retention-days: 30
