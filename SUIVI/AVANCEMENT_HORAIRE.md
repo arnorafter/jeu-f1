@@ -3398,3 +3398,15 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - V246 expose un état commun dans les réponses des essais libres, de la validation de nouvelle partie et du prévol des 18 plans de course. L'écran des essais libres affiche maintenant explicitement que les retours sont actifs mais que le malus de réglage n'est pas encore appliqué aux chronos.
 - Vérification post-fusion : module, tests, service, écran et workflow présents sur `main`. Trois workflows post-fusion sont en file d'attente au moment de la vérification ; les résultats certifiés ci-dessus sont ceux du commit PR avant fusion.
 - Avancement global maintenu à **76 %**, delta **+0 pt** : le raccord de statut est livré, mais pas le calcul de malus moteur ni son application aux chronos de course.
+
+
+## Livraison V247 + correctif de régression — 26 décembre 2026 — 20h59 Europe/Paris
+
+- La PR [#114](https://github.com/arnorafter/jeu-f1/pull/114) a été fusionnée par squash sur `main` : commit [a63c647c934e9de6242902fb75e49bb150b1cf1c](https://github.com/arnorafter/jeu-f1/commit/a63c647c934e9de6242902fb75e49bb150b1cf1c).
+- Cette livraison intègre V247 et ses 216 cibles moteur par GP, météo et séance, avec la règle approuvée de 7 points d'écart entre les deux modes selon la séance. Les fichiers V247 et la calibration moteur ont été vérifiés présents sur `main` après fusion.
+- Correctif des attentes devenues obsolètes dans les tests V111 et V246 : le statut doit maintenant reconnaître les 216 cibles moteur approuvées et disponibles, sans exposer les optima cachés. Le statut précise toujours que le malus n'est pas encore appliqué aux chronos de course.
+- CI de la tête de PR avant fusion : [run 51999761331](https://github.com/arnorafter/jeu-f1/actions/runs/51999761331), **420 tests réussis, 1 ignoré et 5 sous-tests réussis** en 36,16 s ; audit GPS/V198 et publication de l'artefact également réussis.
+- Le run post-fusion sur le commit de fusion n'était pas encore visible au moment du relevé ; ne pas le présenter comme confirmé.
+- La PR #113 est devenue redondante après cette fusion et a été fermée sans modification supplémentaire.
+- Audit des données : les snapshots V238/V239/V240 sont acceptés par le validateur sur 0–100, mais leurs optima existants ne couvrent pas réellement cette échelle. La recalibration complète reste un chantier distinct ; les snapshots historiques n'ont pas été modifiés.
+- Aucun malus n'est encore raccordé à la boucle de course V86. Avancement global conservé à **76 %**, delta **+0 pt** : la disponibilité de calibration est corrigée, mais aucun gain gameplay complet n'est revendiqué.
