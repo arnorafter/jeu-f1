@@ -11,6 +11,7 @@
 - Les pneus tendres, medium et durs sont simulés ; leur composé est affiché dans le classement public.
 - Le classement est celui du meilleur tour de chaque pilote sur la séance, avec les 18 positions et les écarts au meilleur temps.
 - Les 15 pilotes adverses reçoivent des choix déterministes mais imparfaits via V254. Leur orientation, carburant, programme et réglages restent cachés.
+- La base chronométrique est celle de l'écurie/circuit V132 ; le profil pilote agit déjà sur la gestion des pneus et les décisions. Aucun bonus brut de vitesse pilote n'est ajouté tant qu'une calibration validée ne le justifie.
 
 ## Référence de carburant
 
