@@ -1417,3 +1417,13 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - La PR V263 #126 a par ailleurs passé sa régression générale (502 tests réussis, 1 ignoré, 5 sous-tests) et l'audit GPS V198 ; elle reste ouverte et non fusionnée.
 - Prochaine action : vérifier la CI V264, puis utiliser ce manifeste pour raccorder progressivement les entrées réellement calculables, sans transformer les champs expérimentaux en valeurs de production.
 
+
+
+## Vérification finale V264 — 26 décembre 2026
+
+- Régression générale V86 [run 52018998691](https://github.com/arnorafter/jeu-f1/actions/runs/52018998691) : **503 tests réussis, 1 ignoré, 5 sous-tests réussis** en 40,15 s.
+- Téléchargement des références V190/V192, audit GPS V198 et publication de l'artifact : tous réussis.
+- PR [#127](https://github.com/arnorafter/jeu-f1/pull/127) ouverte, mergeable, non fusionnée.
+- Le manifeste expose 198 occurrences de champs encore à résoudre, sans fabriquer de valeurs. Il fournit désormais un inventaire exploitable pour prioriser les raccordements automatiques réellement justifiés.
+- Prochaine action : traiter les champs auto-calculables à partir des règles et sources déjà approuvées, commencer par le carburant et la graine technique, puis isoler les décisions stratégiques et les sources météo qui restent à définir. Aucun lancement de saison tant que les exigences V117/V128 ne sont pas satisfaites.
+
