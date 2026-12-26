@@ -991,3 +991,12 @@ Prochaine étape : contrôler le run V86 50886384825, puis analyser les écarts 
 - Aucun gain relatif, seuil, note pilote, géométrie ou règle sportive n'a été modifié. Aucun dépassement réel n'est revendiqué.
 - CI après fusion sur `main` : run `51920126270`, statut à contrôler ; la fusion est effective, mais ne pas déclarer la CI post-fusion verte avant sa fin.
 - La tâche 56 reste partielle : le producteur natif de snapshots intra-tour dans V86/V101 et la validation empirique des fenêtres restent à réaliser. Avancement global maintenu à **76 %**, delta **+0 point**.
+
+
+## Vérification de reprise et CI V188 — 26 décembre 2026, 09h15 Europe/Paris
+
+- Tête de `main` vérifiée avant ce relevé : `902eb858a8adeb5027ef5105464d9007183d8838` (commit documentaire après V188). Les cinq commits récents incluent V188 puis ses trois mises à jour de suivi ; aucune branche concurrente n'a été utilisée pour cette vérification.
+- CI post-fusion V188 confirmée : [run 51920126270](https://github.com/arnorafter/jeu-f1/actions/runs/51920126270), workflow V164 runtime-to-duel pipeline, conclusion `success`, commit testé `7e5cceaf9f9c01166c4f13ffe08e690cca186a69`. Les deux runs PR finaux `51920046183` et `51920041711` sont également verts.
+- Audit du raccordement : V86 et V101 calculent encore la physique par tour via `simulate_integrated_lap`, sans intégration native de mouvement intra-tour. V164 consomme le flux V157 enregistré par V158, mais ne le produit pas depuis la boucle physique V86/V101.
+- Le verrou V188 reste actif. Le catalogue V92 demeure non empirique ; aucune source de télémétrie de course synchronisée couvrant les 18 GP n'est actuellement démontrée dans le dépôt. Les scénarios V164 synthétiques prouvent le contrat logiciel, pas une calibration de course.
+- Décision : tâche 56 reste partielle, avancement global 76 %, delta +0. La clôture est refusée tant que le producteur natif et la validation empirique des fenêtres ne sont pas prouvés. Aucun coefficient, seuil tactique, gain chronométrique ou règle sportive n'est inventé.
