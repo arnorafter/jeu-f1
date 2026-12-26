@@ -1427,3 +1427,15 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Le manifeste expose 198 occurrences de champs encore à résoudre, sans fabriquer de valeurs. Il fournit désormais un inventaire exploitable pour prioriser les raccordements automatiques réellement justifiés.
 - Prochaine action : traiter les champs auto-calculables à partir des règles et sources déjà approuvées, commencer par le carburant et la graine technique, puis isoler les décisions stratégiques et les sources météo qui restent à définir. Aucun lancement de saison tant que les exigences V117/V128 ne sont pas satisfaites.
 
+
+## V265 — génération déterministe des graines de saison — 26 décembre 2026
+
+- Branche `feature/v265-deterministic-season-seeds`, PR empilée [#128](https://github.com/arnorafter/jeu-f1/pull/128) sur la PR #127.
+- Ajout de `POST /api/new-game/seeds` : une graine technique stable pour chacun des 18 GP officiels, calculée depuis l'identité de saison et le nom du GP par SHA-256.
+- Le formulaire Nouvelle partie appelle cette API après validation de la configuration et conserve les 18 graines dans le brouillon local.
+- Les graines explicitement fournies sont préservées ; les identifiants invalides, GP inconnus et valeurs hors plage sont refusés.
+- Le manifeste V264 indique désormais la source V265 pour les 18 graines auto-assignables.
+- Aucun chrono, carburant, météo, distance, pneu ou stratégie n'est inventé ; aucune course n'est lancée et aucune règle sportive n'est modifiée.
+- Six tests unitaires V265 ajoutés. Régression V86 et contrôles d'intégration déclenchés ; résultats à consigner après leur achèvement.
+- Render reste sur l'offre gratuite ; aucun déploiement, aucune fusion et aucune dépense ne sont effectués.
+- Suite : raccorder les entrées carburant uniquement après extraction et vérification de la consommation réelle V40 et des conditions de course. La marge de 1 à 2 tours reste une règle de réserve, pas une constante de consommation.
