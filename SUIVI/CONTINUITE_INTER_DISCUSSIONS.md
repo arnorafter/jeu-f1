@@ -955,3 +955,14 @@ Prochaine étape : contrôler le run V86 50886384825, puis analyser les écarts 
 - CI sur la tête de PR `04eafa740c9763284f868bd46138fa44aa207b49` : push run `51918590926` et pull_request run `51918593214`, chacun **334 passed, 1 skipped**, zéro échec.
 - CI après fusion sur main commit `b026d16ded0224108395fed3e66a6efdaa054a80` : V125 run `51918752173` vert ; V126 run `51918752219` vert ; V127 bridge run `51918752272` vert ; V86 run `51918752241` encore en cours à l'heure de ce relevé. La tâche 55 est intégrée ; clôture finale conditionnée à la fin verte du run V86 sur main.
 - Aucun développement de tâche suivante lancé. Ne pas compter de gain fonctionnel global avant confirmation du run V86 sur main.
+
+## Tâche 55 clôturée — classement et clôture de course — 26 décembre 2026, 09h02 Europe/Paris
+
+- **Règle validée et implémentée :** l'arrivée du leader à la distance prévue déclenche la phase de clôture. Chaque pilote est classé à son premier franchissement de ligne à partir de cet instant ; le classement final trie d'abord les tours accomplis décroissants (70, puis 69, puis 68, etc.), puis le temps de franchissement croissant pour les pilotes à égalité de tours.
+- Le cas déterminant est testé : CAR-03 termine 69 tours et franchit la ligne avant CAR-02 qui termine 70 tours ; CAR-02 reste devant. CAR-04 à 68 tours reste derrière le groupe à 69. Le test vérifie aussi le tri chronologique au sein de chaque groupe.
+- Le moteur V101 conserve le snapshot exact à chaque ligne (temps, pneus, moteur, carburant, arrêts et mode) et utilise celui du franchissement final retenu ; les états de tours ultérieurs ne sont pas utilisés pour la classification officielle.
+- PR #47 fusionnée sur main par squash : commit b026d16ded0224108395fed3e66a6efdaa054a80. Quatre fichiers modifiés : moteur V101, test V101, contrat de contexte V127 et tests V127. Aucune règle sportive validée, aucun coefficient/pondération ni code graphique modifié.
+- Preuve CI avant fusion : runs push 51918590926 et pull_request 51918593214, chacun **334 passed, 1 skipped**, zéro échec.
+- Preuve CI sur le commit fusionné b026d16ded0224108395fed3e66a6efdaa054a80 : V86 51918752241 **334 passed, 1 skipped** ; V125 51918752173 success ; V126 51918752219 success ; V127 bridge 51918752272 success. Tous les quatre workflows sont terminés verts sur main.
+- **Tâche 55 : terminée et intégrée sur main.** Progression moteur mise à jour de 71 % à **76 %** (+5 points pour cette livraison majeure vérifiée). La tâche suivante est la 56 — dépassements et défense. Aucun développement de la tâche 56 n'a été commencé dans ce cycle.
+- Les trois documents de référence ont été mis à jour ; le dernier commit documentaire sur main est celui du tableau maître. À la prochaine reprise, relire les trois documents et vérifier la tête actuelle de main avant toute modification.
