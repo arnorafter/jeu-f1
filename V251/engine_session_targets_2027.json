@@ -1379,7 +1379,7 @@
       "weather": "WET",
       "session": "RACE",
       "parameter": "engine_race_mode",
-      "optimal_value": 6,
+      "optimal_value": 7,
       "status": "APPROVED",
       "source_version": "V249",
       "source": "V251_APPROVED_MINUS_7_SESSION_RULE"
@@ -1390,7 +1390,7 @@
       "weather": "WET",
       "session": "QUALIFYING",
       "parameter": "engine_race_mode",
-      "optimal_value": -1,
+      "optimal_value": 0,
       "status": "APPROVED",
       "source_version": "V249",
       "source": "V251_APPROVED_MINUS_7_SESSION_RULE"
@@ -1731,7 +1731,7 @@
       "weather": "SOAKED",
       "session": "RACE",
       "parameter": "engine_race_mode",
-      "optimal_value": 3,
+      "optimal_value": 7,
       "status": "APPROVED",
       "source_version": "V250",
       "source": "V251_APPROVED_MINUS_7_SESSION_RULE"
@@ -1742,7 +1742,7 @@
       "weather": "SOAKED",
       "session": "QUALIFYING",
       "parameter": "engine_race_mode",
-      "optimal_value": -4,
+      "optimal_value": 0,
       "status": "APPROVED",
       "source_version": "V250",
       "source": "V251_APPROVED_MINUS_7_SESSION_RULE"
@@ -2127,7 +2127,7 @@
       "weather": "SOAKED",
       "session": "RACE",
       "parameter": "engine_race_mode",
-      "optimal_value": 3,
+      "optimal_value": 7,
       "status": "APPROVED",
       "source_version": "V250",
       "source": "V251_APPROVED_MINUS_7_SESSION_RULE"
@@ -2138,7 +2138,7 @@
       "weather": "SOAKED",
       "session": "QUALIFYING",
       "parameter": "engine_race_mode",
-      "optimal_value": -4,
+      "optimal_value": 0,
       "status": "APPROVED",
       "source_version": "V250",
       "source": "V251_APPROVED_MINUS_7_SESSION_RULE"
@@ -2171,7 +2171,7 @@
       "weather": "SOAKED",
       "session": "RACE",
       "parameter": "engine_race_mode",
-      "optimal_value": 2,
+      "optimal_value": 7,
       "status": "APPROVED",
       "source_version": "V250",
       "source": "V251_APPROVED_MINUS_7_SESSION_RULE"
@@ -2182,7 +2182,7 @@
       "weather": "SOAKED",
       "session": "QUALIFYING",
       "parameter": "engine_race_mode",
-      "optimal_value": -5,
+      "optimal_value": 0,
       "status": "APPROVED",
       "source_version": "V250",
       "source": "V251_APPROVED_MINUS_7_SESSION_RULE"
