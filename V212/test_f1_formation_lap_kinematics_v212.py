@@ -66,7 +66,7 @@ class FormationLapV212Tests(unittest.TestCase):
 
     def test_rejects_grid_gaps_that_consume_the_whole_circuit(self):
         with self.assertRaisesRegex(ValueError, "total grid gaps"):
-            simulate_formation_lap_v212(**fixture(grid_gaps_m=[60.0] + [10.0] * 16))
+            simulate_formation_lap_v212(**fixture(track_length_m=219.0, grid_gaps_m=[60.0] + [10.0] * 16))
         with self.assertRaisesRegex(ValueError, "total grid gaps"):
             simulate_formation_lap_v212(**fixture(track_length_m=170.0, grid_gaps_m=[10.0] * 17))
 
