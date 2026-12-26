@@ -1057,3 +1057,16 @@ Prochaine étape : contrôler le run V86 50886384825, puis analyser les écarts 
 - Travail réalisé : V194 et V195 fusionnés sur main ; artefacts inspectés ; tests V194 (3) et V195 (3) verts ; les 18 circuits restent dans le périmètre.
 - Avancement global maintenu à 76 %, delta +0 point. Tâche 56 toujours partielle ; tâche 57 non démarrée.
 - Prochaine étape : recouper les 31 événements avec les flux position, stands et race control, en commençant par l'unique changement de signe inverse (Espagne, pilote 55 / pilote 44), sans en tirer de conclusion automatique. Continuer à documenter les circuits sans centerline sans extrapoler de géométrie.
+
+
+## Reprise tâche 56 — V196 et V197 fusionnés — 26 décembre 2026
+
+- Main vérifiée avant cette mise à jour : ed708e5526aa92e2430e0a5117057104e47de34f. V196 PR #57 fusionnée (squash 5e290b6e24d533e7d5d175278256db0eea8ed5db) ; V197 PR #58 fusionnée (squash ed708e5526aa92e2430e0a5117057104e47de34f).
+- V196 : run 51932792219 réussi, artefact 17905852727. Les 48 candidats ont été joints aux arrêts et messages Race Control de la séance complète. Les 48 paires ont au moins un arrêt aux stands dans le contexte complet ; le plus proche arrêt par pilote se trouve à 472,850–4 101,635 s de l'événement (médiane 1 723,430 s). 45/48 événements ont une mention Race Control d'au moins un pilote quelque part dans la séance ; seuls 2 ont une mention des deux. Ces mentions ne sont pas assimilées à un lien causal.
+- Exemple Espagne 55/44 : les arrêts les plus proches sont à +1 234,684 s et +1 315,285 s ; le message le plus proche mentionnant les deux pilotes est à +1 599,105 s. Aucun de ces éléments n'est contemporain de l'événement.
+- V197 : run 51933177372 réussi, artefact 17906073910. 48/48 candidats ont un snapshot de position commun aux deux pilotes à l'horodatage exact de l'événement ; l'attaquant est devant dans les 48 snapshots. 7 événements disposent d'un snapshot commun suivant : 5 montrent le défenseur repasser devant (0,035–2,643 s après), 2 conservent l'attaquant devant. Les 41 autres n'ont pas de snapshot commun postérieur dans la capture.
+- Recoupement V197/V195 : 1 inversion concorde (Espagne 55/44) ; 2 inversions de rang ne sont pas détectées par la projection GPS (Australie 20/23, Abu Dhabi 63/10) ; 2 autres ne sont pas comparables faute de géométrie/tour (Bahreïn 4/11, Japon 44/81). Ces désaccords sont conservés sans arbitrage automatique.
+- Tous les événements restent pass_confirmed=false. Le flux position donne des rangs, pas la position latérale ; les snapshots postérieurs ne couvrent que 7/48 événements. Aucun dépassement n'est déclaré confirmé.
+- Travail réalisé : V196 et V197 fusionnés sur main ; artefacts inspectés ; tests V196 (3) et V197 (3) verts ; les 18 circuits restent dans le périmètre.
+- Avancement global maintenu à 76 %, delta +0 point. Tâche 56 toujours partielle ; tâche 57 non démarrée.
+- Prochaine étape : investiguer les deux désaccords GPS/positions (Australie 20/23 et Abu Dhabi 63/10), vérifier la qualité d'alignement et les flux sources ; ne pas modifier les coefficients ou règles et ne pas confirmer automatiquement les événements.
