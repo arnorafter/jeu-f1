@@ -13,7 +13,7 @@ from typing import Any
 
 from V114.f1_new_game_setup_v114 import OFFICIAL_TEAMS, load_official_roster_v114
 from V115.f1_simplified_circuit_geometry_v115 import load_simplified_circuit_geometry_v115
-from V236.free_practice_planner_v236 import PROGRAMS, build_free_practice_report_v236
+from V236.free_practice_planner_v236 import PROGRAMS, PARAMETER_ORDER, build_free_practice_report_v236
 
 VERSION = "V254"
 PARAMETER_ORDER = (
@@ -127,20 +127,36 @@ def build_opponent_practice_plan_v254(
                     "decision_basis": "circuit_geometry_and_driver_style_with_imperfect_engineer_judgement",
                 })
 
+            # The AI gets the same three-session information widths as the player.
+            # It may request two teammate clues only from parameters not tested.
+            preliminary = build_free_practice_report_v236([item["program"] for item in sessions])
+            eligible = list(preliminary["teammate_eligible_parameters"])
+            teammate_parameters = rng.sample(eligible, 2) if len(eligible) >= 2 else []
+            report = build_free_practice_report_v236(
+                [item["program"] for item in sessions], teammate_parameters
+            )
+            uncertainty = {row["key"]: row["information_width_points"] for row in report["parameters"]}
             baseline = _geometry_baseline(geometry)
+            # More practice information narrows the engineer's estimate; driver
+            # setup skill also matters. The AI never reads the actual optimum.
+            per_parameter_error = {
+                parameter: max(2, min(error_radius, int(round(width / 2))))
+                for parameter, width in uncertainty.items()
+            }
             setup_values = {
-                parameter: _clamp(value + rng.randint(-error_radius, error_radius))
+                parameter: _clamp(value + rng.randint(-per_parameter_error[parameter],
+                                                       per_parameter_error[parameter]))
                 for parameter, value in baseline.items()
             }
-            report = build_free_practice_report_v236([item["program"] for item in sessions])
-            uncertainty = {row["key"]: row["information_width_points"] for row in report["parameters"]}
             drivers.append({
                 "driver": driver["driver"],
                 "team": team,
                 "driver_setup_skill": setup_skill,
                 "estimated_setup_error_radius_points": error_radius,
                 "sessions": sessions,
+                "teammate_feedback_parameters": teammate_parameters,
                 "selected_setup": setup_values,
+                "per_parameter_error_radius_points": per_parameter_error,
                 "information_width_points": uncertainty,
                 "human_like_variability": "deterministic_seeded_imperfect_estimate",
                 "hidden_optima_read": False,
