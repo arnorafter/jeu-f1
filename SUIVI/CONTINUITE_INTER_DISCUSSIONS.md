@@ -1383,3 +1383,11 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Tests ajoutés : normalisation, doublons, voiture inconnue, NaN, booléen utilisé comme timestamp, et preuve que l'orchestration ne démarre pas sur entrée invalide.
 - Workflow V86 étendu à V219. Résultat CI à confirmer après exécution sur la branche.
 - Tâche 54 toujours partielle ; synchronisation causale intra-tour V91/V161/V212 et politique d'incidents validée restent hors de portée de cette livraison. Progression globale inchangée à 76 %, delta +0 pt. Tâche 56 non démarrée.
+
+
+## Vérification finale V219 — 26 décembre 2026 — 14h08 Europe/Paris
+
+- PR [#84](https://github.com/arnorafter/jeu-f1/pull/84) fusionnée par squash ; commit main : `d4e08ea297ba75c56f727668966b923974b7d33d`.
+- GitHub Actions post-fusion main [run 51951937233](https://github.com/arnorafter/jeu-f1/actions/runs/51951937233) : **success**. Les étapes de régression intégrée, téléchargement des références V190/V192, audit V198 et publication de l'artifact sont toutes vertes.
+- Les tests V219 sont inclus dans la régression V86 du commit de fusion. Aucun résultat sportif ou règle validée n'a été changé.
+- Tâche 54 toujours partielle ; synchronisation causale intra-tour et politique d'incidents non validée restent à traiter. Progression globale inchangée à 76 %, delta +0 pt ; tâche 56 non démarrée.
