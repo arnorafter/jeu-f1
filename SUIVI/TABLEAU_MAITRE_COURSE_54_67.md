@@ -175,3 +175,14 @@ Ce document est une vue de synchronisation du tableau maître, pas un remplaceme
 - **Tâche 55 : en cours/non validée.** Tâches 54 et 56–67 inchangées. Progression certifiée 71 %, delta +0 point.
 - Aucun code de production, règle sportive, coefficient, pondération ou visuel modifié. Aucune fusion de PR effectuée.
 - Prochaine preuve de sortie : exécuter effectivement le test long, puis la régression V86 complète ; ne corriger que les défauts reproduits.
+
+
+## Reprise test d'intégration après passage du dépôt en public — 26 décembre 2026, 08h50 Europe/Paris
+
+- Dépôt public confirmé. Le runner GitHub hébergé est désormais effectivement attribué aux workflows de la branche PR #47 ; l'ancien blocage « aucun runner / aucune étape » ne s'applique plus à ces nouvelles exécutions.
+- Première exécution réelle sur le commit PR `593879079e35e0ab96623448a052ec929de989f5`, run push `51747870651` : la suite complète V86/V127 s'est exécutée en 42,68 s : **332 réussis, 1 échoué, 1 ignoré**. Échec isolé dans `test_seventy_lap_18_car_loop_keeps_context_and_physics_synchronized`, assertion finale qui exigeait 70 tours complétés pour chacune des 18 voitures.
+- Analyse : V101 fige le classement à l'horloge d'arrivée du leader ; les voitures encore sur le même tour peuvent légitimement afficher 69 tours complétés à cet instant. L'assertion du test, et non une règle de course ni le moteur, était trop stricte.
+- Correctif limité au test V127 : contrôle désormais 69–70 tours, exige au moins une voiture à 70 tours, et vérifie séparément 18 arrêts, un arrêt par voiture et le composé Soft. Commit PR `431f6dc27d95132e0cf5943c1dc0eca38529001a`.
+- Deux nouveaux runs sur ce commit : `51917802411` (push) et `51917806595` (pull_request). À l'instant du relevé, les deux runners ont passé checkout, setup Python, restauration de l'archive runtime et installation de pytest ; l'étape complète de tests est encore en cours. Aucun succès final n'est revendiqué.
+- PR #47 reste ouverte/en brouillon. Aucun code moteur, règle sportive, coefficient, pondération ou visuel modifié. Tâche 55 non validée ; progression certifiée maintenue à 71 %, delta +0 jusqu'à résultat vert.
+- Suite obligatoire : récupérer les conclusions et logs des deux runs 51917802411/51917806595 ; corriger uniquement tout échec reproductible, relancer jusqu'à V127 70×18 et régression V86 vertes. Ne pas fusionner ni démarrer les tâches dépendantes avant ces preuves.
