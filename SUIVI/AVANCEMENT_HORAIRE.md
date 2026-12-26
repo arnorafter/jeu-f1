@@ -2881,3 +2881,13 @@ Le runner GitHub n'est pas attribué aux deux exécutions PR. La prochaine preuv
 - Travail de ce passage : audit de la tête réelle main et des fichiers de continuité/règles ; V200 développé sur branche dédiée ; 5 tests automatisés réussis ; artefact V199 consommé et artefact V200 produit ; résultats documentés dans `V200/README_V200.md` et dans ce suivi append-only.
 - Avancement global maintenu à **76 %**, delta **+0 point** : cette mesure caractérise la résolution temporelle mais ne produit pas la preuve latérale indépendante nécessaire à la tâche 56. Tâche 56 partielle ; tâche 57 non démarrée.
 - Prochaine action : rechercher une preuve indépendante de position latérale ou une source de positions plus dense ; les largeurs observées ne doivent pas devenir un seuil de validation.
+
+
+## Intégration V200 sur main — 26 décembre 2026, 11h38 Europe/Paris
+
+- PR #61 fusionnée par squash : https://github.com/arnorafter/jeu-f1/pull/61. Commit main : `87da429f45c740643524bf2233bd13c1410da894`.
+- CI PR V200 run `51935454018` : succès ; 5 tests unitaires passés ; téléchargement de l'artefact V199, audit temporel et téléversement de l'artefact V200 réussis. Artefact : `17907630182`.
+- Aucun run V200 post-fusion distinct n'a été déclenché : le workflow dédié est configuré sur pull_request et workflow_dispatch, sans déclencheur push. La preuve citée est la CI PR avant fusion.
+- Résultat : 35 brackets GPS complets ; largeur médiane 0,320 s, P95 nearest-rank 0,440 s, min 0,160 s, max 0,440 s. Désaccords stables : médiane 0,300 s ; accords : médiane 0,360 s. Les distributions se chevauchent ; la largeur seule ne distingue pas les groupes et ne justifie aucun seuil.
+- 23 accords, 11 désaccords stables, 1 bracket traversant un changement d'ordre ; 48 candidats conservés. Aucun dépassement confirmé.
+- Avancement global maintenu à 76 %, delta +0 point. Tâche 56 partielle ; tâche 57 non démarrée. Aucun paramètre sportif modifié.
