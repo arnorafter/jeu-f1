@@ -404,3 +404,11 @@ V205 ajoute une expertise ciblée des cinq changements de rang relevés par V204
 - Cette preuve valide la régression de la grille V187, pas le départ complet. La spécification V69 décrit la tâche 54 comme formation de grille, envol et incidents possibles ; elle ne fournit pas les paramètres numériques nécessaires aux timings ou pénalités.
 - Recherche dans les classeurs V69 et V25_2 : aucun seuil chiffré de réaction/faux départ, durée de feux ou pénalité de départ retrouvé. Les règles qualitatives déjà consignées restent inchangées.
 - Tâche 54 partielle ; avancement global 76 %, delta +0 point. Ne pas inventer de valeurs par défaut. La tâche 56 reste après la tâche 54 dans l'ordre de reprise ; tâche 57 non démarrée.
+
+
+## Addendum append-only — V207 départ — 26 décembre 2026
+
+- V207 PR #71 fusionnée sur main, commit c52f01a5caa8101b073b82c094ea79b44acf822a. CI run 51940241954 : success, 16 tests passés en 0,04 s, V187 et V207 inclus.
+- Le module enregistre les cinq feux, l'extinction observée, le délai variable, le statut déclaré du tour de formation et les mouvements des 18 voitures. Il détecte l'anticipation stricte avant extinction et mesure les réactions positives sans les classer.
+- Aucun seuil de réaction, délai, pénalité, bonus ou probabilité d'incident ajouté. Les événements manquants restent manquants. Les tests utilisent des fixtures synthétiques.
+- Tâche 54 reste partielle ; avancement global 76 %, delta +0 point. Les règles numériques manquantes doivent être retrouvées ou validées explicitement. La tâche 56 reste ensuite dans l'ordre de reprise ; tâche 57 non démarrée.
