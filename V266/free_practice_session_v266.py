@@ -85,14 +85,19 @@ def build_public_practice_classification_v266(rows: Any, session: Any) -> dict[s
     normalized.sort(key=lambda r: (r["elapsed_s"] is None,
                                    r["elapsed_s"] if r["elapsed_s"] is not None else math.inf,
                                    r["driver_id"]))
+    leader_time = next((row["elapsed_s"] for row in normalized if row["elapsed_s"] is not None), None)
     classification = [{
         "position": i, **row,
+        "gap_to_leader_s": (
+            round(row["elapsed_s"] - leader_time, 3)
+            if row["elapsed_s"] is not None and leader_time is not None else None
+        ),
         "status": "timed" if row["elapsed_s"] is not None else "no_time",
     } for i, row in enumerate(normalized, start=1)]
     return {
         "version": VERSION, "session": session, "driver_count": 18,
         "classification": classification,
-        "public_fields": ["position", "driver", "team", "elapsed_s", "last_lap_s", "tyre_compound", "status"],
+        "public_fields": ["position", "driver", "team", "elapsed_s", "gap_to_leader_s", "last_lap_s", "tyre_compound", "status"],
         "private_fields": ["programme", "fuel_percent"],
         "complete_classification": True,
     }
