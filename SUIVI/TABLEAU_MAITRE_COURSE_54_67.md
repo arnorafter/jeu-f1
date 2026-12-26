@@ -559,3 +559,14 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Le test V216 vérifie la grille de 18 voitures, la continuité d'état physique, le départ et le classement, le rejet des durées incohérentes et le rejet d'une longueur de circuit divergente.
 - Limite : V91 et V161/V212 ne sont pas synchronisés causalement à chaque pas de temps durant le tour ; V216 contrôle les durées à la frontière et transfère le snapshot physique réel. Tâche 54 non clôturée.
 - Aucun changement des règles gelées. Avancement global maintenu à 76 %, delta +0 point ; ne pas démarrer la tâche 56.
+
+
+
+## État courant de la tâche 54 après V216/V217 — 26 décembre 2026
+
+- **Code intégré sur main :** V187 grille officielle 18 voitures ; V207 enregistrement des événements et cinq feux ; V208 validation stricte des timestamps ; V209 ordre des premiers mouvements ; V210 règles validées de formation et départ ; V211 pénalité de faux départ raccordée à V95 ; V212 noyau cinématique de formation ; V214 pont formation/départ ; V215 snapshots physiques ; V216 orchestration formation/course ; V217 registre de faits d'incidents.
+- **Preuve V216 :** 18 voitures passent par un tour physique V91 et un tour cinématique V212 ; leurs temps sont comparés à 1e-6 s. Les snapshots réels V91 (pneus, carburant, moteur) sont restaurés avant la course complète. Le chrono officiel repart à zéro après la formation. V210/V211/V95 traitent le départ et le classement.
+- **Preuve V217 :** observations externes contrôlées et triées, avec ID, code, timestamp, voitures affectées et provenance. Aucun incident n'est inventé.
+- **CI post-fusion V217 :** commit `39b143c018414ada730fd172ed88d46b70ff7dc0`, run V86 [51949499367](https://github.com/arnorafter/jeu-f1/actions/runs/51949499367), **360 tests passés, 1 ignoré**.
+- **Limites non closes :** V91 et V161/V212 ne partagent pas encore une intégration causale à chaque pas de temps à l'intérieur du tour ; les incidents ne disposent pas d'une taxonomie, de probabilités ni de conséquences approuvées. Le registre V217 ne constitue pas un générateur ou une politique de sanctions. Le mauvais envol ne doit pas recevoir de perte de distance chiffrée sans modèle validé.
+- **Statut :** tâche 54 partielle ; tâche 56 reste gelée jusqu'à clôture de la tâche 54. Progression globale 76 %, delta +0 pt.
