@@ -3088,3 +3088,8 @@ Le runner GitHub n'est pas attribué aux deux exécutions PR. La prochaine preuv
 - CI post-fusion sur main : [run 51942308619](https://github.com/arnorafter/jeu-f1/actions/runs/51942308619), conclusion `success`, **35 tests passés** en 0,08 s. La CI PR précédente était également verte (run 51942191139, 35 tests).
 - La tâche 54 demeure **partielle** : le plan du tour de formation est construit mais sa trajectoire n'est pas encore simulée physiquement dans la boucle ; les incidents aléatoires de départ ne sont pas activés. Pas de hausse artificielle du cumul : **76 %**, delta **+0 point**.
 - Aucune mise à jour Render n'est nécessaire : livraison limitée au moteur Python et aux tests, sans changement de l'interface web.
+
+
+### Précision de périmètre V210 — application de la pénalité — 26 décembre 2026
+
+V210 détecte le faux départ et calcule une pénalité de 5,0 secondes par voiture concernée dans son rapport de départ. Cette valeur n'est pas encore raccordée au classement officiel final V95 : il ne faut donc pas prétendre qu'elle modifie déjà le résultat de course. Le raccordement au registre central des pénalités et à la classification finale reste une sous-tâche de la tâche 54, à tester sur une course complète. Les autres limites (trajectoire physique du tour de formation et incidents) demeurent inchangées.
