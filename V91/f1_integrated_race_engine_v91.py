@@ -78,8 +78,6 @@ class RaceCarV91:
 class RaceConfigV91:
     race_laps: int
     circuit: CircuitProfile
-    start_lap: int = 1
-    end_lap: int | None = None
     weather: Weather = Weather()
     pit_lane_loss_s: float = 0.0
     safety_car_laps: Tuple[int, ...] = ()
@@ -92,6 +90,8 @@ class RaceConfigV91:
     physics_config: PhysicsConfig = field(default_factory=PhysicsConfig)
     engine_config: EngineWearConfig = field(default_factory=EngineWearConfig)
     require_two_slick_compounds: bool = True
+    start_lap: int = 1
+    end_lap: int | None = None
 
     def validate(self, cars: Sequence[RaceCarV91]) -> None:
         if self.race_laps < (2 if self.require_two_slick_compounds else 1) or self.pit_lane_loss_s < 0:
