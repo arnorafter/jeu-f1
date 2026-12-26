@@ -30,3 +30,15 @@ python -m V191.collect_missing_circuit_telemetry_v191
 ```
 
 Aucun service payant ni secret n'est utilisé.
+
+
+## Collecte réelle vérifiée — 26 décembre 2026
+
+Workflow complet : [51923414425](https://github.com/arnorafter/jeu-f1/actions/runs/51923414425), succès, 8 tests passés. Artefact : [v191-hockenheim-nurburgring-telemetry](https://github.com/arnorafter/jeu-f1/actions/runs/51923414425/artifacts/17902333794).
+
+| Circuit | Tours récupérés | Arrêts | Candidats extraits |
+|---|---:|---:|---:|
+| Hockenheim 2019 | 73 | 78 | 100 |
+| Nürburgring 2020 | 68 | 33 | 100 |
+
+Le prélèvement est plafonné à 100 changements d'ordre par circuit. Ces 200 éléments sont des candidats de changement de classement à la fin d'un tour, pas 200 dépassements confirmés. Ils ne permettent pas de calibrer la géométrie latérale ni les fenêtres V92.
