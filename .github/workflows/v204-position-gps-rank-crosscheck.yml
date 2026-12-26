@@ -48,11 +48,12 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          mkdir -p V204/verified-source
           gh run download 51937685237 --repo "$GITHUB_REPOSITORY" \
-            --name v204-position-gps-rank-crosscheck --dir V204
-          test -s V204/position_gps_rank_crosscheck_v204.json
+            --name v204-position-gps-rank-crosscheck --dir V204/verified-source
+          test -s V204/verified-source/position_gps_rank_crosscheck_v204.json
       - name: Run V205 start phase review
-        run: python -m V205.audit_start_phase_rank_reversals_v205 --v190 V190/overtake_telemetry_context_v190.json --v192 V192/full_lap_overtake_telemetry_v192.json --v204 V204/position_gps_rank_crosscheck_v204.json
+        run: python -m V205.audit_start_phase_rank_reversals_v205 --v190 V190/overtake_telemetry_context_v190.json --v192 V192/full_lap_overtake_telemetry_v192.json --v204 V204/verified-source/position_gps_rank_crosscheck_v204.json
       - name: Upload V205 review
         uses: actions/upload-artifact@v4
         with:
