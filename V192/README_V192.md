@@ -4,7 +4,7 @@
 V190 ne conserve que six secondes autour de 48 candidats d'événements OpenF1. V192 reprend ces candidats et récupère, pour chacun des deux pilotes, le tour complet qui contient l'horodatage de l'événement.
 
 ## Méthode
-- Le tour est identifié à partir de l'endpoint OpenF1 `laps`, en exigeant que l'horodatage de l'événement appartienne à l'intervalle `date_start` + `lap_duration` (tolérance de frontière explicite de 2 s).
+- Les tours sont récupérés séparément pour chaque pilote via l'endpoint OpenF1 `laps`, afin d'éviter la troncature possible d'une réponse de séance complète par la pagination API. Le tour est retenu uniquement si l'horodatage appartient à l'intervalle `date_start` + `lap_duration` (tolérance de frontière explicite de 2 s).
 - Aucun tour « le plus proche » n'est substitué lorsqu'aucun intervalle ne correspond.
 - Les flux `location` et `position` sont récupérés sur le tour identifié, avec une marge technique d'une seconde.
 - Les échantillons bruts sont conservés dans l'ordre chronologique. Aucune interpolation ni projection géométrique n'est effectuée.
