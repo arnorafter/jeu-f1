@@ -245,6 +245,7 @@ def simulate_event_driven_race_v101(
     event_source=None,
     event_context_source=None,
     lap_control_source=None,
+    pit_stop_interaction_source=None,
 ) -> RaceResultV91:
     """Run 18 driver profiles with a per-lap, externally decided control state.
 
@@ -267,6 +268,8 @@ def simulate_event_driven_race_v101(
         raise TypeError("V101 event_context_source must be callable")
     if lap_control_source is not None and not callable(lap_control_source):
         raise TypeError("V101 lap_control_source must be callable")
+    if pit_stop_interaction_source is not None and not callable(pit_stop_interaction_source):
+        raise TypeError("V101 pit_stop_interaction_source must be callable")
     config.validate(cars)
     by_id = {c.car_id: c for c in cars}
     states = {
@@ -434,7 +437,23 @@ def simulate_event_driven_race_v101(
                     seed=config.seed, config=config.pit_model,
                 )
                 total_loss = config.pit_lane_loss_s + pit.tyre_change_s
-                st.elapsed_s += total_loss
+                pit_context = {
+                    "lap": lap, "car_id": car.car_id, "driver": car.profile.driver,
+                    "team": car.profile.team, "stop_number": st.stops,
+                    "compound_before": old_compound, "compound_fitted": plan.compound,
+                    "pit_lane_loss_s": config.pit_lane_loss_s,
+                    "tyre_change_s": pit.tyre_change_s,
+                    "total_loss_s": round(total_loss, 3),
+                }
+                if pit_stop_interaction_source is None:
+                    st.elapsed_s += total_loss
+                else:
+                    # Split the same validated total into its two real components.
+                    # The callback can pause for player input at the actual box and
+                    # after service; it never contributes extra seconds to the race.
+                    st.elapsed_s += config.pit_lane_loss_s
+                    pit_stop_interaction_source("BOX_ARRIVAL", dict(pit_context))
+                    st.elapsed_s += pit.tyre_change_s
                 st.tyre = TyreState(plan.compound)
                 compounds_used[car.car_id].add(plan.compound)
                 pit_events.append(PitEventV91(
@@ -442,6 +461,8 @@ def simulate_event_driven_race_v101(
                     st.stops, old_compound, plan.compound, pit.tyre_change_s,
                     config.pit_lane_loss_s, round(total_loss, 3),
                 ))
+                if pit_stop_interaction_source is not None:
+                    pit_stop_interaction_source("SERVICE_COMPLETED", dict(pit_context))
 
         # Freeze the classification at the leader's end-of-lap race clock.
         # A car only receives credit for lap crossings whose cumulative time
