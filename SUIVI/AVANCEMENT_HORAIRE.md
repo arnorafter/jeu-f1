@@ -2905,3 +2905,17 @@ Le runner GitHub n'est pas attribué aux deux exécutions PR. La prochaine preuv
 - Le workflow V201 est déclenché sur pull_request/workflow_dispatch, pas sur push : la preuve disponible est la CI PR pré-fusion. Aucun run V201 post-fusion distinct n'est revendiqué.
 - Avancement global maintenu à **76 %**, delta **+0 point**. Tâche 56 partielle ; tâche 57 non démarrée.
 - Prochaine piste technique : mesurer les offsets latéraux après un alignement rigide commun aux deux pilotes d'une même séance. L'alignement V194/V201 est indépendant par pilote et peut introduire des décalages relatifs ; un recalage partagé pourrait préserver la géométrie relative des deux trajectoires. Cette hypothèse doit être testée avant toute interprétation, sans changer de règle sportive.
+
+
+## Livraison V202 — alignement GPS partagé — 26 décembre 2026, 11h50 Europe/Paris
+
+- V202 PR #63 fusionnée par squash sur `main` : commit `dbacd4656139770e42864e32f19f6e2c4968e2d1`. Tête main vérifiée après fusion.
+- CI pré-fusion sur la tête finale de PR : run `51936903145`, conclusion **success**. Les 5 tests unitaires sont réussis ; les artefacts V192 et V201 vérifiés ont été téléchargés ; l'audit partagé a été exécuté ; artefact V202 `17907374853` publié.
+- 48 candidats conservés sur les 18 circuits : 31 alignements partagés calculés, 12 sans centerline V141, 5 sans correspondance de tour.
+- Au point GPS commun le plus proche de l'événement, les 31 paires restent du même côté de la centerline.
+- Différence latérale absolue médiane : 0,235 m en alignement partagé (maximum 1,779 m), contre 0,490 m en alignement indépendant V201 (maximum 1,996 m).
+- RMSE de l'alignement partagé : médiane 3,842 m, maximum 9,118 m. Elle est inférieure à la RMSE combinée des alignements indépendants pour les 31 événements (médiane 5,478 m), mais reste supérieure à la différence latérale pour les 31 cas. L'alignement partagé améliore le recalage sans résoudre la précision latérale.
+- Aucun dépassement confirmé ; `pass_confirmed=false` partout. Aucun GPS interpolé, aucun seuil, aucune hypothèse de largeur de piste/voiture, aucune règle sportive, aucun coefficient, pondération ou calendrier modifié.
+- Le workflow V202 est déclenché sur pull_request/workflow_dispatch, pas sur push : le run cité est la CI PR pré-fusion ; aucun run V202 post-fusion distinct n'est revendiqué.
+- Avancement global maintenu à **76 %**, delta **+0 point**. Tâche 56 partielle ; tâche 57 non démarrée.
+- Prochaine piste : mesurer directement la distance GPS brute entre les deux pilotes aux timestamps strictement communs (coordonnées d'une même séance), sans dépendre de la projection sur centerline. Cela restera une mesure de séparation, pas une preuve de chevauchement des carrosseries.
