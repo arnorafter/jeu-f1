@@ -978,3 +978,16 @@ Prochaine étape : contrôler le run V86 50886384825, puis analyser les écarts 
 - Le README V164 confirme que V86 ne publie pas les états intra-tour nécessaires (distance horodatée, vitesse, accélérateur, frein, erreur latérale). V170 indique que les extraits GPS/car_data haute fréquence disponibles ne couvrent que six tours de qualification en Australie ; ils ne constituent pas une base de validation de dépassements en course sur les 18 circuits.
 - Conclusion : la tâche 56 n'est pas terminée. Aucun coefficient tactique, gain de temps, fenêtre réelle ni changement de position n'est inventé. Progression globale inchangée à 76 %, delta +0 point.
 - Prochaine action technique : faire produire au moteur de course des snapshots intra-tour causalement liés à son runtime, puis valider les fenêtres et raccorder la résolution V155/V164 au classement sans contourner la règle V55 sur les gains relatifs.
+
+
+
+## Livraison V188 — verrou des fenêtres de dépassement — 26 décembre 2026
+
+- PR #48 : https://github.com/arnorafter/jeu-f1/pull/48 — fusionnée par squash sur `main`.
+- Commit de fusion : `7e5cceaf9f9c01166c4f13ffe08e690cca186a69`.
+- Le consommateur V164 refuse désormais par défaut toute fenêtre dont `calibration_status` n'est pas exactement `EMPIRICALLY_VALIDATED`. Les 18 fenêtres actuelles V92, marquées `MODEL_ESTIMATE_NOT_EMPIRICAL`, sont ainsi bloquées en classification de course.
+- Un paramètre explicite `allow_unvalidated_windows=True` demeure réservé aux tests et recherches. Il n'est jamais activé par défaut dans le runtime.
+- Tests V164 : **8 passed** sur la tête finale de PR, run push `51920046183` et run pull_request `51920041711`, tous deux verts. Le run push intermédiaire `51920038774` était également vert après la correction des appels de tests. Les runs intermédiaires précédents ont échoué pendant l'itération et ont été corrigés avant la tête finale.
+- Aucun gain relatif, seuil, note pilote, géométrie ou règle sportive n'a été modifié. Aucun dépassement réel n'est revendiqué.
+- CI après fusion sur `main` : run `51920126270`, statut à contrôler ; la fusion est effective, mais ne pas déclarer la CI post-fusion verte avant sa fin.
+- La tâche 56 reste partielle : le producteur natif de snapshots intra-tour dans V86/V101 et la validation empirique des fenêtres restent à réaliser. Avancement global maintenu à **76 %**, delta **+0 point**.
