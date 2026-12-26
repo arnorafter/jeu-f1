@@ -347,3 +347,16 @@ V202 applique une seule transformation rigide ICP aux nuages GPS bruts combinés
 - Aucun dépassement confirmé ; aucun seuil, interpolation, règle sportive ou coefficient modifié.
 - Avancement global maintenu à 76 %, delta +0 point ; tâche 56 partielle.
 - Piste suivante : calculer la distance GPS brute entre les deux voitures aux timestamps strictement communs, sans projection sur centerline, tout en conservant la réserve sur l'incertitude et l'absence de dimensions physiques validées.
+
+
+## Complément d'audit tâche 56 — V203 — 26 décembre 2026
+
+V203 calcule la distance euclidienne entre les deux points GPS bruts aux timestamps strictement communs, sans centerline ni alignement ICP.
+
+- 43/48 candidats ont deux tours GPS appariés ; 5 restent sans tour. Les 43 sont mesurables, y compris les 12 événements sans géométrie V141.
+- Distance au timestamp commun le plus proche : min 0,141 m ; médiane 7,852 m ; max 41,348 m. Décalage temporel absolu médian 0,065 s ; maximum 0,194 s.
+- Sur les 31 cas V202, la distance brute concorde avec `hypot(écart longitudinal, différence latérale)` : écart absolu médian 0,001 m ; maximum 1,372 m.
+- PR #64 fusionnée sur main, commit `f44b5da19375bdfd3230b4b96b0779b824ce2817`. CI run `51937252386` success, 5 tests, artefact `17907494649`.
+- Cette distance est entre deux points GPS, pas entre carrosseries ; elle ne permet pas d'établir le chevauchement physique. Aucun dépassement confirmé, aucun seuil ou paramètre sportif modifié.
+- Avancement global maintenu à 76 %, delta +0 point ; tâche 56 partielle.
+- Prochaine action : recouper les distances brutes et les changements de rang, puis examiner l'incertitude/quantification GPS. Pas de seuil sans validation.
