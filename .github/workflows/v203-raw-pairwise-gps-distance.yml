@@ -1,0 +1,49 @@
+name: V203 raw pairwise GPS distance
+on:
+  pull_request:
+    paths:
+      - "V203/**"
+      - ".github/workflows/v203-raw-pairwise-gps-distance.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: v203-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: python -m pip install numpy scipy pytest
+      - name: Unit tests
+        run: PYTHONPATH=. pytest -q V203/test_audit_raw_pairwise_gps_distance_v203.py
+      - name: Download verified V192 full-lap GPS
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 51929022085 --repo "$GITHUB_REPOSITORY" \
+            --name v192-full-lap-overtake-telemetry-2024 --dir V192
+          test -s V192/full_lap_overtake_telemetry_v192.json
+      - name: Download verified V202 shared alignment
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 51936903145 --repo "$GITHUB_REPOSITORY" \
+            --name v202-joint-gps-alignment --dir V202_INPUT
+          test -s V202_INPUT/gps_joint_alignment_v202.json
+      - name: Run raw pairwise GPS distance audit
+        run: python -m V203.audit_raw_pairwise_gps_distance_v203 --v192 V192/full_lap_overtake_telemetry_v192.json --v202 V202_INPUT/gps_joint_alignment_v202.json
+      - name: Upload V203 diagnostic
+        uses: actions/upload-artifact@v4
+        with:
+          name: v203-raw-pairwise-gps-distance
+          path: V203/raw_pairwise_gps_distance_v203.json
+          if-no-files-found: error
+          retention-days: 30
