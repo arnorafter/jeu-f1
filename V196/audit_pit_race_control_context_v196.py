@@ -9,6 +9,7 @@ automatic event classification is introduced.
 import argparse
 import json
 import re
+import statistics
 from datetime import datetime
 from pathlib import Path
 from typing import Any
@@ -158,11 +159,26 @@ def audit_race_context(v190: dict[str, Any], v195: dict[str, Any]) -> dict[str, 
 
     status_counts: dict[str, int] = {}
     transition_counts: dict[str, int] = {}
+    nearest_pit_abs_offsets = []
     for row in event_rows:
         status_counts[row["status"]] = status_counts.get(row["status"], 0) + 1
         transition = row.get("longitudinal_transition_v195")
         if transition:
             transition_counts[transition] = transition_counts.get(transition, 0) + 1
+        for pit_row in row["pit_context"].values():
+            offsets = [
+                abs(pit_row[key]["seconds_from_candidate_event"])
+                for key in ("nearest_before_or_at", "nearest_after_or_at")
+                if pit_row.get(key) is not None
+            ]
+            if offsets:
+                nearest_pit_abs_offsets.append(min(offsets))
+    pit_stats = {
+        "count": len(nearest_pit_abs_offsets),
+        "minimum": round(min(nearest_pit_abs_offsets), 3) if nearest_pit_abs_offsets else None,
+        "median": round(statistics.median(nearest_pit_abs_offsets), 3) if nearest_pit_abs_offsets else None,
+        "maximum": round(max(nearest_pit_abs_offsets), 3) if nearest_pit_abs_offsets else None,
+    }
     return {
         "schema": "V196_PIT_RACE_CONTROL_CONTEXT_V1",
         "sources": {
@@ -182,18 +198,19 @@ def audit_race_context(v190: dict[str, Any], v195: dict[str, Any]) -> dict[str, 
             "circuits": len(circuit_rows),
             "candidate_events": len(event_rows),
             "status_counts": status_counts,
-            "events_with_any_pit_stop_for_pair": sum(
+            "events_with_session_pit_stop_for_pair": sum(
                 any(value["stop_count_in_session_context"] for value in row["pit_context"].values())
                 for row in event_rows
             ),
-            "events_with_pair_mentioned_in_race_control": sum(
+            "events_with_session_race_control_mention_either_driver": sum(
                 row["race_control_context"]["records_mentioning_either_candidate_driver"] > 0
                 for row in event_rows
             ),
-            "events_with_both_drivers_mentioned_in_race_control": sum(
+            "events_with_session_race_control_mention_both_drivers": sum(
                 row["race_control_context"]["records_mentioning_both_candidate_drivers"] > 0
                 for row in event_rows
             ),
+            "nearest_pit_stop_absolute_offset_seconds": pit_stats,
             "longitudinal_transition_counts": transition_counts,
             "confirmed_passes": 0,
         },
