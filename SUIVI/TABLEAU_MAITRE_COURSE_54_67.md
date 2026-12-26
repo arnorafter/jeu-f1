@@ -481,3 +481,14 @@ V210 détecte le faux départ et calcule une pénalité de 5,0 secondes par voit
 - V210, V211, V95 et les moteurs historiques restent inchangés. Aucun autre bloc démarré ; tâche 56 reste après clôture de la tâche 54.
 - Avancement global maintenu à **76 %**, delta **+0 point** : livraison technique utile, mais pas encore intégration complète du tour de formation dans la course réelle.
 - Prochaine étape : construire l'adaptateur entre le modèle de véhicule du moteur de course et V212, en identifiant les vrais champs d'état à préserver et sans substituer de paramètres arbitraires. Vérifier ensuite une course complète avant de clore la tâche 54.
+
+
+## Correctif V213 — validation géométrique de la grille — 26 décembre 2026 — 13h02 Europe/Paris
+
+- Branche candidate : `feature/v213-v212-grid-geometry-guard`, créée depuis `main` au commit `4e8def3b786edc6d9e11ed407b6da2e2ab53af98`.
+- V212 rejetait les espacements non positifs, mais n'empêchait pas que leur somme atteigne ou dépasse la longueur du circuit. Dans ce cas, une cible de franchissement pouvait être égale ou antérieure à la position initiale d'une voiture, provoquant un tour impossible à terminer.
+- Correctif additif : validation `sum(grid_gaps_m) < track_length_m` avant la simulation. Aucun espacement, longueur de circuit, vitesse ou paramètre sportif n'est créé ou modifié.
+- Deux tests de régression couvrent les cas égal et supérieur à la longueur de circuit. Le test existant du cas nominal et les huit autres tests V212 sont conservés.
+- V210, V211, V91, V95, le calendrier, les coefficients et les règles validées restent inchangés.
+- CI à confirmer sur la PR avant toute qualification de succès. Pas de hausse de progression annoncée : tâche 54 partielle, cumul 76 %, delta +0 point.
+- Prochaine étape après validation : reprendre l'adaptateur physique en respectant les limites de données du moteur V91 ; ne pas assimiler les chronos moyens à une télémétrie instantanée.
