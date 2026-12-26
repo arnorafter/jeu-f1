@@ -1,4 +1,7 @@
-import unittest
+import unittest, json, threading
+from http.server import ThreadingHTTPServer
+from urllib.request import Request, urlopen
+from V111 import f1_web_service_v111 as service
 from V266.free_practice_session_v266 import (
     FreePracticeSessionError, validate_practice_sessions_v266,
     build_public_practice_classification_v266,
@@ -17,6 +20,30 @@ def rows():
              "programme":"qualifying","fuel_percent":10} for i in range(18)]
 
 class FreePracticeSessionV266Tests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.server=ThreadingHTTPServer(("127.0.0.1",0),service.F1Handler)
+        cls.thread=threading.Thread(target=cls.server.serve_forever,daemon=True);cls.thread.start()
+        cls.base=f"http://127.0.0.1:{cls.server.server_port}"
+    @classmethod
+    def tearDownClass(cls):
+        cls.server.shutdown();cls.server.server_close();cls.thread.join(timeout=2)
+    def test_api_accepts_session_choices_and_classification(self):
+        payload={"schema_version":1,"sessions":choices()}
+        req=Request(self.base+"/api/new-game/free-practice/session",data=json.dumps(payload).encode(),headers={"Content-Type":"application/json"})
+        with urlopen(req) as response: data=json.load(response)
+        self.assertEqual(data["version"],"V266");self.assertEqual(data["session_count"],3)
+        payload={"schema_version":1,"session":1,"rows":rows()}
+        req=Request(self.base+"/api/new-game/free-practice/classification",data=json.dumps(payload).encode(),headers={"Content-Type":"application/json"})
+        with urlopen(req) as response: data=json.load(response)
+        self.assertEqual(len(data["classification"]),18)
+        self.assertNotIn("fuel_percent",data["classification"][0])
+    def test_api_rejects_bad_fuel(self):
+        value=choices();value[0]["fuel_percent"]=80
+        req=Request(self.base+"/api/new-game/free-practice/session",data=json.dumps({"schema_version":1,"sessions":value}).encode(),headers={"Content-Type":"application/json"})
+        from urllib.error import HTTPError
+        with self.assertRaises(HTTPError) as caught:urlopen(req)
+        self.assertEqual(caught.exception.code,400)
     def test_three_sessions_accept_all_approved_fuel_and_programme_choices(self):
         result=validate_practice_sessions_v266(choices())
         self.assertEqual(result["session_count"],3)
