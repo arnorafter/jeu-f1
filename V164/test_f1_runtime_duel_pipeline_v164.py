@@ -104,6 +104,7 @@ class RuntimeDuelPipelineV164Tests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "no matching V155"):
             resolve_runtime_duels_v164(
                 CIRCUIT, build_stream(65.0), [WINDOW], [], CONTEXT,
+                allow_unvalidated_windows=True,
             )
 
     def test_preserves_real_telemetry_provenance(self):
