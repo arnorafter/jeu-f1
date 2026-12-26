@@ -1,0 +1,34 @@
+name: V214 formation motion start bridge
+on:
+  pull_request:
+    paths:
+      - "V214/**"
+      - "V212/**"
+      - "V210/**"
+      - "V187/**"
+      - "V207/**"
+      - "V208/**"
+      - "V209/**"
+      - "V161/**"
+      - ".github/workflows/v214-formation-motion-start-bridge.yml"
+  push:
+    branches: [main]
+    paths:
+      - "V214/**"
+      - "V212/**"
+      - "V210/**"
+      - "V187/**"
+      - "V161/**"
+      - ".github/workflows/v214-formation-motion-start-bridge.yml"
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run formation bridge regression suite
+        env:
+          PYTHONPATH: V214:V212:V210:V209:V208:V207:V187:V161
+        run: python -m pip install pytest && python -m pytest -q V214/test_f1_formation_start_bridge_v214.py
