@@ -1,9 +1,9 @@
 # Jeu F1 — tableau de bord
 
-Dernier relevé vérifié : **26 décembre 2026 — V216 et V217 intégrées**  
+Dernier relevé vérifié : **26 décembre 2026 — V216 à V218 intégrées**  
 Branche : `main`.
 
-**État au 26/12/2026 :** tâche 55 terminée ; tâche 54 toujours partielle mais renforcée par V187/V207–V212/V214–V218. V216 relie la formation physique V91, les états V215, le contrôle V212/V214, le départ V210 et le classement V211/V95. V217 conserve les incidents explicitement observés sans inventer leur fréquence ni leurs conséquences. Limites restantes : pas de couplage causal V91/V161 à chaque pas de temps, ni de politique validée pour les incidents de départ. La tâche 56 existante reste gelée jusqu'à la clôture de la tâche 54. Cumul : **76 %** · delta de cet audit : **+0 pt**.
+**État au 26/12/2026 :** tâche 55 terminée ; tâche 54 toujours partielle mais renforcée par V187/V207–V212/V214–V218. V216 relie la formation physique V91, les états V215, le contrôle V212/V214, le départ V210 et le classement V211/V95. V217 conserve les incidents explicitement observés sans inventer leur fréquence ni leurs conséquences ; V218 les rattache à la course complète sans modifier les pénalités ni le classement. Limites restantes : pas de couplage causal V91/V161 à chaque pas de temps, ni de politique validée pour les incidents de départ. La tâche 56 existante reste gelée jusqu'à la clôture de la tâche 54. Cumul : **76 %** · delta de cet audit : **+0 pt**.
 
 ## Avancement global
 
