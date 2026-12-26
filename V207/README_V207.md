@@ -12,3 +12,6 @@ V207 durcit uniquement la frontière d'entrée de V187 : 18 identifiants de voit
 
 ## Tests
 `PYTHONPATH=V187:V207 python -m pytest -q V207/test_f1_starting_grid_input_contract_v207.py V187/test_f1_starting_grid_v187.py`
+
+## Validation finale
+Le contrat rejette également les objets slot qui ne sont pas des instances de `StartingGridSlotV187`. La CI exécute les tests V207 et la suite de compatibilité V187.
