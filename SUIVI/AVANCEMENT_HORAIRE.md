@@ -3024,3 +3024,14 @@ Le runner GitHub n'est pas attribué aux deux exécutions PR. La prochaine preuv
 - Aucun délai, seuil, bonus, pénalité ou taux d'incident inventé. Aucune procédure de tour de formation prétendue livrée. Tests synthétiques, non calibration F1.
 - Tâche 54 toujours partielle ; avancement global maintenu à **76 %**, delta **+0 point**. Aucun règlement, coefficient, pondération ou calendrier modifié.
 - Prochaine étape : retrouver/faire valider les paramètres numériques historiques de départ, puis seulement coder les classifications et incidents. La tâche 56 reste après la tâche 54.
+
+
+## Livraison candidate V207 — contrat strict des entrées de grille — 26 décembre 2026
+
+- Travail réalisé dans la PR [#70](https://github.com/arnorafter/jeu-f1/pull/70), branche `work/v207-starting-grid-input-contract`, tête contrôlée `66e7a634e2627a5d1d87923d473500c668e2a64b`. La branche `main` reste inchangée à `bc2365cf913d2ec8ac48e521c374bc406a28caca`.
+- V207 ajoute une frontière de validation additive à V187 : 18 IDs textuels non vides, sans espaces parasites, uniques et identiques entre roster et ordre de qualification ; validation stricte des types de slots et des positions (booléens exclus). L'ordre de qualification est préservé.
+- V187 n'est pas modifié. Aucun tour de formation, séquence de feux, délai variable, temps de réaction, seuil de faux départ, pénalité ou aléa n'est inventé. Aucun paramètre sportif modifié.
+- CI dédiée PR : run [51940205111](https://github.com/arnorafter/jeu-f1/actions/runs/51940205111), échec de collecte dû à un nom d'import erroné ; corrigé dans le commit `09116b48778fdd623017baeedc984fa79e2c0a98`. Run [51940263210](https://github.com/arnorafter/jeu-f1/actions/runs/51940263210), 17 réussis / 6 échecs : import manquant du type `StartingGridSlotV187`, corrigé dans `d39f28647e095ad82e438733f36e20673c17992e`. Run [51940310844](https://github.com/arnorafter/jeu-f1/actions/runs/51940310844), 22 réussis / 1 échec : expression régulière d'un test trop stricte par rapport au message du validateur, corrigée dans `ed5d305063e7ed388e83baa1424d92c199554c69`.
+- Le dernier commit documentaire de branche est `66e7a634e2627a5d1d87923d473500c668e2a64b`. Au dernier contrôle, aucun run Actions n'était encore associé à cette tête après la dernière correction ; aucun succès final V207 n'est revendiqué. La PR reste ouverte et non fusionnée.
+- Avancement global maintenu à 76 %, delta +0 point : durcissement d'entrée et tests, sans livraison du tour de formation/feux/envol. La tâche 54 reste partielle.
+- Prochaine preuve requise : exécuter la CI sur la dernière tête `66e7a634e2627a5d1d87923d473500c668e2a64b`, obtenir les 23 tests V207+V187 verts, puis seulement examiner une fusion. Les paramètres historiques chiffrés du départ ne sont toujours pas retrouvés ; aucune valeur ne doit être inventée.
