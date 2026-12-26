@@ -1391,3 +1391,8 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - GitHub Actions post-fusion main [run 51951937233](https://github.com/arnorafter/jeu-f1/actions/runs/51951937233) : **success**. Les étapes de régression intégrée, téléchargement des références V190/V192, audit V198 et publication de l'artifact sont toutes vertes.
 - Les tests V219 sont inclus dans la régression V86 du commit de fusion. Aucun résultat sportif ou règle validée n'a été changé.
 - Tâche 54 toujours partielle ; synchronisation causale intra-tour et politique d'incidents non validée restent à traiter. Progression globale inchangée à 76 %, delta +0 pt ; tâche 56 non démarrée.
+
+
+### Livraison en cours — V229 — 26 décembre 2026, 18h55 Europe/Paris
+
+Le dépôt a été relu sur `main` au commit V228 `e18686584c7366b61774cf8791c93b6c51939c68`. La priorité retenue est de rendre l'arrivée des données physiques contrôlable sans les inventer. V229 ajoute un validateur d'ingestion avec provenance obligatoire, unités exactes, contrôle de plage, rejet des doublons et interdiction d'écraser une valeur existante. PR #94 ouverte ; CI en attente de résultat au moment de ce relevé. Les sources publiques 2026 trouvées ne correspondent pas aux voitures historiques du jeu et n'ont donc pas été utilisées comme données de calibration. Les valeurs V120 et toutes les règles gelées restent inchangées.
