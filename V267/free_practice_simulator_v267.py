@@ -294,7 +294,6 @@ def simulate_free_practice_session_v267(
     max_laps = min(100, max(2, math.ceil(SESSION_DURATION_SECONDS / min(car_chronos.values())) + 2))
 
     raw_rows = []
-    internal_rows = []
     for index, profile in enumerate(profiles, start=1):
         if profile.team == player_team:
             driver_choice = session_choice
@@ -321,13 +320,6 @@ def simulate_free_practice_session_v267(
             "tyre_compound": result["tyre_compound"],
             "elapsed_s": result["best_lap_s"],
             "last_lap_s": result["last_lap_s"],
-        })
-        internal_rows.append({
-            "driver": profile.driver, "team": profile.team,
-            "completed_laps": result["completed_laps"],
-            "fuel_remaining_kg_internal": result["fuel_remaining_kg_internal"],
-            "setup_penalty_s_per_lap_internal": result["setup_penalty_s_per_lap_internal"],
-            "engine_health_internal": result["engine_health_internal"],
         })
 
     public = build_public_practice_classification_v266(raw_rows, session_choice["session"])
