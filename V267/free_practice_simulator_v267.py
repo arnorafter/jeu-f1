@@ -125,6 +125,14 @@ def _opponent_private_choice_v267(gp: str, driver: str, session: int, seed: int,
     }
 
 
+def _fuel_load_kg_v267(fuel_percent: int, fuel_reference_kg: float) -> float:
+    if type(fuel_percent) is not int or fuel_percent not in FUEL_PERCENTAGES:
+        raise FreePracticeSimulationError("Fuel must be 10, 25, 50 or 100 percent")
+    if not math.isfinite(fuel_reference_kg) or fuel_reference_kg <= 0:
+        raise FreePracticeSimulationError("Fuel reference load must be positive and finite")
+    return fuel_reference_kg * fuel_percent / 100.0
+
+
 def _simulate_driver_v267(
     profile: Any,
     *,
@@ -147,7 +155,7 @@ def _simulate_driver_v267(
         weather="DRY", session=session_target,
     )
     setup_penalty = float(setup_result["total_penalty_seconds_per_lap"])
-    fuel_kg = fuel_reference_kg * choice["fuel_percent"] / 100.0
+    fuel_kg = _fuel_load_kg_v267(choice["fuel_percent"], fuel_reference_kg)
     expected_burn = (
         physics_config.fuel_burn_kg_per_km * circuit.lap_distance_km
         * circuit.engine_load_index * ENGINE_MODES["Normal"] * weather.wind_factor
@@ -346,6 +354,6 @@ def simulate_free_practice_session_v267(
 
 __all__ = [
     "VERSION", "SESSION_DURATION_MINUTES", "STANDARD_RACE_DISTANCE_KM",
-    "FUEL_MARGIN_LAPS", "FreePracticeSimulationError",
+    "FUEL_MARGIN_LAPS", "FreePracticeSimulationError", "_fuel_load_kg_v267",
     "simulate_free_practice_session_v267",
 ]
