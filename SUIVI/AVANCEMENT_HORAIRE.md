@@ -3035,3 +3035,12 @@ Le runner GitHub n'est pas attribué aux deux exécutions PR. La prochaine preuv
 - Le dernier commit documentaire de branche est `66e7a634e2627a5d1d87923d473500c668e2a64b`. Au dernier contrôle, aucun run Actions n'était encore associé à cette tête après la dernière correction ; aucun succès final V207 n'est revendiqué. La PR reste ouverte et non fusionnée.
 - Avancement global maintenu à 76 %, delta +0 point : durcissement d'entrée et tests, sans livraison du tour de formation/feux/envol. La tâche 54 reste partielle.
 - Prochaine preuve requise : exécuter la CI sur la dernière tête `66e7a634e2627a5d1d87923d473500c668e2a64b`, obtenir les 23 tests V207+V187 verts, puis seulement examiner une fusion. Les paramètres historiques chiffrés du départ ne sont toujours pas retrouvés ; aucune valeur ne doit être inventée.
+
+
+### Rectificatif append-only — V207 déjà livré sur main, abandon du doublon #70 — 26 décembre 2026
+
+- Une synchronisation tardive a révélé que la tête de main contenait déjà la livraison V207 réelle : PR #71, commit `c52f01a5caa8101b073b82c094ea79b44acf822a`, CI run `51940241954` success, 16 tests.
+- La PR #70 créée pendant cette reprise portait à tort le même numéro V207 pour un validateur de grille redondant. Elle a été **fermée sans fusion** ; aucun de ses quatre fichiers n'a été promu sur main.
+- Le candidat de branche secondaire créé pendant le contrôle a été nettoyé de ses deux fichiers Python ajoutés ; il ne fait l'objet d'aucune PR.
+- V207 existant sur main reste la seule version de référence : enregistreur des cinq feux et mouvements, sans seuil de réaction, délai, pénalité ou aléa inventé.
+- Le compte rendu provisoire ci-dessus qui présentait PR #70 comme candidate active est historique et rectifié par cette entrée. La progression reste 76 %, delta +0 point ; tâche 54 partielle.
