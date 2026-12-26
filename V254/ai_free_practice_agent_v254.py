@@ -203,7 +203,8 @@ def build_opponent_practice_plan_v254(
         "policy": (
             "Rival drivers choose three practice programmes and eight values from "
             "public circuit geometry and imperfect engineer estimates. Skill changes "
-            "the error range. Hidden setup optima are never read."
+            "the error range. The same three-session information widths and two teammate clues "
+            "as the player are used. Hidden setup optima are never read."
         ),
         "hidden_optima_exposed": False,
     }
