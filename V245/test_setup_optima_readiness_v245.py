@@ -36,6 +36,16 @@ class SetupOptimaReadinessV245Tests(unittest.TestCase):
         self.assertFalse(report["ready_for_penalty_calculation"])
         self.assertEqual(report["reason"], "ENGINE_SESSION_CALIBRATION_INVALID")
 
+    def test_approved_full_scale_calibration_is_ready_without_exposing_values(self):
+        report = build_setup_optima_readiness_report_v245()
+        self.assertEqual(report["engine_targets_approved"], 216)
+        self.assertEqual(report["engine_calibration_status"], "APPROVED")
+        self.assertTrue(report["ready_for_penalty_calculation"])
+        self.assertFalse(report["hidden_optima_exposed"])
+        self.assertNotIn("records", report)
+        self.assertNotIn("optima", report)
+        self.assertNotIn("targets", report)
+
     def test_no_optimum_values_are_returned(self):
         report = build_setup_optima_readiness_report_v245()
         self.assertNotIn("records", report)
