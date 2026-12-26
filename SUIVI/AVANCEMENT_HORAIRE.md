@@ -3533,3 +3533,23 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 | Date/heure Europe/Paris | Cumul | Delta | Chantier / preuve |
 |---|---:|---:|---|
 | 26/12/2026 23h06 | 81 % | +0 pt | V261 PR #124 ; V86 run 52015500669 : 500 passed, 1 skipped, 5 subtests ; V235/V236 success |
+
+
+## V261 — écran de Grand Prix et session interactive sur le moteur réel — 26 décembre 2026
+
+- PR [#124](https://github.com/arnorafter/jeu-f1/pull/124) fusionnée dans `main`, commit [4ce21d7a](https://github.com/arnorafter/jeu-f1/commit/4ce21d7af08c4300da6979e856f2fc0a960b0bac).
+- Nouvelle page `/race`, accessible depuis le tableau de bord. Fichiers principaux : `V261/race.html`, `V261/live_race_session_v261.py`.
+- Nouvelles routes API : création de session, lecture de l'état, commandes joueur et radio ingénieur.
+- Le serveur exécute un vrai Grand Prix d'un seul circuit avec 18 voitures à travers le moteur physique V101. Si le brouillon complet active les cinq IA, la préparation V257 est réutilisée.
+- Le classement est publié à chaque fin de tour : positions, écarts, temps, composés, usure et carburant. La température des pneus provient du registre physique V101 et est affichée sur l'écran.
+- Les commandes joueur moteur et composé sont réellement transmises à V101. Le composé choisi remplace celui d'un arrêt planifié ou ajoute un arrêt à la fin du tour commandé. Les tours continuent automatiquement après une fenêtre de commande ; pas de validation obligatoire à chaque tour.
+- La radio ingénieur répond à partir des données observées uniquement. Les flashs de dépassement confirmé/défense sont maintenant reconnus par V258.
+- Tests PR et dernier head avant fusion : [run 52015793928](https://github.com/arnorafter/jeu-f1/actions/runs/52015793928), **500 tests réussis, 1 ignoré et 5 sous-tests réussis** en 39,74 s ; téléchargements des références GPS, audit V198 et artefact réussis.
+- Contrôle post-fusion lancé sur `main` : régression générale [run 52015977150](https://github.com/arnorafter/jeu-f1/actions/runs/52015977150), et workflows complémentaires V125/V126/V127/V235/V236 également en cours.
+- Limites explicites :
+  1. Les sessions sont en mémoire du processus ; un redémarrage serveur interrompt la course.
+  2. La simulation reste sèche ; pneus intermédiaires/pluie et modèle thermique humide non activés.
+  3. Le formulaire actuel `/new-game` ne génère pas encore le payload de course complet V117. L'écran accepte ce payload complet par import JSON, mais le parcours utilisateur de création de partie doit encore collecter les entrées validées et produire ce fichier avant un lancement direct depuis le formulaire.
+  4. La séquence manuelle STOP au repère du box puis RELEASE au signal mécanicien, l'animation des stands, les caméras immersives/TV et la détection géométrique des duels ne sont pas encore reliées à la session.
+- Aucun pourcentage global augmenté à cette étape : le moteur et l'écran de session sont reliés et testés, mais la création complète des entrées, les commandes de stand et les vues d'action restent nécessaires pour une expérience de bout en bout.
+- Prochaine priorité : raccorder le formulaire de nouvelle partie au contrat V117 avec collecte explicite des entrées manquantes, sans inventer de chronos, carburant, météo ou stratégie ; puis raccorder la séquence STOP/RELEASE et les caméras aux événements réels.
