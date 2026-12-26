@@ -15,6 +15,7 @@ from V116.f1_simplified_engine_inputs_v116 import build_simplified_circuit_profi
 from V267.free_practice_simulator_v267 import (
     FreePracticeSimulationError,
     SESSION_DURATION_MINUTES,
+    _fuel_load_kg_v267,
     simulate_free_practice_session_v267,
 )
 
@@ -54,6 +55,33 @@ class FreePracticeSimulatorV267Tests(unittest.TestCase):
         self.assertNotIn("tank_capacity_kg", values)
         self.assertGreater(values["fuel_burn_kg_per_km"], 0)
         self.assertGreater(values["fuel_mass_time_s_per_kg_lap"], 0)
+
+    def test_four_fuel_percentages_scale_the_physical_fuel_mass(self):
+        reference = 96.0
+        self.assertEqual(_fuel_load_kg_v267(10, reference), 9.6)
+        self.assertEqual(_fuel_load_kg_v267(25, reference), 24.0)
+        self.assertEqual(_fuel_load_kg_v267(50, reference), 48.0)
+        self.assertEqual(_fuel_load_kg_v267(100, reference), 96.0)
+
+    def test_rejects_setup_values_outside_the_full_zero_to_hundred_scale(self):
+        invalid = dict(SETUP)
+        invalid["front_wing"] = 101
+        with self.assertRaisesRegex(FreePracticeSimulationError, "0 to 100"):
+            simulate_free_practice_session_v267(
+                "Abu Dhabi", "Ferrari", choice(), invalid,
+            )
+
+    def test_new_game_page_has_three_independent_eight_parameter_setup_sets(self):
+        with urlopen(self.base + "/new-game") as response:
+            html = response.read().decode("utf-8")
+        for session in (1, 2, 3):
+            for key in SETUP:
+                field = f'id="fpSetup{session}_{key}"'
+                self.assertIn(field, html)
+        self.assertIn('id="fpClassificationTable1"', html)
+        self.assertIn('id="fpClassificationTable2"', html)
+        self.assertIn('id="fpClassificationTable3"', html)
+        self.assertIn('min="0" max="100"', html)
 
     def test_simulates_complete_18_driver_public_classification(self):
         result = simulate_free_practice_session_v267(
