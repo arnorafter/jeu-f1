@@ -1,9 +1,9 @@
 # Jeu F1 — tableau de bord
 
-Dernier relevé vérifié : **26 décembre 2026 — audit de la tâche 56**  
+Dernier relevé vérifié : **26 décembre 2026 — livraison V188 intégrée**  
 Branche : `main`.
 
-**État au 26/12/2026 :** tâche 55 terminée et intégrée sur main ; CI main V86/V125/V126/V127 verte. Tâche 56 en audit d'intégration : V155/V163/V164 existent, mais le raccordement au runtime natif V86/V101 et les fenêtres empiriques restent à prouver. Cumul : **76 %** · delta de cet audit : **+0 pt**.
+**État au 26/12/2026 :** tâche 55 terminée et intégrée sur main ; CI main V86/V125/V126/V127 verte. Tâche 56 partielle : V188 bloque désormais les fenêtres V92 non empiriquement validées ; le producteur de snapshots intra-tour V86/V101 et la validation empirique restent à faire. Cumul : **76 %** · delta de cet audit : **+0 pt**.
 
 ## Avancement global
 
@@ -2721,3 +2721,11 @@ Le runner GitHub n'est pas attribué aux deux exécutions PR. La prochaine preuv
 - Limite de raccordement confirmée : V86/V101 ne publient pas de snapshots intra-tour synchronisés. Les extraits GPS/car_data haute fréquence répertoriés par V170 se limitent à six tours de qualification en Australie et ne valident pas des dépassements en course sur les 18 GP.
 - Décision : tâche 56 maintenue partielle, aucun coefficient/gain/zone inventé, aucun changement sportif. Avancement global maintenu à 76 %, delta +0 point.
 - Prochaine action : produire des états intra-tour depuis le runtime de course, avec provenance et unités, puis valider les fenêtres avant raccordement effectif au classement.
+
+
+## Livraison technique V188 — 26 décembre 2026
+
+- PR #48 fusionnée sur `main` : commit `7e5cceaf9f9c01166c4f13ffe08e690cca186a69`.
+- V164 refuse les fenêtres dont le statut n'est pas exactement `EMPIRICALLY_VALIDATED`. Les 18 fenêtres V92 du catalogue, marquées `MODEL_ESTIMATE_NOT_EMPIRICAL`, sont donc refusées par défaut. L'option `allow_unvalidated_windows=True` est réservée aux tests/recherches.
+- CI PR sur le SHA final : 8 tests réussis (`51920046183` push et `51920041711` pull_request). CI post-fusion main `51920126270` à contrôler.
+- Aucun paramètre sportif ou coefficient modifié. Tâche 56 non terminée ; avancement global maintenu à **76 %**, delta **+0 pt**.
