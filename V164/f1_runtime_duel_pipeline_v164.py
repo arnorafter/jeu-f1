@@ -18,6 +18,8 @@ from V155.f1_geometric_duel_resolution_v155 import (
     GeometricDuelResultV155, resolve_geometric_duels_v155,
 )
 
+EMPIRICALLY_VALIDATED_WINDOW_STATUS = "EMPIRICALLY_VALIDATED"
+
 
 @dataclass(frozen=True)
 class RuntimeDuelResultV164:
@@ -39,8 +41,13 @@ def resolve_runtime_duels_v164(
     max_sample_gap_s: float = 0.75,
     max_lateral_error_m: float = 12.0,
     minimum_speed_kmh: float = 20.0,
+    allow_unvalidated_windows: bool = False,
 ) -> RuntimeDuelResultV164:
-    """Resolve duels from V158-recorded runtime data, without synthesizing motion."""
+    """Resolve duels from V158 runtime data; unvalidated windows are rejected by default.
+
+    ``allow_unvalidated_windows`` is a test/research-only escape hatch. It must
+    never be enabled for production race classification.
+    """
     if not circuit or not circuit.strip():
         raise ValueError("V164 circuit name is required")
     stream.validate()
@@ -51,6 +58,14 @@ def resolve_runtime_duels_v164(
         raise ValueError("V164 driver context must cover exactly the 18 stream cars")
     if any(window.circuit != circuit for window in opportunities):
         raise ValueError("Every V92 opportunity must belong to the selected circuit")
+    if not allow_unvalidated_windows:
+        unvalidated = [window.window_id for window in opportunities
+                       if window.calibration_status.strip().upper() != EMPIRICALLY_VALIDATED_WINDOW_STATUS]
+        if unvalidated:
+            raise ValueError(
+                "V164 refuses unvalidated passing windows; empirical validation required: "
+                + ", ".join(unvalidated)
+            )
 
     geometry_by_id = {window.window_id: window for window in duel_windows}
     if len(geometry_by_id) != len(duel_windows) or any(not key for key in geometry_by_id):
