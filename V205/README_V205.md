@@ -14,12 +14,12 @@ Examiner les cinq événements V204 où l'ordre relatif des deux pilotes change 
 
 ## Résultat observé — collecte V190/V192/V204
 - 5 inversions étudiées ; les 5 disposent d'un message SESSION STARTED.
-- Écart candidat/début de séance : minimum 6,919 s ; médiane 8,194 s ; maximum 10,483 s.
+- Écarts exacts candidat/début de séance : Bahreïn 6,919 s ; Japon 8,250 s ; Australie 10,439 s ; Espagne 10,483 s ; Abu Dhabi 8,194 s. Min 6,919 s ; médiane 8,194 s ; max 10,483 s.
 - Japon : drapeau rouge 33,695 s après le candidat, puis séance abortée 34,168 s après le candidat. Les deux pilotes n'ont pas de tour V192 apparié ; pas de GPS exploitable.
-- Bahreïn : double jaune secteur 2 à +9,740 s, puis secteur clear à +13,740 s ; les positions changent plusieurs fois dans les 2 secondes suivant le candidat. Les arrêts aux stands connus sont bien plus tardifs.
-- Australie : les deux pilotes sont en freinage (brake=100) dans les échantillons voiture voisins ; leurs rangs échangent puis reviennent au snapshot suivant. Les arrêts aux stands connus sont plus tardifs.
+- Bahreïn : double jaune secteur 2 à +9,740 s, puis secteur clear à +13,740 s ; les positions du pilote 4 passent de 1 à 7 et celles du pilote 11 de 6 à 4 en moins de 2 s. Les arrêts aux stands connus sont bien plus tardifs.
+- Australie : les deux pilotes sont en freinage (brake=100) dans les échantillons voiture voisins ; l'ordre passe de 13/13 à 14/14, puis revient à 13/13 au snapshot suivant. Les arrêts aux stands connus sont plus tardifs.
 - Espagne : les deux pilotes sont à pleine accélération dans les échantillons voisins ; le classement passe de 5/6 à 6/5 au snapshot disponible 2,643 s plus tard. Arrêts aux stands connus bien plus tardifs.
-- Abu Dhabi : le rang s'inverse en 47 ms ; les deux flux voiture indiquent freinage au voisinage du candidat. Le GPS donne 0,632 m puis 0 m entre points enregistrés, valeurs qui ne sont pas interprétables comme distance entre carrosseries.
+- Abu Dhabi : le rang s'inverse en 47 ms ; les deux flux voiture indiquent freinage au voisinage du candidat. Le GPS donne 0,632 m puis 0 m entre points enregistrés, valeurs qui ne sont pas interprétables comme distance entre carrosseries. Un zéro GPS brut ne prouve pas une superposition physique.
 - Les pit stops recensés pour les cinq paires ne sont pas contemporains du candidat. Cela écarte un arrêt enregistré exactement à ce moment, mais pas toutes les autres causes de variation du classement.
 - Les événements de départ, le flux de position très rapproché et parfois discontinu, et l'absence de GPS au Japon empêchent de conclure à cinq dépassements en course. Aucun cas n'est confirmé.
 
