@@ -2977,3 +2977,10 @@ Le runner GitHub n'est pas attribué aux deux exécutions PR. La prochaine preuv
 - La médiane documentaire a été rectifiée de 8,194 s à 8,250 s pour correspondre au calcul effectif sur les cinq valeurs.
 - Aucun coefficient, règle sportive, pondération, calibration ou calendrier modifié. Progression globale maintenue à **76 %**, delta **+0 point** : cette livraison améliore la qualité des audits mais ne livre pas le producteur natif intra-tour de la tâche 56.
 - État au dernier contrôle : PR #68 ouverte ; commit de branche ultérieur `8a8135aad333fea12fd23dc295d1bf965d3ffdcc` ne modifie que la correction documentaire de médiane. Le dernier cycle CI vert couvre le code et les workflows au commit `e8321527fc06684bd7211c23e077eaa598f9ef99`. La fusion sur `main` n'est pas revendiquée.
+
+
+### Addendum append-only — conservation de l'historique V205
+
+- Le README V205 existant a été conservé intégralement ; l'analyse de phase de départ a été ajoutée à sa suite. Le diff final de la PR #68 est additif : **6 fichiers, 467 ajouts, 0 suppression** au dernier contrôle.
+- Après les tests verts sur `e8321527fc06684bd7211c23e077eaa598f9ef99`, les commits suivants ont porté uniquement sur la correction de médiane documentaire, la conservation additive du README et le présent suivi. Aucun code exécuté par les tests n'a changé après le commit testé.
+- Tête de branche PR au moment de cet addendum : `630a118662b2f8d299a949995519d3fa76cf96d8`. `main` reste sur `c1f691138a1cf90a8d7622525dfbc6b3da1275c4` tant que la PR n'est pas fusionnée.
