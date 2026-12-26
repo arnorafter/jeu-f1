@@ -396,3 +396,11 @@ V205 ajoute une expertise ciblée des cinq changements de rang relevés par V204
 - Les paramètres physiques nécessaires aux forces restent externes. La livraison ne valide ni une calibration physique, ni un moteur de course entièrement couplé. Aucune règle sportive, coefficient, pondération, note pilote ou calendrier modifié.
 - Avancement global maintenu à 76 %, delta +0 point ; tâche 56 partielle.
 - L'ordre de reprise est celui du dernier fichier de continuité sur main : tâche 54 d'abord, avec recherche des paramètres de départ validés ; ne pas inventer timing, seuil, pénalité ou aléa. Tâche 56 ensuite ; tâche 57 non démarrée.
+
+
+## Addendum append-only — contrôle tâche 54 — 26 décembre 2026
+
+- Régression globale V86 dependency regression : run 51934165374, commit c270f726d00c14ae012e613cbea3133cd099d66e, success ; 337 tests passés et 1 ignoré en 37,18 s. La commande inclut explicitement le test V187 de grille 18 voitures.
+- Cette preuve valide la régression de la grille V187, pas le départ complet. La spécification V69 décrit la tâche 54 comme formation de grille, envol et incidents possibles ; elle ne fournit pas les paramètres numériques nécessaires aux timings ou pénalités.
+- Recherche dans les classeurs V69 et V25_2 : aucun seuil chiffré de réaction/faux départ, durée de feux ou pénalité de départ retrouvé. Les règles qualitatives déjà consignées restent inchangées.
+- Tâche 54 partielle ; avancement global 76 %, delta +0 point. Ne pas inventer de valeurs par défaut. La tâche 56 reste après la tâche 54 dans l'ordre de reprise ; tâche 57 non démarrée.
