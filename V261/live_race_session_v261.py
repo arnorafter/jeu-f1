@@ -1,0 +1,315 @@
+"""V261 — in-memory interactive single-GP session on the validated V101 engine.
+
+A worker runs the real 18-car V101 simulation. At each lap boundary it publishes
+only completed-lap observations, briefly accepts player commands, and resumes
+automatically. No sample standings or hidden setup/weather data are fabricated.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from threading import Event, RLock, Thread
+from typing import Any, Mapping
+from uuid import uuid4
+
+from f1_event_driven_race_engine_v101 import (
+    ENGINE_MODES, SLICK_COMPOUNDS, simulate_event_driven_race_v101,
+)
+from V258.live_grand_prix_interaction_v258 import (
+    RaceSignalV258, answer_engineer_question_v258, select_next_flash_v258,
+)
+
+
+def _standing(row: Any) -> dict[str, Any]:
+    return {
+        "lap": row.lap, "completed_laps": row.completed_laps,
+        "progress_laps": row.progress_laps, "position": row.position,
+        "car_id": row.car_id, "driver": row.driver, "team": row.team,
+        "elapsed_s": row.elapsed_s, "gap_to_leader_s": row.gap_to_leader_s,
+        "last_lap_s": row.last_lap_s,
+        "rubber_remaining_percent": row.rubber_remaining_percent,
+        "compound": row.compound, "fuel_remaining_kg": row.fuel_remaining_kg,
+        "pit_stops": row.pit_stops, "engine_health": row.engine_health,
+        "last_driving_mode": row.last_driving_mode,
+    }
+
+
+def _ledger(row: Any) -> dict[str, Any]:
+    return {
+        "lap": row.lap, "car_id": row.car_id, "driver": row.driver,
+        "compound": row.compound, "fuel_before_kg": row.fuel_before_kg,
+        "fuel_after_kg": row.fuel_after_kg,
+        "tyre_wear_before": row.tyre_wear_before,
+        "tyre_wear_after": row.tyre_wear_after,
+        "tyre_temperature_after_c": row.tyre_temperature_after_c,
+        "safety_car": row.safety_car, "warnings": list(row.warnings),
+    }
+
+
+@dataclass
+class _Session:
+    session_id: str
+    gp: str
+    player_driver: str
+    player_car_id: str
+    race_laps: int
+    tick_seconds: float
+    status: str = "starting"
+    current_lap: int = 0
+    waiting: bool = False
+    snapshot: dict[str, Any] = field(default_factory=dict)
+    commands: dict[int, dict[str, Any]] = field(default_factory=dict)
+    shown_event_ids: set[str] = field(default_factory=set)
+    previous_standings: tuple[Any, ...] = ()
+    previous_sc_active: bool = False
+    error: str | None = None
+    final_classification: list[dict[str, Any]] = field(default_factory=list)
+    lock: RLock = field(default_factory=RLock)
+    wake: Event = field(default_factory=Event)
+    thread: Thread | None = None
+
+
+_SESSIONS: dict[str, _Session] = {}
+_SESSIONS_LOCK = RLock()
+_ACTIVE_SESSION: str | None = None
+
+
+def _build_live_state(session: _Session, lap: int, standings, ledger, pits, config) -> dict[str, Any]:
+    rows = sorted(standings, key=lambda row: row.position)
+    own = next((row for row in rows if row.car_id == session.player_car_id), None)
+    if own is None:
+        return {"lap": max(0, lap - 1), "standings": [], "engineer_state": {},
+                "next_flash": None, "waiting_for_player": False}
+    player_ledger = next((row for row in ledger if row.car_id == session.player_car_id), None)
+    pit_ids = {event.car_id for event in pits}
+    signals: list[RaceSignalV258] = []
+    sc_now = any(row.safety_car for row in ledger)
+    if sc_now != session.previous_sc_active:
+        status = "déployée" if sc_now else "rentrée"
+        signals.append(RaceSignalV258(
+            f"safety-car-{status}-tour-{lap-1}", lap-1, "SAFETY_CAR",
+            f"Safety Car {status}.", 100, True,
+            {"active": sc_now, "lap": lap-1},
+        ))
+    for event in pits:
+        if event.car_id != session.player_car_id:
+            signals.append(RaceSignalV258(
+                f"rival-pit-{event.car_id}-lap-{lap-1}", lap-1, "RIVAL_PIT_STOP",
+                f"{event.driver} rentre aux stands.", 65, False,
+                {"driver": event.driver, "team": event.team,
+                 "compound_fitted": event.compound_fitted},
+            ))
+    old = {row.car_id: row for row in session.previous_standings}
+    for row in rows:
+        prior = old.get(row.car_id)
+        if prior is not None and row.car_id not in pit_ids and prior.completed_laps == row.completed_laps and row.position < prior.position:
+            signals.append(RaceSignalV258(
+                f"position-gain-{row.car_id}-lap-{lap-1}", lap-1,
+                "OVERTAKE_CONFIRMED", f"{row.driver} gagne une position en piste.",
+                75, False, {"driver": row.driver, "from_position": prior.position,
+                            "to_position": row.position, "lap": lap-1},
+            ))
+    flash = select_next_flash_v258(signals, max(1, lap-1), session.shown_event_ids)
+    if flash is not None:
+        session.shown_event_ids.add(flash.event_id)
+    rivals = [{
+        "driver": row.driver, "team": row.team, "position": row.position,
+        "gap_to_leader_s": row.gap_to_leader_s,
+        "gap_to_player_s": round(row.elapsed_s-own.elapsed_s, 3),
+        "last_lap_s": row.last_lap_s, "compound": row.compound,
+        "rubber_remaining_percent": row.rubber_remaining_percent,
+        "pit_stops": row.pit_stops,
+    } for row in rows if row.car_id != session.player_car_id]
+    state: dict[str, Any] = {
+        "rivals": rivals,
+        "positions": {row.driver: row.position for row in rows},
+        "gaps": {row.driver: round(row.elapsed_s-own.elapsed_s, 3)
+                 for row in rows if row.car_id != session.player_car_id},
+        "recent_lap_times": {row.driver: row.last_lap_s for row in rows},
+        "tyre_states": {"compound": own.compound,
+                        "rubber_remaining_percent": own.rubber_remaining_percent,
+                        "pit_stops": own.pit_stops},
+        "wear_percent": {"rubber_remaining": own.rubber_remaining_percent},
+        "current_strategy": {"compound": own.compound,
+                             "pit_stops_completed": own.pit_stops},
+        "available_compounds": list(SLICK_COMPOUNDS),
+        "pit_lane_loss_s": config.pit_lane_loss_s,
+        "stint_history": [{
+            "lap": event.lap, "compound_before": event.compound_before,
+            "compound_fitted": event.compound_fitted, "total_loss_s": event.total_loss_s,
+        } for event in pits if event.car_id == session.player_car_id],
+        "rival_pit_stops": [{
+            "lap": event.lap, "driver": event.driver, "team": event.team,
+            "compound_fitted": event.compound_fitted,
+        } for event in pits if event.car_id != session.player_car_id],
+    }
+    if player_ledger is not None:
+        state["tyre_temperatures_c"] = {"player": player_ledger.tyre_temperature_after_c}
+    session.previous_sc_active = sc_now
+    session.previous_standings = tuple(rows)
+    return {
+        "lap": lap-1, "race_laps": session.race_laps,
+        "standings": [_standing(row) for row in rows],
+        "player": _standing(own),
+        "player_physics": _ledger(player_ledger) if player_ledger else None,
+        "engineer_state": state,
+        "next_flash": None if flash is None else {
+            "event_id": flash.event_id, "kind": flash.kind,
+            "message": flash.message, "requires_decision": flash.requires_decision,
+            "facts": dict(flash.facts),
+        },
+        "future_information_used": False, "hidden_optima_accessed": False,
+        "wet_race_enabled": False,
+    }
+
+
+def start_live_race_v261(payload: Mapping[str, Any], gp: str, player_driver: str,
+                         tick_seconds: float = 4.0) -> dict[str, Any]:
+    """Start one real GP from a complete, explicitly supplied season draft."""
+    global _ACTIVE_SESSION
+    if not isinstance(payload, Mapping):
+        raise ValueError("A complete new-game payload is required")
+    if not isinstance(gp, str) or not gp.strip():
+        raise ValueError("Choose one Grand Prix")
+    if not isinstance(player_driver, str) or not player_driver.strip():
+        raise ValueError("Choose the player's driver")
+    if isinstance(tick_seconds, bool) or not isinstance(tick_seconds, (int, float)) or not 0.1 <= tick_seconds <= 15:
+        raise ValueError("Race pacing must be between 0.1 and 15 seconds per lap")
+    if payload.get("opponent_ai_enabled") is True:
+        from V257.opponent_ai_season_binding_v257 import prepare_opponent_ai_season_v257
+        plans, _ = prepare_opponent_ai_season_v257(dict(payload))
+    else:
+        from V117.f1_season_plan_builder_v117 import build_season_plans_v117
+        plans = build_season_plans_v117(dict(payload))
+    plan = next((item for item in plans if item.gp == gp), None)
+    if plan is None:
+        raise ValueError("The selected Grand Prix is not in the official calendar")
+    player_car = next((car for car in plan.cars if car.profile.driver == player_driver), None)
+    if player_car is None:
+        raise ValueError("The selected player driver is not in this race")
+    with _SESSIONS_LOCK:
+        if _ACTIVE_SESSION is not None:
+            active = _SESSIONS.get(_ACTIVE_SESSION)
+            if active and active.status in ("starting", "running"):
+                raise RuntimeError("A Grand Prix is already in progress on this server")
+        sid = uuid4().hex
+        session = _Session(sid, gp, player_driver, player_car.car_id,
+                           plan.config.race_laps, float(tick_seconds))
+        _SESSIONS[sid] = session
+        _ACTIVE_SESSION = sid
+
+    def lap_control(lap, previous_standings, previous_ledger, previous_pits):
+        with session.lock:
+            session.current_lap = lap
+            session.waiting = True
+            session.status = "running"
+            session.snapshot = _build_live_state(
+                session, lap, previous_standings, previous_ledger, previous_pits, plan.config
+            )
+            session.snapshot["current_lap"] = lap
+            session.snapshot["waiting_for_player"] = True
+            session.snapshot["pending_commands"] = list(session.commands.get(lap, {}).keys())
+            session.wake.clear()
+        session.wake.wait(timeout=session.tick_seconds)
+        with session.lock:
+            directives = session.commands.pop(lap, {})
+            session.waiting = False
+            if session.status == "running":
+                session.snapshot["waiting_for_player"] = False
+            return {
+                "pit_compounds": ({session.player_car_id: directives["pit_compound"]}
+                                  if "pit_compound" in directives else {}),
+                "engine_modes": ({session.player_car_id: directives["engine_mode"]}
+                                 if "engine_mode" in directives else {}),
+            }
+
+    def run():
+        try:
+            result = simulate_event_driven_race_v101(plan.cars, plan.config,
+                                                      lap_control_source=lap_control)
+            with session.lock:
+                session.final_classification = [_standing(row) for row in result.final_standings]
+                session.status = "completed"
+                session.snapshot["lap"] = session.race_laps
+                session.snapshot["current_lap"] = session.race_laps
+                session.snapshot["standings"] = session.final_classification
+                session.snapshot["player"] = next(
+                    (row for row in session.final_classification
+                     if row["car_id"] == session.player_car_id), None
+                )
+                session.snapshot["waiting_for_player"] = False
+                session.snapshot["next_flash"] = None
+        except Exception as error:
+            with session.lock:
+                session.status = "error"
+                session.error = str(error)
+                session.snapshot["waiting_for_player"] = False
+
+    session.thread = Thread(target=run, name=f"f1-race-{sid[:8]}", daemon=True)
+    session.thread.start()
+    return {"session_id": sid, "gp": gp, "player_driver": player_driver,
+            "race_laps": plan.config.race_laps, "status": "starting",
+            "message": "Grand Prix lancé sur le moteur de course réel."}
+
+
+def get_live_race_v261(session_id: str) -> dict[str, Any]:
+    with _SESSIONS_LOCK:
+        session = _SESSIONS.get(session_id)
+    if session is None:
+        raise KeyError("Unknown race session")
+    with session.lock:
+        return {
+            "session_id": session.session_id, "gp": session.gp,
+            "player_driver": session.player_driver, "status": session.status,
+            "current_lap": session.current_lap, "race_laps": session.race_laps,
+            "waiting_for_player": session.waiting, "snapshot": dict(session.snapshot),
+            "final_classification": list(session.final_classification),
+            "error": session.error,
+        }
+
+
+def queue_player_command_v261(session_id: str, command: Mapping[str, Any]) -> dict[str, Any]:
+    with _SESSIONS_LOCK:
+        session = _SESSIONS.get(session_id)
+    if session is None:
+        raise KeyError("Unknown race session")
+    if not isinstance(command, Mapping):
+        raise ValueError("A command object is required")
+    allowed = {"engine_mode", "pit_compound", "continue"}
+    if set(command) - allowed:
+        raise ValueError("Unsupported player command")
+    with session.lock:
+        if session.status not in ("starting", "running"):
+            raise ValueError("The race is not accepting commands")
+        target_lap = session.current_lap if session.waiting else session.current_lap + 1
+        if target_lap < 1 or target_lap > session.race_laps:
+            raise ValueError("There is no upcoming lap for this command")
+        if "engine_mode" in command:
+            if command["engine_mode"] not in ENGINE_MODES:
+                raise ValueError("Invalid engine mode")
+            session.commands.setdefault(target_lap, {})["engine_mode"] = command["engine_mode"]
+        if "pit_compound" in command:
+            if command["pit_compound"] not in SLICK_COMPOUNDS:
+                raise ValueError("Only validated dry slick compounds are available")
+            session.commands.setdefault(target_lap, {})["pit_compound"] = command["pit_compound"]
+        if command.get("continue") is True:
+            session.wake.set()
+        return {"accepted": True, "applies_on_lap": target_lap,
+                "commands": list(session.commands.get(target_lap, {}).keys())}
+
+
+def ask_race_engineer_v261(session_id: str, topic: str) -> dict[str, Any]:
+    with _SESSIONS_LOCK:
+        session = _SESSIONS.get(session_id)
+    if session is None:
+        raise KeyError("Unknown race session")
+    with session.lock:
+        state = dict(session.snapshot.get("engineer_state", {}))
+    if not state:
+        return {"available": False, "message": "Aucune donnée de course terminée n'est encore disponible."}
+    return answer_engineer_question_v258(topic, state)
+
+
+__all__ = [
+    "start_live_race_v261", "get_live_race_v261",
+    "queue_player_command_v261", "ask_race_engineer_v261",
+]
