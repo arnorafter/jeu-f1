@@ -55,7 +55,7 @@ def validate_practice_sessions_v266(sessions: Any) -> dict[str, Any]:
         "sessions": normalized,
         "private_fields": ["programme", "technical_program", "fuel_percent"],
         "public_choice_fields": ["session", "tyre_compound"],
-        "lap_time_effect": "not_calibrated_not_applied",
+        "lap_time_effect": "V267_V40_V41_physical_simulation_with_V244_V251_setup_penalty_for_dry_slicks_on_16_anchored_circuits",
         "ready_for_timing_engine": True,
     }
 
