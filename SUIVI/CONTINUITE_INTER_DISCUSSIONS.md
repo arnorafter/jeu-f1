@@ -966,3 +966,15 @@ Prochaine étape : contrôler le run V86 50886384825, puis analyser les écarts 
 - Preuve CI sur le commit fusionné b026d16ded0224108395fed3e66a6efdaa054a80 : V86 51918752241 **334 passed, 1 skipped** ; V125 51918752173 success ; V126 51918752219 success ; V127 bridge 51918752272 success. Tous les quatre workflows sont terminés verts sur main.
 - **Tâche 55 : terminée et intégrée sur main.** Progression moteur mise à jour de 71 % à **76 %** (+5 points pour cette livraison majeure vérifiée). La tâche suivante est la 56 — dépassements et défense. Aucun développement de la tâche 56 n'a été commencé dans ce cycle.
 - Les trois documents de référence ont été mis à jour ; le dernier commit documentaire sur main est celui du tableau maître. À la prochaine reprise, relire les trois documents et vérifier la tête actuelle de main avant toute modification.
+
+
+## Audit de reprise — tâche 56 dépassements et défense — 26 décembre 2026
+
+- Tête de `main` contrôlée avant cet audit : `88625a0a6302bfcc814a9776389880a539468415`. Aucun changement de code ni PR concurrente de la tâche 56 n'a été ajouté pendant cette vérification.
+- Classeur de référence `Suivi_projet_F1_maj_16-12-2026_V25_2.xlsx` : choix attaquant « patienter/préparer », « attaquer », « tout donner » et défense « intelligente », « ferme », « maximale » confirmés. La ligne de livraison V55 précise que le gain relatif doit provenir d'une source externe et qu'aucune permutation artificielle n'est autorisée sans ce gain.
+- V155 confirme géométriquement un duel par l'ordre de franchissement à l'entrée et à la sortie ; les notes attaque/défense restent contextuelles et ne forcent pas le résultat.
+- V163 relie V161→V160→V92→V155, mais sa validation est synthétique. V164 consomme un flux runtime V158 déjà produit ; il ne crée pas les mouvements.
+- Le catalogue `V92/V92_pass_windows_18.csv` contient 18 fenêtres, toutes marquées `MODEL_ESTIMATE_NOT_EMPIRICAL`. Elles ne peuvent pas être présentées comme des zones de dépassement empiriquement validées.
+- Le README V164 confirme que V86 ne publie pas les états intra-tour nécessaires (distance horodatée, vitesse, accélérateur, frein, erreur latérale). V170 indique que les extraits GPS/car_data haute fréquence disponibles ne couvrent que six tours de qualification en Australie ; ils ne constituent pas une base de validation de dépassements en course sur les 18 circuits.
+- Conclusion : la tâche 56 n'est pas terminée. Aucun coefficient tactique, gain de temps, fenêtre réelle ni changement de position n'est inventé. Progression globale inchangée à 76 %, delta +0 point.
+- Prochaine action technique : faire produire au moteur de course des snapshots intra-tour causalement liés à son runtime, puis valider les fenêtres et raccorder la résolution V155/V164 au classement sans contourner la règle V55 sur les gains relatifs.
