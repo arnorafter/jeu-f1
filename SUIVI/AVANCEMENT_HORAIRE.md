@@ -3330,3 +3330,15 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Le workflow post-fusion sur `main` [run 51995600251](https://github.com/arnorafter/jeu-f1/actions/runs/51995600251) est terminé avec succès : **6 tests réussis, 0 échec**.
 - Les fichiers V239/V240 et leur workflow dédié sont bien présents sur `main`. Les tests couvrent les 18 × 8 cibles, la progression d'appui entre sec/humide/détrempé, l'évolution annuelle 2–8 points et l'immuabilité des saisons antérieures.
 - Le cumul reste **76 %**, delta **+0 pt** : le référentiel météo est désormais livré et validé, mais les cibles qualification/course et le raccordement aux essais libres restent à terminer.
+
+
+## Livraison candidate V242 — résolution des optima par séance — 26 décembre 2026
+
+- Branche additive : `feature/v242-session-specific-setup-optima`, PR [#108](https://github.com/arnorafter/jeu-f1/pull/108), ouverte vers `main`.
+- Ajout du résolveur V242 : les six réglages non moteur utilisent une cible `ALL_SESSIONS` partagée ; les deux réglages moteur exigent une cible explicite `QUALIFYING` et une cible `RACE`. La sélection est stricte par GP, saison et météo (DRY/WET/SOAKED).
+- Intégration du calcul V237 sans exposer les optima ni les écarts individuels. Les valeurs non approuvées, doublons, valeurs hors 0–100 et cibles moteur manquantes sont refusés.
+- Les tests V242 couvrent les 18 GP × 3 météos avec des fixtures explicitement synthétiques ; ces nombres ne sont pas des cibles réelles du jeu.
+- **Limite métier confirmée :** V238/V239/V240 ne contiennent actuellement qu'une cible `ALL_SESSIONS` pour chaque paramètre. Les valeurs moteur qualification/course doivent encore être calibrées et approuvées. V242 refuse donc volontairement le calcul réel tant que ces cibles manquent. Aucune valeur moteur n'a été inventée et aucun snapshot historique n'a été modifié.
+- Workflow V242 dédié ajouté. Résultat CI de la PR #108 : en attente de vérification ; aucune réussite de test n'est revendiquée à ce relevé.
+- PR #107 (régression globale) reste ouverte ; son run 51995705754 est terminé avec conclusion GitHub `success`, mais le relevé de jobs consulté ne montre pas explicitement une étape de tests V237/V238/V239/V240. Ne pas considérer leur couverture globale comme acquise avant audit du diff et des logs.
+- Avancement global maintenu à **76 %**, delta **+0 pt** : V242 constitue un contrat de résolution testable, mais les cibles moteur approuvées et le branchement complet à l'interface d'essais libres/course restent à faire.
