@@ -26,8 +26,11 @@ def seconds_between(later: str, earlier: str) -> float:
 
 
 def nearest_rows(rows: list[dict[str, Any]], target: datetime) -> dict[str, Any]:
-    before = [r for r in rows if parse_time(str(r["date"])) <= target]
-    after = [r for r in rows if parse_time(str(r["date"])) >= target]
+    # API payload order is not a chronology guarantee: sort explicitly before
+    # selecting the nearest samples on either side of the target timestamp.
+    ordered = sorted(rows, key=lambda row: parse_time(str(row["date"])))
+    before = [r for r in ordered if parse_time(str(r["date"])) <= target]
+    after = [r for r in ordered if parse_time(str(r["date"])) >= target]
     def compact(row: dict[str, Any] | None) -> dict[str, Any] | None:
         if row is None:
             return None
@@ -145,7 +148,10 @@ def build_start_phase_review(
         position_chronology = {}
         car_context = {}
         for driver in drivers:
-            rows = position_rows.get(str(driver), [])
+            rows = sorted(
+                position_rows.get(str(driver), []),
+                key=lambda row: parse_time(str(row["date"])),
+            )
             position_chronology[str(driver)] = [
                 {"date": row["date"], "position": row.get("position")}
                 for row in rows
