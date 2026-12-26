@@ -2993,3 +2993,14 @@ Le runner GitHub n'est pas attribué aux deux exécutions PR. La prochaine preuv
 - La PR finale conserve le README V205 initial et ajoute le complément de phase de départ. Le diff annoncé par GitHub avant fusion était de 6 fichiers, 467 ajouts et 0 suppression.
 - Les preuves CI restent celles du commit de code `e8321527fc06684bd7211c23e077eaa598f9ef99` : V205 phase de départ 6/6, V205 forensics 5/5, workflow combiné V204/V205 vert. Les commits postérieurs à ce commit de test n'ont modifié que la documentation et le suivi.
 - Aucun changement de règle sportive, coefficient, pondération, calibration ou calendrier. Progression maintenue à 76 %, delta +0 point.
+
+
+## Livraison V206 — affectation carburant par voiture et par tour — 26 décembre 2026, 12h15 Europe/Paris
+
+- PR #69 fusionnée par squash sur main : commit 4b3ff2ad6a7b145857828e917c9e085820c3d7c1.
+- CI PR run 51939709094 : conclusion success, 22 tests passés : 6 tests V206, 4 tests V168, 12 tests V86. Le run pré-fusion couvre le code fusionné ; aucun run post-fusion distinct n'est revendiqué.
+- V168 utilisait un seul numéro de tour pour les 18 voitures dans chaque frame. V206 ajoute une affectation lap_by_car et lit la masse de carburant du ledger V86 pour chaque couple exact voiture/tour.
+- Les contrôles rejettent les affectations incomplètes, tours hors course, retours de tour, lignes de ledger absentes, commandes incomplètes, horodatages non monotones et pas de temps irréguliers.
+- V168 reste inchangé ; ses équations de force sont conservées. Les paramètres physiques restent externes et non calibrés. Aucune règle, coefficient, note, pondération ou calendrier modifié.
+- V206 est un correctif de liaison, pas une validation physique finale ni un producteur natif complet. Avancement global maintenu à 76 %, delta +0 point ; tâche 56 partielle.
+- Prochaine priorité selon la continuité main : tâche 54 — retrouver les paramètres historiques validés du départ, sans créer de valeurs par défaut. Ensuite seulement, tâche 56.
