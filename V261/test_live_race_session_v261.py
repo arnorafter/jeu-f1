@@ -49,7 +49,7 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
         self.assertEqual(state["snapshot"]["lap"], state["race_laps"])
         self.assertFalse(state["snapshot"]["future_information_used"])
         self.assertFalse(state["snapshot"]["hidden_optima_accessed"])
-        pit_stops = state["snapshot"]["stint_history"]
+        pit_stops = state["snapshot"]["engineer_state"]["stint_history"]
         self.assertEqual(len(pit_stops), 1)
         pit_stop = pit_stops[0]
         self.assertEqual(pit_stop["lap"], 2)
