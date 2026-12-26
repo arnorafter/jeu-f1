@@ -29,3 +29,8 @@ Le modèle V40 contient un taux de consommation et une pénalité de masse, mais
 ## Vérification
 
 Les tests V267 couvrent le moteur V40, la consommation/masse, les trois séances, les quatre niveaux de carburant, les 18 pilotes, la confidentialité des données, les pneus bloqués et les deux circuits sans ancre.
+
+
+## Résultat CI
+
+Régression V86 : 529 tests réussis, 1 ignoré, 30 sous-tests réussis. Audit GPS V198 réussi. Workflows V235 et V236 réussis.
