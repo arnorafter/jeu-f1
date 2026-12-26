@@ -1,0 +1,25 @@
+name: V224 vehicle input contract
+
+on:
+  pull_request:
+    paths:
+      - "V224/**"
+      - "V114/**"
+      - "V120/**"
+      - ".github/workflows/v224-vehicle-input-contract.yml"
+  push:
+    branches: [main]
+    paths:
+      - "V224/**"
+      - ".github/workflows/v224-vehicle-input-contract.yml"
+
+jobs:
+  vehicle-input-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate official vehicle input contract
+        run: python -m unittest V224.test_f1_vehicle_input_contract_v224 -v
