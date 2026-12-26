@@ -231,16 +231,29 @@ def start_live_race_v261(payload: Mapping[str, Any], gp: str, player_driver: str
                                                       lap_control_source=lap_control)
             with session.lock:
                 session.final_classification = [_standing(row) for row in result.final_standings]
-                session.status = "completed"
-                session.snapshot["lap"] = session.race_laps
-                session.snapshot["current_lap"] = session.race_laps
-                session.snapshot["standings"] = session.final_classification
-                session.snapshot["player"] = next(
+                # Rebuild the terminal snapshot from the engine's official finish
+                # classification and complete event ledgers. The final lap may
+                # itself contain a pit stop, so no later lap-boundary callback
+                # exists to publish that event to the live UI.
+                latest_ledger_by_car = {}
+                for entry in result.physics_ledger:
+                    previous = latest_ledger_by_car.get(entry.car_id)
+                    if previous is None or entry.lap > previous.lap:
+                        latest_ledger_by_car[entry.car_id] = entry
+                final_snapshot = _build_live_state(
+                    session, session.race_laps + 1, result.final_standings,
+                    tuple(latest_ledger_by_car.values()), result.pit_events, plan.config,
+                )
+                final_snapshot["current_lap"] = session.race_laps
+                final_snapshot["waiting_for_player"] = False
+                final_snapshot["standings"] = session.final_classification
+                final_snapshot["player"] = next(
                     (row for row in session.final_classification
                      if row["car_id"] == session.player_car_id), None
                 )
-                session.snapshot["waiting_for_player"] = False
-                session.snapshot["next_flash"] = None
+                final_snapshot["next_flash"] = None
+                session.snapshot = final_snapshot
+                session.status = "completed"
         except Exception as error:
             with session.lock:
                 session.status = "error"
