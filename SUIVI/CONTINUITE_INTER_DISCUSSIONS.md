@@ -1391,3 +1391,16 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - GitHub Actions post-fusion main [run 51951937233](https://github.com/arnorafter/jeu-f1/actions/runs/51951937233) : **success**. Les étapes de régression intégrée, téléchargement des références V190/V192, audit V198 et publication de l'artifact sont toutes vertes.
 - Les tests V219 sont inclus dans la régression V86 du commit de fusion. Aucun résultat sportif ou règle validée n'a été changé.
 - Tâche 54 toujours partielle ; synchronisation causale intra-tour et politique d'incidents non validée restent à traiter. Progression globale inchangée à 76 %, delta +0 pt ; tâche 56 non démarrée.
+
+
+## État complémentaire — V261 session web de Grand Prix — 26 décembre 2026, 23h06
+
+- `main` vérifiée au SHA `649122ab92da9a5e7a655247854c0cee4fe48b42` au début du cycle.
+- Branche additive `feature/v261-live-grand-prix-session`, PR [#124](https://github.com/arnorafter/jeu-f1/pull/124), tête `a231b88ab8d416847231da18bf4492d279fe3f33` avant mise à jour documentaire. PR non fusionnée.
+- V261 raccorde une page `/race` au moteur V101 pour une course réelle à 18 voitures, avec état publié à chaque fin de tour, commandes moteur et composé slick et radio ingénieur factuelle. Le détail des limites est dans `V261/README_V261.md`.
+- Une régression initiale a révélé que le test radio quittait une session encore active. Les tests attendent maintenant la fin de chaque session avant de passer au suivant.
+- Régression générale PR [run 52015500669](https://github.com/arnorafter/jeu-f1/actions/runs/52015500669) : **500 réussis, 1 ignoré, 5 sous-tests réussis**, audit GPS/V198 et artefact réussis. Workflows V235/V236 sur la même tête : success, runs 52015500575 et 52015500572.
+- Ne pas considérer V261 comme intégrée à `main` tant que la PR #124 n'est pas fusionnée et vérifiée post-fusion.
+- Limites restantes : sessions mémoire non persistantes, course sèche uniquement, animation de stand STOP/RELEASE et caméras/animation continue non raccordées. Aucun optimum, coefficient ou paramètre sportif n'a été changé.
+- Le tableau `SUIVI/AVANCEMENT_HORAIRE.md` porte le relevé détaillé. Avancement global maintenu à 81 %, delta +0 pt.
+

@@ -35,6 +35,14 @@ class LiveGrandPrixInteractionV258Tests(unittest.TestCase):
                 [RaceSignalV258("unknown", 8, "RANDOM", "Événement")], 8
             )
 
+    def test_confirmed_overtake_and_defence_signals_are_valid_flash_kinds(self):
+        for kind in ("OVERTAKE_CONFIRMED", "DEFENCE_CONFIRMED",
+                     "OVERTAKE_ATTEMPT", "DEFENCE_ATTEMPT"):
+            flash = select_next_flash_v258(
+                [RaceSignalV258("event-" + kind, 3, kind, "Action confirmée")], 3
+            )
+            self.assertEqual(flash.kind, kind)
+
     def test_engineer_returns_only_observed_rival_facts(self):
         state = {
             "rivals": [{"driver": "Rival", "position": 4}],

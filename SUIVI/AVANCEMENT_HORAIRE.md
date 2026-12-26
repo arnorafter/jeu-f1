@@ -3517,3 +3517,19 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - **Limite explicite :** ce point d'entrée permet à la simulation d'accepter les décisions par tour ; il ne constitue pas encore une session web interactive qui attend les clics. L'interface, le déclenchement sélectif des pauses sur événements significatifs, la caméra d'action et les commandes STOP/RELEASE restent à raccorder.
 - **Avancement global : inchangé** tant que les décisions ne sont pas utilisables de bout en bout dans l'écran de course.
 - **Prochaine étape :** construire la session de course interactive et son interface, avec pause uniquement lorsqu'un événement pertinent nécessite une décision, informations ingénieur à la demande, et poursuite automatique des tours calmes.
+
+
+## Relevé — 26 décembre 2026, 23h06 (Europe/Paris) — V261 session de Grand Prix
+
+- Référentiel vérifié au début du cycle : `main` = `649122ab92da9a5e7a655247854c0cee4fe48b42`. Dépôt public `arnorafter/jeu-f1`, aucune modification de `main` effectuée pendant ce cycle.
+- Branche additive : `feature/v261-live-grand-prix-session`, PR [#124](https://github.com/arnorafter/jeu-f1/pull/124), tête vérifiée `a231b88ab8d416847231da18bf4492d279fe3f33`. PR ouverte, non fusionnée.
+- V261 ajoute une page de course `/race`, un démarrage de GP sur le moteur V101 avec les 18 voitures, un classement de fin de tour, les commandes moteur/pneus entre les tours et une radio ingénieur fondée sur les observations déjà terminées. Le tableau de bord V105 pointe vers la nouvelle page ; l'API V111 expose les routes de session.
+- La première régression a révélé une fuite entre tests : une session de course du test ingénieur restait active et empêchait les tests suivants de créer une autre session. Le test attend désormais la fin de chaque course avant de terminer ; ce correctif est inclus dans la tête PR `a231b88`.
+- CI PR #124 : [run 52015500669](https://github.com/arnorafter/jeu-f1/actions/runs/52015500669), **success**. Régression générale : **500 tests réussis, 1 ignoré et 5 sous-tests réussis** en 40,20 s ; audit GPS/V198 et téléversement de l'artefact réussis.
+- Workflows complémentaires V235 et V236 sur la même tête : runs [52015500575](https://github.com/arnorafter/jeu-f1/actions/runs/52015500575) et [52015500572](https://github.com/arnorafter/jeu-f1/actions/runs/52015500572), tous deux **success**.
+- Limites V261 conservées et documentées : session en mémoire du processus (pas de reprise après redémarrage), course sèche seulement, pas encore de séquence visuelle STOP/RELEASE au stand ni d'animation continue/caméras immersives. Les fonctionnalités non raccordées ne sont pas annoncées comme terminées.
+- Aucun barème, coefficient, optimum, règle sportive ni résultat historique n'a été modifié. Avancement global maintenu à **81 %**, delta **+0 pt** : PR non fusionnée et limites de l'expérience live encore ouvertes.
+
+| Date/heure Europe/Paris | Cumul | Delta | Chantier / preuve |
+|---|---:|---:|---|
+| 26/12/2026 23h06 | 81 % | +0 pt | V261 PR #124 ; V86 run 52015500669 : 500 passed, 1 skipped, 5 subtests ; V235/V236 success |

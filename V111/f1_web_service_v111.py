@@ -94,6 +94,38 @@ class F1Handler(SimpleHTTPRequestHandler):
 
     def do_POST(self):
         path = urlparse(self.path).path
+        if path.startswith("/api/race/session"):
+            try:
+                length = int(self.headers.get("Content-Length", "0"))
+                if length <= 0 or length > 1048576:
+                    return self._json(413, {"error": "invalid_request_size"})
+                payload = json.loads(self.rfile.read(length).decode("utf-8"))
+                if not isinstance(payload, dict):
+                    raise ValueError("Race API payload must be a JSON object")
+                from V261.live_race_session_v261 import (
+                    ask_race_engineer_v261, queue_player_command_v261,
+                    start_live_race_v261,
+                )
+                parts = path.strip("/").split("/")
+                if path == "/api/race/session":
+                    result = start_live_race_v261(
+                        payload.get("payload"), payload.get("gp"),
+                        payload.get("player_driver"),
+                        tick_seconds=payload.get("tick_seconds", 4.0),
+                    )
+                elif len(parts) == 5 and parts[:3] == ["api", "race", "session"] and parts[4] == "command":
+                    result = queue_player_command_v261(parts[3], payload)
+                elif len(parts) == 5 and parts[:3] == ["api", "race", "session"] and parts[4] == "engineer":
+                    result = ask_race_engineer_v261(parts[3], payload.get("topic"))
+                else:
+                    return self._json(404, {"error": "not_found"})
+            except KeyError as error:
+                return self._json(404, {"error": "unknown_race_session", "message": str(error)})
+            except RuntimeError as error:
+                return self._json(409, {"error": "race_conflict", "message": str(error)})
+            except (UnicodeDecodeError, json.JSONDecodeError, TypeError, ValueError) as error:
+                return self._json(400, {"error": "invalid_race_request", "message": str(error)})
+            return self._json(200, result)
         if path not in ("/api/new-game/validate", "/api/new-game/validate-engine-inputs", "/api/new-game/validate-dynamic-season-inputs", "/api/new-game/free-practice/plan", "/api/new-game/ai-practice/plan", "/api/new-game/tyre-window", "/api/new-game/run-season"):
             return self._json(404, {"error": "not_found"})
         try:
@@ -199,6 +231,25 @@ class F1Handler(SimpleHTTPRequestHandler):
 
     def do_GET(self):
         path = urlparse(self.path).path
+        if path == "/race":
+            race_file = ROOT / "V261" / "race.html"
+            if not race_file.is_file():
+                return self._json(503, {"error": "race_screen_unavailable"})
+            body = race_file.read_bytes()
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Content-Length", str(len(body)))
+            self.send_header("Cache-Control", "no-store")
+            self.end_headers()
+            self.wfile.write(body)
+            return
+        if path.startswith("/api/race/session/"):
+            session_id = path.rsplit("/", 1)[-1]
+            try:
+                from V261.live_race_session_v261 import get_live_race_v261
+                return self._json(200, get_live_race_v261(session_id))
+            except KeyError as error:
+                return self._json(404, {"error": "unknown_race_session", "message": str(error)})
         if path == "/new-game":
             if not NEW_GAME_FILE.is_file():
                 return self._json(503, {"error": "configuration_screen_unavailable"})

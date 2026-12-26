@@ -108,7 +108,7 @@ class LiveLapControlV260Tests(unittest.TestCase):
                 lap_control_source=lambda *args: {"engine_modes": {"CAR-01": "SUPER"}},
             )
 
-    def test_unknown_directive_and_duplicate_static_pit_are_rejected(self):
+    def test_unknown_directive_is_rejected_and_player_can_change_planned_pit_compound(self):
         cars, config = build_race()
         with self.assertRaises(ValueError):
             simulate_event_driven_race_v101(
@@ -122,13 +122,16 @@ class LiveLapControlV260Tests(unittest.TestCase):
             pit_plans=(PitPlanV91(2, "CAR-01", "Soft"),),
             require_two_slick_compounds=False, seed=config.seed,
         )
-        with self.assertRaises(ValueError):
-            simulate_event_driven_race_v101(
-                cars, config,
-                lap_control_source=lambda lap, *args: (
-                    {"pit_compounds": {"CAR-01": "Hard"}} if lap == 2 else {}
-                ),
-            )
+        result = simulate_event_driven_race_v101(
+            cars, config,
+            lap_control_source=lambda lap, *args: (
+                {"pit_compounds": {"CAR-01": "Hard"}} if lap == 2 else {}
+            ),
+        )
+        player_stops = [event for event in result.pit_events if event.car_id == "CAR-01"]
+        self.assertEqual(len(player_stops), 1)
+        self.assertEqual(player_stops[0].lap, 2)
+        self.assertEqual(player_stops[0].compound_fitted, "Hard")
 
 
 if __name__ == "__main__":
