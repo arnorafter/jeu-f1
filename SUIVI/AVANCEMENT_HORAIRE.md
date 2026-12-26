@@ -3128,3 +3128,11 @@ V210 détecte le faux départ et calcule une pénalité de 5,0 secondes par voit
 - V210, V211, V91, V95, le calendrier, les coefficients et les règles validées restent inchangés.
 - CI à confirmer sur la PR avant toute qualification de succès. Pas de hausse de progression annoncée : tâche 54 partielle, cumul 76 %, delta +0 point.
 - Prochaine étape après validation : reprendre l'adaptateur physique en respectant les limites de données du moteur V91 ; ne pas assimiler les chronos moyens à une télémétrie instantanée.
+
+
+### Correctif de fixture V213 après premier run CI — 26 décembre 2026 — 13h04 Europe/Paris
+
+- Premier run PR #77 : GitHub Actions [run 51944962462](https://github.com/arnorafter/jeu-f1/actions/runs/51944962462), échec de la suite V212 : **9 tests réussis, 1 échec**.
+- Analyse du log : le premier cas du nouveau test utilisait des espacements totalisant 220 m sur un circuit de 1 000 m ; la fixture n'était donc pas invalide et l'attente de rejet était incorrecte. Le second cas (170 m sur 170 m) était correctement construit.
+- Correction limitée au test : le premier cas utilise maintenant une longueur de 219 m pour tester strictement le dépassement ; le second conserve l'égalité. Le code de production n'a pas été modifié après ce run.
+- Nouveau run CI à attendre. La PR reste ouverte ; aucune fusion ni validation n'est annoncée à ce stade. Progression 76 %, delta +0 point.
