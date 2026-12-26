@@ -1,0 +1,34 @@
+name: V222 physical input readiness audit
+
+on:
+  push:
+    paths:
+      - "V222/**"
+      - "V169/source_audit_manifest_v169.json"
+      - "V170/game_roster_18_target_v170.json"
+      - "V171/source_contract_v171.json"
+      - "V174/six_feature_geometry_manifest_v174.json"
+      - "V141/tumftm_track_centerlines_v141.json"
+      - ".github/workflows/v222-physical-input-readiness-audit.yml"
+  pull_request:
+    paths:
+      - "V222/**"
+      - "V169/source_audit_manifest_v169.json"
+      - "V170/game_roster_18_target_v170.json"
+      - "V171/source_contract_v171.json"
+      - "V174/six_feature_geometry_manifest_v174.json"
+      - "V141/tumftm_track_centerlines_v141.json"
+      - ".github/workflows/v222-physical-input-readiness-audit.yml"
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run physical input readiness tests
+        run: python -m unittest V222.test_f1_physical_input_readiness_audit_v222
+      - name: Print readiness report
+        run: python -m V222.f1_physical_input_readiness_audit_v222
