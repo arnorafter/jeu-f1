@@ -8,7 +8,7 @@ Examiner les cinq événements V204 où l'ordre relatif des deux pilotes change 
 - Recherche du message exact Race Control `SessionStatus / SESSION STARTED` dans le même événement V190.
 - Conservation de l'écart exact entre le candidat et le démarrage de séance.
 - Conservation des messages Race Control dans une fenêtre descriptive de ±60 s autour du candidat.
-- Conservation des échantillons voiture immédiatement avant/à et après/à l'horodatage candidat.
+- Conservation des échantillons voiture immédiatement avant/à et après/à l'horodatage candidat ; les lignes source sont triées explicitement par horodatage avant sélection, sans supposer leur ordre d'arrivée.
 - Conservation des arrêts aux stands les plus proches pour les deux pilotes, avec leurs écarts temporels signés.
 - Conservation des correspondances de tours V192 et des brackets GPS V204.
 
