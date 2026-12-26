@@ -57,7 +57,10 @@ class V211StartPenaltyClassificationTests(unittest.TestCase):
         self.assertEqual(out.pre_penalty_order[0], CAR_IDS[0])
         self.assertEqual(out.final_order[0], CAR_IDS[1])
         self.assertEqual(out.final_order[1], CAR_IDS[2])
-        self.assertEqual(out.final_order[2], CAR_IDS[0])
+        self.assertEqual(out.final_order[2], CAR_IDS[3])
+        self.assertEqual(out.final_order[3], CAR_IDS[4])
+        self.assertEqual(out.final_order[4], CAR_IDS[0])
+        self.assertEqual(out.final_order[5], CAR_IDS[5])
         self.assertEqual(out.applied_penalties[0].seconds, 5.0)
         self.assertEqual(out.classified_race.classification[2].points, 4.0)
         self.assertEqual(out.classification_status, "V210_FALSE_START_PENALTIES_APPLIED_BEFORE_V95")
@@ -100,7 +103,7 @@ class V211StartPenaltyClassificationTests(unittest.TestCase):
         out = apply_start_penalties_and_classify_v211(race, make_start((CAR_IDS[0],)))
         final = out.classified_race.race.result.final_standings
         self.assertEqual(final[0].gap_to_leader_s, 0.0)
-        self.assertEqual(final[2].gap_to_leader_s, 1.0)
+        self.assertEqual(final[2].gap_to_leader_s, 2.0)
         self.assertEqual(sum(x.points for x in out.classified_race.classification), 26.0)
 
 
