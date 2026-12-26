@@ -3269,3 +3269,13 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Ces deux livraisons rendent les réglages et les essais libres consultables/interactifs ; elles ne rendent pas encore la saison simulable de bout en bout.
 - Prochaine priorité : raccorder les optima cachés par GP/session et le calcul du malus chronométrique validé (`0,00526316 s) par point d'écart), sans confondre recommandations provisoires et optima approuvés.
 - Les règles, notes, pondérations et coefficients figés restent inchangés. Ne pas modifier artificiellement le pourcentage global de la tâche 54 : ces livraisons UI sont distinctes de sa clôture.
+
+## Livraison V237 — contrat des optima approuvés et du malus — 26 décembre 2026, 19h55 (Europe/Paris)
+
+- Branche de travail : `feature/v237-approved-setup-penalty-contract`, créée depuis le commit main `0153b2590f996c603ed0596bb6721d1150195c3b`.
+- V237 ajoute un contrat isolé qui n'accepte que des optima explicitement approuvés, sourcés, datés et strictement associés au GP, à la séance et au paramètre.
+- Le calcul applique le coefficient validé de `0,00526316 seconde par point d'écart`, sans exposer la valeur optimale dans le résultat.
+- Les recommandations provisoires V229, les données non approuvées, les doublons, les valeurs non finies et les paramètres sans cible approuvée sont refusés.
+- Limite : aucun registre d'optima approuvés par GP/séance n'a été identifié dans les fichiers V229/V236 examinés. V237 ne fabrique donc aucune cible et n'est pas encore raccordé à l'interface ni au moteur de course.
+- Tests ajoutés : 8 cas unitaires couvrant coefficient, contexte, approbation, provenance, valeurs invalides, doublons, somme et absence de divulgation. Workflow GitHub Actions dédié créé ; résultat CI à confirmer après publication de la PR.
+- Aucun ancien fichier, paramètre, tableau, coefficient ou résultat n'est remplacé. Progression globale maintenue à 76 %, delta +0 pt ; tâche 54 reste partielle et tâche 56 reste gelée.
