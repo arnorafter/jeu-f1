@@ -1,0 +1,25 @@
+name: V229 circuit setups and realistic speed envelopes
+
+on:
+  pull_request:
+    paths:
+      - "V229/**"
+      - "V115/**"
+      - "V114/**"
+      - ".github/workflows/v229-circuit-setups-speeds.yml"
+  push:
+    branches: [main]
+    paths:
+      - "V229/**"
+      - ".github/workflows/v229-circuit-setups-speeds.yml"
+
+jobs:
+  circuit-setups-speeds:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate circuit-aware setups and realistic speed ranges
+        run: python -m unittest V229.test_f1_realistic_circuit_setup_speed_envelopes_v229 -v
