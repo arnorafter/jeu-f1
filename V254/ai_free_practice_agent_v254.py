@@ -131,7 +131,34 @@ def build_opponent_practice_plan_v254(
             # It may request two teammate clues only from parameters not tested.
             preliminary = build_free_practice_report_v236([item["program"] for item in sessions])
             eligible = list(preliminary["teammate_eligible_parameters"])
-            teammate_parameters = rng.sample(eligible, 2) if len(eligible) >= 2 else []
+            if len(eligible) < 2:
+                # The AI plans the third programme so it keeps two parameters
+                # available for the same teammate-feedback step as the player.
+                first_two = [item["program"] for item in sessions[:2]]
+                candidates = []
+                for candidate in PROGRAMS:
+                    trial = build_free_practice_report_v236(first_two + [candidate])
+                    if len(trial["teammate_eligible_parameters"]) >= 2:
+                        candidates.append(candidate)
+                if not candidates:
+                    raise AIFreePracticeError("No valid three-session plan leaves two teammate clues")
+                adjusted = {
+                    name: scores[name] + rng.uniform(-choice_noise, choice_noise)
+                    for name in candidates
+                }
+                selected = max(adjusted, key=adjusted.get)
+                sessions[2] = {
+                    "session": 3,
+                    "program": selected,
+                    "label": PROGRAM_LABELS[selected],
+                    "parameters": list(PROGRAMS[selected]),
+                    "decision_basis": "public_geometry_and_imperfect_engineer_judgement_with_teammate_feedback_planning",
+                }
+                preliminary = build_free_practice_report_v236(
+                    [item["program"] for item in sessions]
+                )
+                eligible = list(preliminary["teammate_eligible_parameters"])
+            teammate_parameters = rng.sample(eligible, 2)
             report = build_free_practice_report_v236(
                 [item["program"] for item in sessions], teammate_parameters
             )
