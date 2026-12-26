@@ -3609,3 +3609,13 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Affichage du classement complet prêt à recevoir les chronos de la boucle d'essais. La boucle physique elle-même reste à raccorder : pas de faux chronos ni d'effets inventés.
 - Tests V266 ajoutés ; CI à vérifier après ouverture de la PR.
 - Aucun merge ni déploiement ; offre gratuite conservée.
+
+
+## V267 — 27 décembre 2026
+
+- Les trois séances sont maintenant reliées au moteur V40/V41 : 60 minutes chacune, 18 pilotes, meilleur tour et classement complet à la fin de chaque séance.
+- Le carburant agit sur la masse et la consommation ; l'orientation choisit les cibles course/qualification ; le malus des huit réglages approuvés est appliqué à chaque tour.
+- Les réglages 0–100 sont indépendants par séance. Les pneus slicks sont visibles, les choix privés ne sont pas exposés.
+- 100 % de carburant est défini comme la charge calculée par V40 sur 305 km + 2 tours de marge ; pas de capacité de réservoir inventée.
+- Limites explicites : sec uniquement ; Hockenheim/Nürburgring conservés mais bloqués sans ancre approuvée ; pas encore de ravitaillement/arrêts aux stands en essais.
+- Régression complète V86 en cours de validation sur la dernière tête de branche. Aucun merge ni déploiement.
