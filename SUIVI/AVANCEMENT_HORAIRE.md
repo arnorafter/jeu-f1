@@ -3093,3 +3093,13 @@ Le runner GitHub n'est pas attribué aux deux exécutions PR. La prochaine preuv
 ### Précision de périmètre V210 — application de la pénalité — 26 décembre 2026
 
 V210 détecte le faux départ et calcule une pénalité de 5,0 secondes par voiture concernée dans son rapport de départ. Cette valeur n'est pas encore raccordée au classement officiel final V95 : il ne faut donc pas prétendre qu'elle modifie déjà le résultat de course. Le raccordement au registre central des pénalités et à la classification finale reste une sous-tâche de la tâche 54, à tester sur une course complète. Les autres limites (trajectoire physique du tour de formation et incidents) demeurent inchangées.
+
+
+## Livraison V211 — raccordement du faux départ au classement officiel — 26 décembre 2026
+
+- PR [#75](https://github.com/arnorafter/jeu-f1/pull/75) fusionnée par squash sur `main` : commit [feb4349d44806cbbd779ff012189433e8fc0a81f](https://github.com/arnorafter/jeu-f1/commit/feb4349d44806cbbd779ff012189433e8fc0a81f).
+- Fichiers V211 confirmés sur main : `V211/f1_start_penalty_classification_v211.py`, tests et README, plus workflow `.github/workflows/v211-start-penalty-classification.yml`.
+- CI de la PR [run 51942951023](https://github.com/arnorafter/jeu-f1/actions/runs/51942951023) : success, **47 tests passés** en 0,10 s (V95, V187, V209, V210 et V211). Le workflow post-merge n'a pas fourni de run associé au commit de fusion lors du contrôle ; ne pas le présenter comme post-merge vérifié.
+- V211 applique exactement +5,0 s au temps final des voitures signalées en faux départ, recalcule l'ordre et les écarts, puis appelle le classement V95 inchangé. Le barème 10/6/4/3/2/1 et le partage en cas d'égalité restent inchangés. Les traces tour par tour et le ledger physique restent inchangés.
+- Limite : V211 est un pont de classification pour un résultat V93 déjà simulé. Il n'orchestre pas encore la séquence V210 dans V103 ; le tour de formation n'est toujours pas simulé physiquement dans la boucle de course. Les flux V161/V167 ne sont pas une physique causalement synchronisée avec V86/V91 et ne sont pas utilisés comme substitut.
+- Tâche 54 toujours **partielle**. Avancement global conservé à **76 %**, delta **+0 point**. Aucun autre bloc démarré ; tâche 56 après clôture de la tâche 54.
