@@ -13,12 +13,12 @@ from V157.f1_race_progress_stream_v157 import ProgressStreamV157, to_v92_samples
 from V92.f1_intralap_window_detector_v92 import (
     PassWindowV92, WindowCrossingV92, detect_window_crossings_v92,
 )
-EMPIRICALLY_VALIDATED_WINDOW_STATUS = "EMPIRICALLY_VALIDATED"
-
 from V155.f1_geometric_duel_resolution_v155 import (
     DriverDuelContextV155, PassingWindowGeometryV155,
     GeometricDuelResultV155, resolve_geometric_duels_v155,
 )
+
+EMPIRICALLY_VALIDATED_WINDOW_STATUS = "EMPIRICALLY_VALIDATED"
 
 
 @dataclass(frozen=True)
