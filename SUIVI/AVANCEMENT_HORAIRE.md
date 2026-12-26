@@ -3619,3 +3619,11 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - 100 % de carburant est défini comme la charge calculée par V40 sur 305 km + 2 tours de marge ; pas de capacité de réservoir inventée.
 - Limites explicites : sec uniquement ; Hockenheim/Nürburgring conservés mais bloqués sans ancre approuvée ; pas encore de ravitaillement/arrêts aux stands en essais.
 - Régression complète V86 en cours de validation sur la dernière tête de branche. Aucun merge ni déploiement.
+
+
+### V267 — validation finale
+
+- Régression complète : 529 réussis, 1 ignoré, 30 sous-tests réussis ; V198 GPS audit réussi.
+- Workflows V235 et V236 réussis.
+- Le simulateur est relié au moteur physique pour les circuits disposant d'une ancre approuvée et les pneus slicks par temps sec. Les limites Hockenheim/Nürburgring, pluie/intermédiaires, ravitaillement et rythme brut pilote restent explicitement bloquées/non calibrées.
+- PR n°131 ouverte pour revue ; aucune fusion ni mise en production.
