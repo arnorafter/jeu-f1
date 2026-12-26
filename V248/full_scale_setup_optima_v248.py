@@ -6,6 +6,7 @@ so different circuits can legitimately require very low or high slider values.
 """
 from __future__ import annotations
 
+import hashlib
 from typing import Any
 
 VERSION_DRY = "V248"
@@ -72,6 +73,35 @@ def build_initial_season_v248(geometries: list[dict[str, Any]]) -> dict[str, Any
         "derivation": "Each control is independently normalized across the 18 official circuit geometry profiles into a broad parameter-specific game range; not physical measurements.",
         "annual_change_rule": "each parameter per circuit changes independently by 2..8 points per season; prior snapshots immutable",
         "circuits": circuits,
+    }
+
+
+def build_next_season_v248(previous_snapshot: dict[str, Any], season: int) -> dict[str, Any]:
+    """Create an immutable next-season dry snapshot with per-control 2..8 changes."""
+    if previous_snapshot.get("version") != "V248" or not isinstance(previous_snapshot.get("season"), int):
+        raise ValueError("V248 requires a valid prior dry snapshot")
+    if season != previous_snapshot["season"] + 1:
+        raise ValueError("V248 seasons must be generated consecutively")
+    circuits = []
+    for circuit in previous_snapshot["circuits"]:
+        targets = []
+        for target in circuit["targets"]:
+            seed = f"V248|{season}|{circuit['gp']}|{target['parameter']}".encode("utf-8")
+            digest = hashlib.sha256(seed).digest()
+            magnitude = 2 + digest[0] % 7
+            direction = 1 if digest[1] % 2 else -1
+            old = target["optimal_value"]
+            new = old + direction * magnitude
+            if not 0 <= new <= 100:
+                new = old - direction * magnitude
+            if not 0 <= new <= 100:
+                raise ValueError("V248 cannot apply annual change inside the 0..100 scale")
+            targets.append({**target, "optimal_value": new, "annual_delta_points": new - old})
+        circuits.append({**circuit, "targets": targets})
+    return {
+        **previous_snapshot, "season": season, "circuits": circuits,
+        "previous_season": previous_snapshot["season"],
+        "previous_season_preserved": True,
     }
 
 
