@@ -39,8 +39,8 @@ def test_all_18_movements_are_ordered_by_observed_timestamp():
 
 def test_equal_timestamps_share_competition_rank_without_arbitrary_tiebreak():
     samples = movements()
-    samples[CAR_IDS[0]] = 7.2
-    samples[CAR_IDS[1]] = 7.2
+    samples[CAR_IDS[0]] = 7.0
+    samples[CAR_IDS[1]] = 7.0
     samples[CAR_IDS[2]] = 7.3
     result = record(movement_timestamps_s=samples)
     rows = {row.car_id: row for row in result.movement_order}
