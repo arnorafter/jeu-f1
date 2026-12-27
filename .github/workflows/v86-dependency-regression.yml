@@ -35,7 +35,7 @@ jobs:
           cp runtime/V53_official_driver_roster.csv V86/V53_official_driver_roster.csv
           cp runtime/V53_official_driver_roster.csv V91/V53_official_driver_roster.csv
       - name: Install test runner
-        run: python -m pip install pytest numpy scipy
+        run: python -m pip install pytest numpy scipy openpyxl
       - name: Download original V180 qualifying GPS for V184
         env:
           GH_TOKEN: ${{ github.token }}
