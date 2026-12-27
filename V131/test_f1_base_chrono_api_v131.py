@@ -4,6 +4,7 @@ import unittest
 from http.server import ThreadingHTTPServer
 from urllib.error import HTTPError
 from urllib.request import urlopen
+from urllib.parse import quote
 from unittest.mock import patch
 
 from V114.f1_new_game_setup_v114 import OFFICIAL_TEAMS
@@ -12,11 +13,11 @@ import f1_web_service_v111 as service
 
 
 class V131BaseChronoApiTests(unittest.TestCase):
-    def test_default_payload_returns_sixteen_base_circuits_without_simulation(self):
+    def test_default_payload_returns_all_18_base_circuits_without_simulation(self):
         payload = build_base_chrono_api_payload_v131()
         self.assertEqual(payload["api_version"], "V131")
         self.assertEqual(payload["covered_circuit_count"], 18)
-        self.assertEqual(set(payload["missing_circuits"]), {"Hockenheim", "Nürburgring"})
+        self.assertEqual(payload["missing_circuits"], [])
         self.assertFalse(payload["simulation_started"])
         self.assertEqual(len(payload["results"]), 18)
 
@@ -33,7 +34,7 @@ class V131BaseChronoApiTests(unittest.TestCase):
         self.assertEqual(row["team"], "Ferrari")
         self.assertAlmostEqual(row["chrono_after_car_s"], row["base_chrono_s"] - row["car_gain_s_per_lap"])
 
-    def test_team_filter_returns_sixteen_chrono_rows(self):
+    def test_team_filter_returns_18_chrono_rows(self):
         payload = build_base_chrono_api_payload_v131(team="Ferrari")
         self.assertEqual(payload["kind"], "selected_team_season")
         self.assertEqual(payload["covered_circuit_count"], 18)
@@ -57,13 +58,14 @@ class V131BaseChronoApiTests(unittest.TestCase):
             with urlopen(f"http://127.0.0.1:{server.server_port}/api/new-game/base-chrono?team=Ferrari") as response:
                 selected = json.load(response)
             self.assertEqual(selected["kind"], "selected_team_season")
-            self.assertEqual(len(selected["results"]), 16)
+            self.assertEqual(len(selected["results"]), 18)
             with urlopen(f"http://127.0.0.1:{server.server_port}/api/new-game/base-chrono?gp=Monza&team=Ferrari") as response:
                 single = json.load(response)
             self.assertEqual(single["result"]["team"], "Ferrari")
-            with self.assertRaises(HTTPError) as caught:
-                urlopen(f"http://127.0.0.1:{server.server_port}/api/new-game/base-chrono?gp=Hockenheim")
-            self.assertEqual(caught.exception.code, 404)
+            for gp in ("Hockenheim", "Nürburgring"):
+                with urlopen(f"http://127.0.0.1:{server.server_port}/api/new-game/base-chrono?gp={quote(gp)}") as response:
+                    german = json.load(response)
+                self.assertEqual(len(german["results"]), 6)
         finally:
             server.shutdown()
             server.server_close()
