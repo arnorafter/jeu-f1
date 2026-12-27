@@ -74,6 +74,18 @@ class QualifyingGridV290Tests(unittest.TestCase):
         self.assertEqual(first["attempt_id"], "Q1-driver-1-earlier")
         self.assertEqual(first["completed_at_s"], 160.0)
 
+    def test_same_driver_equal_best_attempts_with_identical_timestamp_are_rejected(self):
+        for attempts in (("later", "earlier"), ("earlier", "later")):
+            q1 = q1_times()
+            first = attempt("Q1", 1, 79.0, 160.0)
+            second = attempt("Q1", 1, 79.0, 160.0)
+            first["attempt_id"] = f"Q1-driver-1-{attempts[0]}"
+            second["attempt_id"] = f"Q1-driver-1-{attempts[1]}"
+            q1[0] = first
+            q1.append(second)
+            with self.assertRaisesRegex(ValueError, "completion timestamps are identical"):
+                build_qualifying_session_table_v290("Q1", ROSTER, q1)
+
     def test_missing_timestamp_and_ambiguous_equal_timestamp_are_rejected(self):
         q1 = q1_times()
         q1[1]["lap_time_s"] = q1[0]["lap_time_s"]
