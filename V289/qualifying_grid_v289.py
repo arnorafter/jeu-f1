@@ -2,8 +2,8 @@
 
 Consumes only observed attempts. Implements the already-approved format:
 18 drivers in Q1, the fastest 9 advance to Q2, and Q2 sets grid positions 1–9.
-The remaining Q1 drivers fill positions 10–18 in Q1 order. No Q3, synthetic
-lap, tie-break, penalty, or additional sporting rule is introduced.
+The remaining Q1 drivers fill positions 10–18 in Q1 order. No synthetic lap,
+tie-break, penalty, or additional sporting rule is introduced.
 """
 from __future__ import annotations
 
@@ -43,7 +43,10 @@ def _ranked_complete_session(
             f"V289 {session} requires one or more observed laps from exactly "
             f"{len(expected_driver_ids)} drivers"
         )
-    rows = [row for row in table["drivers"] if row["driver_id"] in expected_driver_ids]
+    rows = [
+        row for row in table["drivers"]
+        if row["driver_id"] in expected_driver_ids and row["lap_time_s"] is not None
+    ]
     if {row["driver_id"] for row in rows} != expected_driver_ids:
         raise ValueError(f"V289 {session} does not cover the required driver set")
     rows.sort(key=lambda row: row["lap_time_s"])
@@ -112,7 +115,6 @@ def build_qualifying_grid_v289(
         "source_policy": "observed_attempts_only",
         "attempt_policy": "maximum_two_per_driver_per_session",
         "tie_policy": "reject_equal_best_lap_times_no_sporting_tie_break",
-        "q3_present": False,
         "synthetic_times_generated": False,
     }
 
