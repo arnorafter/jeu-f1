@@ -105,6 +105,9 @@ class FreePracticeSessionV266Tests(unittest.TestCase):
                       "fpTyre1", "fpTyre2", "fpTyre3",
                       "fpSaveSessionChoices", "fpRenderClassificationV267", "./api/new-game/free-practice/simulate"):
             self.assertIn(field, html)
+        for label in ("EL1 — programme", "EL2 — programme", "EL3 — programme"):
+            self.assertIn(label, html)
+        self.assertIn("Classement complet — EL", html)
 
     def test_api_rejects_bad_fuel(self):
         invalid = choices()
