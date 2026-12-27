@@ -49,4 +49,4 @@ jobs:
       - name: Install test runner
         run: python -m pip install pytest
       - name: Validate evidence intake and 18-car register
-        run: python -m pytest -q V229/test_f1_validated_physical_evidence_v229.py V224/test_f1_vehicle_input_contract_v224.py
+        run: python -m pytest -q V229/test_f1_validated_physical_evidence_v229.py V224/test_f1_vehicle_input_contract_v224.py V292/test_physical_evidence_readiness_v292.py
