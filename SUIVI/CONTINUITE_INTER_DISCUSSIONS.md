@@ -1497,3 +1497,14 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Les deux exécutions V86 [52041135508](https://github.com/arnorafter/jeu-f1/actions/runs/52041135508) et [52041131597](https://github.com/arnorafter/jeu-f1/actions/runs/52041131597) étaient encore `in_progress` au dernier contrôle ; les tests d'intégration V268 ne sont donc pas encore déclarés réussis.
 - Le test V268 a été publié dans le commit `073619ea9aba94ef0fe448d5bb6f227c97581d5e`. Les exécutions V86 visibles ci-dessus pointent sur le commit interface précédent ; une vérification CI de la tête finale est encore nécessaire.
 - PR #131 reste ouverte et non fusionnée. `main` n'a pas bougé. Aucun déploiement ni dépense.
+
+
+## Correctif V272 — régression d'ordre du manifeste V264 — 27 décembre 2026, 08h01 Europe/Paris
+
+- Reprise vérifiée sur le dépôt réel `arnorafter/jeu-f1`. Référence du dépôt : `main` (`15bdc4fe950050c7b6a9a05c01a831fa513533d3`), branche de travail V271 `feature/v271-circuit-distance-reference` (`dc82205e248fe558ba78dc554c36254e36d193fe`), PR #135 ouverte/non fusionnée, empilée sur V270. Aucun changement de `main`.
+- Lecture des fichiers de continuité, du suivi append-only, des contrats V264/V117, du module et des tests V271, ainsi que du workflow V86.
+- Diagnostic réel du run GitHub Actions V86 #52071576025 (tentative 2) : 531 tests réussis, 1 ignoré, 30 sous-tests réussis, 1 échec. Cause exacte : le test V264 cherchait `seed` à l'index fixe 5 alors que l'ajout du champ géométrique `lap_length_km` dans V271 décale légitimement la liste. Aucun défaut du calcul de course ou du moteur n'est signalé par cet échec.
+- Correctif ciblé V272 : le test recherche désormais le champ par sa clé `seed`, puis vérifie son statut. Aucun champ de production, ordre métier, règle sportive, valeur, chrono, coefficient ou résultat historique n'est modifié.
+- Renforcement du workflow V86 : ajout explicite du dossier V271 au `PYTHONPATH` et exécution de `V271/test_race_distance_reference_v271.py` dans la régression intégrée, afin que les nouveaux tests de géométrie soient réellement exécutés.
+- Les tests locaux ne sont pas disponibles dans cette session. Le résultat attendu doit être confirmé par une nouvelle exécution GitHub Actions sur le commit V272 ; aucune réussite n'est anticipée.
+- Avancement global maintenu à 81 %, delta 0 : correction de robustesse et branchement du test, sans nouvelle fonctionnalité de gameplay. Aucun merge, déploiement, service payant, facturation ou dépense.
