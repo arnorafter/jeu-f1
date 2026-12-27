@@ -464,7 +464,7 @@ class F1Handler(SimpleHTTPRequestHandler):
                     if item["key"] == "base_pace":
                         item["source"] = "Géométrie détaillée 1 350 portions / V132 / ancres de qualification officielles / V120"
                         item["detail"] = ("V132 calcule les temps à partir des longueurs des 1 350 portions et de leurs quatre catégories. "
-                                          "Hockenheim est ancré sur le meilleur Q2 officiel 2018 (1:12.152) et Nürburgring sur le meilleur Q2 officiel 2020 (1:25.390) ; les 16 autres ancres restent celles du référentiel 2024. Les vitesses de catégorie restent provisoires (moyennes GPS V0 Australie/Zandvoort), "
+                                          "Hockenheim est ancré sur le meilleur Q2 officiel 2019 (1:12.149) et Nürburgring sur le meilleur Q2 officiel 2020 (1:25.390) ; les 16 autres ancres restent celles du référentiel 2024. Les vitesses de catégorie restent provisoires (moyennes GPS V0 Australie/Zandvoort), "
                                           "les rayons sont conservés sans loi vitesse-rayon inventée, et V120 reste séparé. "
                                           "Réglages et pilote non encore raccordés.")
                 report["calibration_evidence"] = build_calibration_evidence_audit_v134()
@@ -506,7 +506,7 @@ class F1Handler(SimpleHTTPRequestHandler):
                 readiness["partial_categories"] = [item["key"] for item in readiness["checks"] if item["status"] == "partial"]
                 readiness["development_categories"] = [item["key"] for item in readiness["checks"] if item["status"].startswith("in_development")]
                 readiness["ready_for_simulation"] = False
-                readiness["message"] = ("Les chronos de base sont calculés sur 16 circuits et la correction moteur/châssis est raccordée. "
+                readiness["message"] = ("Les chronos de base sont calculés sur les 18 circuits et la correction moteur/châssis est raccordée. "
                                         "Les autres couches sont en développement ; météo, incidents et Safety Cars seront dynamiques et aléatoires. "
                                         "La simulation reste verrouillée jusqu'à l'intégration et la validation de la chaîne complète.")
                 return self._json(200, readiness)
