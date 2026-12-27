@@ -3775,3 +3775,12 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Commits de code et tests : `5351a9c32a77ac8a0e720a45b9c732f236777109` et `5dc28728e4efbda56c3cdb75bc30fc1a9eb7e393`.
 - GitHub Actions V86 run [52105027078](https://github.com/arnorafter/jeu-f1/actions/runs/52105027078) : queued au relevé ; résultat non encore disponible. Aucun test local n'est revendiqué.
 - Progression globale inchangée : 76 %, delta +0 pt tant que la CI n'est pas terminée et que le raccordement complet n'est pas validé. Aucun autre bloc démarré.
+
+
+## V284 — intégration initiale Qualifications / secteurs — 27 décembre 2026
+
+- Code V284 ajouté : formule validée de Qualifications et répartition proportionnelle d'un delta sur trois secteurs ; temps cumulés fournis. Six tests ciblés écrits (exécution CI encore à confirmer).
+- PR #147 créée en brouillon sur branche dédiée, sans merge.
+- Branchement au moteur de séances non achevé : le parcours actuel ne comporte pas de simulateur Q1/Q2 raccordé au lancement. Les trois temps de référence validés par circuit manquent encore ; aucun secteur fictif n'est créé. Les 18 GP doivent être couverts, y compris Hockenheim et Nürburgring qui n'ont pas d'ancre chronométrique V130/V132.
+- Carburant : run V86 #52110319559 en échec avec 554 passed, 1 skipped, 35 subtests et un échec physique : 1,032086 kg consommé vs 1,5878247 kg attendu. Ne pas assouplir la tolérance ; diagnostiquer les conditions exactes du tour et corriger le calcul/contrôle de parité avant de déclarer la consommation validée.
+- Progression globale inchangée tant que l'intégration Q1/Q2, les données sectorielles et le correctif carburant ne sont pas validés. Aucun merge, déploiement, facturation ou dépense.
