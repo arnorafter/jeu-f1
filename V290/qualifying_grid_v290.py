@@ -53,6 +53,11 @@ def _rank_session(
                 raise ValueError(
                     f"V290 {session} equal best attempts for {driver_id} require completed_at_s"
                 )
+            if completed_at == previous["completed_at_s"]:
+                raise ValueError(
+                    f"V290 {session} cannot resolve equal best attempts for {driver_id}: "
+                    "completion timestamps are identical"
+                )
             if completed_at < previous["completed_at_s"]:
                 best[driver_id] = candidate
 
