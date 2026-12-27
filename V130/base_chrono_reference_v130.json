@@ -126,12 +126,12 @@
       "anchor_session": "2024 qualifying reference"
     },
     "Hockenheim": {
-      "best_qualifying_lap_s": 72.152,
-      "driver": "BOT",
-      "anchor_source_year": 2018,
+      "best_qualifying_lap_s": 72.149,
+      "driver": "HAM",
+      "anchor_source_year": 2019,
       "anchor_session": "Q2",
-      "anchor_source_url": "https://www.formula1.com/en/results/2018/races/989/germany/qualifying",
-      "anchor_source_description": "2018 German Grand Prix official qualifying results; fastest Q2 lap, Valtteri Bottas."
+      "anchor_source_url": "https://www.formula1.com/en/results/2019/races/1010/germany/qualifying",
+      "anchor_source_description": "2019 German Grand Prix official qualifying results; fastest Q2 lap, Lewis Hamilton."
     },
     "Nürburgring": {
       "best_qualifying_lap_s": 85.39,
