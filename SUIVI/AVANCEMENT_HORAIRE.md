@@ -3981,3 +3981,12 @@ Branche de référence : `feature/v276-race-fuel-season-launcher` ; tête contr�
 - Commits code/module/test/UI/service/workflow/docs : V289 module `72dd48cd931103e141178fdeaaba726447511322`, tests V289 `878a990a0342381c14b59a3fa57ea93a42498a81`, service `bac6a5e8360f6628c776d98f04bad722404c8870`, tests HTTP `89de9037dd46540ccfbcfd3a618542e9075a1f0f`, UI et correctifs syntaxe successifs, workflow `7c035ba71a4e550f6d90045f386f2247a712cc27`, documentation `a2bb83fc54e663816ab74ac545e88131488568ae`.
 - Tête actuelle avant validation CI : `c9d0ca5e450882ca02923c8797e075a1849ffa6f`. V86 push/PR, V235, V236 et V286 dédiés déclenchés et en attente au relevé.
 - PR #157 reste ouverte en brouillon vers la branche de consolidation ; aucune fusion. `main` inchangée. Progression de référence conservée à **81 %**, delta **+0 pt** jusqu'à validation CI et intégration du parcours complet.
+
+
+## Correctif V289 — validation des identifiants de pilote — 27 décembre 2026, 22h02 Europe/Paris
+
+- Durcissement ciblé de `_validate_attempt_limits` : `driver_id` doit être une chaîne avant toute recherche dans l'ensemble du roster. Un identifiant JSON non scalaire (par exemple une liste) est désormais rejeté proprement en `ValueError`, au lieu de provoquer un `TypeError` non traité côté API.
+- Ajout d'un test unitaire V289 et d'un test HTTP V111 vérifiant le rejet contrôlé (HTTP 400) d'un identifiant non hashable.
+- Aucun classement, chrono, secteur, coefficient, règle sportive, ordre Q1/Q2 ni donnée historique n'est modifié. Aucun Q3 introduit. Aucun résultat de test n'est revendiqué avant CI.
+- Branche additive `feature/v289-input-validation-guard`, issue de la tête de PR #157 ; PR #157 et `main` ne sont pas modifiées.
+- Validation GitHub Actions déclenchée après publication du correctif ; état à consigner uniquement après lecture des runs.
