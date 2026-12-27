@@ -21,6 +21,7 @@ MAX_LENGTH_ERROR_PCT = 2.0
 CIRCUIT_MAP = {
     "abu_dhabi": "Abu Dhabi",
     "australia": "Australia",
+    "monza": "Monza",
     "austria": "Autriche",
     "barcelona": "Espagne",
     "brazil": "Brazil",
