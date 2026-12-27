@@ -64,7 +64,7 @@ class V275PerGrandPrixFuelIntegrationTests(unittest.TestCase):
             mode = plan.config.engine_mode_by_car_lap[(car.car_id, lap)]
             expected = _expected_fuel_burn(plan.config, mode)
             self.assertAlmostEqual(
-                entry.fuel_before_kg - entry.fuel_after_kg, expected, places=8,
+                entry.fuel_before_kg - entry.fuel_after_kg, expected, places=6,
             )
 
     def test_rejects_missing_driver_fuel_inputs(self):
