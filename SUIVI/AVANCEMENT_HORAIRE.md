@@ -3675,3 +3675,16 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Commit publié : `335be292b1a95ff248b0341ce4f52a1cd9417b3e`. Aucun code de production, paramètre sportif ou résultat antérieur modifié.
 - La CI du nouveau commit doit confirmer la correction ; aucune réussite n'est anticipée. Aucun merge, déploiement, service payant ou dépense.
 - Avancement global maintenu à 81 %, delta 0.
+
+
+## V269 — prévalidation complète des réglages d'essais — 27 décembre 2026, 05h57 Europe/Paris
+
+- Dépôt contrôlé : `arnorafter/jeu-f1`. Référence `main` observée : `15bdc4fe950050c7b6a9a05c01a831fa513533d3` (dernier commit enregistré le 26/12/2026 à 22:12 UTC). Aucune modification de `main`.
+- Continuité relue : README, V113, V118, V264, V266, V267 et suivi horaire. PR #131 reste ouverte et non fusionnée ; PR #132 reste ouverte et non fusionnée.
+- Défaut ciblé : les choix de pneus et le circuit étaient prévalidés avant simulation, mais les 24 réglages (8 paramètres × 3 séances) n'étaient contrôlés par l'API qu'au fil des appels. Une saisie invalide pour la troisième séance pouvait déclencher inutilement les deux premières simulations.
+- V269 ajoute dans `V113/new_game.html` la vérification des 24 valeurs avant toute requête API de simulation : entier obligatoire, bornes 0–100 incluses. Aucun lancement physique n'a lieu si une valeur est invalide.
+- Le test d'intégration V267 vérifie l'ordre garde-pneus → prévalidation des réglages → validation de session → simulation, et le message d'erreur.
+- Commits publiés sur la branche de travail : interface `1f4275f6514e2a9ae90a7ad4745c1b49af7572cc`, test `b0a795d270483f145881076de39f577cb63e0894`, note V269 (commit enregistré après ajout).
+- Aucun barème, optimum, chrono, réglage validé, règle sportive ou résultat antérieur modifié. Échelle 0–100 intégralement conservée ; calendrier des 18 GP intact.
+- Tests locaux non exécutés dans cet environnement. Le workflow GitHub Actions V86 doit confirmer la régression sur la tête de branche avant validation finale.
+- Avancement global maintenu à 81 %, delta 0. Aucun merge, déploiement, service payant ou dépense.
