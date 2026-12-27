@@ -3877,3 +3877,33 @@ Les deux tests V286 ont été corrigés pour ne reconnaître que les séances va
 - Le panneau V264 est présent dans la page Nouvelle partie de la branche moteur, avec le endpoint existant, les compteurs par statut et le détail des 18 pilotes et 18 GP. Le test HTTP vérifie l'affichage et la réponse du endpoint.
 - La branche moteur conserve aussi les libellés EL1–EL3, les contrats Q1/Q2 et les modules V265–V287. Aucun changement de règle sportive ni aucune donnée de course fictive.
 - `main` n'a pas été modifiée. La branche reste divergente et doit être réconciliée par tranches ; aucune fusion globale n'est revendiquée.
+
+
+## Consolidation V264–V287 — raccordements confirmés — 27 décembre 2026
+
+Branche de référence : `feature/v276-race-fuel-season-launcher` ; tête contrôlée après intégration : `99a5c551a861844eb372ae49406645389d092f99`.
+
+### Livrables raccordés
+- V272 fournit les 18 nombres de tours officiels et distances publiées. V264 les expose GP par GP avec année et URL source ; la longueur géométrique V115 reste distincte de la distance officielle V272.
+- V279/V280 calculent le carburant de course (consommation théorique maximale V40 en mode Performance, nombre de tours V272 + deux tours de réserve) et l'appliquent avant toute simulation. Le payload utilisateur n'est pas muté ; le minimum V117 est un placeholder de construction interne, contrôlé et remplacé avant l'appel moteur.
+- V277 ajoute les livrées des six équipes au classement live. La modification de test V275 qui échouait sur la consommation réelle n'a pas été reprise ; le différentiel reste distinct de la livrée.
+- Le panneau Nouvelle partie affiche maintenant les valeurs sourcées, notamment les tours et la distance officielle.
+- V118 reflète les raccordements : distances et carburant disponibles ; rythme de base encore partiel ; préparation globale toujours verrouillée tant que les entrées restantes et la politique d'incidents ne sont pas reliées.
+- V284–V287 restent strictement limités à Q1 et Q2 ; aucune référence à Q3 n'est autorisée. Le ledger V286 classe uniquement des tentatives déjà observées et ne simule pas encore les tours ni les règles d'élimination/grille.
+
+### Mesure du manifeste V264
+- Instances non résolues : **162**, contre 198 avant raccordement des tours V272 et du carburant V279/V280.
+- Champs auto-assignables : **36** (18 graines de GP + 18 charges carburant calculées).
+- Les 18 GP restent présents ; aucun circuit n'a été retiré.
+
+### Validation
+- Régression globale V86 sur cette tête : [run 52141030831](https://github.com/arnorafter/jeu-f1/actions/runs/52141030831), **600 tests réussis, 1 ignoré, 96 sous-tests réussis**.
+- PR de versions V264–V282 reprises dans cette branche clôturées sans fusion dans `main` : #127, #128, #130–#137, #139, #142–#144, #146. Pour #142, seule la livrée V277 est reprise ; le resserrement défaillant du test V275 est explicitement exclu.
+- PR #152 (détour V265/V266) clôturée sans fusion ; la consolidation demeure sur la branche V276.
+- Les PR V262/V263 et les chantiers antérieurs V237–V263 / V207–V229 ne sont pas déclarés intégrés par cette livraison.
+
+### Limites avant lancement jouable
+- Le générateur de payload V117 n'est pas encore complet : chronos de base/rythme pilote, stratégies pneus et arrêts, météo et paramètres d'incidents/Safety Car doivent encore être reliés à leurs sources approuvées.
+- L'interface de Nouvelle partie possède les essais libres V267 et le manifeste ; le parcours qualification Q1/Q2 doit encore produire les tentatives et se raccorder au ledger V286. Aucun nombre d'éliminés, ordre de passage ou règle de grille n'est inventé.
+- Aucune simulation de saison complète n'a été lancée depuis l'écran ; ne pas annoncer le jeu comme prêt à jouer tant que le parcours complet n'a pas été validé.
+- Aucun changement sur `main`, aucune fusion vers production, aucune dépense ni modification de facturation.
