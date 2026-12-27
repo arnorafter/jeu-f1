@@ -31,3 +31,16 @@ Les pilotes 2024 restent des échantillons de mesure du circuit, jamais les 18 p
 
 ## Tests
 `PYTHONPATH=. python -m pytest -q V180/test_f1_v180_session_matching.py`
+
+
+## Correction V180.1 — références exactes V140 et ajout de Monza
+
+L'audit de provenance a révélé que la sélection initiale des six tours n'était pas fidèle aux références sèches V140 sur certains circuits (notamment Brésil et Canada). V180.1 ne choisit plus simplement les tours les plus rapides observés dans la séance : il exige les six couples pilote/tour exacts de V140, vérifie chaque durée à 0,001 s et échoue sans substitution si une référence manque. Austin reste identifié par COTA/ville et Miami est explicitement exclu.
+
+- Run de collecte : 52168314566 ; artefact brut : 18000110355.
+- 13 circuits, dont Monza ; 78 tours exacts (6 par circuit), tous avec car_data et location.
+- 23 581 échantillons car_data et 24 104 positions GPS.
+- Tests V180.1 : 8 réussis, 12 sous-tests réussis.
+- Inventaire versionné : telemetry_inventory_v180_20261227_run52168314566.json.
+
+Les anciens résultats V180 restent conservés comme historique. La matrice V183.1 s'appuie sur V180.1/V181.1/V182.1 ; elle ne revendique toujours pas une calibration physique terminée.
