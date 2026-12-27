@@ -3582,3 +3582,11 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Au contrôle immédiatement après publication, aucun run GitHub Actions n'était encore visible pour ce SHA ; aucun résultat CI n'est donc revendiqué.
 - La PR #129 reste ouverte en brouillon. V262 reste une brique de contrat/confidentialité et ne constitue pas le raccordement prioritaire du formulaire Nouvelle partie au constructeur V117.
 - Aucun élément antérieur n'a été modifié ; aucune valeur, règle sportive, calibration ou progression globale n'est changée.
+
+
+
+## Résultat CI V262 après démarrage des workflows — 27 décembre 2026
+
+- Runs GitHub Actions `52029124186` et `52029120524` : **success**.
+- Le run `52029141186`, déclenché sur le commit de suivi `99159e0988a0525354008a9ee442254574d5f17e`, est encore `in_progress` au moment de ce relevé.
+- Le statut final du dernier run n'est pas anticipé. La PR #129 reste ouverte et en brouillon.
