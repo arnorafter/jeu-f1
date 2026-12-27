@@ -3990,3 +3990,12 @@ Branche de référence : `feature/v276-race-fuel-season-launcher` ; tête contr�
 - Aucun classement, chrono, secteur, coefficient, règle sportive, ordre Q1/Q2 ni donnée historique n'est modifié. Aucun Q3 introduit. Aucun résultat de test n'est revendiqué avant CI.
 - Branche additive `feature/v289-input-validation-guard`, issue de la tête de PR #157 ; PR #157 et `main` ne sont pas modifiées.
 - Validation GitHub Actions déclenchée après publication du correctif ; état à consigner uniquement après lecture des runs.
+
+
+## Correctif V289-A — régression CI et conformité Q1/Q2 — 27 décembre 2026
+
+- Analyse des logs du run 1137 : 3 échecs identifiés, dont deux assertions/tests V289 mal raccordés au contrat V286 et un test HTTP qui attendait un champ de compatibilité non garanti.
+- Corrige le classement Q2 : les pilotes sans tour observé ne sont plus triés avec un temps `None`; l'ensemble exact des neuf qualifiés est contrôlé avant classement. Un pilote extérieur à Q1 est rejeté avec une erreur métier explicite.
+- Corrige le test de classement pour comparer les neuf pilotes de référence au roster officiel, pas aux neuf premiers éléments de la liste d'essais non triée.
+- Supprime le champ de compatibilité superflu et ses assertions ; le format de qualification reste strictement Q1 puis Q2.
+- Suivi append-only ; aucune règle sportive, chronométrage ou donnée historique modifiée.
