@@ -1,20 +1,28 @@
 # Jeu F1 — tableau de bord
 
-Dernier relevé vérifié : **27 décembre 2026 — V271.3/V183/V184, V86 : 534 tests réussis**  
+Dernier relevé vérifié : **27 décembre 2026 — V180.1/V183.1/V185.3, V86 : 561 tests réussis**  
 Branche de travail : `feature/v265-season-seeds-main-integration` · PR #153 brouillon ; `main` inchangée.
 
-**État au 26/12/2026 :** tâche 55 terminée ; tâche 54 toujours partielle mais renforcée par V187/V207–V212/V214–V218. V216 relie la formation physique V91, les états V215, le contrôle V212/V214, le départ V210 et le classement V211/V95. V217 conserve les incidents explicitement observés sans inventer leur fréquence ni leurs conséquences ; V218 les rattache à la course complète sans modifier les pénalités ni le classement. Limites restantes : pas de couplage causal V91/V161 à chaque pas de temps, ni de politique validée pour les incidents de départ. La tâche 56 existante reste gelée jusqu'à la clôture de la tâche 54. Cumul : **76 %** · delta de cet audit : **+0 pt**.
+**État au 26/12/2026 :** tâche 55 terminée ; tâche 54 toujours partielle mais renforcée par V187/V207–V212/V214–V218. V216 relie la formation physique V91, les états V215, le contrôle V212/V214, le départ V210 et le classement V211/V95. V217 conserve les incidents explicitement observés sans inventer leur fréquence ni leurs conséquences ; V218 les rattache à la course complète sans modifier les pénalités ni le classement. Limites restantes : pas de couplage causal V91/V161 à chaque pas de temps, ni de politique validée pour les incidents de départ. La tâche 56 existante reste gelée jusqu'à la clôture de la tâche 54. Cumul : **81 %** · delta de la livraison V185 : **+5 pt**.
 
 ## Avancement global
 
-**76 % réalisés** — delta du cycle actuel : **+0 point** (aucune clôture de tâche complète revendiquée).
+**81 % réalisés** — delta du cycle actuel : **+5 points** (livraison majeure du mapping dense multi-circuit ; revue de calibration encore ouverte).
 
 `🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩░░░░░░`  
 Vert = réalisé (#00D65A) · Bleu = en cours (#008CFF) · Jaune = à faire (#FFE600) · Orange = difficulté (#FF7900) · Rose = critique (#FF35A8).
 
-La progression passe à 76 % après la clôture vérifiée de la tâche 55. Les pourcentages détaillés par bloc restent non chiffrés faute de registre pondéré exhaustif ; aucun autre gain n'est revendiqué.
+La progression passe à 81 % après livraison vérifiée du mapping dense V185 sur 10 circuits, 60 tours et 740 portions. La calibration de production reste conditionnée à la revue des projections et des profils par portion.
 
-## Dernière livraison technique
+## Dernière livraison technique — V185
+
+- Mapping dense V180.1/V132/V141/V145 : **10 circuits, 60 tours, 740 portions** ; les 60 tours dépassent le seuil de couverture effective de 94 % et les 10 géométries passent le contrôle rigide sans échelle.
+- 717 portions ont des données sur 6/6 tours ; 23 sur 5/6 ; aucune sous 5/6. Le temps alloué et le temps explicitement exclu sont conservés pour chaque tour.
+- Un échantillon pédale hors plage (104/104) au Canada est mis en quarantaine sans écrêtage. Les projections maximales Australie (28,507 m) et Espagne (42,789 m) restent à examiner avant toute calibration.
+- Profil complet : [V86 run 52172542233](https://github.com/arnorafter/jeu-f1/actions/runs/52172542233), artefact v185-dense-car-data-portion-exposure. Résumé compact : V185/dense_car_data_portion_exposure_v185_summary.json.
+- Régression : **561 tests réussis, 1 ignoré, 20 sous-tests réussis** ; V198 et artefact GPS validés. Aucun chrono, coefficient, vitesse V132 ou règle sportive modifié.
+
+## Dernière livraison technique — historique V144
 
 - **V144 — pilote GPS dense sur l'Australie (Albert Park)** : six tours secs de qualification 2024, six pilotes distincts, **150 positions GPS réelles par tour** (échantillonnées parmi 290 à 307 positions originales), soit le double de la densité V143.
 - Alignement sur le centerline TUMFTM : RMSE **10,96 m** ; erreur moyenne de projection des échantillons par tour : **5,71 à 5,84 m**. Chaque tour couvre **88 portions** avec temps attribué.
@@ -24,7 +32,7 @@ La progression passe à 76 % après la clôture vérifiée de la tâche 55. Les 
 
 ## Chantier en cours
 
-V144 reste une mesure de recherche. Prochaine étape sur l'Australie : croiser les échantillons `car_data` (freinage et accélérateur) avec les portions, vérifier les expositions par catégorie, puis seulement après validation passer au circuit suivant. Aucun coefficient de production, vitesse provisoire V132, réglage, règle sportive ou simulation n'a été modifié.
+V185 reste une mesure de recherche. Prochaine étape : examiner les projections extrêmes en Australie et Espagne, puis les 23 portions présentes sur 5/6 tours ; comparer les profils de vitesse/freinage/accélérateur entre pilotes avant toute décision de calibration. Aucun coefficient de production, vitesse provisoire V132, réglage, règle sportive ou simulation n'a été modifié.
 
 ## Historique horaire
 
@@ -3828,3 +3836,15 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - V184 Zandvoort TUMFTM demeure un contre-audit conditionnel : RMSE max 4,355 m, couverture 98,727 %, direction 99,636 %, mais longueur +1,350 % ; non promu.
 - V86 sur le commit testé fb2dbd289051ed86e065c0dd9d0b2ea76fab0d32 : [run 52170238691](https://github.com/arnorafter/jeu-f1/actions/runs/52170238691), succès — **555 tests passés, 1 ignoré, 20 sous-tests passés** ; V180.1/V181.1/V182.1/V183.1/V184 validés, audit V198 et artefact réussis.
 - Aucun chrono de production, vitesse provisoire V132, coefficient, note pilote ou règle sportive n'a changé. Global maintenu à 76 %, delta +0 pt : 10 circuits sont prêts pour le mapping dense, mais les temps de portions ne sont pas encore calibrés.
+
+
+## Relevé horaire — 27 décembre 2026, 21h17 (Europe/Paris)
+
+**Cumul : 81 %** · **Delta : +5 points** — livraison majeure V185 vérifiée.
+
+- V180.1 corrige la sélection des références sèches : 13 circuits, 78/78 tours V140 exacts ; V181.1/V182.1/V183.1 donnent 10 candidats et 60 tours.
+- V185 mappe les données car_data/GPS sur 740 portions physiques pour les 10 candidats. 60/60 tours franchissent la couverture effective de 94 % ; 717 portions sont couvertes en 6/6 tours et 23 en 5/6.
+- Un échantillon pédale hors plage est mis en quarantaine ; temps source conservé. Les outliers de projection Australie/Espagne restent en revue.
+- V86 [run 52172542233](https://github.com/arnorafter/jeu-f1/actions/runs/52172542233) : succès, 561 passed, 1 skipped, 20 subtests passed. Profil complet uploadé en artefact ; résumé compact versionné.
+- Aucune physique de production modifiée. PR #153 reste brouillon/non fusionnée ; main inchangée.
+- Suite : revue des outliers et profils de portion avant calibration. Ne pas remplacer les vitesses V132 tant que cette revue n'est pas clôturée.
