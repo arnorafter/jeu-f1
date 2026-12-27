@@ -1461,3 +1461,13 @@ Aucun changement aux règles sportives ou à la physique. Avancement global cert
 - Un test HTTP vérifie la présence du panneau, du bouton, du nom de saison et de la route appelée.
 - Nouveau run V86 déclenché sur la tête UI/test ; attendre sa conclusion avant de considérer V265 validée.
 - Avancement certifié inchangé : 76 %, delta +0 pt.
+
+
+## Complément V265 — persistance des graines dans le brouillon — 27 décembre 2026
+
+- La génération des 18 graines est maintenant liée au cycle d'enregistrement de Nouvelle partie : si aucune graine correspondant au nom de saison n'existe, le navigateur appelle l'API V265 avant de valider le brouillon.
+- Le brouillon local conserve le manifeste complet sous `roundSeeds` ; la restauration réaffiche les 18 graines et vérifie que le nom de saison correspond.
+- Si le nom de saison est modifié, les graines sont régénérées avant l'enregistrement. L'action « Effacer le brouillon » efface également les graines de l'état courant.
+- La validation V114 reste strictement celle de l'identité, de l'écurie et du calendrier ; les graines sont stockées comme métadonnées techniques et ne sont pas interprétées comme données sportives ni injectées dans V117 à ce stade.
+- Tests V265 renforcés pour vérifier le contrôle UI, la présence du manifeste dans le brouillon, la restauration et le calcul automatique à l'enregistrement.
+- Aucun paramètre sportif ou résultat antérieur modifié. Avancement certifié inchangé à 76 % tant que l'ensemble des dépendances de lancement demeure bloquant.
