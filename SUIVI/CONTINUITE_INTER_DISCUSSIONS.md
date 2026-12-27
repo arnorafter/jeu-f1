@@ -1570,3 +1570,13 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Le test de lancement V276 couvre aussi le parcours avec les cinq équipes rivales IA V257 activées : 15 pilotes rivaux, 3 pilotes humains, 18 GP et 18 classements complets.
 - Test physique ajouté dans V275 : une course réelle d'essai vérifie que la baisse de carburant observée dans le registre physique V91, pour les tours 1 et 2, correspond exactement au mode moteur planifié et au calcul V91. Ce contrôle vérifie le raccordement au moteur, pas seulement la présence de la configuration.
 - Ces tests supplémentaires ont déclenché une nouvelle exécution CI ; le résultat de la tête la plus récente reste à confirmer.
+
+
+## V277 — identités visuelles historiques et correction de précision V276 — 27 décembre 2026
+
+- Vérification du run V276 #52073796044 : 554 tests réussis, 1 ignoré, 35 sous-tests réussis, 1 échec. L'unique échec est le contrôle de consommation en direct : écart de 0,000000465 kg dû à l'arrondi du registre physique à six décimales, alors que le test exigeait huit décimales. Le seuil du test est ajusté à 0,000001 kg ; aucune formule moteur ou physique n'est changée.
+- Ajout du manifeste V277 des six livrées historiques : Ferrari rouge ; McLaren MP4/7A 1992 de Senna rouge et blanc ; Mercedes Flèches d'argent ; Williams FW14B 1992 de Mansell bleu/blanc/jaune avec le numéro 5 rouge ; Benetton B194 (1994) / B195 (1995) de Schumacher multicolore ; Red Bull bleu nuit/rouge/jaune de l'ère Verstappen.
+- Première intégration visuelle dans le classement du GP en direct : badges et liserés colorés par écurie. La carrosserie dessinée de chaque voiture (SVG/3D) reste une étape graphique distincte ; aucune maquette inexistante n'est présentée comme déjà faite.
+- Tests V277 ajoutés pour les six équipes, les références historiques et l'application des classes couleur dans l'écran. Résultat CI sur la nouvelle branche à confirmer.
+- Aucune règle sportive, performance, motorisation ou donnée de simulation modifiée. Aucun merge, déploiement, service payant ou dépense.
+- Avancement global maintenu à 81 % : la correction V276 et la première couche visuelle sont en cours de validation, pas encore intégrées à main.
