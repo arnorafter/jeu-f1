@@ -19,3 +19,8 @@ GitHub Actions [run 50752499231](https://github.com/arnorafter/jeu-f1/actions/ru
 Sur les six tours, la couverture car_data intégrée (après exclusion des interruptions supérieures à 0,75 s) se situe entre 97,35 % et 98,59 % de la durée officielle. Une interruption de 1,84 s est exclue sur le tour du pilote 16 ; les autres tours ont chacun une interruption de 1,04 s.
 
 Moyennes par tour : 8,921 s de frein actif ; 53,897 s à accélérateur >=95 ; 3,870 s selon le proxy traction (<200 km/h et accélérateur >=95). Ce sont des expositions observées, pas des pertes chronométriques. La ventilation par catégorie conserve les quatre portions physiques et n'ajoute aucun temps au chrono.
+
+
+## Correction V271.1 — fiabilité des diagnostics
+
+Le rapprochement des expositions par portion conserve maintenant le numéro du pilote dans le résultat et rejette un mélange de pilotes au sein d'un même tour. La signature dominante n'attribue plus artificiellement le freinage lorsqu'aucune différence n'est mesurée ; les expositions ex æquo sont signalées comme signatures mixtes. Cette correction ne change aucune mesure source, aucun chrono, aucun coefficient ni aucune règle.
