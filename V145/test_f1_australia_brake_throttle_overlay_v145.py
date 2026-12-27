@@ -20,6 +20,8 @@ class V145AustraliaBrakeThrottleTests(unittest.TestCase):
                 "telemetry_coverage_pct": row["telemetry_coverage_pct"],
                 "excluded_internal_gap_s": row["excluded_internal_gap_s"],
                 "excluded_internal_gap_count": row["excluded_internal_gap_count"],
+                "excluded_gps_gap_interval_count": row["excluded_gps_gap_interval_count"],
+                "coverage_status": row["coverage_status"],
                 "brake_active_s": row["brake_active_s"],
                 "full_throttle_s": row["full_throttle_s"],
                 "traction_proxy_s": row["traction_proxy_s"],
@@ -42,7 +44,10 @@ class V145AustraliaBrakeThrottleTests(unittest.TestCase):
 
     def test_telemetry_coverage_and_exposures_are_bounded(self):
         for row in self.report["laps"]:
-            self.assertGreater(row["telemetry_coverage_pct"], 96.0)
+            self.assertGreater(row["telemetry_coverage_pct"], 80.0)
+            self.assertLess(row["telemetry_coverage_pct"], 94.0)
+            self.assertEqual(row["coverage_status"], "insufficient_for_calibration")
+            self.assertGreater(row["excluded_gps_gap_interval_count"], 0)
             self.assertLessEqual(row["telemetry_coverage_pct"], 100.0)
             self.assertGreaterEqual(row["excluded_internal_gap_count"], 0)
             self.assertLessEqual(row["telemetry_coverage_s"] + row["excluded_internal_gap_s"], row["telemetry_span_s"] + 1e-8)
