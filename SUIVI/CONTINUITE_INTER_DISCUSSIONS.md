@@ -1425,3 +1425,8 @@ La tête de travail V264 est la PR #151 sur `feature/v264-v117-input-manifest-ma
 ## Continuité — 27 décembre 2026 — reprise explicite du Grand Prix live
 
 Sur `main`, V261 dispose désormais d'un bouton « Valider et continuer » pendant la fenêtre de commande. Il appelle la commande existante `continue: true` du moteur de session, désactivé hors attente de décision. Le délai de reprise automatique reste en place. Commits : `a32a2defc129a0ebeccb477696d3f0676881158c` (UI), `1ee05a399d3ed0a15369ade3a8bea15e08c8ed46` (test HTTP), `ae8ab0ba1b444f0e2eeae0d5e08ebef53b6ae0c5` (README). Vérifier la CI sur la dernière tête. Ne pas confondre cette reprise de tour avec la procédure STOP/RELEASE physique, qui reste à développer et raccorder au moteur de stand. Aucun pourcentage global ajouté.
+
+
+## Continuité — 27 décembre 2026 — durcissement reprise V261
+
+`queue_player_command_v261` exige désormais `continue is True` et une fenêtre de décision effectivement ouverte. Le test de session attend cette fenêtre, vérifie le rejet des commandes prématurées et de `false`, puis confirme le passage au tour suivant après reprise. Commits : `22933af8725c3ca6c6f96d9d1c88941bb0f664d1` et `48e2149a0900935145845397e4d77ad8d96ced7c`. CI V86 run `52133666511` à contrôler. La procédure STOP/RELEASE physique n'est pas encore implémentée ; ne pas la présenter comme acquise.
