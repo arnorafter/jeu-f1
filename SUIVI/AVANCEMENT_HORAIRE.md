@@ -3683,3 +3683,12 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Validateur et tests renforcés pour empêcher la réintroduction de phases historiques dans l'inventaire de jeu. Le format de qualification du jeu demeure Q1/Q2 uniquement.
 - Aucune donnée historique n'est injectée dans les règles ou la physique ; aucune simulation n'est démarrée.
 - Nouvelle validation CI en attente. Avancement global : 76 %, delta +0 pt.
+
+
+## Relevé horaire — 27 décembre 2026 — V269 intégration effective des 18 GP
+
+- Correction ciblée après retour utilisateur : le tableau V132/V133 ne renvoyait que 16 GP malgré les 18 géométries.
+- Hockenheim et Nürburgring sont désormais destinés à être présents dans les matrices détaillées et les 6 lignes d'écuries par circuit : 18 GP, 1 350 portions, 108 cellules.
+- Les deux chronos restent « En attente » : pas d'ancre approuvée. Les 39 temps historiques de qualification restent informatifs, non injectés dans la physique.
+- Interface Nouvelle partie adaptée pour montrer les deux circuits et leurs géométries sans afficher de chrono fictif.
+- Tests automatisés modifiés ; CI à lancer/contrôler. Avancement global maintenu à 76 %.
