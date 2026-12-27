@@ -324,7 +324,7 @@ class V111WebServiceTests(unittest.TestCase):
         pending = {row["gp"] for row in data["results"] if not row["base_chrono_available"]}
         self.assertEqual(pending, set())
         german = {row["gp"]: row for row in data["results"] if row["gp"] in ("Hockenheim", "Nürburgring")}
-        self.assertEqual(german["Hockenheim"]["anchor_source_year"], 2018)
+        self.assertEqual(german["Hockenheim"]["anchor_source_year"], 2019)
         self.assertEqual(german["Hockenheim"]["anchor_session"], "Q2")
         self.assertEqual(german["Nürburgring"]["anchor_source_year"], 2020)
         self.assertEqual(german["Nürburgring"]["anchor_session"], "Q2")
