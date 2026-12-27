@@ -1920,3 +1920,13 @@ Le test V290 qui énumérait des séances hors périmètre a été supprimé. La
 - V290/V291 : 29 tests + 10 sous-tests et 18 tests end-to-end respectivement ; grille sauvegardée dans le brouillon.
 - Pour progresser sur le bloc physique, définir d'abord les références exactes année/modèle des voitures de chaque écurie, puis collecter les trois entrées V161 avec sources techniques applicables. Pas de transposition depuis une génération ou une voiture non identifiée.
 - Avancement 81 %, delta 0 ; PR #164 draft, aucune fusion ni aucun déploiement.
+
+
+### V293 — la collecte physique n'est plus un préalable au jeu — 27/12/2026
+
+- Parcours vérifiés : V261 → moteur interactif V101 ; V276 → saison complète V117/V275/V110. V224/V228/V229/V292 ne sont pas des dépendances de ces lanceurs.
+- V224 et V291 documentés comme outils/ponts facultatifs de traçabilité et d'orchestration physique avancée. Aucune valeur physique n'est générée ou inventée.
+- V293 ajoute un test d'architecture AST qui interdit l'import des outils d'intake physique depuis V117/V119/V261/V276 ; workflow V86 étendu.
+- Les vrais chantiers de finition proviennent de V118 : chronos/rythme pilote, choix et raccordement des réglages joueur, stratégie pneus/météo, politique d'incidents et Safety Car. Les distances et le carburant sont déjà raccordés ; le potentiel statique V120 est disponible.
+- Règles Q1/Q2 uniquement ; aucun Q3. Les 18 GP et les deux circuits allemands sont conservés.
+- CI V293 en attente de confirmation sur le head final ; 81 %, delta 0 jusque validation.
