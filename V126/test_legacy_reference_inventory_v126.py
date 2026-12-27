@@ -18,6 +18,7 @@ class V126LegacyReferenceInventoryTests(unittest.TestCase):
         self.assertEqual(sum(r["Circuit"] == "Nürburgring" for r in rows), 20)
         self.assertTrue(all(r["Année"] == 2019 for r in rows if r["Circuit"] == "Hockenheim"))
         self.assertTrue(all(r["Année"] == 2020 for r in rows if r["Circuit"] == "Nürburgring"))
+        self.assertTrue(all("Segment utilisé" not in row for row in rows))
 
     def test_missing_legacy_lap_time_is_preserved_as_null(self):
         rows = self.inventory["legacy_qualifying"]["records"]
@@ -32,6 +33,7 @@ class V126LegacyReferenceInventoryTests(unittest.TestCase):
             self.assertNotIn("S1", row)
             self.assertNotIn("S2", row)
             self.assertNotIn("S3", row)
+            self.assertNotIn("Segment utilisé", row)
 
     def test_monaco_has_two_views_but_one_underlying_source(self):
         monaco = self.inventory["monaco_2024"]
