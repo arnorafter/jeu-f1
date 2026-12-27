@@ -19,4 +19,4 @@ Ajoute `GET /api/new-game/base-chrono-detailed` sans démarrer de simulation.
 - Aucun lancement de simulation.
 
 
-V270 : Hockenheim est ancré sur Q2 2018 (72,152 s) et Nürburgring sur Q2 2020 (85,390 s). L'API expose `anchor_source_year`, `anchor_session` et `anchor_source_url` ; les deux lignes sont pleinement calculables.
+V270 : Hockenheim est ancré sur Q2 2019 (72,149 s) et Nürburgring sur Q2 2020 (85,390 s). L'API expose `anchor_source_year`, `anchor_session` et `anchor_source_url` ; les deux lignes sont pleinement calculables.
