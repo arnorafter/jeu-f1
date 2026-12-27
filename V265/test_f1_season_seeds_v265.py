@@ -65,6 +65,22 @@ class V265SeasonSeedsTests(unittest.TestCase):
             server.server_close()
             thread.join(timeout=2)
 
+    def test_new_game_screen_exposes_seed_generation_control(self):
+        server = ThreadingHTTPServer(("127.0.0.1", 0), service.F1Handler)
+        thread = threading.Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        try:
+            with urlopen(f"http://127.0.0.1:{server.server_port}/new-game") as response:
+                html = response.read().decode("utf-8")
+            self.assertIn('id="v265SeedPanel"', html)
+            self.assertIn('id="generateSeasonSeeds"', html)
+            self.assertIn('./api/new-game/seeds', html)
+            self.assertIn('id="seasonName"', html)
+        finally:
+            server.shutdown()
+            server.server_close()
+            thread.join(timeout=2)
+
     def test_http_endpoint_rejects_invalid_payload(self):
         server = ThreadingHTTPServer(("127.0.0.1", 0), service.F1Handler)
         thread = threading.Thread(target=server.serve_forever, daemon=True)
