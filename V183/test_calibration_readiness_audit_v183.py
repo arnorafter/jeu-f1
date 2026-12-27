@@ -29,6 +29,9 @@ class V183CalibrationReadinessTests(unittest.TestCase):
         self.assertEqual(by_name["Nürburgring"]["raw_telemetry_status"], "no_2024_qualifying_raw_data")
         self.assertFalse(by_name["Hockenheim"]["eligible_for_empirical_calibration"])
         self.assertFalse(by_name["Nürburgring"]["eligible_for_empirical_calibration"])
+    def test_committed_summary_matches_recomputed_audit(self):
+        committed = json.loads((ROOT / "V183/calibration_readiness_audit_v183_summary.json").read_text(encoding="utf-8"))
+        self.assertEqual(committed, self.report)
     def test_audit_does_not_change_production_or_sporting_rules(self):
         for key in ("chrono_anchors_modified", "production_coefficients_modified", "sporting_rules_modified", "game_simulation_started"): self.assertFalse(self.report["governance"][key])
 if __name__ == "__main__": unittest.main()
