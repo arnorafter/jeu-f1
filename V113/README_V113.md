@@ -29,3 +29,10 @@ carburants, distances ou stratégies qui n'ont pas de source approuvée. Le
 panneau de préparation V118 affiche maintenant également l'absence de politique
 d'incidents de production. Aucun bouton de lancement ne sera activé sur la base
 de valeurs inventées ou d'événements historiques.
+
+
+## Intégration des graines V273 dans Nouvelle partie — V274
+
+L’écran `/new-game` appelle maintenant `POST /api/new-game/seeds` à la demande et automatiquement avant l’enregistrement du brouillon. Les 18 valeurs et leurs noms officiels sont affichés, stockés sous `roundSeeds` dans le brouillon local et restaurés à la réouverture. Si le nom de saison change, les anciennes graines sont invalidées puis recalculées. Les graines déjà présentes sont renvoyées au serveur et préservées.
+
+Cette intégration ne remplit aucun autre champ V117, ne modifie aucune règle sportive et ne débloque pas la simulation. Test HTTP : `test_new_game_route_serves_configuration_screen` vérifie le panneau, l’appel API et la persistance/restauration du contrat de graines.
