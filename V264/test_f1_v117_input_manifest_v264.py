@@ -46,7 +46,7 @@ class V117InputManifestV264Tests(unittest.TestCase):
     def test_seed_is_the_only_auto_assignable_round_field(self):
         manifest = build_v117_input_manifest_v264()
         self.assertEqual(manifest["status_counts"]["auto_assignable"], 18)
-        self.assertEqual(manifest["round_fields"][5]["key"], "seed")
+        self.assertEqual(next(field["key"] for field in manifest["round_fields"] if field["status"] == "auto_assignable"), "seed")
         self.assertEqual(manifest["round_fields"][5]["status"], "auto_assignable")
 
     def test_safety_car_requires_dynamic_policy_not_a_fixed_schedule(self):
