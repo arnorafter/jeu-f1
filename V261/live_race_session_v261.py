@@ -79,7 +79,7 @@ def _build_live_state(session: _Session, lap: int, standings, ledger, pits, conf
     if own is None:
         return {"lap": max(0, lap - 1), "standings": [], "engineer_state": {},
                 "next_flash": None, "waiting_for_player": False}
-    player_ledger = next((row for row in ledger if row.car_id == session.player_car_id), None)
+    player_ledger = next((row for row in ledger if row.car_id == session.player_car_id and row.lap == lap - 1), None)
     pit_ids = {event.car_id for event in pits}
     signals: list[RaceSignalV258] = []
     sc_now = any(row.safety_car for row in ledger)
