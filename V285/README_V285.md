@@ -17,7 +17,7 @@ La note pilote validée est branchée dans la fonction build_session_sector_timi
 Le calcul est disponible, mais le dépôt n'a pas encore de moteur complet de séance Q1/Q2 relié à l'interface et au lancement de saison. Ce module n'invente pas les règles d'élimination ni les tours autorisés.
 
 ## Essais libres
-V267 transmet maintenant les trois temps de secteur du meilleur tour dans le classement public FP1/FP2/FP3. Le calcul du secteur est une répartition estimée du chrono complet, et non une télémétrie de temps intermédiaires mesurée.
+V267 transmet maintenant les trois temps de secteur du meilleur tour dans le classement public EL1/EL2/EL3. Le calcul du secteur est une répartition estimée du chrono complet, et non une télémétrie de temps intermédiaires mesurée.
 
 ## Carburant et Safety Car
 V91/V274 appliquent le facteur Safety Car utilisé par le contrôle physique V40, aussi bien dans la marge de carburant du pilote que dans la prévision de carburant initial. Le test V275 vérifie la consommation de chaque tour sur le registre physique, neutralisations comprises.
