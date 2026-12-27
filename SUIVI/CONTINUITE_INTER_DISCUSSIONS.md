@@ -1602,3 +1602,13 @@ Aucun changement aux règles sportives ou à la physique. Avancement global cert
 - V86 [run 52168911029](https://github.com/arnorafter/jeu-f1/actions/runs/52168911029) sur fc3a4125a3d46ebf6cbaf24be055b22c4e2e5614 : success, 534 passed, 1 skipped, 8 subtests passed. Les tests V183/V184 passent ; V198 et upload d'artefact réussis.
 - Artefacts versionnés : script V184, test, README, JSON résultat. Workflow V86 récupère automatiquement l'archive V180 pour rejouer l'audit sur les six tours.
 - Suite : expliquer l'écart de longueur du centreline TUMFTM (layout ou source) avant toute promotion ; parallèlement, commencer le mapping dense sur les 9 candidats déjà qualifiés. Global 76 %, delta +0 pt.
+
+
+## Continuité V86/V184/V180.1 — 27 décembre 2026
+
+- Régression V86 validée sur fc3a4125a3d46ebf6cbaf24be055b22c4e2e5614 : run 52168911029, 534 passed, 1 skipped, 8 subtests passed. Les tests V182, V183 et V184 ont été exécutés ; audit V198 et artefact réussis.
+- V184 utilise la centerline TUMFTM pour Zandvoort : 6 tours, 864 points, RMSE max 4,355 m, couverture minimale 98,727 %, cohérence directionnelle minimale 99,636 %, écart de longueur +1,35 %. Le statut demeure conditional_layout_check jusqu'à vérification du tracé ; ne pas le compter comme pass plein.
+- L'artefact V180 initial 52166197190 n'est pas utilisable pour calibration sèche : les tours choisis ne correspondent pas aux références V140 (Brésil 0/6, Canada 3/6). Il reste un artefact d'audit uniquement.
+- V180.1 sélectionne maintenant exactement les six références sèches V140 par circuit, vérifie le temps au millième et échoue plutôt que de substituer un tour. Monza ajouté comme 13e cible ; tests dédiés et concurrence des workflows ajoutés.
+- Collecte exacte V180.1 run 52168314566 encore en cours au moment de ce relevé. Après réception, recalculer V181 (qualité), V182 (alignement, Monza inclus), puis V183 (matrice 18 circuits) avant toute calibration dense. Le résultat V183 actuel 9/54 reste provisoire.
+- Aucun chrono ou coefficient de production, aucune règle Q1/Q2, Safety Car, pilote ou paramètre voiture n'a changé. Global 76 %, delta +0 pt. PR #153 ouverte en brouillon, non fusionnée ; main intacte.
