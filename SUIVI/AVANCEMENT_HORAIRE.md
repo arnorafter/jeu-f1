@@ -3634,3 +3634,14 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Commits code `cd6a0b05e9a3fe2bb9914e61983d763ed86e634e`, test `7f6c00cc20ca943b3e11e2aa085ae9d6f3599763`, UI `becb864ef13f90ec0b74765153a116bf607f847b`, documentation `f9b3826ba058052945a0bc922e4de37818b72c4f`.
 - CI V235 et V236 : succès sur le commit UI. CI V86 : run `52133875234` sur le commit UI encore en cours à la dernière vérification. Le run V86 précédent avait échoué uniquement sur le nouveau test V261 non déterministe (1 échec, 507 réussites, 1 ignoré, 5 sous-tests) ; correction de déterminisme publiée dans `4e6bedc035c82984f9b10c6008ad79c83d50796c`, run `52133929470` à vérifier.
 - Aucun paramètre de course, chrono, pneu ou carburant modifié. Avancement global : 76 %, delta +0 pt ; donnée géométrique raccordée, pas de clôture de la génération complète de partie.
+
+## Livraison candidate V265 — graines déterministes par saison — 27 décembre 2026
+
+- Branche additive : `feature/v265-deterministic-season-seeds-20261227`, créée depuis `main` après vérification de la tête distante.
+- V265 implémente le seul champ V117 de manche classé automatiquement assignable par V264 : une graine technique par Grand Prix.
+- Les graines manquantes sont générées de façon reproductible à partir du nom de saison et du nom du GP via SHA-256 ; les graines explicitement fournies sont conservées exactement.
+- L'API `POST /api/new-game/seeds` retourne les 18 manches dans l'ordre officiel et distingue les graines générées de celles fournies par l'appelant. Aucun plan de course ni aucune simulation ne sont construits ou démarrés.
+- Tests V265 ajoutés : déterminisme, séparation entre saisons, unicité des 18 graines générées, conservation des graines fournies, validation des entrées et tests HTTP 200/400.
+- Le workflow V86 inclut V265 et se déclenche sur les changements `V265/**`. Résultat CI à vérifier avant toute fusion.
+- Aucun paramètre sportif, chrono, carburant, nombre de tours, météo, stratégie, coefficient ou règle de qualification n'est modifié. Q1 et Q2 restent les seules phases de qualification ; EL1, EL2 et EL3 restent les essais libres.
+- Avancement certifié inchangé : 76 %, delta +0 pt tant que la CI complète et l'intégration ne sont pas confirmées.
