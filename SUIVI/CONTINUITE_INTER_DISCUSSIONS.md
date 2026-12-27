@@ -1560,3 +1560,14 @@ Aucun changement aux règles sportives ou à la physique. Avancement global cert
 - Le dernier commit de suivi est postérieur au commit testé mais ne modifie que les fichiers SUIVI ; aucun code n'a changé après la tête testée.
 - PR #153 mise à jour avec le travail V271.1/V271.2 ; elle reste ouverte, en brouillon, non fusionnée. `main` inchangée.
 - Avancement global maintenu à 76 %, delta +0 pt. Prochaine étape : développer la calibration empirique sur plusieurs circuits à partir des archives GPS/car_data effectivement disponibles ; ne pas prétendre calibrer Hockenheim/Nürburgring sans données continues.
+
+
+## Continuité — 27 décembre 2026 — V271.3 garde GPS et qualité de sélection sèche
+
+- V145 ne doit plus interpoler car_data dans un intervalle GPS supérieur à 0,75 s. Les échantillons non géolocalisables et les intervalles car_data adjacents sont exclus ; le temps conservé est recalculé et les durées exclues sont publiées.
+- L'échantillon V144 à 150 points passe sous le seuil V181 de 94 % après cette correction (couverture observée 80–88 %). Il est maintenant marqué `insufficient_for_calibration`, sans masquer le défaut. V147 sur GPS dense garde le seuil de qualité V181.
+- Le nouvel artefact V180 run `52166197190` a été inspecté : la sélection des six meilleurs tours par pilote n'était pas identique aux références sèches V140 pour le Brésil et le Canada. Ne pas exploiter cet artefact pour calibration.
+- V180.1 sur la branche de collecte utilise désormais les six références pilote/tour exactes de V140, vérifie la durée OpenF1 à 0,001 s près et échoue plutôt que de substituer un tour. Test unitaire de sélection sèche ajouté. Workflow avec concurrence pour éviter plusieurs collectes simultanées.
+- Les nouveaux artefacts doivent être vérifiés contre V140 avant exploitation ; seules les géométries passées V182 peuvent entrer dans l'analyse GPS-vers-portions. Hockenheim et Nürburgring restent sans télémétrie continue ; les ancres Q2 seules ne suffisent pas.
+- V86 final V271.3 à confirmer ; les runs initiaux ont mis en évidence le test V145 historique à 96 % sur GPS peu dense, maintenant corrigé pour refléter explicitement l'insuffisance de couverture.
+- Aucun changement de chrono, coefficient, réglage, pilote ou règle sportive. Avancement global 76 %, delta +0 pt.
