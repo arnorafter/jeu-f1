@@ -1479,3 +1479,14 @@ Aucun changement aux règles sportives ou à la physique. Avancement global cert
 - PR #155 fusionnée par squash sur `main`, commit `f22e8975863b78036ddd93f1431baa39aa7f29e2`. V273, l'API /seeds, les tests et la correction V264 sont maintenant intégrés à la branche de référence.
 - Preuve pré-fusion : V86 run 52165299411 success, 512 tests passés, 1 ignoré, 11 sous-tests. Les workflows post-fusion V86/V235/V236 ont été déclenchés sur le commit de merge ; vérifier leurs conclusions avant de qualifier le contrôle post-fusion.
 - Aucun déploiement Render n'est revendiqué. La génération de graines ne débloque pas les autres champs du contrat V117.
+
+
+## Continuité — 27 décembre 2026 — V274 raccordement des graines à Nouvelle partie
+
+- Source de vérité : dépôt public `arnorafter/jeu-f1`, branche de référence `main`. V273 a été fusionnée sur `main` par PR #155, commit `f22e8975863b78036ddd93f1431baa39aa7f29e2`. Les contrôles post-fusion V86/V235/V236 sont verts.
+- Tête de départ de V274 : `b4e3e0d61b21e15f3ce459d62f4f9628f7d4b431`. Nouvelle branche isolée : `feature/v274-season-seeds-ui-main-integration`.
+- V274 raccorde l'écran `V113/new_game.html` à `POST /api/new-game/seeds`. Les 18 graines officielles sont visibles et enregistrées dans le brouillon local sous `roundSeeds`; elles sont restaurées, et invalidées si le nom de saison change. Les valeurs existantes sont renvoyées au serveur et préservées.
+- Test HTTP V111 renforcé pour vérifier le panneau, l'appel API, le champ `roundSeeds` et la restauration. README V113 mis à jour.
+- Commits : UI `e0b56c5081cc907c58fc486b6dd83848f83dcc26`, test `7a11a1e6929fbfe94676f38aa3c06a2deeb0a742`, documentation `1421f3a8bb14ba44d2b71239bc509f7c697bc47e`.
+- PR [#156](https://github.com/arnorafter/jeu-f1/pull/156) ouverte en brouillon, non fusionnée. Vérifier V86/V235/V236 sur la tête PR avant toute fusion.
+- Aucun autre champ V117 ni aucune règle sportive n'est modifié. La saison ne peut toujours pas être simulée tant que les autres entrées obligatoires ne sont pas approuvées. Avancement global certifié : 76 %, delta +0 pt.
