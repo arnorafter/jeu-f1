@@ -18,7 +18,7 @@ from V284.qualifying_sector_timing_v284 import qualifying_lap_delta_v284
 
 VERSION = "V285"
 SECTOR_NAMES = ("S1", "S2", "S3")
-SUPPORTED_SESSIONS = ("FP1", "FP2", "FP3", "Q1", "Q2", "Q3", "RACE")
+SUPPORTED_SESSIONS = ("EL1", "EL2", "EL3", "Q1", "Q2", "RACE")
 
 
 @lru_cache(maxsize=18)
@@ -104,7 +104,7 @@ def build_session_sector_timing_v285(
     base_lap_time_s: float,
     qualifying_note: int | None = None,
 ) -> dict[str, Any]:
-    """Return three splits for FP1–FP3/Q1–Q3; rating applies only to Q1 and Q2."""
+    """Return three splits for EL1–EL3, Q1 and Q2; rating applies only to Q1 and Q2."""
     if session not in SUPPORTED_SESSIONS:
         raise ValueError(f"V285 unsupported session: {session!r}")
     if session in ("Q1", "Q2"):
