@@ -3748,3 +3748,13 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Le contrat V117, les 18 GP, les profils et les paramètres des voitures ne sont pas modifiés. Seule la masse de carburant initiale varie entre manches ; réserves et programmes sont fournis explicitement.
 - Ajout de tests V275 et extension du workflow V86. CI en attente de confirmation sur la nouvelle branche.
 - Avancement global maintenu à 81 %, delta 0 jusqu'à validation intégrale. Aucun merge, déploiement, service payant ou dépense.
+
+
+## V276 — raccordement au lancement de saison — 27 décembre 2026
+
+- CI de V275 terminée avec succès : 550 tests réussis, 1 ignoré, 35 sous-tests réussis.
+- Ajout de V276 : le lancement de saison utilise les plans V117 ou les plans V257 avec IA rivale, applique les charges de carburant explicites de V275, puis appelle le simulateur/championnat/export existant V110/V103/V109.
+- Le test de bout en bout simule les 18 GP et contrôle la présence des 18 pilotes dans chacun des 18 classements. Tests supplémentaires : entrées carburant incomplètes bloquées et tableau existant protégé contre l'écrasement.
+- Workflow V86 étendu à V276. CI de cette nouvelle étape à confirmer.
+- Aucune règle sportive, valeur de performance, distance, nombre de tours, réserve ou résultat historique modifié. Pas de course utilisateur lancée, pas de merge, pas de déploiement et aucune dépense.
+- Avancement global conservé à 81 % en attente du résultat CI et de l'intégration finale.
