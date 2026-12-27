@@ -3654,3 +3654,12 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Commits de code et test : `0af1c1b275dd09c1bf3b024b15cee8d33ca4107c`, `2f1bc09cda50537ce4f57c4c794b398b73439d82`, `8946a00372d3cda7edaf33756a13a32500247ef4`. Documentation : `4c17a273f11c11178a91cc353e24346f08e0a8bc`.
 - Vérification de la nouvelle tête V266 en attente : ne pas annoncer de tests verts avant confirmation des workflows V86/V235/V236 déclenchés sur la tête courante.
 - Avancement global certifié inchangé : 76 %, delta +0 pt. Les graines sont intégrées au brouillon, mais les autres entrées obligatoires du contrat V117 restent bloquantes.
+
+
+## Résultat des contrôles V266 — 27 décembre 2026
+
+- V235 sur la tête V266 : succès (run 52142659513).
+- V236 sur la tête V266 : succès (run 52142659589).
+- V86 sur le parent immédiat V265 : succès (run 52141929911, avant les changements V266). Aucun run V86 propre à la tête V266 n'a été trouvé ; le test HTTP V266 n'est donc pas encore certifié par la régression complète.
+- PR #153 actualisée avec le périmètre V265/V266, les résultats vérifiés et les limites restantes. Elle reste en brouillon.
+- Aucun pourcentage global modifié : la génération des graines est désormais raccordée au brouillon, mais les autres champs V117 bloquants empêchent encore le lancement d'une saison réelle.
