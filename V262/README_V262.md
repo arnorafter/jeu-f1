@@ -42,3 +42,8 @@ V262 fournit et teste le contrat de validation/projection des données. Il ne si
 ## Test ciblé
 
 `python -m unittest V262.test_free_practice_contract_v262 -v`
+
+
+## Raccordement effectif au moteur d'essais libres
+
+Le contrat de confidentialité n'est plus isolé : V266 appelle maintenant le validateur V262 pour les choix de séance (programme, carburant, composé) et réutilise sa projection publique canonique pour le classement complet, en réattachant les secteurs sans exposer les choix privés. V267 exécute les trois séances avec le moteur physique. Le contrat V262 demeure l'autorité de validation et de confidentialité ; il n'ajoute aucun coefficient de performance.
