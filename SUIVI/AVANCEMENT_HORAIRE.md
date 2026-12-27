@@ -4142,3 +4142,14 @@ Branche de référence : `feature/v276-race-fuel-season-launcher` ; tête contr�
 - V224 : run [52184350583](https://github.com/arnorafter/jeu-f1/actions/runs/52184350583) terminé **success** ; le contrat documentaire facultatif continue donc à fonctionner sans être rendu obligatoire au jeu.
 - V292 : run [52184350593](https://github.com/arnorafter/jeu-f1/actions/runs/52184350593) terminé **success**.
 - V86 complet sur la tête courante : run [52184342436](https://github.com/arnorafter/jeu-f1/actions/runs/52184342436) toujours **in_progress** au dernier relevé. Le test V293 est inclus dans la commande pytest ; aucun résultat global n'est anticipé.
+
+
+## V119 — raccord automatique des réglages joueur au lanceur de saison — 27 décembre 2026 — 23h58 Europe/Paris
+
+- V118 et V264 identifient le raccord des huit réglages choisis comme un des vrais chantiers de finition. V253 savait déjà appliquer les pénalités approuvées aux 18 pilotes et aux 18 GP, mais V119 ne déclenchait ce pont que lorsque le drapeau `opponent_ai_enabled` était explicitement vrai.
+- V119 active désormais V257/V253 dès que le payload contient `player_setups_by_gp`, même si le drapeau redondant est absent. Le chemin historique sans choix de réglages explicites reste inchangé. Un payload de réglages partiel est transmis au validateur strict et ne peut pas être silencieusement ignoré.
+- Deux tests V119 ajoutés : activation automatique du pont rival à partir des choix explicites et refus d'une carte de réglages incomplète.
+- Commits : code `8dbe324b8c959fd096fb00317ee0152009d0e65e`, tests `b8dbd035303c3b1f5a9a5f1f2be9017366d94683`.
+- GitHub Actions V86 déclenchée sur la tête contenant les tests : [run 52184768807](https://github.com/arnorafter/jeu-f1/actions/runs/52184768807). Au relevé, installation en cours ; aucun résultat de test n'est encore revendiqué.
+- Aucun réglage, optimum, coefficient, chrono, règle sportive ni valeur de production modifié. V253 demeure limité aux conditions approuvées DRY de 2027 ; aucun comportement pluie n'est activé.
+- PR #164 reste en brouillon, aucun merge ni déploiement. Avancement global maintenu à 81 %, delta 0 jusqu'à validation CI et intégration UI complète.
