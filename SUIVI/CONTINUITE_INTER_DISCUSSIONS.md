@@ -1404,3 +1404,14 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Limites restantes : sessions mémoire non persistantes, course sèche uniquement, animation de stand STOP/RELEASE et caméras/animation continue non raccordées. Aucun optimum, coefficient ou paramètre sportif n'a été changé.
 - Le tableau `SUIVI/AVANCEMENT_HORAIRE.md` porte le relevé détaillé. Avancement global maintenu à 81 %, delta +0 pt.
 
+
+
+## Reprise V264 — manifeste d'entrées V117 raccordé au serveur — 27 décembre 2026 — 15h00 Europe/Paris
+
+- Source de référence vérifiée : `main` au SHA `90867b6674c1961d0760bb534453da2de09f61d9`. Le dépôt est public ; aucun paiement ni changement de facturation n'a été effectué.
+- La PR #124 V261 est fusionnée sur main ; la course interactive existe. Le point bloquant explicite du parcours reste la production du payload V117 complet depuis le formulaire Nouvelle partie.
+- Une branche séparée depuis main porte le manifeste V264, le endpoint GET `/api/new-game/input-manifest`, son test HTTP et l'ajout du test V264 au workflow V86. PR #151 ouverte en brouillon, non fusionnée.
+- Le manifeste expose 198 instances de champs encore non résolus sur 18 pilotes et 18 GP. Les données manquantes restent bloquantes ; la simulation n'est pas démarrée.
+- CI V86 de tête : run 52119446054 en cours à l'heure du relevé. Ne pas fusionner avant résultat complet vert et revue de la PR.
+- Prochaine étape : intégrer l'affichage du manifeste dans `V113/new_game.html`, puis traiter les champs par source approuvée, sans créer de valeurs par défaut. Ne pas confondre carburant d'essais libres et carburant de course.
+- Avancement certifié inchangé : 76 %, delta +0 pt.
