@@ -14,7 +14,7 @@ class V117InputManifestV264Tests(unittest.TestCase):
         self.assertFalse(manifest["ready_for_simulation"])
         self.assertFalse(manifest["simulation_started"])
         self.assertEqual(manifest["generation_policy"], "explicit_sources_only_no_unapproved_defaults")
-        self.assertEqual(manifest["unresolved_field_instances"], 180)
+        self.assertEqual(manifest["unresolved_field_instances"], 162)
         for driver in manifest["drivers"]:
             self.assertEqual(len(driver["fields"]), 6)
             self.assertTrue(driver["driver"])
@@ -34,13 +34,13 @@ class V117InputManifestV264Tests(unittest.TestCase):
             self.assertTrue(laps["source_url"].startswith("https://"))
             self.assertTrue(all("value" not in field for field in gp["fields"] if field["key"] not in ("lap_length_km", "race_laps")))
 
-    def test_race_fuel_remains_blocked_and_is_not_confused_with_practice_fuel(self):
+    def test_race_fuel_is_auto_calculated_by_v279_before_simulation(self):
         manifest = build_v117_input_manifest_v264()
         field = next(item for item in manifest["driver_fields"] if item["key"] == "initial_fuel_kg")
-        self.assertEqual(field["status"], "calculation_not_integrated")
-        self.assertIn("V267", field["detail"])
-        self.assertIn("essais libres", field["detail"])
-        self.assertIn("ne constitue pas le carburant de course", field["detail"])
+        self.assertEqual(field["status"], "auto_assignable")
+        self.assertIn("V279/V280", field["source"])
+        self.assertIn("avant toute simulation", field["detail"])
+        self.assertEqual(manifest["status_counts"]["auto_assignable"], 36)
         self.assertFalse(manifest["ready_for_simulation"])
 
     def test_each_round_exposes_geometry_length_without_inventing_race_distance(self):
@@ -61,7 +61,7 @@ class V117InputManifestV264Tests(unittest.TestCase):
         self.assertTrue(all(type(field["value"]) is int for field in laps))
         self.assertTrue(all(field["source_url"].startswith("https://") for field in laps))
 
-    def test_seed_is_the_only_auto_assignable_round_field(self):
+    def test_seed_is_auto_assignable_for_each_round(self):
         manifest = build_v117_input_manifest_v264()
         self.assertEqual(manifest["status_counts"]["auto_assignable"], 18)
         seed_field = next(field for field in manifest["round_fields"] if field["key"] == "seed")
