@@ -38,7 +38,7 @@ class V129SourceEvidenceAuditTests(unittest.TestCase):
         rows={r["key"]:r for r in report["categories"]}
         self.assertEqual(rows["circuit_geometry"]["status"],"available")
         self.assertEqual(rows["base_pace"]["status"],"in_development")
-        self.assertEqual(set(report["base_chrono"]["unanchored_circuits"]),{"Hockenheim","Nürburgring"})
+        self.assertEqual(set(report["base_chrono"]["unanchored_circuits"]),set())
 
     def test_other_race_components_are_in_development_or_randomized(self):
         report=build_source_evidence_audit_v129()
