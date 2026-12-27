@@ -1,6 +1,6 @@
 # Jeu F1 — tableau de bord
 
-Dernier relevé vérifié : **27 décembre 2026 — V271.2, contrôle d'intégration de l'identité pilote sur les six tours réels (CI en attente)**  
+Dernier relevé vérifié : **27 décembre 2026 — V271.2, identité pilote et diagnostics V145 validés par V86**  
 Branche de travail : `feature/v265-season-seeds-main-integration` · PR #153 brouillon ; `main` inchangée.
 
 **État au 26/12/2026 :** tâche 55 terminée ; tâche 54 toujours partielle mais renforcée par V187/V207–V212/V214–V218. V216 relie la formation physique V91, les états V215, le contrôle V212/V214, le départ V210 et le classement V211/V95. V217 conserve les incidents explicitement observés sans inventer leur fréquence ni leurs conséquences ; V218 les rattache à la course complète sans modifier les pénalités ni le classement. Limites restantes : pas de couplage causal V91/V161 à chaque pas de temps, ni de politique validée pour les incidents de départ. La tâche 56 existante reste gelée jusqu'à la clôture de la tâche 54. Cumul : **76 %** · delta de cet audit : **+0 pt**.
@@ -3751,3 +3751,13 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Le test d'intégration V147 vérifie maintenant que le numéro de chacun des six pilotes OpenF1 reste identique entre le tour source et le rapport d'exposition par portion.
 - Cette assertion couvre le défaut corrigé en V271.1 sur les données australiennes réelles, pas seulement sur les fixtures unitaires.
 - Commit test : `fb7eea7fd5824970bc32260e74ec4e5f4497b82b`. Workflow V86 déclenché sur cette tête ; résultat à confirmer.
+
+
+## Validation V271.1/V271.2 — 27 décembre 2026
+
+- GitHub Actions V86 sur le commit testé `fb7eea7fd5824970bc32260e74ec4e5f4497b82b` : [run 52165833175](https://github.com/arnorafter/jeu-f1/actions/runs/52165833175), **success**.
+- Régression complète : **520 tests passés, 1 ignoré, 8 sous-tests passés** ; audit GPS/V198 exécuté et artefact publié.
+- La validation inclut les tests unitaires V145 et le test V147 sur les six tours australiens réels : l'identité de chaque pilote est conservée dans le résultat par portion.
+- La correction V271.1 empêche désormais les faux diagnostics « freinage » en absence de différence ou en cas d'ex æquo.
+- PR #153 mise à jour, toujours ouverte en brouillon et non fusionnée. Main inchangée.
+- Cumul global conservé à **76 %**, delta **+0 pt** : la correction de fiabilité est validée, mais ne constitue pas encore une calibration physique multi-circuit.
