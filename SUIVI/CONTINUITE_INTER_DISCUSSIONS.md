@@ -1493,3 +1493,14 @@ Aucun changement aux règles sportives ou à la physique. Avancement global cert
 - V268 retire ce champ des 40 lignes dérivées, sans modifier circuits, saisons, équipes, pilotes, positions, temps, attribution des sources ou valeurs nulles. Le validateur interdit désormais la réintroduction de ce champ ; les tests le vérifient.
 - La règle de jeu reste strictement Q1 et Q2. Les données historiques ne sont pas transformées en règles du jeu. Aucune règle sportive, chronométrique, mécanique ou coefficient n'est modifié ; aucune simulation n'est lancée.
 - Validation CI V126/V86 à effectuer sur la nouvelle tête avant toute clôture. Avancement global certifié inchangé : 76 %, delta +0 pt.
+
+
+## Continuité — 27 décembre 2026 — V269 intégration des 18 circuits au chrono détaillé
+
+- L'utilisateur a rappelé que le calendrier compte 18 GP et a demandé l'intégration effective des deux circuits allemands.
+- Contrôle : la géométrie V132 contient déjà les 18 circuits et 1 350 portions, dont Hockenheim (74) et Nürburgring (82), mais les matrices V132/V133 filtraient les circuits sans ancre 2024 et ne renvoyaient que 16 lignes.
+- V269 corrige la couverture de la matrice détaillée : 18 lignes GP et 108 cellules écurie/GP. Les deux circuits allemands ont des lignes géométriques complètes et des gains V120, mais `base_chrono_s`, `segment_times_s` et `chrono_after_car_s` restent nuls/en attente, faute d'ancre approuvée.
+- L'interface Nouvelle partie doit afficher les 18 circuits dans la table chrono, avec le statut explicite « En attente » pour les deux temps manquants.
+- Les références historiques de qualifications Hockenheim 2019 et Nürburgring 2020 ne sont pas transformées en calibration physique. Les règles et coefficients validés ne changent pas.
+- Tests V132/V133/V111 renforcés pour exiger 18 GP, 108 cellules, les deux géométries et l'absence de temps inventés. Validation CI à attendre sur le nouveau commit.
+- Avancement global certifié inchangé : 76 %, delta +0 pt tant que les tests n'ont pas passé.
