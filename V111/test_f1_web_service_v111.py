@@ -131,7 +131,7 @@ class V111WebServiceTests(unittest.TestCase):
             self.assertIn("Audit de calibration télémétrique — V134", html)
             self.assertIn("Chronos détaillés par portions — V132", html)
             self.assertIn("Calendrier intégré :", html)
-            self.assertIn("meilleur Q2 officiel 2018", html)
+            self.assertIn("meilleur Q2 officiel 2019", html)
             self.assertIn("api/new-game/race-reference", html)
             self.assertIn("Références historiques de course", html)
             self.assertIn("Références historiques complémentaires", html)
