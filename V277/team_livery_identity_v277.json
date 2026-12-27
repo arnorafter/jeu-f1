@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "purpose": "historical_team_livery_identity",
+  "teams": {
+    "Ferrari": {"reference": "classic Ferrari red", "primary": "#DC0000", "secondary": "#FFFFFF", "accent": "#111111"},
+    "McLaren": {"reference": "1992 McLaren-Honda MP4/7A, Ayrton Senna", "primary": "#FFFFFF", "secondary": "#D71920", "accent": "#111111"},
+    "Mercedes": {"reference": "Silver Arrows", "primary": "#C0C0C0", "secondary": "#111111", "accent": "#00A19B"},
+    "Williams": {"reference": "1992 Williams-Renault FW14B, Nigel Mansell", "primary": "#1675C8", "secondary": "#FFFFFF", "accent": "#FFD500", "driver_number_accent": "#E10600"},
+    "Benetton": {"reference": "1994 Benetton-Ford B194 / 1995 Benetton-Renault B195, Michael Schumacher", "primary": "#0066B3", "secondary": "#00A85A", "accent": "#E32636", "additional_accent": "#FFD500"},
+    "Red Bull": {"reference": "classic Max Verstappen-era Red Bull Racing livery", "primary": "#101D4B", "secondary": "#E21B2D", "accent": "#FFD447"}
+  }
+}
