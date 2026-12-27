@@ -9,6 +9,7 @@
 - Publication à chaque fin de tour des 18 positions, écarts, temps du dernier tour, composé, usure, carburant et données physiques disponibles.
 - Le moteur avance automatiquement après une courte fenêtre de commande ; il ne demande pas une validation obligatoire à chaque tour.
 - Le joueur peut régler le mode moteur et choisir le composé au prochain arrêt ; le choix de composé remplace celui du prochain arrêt prévu ou programme un arrêt au tour choisi.
+- Un bouton « Valider et continuer » réveille explicitement la boucle du moteur pendant la fenêtre de commande ; les commandes déjà préparées sont appliquées au tour ciblé. Sans clic, le délai de sécurité existant conserve la reprise automatique.
 - Radio ingénieur à la demande : concurrents, météo observée, pneus, stratégie et arrêts. Les réponses sont tirées des données observées, sans météo future ni optimum caché.
 - Un seul GP actif par processus serveur. Une nouvelle session concurrente est refusée.
 
@@ -17,7 +18,7 @@
 - `GET /race` : écran de course.
 - `POST /api/race/session` : démarre une course à partir du brouillon complet fourni.
 - `GET /api/race/session/{session_id}` : état et classement courant.
-- `POST /api/race/session/{session_id}/command` : commande moteur, choix de pneu ou accélération.
+- `POST /api/race/session/{session_id}/command` : commande moteur, choix de pneu ou reprise explicite (`continue: true`).
 - `POST /api/race/session/{session_id}/engineer` : question à l'ingénieur.
 
 ## Limites à ne pas masquer
