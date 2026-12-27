@@ -2,7 +2,7 @@
 
 Uses the audited 1,350 successive geometric portions. Category speeds remain
 the explicitly provisional V0 GPS means; each circuit is normalized to its
-approved 2024 qualifying anchor minus exactly 1.000 s. No radius-speed law or
+approved qualifying anchor minus exactly 1.000 s. No radius-speed law or
 new vehicle coefficient is invented.
 """
 from __future__ import annotations
@@ -116,6 +116,10 @@ def calculate_detailed_circuit_base_chrono_v132(gp: str) -> dict[str, Any]:
         return {
             "gp": gp,
             "best_qualifying_lap_2024_s": None,
+            "anchor_qualifying_lap_s": None,
+            "anchor_source_year": None,
+            "anchor_session": None,
+            "anchor_source_url": None,
             "perfect_car_offset_s": method["perfect_car_offset_s"],
             "base_chrono_s": None,
             "segment_times_s": None,
@@ -146,7 +150,12 @@ def calculate_detailed_circuit_base_chrono_v132(gp: str) -> dict[str, Any]:
         raise ValueError(f"V132 segment times do not reconcile to the base chrono for {gp}")
     return {
         "gp": gp,
-        "best_qualifying_lap_2024_s": reference["best_qualifying_lap_s"],
+        "best_qualifying_lap_2024_s": reference["best_qualifying_lap_s"] if reference.get("anchor_source_year") == 2024 else None,
+        "anchor_qualifying_lap_s": reference["best_qualifying_lap_s"],
+        "anchor_source_year": reference.get("anchor_source_year", 2024),
+        "anchor_session": reference.get("anchor_session"),
+        "anchor_source_url": reference.get("anchor_source_url"),
+        "anchor_source_description": reference.get("anchor_source_description"),
         "perfect_car_offset_s": method["perfect_car_offset_s"],
         "base_chrono_s": base,
         "segment_times_s": segment_times,
