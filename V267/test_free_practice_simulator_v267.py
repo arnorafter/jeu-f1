@@ -12,10 +12,12 @@ from f1_race_physics_v40 import PhysicsConfig, Weather
 from V111 import f1_web_service_v111 as service
 from V114.f1_new_game_setup_v114 import OFFICIAL_GPS
 from V116.f1_simplified_engine_inputs_v116 import build_simplified_circuit_profile_v116
+from V272.official_race_distance_reference_v272 import get_official_race_distance_v272
 from V267.free_practice_simulator_v267 import (
     FreePracticeSimulationError,
     SESSION_DURATION_MINUTES,
     _fuel_load_kg_v267,
+    _fuel_reference_distance_km_v267,
     simulate_free_practice_session_v267,
 )
 
@@ -55,6 +57,12 @@ class FreePracticeSimulatorV267Tests(unittest.TestCase):
         self.assertNotIn("tank_capacity_kg", values)
         self.assertGreater(values["fuel_burn_kg_per_km"], 0)
         self.assertGreater(values["fuel_mass_time_s_per_kg_lap"], 0)
+
+    def test_practice_fuel_reference_uses_each_gp_official_race_distance_plus_two_laps(self):
+        for gp in OFFICIAL_GPS:
+            reference = get_official_race_distance_v272(gp)
+            expected = round(reference["race_distance_km"] + 2 * reference["circuit_length_km"], 6)
+            self.assertEqual(_fuel_reference_distance_km_v267(gp), expected)
 
     def test_four_fuel_percentages_scale_the_physical_fuel_mass(self):
         reference = 96.0
@@ -114,6 +122,7 @@ class FreePracticeSimulatorV267Tests(unittest.TestCase):
         self.assertEqual(len(result["classification"]), 18)
         self.assertTrue(result["tyres_visible"])
         self.assertTrue(result["fuel_orientation_and_technical_programme_hidden"])
+        self.assertIn("official GP race distance", result["fuel_load_basis"])
         self.assertFalse(result["hidden_optima_exposed"])
         for row in result["classification"]:
             self.assertIn(row["tyre_compound"], ("soft", "medium", "hard"))
