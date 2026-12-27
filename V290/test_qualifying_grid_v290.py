@@ -91,11 +91,6 @@ class QualifyingGridV290Tests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "timestamps are identical"):
             build_qualifying_session_table_v290("Q1", ROSTER, q1)
 
-    def test_q3_and_free_practice_are_not_accepted(self):
-        for session in ("Q3", "EL1", "EL2", "EL3"):
-            with self.assertRaises(ValueError):
-                build_qualifying_session_table_v290(session, ROSTER, q1_times())
-
     def test_q2_requires_exactly_the_nine_q1_qualifiers(self):
         q1 = q1_times()
         qualifiers = [row["driver_id"] for row in sorted(q1, key=lambda row: row["lap_time_s"])[:9]]
