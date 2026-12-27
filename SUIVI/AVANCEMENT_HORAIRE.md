@@ -3816,3 +3816,15 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Nouvelle collecte V180.1 en cours sur le run 52168314566. La matrice V183 9 candidats / 54 tours reste provisoire jusqu'à la régénération V181/V182 à partir de cette collecte sèche exacte.
 - Aucun chrono, coefficient, réglage, paramètre véhicule ou règle sportive modifié. Avancement global maintenu à 76 %, delta +0 pt : la calibration empirique n'est pas encore terminée.
 - PR #153 toujours ouverte en brouillon, non fusionnée ; main inchangée.
+
+
+## V180.1 / V181.1 / V182.1 / V183.1 — correction de provenance et recalcul complet — 27 décembre 2026
+
+- Audit de provenance : l'ancien artefact V180 (run 52166197190) n'était pas exploitable pour calibration sèche : il ne retrouvait pas les références V140 du Brésil (0/6) et du Canada (3/6). Aucun de ces anciens résultats n'est effacé ; ils sont conservés comme historique.
+- V180.1 a recollecté les six couples pilote/tour exacts de V140, vérifié chaque durée à 0,001 s, sans substitution, et ajouté Monza : **13 circuits, 78 tours exacts**. Run [52168314566](https://github.com/arnorafter/jeu-f1/actions/runs/52168314566), artefact 18000110355 ; 8 tests et 12 sous-tests réussis.
+- V181.1 recalculé sur cet artefact : **78/78 tours valides**, 23 581 échantillons car_data, 24 104 points GPS ; couverture minimale 97,064 % et 97,041 %.
+- V182.1 recalculé avec le classeur de géométrie (SHA256 91e1d41b22943d239a314f926a954841c601616e7dce7cc2e75670fe4d0d969e) : 12 circuits avec géométrie détaillée, **10 PASS, 2 REJECT**, Imola exclu pour géométrie insuffisante. Monza passe avec RMSE max 4,408 m.
+- V183.1 remplace explicitement la matrice provisoire V183 : **10 candidats / 60 tours** sur les 18 circuits officiels. Candidats : Mexique, Canada, Brésil, Australie, Monza, Espagne, Autriche, Japon, États-Unis/COTA et Chine. Abu Dhabi et Zandvoort restent rejetés par la géométrie V182.1 ; Imola reste insuffisant ; cinq circuits n'ont pas de référence télémétrique 2024 (Silverstone, Spa, Bahreïn, Hockenheim, Nürburgring).
+- V184 Zandvoort TUMFTM demeure un contre-audit conditionnel : RMSE max 4,355 m, couverture 98,727 %, direction 99,636 %, mais longueur +1,350 % ; non promu.
+- V86 sur le commit testé fb2dbd289051ed86e065c0dd9d0b2ea76fab0d32 : [run 52170238691](https://github.com/arnorafter/jeu-f1/actions/runs/52170238691), succès — **555 tests passés, 1 ignoré, 20 sous-tests passés** ; V180.1/V181.1/V182.1/V183.1/V184 validés, audit V198 et artefact réussis.
+- Aucun chrono de production, vitesse provisoire V132, coefficient, note pilote ou règle sportive n'a changé. Global maintenu à 76 %, delta +0 pt : 10 circuits sont prêts pour le mapping dense, mais les temps de portions ne sont pas encore calibrés.
