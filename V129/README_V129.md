@@ -19,7 +19,7 @@ Les règles sont définies et les modules restent en développement : format aut
 ## API et interface
 
 - GET /api/new-game/source-audit expose les sources et les statuts.
-- GET /api/new-game/base-chrono expose les chronos V130 ancrés ; GET /api/new-game/base-chrono-detailed expose les 18 lignes V132, avec les deux chronos non ancrés explicitement en attente.
+- GET /api/new-game/base-chrono expose les chronos V130 ancrés ; GET /api/new-game/base-chrono-detailed expose les 18 lignes V132, avec 18 chronos calculés et la provenance des deux ancres allemandes.
 - L'écran Nouvelle partie affiche les chronos de base et après correction voiture pour l'écurie choisie.
 - L'audit ne lance aucune simulation.
 
