@@ -3663,3 +3663,14 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - V86 sur le parent immédiat V265 : succès (run 52141929911, avant les changements V266). Aucun run V86 propre à la tête V266 n'a été trouvé ; le test HTTP V266 n'est donc pas encore certifié par la régression complète.
 - PR #153 actualisée avec le périmètre V265/V266, les résultats vérifiés et les limites restantes. Elle reste en brouillon.
 - Aucun pourcentage global modifié : la génération des graines est désormais raccordée au brouillon, mais les autres champs V117 bloquants empêchent encore le lancement d'une saison réelle.
+
+
+## Relevé horaire — 27 décembre 2026 — V267 repères de tours historiques
+
+- Dépôt et branche de PR #153 contrôlés avant modification ; `main` reste au SHA `1df086f7b389a3b3a19b50ef3e80e5cf5c5dd6f1`, PR #153 toujours en brouillon et non fusionnée.
+- Les références V123 contiennent déjà `observed_race_laps_median` pour 16 GP historiques 2024, mais l'interface n'affichait que le chrono moyen et la longueur médiane des relais.
+- Ajout dans Nouvelle partie d'un repère lisible du nombre de tours observés en 2024, avec avertissement explicite qu'il ne fixe pas le nombre de tours du jeu. Les deux GP allemands non appariés restent non renseignés.
+- Test HTTP de la page enrichi ; README V123 et suivi continuité documentent le périmètre historique consultatif.
+- Commits code/test/docs : `aa14224373e23a8a75171f686ef38fdab4b16bc8`, `6976aebeeda9bf5512fb14a4693f25ee09731ea6`, `a78783102d544f735b918c2fb2cd1269a51b5b9c`.
+- Validation GitHub Actions à effectuer sur la nouvelle tête. Aucune donnée historique n'est injectée dans le contrat V117 ; aucun nombre de tours de course n'est inventé ou changé.
+- Avancement global certifié inchangé : 76 %, delta +0 pt.
