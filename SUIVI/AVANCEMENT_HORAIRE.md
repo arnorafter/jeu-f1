@@ -3818,7 +3818,7 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 ## Correction de règle — V287 — 27 décembre 2026
 
 - Correction d’une erreur introduite dans V286/V287 : le jeu comporte uniquement deux phases de qualifications, **Q1 et Q2**. Il n’existe pas de séance non prise en charge.
-- L’acceptation de séance non prise en charge par V286 était une erreur de code et de documentation, pas une règle validée. Elle est supprimée ; les tests doivent rejeter séance non prise en charge ainsi que EL1, EL2 et EL3 sur l’API dédiée aux qualifications.
+- Une phase de qualification non validée avait été acceptée par erreur dans V286. Cette acceptation a été supprimée ; les tests rejettent toute phase non prise en charge ainsi que EL1, EL2 et EL3 sur l’API dédiée aux qualifications.
 - Les essais libres restent EL1, EL2 et EL3, séparés des qualifications. Les règles sportives ne sont pas modifiées.
 
 
