@@ -1898,3 +1898,13 @@ Branche de référence : `feature/v276-race-fuel-season-launcher` ; tête contr�
 ## Correctif de conformité V290 — 27 décembre 2026
 
 Le test V290 qui énumérait des séances hors périmètre a été supprimé. La suite conserve les contrôles utiles de classement Q1/Q2, de départage chronologique, de roster et de compatibilité. Aucun calcul ni aucune règle sportive ne changent. Commit `617889ab0b5f5d2345eb825dd815f8374bf92656`. La CI doit confirmer ce commit précis avant validation complète ; PR #164 demeure brouillon et non fusionnée.
+
+
+### V292 — traçabilité stricte des preuves et CI — 27/12/2026
+
+- V229 vérifie désormais la validité calendaire exacte des dates source, rejette les références placeholders et les URL réservées/de démonstration ou non HTTP(S). Les références de documents papier restent acceptées si elles sont identifiées.
+- Deux tests supplémentaires couvrent dates impossibles/non canoniques, références génériques, domaines réservés et URL file://. Les valeurs d'exemple dans les tests restent des fixtures et ne sont pas des preuves réelles.
+- Nouveau workflow `.github/workflows/v292-physical-evidence-validation.yml` pour lancer les tests V224/V229 de façon isolée.
+- Échec de V86 run 52177630113 diagnostiqué : seule erreur dans V111, assertion incorrecte sur la syntaxe de propriété abrégée du brouillon. Correction faite dans V111 ; run suivant 52178794922 en cours au relevé.
+- Aucun champ physique réel n'est disponible ou injecté. Les entrées V161 manquantes restent bloquantes ; pas de conversion des notes ou potentiels statiques.
+- 81 %, delta 0 ; PR #164 draft ; pas de merge/déploiement.
