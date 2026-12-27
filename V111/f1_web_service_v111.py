@@ -128,7 +128,7 @@ class F1Handler(SimpleHTTPRequestHandler):
             except (UnicodeDecodeError, json.JSONDecodeError, TypeError, ValueError) as error:
                 return self._json(400, {"error": "invalid_race_request", "message": str(error)})
             return self._json(200, result)
-        if path not in ("/api/new-game/seeds", "/api/new-game/validate", "/api/new-game/validate-engine-inputs", "/api/new-game/validate-dynamic-season-inputs", "/api/new-game/free-practice/plan", "/api/new-game/free-practice/session", "/api/new-game/free-practice/classification", "/api/new-game/free-practice/simulate", "/api/new-game/qualifying/sector-time", "/api/new-game/qualifying/attempts", "/api/new-game/ai-practice/plan", "/api/new-game/tyre-window", "/api/new-game/run-season"):
+        if path not in ("/api/new-game/seeds", "/api/new-game/validate", "/api/new-game/validate-engine-inputs", "/api/new-game/validate-dynamic-season-inputs", "/api/new-game/free-practice/plan", "/api/new-game/free-practice/session", "/api/new-game/free-practice/classification", "/api/new-game/free-practice/simulate", "/api/new-game/qualifying/sector-time", "/api/new-game/qualifying/attempts", "/api/new-game/qualifying/grid", "/api/new-game/ai-practice/plan", "/api/new-game/tyre-window", "/api/new-game/run-season"):
             return self._json(404, {"error": "not_found"})
         try:
             length = int(self.headers.get("Content-Length", "0"))
@@ -209,6 +209,17 @@ class F1Handler(SimpleHTTPRequestHandler):
                     payload.get("session"),
                     [row["driver"] for row in official_roster],
                     payload.get("attempts", []),
+                )
+                result["roster_source"] = "official_V53_roster"
+            elif path == "/api/new-game/qualifying/grid":
+                if not isinstance(payload, dict) or payload.get("schema_version") != 1:
+                    raise ValueError("Unsupported qualifying grid schema")
+                from V289.qualifying_grid_v289 import build_qualifying_grid_v289
+                official_roster = load_official_roster_v114()
+                result = build_qualifying_grid_v289(
+                    official_roster,
+                    payload.get("q1_attempts", []),
+                    payload.get("q2_attempts", []),
                 )
                 result["roster_source"] = "official_V53_roster"
             elif path == "/api/new-game/ai-practice/plan":
