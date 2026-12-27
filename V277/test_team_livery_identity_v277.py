@@ -31,6 +31,17 @@ class TeamLiveryIdentityV277Tests(unittest.TestCase):
         self.assertIn("1994", teams["Benetton"]["reference"])
         self.assertIn("1995", teams["Benetton"]["reference"])
 
+    def test_live_race_screen_uses_team_color_classes_and_badges(self):
+        html = (Path(__file__).parents[1] / "V261" / "race.html").read_text(encoding="utf-8")
+        for team_class in (
+            "team-ferrari", "team-mclaren", "team-mercedes",
+            "team-williams", "team-benetton", "team-red-bull",
+        ):
+            with self.subTest(team_class=team_class):
+                self.assertIn(team_class, html)
+        self.assertIn('<span class="team-chip">', html)
+        self.assertIn("teamClass(r.team)", html)
+
 
 if __name__ == "__main__":
     unittest.main()
