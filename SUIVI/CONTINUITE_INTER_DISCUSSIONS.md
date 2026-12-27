@@ -1543,3 +1543,10 @@ Aucun changement aux règles sportives ou à la physique. Avancement global cert
 - Commits : code `e12e4490045497e74631dd7f3f298da141a17fce`, tests `a0c1c4c0314d3fd0bce4e7ec693b1cfd5c61a273`, documentation `a240a19d522e1e4a88cf19de893d28796139662b`.
 - CI de la tête finale à contrôler avant de qualifier V271.1 de validée. Avancement global conservé à 76 %, delta +0 pt.
 - Suite : vérifier le workflow complet ; puis reprendre la collecte/validation GPS-car_data sur les circuits disposant d'archives originales. Ne pas extrapoler les tours allemands 2019/2020 à partir de simples chronos Q2, ni remplacer les vitesses V132 avant validation sur circuits de contrôle.
+
+
+## Continuité — 27 décembre 2026 — V271.2 test réel du numéro pilote
+
+- Ajout d'une assertion au test V147 : pour chacun des six tours australiens, `exposure.driver_number` doit correspondre exactement à `lap.driver_number`.
+- Ce test vérifie l'intégration de la correction V271.1 sur les archives originales Location/car_data et évite qu'un test purement synthétique masque la perte d'identité pilote.
+- Commit : `fb7eea7fd5824970bc32260e74ec4e5f4497b82b`. V86 déclenchée ; validation finale en attente.
