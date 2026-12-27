@@ -3935,3 +3935,12 @@ Branche de référence : `feature/v276-race-fuel-season-launcher` ; tête contr�
 - Le classeur de coefficients V4 et le dossier de demande empirique V62 existent dans la Library. Avant d'appliquer les coefficients aux 18 pilotes, réconcilier exactement les six expositions par GP, les affinités et la table de notes actuelle. Les indicateurs V62 sont de niveaux de preuve différents (télémétrie continue, agrégats, géométrie seule) ; ne pas les convertir arbitrairement en nombres d'événements. Les deux circuits allemands historiques ne disposent pas de télémétrie V62.
 - Point d'architecture important : V117 construit actuellement les 18 objets voiture une seule fois puis les réutilise pour les 18 plans. Son champ `base_lap_time_s` est donc par pilote, pas par couple pilote/GP. Le raccordement du chrono doit produire une base distincte par GP (adaptateur versionné ou clonage contrôlé des voitures par manche), sans réutiliser le chrono d'un circuit sur les 17 autres.
 - Ne pas déclarer la saison jouable tant que le payload complet est généré sans import JSON manuel et que le parcours essais libres → Q1 → Q2 → grille → course → classement est testé sur les 18 pilotes et les 18 GP. Q3 reste interdit.
+
+
+## Vérification de divergence et précision sur main — 27 décembre 2026
+
+- SHA `main` vérifié : `1df086f7b389a3b3a19b50ef3e80e5cf5c5dd6f1`. Ce SHA inclut la fusion antérieure de la PR #149 (V286) à 13h16 UTC ; cette fusion ne fait pas partie des opérations de la présente consolidation.
+- Tête de consolidation : `9154d4131f3780c683a9ee028b0ac739223cbc85`.
+- Comparaison actuelle : consolidation **266 commits en avance et 19 en retard**, 92 fichiers différents ; branches divergentes. Ne pas fusionner directement et ne pas déclarer Render à jour. Réconcilier d'abord les 19 commits de retard et vérifier les conflits.
+- Dernier run V86 complet sur le dernier changement de code : [52143698374](https://github.com/arnorafter/jeu-f1/actions/runs/52143698374), **627 passed, 1 skipped, 117 sous-tests passed**. Les deux commits suivants ne touchent qu'aux fichiers de suivi.
+- Aucun merge de la branche de consolidation vers `main` n'a été effectué pendant ce cycle.
