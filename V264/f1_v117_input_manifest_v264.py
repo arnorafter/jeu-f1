@@ -10,7 +10,7 @@ from collections import Counter
 from typing import Any
 
 from V114.f1_new_game_setup_v114 import OFFICIAL_GPS, OFFICIAL_TEAMS, load_official_roster_v114
-from V272.official_race_distance_reference_v272 import get_official_race_distance_v272
+from V272.official_race_distance_reference_v272 import get_official_race_distance_v272, calculate_race_fuel_reference_kg_v272
 
 
 _DRIVER_FIELDS = (
@@ -73,6 +73,11 @@ _ROUND_FIELDS = (
         "detail": "Distance publiée pour la dernière course réellement disputée sur ce tracé ; distincte de la longueur géométrique arrondie multipliée par les tours.",
     },
     {
+        "key": "fuel_reference_kg_normal_dry", "label": "Carburant de référence V40 (kg)",
+        "status": "available", "source": "V272 — calcul V40 avec distance officielle, mode Normal et marge de deux tours",
+        "detail": "Référence neutre de dimensionnement uniquement ; la charge réelle de course dépendra du mode moteur, de la météo et des choix de stratégie.",
+    },
+    {
         "key": "air_temp_c", "label": "Température de l'air",
         "status": "requires_dynamic_source", "source": "Météo de course à raccorder",
         "detail": "La température doit venir de la météo de la course, pas d'une valeur fixe inventée.",
@@ -129,6 +134,8 @@ def build_v117_input_manifest_v264() -> dict[str, Any]:
                 field["value"] = reference["race_laps"]
             elif field["key"] == "race_distance_km":
                 field["value"] = reference["race_distance_km"]
+            elif field["key"] == "fuel_reference_kg_normal_dry":
+                field["value"] = calculate_race_fuel_reference_kg_v272(gp)["fuel_reference_kg"]
         rounds.append({"gp": gp, "fields": fields})
     counts = Counter(
         field["status"]
