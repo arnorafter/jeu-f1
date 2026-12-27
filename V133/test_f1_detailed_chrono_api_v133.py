@@ -30,7 +30,7 @@ class V133DetailedChronoApiTests(unittest.TestCase):
         pending = {row["gp"] for row in payload["results"] if not row["base_chrono_available"]}
         self.assertEqual(pending, set())
         anchors = {row["gp"]: row["anchor_source_year"] for row in payload["results"]}
-        self.assertEqual(anchors["Hockenheim"], 2018)
+        self.assertEqual(anchors["Hockenheim"], 2019)
         self.assertEqual(anchors["Nürburgring"], 2020)
 
     def test_gp_filter_returns_all_six_teams_and_portion_detail(self):
@@ -50,7 +50,7 @@ class V133DetailedChronoApiTests(unittest.TestCase):
         self.assertEqual(len(payload["results"]), 6)
         self.assertEqual(payload["base"]["portion_count"], 74)
         self.assertIsNotNone(payload["base"]["base_chrono_s"])
-        self.assertEqual(payload["base"]["anchor_source_year"], 2018)
+        self.assertEqual(payload["base"]["anchor_source_year"], 2019)
         self.assertEqual(payload["base"]["anchor_session"], "Q2")
         self.assertTrue(all(row["chrono_after_car_s"] is not None for row in payload["results"]))
 
