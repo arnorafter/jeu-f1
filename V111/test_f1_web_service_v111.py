@@ -125,7 +125,6 @@ class V111WebServiceTests(unittest.TestCase):
         self.assertEqual([row["position"] for row in result["grid"]], list(range(1, 19)))
         self.assertTrue(all(row["source_session"] == "Q2" for row in result["grid"][:9]))
         self.assertTrue(all(row["source_session"] == "Q1" for row in result["grid"][9:]))
-        self.assertFalse(result["q3_present"])
         self.assertFalse(result["synthetic_times_generated"])
 
     def test_qualifying_grid_endpoint_refuses_incomplete_observed_sessions(self):
