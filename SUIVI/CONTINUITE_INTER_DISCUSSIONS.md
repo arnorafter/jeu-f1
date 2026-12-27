@@ -1508,3 +1508,15 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Renforcement du workflow V86 : ajout explicite du dossier V271 au `PYTHONPATH` et exécution de `V271/test_race_distance_reference_v271.py` dans la régression intégrée, afin que les nouveaux tests de géométrie soient réellement exécutés.
 - Les tests locaux ne sont pas disponibles dans cette session. Le résultat attendu doit être confirmé par une nouvelle exécution GitHub Actions sur le commit V272 ; aucune réussite n'est anticipée.
 - Avancement global maintenu à 81 %, delta 0 : correction de robustesse et branchement du test, sans nouvelle fonctionnalité de gameplay. Aucun merge, déploiement, service payant, facturation ou dépense.
+
+
+## V273 — audit des distances historiques 2024 — 27 décembre 2026
+
+- Branche `feature/v273-historical-distance-audit`, créée depuis la tête V272 publiée ; aucun changement de `main`.
+- Relecture du contrat V117, du référentiel géométrique V271, de l'archive V123 et de sa politique `historical_reference_only`.
+- Constat : l'archive OpenF1 2024 contient des observations de tours pour 16 GP sur 18. Hockenheim et Nürburgring n'ont pas de référence 2024. V123 interdit explicitement à ces données historiques de remplacer les distances de course, les charges de carburant et les règles validées.
+- Nouvelle brique V273 : audit des 18 GP qui met en regard longueur géométrique V271, nombre de tours observé en 2024 et distance historique implicite. Les nombres de tours et distances du jeu restent `null` pour les 18 GP ; aucune observation n'est transformée en règle de jeu.
+- Tests unitaires V273 ajoutés pour la couverture 18/16/2, la cohérence du calcul historique, les deux circuits allemands et le refus de sources invalides. Workflow V86 étendu pour exécuter ce test.
+- Cette étape prépare la décision de distance ; elle ne prétend pas résoudre la politique de course. Le nombre de tours par GP et la marge de carburant de course restent à valider avant raccordement au moteur V91/V40. Aucun paramètre, résultat historique ou règle sportive n'est modifié.
+- CI V86 à confirmer sur la tête V273 ; aucun succès de test n'est anticipé. Aucun merge, déploiement, service payant, facturation ou dépense.
+- Avancement global maintenu à 81 %, delta 0 : audit de données et garde-fous, pas encore fonctionnalité de course validée.
