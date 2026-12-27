@@ -71,6 +71,33 @@ class V275PerGrandPrixFuelIntegrationTests(unittest.TestCase):
                 entry.fuel_before_kg - entry.fuel_after_kg, expected, places=6,
             )
 
+    def test_initial_fuel_forecast_includes_safety_car_reduction(self):
+        from f1_integrated_race_engine_v91 import _expected_fuel_burn
+        from V274.race_fuel_planner_v274 import plan_explicit_race_fuel_v274
+        plan = build_season_plans_with_race_fuel_v275(self._payload())[0]
+        self.assertTrue(plan.config.safety_car_laps)
+        schedule = {
+            lap: "Normal"
+            for lap in range(1, plan.config.race_laps + 1)
+        }
+        forecast = plan_explicit_race_fuel_v274(
+            plan.config, engine_mode_by_lap=schedule, reserve_kg=1.0,
+        )
+        expected = sum(
+            _expected_fuel_burn(
+                plan.config, "Normal",
+                safety_car=lap in plan.config.safety_car_laps,
+            )
+            for lap in range(1, plan.config.race_laps + 1)
+        )
+        green_flag_only = sum(
+            _expected_fuel_burn(plan.config, "Normal")
+            for _ in range(plan.config.race_laps)
+        )
+        self.assertAlmostEqual(forecast["predicted_race_consumption_kg"], expected, places=6)
+        self.assertLess(forecast["predicted_race_consumption_kg"], green_flag_only)
+        self.assertEqual(forecast["safety_car_lap_count"], len(plan.config.safety_car_laps))
+
     def test_rejects_missing_driver_fuel_inputs(self):
         payload = self._payload()
         payload["race_fuel"][0]["reserve_kg_by_driver"].pop(next(iter(payload["race_fuel"][0]["reserve_kg_by_driver"])))
