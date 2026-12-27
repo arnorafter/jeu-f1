@@ -3843,3 +3843,11 @@ Les deux tests V286 ont été corrigés pour ne reconnaître que les séances va
 - L'écran Nouvelle partie affiche maintenant explicitement EL1, EL2 et EL3 dans les choix, réglages, classements, messages d'exécution et synthèses des équipes adverses.
 - La qualification Q1/Q2 reste un registre de temps observés côté serveur ; le simulateur complet et son raccordement à la grille restent à développer. Aucun chrono, nombre de tentatives ou règle d'élimination n'a été inventé.
 - Validation globale après ces corrections : en attente des workflows V86, V235 et V236 déclenchés sur la dernière version de l'écran.
+
+
+## Résultats de validation intermédiaires — 27 décembre 2026
+
+- Workflow dédié V284 : succès après harmonisation des tests de contrat sur les séances EL1, EL2, EL3, Q1 et Q2 (run 52130969042).
+- Workflows V235 et V236 : succès sur la version de l'interface affichant les essais libres EL1, EL2 et EL3 (runs 52131354309 et 52131354246).
+- La régression V86 avait d'abord échoué sur un test historique qui envoyait un ancien libellé d'essais libres ; ce test a été corrigé et un nouveau run global est en cours (52131354269). Ne pas déclarer la régression globale verte avant son résultat final.
+- Les libellés EL1–EL3 ont aussi été harmonisés dans les README V284/V285 et les archives de continuité. Les contrôles documentaires ciblés ne trouvent plus les anciens libellés ni de troisième phase de qualification dans ces fichiers.
