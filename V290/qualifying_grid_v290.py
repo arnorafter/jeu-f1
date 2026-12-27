@@ -13,9 +13,11 @@ Q1_ADVANCERS = 9
 MAX_ATTEMPTS_PER_DRIVER_PER_SESSION = 2
 
 
-def _completed_at(value: Any) -> float:
+def _completed_at(value: Any) -> float | None:
+    if value is None:
+        return None
     if isinstance(value, bool) or not isinstance(value, (int, float)):
-        raise ValueError("V290 every observed attempt requires completed_at_s")
+        raise ValueError("V290 completed_at_s must be finite and non-negative when supplied")
     number = float(value)
     if not math.isfinite(number) or number < 0:
         raise ValueError("V290 completed_at_s must be finite and non-negative")
@@ -44,10 +46,15 @@ def _rank_session(
         lap_time = round(float(attempt["lap_time_s"]), 9)
         candidate = {**attempt, "lap_time_s": lap_time, "completed_at_s": completed_at}
         previous = best.get(driver_id)
-        if previous is None or (lap_time, completed_at) < (
-            previous["lap_time_s"], previous["completed_at_s"]
-        ):
+        if previous is None or lap_time < previous["lap_time_s"]:
             best[driver_id] = candidate
+        elif lap_time == previous["lap_time_s"]:
+            if completed_at is None or previous["completed_at_s"] is None:
+                raise ValueError(
+                    f"V290 {session} equal best attempts for {driver_id} require completed_at_s"
+                )
+            if completed_at < previous["completed_at_s"]:
+                best[driver_id] = candidate
 
     # V286 remains the authoritative validator for session, roster, sectors and lap reconciliation.
     build_qualifying_timing_table_v286(session, driver_ids, attempts)
@@ -65,12 +72,19 @@ def _rank_session(
     for lap_time, tied in by_lap.items():
         if len(tied) > 1:
             achieved = [row["completed_at_s"] for row in tied]
+            if any(value is None for value in achieved):
+                raise ValueError(
+                    f"V290 {session} equal {lap_time:.9f}s laps require completed_at_s for every tied driver"
+                )
             if len(set(achieved)) != len(achieved):
                 raise ValueError(
                     f"V290 {session} cannot resolve equal {lap_time:.9f}s laps: "
                     "completion timestamps are identical"
                 )
-    return sorted(ranked, key=lambda row: (row["lap_time_s"], row["completed_at_s"]))
+    return sorted(ranked, key=lambda row: (
+        row["lap_time_s"],
+        row["completed_at_s"] if row["completed_at_s"] is not None else 0.0,
+    ))
 
 
 def build_qualifying_session_table_v290(
