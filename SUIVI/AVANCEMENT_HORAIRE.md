@@ -3673,3 +3673,11 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Déclenchement sur les modifications des composants concernés et exécution manuelle possible.
 - Ce workflow ciblé complète, sans remplacer, la régression globale V86.
 - La livraison reste en PR #152, branche dédiée ; aucun changement sur `main` ni fusion automatique.
+
+
+## Correctif du workflow ciblé V265 — 27 décembre 2026
+
+- Premier run isolé V265 en échec : 16 tests réussis, 1 échec préexistant de préflight V114 causé par l'absence du module historique `f1_driver_ai_v51.py` dans le runner minimal.
+- Aucun échec relevé dans les tests propres V265 ; la dépendance manquante provenait du montage incomplet du runtime historique dans le nouveau workflow.
+- Correctif : le workflow V265 restaure désormais les modules depuis l'archive source versionnée, vérifie l'intégrité de l'archive et recopie le roster officiel, comme le workflow V86 de référence.
+- Le run ciblé suivant doit confirmer la correction ; aucune fusion avant son résultat vert.
