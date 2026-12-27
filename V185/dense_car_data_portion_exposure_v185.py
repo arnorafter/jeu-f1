@@ -44,15 +44,27 @@ def _read_gps(path: Path):
 def _read_car_data(path: Path):
     with gzip.open(path, "rt", newline="", encoding="utf-8") as handle:
         rows = list(csv.DictReader(handle))
-    samples = [{
+    raw = [{
         "driver_number": int(row["driver_number"]), "timestamp_s": _timestamp(row["date"]),
         "brake": float(row["brake"]), "throttle": float(row["throttle"]), "speed": float(row["speed"]),
     } for row in rows]
-    if any(b["timestamp_s"] <= a["timestamp_s"] for a, b in zip(samples, samples[1:])):
+    if any(b["timestamp_s"] <= a["timestamp_s"] for a, b in zip(raw, raw[1:])):
         raise ValueError(f"car_data timestamps are not strictly increasing: {path}")
-    if len({row["driver_number"] for row in samples}) != 1:
+    if len({row["driver_number"] for row in raw}) != 1:
         raise ValueError(f"car_data lap mixes driver identities: {path}")
-    return samples
+    valid, invalid = [], []
+    for row in raw:
+        values = (row["brake"], row["throttle"], row["speed"])
+        if not all(math.isfinite(value) for value in values):
+            invalid.append(row)
+        elif not (0 <= row["brake"] <= 100 and 0 <= row["throttle"] <= 100 and row["speed"] >= 0):
+            # Preserve the raw reading in diagnostics; never clamp or reinterpret it.
+            invalid.append(row)
+        else:
+            valid.append(row)
+    if len(valid) < 2:
+        raise ValueError(f"Too few in-range car_data samples after quality filtering: {path}")
+    return valid, invalid, raw[0]["timestamp_s"], raw[-1]["timestamp_s"], len(raw)
 
 def _kabsch(source: np.ndarray, target: np.ndarray):
     source_center, target_center = source.mean(axis=0), target.mean(axis=0)
@@ -169,7 +181,7 @@ def build_dense_car_data_portion_exposure_v185(raw_root: Path = RAW_ROOT) -> dic
         lap_reports = []
         for lap_dir in lap_dirs:
             gps_points, gps_times = _read_gps(lap_dir / "location.csv.gz")
-            car_samples = _read_car_data(lap_dir / "car_data.csv.gz")
+            car_samples, invalid_samples, raw_start_s, raw_end_s, raw_sample_count = _read_car_data(lap_dir / "car_data.csv.gz")
             alignment, align_metrics = _rigid_alignment(gps_points, track_points)
             exposure = map_car_data_exposure_to_portions_v145(
                 track_points=[tuple(x) for x in track_points],
@@ -178,9 +190,10 @@ def build_dense_car_data_portion_exposure_v185(raw_root: Path = RAW_ROOT) -> dic
                 portions=portions, car_data_samples=car_samples,
                 max_sample_gap_s=0.75, max_gps_interpolation_gap_s=0.75,
             )
-            total_car_elapsed = car_samples[-1]["timestamp_s"] - car_samples[0]["timestamp_s"]
+            total_car_elapsed = raw_end_s - raw_start_s
+            boundary_excluded_s = max(0.0, car_samples[0]["timestamp_s"] - raw_start_s) + max(0.0, raw_end_s - car_samples[-1]["timestamp_s"])
             allocated = float(exposure["allocated_elapsed_s"])
-            excluded = float(exposure["excluded_interval_s"])
+            excluded = float(exposure["excluded_interval_s"]) + boundary_excluded_s
             if not math.isclose(allocated + excluded, total_car_elapsed, rel_tol=1e-9, abs_tol=1e-6):
                 raise ArithmeticError(f"V185 elapsed-time accounting failed for {lap_dir}")
             coverage = 100.0 * allocated / total_car_elapsed if total_car_elapsed else 0.0
@@ -188,7 +201,7 @@ def build_dense_car_data_portion_exposure_v185(raw_root: Path = RAW_ROOT) -> dic
                 raise ArithmeticError(f"V145 failed its internal conservation check for {lap_dir}")
             lap_reports.append({
                 "driver_number": exposure["driver_number"], "lap_ref": lap_dir.name,
-                "car_data_samples": exposure["car_data_sample_count"], "gps_samples": len(gps_points),
+                "car_data_samples": raw_sample_count, "valid_car_data_samples": exposure["car_data_sample_count"], "invalid_pedal_sample_count": len(invalid_samples), "invalid_pedal_samples": [{"timestamp_s": round(row["timestamp_s"], 3), "brake": row["brake"], "throttle": row["throttle"], "speed": row["speed"]} for row in invalid_samples], "gps_samples": len(gps_points),
                 "official_elapsed_car_data_s": round(total_car_elapsed, 3),
                 "allocated_elapsed_s": round(allocated, 3), "excluded_interval_s": round(excluded, 3),
                 "excluded_interval_count": exposure["excluded_interval_count"],
@@ -225,7 +238,7 @@ def build_dense_car_data_portion_exposure_v185(raw_root: Path = RAW_ROOT) -> dic
         "version": "V185", "scope": "dense_real_car_data_gps_to_v132_portion_exposure_research_only",
         "sources": {"raw_telemetry": "V180.1 exact V140 dry references; run 52168314566", "geometry": "V132 1,350 detailed portions + V141 TUMFTM centerlines", "exposure_mapper": "V145 with V271.3 GPS dropout guard"},
         "method": {"alignment": "rigid 2D rotation + translation only; scale fixed to 1.0; no mirroring", "gps_coordinate_scale_to_meters": 0.1, "max_sample_gap_s": 0.75, "max_gps_interpolation_gap_s": 0.75, "effective_coverage_gate_pct": MIN_EFFECTIVE_COVERAGE_PCT, "time_allocation": "car_data intervals split by projected physical track distance across V132 portions"},
-        "summary": {"circuits_processed": len(results), "selected_laps_processed": total_laps, "laps_passing_94pct_effective_coverage": sum(row["laps_passing_94pct_effective_coverage"] for row in results), "circuits_ready_for_portion_profile_review": sum(row["dense_mapping_status"] == "ready_for_portion_profile_review" for row in results), "total_v132_portions_across_candidates": sum(row["portion_count"] for row in results)},
+        "summary": {"circuits_processed": len(results), "selected_laps_processed": total_laps, "invalid_pedal_samples_excluded": sum(lap["invalid_pedal_sample_count"] for circuit in results for lap in circuit["laps"]), "laps_passing_94pct_effective_coverage": sum(row["laps_passing_94pct_effective_coverage"] for row in results), "circuits_ready_for_portion_profile_review": sum(row["dense_mapping_status"] == "ready_for_portion_profile_review" for row in results), "total_v132_portions_across_candidates": sum(row["portion_count"] for row in results)},
         "circuits": results,
         "governance": {"production_chronos_modified": False, "v132_provisional_speeds_replaced": False, "production_coefficients_modified": False, "driver_scores_used": False, "sporting_rules_modified": False, "game_simulation_started": False},
     }
