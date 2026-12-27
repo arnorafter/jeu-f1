@@ -3723,3 +3723,13 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Référentiel V130, tests V130/V131/V132/V133/V111, documentation et affichage Nouvelle partie alignés sur l'ancre Q2 2019. Les six écuries sont toujours calculées sur les deux circuits ; aucune règle, coefficient ou valeur pilote n'est modifié.
 - La régression V86 sur le commit précédent 2c7a10d5ad687ad40f997e8ee68fa6de8e7140af est verte : 516 tests passés, 1 ignoré, 8 sous-tests réussis. Le nouveau commit V270.1 doit repasser la CI après la correction de l'ancre.
 - PR #153 reste ouverte, en brouillon et non fusionnée. Main inchangée. Avancement global maintenu à 76 % jusqu'à validation CI de V270.1 et à la poursuite de la calibration physique des portions.
+
+
+## Validation finale V270.1 — 27 décembre 2026, 20h13
+
+- Tête testée : b6d1aff230944e41e586d69ed7b1ee264f42ba3b.
+- GitHub Actions V86 : succès, run 52164929776. Régression intégrée : 516 tests passés, 1 ignoré, 8 sous-tests passés ; audit V198 exécuté et artefact téléversé avec succès.
+- GitHub Actions V235 : succès, run 52164923470. V236 : succès, run 52164923438.
+- La suite vérifie le référentiel de 18 ancres, les deux provenances Q2 allemandes, les 18 ventilations en quatre catégories, les 108 cellules voiture, les API V131/V133 et le rendu Nouvelle partie.
+- Hockenheim : Q2 2019 72,149 s, base parfaite 71,149 s. Nürburgring : Q2 2020 85,390 s, base parfaite 84,390 s. Les 18 circuits sont calculables ; aucun chrono allemand n'est en attente.
+- PR #153 reste ouverte, en brouillon, non fusionnée. Main inchangée. Avancement global maintenu à 76 % : les chronos par portions reposent encore sur la répartition provisoire V132 et la calibration physique générale reste à valider.
