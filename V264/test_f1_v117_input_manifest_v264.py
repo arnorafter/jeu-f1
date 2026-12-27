@@ -59,6 +59,16 @@ class V117InputManifestV264Tests(unittest.TestCase):
         self.assertEqual(field["status"], "requires_dynamic_policy")
         self.assertIn("dynamique", field["detail"])
 
+    def test_calendar_keeps_all_18_validated_grands_prix_in_official_order(self):
+        from V114.f1_new_game_setup_v114 import OFFICIAL_GPS
+
+        manifest = build_v117_input_manifest_v264()
+        self.assertEqual(len(OFFICIAL_GPS), 18)
+        self.assertEqual([round_item["gp"] for round_item in manifest["rounds"]], list(OFFICIAL_GPS))
+        self.assertIn("Hockenheim", OFFICIAL_GPS)
+        self.assertIn("Nürburgring", OFFICIAL_GPS)
+        self.assertEqual(len({round_item["gp"] for round_item in manifest["rounds"]}), 18)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
