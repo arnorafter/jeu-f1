@@ -211,6 +211,17 @@ class F1Handler(SimpleHTTPRequestHandler):
                     payload.get("attempts", []),
                 )
                 result["roster_source"] = "official_V53_roster"
+            elif path == "/api/new-game/qualifying/grid":
+                if not isinstance(payload, dict) or payload.get("schema_version") != 1:
+                    raise ValueError("Unsupported qualifying grid schema")
+                from V288.qualifying_grid_tiebreak_v288 import build_qualifying_grid_v288
+                official_roster = load_official_roster_v114()
+                result = build_qualifying_grid_v288(
+                    payload.get("session"),
+                    [row["driver"] for row in official_roster],
+                    payload.get("attempts", []),
+                )
+                result["roster_source"] = "official_V53_roster"
             elif path == "/api/new-game/ai-practice/plan":
                 if not isinstance(payload, dict) or payload.get("schema_version") != 1:
                     raise ValueError("Unsupported opponent practice plan schema")
