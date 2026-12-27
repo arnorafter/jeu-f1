@@ -3,6 +3,7 @@ import unittest
 
 from V116.f1_simplified_engine_inputs_v116 import load_driver_profiles_v116
 from V117.fixtures_v117 import synthetic_complete_input
+from V261 import live_race_session_v261 as live_session
 from V261.live_race_session_v261 import (
     ask_race_engineer_v261, get_live_race_v261,
     queue_player_command_v261, start_live_race_v261,
@@ -75,11 +76,6 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
         sid = started["session_id"]
 
         try:
-            with self.assertRaisesRegex(ValueError, "decision window"):
-                queue_player_command_v261(sid, {"continue": True})
-            with self.assertRaisesRegex(ValueError, "explicitly true"):
-                queue_player_command_v261(sid, {"continue": False})
-
             deadline = time.time() + 5
             state = get_live_race_v261(sid)
             while not state["waiting_for_player"] and time.time() < deadline:
@@ -87,7 +83,17 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
                 state = get_live_race_v261(sid)
             self.assertTrue(state["waiting_for_player"])
 
-            current_lap = state["current_lap"]
+            session = live_session._SESSIONS[sid]
+            with session.lock:
+                current_lap = session.current_lap
+                session.waiting = False
+            with self.assertRaisesRegex(ValueError, "decision window"):
+                queue_player_command_v261(sid, {"continue": True})
+            with self.assertRaisesRegex(ValueError, "explicitly true"):
+                queue_player_command_v261(sid, {"continue": False})
+            with session.lock:
+                session.waiting = True
+
             accepted = queue_player_command_v261(sid, {"continue": True})
             self.assertTrue(accepted["accepted"])
             self.assertEqual(accepted["applies_on_lap"], current_lap)
