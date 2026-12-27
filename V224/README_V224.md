@@ -1,29 +1,30 @@
-# V224 — contrat d'entrée des 18 voitures
+# V224 — registre descriptif des 18 voitures (outil facultatif)
 
-## Livraison
+## Rôle
 
-V224 relie la grille officielle V114 aux données moteur/châssis figées V120.
-Le contrat produit une fiche traçable pour chacune des 18 voitures : pilote,
-écurie, ses 12 caractéristiques officielles, motoriste, notes moteur/châssis
-et potentiel statique sur chacun des 18 Grands Prix.
+V224 rapproche le roster officiel V114 des caractéristiques statiques moteur
+et châssis gelées V120. Il expose une fiche par voiture : pilote, écurie,
+12 caractéristiques pilote, motoriste, notes moteur/châssis et potentiel
+statique sur chacun des 18 Grands Prix.
 
-## Séparation essentielle
+Ce registre est un outil de traçabilité et de recherche. **Il ne constitue pas
+un prérequis du jeu de gestion, du moteur V101, de la course interactive V261
+ou du lanceur de saison V276.** Aucun de ces parcours ne doit être verrouillé
+par l'absence des champs physiques V161.
+
+## Séparation des données
 
 Le potentiel statique V120 exprime un gain ou une perte de temps par tour
 calculé à partir du classeur approuvé. Ce n'est pas une accélération, une force
-de freinage ou une vitesse maximale.
+de freinage ou une vitesse maximale. V224 ne convertit aucune note en grandeur
+physique et ne crée aucun objet dynamique V161.
 
-V224 ne transforme donc aucune note en grandeur physique. Les trois entrées
-requises par V161 restent explicitement absentes :
-- accélération maximale (m/s²) ;
-- décélération maximale au freinage (m/s²) ;
-- vitesse maximale (km/h).
+Les champs physiques absents restent explicitement absents dans ce registre.
+Cette absence interdit uniquement de prétendre disposer d'une calibration
+physique V161 certifiée ; elle n'interdit pas la simulation de gestion fondée
+sur les paramètres et coefficients déjà approuvés.
 
-Chaque voiture porte le statut
-`NOT_READY_MISSING_PHYSICAL_CALIBRATION` et aucun objet dynamique V161
-n'est fabriqué.
-
-## Contrôles
+## Contrôles conservés
 
 - 18 voitures, 6 écuries, 3 pilotes par écurie.
 - 12 caractéristiques pilote conservées par voiture.
