@@ -1,8 +1,9 @@
 """V264 — field-level inventory for the strict V117 season input contract.
 
-This module describes required inputs and their source status. It deliberately
-does not fabricate lap times, fuel loads, race distances, weather, pit plans,
-or crew ratings.
+This module describes required inputs and their source status. Race laps and
+published distances come from V272; race fuel is auto-calculated by V279/V280.
+It deliberately does not fabricate base lap times, weather, pit plans, pit-lane
+losses, or crew ratings.
 """
 from __future__ import annotations
 
