@@ -1489,3 +1489,11 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Commits : `61a2ac47679a298fbbcebbca6455bd34ff41eb9d` (interface), `073619ea9aba94ef0fe448d5bb6f227c97581d5e` (test).
 - GitHub Actions déclenchées sur le commit interface `61a2ac4` : V86 runs [52041135508](https://github.com/arnorafter/jeu-f1/actions/runs/52041135508) et [52041131597](https://github.com/arnorafter/jeu-f1/actions/runs/52041131597), V235 runs [52041135504](https://github.com/arnorafter/jeu-f1/actions/runs/52041131504) et [52041131593](https://github.com/arnorafter/jeu-f1/actions/runs/52041131593), V236 runs [52041135509](https://github.com/arnorafter/jeu-f1/actions/runs/52041135509) et [52041131588](https://github.com/arnorafter/jeu-f1/actions/runs/52041131588). Ils étaient encore en file d'attente au dernier contrôle ; aucune réussite n'est revendiquée.
 - Avancement global maintenu à 81 %, delta +0 pt : correctif de fiabilité d'affichage, pas une fonctionnalité de gameplay supplémentaire. Aucun déploiement, service payant ou dépense.
+
+
+### V268 — état des contrôles après publication — 27 décembre 2026, 02h57 Europe/Paris
+
+- Sur le commit interface `61a2ac47679a298fbbcebbca6455bd34ff41eb9d`, V235 run [52041135504](https://github.com/arnorafter/jeu-f1/actions/runs/52041135504) et V236 run [52041135509](https://github.com/arnorafter/jeu-f1/actions/runs/52041135509) sont terminés `success`.
+- Les deux exécutions V86 [52041135508](https://github.com/arnorafter/jeu-f1/actions/runs/52041135508) et [52041131597](https://github.com/arnorafter/jeu-f1/actions/runs/52041131597) étaient encore `in_progress` au dernier contrôle ; les tests d'intégration V268 ne sont donc pas encore déclarés réussis.
+- Le test V268 a été publié dans le commit `073619ea9aba94ef0fe448d5bb6f227c97581d5e`. Les exécutions V86 visibles ci-dessus pointent sur le commit interface précédent ; une vérification CI de la tête finale est encore nécessaire.
+- PR #131 reste ouverte et non fusionnée. `main` n'a pas bougé. Aucun déploiement ni dépense.
