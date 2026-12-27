@@ -3627,3 +3627,17 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Workflows V235 et V236 réussis.
 - Le simulateur est relié au moteur physique pour les circuits disposant d'une ancre approuvée et les pneus slicks par temps sec. Les limites Hockenheim/Nürburgring, pluie/intermédiaires, ravitaillement et rythme brut pilote restent explicitement bloquées/non calibrées.
 - PR n°131 ouverte pour revue ; aucune fusion ni mise en production.
+
+
+## Livraison additive V268 — prévalidation atomique des trois séances d'essais — 27 décembre 2026, 02h00 Europe/Paris
+
+- Branche : `feature/v267-physical-free-practice-simulation`, PR [#131](https://github.com/arnorafter/jeu-f1/pull/131), empilée sur V266.
+- Contrôle de reprise : `main` reste au commit `15bdc4fe950050c7b6a9a05c01a831fa513533d3`. La branche V267 est la branche de travail active de la PR #131 ; aucun changement de `main` n'a été effectué.
+- Problème corrigé : l'interface validait les choix via V266, qui accepte les pneus intermédiaires/pluie, puis lançait les séances l'une après l'autre. Si une séance ultérieure utilisait un pneu non pris en charge par V40/V41, ou si le GP était Hockenheim/Nürburgring sans ancre approuvée, les séances précédentes pouvaient déjà avoir été simulées et affichées avant l'erreur.
+- V268 ajoute un contrôle préalable de l'ensemble des trois choix avant le premier appel au moteur. Tout le week-end est refusé d'un seul bloc si une séance utilise intermédiaire/pluie ou si le circuit n'a pas d'ancre approuvée. Le message précise qu'aucun classement partiel n'a été calculé.
+- Un test d'intégration HTTP vérifie l'ordre du garde-fou, de la validation V266 et du premier appel à la simulation, ainsi que le message d'absence de classement partiel.
+- Fichiers modifiés : `V113/new_game.html`, `V267/test_free_practice_simulator_v267.py`. Versions antérieures V266/V267 et règles sportives inchangées.
+- Commits : [65be37a](https://github.com/arnorafter/jeu-f1/commit/65be37a18d3a203cee1a85d26006dc05bbf3e48f) (prévalidation UI), [5b9dbf6](https://github.com/arnorafter/jeu-f1/commit/5b9dbf69f6e5b60936835fe2030430760830b186) (test de non-régression).
+- Tests : ajout du test d'intégration ; aucune exécution locale n'est revendiquée. CI GitHub déclenchée par le push, résultat à confirmer.
+- Aucun merge, déploiement, service payant ou dépense effectués.
+- Avancement global maintenu à 81 %, delta +0 pt : ce correctif évite un état partiel trompeur mais ne clôt pas à lui seul un bloc fonctionnel.
