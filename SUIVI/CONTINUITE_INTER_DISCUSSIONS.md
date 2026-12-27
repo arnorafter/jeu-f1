@@ -1592,3 +1592,22 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - V267 transmet les temps S1/S2/S3 et cumuls du meilleur tour de FP1–FP3 à la classification V266 ; la table V113 les affiche. Une API `/api/new-game/qualifying/sector-time` applique la caractéristique pilote à Q1/Q2 et répartit le delta proportionnellement. Le simulateur complet des séances Q1/Q2 et leur raccordement à la grille ne sont pas encore développés.
 - Les chronos de base de Hockenheim et Nürburgring restent bloqués faute d'ancre approuvée ; la géométrie des 18 circuits est néanmoins couverte par le répartiteur sectoriel.
 - Aucun changement des autres coefficients, paramètres de voiture, règles sportives ou résultats historiques. Aucun merge, déploiement, service payant ou dépense.
+
+
+## Continuité — V286 registre des tentatives de qualification — 27 décembre 2026
+
+- Branche additive : `feature/v286-observed-qualifying-ledger`, créée depuis la tête actuelle de `feature/v276-race-fuel-season-launcher`. Ne pas confondre avec l'ancienne branche V285 déjà fusionnée dans V276 ; aucune réécriture de branche n'a été effectuée.
+- V286 consomme exclusivement les tentatives Q1/Q2/Q3 déjà observées. Le roster doit contenir exactement 18 identifiants explicites et uniques. Chaque tentative doit contenir un identifiant unique, un chrono positif et trois secteurs positifs dont la somme réconcilie le tour à 0,002 s près.
+- Une seule meilleure tentative observée est retenue par pilote. Les pilotes sans tentative restent sans position ni chrono. L'égalité chronométrique est triée par identifiant uniquement pour stabiliser l'affichage ; ce n'est pas un départage sportif.
+- V286 ne définit aucune élimination, aucun nombre de tours autorisés et ne génère aucun temps. Les règles sportives manquantes doivent être validées avant tout simulateur complet Q1/Q2.
+- Fichiers : `V286/qualifying_attempt_ledger_v286.py`, `V286/test_qualifying_attempt_ledger_v286.py`, `V286/README_V286.md`, workflow `.github/workflows/v286-qualifying-attempt-ledger.yml`.
+- CI V86 et V284/V285 sur la tête V285 précédente : verts (runs #52112709207 et #52112709091). La CI V286 doit être vérifiée sur cette nouvelle tête.
+- `main` reste distinct et n'a pas été modifiée. Aucune ancienne version ni règle validée n'est remplacée.
+
+
+### Contrôle CI V286 — 27 décembre 2026, 14h08
+
+- Branche `feature/v286-observed-qualifying-ledger`, PR #149 (brouillon) vers `feature/v276-race-fuel-season-launcher`.
+- Tests dédiés V286 : **success**, run [52113210762](https://github.com/arnorafter/jeu-f1/actions/runs/52113210762), tête de code/test `f6fa67e0d0933272038a404eb94ce0ac1f6559da`.
+- Régression générale V86 sur cette tête : runs [52113210770](https://github.com/arnorafter/jeu-f1/actions/runs/52113210770) et [52113206452](https://github.com/arnorafter/jeu-f1/actions/runs/52113206452) encore en cours au relevé ; ne pas annoncer de succès avant leur conclusion.
+- Aucun merge, déploiement, coût ou changement de règles. `main` n'a pas été modifiée.
