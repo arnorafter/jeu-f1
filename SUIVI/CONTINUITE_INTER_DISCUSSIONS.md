@@ -1624,3 +1624,15 @@ Aucun changement aux règles sportives ou à la physique. Avancement global cert
 - V184 : la source TUMFTM alternative Zandvoort est bien mieux alignée (RMSE max 4,355 m) mais sa longueur diffère de +1,35 %, donc statut conditionnel et pas de promotion.
 - V86 [run 52170238691](https://github.com/arnorafter/jeu-f1/actions/runs/52170238691) sur fb2dbd289051ed86e065c0dd9d0b2ea76fab0d32 : succès, 555 passed, 1 skipped, 20 subtests passed. Tous les nouveaux tests provenance, qualité, géométrie et matrice passent ; V198 et upload d'artefact réussis.
 - Les résultats antérieurs V181/V182/V183 restent append-only ; V183.1 est la matrice à utiliser. Pas de modification des chronos ou coefficients de production. Avancement 76 %, delta +0 pt ; prochaine étape : mapping dense car_data/GPS sur les 10 candidats.
+
+
+## Continuité — 27 décembre 2026 — V185 dense mapping validé
+
+- V185 a exécuté le mapping dense car_data/GPS sur les 10 candidats V183.1, en utilisant les 60 tours exacts V140, les 740 portions V132, les centerlines V141 et le mapper V145 avec garde V271.3. Alignement rigide rotation+translation, échelle fixe 1.0, aucun miroir.
+- Résultat : 10 circuits, 60 tours ; 60/60 dépassent 94 % de couverture temporelle effective ; les 10 passent l'alignement rigide. 740 portions agrégées : 717 avec données sur 6/6 tours, 23 sur 5/6, aucune sous 5/6.
+- Conservation vérifiée sur chaque tour : temps alloué + temps explicitement exclu = durée car_data source. Un échantillon pédale hors plage Canada/pilote 63/tour 19 (frein=104, accélérateur=104) a été mis en quarantaine sans écrêtage ni réinterprétation.
+- Points à revoir avant calibration : projection maximale Australie 28,507 m, Espagne 42,789 m ; 23 portions sont sur 5/6 tours. Ces écarts sont explicitement signalés et ne sont pas masqués par le RMSE global.
+- Rapport complet 2,64 MB téléversé en artefact V86 [run 52172542233](https://github.com/arnorafter/jeu-f1/actions/runs/52172542233), artefact 18001611357 ; résumé compact versionné dans V185/dense_car_data_portion_exposure_v185_summary.json.
+- V86 : **561 tests passés, 1 ignoré, 20 sous-tests passés** ; V198 GPS audit et téléversement réussis.
+- Livraison majeure validée : avancement global 81 %, delta +5 points. Cela clôt le mapping dense sur les 10 candidats, pas la calibration de production. Aucun chrono, vitesse provisoire V132, coefficient, note pilote ou règle sportive modifié.
+- Suite : analyser les projections extrêmes en Australie/Espagne, examiner les 23 portions 5/6, comparer les distributions par pilote, puis décider si une calibration physique est suffisamment étayée. PR #153 reste en brouillon/non fusionnée ; main inchangée.
