@@ -21,11 +21,12 @@ class V117InputManifestV264Tests(unittest.TestCase):
             self.assertTrue(driver["team"])
             self.assertTrue(all("value" not in field for field in driver["fields"]))
         for gp in manifest["rounds"]:
-            self.assertEqual(len(gp["fields"]), 11)
+            self.assertEqual(len(gp["fields"]), 12)
             self.assertTrue(gp["gp"])
             self.assertEqual(next(field["value"] for field in gp["fields"] if field["key"] == "race_laps"), {"Abu Dhabi": 58, "Mexico": 71, "Canada": 70, "Brazil": 71, "Australia": 58, "Silverstone": 52, "Monza": 53, "Imola": 63, "Espagne": 66, "Autriche": 71, "Hockenheim": 67, "Nürburgring": 60, "Zandvoort": 72, "Japon": 53, "Belgique": 44, "Bahreïn": 57, "États-Unis": 56, "Chine": 56}[gp["gp"]])
             self.assertGreater(next(field["value"] for field in gp["fields"] if field["key"] == "race_distance_km"), 0)
             self.assertGreater(next(field["value"] for field in gp["fields"] if field["key"] == "circuit_length_official_km"), 0)
+            self.assertGreater(next(field["value"] for field in gp["fields"] if field["key"] == "fuel_reference_kg_normal_dry"), 0)
             self.assertTrue(all("value" not in field for field in gp["fields"] if field["key"] not in ("race_laps", "race_distance_km", "circuit_length_official_km")))
 
     def test_race_fuel_remains_blocked_and_is_not_confused_with_practice_fuel(self):
