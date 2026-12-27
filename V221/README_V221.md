@@ -18,3 +18,8 @@ V221 enveloppe V161 sans modifier son code historique. Il refuse toute durée no
 ## Tests
 
 Tests dédiés : horizon exact, horizon tronqué, pas supérieur à la borne V161, durée non positive, booléen interdit et grille incomplète.
+
+
+## Intégration dans la consolidation
+
+V221 est maintenant inclus dans la régression V86 de la branche feature/v276-race-fuel-season-launcher. Le contrat s'applique au point de génération des runs V161 : il refuse toute durée non multiple du pas de temps et vérifie l'horloge finale ainsi que les 18 véhicules. V214 continue de recevoir un MotionRun déjà construit ; il ne fabrique pas lui-même les trajectoires. Aucun paramètre physique ou sportif n'est modifié.
