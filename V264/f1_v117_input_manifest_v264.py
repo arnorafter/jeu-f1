@@ -10,6 +10,8 @@ from collections import Counter
 from typing import Any
 
 from V114.f1_new_game_setup_v114 import OFFICIAL_GPS, OFFICIAL_TEAMS, load_official_roster_v114
+from V115.f1_simplified_circuit_geometry_v115 import load_simplified_circuit_geometry_v115
+from V272.official_race_distance_reference_v272 import get_official_race_distance_v272
 
 
 _DRIVER_FIELDS = (
@@ -58,8 +60,8 @@ _ROUND_FIELDS = (
     },
     {
         "key": "race_laps", "label": "Nombre de tours",
-        "status": "missing_approved_source", "source": "Format de course validé, table par circuit à intégrer",
-        "detail": "Le format autour de 70 tours est connu, mais le nombre exact par circuit n'est pas encore fourni au générateur.",
+        "status": "available", "source": "V272 — dernière édition réelle de F1 disputée sur chaque tracé",
+        "detail": "Nombre de tours par GP repris du référentiel officiel V272 ; la distance publiée et l’année de référence sont conservées séparément.",
     },
     {
         "key": "air_temp_c", "label": "Température de l'air",
@@ -107,10 +109,27 @@ def build_v117_input_manifest_v264() -> dict[str, Any]:
          "fields": [dict(field) for field in _DRIVER_FIELDS]}
         for row in roster
     ]
-    rounds = [
-        {"gp": gp, "fields": [dict(field) for field in _ROUND_FIELDS]}
-        for gp in OFFICIAL_GPS
-    ]
+    geometry = load_simplified_circuit_geometry_v115()
+    geometry_by_gp = {item["gp"]: item for item in geometry}
+    if set(geometry_by_gp) != set(OFFICIAL_GPS):
+        raise ValueError("V264 V115 geometry must cover the official 18-GP calendar exactly")
+
+    rounds = []
+    for gp in OFFICIAL_GPS:
+        fields = [dict(field) for field in _ROUND_FIELDS]
+        lap_length = next(field for field in fields if field["key"] == "lap_length_km")
+        lap_length["value"] = geometry_by_gp[gp]["lap_length_km"]
+        lap_length["value_unit"] = "km"
+        lap_length["value_scope"] = "geometry_only_not_race_calibration"
+        official_distance = get_official_race_distance_v272(gp)
+        laps_field = next(field for field in fields if field["key"] == "race_laps")
+        laps_field["value"] = official_distance["race_laps"]
+        laps_field["value_unit"] = "laps"
+        laps_field["reference_race_distance_km"] = official_distance["race_distance_km"]
+        laps_field["reference_year"] = official_distance["reference_year"]
+        laps_field["source_url"] = official_distance["source_url"]
+        laps_field["source_policy"] = official_distance["source_policy"]
+        rounds.append({"gp": gp, "fields": fields})
     counts = Counter(
         field["status"]
         for group in drivers + rounds
