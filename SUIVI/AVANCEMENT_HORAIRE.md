@@ -3616,3 +3616,13 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Le test de route vérifie la présence du bouton, son libellé et le branchement vers `command({continue:true})`. CI à vérifier sur la tête après les commits de suivi.
 - Limite : ceci ne réalise pas encore les commandes physiques STOP/RELEASE au box ; cela rend simplement accessible dans l'interface la reprise de la boucle déjà implémentée.
 - Avancement global : inchangé, delta +0 pt ; amélioration d'ergonomie et de contrôle, pas clôture du parcours complet.
+
+
+## Relevé — 27 décembre 2026 — garde-fou API reprise V261
+
+- Code : `queue_player_command_v261` rejette maintenant `continue` si la valeur n'est pas strictement `true`, ou si aucune fenêtre de décision joueur n'est ouverte. Cela empêche les reprises prématurées qui auraient été absorbées avant le prochain tour.
+- Test : nouveau test d'intégration de session réelle. Il contrôle le rejet des commandes invalides, attend l'ouverture d'une fenêtre joueur, envoie la reprise, constate l'avancement du tour et libère la session dans `finally`.
+- Commits : module `22933af8725c3ca6c6f96d9d1c88941bb0f664d1`, test `48e2149a0900935145845397e4d77ad8d96ced7c`, README à venir.
+- Workflow V86 déclenché sur le commit du test : run `52133666511`, en cours au moment du relevé. Ne pas annoncer de réussite avant la conclusion GitHub Actions.
+- Aucun changement des temps, de la physique, des pneus ou des règles sportives. La procédure physique STOP/RELEASE reste non raccordée et n'est pas simulée par cette amélioration.
+- Avancement global : inchangé, delta +0 pt ; correction de robustesse et test d'intégration, sans clôture du parcours stands.
