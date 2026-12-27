@@ -1430,3 +1430,13 @@ Sur `main`, V261 dispose désormais d'un bouton « Valider et continuer » penda
 ## Continuité — 27 décembre 2026 — durcissement reprise V261
 
 `queue_player_command_v261` exige désormais `continue is True` et une fenêtre de décision effectivement ouverte. Le test de session attend cette fenêtre, vérifie le rejet des commandes prématurées et de `false`, puis confirme le passage au tour suivant après reprise. Commits : `22933af8725c3ca6c6f96d9d1c88941bb0f664d1` et `48e2149a0900935145845397e4d77ad8d96ced7c`. CI V86 run `52133666511` à contrôler. La procédure STOP/RELEASE physique n'est pas encore implémentée ; ne pas la présenter comme acquise.
+
+## Continuité — 27 décembre 2026 — raccordement des longueurs V115 au manifeste Nouvelle partie
+
+V264 consomme maintenant les 18 profils géométriques V115 et ajoute à chaque manche la valeur sourcée `lap_length_km`, avec unité et périmètre explicites `geometry_only_not_race_calibration`. L'écran `V113/new_game.html` l'affiche comme valeur géométrique et précise qu'elle n'est pas une distance de course. Les autres champs restent sans valeur si aucune source approuvée ne les fournit. Le payload V117, les nombres de tours, les chronos et les carburants ne changent pas. Tests V264 renforcés pour les 18 valeurs et pour l'absence de valeurs non sourcées.
+
+Commits : code `cd6a0b05e9a3fe2bb9914e61983d763ed86e634e`, test `7f6c00cc20ca943b3e11e2aa085ae9d6f3599763`, UI `becb864ef13f90ec0b74765153a116bf607f847b`, README `f9b3826ba058052945a0bc922e4de37818b72c4f`. CI V235 et V236 vertes sur le commit UI. Le run V86 sur ce commit est encore en cours ; ne pas annoncer la validation complète avant son résultat.
+
+Une régression de test V261 avait été détectée par V86 : la nouvelle assertion supposait à tort que la session n'avait pas déjà ouvert sa fenêtre joueur au retour de `start_live_race_v261`. Le test a été rendu déterministe en ouvrant réellement la fenêtre, puis en contrôlant les deux états sous verrou. Correction du test `4e6bedc035c82984f9b10c6008ad79c83d50796c` ; run V86 `52133929470` en attente/en cours.
+
+Aucun changement aux règles sportives ou à la physique. Avancement global certifié inchangé : 76 %, delta +0 pt.
