@@ -62,3 +62,15 @@ Les publications publiques 2026 consultées décrivent des voitures d'une autre 
 `python -m unittest V229.test_f1_validated_physical_evidence_v229 -v`
 
 Aucune règle sportive, note, pondération, coefficient ou version antérieure n'est modifiée.
+
+
+## V229 — durcissement de la traçabilité documentaire
+
+L'ingestion refuse maintenant explicitement :
+- les références vides ou génériques (`TBD`, `unknown`, `placeholder`, etc.) ;
+- les URL de démonstration/réservées (`example.*`, `.invalid`, localhost) et les schémas non HTTP(S) ;
+- les dates impossibles ou non canoniques (la date doit être un vrai jour calendrier au format exact `YYYY-MM-DD`).
+
+Les références documentaires textuelles restent possibles pour les archives papier ou les documents identifiés par numéro et section. Les tests utilisent une référence fictive descriptive uniquement comme fixture : elle ne constitue pas une preuve technique ni une donnée de production.
+
+Workflow dédié : `.github/workflows/v292-physical-evidence-validation.yml`. Il contrôle le registre des 18 voitures V224 et les garde-fous d'ingestion V229. Il ne valide ni n'injecte de valeur physique de production.
