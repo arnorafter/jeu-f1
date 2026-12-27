@@ -3699,3 +3699,15 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Documentation V264 complétée. Aucun coefficient, règle sportive, chrono, stratégie, charge de carburant ou résultat antérieur modifié.
 - Tests locaux non exécutés dans cet environnement ; le workflow V86 de GitHub Actions doit confirmer le nouveau test.
 - Avancement global conservé à 81 %, delta 0. Aucun merge, déploiement, service payant ou dépense.
+
+
+## V271 — référentiel des longueurs de piste pour les 18 GP — 27 décembre 2026
+
+- Reprise depuis la tête V270 après vérification : main inchangée ; PR #133 et PR #134 non fusionnées ; workflow V86 de V270 terminé avec succès.
+- Lecture des sources V114, V115, V116, V117, V123, V130, V233 et V264. V115 contient déjà 18 longueurs géométriques, dans l'ordre officiel, y compris Hockenheim et Nürburgring.
+- V233 verrouille la présence et l'ordre des 18 manches. V117 exige un nombre de tours explicite (3 à 200), mais V114 précise que la politique de distance et le nombre exact de tours par GP ne sont pas encore définis dans les règles validées.
+- Nouvelle brique V271 : expose le référentiel de longueur par tour issu de V115 et calcule une distance totale uniquement lorsqu'un nombre de tours est explicitement fourni à la fonction. Aucun nombre de tours par circuit n'est prérempli.
+- Inventaire V264 complété avec le champ géométrique disponible et un test garantissant qu'il ne sera pas confondu avec la distance de course.
+- Aucun chrono, coefficient, règle, nombre de tours, résultat de simulation ou donnée historique antérieure n'est modifié. Les 18 GP restent présents.
+- Tests locaux non exécutés dans cet environnement ; le workflow V86 doit confirmer les tests V264 et V271 sur cette branche.
+- Progression globale maintenue à 81 %, delta 0. Aucun merge, déploiement, service payant ou dépense.
