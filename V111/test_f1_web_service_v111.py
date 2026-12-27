@@ -110,6 +110,10 @@ class V111WebServiceTests(unittest.TestCase):
             self.assertIn("Enregistrer ma configuration", html)
             self.assertIn("Benetton", html)
             self.assertIn("api/new-game/roster", html)
+            self.assertIn('id="v117ManifestPanel"', html)
+            self.assertIn('id="v117ManifestSummary"', html)
+            self.assertIn('id="v117ManifestDetails"', html)
+            self.assertIn('fetch("./api/new-game/input-manifest"', html)
             self.assertIn("api/new-game/setup-optima-status", html)
             self.assertIn('id="fpSetupStatus"', html)
             self.assertIn('id="setupOptimaStatus"', html)
@@ -494,6 +498,19 @@ class V111WebServiceTests(unittest.TestCase):
             html = response.read().decode("utf-8")
         self.assertIn("F1 Manager", html)
         self.assertIn('name="viewport"', html)
+
+    def test_v117_input_manifest_endpoint_reports_blockers_without_starting_simulation(self):
+        with urlopen(self.base + "/api/new-game/input-manifest") as response:
+            result = json.load(response)
+        self.assertEqual(result["manifest_version"], "V264")
+        self.assertEqual(result["contract"], "V117")
+        self.assertEqual(result["driver_count"], 18)
+        self.assertEqual(result["team_count"], 6)
+        self.assertEqual(result["grand_prix_count"], 18)
+        self.assertFalse(result["ready_for_simulation"])
+        self.assertFalse(result["simulation_started"])
+        self.assertEqual(result["unresolved_field_instances"], 198)
+        self.assertEqual(result["generation_policy"], "explicit_sources_only_no_unapproved_defaults")
 
 
 if __name__ == "__main__":

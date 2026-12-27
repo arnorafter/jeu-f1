@@ -261,6 +261,12 @@ class F1Handler(SimpleHTTPRequestHandler):
             self.end_headers()
             self.wfile.write(body)
             return
+        if path == "/api/new-game/input-manifest":
+            try:
+                from V264.f1_v117_input_manifest_v264 import build_v117_input_manifest_v264
+                return self._json(200, build_v117_input_manifest_v264())
+            except (OSError, TypeError, ValueError) as error:
+                return self._json(503, {"error": "v117_input_manifest_unavailable", "message": str(error)})
         if path == "/api/new-game/race-reference":
             try:
                 from V123.f1_historical_race_reference_v123 import load_race_reference_v123
