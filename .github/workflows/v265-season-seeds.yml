@@ -58,5 +58,5 @@ jobs:
         run: python -m pip install pytest numpy scipy
       - name: Test seed generation, API and draft persistence
         env:
-          PYTHONPATH: .:runtime:V111:V113:V114:V115:V116:V117:V123:V264:V265:V266
+          PYTHONPATH: .:runtime:V86:V87:V88:V89:V90:V91:V92:V93:V94:V95:V96:V97:V98:V99:V100:V101:V102:V103:V104:V105:V106:V107:V108:V109:V110:V111:V113:V114:V115:V116:V117:V123:V264:V265:V266
         run: python -m pytest -q V265/test_f1_season_seeds_v265.py V266/test_f1_season_seed_bridge_v266.py V264/test_f1_v117_input_manifest_v264.py V117/test_f1_season_plan_builder_v117.py V114/test_f1_new_game_setup_v114.py
