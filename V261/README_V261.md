@@ -31,3 +31,19 @@
 ## Tests
 
 `python -m pytest -q V260/test_live_lap_control_v260.py V261/test_live_race_session_v261.py V111/test_f1_web_service_v111.py`
+
+
+## V263 — cohérence du télémètre carburant en course live
+
+Le snapshot de la session sélectionne désormais l'enregistrement physique du pilote correspondant exactement au dernier tour terminé. Avant ce correctif, il conservait le premier enregistrement de la course : le carburant affiché dans le panneau physique et l'état Safety Car pouvaient donc être périmés alors que le classement avait avancé.
+
+Un test de session réelle vérifie au tour 3 que la télémétrie affichée correspond au tour 2, que l'état Safety Car est celui réellement appliqué et que le carburant après le tour correspond au carburant restant du classement.
+
+Aucune consommation, aucun coefficient, aucune règle de carburant ou règle sportive n'est modifié.
+
+Test : `python -m pytest -q V261/test_live_race_session_v261.py`.
+
+
+### Précision de la télémétrie carburant
+
+Le registre physique conserve le carburant avec sa précision de calcul ; le classement publicise le carburant arrondi au centième de kilogramme. Les tests comparent donc ces deux représentations à 0,01 kg, sans modifier la consommation ni les valeurs physiques.

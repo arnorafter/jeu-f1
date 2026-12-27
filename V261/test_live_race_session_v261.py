@@ -41,6 +41,33 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
         self.assertFalse(state["snapshot"]["future_information_used"])
         self.assertFalse(state["snapshot"]["hidden_optima_accessed"])
 
+    def test_live_physics_snapshot_uses_latest_completed_lap(self):
+        payload = synthetic_complete_input()
+        driver = load_driver_profiles_v116()[0].driver
+        started = start_live_race_v261(payload, "Abu Dhabi", driver, tick_seconds=0.4)
+        sid = started["session_id"]
+
+        deadline = time.time() + 6
+        state = get_live_race_v261(sid)
+        while (state["current_lap"] < 3 or not state["waiting_for_player"]) and time.time() < deadline:
+            time.sleep(0.02)
+            state = get_live_race_v261(sid)
+
+        try:
+            self.assertGreaterEqual(state["current_lap"], 3)
+            snapshot = state["snapshot"]
+            physics = snapshot["player_physics"]
+            self.assertEqual(physics["lap"], state["current_lap"] - 1)
+            self.assertTrue(physics["safety_car"])
+            # The classification intentionally publishes fuel rounded to 0.01 kg;
+            # the physical ledger retains its higher-precision value.
+            self.assertAlmostEqual(
+                physics["fuel_after_kg"], snapshot["player"]["fuel_remaining_kg"], places=2
+            )
+        finally:
+            # Always release the single-GP server slot, even if an assertion fails.
+            self.wait_for_finish(sid)
+
     def test_engineer_answers_only_from_completed_lap_observations(self):
         payload = synthetic_complete_input()
         driver = load_driver_profiles_v116()[0].driver
