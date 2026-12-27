@@ -1582,3 +1582,13 @@ Aucun changement aux règles sportives ou à la physique. Avancement global cert
 - V183 est une porte de préparation, pas un résultat de calibration. Le test V183 et le workflow complet sur la tête courante restent à confirmer.
 - Tête connue au dernier relevé : `bc56d48f24c357c72e93b7b08e836f3da5fa8031`; PR #153 ouverte en brouillon, non fusionnée ; `main` inchangée. Global 76 %, delta +0 pt.
 - Prochaine tâche : lancer V183 en CI, puis commencer le mapping dense sur les 9 candidats (priorité aux circuits dont V182 a validé le centreline), en maintenant un gate séparé pour la couverture après projection.
+
+
+## Validation V183 — 27 décembre 2026
+
+- Ajout de V183 au filtre de déclenchement et à la commande pytest du workflow V86.
+- Run [52168095567](https://github.com/arnorafter/jeu-f1/actions/runs/52168095567) sur `45b223a2ff8009a9a9ae1c79ff3533c1b030397d` : success ; 526 passed, 1 skipped, 8 subtests passed. Les 4 tests V183 passent. Audit V198 et artefact téléversé.
+- Le résultat 18 circuits / 9 candidats / 54 tours est validé par le calcul et par le JSON versionné.
+- V271.3 et V183 n'ont changé aucun chrono, vitesse provisoire de production, coefficient ou règle sportive.
+- Tête testée `45b223a2ff8009a9a9ae1c79ff3533c1b030397d`; tête ultérieure de suivi uniquement documentaire. PR #153 brouillon ouverte, non fusionnée. Main intacte.
+- Global reste à 76 %, delta +0 pt. Prochaine étape de développement : généraliser l'exposition dense car_data/GPS sur les 9 circuits candidats et mesurer la couverture effective circuit par circuit.
