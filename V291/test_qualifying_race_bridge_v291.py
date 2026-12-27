@@ -111,3 +111,41 @@ def test_v291_refuses_duplicate_or_incomplete_grid_and_wrong_car_roster():
             grid_gaps_m=[10.0] * 17, max_duration_s=101.0, player_car_id="CAR-01",
             seed=1, movement_timestamps_s={},
         )
+
+
+def test_v291_executes_real_v216_orchestration_end_to_end_with_test_fixtures():
+    """Exercise the real V216 race path; all numerical values are isolated test fixtures."""
+    from V216.test_f1_formation_race_orchestration_v216 import (
+        aligned_cars, race_config, motion_run, TRACK_M,
+    )
+    from f1_start_procedure_v210 import build_start_signal_v210
+
+    result = qualifying_result()
+    cars = aligned_cars()
+    config = race_config(cars)
+    signal = build_start_signal_v210(seed=42)
+    timestamps = {
+        car.car_id: signal.lights_out_timestamp_s + 0.25 + i / 1000.0
+        for i, car in enumerate(cars)
+    }
+
+    bridge = run_qualifying_grid_into_race_v291(
+        result, cars, config, "Abu Dhabi", motion_run(),
+        track_length_m=TRACK_M, grid_gaps_m=[10.0] * 17,
+        max_duration_s=101.0, player_car_id="CAR-01", seed=42,
+        movement_timestamps_s=timestamps,
+    )
+
+    expected = tuple(row["driver"] for row in result["grid"])
+    assert bridge.starting_order == expected
+    assert len(bridge.race_result.formation_physics.final_states) == 18
+    assert len(bridge.race_result.formation_start.formation_lap.cars) == 18
+    assert len(bridge.race_result.integrated_race.result.final_standings) == 18
+    assert len(bridge.race_result.classification.classified_race.classification) == 18
+    first_lap_positions = {
+        row.car_id: row.position_before_lap
+        for row in bridge.race_result.integrated_race.result.decisions
+        if row.lap == 1
+    }
+    assert first_lap_positions == {car_id: i for i, car_id in enumerate(expected, 1)}
+    assert all(abs(delta) <= 1e-6 for _, delta in bridge.race_result.formation_time_deltas_s)
