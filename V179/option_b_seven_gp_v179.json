@@ -1,0 +1,774 @@
+{
+  "version": "V179",
+  "score_profile": {
+    "pilot_count": 18,
+    "teams": 6,
+    "features": [
+      "FP",
+      "FM",
+      "VR",
+      "VL",
+      "AP",
+      "AM"
+    ],
+    "source_existing_features": {
+      "VR": "V19 reference workbook — copied unchanged",
+      "VL": "V19 reference workbook — copied unchanged"
+    },
+    "generated_features": {
+      "FP": "Generated working notes, mean-centered to 75 from the previous provisional 18-pilot direct-feature work table; integer rounding preserves exact sum 1350.",
+      "FM": "Generated working notes, mean-centered to 75 from the previous provisional 18-pilot direct-feature work table; integer rounding preserves exact sum 1350.",
+      "AP": "Generated working notes, mean-centered to 75 from the previous provisional 18-pilot direct-feature work table; integer rounding preserves exact sum 1350.",
+      "AM": "Generated working notes, mean-centered to 75 from the previous provisional 18-pilot direct-feature work table; integer rounding preserves exact sum 1350."
+    },
+    "centering_method": "new_score = old_reference_score - mean(old_reference_feature) + 75; round to integer by largest fractional remainder so the 18-pilot sum is exactly 1350. This preserves rank order.",
+    "reference_scores": {
+      "FP": [
+        82,
+        75,
+        82,
+        82,
+        78,
+        75,
+        75,
+        70,
+        82,
+        75,
+        82,
+        75,
+        85,
+        75,
+        85,
+        80,
+        75,
+        75
+      ],
+      "FM": [
+        82,
+        82,
+        68,
+        75,
+        78,
+        78,
+        75,
+        70,
+        75,
+        75,
+        78,
+        80,
+        68,
+        78,
+        65,
+        76,
+        78,
+        75
+      ],
+      "AP": [
+        76,
+        72,
+        82,
+        75,
+        72,
+        78,
+        75,
+        82,
+        75,
+        78,
+        72,
+        70,
+        85,
+        75,
+        85,
+        80,
+        70,
+        76
+      ],
+      "AM": [
+        72,
+        80,
+        69,
+        65,
+        69,
+        75,
+        75,
+        73,
+        75,
+        78,
+        75,
+        80,
+        67,
+        75,
+        68,
+        63,
+        74,
+        78
+      ]
+    },
+    "centering_summary": {
+      "FP": {
+        "reference_mean": 78.22222222222223,
+        "new_mean": 75,
+        "total": 1350,
+        "min": 67,
+        "max": 82
+      },
+      "FM": {
+        "reference_mean": 75.33333333333333,
+        "new_mean": 75,
+        "total": 1350,
+        "min": 64,
+        "max": 82
+      },
+      "AP": {
+        "reference_mean": 76.55555555555556,
+        "new_mean": 75,
+        "total": 1350,
+        "min": 68,
+        "max": 83
+      },
+      "AM": {
+        "reference_mean": 72.83333333333333,
+        "new_mean": 75,
+        "total": 1350,
+        "min": 65,
+        "max": 83
+      }
+    },
+    "existing_vr_vl_unchanged": true,
+    "unused_trait": "Régularité (R) is not part of the six direct chrono features."
+  },
+  "formula": {
+    "name": "Option B — partial seven-GP application",
+    "weights": {
+      "FP": 4,
+      "FM": 2,
+      "VR": 2,
+      "VL": 1,
+      "AP": 1,
+      "AM": 4
+    },
+    "equation": "delta[p,c] = -K * sum_k((N[p,k] - mean_p(N[k])) * W[k] * (V[c,k] / V[k]))",
+    "volume_definition": "V[c,k] is measured feature distance on circuit c; V[k] is the sum of that feature distance across the seven quality-gated circuits.",
+    "centering": "Each GP is centered across the 18 game pilots so the sum of gains/losses is zero for that GP.",
+    "sign": "negative = time gain; positive = time loss.",
+    "gp_preference_coefficient": "none",
+    "target_mean_gp_amplitude_s": 0.333,
+    "gp_amplitude_definition": "maximum minus minimum delta across the 18 game pilots for each GP.",
+    "scale_factor_K": 0.0211218574429411,
+    "amplitude_by_gp_s": {
+      "Bahrain": 0.2813530100360062,
+      "Silverstone": 0.33985603855181495,
+      "Spa": 0.44007860261709836,
+      "Canada": 0.3345506837933666,
+      "Japan": 0.3300037979877448,
+      "Monza": 0.3289387002013288,
+      "Austria": 0.27621916681263997
+    },
+    "mean_gp_amplitude_s": 0.333,
+    "season_7gp_extreme_gap_s": 2.2177950315088157,
+    "not_full_season": true
+  },
+  "volume_matrix_m": {
+    "Bahrain": {
+      "FP": 2131.468,
+      "FM": 2539.441,
+      "VR": 2552.325,
+      "VL": 2455.66,
+      "AP": 2117.241,
+      "AM": 9539.583
+    },
+    "Silverstone": {
+      "FP": 724.039,
+      "FM": 2380.796,
+      "VR": 5642.061,
+      "VL": 3162.228,
+      "AP": 203.931,
+      "AM": 10213.142
+    },
+    "Spa": {
+      "FP": 1508.767,
+      "FM": 3459.883,
+      "VR": 8909.465,
+      "VL": 3125.337,
+      "AP": 1933.476,
+      "AM": 6053.113
+    },
+    "Canada": {
+      "FP": 2136.443,
+      "FM": 1833.672,
+      "VR": 5355.577,
+      "VL": 2268.699,
+      "AP": 0,
+      "AM": 5984.688
+    },
+    "Japan": {
+      "FP": 763.015,
+      "FM": 2851.021,
+      "VR": 7373.436,
+      "VL": 2733.884,
+      "AP": 0,
+      "AM": 3575.656
+    },
+    "Monza": {
+      "FP": 1511.442,
+      "FM": 2026.072,
+      "VR": 5983.055,
+      "VL": 1715.831,
+      "AP": 481.542,
+      "AM": 8801.909
+    },
+    "Austria": {
+      "FP": 1223.181,
+      "FM": 1948.171,
+      "VR": 4843.05,
+      "VL": 2153.519,
+      "AP": 1333.795,
+      "AM": 5029.746
+    }
+  },
+  "volume_totals_m": {
+    "FP": 9998.355,
+    "FM": 17039.056,
+    "VR": 40658.969000000005,
+    "VL": 17615.158,
+    "AP": 6069.985000000001,
+    "AM": 49197.837
+  },
+  "pilot_scores": [
+    {
+      "pilot": "Michael Schumacher",
+      "team": "Ferrari",
+      "FP": 79,
+      "FM": 82,
+      "VR": 65,
+      "VL": 64,
+      "AP": 75,
+      "AM": 75
+    },
+    {
+      "pilot": "Alain Prost",
+      "team": "Ferrari",
+      "FP": 72,
+      "FM": 82,
+      "VR": 68,
+      "VL": 68,
+      "AP": 71,
+      "AM": 83
+    },
+    {
+      "pilot": "Charles Leclerc",
+      "team": "Ferrari",
+      "FP": 79,
+      "FM": 68,
+      "VR": 95,
+      "VL": 68,
+      "AP": 81,
+      "AM": 72
+    },
+    {
+      "pilot": "Ayrton Senna",
+      "team": "McLaren",
+      "FP": 79,
+      "FM": 75,
+      "VR": 68,
+      "VL": 69,
+      "AP": 74,
+      "AM": 67
+    },
+    {
+      "pilot": "Lewis Hamilton",
+      "team": "McLaren",
+      "FP": 75,
+      "FM": 78,
+      "VR": 65,
+      "VL": 65,
+      "AP": 71,
+      "AM": 71
+    },
+    {
+      "pilot": "Kimi Räikkönen",
+      "team": "McLaren",
+      "FP": 72,
+      "FM": 78,
+      "VR": 95,
+      "VL": 68,
+      "AP": 77,
+      "AM": 77
+    },
+    {
+      "pilot": "George Russell",
+      "team": "Mercedes",
+      "FP": 72,
+      "FM": 75,
+      "VR": 92,
+      "VL": 69,
+      "AP": 74,
+      "AM": 77
+    },
+    {
+      "pilot": "Kimi Antonelli",
+      "team": "Mercedes",
+      "FP": 67,
+      "FM": 70,
+      "VR": 92,
+      "VL": 70,
+      "AP": 81,
+      "AM": 75
+    },
+    {
+      "pilot": "Mika Häkkinen",
+      "team": "Mercedes",
+      "FP": 79,
+      "FM": 75,
+      "VR": 96,
+      "VL": 68,
+      "AP": 73,
+      "AM": 77
+    },
+    {
+      "pilot": "Sebastian Vettel",
+      "team": "Benetton",
+      "FP": 72,
+      "FM": 75,
+      "VR": 68,
+      "VL": 68,
+      "AP": 76,
+      "AM": 80
+    },
+    {
+      "pilot": "Nelson Piquet",
+      "team": "Benetton",
+      "FP": 79,
+      "FM": 78,
+      "VR": 68,
+      "VL": 69,
+      "AP": 70,
+      "AM": 77
+    },
+    {
+      "pilot": "Jenson Button",
+      "team": "Benetton",
+      "FP": 72,
+      "FM": 80,
+      "VR": 68,
+      "VL": 93,
+      "AP": 68,
+      "AM": 82
+    },
+    {
+      "pilot": "Nigel Mansell",
+      "team": "Williams",
+      "FP": 82,
+      "FM": 67,
+      "VR": 69,
+      "VL": 68,
+      "AP": 83,
+      "AM": 69
+    },
+    {
+      "pilot": "Damon Hill",
+      "team": "Williams",
+      "FP": 72,
+      "FM": 77,
+      "VR": 68,
+      "VL": 67,
+      "AP": 73,
+      "AM": 77
+    },
+    {
+      "pilot": "Juan Pablo Montoya",
+      "team": "Williams",
+      "FP": 81,
+      "FM": 64,
+      "VR": 67,
+      "VL": 68,
+      "AP": 83,
+      "AM": 70
+    },
+    {
+      "pilot": "Max Verstappen",
+      "team": "Red Bull",
+      "FP": 76,
+      "FM": 75,
+      "VR": 96,
+      "VL": 64,
+      "AP": 78,
+      "AM": 65
+    },
+    {
+      "pilot": "Fernando Alonso",
+      "team": "Red Bull",
+      "FP": 71,
+      "FM": 77,
+      "VR": 64,
+      "VL": 64,
+      "AP": 68,
+      "AM": 76
+    },
+    {
+      "pilot": "Lando Norris",
+      "team": "Red Bull",
+      "FP": 71,
+      "FM": 74,
+      "VR": 94,
+      "VL": 65,
+      "AP": 74,
+      "AM": 80
+    }
+  ],
+  "per_pilot_deltas_s": [
+    {
+      "pilot": "Michael Schumacher",
+      "team": "Ferrari",
+      "Bahrain": -0.06894870895173887,
+      "Silverstone": 0.025945083578735133,
+      "Spa": 0.023490007630978853,
+      "Canada": -0.02101041391554223,
+      "Japan": 0.03688430305236241,
+      "Monza": 0.001976930421710483,
+      "Austria": 0.0004893616588862971,
+      "cumul_7gp_s": -0.0011734365246079137
+    },
+    {
+      "pilot": "Alain Prost",
+      "team": "Ferrari",
+      "Bahrain": -0.06419281659227703,
+      "Silverstone": -0.1014539207772909,
+      "Spa": 0.013726538502530646,
+      "Canada": -0.004432141342402889,
+      "Japan": -0.0032014176582632046,
+      "Monza": -0.04971985044332064,
+      "Austria": -0.003118402642994811,
+      "cumul_7gp_s": -0.21239201095401883
+    },
+    {
+      "pilot": "Charles Leclerc",
+      "team": "Ferrari",
+      "Bahrain": -0.0671964630774113,
+      "Silverstone": -0.03408609019613457,
+      "Spa": -0.1582947214370336,
+      "Canada": -0.10434352374646406,
+      "Japan": -0.08867493374940351,
+      "Monza": -0.08712421507749367,
+      "Austria": -0.09510921252890012,
+      "cumul_7gp_s": -0.6348291598128408
+    },
+    {
+      "pilot": "Ayrton Senna",
+      "team": "McLaren",
+      "Bahrain": 0.0908702726863446,
+      "Silverstone": 0.1717400578116586,
+      "Spa": 0.12691521515546958,
+      "Canada": 0.0627376195503923,
+      "Japan": 0.09611330461092493,
+      "Monza": 0.13080256305124702,
+      "Austria": 0.08003439855523474,
+      "cumul_7gp_s": 0.7592134314212717
+    },
+    {
+      "pilot": "Lewis Hamilton",
+      "team": "McLaren",
+      "Bahrain": 0.1203338750377661,
+      "Silverstone": 0.14323098978437857,
+      "Spa": 0.1735428601212814,
+      "Canada": 0.10777654033527194,
+      "Japan": 0.11223171280493228,
+      "Monza": 0.13826404077940552,
+      "Austria": 0.11168641465882363,
+      "cumul_7gp_s": 0.9070664335218594
+    },
+    {
+      "pilot": "Kimi Räikkönen",
+      "team": "McLaren",
+      "Bahrain": -0.05651867147494138,
+      "Silverstone": -0.13514051951030998,
+      "Spa": -0.1798913701116004,
+      "Canada": -0.0748193654488199,
+      "Japan": -0.14492757845263518,
+      "Monza": -0.11682701910425052,
+      "Austria": -0.09567949525381228,
+      "cumul_7gp_s": -0.8038040193563696
+    },
+    {
+      "pilot": "George Russell",
+      "team": "Mercedes",
+      "Bahrain": -0.010517977828202353,
+      "Silverstone": -0.10150987233040071,
+      "Spa": -0.10995130471488705,
+      "Canada": -0.04720846805035196,
+      "Japan": -0.10401822507259699,
+      "Monza": -0.08013948101446353,
+      "Austria": -0.05475268614429161,
+      "cumul_7gp_s": -0.5080980151551943
+    },
+    {
+      "pilot": "Kimi Antonelli",
+      "team": "Mercedes",
+      "Bahrain": 0.08926550353769867,
+      "Silverstone": -0.015087107713576275,
+      "Spa": -0.033368886088860204,
+      "Canada": 0.08362280022395577,
+      "Japan": -0.027435850093634598,
+      "Monza": 0.025279627238050977,
+      "Austria": 0.0032816210294045584,
+      "cumul_7gp_s": 0.1255577081330389
+    },
+    {
+      "pilot": "Mika Häkkinen",
+      "team": "Mercedes",
+      "Bahrain": -0.1368915936890598,
+      "Silverstone": -0.16328396463952347,
+      "Spa": -0.22574771337017924,
+      "Canada": -0.19311800096735293,
+      "Japan": -0.17651645483909256,
+      "Monza": -0.19067465942192333,
+      "Austria": -0.14000878128806032,
+      "cumul_7gp_s": -1.2262411682151917
+    },
+    {
+      "pilot": "Sebastian Vettel",
+      "team": "Benetton",
+      "Bahrain": -0.0078119102301275325,
+      "Silverstone": -0.011067197065986275,
+      "Spa": 0.07131666143095243,
+      "Canada": 0.05822301144023456,
+      "Japan": 0.0646983306022593,
+      "Monza": 0.022410205278107043,
+      "Austria": 0.033397893892304735,
+      "cumul_7gp_s": 0.23116699534774426
+    },
+    {
+      "pilot": "Nelson Piquet",
+      "team": "Benetton",
+      "Bahrain": -0.06237088364963198,
+      "Silverstone": -0.018519317360142232,
+      "Spa": 0.024143434513208134,
+      "Canada": -0.053675684539994765,
+      "Japan": 0.01350357716569503,
+      "Monza": -0.028719350778073704,
+      "Austria": -0.0022663565333149805,
+      "cumul_7gp_s": -0.12790458118225448
+    },
+    {
+      "pilot": "Jenson Button",
+      "team": "Benetton",
+      "Bahrain": -0.08672943698955611,
+      "Silverstone": -0.164774493289092,
+      "Spa": -0.03222656400810093,
+      "Canada": -0.05307083797950025,
+      "Japan": -0.06487743013307588,
+      "Monza": -0.07096640600511762,
+      "Austria": -0.035452846750751506,
+      "cumul_7gp_s": -0.5080980151551943
+    },
+    {
+      "pilot": "Nigel Mansell",
+      "team": "Williams",
+      "Bahrain": -0.011575071712444207,
+      "Silverstone": 0.15707079429986046,
+      "Spa": 0.07043923767869278,
+      "Canada": 0.021547684275248544,
+      "Japan": 0.11665358540271441,
+      "Monza": 0.08320110328284584,
+      "Austria": 0.026170093993178423,
+      "cumul_7gp_s": 0.4635074272200963
+    },
+    {
+      "pilot": "Damon Hill",
+      "team": "Williams",
+      "Bahrain": 0.053790091222498684,
+      "Silverstone": 0.035665415333750214,
+      "Spa": 0.10927738759770493,
+      "Canada": 0.08268367104014096,
+      "Japan": 0.07226120977962917,
+      "Monza": 0.06479486306893166,
+      "Austria": 0.06615664662038186,
+      "cumul_7gp_s": 0.4846292846630375
+    },
+    {
+      "pilot": "Juan Pablo Montoya",
+      "team": "Williams",
+      "Bahrain": 0.01424496940922452,
+      "Silverstone": 0.17508154526272296,
+      "Spa": 0.1170404833450299,
+      "Canada": 0.054090322917147174,
+      "Japan": 0.15348734314865226,
+      "Monza": 0.1083592681977777,
+      "Austria": 0.05242206936895272,
+      "cumul_7gp_s": 0.6747260016495071
+    },
+    {
+      "pilot": "Max Verstappen",
+      "team": "Red Bull",
+      "Bahrain": 0.08867086021798655,
+      "Silverstone": 0.07715787022575614,
+      "Spa": -0.08140952300615104,
+      "Canada": -0.004746943456511398,
+      "Japan": -0.07037554105112534,
+      "Monza": 0.028878649697410906,
+      "Austria": -0.018226951709032494,
+      "cumul_7gp_s": 0.019948420918333324
+    },
+    {
+      "pilot": "Fernando Alonso",
+      "team": "Red Bull",
+      "Bahrain": 0.1444614163469464,
+      "Silverstone": 0.09769388326130875,
+      "Spa": 0.21433088924691915,
+      "Canada": 0.1414326828260137,
+      "Japan": 0.1253269471114712,
+      "Monza": 0.1320976589763851,
+      "Austria": 0.13621038552457965,
+      "cumul_7gp_s": 0.9915538632936239
+    },
+    {
+      "pilot": "Lando Norris",
+      "team": "Red Bull",
+      "Bahrain": -0.02888345426307493,
+      "Silverstone": -0.1386631566757144,
+      "Spa": -0.12333263248595532,
+      "Canada": -0.05568895316146461,
+      "Japan": -0.11113288262881377,
+      "Monza": -0.11189392814722923,
+      "Austria": -0.06523415245058853,
+      "cumul_7gp_s": -0.6348291598128407
+    }
+  ],
+  "season_7gp_totals": [
+    {
+      "pilot": "Mika Häkkinen",
+      "team": "Mercedes",
+      "cumul_7gp_s": -1.2262411682151917
+    },
+    {
+      "pilot": "Kimi Räikkönen",
+      "team": "McLaren",
+      "cumul_7gp_s": -0.8038040193563696
+    },
+    {
+      "pilot": "Charles Leclerc",
+      "team": "Ferrari",
+      "cumul_7gp_s": -0.6348291598128408
+    },
+    {
+      "pilot": "Lando Norris",
+      "team": "Red Bull",
+      "cumul_7gp_s": -0.6348291598128407
+    },
+    {
+      "pilot": "George Russell",
+      "team": "Mercedes",
+      "cumul_7gp_s": -0.5080980151551943
+    },
+    {
+      "pilot": "Jenson Button",
+      "team": "Benetton",
+      "cumul_7gp_s": -0.5080980151551943
+    },
+    {
+      "pilot": "Alain Prost",
+      "team": "Ferrari",
+      "cumul_7gp_s": -0.21239201095401883
+    },
+    {
+      "pilot": "Nelson Piquet",
+      "team": "Benetton",
+      "cumul_7gp_s": -0.12790458118225448
+    },
+    {
+      "pilot": "Michael Schumacher",
+      "team": "Ferrari",
+      "cumul_7gp_s": -0.0011734365246079137
+    },
+    {
+      "pilot": "Max Verstappen",
+      "team": "Red Bull",
+      "cumul_7gp_s": 0.019948420918333324
+    },
+    {
+      "pilot": "Kimi Antonelli",
+      "team": "Mercedes",
+      "cumul_7gp_s": 0.1255577081330389
+    },
+    {
+      "pilot": "Sebastian Vettel",
+      "team": "Benetton",
+      "cumul_7gp_s": 0.23116699534774426
+    },
+    {
+      "pilot": "Nigel Mansell",
+      "team": "Williams",
+      "cumul_7gp_s": 0.4635074272200963
+    },
+    {
+      "pilot": "Damon Hill",
+      "team": "Williams",
+      "cumul_7gp_s": 0.4846292846630375
+    },
+    {
+      "pilot": "Juan Pablo Montoya",
+      "team": "Williams",
+      "cumul_7gp_s": 0.6747260016495071
+    },
+    {
+      "pilot": "Ayrton Senna",
+      "team": "McLaren",
+      "cumul_7gp_s": 0.7592134314212717
+    },
+    {
+      "pilot": "Lewis Hamilton",
+      "team": "McLaren",
+      "cumul_7gp_s": 0.9070664335218594
+    },
+    {
+      "pilot": "Fernando Alonso",
+      "team": "Red Bull",
+      "cumul_7gp_s": 0.9915538632936239
+    }
+  ],
+  "family_balance": {
+    "family_1": [
+      "FP",
+      "FM",
+      "AP"
+    ],
+    "family_2": [
+      "VR",
+      "VL",
+      "AM"
+    ],
+    "family_1_weight_sum": 7,
+    "family_2_weight_sum": 7,
+    "balanced_by_option_b_weights": true,
+    "raw_seven_gp_distance_share_pct": {
+      "family_1": 23.55068,
+      "family_2": 76.44932
+    },
+    "note": "Per-feature volume normalization makes each feature contribute its W[k] weight over the seven-GP sample; Option B assigns total weight 7 to each family. Raw metres differ because the six features are distinct exposures."
+  },
+  "scope": {
+    "circuits": 7,
+    "circuit_names": [
+      "Bahrain",
+      "Silverstone",
+      "Spa",
+      "Canada",
+      "Japan",
+      "Monza",
+      "Austria"
+    ],
+    "laps": 42,
+    "game_pilots": 18,
+    "telemetry_driver_ids_are_not_game_pilots": true,
+    "full_18gp_result": false,
+    "note": "Seven-GP partial result only. Do not extrapolate the seven-GP cumulative totals to the full 18-GP season."
+  },
+  "governance": {
+    "generated_notes_are_working_values": true,
+    "v19_vr_vl_changed": false,
+    "coefficients_outside_option_b_changed": false,
+    "game_rules_changed": false,
+    "full_season_claimed": false,
+    "approval_status": "working draft for review; not a production lock"
+  }
+}

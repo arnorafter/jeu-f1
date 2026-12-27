@@ -1,0 +1,19 @@
+name: V179 Option B seven-GP pilot calculation
+on:
+  pull_request:
+    paths: ["V179/**", ".github/workflows/v179-option-b-seven-gp.yml"]
+  push:
+    paths: ["V179/**", ".github/workflows/v179-option-b-seven-gp.yml"]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install pytest
+      - name: Validate Option B partial season calculation
+        env:
+          PYTHONPATH: .
+        run: python -m pytest -q V179/test_f1_option_b_seven_gp_v179.py
