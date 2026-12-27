@@ -1848,3 +1848,11 @@ Branche de référence : `feature/v276-race-fuel-season-launcher` ; tête contr�
 - V86 inclut le test V291 ; workflow dédié V291 créé. Tests en attente de validation CI sur la prochaine tête.
 - V224 indique que les entrées physiques de production V161 (accélération maximale, freinage maximal, vitesse maximale) manquent encore. Ne pas inventer ces valeurs ni prétendre que la course complète est déjà lançable depuis la seule grille.
 - Progression 81 %, delta +0 pt ; aucun merge ni déploiement.
+
+
+### Résultats CI ciblés V290/V291 — 27/12/2026
+
+- V290 run 52175651174 : 29 tests et 10 sous-tests réussis.
+- V291 run 52175651161 : 17 tests réussis ; le pont transmet l'ordre exact à V216 sans re-tri.
+- V86 global PR run 52175651177 toujours en cours au relevé.
+- PR #164 brouillon, non fusionnée. Aucun déploiement ; main inchangée.
