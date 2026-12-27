@@ -10,6 +10,7 @@ from typing import Any
 
 from V114.f1_new_game_setup_v114 import OFFICIAL_GPS, OFFICIAL_TEAMS, load_official_roster_v114
 from V115.f1_simplified_circuit_geometry_v115 import load_simplified_circuit_geometry_v115
+from V272.official_race_distance_reference_v272 import build_official_race_distance_reference_v272
 from V116.f1_simplified_engine_inputs_v116 import (
     build_all_simplified_circuit_profiles_v116,
     load_driver_profiles_v116,
@@ -57,15 +58,15 @@ def build_new_game_readiness_v118() -> dict[str, Any]:
         _item("car_potential", "Potentiel moteur et châssis", "available",
               "Classeur approuvé Notes_figees_moteurs_chassis_F1.xlsx — V120",
               "Les 18 profils de sollicitations et les 108 résultats moteur/châssis/voiture sont intégrés et recalculés à l’identique du classeur figé. Ce potentiel statique n’est pas un chrono de base."),
-        _item("base_pace", "Chronos de base et rythme pilote", "missing",
-              "Aucune calibration approuvée raccordée au générateur",
-              "Aucun chrono de base par voiture ni règle validée de conversion pilote/voiture en secondes n'est généré."),
-        _item("race_distance", "Distance et nombre de tours", "missing",
-              "Règle de distance par GP non intégrée",
-              "Les 18 circuits sont connus, mais aucun nombre de tours de course approuvé n'est disponible pour construire les 18 plans."),
-        _item("fuel", "Carburant et consommation", "missing",
-              "Calibration carburant non approuvée pour la génération",
-              "Les traces historiques de simulation ne sont pas traitées comme des valeurs par défaut ; charge initiale et consommation par GP restent à raccorder."),
+        _item("base_pace", "Chronos de base et rythme pilote", "partial",
+              "V132 / V130 — 16 ancres de qualification 2024 ; notes V53",
+              "Les chronos neutres existent pour 16 circuits ; Hockenheim et Nürburgring et la conversion des 18 profils pilote en rythme de course restent à raccorder sans coefficients exploratoires."),
+        _item("race_distance", "Distance et nombre de tours", "available",
+              "V272 — dernières courses F1 réellement disputées sur les 18 tracés",
+              "Les 18 nombres de tours et distances officielles publiées sont intégrés au manifeste V264 ; la longueur géométrique V115 reste distincte."),
+        _item("fuel", "Carburant et consommation", "partial",
+              "V279/V280 — calcul conservateur et lanceur saison",
+              "Le calcul de carburant de course et son application après construction des plans existent ; le payload V117 doit encore être raccordé sans fournir de carburant provisoire non approuvé.")
         _item("settings", "Réglages de la voiture", "partial",
               "Snapshots approuvés V248–V251, pont de course V253 et IA adverse V254",
               "Les optima sont disponibles sans être révélés. V254 permet aux cinq écuries adverses de choisir trois séances et huit valeurs imparfaites ; le choix joueur et le raccord complet au lanceur V119 restent à terminer."),
@@ -89,9 +90,9 @@ def build_new_game_readiness_v118() -> dict[str, Any]:
         "setup_parameters": list(SETUP_PARAMETERS_V118),
         "checks": checks, "missing_categories": missing, "partial_categories": partial,
         "generation_policy": "fail_closed_no_unapproved_defaults",
-        "message": ("Le roster et le calendrier sont prêts. La génération complète de saison "
-                    "reste verrouillée tant que les données de chronos, distances, carburant "
-                    "et réglages ne disposent pas de sources approuvées."),
+        "message": ("Le roster, les 18 nombres de tours et le calcul de carburant sont désormais raccordés. "
+                    "La saison reste verrouillée tant que les chronos individuels, le payload V117 complet "
+                    "et la politique dynamique d'incidents/Safety Car ne sont pas reliés de bout en bout."),
     }
 
 
