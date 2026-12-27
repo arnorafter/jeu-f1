@@ -3634,3 +3634,83 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Commits code `cd6a0b05e9a3fe2bb9914e61983d763ed86e634e`, test `7f6c00cc20ca943b3e11e2aa085ae9d6f3599763`, UI `becb864ef13f90ec0b74765153a116bf607f847b`, documentation `f9b3826ba058052945a0bc922e4de37818b72c4f`.
 - CI V235 et V236 : succès sur le commit UI. CI V86 : run `52133875234` sur le commit UI encore en cours à la dernière vérification. Le run V86 précédent avait échoué uniquement sur le nouveau test V261 non déterministe (1 échec, 507 réussites, 1 ignoré, 5 sous-tests) ; correction de déterminisme publiée dans `4e6bedc035c82984f9b10c6008ad79c83d50796c`, run `52133929470` à vérifier.
 - Aucun paramètre de course, chrono, pneu ou carburant modifié. Avancement global : 76 %, delta +0 pt ; donnée géométrique raccordée, pas de clôture de la génération complète de partie.
+
+## Relevé — 27 décembre 2026 — V265, raccordement de la graine technique
+
+- Branche de travail : `feature/v265-season-seeds-main-integration`, créée depuis la tête `main` vérifiée `1df086f7b389a3b3a19b50ef3e80e5cf5c5dd6f1`.
+- V265 ajoute un générateur SHA-256 déterministe pour attribuer une graine à chacun des 18 GP depuis l’identité de saison. Les valeurs explicitement fournies sont conservées sans remplacement.
+- L’API `POST /api/new-game/seeds` est raccordée au serveur V111. Les tests unitaires et HTTP sont ajoutés à la régression V86.
+- PR [#153](https://github.com/arnorafter/jeu-f1/pull/153) ouverte en brouillon. CI V86 sur la tête `a5cd693f124dbd42b7e01e40914de86750967972` encore en cours au moment de ce relevé ; résultat final non revendiqué.
+- Cette livraison ne fournit que la donnée technique auto-assignable déjà déclarée dans V264. Elle ne modifie aucune règle sportive, n’invente aucune entrée de course et ne lance pas de simulation.
+- Cumul global : aucun recalcul ni delta revendiqué avant validation CI et clôture d’un ensemble fonctionnel complet.
+
+
+## Relevé horaire — 27 décembre 2026 — V266 intégration du générateur de graines
+
+- Contrôle initial : dépôt public `arnorafter/jeu-f1`, branche par défaut `main`, tête de la branche PR #153 `3a516f5f33d86086874c92a0e28c588c9324b0db`. PR #153 ouverte en brouillon, non fusionnée.
+- V86 sur cette tête est maintenant confirmée en succès : run 52141929911. V235 (52141929869) et V236 (52141929862) également en succès.
+- Modification fonctionnelle V266 : le formulaire Nouvelle partie appelle le endpoint V265 pour prévisualiser les 18 graines, les inclut dans le brouillon lors de l'enregistrement, conserve les graines préexistantes d'un brouillon de même saison et les restaure à la réouverture.
+- Test HTTP de non-régression ajouté. Documentation V265 complétée. Les relevés sont append-only ; aucune ancienne entrée ni version n'est remplacée.
+- Commits de code et test : `0af1c1b275dd09c1bf3b024b15cee8d33ca4107c`, `2f1bc09cda50537ce4f57c4c794b398b73439d82`, `8946a00372d3cda7edaf33756a13a32500247ef4`. Documentation : `4c17a273f11c11178a91cc353e24346f08e0a8bc`.
+- Vérification de la nouvelle tête V266 en attente : ne pas annoncer de tests verts avant confirmation des workflows V86/V235/V236 déclenchés sur la tête courante.
+- Avancement global certifié inchangé : 76 %, delta +0 pt. Les graines sont intégrées au brouillon, mais les autres entrées obligatoires du contrat V117 restent bloquantes.
+
+
+## Résultat des contrôles V266 — 27 décembre 2026
+
+- V235 sur la tête V266 : succès (run 52142659513).
+- V236 sur la tête V266 : succès (run 52142659589).
+- V86 sur le parent immédiat V265 : succès (run 52141929911, avant les changements V266). Aucun run V86 propre à la tête V266 n'a été trouvé ; le test HTTP V266 n'est donc pas encore certifié par la régression complète.
+- PR #153 actualisée avec le périmètre V265/V266, les résultats vérifiés et les limites restantes. Elle reste en brouillon.
+- Aucun pourcentage global modifié : la génération des graines est désormais raccordée au brouillon, mais les autres champs V117 bloquants empêchent encore le lancement d'une saison réelle.
+
+
+## Relevé horaire — 27 décembre 2026 — V267 repères de tours historiques
+
+- Dépôt et branche de PR #153 contrôlés avant modification ; `main` reste au SHA `1df086f7b389a3b3a19b50ef3e80e5cf5c5dd6f1`, PR #153 toujours en brouillon et non fusionnée.
+- Les références V123 contiennent déjà `observed_race_laps_median` pour 16 GP historiques 2024, mais l'interface n'affichait que le chrono moyen et la longueur médiane des relais.
+- Ajout dans Nouvelle partie d'un repère lisible du nombre de tours observés en 2024, avec avertissement explicite qu'il ne fixe pas le nombre de tours du jeu. Les deux GP allemands non appariés restent non renseignés.
+- Test HTTP de la page enrichi ; README V123 et suivi continuité documentent le périmètre historique consultatif.
+- Commits code/test/docs : `aa14224373e23a8a75171f686ef38fdab4b16bc8`, `6976aebeeda9bf5512fb14a4693f25ee09731ea6`, `a78783102d544f735b918c2fb2cd1269a51b5b9c`.
+- Validation GitHub Actions à effectuer sur la nouvelle tête. Aucune donnée historique n'est injectée dans le contrat V117 ; aucun nombre de tours de course n'est inventé ou changé.
+- Avancement global certifié inchangé : 76 %, delta +0 pt.
+
+
+## Relevé horaire — 27 décembre 2026 — V268 normalisation des archives
+
+- Les trois workflows V86/V235/V236 du commit précédent sont verts.
+- Correction de l'inventaire historique V126 : retrait des libellés de phase de 40 lignes Hockenheim 2019 et Nürburgring 2020. Les temps, classements, sources et le temps manquant sont inchangés.
+- Validateur et tests renforcés pour empêcher la réintroduction de phases historiques dans l'inventaire de jeu. Le format de qualification du jeu demeure Q1/Q2 uniquement.
+- Aucune donnée historique n'est injectée dans les règles ou la physique ; aucune simulation n'est démarrée.
+- Nouvelle validation CI en attente. Avancement global : 76 %, delta +0 pt.
+
+
+## Relevé horaire — 27 décembre 2026 — V269 intégration effective des 18 GP
+
+- Correction ciblée après retour utilisateur : le tableau V132/V133 ne renvoyait que 16 GP malgré les 18 géométries.
+- Hockenheim et Nürburgring sont désormais destinés à être présents dans les matrices détaillées et les 6 lignes d'écuries par circuit : 18 GP, 1 350 portions, 108 cellules.
+- Les deux chronos restent « En attente » : pas d'ancre approuvée. Les 39 temps historiques de qualification restent informatifs, non injectés dans la physique.
+- Interface Nouvelle partie adaptée pour montrer les deux circuits et leurs géométries sans afficher de chrono fictif.
+- Tests automatisés modifiés ; CI à lancer/contrôler. Avancement global maintenu à 76 %.
+
+
+## Relevé horaire — 27 décembre 2026 — V269.1 correction audit
+
+- CI V86 précédente : 516 réussites, 1 échec, 1 ignoré, 8 sous-tests réussis. L'échec venait du compteur V129 qui confondait les 18 lignes géométriques avec les 16 ancres de chrono.
+- Correction V129 : séparation explicite entre couverture du calendrier (18), géométries intégrées (18), chronos ancrés (16) et chronos en attente (2).
+- Tests V129 ajustés. Aucune valeur de chrono inventée. Nouvelle CI en attente.
+- Avancement global certifié : 76 %, delta +0 pt tant que la régression complète n'est pas verte.
+
+## Relevé horaire — 27 décembre 2026, 20h55 (Europe/Paris)
+
+**V269.2 — correction du contrat de l'audit exposé par V111.** La régression V86 sur la tête V269.1 venait du point d'entrée HTTP : il remplaçait le compteur des chronos réellement ancrés (16) par le nombre de lignes de la matrice géométrique détaillée (18). Le service conserve désormais les 16 ancres issues de V130 et expose séparément les 18 géométries/matrices détaillées. Le test HTTP vérifie aussi les deux circuits sans ancre (Hockenheim et Nürburgring). Aucun chrono, coefficient, règle sportive ni donnée historique n'est modifié. Validation CI à relancer sur le nouveau commit ; avancement global maintenu à 76 % jusqu'au résultat complet.
+
+
+## Relevé horaire — 27 décembre 2026 — V270 intégration complète des circuits allemands
+
+- Demande utilisateur : Hockenheim et Nürburgring doivent être au même niveau de calcul que les 16 autres circuits ; pas de lignes laissées en attente.
+- Sources officielles F1 utilisées comme ancres de circuit, en Q2 uniquement : Hockenheim 2018, Valtteri Bottas, 72,152 s ; Nürburgring 2020, Lewis Hamilton, 85,390 s. Les liens, saisons et phases sont stockés dans `V130/base_chrono_reference_v130.json`.
+- Le même offset approuvé de −1,000 s est appliqué ; les temps sont répartis sur les quatre catégories à partir des portions géométriques déjà intégrées. Aucun coefficient moteur/châssis, règle, donnée pilote ou calibration de télémétrie n'est modifié.
+- V130 passe à 18 ancres et 108 cellules équipe/circuit ; V132 calcule les quatre temps de portions pour les 18 circuits ; V133 expose les deux nouvelles ancres et leur provenance ; l'écran Nouvelle partie et les audits sont mis à jour.
+- Les références historiques OpenF1 de course restent 16/18 car aucune course 2024 n'a eu lieu sur ces circuits : cette absence de données de course ne bloque plus leur chrono de base ni les calculs de correction voiture.
+- Les tests V130/V132/V133/V129/V111 exigent 18 chronos, 0 circuit en attente et les bonnes provenances Q2. CI à vérifier sur la tête résultante. Avancement global maintenu à 76 % jusqu'à validation complète.

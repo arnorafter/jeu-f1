@@ -9,7 +9,7 @@ from typing import Any
 from V115.f1_simplified_circuit_geometry_v115 import load_simplified_circuit_geometry_v115
 from V120.f1_car_potential_generator_v120 import build_car_potential_matrix_v120
 from V123.f1_historical_race_reference_v123 import load_race_reference_v123
-from V130.f1_circuit_base_chrono_v130 import build_base_chrono_matrix_v130, load_base_chrono_reference_v130
+from V130.f1_circuit_base_chrono_v130 import load_base_chrono_reference_v130
 
 PORTION_COUNTS = {
     "Abu Dhabi":112, "Mexico":82, "Canada":60, "Brazil":78, "Australia":88,
@@ -34,7 +34,6 @@ def build_source_evidence_audit_v129(*, race_reference:dict[str,Any]|None=None,
     circuits=geometry if geometry is not None else list(load_simplified_circuit_geometry_v115())
     potential=car_potential if car_potential is not None else list(build_car_potential_matrix_v120())
     base_reference=load_base_chrono_reference_v130()
-    base_rows=build_base_chrono_matrix_v130()
     gp_rows=reference.get("grand_prix",[])
     if not isinstance(gp_rows,list) or len(gp_rows)!=18:
         raise ValueError("V129 requires the complete 18-GP historical reference index")
@@ -75,7 +74,7 @@ def build_source_evidence_audit_v129(*, race_reference:dict[str,Any]|None=None,
         _category("car_potential","Potentiel moteur et châssis","available","Classeur figé approuvé / V120","108 cellules approuvées (18 GP × 6 équipes), calcul statique uniquement."),
         _category("historical_pace_reference","Chronos historiques descriptifs","reference_only","OpenF1 2024 / V123",f"{matched}/18 GP couverts sur {session_count} courses principales ; ces chronos restent des références, pas des résultats de partie."),
         _category("base_pace","Chrono de base par portions","in_development","Méthode utilisateur / V130 / V131",
-            "V130 calcule déjà 16 bases ancrées au meilleur tour de qualification 2024 moins 1,000 s, réparties en quatre portions physiques ; V120 applique séparément la correction moteur/châssis. La ventilation utilise encore des vitesses provisoires ; le raccordement des 1 350 portions détaillées et leur calibration physique restent à poursuivre. Hockenheim et Nürburgring n'ont pas d'ancre de qualification 2024."),
+            "V130/V132 fournissent 18 bases ancrées au meilleur temps de référence de qualification moins 1,000 s. Les 16 autres circuits utilisent leurs références 2024 ; Hockenheim utilise le meilleur Q2 2018 (1:12.152) et Nürburgring le meilleur Q2 2020 (1:25.390), sources officielles F1. Ces ancres historiques sont limitées au chrono de base de leur circuit. V120 applique séparément la correction moteur/châssis. La ventilation utilise encore des vitesses provisoires ; la calibration physique reste à poursuivre."),
         _category("race_distance","Distance et nombre de tours du jeu","in_development","Règle de format validée / moteur de saison","Format de course défini autour de 70 tours ; intégration automatique et adaptation au calendrier en cours."),
         _category("fuel","Carburant et consommation","in_development","Règle validée / moteur de course","Charge automatique avec choix de marge d'un ou deux tours supplémentaires ; calcul dynamique de consommation et raccordement course en développement."),
         _category("settings","Optima des huit réglages","in_development","Contrat des réglages validé","Huit paramètres officiels ; optimum par GP et saison, plages communiquées par les ingénieurs après essais. Génération et intégration en développement."),
@@ -94,7 +93,10 @@ def build_source_evidence_audit_v129(*, race_reference:dict[str,Any]|None=None,
         "portion_geometry":{"circuit_count":18,"portion_count":1350,"categories":["straight","fast","medium","slow"],
             "overlay_exposures":["braking","traction"],"overlay_policy":"braking_and_traction_are_not_additional_physical_segments",
             "source_status":"detailed_candidate_geometry_with_quality_caveats"},
-        "base_chrono":{"generator_version":"V130","anchored_circuit_count":len(base_rows),
+        "base_chrono":{"generator_version":"V130/V132","official_circuit_count":18,
+            "integrated_geometry_circuit_count":18,
+            "anchored_circuit_count":len(base_reference.get("circuits",{})),
+            "unanchored_circuit_count":len(base_reference.get("missing_circuits",[])),
             "unanchored_circuits":list(base_reference.get("missing_circuits",[])),
             "perfect_car_offset_s":base_reference["method"]["perfect_car_offset_s"],
             "segment_speed_reference_status":base_reference["method"].get("segment_speed_reference_status"),

@@ -38,3 +38,8 @@ The 2024 calendar supplies 16 matched circuits. Hockenheim and Nürburgring are 
 python -m unittest discover -s V123 -p "test_*.py" -v
 python V123/f1_historical_race_reference_v123.py
 ```
+
+
+## Affichage historique dans Nouvelle partie — V267
+
+Le formulaire Nouvelle partie affiche maintenant, pour les 16 GP disposant d'une référence OpenF1 2024, la médiane des numéros de tours observés (observed_race_laps_median). Cette donnée est explicitement étiquetée comme repère historique 2024. Elle ne remplit pas le champ race_laps, ne définit pas la distance du championnat et ne modifie aucun plan de course. Hockenheim et Nürburgring restent sans référence 2024, sans extrapolation.

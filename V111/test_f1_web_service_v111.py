@@ -130,7 +130,8 @@ class V111WebServiceTests(unittest.TestCase):
             self.assertIn("Alignement GPS vers portions — Austin/COTA V135", html)
             self.assertIn("Audit de calibration télémétrique — V134", html)
             self.assertIn("Chronos détaillés par portions — V132", html)
-            self.assertIn("Chronos détaillés par portions — V132", html)
+            self.assertIn("Calendrier intégré :", html)
+            self.assertIn("meilleur Q2 officiel 2018", html)
             self.assertIn("api/new-game/race-reference", html)
             self.assertIn("Références historiques de course", html)
             self.assertIn("Références historiques complémentaires", html)
@@ -193,7 +194,11 @@ class V111WebServiceTests(unittest.TestCase):
         self.assertEqual(data["portion_geometry"]["portion_count"], 1350)
         self.assertEqual(categories["car_potential"]["status"], "available")
         self.assertEqual(categories["base_pace"]["status"], "in_development")
-        self.assertEqual(data["base_chrono"]["anchored_circuit_count"], 16)
+        self.assertEqual(data["base_chrono"]["anchored_circuit_count"], 18)
+        self.assertEqual(data["base_chrono"]["integrated_geometry_circuit_count"], 18)
+        self.assertEqual(data["base_chrono"]["detailed_matrix_circuit_count"], 18)
+        self.assertEqual(data["base_chrono"]["unanchored_circuit_count"], 0)
+        self.assertEqual(set(data["base_chrono"]["unanchored_circuits"]), set())
         self.assertEqual(categories["race_distance"]["status"], "in_development")
         self.assertEqual(categories["fuel"]["status"], "in_development")
         self.assertEqual(categories["settings"]["status"], "in_development")
@@ -302,18 +307,35 @@ class V111WebServiceTests(unittest.TestCase):
         self.assertEqual(data["four_category_global_fit_diagnostic"]["status"],
                          "rejected_diagnostic_only_not_production")
 
-    def test_detailed_portion_chrono_endpoint_returns_16_circuits_and_1350_portions(self):
+    def test_detailed_portion_chrono_endpoint_returns_all_18_gps_and_1350_portions(self):
         with urlopen(self.base + "/api/new-game/base-chrono-detailed?team=Ferrari") as response:
             data = json.load(response)
         self.assertEqual(data["api_version"], "V133")
         self.assertEqual(data["portion_count"], 1350)
-        self.assertEqual(data["covered_circuit_count"], 16)
-        self.assertEqual(len(data["results"]), 16)
+        self.assertEqual(data["official_circuit_count"], 18)
+        self.assertEqual(data["covered_circuit_count"], 18)
+        self.assertEqual(data["anchored_circuit_count"], 18)
+        self.assertEqual(data["unanchored_circuit_count"], 0)
+        self.assertEqual(len(data["results"]), 18)
         self.assertEqual(data["results"][0]["team"], "Ferrari")
         self.assertEqual(data["results"][0]["portion_count"], 112)
         self.assertAlmostEqual(data["results"][0]["base_chrono_s"],
                                data["results"][0]["best_qualifying_lap_2024_s"] - 1.0, places=10)
+        pending = {row["gp"] for row in data["results"] if not row["base_chrono_available"]}
+        self.assertEqual(pending, set())
+        german = {row["gp"]: row for row in data["results"] if row["gp"] in ("Hockenheim", "Nürburgring")}
+        self.assertEqual(german["Hockenheim"]["anchor_source_year"], 2018)
+        self.assertEqual(german["Hockenheim"]["anchor_session"], "Q2")
+        self.assertEqual(german["Nürburgring"]["anchor_source_year"], 2020)
+        self.assertEqual(german["Nürburgring"]["anchor_session"], "Q2")
         self.assertFalse(data["simulation_started"])
+        with urlopen(self.base + "/api/new-game/base-chrono-detailed?gp=N%C3%BCrburgring") as response:
+            nurburgring = json.load(response)
+        self.assertEqual(nurburgring["base"]["portion_count"], 82)
+        self.assertEqual(len(nurburgring["results"]), 6)
+        self.assertIsNotNone(nurburgring["base"]["base_chrono_s"])
+        self.assertEqual(nurburgring["base"]["anchor_source_year"], 2020)
+        self.assertEqual(nurburgring["base"]["anchor_session"], "Q2")
 
     def test_car_potential_endpoint_returns_selected_team_18_gp_matrix(self):
         with urlopen(self.base + "/api/new-game/car-potential?team=Ferrari") as response:
@@ -514,6 +536,22 @@ class V111WebServiceTests(unittest.TestCase):
         self.assertFalse(result["simulation_started"])
         self.assertEqual(result["unresolved_field_instances"], 198)
         self.assertEqual(result["generation_policy"], "explicit_sources_only_no_unapproved_defaults")
+
+
+    def test_new_game_page_exposes_v265_season_seed_preview_and_submission_binding(self):
+        with urlopen(self.base + "/new-game") as response:
+            html = response.read().decode("utf-8")
+        self.assertIn('id="generateSeasonSeeds"', html)
+        self.assertIn('id="seasonSeedsSummary"', html)
+        self.assertIn('/api/new-game/seeds', html)
+        self.assertIn('roundSeeds:seedResult.seeds', html)
+        self.assertIn('renderSeasonSeeds({grand_prix_count:saved.roundSeeds.length,seeds:saved.roundSeeds})', html)
+        self.assertIn('existing_seeds:savedDraft.seasonName===seasonName&&savedDraft.roundSeeds', html)
+        self.assertIn('Prévisualiser les 18 graines', html)
+        self.assertIn('Aucune simulation lancée.', html)
+        self.assertIn("observed_race_laps_median", html)
+        self.assertIn("Repère historique 2024", html)
+        self.assertIn("ne fixe pas le nombre de tours du jeu", html)
 
 
 if __name__ == "__main__":

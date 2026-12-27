@@ -62,3 +62,17 @@ d'incidents ni à la décision Safety Car.
 
 Les tests du contrat incidents/Safety Car et ceux de l'inventaire historique
 sont séparés. Le workflow commun V126 valide actuellement 13 tests au total : 5 tests du contrat incidents/Safety Car et 8 tests de l'inventaire historique. Le run le plus récent est le 50671507570 (success), sur le commit main 525c0179c2307f095bab193f71f8a13dad6317e4.
+
+
+## Normalisation des archives de qualification — V268
+
+Les 40 résultats historiques Hockenheim 2019 et Nürburgring 2020 conservent
+leurs circuits, saisons, équipes, pilotes, positions, temps et attributions
+de source. Les libellés de phase des séances ont été retirés de l'inventaire
+dérivé : ils ne constituent pas une règle du jeu et ne doivent pas être
+réintroduits dans ses écrans, contrats ou données. Le jeu conserve uniquement
+le format de qualification validé en deux phases, Q1 et Q2.
+
+Aucun temps ni classement n'a été recalculé. Le temps manquant de Hockenheim
+reste nul. Ces références restent en lecture seule et ne servent pas à calibrer
+la physique ou les coefficients.

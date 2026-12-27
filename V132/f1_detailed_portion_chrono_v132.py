@@ -2,7 +2,7 @@
 
 Uses the audited 1,350 successive geometric portions. Category speeds remain
 the explicitly provisional V0 GPS means; each circuit is normalized to its
-approved 2024 qualifying anchor minus exactly 1.000 s. No radius-speed law or
+approved qualifying anchor minus exactly 1.000 s. No radius-speed law or
 new vehicle coefficient is invented.
 """
 from __future__ import annotations
@@ -79,15 +79,11 @@ def load_detailed_portion_geometry_v132() -> dict[str, Any]:
 
 
 def calculate_detailed_circuit_base_chrono_v132(gp: str) -> dict[str, Any]:
-    """Estimate four segment times from detailed distances and V0 category speeds."""
+    """Return a detailed base row for every GP; never invent an unanchored time."""
     geometry = load_detailed_portion_geometry_v132()
     data = load_base_chrono_reference_v130()
     if gp not in geometry["portions_by_gp"]:
         raise ValueError(f"V132 unknown Grand Prix: {gp!r}")
-    if gp not in data["circuits"]:
-        if gp in data.get("missing_circuits", []):
-            raise ValueError(f"V132 no 2024 qualifying anchor is available for {gp}")
-        raise ValueError(f"V132 no approved qualifying reference is configured for {gp}")
     method = data["method"]
     speeds = method["segment_speed_reference_kmh"]
     raw_segment_times = {segment: 0.0 for segment in ("slow", "medium", "fast", "straight")}
@@ -97,15 +93,6 @@ def calculate_detailed_circuit_base_chrono_v132(gp: str) -> dict[str, Any]:
         segment = portion["segment"]
         distances[segment] += portion["length_m"]
         raw_segment_times[segment] += portion["length_m"] / (speeds[segment] / 3.6)
-    raw_total = sum(raw_segment_times.values())
-    reference = data["circuits"][gp]
-    base = reference["best_qualifying_lap_s"] + method["perfect_car_offset_s"]
-    if raw_total <= 0 or base <= 0:
-        raise ValueError(f"V132 invalid raw or anchored base chrono for {gp}")
-    scale = base / raw_total
-    segment_times = {segment: value * scale for segment, value in raw_segment_times.items()}
-    if abs(sum(segment_times.values()) - base) > TOLERANCE:
-        raise ValueError(f"V132 segment times do not reconcile to the base chrono for {gp}")
     metadata = geometry["circuit_metadata"][gp]
     geometry_total = sum(distances.values())
     centerline = float(metadata["centerline_length_m"])
@@ -118,9 +105,57 @@ def calculate_detailed_circuit_base_chrono_v132(gp: str) -> dict[str, Any]:
         )
     if isinstance(quality_note, str) and quality_note.startswith("COARSE"):
         geometry_warnings.append(quality_note)
+    portion_counts = {
+        segment: sum(1 for row in portions if row["segment"] == segment)
+        for segment in raw_segment_times
+    }
+    reference = data["circuits"].get(gp)
+    if reference is None:
+        if gp not in data.get("missing_circuits", []):
+            raise ValueError(f"V132 no approved qualifying reference is configured for {gp}")
+        return {
+            "gp": gp,
+            "best_qualifying_lap_2024_s": None,
+            "anchor_qualifying_lap_s": None,
+            "anchor_source_year": None,
+            "anchor_session": None,
+            "anchor_source_url": None,
+            "perfect_car_offset_s": method["perfect_car_offset_s"],
+            "base_chrono_s": None,
+            "segment_times_s": None,
+            "segment_distance_m": distances,
+            "geometry_total_length_m": geometry_total,
+            "centerline_length_m": centerline,
+            "portion_count": len(portions),
+            "portion_count_by_segment": portion_counts,
+            "length_difference_vs_centerline_m": geometry_total - centerline,
+            "source_length_difference_vs_geojson_pct": length_difference_pct,
+            "geometry_quality_note": quality_note,
+            "geometry_warnings": geometry_warnings,
+            "overlay_exposures": ["braking", "traction"],
+            "segment_speed_reference_kmh": speeds,
+            "segment_speed_reference_status": method.get("segment_speed_reference_status"),
+            "status": "geometry_integrated_chrono_anchor_pending",
+            "chrono_unavailable_reason": "No approved qualifying chrono anchor exists for this circuit; geometry is integrated but no lap time is fabricated.",
+            "scope": "geometry_only_no_base_chrono_or_race_pace_claim",
+            "radius_usage": "preserved_for_future_calibration_not_converted_to_speed_without_validated_model",
+        }
+    raw_total = sum(raw_segment_times.values())
+    base = reference["best_qualifying_lap_s"] + method["perfect_car_offset_s"]
+    if raw_total <= 0 or base <= 0:
+        raise ValueError(f"V132 invalid raw or anchored base chrono for {gp}")
+    scale = base / raw_total
+    segment_times = {segment: value * scale for segment, value in raw_segment_times.items()}
+    if abs(sum(segment_times.values()) - base) > TOLERANCE:
+        raise ValueError(f"V132 segment times do not reconcile to the base chrono for {gp}")
     return {
         "gp": gp,
-        "best_qualifying_lap_2024_s": reference["best_qualifying_lap_s"],
+        "best_qualifying_lap_2024_s": reference["best_qualifying_lap_s"] if reference.get("anchor_source_year") == 2024 else None,
+        "anchor_qualifying_lap_s": reference["best_qualifying_lap_s"],
+        "anchor_source_year": reference.get("anchor_source_year", 2024),
+        "anchor_session": reference.get("anchor_session"),
+        "anchor_source_url": reference.get("anchor_source_url"),
+        "anchor_source_description": reference.get("anchor_source_description"),
         "perfect_car_offset_s": method["perfect_car_offset_s"],
         "base_chrono_s": base,
         "segment_times_s": segment_times,
@@ -128,12 +163,9 @@ def calculate_detailed_circuit_base_chrono_v132(gp: str) -> dict[str, Any]:
         "geometry_total_length_m": geometry_total,
         "centerline_length_m": centerline,
         "portion_count": len(portions),
-        "portion_count_by_segment": {
-            segment: sum(1 for row in portions if row["segment"] == segment)
-            for segment in segment_times
-        },
+        "portion_count_by_segment": portion_counts,
         "length_difference_vs_centerline_m": geometry_total - centerline,
-        "source_length_difference_vs_geojson_pct": metadata.get("length_difference_pct"),
+        "source_length_difference_vs_geojson_pct": length_difference_pct,
         "geometry_quality_note": quality_note,
         "geometry_warnings": geometry_warnings,
         "overlay_exposures": ["braking", "traction"],
@@ -157,32 +189,29 @@ def calculate_team_car_chrono_v132(team: str, gp: str) -> dict[str, Any]:
         "engine_gain_s_per_lap": potential["engine_gain_s_per_lap"],
         "chassis_gain_s_per_lap": potential["chassis_gain_s_per_lap"],
         "car_gain_s_per_lap": gain,
-        "chrono_after_car_s": base["base_chrono_s"] - gain,
+        "chrono_after_car_s": (base["base_chrono_s"] - gain) if base["base_chrono_s"] is not None else None,
         "sign_convention": "positive_gain_reduces_lap_time; negative_gain_increases_lap_time",
+        "base_chrono_available": base["base_chrono_s"] is not None,
         "scope": "detailed_base_plus_frozen_v120_engine_chassis_only_setup_and_driver_not_applied",
     }
 
 
 def build_detailed_base_chrono_matrix_v132() -> tuple[dict[str, Any], ...]:
-    data = load_base_chrono_reference_v130()
-    rows = tuple(
-        calculate_detailed_circuit_base_chrono_v132(gp)
-        for gp in OFFICIAL_GPS if gp in data["circuits"]
-    )
-    if len(rows) != 16:
-        raise ValueError(f"V132 expected 16 anchored circuits, found {len(rows)}")
+    """Return all 18 official circuits, with missing anchors explicitly unresolved."""
+    rows = tuple(calculate_detailed_circuit_base_chrono_v132(gp) for gp in OFFICIAL_GPS)
+    if len(rows) != 18 or tuple(row["gp"] for row in rows) != OFFICIAL_GPS:
+        raise ValueError("V132 detailed base matrix must preserve the exact 18-GP calendar")
     return rows
 
 
 def build_detailed_team_car_chrono_matrix_v132() -> tuple[dict[str, Any], ...]:
-    data = load_base_chrono_reference_v130()
     rows = tuple(
         calculate_team_car_chrono_v132(team, gp)
-        for gp in OFFICIAL_GPS if gp in data["circuits"]
+        for gp in OFFICIAL_GPS
         for team in OFFICIAL_TEAMS
     )
-    if len(rows) != 96:
-        raise ValueError(f"V132 expected 96 team/circuit cells, found {len(rows)}")
+    if len(rows) != 108:
+        raise ValueError(f"V132 expected 108 team/circuit cells, found {len(rows)}")
     return rows
 
 

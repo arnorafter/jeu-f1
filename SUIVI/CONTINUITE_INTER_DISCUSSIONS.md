@@ -1440,3 +1440,75 @@ Commits : code `cd6a0b05e9a3fe2bb9914e61983d763ed86e634e`, test `7f6c00cc20ca943
 Une régression de test V261 avait été détectée par V86 : la nouvelle assertion supposait à tort que la session n'avait pas déjà ouvert sa fenêtre joueur au retour de `start_live_race_v261`. Le test a été rendu déterministe en ouvrant réellement la fenêtre, puis en contrôlant les deux états sous verrou. Correction du test `4e6bedc035c82984f9b10c6008ad79c83d50796c` ; run V86 `52133929470` en attente/en cours.
 
 Aucun changement aux règles sportives ou à la physique. Avancement global certifié inchangé : 76 %, delta +0 pt.
+
+## Continuité — 27 décembre 2026 — V265, graine technique de saison
+
+- Référence de développement : `main` ; branche de travail isolée : `feature/v265-season-seeds-main-integration`.
+- V264 identifie `seed` comme l’unique champ de manche auto-assignable sans inventer de règle sportive. V265 implémente ce champ avec une génération SHA-256 stable à partir de l’identité de saison et du nom officiel du GP.
+- Les graines explicitement fournies sont préservées ; les identifiants de GP inconnus et les valeurs hors contrat sont rejetés.
+- Le serveur V111 expose `POST /api/new-game/seeds`. La réponse indique les sources des valeurs, confirme l’absence de changement sportif et n’exécute aucune simulation.
+- Tests ajoutés : 6 tests unitaires et 2 tests HTTP couvrant les 18 GP, la stabilité, l’identité de saison, la conservation des valeurs explicites et les rejets.
+- PR [#153](https://github.com/arnorafter/jeu-f1/pull/153) ouverte en brouillon vers `main`. Le workflow V86 sur la tête `a5cd693f124dbd42b7e01e40914de86750967972` est en cours de vérification ; aucune réussite globale n’est revendiquée à ce stade.
+- Aucun chrono, carburant de course, nombre de tours, pneu, météo, stratégie, réglage, coefficient ou paramètre de course n’a été modifié. Aucune simulation n’a été lancée.
+- Prochaine étape : confirmer la régression V86, corriger toute régression éventuelle, puis seulement demander la revue et la fusion de la PR.
+
+
+## Continuité — 27 décembre 2026 — V266 raccordement des graines au formulaire Nouvelle partie
+
+- Branche additive : `feature/v265-season-seeds-main-integration`, PR #153 vers `main`.
+- Après contrôle de la PR et de la tête, la régression V86 du commit `3a516f5f33d86086874c92a0e28c588c9324b0db` est confirmée verte : run 52141929911, avec V235 et V236 également en succès.
+- V266 ajoute dans `V113/new_game.html` une prévisualisation des 18 graines via l'API V265. À la sauvegarde, les graines sont demandées au serveur et enregistrées dans le brouillon local sous `roundSeeds`.
+- Les graines déjà présentes pour le même nom de saison sont transmises comme `existing_seeds` et doivent être préservées. La restauration du brouillon réaffiche les graines et leur provenance.
+- Test HTTP ajouté dans `V111/test_f1_web_service_v111.py` pour contrôler l'interface, l'appel API, la sauvegarde/restauration et la conservation des graines.
+- Commits V266 : UI `0af1c1b275dd09c1bf3b024b15cee8d33ca4107c`, restauration UI `2f1bc09cda50537ce4f57c4c794b398b73439d82`, test HTTP `8946a00372d3cda7edaf33756a13a32500247ef4`, documentation `4c17a273f11c11178a91cc353e24346f08e0a8bc`.
+- CI de la nouvelle tête à confirmer après le dernier commit de suivi. Aucune réussite V266 n'est revendiquée avant les résultats GitHub Actions.
+- Aucun champ sportif V117 autre que la graine technique n'est rempli. Aucun chrono, carburant de course, nombre de tours, pneu, météo, stratégie, réglage, coefficient ou règle n'est modifié. Simulation non démarrée.
+
+
+## Vérification CI V266 — 27 décembre 2026
+
+- Tête vérifiée : `ab693f0955d8498c73cd8047495e462ad899aded`.
+- GitHub Actions V235 : succès, run [52142659513](https://github.com/arnorafter/jeu-f1/actions/runs/52142659513).
+- GitHub Actions V236 : succès, run [52142659589](https://github.com/arnorafter/jeu-f1/actions/runs/52142659589).
+- Aucun run V86 associé à cette tête n'est apparu dans la liste des exécutions. La V86 du parent `3a516f5f33d86086874c92a0e28c588c9324b0db` est verte, mais ne couvre pas les derniers changements V266. La validation intégrée complète de V266 reste donc en attente.
+- PR #153 maintenue en brouillon et non fusionnée. Main demeure au SHA `1df086f7b389a3b3a19b50ef3e80e5cf5c5dd6f1`.
+
+
+## Continuité — 27 décembre 2026 — V267 affichage des tours historiques 2024
+
+- Contrôle avant travail : dépôt public `arnorafter/jeu-f1`, `main` au SHA `1df086f7b389a3b3a19b50ef3e80e5cf5c5dd6f1`, branche PR #153 `feature/v265-season-seeds-main-integration` au SHA `ece69ec36bacab0f3edadede229dc789c5f89b8c`. PR ouverte, brouillon, non fusionnée.
+- V235 et V236 sur la tête V266 sont confirmées vertes (runs 52142659513 et 52142659589). V86 sur cette tête n'est pas encore confirmée.
+- V267 enrichit le panneau des références de course 2024 dans `V113/new_game.html` avec `observed_race_laps_median` issu de V123 pour les 16 GP appariés. La valeur est étiquetée comme observation historique 2024 et ne renseigne jamais `race_laps`.
+- Hockenheim et Nürburgring restent explicitement sans référence 2024. Aucune valeur n'est extrapolée. Le calendrier 18 GP et les règles sportives restent inchangés.
+- Test HTTP V111 complété pour vérifier la présence de la donnée et le libellé de non-interférence. README V123 complété.
+- Commits V267 : UI `aa14224373e23a8a75171f686ef38fdab4b16bc8`, test `6976aebeeda9bf5512fb14a4693f25ee09731ea6`, documentation `a78783102d544f735b918c2fb2cd1269a51b5b9c`.
+- CI V86/V235/V236 sur la tête V267 à vérifier. Pas de test local revendiqué via le connecteur GitHub. Pas de changement de pourcentage global.
+
+
+## Continuité — 27 décembre 2026 — V268 normalisation des archives de qualification
+
+- Contrôle initial : dépôt public `arnorafter/jeu-f1`, `main` au SHA `1df086f7b389a3b3a19b50ef3e80e5cf5c5dd6f1`, branche PR #153 `feature/v265-season-seeds-main-integration` au SHA `e035d1b24fc2436e4460d41dde2bd55812f1df04`. PR #153 ouverte en brouillon, non fusionnée.
+- V86, V235 et V236 sont confirmées vertes sur cette tête (runs 52143283973, 52143283969 et 52143283958).
+- Audit ciblé de l'inventaire V126 : les 40 lignes historiques Hockenheim 2019/Nürburgring 2020 contenaient un champ de phase de séance qui n'appartient pas au format de qualification du jeu.
+- V268 retire ce champ des 40 lignes dérivées, sans modifier circuits, saisons, équipes, pilotes, positions, temps, attribution des sources ou valeurs nulles. Le validateur interdit désormais la réintroduction de ce champ ; les tests le vérifient.
+- La règle de jeu reste strictement Q1 et Q2. Les données historiques ne sont pas transformées en règles du jeu. Aucune règle sportive, chronométrique, mécanique ou coefficient n'est modifié ; aucune simulation n'est lancée.
+- Validation CI V126/V86 à effectuer sur la nouvelle tête avant toute clôture. Avancement global certifié inchangé : 76 %, delta +0 pt.
+
+
+## Continuité — 27 décembre 2026 — V269 intégration des 18 circuits au chrono détaillé
+
+- L'utilisateur a rappelé que le calendrier compte 18 GP et a demandé l'intégration effective des deux circuits allemands.
+- Contrôle : la géométrie V132 contient déjà les 18 circuits et 1 350 portions, dont Hockenheim (74) et Nürburgring (82), mais les matrices V132/V133 filtraient les circuits sans ancre 2024 et ne renvoyaient que 16 lignes.
+- V269 corrige la couverture de la matrice détaillée : 18 lignes GP et 108 cellules écurie/GP. Les deux circuits allemands ont des lignes géométriques complètes et des gains V120, mais `base_chrono_s`, `segment_times_s` et `chrono_after_car_s` restent nuls/en attente, faute d'ancre approuvée.
+- L'interface Nouvelle partie doit afficher les 18 circuits dans la table chrono, avec le statut explicite « En attente » pour les deux temps manquants.
+- Les références historiques de qualifications Hockenheim 2019 et Nürburgring 2020 ne sont pas transformées en calibration physique. Les règles et coefficients validés ne changent pas.
+- Tests V132/V133/V111 renforcés pour exiger 18 GP, 108 cellules, les deux géométries et l'absence de temps inventés. Validation CI à attendre sur le nouveau commit.
+- Avancement global certifié inchangé : 76 %, delta +0 pt tant que les tests n'ont pas passé.
+
+
+## Continuité — 27 décembre 2026 — V269.1 correction de l'audit de couverture
+
+- La CI V86 sur le commit précédent a donné 516 tests réussis, 1 échec, 1 test ignoré et 8 sous-tests réussis. L'échec était le compteur V129 base_chrono.anchored_circuit_count, qui a renvoyé 18 après extension de la matrice V132 alors que ce champ doit compter uniquement les ancres de qualification 2024.
+- V129 est corrigé : le nombre d'ancres est maintenant calculé depuis le référentiel d'ancres V130 (16), indépendamment du nombre de géométries V132 (18). Nouveaux champs explicites : official_circuit_count=18, integrated_geometry_circuit_count=18, unanchored_circuit_count=2.
+- Tests V129 renforcés pour vérifier 18 circuits intégrés, 16 ancres et 2 circuits en attente. Aucun temps ni règle n'est modifié.
+- CI V86 relancée sur la nouvelle tête ; résultats à confirmer.

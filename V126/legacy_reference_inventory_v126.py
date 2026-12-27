@@ -54,8 +54,8 @@ def validate_legacy_reference_inventory_v126(inventory: dict[str, Any]) -> None:
         for row in selected:
             if row.get("Année") != year:
                 raise ValueError(f"{circuit}: unexpected season in legacy reference")
-            if row.get("Segment utilisé") not in {"Q1", "Q2", "Q3"}:
-                raise ValueError(f"{circuit}: unexpected qualifying segment")
+            if "Segment utilisé" in row:
+                raise ValueError(f"{circuit}: legacy session-phase labels are not part of the game inventory")
             lap_time = row.get("Temps s")
             # A classified driver may have no recorded qualifying lap time;
             # preserve null rather than inventing a value.

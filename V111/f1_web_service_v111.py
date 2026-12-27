@@ -126,14 +126,21 @@ class F1Handler(SimpleHTTPRequestHandler):
             except (UnicodeDecodeError, json.JSONDecodeError, TypeError, ValueError) as error:
                 return self._json(400, {"error": "invalid_race_request", "message": str(error)})
             return self._json(200, result)
-        if path not in ("/api/new-game/validate", "/api/new-game/validate-engine-inputs", "/api/new-game/validate-dynamic-season-inputs", "/api/new-game/free-practice/plan", "/api/new-game/ai-practice/plan", "/api/new-game/tyre-window", "/api/new-game/run-season"):
+        if path not in ("/api/new-game/seeds", "/api/new-game/validate", "/api/new-game/validate-engine-inputs", "/api/new-game/validate-dynamic-season-inputs", "/api/new-game/free-practice/plan", "/api/new-game/ai-practice/plan", "/api/new-game/tyre-window", "/api/new-game/run-season"):
             return self._json(404, {"error": "not_found"})
         try:
             length = int(self.headers.get("Content-Length", "0"))
             if length <= 0 or length > 65536:
                 return self._json(413, {"error": "invalid_request_size"})
             payload = json.loads(self.rfile.read(length).decode("utf-8"))
-            if path == "/api/new-game/validate":
+            if path == "/api/new-game/seeds":
+                if not isinstance(payload, dict) or payload.get("schema_version") != 1:
+                    raise ValueError("Unsupported season seed schema")
+                from V265.season_seed_generator_v265 import build_season_seeds_v265
+                result = build_season_seeds_v265(
+                    payload.get("season_identity"), payload.get("existing_seeds", {})
+                )
+            elif path == "/api/new-game/validate":
                 result = validate_new_game_draft_v114(payload)
                 from V246.practice_race_setup_bridge_v246 import attach_practice_race_setup_status_v246
                 result = attach_practice_race_setup_status_v246(result)
@@ -447,16 +454,17 @@ class F1Handler(SimpleHTTPRequestHandler):
                 report["portion_geometry"]["source_status"] = "imported_and_used_by_v132_with_quality_caveats"
                 report["base_chrono"].update({
                     "generator_version": "V132",
-                    "anchored_circuit_count": len(detailed_bases),
+                    "integrated_geometry_circuit_count": len(detailed_bases),
+                    "detailed_matrix_circuit_count": len(detailed_bases),
                     "portion_count": geometry["portion_count"],
                     "segment_speed_reference_status": "provisional_v0_gps_category_means",
                     "status": "detailed_portion_chrono_with_provisional_category_speeds",
                 })
                 for item in report["categories"]:
                     if item["key"] == "base_pace":
-                        item["source"] = "Géométrie détaillée 1 350 portions / V132 / ancre qualification 2024 / V120"
+                        item["source"] = "Géométrie détaillée 1 350 portions / V132 / ancres de qualification officielles / V120"
                         item["detail"] = ("V132 calcule les temps à partir des longueurs des 1 350 portions et de leurs quatre catégories. "
-                                          "Les vitesses de catégorie restent provisoires (moyennes GPS V0 Australie/Zandvoort), "
+                                          "Hockenheim est ancré sur le meilleur Q2 officiel 2018 (1:12.152) et Nürburgring sur le meilleur Q2 officiel 2020 (1:25.390) ; les 16 autres ancres restent celles du référentiel 2024. Les vitesses de catégorie restent provisoires (moyennes GPS V0 Australie/Zandvoort), "
                                           "les rayons sont conservés sans loi vitesse-rayon inventée, et V120 reste séparé. "
                                           "Réglages et pilote non encore raccordés.")
                 report["calibration_evidence"] = build_calibration_evidence_audit_v134()
@@ -477,7 +485,7 @@ class F1Handler(SimpleHTTPRequestHandler):
                     "circuit_geometry": ("available", "Geometrie_portions_F1_v2_audit_et_segments.xlsx / V67-V68",
                                          "18 circuits et 1 350 portions détaillées disponibles ; réserves qualité signalées pour Abu Dhabi, Zandvoort et Imola."),
                     "base_pace": ("in_development", "V132 géométrie détaillée 1 350 portions + V120",
-                                  "16 chronos sont désormais calculés à partir des longueurs réelles des 1 350 portions. Les vitesses par catégorie restent provisoires ; réglages et pilote restent à raccorder."),
+                                  "18 chronos sont désormais calculés à partir des longueurs réelles des 1 350 portions. Les vitesses par catégorie restent provisoires ; réglages et pilote restent à raccorder."),
                     "race_distance": ("in_development", "Règle de format validée",
                                       "Format autour de 70 tours défini ; intégration automatique au calendrier en développement."),
                     "fuel": ("in_development", "Règle carburant validée",
