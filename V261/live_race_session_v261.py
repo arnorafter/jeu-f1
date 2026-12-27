@@ -277,9 +277,13 @@ def queue_player_command_v261(session_id: str, command: Mapping[str, Any]) -> di
     allowed = {"engine_mode", "pit_compound", "continue"}
     if set(command) - allowed:
         raise ValueError("Unsupported player command")
+    if "continue" in command and command["continue"] is not True:
+        raise ValueError("The continue command must be explicitly true")
     with session.lock:
         if session.status not in ("starting", "running"):
             raise ValueError("The race is not accepting commands")
+        if command.get("continue") is True and not session.waiting:
+            raise ValueError("The race can only be continued during a player decision window")
         target_lap = session.current_lap if session.waiting else session.current_lap + 1
         if target_lap < 1 or target_lap > session.race_laps:
             raise ValueError("There is no upcoming lap for this command")
