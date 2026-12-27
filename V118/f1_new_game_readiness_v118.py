@@ -31,6 +31,7 @@ def build_new_game_readiness_v118() -> dict[str, Any]:
     """Return a deterministic audit; never fills missing game inputs with guesses."""
     roster = load_official_roster_v114()
     geometry = load_simplified_circuit_geometry_v115()
+    race_distances = build_official_race_distance_reference_v272()
     drivers = load_driver_profiles_v116()
     circuits = build_all_simplified_circuit_profiles_v116()
     car_potential = build_car_potential_matrix_v120()
@@ -43,6 +44,8 @@ def build_new_game_readiness_v118() -> dict[str, Any]:
         raise ValueError("V118 roster does not match the six validated teams")
     if len(geometry) != 18 or len(circuits) != 18:
         raise ValueError("V118 requires 18 geometry and engine circuit profiles")
+    if len(race_distances) != 18 or tuple(row["gp"] for row in race_distances) != OFFICIAL_GPS:
+        raise ValueError("V118 requires official race-distance references for all 18 GPs")
     if tuple(item["gp"] for item in geometry) != OFFICIAL_GPS:
         raise ValueError("V118 circuit geometry order differs from the validated calendar")
     if len(car_potential) != 108:
@@ -86,7 +89,8 @@ def build_new_game_readiness_v118() -> dict[str, Any]:
         "schema_version": 1, "audit_version": "V118",
         "ready_for_simulation": False, "simulation_started": False,
         "driver_count": len(roster), "team_count": len(OFFICIAL_TEAMS),
-        "grand_prix_count": len(geometry), "car_potential_cells_count": len(car_potential),
+        "grand_prix_count": len(geometry), "race_distance_reference_count": len(race_distances),
+        "car_potential_cells_count": len(car_potential),
         "setup_parameters": list(SETUP_PARAMETERS_V118),
         "checks": checks, "missing_categories": missing, "partial_categories": partial,
         "generation_policy": "fail_closed_no_unapproved_defaults",
