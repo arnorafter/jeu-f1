@@ -462,9 +462,9 @@ class F1Handler(SimpleHTTPRequestHandler):
                 })
                 for item in report["categories"]:
                     if item["key"] == "base_pace":
-                        item["source"] = "Géométrie détaillée 1 350 portions / V132 / ancre qualification 2024 / V120"
+                        item["source"] = "Géométrie détaillée 1 350 portions / V132 / ancres de qualification officielles / V120"
                         item["detail"] = ("V132 calcule les temps à partir des longueurs des 1 350 portions et de leurs quatre catégories. "
-                                          "Les vitesses de catégorie restent provisoires (moyennes GPS V0 Australie/Zandvoort), "
+                                          "Hockenheim est ancré sur le meilleur Q2 officiel 2018 (1:12.152) et Nürburgring sur le meilleur Q2 officiel 2020 (1:25.390) ; les 16 autres ancres restent celles du référentiel 2024. Les vitesses de catégorie restent provisoires (moyennes GPS V0 Australie/Zandvoort), "
                                           "les rayons sont conservés sans loi vitesse-rayon inventée, et V120 reste séparé. "
                                           "Réglages et pilote non encore raccordés.")
                 report["calibration_evidence"] = build_calibration_evidence_audit_v134()
@@ -485,7 +485,7 @@ class F1Handler(SimpleHTTPRequestHandler):
                     "circuit_geometry": ("available", "Geometrie_portions_F1_v2_audit_et_segments.xlsx / V67-V68",
                                          "18 circuits et 1 350 portions détaillées disponibles ; réserves qualité signalées pour Abu Dhabi, Zandvoort et Imola."),
                     "base_pace": ("in_development", "V132 géométrie détaillée 1 350 portions + V120",
-                                  "16 chronos sont désormais calculés à partir des longueurs réelles des 1 350 portions. Les vitesses par catégorie restent provisoires ; réglages et pilote restent à raccorder."),
+                                  "18 chronos sont désormais calculés à partir des longueurs réelles des 1 350 portions. Les vitesses par catégorie restent provisoires ; réglages et pilote restent à raccorder."),
                     "race_distance": ("in_development", "Règle de format validée",
                                       "Format autour de 70 tours défini ; intégration automatique au calendrier en développement."),
                     "fuel": ("in_development", "Règle carburant validée",
