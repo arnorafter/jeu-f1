@@ -3714,3 +3714,12 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - V130 passe à 18 ancres et 108 cellules équipe/circuit ; V132 calcule les quatre temps de portions pour les 18 circuits ; V133 expose les deux nouvelles ancres et leur provenance ; l'écran Nouvelle partie et les audits sont mis à jour.
 - Les références historiques OpenF1 de course restent 16/18 car aucune course 2024 n'a eu lieu sur ces circuits : cette absence de données de course ne bloque plus leur chrono de base ni les calculs de correction voiture.
 - Les tests V130/V132/V133/V129/V111 exigent 18 chronos, 0 circuit en attente et les bonnes provenances Q2. CI à vérifier sur la tête résultante. Avancement global maintenu à 76 % jusqu'à validation complète.
+
+
+## Relevé horaire — 27 décembre 2026 — V270.1 ancre Hockenheim corrigée et couverture allemande finalisée
+
+- Vérification des pages officielles F1 : Hockenheim 2019 Q2, Lewis Hamilton, 1:12.149 ; Nürburgring 2020 Q2, Lewis Hamilton, 1:25.390. Hockenheim 2019 remplace l'ancre 2018 précédemment choisie car il s'agit de la dernière édition disputée à Hockenheim et son Q2 est plus rapide de 0,003 s.
+- Chronos de base parfaits après l'offset inchangé de −1,000 s : Hockenheim 71,149 s ; Nürburgring 84,390 s.
+- Référentiel V130, tests V130/V131/V132/V133/V111, documentation et affichage Nouvelle partie alignés sur l'ancre Q2 2019. Les six écuries sont toujours calculées sur les deux circuits ; aucune règle, coefficient ou valeur pilote n'est modifié.
+- La régression V86 sur le commit précédent 2c7a10d5ad687ad40f997e8ee68fa6de8e7140af est verte : 516 tests passés, 1 ignoré, 8 sous-tests réussis. Le nouveau commit V270.1 doit repasser la CI après la correction de l'ancre.
+- PR #153 reste ouverte, en brouillon et non fusionnée. Main inchangée. Avancement global maintenu à 76 % jusqu'à validation CI de V270.1 et à la poursuite de la calibration physique des portions.
