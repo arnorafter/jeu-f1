@@ -63,9 +63,11 @@ class V117InputManifestV264Tests(unittest.TestCase):
 
     def test_seed_is_auto_assignable_for_each_round(self):
         manifest = build_v117_input_manifest_v264()
-        self.assertEqual(manifest["status_counts"]["auto_assignable"], 18)
+        self.assertEqual(manifest["status_counts"]["auto_assignable"], 36)
         seed_field = next(field for field in manifest["round_fields"] if field["key"] == "seed")
+        fuel_field = next(field for field in manifest["driver_fields"] if field["key"] == "initial_fuel_kg")
         self.assertEqual(seed_field["status"], "auto_assignable")
+        self.assertEqual(fuel_field["status"], "auto_assignable")
 
     def test_safety_car_requires_dynamic_policy_not_a_fixed_schedule(self):
         manifest = build_v117_input_manifest_v264()
