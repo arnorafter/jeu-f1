@@ -1,5 +1,6 @@
 """V281 — systematic audit of the twelve official driver characteristics."""
 from __future__ import annotations
+import copy
 import inspect
 import json
 import random
@@ -98,8 +99,10 @@ def build_driver_characteristics_audit_v281() -> dict:
         pit_changes = 0
         explanation_changes = 0
         for profile in profiles:
-            low = replace(profile, **{attr: 60})
-            high = replace(profile, **{attr: 100})
+            low = copy.copy(profile)
+            high = copy.copy(profile)
+            object.__setattr__(low, attr, 60)
+            object.__setattr__(high, attr, 97)
             for situation in scenarios:
                 a = decide_driver_action_v51(low, situation)
                 b = decide_driver_action_v51(high, situation)
