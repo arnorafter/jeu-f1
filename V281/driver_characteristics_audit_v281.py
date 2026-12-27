@@ -84,6 +84,27 @@ def _source_usage():
         for key in attrs
     }
 
+def _archive_field_ai_context():
+    archive = Path("F1_Race_Physics_V57_research_package.zip")
+    if not archive.is_file():
+        return {"available": False, "source": "", "consumers": []}
+    target = "F1_V52_work/f1_race_field_ai_v52.py"
+    source_text = ""
+    consumers = []
+    with ZipFile(archive) as source:
+        for name in source.namelist():
+            if not name.endswith(".py"):
+                continue
+            try:
+                content = source.read(name).decode("utf-8")
+            except (UnicodeDecodeError, KeyError):
+                continue
+            if name == target:
+                source_text = content
+            elif "f1_race_field_ai_v52" in content:
+                consumers.append(name)
+    return {"available": bool(source_text), "source": source_text, "consumers": sorted(consumers)}
+
 def build_driver_characteristics_audit_v281() -> dict:
     from f1_driver_ai_v51 import decide_driver_action_v51
     profiles = load_driver_profiles_v116()
