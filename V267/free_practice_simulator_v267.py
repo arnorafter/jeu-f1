@@ -35,6 +35,7 @@ from V254.ai_free_practice_agent_v254 import build_opponent_practice_plan_v254
 from V266.free_practice_session_v266 import (
     FUEL_PERCENTAGES, TECHNICAL_PROGRAMS, build_public_practice_classification_v266,
 )
+from V285.session_sector_timing_v285 import calculate_three_sector_times_v285
 
 VERSION = "V267"
 SEASON = 2027
@@ -169,6 +170,7 @@ def _simulate_driver_v267(
     best_lap_s: float | None = None
     last_lap_s: float | None = None
     best_compound = tyre.compound
+    best_sector_timing: dict[str, Any] | None = None
     completed_laps = 0
     for lap in range(1, max_laps + 1):
         if elapsed_s >= SESSION_DURATION_SECONDS or fuel_kg + 1e-9 < expected_burn:
@@ -220,6 +222,7 @@ def _simulate_driver_v267(
         if best_lap_s is None or lap_time < best_lap_s:
             best_lap_s = lap_time
             best_compound = tyre.compound
+            best_sector_timing = calculate_three_sector_times_v285(gp, lap_time)
         completed_laps += 1
         fuel_kg = max(0.0, fuel_after)
         if fuel_kg <= 1e-9:
@@ -228,6 +231,8 @@ def _simulate_driver_v267(
     return {
         "best_lap_s": None if best_lap_s is None else round(best_lap_s, 3),
         "last_lap_s": last_lap_s,
+        "best_sector_times_s": None if best_sector_timing is None else best_sector_timing["sector_times_s"],
+        "best_sector_cumulative_times_s": None if best_sector_timing is None else best_sector_timing["cumulative_times_s"],
         "tyre_compound": best_compound.lower(),
         "completed_laps": completed_laps,
         "fuel_remaining_kg_internal": round(fuel_kg, 4),
@@ -328,6 +333,8 @@ def simulate_free_practice_session_v267(
             "tyre_compound": result["tyre_compound"],
             "elapsed_s": result["best_lap_s"],
             "last_lap_s": result["last_lap_s"],
+            "sector_times_s": result["best_sector_times_s"],
+            "sector_cumulative_times_s": result["best_sector_cumulative_times_s"],
         })
 
     public = build_public_practice_classification_v266(raw_rows, session_choice["session"])
@@ -339,6 +346,7 @@ def simulate_free_practice_session_v267(
         "session": session_choice["session"],
         "session_duration_minutes": SESSION_DURATION_MINUTES,
         "classification_basis": "best_valid_lap_within_the_60_minute_session",
+        "sector_timing_method": "V285 modelled three-sector split; equal-distance boundaries and provisional V132 category speeds; not official FIA timing-loop coordinates",
         "classification": public["classification"],
         "driver_count": 18,
         "tyres_visible": True,

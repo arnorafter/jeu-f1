@@ -35,8 +35,13 @@ def plan_explicit_race_fuel_v274(
         raise ValueError("V274 reserve_kg must be an explicit finite non-negative mass")
 
     burn_by_lap = []
+    safety_car_laps = tuple(getattr(race_config, "safety_car_laps", ()))
+    if any(type(lap) is not int or not 1 <= lap <= laps for lap in safety_car_laps):
+        raise ValueError("V274 safety-car lap schedule contains an invalid lap")
     for lap in range(1, laps + 1):
-        burn = float(_expected_fuel_burn(race_config, engine_mode_by_lap[lap]))
+        burn = float(_expected_fuel_burn(
+            race_config, engine_mode_by_lap[lap], safety_car=lap in safety_car_laps,
+        ))
         if not math.isfinite(burn) or burn <= 0:
             raise ValueError(f"V274 invalid V40 fuel consumption on lap {lap}")
         burn_by_lap.append(burn)
@@ -48,6 +53,7 @@ def plan_explicit_race_fuel_v274(
         "version": VERSION,
         "race_laps": laps,
         "engine_mode_lap_counts": dict(sorted(counts.items())),
+        "safety_car_lap_count": len(safety_car_laps),
         "predicted_race_consumption_kg": round(consumption, 6),
         "explicit_reserve_kg": round(reserve, 6),
         "initial_fuel_kg": round(consumption + reserve, 6),
