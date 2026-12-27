@@ -1537,3 +1537,16 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - La structure V117 construit actuellement les voitures avant les plans de manches : l'intégration par GP nécessite une évolution d'architecture séparée, qui ne doit pas écraser le contrat existant.
 - CI V86 à confirmer sur la tête V274. Aucun merge, déploiement, service payant ou dépense.
 - Avancement global maintenu à 81 %, delta 0 : calculateur isolé et audit, pas encore intégration du lancement de saison.
+
+
+## V275 — intégration du carburant par Grand Prix
+
+- Ajout d'une couche V275 au-dessus de V117/V103, sans modifier le constructeur V117 ni les règles existantes.
+- Pour chaque GP, les 18 pilotes doivent recevoir une réserve explicite et un mode moteur explicite pour chacun des tours. Les entrées sont vérifiées avant de retourner les plans.
+- Le calcul V274/V91/V40 fournit le carburant initial de chaque voiture. Le même programme moteur est installé dans `RaceConfigV91.engine_mode_by_car_lap`, afin que la prévision de carburant et la consommation de la simulation suivent le même choix tour par tour.
+- Chaque manche reçoit une copie de ses 18 voitures ; seul `initial_fuel_kg` change. Les profils pilotes, équipes, performances et pneus restent identiques. Le calendrier des 18 GP et son ordre sont conservés.
+- Le champ `initial_fuel_kg` historique du payload V117 reste requis par compatibilité, mais est remplacé dans toutes les manches produites par V275.
+- Tests dédiés ajoutés : couverture des 18 GP et des 18 pilotes, distinction des charges entre GP, identité des autres caractéristiques, propagation du programme moteur et rejet des entrées incomplètes.
+- V275 ne lance aucune course et n'invente ni distance, ni nombre de tours, ni réserve. Aucun paramètre sportif ou résultat antérieur modifié.
+- CI V86 à confirmer sur la branche V275. Aucun merge, déploiement, service payant ou dépense.
+- Avancement global conservé à 81 %, delta 0 tant que la chaîne complète n'a pas été validée et intégrée.
