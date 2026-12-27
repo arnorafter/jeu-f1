@@ -3981,3 +3981,13 @@ Branche de référence : `feature/v276-race-fuel-season-launcher` ; tête contr�
 - Commits code/module/test/UI/service/workflow/docs : V289 module `72dd48cd931103e141178fdeaaba726447511322`, tests V289 `878a990a0342381c14b59a3fa57ea93a42498a81`, service `bac6a5e8360f6628c776d98f04bad722404c8870`, tests HTTP `89de9037dd46540ccfbcfd3a618542e9075a1f0f`, UI et correctifs syntaxe successifs, workflow `7c035ba71a4e550f6d90045f386f2247a712cc27`, documentation `a2bb83fc54e663816ab74ac545e88131488568ae`.
 - Tête actuelle avant validation CI : `c9d0ca5e450882ca02923c8797e075a1849ffa6f`. V86 push/PR, V235, V236 et V286 dédiés déclenchés et en attente au relevé.
 - PR #157 reste ouverte en brouillon vers la branche de consolidation ; aucune fusion. `main` inchangée. Progression de référence conservée à **81 %**, delta **+0 pt** jusqu'à validation CI et intégration du parcours complet.
+
+
+## Correctifs après premier V86 V289 — 27 décembre 2026, 21h05 Europe/Paris
+
+- Le premier V86 sur le code V289 a terminé en échec : **633 tests réussis, 1 ignoré, 117 sous-tests, 3 échecs**. Les trois échecs provenaient des nouveaux cas de grille : assertion du test HTTP sur un champ retiré du contrat, mauvais nom de clé dans une assertion de test et tri d'une ligne sans temps lorsque Q2 contenait un pilote hors des neuf qualifiés.
+- Correctifs poussés : le contrat ne retourne plus le champ de séance superflu ; les tests comparent les identifiants de pilotes correctement ; le constructeur filtre les temps absents puis refuse explicitement un groupe Q2 qui ne correspond pas exactement aux neuf qualifiés Q1.
+- Nouvelle tête de code : `acd3ec87377ea37c1d086394ccc0f76d5d84976a`. Nouvelle exécution V86 push [run 52171344180](https://github.com/arnorafter/jeu-f1/actions/runs/52171344180) en cours au relevé ; ne pas annoncer de succès avant son résultat final.
+- Le workflow dédié V286 sur la tête précédente avait réussi ; V235 et V236 avaient également réussi. Ces succès ne remplacent pas la nouvelle validation V86.
+- Contrôle complémentaire : le JavaScript de Nouvelle partie est syntaxiquement valide après correction d'une parenthèse surnuméraire et d'une apostrophe non échappée déjà présentes dans le formulaire. Les nouveaux fichiers V289, les tests et les relevés V289 ne contiennent aucun champ de séance autre que Q1/Q2.
+- PR #157 reste ouverte en brouillon vers la branche de consolidation ; aucune fusion. `main` inchangée. Progression globale maintenue à 81 %, delta +0 pt en attendant la CI verte.
