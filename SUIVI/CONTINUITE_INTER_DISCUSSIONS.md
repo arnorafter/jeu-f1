@@ -1415,3 +1415,8 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - CI V86 de tête : run 52119446054 en cours à l'heure du relevé. Ne pas fusionner avant résultat complet vert et revue de la PR.
 - Prochaine étape : intégrer l'affichage du manifeste dans `V113/new_game.html`, puis traiter les champs par source approuvée, sans créer de valeurs par défaut. Ne pas confondre carburant d'essais libres et carburant de course.
 - Avancement certifié inchangé : 76 %, delta +0 pt.
+
+
+## Reprise suivante — V264 interface Nouvelle partie — 27 décembre 2026 — 16h00 Europe/Paris
+
+La tête de travail V264 est la PR #151 sur `feature/v264-v117-input-manifest-main-integration`, base `main`. Le manifeste V117 est maintenant affiché dans `V113/new_game.html` via l'API V111 : compteurs de statut, 18 pilotes et 18 GP détaillés dans des sections dépliables. Il s'agit d'un inventaire, pas d'un formulaire de saisie ; aucune valeur manquante n'est inventée et la simulation reste verrouillée. Le test HTTP de la page vérifie le panneau et le fetch du manifeste. Contrôles antérieurs sur la tête initiale : V86/V235/V236 verts. Attendre les nouveaux runs CI déclenchés par les commits UI avant de déclarer cette intégration validée. Ne pas fusionner #151 avant CI complète verte. Prochaine priorité après validation : raccorder un seul champ à une source déjà approuvée, avec test runtime de bout en bout ; ne pas inventer chronos, carburant de course, nombre de tours, météo, pertes pitlane, stratégie ou politique Safety Car. Qualifications : Q1 et Q2 uniquement ; essais libres : EL1, EL2 et EL3.
