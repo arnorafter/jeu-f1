@@ -4069,3 +4069,13 @@ Branche de référence : `feature/v276-race-fuel-season-launcher` ; tête contr�
 - V86 sur la tête précédente [run 52176959749](https://github.com/arnorafter/jeu-f1/actions/runs/52176959749) : **639 tests réussis, 1 ignoré, 117 sous-tests réussis**, puis audit GPS V198 terminé avec succès. Sur la tête qui inclut le nouveau test end-to-end, le job moteur V86 a terminé avec succès et l'audit GPS V198 est encore en cours [run 52177122794](https://github.com/arnorafter/jeu-f1/actions/runs/52177122794).
 - V290 ciblé : 29 tests + 10 sous-tests réussis. PR #164 brouillon, aucun merge ni déploiement.
 - Avancement global maintenu à **81 %**, delta **+0 pt** : le chaînage est maintenant réellement testé avec V216, mais les paramètres physiques de production V161/V224 et le lancement d'une saison réelle restent à résoudre.
+
+
+### V86 final validé avec le vrai test V291 — 27 décembre 2026
+
+- Régression globale V86 sur la tête incluant le test end-to-end V291 [run 52177122794](https://github.com/arnorafter/jeu-f1/actions/runs/52177122794) : **640 tests réussis, 1 ignoré, 117 sous-tests réussis**.
+- Audit GPS V198 exécuté après la régression et terminé avec succès ; artefact `v198-position-gps-pointwise-audit` téléversé (Artifact ID 18003345926).
+- V291 ciblé [run 52177231255](https://github.com/arnorafter/jeu-f1/actions/runs/52177231255) : **18 tests réussis**, incluant l'appel réel à V216 avec fixtures de test.
+- V290 ciblé [run 52177008749](https://github.com/arnorafter/jeu-f1/actions/runs/52177008749) : tests réussis ; précédent décompte vérifié 29 tests + 10 sous-tests.
+- Le chaînage qualifications→grille→formation→course→classification est maintenant vérifié en intégration réelle sur fixtures isolées. Cela ne lève pas la réserve de données physiques V224/V161 en production.
+- PR #164 toujours en brouillon, aucun merge, aucun déploiement. Progression globale maintenue à **81 %**, delta **+0 pt**.
