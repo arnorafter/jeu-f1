@@ -1671,3 +1671,12 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Résultat du jeu de tests : **580 réussis, 1 ignoré, 84 sous-tests réussis** en 46,07 secondes ; audit GPS V198 et publication de son artefact également réussis.
 - Les workflows V235 et V236 sont également verts sur la même version de l'interface (runs 52131354309 et 52131354246). Le workflow V284 dédié a réussi après l'alignement des contrats (run 52130969042).
 - Cette validation porte sur la branche moteur ; elle ne signifie pas que les développements divergents ont été fusionnés dans `main`, ni que le simulateur complet Q1/Q2 est terminé.
+
+
+## Réconciliation ciblée du manifeste V264 dans la branche moteur — 27 décembre 2026
+
+- Comparaison directe avec `main` : l'écran Nouvelle partie de la branche moteur avait perdu le panneau V264 alors que le endpoint V111 et le module d'inventaire existaient déjà. Une fusion globale de la branche aurait donc risqué de réintroduire un écran incomplet.
+- Le panneau V264, ses compteurs de statut et son détail dépliable par pilote/Grand Prix ont été réintégrés dans la version plus récente de `V113/new_game.html`, sans remplacer les contrôles V265–V267 ni les fonctions d'essais libres.
+- Le test HTTP V111 vérifie maintenant le panneau et le endpoint `/api/new-game/input-manifest`. Le test V264 est aussi inclus dans la commande de régression V86.
+- Workflows V235/V236 sur le nouvel écran : réussis. Régression V86 sur le commit UI : en cours ; régression V86 sur le commit ajoutant le test HTTP : en cours. Aucun succès global n'est revendiqué avant leurs conclusions.
+- Le manifeste demeure consultatif et le lancement reste bloqué par les entrées sans source approuvée ; aucune donnée de course n'a été créée.
