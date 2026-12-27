@@ -52,6 +52,11 @@ _ROUND_FIELDS = (
         "detail": "Les 18 manches et leur ordre sont fournis.",
     },
     {
+        "key": "lap_length_km", "label": "Longueur du tour (km)",
+        "status": "available", "source": "V115 — géométrie simplifiée des 18 circuits",
+        "detail": "Longueur géométrique disponible pour chaque circuit ; elle ne définit pas le nombre de tours ni la distance totale de course.",
+    },
+    {
         "key": "race_laps", "label": "Nombre de tours",
         "status": "missing_approved_source", "source": "Format de course validé, table par circuit à intégrer",
         "detail": "Le format autour de 70 tours est connu, mais le nombre exact par circuit n'est pas encore fourni au générateur.",
