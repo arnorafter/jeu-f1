@@ -3765,3 +3765,13 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Extension des tests : lancement d'une saison complète avec les cinq équipes IA rivales activées, et vérification de la présence des 15 pilotes IA + 3 pilotes humains sur les 18 GP.
 - Ajout d'une vérification de physique réelle : les pertes de carburant enregistrées par V91 sur deux tours sont comparées au calcul prévu pour les modes moteur effectivement planifiés.
 - Nouvelle CI déclenchée après ces tests complémentaires ; validation en attente.
+
+
+## Correctif V282 — identifiants techniques uniques des voitures — 27 décembre 2026, 12h57 Europe/Paris
+
+- Branche additive : `fix/v282-unique-car-ids-v279`, issue de `fix/v279-simple-race-fuel`. PR [#146](https://github.com/arnorafter/jeu-f1/pull/146), brouillon, chaînée sur V279 ; aucune fusion.
+- V279 exigeait 18 pilotes distincts par GP mais ne validait pas l'unicité des identifiants techniques `car_id`. V282 rejette maintenant un identifiant vide/blanc ou dupliqué avant de créer les voitures avec carburant.
+- Deux tests de non-régression couvrent ces deux entrées invalides sur un plan construit par V117. Les formules carburant, les caractéristiques pilotes et les règles sportives restent inchangées.
+- Commits de code et tests : `5351a9c32a77ac8a0e720a45b9c732f236777109` et `5dc28728e4efbda56c3cdb75bc30fc1a9eb7e393`.
+- GitHub Actions V86 run [52105027078](https://github.com/arnorafter/jeu-f1/actions/runs/52105027078) : queued au relevé ; résultat non encore disponible. Aucun test local n'est revendiqué.
+- Progression globale inchangée : 76 %, delta +0 pt tant que la CI n'est pas terminée et que le raccordement complet n'est pas validé. Aucun autre bloc démarré.
