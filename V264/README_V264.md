@@ -11,7 +11,7 @@ V264 expose les champs exacts attendus par le générateur de saison V117, pilot
 
 ## Politique
 
-Aucune valeur de démonstration ou valeur neutre non approuvée n'est injectée. La graine technique est la seule entrée de manche déclarée automatiquement assignable. Les chronos, carburants, pneus de départ, compétences de stand, variations de rythme, météo, pertes de voie des stands et stratégies restent soumis à leurs sources ou décisions validées. Les 18 nombres de tours sont maintenant disponibles via le référentiel officiel V272 ; la longueur géométrique V115 et la distance officielle publiée V272 restent deux champs distincts.
+Aucune valeur de démonstration ou valeur neutre non approuvée n'est injectée. La graine technique est la seule entrée de manche déclarée automatiquement assignable. Les chronos, carburants, pneus de départ, compétences de stand, variations de rythme, météo, pertes de voie des stands et stratégies restent soumis à leurs sources ou décisions validées. Les 18 nombres de tours sont disponibles via V272 ; la longueur géométrique V115 et la distance officielle publiée V272 restent deux champs distincts. Le carburant initial est calculé par V279 et injecté par V280 avant simulation, sans saisie manuelle.
 
 ## API et interface
 
@@ -42,4 +42,9 @@ Le manifeste joint maintenant à chaque GP la longueur du tour provenant du prof
 
 ## Intégration V272 dans le manifeste
 
-Pour chacun des 18 GP, V264 expose désormais le nombre de tours sourcé V272, son année de référence, la distance officielle publiée et l'URL de source. Le compteur d'instances non résolues passe de 198 à 180. La distance officielle publiée est conservée séparément de la multiplication longueur géométrique × nombre de tours ; aucune valeur n'est fusionnée silencieusement. Le lancement reste verrouillé tant que les autres entrées V117 ne sont pas raccordées.
+Pour chacun des 18 GP, V264 expose désormais le nombre de tours sourcé V272, son année de référence, la distance officielle publiée et l'URL de source. Le compteur d'instances non résolues passe de 162 à 180. La distance officielle publiée est conservée séparément de la multiplication longueur géométrique × nombre de tours ; aucune valeur n'est fusionnée silencieusement. Le lancement reste verrouillé tant que les autres entrées V117 ne sont pas raccordées.
+
+
+## Carburant automatique V279/V280
+
+Le champ `initial_fuel_kg` est désormais auto-assignable : V280 fournit une valeur de construction strictement temporaire en mémoire, puis V279 la remplace pour chaque GP par la consommation maximale théorique V40 en mode Performance sur le nombre de tours V272, plus deux tours de réserve. Un contrôle bloque l'appel au moteur si une valeur temporaire subsiste. Le payload utilisateur n'est pas modifié.
