@@ -104,7 +104,7 @@ class F1Handler(SimpleHTTPRequestHandler):
                     raise ValueError("Race API payload must be a JSON object")
                 from V261.live_race_session_v261 import (
                     ask_race_engineer_v261, queue_player_command_v261,
-                    start_live_race_v261,
+                    start_live_race_v261, press_pit_action_v263,
                 )
                 parts = path.strip("/").split("/")
                 if path == "/api/race/session":
@@ -117,6 +117,8 @@ class F1Handler(SimpleHTTPRequestHandler):
                     result = queue_player_command_v261(parts[3], payload)
                 elif len(parts) == 5 and parts[:3] == ["api", "race", "session"] and parts[4] == "engineer":
                     result = ask_race_engineer_v261(parts[3], payload.get("topic"))
+                elif len(parts) == 5 and parts[:3] == ["api", "race", "session"] and parts[4] == "pit-action":
+                    result = press_pit_action_v263(parts[3], payload.get("action"))
                 else:
                     return self._json(404, {"error": "not_found"})
             except KeyError as error:
