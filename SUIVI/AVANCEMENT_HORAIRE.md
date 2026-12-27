@@ -3657,3 +3657,10 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Commits interface/test : `61a2ac47679a298fbbcebbca6455bd34ff41eb9d`, `073619ea9aba94ef0fe448d5bb6f227c97581d5e`.
 - V86/V235/V236 déclenchés sur la tête d'interface ; runs encore queued au relevé. Résultat des tests à confirmer, aucun succès anticipé.
 - PR #131 ouverte, non fusionnée ; `main` inchangée (`15bdc4fe950050c7b6a9a05c01a831fa513533d3`). Avancement 81 %, +0 pt. Aucun déploiement ni dépense.
+
+
+### Vérification CI V268 — 27 décembre 2026, 02h57
+
+- V235 run 52041135504 et V236 run 52041135509 : `success` sur le commit interface 61a2ac4.
+- V86 runs 52041135508 et 52041131597 : encore `in_progress` au contrôle. Le test V268 ajouté dans le commit 073619e n'est pas encore confirmé par une exécution terminée sur la tête finale.
+- PR #131 ouverte/non fusionnée ; `main` inchangée. Aucun déploiement ni dépense.
