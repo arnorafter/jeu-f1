@@ -52,7 +52,8 @@ def build_detailed_base_chrono_api_payload_v133(*, gp: str | None = None, team: 
             "covered_circuit_count": len(rows),
             "anchored_circuit_count": sum(row["base_chrono_available"] for row in rows),
             "unanchored_circuit_count": sum(not row["base_chrono_available"] for row in rows),
-            "missing_2024_anchors": [row["gp"] for row in rows if not row["base_chrono_available"]],
+            "missing_2024_anchors": [row["gp"] for row in rows if row.get("anchor_source_year") != 2024],
+            "non_2024_anchor_circuits": [row["gp"] for row in rows if row.get("anchor_source_year") != 2024],
             "results": rows,
         }
     rows = list(build_detailed_base_chrono_matrix_v132())
@@ -66,7 +67,8 @@ def build_detailed_base_chrono_api_payload_v133(*, gp: str | None = None, team: 
         "covered_circuit_count": len(rows),
         "anchored_circuit_count": sum(row["base_chrono_s"] is not None for row in rows),
         "unanchored_circuit_count": sum(row["base_chrono_s"] is None for row in rows),
-        "missing_2024_anchors": [row["gp"] for row in rows if row["base_chrono_s"] is None],
+        "missing_2024_anchors": [row["gp"] for row in rows if row.get("anchor_source_year") != 2024],
+        "non_2024_anchor_circuits": [row["gp"] for row in rows if row.get("anchor_source_year") != 2024],
         "results": rows,
     }
 
