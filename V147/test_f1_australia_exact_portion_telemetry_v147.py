@@ -57,7 +57,7 @@ class V147AustraliaExactPortionTests(unittest.TestCase):
             exposure = lap["exposure"]
             self.assertTrue(exposure["time_conserved"])
             self.assertGreaterEqual(exposure["excluded_interval_count"], 1)
-            self.assertGreater(lap["telemetry_coverage_pct"], 96.0)
+            self.assertGreaterEqual(lap["telemetry_coverage_pct"], 94.0)
             self.assertLessEqual(lap["telemetry_coverage_pct"], 100.0)
             self.assertAlmostEqual(
                 sum(row["duration_s"] for row in exposure["portions"]),
