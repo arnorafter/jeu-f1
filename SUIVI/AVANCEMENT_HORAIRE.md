@@ -3784,3 +3784,13 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Fichiers V183 : script, tests, README et matrice `V183/calibration_readiness_audit_v183_summary.json`. Dernier commit au moment du relevé : `bc56d48f24c357c72e93b7b08e836f3da5fa8031`.
 - V86 sur le commit V183 à confirmer ; PR #153 reste ouverte en brouillon, non fusionnée. Main inchangée.
 - Avancement global maintenu à 76 %, delta +0 pt : cette étape fiabilise le pipeline et identifie précisément les 9 circuits à calibrer, sans encore remplacer les répartitions provisoires V132.
+
+
+## Validation V183 — 27 décembre 2026
+
+- Workflow V86 sur le commit `45b223a2ff8009a9a9ae1c79ff3533c1b030397d` : [run 52168095567](https://github.com/arnorafter/jeu-f1/actions/runs/52168095567), succès.
+- Régression complète : **526 tests passés, 1 ignoré, 8 sous-tests passés** en 62,28 s. Les 4 tests V183 sont inclus et passent ; audit GPS/V198 et téléversement d'artefact réussis.
+- V183 matrice statique et calcul reproductible concordent ; 18 circuits complets, 9 candidats / 54 tours.
+- V271.3 garde GPS, V271.1/V271.2 et V183 validés dans la régression.
+- Tête testée : `45b223a2ff8009a9a9ae1c79ff3533c1b030397d`. Les commits de suivi ultérieurs sont documentaires uniquement.
+- PR #153 toujours ouverte en brouillon, non fusionnée ; `main` inchangée. Avancement global maintenu à 76 %, delta +0 pt : la calibration empirique elle-même reste à effectuer.
