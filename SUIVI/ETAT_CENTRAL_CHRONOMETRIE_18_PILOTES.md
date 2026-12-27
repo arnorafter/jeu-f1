@@ -316,3 +316,12 @@ Conclusion : le moteur historique exact n'est pas récupérable dans les branche
 - Le lissage V174 seul ne résout pas les zéros sortie V178 Canada/Japon. Les fenêtres 250/120 m et l'affectation exacte restent à intégrer/valider.
 - Rapport : `V186/V186_V174_MEDIAN5_ACCELERATION_PROBE_13.md`; script : `V186/v174_median5_acceleration_probe_v186.py`.
 - Aucun seuil/coefficient/score pilote modifié ; aucune caractéristique Qualifications commencée.
+
+
+## Mise à jour V186 — clôture technique du critère 5 et ouverture du critère 6 (23/12/2026)
+
+- Critère 5 `acceleration_performance` : clôturé pour la définition Option A, l'allocation unique sans double comptage et le replay témoin 18 tours. Rapport : `V186/V186_ACCELERATION_PERFORMANCE_DECISION_20261223.md`. Replay run 51380442759 : job `replay` terminé SUCCESS.
+- Distances unifiées sur les 6 tours témoins : Canada 6 450,435 m ; Japon 7 997,578 m ; Autriche 6 113,165 m. Ces distances valident le pipeline témoin, pas les gains en secondes des 18 pilotes du jeu. La calibration pilote en secondes reste séparée et nécessite des données homologues ; aucun chiffre n'est inventé.
+- Critère 6 `acceleration_mastery` : ouvert. Premier audit du signal throttle sur 18 tours Bahreïn/Silverstone/Spa : 6 546 échantillons, avec valeurs intermédiaires présentes. Les simples transitions ne sont pas un score.
+- Rapport de démarrage : `V186/V186_ACCELERATION_MASTERY_DECISION_20261223.md`. Étape suivante : détecter les remises de gaz sur portions GPS homologues et tester progressivité/stabilité/coordination, sans recompter la performance pure du critère 5.
+- Aucun coefficient V4, note pilote gelée, paramètre voiture, règle pneus/trafic ou règle sportive modifié.

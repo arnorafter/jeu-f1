@@ -17,9 +17,9 @@ La méthode V174 median-5 puis gradient est appliquée aux flux car_data bruts V
 
 | Circuit (6 tours) | Distance valide | Accélération positive + throttle ≥60 % | Accélération positive + throttle ≥95 % |
 |---|---:|---:|---:|
-| Canada | 25 739,3 m | 19 276,4 m | 17 797,4 m |
-| Japon | 34 310,1 m | 23 306,0 m | 21 416,8 m |
-| Autriche | 25 648,7 m | 18 938,5 m | 17 929,0 m |
+| Canada | 25 739,3 m | 19 276,4 m | 17 801,3 m |
+| Japon | 34 310,1 m | 23 306,0 m | 21 348,0 m |
+| Autriche | 25 648,7 m | 18 938,5 m | 17 848,1 m |
 
 ## Conclusion
 

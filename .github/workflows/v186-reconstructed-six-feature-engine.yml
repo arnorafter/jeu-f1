@@ -1,0 +1,51 @@
+name: V186 reconstructed six-feature engine
+on:
+  pull_request:
+    paths:
+      - "V186/**"
+      - ".github/workflows/v186-reconstructed-six-feature-engine.yml"
+  push:
+    branches:
+      - "v186-reconstructed-six-feature-engine"
+    paths:
+      - "V186/**"
+      - ".github/workflows/v186-reconstructed-six-feature-engine.yml"
+jobs:
+  unit-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install numerical dependencies
+        run: python -m pip install numpy scipy requests
+      - name: Run reconstruction unit tests
+        env:
+          PYTHONPATH: .
+        run: |
+          python -m unittest V186.test_reconstructed_six_feature_engine_v186 -v
+          python -m unittest V186.test_telemetry_geometry_pipeline_v186 -v
+          python -m unittest V186.test_telemetry_event_window_v186 -v
+          python -m unittest V186.test_geometry_event_windows_v186 -v
+          python -m unittest V186.test_projected_interval_allocation_v186 -v
+          python -m unittest V186.test_spatial_braking_zone_clustering_v186 -v
+
+  spatial-braking-analysis:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install analysis dependency
+        run: python -m pip install requests
+      - name: Run GPS-mapped repeated-lap braking analysis
+        run: python V186/analyze_braking_mastery_spatial_repeated_laps.py
+      - name: Upload spatial analysis outputs
+        uses: actions/upload-artifact@v4
+        with:
+          name: v186-braking-mastery-spatial-repeated-laps
+          path: V186/braking_mastery_spatial_repeated_laps/
+          retention-days: 30

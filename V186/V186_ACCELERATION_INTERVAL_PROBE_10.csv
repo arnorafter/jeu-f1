@@ -1,0 +1,7 @@
+circuit,mode,valid_distance_m,out_candidate_m,relaunch_candidate_m,out_eligible_m,relaunch_eligible_m,both_eligible_m,out_intervals,relaunch_intervals
+Autriche,end,25648.7,10403.1,11042.2,8882.7,7763.7,6540.6,516,463
+Autriche,start,25648.7,10653.8,10388.8,8859.5,6891.2,6288.3,556,422
+Canada,end,25739.3,11015.8,11613.6,10192.5,7882.4,7530.1,629,497
+Canada,start,25739.3,10643.3,10583.1,9598.7,7205.2,6644.7,651,464
+Japon,end,34310.1,13383.9,17504.0,10061.9,9579.4,5598.0,641,577
+Japon,start,34310.1,12830.1,17725.5,8765.9,8753.5,5483.2,598,539

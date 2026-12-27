@@ -1,0 +1,146 @@
+{
+  "version": "V186 witness source integrity check",
+  "source_archive": "DONNEES_F1_COMPLETES_RESULTATS.zip",
+  "source_archive_sha256": "cf65f98ae2b3612ab066eace5baac57573531b94406449a5737bcf3a2f9a5d10",
+  "extracted_witness_archive": "v180-openf1-qualifying-raw.zip",
+  "extracted_witness_archive_sha256": "ef674f9e218d89845bc9dfd392f3c8ed910c118112145e555044b79fe98e575f",
+  "comparison": "Decoded full CSV rows compared exactly after chronological sorting. Source rows selected using official lap start through lap duration. All 18 lap pairs match.",
+  "total_laps": 18,
+  "gps_files_exact": 18,
+  "car_data_files_exact": 18,
+  "all_exact": true,
+  "circuits": {
+    "canada": [
+      {
+        "driver": 63,
+        "lap": 19,
+        "gps": 276,
+        "car_data": 277,
+        "duration_s": 71.742
+      },
+      {
+        "driver": 44,
+        "lap": 19,
+        "gps": 274,
+        "car_data": 278,
+        "duration_s": 71.979
+      },
+      {
+        "driver": 1,
+        "lap": 26,
+        "gps": 286,
+        "car_data": 273,
+        "duration_s": 72
+      },
+      {
+        "driver": 4,
+        "lap": 22,
+        "gps": 280,
+        "car_data": 267,
+        "duration_s": 72.021
+      },
+      {
+        "driver": 81,
+        "lap": 26,
+        "gps": 279,
+        "car_data": 273,
+        "duration_s": 72.103
+      },
+      {
+        "driver": 3,
+        "lap": 24,
+        "gps": 280,
+        "car_data": 274,
+        "duration_s": 72.178
+      }
+    ],
+    "japan": [
+      {
+        "driver": 1,
+        "lap": 11,
+        "gps": 341,
+        "car_data": 344,
+        "duration_s": 88.197
+      },
+      {
+        "driver": 11,
+        "lap": 11,
+        "gps": 345,
+        "car_data": 346,
+        "duration_s": 88.263
+      },
+      {
+        "driver": 4,
+        "lap": 9,
+        "gps": 351,
+        "car_data": 339,
+        "duration_s": 88.489
+      },
+      {
+        "driver": 55,
+        "lap": 8,
+        "gps": 348,
+        "car_data": 344,
+        "duration_s": 88.682
+      },
+      {
+        "driver": 14,
+        "lap": 11,
+        "gps": 346,
+        "car_data": 339,
+        "duration_s": 88.686
+      },
+      {
+        "driver": 81,
+        "lap": 8,
+        "gps": 354,
+        "car_data": 345,
+        "duration_s": 88.76
+      }
+    ],
+    "austria": [
+      {
+        "driver": 1,
+        "lap": 17,
+        "gps": 255,
+        "car_data": 240,
+        "duration_s": 64.314
+      },
+      {
+        "driver": 4,
+        "lap": 19,
+        "gps": 253,
+        "car_data": 249,
+        "duration_s": 64.718
+      },
+      {
+        "driver": 81,
+        "lap": 16,
+        "gps": 254,
+        "car_data": 247,
+        "duration_s": 64.786
+      },
+      {
+        "driver": 63,
+        "lap": 17,
+        "gps": 256,
+        "car_data": 255,
+        "duration_s": 64.84
+      },
+      {
+        "driver": 55,
+        "lap": 17,
+        "gps": 254,
+        "car_data": 249,
+        "duration_s": 64.851
+      },
+      {
+        "driver": 44,
+        "lap": 17,
+        "gps": 253,
+        "car_data": 254,
+        "duration_s": 64.903
+      }
+    ]
+  }
+}
