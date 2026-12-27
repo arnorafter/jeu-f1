@@ -1592,3 +1592,13 @@ Aucun changement aux règles sportives ou à la physique. Avancement global cert
 - V271.3 et V183 n'ont changé aucun chrono, vitesse provisoire de production, coefficient ou règle sportive.
 - Tête testée `45b223a2ff8009a9a9ae1c79ff3533c1b030397d`; tête ultérieure de suivi uniquement documentaire. PR #153 brouillon ouverte, non fusionnée. Main intacte.
 - Global reste à 76 %, delta +0 pt. Prochaine étape de développement : généraliser l'exposition dense car_data/GPS sur les 9 circuits candidats et mesurer la couverture effective circuit par circuit.
+
+
+## Continuité — 27 décembre 2026 — V184 Zandvoort TUMFTM
+
+- V182 rejetait Zandvoort sur la source Bacinger à 119 points. V184 a comparé la géométrie TUMFTM V141 (864 points) aux six tours GPS originaux 2024 de l'artefact V180.
+- Résultats : RMSE max 4,355 m ; couverture min 98,727 % ; direction min 99,636 %. La longueur TUMFTM de 4 316,484 m est +1,350 % au-dessus de la référence GeoJSON 4 259 m.
+- Verdict strict : conditional_layout_check, pas pass. Zandvoort n'est pas promu dans les candidats de calibration ; revue de tracé/longueur nécessaire. Pas de mise à l'échelle ni changement de données source.
+- V86 [run 52168911029](https://github.com/arnorafter/jeu-f1/actions/runs/52168911029) sur fc3a4125a3d46ebf6cbaf24be055b22c4e2e5614 : success, 534 passed, 1 skipped, 8 subtests passed. Les tests V183/V184 passent ; V198 et upload d'artefact réussis.
+- Artefacts versionnés : script V184, test, README, JSON résultat. Workflow V86 récupère automatiquement l'archive V180 pour rejouer l'audit sur les six tours.
+- Suite : expliquer l'écart de longueur du centreline TUMFTM (layout ou source) avant toute promotion ; parallèlement, commencer le mapping dense sur les 9 candidats déjà qualifiés. Global 76 %, delta +0 pt.
