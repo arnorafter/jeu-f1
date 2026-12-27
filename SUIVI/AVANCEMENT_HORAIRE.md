@@ -3664,3 +3664,14 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - V235 run 52041135504 et V236 run 52041135509 : `success` sur le commit interface 61a2ac4.
 - V86 runs 52041135508 et 52041131597 : encore `in_progress` au contrôle. Le test V268 ajouté dans le commit 073619e n'est pas encore confirmé par une exécution terminée sur la tête finale.
 - PR #131 ouverte/non fusionnée ; `main` inchangée. Aucun déploiement ni dépense.
+
+
+## Correctif test V268 — 27 décembre 2026, 03h57 Europe/Paris
+
+- Reprise sur le dépôt réel : dépôt public, droits push confirmés ; branche de référence `main` au commit `15bdc4fe950050c7b6a9a05c01a831fa513533d3`. Branche de travail : `feature/v267-physical-free-practice-simulation`, PR #131 ouverte/non fusionnée.
+- Contrôle CI du commit V268 précédent : V235 et V236 réussis ; V86 échoué avec 529 réussis, 1 ignoré, 30 sous-tests et 1 échec.
+- Cause exacte : le test d'ordre supposait que la requête de simulation apparaissait avant la déclaration du tampon `sessionResults=[]`. Le code réel crée correctement le tampon avant la boucle de simulation, puis rend les classements après les trois réponses. Il s'agissait d'une assertion de test inversée, pas d'une régression de la séquence atomique.
+- Correction additive dans `V267/test_free_practice_simulator_v267.py` : vérifier maintenant tampon → requêtes de simulation → rendu final.
+- Commit publié : `335be292b1a95ff248b0341ce4f52a1cd9417b3e`. Aucun code de production, paramètre sportif ou résultat antérieur modifié.
+- La CI du nouveau commit doit confirmer la correction ; aucune réussite n'est anticipée. Aucun merge, déploiement, service payant ou dépense.
+- Avancement global maintenu à 81 %, delta 0.
