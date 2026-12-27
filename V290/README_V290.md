@@ -24,7 +24,7 @@ arbitraire par nom ou identifiant n'est appliqué.
 ## Interface et moteur
 
 - Le panneau Nouvelle partie demande l'instant réel d'obtention du tour, en secondes depuis le début de Q1 ou Q2.
-- Le serveur utilise V290 pour le classement intermédiaire et la grille complète.
+- Le serveur conserve l'API historique `POST /api/new-game/qualifying/attempts` en V286 ; V290 expose le classement sportif via `POST /api/new-game/qualifying/classification` et la grille complète via `POST /api/new-game/qualifying/grid`.
 - V290 valide les secteurs/chronos par V286 et transmet l'ordre à V187.
 - Les 18 emplacements de grille sont contrôlés, sans re-tri supplémentaire.
 
