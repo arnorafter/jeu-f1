@@ -1,0 +1,82 @@
+{
+  "version": "V184",
+  "circuit": "Zandvoort",
+  "candidate_centerline": "V141 TUMFTM",
+  "centerline_points": 864,
+  "centerline_length_m": 4316.484,
+  "reference_geojson_length_m": 4259,
+  "centerline_length_error_pct": 1.35,
+  "max_alignment_rmse_m": 4.355,
+  "min_centerline_coverage_pct": 98.727,
+  "min_direction_consistency_pct": 99.636,
+  "status": "conditional_layout_check",
+  "laps": [
+    {
+      "lap_ref": "driver_11_lap_16",
+      "gps_samples": 281,
+      "gps_path_m": 4215.777,
+      "alignment_rmse_m": 4.34,
+      "median_distance_m": 2.956,
+      "p95_distance_m": 8.268,
+      "centerline_coverage_pct": 98.958,
+      "direction_consistency_pct": 99.643
+    },
+    {
+      "lap_ref": "driver_16_lap_23",
+      "gps_samples": 283,
+      "gps_path_m": 4210.318,
+      "alignment_rmse_m": 4.017,
+      "median_distance_m": 2.894,
+      "p95_distance_m": 7.561,
+      "centerline_coverage_pct": 99.074,
+      "direction_consistency_pct": 100
+    },
+    {
+      "lap_ref": "driver_1_lap_13",
+      "gps_samples": 270,
+      "gps_path_m": 4210.666,
+      "alignment_rmse_m": 4.16,
+      "median_distance_m": 2.76,
+      "p95_distance_m": 8.232,
+      "centerline_coverage_pct": 99.074,
+      "direction_consistency_pct": 100
+    },
+    {
+      "lap_ref": "driver_4_lap_13",
+      "gps_samples": 273,
+      "gps_path_m": 4211.104,
+      "alignment_rmse_m": 4.225,
+      "median_distance_m": 2.846,
+      "p95_distance_m": 8.041,
+      "centerline_coverage_pct": 98.727,
+      "direction_consistency_pct": 100
+    },
+    {
+      "lap_ref": "driver_63_lap_17",
+      "gps_samples": 276,
+      "gps_path_m": 4217.716,
+      "alignment_rmse_m": 4.355,
+      "median_distance_m": 2.895,
+      "p95_distance_m": 8.116,
+      "centerline_coverage_pct": 98.843,
+      "direction_consistency_pct": 99.636
+    },
+    {
+      "lap_ref": "driver_81_lap_15",
+      "gps_samples": 279,
+      "gps_path_m": 4211.198,
+      "alignment_rmse_m": 4.273,
+      "median_distance_m": 2.855,
+      "p95_distance_m": 8.413,
+      "centerline_coverage_pct": 98.958,
+      "direction_consistency_pct": 100
+    }
+  ],
+  "governance": {
+    "no_scaling_applied": true,
+    "source_gps_modified": false,
+    "production_chronos_modified": false,
+    "production_coefficients_modified": false,
+    "sporting_rules_modified": false
+  }
+}
