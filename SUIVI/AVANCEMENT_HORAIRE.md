@@ -4059,3 +4059,13 @@ Branche de référence : `feature/v276-race-fuel-season-launcher` ; tête contr�
 - CI ciblées sur la nouvelle tête [V290 run 52176803587](https://github.com/arnorafter/jeu-f1/actions/runs/52176803587) : **29 tests + 10 sous-tests réussis** ; [V291 run 52176803584](https://github.com/arnorafter/jeu-f1/actions/runs/52176803584) : **17 tests réussis**.
 - Régression globale relancée deux fois (push [52176798454](https://github.com/arnorafter/jeu-f1/actions/runs/52176798454), PR [52176803589](https://github.com/arnorafter/jeu-f1/actions/runs/52176803589)) ; les deux jobs sont encore en cours au relevé, étape moteur/régression.
 - PR #164 reste brouillon, aucun merge ni déploiement. Progression globale maintenue à **81 %**, delta **+0 pt**.
+
+
+### V291 — intégration réelle à V216 validée sur fixtures de test — 27 décembre 2026
+
+- Le premier essai end-to-end a révélé que le workflow ciblé ne restaurait pas les dépendances historiques et que V210 requiert V209. Le workflow V291 restaure désormais les modules depuis l'archive source validée et inclut runtime + V209/V208/V207 dans PYTHONPATH.
+- CI V291 [run 52177231255](https://github.com/arnorafter/jeu-f1/actions/runs/52177231255) : **18 tests réussis**. Le nouveau test appelle réellement `run_formation_then_race_v216` avec fixtures isolées, et vérifie les 18 états de formation, les 18 voitures en course, la classification finale et la conservation de l'ordre exact issu de V290 au premier tour.
+- Aucun chiffre de simulation de test n'est injecté dans les données de production : tous les chronos/écarts/vitesses de ce test sont explicitement des fixtures.
+- V86 sur la tête précédente [run 52176959749](https://github.com/arnorafter/jeu-f1/actions/runs/52176959749) : **639 tests réussis, 1 ignoré, 117 sous-tests réussis**, puis audit GPS V198 terminé avec succès. Sur la tête qui inclut le nouveau test end-to-end, le job moteur V86 a terminé avec succès et l'audit GPS V198 est encore en cours [run 52177122794](https://github.com/arnorafter/jeu-f1/actions/runs/52177122794).
+- V290 ciblé : 29 tests + 10 sous-tests réussis. PR #164 brouillon, aucun merge ni déploiement.
+- Avancement global maintenu à **81 %**, delta **+0 pt** : le chaînage est maintenant réellement testé avec V216, mais les paramètres physiques de production V161/V224 et le lancement d'une saison réelle restent à résoudre.
