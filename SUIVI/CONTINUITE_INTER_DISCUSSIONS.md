@@ -1811,3 +1811,16 @@ Branche de référence : `feature/v276-race-fuel-season-launcher` ; tête contr�
 - V235 et V236 PR : success ; workflow dédié V286 : success sur la tête précédente. V86 est la validation intégrée finale sur le code V289 corrigé.
 - PR #157 reste ouverte en brouillon vers `feature/v276-race-fuel-season-launcher`, non fusionnée. `main` inchangée. Aucun déploiement Render ni lancement de saison n'est revendiqué.
 - Progression globale maintenue à **81 %**, delta **+0 pt** : la grille de départ calculée sur chronos observés est livrée, mais les tours Q1/Q2 simulés et le payload V117 complet ne sont pas encore prêts.
+
+
+## Continuité V290 — règle de départage chronologique Q1/Q2 — 27/12/2026
+
+- Règle confirmée : pour deux pilotes ayant exactement le même meilleur chrono en Q1 ou Q2, celui qui a terminé le tour en premier est classé devant.
+- Implémentation additive V290 : `V290/qualifying_grid_v290.py`. Le temps d'obtention est transmis par `completed_at_s`, en secondes depuis le début de la séance. Ce champ doit être la donnée réelle du tour, pas l'heure d'encodage manuel.
+- Le classement Q1 18→9 et Q2 à 9 pilotes applique le départage avant la sélection des neuf qualifiés et avant le classement final. Les neuf non-qualifiés gardent l'ordre Q1 pour les places 10–18.
+- V286 demeure la validation des tentatives, chronos et secteurs ; V187 contrôle la grille finale des 18 places. Le registre historique V289 reste conservé ; V290 le remplace sur les routes runtime.
+- L'interface Nouvelle partie contient le champ d'instant d'obtention et affiche cette valeur dans le classement. Les tentatives stockent le champ dans le brouillon local.
+- Q1/Q2 seulement ; EL1/EL2/EL3 restent distincts ; aucun Q3. Les horodatages absents ou identiques dans un groupe ex æquo sont rejetés ; aucun départage par identifiant n'est utilisé.
+- CI ciblée V290 : run 52174896891 success, **29 passed, 10 subtests passed**. Régression globale V86 PR run 52174896921 encore en cours au moment du dernier relevé.
+- PR de travail : #161, branche `feature/v290-qualifying-tiebreak-verified`, base `feature/v288-qualifying-observed-times-ui`, brouillon et non fusionnée. Ne pas fusionner vers `main` directement ; la branche de consolidation reste divergente de main.
+- Progression de référence inchangée à **81 %**, delta **+0 pt** tant que le parcours complet Q1/Q2 et le payload V117 ne sont pas terminés.
