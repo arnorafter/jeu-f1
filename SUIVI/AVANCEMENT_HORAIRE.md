@@ -3593,3 +3593,15 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Le manifeste distingue explicitement les données disponibles, générables sans règle sportive, et les entrées encore bloquantes. Aucune valeur de chrono, carburant course, stratégie, météo ou politique Safety Car n'est fabriquée.
 - Travail restant : afficher le manifeste dans le formulaire Nouvelle partie, puis raccorder les seules valeurs disposant d'une source approuvée. Le lancement doit rester bloqué tant que les entrées V117 manquantes ne sont pas résolues.
 - Progression globale inchangée : **76 %**, delta **+0 pt** (raccordement backend partiel, pas une livraison de lancement complet).
+
+
+## V264 — affichage du manifeste V117 dans Nouvelle partie — 27 décembre 2026 — 16h00 Europe/Paris
+
+- Reprise depuis la tête réelle de la PR #151 : `a7e705afa8db73edfab8e51f33611ead895741dc`, basée sur `main` au SHA `90867b6674c1961d0760bb534453da2de09f61d9`. Le dépôt est public et le droit d'écriture GitHub est disponible.
+- Contrôles précédents vérifiés sur cette tête : V86 run `52119538920` success ; V235 run `52119538927` success ; V236 run `52119538949` success.
+- La page `V113/new_game.html` consomme maintenant `GET /api/new-game/input-manifest` et affiche les effectifs, le total des champs non résolus, les compteurs par statut et le détail dépliable pour chaque pilote et chaque GP.
+- L'affichage ne préremplit aucune donnée, ne modifie pas le brouillon existant et ne lance aucune simulation. Les entrées non approuvées restent bloquantes.
+- Le test HTTP de la route `/new-game` vérifie la présence du panneau et de son appel API. Le README V264 distingue maintenant l'API du raccordement visuel effectivement réalisé.
+- Tests locaux non exécutables via le connecteur GitHub ; les workflows PR doivent valider la modification. Aucun succès de test nouveau n'est revendiqué à cette étape.
+- La PR #151 reste en brouillon jusqu'à la CI complète après cette mise à jour. Aucune fusion vers `main` n'est effectuée dans ce cycle.
+- Aucune règle sportive, chronométrique, pneu, carburant ou réglage n'a été modifiée. Aucune facturation ou dépense.
