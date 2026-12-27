@@ -4001,3 +4001,15 @@ Branche de référence : `feature/v276-race-fuel-season-launcher` ; tête contr�
 - V235 et V236 PR : success ; workflow dédié V286 : success sur la tête précédente. V86 est la validation intégrée finale sur le code V289 corrigé.
 - PR #157 reste ouverte en brouillon vers `feature/v276-race-fuel-season-launcher`, non fusionnée. `main` inchangée. Aucun déploiement Render ni lancement de saison n'est revendiqué.
 - Progression globale maintenue à **81 %**, delta **+0 pt** : la grille de départ calculée sur chronos observés est livrée, mais les tours Q1/Q2 simulés et le payload V117 complet ne sont pas encore prêts.
+
+
+## V290 — départage chronologique des égalités Q1/Q2 — 27 décembre 2026
+
+- Reprise depuis la PR de saisie Q1/Q2 et la grille V289. La règle confirmée est maintenant explicite : à meilleur chrono exactement égal, le pilote qui a terminé ce tour le premier est classé devant. Le départage s'applique à Q1, y compris à la limite des neuf qualifiés, et à Q2.
+- V290 ajoute `completed_at_s`, temps réel écoulé depuis le début de la séance. L'écran Nouvelle partie demande cette donnée ; il ne substitue pas l'heure de saisie à l'heure d'obtention. Les valeurs absentes ou identiques dans un groupe ex æquo sont refusées.
+- V290 conserve le format Q1 18 → 9 puis Q2 à 9 pilotes ; les neuf places restantes restent dans l'ordre Q1. V286 valide toujours les chronos/secteurs et V187 valide les 18 places de grille.
+- API V111 : le classement intermédiaire et la grille utilisent désormais V290. L'interface affiche l'instant d'obtention et rappelle la règle de départage.
+- Première CI V290 : 27 réussis, 2 échecs (limite de deux tentatives dans un test, priorité de validation Q2 dans l'autre). Les deux défauts ont été corrigés.
+- CI ciblée finale [run 52174896891](https://github.com/arnorafter/jeu-f1/actions/runs/52174896891) : **29 tests réussis, 10 sous-tests réussis**, job success. La régression globale V86 PR [run 52174896921](https://github.com/arnorafter/jeu-f1/actions/runs/52174896921) est encore en cours à ce relevé.
+- PR [#161](https://github.com/arnorafter/jeu-f1/pull/161) ouverte en brouillon vers `feature/v288-qualifying-observed-times-ui`, non fusionnée. PR concurrente intermédiaire fermée pour éviter les doublons. Aucun changement sur `main`, aucun déploiement.
+- Progression globale maintenue à **81 %**, delta **+0 pt** : le départage chronologique et le raccordement grille sont testés, mais la simulation Q1/Q2 et le payload V117 complet restent à terminer.
