@@ -3795,3 +3795,12 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - PR #140 vers V274 reste en cours de validation ; aucune promotion sur main tant que les PR parentes de la chaîne ne sont pas validées.
 - Limites conservées : limites de secteurs provisoires, moteur complet Q1/Q2 restant à construire, ancres de chrono FP manquantes pour Hockenheim et Nürburgring.
 - Historique append-only préservé ; aucun déploiement ni dépense.
+
+
+## V285 — promotions de la chaîne carburant — 27 décembre 2026
+
+- PR #141 fusionnée dans V275 ; PR #140 fusionnée dans V274. La chaîne V274 contient désormais les corrections carburant Safety Car, la règle Qualifications et les partiels en essais libres.
+- Régression V86 validée sur la tête enfant : 568 réussis, 1 ignoré, 53 sous-tests ; workflows ciblés tous verts. CI du niveau V274/V273 en cours.
+- Prochaine étape : valider PR #138 avant toute promotion supplémentaire. Main n'a pas été modifiée.
+- Limites conservées : secteurs provisoires, simulateur complet Q1/Q2 absent, ancres de chrono FP manquantes pour Hockenheim/Nürburgring.
+- Historique append-only préservé ; aucune dépense ni déploiement.
