@@ -11,12 +11,14 @@ V264 expose les champs exacts attendus par le générateur de saison V117, pilot
 
 ## Politique
 
-Aucune valeur de démonstration ou valeur neutre non approuvée n'est injectée. La graine technique est la seule entrée de manche déclarée automatiquement assignable. Les chronos, carburants, pneus de départ, compétences de stand, variations de rythme, distances, météo, pertes de voie des stands et stratégies restent soumis à leurs sources ou décisions validées.
+Aucune valeur de démonstration ou valeur neutre non approuvée n'est injectée. La graine technique est la seule entrée de manche déclarée automatiquement assignable. Les chronos, carburants, pneus de départ, compétences de stand, variations de rythme, météo, pertes de voie des stands et stratégies restent soumis à leurs sources ou décisions validées. Les 18 nombres de tours sont maintenant disponibles via le référentiel officiel V272 ; la longueur géométrique V115 et la distance officielle publiée V272 restent deux champs distincts.
 
 ## API et interface
 
 - GET `/api/new-game/input-manifest` retourne l'inventaire structuré.
-- La page `/new-game` affiche les exigences pilote et GP avec leur source et leur statut.
+- L'API réelle expose `GET /api/new-game/input-manifest` depuis le serveur V111.
+- La page `/new-game` affiche maintenant le nombre de pilotes, équipes, GP, les champs bloquants et un détail dépliable par pilote et par GP.
+- Cet affichage est consultatif : il ne remplit aucun champ, ne modifie pas le brouillon et ne lance aucune simulation.
 - Le rapport ne lance aucune simulation.
 
 ## Tests
@@ -33,3 +35,11 @@ Le moteur V267 possède un calcul de charge de carburant pour les essais libres,
 ## V271 — disponibilité des longueurs de piste
 
 Le référentiel V115 fournit une longueur géométrique pour chacun des 18 circuits, y compris Hockenheim et Nürburgring. V271 expose ces longueurs comme données de géométrie uniquement. Une longueur au tour ne détermine pas le nombre de tours ni la distance totale d'un Grand Prix. Le nombre de tours reste donc une entrée explicite, non inventée, du contrat V117.
+
+### Valeurs géométriques affichées — intégration V115
+
+Le manifeste joint maintenant à chaque GP la longueur du tour provenant du profil V115 validé. L'écran Nouvelle partie affiche cette valeur en km et précise qu'elle ne constitue pas une distance de course. Les autres champs restent sans valeur lorsqu'aucune source approuvée ne les fournit. Le raccordement ne modifie pas le payload V117 et ne débloque pas la simulation.
+
+## Intégration V272 dans le manifeste
+
+Pour chacun des 18 GP, V264 expose désormais le nombre de tours sourcé V272, son année de référence, la distance officielle publiée et l'URL de source. Le compteur d'instances non résolues passe de 198 à 180. La distance officielle publiée est conservée séparément de la multiplication longueur géométrique × nombre de tours ; aucune valeur n'est fusionnée silencieusement. Le lancement reste verrouillé tant que les autres entrées V117 ne sont pas raccordées.
