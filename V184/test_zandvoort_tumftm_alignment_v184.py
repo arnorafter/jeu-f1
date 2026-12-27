@@ -17,6 +17,12 @@ class V184ZandvoortCenterlineTests(unittest.TestCase):
         self.assertFalse(self.report["governance"]["production_chronos_modified"])
         self.assertFalse(self.report["governance"]["production_coefficients_modified"])
         self.assertFalse(self.report["governance"]["sporting_rules_modified"])
+    def test_measured_result_remains_conditional_not_promoted(self):
+        self.assertEqual(self.report["status"], "conditional_layout_check")
+        self.assertAlmostEqual(self.report["max_alignment_rmse_m"], 4.355, places=3)
+        self.assertAlmostEqual(self.report["centerline_length_error_pct"], 1.35, places=3)
+        committed = json.loads((ROOT / "V184/zandvoort_tumftm_alignment_v184.json").read_text(encoding="utf-8"))
+        self.assertEqual(committed, self.report)
     def test_status_uses_same_v182_geometry_thresholds(self):
         self.assertIn(self.report["status"], ("pass", "conditional_layout_check", "reject"))
         if abs(self.report["centerline_length_error_pct"]) > 1.0:
