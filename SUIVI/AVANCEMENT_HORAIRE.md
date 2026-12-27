@@ -3797,3 +3797,11 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Tests V286 : CI dédiée déclenchée ; résultat à vérifier sur la tête de cette branche.
 - Aucun merge, déploiement, facturation ou dépense. Progression globale inchangée.
 
+
+
+### Contrôle CI V286 — 27 décembre 2026, 14h08
+
+- Workflow V286 sur la tête `f6fa67e0d0933272038a404eb94ce0ac1f6559da` : **success**, run [52113210762](https://github.com/arnorafter/jeu-f1/actions/runs/52113210762).
+- Les six tests du registre V286 passent dans le job dédié.
+- La régression générale V86 du même commit est encore en cours (runs [52113210770](https://github.com/arnorafter/jeu-f1/actions/runs/52113210770) et [52113206452](https://github.com/arnorafter/jeu-f1/actions/runs/52113206452)). Aucun résultat global n'est anticipé.
+- PR [#149](https://github.com/arnorafter/jeu-f1/pull/149) ouverte en brouillon vers `feature/v276-race-fuel-season-launcher`. Pas de fusion ni déploiement.
