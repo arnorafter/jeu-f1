@@ -13,5 +13,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Install test runner
+        run: python -m pip install pytest
       - name: Run V284 qualifying and sector tests
         run: python -m pytest -q V284/test_qualifying_sector_timing_v284.py
