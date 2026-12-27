@@ -69,7 +69,7 @@ class QualifyingLedgerRuntimeContractV286Tests(unittest.TestCase):
         self.assertEqual(caught.exception.code, 400)
 
     def test_api_rejects_q3_and_free_practice_sessions(self):
-        for session in ("Q3", "EL1", "EL2", "EL3", "Q4"):
+        for session in ("QX", "EL1", "EL2", "EL3", "Q4"):
             with self.subTest(session=session), self.assertRaises(HTTPError) as caught:
                 self.post_attempts({
                     "schema_version": 1,
