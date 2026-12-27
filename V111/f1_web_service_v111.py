@@ -455,10 +455,10 @@ class F1Handler(SimpleHTTPRequestHandler):
                 for item in report["categories"]:
                     if item["key"] == "base_pace":
                         item["source"] = "Géométrie détaillée 1 350 portions / V132 / ancres de qualification officielles / V120"
-                        item["detail"] = ("V132 calcule les temps à partir des longueurs des 1 350 portions et de leurs quatre catégories. "
-                                          "Les vitesses de catégorie restent provisoires (moyennes GPS V0 Australie/Zandvoort), "
-                                          "les rayons sont conservés sans loi vitesse-rayon inventée, et V120 reste séparé. "
-                                          "Réglages et pilote non encore raccordés.")
+                        item["detail"] = ("V132 calcule les temps des 18 circuits à partir des longueurs des 1 350 portions et de leurs quatre catégories. "
+                                          "Les 16 références 2024 sont conservées ; Hockenheim utilise le meilleur Q2 officiel 2018 (1:12.152) "
+                                          "et Nürburgring le meilleur Q2 officiel 2020 (1:25.390). Les vitesses par catégorie restent provisoires ; "
+                                          "réglages et pilote non encore raccordés.")
                 report["calibration_evidence"] = build_calibration_evidence_audit_v134()
                 report["cota_alignment_pilot"] = build_cota_portion_alignment_pilot_v135()
                 report["multi_circuit_alignment_audit"] = build_multi_circuit_portion_alignment_audit_v136()
