@@ -52,6 +52,61 @@ class V145AustraliaTelemetryTests(unittest.TestCase):
                 alignment=self.alignment, portions=self.portions, car_data_samples=car,
             )
 
+    def test_car_data_driver_number_is_preserved(self):
+        gps = [(10.0, 0.0), (90.0, 0.0), (100.0, 80.0)]
+        car = [
+            {"driver_number": 81, "timestamp_s": 0.0, "brake": 0, "throttle": 100, "speed": 200},
+            {"driver_number": 81, "timestamp_s": 0.5, "brake": 10, "throttle": 90, "speed": 190},
+        ]
+        report = map_car_data_exposure_to_portions_v145(
+            track_points=self.track, gps_points=gps, gps_timestamps_s=[0.0, 1.0, 2.0],
+            alignment=self.alignment, portions=self.portions, car_data_samples=car,
+        )
+        self.assertEqual(report["driver_number"], 81)
+
+    def test_mixed_or_absent_signatures_are_not_mislabeled_as_braking(self):
+        drivers = (1, 55, 11, 16, 4, 81)
+        identical = [{
+            "driver_number": driver,
+            "portion_times_s": {"0": 10.0},
+            "exposures": {"portions": [{
+                "portion_index": 0, "brake_fraction": 0.2,
+                "low_throttle_fraction": 0.1, "mean_speed_kmh": 200.0,
+            }]},
+        } for driver in drivers]
+        neutral = compare_six_pilot_portion_signatures_v145(identical)
+        self.assertTrue(all(
+            row["dominant_signature"] == "aucune_difference_mesuree"
+            for row in neutral["portions"][0]["drivers"]
+        ))
+
+        mixed = [{
+            "driver_number": driver,
+            "portion_times_s": {"0": 10.0 + (1.0 if driver == 81 else 0.0)},
+            "exposures": {"portions": [{
+                "portion_index": 0,
+                "brake_fraction": 0.2 + (0.2 if driver == 81 else 0.0),
+                "low_throttle_fraction": 0.1 + (0.2 if driver == 81 else 0.0),
+                "mean_speed_kmh": 200.0,
+            }]},
+        } for driver in drivers]
+        mixed_result = compare_six_pilot_portion_signatures_v145(mixed)
+        slow = next(row for row in mixed_result["portions"][0]["drivers"]
+                    if row["driver_number"] == 81)
+        self.assertEqual(slow["dominant_signature"], "signatures_mixtes")
+
+    def test_mixed_driver_numbers_in_one_car_data_lap_are_rejected(self):
+        gps = [(10.0, 0.0), (90.0, 0.0), (100.0, 80.0)]
+        car = [
+            {"driver_number": 81, "timestamp_s": 0.0, "brake": 0, "throttle": 100, "speed": 200},
+            {"driver_number": 55, "timestamp_s": 0.5, "brake": 10, "throttle": 90, "speed": 190},
+        ]
+        with self.assertRaises(ValueError):
+            map_car_data_exposure_to_portions_v145(
+                track_points=self.track, gps_points=gps, gps_timestamps_s=[0.0, 1.0, 2.0],
+                alignment=self.alignment, portions=self.portions, car_data_samples=car,
+            )
+
     def test_six_driver_comparison_uses_common_physical_portions(self):
         reports = []
         for driver in (1, 55, 11, 16, 4, 81):
