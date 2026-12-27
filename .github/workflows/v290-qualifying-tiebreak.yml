@@ -1,4 +1,4 @@
-name: V290 qualifying chronological tie-break
+name: V290 qualifying chronological tie-break — regression fix
 
 on:
   push:
