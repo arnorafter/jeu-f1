@@ -1,4 +1,4 @@
-import unittest
+import json, unittest
 from pathlib import Path
 from V185.dense_car_data_portion_exposure_v185 import build_dense_car_data_portion_exposure_v185
 ROOT = Path(__file__).resolve().parent.parent
@@ -7,6 +7,9 @@ class V185DenseCarDataPortionExposureTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.report = build_dense_car_data_portion_exposure_v185(ROOT / "V180/raw")
+        print("V185_SUMMARY=" + json.dumps(cls.report["summary"], ensure_ascii=False))
+        for circuit in cls.report["circuits"]:
+            print("V185_CIRCUIT=" + json.dumps({key: circuit[key] for key in ("circuit", "minimum_effective_coverage_pct", "median_effective_coverage_pct", "laps_passing_94pct_effective_coverage", "dense_mapping_status")}, ensure_ascii=False))
     def test_ten_v183_1_candidates_and_sixty_exact_laps_are_processed(self):
         self.assertEqual(self.report["summary"]["circuits_processed"], 10)
         self.assertEqual(self.report["summary"]["selected_laps_processed"], 60)
