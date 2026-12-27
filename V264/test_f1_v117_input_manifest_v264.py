@@ -23,7 +23,11 @@ class V117InputManifestV264Tests(unittest.TestCase):
         for gp in manifest["rounds"]:
             self.assertEqual(len(gp["fields"]), 9)
             self.assertTrue(gp["gp"])
-            self.assertTrue(all("value" not in field for field in gp["fields"]))
+            geometry = next(field for field in gp["fields"] if field["key"] == "lap_length_km")
+            self.assertIsInstance(geometry["value"], (int, float))
+            self.assertEqual(geometry["value_unit"], "km")
+            self.assertEqual(geometry["value_scope"], "geometry_only_not_race_calibration")
+            self.assertTrue(all("value" not in field for field in gp["fields"] if field["key"] != "lap_length_km"))
 
     def test_race_fuel_remains_blocked_and_is_not_confused_with_practice_fuel(self):
         manifest = build_v117_input_manifest_v264()
