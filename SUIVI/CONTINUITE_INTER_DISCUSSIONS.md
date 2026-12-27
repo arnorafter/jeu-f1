@@ -1663,3 +1663,11 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Workflows V235 et V236 : succès sur la version de l'interface affichant les essais libres EL1, EL2 et EL3 (runs 52131354309 et 52131354246).
 - La régression V86 avait d'abord échoué sur un test historique qui envoyait un ancien libellé d'essais libres ; ce test a été corrigé et un nouveau run global est en cours (52131354269). Ne pas déclarer la régression globale verte avant son résultat final.
 - Les libellés EL1–EL3 ont aussi été harmonisés dans les README V284/V285 et les archives de continuité. Les contrôles documentaires ciblés ne trouvent plus les anciens libellés ni de troisième phase de qualification dans ces fichiers.
+
+
+## Régression complète validée — 27 décembre 2026
+
+- Le workflow V86 a terminé avec succès sur le code qui intègre les contrats V284/V285 et l'interface EL1–EL3 (run 52131354269).
+- Résultat du jeu de tests : **580 réussis, 1 ignoré, 84 sous-tests réussis** en 46,07 secondes ; audit GPS V198 et publication de son artefact également réussis.
+- Les workflows V235 et V236 sont également verts sur la même version de l'interface (runs 52131354309 et 52131354246). Le workflow V284 dédié a réussi après l'alignement des contrats (run 52130969042).
+- Cette validation porte sur la branche moteur ; elle ne signifie pas que les développements divergents ont été fusionnés dans `main`, ni que le simulateur complet Q1/Q2 est terminé.
