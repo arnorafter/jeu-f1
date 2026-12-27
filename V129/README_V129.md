@@ -8,9 +8,9 @@ V129 distingue les données déjà disponibles, les prototypes fonctionnels et l
 - Référentiel de 1 350 portions successives : catégorie, longueur, rayon estimé et points début/fin.
 - Quatre portions physiques exclusives : ligne droite, virage rapide, moyen et lent. Freinage et traction sont des expositions superposées.
 - Réserves qualité : Abu Dhabi (+5,03 %), Zandvoort (+1,35 %), Imola (GeoJSON grossier de 84 points).
-- V130 conserve 18 chronos de base : 16 références 2024, Hockenheim Q2 2018 et Nürburgring Q2 2020, chacun moins 1,000 seconde pour la voiture parfaite. V120 applique ensuite séparément les gains/pertes moteur-châssis.
+- V130 conserve 18 chronos de base : 16 références 2024, Hockenheim Q2 2019 et Nürburgring Q2 2020, chacun moins 1,000 seconde pour la voiture parfaite. V120 applique ensuite séparément les gains/pertes moteur-châssis.
 - V132 intègre les 18 circuits et leurs 1 350 portions dans la matrice détaillée : 18 chronos ancrés et 108 cellules écurie/circuit calculables.
-- Hockenheim et Nürburgring utilisent leurs meilleures références Q2 officielles disponibles (2018 et 2020) ; aucune phase non autorisée n'est utilisée.
+- Hockenheim et Nürburgring utilisent leurs meilleures références Q2 officielles disponibles (2019 et 2020) ; aucune phase non autorisée n'est utilisée.
 
 ## Autres composants
 
