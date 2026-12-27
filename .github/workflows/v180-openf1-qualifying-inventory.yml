@@ -5,6 +5,9 @@ on:
     paths:
       - "V180/**"
       - ".github/workflows/v180-openf1-qualifying-inventory.yml"
+concurrency:
+  group: v180-raw-collection-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: write
 jobs:
