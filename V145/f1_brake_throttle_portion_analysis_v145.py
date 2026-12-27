@@ -27,12 +27,15 @@ def _interpolate_point(
     points: Sequence[tuple[float, float]],
     target: float,
     max_extrapolation_s: float = 0.75,
+    max_gap_s: float = 0.75,
 ):
     if target < times[0]:
         delta = times[0] - target
         if delta > max_extrapolation_s:
             raise ValueError("car_data starts too far before the GPS time range")
         span = times[1] - times[0]
+        if span > max_gap_s:
+            raise ValueError("GPS interpolation crosses an oversized gap")
         f = (target - times[0]) / span
         return (points[0][0] + f * (points[1][0] - points[0][0]),
                 points[0][1] + f * (points[1][1] - points[0][1]))
@@ -41,6 +44,8 @@ def _interpolate_point(
         if delta > max_extrapolation_s:
             raise ValueError("car_data ends too far after the GPS time range")
         span = times[-1] - times[-2]
+        if span > max_gap_s:
+            raise ValueError("GPS interpolation crosses an oversized gap")
         f = (target - times[-2]) / span
         return (points[-2][0] + f * (points[-1][0] - points[-2][0]),
                 points[-2][1] + f * (points[-1][1] - points[-2][1]))
@@ -56,6 +61,8 @@ def _interpolate_point(
     if abs(target - times[hi]) <= 1e-9:
         return points[hi]
     span = times[hi] - times[lo]
+    if span > max_gap_s:
+        raise ValueError("GPS interpolation crosses an oversized gap")
     f = (target - times[lo]) / span
     return (points[lo][0] + f * (points[hi][0] - points[lo][0]),
             points[lo][1] + f * (points[hi][1] - points[lo][1]))
@@ -81,6 +88,7 @@ def map_car_data_exposure_to_portions_v145(
     portions: Sequence[dict[str, Any]],
     car_data_samples: Sequence[dict[str, Any]],
     max_sample_gap_s: float = 0.75,
+    max_gps_interpolation_gap_s: float = 0.75,
 ) -> dict[str, Any]:
     """Project car_data samples through GPS time and allocate each interval once.
 
@@ -125,6 +133,8 @@ def map_car_data_exposure_to_portions_v145(
 
     if not math.isfinite(float(max_sample_gap_s)) or max_sample_gap_s <= 0:
         raise ValueError("max_sample_gap_s must be finite and positive")
+    if not math.isfinite(float(max_gps_interpolation_gap_s)) or max_gps_interpolation_gap_s <= 0:
+        raise ValueError("max_gps_interpolation_gap_s must be finite and positive")
 
     point_map = build_point_to_portion_map_v137(len(track_points), portions)
     transformed_gps = transform_gps_points_v138(gps_points, alignment)
@@ -154,7 +164,16 @@ def map_car_data_exposure_to_portions_v145(
     projected = []
     max_projection_error = 0.0
     for sample in samples:
-        xy = _interpolate_point(gps_times, transformed_gps, sample["timestamp_s"])
+        try:
+            xy = _interpolate_point(
+                gps_times, transformed_gps, sample["timestamp_s"],
+                max_gap_s=max_gps_interpolation_gap_s,
+            )
+        except ValueError as exc:
+            if "GPS interpolation crosses an oversized gap" not in str(exc):
+                raise
+            projected.append(None)
+            continue
         segment, fraction, error = _nearest_segment(xy, track_points)
         max_projection_error = max(max_projection_error, error)
         if direction == "forward":
@@ -168,11 +187,19 @@ def map_car_data_exposure_to_portions_v145(
     interval_count = 0
     excluded_interval_count = 0
     excluded_interval_s = 0.0
+    excluded_gps_gap_interval_count = 0
+    excluded_gps_gap_interval_s = 0.0
     for i, (left, right) in enumerate(zip(samples, samples[1:])):
         dt = right["timestamp_s"] - left["timestamp_s"]
         if dt > max_sample_gap_s:
             excluded_interval_count += 1
             excluded_interval_s += dt
+            continue
+        if projected[i] is None or projected[i + 1] is None:
+            excluded_interval_count += 1
+            excluded_interval_s += dt
+            excluded_gps_gap_interval_count += 1
+            excluded_gps_gap_interval_s += dt
             continue
         start = projected[i]["position_m"]
         end = projected[i + 1]["position_m"]
@@ -237,8 +264,10 @@ def map_car_data_exposure_to_portions_v145(
         })
         per_portion.append(row)
     expected = sum(
-        right - left for left, right in zip(car_times, car_times[1:])
+        right - left for index, (left, right) in enumerate(zip(car_times, car_times[1:]))
         if right - left <= max_sample_gap_s
+        and projected[index] is not None
+        and projected[index + 1] is not None
     )
     allocated = sum(float(x["duration_s"]) for x in per_portion)
     if not math.isclose(allocated, expected, rel_tol=1e-10, abs_tol=1e-8):
@@ -249,7 +278,10 @@ def map_car_data_exposure_to_portions_v145(
         "interval_count": interval_count,
         "excluded_interval_count": excluded_interval_count,
         "excluded_interval_s": excluded_interval_s,
+        "excluded_gps_gap_interval_count": excluded_gps_gap_interval_count,
+        "excluded_gps_gap_interval_s": excluded_gps_gap_interval_s,
         "max_sample_gap_s": max_sample_gap_s,
+        "max_gps_interpolation_gap_s": max_gps_interpolation_gap_s,
         "car_data_sample_count": len(samples),
         "portion_count_with_exposure": len(per_portion),
         "elapsed_s": expected,
