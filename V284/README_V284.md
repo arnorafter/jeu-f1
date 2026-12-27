@@ -14,6 +14,6 @@ Le delta total du tour est réparti au prorata des trois temps de référence fo
 Le module refuse les secteurs manquants, non positifs ou non finis. Il ne fabrique pas de proportions propres à un circuit : les trois temps de référence doivent provenir d'une mesure ou d'une donnée validée.
 
 ## Limite d'intégration à ne pas masquer
-V284 fournit et teste le calcul métier réutilisable. Le dépôt ne contient pas encore un simulateur de qualification Q1/Q2 branché au parcours de lancement : V187 ne fait que transférer un classement qualificatif déjà calculé vers la grille. Les secteurs mesurés ne sont pas encore disponibles pour les 18 circuits dans le parcours de simulation. Il reste donc à raccorder le module au futur moteur de séances et à constituer les trois temps de référence validés par circuit avant de prétendre afficher des partiels réels dans FP1–FP3 et Q1–Q2.
+V284 fournit et teste le calcul métier réutilisable. Le dépôt ne contient pas encore un simulateur de qualification Q1/Q2 branché au parcours de lancement : V187 ne fait que transférer un classement qualificatif déjà calculé vers la grille. Les secteurs mesurés ne sont pas encore disponibles pour les 18 circuits dans le parcours de simulation. Il reste donc à raccorder le module au futur moteur de séances et à constituer les trois temps de référence validés par circuit avant de prétendre afficher des partiels réels dans EL1–EL3 et Q1–Q2.
 
 Aucune ancienne version n'est écrasée ; aucun coefficient autre que celui de la caractéristique Qualifications n'est modifié.
