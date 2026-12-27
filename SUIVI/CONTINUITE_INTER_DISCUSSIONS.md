@@ -1612,3 +1612,15 @@ Aucun changement aux règles sportives ou à la physique. Avancement global cert
 - V180.1 sélectionne maintenant exactement les six références sèches V140 par circuit, vérifie le temps au millième et échoue plutôt que de substituer un tour. Monza ajouté comme 13e cible ; tests dédiés et concurrence des workflows ajoutés.
 - Collecte exacte V180.1 run 52168314566 encore en cours au moment de ce relevé. Après réception, recalculer V181 (qualité), V182 (alignement, Monza inclus), puis V183 (matrice 18 circuits) avant toute calibration dense. Le résultat V183 actuel 9/54 reste provisoire.
 - Aucun chrono ou coefficient de production, aucune règle Q1/Q2, Safety Car, pilote ou paramètre voiture n'a changé. Global 76 %, delta +0 pt. PR #153 ouverte en brouillon, non fusionnée ; main intacte.
+
+
+## Continuité — 27 décembre 2026 — recalcul sur V180.1 exact
+
+- Correction de provenance obligatoire : V180 initial (run 52166197190) est exclu de la calibration car Brésil 0/6 et Canada 3/6 références V140 exactes. L'artefact n'est gardé que pour audit historique.
+- V180.1 (run 52168314566, artefact 18000110355) sélectionne les six références sèches exactes V140 par circuit, valide les durées à 0,001 s, sans substitution ; 13 circuits incluant Monza, 78 tours.
+- V181.1 sur les données brutes : 78/78 tours valides ; 23 581 car_data et 24 104 GPS ; couvertures minimales 97,064 % et 97,041 %.
+- V182.1 sur le classeur de géométrie (SHA256 91e1d41b22943d239a314f926a954841c601616e7dce7cc2e75670fe4d0d969e) : 12 géométries mesurées, 10 pass, 2 reject, Imola exclu (84 points). Monza ajouté et pass.
+- V183.1 supersède la matrice provisoire V183 9/54 : 18 circuits conservés, 13 avec télémétrie, 10 géométries pass, donc 10 candidats / 60 tours. Abu Dhabi et Zandvoort rejetés, Imola insuffisant, cinq sans télémétrie 2024.
+- V184 : la source TUMFTM alternative Zandvoort est bien mieux alignée (RMSE max 4,355 m) mais sa longueur diffère de +1,35 %, donc statut conditionnel et pas de promotion.
+- V86 [run 52170238691](https://github.com/arnorafter/jeu-f1/actions/runs/52170238691) sur fb2dbd289051ed86e065c0dd9d0b2ea76fab0d32 : succès, 555 passed, 1 skipped, 20 subtests passed. Tous les nouveaux tests provenance, qualité, géométrie et matrice passent ; V198 et upload d'artefact réussis.
+- Les résultats antérieurs V181/V182/V183 restent append-only ; V183.1 est la matrice à utiliser. Pas de modification des chronos ou coefficients de production. Avancement 76 %, delta +0 pt ; prochaine étape : mapping dense car_data/GPS sur les 10 candidats.
