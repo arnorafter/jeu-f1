@@ -126,7 +126,7 @@ class F1Handler(SimpleHTTPRequestHandler):
             except (UnicodeDecodeError, json.JSONDecodeError, TypeError, ValueError) as error:
                 return self._json(400, {"error": "invalid_race_request", "message": str(error)})
             return self._json(200, result)
-        if path not in ("/api/new-game/seeds", "/api/new-game/validate", "/api/new-game/validate-engine-inputs", "/api/new-game/validate-dynamic-season-inputs", "/api/new-game/free-practice/plan", "/api/new-game/free-practice/session", "/api/new-game/free-practice/classification", "/api/new-game/free-practice/simulate", "/api/new-game/ai-practice/plan", "/api/new-game/tyre-window", "/api/new-game/run-season"):
+        if path not in ("/api/new-game/seeds", "/api/new-game/validate", "/api/new-game/validate-engine-inputs", "/api/new-game/validate-dynamic-season-inputs", "/api/new-game/free-practice/plan", "/api/new-game/free-practice/session", "/api/new-game/free-practice/classification", "/api/new-game/free-practice/simulate", "/api/new-game/qualifying/sector-time", "/api/new-game/ai-practice/plan", "/api/new-game/tyre-window", "/api/new-game/run-season"):
             return self._json(404, {"error": "not_found"})
         try:
             length = int(self.headers.get("Content-Length", "0"))
@@ -189,6 +189,14 @@ class F1Handler(SimpleHTTPRequestHandler):
                     payload.get("gp"), payload.get("player_team"),
                     payload.get("choice"), payload.get("player_setup"),
                     seed=payload.get("seed", 20261227),
+                )
+            elif path == "/api/new-game/qualifying/sector-time":
+                if not isinstance(payload, dict) or payload.get("schema_version") != 1:
+                    raise ValueError("Unsupported qualifying sector timing schema")
+                from V285.session_sector_timing_v285 import build_session_sector_timing_v285
+                result = build_session_sector_timing_v285(
+                    payload.get("gp"), payload.get("session"),
+                    payload.get("base_lap_time_s"), payload.get("qualifying_note"),
                 )
             elif path == "/api/new-game/ai-practice/plan":
                 if not isinstance(payload, dict) or payload.get("schema_version") != 1:

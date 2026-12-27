@@ -263,11 +263,19 @@ def _initial_car_state_v91(car: RaceCarV91) -> _CarState:
     )
 
 
-def _expected_fuel_burn(config: RaceConfigV91, engine_mode: str) -> float:
+# V40's current physical model applies a 0.65 fuel-burn multiplier while
+# the Safety Car is active. Keep planning and live fuel-margin estimates aligned.
+SAFETY_CAR_FUEL_BURN_FACTOR_V91 = 0.65
+
+
+def _expected_fuel_burn(
+    config: RaceConfigV91, engine_mode: str, *, safety_car: bool = False,
+) -> float:
     from f1_race_physics_v40 import ENGINE_MODES
-    return (config.physics_config.fuel_burn_kg_per_km * config.circuit.lap_distance_km
+    base = (config.physics_config.fuel_burn_kg_per_km * config.circuit.lap_distance_km
             * config.circuit.engine_load_index * ENGINE_MODES[engine_mode]
             * config.weather.wind_factor)
+    return base * SAFETY_CAR_FUEL_BURN_FACTOR_V91 if safety_car else base
 
 
 def simulate_integrated_race_v91(cars: Sequence[RaceCarV91], config: RaceConfigV91) -> RaceResultV91:
@@ -309,7 +317,10 @@ def simulate_integrated_race_v91(cars: Sequence[RaceCarV91], config: RaceConfigV
         for car in cars:
             st = states[car.car_id]
             engine_mode = config.engine_mode_by_car_lap.get((car.car_id, lap), "Normal")
-            expected_burn = _expected_fuel_burn(config, engine_mode)
+            safety_car_active = lap in config.safety_car_laps
+            expected_burn = _expected_fuel_burn(
+                config, engine_mode, safety_car=safety_car_active,
+            )
             fuel_margin_laps = st.fuel_kg / max(expected_burn, 1e-9)
             rain = float(config.rain_by_lap.get(lap, 0.0))
             ahead, behind = gaps[car.car_id]

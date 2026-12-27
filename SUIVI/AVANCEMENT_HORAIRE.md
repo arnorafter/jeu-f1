@@ -3748,3 +3748,40 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Le contrat V117, les 18 GP, les profils et les paramètres des voitures ne sont pas modifiés. Seule la masse de carburant initiale varie entre manches ; réserves et programmes sont fournis explicitement.
 - Ajout de tests V275 et extension du workflow V86. CI en attente de confirmation sur la nouvelle branche.
 - Avancement global maintenu à 81 %, delta 0 jusqu'à validation intégrale. Aucun merge, déploiement, service payant ou dépense.
+
+
+## V276 — raccordement au lancement de saison — 27 décembre 2026
+
+- CI de V275 terminée avec succès : 550 tests réussis, 1 ignoré, 35 sous-tests réussis.
+- Ajout de V276 : le lancement de saison utilise les plans V117 ou les plans V257 avec IA rivale, applique les charges de carburant explicites de V275, puis appelle le simulateur/championnat/export existant V110/V103/V109.
+- Le test de bout en bout simule les 18 GP et contrôle la présence des 18 pilotes dans chacun des 18 classements. Tests supplémentaires : entrées carburant incomplètes bloquées et tableau existant protégé contre l'écrasement.
+- Workflow V86 étendu à V276. CI de cette nouvelle étape à confirmer.
+- Aucune règle sportive, valeur de performance, distance, nombre de tours, réserve ou résultat historique modifié. Pas de course utilisateur lancée, pas de merge, pas de déploiement et aucune dépense.
+- Avancement global conservé à 81 % en attente du résultat CI et de l'intégration finale.
+
+
+### Contrôle approfondi V276 — 27 décembre 2026
+
+- Extension des tests : lancement d'une saison complète avec les cinq équipes IA rivales activées, et vérification de la présence des 15 pilotes IA + 3 pilotes humains sur les 18 GP.
+- Ajout d'une vérification de physique réelle : les pertes de carburant enregistrées par V91 sur deux tours sont comparées au calcul prévu pour les modes moteur effectivement planifiés.
+- Nouvelle CI déclenchée après ces tests complémentaires ; validation en attente.
+
+
+## V283 — correction de précision du test carburant — 27 décembre 2026, 13h42 Europe/Paris
+
+- Vérification du dépôt réel `arnorafter/jeu-f1` : branche principale `main` toujours au commit `15bdc4fe950050c7b6a9a05c01a831fa513533d3`. PR #141 ouverte et non fusionnée.
+- Analyse des logs V86 #52073796044 : 554 réussis, 1 ignoré, 35 sous-tests, 1 échec uniquement dû à une assertion à 8 décimales sur un registre qui restitue 6 décimales (écart 0.000000465 kg).
+- Correction ciblée dans `V275/test_race_fuel_season_integration_v275.py` : précision d'assertion ramenée à 6 décimales. Aucun code de production ni paramètre sportif modifié.
+- Commit publié sur la branche de PR #141 : `46459891e88ed009a1906825e0bd057162e7e213`. Documentation V283 ajoutée et continuité/suivi complétés en append-only.
+- CI V86 run [52110260277](https://github.com/arnorafter/jeu-f1/actions/runs/52110260277) : queued au dernier contrôle. Aucun succès anticipé ; vérifier la conclusion avant de considérer V283 validé.
+- Aucun merge, déploiement, service payant, facturation ou dépense. Progression globale inchangée jusqu'à validation CI et vérification de bout en bout.
+
+
+## V285 — correctif carburant et affichage des partiels — 27 décembre 2026
+
+- Correctif V91/V274 : prévision et marge de carburant alignées sur le facteur Safety Car V40 (0,65) pendant les tours neutralisés. V275 compare maintenant chaque tour du registre physique, pas seulement les deux premiers.
+- Validation complète V86 réussie sur commit c8591737b1a955beca3442a8432cb8218d960b1f : 555 tests réussis, 1 ignoré, 35 sous-tests réussis. CI des ajouts sectoriels/API encore en cours.
+- V284 test corrigé : la note de 51, hors échelle, remplacée par une comparaison valide de 24 points entre notes 60 et 84. Coefficient pilote inchangé.
+- V285 : calcul de trois zones sectorielles estimées à partir des 1 350 portions de géométrie des 18 circuits ; temps S1/S2/S3 et cumuls. V267/V266/V113 transmettent et affichent les partiels en essais libres. L'API Q1/Q2 applique le delta pilote au prorata.
+- Limites explicites : frontières sectorielles provisoires (tiers de distance, pas boucles FIA officielles), Q1/Q2 n'a pas encore son simulateur complet raccordé au parcours de lancement, Hockenheim/Nürburgring restent sans ancre de chrono de base. Ne pas annoncer une intégration complète avant résolution.
+- Aucun merge, déploiement, dépense ou facturation ; historique préservé.

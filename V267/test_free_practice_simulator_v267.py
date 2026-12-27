@@ -81,6 +81,9 @@ class FreePracticeSimulatorV267Tests(unittest.TestCase):
         self.assertIn('id="fpClassificationTable1"', html)
         self.assertIn('id="fpClassificationTable2"', html)
         self.assertIn('id="fpClassificationTable3"', html)
+        self.assertIn("S1 / cumul.", html)
+        self.assertIn("S2 / cumul.", html)
+        self.assertIn("S3 / cumul.", html)
         self.assertIn('min="0" max="100"', html)
 
     def test_new_game_preflights_all_three_sessions_before_any_physics_run(self):
@@ -116,6 +119,10 @@ class FreePracticeSimulatorV267Tests(unittest.TestCase):
         self.assertTrue(result["fuel_orientation_and_technical_programme_hidden"])
         self.assertFalse(result["hidden_optima_exposed"])
         for row in result["classification"]:
+            self.assertEqual(len(row["sector_times_s"]), 3)
+            self.assertEqual(len(row["sector_cumulative_times_s"]), 3)
+            self.assertAlmostEqual(sum(row["sector_times_s"]), row["elapsed_s"], delta=0.002)
+            self.assertAlmostEqual(row["sector_cumulative_times_s"][-1], row["elapsed_s"], delta=0.002)
             self.assertIn(row["tyre_compound"], ("soft", "medium", "hard"))
             self.assertNotIn("fuel_percent", row)
             self.assertNotIn("programme", row)

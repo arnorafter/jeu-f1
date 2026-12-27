@@ -1550,3 +1550,45 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - V275 ne lance aucune course et n'invente ni distance, ni nombre de tours, ni réserve. Aucun paramètre sportif ou résultat antérieur modifié.
 - CI V86 à confirmer sur la branche V275. Aucun merge, déploiement, service payant ou dépense.
 - Avancement global conservé à 81 %, delta 0 tant que la chaîne complète n'a pas été validée et intégrée.
+
+
+## V276 — lancement réel de saison avec carburant par GP — 27 décembre 2026
+
+- CI V86 de V275 confirmée : 550 tests réussis, 1 ignoré, 35 sous-tests réussis. L'artefact V198 d'audit GPS a également été produit par le workflow ; il ne valide pas de dépassement confirmé (0 pass confirmé) et reste un audit séparé du carburant.
+- Le contrôle du code a montré que V275 préparait correctement les plans et les programmes moteur, mais ne fournissait pas encore un point d'entrée de lancement de saison. V276 ferme cet écart sans changer V119.
+- Refactorisation additive de V275 : nouvelle fonction `apply_race_fuel_to_plans_v275` qui applique les données de carburant à des plans déjà préparés, y compris les plans préparés par V257.
+- Nouveau lanceur V276 : prépare les plans via V117 ou via V257 lorsque les cinq équipes rivales IA sont activées, applique V275, puis appelle le chemin de simulation et publication existant V110/V103/V109.
+- Contrôles de sortie : 18 GP dans l'ordre officiel, 18 pilotes classés par GP, tableau de saison publié uniquement après réussite. Refus de lancer avec données carburant incomplètes ; refus d'écraser un tableau de saison existant.
+- Tests V276 ajoutés : lancement réel d'une saison synthétique complète de 18 GP avec 18 classements de 18 pilotes, blocage des données incomplètes et protection contre l'écrasement. Aucun nombre de tours, mode, réserve ou distance n'est inventé.
+- Le workflow V86 exécute désormais les tests V275 et V276. Résultat CI V276 en attente de confirmation.
+- Aucun changement des règles sportives, coefficients, caractéristiques pilotes/voitures, barème ou résultats historiques. Aucun lancement de saison utilisateur, merge, déploiement, service payant ou dépense.
+- Avancement global maintenu à 81 % jusqu'à validation CI et vérification de bout en bout ; delta 0 à ce stade.
+
+
+### Compléments de vérification V276 — 27 décembre 2026
+
+- Le test de lancement V276 couvre aussi le parcours avec les cinq équipes rivales IA V257 activées : 15 pilotes rivaux, 3 pilotes humains, 18 GP et 18 classements complets.
+- Test physique ajouté dans V275 : une course réelle d'essai vérifie que la baisse de carburant observée dans le registre physique V91, pour les tours 1 et 2, correspond exactement au mode moteur planifié et au calcul V91. Ce contrôle vérifie le raccordement au moteur, pas seulement la présence de la configuration.
+- Ces tests supplémentaires ont déclenché une nouvelle exécution CI ; le résultat de la tête la plus récente reste à confirmer.
+
+
+## V283 — précision du test de consommation carburant — 27 décembre 2026
+
+- Diagnostic du run V86 #52073796044 : 554 tests réussis, 1 ignoré, 35 sous-tests réussis, 1 échec dans `V275/test_race_fuel_season_integration_v275.py::test_live_race_consumption_uses_the_same_per_lap_engine_modes`.
+- Écart mesuré : registre physique 1.508433 kg contre calcul théorique 1.508433465 kg, soit 0.000000465 kg. L'assertion à huit décimales était plus stricte que la précision restituée par le registre.
+- Correctif de test uniquement : comparaison à six décimales. Aucune formule, masse, consommation physique, règle sportive ou donnée de simulation modifiée.
+- Commit du correctif : `46459891e88ed009a1906825e0bd057162e7e213`. Note V283 ajoutée dans `V283/README_V283.md`.
+- GitHub Actions V86 run [52110260277](https://github.com/arnorafter/jeu-f1/actions/runs/52110260277) sur la tête V283 : queued au moment de ce relevé ; validation encore en attente.
+- PR #141 reste ouverte, non fusionnée. `main` n'est pas modifiée. Aucune dépense ni facturation.
+
+
+## V285 — correctif carburant Safety Car, secteurs et API Qualifications — 27 décembre 2026
+
+- Branche additive `feature/v285-qualifying-sectors-fuel-correction`, issue de `feature/v276-race-fuel-season-launcher` (PR #141). Elle rassemble V284 et les corrections V285 sans modifier les versions antérieures.
+- Carburant : la divergence physique V275 venait du calcul de référence qui ignorait le facteur Safety Car appliqué par V40. V91 expose maintenant le même calcul avec le facteur 0,65 pendant les tours neutralisés ; V274 applique ce facteur aux tours Safety Car explicitement planifiés ; la marge de carburant du pilote utilise également le régime du tour courant.
+- Test V275 étendu à tous les tours du pilote observé, avec contrôle du statut Safety Car et comparaison du registre physique à la consommation attendue pour le même mode moteur. CI V86 run #52112132751 réussie sur commit c8591737b1a955beca3442a8432cb8218d960b1f : 555 passed, 1 skipped, 35 subtests passed. Les nouveaux tests et le dernier état de branche restent à confirmer par la CI suivante.
+- Qualification : correction du test V284 qui utilisait la note 51 hors plage officielle 60–100. Coefficient validé inchangé : 0,200 s pour 24 points, note neutre 75, uniquement Q1/Q2.
+- Secteurs : V285 calcule trois zones sur les 1 350 portions ordonnées de chacun des 18 circuits, avec temps de secteur et cumuls. Les frontières sont provisoirement placées à un tiers et deux tiers de la distance ; les vitesses de catégories V132 restent provisoires. Ce ne sont pas encore les coordonnées officielles des boucles FIA : l'interface doit présenter cette méthode comme estimée, pas comme télémétrie réelle.
+- V267 transmet les temps S1/S2/S3 et cumuls du meilleur tour de FP1–FP3 à la classification V266 ; la table V113 les affiche. Une API `/api/new-game/qualifying/sector-time` applique la caractéristique pilote à Q1/Q2 et répartit le delta proportionnellement. Le simulateur complet des séances Q1/Q2 et leur raccordement à la grille ne sont pas encore développés.
+- Les chronos de base de Hockenheim et Nürburgring restent bloqués faute d'ancre approuvée ; la géométrie des 18 circuits est néanmoins couverte par le répartiteur sectoriel.
+- Aucun changement des autres coefficients, paramètres de voiture, règles sportives ou résultats historiques. Aucun merge, déploiement, service payant ou dépense.
