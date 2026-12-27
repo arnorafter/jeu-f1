@@ -1478,3 +1478,14 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Contrôles complémentaires V235 (recommandations de réglage visibles) et V236 (planification des essais libres) réussis sur la même tête de branche.
 - Le formulaire contient 24 curseurs de réglage (8 paramètres × 3 séances), tous bornés de 0 à 100, et trois zones de classement indépendantes.
 - PR n°131 prête pour revue, ouverte et non fusionnée. PR n°130 et les PR précédentes restent également non fusionnées. Aucun déploiement, service payant ou dépense.
+
+
+## Correctif V268 — publication atomique des classements d'essais — 27 décembre 2026, 02h56 Europe/Paris
+
+- Contrôle de reprise : `main` reste au commit `15bdc4fe950050c7b6a9a05c01a831fa513533d3`. La branche de travail reste `feature/v267-physical-free-practice-simulation`, PR [#131](https://github.com/arnorafter/jeu-f1/pull/131), empilée sur PR #130 ; aucune fusion ni modification de `main`.
+- Défaut corrigé dans `V113/new_game.html` : le formulaire affichait le classement de la séance 1 dès sa réussite, avant que les séances 2 et 3 aient terminé. Un échec tardif pouvait donc laisser un résultat partiel visible alors que l'ensemble des essais était annoncé comme incomplet.
+- Le navigateur conserve maintenant les trois réponses de simulation en mémoire, puis ne rend les trois classements qu'après réussite des trois séances. En cas d'erreur à n'importe quelle séance, les trois zones de classement sont vidées.
+- Test d'intégration V267 renforcé : vérifie que le rendu est positionné après la boucle de simulation et que le nettoyage des trois classements existe. Aucun calcul de performance, réglage, chrono ou règle sportive modifié.
+- Commits : `61a2ac47679a298fbbcebbca6455bd34ff41eb9d` (interface), `073619ea9aba94ef0fe448d5bb6f227c97581d5e` (test).
+- GitHub Actions déclenchées sur le commit interface `61a2ac4` : V86 runs [52041135508](https://github.com/arnorafter/jeu-f1/actions/runs/52041135508) et [52041131597](https://github.com/arnorafter/jeu-f1/actions/runs/52041131597), V235 runs [52041135504](https://github.com/arnorafter/jeu-f1/actions/runs/52041131504) et [52041131593](https://github.com/arnorafter/jeu-f1/actions/runs/52041131593), V236 runs [52041135509](https://github.com/arnorafter/jeu-f1/actions/runs/52041135509) et [52041131588](https://github.com/arnorafter/jeu-f1/actions/runs/52041131588). Ils étaient encore en file d'attente au dernier contrôle ; aucune réussite n'est revendiquée.
+- Avancement global maintenu à 81 %, delta +0 pt : correctif de fiabilité d'affichage, pas une fonctionnalité de gameplay supplémentaire. Aucun déploiement, service payant ou dépense.
