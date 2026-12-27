@@ -3563,7 +3563,7 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Aucun changement de plan payant ni dépense n'a été demandé ou appliqué.
 
 
-## V262 — correction de fraîcheur de la télémétrie carburant — 27 décembre 2026
+## V263 — correction de fraîcheur de la télémétrie carburant — 27 décembre 2026
 
 - Branche de travail : `feature/v262-live-fuel-telemetry`, issue de `main` après vérification du dernier commit.
 - Défaut constaté dans `V261/live_race_session_v261.py` : le panneau physique choisissait le premier enregistrement du pilote dans tout le registre, au lieu de celui du dernier tour terminé. Le carburant et l'indicateur Safety Car du panneau pouvaient donc rester figés au tour 1.
