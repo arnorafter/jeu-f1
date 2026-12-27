@@ -3719,3 +3719,12 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Correctif publié à préparer sur une branche dédiée : recherche du champ `seed` par sa clé au lieu d'un index fragile.
 - Workflow V86 renforcé pour inclure `V271` dans le chemin d'import et exécuter son test de référence géométrique, en plus de la suite V264 déjà présente.
 - Tests locaux non exécutés ; validation CI sur la nouvelle tête obligatoire. Aucune valeur de production, règle, chrono ou résultat antérieur modifié. `main` reste inchangée. Progression 81 %, delta 0 ; aucune dépense.
+
+
+## V273 — audit comparatif des distances historiques — 27 décembre 2026, 08hXX
+
+- Création de V273 sur une branche dédiée empilée sur V272 : comparaison des longueurs V271 avec les tours observés en course en 2024 dans l'archive V123.
+- Couverture vérifiée par le code : 18 GP, avec références historiques disponibles pour 16 GP ; Hockenheim et Nürburgring restent explicitement sans référence 2024.
+- Les distances historiques implicites sont uniquement informatives. Les champs `game_race_laps` et `game_race_distance_km` restent `null` pour tous les GP conformément à la politique historique V123.
+- Ajout de tests de cohérence et extension du workflow V86. CI en attente de confirmation ; aucun test local revendiqué.
+- Aucune règle, distance de course, consommation, marge carburant ou valeur physique modifiée. Progression globale 81 %, delta 0. Aucun merge, déploiement ou dépense.
