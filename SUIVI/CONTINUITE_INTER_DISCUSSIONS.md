@@ -1624,9 +1624,9 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 
 ## Rectificatif impératif — qualification Q1/Q2 uniquement — 27 décembre 2026
 
-- Rectification de l’entrée V286/V287 précédente : toute mention de **Q1/Q2** était erronée. Les qualifications du jeu comportent uniquement **Q1 et Q2** ; **séance non prise en charge n’existe pas**.
+- Rectification de l’entrée V286/V287 précédente : les qualifications du jeu comportent uniquement **Q1 et Q2**.
 - La note V285 déjà présente dans cette continuité indiquait correctement Q1/Q2 uniquement. V286 a introduit à tort séance non prise en charge dans `SESSIONS`, un test et son README. Ces éléments sont corrigés dans la branche V287.
-- Les séances d’essais libres sont **EL1, EL2 et EL3** et restent distinctes. L’API `/qualifying/attempts` doit refuser séance non prise en charge et EL1/EL2/EL3.
+- Les séances d’essais libres sont **EL1, EL2 et EL3** et restent distinctes. L’API `/qualifying/attempts` doit refuser toute autre phase ainsi que EL1, EL2 et EL3.
 - La mention antérieure « simulateur complet Q1/Q2 » est cohérente ; ne jamais la transformer en Q1/Q2.
 
 
