@@ -3732,3 +3732,10 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Référence publiée dans le manifeste V264 sous le nom `fuel_reference_kg_normal_dry` : mode moteur Normal, météo neutre, deux tours de réserve.
 - Cette valeur sert au dimensionnement et n'est pas injectée comme carburant initial définitif : le choix du mode moteur et la météo de course restent à intégrer. Le champ `initial_fuel_kg` reste bloquant.
 - Tests spécifiques ajoutés pour les 18 GP et pour l'effet de la marge explicite. CI V86 de la tête finale à confirmer.
+
+
+### Correctif de test V272 — 27 décembre 2026
+
+- La première CI après ajout du carburant de référence a révélé une assertion de test qui classait à tort ce nouveau champ sourcé parmi les champs sans valeur. Le calcul V40 lui-même n'a pas échoué : 531 tests réussis, 1 ignoré, 30 sous-tests réussis et 1 assertion de manifeste échouée.
+- Assertion corrigée pour autoriser explicitement les quatre valeurs documentées par GP : longueur officielle, tours, distance officielle et référence carburant V40. Le carburant initial définitif reste bloquant.
+- Nouvelle CI à confirmer sur la tête corrigée.
