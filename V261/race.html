@@ -44,7 +44,7 @@ button,input,select{font:inherit;color:inherit}button,.file{border:1px solid var
    <section class="panel"><div class="head"><h3>Commandes de course</h3><span class="quiet">Application au prochain tour</span></div><div class="body">
     <div class="radio"><label for="engine">Mode moteur</label><select id="engine"><option value="Economy">Économie</option><option value="Normal" selected>Normal</option><option value="Performance">Performance</option></select></div>
     <div class="radio"><label for="compound">Composé au prochain arrêt</label><select id="compound"><option>Soft</option><option selected>Medium</option><option>Hard</option></select></div>
-    <div class="controls"><button id="sendEngine">Appliquer le moteur</button><button id="sendPit">Choisir le pneu</button></div>
+    <div class="controls"><button id="sendEngine">Appliquer le moteur</button><button id="sendPit">Choisir le pneu</button><button id="resumeRace" style="grid-column:1/-1" disabled>Valider et continuer</button></div>
     <p class="hint">Le choix de pneu remplace le composé du prochain arrêt prévu, ou programme un arrêt à la fin du tour ciblé. Le moteur applique réellement le choix dans la simulation.</p>
    </div></section>
    <section class="panel"><div class="head"><h3>Ingénieur de course</h3><span class="quiet">Faits observés uniquement</span></div><div class="body">
@@ -98,14 +98,15 @@ async function refresh(){
   if(p.player){$("position").textContent="P"+p.player.position;$("gap").textContent=p.player.gap_to_leader_s===0?"Leader":"+"+Number(p.player.gap_to_leader_s).toFixed(3)+" s";}
   const tyreTemp=p.player_physics?.tyre_temperature_after_c;$("tyreTemp").textContent=tyreTemp==null?"—":Number(tyreTemp).toFixed(1)+" °C";
   $("rows").innerHTML=rows.length?rows.map(r=>'<tr class="'+(r.car_id===p.player?.car_id?'me':'')+'"><td class="pos">'+safe(r.position)+'</td><td><strong>'+safe(r.driver)+'</strong></td><td>'+safe(r.team)+'</td><td class="gap">'+(r.position===1?'Leader':'+'+Number(r.gap_to_leader_s).toFixed(3)+' s')+'</td><td>'+Number(r.last_lap_s).toFixed(3)+' s</td><td>'+safe(r.compound)+'</td><td>'+Number(r.rubber_remaining_percent).toFixed(1)+' %</td></tr>').join(""):'<tr><td colspan="7" class="quiet">La première boucle démarre…</td></tr>';
-  $("updated").textContent=p.waiting_for_player?"Fenêtre de commande ouverte":"Actualisation automatique";
+  $("updated").textContent=p.waiting_for_player?"Fenêtre de commande ouverte":"Actualisation automatique";$("resumeRace").disabled=!p.waiting_for_player||s.status!=="running";
   if(p.next_flash&&p.next_flash.event_id!==lastFlash){lastFlash=p.next_flash.event_id;$("flash").classList.remove("hidden");$("flashType").textContent=p.next_flash.kind;$("flashMessage").textContent=p.next_flash.message;}
   if(s.status==="completed"||s.status==="error"){clearInterval(timer);$("status").textContent=s.status==="completed"?"Course terminée":"Erreur de course";if(s.error)$("message").textContent=s.error;}
  }catch(err){$("message").textContent=err.message;}
 }
-async function command(data){try{const r=await api("/api/race/session/"+sessionId+"/command",data);$("message").textContent="Commande acceptée pour le tour "+r.applies_on_lap+".";}catch(err){$("message").textContent=err.message;}}
+async function command(data){try{const r=await api("/api/race/session/"+sessionId+"/command",data);$("message").textContent=data.continue?"Course relancée ; les commandes en attente seront appliquées au tour "+r.applies_on_lap+".":"Commande acceptée pour le tour "+r.applies_on_lap+".";}catch(err){$("message").textContent=err.message;}}
 $("sendEngine").addEventListener("click",()=>command({engine_mode:$("engine").value}));
 $("sendPit").addEventListener("click",()=>command({pit_compound:$("compound").value}));
+$("resumeRace").addEventListener("click",()=>command({continue:true}));
 document.querySelectorAll("[data-topic]").forEach(b=>b.addEventListener("click",async()=>{
  try{const r=await api("/api/race/session/"+sessionId+"/engineer",{topic:b.dataset.topic});$("engineerAnswer").textContent=JSON.stringify(r.facts||r.message,null,2);}catch(err){$("engineerAnswer").textContent=err.message;}
 }));
