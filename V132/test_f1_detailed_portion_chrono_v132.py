@@ -29,22 +29,23 @@ class V132DetailedPortionChronoTests(unittest.TestCase):
             centerline = data["circuit_metadata"][gp]["centerline_length_m"]
             self.assertLessEqual(abs(total - centerline), 1.0, gp)
 
-    def test_full_18_gp_base_matrix_preserves_anchors_and_unresolved_german_chronos(self):
+    def test_all_18_gps_have_base_chronos_and_provenance(self):
         rows = build_detailed_base_chrono_matrix_v132()
         self.assertEqual(len(rows), 18)
         self.assertEqual(tuple(row["gp"] for row in rows), OFFICIAL_GPS)
         anchored = [row for row in rows if row["base_chrono_s"] is not None]
         pending = [row for row in rows if row["base_chrono_s"] is None]
-        self.assertEqual(len(anchored), 16)
-        self.assertEqual({row["gp"] for row in pending}, {"Hockenheim", "Nürburgring"})
+        self.assertEqual(len(anchored), 18)
+        self.assertEqual(pending, [])
         for row in anchored:
-            self.assertAlmostEqual(row["base_chrono_s"], row["best_qualifying_lap_2024_s"] - 1.0, places=10)
+            self.assertAlmostEqual(row["base_chrono_s"], row["anchor_qualifying_lap_s"] - 1.0, places=10)
             self.assertAlmostEqual(sum(row["segment_times_s"].values()), row["base_chrono_s"], places=8)
             self.assertEqual(set(row["segment_times_s"]), {"slow", "medium", "fast", "straight"})
-        for row in pending:
-            self.assertIsNone(row["segment_times_s"])
-            self.assertGreater(row["portion_count"], 0)
-            self.assertEqual(row["status"], "geometry_integrated_chrono_anchor_pending")
+        by_gp = {row["gp"]: row for row in anchored}
+        self.assertEqual(by_gp["Hockenheim"]["anchor_source_year"], 2018)
+        self.assertEqual(by_gp["Hockenheim"]["anchor_session"], "Q2")
+        self.assertEqual(by_gp["Nürburgring"]["anchor_source_year"], 2020)
+        self.assertEqual(by_gp["Nürburgring"]["anchor_session"], "Q2")
 
     def test_geometry_quality_caveats_are_preserved(self):
         abu = calculate_detailed_circuit_base_chrono_v132("Abu Dhabi")
@@ -58,13 +59,13 @@ class V132DetailedPortionChronoTests(unittest.TestCase):
         self.assertTrue(any("COARSE" in item for item in calculate_detailed_circuit_base_chrono_v132("Imola")["geometry_warnings"]))
         self.assertEqual(abu["portion_count"], 112)
 
-    def test_missing_2024_anchors_return_geometry_without_fabricated_times(self):
+    def test_german_circuits_have_full_segment_chronos(self):
         for gp in ("Hockenheim", "Nürburgring"):
             row = calculate_detailed_circuit_base_chrono_v132(gp)
-            self.assertIsNone(row["base_chrono_s"])
-            self.assertIsNone(row["segment_times_s"])
+            self.assertIsNotNone(row["base_chrono_s"])
+            self.assertEqual(set(row["segment_times_s"]), {"slow", "medium", "fast", "straight"})
             self.assertGreater(row["portion_count"], 0)
-            self.assertEqual(row["status"], "geometry_integrated_chrono_anchor_pending")
+            self.assertAlmostEqual(sum(row["segment_times_s"].values()), row["base_chrono_s"], places=8)
 
     def test_v120_vehicle_correction_is_unchanged(self):
         for gp in ("Abu Dhabi", "Monza", "Zandvoort", "Bahreïn"):
@@ -80,8 +81,8 @@ class V132DetailedPortionChronoTests(unittest.TestCase):
         self.assertEqual({row["team"] for row in rows}, set(OFFICIAL_TEAMS))
         self.assertEqual({row["gp"] for row in rows}, set(OFFICIAL_GPS))
         pending = [row for row in rows if not row["base_chrono_available"]]
-        self.assertEqual(len(pending), 12)
-        self.assertTrue(all(row["chrono_after_car_s"] is None for row in pending))
+        self.assertEqual(pending, [])
+        self.assertTrue(all(row["chrono_after_car_s"] is not None for row in rows))
 
 
 if __name__ == "__main__":
