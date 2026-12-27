@@ -3772,3 +3772,15 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Correctif appliqué sur la branche de collecte `v180-download-missing-qualifying-telemetry` : sélection exacte des six couples pilote/tour V140 et vérification de durée à 0,001 s près ; aucun remplacement automatique en cas d'absence. Tests dédiés ajoutés et concurrence des workflows limitée pour protéger le débit OpenF1.
 - V86 final après V271.3 en attente sur la tête courante ; les premiers runs ont détecté l'ancien seuil de couverture V145 (96 %) incompatible avec l'échantillon GPS peu dense. Le test et le statut de couverture ont été corrigés explicitement ; résultat final à confirmer.
 - Aucune valeur de production, aucun coefficient, aucune règle sportive et aucun chrono n'a été modifié. Avancement global maintenu à 76 %, delta +0 pt.
+
+
+## V271.3 / V183 — garde GPS et matrice de préparation — 27 décembre 2026
+
+- V271.3 : le mapping car_data vers GPS refuse désormais d'interpoler au travers d'un trou GPS supérieur à 0,75 s. Les intervalles concernés sont comptés et exclus ; le temps restant reste strictement conservé.
+- Le pilote Australie V144 à GPS clairsemé est désormais signalé comme insuffisant pour calibration (couverture effective sous le seuil 94 %). Les chronos V132 et coefficients de production restent inchangés.
+- Les premiers essais V86 ont détecté des assertions de couverture obsolètes (elles supposaient une couverture >96 % malgré l'exclusion des trous GPS). Les tests ont été corrigés pour refléter le statut réel d'échantillon exploratoire ; le V86 a ensuite réussi sur SHA `417c0c81100915e5f81c2c0dc543517dd3cffce9` : 521 tests passés, 1 ignoré, 8 sous-tests passés, audit V198 et artefact réussis.
+- V183 ajoute un audit reproductible qui croise V130/V181/V182 et garde les 18 circuits. Résultat : 12 avec télémétrie 2024 de qualité, 9 avec géométrie GPS acceptée, donc 9 candidats / 54 tours pour la prochaine étape de mapping dense. Abu Dhabi et Zandvoort restent rejetés ; Imola géométrie insuffisante ; 6 circuits sans référence télémétrique 2024 (dont Hockenheim et Nürburgring).
+- Important : « candidat » signifie uniquement que les deux contrôles préalables passent ; aucune calibration de portions n'est déclarée terminée.
+- Fichiers V183 : script, tests, README et matrice `V183/calibration_readiness_audit_v183_summary.json`. Dernier commit au moment du relevé : `bc56d48f24c357c72e93b7b08e836f3da5fa8031`.
+- V86 sur le commit V183 à confirmer ; PR #153 reste ouverte en brouillon, non fusionnée. Main inchangée.
+- Avancement global maintenu à 76 %, delta +0 pt : cette étape fiabilise le pipeline et identifie précisément les 9 circuits à calibrer, sans encore remplacer les répartitions provisoires V132.
