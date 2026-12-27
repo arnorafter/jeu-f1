@@ -42,7 +42,7 @@ class V131BaseChronoApiTests(unittest.TestCase):
         self.assertTrue(all(row["team"] == "Ferrari" for row in payload["results"]))
 
     def test_german_gp_filters_return_anchored_chronos(self):
-        for gp, year, lap in (("Hockenheim", 2018, 71.152), ("Nürburgring", 2020, 84.390)):
+        for gp, year, lap in (("Hockenheim", 2019, 71.149), ("Nürburgring", 2020, 84.390)):
             payload = build_base_chrono_api_payload_v131(gp=gp)
             self.assertEqual(len(payload["results"]), 6)
             self.assertEqual(payload["base"]["anchor_source_year"], year)
@@ -66,8 +66,8 @@ class V131BaseChronoApiTests(unittest.TestCase):
             self.assertEqual(single["result"]["team"], "Ferrari")
             with urlopen(f"http://127.0.0.1:{server.server_port}/api/new-game/base-chrono?gp=Hockenheim") as response:
                 german = json.load(response)
-            self.assertEqual(german["base"]["anchor_source_year"], 2018)
-            self.assertAlmostEqual(german["base"]["base_chrono_s"], 71.152, places=8)
+            self.assertEqual(german["base"]["anchor_source_year"], 2019)
+            self.assertAlmostEqual(german["base"]["base_chrono_s"], 71.149, places=8)
         finally:
             server.shutdown()
             server.server_close()
