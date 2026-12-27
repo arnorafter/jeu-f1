@@ -32,7 +32,7 @@ Le module `V289/qualifying_grid_v289.py` consomme exclusivement les tentatives o
 - Une tentative au minimum pour chaque pilote Q1 et chaque qualifié Q2.
 - Q2 refuse tout pilote qui ne figure pas parmi les neuf qualifiés Q1.
 - Les égalités de meilleurs chronos sont refusées : aucun départage sportif non validé n'est inventé.
-- Aucun chrono synthétique, aucune élimination supplémentaire, aucune pénalité et aucun Q3.
+- Aucun chrono synthétique, aucune élimination supplémentaire ni pénalité.
 - Route serveur : `POST /api/new-game/qualifying/grid`.
 - L'écran Nouvelle partie affiche les 18 positions après saisie complète des chronos Q1 et Q2.
 
