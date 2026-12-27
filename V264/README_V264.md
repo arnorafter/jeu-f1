@@ -28,3 +28,8 @@ Le workflow V86 inclut ce test dans la régression intégrée.
 ## Distinction carburant essais / carburant course — V270
 
 Le moteur V267 possède un calcul de charge de carburant pour les essais libres, basé sur 305 km et la marge de deux tours déjà retenue pour cette fonctionnalité. Cette charge ne peut pas être réutilisée comme carburant initial d'un Grand Prix : le nombre exact de tours et la consommation de course doivent être calculés par circuit et par voiture à partir des entrées approuvées. Le champ initial_fuel_kg du contrat V117 reste donc bloquant.
+
+
+## V271 — disponibilité des longueurs de piste
+
+Le référentiel V115 fournit une longueur géométrique pour chacun des 18 circuits, y compris Hockenheim et Nürburgring. V271 expose ces longueurs comme données de géométrie uniquement. Une longueur au tour ne détermine pas le nombre de tours ni la distance totale d'un Grand Prix. Le nombre de tours reste donc une entrée explicite, non inventée, du contrat V117.
