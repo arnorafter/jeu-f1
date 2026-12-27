@@ -4079,3 +4079,13 @@ Branche de référence : `feature/v276-race-fuel-season-launcher` ; tête contr�
 - V290 ciblé [run 52177008749](https://github.com/arnorafter/jeu-f1/actions/runs/52177008749) : tests réussis ; précédent décompte vérifié 29 tests + 10 sous-tests.
 - Le chaînage qualifications→grille→formation→course→classification est maintenant vérifié en intégration réelle sur fixtures isolées. Cela ne lève pas la réserve de données physiques V224/V161 en production.
 - PR #164 toujours en brouillon, aucun merge, aucun déploiement. Progression globale maintenue à **81 %**, delta **+0 pt**.
+
+
+### Persistance de la grille officielle dans le brouillon de saison — 27 décembre 2026
+
+- V113 mémorise désormais le résultat complet V290 (pas seulement les tentatives) dans le stockage local et dans le brouillon de saison via `qualifyingGridResult`, avec provenance `V290`.
+- Après ajout d'une nouvelle tentative, l'ancienne grille est invalidée et l'interface indique qu'il faut la recalculer ; un changement de nom de saison efface également l'ordre précédent. Au rechargement, la grille sauvegardée est recalculée à partir des tentatives stockées.
+- Le brouillon transmet ainsi l'ordre officiel complet, les chronos et les horodatages vers la prochaine étape du lancement. Aucun ordre de départ n'est créé à partir de valeurs simulées.
+- V111 ajoute des assertions sur la persistance du résultat de grille. V291 ciblé [run 52177630100](https://github.com/arnorafter/jeu-f1/actions/runs/52177630100) : **18 tests réussis**.
+- V86 complet et tests UI sur cette dernière modification [run 52177630113](https://github.com/arnorafter/jeu-f1/actions/runs/52177630113) en cours au relevé ; aucun résultat final annoncé.
+- Avancement global maintenu à **81 %**, delta **+0 pt**. PR #164 brouillon ; pas de merge ni déploiement.
