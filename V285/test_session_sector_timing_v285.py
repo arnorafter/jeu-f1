@@ -43,7 +43,7 @@ class V285ThreeSectorTimingTests(unittest.TestCase):
             result = build_session_sector_timing_v285("Monza", session, 80.0, 90)
             self.assertTrue(result["qualifying_effect_applied"])
             self.assertAlmostEqual(result["lap_time_s"], 79.875, places=8)
-        for session in ("FP1", "FP2", "FP3", "Q3", "RACE"):
+        for session in ("EL1", "EL2", "EL3", "RACE"):
             result = build_session_sector_timing_v285("Monza", session, 80.0, 90)
             self.assertFalse(result["qualifying_effect_applied"])
             self.assertEqual(result["lap_delta_s"], 0.0)
