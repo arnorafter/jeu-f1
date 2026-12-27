@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - feature/v285-qualifying-sectors-fuel-correction
+      - feature/v286-observed-qualifying-ledger
     paths:
       - "V286/**"
       - ".github/workflows/v286-qualifying-attempt-ledger.yml"
