@@ -35,8 +35,8 @@ def load_base_chrono_reference_v130() -> dict[str, Any]:
     if set(speeds) != set(SEGMENTS) or any(not isinstance(v, (int, float)) or v <= 0 for v in speeds.values()):
         raise ValueError("V130 segment speed references are incomplete")
     circuits = data.get("circuits", {})
-    if not isinstance(circuits, dict) or len(circuits) != 18:
-        raise ValueError("V130 requires qualifying reference anchors for all 18 official circuits")
+    if not isinstance(circuits, dict) or set(circuits) != set(OFFICIAL_GPS):
+        raise ValueError("V130 requires qualifying reference anchors for the exact 18 official circuits")
     if set(circuits) & set(data.get("missing_circuits", [])):
         raise ValueError("V130 circuit is both covered and missing")
     return data
