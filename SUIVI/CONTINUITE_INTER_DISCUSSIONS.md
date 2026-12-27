@@ -1531,3 +1531,15 @@ Aucun changement aux règles sportives ou à la physique. Avancement global cert
 - La suite vérifie le référentiel de 18 ancres, les deux provenances Q2 allemandes, les 18 ventilations en quatre catégories, les 108 cellules voiture, les API V131/V133 et le rendu Nouvelle partie.
 - Hockenheim : Q2 2019 72,149 s, base parfaite 71,149 s. Nürburgring : Q2 2020 85,390 s, base parfaite 84,390 s. Les 18 circuits sont calculables ; aucun chrono allemand n'est en attente.
 - PR #153 reste ouverte, en brouillon, non fusionnée. Main inchangée. Avancement global maintenu à 76 % : les chronos par portions reposent encore sur la répartition provisoire V132 et la calibration physique générale reste à valider.
+
+
+## Continuité — 27 décembre 2026 — V271.1 correction de fiabilité V145
+
+- Reprise sur le dépôt réel `arnorafter/jeu-f1`, branche `feature/v265-season-seeds-main-integration`, PR #153 ouverte en brouillon. Tête initiale vérifiée : `9a6b40c30362a75425e73fa6b59ec826817e6455`. Aucun changement sur `main`.
+- La piste de calibration physique reste bloquée pour Hockenheim et Nürburgring par l'absence de télémétrie GPS/car_data continue dans les sources 2024 inventoriées ; les ancres Q2 2019/2020 restent des chronos de référence, pas des données de calibration de portions.
+- En avançant sur le pipeline existant, un défaut réel a été identifié dans V145 : perte du numéro de pilote dans les échantillons normalisés, plus attribution erronée de la signature freinage en cas de scores nuls ou ex æquo.
+- V271.1 corrige ces deux points sans modifier les mesures sources ni les règles : identité pilote préservée et cohérente, signature neutre explicite, signatures mixtes explicites.
+- Tests ajoutés dans `V145/test_f1_brake_throttle_portion_analysis_v145.py`. V145 est déjà inclus dans `.github/workflows/v86-dependency-regression.yml`.
+- Commits : code `e12e4490045497e74631dd7f3f298da141a17fce`, tests `a0c1c4c0314d3fd0bce4e7ec693b1cfd5c61a273`, documentation `a240a19d522e1e4a88cf19de893d28796139662b`.
+- CI de la tête finale à contrôler avant de qualifier V271.1 de validée. Avancement global conservé à 76 %, delta +0 pt.
+- Suite : vérifier le workflow complet ; puis reprendre la collecte/validation GPS-car_data sur les circuits disposant d'archives originales. Ne pas extrapoler les tours allemands 2019/2020 à partir de simples chronos Q2, ni remplacer les vitesses V132 avant validation sur circuits de contrôle.
