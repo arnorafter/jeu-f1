@@ -1,0 +1,118 @@
+{
+  "version": "V183",
+  "status": "BLOCKED_PENDING_REPRODUCTION_OF_V178_EVENT_SEGMENTATION",
+  "upstream": {
+    "v181_workflow_run": 51146926150,
+    "v181_ci": "success",
+    "v182_workflow_run": 51150181919,
+    "v182_ci": "success",
+    "v182_circuits_with_detailed_geometry": 11,
+    "v182_laps": 66,
+    "v182_pass": 9,
+    "v182_reject": 2,
+    "imola": "excluded: 84 geometry points"
+  },
+  "extension_scope": {
+    "new_circuits": [
+      "Australia",
+      "Barcelona",
+      "Brazil",
+      "China",
+      "Mexico",
+      "Austin"
+    ],
+    "laps_per_circuit": 6,
+    "total_laps": 36,
+    "v182_max_alignment_rmse_m": {
+      "Australia": 6.481,
+      "Barcelona": 7.653,
+      "Brazil": 3.819,
+      "China": 5.034,
+      "Mexico": 4.369,
+      "Austin": 3.873
+    },
+    "all_six_pass_v182_alignment_gate": true
+  },
+  "reproduction_controls": [
+    {
+      "circuit": "Canada",
+      "v178_reference_m": {
+        "acceleration_out_corner": 0,
+        "acceleration_relaunch": 5984.688
+      },
+      "prototype_m": {
+        "acceleration_out_corner": 2788,
+        "acceleration_relaunch": 9639
+      },
+      "result": "FAIL"
+    },
+    {
+      "circuit": "Japan",
+      "v178_reference_m": {
+        "acceleration_out_corner": 0,
+        "acceleration_relaunch": 3575.656
+      },
+      "prototype_m": {
+        "acceleration_out_corner": 4093,
+        "acceleration_relaunch": 11647
+      },
+      "result": "FAIL"
+    },
+    {
+      "circuit": "Austria",
+      "v178_reference_m": {
+        "acceleration_out_corner": 1333.795,
+        "acceleration_relaunch": 5029.746
+      },
+      "prototype_m": {
+        "acceleration_out_corner": 2186,
+        "acceleration_relaunch": 10849
+      },
+      "result": "FAIL"
+    }
+  ],
+  "prototype_new_circuit_diagnostics_not_for_use": {
+    "Australia": {
+      "acceleration_out_corner_m": 449,
+      "acceleration_relaunch_m": 3165
+    },
+    "Barcelona": {
+      "acceleration_out_corner_m": 713,
+      "acceleration_relaunch_m": 2289
+    },
+    "Brazil": {
+      "acceleration_out_corner_m": 375,
+      "acceleration_relaunch_m": 1161
+    },
+    "China": {
+      "acceleration_out_corner_m": 1460,
+      "acceleration_relaunch_m": 2248
+    },
+    "Mexico": {
+      "acceleration_out_corner_m": 867,
+      "acceleration_relaunch_m": 1217
+    },
+    "Austin": {
+      "acceleration_out_corner_m": 828,
+      "acceleration_relaunch_m": 2479
+    }
+  },
+  "decision": {
+    "publish_new_six_feature_volumes": false,
+    "next_required": "Reproduce V178 reference event distances on Canada, Japan and Austria before accepting the six new circuits.",
+    "likely_items_to_reconcile": [
+      "exact 1-second smoothing and valid-window rules",
+      "car_data interval to GPS/centreline projection and timestamp interpolation",
+      "corner portion boundary and nearest-previous-corner semantics",
+      "overlap priority between acceleration-out and relaunch",
+      "distance allocation across crossed portions"
+    ]
+  },
+  "governance": {
+    "2024_drivers_are_instrumentation_only": true,
+    "game_driver_scores_used": false,
+    "pilot_seconds_calculated": false,
+    "coefficients_modified": false,
+    "qualification_characteristic_started": false
+  }
+}
