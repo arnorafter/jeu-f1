@@ -2,8 +2,8 @@
 
 Ajoute `GET /api/new-game/base-chrono-detailed` sans démarrer de simulation.
 
-- Sans filtre : les 16 chronos neutres par portions.
-- `?team=Ferrari` : les 16 chronos détaillés après correction voiture V120.
+- Sans filtre : les 18 lignes neutres par portions, dont 16 chronos ancrés et 2 lignes géométriques en attente.
+- `?team=Ferrari` : 18 lignes détaillées après correction voiture V120 ; les deux chronos sans ancre restent nuls.
 - `?gp=Monza` : chrono de base détaillé et résultats des six écuries.
 - `?gp=Monza&team=Ferrari` : une écurie sur un GP.
 - Les circuits sans ancre qualification 2024 restent refusés pour le calcul de temps.
