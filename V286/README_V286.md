@@ -22,3 +22,18 @@ Test : `python -m pytest -q V286/test_qualifying_attempt_ledger_v286.py`.
 ## V288 — interface de saisie des chronos observés Q1/Q2
 
 L’écran Nouvelle partie permet maintenant de saisir un tour réellement observé pour un pilote officiel : trois secteurs positifs, chrono du tour calculé comme leur somme, puis envoi à `POST /api/new-game/qualifying/attempts`. Le classement affiche les 18 pilotes, leur meilleur tour observé et leurs trois secteurs ; les pilotes sans temps restent sans position. Les tentatives sont séparées entre Q1 et Q2 et conservées dans le brouillon local. Le panneau ne simule aucun tour, ne déduit aucune règle d’élimination et n’introduit aucune troisième séance de qualification. Le test HTTP V111 vérifie la présence des contrôles, le choix exclusif Q1/Q2, l’appel API et la persistance/restauration du brouillon.
+
+
+## V289 — construction de la grille de départ Q1/Q2
+
+Le module `V289/qualifying_grid_v289.py` consomme exclusivement les tentatives observées V286 et applique le format validé : 18 pilotes en Q1, les 9 plus rapides passent en Q2, puis Q2 fixe les positions 1 à 9 ; les neuf autres occupent les positions 10 à 18 selon leur ordre Q1.
+
+- Deux tentatives observées maximum par pilote et par séance.
+- Une tentative au minimum pour chaque pilote Q1 et chaque qualifié Q2.
+- Q2 refuse tout pilote qui ne figure pas parmi les neuf qualifiés Q1.
+- Les égalités de meilleurs chronos sont refusées : aucun départage sportif non validé n'est inventé.
+- Aucun chrono synthétique, aucune élimination supplémentaire, aucune pénalité et aucun Q3.
+- Route serveur : `POST /api/new-game/qualifying/grid`.
+- L'écran Nouvelle partie affiche les 18 positions après saisie complète des chronos Q1 et Q2.
+
+Tests dédiés : `python -m pytest -q V289/test_qualifying_grid_v289.py`. Le test HTTP est également intégré à V111 et la suite V289 à la régression V86.
