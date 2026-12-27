@@ -12,23 +12,24 @@ from V130.f1_circuit_base_chrono_v130 import (
 
 
 class V130CircuitBaseChronoTests(unittest.TestCase):
-    def test_sixteen_2024_anchored_circuits_and_two_explicit_gaps(self):
+    def test_all_18_circuits_have_approved_qualifying_anchors(self):
         data = load_base_chrono_reference_v130()
-        self.assertEqual(len(data["circuits"]), 16)
-        self.assertEqual(set(data["missing_circuits"]), {"Hockenheim", "Nürburgring"})
-        self.assertEqual(len(build_base_chrono_matrix_v130()), 16)
+        self.assertEqual(len(data["circuits"]), 18)
+        self.assertEqual(data["missing_circuits"], [])
+        self.assertEqual(len(build_base_chrono_matrix_v130()), 18)
+        self.assertEqual(data["circuits"]["Hockenheim"]["best_qualifying_lap_s"], 72.152)
+        self.assertEqual(data["circuits"]["Hockenheim"]["anchor_source_year"], 2018)
+        self.assertEqual(data["circuits"]["Hockenheim"]["anchor_session"], "Q2")
+        self.assertEqual(data["circuits"]["Nürburgring"]["best_qualifying_lap_s"], 85.390)
+        self.assertEqual(data["circuits"]["Nürburgring"]["anchor_source_year"], 2020)
+        self.assertEqual(data["circuits"]["Nürburgring"]["anchor_session"], "Q2")
 
     def test_four_physical_segments_reconcile_to_perfect_car_base(self):
         for row in build_base_chrono_matrix_v130():
             self.assertEqual(set(row["segment_times_s"]), {"slow", "medium", "fast", "straight"})
             self.assertAlmostEqual(sum(row["segment_times_s"].values()), row["base_chrono_s"], places=8)
-            self.assertAlmostEqual(row["base_chrono_s"], row["best_qualifying_lap_2024_s"] - 1.0, places=8)
+            self.assertAlmostEqual(row["base_chrono_s"], row["anchor_qualifying_lap_s"] - 1.0, places=8)
             self.assertEqual(row["overlay_exposures"], ["braking", "traction"])
-
-    def test_missing_gp_is_not_fabricated(self):
-        for gp in ("Hockenheim", "Nürburgring"):
-            with self.assertRaisesRegex(ValueError, "no 2024 qualifying anchor"):
-                calculate_circuit_base_chrono_v130(gp)
 
     def test_v120_gain_reduces_time_and_loss_increases_time(self):
         for gp in ("Abu Dhabi", "Monza", "Zandvoort", "Bahreïn"):
@@ -40,9 +41,9 @@ class V130CircuitBaseChronoTests(unittest.TestCase):
 
     def test_complete_team_matrix_contains_96_cells(self):
         rows = build_team_car_chrono_matrix_v130()
-        self.assertEqual(len(rows), 96)
+        self.assertEqual(len(rows), 108)
         self.assertEqual({row["team"] for row in rows}, set(OFFICIAL_TEAMS))
-        self.assertEqual({row["gp"] for row in rows}, set(OFFICIAL_GPS) - {"Hockenheim", "Nürburgring"})
+        self.assertEqual({row["gp"] for row in rows}, set(OFFICIAL_GPS))
 
 
 if __name__ == "__main__":
