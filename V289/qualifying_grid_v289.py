@@ -43,9 +43,10 @@ def _ranked_complete_session(
             f"V289 {session} requires one or more observed laps from exactly "
             f"{len(expected_driver_ids)} drivers"
         )
-    rows = [row for row in table["drivers"] if row["driver_id"] in expected_driver_ids]
+    rows = [row for row in table["drivers"]
+            if row["driver_id"] in expected_driver_ids and row["lap_time_s"] is not None]
     if {row["driver_id"] for row in rows} != expected_driver_ids:
-        raise ValueError(f"V289 {session} does not cover the required driver set")
+        raise ValueError(f"V289 {session} requires observed laps from exactly the required drivers")
     rows.sort(key=lambda row: row["lap_time_s"])
     lap_times = [row["lap_time_s"] for row in rows]
     if len(set(lap_times)) != len(lap_times):
