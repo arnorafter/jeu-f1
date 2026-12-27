@@ -33,7 +33,7 @@
 `python -m pytest -q V260/test_live_lap_control_v260.py V261/test_live_race_session_v261.py V111/test_f1_web_service_v111.py`
 
 
-## V262 — cohérence du télémètre carburant en course live
+## V263 — cohérence du télémètre carburant en course live
 
 Le snapshot de la session sélectionne désormais l'enregistrement physique du pilote correspondant exactement au dernier tour terminé. Avant ce correctif, il conservait le premier enregistrement de la course : le carburant affiché dans le panneau physique et l'état Safety Car pouvaient donc être périmés alors que le classement avait avancé.
 
