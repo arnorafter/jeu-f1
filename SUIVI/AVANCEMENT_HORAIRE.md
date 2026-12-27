@@ -3692,3 +3692,12 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Le workflow ciblé V265 est étendu aux tests V266 et au test de constructeur V117. Résultat CI à confirmer sur le nouveau commit.
 - Avancement global maintenu à 76 %, delta +0 point : livraison d'un adaptateur technique et de ses tests, sans clôture d'une tâche globale pondérée.
 - PR #152 reste ouverte en brouillon, non fusionnée. Aucun changement sur main, aucune dépense ni modification de facturation.
+
+
+## Vérification CI V266 — 27 décembre 2026
+
+- Le workflow ciblé V265/V266/V264/V117/V114 est vert sur le commit de code `fa54bb4a204194cf4c20de515e22a66d6d772f5f` : **28 tests réussis et 4 sous-tests réussis en 2,27 s** ([run 52137806558](https://github.com/arnorafter/jeu-f1/actions/runs/52137806558)).
+- Le workflow global V86 du même commit est encore en cours au dernier contrôle ([run 52137811205](https://github.com/arnorafter/jeu-f1/actions/runs/52137811205)); ne pas le déclarer vert avant sa conclusion.
+- Deux échecs CI intermédiaires ont identifié uniquement des chemins d'import historiques manquants dans le workflow ciblé (V91/V103, puis V215). Le PYTHONPATH a été complété ; le run ciblé final est vert.
+- V266 est donc validé par ses tests ciblés : les 18 graines du manifeste V265 sont injectées dans les 18 entrées V117, et le constructeur V117 produit bien 18 plans. Les autres paramètres restent explicitement fournis ; aucune simulation n'est lancée par l'adaptateur.
+- Avancement global inchangé : 76 %, delta +0 point. La régression globale V86 doit encore terminer avant clôture du cycle.
