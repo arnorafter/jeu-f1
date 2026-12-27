@@ -28,6 +28,14 @@ class V185DenseCarDataPortionExposureTests(unittest.TestCase):
                 self.assertLess(lap["max_alignment_rmse_m"], 10.0)
                 self.assertGreaterEqual(lap["centerline_coverage_pct"], 95.0)
                 self.assertGreaterEqual(lap["direction_consistency_pct"], 95.0)
+    def test_out_of_range_raw_pedal_sample_is_quarantined_not_clipped(self):
+        self.assertEqual(self.report["summary"]["invalid_pedal_samples_excluded"], 1)
+        canada = next(row for row in self.report["circuits"] if row["circuit"] == "Canada")
+        lap = next(row for row in canada["laps"] if row["lap_ref"] == "driver_63_lap_19")
+        self.assertEqual(lap["invalid_pedal_sample_count"], 1)
+        self.assertEqual(lap["invalid_pedal_samples"][0]["brake"], 104.0)
+        self.assertEqual(lap["invalid_pedal_samples"][0]["throttle"], 104.0)
+        self.assertEqual(lap["valid_car_data_samples"], lap["car_data_samples"] - 1)
     def test_production_physics_and_rules_remain_unchanged(self):
         governance = self.report["governance"]
         self.assertFalse(governance["production_chronos_modified"])
