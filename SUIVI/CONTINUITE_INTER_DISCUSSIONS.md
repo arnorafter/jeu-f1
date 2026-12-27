@@ -1440,3 +1440,14 @@ Commits : code `cd6a0b05e9a3fe2bb9914e61983d763ed86e634e`, test `7f6c00cc20ca943
 Une régression de test V261 avait été détectée par V86 : la nouvelle assertion supposait à tort que la session n'avait pas déjà ouvert sa fenêtre joueur au retour de `start_live_race_v261`. Le test a été rendu déterministe en ouvrant réellement la fenêtre, puis en contrôlant les deux états sous verrou. Correction du test `4e6bedc035c82984f9b10c6008ad79c83d50796c` ; run V86 `52133929470` en attente/en cours.
 
 Aucun changement aux règles sportives ou à la physique. Avancement global certifié inchangé : 76 %, delta +0 pt.
+
+## Livraison candidate V265 — graines déterministes par saison — 27 décembre 2026
+
+- Branche additive : `feature/v265-deterministic-season-seeds-20261227`, créée depuis `main` après vérification de la tête distante.
+- V265 implémente le seul champ V117 de manche classé automatiquement assignable par V264 : une graine technique par Grand Prix.
+- Les graines manquantes sont générées de façon reproductible à partir du nom de saison et du nom du GP via SHA-256 ; les graines explicitement fournies sont conservées exactement.
+- L'API `POST /api/new-game/seeds` retourne les 18 manches dans l'ordre officiel et distingue les graines générées de celles fournies par l'appelant. Aucun plan de course ni aucune simulation ne sont construits ou démarrés.
+- Tests V265 ajoutés : déterminisme, séparation entre saisons, unicité des 18 graines générées, conservation des graines fournies, validation des entrées et tests HTTP 200/400.
+- Le workflow V86 inclut V265 et se déclenche sur les changements `V265/**`. Résultat CI à vérifier avant toute fusion.
+- Aucun paramètre sportif, chrono, carburant, nombre de tours, météo, stratégie, coefficient ou règle de qualification n'est modifié. Q1 et Q2 restent les seules phases de qualification ; EL1, EL2 et EL3 restent les essais libres.
+- Avancement certifié inchangé : 76 %, delta +0 pt tant que la CI complète et l'intégration ne sont pas confirmées.
