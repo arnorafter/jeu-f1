@@ -3957,3 +3957,15 @@ Branche de référence : `feature/v276-race-fuel-season-launcher` ; tête contr�
 - PR [#157](https://github.com/arnorafter/jeu-f1/pull/157) ouverte en brouillon vers la branche de consolidation, 7 commits en avance, sans retard sur sa base. Non fusionnée.
 - CI dédiée V286 sur la PR : succès, 6 tests et 10 sous-tests. V235 et V236 PR : succès. V86 globale (push et PR) encore en cours au moment du relevé ; aucune validation globale anticipée.
 - Progression de référence conservée à **81 %**, delta **+0 pt**. Ce raccordement rend la saisie et le classement des temps observés accessibles, mais ne remplace pas le simulateur Q1/Q2 ni la génération complète du payload V117.
+
+
+## Validation finale V288 — 27 décembre 2026, 20h52 Europe/Paris
+
+- Code testé : `ce9d453e7edcda98d8dcf34cfab33f608b0ac69d` (UI Q1/Q2, persistance immédiate et restauration autonome des tentatives).
+- Régression globale V86 push [run 52169503064](https://github.com/arnorafter/jeu-f1/actions/runs/52169503064) : **627 tests réussis, 1 ignoré, 117 sous-tests réussis** en 53,26 s ; audit GPS V198 et artefact réussis.
+- Régression globale V86 PR [run 52169508529](https://github.com/arnorafter/jeu-f1/actions/runs/52169508529) : success sur la même tête de code.
+- Workflows complémentaires push/PR : V235 success (runs 52169503112 / 52169508548), V236 success (52169503054 / 52169508526). Workflow dédié V286 PR [run 52169508506](https://github.com/arnorafter/jeu-f1/actions/runs/52169508506) : success, 6 tests et 10 sous-tests.
+- La PR [#157](https://github.com/arnorafter/jeu-f1/pull/157) reste en brouillon vers `feature/v276-race-fuel-season-launcher`, non fusionnée. Le commit de code validé est `ce9d453e7edcda98d8dcf34cfab33f608b0ac69d`; les relevés suivants sont documentaires.
+- Rectification du relevé V288 précédent : le SHA complet de restauration autonome est `ce9d453e7edcda98d8dcf34cfab33f608b0ac69d` (et non la forme abrégée incomplète consignée dans la première note de continuité).
+- Comparaison de référence au moment du cycle : la consolidation reste divergente de `main` (268 commits en avance, 29 en retard). Aucun merge ni déploiement n'est revendiqué.
+- Progression globale maintenue à **81 %**, delta **+0 pt** : saisie et classement de temps observés accessibles, mais simulateur Q1/Q2 et payload V117 complet non terminés.
