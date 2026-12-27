@@ -45,7 +45,7 @@ class QualifyingGridV289Tests(unittest.TestCase):
         self.assertTrue(all(row["source_session"] == "Q1" for row in result["grid"][9:]))
         self.assertEqual(
             {row["driver"] for row in result["grid"][:9]},
-            {row["driver"] for row in complete_q1()[:9]},
+            {row["driver_id"] for row in complete_q1()[:9]},
         )
         self.assertFalse(result["synthetic_times_generated"])
 
