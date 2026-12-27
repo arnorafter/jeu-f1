@@ -3804,3 +3804,12 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Prochaine étape : valider PR #138 avant toute promotion supplémentaire. Main n'a pas été modifiée.
 - Limites conservées : secteurs provisoires, simulateur complet Q1/Q2 absent, ancres de chrono FP manquantes pour Hockenheim/Nürburgring.
 - Historique append-only préservé ; aucune dépense ni déploiement.
+
+
+## V285 — promotion dans la branche V273 — 27 décembre 2026
+
+- PR #140 (V275) puis PR #138 (V274) fusionnées ; la branche V273 contient maintenant la chaîne carburant par GP, la correction Safety Car, la règle Qualifications et les partiels.
+- Régression V86 validée sur la tête V276 : 568 réussis, 1 ignoré, 53 sous-tests ; workflows ciblés tous verts. CI du niveau V273 en cours.
+- Prochaine étape de promotion : PR #137 vers la branche V272 ; main n'a pas été modifiée.
+- Limites conservées : secteurs provisoires, simulateur complet Q1/Q2 à développer, ancres de chrono FP manquantes pour Hockenheim/Nürburgring.
+- Historique append-only préservé ; aucune dépense ni déploiement.
