@@ -4098,3 +4098,14 @@ Branche de référence : `feature/v276-race-fuel-season-launcher` ; tête contr�
 - Commit : `617889ab0b5f5d2345eb825dd815f8374bf92656`.
 - Vérification du fichier après publication : aucune référence aux séances hors périmètre ni aux essais libres dans ce test. Les workflows déclenchés sur la tête précédente sont verts pour V290/V291/V235/V236 ; la régression V86 du nouveau commit doit encore terminer avant validation finale.
 - PR #164 reste en brouillon, sans fusion ni déploiement. Progression globale inchangée à 81 %, delta +0 pt.
+
+
+## V292 — durcissement de la preuve physique et correction CI — 27 décembre 2026
+
+- Inspection du run V86 [52177630113](https://github.com/arnorafter/jeu-f1/actions/runs/52177630113) : **639 tests passés, 1 ignoré, 117 sous-tests, mais 1 échec**. L'échec était un faux négatif dans V111 : le test attendait une propriété explicite `qualifyingGridResult:qualifyingGridResult`, alors que le brouillon utilise la syntaxe JavaScript valide de propriété abrégée `qualifyingGridResult`. L'assertion a été corrigée pour vérifier le vrai champ et sa provenance.
+- V229 refuse maintenant les références documentaires génériques/placeholders, les URL de démonstration/réservées ou non HTTP(S), ainsi que les dates calendaires impossibles et les dates non canoniques. Les références textuelles d'archives restent possibles. Aucun chiffre physique n'a été ajouté.
+- Tests V229 ajoutés pour ces refus ; fixture documentaire fictive explicitement marquée comme fixture, non comme preuve réelle.
+- Workflow dédié `.github/workflows/v292-physical-evidence-validation.yml` créé pour contrôler le registre 18 voitures V224 et les garde-fous V229, sans toucher à la production.
+- V86 après correction V111 : run [52178794922](https://github.com/arnorafter/jeu-f1/actions/runs/52178794922) lancé ; installation en cours au relevé, aucun résultat final revendiqué. Le workflow V292 dédié n'a pas encore fourni de run visible.
+- Blocage physique inchangé : V224 ne dispose toujours pas des trois entrées dynamiques approuvées par voiture (accélération, freinage, vitesse maximale) ; les 13 champs V228 ne sont pas remplis. Les notes de pilotes, gains V120 et enveloppes provisoires V229 ne seront pas convertis en physique.
+- Avancement global maintenu à **81 %**, delta **+0 pt**. PR #164 brouillon ; aucune fusion ni aucun déploiement.
