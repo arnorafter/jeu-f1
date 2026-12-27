@@ -21,7 +21,7 @@ class V117InputManifestV264Tests(unittest.TestCase):
             self.assertTrue(driver["team"])
             self.assertTrue(all("value" not in field for field in driver["fields"]))
         for gp in manifest["rounds"]:
-            self.assertEqual(len(gp["fields"]), 8)
+            self.assertEqual(len(gp["fields"]), 9)
             self.assertTrue(gp["gp"])
             self.assertTrue(all("value" not in field for field in gp["fields"]))
 
@@ -32,6 +32,15 @@ class V117InputManifestV264Tests(unittest.TestCase):
         self.assertIn("V267", field["detail"])
         self.assertIn("essais libres", field["detail"])
         self.assertIn("ne constitue pas le carburant de course", field["detail"])
+        self.assertFalse(manifest["ready_for_simulation"])
+
+    def test_each_round_exposes_geometry_length_without_inventing_race_distance(self):
+        manifest = build_v117_input_manifest_v264()
+        field = next(item for item in manifest["round_fields"] if item["key"] == "lap_length_km")
+        self.assertEqual(field["status"], "available")
+        self.assertIn("V115", field["source"])
+        self.assertIn("ne définit pas le nombre de tours", field["detail"])
+        self.assertEqual(manifest["grand_prix_count"], 18)
         self.assertFalse(manifest["ready_for_simulation"])
 
     def test_seed_is_the_only_auto_assignable_round_field(self):
