@@ -242,8 +242,8 @@ class F1Handler(SimpleHTTPRequestHandler):
                         "partial_categories": readiness["partial_categories"],
                         "message": readiness["message"],
                     })
-                from V119.f1_season_launcher_v119 import launch_season_v119
-                launched = launch_season_v119(payload, SEASON_FILE)
+                from V280.fuel_enabled_season_launcher_v280 import launch_season_v280
+                launched = launch_season_v280(payload, SEASON_FILE)
                 result = {key: launched[key] for key in (
                     "status", "simulation_started", "completed_grands_prix",
                     "driver_count", "grand_prix_order", "opponent_ai", "message"
