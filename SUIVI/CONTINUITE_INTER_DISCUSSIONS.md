@@ -1550,3 +1550,13 @@ Aucun changement aux règles sportives ou à la physique. Avancement global cert
 - Ajout d'une assertion au test V147 : pour chacun des six tours australiens, `exposure.driver_number` doit correspondre exactement à `lap.driver_number`.
 - Ce test vérifie l'intégration de la correction V271.1 sur les archives originales Location/car_data et évite qu'un test purement synthétique masque la perte d'identité pilote.
 - Commit : `fb7eea7fd5824970bc32260e74ec4e5f4497b82b`. V86 déclenchée ; validation finale en attente.
+
+
+## Validation finale V271.1/V271.2 — 27 décembre 2026
+
+- V86 sur la tête de code/test V271.2 `fb7eea7fd5824970bc32260e74ec4e5f4497b82b` : succès, run [52165833175](https://github.com/arnorafter/jeu-f1/actions/runs/52165833175).
+- Résultat : **520 tests passés, 1 ignoré, 8 sous-tests passés** en 63,36 s. Étapes de téléchargement V190/V192, audit GPS/V198 et téléversement de l'artefact réussis.
+- Le test V147 confirme l'identité pilote sur les six tours australiens originaux. Les signatures neutres et mixtes sont correctement classées.
+- Le dernier commit de suivi est postérieur au commit testé mais ne modifie que les fichiers SUIVI ; aucun code n'a changé après la tête testée.
+- PR #153 mise à jour avec le travail V271.1/V271.2 ; elle reste ouverte, en brouillon, non fusionnée. `main` inchangée.
+- Avancement global maintenu à 76 %, delta +0 pt. Prochaine étape : développer la calibration empirique sur plusieurs circuits à partir des archives GPS/car_data effectivement disponibles ; ne pas prétendre calibrer Hockenheim/Nürburgring sans données continues.
