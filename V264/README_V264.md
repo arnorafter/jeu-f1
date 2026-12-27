@@ -16,7 +16,9 @@ Aucune valeur de démonstration ou valeur neutre non approuvée n'est injectée.
 ## API et interface
 
 - GET `/api/new-game/input-manifest` retourne l'inventaire structuré.
-- L'API réelle expose `GET /api/new-game/input-manifest` depuis le serveur V111. Le raccordement visuel à la page `/new-game` reste la prochaine étape ; aucune simulation n'est lancée par ce rapport.
+- L'API réelle expose `GET /api/new-game/input-manifest` depuis le serveur V111.
+- La page `/new-game` affiche maintenant le nombre de pilotes, équipes, GP, les champs bloquants et un détail dépliable par pilote et par GP.
+- Cet affichage est consultatif : il ne remplit aucun champ, ne modifie pas le brouillon et ne lance aucune simulation.
 - Le rapport ne lance aucune simulation.
 
 ## Tests
