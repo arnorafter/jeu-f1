@@ -136,6 +136,7 @@ def build_driver_characteristics_audit_v281() -> dict:
         "attribute_count": len(DRIVER_ATTRIBUTES),
         "attributes": outcomes,
         "source_usage": _source_usage(),
+        "archived_v52_field_ai": _archive_field_ai_context(),
         "decision_function_source": inspect.getsource(decide_driver_action_v51),
         "scope": "sensitivity audit only; no gameplay coefficients or production behavior changed",
     }
