@@ -1472,3 +1472,10 @@ Aucun changement aux règles sportives ou à la physique. Avancement global cert
 - Régression V86 validée sur le commit code `9c33fb6b30715cc18f7d042fcd6abab12a033a5a` : run 52165299411, **512 passed, 1 skipped, 11 subtests passed**. Les contrôles V235 et V236 sont également verts.
 - La PR #155 reste en brouillon et n'est pas fusionnée ; le run V86 pull_request sur la tête documentaire ultérieure était encore en cours lors du dernier relevé. La preuve V86 verte correspond au commit qui contient tous les changements de code V273 ; les commits postérieurs n'ajoutent que le compte rendu et la continuité.
 - La tête de `main` n'a pas été modifiée. À la prochaine reprise, vérifier le statut final de la PR #155 avant toute fusion, puis poursuivre le raccordement des autres entrées V117 uniquement à partir de sources/règles approuvées.
+
+
+## V273 fusionnée — 27 décembre 2026
+
+- PR #155 fusionnée par squash sur `main`, commit `f22e8975863b78036ddd93f1431baa39aa7f29e2`. V273, l'API /seeds, les tests et la correction V264 sont maintenant intégrés à la branche de référence.
+- Preuve pré-fusion : V86 run 52165299411 success, 512 tests passés, 1 ignoré, 11 sous-tests. Les workflows post-fusion V86/V235/V236 ont été déclenchés sur le commit de merge ; vérifier leurs conclusions avant de qualifier le contrôle post-fusion.
+- Aucun déploiement Render n'est revendiqué. La génération de graines ne débloque pas les autres champs du contrat V117.
