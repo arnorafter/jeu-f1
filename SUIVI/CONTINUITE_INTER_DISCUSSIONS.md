@@ -1578,3 +1578,14 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - V282 complète le contrôle des 18 voitures par GP : chaque `car_id` doit être non vide et unique. Deux tests négatifs sont ajoutés. Aucun champ ni aucune caractéristique pilote n'est modifié.
 - CI V86 run 52105027078 déclenchée sur la tête `5dc28728e4efbda56c3cdb75bc30fc1a9eb7e393` ; état queued au relevé initial. Vérifier la conclusion avant toute promotion de la PR.
 - Cette livraison ne règle pas l'intégration de la nouvelle règle validée de Tactique dans la consommation réelle : ce chantier reste séparé des caractéristiques pilotes et ne doit pas être entrepris dans cette branche sans réconciliation avec leur conversation dédiée.
+
+
+## V284 — règle Qualifications et calcul des trois secteurs — 27 décembre 2026
+
+- Nouvelle règle définitivement validée : note neutre 75 ; 24 points correspondent à 0,200 s par tour, soit 0,200 / 24 = 0,008333333… s par point. Note 90 : -0,125 s/tour ; note 60 : +0,125 s/tour ; écart entre les deux : 0,250 s/tour.
+- Effet limité à Q1 et Q2 ; aucun effet en FP1/FP2/FP3, Q3 ou course.
+- V284 ajoute au code un calculateur de delta pilote et un répartiteur S1/S2/S3 proportionnel aux durées de référence, avec temps cumulés. Tests ciblés ajoutés et workflow indépendant créé.
+- PR #147 ouverte en brouillon sur la branche feature/v284-qualifying-sector-timing, empilée sur fix/v282-unique-car-ids-v279 ; aucune fusion ni publication sur main. CI V284 à confirmer.
+- Limite constatée : le dépôt n'a pas encore de simulateur de qualification Q1/Q2 relié au lancement de partie. Le classement V187 consomme un résultat de qualification déjà calculé. Les chronos de référence en trois secteurs ne sont pas validés pour les 18 circuits ; V132/V133 expose une répartition provisoire en quatre catégories et seulement 16 ancres chronométriques (Hockenheim et Nürburgring manquants). V284 refuse donc d'inventer les parts sectorielles et attend les trois temps de référence réels avant l'affichage de vrais partiels.
+- Audit carburant : le run V86 #52110319559 est en échec, et non en attente : 554 tests réussis, 1 ignoré, 35 sous-tests, 1 échec. Le test V275 constate sur un tour 1,032086 kg réellement consommé contre 1,5878247 kg attendu (écart 0,5557387 kg). Ce n'est pas un simple arrondi ; le raccordement carburant ne peut pas être déclaré bon. Analyse/correction nécessaire en tenant compte des conditions réelles, notamment Safety Car, avant toute validation.
+- Aucun changement des formules carburant, de la consommation réelle, des autres caractéristiques, des coefficients, des règles de course, des résultats historiques ou des versions antérieures dans V284. Aucun merge, déploiement, service payant ou dépense.
