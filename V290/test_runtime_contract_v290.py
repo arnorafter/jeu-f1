@@ -43,7 +43,7 @@ def test_real_http_api_applies_chronological_tie_break_to_q1_and_grid():
         ]
         q1[8] = make_attempt("Q1", ids[8], 80.9, 150.0, "q1-cutoff-later")
         q1[9] = make_attempt("Q1", ids[9], 80.9, 120.0, "q1-cutoff-earlier")
-        classification = post(server, "/api/new-game/qualifying/attempts", {
+        classification = post(server, "/api/new-game/qualifying/classification", {
             "schema_version": 1, "session": "Q1", "attempts": q1,
         })
         assert classification["version"] == "V290"
@@ -77,7 +77,7 @@ def test_real_http_api_rejects_missing_observed_completion_time():
         second = make_attempt("Q1", roster[1]["driver"], 80.0, 110.0, "known-time")
         del first["completed_at_s"]
         with __import__("pytest").raises(HTTPError) as caught:
-            post(server, "/api/new-game/qualifying/attempts", {
+            post(server, "/api/new-game/qualifying/classification", {
                 "schema_version": 1, "session": "Q1", "attempts": [first, second],
             })
         assert caught.value.code == 400
