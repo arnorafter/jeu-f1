@@ -3700,3 +3700,7 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Correction V129 : séparation explicite entre couverture du calendrier (18), géométries intégrées (18), chronos ancrés (16) et chronos en attente (2).
 - Tests V129 ajustés. Aucune valeur de chrono inventée. Nouvelle CI en attente.
 - Avancement global certifié : 76 %, delta +0 pt tant que la régression complète n'est pas verte.
+
+## Relevé horaire — 27 décembre 2026, 20h55 (Europe/Paris)
+
+**V269.2 — correction du contrat de l'audit exposé par V111.** La régression V86 sur la tête V269.1 venait du point d'entrée HTTP : il remplaçait le compteur des chronos réellement ancrés (16) par le nombre de lignes de la matrice géométrique détaillée (18). Le service conserve désormais les 16 ancres issues de V130 et expose séparément les 18 géométries/matrices détaillées. Le test HTTP vérifie aussi les deux circuits sans ancre (Hockenheim et Nürburgring). Aucun chrono, coefficient, règle sportive ni donnée historique n'est modifié. Validation CI à relancer sur le nouveau commit ; avancement global maintenu à 76 % jusqu'au résultat complet.
