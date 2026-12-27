@@ -83,6 +83,16 @@ class FreePracticeSimulatorV267Tests(unittest.TestCase):
         self.assertIn('id="fpClassificationTable3"', html)
         self.assertIn('min="0" max="100"', html)
 
+    def test_new_game_preflights_all_three_sessions_before_any_physics_run(self):
+        with urlopen(self.base + "/new-game") as response:
+            html = response.read().decode("utf-8")
+        guard = html.index("const unsupportedTyres=sessions.filter")
+        validation = html.index('const validationResponse=await fetch("./api/new-game/free-practice/session"')
+        simulation = html.index('fetch("./api/new-game/free-practice/simulate"', validation)
+        self.assertLess(guard, validation)
+        self.assertLess(validation, simulation)
+        self.assertIn("Aucun classement partiel n’a été calculé", html)
+
     def test_simulates_complete_18_driver_public_classification(self):
         result = simulate_free_practice_session_v267(
             "Abu Dhabi", "Ferrari", choice(), SETUP, seed=2027,
