@@ -3643,3 +3643,14 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - PR [#153](https://github.com/arnorafter/jeu-f1/pull/153) ouverte en brouillon. CI V86 sur la tête `a5cd693f124dbd42b7e01e40914de86750967972` encore en cours au moment de ce relevé ; résultat final non revendiqué.
 - Cette livraison ne fournit que la donnée technique auto-assignable déjà déclarée dans V264. Elle ne modifie aucune règle sportive, n’invente aucune entrée de course et ne lance pas de simulation.
 - Cumul global : aucun recalcul ni delta revendiqué avant validation CI et clôture d’un ensemble fonctionnel complet.
+
+
+## Relevé horaire — 27 décembre 2026 — V266 intégration du générateur de graines
+
+- Contrôle initial : dépôt public `arnorafter/jeu-f1`, branche par défaut `main`, tête de la branche PR #153 `3a516f5f33d86086874c92a0e28c588c9324b0db`. PR #153 ouverte en brouillon, non fusionnée.
+- V86 sur cette tête est maintenant confirmée en succès : run 52141929911. V235 (52141929869) et V236 (52141929862) également en succès.
+- Modification fonctionnelle V266 : le formulaire Nouvelle partie appelle le endpoint V265 pour prévisualiser les 18 graines, les inclut dans le brouillon lors de l'enregistrement, conserve les graines préexistantes d'un brouillon de même saison et les restaure à la réouverture.
+- Test HTTP de non-régression ajouté. Documentation V265 complétée. Les relevés sont append-only ; aucune ancienne entrée ni version n'est remplacée.
+- Commits de code et test : `0af1c1b275dd09c1bf3b024b15cee8d33ca4107c`, `2f1bc09cda50537ce4f57c4c794b398b73439d82`, `8946a00372d3cda7edaf33756a13a32500247ef4`. Documentation : `4c17a273f11c11178a91cc353e24346f08e0a8bc`.
+- Vérification de la nouvelle tête V266 en attente : ne pas annoncer de tests verts avant confirmation des workflows V86/V235/V236 déclenchés sur la tête courante.
+- Avancement global certifié inchangé : 76 %, delta +0 pt. Les graines sont intégrées au brouillon, mais les autres entrées obligatoires du contrat V117 restent bloquantes.
