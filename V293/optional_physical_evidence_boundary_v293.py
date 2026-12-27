@@ -43,7 +43,7 @@ def audit_optional_physical_evidence_boundary_v293() -> dict:
         imports[relative] = sorted(modules)
 
     required = {
-        "V117/f1_season_plan_builder_v117.py": {"V120"},
+        "V117/f1_season_plan_builder_v117.py": {"V116", "V123"},
         "V261/live_race_session_v261.py": set(),
         "V276/race_fuel_season_launcher_v276.py": {"V117", "V275"},
     }
