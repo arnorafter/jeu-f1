@@ -1463,3 +1463,12 @@ Aucun changement aux règles sportives ou à la physique. Avancement global cert
 - Commits V266 : UI `0af1c1b275dd09c1bf3b024b15cee8d33ca4107c`, restauration UI `2f1bc09cda50537ce4f57c4c794b398b73439d82`, test HTTP `8946a00372d3cda7edaf33756a13a32500247ef4`, documentation `4c17a273f11c11178a91cc353e24346f08e0a8bc`.
 - CI de la nouvelle tête à confirmer après le dernier commit de suivi. Aucune réussite V266 n'est revendiquée avant les résultats GitHub Actions.
 - Aucun champ sportif V117 autre que la graine technique n'est rempli. Aucun chrono, carburant de course, nombre de tours, pneu, météo, stratégie, réglage, coefficient ou règle n'est modifié. Simulation non démarrée.
+
+
+## Vérification CI V266 — 27 décembre 2026
+
+- Tête vérifiée : `ab693f0955d8498c73cd8047495e462ad899aded`.
+- GitHub Actions V235 : succès, run [52142659513](https://github.com/arnorafter/jeu-f1/actions/runs/52142659513).
+- GitHub Actions V236 : succès, run [52142659589](https://github.com/arnorafter/jeu-f1/actions/runs/52142659589).
+- Aucun run V86 associé à cette tête n'est apparu dans la liste des exécutions. La V86 du parent `3a516f5f33d86086874c92a0e28c588c9324b0db` est verte, mais ne couvre pas les derniers changements V266. La validation intégrée complète de V266 reste donc en attente.
+- PR #153 maintenue en brouillon et non fusionnée. Main demeure au SHA `1df086f7b389a3b3a19b50ef3e80e5cf5c5dd6f1`.
