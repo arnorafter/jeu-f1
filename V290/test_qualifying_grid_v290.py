@@ -67,10 +67,8 @@ class QualifyingGridV290Tests(unittest.TestCase):
 
     def test_equal_best_attempts_for_same_driver_keep_earlier_one(self):
         q1 = q1_times()
-        q1.extend([
-            {**attempt("Q1", 1, 79.0, 180.0), "attempt_id": "Q1-driver-1-later"},
-            {**attempt("Q1", 1, 79.0, 160.0), "attempt_id": "Q1-driver-1-earlier"},
-        ])
+        q1[0] = {**attempt("Q1", 1, 79.0, 180.0), "attempt_id": "Q1-driver-1-later"}
+        q1.append({**attempt("Q1", 1, 79.0, 160.0), "attempt_id": "Q1-driver-1-earlier"})
         result = build_qualifying_session_table_v290("Q1", ROSTER, q1)
         first = next(row for row in result["drivers"] if row["driver_id"] == ROSTER[0]["driver"])
         self.assertEqual(first["attempt_id"], "Q1-driver-1-earlier")
