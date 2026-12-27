@@ -27,7 +27,7 @@ class V117InputManifestV264Tests(unittest.TestCase):
             self.assertGreater(next(field["value"] for field in gp["fields"] if field["key"] == "race_distance_km"), 0)
             self.assertGreater(next(field["value"] for field in gp["fields"] if field["key"] == "circuit_length_official_km"), 0)
             self.assertGreater(next(field["value"] for field in gp["fields"] if field["key"] == "fuel_reference_kg_normal_dry"), 0)
-            self.assertTrue(all("value" not in field for field in gp["fields"] if field["key"] not in ("race_laps", "race_distance_km", "circuit_length_official_km")))
+            self.assertTrue(all("value" not in field for field in gp["fields"] if field["key"] not in ("race_laps", "race_distance_km", "circuit_length_official_km", "fuel_reference_kg_normal_dry")))
 
     def test_race_fuel_remains_blocked_and_is_not_confused_with_practice_fuel(self):
         manifest = build_v117_input_manifest_v264()
