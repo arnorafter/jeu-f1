@@ -149,6 +149,25 @@ class V111WebServiceTests(unittest.TestCase):
         self.assertEqual(caught.exception.code, 400)
         self.assertIn("Q1 requires", json.loads(caught.exception.read())["message"])
 
+    def test_qualifying_grid_endpoint_returns_400_for_unhashable_driver_id(self):
+        with urlopen(self.base + "/api/new-game/roster") as response:
+            roster = json.load(response)["drivers"]
+        q1 = [{"attempt_id": f"q1-{i}", "driver_id": row["driver"],
+               "lap_time_s": 80.0 + i / 10,
+               "sector_times_s": [20.0, 40.0, 20.0 + i / 10]}
+              for i, row in enumerate(roster)]
+        q1[0]["driver_id"] = [roster[0]["driver"]]
+        request = Request(
+            self.base + "/api/new-game/qualifying/grid",
+            data=json.dumps({"schema_version": 1, "q1_attempts": q1,
+                             "q2_attempts": []}).encode(),
+            headers={"Content-Type": "application/json"}, method="POST",
+        )
+        with self.assertRaises(HTTPError) as caught:
+            urlopen(request)
+        self.assertEqual(caught.exception.code, 400)
+        self.assertIn("unknown driver", json.loads(caught.exception.read())["message"])
+
     def test_new_game_route_serves_configuration_screen(self):
         with urlopen(self.base + "/new-game") as response:
             html = response.read().decode("utf-8")

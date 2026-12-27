@@ -23,7 +23,7 @@ def _validate_attempt_limits(session: str, attempts: list[dict[str, Any]], roste
         if not isinstance(attempt, dict):
             raise ValueError(f"V289 {session} attempts must be objects")
         driver_id = attempt.get("driver_id")
-        if driver_id not in roster_ids:
+        if not isinstance(driver_id, str) or driver_id not in roster_ids:
             raise ValueError(f"V289 {session} contains an unknown driver: {driver_id!r}")
         counts[driver_id] += 1
         if counts[driver_id] > MAX_ATTEMPTS_PER_DRIVER_PER_SESSION:
