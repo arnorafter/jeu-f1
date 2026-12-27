@@ -3711,3 +3711,16 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Aucun chrono, coefficient, règle, nombre de tours, résultat de simulation ou donnée historique antérieure n'est modifié. Les 18 GP restent présents.
 - Tests locaux non exécutés dans cet environnement ; le workflow V86 doit confirmer les tests V264 et V271 sur cette branche.
 - Progression globale maintenue à 81 %, delta 0. Aucun merge, déploiement, service payant ou dépense.
+
+
+## V272 — nombre de tours et distance officielle des 18 GP — 27 décembre 2026
+
+- Reprise vérifiée sur le dépôt réel : PR #139 ouverte, branche `feature/v272-official-race-distance-reference`, empilée sur V271. Aucun merge ni déploiement.
+- Référentiel créé pour les 18 manches, dans l'ordre validé. Pour les circuits actifs, dernière course disponible en 2026 ; pour les circuits hors calendrier, dernière édition réellement disputée sur le tracé : Imola et Bahreïn 2025, Nürburgring 2020, Hockenheim 2019.
+- Les nombres de tours, longueurs officielles et distances publiées sont enregistrés avec leur année et leur URL source. La distance officielle publiée est conservée séparément de la multiplication longueur arrondie × tours.
+- Le manifeste V264 injecte désormais les trois valeurs par Grand Prix. Les champs météo, stratégie, chrono, consommation et carburant de course restent inchangés/bloquants.
+- Correction additive du test V264 : les contrôles de la graine ne dépendent plus d'une position fixe dans la liste des champs après ajout des données de course.
+- Première exécution V271/V272 : échec sur un test de position de la graine, puis correction du test. La tête actuelle V272 a des exécutions V86 en cours ; ne pas annoncer la validation avant résultat final.
+- 180 occurrences de champs restent non résolues dans l'inventaire. La saison n'est pas déclarée prête à simuler.
+- Carburant : la distance de course est maintenant disponible. La charge en kg sera raccordée au calcul V40/V41 existant (consommation par km × distance × charge moteur), sans capacité de réservoir inventée et sans réutiliser à tort la charge de référence des essais libres.
+- Avancement global maintenu à 81 %, delta 0. Aucun paramètre sportif gelé n'a été modifié. Aucun coût ni service payant activé.
