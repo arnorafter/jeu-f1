@@ -3926,3 +3926,12 @@ Branche de référence : `feature/v276-race-fuel-season-launcher` ; tête contr�
 - V284–V287 fournissent les contrats Q1/Q2 et le ledger des tentatives, mais pas encore un générateur de tours de qualification ni la règle de classement/grille. Q3 reste strictement absent.
 - Prochaine priorité : construire le payload de saison à partir des sources approuvées et relier le flux Q1/Q2 au parcours de lancement, sans valeurs fictives ni suppression de GP.
 - Référence d'avancement : conserver 81 % comme plancher documentaire corrigé ; ne pas réannoncer de nouveau pourcentage avant validation d'un parcours complet jouable. Aucun changement sur `main`, aucun coût ni changement de facturation.
+
+
+## Préparation du vrai payload de jeu — constat technique à conserver — 27 décembre 2026
+
+- La cible n'est pas de redéfinir les règles : il faut relier les sources et les modules déjà approuvés. Ne pas demander au joueur de ressaisir des paramètres déjà validés.
+- Le modèle de rythme direct du pilote doit rester fondé sur les six caractéristiques FP/FM/VR/VL/AP/AM ; ne pas substituer le vieux profil V53 à 12 attributs comme modèle direct de secondes au tour. Le modèle comportemental V53 ne doit pas être confondu avec le calcul de rythme.
+- Le classeur de coefficients V4 et le dossier de demande empirique V62 existent dans la Library. Avant d'appliquer les coefficients aux 18 pilotes, réconcilier exactement les six expositions par GP, les affinités et la table de notes actuelle. Les indicateurs V62 sont de niveaux de preuve différents (télémétrie continue, agrégats, géométrie seule) ; ne pas les convertir arbitrairement en nombres d'événements. Les deux circuits allemands historiques ne disposent pas de télémétrie V62.
+- Point d'architecture important : V117 construit actuellement les 18 objets voiture une seule fois puis les réutilise pour les 18 plans. Son champ `base_lap_time_s` est donc par pilote, pas par couple pilote/GP. Le raccordement du chrono doit produire une base distincte par GP (adaptateur versionné ou clonage contrôlé des voitures par manche), sans réutiliser le chrono d'un circuit sur les 17 autres.
+- Ne pas déclarer la saison jouable tant que le payload complet est généré sans import JSON manuel et que le parcours essais libres → Q1 → Q2 → grille → course → classement est testé sur les 18 pilotes et les 18 GP. Q3 reste interdit.
