@@ -1,6 +1,6 @@
 # Jeu F1 — tableau de bord
 
-Dernier relevé vérifié : **27 décembre 2026 — V271.1, correction de traçabilité et diagnostic des télémétries par portion (CI à confirmer)**  
+Dernier relevé vérifié : **27 décembre 2026 — V271.2, contrôle d'intégration de l'identité pilote sur les six tours réels (CI en attente)**  
 Branche de travail : `feature/v265-season-seeds-main-integration` · PR #153 brouillon ; `main` inchangée.
 
 **État au 26/12/2026 :** tâche 55 terminée ; tâche 54 toujours partielle mais renforcée par V187/V207–V212/V214–V218. V216 relie la formation physique V91, les états V215, le contrôle V212/V214, le départ V210 et le classement V211/V95. V217 conserve les incidents explicitement observés sans inventer leur fréquence ni leurs conséquences ; V218 les rattache à la course complète sans modifier les pénalités ni le classement. Limites restantes : pas de couplage causal V91/V161 à chaque pas de temps, ni de politique validée pour les incidents de départ. La tâche 56 existante reste gelée jusqu'à la clôture de la tâche 54. Cumul : **76 %** · delta de cet audit : **+0 pt**.
@@ -3744,3 +3744,10 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Commits : code `e12e4490045497e74631dd7f3f298da141a17fce`, tests `a0c1c4c0314d3fd0bce4e7ec693b1cfd5c61a273`, README `a240a19d522e1e4a88cf19de893d28796139662b`.
 - Aucun chrono, aucune ventilation physique, aucun coefficient, aucune règle sportive, aucun paramètre pilote ou donnée de production n'a été modifié. Aucun résultat de calibration physique n'est revendiqué par cette correction.
 - Validation CI V86 à confirmer sur la tête après ce commit. Avancement global maintenu à 76 %, delta +0 pt ; la calibration empirique multi-circuit demeure le chantier ouvert.
+
+
+### Complément V271.2 — contrôle d'intégration sur données réelles
+
+- Le test d'intégration V147 vérifie maintenant que le numéro de chacun des six pilotes OpenF1 reste identique entre le tour source et le rapport d'exposition par portion.
+- Cette assertion couvre le défaut corrigé en V271.1 sur les données australiennes réelles, pas seulement sur les fixtures unitaires.
+- Commit test : `fb7eea7fd5824970bc32260e74ec4e5f4497b82b`. Workflow V86 déclenché sur cette tête ; résultat à confirmer.
