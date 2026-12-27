@@ -1520,3 +1520,20 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Cette étape prépare la décision de distance ; elle ne prétend pas résoudre la politique de course. Le nombre de tours par GP et la marge de carburant de course restent à valider avant raccordement au moteur V91/V40. Aucun paramètre, résultat historique ou règle sportive n'est modifié.
 - CI V86 à confirmer sur la tête V273 ; aucun succès de test n'est anticipé. Aucun merge, déploiement, service payant, facturation ou dépense.
 - Avancement global maintenu à 81 %, delta 0 : audit de données et garde-fous, pas encore fonctionnalité de course validée.
+
+
+## V273 — audit des distances historiques 2024
+
+- Branche dédiée publiée, empilée sur le correctif V272. Audit descriptif des longueurs V271 et des tours observés en 2024 dans l'archive V123 : 18 GP, 16 références disponibles, Hockenheim et Nürburgring sans référence 2024.
+- Les distances historiques implicites sont uniquement informatives ; `game_race_laps` et `game_race_distance_km` restent `null` pour les 18 GP. La politique `historical_reference_only` est respectée.
+- Tests V273 ajoutés au workflow V86. CI en attente de confirmation au moment de la publication. Aucun paramètre ni règle sportive modifié.
+
+## V274 — calculateur explicite de carburant de course
+
+- Nouvelle brique de calcul par voiture et par Grand Prix, qui réutilise directement le calcul de consommation `_expected_fuel_burn` de V91/V40. Le total est la somme des consommations de chaque tour selon le mode moteur explicitement fourni.
+- Les entrées nombre de tours, modes moteur pour chaque tour et réserve en kg sont obligatoires. Aucun mode par défaut, aucune marge automatique et aucun chiffre d'essais libres ne sont repris.
+- Le résultat expose consommation prédite, réserve explicite et carburant initial requis. Le statut précise que le raccordement à V117 n'est pas encore effectué ; aucune course n'est lancée.
+- Tests V274 ajoutés pour la parité avec la fonction V91, les variations de mode, la réserve explicite et les entrées invalides. Workflow V86 étendu.
+- La structure V117 construit actuellement les voitures avant les plans de manches : l'intégration par GP nécessite une évolution d'architecture séparée, qui ne doit pas écraser le contrat existant.
+- CI V86 à confirmer sur la tête V274. Aucun merge, déploiement, service payant ou dépense.
+- Avancement global maintenu à 81 %, delta 0 : calculateur isolé et audit, pas encore intégration du lancement de saison.
