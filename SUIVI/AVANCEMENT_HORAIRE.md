@@ -3692,3 +3692,11 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Les deux chronos restent « En attente » : pas d'ancre approuvée. Les 39 temps historiques de qualification restent informatifs, non injectés dans la physique.
 - Interface Nouvelle partie adaptée pour montrer les deux circuits et leurs géométries sans afficher de chrono fictif.
 - Tests automatisés modifiés ; CI à lancer/contrôler. Avancement global maintenu à 76 %.
+
+
+## Relevé horaire — 27 décembre 2026 — V269.1 correction audit
+
+- CI V86 précédente : 516 réussites, 1 échec, 1 ignoré, 8 sous-tests réussis. L'échec venait du compteur V129 qui confondait les 18 lignes géométriques avec les 16 ancres de chrono.
+- Correction V129 : séparation explicite entre couverture du calendrier (18), géométries intégrées (18), chronos ancrés (16) et chronos en attente (2).
+- Tests V129 ajustés. Aucune valeur de chrono inventée. Nouvelle CI en attente.
+- Avancement global certifié : 76 %, delta +0 pt tant que la régression complète n'est pas verte.
