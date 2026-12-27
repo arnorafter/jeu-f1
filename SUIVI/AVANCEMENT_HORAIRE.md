@@ -3561,3 +3561,13 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Service Render `jeu-f1-manager-j9um` (offre Free, région Frankfurt, branche `main`) : déploiement du commit `7ff5468744666da2e0c27171bae2031bc566b7d7` confirmé `live` après build, y compris le sync Blueprint.
 - La régression post-fusion du commit V261 a également réussi : **500 tests réussis, 1 ignoré et 5 sous-tests réussis** ; audit GPS/V198 réussi.
 - Aucun changement de plan payant ni dépense n'a été demandé ou appliqué.
+
+
+## V262 — correction de fraîcheur de la télémétrie carburant — 27 décembre 2026
+
+- Branche de travail : `feature/v262-live-fuel-telemetry`, issue de `main` après vérification du dernier commit.
+- Défaut constaté dans `V261/live_race_session_v261.py` : le panneau physique choisissait le premier enregistrement du pilote dans tout le registre, au lieu de celui du dernier tour terminé. Le carburant et l'indicateur Safety Car du panneau pouvaient donc rester figés au tour 1.
+- Correction additive : sélection du couple pilote + numéro du dernier tour terminé (`lap - 1`). Aucun modèle de consommation ni coefficient n'est modifié.
+- Test ajouté : session réelle 18 voitures, contrôle au début du tour 3 que la télémétrie décrit le tour 2, que la Safety Car active sur ce tour est reflétée et que le carburant après tour correspond au classement.
+- Exécution locale non disponible dans ce cycle via le connecteur GitHub ; la validation d'exécution sera faite par GitHub Actions sur la PR. Aucun résultat de test n'est revendiqué avant ce retour.
+- Avancement global inchangé : correction de fiabilité d'affichage, sans clôture d'un bloc fonctionnel complet.
