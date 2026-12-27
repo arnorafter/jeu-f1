@@ -3761,3 +3761,14 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - La correction V271.1 empêche désormais les faux diagnostics « freinage » en absence de différence ou en cas d'ex æquo.
 - PR #153 mise à jour, toujours ouverte en brouillon et non fusionnée. Main inchangée.
 - Cumul global conservé à **76 %**, delta **+0 pt** : la correction de fiabilité est validée, mais ne constitue pas encore une calibration physique multi-circuit.
+
+
+## Complément V271.3 — garde télémétrie GPS et contrôle des sources — 27 décembre 2026
+
+- Correction V145 : une mesure car_data située dans un trou GPS de plus de 0,75 s n'est plus interpolée sur une trajectoire inconnue. Les intervalles car_data adjacents sont exclus et comptabilisés ; le temps alloué est recalculé uniquement sur les intervalles géolocalisables.
+- Tests ajoutés : trous GPS synthétiques, conservation du temps et absence d'interpolation à travers les trous. Le seuil de qualité V147 reste aligné sur V181 (couverture minimale 94 %).
+- L'ancien overlay V145 fondé sur le GPS V144 à 150 points tombe à 80–88 % de couverture après la garde stricte. Il est désormais explicitement marqué `insufficient_for_calibration` ; il reste un diagnostic exploratoire, pas une base de calibration.
+- Audit de la nouvelle collecte V180 : l'artefact brut du run `52166197190` contient 12 circuits / 72 tours, mais sa sélection « meilleur tour par pilote » ne correspond pas partout aux six tours secs de référence V140 (Brésil : 0/6 correspondances ; Canada : 3/6). Cet artefact est donc exclu de toute calibration.
+- Correctif appliqué sur la branche de collecte `v180-download-missing-qualifying-telemetry` : sélection exacte des six couples pilote/tour V140 et vérification de durée à 0,001 s près ; aucun remplacement automatique en cas d'absence. Tests dédiés ajoutés et concurrence des workflows limitée pour protéger le débit OpenF1.
+- V86 final après V271.3 en attente sur la tête courante ; les premiers runs ont détecté l'ancien seuil de couverture V145 (96 %) incompatible avec l'échantillon GPS peu dense. Le test et le statut de couverture ont été corrigés explicitement ; résultat final à confirmer.
+- Aucune valeur de production, aucun coefficient, aucune règle sportive et aucun chrono n'a été modifié. Avancement global maintenu à 76 %, delta +0 pt.
