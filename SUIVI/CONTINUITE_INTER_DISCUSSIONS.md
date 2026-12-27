@@ -1865,3 +1865,12 @@ Branche de référence : `feature/v276-race-fuel-season-launcher` ; tête contr�
 - Ciblés sur tête corrigée : V290 run 52176803587 (29 tests + 10 sous-tests), V291 run 52176803584 (17 tests), tous deux réussis.
 - V86 global push 52176798454 et PR 52176803589 encore en cours au dernier relevé.
 - PR #164 draft, aucune fusion, aucun déploiement ; avancement 81 %.
+
+
+### V291 end-to-end et CI — 27/12/2026
+
+- Le test V291 utilise maintenant les fixtures isolées du scénario V216, mais appelle le vrai `run_formation_then_race_v216` : formation physique 18 voitures, départ V214/V212, course V91/V93, classement V211. Il vérifie que l'ordre V290 est le même dans les positions de départ du premier tour et dans le classement.
+- Workflow V291 run 52177231255 : 18 tests réussis. Son environnement restaure les modules runtime de l'archive historique et expose V209/V208/V207 requis.
+- V86 run 52176959749 : 639 passed, 1 skipped, 117 subtests ; audit GPS V198 success. Run plus récent 52177122794 : job moteur/régression terminé avec succès ; audit GPS V198 encore en cours au relevé.
+- V290 ciblé : 29 passed + 10 subtests. Pas de merge, pas de déploiement.
+- Ne pas déclarer la saison jouable : V224 ne fournit toujours pas les paramètres physiques de production requis par V161. Avancement global 81 %, delta 0.
