@@ -18,7 +18,7 @@ V132 ajoute l'import du classeur source `Geometrie_portions_F1_v2_audit_et_segme
 - Les catégories géométriques utilisent des seuils de rayon provisoires et ne sont pas des vitesses mesurées.
 
 ## Couverture
-16 circuits disposent d'une ancre qualification 2024. Hockenheim et Nürburgring sont chargés géométriquement, mais n'ont pas de chrono de qualification 2024 dans le référentiel : aucune ancre n'est fabriquée.
+La matrice couvre les 18 circuits. Seize disposent d'une ancre qualification 2024 ; Hockenheim et Nürburgring sont intégrés géométriquement, mais n'ont pas de chrono de qualification 2024 dans le référentiel : aucune ancre n'est fabriquée.
 
 ## Tests
 `python -m pytest -q V132/test_f1_detailed_portion_chrono_v132.py`
