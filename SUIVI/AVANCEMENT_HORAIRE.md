@@ -3704,3 +3704,13 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 ## Relevé horaire — 27 décembre 2026, 20h55 (Europe/Paris)
 
 **V269.2 — correction du contrat de l'audit exposé par V111.** La régression V86 sur la tête V269.1 venait du point d'entrée HTTP : il remplaçait le compteur des chronos réellement ancrés (16) par le nombre de lignes de la matrice géométrique détaillée (18). Le service conserve désormais les 16 ancres issues de V130 et expose séparément les 18 géométries/matrices détaillées. Le test HTTP vérifie aussi les deux circuits sans ancre (Hockenheim et Nürburgring). Aucun chrono, coefficient, règle sportive ni donnée historique n'est modifié. Validation CI à relancer sur le nouveau commit ; avancement global maintenu à 76 % jusqu'au résultat complet.
+
+
+## Relevé horaire — 27 décembre 2026 — V270 intégration complète des circuits allemands
+
+- Demande utilisateur : Hockenheim et Nürburgring doivent être au même niveau de calcul que les 16 autres circuits ; pas de lignes laissées en attente.
+- Sources officielles F1 utilisées comme ancres de circuit, en Q2 uniquement : Hockenheim 2018, Valtteri Bottas, 72,152 s ; Nürburgring 2020, Lewis Hamilton, 85,390 s. Les liens, saisons et phases sont stockés dans `V130/base_chrono_reference_v130.json`.
+- Le même offset approuvé de −1,000 s est appliqué ; les temps sont répartis sur les quatre catégories à partir des portions géométriques déjà intégrées. Aucun coefficient moteur/châssis, règle, donnée pilote ou calibration de télémétrie n'est modifié.
+- V130 passe à 18 ancres et 108 cellules équipe/circuit ; V132 calcule les quatre temps de portions pour les 18 circuits ; V133 expose les deux nouvelles ancres et leur provenance ; l'écran Nouvelle partie et les audits sont mis à jour.
+- Les références historiques OpenF1 de course restent 16/18 car aucune course 2024 n'a eu lieu sur ces circuits : cette absence de données de course ne bloque plus leur chrono de base ni les calculs de correction voiture.
+- Les tests V130/V132/V133/V129/V111 exigent 18 chronos, 0 circuit en attente et les bonnes provenances Q2. CI à vérifier sur la tête résultante. Avancement global maintenu à 76 % jusqu'à validation complète.
