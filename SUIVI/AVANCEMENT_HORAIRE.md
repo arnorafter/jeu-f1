@@ -3738,3 +3738,13 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Tests V274 et exécution dans le workflow V86 ajoutés. Résultat CI en attente ; aucun test local revendiqué.
 - Rectification de forme : une entrée V273 antérieure comportait le marqueur provisoire `08hXX` ; ce texte n'est pas une heure réelle. Le présent relevé est daté sans heure afin de ne pas fabriquer de précision temporelle.
 - Aucun paramètre sportif, consommation, coefficient ou règle modifié. Progression globale 81 %, delta 0. Aucun merge, déploiement ou dépense.
+
+
+## V275 — carburant distinct pour chacune des 18 manches — 27 décembre 2026
+
+- Vérification de reprise : PR #136, #137 et #138 sont toujours ouvertes et non fusionnées ; elles sont désormais signalées comme fusionnables par GitHub. La CI V86 de V274 (#52072763656) est terminée avec succès.
+- Création de V275 sur une branche dédiée, empilée sur V274. Le nouveau constructeur applique un carburant calculé séparément pour chaque pilote et chaque GP.
+- Les modes moteur explicites de chaque tour sont également injectés dans la configuration de course V91 : la prévision de carburant et la simulation partagent ainsi le même programme.
+- Le contrat V117, les 18 GP, les profils et les paramètres des voitures ne sont pas modifiés. Seule la masse de carburant initiale varie entre manches ; réserves et programmes sont fournis explicitement.
+- Ajout de tests V275 et extension du workflow V86. CI en attente de confirmation sur la nouvelle branche.
+- Avancement global maintenu à 81 %, delta 0 jusqu'à validation intégrale. Aucun merge, déploiement, service payant ou dépense.
