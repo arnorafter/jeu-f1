@@ -1908,3 +1908,15 @@ Le test V290 qui énumérait des séances hors périmètre a été supprimé. La
 - Échec de V86 run 52177630113 diagnostiqué : seule erreur dans V111, assertion incorrecte sur la syntaxe de propriété abrégée du brouillon. Correction faite dans V111 ; run suivant 52178794922 en cours au relevé.
 - Aucun champ physique réel n'est disponible ou injecté. Les entrées V161 manquantes restent bloquantes ; pas de conversion des notes ou potentiels statiques.
 - 81 %, delta 0 ; PR #164 draft ; pas de merge/déploiement.
+
+
+### V292 — matrice de disponibilité physique des 18 voitures — 27/12/2026
+
+- Nouveau module `V292/physical_evidence_readiness_v292.py` : matrice par voiture, séparation mouvement (4 champs) / forces (9 champs), contrôle des unités et de la preuve approuvée pour toute valeur présente.
+- État réel V228 : 18 voitures × 13 champs = 234 lacunes documentaires ; 0 voiture motion-ready, 0 force-ready, 0 complètement calibrée. Aucune valeur n'est estimée.
+- V292 CI run 52179281609 : 19 passed, 14 subtests passed. Les tests couvrent registre vide, fixtures partielles, preuve sans valeur, valeur sans preuve, doublons et mauvais effectif.
+- V86 run 52179098603 : 643 passed, 1 skipped, 124 subtests passed ; audit V198 et artefact 18003896127 réussis.
+- Une première exécution V292 a échoué à cause de la construction du fixture de test non scalaire (arguments nommés dupliqués). Fixture corrigée ; la dernière CI V292 est verte. L'échec historique est conservé dans Actions.
+- V290/V291 : 29 tests + 10 sous-tests et 18 tests end-to-end respectivement ; grille sauvegardée dans le brouillon.
+- Pour progresser sur le bloc physique, définir d'abord les références exactes année/modèle des voitures de chaque écurie, puis collecter les trois entrées V161 avec sources techniques applicables. Pas de transposition depuis une génération ou une voiture non identifiée.
+- Avancement 81 %, delta 0 ; PR #164 draft, aucune fusion ni aucun déploiement.
