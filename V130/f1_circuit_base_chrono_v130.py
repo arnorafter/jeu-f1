@@ -121,7 +121,7 @@ def build_base_chrono_matrix_v130() -> tuple[dict[str, Any], ...]:
     """Return all 18 anchored base laps in official calendar order."""
     rows = tuple(calculate_circuit_base_chrono_v130(gp) for gp in OFFICIAL_GPS)
     if len(rows) != 18:
-        raise ValueError(f"V130 expected 16 anchored circuits, found {len(rows)}")
+        raise ValueError(f"V130 expected 18 anchored circuits, found {len(rows)}")
     return rows
 
 
@@ -132,7 +132,7 @@ def build_team_car_chrono_matrix_v130() -> tuple[dict[str, Any], ...]:
         for team in OFFICIAL_TEAMS
     )
     if len(rows) != 108:
-        raise ValueError(f"V130 expected 96 team/circuit cells, found {len(rows)}")
+        raise ValueError(f"V130 expected 108 team/circuit cells, found {len(rows)}")
     return rows
 
 
