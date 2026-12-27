@@ -1472,3 +1472,14 @@ Aucun changement aux règles sportives ou à la physique. Avancement global cert
 - GitHub Actions V236 : succès, run [52142659589](https://github.com/arnorafter/jeu-f1/actions/runs/52142659589).
 - Aucun run V86 associé à cette tête n'est apparu dans la liste des exécutions. La V86 du parent `3a516f5f33d86086874c92a0e28c588c9324b0db` est verte, mais ne couvre pas les derniers changements V266. La validation intégrée complète de V266 reste donc en attente.
 - PR #153 maintenue en brouillon et non fusionnée. Main demeure au SHA `1df086f7b389a3b3a19b50ef3e80e5cf5c5dd6f1`.
+
+
+## Continuité — 27 décembre 2026 — V267 affichage des tours historiques 2024
+
+- Contrôle avant travail : dépôt public `arnorafter/jeu-f1`, `main` au SHA `1df086f7b389a3b3a19b50ef3e80e5cf5c5dd6f1`, branche PR #153 `feature/v265-season-seeds-main-integration` au SHA `ece69ec36bacab0f3edadede229dc789c5f89b8c`. PR ouverte, brouillon, non fusionnée.
+- V235 et V236 sur la tête V266 sont confirmées vertes (runs 52142659513 et 52142659589). V86 sur cette tête n'est pas encore confirmée.
+- V267 enrichit le panneau des références de course 2024 dans `V113/new_game.html` avec `observed_race_laps_median` issu de V123 pour les 16 GP appariés. La valeur est étiquetée comme observation historique 2024 et ne renseigne jamais `race_laps`.
+- Hockenheim et Nürburgring restent explicitement sans référence 2024. Aucune valeur n'est extrapolée. Le calendrier 18 GP et les règles sportives restent inchangés.
+- Test HTTP V111 complété pour vérifier la présence de la donnée et le libellé de non-interférence. README V123 complété.
+- Commits V267 : UI `aa14224373e23a8a75171f686ef38fdab4b16bc8`, test `6976aebeeda9bf5512fb14a4693f25ee09731ea6`, documentation `a78783102d544f735b918c2fb2cd1269a51b5b9c`.
+- CI V86/V235/V236 sur la tête V267 à vérifier. Pas de test local revendiqué via le connecteur GitHub. Pas de changement de pourcentage global.
