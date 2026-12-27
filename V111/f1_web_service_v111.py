@@ -454,7 +454,8 @@ class F1Handler(SimpleHTTPRequestHandler):
                 report["portion_geometry"]["source_status"] = "imported_and_used_by_v132_with_quality_caveats"
                 report["base_chrono"].update({
                     "generator_version": "V132",
-                    "anchored_circuit_count": len(detailed_bases),
+                    "integrated_geometry_circuit_count": len(detailed_bases),
+                    "detailed_matrix_circuit_count": len(detailed_bases),
                     "portion_count": geometry["portion_count"],
                     "segment_speed_reference_status": "provisional_v0_gps_category_means",
                     "status": "detailed_portion_chrono_with_provisional_category_speeds",
