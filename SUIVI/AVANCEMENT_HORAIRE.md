@@ -3794,3 +3794,14 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - V271.3 garde GPS, V271.1/V271.2 et V183 validés dans la régression.
 - Tête testée : `45b223a2ff8009a9a9ae1c79ff3533c1b030397d`. Les commits de suivi ultérieurs sont documentaires uniquement.
 - PR #153 toujours ouverte en brouillon, non fusionnée ; `main` inchangée. Avancement global maintenu à 76 %, delta +0 pt : la calibration empirique elle-même reste à effectuer.
+
+
+## V184 — contre-audit Zandvoort sur géométrie TUMFTM — 27 décembre 2026
+
+- Le rejet V182 de Zandvoort venait de la géométrie Bacinger (119 points, RMSE >30 m). J'ai testé une seconde source déjà présente dans V141 : centreline TUMFTM de 864 points, sans mise à l'échelle.
+- Six tours GPS OpenF1 2024 originaux : RMSE maximal **4,355 m**, couverture minimale **98,727 %**, cohérence de direction minimale **99,636 %**.
+- Longueur du centreline : **4 316,484 m**, soit **+1,350 %** par rapport à la référence GeoJSON (4 259 m). Verdict V182 : **conditional_layout_check**, pas PASS. Zandvoort n'est donc pas ajouté aux 9 candidats ; il faut vérifier le tracé/longueur avant toute calibration.
+- Résultat complet conservé dans V184/zandvoort_tumftm_alignment_v184.json ; script et test reproductibles. Le workflow télécharge l'artefact V180 original avant le test.
+- V86 sur le commit fc3a4125a3d46ebf6cbaf24be055b22c4e2e5614 : [run 52168911029](https://github.com/arnorafter/jeu-f1/actions/runs/52168911029), succès — **534 tests passés, 1 ignoré, 8 sous-tests passés** ; audit V198 et artefact réussis.
+- Aucune géométrie de production, chrono, coefficient, règle sportive ou note pilote n'a été modifié. Les 18 circuits restent représentés ; la matrice des candidats reste à 9 tant que Zandvoort n'est pas clarifié.
+- Avancement global maintenu à 76 %, delta +0 pt : cette étape répare le diagnostic d'une piste, mais la calibration physique des portions reste à réaliser.
