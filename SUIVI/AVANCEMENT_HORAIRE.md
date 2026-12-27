@@ -3674,3 +3674,12 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Commits code/test/docs : `aa14224373e23a8a75171f686ef38fdab4b16bc8`, `6976aebeeda9bf5512fb14a4693f25ee09731ea6`, `a78783102d544f735b918c2fb2cd1269a51b5b9c`.
 - Validation GitHub Actions à effectuer sur la nouvelle tête. Aucune donnée historique n'est injectée dans le contrat V117 ; aucun nombre de tours de course n'est inventé ou changé.
 - Avancement global certifié inchangé : 76 %, delta +0 pt.
+
+
+## Relevé horaire — 27 décembre 2026 — V268 normalisation des archives
+
+- Les trois workflows V86/V235/V236 du commit précédent sont verts.
+- Correction de l'inventaire historique V126 : retrait des libellés de phase de 40 lignes Hockenheim 2019 et Nürburgring 2020. Les temps, classements, sources et le temps manquant sont inchangés.
+- Validateur et tests renforcés pour empêcher la réintroduction de phases historiques dans l'inventaire de jeu. Le format de qualification du jeu demeure Q1/Q2 uniquement.
+- Aucune donnée historique n'est injectée dans les règles ou la physique ; aucune simulation n'est démarrée.
+- Nouvelle validation CI en attente. Avancement global : 76 %, delta +0 pt.
