@@ -203,20 +203,20 @@ class F1Handler(SimpleHTTPRequestHandler):
             elif path == "/api/new-game/qualifying/attempts":
                 if not isinstance(payload, dict) or payload.get("schema_version") != 1:
                     raise ValueError("Unsupported qualifying attempts schema")
-                from V286.qualifying_attempt_ledger_v286 import build_qualifying_timing_table_v286
+                from V290.qualifying_grid_v290 import build_qualifying_session_table_v290
                 official_roster = load_official_roster_v114()
-                result = build_qualifying_timing_table_v286(
+                result = build_qualifying_session_table_v290(
                     payload.get("session"),
-                    [row["driver"] for row in official_roster],
+                    official_roster,
                     payload.get("attempts", []),
                 )
                 result["roster_source"] = "official_V53_roster"
             elif path == "/api/new-game/qualifying/grid":
                 if not isinstance(payload, dict) or payload.get("schema_version") != 1:
                     raise ValueError("Unsupported qualifying grid schema")
-                from V289.qualifying_grid_v289 import build_qualifying_grid_v289
+                from V290.qualifying_grid_v290 import build_qualifying_grid_v290
                 official_roster = load_official_roster_v114()
-                result = build_qualifying_grid_v289(
+                result = build_qualifying_grid_v290(
                     official_roster,
                     payload.get("q1_attempts", []),
                     payload.get("q2_attempts", []),
