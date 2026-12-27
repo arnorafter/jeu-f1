@@ -1838,3 +1838,13 @@ Branche de référence : `feature/v276-race-fuel-season-launcher` ; tête contr�
 - V86 [run 52175172513](https://github.com/arnorafter/jeu-f1/actions/runs/52175172513) a échoué sur deux assertions de compatibilité : l'API historique V286 doit conserver son champ `version=V286` et `elimination_rules_applied`.
 - L'API `/qualifying/attempts` est donc revenue à V286 sans changement de contrat. Nouveau endpoint `/qualifying/classification` pour V290 ; `/qualifying/grid` reste V290. L'UI appelle le nouvel endpoint.
 - Relancer les suites ciblée et globale après cette séparation. Aucun déploiement, aucune fusion.
+
+
+## Continuité V291 — grille de qualification vers moteur de course — 27/12/2026
+
+- V291 convertit le tableau V290 en `StartingGridV187`, puis appelle `run_formation_then_race_v216`.
+- L'ordre exact des 18 pilotes est transmis à V216 à la fois dans la grille, `expected_car_ids` et `RaceConfigV91.starting_order`. Aucun tri supplémentaire ne peut remplacer l'ordre de qualification.
+- Les voitures V91, la configuration, le mouvement V161/V212, le circuit, les 17 écarts, les horodatages de départ et le joueur restent des entrées explicites.
+- V86 inclut le test V291 ; workflow dédié V291 créé. Tests en attente de validation CI sur la prochaine tête.
+- V224 indique que les entrées physiques de production V161 (accélération maximale, freinage maximal, vitesse maximale) manquent encore. Ne pas inventer ces valeurs ni prétendre que la course complète est déjà lançable depuis la seule grille.
+- Progression 81 %, delta +0 pt ; aucun merge ni déploiement.
