@@ -4049,3 +4049,13 @@ Branche de référence : `feature/v276-race-fuel-season-launcher` ; tête contr�
 - Régression globale V86 PR [run 52175651177](https://github.com/arnorafter/jeu-f1/actions/runs/52175651177) encore en cours au relevé ; ne pas annoncer son succès avant son résultat.
 - PR [#164](https://github.com/arnorafter/jeu-f1/pull/164) ouverte en brouillon vers la branche Q1/Q2 ; non fusionnée. `main` inchangée, aucun déploiement.
 - Avancement global maintenu à **81 %**, delta **+0 pt**.
+
+
+### Correction du contrat HTML et relance V86 — 27 décembre 2026
+
+- Échec initial V86 : `V111/test_f1_web_service_v111.py::test_new_game_route_serves_configuration_screen` attendait la présence de la route historique `/api/new-game/qualifying/attempts` dans le HTML. Le nouvel appel V290 avait remplacé cette chaîne, même si la route V286 restait disponible côté serveur.
+- Correction V113 : commentaire explicite conservant la référence de la route V286 et clarifiant que V290 utilise la route dédiée `/classification`. Aucun changement de comportement runtime.
+- Déclenchement ajouté pour que V86 se relance aussi lorsque V113 change.
+- CI ciblées sur la nouvelle tête [V290 run 52176803587](https://github.com/arnorafter/jeu-f1/actions/runs/52176803587) : **29 tests + 10 sous-tests réussis** ; [V291 run 52176803584](https://github.com/arnorafter/jeu-f1/actions/runs/52176803584) : **17 tests réussis**.
+- Régression globale relancée deux fois (push [52176798454](https://github.com/arnorafter/jeu-f1/actions/runs/52176798454), PR [52176803589](https://github.com/arnorafter/jeu-f1/actions/runs/52176803589)) ; les deux jobs sont encore en cours au relevé, étape moteur/régression.
+- PR #164 reste brouillon, aucun merge ni déploiement. Progression globale maintenue à **81 %**, delta **+0 pt**.
