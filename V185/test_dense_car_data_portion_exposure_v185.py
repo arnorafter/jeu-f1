@@ -41,6 +41,19 @@ class V185DenseCarDataPortionExposureTests(unittest.TestCase):
         self.assertEqual(lap["invalid_pedal_samples"][0]["brake"], 104.0)
         self.assertEqual(lap["invalid_pedal_samples"][0]["throttle"], 104.0)
         self.assertEqual(lap["valid_car_data_samples"], lap["car_data_samples"] - 1)
+    def test_committed_summary_matches_full_report_and_portion_coverage(self):
+        summary = json.loads((ROOT / "V185/dense_car_data_portion_exposure_v185_summary.json").read_text(encoding="utf-8"))
+        self.assertEqual(summary["summary"], self.report["summary"])
+        self.assertTrue(summary["data_quality"]["all_elapsed_time_conserved"])
+        self.assertEqual(summary["data_quality"]["portions_with_6_of_6_laps"], 717)
+        self.assertEqual(summary["data_quality"]["portions_with_5_of_6_laps"], 23)
+        self.assertEqual(summary["data_quality"]["minimum_lap_count_per_portion"], 5)
+        for compact, full in zip(summary["circuits"], self.report["circuits"]):
+            self.assertEqual(compact["circuit"], full["circuit"])
+            counts = [row["lap_count"] for row in full["aggregated_portion_exposures"]]
+            self.assertEqual(compact["portions_with_6_of_6_laps"], counts.count(6))
+            self.assertEqual(compact["portions_with_5_of_6_laps"], counts.count(5))
+            self.assertEqual(compact["max_projection_error_m"], max(lap["max_projection_error_m"] for lap in full["laps"]))
     def test_production_physics_and_rules_remain_unchanged(self):
         governance = self.report["governance"]
         self.assertFalse(governance["production_chronos_modified"])
