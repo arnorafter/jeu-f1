@@ -1570,3 +1570,13 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Le test de lancement V276 couvre aussi le parcours avec les cinq équipes rivales IA V257 activées : 15 pilotes rivaux, 3 pilotes humains, 18 GP et 18 classements complets.
 - Test physique ajouté dans V275 : une course réelle d'essai vérifie que la baisse de carburant observée dans le registre physique V91, pour les tours 1 et 2, correspond exactement au mode moteur planifié et au calcul V91. Ce contrôle vérifie le raccordement au moteur, pas seulement la présence de la configuration.
 - Ces tests supplémentaires ont déclenché une nouvelle exécution CI ; le résultat de la tête la plus récente reste à confirmer.
+
+
+## V283 — précision du test de consommation carburant — 27 décembre 2026
+
+- Diagnostic du run V86 #52073796044 : 554 tests réussis, 1 ignoré, 35 sous-tests réussis, 1 échec dans `V275/test_race_fuel_season_integration_v275.py::test_live_race_consumption_uses_the_same_per_lap_engine_modes`.
+- Écart mesuré : registre physique 1.508433 kg contre calcul théorique 1.508433465 kg, soit 0.000000465 kg. L'assertion à huit décimales était plus stricte que la précision restituée par le registre.
+- Correctif de test uniquement : comparaison à six décimales. Aucune formule, masse, consommation physique, règle sportive ou donnée de simulation modifiée.
+- Commit du correctif : `46459891e88ed009a1906825e0bd057162e7e213`. Note V283 ajoutée dans `V283/README_V283.md`.
+- GitHub Actions V86 run [52110260277](https://github.com/arnorafter/jeu-f1/actions/runs/52110260277) sur la tête V283 : queued au moment de ce relevé ; validation encore en attente.
+- PR #141 reste ouverte, non fusionnée. `main` n'est pas modifiée. Aucune dépense ni facturation.
