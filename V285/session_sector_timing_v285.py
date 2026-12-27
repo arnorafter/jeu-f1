@@ -8,6 +8,7 @@ exact lap total; Q1/Q2 driver deltas are applied proportionally to sector time.
 from __future__ import annotations
 
 import math
+from functools import lru_cache
 from typing import Any
 
 from V114.f1_new_game_setup_v114 import OFFICIAL_GPS
@@ -20,6 +21,7 @@ SECTOR_NAMES = ("S1", "S2", "S3")
 SUPPORTED_SESSIONS = ("FP1", "FP2", "FP3", "Q1", "Q2", "Q3", "RACE")
 
 
+@lru_cache(maxsize=18)
 def build_sector_reference_v285(gp: str) -> dict[str, Any]:
     """Build three equal-distance sector shares for any of the 18 official circuits."""
     if gp not in OFFICIAL_GPS:
