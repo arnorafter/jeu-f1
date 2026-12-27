@@ -43,7 +43,7 @@ class V286QualifyingAttemptLedgerTests(unittest.TestCase):
             attempt("b", ROSTER[1], 80.0, [20, 40, 20]),
             attempt("a", ROSTER[0], 80.0, [20, 40, 20]),
         ]
-        result = build_qualifying_timing_table_v286("Q3", ROSTER, attempts)
+        result = build_qualifying_timing_table_v286("Q2", ROSTER, attempts)
         self.assertEqual([row["driver_id"] for row in result["drivers"][:2]],
                          sorted(ROSTER[:2]))
         self.assertIn("no sporting tie-break", result["equal_time_display_order"])
@@ -74,8 +74,8 @@ class V286QualifyingAttemptLedgerTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     build_qualifying_timing_table_v286("Q1", ROSTER, [bad])
 
-    def test_only_q1_q2_q3_are_accepted(self):
-        for session in ("FP1", "RACE", "Q4"):
+    def test_only_q1_q2_are_accepted(self):
+        for session in ("Q3", "EL1", "EL2", "EL3", "RACE", "Q4"):
             with self.subTest(session=session), self.assertRaises(ValueError):
                 build_qualifying_timing_table_v286(session, ROSTER, [])
 
