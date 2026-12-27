@@ -42,7 +42,7 @@ class V132DetailedPortionChronoTests(unittest.TestCase):
             self.assertAlmostEqual(sum(row["segment_times_s"].values()), row["base_chrono_s"], places=8)
             self.assertEqual(set(row["segment_times_s"]), {"slow", "medium", "fast", "straight"})
         by_gp = {row["gp"]: row for row in anchored}
-        self.assertEqual(by_gp["Hockenheim"]["anchor_source_year"], 2018)
+        self.assertEqual(by_gp["Hockenheim"]["anchor_source_year"], 2019)
         self.assertEqual(by_gp["Hockenheim"]["anchor_session"], "Q2")
         self.assertEqual(by_gp["Nürburgring"]["anchor_source_year"], 2020)
         self.assertEqual(by_gp["Nürburgring"]["anchor_session"], "Q2")
