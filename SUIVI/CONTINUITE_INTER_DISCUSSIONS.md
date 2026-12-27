@@ -1801,3 +1801,13 @@ Branche de référence : `feature/v276-race-fuel-season-launcher` ; tête contr�
 - Le workflow dédié V286 sur la tête précédente avait réussi ; V235 et V236 avaient également réussi. Ces succès ne remplacent pas la nouvelle validation V86.
 - Contrôle complémentaire : le JavaScript de Nouvelle partie est syntaxiquement valide après correction d'une parenthèse surnuméraire et d'une apostrophe non échappée déjà présentes dans le formulaire. Les nouveaux fichiers V289, les tests et les relevés V289 ne contiennent aucun champ de séance autre que Q1/Q2.
 - PR #157 reste ouverte en brouillon vers la branche de consolidation ; aucune fusion. `main` inchangée. Progression globale maintenue à 81 %, delta +0 pt en attendant la CI verte.
+
+
+## Validation finale V289 — 27 décembre 2026, 21h07 Europe/Paris
+
+- Régression V86 push [run 52171344180](https://github.com/arnorafter/jeu-f1/actions/runs/52171344180) : **636 tests réussis, 1 ignoré, 117 sous-tests réussis** en 63,08 s. Audit GPS V198 et téléversement de l'artefact également réussis. Conclusion globale du job : success.
+- Les trois défauts du premier passage sont corrigés. Les tests de grille vérifient le format 18 → 9 → 9, la construction des 18 positions, l'ordre Q2 puis Q1, les tentatives manquantes, les pilotes non qualifiés en Q2, la limite de tentatives et les égalités non départageables.
+- Tests HTTP V111 : route positive pour une grille complète et refus d'une Q1 incomplète. Les contrôles syntaxiques JavaScript du formulaire restent valides.
+- V235 et V236 PR : success ; workflow dédié V286 : success sur la tête précédente. V86 est la validation intégrée finale sur le code V289 corrigé.
+- PR #157 reste ouverte en brouillon vers `feature/v276-race-fuel-season-launcher`, non fusionnée. `main` inchangée. Aucun déploiement Render ni lancement de saison n'est revendiqué.
+- Progression globale maintenue à **81 %**, delta **+0 pt** : la grille de départ calculée sur chronos observés est livrée, mais les tours Q1/Q2 simulés et le payload V117 complet ne sont pas encore prêts.
