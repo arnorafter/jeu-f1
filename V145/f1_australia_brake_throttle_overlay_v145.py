@@ -247,6 +247,12 @@ def build_australia_brake_throttle_overlay_v145() -> dict[str, Any]:
         result["telemetry_coverage_pct"] = 100.0 * precise_exposure["elapsed_s"] / float(car_lap["official_lap_s"])
         result["excluded_internal_gap_s"] = precise_exposure["excluded_interval_s"]
         result["excluded_internal_gap_count"] = precise_exposure["excluded_interval_count"]
+        result["excluded_gps_gap_interval_s"] = precise_exposure["excluded_gps_gap_interval_s"]
+        result["excluded_gps_gap_interval_count"] = precise_exposure["excluded_gps_gap_interval_count"]
+        result["coverage_status"] = (
+            "eligible_for_research" if result["telemetry_coverage_pct"] >= 94.0
+            else "insufficient_for_calibration"
+        )
         lap_results.append(result)
         comparison_inputs.append({
             "driver_number": int(car_lap["driver_number"]),
@@ -304,6 +310,7 @@ def build_australia_brake_throttle_overlay_v145() -> dict[str, Any]:
         "mean_traction_proxy_s_per_lap": sum(x["traction_proxy_s"] for x in lap_results) / lap_count,
         "conclusion": {
             "all_six_laps_have_valid_exposure_bounds": all(x["exposures_within_telemetry_coverage"] for x in lap_results),
+            "all_six_laps_meet_v181_coverage_gate": all(x["telemetry_coverage_pct"] >= 94.0 for x in lap_results),
             "all_six_laps_have_conserved_physical_portion_exposure_time": all(x["precise_portion_exposures"]["time_conserved"] for x in lap_results),
             "braking_and_traction_are_overlays_not_extra_track_portions": True,
             "exposure_times_added_to_lap_chrono": False,
