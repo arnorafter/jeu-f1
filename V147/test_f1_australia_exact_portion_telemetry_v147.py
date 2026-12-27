@@ -67,6 +67,10 @@ class V147AustraliaExactPortionTests(unittest.TestCase):
             self.assertEqual(len(indices), len(set(indices)))
             self.assertAlmostEqual(sum(lap["portion_times_s"].values()), lap["official_lap_s"], places=5)
 
+    def test_real_car_data_driver_identity_survives_portion_mapping(self):
+        for lap in self.report["laps"]:
+            self.assertEqual(lap["exposure"]["driver_number"], lap["driver_number"])
+
     def test_six_pilots_compared_on_same_existing_physical_portions(self):
         report = self.report
         comparison = report["six_pilot_portion_comparison"]
