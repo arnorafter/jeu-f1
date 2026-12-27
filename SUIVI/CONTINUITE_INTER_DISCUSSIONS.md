@@ -1612,3 +1612,12 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - PR #138 (V274 vers V273) est maintenant le prochain niveau de la chaîne ; CI déclenchée et en attente de conclusion. Aucune promotion vers main avant validation de ce niveau et des PR parentes.
 - Rappels : secteurs estimés aux tiers de distance, pas boucles FIA officielles ; simulateur complet Q1/Q2 encore à développer ; Hockenheim et Nürburgring sans ancre de chrono de base approuvée pour FP.
 - Aucun autre coefficient, règle sportive ou résultat historique modifié. Pas de dépense, facturation ou déploiement.
+
+
+## Correction de statut de la chaîne V274–V285 — 27 décembre 2026
+
+- Depuis la note précédente : PR #140 fusionnée dans V274 (commit 2a242d78907e7712810157b155e7a68e227dc6e3), puis PR #138 fusionnée dans V273 (commit 37abb2670b5fd15cb821920d23993be94e9153e2). Les versions V274/V275/V276/V284/V285 et leurs tests sont désormais dans la branche `feature/v273-historical-distance-audit`.
+- V86 sur le code carburant/secteurs : 568 passed, 1 skipped, 53 subtests passed (run #52113100367 sur la tête V276). Workflows ciblés tous verts sur la tête V276.
+- PR #137 (V273 vers fix/v272-v264-seed-order-regression) est maintenant le prochain niveau de la chaîne ; CI de cette tête en cours. Main reste inchangée.
+- Les partiels restent estimés (tiers de distance, pas boucles FIA), Q1/Q2 dispose du calcul API mais pas encore du simulateur complet, et Hockenheim/Nürburgring n'ont pas d'ancre de chrono FP approuvée.
+- Aucun autre coefficient, règle sportive ou résultat historique modifié. Pas de dépense ni déploiement.
