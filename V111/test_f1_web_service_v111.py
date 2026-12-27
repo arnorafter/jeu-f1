@@ -516,5 +516,18 @@ class V111WebServiceTests(unittest.TestCase):
         self.assertEqual(result["generation_policy"], "explicit_sources_only_no_unapproved_defaults")
 
 
+    def test_new_game_page_exposes_v265_season_seed_preview_and_submission_binding(self):
+        with urlopen(self.base + "/new-game") as response:
+            html = response.read().decode("utf-8")
+        self.assertIn('id="generateSeasonSeeds"', html)
+        self.assertIn('id="seasonSeedsSummary"', html)
+        self.assertIn('/api/new-game/seeds', html)
+        self.assertIn('roundSeeds:seedResult.seeds', html)
+        self.assertIn('renderSeasonSeeds({grand_prix_count:saved.roundSeeds.length,seeds:saved.roundSeeds})', html)
+        self.assertIn('existing_seeds:savedDraft.seasonName===seasonName&&savedDraft.roundSeeds', html)
+        self.assertIn('Prévisualiser les 18 graines', html)
+        self.assertIn('Aucune simulation lancée.', html)
+
+
 if __name__ == "__main__":
     unittest.main()
