@@ -1461,7 +1461,7 @@ Aucun changement aux règles sportives ou à la physique. Avancement global cert
 
 ## V273 — graines techniques reproductibles — 27 décembre 2026
 
-- La tête de référence `main` vérifiée au début du cycle était `d53c6e888dae0607e511dceca3906942f0514c39`. Le registre horaire conserve le détail des commits V273 et de l'état CI.
+- La tête de référence `main` vérifiée au début du cycle était `d53c6e888dae0607e511dceca3906942f0514c39`. Le registre horaire conserve le détail des commits V273, de la PR brouillon #155 et des runs CI ; V235/V236 sont verts et V86 reste en cours au dernier relevé.
 - V273 implémente réellement la génération déterministe des 18 graines annoncée auparavant dans le manifeste V264, avec conservation des graines explicitement fournies. L'API est `POST /api/new-game/seeds`.
 - La graine reste une métadonnée technique ; elle ne remplit aucun autre champ V117 et ne modifie aucune règle sportive. Le lancement saison reste verrouillé tant que les autres entrées obligatoires et la politique Safety Car dynamique ne sont pas raccordées.
 - À la prochaine reprise : vérifier la CI de la branche V273, ouvrir/mettre à jour la PR vers `main`, puis choisir le prochain champ V117 uniquement lorsqu'une source ou règle approuvée permet un raccordement réel. Ne pas inventer tours, carburant course, chronos pilote, météo, stratégie, pit loss, compétence stand ou politique d'incident.
