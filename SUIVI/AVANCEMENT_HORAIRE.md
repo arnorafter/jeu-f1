@@ -3758,3 +3758,10 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Workflow V86 étendu à V276. CI de cette nouvelle étape à confirmer.
 - Aucune règle sportive, valeur de performance, distance, nombre de tours, réserve ou résultat historique modifié. Pas de course utilisateur lancée, pas de merge, pas de déploiement et aucune dépense.
 - Avancement global conservé à 81 % en attente du résultat CI et de l'intégration finale.
+
+
+### Contrôle approfondi V276 — 27 décembre 2026
+
+- Extension des tests : lancement d'une saison complète avec les cinq équipes IA rivales activées, et vérification de la présence des 15 pilotes IA + 3 pilotes humains sur les 18 GP.
+- Ajout d'une vérification de physique réelle : les pertes de carburant enregistrées par V91 sur deux tours sont comparées au calcul prévu pour les modes moteur effectivement planifiés.
+- Nouvelle CI déclenchée après ces tests complémentaires ; validation en attente.
