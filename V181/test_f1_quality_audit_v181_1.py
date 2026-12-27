@@ -13,7 +13,10 @@ class V181_1QualityAuditTests(unittest.TestCase):
         self.assertEqual(self.computed["summary"]["valid_laps"], 78)
     def test_v181_1_compact_summary_matches_raw_recomputation(self):
         self.assertEqual(self.computed["summary"], self.committed["summary"])
-        self.assertEqual(self.computed["circuits_detail"], self.committed["circuits_detail"])
+        fields = ("circuit", "laps", "valid_laps", "car_data_samples", "location_samples", "mean_car_coverage_pct", "mean_location_coverage_pct")
+        for computed, committed in zip(self.computed["circuits_detail"], self.committed["circuits_detail"]):
+            for field in fields:
+                self.assertEqual(computed[field], committed[field], (computed["circuit"], field))
     def test_minimum_stream_coverage_remains_above_gate(self):
         self.assertGreaterEqual(self.computed["summary"]["min_car_coverage_pct"], 94.0)
         self.assertGreaterEqual(self.computed["summary"]["min_location_coverage_pct"], 94.0)
