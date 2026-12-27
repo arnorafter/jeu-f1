@@ -3728,3 +3728,13 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Les distances historiques implicites sont uniquement informatives. Les champs `game_race_laps` et `game_race_distance_km` restent `null` pour tous les GP conformément à la politique historique V123.
 - Ajout de tests de cohérence et extension du workflow V86. CI en attente de confirmation ; aucun test local revendiqué.
 - Aucune règle, distance de course, consommation, marge carburant ou valeur physique modifiée. Progression globale 81 %, delta 0. Aucun merge, déploiement ou dépense.
+
+
+## V274 — calculateur explicite de carburant de course — 27 décembre 2026
+
+- Ajout d'un calculateur par voiture/GP qui appelle le calcul V91/V40 existant pour chaque tour. Les modes moteur doivent couvrir explicitement tous les tours ; la réserve en kg est une entrée obligatoire fournie par l'appelant.
+- Le résultat ne sélectionne aucun nombre de tours, ne définit aucune réserve standard et ne réutilise pas la règle de carburant des essais libres.
+- Le calcul reste non intégré à V117 : le constructeur actuel prépare les 18 voitures avant de construire les 18 manches, alors que le carburant doit être spécifique à chaque GP. Une évolution architecturale dédiée est nécessaire.
+- Tests V274 et exécution dans le workflow V86 ajoutés. Résultat CI en attente ; aucun test local revendiqué.
+- Rectification de forme : une entrée V273 antérieure comportait le marqueur provisoire `08hXX` ; ce texte n'est pas une heure réelle. Le présent relevé est daté sans heure afin de ne pas fabriquer de précision temporelle.
+- Aucun paramètre sportif, consommation, coefficient ou règle modifié. Progression globale 81 %, delta 0. Aucun merge, déploiement ou dépense.
