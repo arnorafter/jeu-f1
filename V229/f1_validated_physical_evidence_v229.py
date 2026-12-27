@@ -59,10 +59,13 @@ def _validate_evidence_row(row: Mapping[str, Any], known_ids: set[str]) -> None:
                 "source_reference", "source_date", "approval_status"}
     if not isinstance(row, Mapping) or set(row) != required:
         raise ValueError("V229 evidence row must contain exactly the required fields")
-    if row["car_id"] not in known_ids:
-        raise ValueError(f"V229 unknown official car: {row['car_id']!r}")
+    car_id = row["car_id"]
+    if not isinstance(car_id, str) or not car_id.strip():
+        raise ValueError("V229 car_id must be a non-empty scalar string")
+    if car_id not in known_ids:
+        raise ValueError(f"V229 unknown official car: {car_id!r}")
     field = row["field"]
-    if field not in ALL_PHYSICAL_FIELDS:
+    if not isinstance(field, str) or field not in ALL_PHYSICAL_FIELDS:
         raise ValueError(f"V229 unsupported physical field: {field!r}")
     if row["unit"] != UNITS[field]:
         raise ValueError(f"V229 wrong unit for {field}; expected {UNITS[field]}")
@@ -72,7 +75,8 @@ def _validate_evidence_row(row: Mapping[str, Any], known_ids: set[str]) -> None:
     low, high = BOUNDS[field]
     if not low <= float(value) <= high:
         raise ValueError(f"V229 {field} outside conservative intake bounds [{low}, {high}]")
-    if row["source_kind"] not in APPROVED_SOURCE_KINDS:
+    source_kind = row["source_kind"]
+    if not isinstance(source_kind, str) or source_kind not in APPROVED_SOURCE_KINDS:
         raise ValueError("V229 source kind is not an approved technical evidence category")
     reference = row["source_reference"]
     if not isinstance(reference, str) or not reference.strip():
