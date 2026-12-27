@@ -102,6 +102,52 @@ class V111WebServiceTests(unittest.TestCase):
         self.assertEqual(caught.exception.code, 404)
         self.assertEqual(json.loads(caught.exception.read())["error"], "unknown_race_session")
 
+    def test_qualifying_grid_endpoint_builds_18_positions_from_q1_and_q2(self):
+        with urlopen(self.base + "/api/new-game/roster") as response:
+            roster = json.load(response)["drivers"]
+        def attempt(attempt_id, driver, lap):
+            return {"attempt_id": attempt_id, "driver_id": driver,
+                    "lap_time_s": lap, "sector_times_s": [20.0, 40.0, lap - 60.0]}
+        q1 = [attempt(f"q1-{i}", row["driver"], 80.0 + i / 10)
+              for i, row in enumerate(roster)]
+        q2 = [attempt(f"q2-{i}", roster[i]["driver"], 78.0 + i / 100)
+              for i in range(9)]
+        request = Request(
+            self.base + "/api/new-game/qualifying/grid",
+            data=json.dumps({"schema_version": 1, "q1_attempts": q1,
+                             "q2_attempts": q2}).encode(),
+            headers={"Content-Type": "application/json"}, method="POST",
+        )
+        with urlopen(request) as response:
+            result = json.load(response)
+        self.assertEqual(result["version"], "V289")
+        self.assertEqual(result["grid_driver_count"], 18)
+        self.assertEqual([row["position"] for row in result["grid"]], list(range(1, 19)))
+        self.assertTrue(all(row["source_session"] == "Q2" for row in result["grid"][:9]))
+        self.assertTrue(all(row["source_session"] == "Q1" for row in result["grid"][9:]))
+        self.assertFalse(result["synthetic_times_generated"])
+
+    def test_qualifying_grid_endpoint_refuses_incomplete_observed_sessions(self):
+        with urlopen(self.base + "/api/new-game/roster") as response:
+            roster = json.load(response)["drivers"]
+        def attempt(attempt_id, driver, lap):
+            return {"attempt_id": attempt_id, "driver_id": driver,
+                    "lap_time_s": lap, "sector_times_s": [20.0, 40.0, lap - 60.0]}
+        q1 = [attempt(f"q1-{i}", row["driver"], 80.0 + i / 10)
+              for i, row in enumerate(roster[:-1])]
+        q2 = [attempt(f"q2-{i}", roster[i]["driver"], 78.0 + i / 100)
+              for i in range(9)]
+        request = Request(
+            self.base + "/api/new-game/qualifying/grid",
+            data=json.dumps({"schema_version": 1, "q1_attempts": q1,
+                             "q2_attempts": q2}).encode(),
+            headers={"Content-Type": "application/json"}, method="POST",
+        )
+        with self.assertRaises(HTTPError) as caught:
+            urlopen(request)
+        self.assertEqual(caught.exception.code, 400)
+        self.assertIn("Q1 requires", json.loads(caught.exception.read())["message"])
+
     def test_new_game_route_serves_configuration_screen(self):
         with urlopen(self.base + "/new-game") as response:
             html = response.read().decode("utf-8")
@@ -111,6 +157,18 @@ class V111WebServiceTests(unittest.TestCase):
             self.assertIn("Benetton", html)
             self.assertIn("api/new-game/roster", html)
             self.assertIn('id="v117ManifestPanel"', html)
+            self.assertIn('id="qualifyingAttemptsPanel"', html)
+            self.assertIn('id="qualifyingSession"', html)
+            self.assertIn('<option value="Q1">Q1</option><option value="Q2">Q2</option>', html)
+            self.assertIn('fetch("./api/new-game/qualifying/attempts"', html)
+            self.assertIn('id="calculateQualifyingGrid"', html)
+            self.assertIn('id="qualifyingGrid"', html)
+            self.assertIn('fetch("./api/new-game/qualifying/grid"', html)
+            self.assertIn("qualifyingAttempts:qualifyingAttemptsBySession", html)
+            self.assertIn("saved.qualifyingAttempts", html)
+            self.assertIn("localStorage.setItem(qualifyingStorageKey", html)
+            self.assertIn("storedQualifying.attempts", html)
+            self.assertIn("localStorage.removeItem(qualifyingStorageKey)", html)
             self.assertIn('id="v117ManifestSummary"', html)
             self.assertIn('id="v117ManifestDetails"', html)
             self.assertIn('fetch("./api/new-game/input-manifest"', html)

@@ -3889,7 +3889,7 @@ Branche de référence : `feature/v276-race-fuel-season-launcher` ; tête contr�
 - V277 ajoute les livrées des six équipes au classement live. La modification de test V275 qui échouait sur la consommation réelle n'a pas été reprise ; le différentiel reste distinct de la livrée.
 - Le panneau Nouvelle partie affiche maintenant les valeurs sourcées, notamment les tours et la distance officielle.
 - V118 reflète les raccordements : distances et carburant disponibles ; rythme de base encore partiel ; préparation globale toujours verrouillée tant que les entrées restantes et la politique d'incidents ne sont pas reliées.
-- V284–V287 restent strictement limités à Q1 et Q2 ; aucune référence à Q3 n'est autorisée. Le ledger V286 classe uniquement des tentatives déjà observées et ne simule pas encore les tours ni les règles d'élimination/grille.
+- V284–V287 restent strictement limités à Q1 et Q2 ; seules les séances Q1 et Q2 sont autorisées. Le ledger V286 classe uniquement des tentatives déjà observées et ne simule pas encore les tours ni les règles d'élimination/grille.
 
 ### Mesure du manifeste V264
 - Instances non résolues : **162**, contre 198 avant raccordement des tours V272 et du carburant V279/V280.
@@ -3923,7 +3923,7 @@ Branche de référence : `feature/v276-race-fuel-season-launcher` ; tête contr�
 ### Raccordement restant pour pouvoir jouer depuis Nouvelle partie
 - La page live V261 sait maintenant gérer une course réelle à 18 voitures et les arrêts STOP/RELEASE, mais elle demande encore un JSON V117 complet importé manuellement.
 - L'écran Nouvelle partie ne génère pas encore ce payload complet. Le manifeste V264 compte 162 instances non résolues : chronos/rythme de base, choix pneus et plans d'arrêts, compétences d'équipe, variations, températures, perte de voie des stands et politique Safety Car/incidents. Les tours V272, graines V265 et carburant V279/V280 sont raccordés.
-- V284–V287 fournissent les contrats Q1/Q2 et le ledger des tentatives, mais pas encore un générateur de tours de qualification ni la règle de classement/grille. Q3 reste strictement absent.
+- V284–V287 fournissent les contrats Q1/Q2 et le ledger des tentatives, mais pas encore un générateur de tours de qualification ni la règle de classement/grille. les qualifications restent limitées à Q1 et Q2.
 - Prochaine priorité : construire le payload de saison à partir des sources approuvées et relier le flux Q1/Q2 au parcours de lancement, sans valeurs fictives ni suppression de GP.
 - Référence d'avancement : conserver 81 % comme plancher documentaire corrigé ; ne pas réannoncer de nouveau pourcentage avant validation d'un parcours complet jouable. Aucun changement sur `main`, aucun coût ni changement de facturation.
 
@@ -3934,7 +3934,7 @@ Branche de référence : `feature/v276-race-fuel-season-launcher` ; tête contr�
 - Le modèle de rythme direct du pilote doit rester fondé sur les six caractéristiques FP/FM/VR/VL/AP/AM ; ne pas substituer le vieux profil V53 à 12 attributs comme modèle direct de secondes au tour. Le modèle comportemental V53 ne doit pas être confondu avec le calcul de rythme.
 - Le classeur de coefficients V4 et le dossier de demande empirique V62 existent dans la Library. Avant d'appliquer les coefficients aux 18 pilotes, réconcilier exactement les six expositions par GP, les affinités et la table de notes actuelle. Les indicateurs V62 sont de niveaux de preuve différents (télémétrie continue, agrégats, géométrie seule) ; ne pas les convertir arbitrairement en nombres d'événements. Les deux circuits allemands historiques ne disposent pas de télémétrie V62.
 - Point d'architecture important : V117 construit actuellement les 18 objets voiture une seule fois puis les réutilise pour les 18 plans. Son champ `base_lap_time_s` est donc par pilote, pas par couple pilote/GP. Le raccordement du chrono doit produire une base distincte par GP (adaptateur versionné ou clonage contrôlé des voitures par manche), sans réutiliser le chrono d'un circuit sur les 17 autres.
-- Ne pas déclarer la saison jouable tant que le payload complet est généré sans import JSON manuel et que le parcours essais libres → Q1 → Q2 → grille → course → classement est testé sur les 18 pilotes et les 18 GP. Q3 reste interdit.
+- Ne pas déclarer la saison jouable tant que le payload complet est généré sans import JSON manuel et que le parcours essais libres → Q1 → Q2 → grille → course → classement est testé sur les 18 pilotes et les 18 GP. les qualifications restent limitées à Q1 et Q2.
 
 
 ## Vérification de divergence et précision sur main — 27 décembre 2026
@@ -3944,3 +3944,60 @@ Branche de référence : `feature/v276-race-fuel-season-launcher` ; tête contr�
 - Comparaison actuelle : consolidation **266 commits en avance et 19 en retard**, 92 fichiers différents ; branches divergentes. Ne pas fusionner directement et ne pas déclarer Render à jour. Réconcilier d'abord les 19 commits de retard et vérifier les conflits.
 - Dernier run V86 complet sur le dernier changement de code : [52143698374](https://github.com/arnorafter/jeu-f1/actions/runs/52143698374), **627 passed, 1 skipped, 117 sous-tests passed**. Les deux commits suivants ne touchent qu'aux fichiers de suivi.
 - Aucun merge de la branche de consolidation vers `main` n'a été effectué pendant ce cycle.
+
+
+## V288 — interface de saisie des chronos observés Q1/Q2 — 27 décembre 2026, 20h50 Europe/Paris
+
+- Reprise depuis la branche de consolidation `feature/v276-race-fuel-season-launcher`, dont la tête antérieure vérifiée était `9154d4131f3780c683a9ee028b0ac739223cbc85`. Cette branche est divergente de `main` ; aucune fusion globale n'est tentée.
+- Ajout dans `V113/new_game.html` d'un panneau de saisie des tentatives réellement observées : sélection d'un pilote officiel, saisie de trois secteurs positifs, chrono du tour calculé par somme, puis appel de `POST /api/new-game/qualifying/attempts`.
+- Le classement affiche les 18 pilotes et leur meilleur tour observé ; les pilotes sans temps restent sans position. Les tentatives sont séparées par séance Q1/Q2, enregistrées immédiatement dans le stockage local et dans le brouillon, restaurées après rechargement et effacées si le nom de saison change.
+- Le serveur et le registre V286 ne sont pas modifiés dans cette livraison. Aucune tentative, aucun chrono, aucune élimination ni règle de grille n'est inventé ; l'interface ne simule pas encore les tours de qualification.
+- Tests HTTP V111 renforcés sur les contrôles Q1/Q2, l'appel API et la persistance. README V286 complété.
+- Commits code/test/doc : UI initiale `15d34393a2575472bf8f830e782c94e16fc35f13`, tests `886f795101892143d31d08c7adce5f1de458beb4`, doc `8662f097b7c793cfe62385703a6af459539d5fc7`, persistance immédiate `c83beeb4bf1576b91ae20e6d16b31fb8c7796b6d`, test persistance `883e82730747828f1c32be12b73c178efa60f2fc`, restauration sans brouillon `ce9d453e7edcda98d8dcf34cfab33f608b0ac69d`.
+- PR [#157](https://github.com/arnorafter/jeu-f1/pull/157) ouverte en brouillon vers la branche de consolidation, 7 commits en avance, sans retard sur sa base. Non fusionnée.
+- CI dédiée V286 sur la PR : succès, 6 tests et 10 sous-tests. V235 et V236 PR : succès. V86 globale (push et PR) encore en cours au moment du relevé ; aucune validation globale anticipée.
+- Progression de référence conservée à **81 %**, delta **+0 pt**. Ce raccordement rend la saisie et le classement des temps observés accessibles, mais ne remplace pas le simulateur Q1/Q2 ni la génération complète du payload V117.
+
+
+## Validation finale V288 — 27 décembre 2026, 20h52 Europe/Paris
+
+- Code testé : `ce9d453e7edcda98d8dcf34cfab33f608b0ac69d` (UI Q1/Q2, persistance immédiate et restauration autonome des tentatives).
+- Régression globale V86 push [run 52169503064](https://github.com/arnorafter/jeu-f1/actions/runs/52169503064) : **627 tests réussis, 1 ignoré, 117 sous-tests réussis** en 53,26 s ; audit GPS V198 et artefact réussis.
+- Régression globale V86 PR [run 52169508529](https://github.com/arnorafter/jeu-f1/actions/runs/52169508529) : success sur la même tête de code.
+- Workflows complémentaires push/PR : V235 success (runs 52169503112 / 52169508548), V236 success (52169503054 / 52169508526). Workflow dédié V286 PR [run 52169508506](https://github.com/arnorafter/jeu-f1/actions/runs/52169508506) : success, 6 tests et 10 sous-tests.
+- La PR [#157](https://github.com/arnorafter/jeu-f1/pull/157) reste en brouillon vers `feature/v276-race-fuel-season-launcher`, non fusionnée. Le commit de code validé est `ce9d453e7edcda98d8dcf34cfab33f608b0ac69d`; les relevés suivants sont documentaires.
+- Rectification du relevé V288 précédent : le SHA complet de restauration autonome est `ce9d453e7edcda98d8dcf34cfab33f608b0ac69d` (et non la forme abrégée incomplète consignée dans la première note de continuité).
+- Comparaison de référence au moment du cycle : la consolidation reste divergente de `main` (268 commits en avance, 29 en retard). Aucun merge ni déploiement n'est revendiqué.
+- Progression globale maintenue à **81 %**, delta **+0 pt** : saisie et classement de temps observés accessibles, mais simulateur Q1/Q2 et payload V117 complet non terminés.
+
+
+## V289 — grille Q1/Q2 à partir des chronos observés — 27 décembre 2026, 21h02 Europe/Paris
+
+- Reprise réelle depuis la PR #157 et sa branche enfant `feature/v288-qualifying-observed-times-ui`, basée sur la consolidation `feature/v276-race-fuel-season-launcher`. La branche de consolidation reste divergente de `main` ; aucun merge global ni déploiement n'est revendiqué.
+- Ajout de `V289/qualifying_grid_v289.py` : format validé 18 pilotes Q1, les 9 plus rapides qualifiés, Q2 pour ces 9, positions 1–9 selon Q2, positions 10–18 selon l'ordre Q1 des non-qualifiés.
+- Limites vérifiées : maximum deux tentatives par pilote/séance ; au moins un tour observé pour les 18 en Q1 et les 9 qualifiés en Q2 ; rejet d'un pilote non qualifié en Q2 ; rejet des égalités faute de départage sportif approuvé. Aucun temps synthétique ni aucune règle supplémentaire.
+- Route `POST /api/new-game/qualifying/grid` ajoutée au serveur V111. Écran Nouvelle partie : bouton de construction de la grille et tableau complet des 18 places après saisie des temps observés.
+- Tests dédiés V289 (7 cas) et tests HTTP V111 (2 cas) ajoutés. Le test UI vérifie également le bouton et l'endpoint. Workflow V86 étendu à V289. La syntaxe JavaScript complète de l'écran a été compilée par le runtime V8 après correction d'une parenthèse surnuméraire préexistante dans le formulaire Nouvelle partie et d'une apostrophe non échappée.
+- Commits code/module/test/UI/service/workflow/docs : V289 module `72dd48cd931103e141178fdeaaba726447511322`, tests V289 `878a990a0342381c14b59a3fa57ea93a42498a81`, service `bac6a5e8360f6628c776d98f04bad722404c8870`, tests HTTP `89de9037dd46540ccfbcfd3a618542e9075a1f0f`, UI et correctifs syntaxe successifs, workflow `7c035ba71a4e550f6d90045f386f2247a712cc27`, documentation `a2bb83fc54e663816ab74ac545e88131488568ae`.
+- Tête actuelle avant validation CI : `c9d0ca5e450882ca02923c8797e075a1849ffa6f`. V86 push/PR, V235, V236 et V286 dédiés déclenchés et en attente au relevé.
+- PR #157 reste ouverte en brouillon vers la branche de consolidation ; aucune fusion. `main` inchangée. Progression de référence conservée à **81 %**, delta **+0 pt** jusqu'à validation CI et intégration du parcours complet.
+
+
+## Correctifs après premier V86 V289 — 27 décembre 2026, 21h05 Europe/Paris
+
+- Le premier V86 sur le code V289 a terminé en échec : **633 tests réussis, 1 ignoré, 117 sous-tests, 3 échecs**. Les trois échecs provenaient des nouveaux cas de grille : assertion du test HTTP sur un champ retiré du contrat, mauvais nom de clé dans une assertion de test et tri d'une ligne sans temps lorsque Q2 contenait un pilote hors des neuf qualifiés.
+- Correctifs poussés : le contrat ne retourne plus le champ de séance superflu ; les tests comparent les identifiants de pilotes correctement ; le constructeur filtre les temps absents puis refuse explicitement un groupe Q2 qui ne correspond pas exactement aux neuf qualifiés Q1.
+- Nouvelle tête de code : `acd3ec87377ea37c1d086394ccc0f76d5d84976a`. Nouvelle exécution V86 push [run 52171344180](https://github.com/arnorafter/jeu-f1/actions/runs/52171344180) en cours au relevé ; ne pas annoncer de succès avant son résultat final.
+- Le workflow dédié V286 sur la tête précédente avait réussi ; V235 et V236 avaient également réussi. Ces succès ne remplacent pas la nouvelle validation V86.
+- Contrôle complémentaire : le JavaScript de Nouvelle partie est syntaxiquement valide après correction d'une parenthèse surnuméraire et d'une apostrophe non échappée déjà présentes dans le formulaire. Les nouveaux fichiers V289, les tests et les relevés V289 ne contiennent aucun champ de séance autre que Q1/Q2.
+- PR #157 reste ouverte en brouillon vers la branche de consolidation ; aucune fusion. `main` inchangée. Progression globale maintenue à 81 %, delta +0 pt en attendant la CI verte.
+
+
+## Validation finale V289 — 27 décembre 2026, 21h07 Europe/Paris
+
+- Régression V86 push [run 52171344180](https://github.com/arnorafter/jeu-f1/actions/runs/52171344180) : **636 tests réussis, 1 ignoré, 117 sous-tests réussis** en 63,08 s. Audit GPS V198 et téléversement de l'artefact également réussis. Conclusion globale du job : success.
+- Les trois défauts du premier passage sont corrigés. Les tests de grille vérifient le format 18 → 9 → 9, la construction des 18 positions, l'ordre Q2 puis Q1, les tentatives manquantes, les pilotes non qualifiés en Q2, la limite de tentatives et les égalités non départageables.
+- Tests HTTP V111 : route positive pour une grille complète et refus d'une Q1 incomplète. Les contrôles syntaxiques JavaScript du formulaire restent valides.
+- V235 et V236 PR : success ; workflow dédié V286 : success sur la tête précédente. V86 est la validation intégrée finale sur le code V289 corrigé.
+- PR #157 reste ouverte en brouillon vers `feature/v276-race-fuel-season-launcher`, non fusionnée. `main` inchangée. Aucun déploiement Render ni lancement de saison n'est revendiqué.
+- Progression globale maintenue à **81 %**, delta **+0 pt** : la grille de départ calculée sur chronos observés est livrée, mais les tours Q1/Q2 simulés et le payload V117 complet ne sont pas encore prêts.
