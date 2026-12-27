@@ -2,7 +2,7 @@ import unittest
 from pathlib import Path
 from V185.dense_car_data_portion_exposure_v185 import build_dense_car_data_portion_exposure_v185
 ROOT = Path(__file__).resolve().parent.parent
-EXPECTED = {"Mexique", "Canada", "Brésil", "Australie", "Monza", "Espagne", "Autriche", "Japon", "États-Unis", "Chine"}
+EXPECTED = {"Mexique", "Canada", "Brazil", "Australia", "Monza", "Espagne", "Autriche", "Japon", "États-Unis", "Chine"}
 class V185DenseCarDataPortionExposureTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
