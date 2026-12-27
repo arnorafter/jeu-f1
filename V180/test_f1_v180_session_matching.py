@@ -55,8 +55,8 @@ class V180SessionMatchingTests(unittest.TestCase):
                  "date_start": "2024-11-03T11:12:00+00:00", "is_pit_out_lap": False},
             ])
 
-    def test_twelve_target_circuits(self):
-        self.assertEqual(len(TARGETS), 12)
+    def test_thirteen_target_circuits_including_monza(self):
+        self.assertEqual(len(TARGETS), 13)
 
     def test_known_2024_meetings_match(self):
         fixtures = [
@@ -65,6 +65,7 @@ class V180SessionMatchingTests(unittest.TestCase):
             ({"meeting_name":"Canadian Grand Prix","location":"Montreal","circuit_short_name":"villeneuve"},"Canada"),
             ({"meeting_name":"São Paulo Grand Prix","location":"São Paulo","circuit_short_name":"interlagos"},"Brazil"),
             ({"meeting_name":"Australian Grand Prix","location":"Melbourne","circuit_short_name":"albert_park"},"Australia"),
+            ({"meeting_name":"Italian Grand Prix","location":"Monza","circuit_short_name":"monza"},"Monza"),
             ({"meeting_name":"Emilia Romagna Grand Prix","location":"Imola","circuit_short_name":"imola"},"Imola"),
             ({"meeting_name":"Spanish Grand Prix","location":"Montmelo","circuit_short_name":"catalunya"},"Barcelona"),
             ({"meeting_name":"Austrian Grand Prix","location":"Spielberg","circuit_short_name":"red_bull_ring"},"Austria"),
