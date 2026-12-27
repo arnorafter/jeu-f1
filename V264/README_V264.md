@@ -16,7 +16,7 @@ Aucune valeur de démonstration ou valeur neutre non approuvée n'est injectée.
 ## API et interface
 
 - GET `/api/new-game/input-manifest` retourne l'inventaire structuré.
-- La page `/new-game` affiche les exigences pilote et GP avec leur source et leur statut.
+- L'API réelle expose `GET /api/new-game/input-manifest` depuis le serveur V111. Le raccordement visuel à la page `/new-game` reste la prochaine étape ; aucune simulation n'est lancée par ce rapport.
 - Le rapport ne lance aucune simulation.
 
 ## Tests
