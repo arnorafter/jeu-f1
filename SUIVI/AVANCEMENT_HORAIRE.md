@@ -3686,3 +3686,12 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - PR #155 reste ouverte en brouillon vers `main`; le run V86 déclenché par l'événement pull_request sur la tête documentaire ultérieure était encore en cours au contrôle. Aucun merge ni déploiement n'est revendiqué.
 - Vérification Git : branche V273 en avance de 9 commits sur la base main au moment de la comparaison, sans commit manquant derrière main. La tête courante de main reste inchangée.
 - Avancement global : 76 %, delta +0 pt. Les graines sont maintenant réellement générables ; tous les autres champs bloquants V117 demeurent bloquants.
+
+
+## Fusion V273 sur main — 27 décembre 2026 — 21h18 Europe/Paris
+
+- PR [#155](https://github.com/arnorafter/jeu-f1/pull/155) fusionnée par squash. Commit de livraison sur `main` : `f22e8975863b78036ddd93f1431baa39aa7f29e2`.
+- La preuve CI avant fusion porte sur le commit code V273 `9c33fb6b30715cc18f7d042fcd6abab12a033a5a` : V86 run [52165299411](https://github.com/arnorafter/jeu-f1/actions/runs/52165299411), **512 passed, 1 skipped, 11 subtests passed**. V235 et V236 PR runs success.
+- Les workflows post-fusion main sont déclenchés sur le commit de merge : V86 run `52165603663`, V235 run `52165603668`, V236 run `52165603609`. Ils étaient queued/in progress au moment du relevé ; leur succès post-fusion n'est pas encore revendiqué.
+- La branche de référence `main` pointe sur le commit de fusion V273. Aucun déploiement Render n'est revendiqué dans cette livraison.
+- Progression globale inchangée à **76 %**, delta **+0 pt** : une capacité technique de graine manquante est intégrée, mais les autres entrées V117 bloquent toujours le lancement réel.
