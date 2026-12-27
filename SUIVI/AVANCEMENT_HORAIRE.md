@@ -4013,3 +4013,12 @@ Branche de référence : `feature/v276-race-fuel-season-launcher` ; tête contr�
 - CI ciblée finale [run 52174896891](https://github.com/arnorafter/jeu-f1/actions/runs/52174896891) : **29 tests réussis, 10 sous-tests réussis**, job success. La régression globale V86 PR [run 52174896921](https://github.com/arnorafter/jeu-f1/actions/runs/52174896921) est encore en cours à ce relevé.
 - PR [#161](https://github.com/arnorafter/jeu-f1/pull/161) ouverte en brouillon vers `feature/v288-qualifying-observed-times-ui`, non fusionnée. PR concurrente intermédiaire fermée pour éviter les doublons. Aucun changement sur `main`, aucun déploiement.
 - Progression globale maintenue à **81 %**, delta **+0 pt** : le départage chronologique et le raccordement grille sont testés, mais la simulation Q1/Q2 et le payload V117 complet restent à terminer.
+
+
+### Correctif de compatibilité V290 — 27 décembre 2026
+
+- La première régression V86 V290 a révélé deux appels historiques V286 sans horodatage : ils ne contenaient pas d'égalité et doivent rester valides. V290 exige désormais `completed_at_s` uniquement lorsqu'un groupe de meilleurs chronos identiques doit réellement être départagé (y compris deux meilleurs tours identiques du même pilote).
+- L'interface Nouvelle partie continue à demander explicitement l'instant réel d'obtention ; aucun timestamp d'encodage n'est substitué.
+- V86 PR [run 52174896921](https://github.com/arnorafter/jeu-f1/actions/runs/52174896921) : échec avec **634 passed, 1 skipped, 117 sous-tests, 2 échecs** ; les deux cas concernaient les contrats V286 historiques sans égalité. Correctif ajouté, validation globale à relancer.
+- CI ciblée V290 [run 52174896891](https://github.com/arnorafter/jeu-f1/actions/runs/52174896891) reste verte pour la tête précédente (29 tests, 10 sous-tests). Le correctif de compatibilité doit maintenant être retesté.
+- Progression globale inchangée : **81 %**, delta **+0 pt**.
