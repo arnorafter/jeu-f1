@@ -1440,3 +1440,14 @@ Commits : code `cd6a0b05e9a3fe2bb9914e61983d763ed86e634e`, test `7f6c00cc20ca943
 Une régression de test V261 avait été détectée par V86 : la nouvelle assertion supposait à tort que la session n'avait pas déjà ouvert sa fenêtre joueur au retour de `start_live_race_v261`. Le test a été rendu déterministe en ouvrant réellement la fenêtre, puis en contrôlant les deux états sous verrou. Correction du test `4e6bedc035c82984f9b10c6008ad79c83d50796c` ; run V86 `52133929470` en attente/en cours.
 
 Aucun changement aux règles sportives ou à la physique. Avancement global certifié inchangé : 76 %, delta +0 pt.
+
+## Continuité — 27 décembre 2026 — V265, graine technique de saison
+
+- Référence de développement : `main` ; branche de travail isolée : `feature/v265-season-seeds-main-integration`.
+- V264 identifie `seed` comme l’unique champ de manche auto-assignable sans inventer de règle sportive. V265 implémente ce champ avec une génération SHA-256 stable à partir de l’identité de saison et du nom officiel du GP.
+- Les graines explicitement fournies sont préservées ; les identifiants de GP inconnus et les valeurs hors contrat sont rejetés.
+- Le serveur V111 expose `POST /api/new-game/seeds`. La réponse indique les sources des valeurs, confirme l’absence de changement sportif et n’exécute aucune simulation.
+- Tests ajoutés : 6 tests unitaires et 2 tests HTTP couvrant les 18 GP, la stabilité, l’identité de saison, la conservation des valeurs explicites et les rejets.
+- PR [#153](https://github.com/arnorafter/jeu-f1/pull/153) ouverte en brouillon vers `main`. Le workflow V86 sur la tête `a5cd693f124dbd42b7e01e40914de86750967972` est en cours de vérification ; aucune réussite globale n’est revendiquée à ce stade.
+- Aucun chrono, carburant de course, nombre de tours, pneu, météo, stratégie, réglage, coefficient ou paramètre de course n’a été modifié. Aucune simulation n’a été lancée.
+- Prochaine étape : confirmer la régression V86, corriger toute régression éventuelle, puis seulement demander la revue et la fusion de la PR.
