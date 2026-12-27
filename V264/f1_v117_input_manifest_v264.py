@@ -58,8 +58,13 @@ _ROUND_FIELDS = (
     },
     {
         "key": "race_laps", "label": "Nombre de tours",
-        "status": "missing_approved_source", "source": "Format de course validé, table par circuit à intégrer",
-        "detail": "Le format autour de 70 tours est connu, mais le nombre exact par circuit n'est pas encore fourni au générateur.",
+        "status": "available", "source": "V272 — dernières courses F1 réellement disputées sur chaque tracé",
+        "detail": "Nombre de tours documenté pour chacun des 18 GP ; pour les circuits absents du calendrier récent, dernière édition réellement disputée sur le tracé.",
+    },
+    {
+        "key": "race_distance_km", "label": "Distance officielle de course (km)",
+        "status": "available", "source": "V272 — données officielles F1/FIA par édition de circuit",
+        "detail": "Distance publiée pour la dernière course réellement disputée sur ce tracé ; distincte de la longueur géométrique arrondie multipliée par les tours.",
     },
     {
         "key": "air_temp_c", "label": "Température de l'air",
