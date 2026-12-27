@@ -52,9 +52,9 @@ class ValidatedPhysicalEvidenceV229Tests(unittest.TestCase):
         ):
             with self.subTest(overrides=overrides):
                 with self.assertRaises(ValueError):
-                    ingest_approved_physical_evidence_v229([
-                        row(self.car_id, "max_speed_kmh", 340, **overrides)
-                    ])
+                    evidence = row(self.car_id, "max_speed_kmh", 340)
+                    evidence.update(overrides)
+                    ingest_approved_physical_evidence_v229([evidence])
 
     def test_rejects_placeholder_references_and_invalid_calendar_dates(self):
         for overrides in (
