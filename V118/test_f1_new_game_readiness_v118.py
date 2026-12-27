@@ -12,6 +12,7 @@ class V118NewGameReadinessTests(unittest.TestCase):
         self.assertEqual(report["driver_count"], 18)
         self.assertEqual(report["team_count"], 6)
         self.assertEqual(report["grand_prix_count"], 18)
+        self.assertEqual(report["race_distance_reference_count"], 18)
         self.assertFalse(report["ready_for_simulation"])
         self.assertFalse(report["simulation_started"])
         self.assertEqual(report["generation_policy"], "fail_closed_no_unapproved_defaults")
@@ -30,8 +31,12 @@ class V118NewGameReadinessTests(unittest.TestCase):
 
     def test_missing_and_partial_inputs_are_explicit(self):
         report = build_new_game_readiness_v118()
-        self.assertEqual(set(report["missing_categories"]),
-                         {"base_pace", "race_distance", "fuel", "incident_policy"})
+        self.assertEqual(set(report["missing_categories"]), {"incident_policy"})
+        self.assertIn("base_pace", report["partial_categories"])
+        self.assertIn("fuel", report["partial_categories"])
+        distance = next(item for item in report["checks"] if item["key"] == "race_distance")
+        self.assertEqual(distance["status"], "available")
+        self.assertIn("V272", distance["source"])
         self.assertIn("circuit_geometry", report["partial_categories"])
         self.assertIn("settings", report["partial_categories"])
         self.assertIn("tyre_strategy", report["partial_categories"])
