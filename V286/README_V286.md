@@ -1,6 +1,6 @@
 # V286 — registre des tentatives de qualification observées
 
-V286 ajoute une couche de collecte et de classement des chronos déjà observés en Q1, Q2 ou Q3.
+V286 ajoute une couche de collecte et de classement des chronos déjà observés en Q1 ou Q2.
 
 - Le roster explicite de 18 pilotes est obligatoire.
 - Une tentative doit fournir son identifiant, son pilote, son chrono et exactement trois secteurs positifs.
