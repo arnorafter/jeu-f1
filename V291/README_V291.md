@@ -1,25 +1,39 @@
 # V291 — transfert de la grille de qualification au moteur de course
 
-V291 transforme le résultat V290 en grille V187 et appelle l'orchestrateur réel
-V216. L'ordre des 18 pilotes est transmis sans tri supplémentaire dans :
-- les 18 emplacements `StartingGridV187` ;
-- `expected_car_ids` de V216 ;
-- `RaceConfigV91.starting_order`.
+V291 transforme le résultat V290 en grille V187 et appelle l'orchestrateur
+avancé V216. L'ordre des 18 pilotes est transmis sans tri supplémentaire dans
+les 18 emplacements de grille, `expected_car_ids` et
+`RaceConfigV91.starting_order`.
 
-Les positions 1–9 doivent provenir de Q2 ; les positions 10–18 doivent provenir
-de Q1. Les 18 identifiants doivent correspondre exactement aux 18 objets
-`RaceCarV91` fournis. Le résultat V216 (course, états physiques, pénalités et
-classement) est conservé dans le résultat V291.
+Les positions 1–9 proviennent de Q2 ; les positions 10–18 proviennent de Q1.
+Le module vérifie l'effectif, les positions contiguës, l'absence de doublons et
+la correspondance exacte des identifiants.
 
-V291 n'invente aucune donnée de course. Les voitures V91, la configuration
-physique, le circuit, les 17 espacements, la télémétrie de mouvement, les
-horodatages de départ et le joueur doivent être fournis explicitement.
+## Périmètre et statut
 
-**Limite restante :** V224 indique que les données physiques V161 de production
-(maximum d'accélération, freinage et vitesse) sont encore absentes. V291 peut
-raccorder une grille à V216 lorsque ces entrées validées sont disponibles, mais
-ne fabrique pas ces valeurs et ne prétend pas lancer une saison jouable depuis
-la seule saisie des chronos.
+V291/V216 est un chemin d'orchestration physique avancée et un test d'intégration
+du transfert de grille. Il n'est pas le lanceur de saison du jeu et ses entrées
+de mouvement V161 ne sont pas un préalable à l'utilisation du moteur de course
+de gestion.
 
+Le parcours de course jouable existant est distinct : V261 exécute la course
+interactive sur V101 ; V276 lance une saison complète de 18 GP à partir des
+plans explicites V117, du carburant V275 et du moteur de saison V110. Ces
+parcours utilisent les caractéristiques et potentiels statiques déjà approuvés
+(V114/V120). Ils ne consomment pas le registre d'intake V224, les preuves
+physiques V229 ni le rapport documentaire V292.
 
-Validation complémentaire : la régression générale V86 doit inclure le test de contrat HTML V111 qui vérifie la conservation de la route historique V286 ; la classification V290 est exposée séparément.
+## Gouvernance
+
+- Aucune grandeur physique réelle n'est requise pour débloquer V261/V276.
+- Aucun chiffre physique fictif n'est injecté dans V161 ou V216.
+- Les contrôles V224/V229/V292 restent des outils documentaires facultatifs,
+  sans pouvoir bloquer le parcours de gestion.
+- Les règles, notes, pondérations et coefficients validés restent inchangés.
+- Q1 et Q2 seulement ; aucune Q3.
+- Les 18 GP, y compris Hockenheim et Nürburgring, restent dans le calendrier.
+
+La validation V291 utilise des fixtures isolées pour prouver le transfert de
+grille. La saison complète V276 est testée séparément avec 18 GP et 18 pilotes
+par classement ; cette validation ne prétend pas simuler les chronos Q1/Q2
+observés d'une vraie partie.
