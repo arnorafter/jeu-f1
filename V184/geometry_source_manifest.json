@@ -1,0 +1,83 @@
+{
+  "version": "V184",
+  "status": "GEOMETRY_CANDIDATES_STAGED_TELEMETRY_ALIGNMENT_PENDING",
+  "source_repository": "https://github.com/TUMFTM/racetrack-database",
+  "source_commit": "e59595d1f3573b30d1ded6a08984935b957688e0",
+  "source_license": "GNU LGPL-3.0; complete license copied to V184/geometry_sources/TUMFTM-LICENSE.txt",
+  "source_readme": "TUMFTM states original centreline GPS points are from OpenStreetMap; centreline smoothed; track widths extracted from satellite imagery. Source data quality varies and must be checked.",
+  "candidates": [
+    {
+      "circuit": "Hockenheim",
+      "source_file": "Hockenheim.csv",
+      "upstream_path": "tracks/Hockenheim.csv",
+      "upstream_blob_sha": "8cefb7a3539bf88f4c8b699dc746145eb6854d00",
+      "points": 914,
+      "closed_length_m": 4569.201524361226,
+      "workbook_length_m": 4569.2,
+      "reference_geojson_length_m": 4574,
+      "length_error_vs_workbook_pct": 0.000033,
+      "status": "CANDIDATE_GEOMETRY_LENGTH_MATCH",
+      "source_roster": "F1, DTM"
+    },
+    {
+      "circuit": "Nürburgring",
+      "source_file": "Nuerburgring.csv",
+      "upstream_path": "tracks/Nuerburgring.csv",
+      "upstream_blob_sha": "dcf6182095f5bec0fc6478d273fc89d5b4cbc483",
+      "points": 1029,
+      "closed_length_m": 5144.105477352725,
+      "workbook_length_m": 5144.1,
+      "reference_geojson_length_m": 5148,
+      "length_error_vs_workbook_pct": 0.000106,
+      "status": "CANDIDATE_GEOMETRY_LENGTH_MATCH_LAYOUT_CONFIRMATION_REQUIRED",
+      "source_roster": "DTM (not explicitly marked F1 by upstream)"
+    },
+    {
+      "circuit": "Abu Dhabi",
+      "upstream_path": "tracks/YasMarina.csv",
+      "upstream_blob_sha": "a9971070826ea6d116d3450b261fea9d38be9956",
+      "points": 1110,
+      "closed_length_m": 5546.569516506401,
+      "workbook_length_m": 5292.7,
+      "reference_geojson_length_m": 5281,
+      "length_error_vs_workbook_pct": 4.797,
+      "status": "REJECT_PRE_2021_LAYOUT"
+    },
+    {
+      "circuit": "Zandvoort",
+      "upstream_path": "tracks/Zandvoort.csv",
+      "upstream_blob_sha": "922cf88032fccf5a1b32283df595e251467f61de",
+      "points": 864,
+      "closed_length_m": 4316.483727511826,
+      "workbook_length_m": 4255.4,
+      "reference_geojson_length_m": 4259,
+      "length_error_vs_workbook_pct": 1.436,
+      "status": "REJECT_LAYOUT_NOT_MATCHING_CURRENT_F1_CONFIGURATION"
+    },
+    {
+      "circuit": "Imola",
+      "status": "NO_TUMFTM_FILE_FOUND",
+      "next_action": "Find a current high-resolution OSM centreline or another source with a reproducible licence."
+    }
+  ],
+  "telemetry_plan": [
+    {
+      "circuit": "Hockenheim",
+      "year": 2019,
+      "event": "German Grand Prix",
+      "session": "Q"
+    },
+    {
+      "circuit": "Nürburgring",
+      "year": 2020,
+      "event": "Eifel Grand Prix",
+      "session": "Q"
+    }
+  ],
+  "governance": {
+    "game_driver_scores_used": false,
+    "pilot_seconds_calculated": false,
+    "coefficients_modified": false,
+    "qualification_characteristic_started": false
+  }
+}
