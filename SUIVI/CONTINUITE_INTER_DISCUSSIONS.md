@@ -1756,3 +1756,14 @@ Branche de référence : `feature/v276-race-fuel-season-launcher` ; tête contr�
 - Comparaison actuelle : consolidation **266 commits en avance et 19 en retard**, 92 fichiers différents ; branches divergentes. Ne pas fusionner directement et ne pas déclarer Render à jour. Réconcilier d'abord les 19 commits de retard et vérifier les conflits.
 - Dernier run V86 complet sur le dernier changement de code : [52143698374](https://github.com/arnorafter/jeu-f1/actions/runs/52143698374), **627 passed, 1 skipped, 117 sous-tests passed**. Les deux commits suivants ne touchent qu'aux fichiers de suivi.
 - Aucun merge de la branche de consolidation vers `main` n'a été effectué pendant ce cycle.
+
+
+## Continuité V288 — saisie des chronos observés Q1/Q2 — 27 décembre 2026
+
+- Branche additive : `feature/v288-qualifying-observed-times-ui`, créée depuis `feature/v276-race-fuel-season-launcher`. Ne pas confondre avec la branche distincte V274 UI vers main ; aucune fusion vers `main` n'est effectuée.
+- L'écran Nouvelle partie possède désormais un panneau de saisie des temps observés Q1/Q2. Le joueur choisit un pilote du roster V53 et saisit trois secteurs strictement positifs. Le chrono est la somme des trois secteurs et est envoyé à l'API V286 existante.
+- Le tableau restitue les 18 pilotes, le meilleur tour observé par pilote et les secteurs associés. Aucun temps n'est généré ; les pilotes sans tentative restent sans position. Aucun nombre de tentatives autorisées, règle d'élimination ou ordre de grille n'est défini par V288.
+- Les tentatives sont conservées séparément pour Q1 et Q2 dans une clé locale propre à la saison et dans le brouillon, puis restaurées après rechargement. Le changement de nom de saison efface les tentatives de la saison précédente.
+- Modifications : `V113/new_game.html`, test HTTP `V111/test_f1_web_service_v111.py`, README `V286/README_V286.md`. PR #157 en brouillon vers la branche de consolidation, non fusionnée.
+- CI V286 dédiée : success (6 tests, 10 sous-tests). V235/V236 PR : success. V86 globale push/PR en cours sur le dernier code `ce9d453e7edcda98d8dc93` (vérifier le SHA complet et les runs avant clôture).
+- La chaîne Q1/Q2 reste incomplète tant que les tours ne sont pas simulés et les règles sportives manquantes validées. Le cap global demeure 81 %, delta +0 pt.
