@@ -527,6 +527,9 @@ class V111WebServiceTests(unittest.TestCase):
         self.assertIn('existing_seeds:savedDraft.seasonName===seasonName&&savedDraft.roundSeeds', html)
         self.assertIn('Prévisualiser les 18 graines', html)
         self.assertIn('Aucune simulation lancée.', html)
+        self.assertIn("observed_race_laps_median", html)
+        self.assertIn("Repère historique 2024", html)
+        self.assertIn("ne fixe pas le nombre de tours du jeu", html)
 
 
 if __name__ == "__main__":
