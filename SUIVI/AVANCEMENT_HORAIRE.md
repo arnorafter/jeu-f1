@@ -3,13 +3,13 @@
 Dernier relevé vérifié : **27 décembre 2026 — V180.1/V183.1/V185.3, V86 : 561 tests réussis**  
 Branche de travail : `feature/v265-season-seeds-main-integration` · PR #153 brouillon ; `main` inchangée.
 
-**État au 26/12/2026 :** tâche 55 terminée ; tâche 54 toujours partielle mais renforcée par V187/V207–V212/V214–V218. V216 relie la formation physique V91, les états V215, le contrôle V212/V214, le départ V210 et le classement V211/V95. V217 conserve les incidents explicitement observés sans inventer leur fréquence ni leurs conséquences ; V218 les rattache à la course complète sans modifier les pénalités ni le classement. Limites restantes : pas de couplage causal V91/V161 à chaque pas de temps, ni de politique validée pour les incidents de départ. La tâche 56 existante reste gelée jusqu'à la clôture de la tâche 54. Cumul : **81 %** · delta de la livraison V185 : **+5 pt**.
+**État au 27/12/2026 :** tâche 55 terminée ; tâche 54 toujours partielle mais renforcée par V187/V207–V212/V214–V218. V216 relie la formation physique V91, les états V215, le contrôle V212/V214, le départ V210 et le classement V211/V95. V217 conserve les incidents explicitement observés sans inventer leur fréquence ni leurs conséquences ; V218 les rattache à la course complète sans modifier les pénalités ni le classement. Limites restantes : pas de couplage causal V91/V161 à chaque pas de temps, ni de politique validée pour les incidents de départ. La tâche 56 existante reste gelée jusqu'à la clôture de la tâche 54. Cumul : **81 %** · delta de la livraison V185 : **+5 pt**.
 
 ## Avancement global
 
 **81 % réalisés** — delta du cycle actuel : **+5 points** (livraison majeure du mapping dense multi-circuit ; revue de calibration encore ouverte).
 
-`🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩░░░░░░`  
+`🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩░░░░░`  
 Vert = réalisé (#00D65A) · Bleu = en cours (#008CFF) · Jaune = à faire (#FFE600) · Orange = difficulté (#FF7900) · Rose = critique (#FF35A8).
 
 La progression passe à 81 % après livraison vérifiée du mapping dense V185 sur 10 circuits, 60 tours et 740 portions. La calibration de production reste conditionnée à la revue des projections et des profils par portion.
@@ -39,6 +39,7 @@ V185 reste une mesure de recherche. Prochaine étape : examiner les projections 
 | Date/heure | Avancement | Delta | Livrable / preuve |
 |---|---:|---:|---|
 | 20/12/2026 13h35 | 66 % | +0 pt | V98, 74/74 tests, [commit](https://github.com/arnorafter/jeu-f1/commit/528cf584c9f95bd82d686f9da341192fbbd57458) |
+| 27/12/2026 21h17 | 81 % | +5 pt | V180.1–V185 : 10 circuits, 60 tours, 740 portions ; V86 561 tests, [run](https://github.com/arnorafter/jeu-f1/actions/runs/52172542233) |
 
 Les relevés suivants doivent être ajoutés à la fin de ce tableau sans supprimer les entrées historiques.
 
