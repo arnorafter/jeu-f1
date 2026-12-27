@@ -46,6 +46,17 @@ class V284QualifyingSectorTimingTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 distribute_lap_delta_v284(bad, -0.1)
 
+    def test_only_official_session_labels_are_accepted(self):
+        for session in ("EL1", "EL2", "EL3", "Q1", "Q2", "RACE"):
+            with self.subTest(session=session):
+                result = build_session_sector_timing_v284(
+                    session, (20.0, 40.0, 20.0), 90 if session in ("Q1", "Q2") else None
+                )
+                self.assertEqual(result["session"], session)
+        for session in ("OTHER", "FP1"):
+            with self.subTest(session=session), self.assertRaises(ValueError):
+                build_session_sector_timing_v284(session, (20.0, 40.0, 20.0), 90)
+
     def test_invalid_notes_are_rejected(self):
         for bad in (59, 101, 75.0, True):
             with self.assertRaises(ValueError):
