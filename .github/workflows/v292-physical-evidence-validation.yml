@@ -1,0 +1,52 @@
+name: V292 physical evidence intake validation
+on:
+  pull_request:
+    paths:
+      - "V228/**"
+      - "V229/**"
+      - "V292/**"
+      - "V114/**"
+      - "V120/**"
+      - "F1_Race_Physics_V57_research_package.zip"
+      - ".github/workflows/v292-physical-evidence-validation.yml"
+  push:
+    paths:
+      - "V228/**"
+      - "V229/**"
+      - "V292/**"
+      - "V114/**"
+      - "V120/**"
+      - "F1_Race_Physics_V57_research_package.zip"
+      - ".github/workflows/v292-physical-evidence-validation.yml"
+  workflow_dispatch:
+jobs:
+  physical-evidence:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Restore authoritative historical roster
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+          archive = Path("F1_Race_Physics_V57_research_package.zip")
+          with ZipFile(archive) as source:
+              bad = source.testzip()
+              if bad:
+                  raise SystemExit(f"Corrupt archive member: {bad}")
+              matches = [name for name in source.namelist()
+                         if Path(name).name == "V53_official_driver_roster.csv"]
+              if len(matches) != 1:
+                  raise SystemExit("Expected exactly one authoritative V53 roster")
+              Path("V91").mkdir(exist_ok=True)
+              Path("V91/V53_official_driver_roster.csv").write_bytes(
+                  source.read(matches[0])
+              )
+          PY
+      - name: Install test runner
+        run: python -m pip install pytest
+      - name: Validate evidence intake and 18-car register
+        run: python -m pytest -q V229/test_f1_validated_physical_evidence_v229.py V224/test_f1_vehicle_input_contract_v224.py
