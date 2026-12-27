@@ -13,7 +13,7 @@ def row(car_id, field, value, **overrides):
     data = {
         "car_id": car_id, "field": field, "value": value, "unit": UNITS[field],
         "source_kind": "manufacturer_specification",
-        "source_reference": "https://example.invalid/technical-document",
+        "source_reference": "FIA technical document ID FIA-2026-001, section 3",
         "source_date": "2026-12-01", "approval_status": "approved",
     }
     data.update(overrides)
@@ -52,9 +52,41 @@ class ValidatedPhysicalEvidenceV229Tests(unittest.TestCase):
         ):
             with self.subTest(overrides=overrides):
                 with self.assertRaises(ValueError):
-                    ingest_approved_physical_evidence_v229([
-                        row(self.car_id, "max_speed_kmh", 340, **overrides)
-                    ])
+                    evidence = row(self.car_id, "max_speed_kmh", 340)
+                    evidence.update(overrides)
+                    ingest_approved_physical_evidence_v229([evidence])
+
+    def test_rejects_placeholder_references_and_invalid_calendar_dates(self):
+        for overrides in (
+            {"source_reference": "TBD"},
+            {"source_reference": "https://example.invalid/technical-document"},
+            {"source_date": "2026-02-30"},
+            {"source_date": "2026-1-01"},
+        ):
+            with self.subTest(overrides=overrides):
+                with self.assertRaises(ValueError):
+                    evidence = row(self.car_id, "max_speed_kmh", 340)
+                    evidence.update(overrides)
+                    ingest_approved_physical_evidence_v229([evidence])
+
+    def test_rejects_non_scalar_identity_and_source_metadata(self):
+        for overrides in (
+            {"car_id": ["not", "scalar"]},
+            {"field": ["max_speed_kmh"]},
+            {"source_kind": ["manufacturer_specification"]},
+        ):
+            with self.subTest(overrides=overrides):
+                evidence = row(self.car_id, "max_speed_kmh", 340)
+                evidence.update(overrides)
+                with self.assertRaises(ValueError):
+                    ingest_approved_physical_evidence_v229([evidence])
+
+    def test_rejects_non_http_url_reference(self):
+        with self.assertRaises(ValueError):
+            ingest_approved_physical_evidence_v229([
+                row(self.car_id, "max_speed_kmh", 340,
+                    source_reference="file:///tmp/technical-document")
+            ])
 
     def test_rejects_bool_nan_out_of_range_and_unknown_car(self):
         for value in (True, float("nan"), 999):

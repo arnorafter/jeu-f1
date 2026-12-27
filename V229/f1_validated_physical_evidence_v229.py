@@ -6,6 +6,8 @@ This module validates data; it does not estimate or manufacture car physics.
 from __future__ import annotations
 
 from copy import deepcopy
+from datetime import date
+from urllib.parse import urlsplit
 from math import isfinite
 from typing import Any, Mapping, Sequence
 
@@ -57,10 +59,13 @@ def _validate_evidence_row(row: Mapping[str, Any], known_ids: set[str]) -> None:
                 "source_reference", "source_date", "approval_status"}
     if not isinstance(row, Mapping) or set(row) != required:
         raise ValueError("V229 evidence row must contain exactly the required fields")
-    if row["car_id"] not in known_ids:
-        raise ValueError(f"V229 unknown official car: {row['car_id']!r}")
+    car_id = row["car_id"]
+    if not isinstance(car_id, str) or not car_id.strip():
+        raise ValueError("V229 car_id must be a non-empty scalar string")
+    if car_id not in known_ids:
+        raise ValueError(f"V229 unknown official car: {car_id!r}")
     field = row["field"]
-    if field not in ALL_PHYSICAL_FIELDS:
+    if not isinstance(field, str) or field not in ALL_PHYSICAL_FIELDS:
         raise ValueError(f"V229 unsupported physical field: {field!r}")
     if row["unit"] != UNITS[field]:
         raise ValueError(f"V229 wrong unit for {field}; expected {UNITS[field]}")
@@ -70,12 +75,32 @@ def _validate_evidence_row(row: Mapping[str, Any], known_ids: set[str]) -> None:
     low, high = BOUNDS[field]
     if not low <= float(value) <= high:
         raise ValueError(f"V229 {field} outside conservative intake bounds [{low}, {high}]")
-    if row["source_kind"] not in APPROVED_SOURCE_KINDS:
+    source_kind = row["source_kind"]
+    if not isinstance(source_kind, str) or source_kind not in APPROVED_SOURCE_KINDS:
         raise ValueError("V229 source kind is not an approved technical evidence category")
-    if not isinstance(row["source_reference"], str) or not row["source_reference"].strip():
+    reference = row["source_reference"]
+    if not isinstance(reference, str) or not reference.strip():
         raise ValueError("V229 source reference is required")
-    if not isinstance(row["source_date"], str) or len(row["source_date"]) != 10:
-        raise ValueError("V229 source date must use YYYY-MM-DD")
+    reference = reference.strip()
+    if reference.casefold() in {"tbd", "unknown", "placeholder", "test", "n/a"}:
+        raise ValueError("V229 source reference cannot be a placeholder")
+    if "://" in reference:
+        parsed = urlsplit(reference)
+        host = (parsed.hostname or "").casefold()
+        reserved_hosts = {"example.com", "example.org", "example.net", "example.invalid", "localhost"}
+        if (parsed.scheme not in {"http", "https"} or not host
+                or host in reserved_hosts or host.endswith(".example")
+                or host.endswith(".invalid")):
+            raise ValueError("V229 source URL must identify a non-placeholder HTTP(S) source")
+    source_date = row["source_date"]
+    if not isinstance(source_date, str):
+        raise ValueError("V229 source date must use a real YYYY-MM-DD calendar date")
+    try:
+        parsed_date = date.fromisoformat(source_date)
+    except ValueError:
+        raise ValueError("V229 source date must use a real YYYY-MM-DD calendar date") from None
+    if parsed_date.isoformat() != source_date:
+        raise ValueError("V229 source date must use canonical YYYY-MM-DD format")
     if row["approval_status"] != "approved":
         raise ValueError("V229 physical values require explicit approved status")
 

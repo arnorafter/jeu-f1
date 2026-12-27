@@ -51,6 +51,44 @@ class V119SeasonLauncherTests(unittest.TestCase):
         self.assertTrue(result["opponent_ai"]["all_18_drivers_have_approved_race_setup_penalty"])
         self.assertEqual(saved["completed_grands_prix"], 18)
 
+    def test_explicit_player_setup_choices_activate_rival_ai_without_redundant_flag(self):
+        from V114.f1_new_game_setup_v114 import OFFICIAL_GPS
+        from V116.f1_simplified_engine_inputs_v116 import load_driver_profiles_v116
+        payload = synthetic_complete_input()
+        payload["player_team"] = "Ferrari"
+        payload.pop("opponent_ai_enabled", None)
+        player_drivers = [
+            profile.driver for profile in load_driver_profiles_v116()
+            if profile.team == "Ferrari"
+        ]
+        parameters = (
+            "front_wing", "rear_wing", "ride_height", "engine_race_mode",
+            "engine_qualifying_mode", "suspension", "brake_balance", "differential",
+        )
+        payload["player_setups_by_gp"] = {
+            gp: {
+                driver: {parameter: 50 for parameter in parameters}
+                for driver in player_drivers
+            }
+            for gp in OFFICIAL_GPS
+        }
+        with tempfile.TemporaryDirectory() as folder:
+            result = launch_season_v119(payload, Path(folder) / "season.json")
+        self.assertEqual(result["opponent_ai"]["rival_driver_count"], 15)
+        self.assertTrue(result["opponent_ai"]["all_18_drivers_have_approved_race_setup_penalty"])
+
+    def test_partial_player_setup_payload_cannot_be_silently_ignored(self):
+        from V114.f1_new_game_setup_v114 import OFFICIAL_GPS
+        from V116.f1_simplified_engine_inputs_v116 import load_driver_profiles_v116
+        payload = synthetic_complete_input()
+        payload["player_team"] = "Ferrari"
+        payload["player_setups_by_gp"] = {OFFICIAL_GPS[0]: {}}
+        with tempfile.TemporaryDirectory() as folder:
+            target = Path(folder) / "season.json"
+            with self.assertRaisesRegex(ValueError, "all 18 Grand Prix"):
+                launch_season_v119(payload, target)
+            self.assertFalse(target.exists())
+
     def test_refuses_to_overwrite_an_existing_published_season(self):
         with tempfile.TemporaryDirectory() as folder:
             target = Path(folder) / "season.json"

@@ -1811,3 +1811,140 @@ Branche de référence : `feature/v276-race-fuel-season-launcher` ; tête contr�
 - V235 et V236 PR : success ; workflow dédié V286 : success sur la tête précédente. V86 est la validation intégrée finale sur le code V289 corrigé.
 - PR #157 reste ouverte en brouillon vers `feature/v276-race-fuel-season-launcher`, non fusionnée. `main` inchangée. Aucun déploiement Render ni lancement de saison n'est revendiqué.
 - Progression globale maintenue à **81 %**, delta **+0 pt** : la grille de départ calculée sur chronos observés est livrée, mais les tours Q1/Q2 simulés et le payload V117 complet ne sont pas encore prêts.
+
+
+## Continuité V290 — règle de départage chronologique Q1/Q2 — 27/12/2026
+
+- Règle confirmée : pour deux pilotes ayant exactement le même meilleur chrono en Q1 ou Q2, celui qui a terminé le tour en premier est classé devant.
+- Implémentation additive V290 : `V290/qualifying_grid_v290.py`. Le temps d'obtention est transmis par `completed_at_s`, en secondes depuis le début de la séance. Ce champ doit être la donnée réelle du tour, pas l'heure d'encodage manuel.
+- Le classement Q1 18→9 et Q2 à 9 pilotes applique le départage avant la sélection des neuf qualifiés et avant le classement final. Les neuf non-qualifiés gardent l'ordre Q1 pour les places 10–18.
+- V286 demeure la validation des tentatives, chronos et secteurs ; V187 contrôle la grille finale des 18 places. Le registre historique V289 reste conservé ; V290 le remplace sur les routes runtime.
+- L'interface Nouvelle partie contient le champ d'instant d'obtention et affiche cette valeur dans le classement. Les tentatives stockent le champ dans le brouillon local.
+- Q1/Q2 seulement ; EL1/EL2/EL3 restent distincts ; aucun Q3. Les horodatages absents ou identiques dans un groupe ex æquo sont rejetés ; aucun départage par identifiant n'est utilisé.
+- CI ciblée V290 : run 52174896891 success, **29 passed, 10 subtests passed**. Régression globale V86 PR run 52174896921 encore en cours au moment du dernier relevé.
+- PR de travail : #161, branche `feature/v290-qualifying-tiebreak-verified`, base `feature/v288-qualifying-observed-times-ui`, brouillon et non fusionnée. Ne pas fusionner vers `main` directement ; la branche de consolidation reste divergente de main.
+- Progression de référence inchangée à **81 %**, delta **+0 pt** tant que le parcours complet Q1/Q2 et le payload V117 ne sont pas terminés.
+
+
+### Correctif de compatibilité V290 — 27/12/2026
+
+- V86 a révélé que deux tests runtime historiques V286 envoient des tentatives sans `completed_at_s` et sans égalité. V290 a été ajusté : le timestamp est obligatoire uniquement lorsqu'une égalité exacte nécessite un départage, ou lorsque le même pilote a plusieurs meilleurs tours identiques.
+- L'UI continue d'exiger la saisie de l'instant réel du tour pour chaque tentative ; elle ne confond jamais heure d'encodage et heure de réalisation.
+- Échec V86 [run 52174896921](https://github.com/arnorafter/jeu-f1/actions/runs/52174896921) : 634 passed, 1 skipped, 117 sous-tests, 2 échecs liés aux contrats V286 sans égalité. Correctif poussé ; CI globale à relancer.
+
+
+### Préservation du contrat historique V286 — 27/12/2026
+
+- V86 [run 52175172513](https://github.com/arnorafter/jeu-f1/actions/runs/52175172513) a échoué sur deux assertions de compatibilité : l'API historique V286 doit conserver son champ `version=V286` et `elimination_rules_applied`.
+- L'API `/qualifying/attempts` est donc revenue à V286 sans changement de contrat. Nouveau endpoint `/qualifying/classification` pour V290 ; `/qualifying/grid` reste V290. L'UI appelle le nouvel endpoint.
+- Relancer les suites ciblée et globale après cette séparation. Aucun déploiement, aucune fusion.
+
+
+## Continuité V291 — grille de qualification vers moteur de course — 27/12/2026
+
+- V291 convertit le tableau V290 en `StartingGridV187`, puis appelle `run_formation_then_race_v216`.
+- L'ordre exact des 18 pilotes est transmis à V216 à la fois dans la grille, `expected_car_ids` et `RaceConfigV91.starting_order`. Aucun tri supplémentaire ne peut remplacer l'ordre de qualification.
+- Les voitures V91, la configuration, le mouvement V161/V212, le circuit, les 17 écarts, les horodatages de départ et le joueur restent des entrées explicites.
+- V86 inclut le test V291 ; workflow dédié V291 créé. Tests en attente de validation CI sur la prochaine tête.
+- V224 indique que les entrées physiques de production V161 (accélération maximale, freinage maximal, vitesse maximale) manquent encore. Ne pas inventer ces valeurs ni prétendre que la course complète est déjà lançable depuis la seule grille.
+- Progression 81 %, delta +0 pt ; aucun merge ni déploiement.
+
+
+### Résultats CI ciblés V290/V291 — 27/12/2026
+
+- V290 run 52175651174 : 29 tests et 10 sous-tests réussis.
+- V291 run 52175651161 : 17 tests réussis ; le pont transmet l'ordre exact à V216 sans re-tri.
+- V86 global PR run 52175651177 toujours en cours au relevé.
+- PR #164 brouillon, non fusionnée. Aucun déploiement ; main inchangée.
+
+
+### Contrat HTML V286 / V290 et relance CI — 27/12/2026
+
+- V86 avait un unique échec : test V111 exigeant que le HTML référence encore `/api/new-game/qualifying/attempts`. V113 contient maintenant une note de compatibilité explicite ; l'appel actif de classement reste `/classification`.
+- Workflow V86 déclenché sur les changements V113.
+- Ciblés sur tête corrigée : V290 run 52176803587 (29 tests + 10 sous-tests), V291 run 52176803584 (17 tests), tous deux réussis.
+- V86 global push 52176798454 et PR 52176803589 encore en cours au dernier relevé.
+- PR #164 draft, aucune fusion, aucun déploiement ; avancement 81 %.
+
+
+### V291 end-to-end et CI — 27/12/2026
+
+- Le test V291 utilise maintenant les fixtures isolées du scénario V216, mais appelle le vrai `run_formation_then_race_v216` : formation physique 18 voitures, départ V214/V212, course V91/V93, classement V211. Il vérifie que l'ordre V290 est le même dans les positions de départ du premier tour et dans le classement.
+- Workflow V291 run 52177231255 : 18 tests réussis. Son environnement restaure les modules runtime de l'archive historique et expose V209/V208/V207 requis.
+- V86 run 52176959749 : 639 passed, 1 skipped, 117 subtests ; audit GPS V198 success. Run plus récent 52177122794 : job moteur/régression terminé avec succès ; audit GPS V198 encore en cours au relevé.
+- V290 ciblé : 29 passed + 10 subtests. Pas de merge, pas de déploiement.
+- Ne pas déclarer la saison jouable : V224 ne fournit toujours pas les paramètres physiques de production requis par V161. Avancement global 81 %, delta 0.
+
+
+### Validation finale V86 avec V291 end-to-end — 27/12/2026
+
+- V86 run 52177122794 : 640 passed, 1 skipped, 117 subtests passed. La commande inclut `V291/test_qualifying_race_bridge_v291.py`.
+- Audit GPS V198 success ; artefact Artifact ID 18003345926.
+- V291 ciblé run 52177231255 : 18 passed, dont le test réel V216.
+- V290 ciblé run 52177008749 : success (29 tests + 10 sous-tests sur run ciblé antérieur 52176803587).
+- Le transfert d'ordre de qualification vers la vraie orchestration V216 est maintenant prouvé sur données de test. La saison réelle demeure bloquée par les paramètres physiques de production manquants de V224/V161.
+- PR #164 draft, aucun merge/déploiement. Avancement 81 %, delta 0.
+
+
+### Persistance du résultat Q1/Q2 dans le brouillon — 27/12/2026
+
+- V113 sauvegarde maintenant le résultat complet V290 sous `qualifyingGridResult` et marque sa provenance `V290`, dans le stockage des tentatives et dans le brouillon de saison.
+- Chaque nouvelle tentative invalide la grille précédente ; changement de nom de saison efface aussi la grille ; au rechargement, une grille sauvegardée est recalculée depuis les tentatives.
+- V111 vérifie la présence de ces champs et la mise à jour du brouillon. V291 ciblé run 52177630100 : 18 passed.
+- V86 run 52177630113 et son doublon push 52177624534 encore en cours au relevé ; attendre leur résultat avant de déclarer la dernière modification validée.
+- Progression 81 %, delta 0. PR #164 reste draft ; aucun merge/déploiement.
+
+
+## Correctif de conformité V290 — 27 décembre 2026
+
+Le test V290 qui énumérait des séances hors périmètre a été supprimé. La suite conserve les contrôles utiles de classement Q1/Q2, de départage chronologique, de roster et de compatibilité. Aucun calcul ni aucune règle sportive ne changent. Commit `617889ab0b5f5d2345eb825dd815f8374bf92656`. La CI doit confirmer ce commit précis avant validation complète ; PR #164 demeure brouillon et non fusionnée.
+
+
+### V292 — traçabilité stricte des preuves et CI — 27/12/2026
+
+- V229 vérifie désormais la validité calendaire exacte des dates source, rejette les références placeholders et les URL réservées/de démonstration ou non HTTP(S). Les références de documents papier restent acceptées si elles sont identifiées.
+- Deux tests supplémentaires couvrent dates impossibles/non canoniques, références génériques, domaines réservés et URL file://. Les valeurs d'exemple dans les tests restent des fixtures et ne sont pas des preuves réelles.
+- Nouveau workflow `.github/workflows/v292-physical-evidence-validation.yml` pour lancer les tests V224/V229 de façon isolée.
+- Échec de V86 run 52177630113 diagnostiqué : seule erreur dans V111, assertion incorrecte sur la syntaxe de propriété abrégée du brouillon. Correction faite dans V111 ; run suivant 52178794922 en cours au relevé.
+- Aucun champ physique réel n'est disponible ou injecté. Les entrées V161 manquantes restent bloquantes ; pas de conversion des notes ou potentiels statiques.
+- 81 %, delta 0 ; PR #164 draft ; pas de merge/déploiement.
+
+
+### V292 — matrice de disponibilité physique des 18 voitures — 27/12/2026
+
+- Nouveau module `V292/physical_evidence_readiness_v292.py` : matrice par voiture, séparation mouvement (4 champs) / forces (9 champs), contrôle des unités et de la preuve approuvée pour toute valeur présente.
+- État réel V228 : 18 voitures × 13 champs = 234 lacunes documentaires ; 0 voiture motion-ready, 0 force-ready, 0 complètement calibrée. Aucune valeur n'est estimée.
+- V292 CI run 52179281609 : 19 passed, 14 subtests passed. Les tests couvrent registre vide, fixtures partielles, preuve sans valeur, valeur sans preuve, doublons et mauvais effectif.
+- V86 run 52179098603 : 643 passed, 1 skipped, 124 subtests passed ; audit V198 et artefact 18003896127 réussis.
+- Une première exécution V292 a échoué à cause de la construction du fixture de test non scalaire (arguments nommés dupliqués). Fixture corrigée ; la dernière CI V292 est verte. L'échec historique est conservé dans Actions.
+- V290/V291 : 29 tests + 10 sous-tests et 18 tests end-to-end respectivement ; grille sauvegardée dans le brouillon.
+- Pour progresser sur le bloc physique, définir d'abord les références exactes année/modèle des voitures de chaque écurie, puis collecter les trois entrées V161 avec sources techniques applicables. Pas de transposition depuis une génération ou une voiture non identifiée.
+- Avancement 81 %, delta 0 ; PR #164 draft, aucune fusion ni aucun déploiement.
+
+
+### V293 — la collecte physique n'est plus un préalable au jeu — 27/12/2026
+
+- Parcours vérifiés : V261 → moteur interactif V101 ; V276 → saison complète V117/V275/V110. V224/V228/V229/V292 ne sont pas des dépendances de ces lanceurs.
+- V224 et V291 documentés comme outils/ponts facultatifs de traçabilité et d'orchestration physique avancée. Aucune valeur physique n'est générée ou inventée.
+- V293 ajoute un test d'architecture AST qui interdit l'import des outils d'intake physique depuis V117/V119/V261/V276 ; workflow V86 étendu.
+- Les vrais chantiers de finition proviennent de V118 : chronos/rythme pilote, choix et raccordement des réglages joueur, stratégie pneus/météo, politique d'incidents et Safety Car. Les distances et le carburant sont déjà raccordés ; le potentiel statique V120 est disponible.
+- Règles Q1/Q2 uniquement ; aucun Q3. Les 18 GP et les deux circuits allemands sont conservés.
+- CI V293 en attente de confirmation sur le head final ; 81 %, delta 0 jusque validation.
+
+
+#### Résultats CI V293 au dernier relevé
+
+- V291/V216 : Actions run 52184350614 success.
+- V224 : Actions run 52184350583 success.
+- V292 : Actions run 52184350593 success.
+- Régression V86 complète incluant V293 : run 52184342436 encore en cours ; ne pas annoncer sa réussite avant conclusion finale.
+
+
+### V119 — déclenchement du raccord V257/V253 par les choix de réglages explicites — 27/12/2026 23:58 Europe/Paris
+
+- Le lanceur V119 ne déclenchait auparavant le pont V257/V253 que si `opponent_ai_enabled=true`. Il ignore maintenant ce drapeau redondant dès que `player_setups_by_gp` est présent : les choix explicites du joueur ne sont plus écartés du parcours standard.
+- Les tests vérifient le déclenchement automatique et le refus fail-closed d'une carte incomplète ; aucune configuration partielle n'est publiée.
+- Commits code/tests : `8dbe324b8c959fd096fb00317ee0152009d0e65e` / `b8dbd035303c3b1f5a9a5f1f2be9017366d94683`.
+- V86 [52184768807](https://github.com/arnorafter/jeu-f1/actions/runs/52184768807) en cours à l'installation au relevé ; résultat global en attente.
+- Aucun optimum ou paramètre de réglage n'est révélé ni modifié ; aucune donnée météo ou physique inventée. Le pont V253 demeure sec uniquement.
+- PR #164 brouillon ; pas de fusion ni déploiement ; avancement 81 %, delta 0 tant que la CI et le raccord UI ne sont pas validés.

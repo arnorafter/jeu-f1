@@ -105,12 +105,13 @@ class V111WebServiceTests(unittest.TestCase):
     def test_qualifying_grid_endpoint_builds_18_positions_from_q1_and_q2(self):
         with urlopen(self.base + "/api/new-game/roster") as response:
             roster = json.load(response)["drivers"]
-        def attempt(attempt_id, driver, lap):
+        def attempt(attempt_id, driver, lap, completed):
             return {"attempt_id": attempt_id, "driver_id": driver,
-                    "lap_time_s": lap, "sector_times_s": [20.0, 40.0, lap - 60.0]}
-        q1 = [attempt(f"q1-{i}", row["driver"], 80.0 + i / 10)
+                    "lap_time_s": lap, "sector_times_s": [20.0, 40.0, lap - 60.0],
+                    "completed_at_s": completed}
+        q1 = [attempt(f"q1-{i}", row["driver"], 80.0 + i / 10, 100.0 + i)
               for i, row in enumerate(roster)]
-        q2 = [attempt(f"q2-{i}", roster[i]["driver"], 78.0 + i / 100)
+        q2 = [attempt(f"q2-{i}", roster[i]["driver"], 78.0 + i / 100, 200.0 + i)
               for i in range(9)]
         request = Request(
             self.base + "/api/new-game/qualifying/grid",
@@ -120,7 +121,7 @@ class V111WebServiceTests(unittest.TestCase):
         )
         with urlopen(request) as response:
             result = json.load(response)
-        self.assertEqual(result["version"], "V289")
+        self.assertEqual(result["version"], "V290")
         self.assertEqual(result["grid_driver_count"], 18)
         self.assertEqual([row["position"] for row in result["grid"]], list(range(1, 19)))
         self.assertTrue(all(row["source_session"] == "Q2" for row in result["grid"][:9]))
@@ -130,12 +131,13 @@ class V111WebServiceTests(unittest.TestCase):
     def test_qualifying_grid_endpoint_refuses_incomplete_observed_sessions(self):
         with urlopen(self.base + "/api/new-game/roster") as response:
             roster = json.load(response)["drivers"]
-        def attempt(attempt_id, driver, lap):
+        def attempt(attempt_id, driver, lap, completed):
             return {"attempt_id": attempt_id, "driver_id": driver,
-                    "lap_time_s": lap, "sector_times_s": [20.0, 40.0, lap - 60.0]}
-        q1 = [attempt(f"q1-{i}", row["driver"], 80.0 + i / 10)
+                    "lap_time_s": lap, "sector_times_s": [20.0, 40.0, lap - 60.0],
+                    "completed_at_s": completed}
+        q1 = [attempt(f"q1-{i}", row["driver"], 80.0 + i / 10, 100.0 + i)
               for i, row in enumerate(roster[:-1])]
-        q2 = [attempt(f"q2-{i}", roster[i]["driver"], 78.0 + i / 100)
+        q2 = [attempt(f"q2-{i}", roster[i]["driver"], 78.0 + i / 100, 200.0 + i)
               for i in range(9)]
         request = Request(
             self.base + "/api/new-game/qualifying/grid",
@@ -159,12 +161,18 @@ class V111WebServiceTests(unittest.TestCase):
             self.assertIn('id="v117ManifestPanel"', html)
             self.assertIn('id="qualifyingAttemptsPanel"', html)
             self.assertIn('id="qualifyingSession"', html)
+            self.assertIn('id="qualifyingCompletedAt"', html)
+            self.assertIn("À chrono égal, le pilote ayant terminé son tour le premier est classé devant.", html)
             self.assertIn('<option value="Q1">Q1</option><option value="Q2">Q2</option>', html)
             self.assertIn('fetch("./api/new-game/qualifying/attempts"', html)
+            self.assertIn('fetch("./api/new-game/qualifying/classification"', html)
             self.assertIn('id="calculateQualifyingGrid"', html)
             self.assertIn('id="qualifyingGrid"', html)
             self.assertIn('fetch("./api/new-game/qualifying/grid"', html)
             self.assertIn("qualifyingAttempts:qualifyingAttemptsBySession", html)
+            self.assertIn("qualifyingGridResult,qualifyingGridSource:qualifyingGridResult?", html)
+            self.assertIn("qualifyingGridSource:qualifyingGridResult?\"V290\":null", html)
+            self.assertIn("savedDraft.qualifyingGridResult=result", html)
             self.assertIn("saved.qualifyingAttempts", html)
             self.assertIn("localStorage.setItem(qualifyingStorageKey", html)
             self.assertIn("storedQualifying.attempts", html)
