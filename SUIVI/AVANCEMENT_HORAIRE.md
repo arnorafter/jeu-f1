@@ -3765,3 +3765,13 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Extension des tests : lancement d'une saison complète avec les cinq équipes IA rivales activées, et vérification de la présence des 15 pilotes IA + 3 pilotes humains sur les 18 GP.
 - Ajout d'une vérification de physique réelle : les pertes de carburant enregistrées par V91 sur deux tours sont comparées au calcul prévu pour les modes moteur effectivement planifiés.
 - Nouvelle CI déclenchée après ces tests complémentaires ; validation en attente.
+
+
+## V283 — correction de précision du test carburant — 27 décembre 2026, 13h42 Europe/Paris
+
+- Vérification du dépôt réel `arnorafter/jeu-f1` : branche principale `main` toujours au commit `15bdc4fe950050c7b6a9a05c01a831fa513533d3`. PR #141 ouverte et non fusionnée.
+- Analyse des logs V86 #52073796044 : 554 réussis, 1 ignoré, 35 sous-tests, 1 échec uniquement dû à une assertion à 8 décimales sur un registre qui restitue 6 décimales (écart 0.000000465 kg).
+- Correction ciblée dans `V275/test_race_fuel_season_integration_v275.py` : précision d'assertion ramenée à 6 décimales. Aucun code de production ni paramètre sportif modifié.
+- Commit publié sur la branche de PR #141 : `46459891e88ed009a1906825e0bd057162e7e213`. Documentation V283 ajoutée et continuité/suivi complétés en append-only.
+- CI V86 run [52110260277](https://github.com/arnorafter/jeu-f1/actions/runs/52110260277) : queued au dernier contrôle. Aucun succès anticipé ; vérifier la conclusion avant de considérer V283 validé.
+- Aucun merge, déploiement, service payant, facturation ou dépense. Progression globale inchangée jusqu'à validation CI et vérification de bout en bout.
