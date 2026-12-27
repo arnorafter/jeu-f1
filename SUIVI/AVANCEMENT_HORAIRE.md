@@ -1,7 +1,7 @@
 # Jeu F1 — tableau de bord
 
-Dernier relevé vérifié : **26 décembre 2026 — V216 à V218 intégrées**  
-Branche : `main`.
+Dernier relevé vérifié : **27 décembre 2026 — V271.1, correction de traçabilité et diagnostic des télémétries par portion (CI à confirmer)**  
+Branche de travail : `feature/v265-season-seeds-main-integration` · PR #153 brouillon ; `main` inchangée.
 
 **État au 26/12/2026 :** tâche 55 terminée ; tâche 54 toujours partielle mais renforcée par V187/V207–V212/V214–V218. V216 relie la formation physique V91, les états V215, le contrôle V212/V214, le départ V210 et le classement V211/V95. V217 conserve les incidents explicitement observés sans inventer leur fréquence ni leurs conséquences ; V218 les rattache à la course complète sans modifier les pénalités ni le classement. Limites restantes : pas de couplage causal V91/V161 à chaque pas de temps, ni de politique validée pour les incidents de départ. La tâche 56 existante reste gelée jusqu'à la clôture de la tâche 54. Cumul : **76 %** · delta de cet audit : **+0 pt**.
 
@@ -3733,3 +3733,14 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - La suite vérifie le référentiel de 18 ancres, les deux provenances Q2 allemandes, les 18 ventilations en quatre catégories, les 108 cellules voiture, les API V131/V133 et le rendu Nouvelle partie.
 - Hockenheim : Q2 2019 72,149 s, base parfaite 71,149 s. Nürburgring : Q2 2020 85,390 s, base parfaite 84,390 s. Les 18 circuits sont calculables ; aucun chrono allemand n'est en attente.
 - PR #153 reste ouverte, en brouillon, non fusionnée. Main inchangée. Avancement global maintenu à 76 % : les chronos par portions reposent encore sur la répartition provisoire V132 et la calibration physique générale reste à valider.
+
+
+## Relevé de travail — 27 décembre 2026 — V271.1 — fiabilité de l'analyse télémétrique
+
+- Contrôle initial : dépôt public `arnorafter/jeu-f1`, branche `feature/v265-season-seeds-main-integration` au SHA `9a6b40c30362a75425e73fa6b59ec826817e6455`, PR #153 ouverte en brouillon et non fusionnée. `main` n'a pas été modifiée.
+- Audit ciblé de V145 : le numéro du pilote fourni dans chaque échantillon `car_data` était perdu lors de la normalisation, si bien que le rapport pouvait renvoyer `driver_number: null`. Le diagnostic `dominant_signature` classait également par défaut les ex æquo et les cas sans différence mesurée comme du freinage.
+- Correction additive V271.1 : conservation du numéro pilote ; rejet d'un tour mélangeant plusieurs pilotes ou des métadonnées pilote partielles ; distinction explicite entre `aucune_difference_mesuree`, une signature unique et `signatures_mixtes`.
+- Tests ajoutés : identité pilote conservée, mélange de pilotes rejeté, absence de différence non classée comme freinage, ex æquo signalé comme mixte. Les tests V145 sont déjà inclus dans la régression V86.
+- Commits : code `e12e4490045497e74631dd7f3f298da141a17fce`, tests `a0c1c4c0314d3fd0bce4e7ec693b1cfd5c61a273`, README `a240a19d522e1e4a88cf19de893d28796139662b`.
+- Aucun chrono, aucune ventilation physique, aucun coefficient, aucune règle sportive, aucun paramètre pilote ou donnée de production n'a été modifié. Aucun résultat de calibration physique n'est revendiqué par cette correction.
+- Validation CI V86 à confirmer sur la tête après ce commit. Avancement global maintenu à 76 %, delta +0 pt ; la calibration empirique multi-circuit demeure le chantier ouvert.
