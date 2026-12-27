@@ -3739,3 +3739,12 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - La première CI après ajout du carburant de référence a révélé une assertion de test qui classait à tort ce nouveau champ sourcé parmi les champs sans valeur. Le calcul V40 lui-même n'a pas échoué : 531 tests réussis, 1 ignoré, 30 sous-tests réussis et 1 assertion de manifeste échouée.
 - Assertion corrigée pour autoriser explicitement les quatre valeurs documentées par GP : longueur officielle, tours, distance officielle et référence carburant V40. Le carburant initial définitif reste bloquant.
 - Nouvelle CI à confirmer sur la tête corrigée.
+
+
+### Raccordement du carburant des essais aux distances propres à chaque GP — 27 décembre 2026
+
+- V267 ne prend plus une distance forfaitaire de 305 km pour tous les essais. La référence 100 % est maintenant calculée à partir de la distance officielle du GP sélectionné, plus les deux tours de réserve, puis convertie en kg par le modèle V40 et les facteurs moteur/météo déjà existants.
+- Les choix 10/25/50/100 % continuent de s'appliquer à cette référence, et les quantités des concurrents restent privées.
+- Test ajouté sur les 18 manches pour vérifier la distance propre au circuit et la marge de deux tours.
+- Le carburant de course reste une référence neutre disponible dans le manifeste ; le carburant initial définitif dépend encore du mode moteur et de la météo de course.
+- CI V86 de la tête mise à jour à confirmer.
