@@ -3645,3 +3645,13 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Tests ciblés modifiés : V130, V132, V133 et V129, avec assertions sur les deux années, Q2, les 18 chronos et les 108 cellules.
 - Statut des tests : à confirmer par GitHub Actions après publication du commit. Aucun résultat de test local n'est revendiqué.
 - Aucune règle sportive, pondération, note pilote, coefficient voiture ou règle de qualification n'est modifiée. Q1/Q2 uniquement ; Q3 exclu.
+
+
+## Complément de validation V272 — 27 décembre 2026 — 21h00 Europe/Paris
+
+- Chaîne de commits sur `main` : `17af7ac` (ancres + matrices + API/audit), `c973601` (affichage Nouvelle partie et texte d'audit), `451633e` (dimensions 18/108), `791971e` (premiers correctifs de régression), `4f024de` (alignement des tests V111/V131).
+- Première régression V86 : échecs de tests historiques qui attendaient encore 16 circuits, plus une URL de test contenant directement le caractère Unicode de Nürburgring. Les assertions obsolètes ont été alignées sur les 18 GP et les URL HTTP de test encodées.
+- Validation finale : GitHub Actions V86 dependency regression, run [52164517416](https://github.com/arnorafter/jeu-f1/actions/runs/52164517416), commit testé `4f024de2d65ea005225f64c624745fce27c318a4`, conclusion **SUCCESS**. Résultat pytest : **506 réussis, 1 ignoré, 5 sous-tests réussis** ; audit V198 et publication de son artefact également réussis.
+- Vérification finale : la tête de `main` est `4f024de2d65ea005225f64c624745fce27c318a4`. Les deux GP allemands sont présents dans les 18 chronos de base et dans les 108 cellules équipe/GP.
+- Limites inchangées : les ancres allemandes sont historiques (Q2 2018/2020), pas des résultats 2024 ; les vitesses de catégorie restent provisoires ; les réglages et le pilote ne sont pas inclus dans le chrono détaillé. Le référentiel historique de course 2024 reste à 16 GP, ce qui est distinct de la présence des chronos de base allemands.
+- Progression globale conservée à **76 %**, delta **+0 pt** : intégration ciblée validée, mais pas de clôture du moteur ni d'autorisation de lancer une saison complète. Aucune règle sportive, pondération, note ou coefficient modifié.

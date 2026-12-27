@@ -1440,3 +1440,13 @@ Commits : code `cd6a0b05e9a3fe2bb9914e61983d763ed86e634e`, test `7f6c00cc20ca943
 Une régression de test V261 avait été détectée par V86 : la nouvelle assertion supposait à tort que la session n'avait pas déjà ouvert sa fenêtre joueur au retour de `start_live_race_v261`. Le test a été rendu déterministe en ouvrant réellement la fenêtre, puis en contrôlant les deux états sous verrou. Correction du test `4e6bedc035c82984f9b10c6008ad79c83d50796c` ; run V86 `52133929470` en attente/en cours.
 
 Aucun changement aux règles sportives ou à la physique. Avancement global certifié inchangé : 76 %, delta +0 pt.
+
+## État de reprise V272 — 27 décembre 2026
+
+- Branche de référence : `main`. Tête vérifiée : `4f024de2d65ea005225f64c624745fce27c318a4`.
+- Les 18 GP disposent maintenant d'un chrono de base détaillé à quatre catégories. Hockenheim est ancré sur le meilleur Q2 officiel 2018 (1:12.152, Bottas) et Nürburgring sur le meilleur Q2 officiel 2020 (1:25.390, Hamilton). Les sources et années sont présentes dans les résultats. Les 16 références 2024 antérieures sont conservées.
+- Les matrices de base couvrent 18 circuits ; les matrices équipe/circuit couvrent 108 cellules. V131/V133 et l'écran Nouvelle partie exposent les deux circuits allemands.
+- Aucun Q3 n'est utilisé pour les deux ancres allemandes. L'offset de -1,000 s, V120, les notes pilotes et les règles sportives restent inchangés.
+- CI finale : run 52164517416 SUCCESS ; 506 tests réussis, 1 ignoré, 5 sous-tests réussis. L'audit V198 et son artefact ont également terminé avec succès.
+- Réserve : les deux ancres allemandes sont des références de qualification historiques, pas des données de course 2024. Les vitesses par catégorie restent provisoires et la calibration physique n'est pas certifiée. La génération complète de saison reste bloquée par les autres champs V117 non résolus.
+- Prochaine reprise : poursuivre le raccordement des entrées V117 non résolues sans retoucher les ancres validées ni commencer une calibration pilote/réglages non approuvée.
