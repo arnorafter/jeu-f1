@@ -36,8 +36,9 @@ def build_qualifying_grid_v288(
     is refused if any official driver has no observed timed lap.
     """
     attempts = list(observed_attempts)
+    roster = list(expected_driver_ids)
     # V286 remains the source of truth for roster, sector and lap validation.
-    table = build_qualifying_timing_table_v286(session, expected_driver_ids, attempts)
+    table = build_qualifying_timing_table_v286(session, roster, attempts)
 
     best_by_driver: dict[str, dict[str, Any]] = {}
     for attempt in attempts:
@@ -86,7 +87,7 @@ def build_qualifying_grid_v288(
     ]
     grid = build_starting_grid_v187(
         [row["driver_id"] for row in drivers],
-        list(expected_driver_ids),
+        roster,
     )
     return {
         "version": VERSION,
