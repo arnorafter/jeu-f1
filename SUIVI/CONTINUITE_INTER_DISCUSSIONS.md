@@ -1504,3 +1504,11 @@ Aucun changement aux règles sportives ou à la physique. Avancement global cert
 - Les références historiques de qualifications Hockenheim 2019 et Nürburgring 2020 ne sont pas transformées en calibration physique. Les règles et coefficients validés ne changent pas.
 - Tests V132/V133/V111 renforcés pour exiger 18 GP, 108 cellules, les deux géométries et l'absence de temps inventés. Validation CI à attendre sur le nouveau commit.
 - Avancement global certifié inchangé : 76 %, delta +0 pt tant que les tests n'ont pas passé.
+
+
+## Continuité — 27 décembre 2026 — V269.1 correction de l'audit de couverture
+
+- La CI V86 sur le commit précédent a donné 516 tests réussis, 1 échec, 1 test ignoré et 8 sous-tests réussis. L'échec était le compteur V129 base_chrono.anchored_circuit_count, qui a renvoyé 18 après extension de la matrice V132 alors que ce champ doit compter uniquement les ancres de qualification 2024.
+- V129 est corrigé : le nombre d'ancres est maintenant calculé depuis le référentiel d'ancres V130 (16), indépendamment du nombre de géométries V132 (18). Nouveaux champs explicites : official_circuit_count=18, integrated_geometry_circuit_count=18, unanchored_circuit_count=2.
+- Tests V129 renforcés pour vérifier 18 circuits intégrés, 16 ancres et 2 circuits en attente. Aucun temps ni règle n'est modifié.
+- CI V86 relancée sur la nouvelle tête ; résultats à confirmer.
