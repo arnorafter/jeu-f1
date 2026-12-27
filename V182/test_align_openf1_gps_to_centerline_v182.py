@@ -1,6 +1,6 @@
 import numpy as np
 
-from align_openf1_gps_to_centerline_v182 import classify_status, rigid_icp_alignment
+from align_openf1_gps_to_centerline_v182 import CIRCUIT_MAP, classify_status, rigid_icp_alignment
 
 
 def make_closed_track(n: int = 480) -> np.ndarray:
@@ -19,6 +19,10 @@ def test_rigid_alignment_recovers_rotation_and_translation() -> None:
     assert result["alignment_rmse_m"] < 0.5
     assert result["centerline_coverage_pct"] > 95.0
     assert result["direction_consistency_pct"] > 95.0
+
+
+def test_monza_is_included_in_detailed_geometry_alignment_inventory() -> None:
+    assert CIRCUIT_MAP["monza"] == "Monza"
 
 
 def test_length_error_controls_geometry_status() -> None:
