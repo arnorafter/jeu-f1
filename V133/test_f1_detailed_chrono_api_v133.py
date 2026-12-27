@@ -69,7 +69,7 @@ class V133DetailedChronoApiTests(unittest.TestCase):
                 hockenheim = json.load(response)
             self.assertEqual(len(hockenheim["results"]), 6)
             self.assertIsNotNone(hockenheim["base"]["base_chrono_s"])
-            self.assertEqual(hockenheim["base"]["anchor_source_year"], 2018)
+            self.assertEqual(hockenheim["base"]["anchor_source_year"], 2019)
         finally:
             server.shutdown()
             server.server_close()
