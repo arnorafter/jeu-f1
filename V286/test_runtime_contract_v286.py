@@ -54,6 +54,24 @@ class QualifyingLedgerRuntimeContractV286Tests(unittest.TestCase):
         self.assertEqual(result["drivers"][0]["driver_id"], driver)
         self.assertEqual(sum(row["lap_time_s"] is None for row in result["drivers"]), 17)
 
+    def test_api_accepts_q2_as_the_second_and_final_qualifying_session(self):
+        driver = self.roster[1]["driver"]
+        result = self.post_attempts({
+            "schema_version": 1,
+            "session": "Q2",
+            "attempts": [{
+                "attempt_id": "q2-observed-001",
+                "driver_id": driver,
+                "lap_time_s": 81.0,
+                "sector_times_s": [20.0, 40.0, 21.0],
+            }],
+        })
+        self.assertEqual(result["session"], "Q2")
+        self.assertEqual(result["classified_driver_count"], 1)
+        self.assertEqual(result["unclassified_driver_count"], 17)
+        self.assertFalse(result["elimination_rules_applied"])
+        self.assertFalse(result["missing_attempts_invented"])
+
     def test_api_rejects_unknown_driver_without_fabricating_a_classification(self):
         with self.assertRaises(HTTPError) as caught:
             self.post_attempts({
