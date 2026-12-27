@@ -68,6 +68,39 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
             # Always release the single-GP server slot, even if an assertion fails.
             self.wait_for_finish(sid)
 
+    def test_continue_is_only_accepted_during_a_live_player_decision_window(self):
+        payload = synthetic_complete_input()
+        driver = load_driver_profiles_v116()[0].driver
+        started = start_live_race_v261(payload, "Abu Dhabi", driver, tick_seconds=1.5)
+        sid = started["session_id"]
+
+        try:
+            with self.assertRaisesRegex(ValueError, "decision window"):
+                queue_player_command_v261(sid, {"continue": True})
+            with self.assertRaisesRegex(ValueError, "explicitly true"):
+                queue_player_command_v261(sid, {"continue": False})
+
+            deadline = time.time() + 5
+            state = get_live_race_v261(sid)
+            while not state["waiting_for_player"] and time.time() < deadline:
+                time.sleep(0.01)
+                state = get_live_race_v261(sid)
+            self.assertTrue(state["waiting_for_player"])
+
+            current_lap = state["current_lap"]
+            accepted = queue_player_command_v261(sid, {"continue": True})
+            self.assertTrue(accepted["accepted"])
+            self.assertEqual(accepted["applies_on_lap"], current_lap)
+
+            deadline = time.time() + 1
+            state = get_live_race_v261(sid)
+            while state["current_lap"] <= current_lap and state["status"] == "running" and time.time() < deadline:
+                time.sleep(0.01)
+                state = get_live_race_v261(sid)
+            self.assertGreater(state["current_lap"], current_lap)
+        finally:
+            self.wait_for_finish(sid)
+
     def test_engineer_answers_only_from_completed_lap_observations(self):
         payload = synthetic_complete_input()
         driver = load_driver_profiles_v116()[0].driver
