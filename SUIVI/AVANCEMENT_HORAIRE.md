@@ -3813,3 +3813,10 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Les tests HTTP vérifient le roster officiel, les 17 pilotes sans tentative, le rejet d’un pilote inconnu et le rejet d’une séance non prise en charge.
 - Le workflow de régression V86 inclut le test du contrat HTTP et ajoute V286 au `PYTHONPATH`.
 - Statut : code raccordé sur la branche V287 ; tests locaux/CI et revue d’intégration encore à confirmer. Aucun merge dans `main`, aucun déploiement, aucune dépense.
+
+
+## Correction de règle — V287 — 27 décembre 2026
+
+- Correction d’une erreur introduite dans V286/V287 : le jeu comporte uniquement deux phases de qualifications, **Q1 et Q2**. Il n’existe pas de Q3.
+- L’acceptation de Q3 par V286 était une erreur de code et de documentation, pas une règle validée. Elle est supprimée ; les tests doivent rejeter Q3 ainsi que EL1, EL2 et EL3 sur l’API dédiée aux qualifications.
+- Les essais libres restent EL1, EL2 et EL3, séparés des qualifications. Les règles sportives ne sont pas modifiées.
