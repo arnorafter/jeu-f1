@@ -4134,3 +4134,11 @@ Branche de référence : `feature/v276-race-fuel-season-launcher` ; tête contr�
 - État réel V118 toujours utile : le jeu de gestion a des données disponibles pour roster, calendrier, distances, carburant et potentiel statique ; les sujets à terminer sont chronos/rythme, réglages joueur, stratégie pneus/météo et politique d'incidents. Ce sont les vrais travaux de finition, pas la collecte des 234 valeurs physiques.
 - V293 et sa CI push restent à confirmer par GitHub Actions avant d'annoncer le contrôle comme vert.
 - Avancement global inchangé à 81 % ; delta +0 pt tant que la CI et le parcours de lancement ne sont pas validés sur le head final.
+
+
+### Complément de validation V293 — état Actions observé
+
+- V291 / V216 : run [52184350614](https://github.com/arnorafter/jeu-f1/actions/runs/52184350614) terminé **success**.
+- V224 : run [52184350583](https://github.com/arnorafter/jeu-f1/actions/runs/52184350583) terminé **success** ; le contrat documentaire facultatif continue donc à fonctionner sans être rendu obligatoire au jeu.
+- V292 : run [52184350593](https://github.com/arnorafter/jeu-f1/actions/runs/52184350593) terminé **success**.
+- V86 complet sur la tête courante : run [52184342436](https://github.com/arnorafter/jeu-f1/actions/runs/52184342436) toujours **in_progress** au dernier relevé. Le test V293 est inclus dans la commande pytest ; aucun résultat global n'est anticipé.
