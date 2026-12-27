@@ -4022,3 +4022,11 @@ Branche de référence : `feature/v276-race-fuel-season-launcher` ; tête contr�
 - V86 PR [run 52174896921](https://github.com/arnorafter/jeu-f1/actions/runs/52174896921) : échec avec **634 passed, 1 skipped, 117 sous-tests, 2 échecs** ; les deux cas concernaient les contrats V286 historiques sans égalité. Correctif ajouté, validation globale à relancer.
 - CI ciblée V290 [run 52174896891](https://github.com/arnorafter/jeu-f1/actions/runs/52174896891) reste verte pour la tête précédente (29 tests, 10 sous-tests). Le correctif de compatibilité doit maintenant être retesté.
 - Progression globale inchangée : **81 %**, delta **+0 pt**.
+
+
+### Préservation du contrat historique V286 — 27 décembre 2026
+
+- Le second run V86 [52175172513](https://github.com/arnorafter/jeu-f1/actions/runs/52175172513) a révélé deux assertions historiques qui dépendent exactement de la réponse V286 (`version` et `elimination_rules_applied`). Elles ne doivent pas être cassées par le nouveau départage.
+- Correction d'architecture : `POST /api/new-game/qualifying/attempts` reste strictement V286 ; V290 reçoit sa propre route `POST /api/new-game/qualifying/classification`. La grille complète reste sur `POST /api/new-game/qualifying/grid` en V290. L'interface appelle maintenant la route de classement dédiée.
+- Les tests ciblés V290 avaient réussi (29 tests, 10 sous-tests) avant cette séparation. La suite doit être relancée sur la nouvelle tête ; la CI globale est à relancer également.
+- Progression globale inchangée : **81 %**, delta **+0 pt**.
