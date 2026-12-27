@@ -1779,3 +1779,15 @@ Branche de référence : `feature/v276-race-fuel-season-launcher` ; tête contr�
 - Rectification du relevé V288 précédent : le SHA complet de restauration autonome est `ce9d453e7edcda98d8dcf34cfab33f608b0ac69d` (et non la forme abrégée incomplète consignée dans la première note de continuité).
 - Comparaison de référence au moment du cycle : la consolidation reste divergente de `main` (268 commits en avance, 29 en retard). Aucun merge ni déploiement n'est revendiqué.
 - Progression globale maintenue à **81 %**, delta **+0 pt** : saisie et classement de temps observés accessibles, mais simulateur Q1/Q2 et payload V117 complet non terminés.
+
+
+## V289 — grille Q1/Q2 à partir des chronos observés — 27 décembre 2026, 21h02 Europe/Paris
+
+- Reprise réelle depuis la PR #157 et sa branche enfant `feature/v288-qualifying-observed-times-ui`, basée sur la consolidation `feature/v276-race-fuel-season-launcher`. La branche de consolidation reste divergente de `main` ; aucun merge global ni déploiement n'est revendiqué.
+- Ajout de `V289/qualifying_grid_v289.py` : format validé 18 pilotes Q1, les 9 plus rapides qualifiés, Q2 pour ces 9, positions 1–9 selon Q2, positions 10–18 selon l'ordre Q1 des non-qualifiés.
+- Limites vérifiées : maximum deux tentatives par pilote/séance ; au moins un tour observé pour les 18 en Q1 et les 9 qualifiés en Q2 ; rejet d'un pilote non qualifié en Q2 ; rejet des égalités faute de départage sportif approuvé. Aucun temps synthétique, aucune règle supplémentaire, aucun Q3.
+- Route `POST /api/new-game/qualifying/grid` ajoutée au serveur V111. Écran Nouvelle partie : bouton de construction de la grille et tableau complet des 18 places après saisie des temps observés.
+- Tests dédiés V289 (7 cas) et tests HTTP V111 (2 cas) ajoutés. Le test UI vérifie également le bouton et l'endpoint. Workflow V86 étendu à V289. La syntaxe JavaScript complète de l'écran a été compilée par le runtime V8 après correction d'une parenthèse surnuméraire préexistante dans le formulaire Nouvelle partie et d'une apostrophe non échappée.
+- Commits code/module/test/UI/service/workflow/docs : V289 module `72dd48cd931103e141178fdeaaba726447511322`, tests V289 `878a990a0342381c14b59a3fa57ea93a42498a81`, service `bac6a5e8360f6628c776d98f04bad722404c8870`, tests HTTP `89de9037dd46540ccfbcfd3a618542e9075a1f0f`, UI et correctifs syntaxe successifs, workflow `7c035ba71a4e550f6d90045f386f2247a712cc27`, documentation `a2bb83fc54e663816ab74ac545e88131488568ae`.
+- Tête actuelle avant validation CI : `c9d0ca5e450882ca02923c8797e075a1849ffa6f`. V86 push/PR, V235, V236 et V286 dédiés déclenchés et en attente au relevé.
+- PR #157 reste ouverte en brouillon vers la branche de consolidation ; aucune fusion. `main` inchangée. Progression de référence conservée à **81 %**, delta **+0 pt** jusqu'à validation CI et intégration du parcours complet.
