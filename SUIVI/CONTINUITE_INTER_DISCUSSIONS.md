@@ -1930,3 +1930,11 @@ Le test V290 qui énumérait des séances hors périmètre a été supprimé. La
 - Les vrais chantiers de finition proviennent de V118 : chronos/rythme pilote, choix et raccordement des réglages joueur, stratégie pneus/météo, politique d'incidents et Safety Car. Les distances et le carburant sont déjà raccordés ; le potentiel statique V120 est disponible.
 - Règles Q1/Q2 uniquement ; aucun Q3. Les 18 GP et les deux circuits allemands sont conservés.
 - CI V293 en attente de confirmation sur le head final ; 81 %, delta 0 jusque validation.
+
+
+#### Résultats CI V293 au dernier relevé
+
+- V291/V216 : Actions run 52184350614 success.
+- V224 : Actions run 52184350583 success.
+- V292 : Actions run 52184350593 success.
+- Régression V86 complète incluant V293 : run 52184342436 encore en cours ; ne pas annoncer sa réussite avant conclusion finale.
