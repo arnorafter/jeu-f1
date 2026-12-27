@@ -1483,3 +1483,13 @@ Aucun changement aux règles sportives ou à la physique. Avancement global cert
 - Test HTTP V111 complété pour vérifier la présence de la donnée et le libellé de non-interférence. README V123 complété.
 - Commits V267 : UI `aa14224373e23a8a75171f686ef38fdab4b16bc8`, test `6976aebeeda9bf5512fb14a4693f25ee09731ea6`, documentation `a78783102d544f735b918c2fb2cd1269a51b5b9c`.
 - CI V86/V235/V236 sur la tête V267 à vérifier. Pas de test local revendiqué via le connecteur GitHub. Pas de changement de pourcentage global.
+
+
+## Continuité — 27 décembre 2026 — V268 normalisation des archives de qualification
+
+- Contrôle initial : dépôt public `arnorafter/jeu-f1`, `main` au SHA `1df086f7b389a3b3a19b50ef3e80e5cf5c5dd6f1`, branche PR #153 `feature/v265-season-seeds-main-integration` au SHA `e035d1b24fc2436e4460d41dde2bd55812f1df04`. PR #153 ouverte en brouillon, non fusionnée.
+- V86, V235 et V236 sont confirmées vertes sur cette tête (runs 52143283973, 52143283969 et 52143283958).
+- Audit ciblé de l'inventaire V126 : les 40 lignes historiques Hockenheim 2019/Nürburgring 2020 contenaient un champ de phase de séance qui n'appartient pas au format de qualification du jeu.
+- V268 retire ce champ des 40 lignes dérivées, sans modifier circuits, saisons, équipes, pilotes, positions, temps, attribution des sources ou valeurs nulles. Le validateur interdit désormais la réintroduction de ce champ ; les tests le vérifient.
+- La règle de jeu reste strictement Q1 et Q2. Les données historiques ne sont pas transformées en règles du jeu. Aucune règle sportive, chronométrique, mécanique ou coefficient n'est modifié ; aucune simulation n'est lancée.
+- Validation CI V126/V86 à effectuer sur la nouvelle tête avant toute clôture. Avancement global certifié inchangé : 76 %, delta +0 pt.
