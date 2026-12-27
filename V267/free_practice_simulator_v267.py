@@ -32,6 +32,7 @@ from V244.setup_optima_snapshot_adapter_v244 import (
     validate_engine_calibration_v244,
 )
 from V254.ai_free_practice_agent_v254 import build_opponent_practice_plan_v254
+from V272.official_race_distance_reference_v272 import get_official_race_distance_v272
 from V266.free_practice_session_v266 import (
     FUEL_PERCENTAGES, TECHNICAL_PROGRAMS, build_public_practice_classification_v266,
 )
@@ -123,6 +124,12 @@ def _opponent_private_choice_v267(gp: str, driver: str, session: int, seed: int,
         "fuel_percent": rng.choice(FUEL_PERCENTAGES),
         "tyre_compound": rng.choice(tuple(SLICK_COMPOUNDS)),
     }
+
+
+def _fuel_reference_distance_km_v267(gp: str) -> float:
+    """Use the latest documented GP race distance plus the approved two-lap reserve."""
+    reference = get_official_race_distance_v272(gp)
+    return round(reference["race_distance_km"] + FUEL_MARGIN_LAPS * reference["circuit_length_km"], 6)
 
 
 def _fuel_load_kg_v267(fuel_percent: int, fuel_reference_kg: float) -> float:
@@ -277,9 +284,9 @@ def simulate_free_practice_session_v267(
     weather = Weather(air_temp_c=22.0, track_temp_c=30.0)
     physics_config = PhysicsConfig()
     engine_config = EngineWearConfig()
-    # The 100% reference is the V40 fuel required for a 305 km race plus the
-    # already-approved two-lap margin; 10/25/50% are fractions of this load.
-    fuel_reference_distance_km = STANDARD_RACE_DISTANCE_KM + FUEL_MARGIN_LAPS * circuit.lap_distance_km
+    # The 100% reference uses this GP official race distance plus two official laps;
+    # 10/25/50% are fractions of this V40-calculated load.
+    fuel_reference_distance_km = _fuel_reference_distance_km_v267(gp)
     fuel_reference_kg = (
         physics_config.fuel_burn_kg_per_km * fuel_reference_distance_km
         * circuit.engine_load_index * ENGINE_MODES["Normal"] * weather.wind_factor
@@ -346,7 +353,7 @@ def simulate_free_practice_session_v267(
         "hidden_optima_exposed": False,
         "physics_source": "V40_V41_integrated_lap_physics",
         "setup_penalty_source": "V244_V251_approved_targets_and_V237_linear_penalty",
-        "fuel_load_basis": "V40 fuel burn over 305 km plus two-lap margin; selected percentage applied privately",
+        "fuel_load_basis": "V40 fuel burn over the official GP race distance plus two official laps; selected percentage applied privately",
         "wet_physics_status": "not_integrated",
         "calendar_scope": "18 official circuits retained; Hockenheim and Nürburgring blocked pending approved base chrono anchors",
     }
@@ -354,6 +361,6 @@ def simulate_free_practice_session_v267(
 
 __all__ = [
     "VERSION", "SESSION_DURATION_MINUTES", "STANDARD_RACE_DISTANCE_KM",
-    "FUEL_MARGIN_LAPS", "FreePracticeSimulationError", "_fuel_load_kg_v267",
+    "FUEL_MARGIN_LAPS", "FreePracticeSimulationError", "_fuel_reference_distance_km_v267", "_fuel_load_kg_v267",
     "simulate_free_practice_session_v267",
 ]
