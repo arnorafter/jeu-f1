@@ -25,6 +25,15 @@ class V117InputManifestV264Tests(unittest.TestCase):
             self.assertTrue(gp["gp"])
             self.assertTrue(all("value" not in field for field in gp["fields"]))
 
+    def test_race_fuel_remains_blocked_and_is_not_confused_with_practice_fuel(self):
+        manifest = build_v117_input_manifest_v264()
+        field = next(item for item in manifest["driver_fields"] if item["key"] == "initial_fuel_kg")
+        self.assertEqual(field["status"], "calculation_not_integrated")
+        self.assertIn("V267", field["detail"])
+        self.assertIn("essais libres", field["detail"])
+        self.assertIn("ne constitue pas le carburant de course", field["detail"])
+        self.assertFalse(manifest["ready_for_simulation"])
+
     def test_seed_is_the_only_auto_assignable_round_field(self):
         manifest = build_v117_input_manifest_v264()
         self.assertEqual(manifest["status_counts"]["auto_assignable"], 18)
