@@ -170,7 +170,7 @@ class V111WebServiceTests(unittest.TestCase):
             self.assertIn('id="qualifyingGrid"', html)
             self.assertIn('fetch("./api/new-game/qualifying/grid"', html)
             self.assertIn("qualifyingAttempts:qualifyingAttemptsBySession", html)
-            self.assertIn("qualifyingGridResult:qualifyingGridResult", html)
+            self.assertIn("qualifyingGridResult,qualifyingGridSource:qualifyingGridResult?", html)
             self.assertIn("qualifyingGridSource:qualifyingGridResult?\"V290\":null", html)
             self.assertIn("savedDraft.qualifyingGridResult=result", html)
             self.assertIn("saved.qualifyingAttempts", html)
