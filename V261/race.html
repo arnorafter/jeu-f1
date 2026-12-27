@@ -14,7 +14,16 @@ button,input,select{font:inherit;color:inherit}button,.file{border:1px solid var
 .tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);font-size:13px}th{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}tr:last-child td{border-bottom:0}.me{background:#25354a}.pos{color:var(--muted);width:35px}.gap{text-align:right;font-variant-numeric:tabular-nums}
 .flash{background:#332a14;border:1px solid #80651f;padding:14px;border-radius:12px;margin-bottom:12px}.flash strong{display:block;color:var(--yellow);font-size:12px;text-transform:uppercase}.flash p{margin:5px 0 0}.quiet{color:var(--muted);font-size:13px}
 .controls{display:grid;grid-template-columns:1fr 1fr;gap:10px}.controls button{width:100%}.radio{display:grid;gap:6px;margin-bottom:12px}.radio label{font-size:12px;color:var(--muted)}.engineer{display:flex;flex-wrap:wrap;gap:7px}.engineer button{padding:8px 10px;font-size:12px}.answer{background:#0e1621;border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:10px;white-space:pre-wrap;font-size:12px;max-height:230px;overflow:auto}
-.notice{border:1px dashed #42566c;border-radius:11px;padding:12px;color:var(--muted);font-size:12px;margin-top:13px}.status{border:1px solid var(--line);border-radius:99px;padding:6px 10px;color:var(--muted);font-size:12px}.hidden{display:none!important}.error{color:#ff8585}.success{color:var(--green)}
+.notice{border:1px dashed #42566c;border-radius:11px;padding:12px;color:var(--muted);font-size:12px;margin-top:13px}.status{border:1px solid var(--line);border-radius:99px;padding:6px 10px;color:var(--muted);font-size:12px}
+tr.team-row td:first-child{border-left:4px solid var(--team-accent,#718096)}
+.team-chip{display:inline-block;padding:3px 8px;border-radius:6px;font-size:11px;font-weight:800;letter-spacing:.02em;border:1px solid var(--team-accent,#718096);background:var(--team-bg,#1d2938);color:var(--team-text,#f4f7fb)}
+.team-ferrari{--team-accent:#dc0000;--team-bg:#3a1116;--team-text:#ffb5b5}
+.team-mclaren{--team-accent:#f3f3f3;--team-bg:#f3f3f3;--team-text:#c8102e}
+.team-mercedes{--team-accent:#c0c0c0;--team-bg:#173b3b;--team-text:#d7ffff}
+.team-williams{--team-accent:#1675c8;--team-bg:#12335b;--team-text:#ffffff}
+.team-benetton{--team-accent:#00a85a;--team-bg:linear-gradient(110deg,#0066b3 0 25%,#00a85a 25% 50%,#e32636 50% 75%,#ffd500 75%);--team-text:#ffffff}
+.team-red-bull{--team-accent:#e21b2d;--team-bg:#101d4b;--team-text:#ffd447}
+.hidden{display:none!important}.error{color:#ff8585}.success{color:var(--green)}
 @media(max-width:900px){.grid{grid-template-columns:1fr}.setupgrid{grid-template-columns:1fr 1fr}}@media(max-width:520px){.metrics{grid-template-columns:1fr 1fr}.setupgrid{grid-template-columns:1fr}.head{align-items:flex-start}}
 </style></head><body>
 <header><div class="brand"><div class="mark">F1</div><div><div class="eyebrow">F1 Manager</div><h1>Grand Prix en direct</h1></div></div><div><span class="status" id="status">En attente d'une course</span> <a href="/" style="color:#9aabba;margin-left:10px">Tableau de bord</a></div></header>
@@ -65,6 +74,7 @@ button,input,select{font:inherit;color:inherit}button,.file{border:1px solid var
 (()=> {
 const $=id=>document.getElementById(id);
 let payload=null,sessionId=null,timer=null,lastFlash=null;
+const teamClass=team=>({"Ferrari":"team-ferrari","McLaren":"team-mclaren","Mercedes":"team-mercedes","Williams":"team-williams","Benetton":"team-benetton","Red Bull":"team-red-bull"}[team]||"");
 const safe=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 async function api(url,body){
  const r=await fetch(url,{method:body===undefined?"GET":"POST",headers:body===undefined?{}:{"Content-Type":"application/json"},body:body===undefined?undefined:JSON.stringify(body),cache:"no-store"});
@@ -101,7 +111,7 @@ async function refresh(){
   $("gpName").textContent=s.gp;
   if(p.player){$("position").textContent="P"+p.player.position;$("gap").textContent=p.player.gap_to_leader_s===0?"Leader":"+"+Number(p.player.gap_to_leader_s).toFixed(3)+" s";}
   const tyreTemp=p.player_physics?.tyre_temperature_after_c;$("tyreTemp").textContent=tyreTemp==null?"—":Number(tyreTemp).toFixed(1)+" °C";
-  $("rows").innerHTML=rows.length?rows.map(r=>'<tr class="'+(r.car_id===p.player?.car_id?'me':'')+'"><td class="pos">'+safe(r.position)+'</td><td><strong>'+safe(r.driver)+'</strong></td><td>'+safe(r.team)+'</td><td class="gap">'+(r.position===1?'Leader':'+'+Number(r.gap_to_leader_s).toFixed(3)+' s')+'</td><td>'+Number(r.last_lap_s).toFixed(3)+' s</td><td>'+safe(r.compound)+'</td><td>'+Number(r.rubber_remaining_percent).toFixed(1)+' %</td></tr>').join(""):'<tr><td colspan="7" class="quiet">La première boucle démarre…</td></tr>';
+  $("rows").innerHTML=rows.length?rows.map(r=>'<tr class="team-row '+teamClass(r.team)+' '+(r.car_id===p.player?.car_id?'me':'')+'"><td class="pos">'+safe(r.position)+'</td><td><strong>'+safe(r.driver)+'</strong></td><td><span class="team-chip">'+safe(r.team)+'</span></td><td class="gap">'+(r.position===1?'Leader':'+'+Number(r.gap_to_leader_s).toFixed(3)+' s')+'</td><td>'+Number(r.last_lap_s).toFixed(3)+' s</td><td>'+safe(r.compound)+'</td><td>'+Number(r.rubber_remaining_percent).toFixed(1)+' %</td></tr>').join(""):'<tr><td colspan="7" class="quiet">La première boucle démarre…</td></tr>';
   $("updated").textContent=p.waiting_for_player?"Fenêtre de commande ouverte":"Actualisation automatique";
   const pit=p.pit_interaction||{};
   const pitLabels={TRACK:"En piste",PIT_APPROACHING:"Entrée aux stands",STOP_WINDOW_OPEN:"Voiture dans la zone d'arrêt",STOPPED:"Voiture immobilisée",SERVICE_COMPLETE:"Service terminé",RELEASE_READY:"Signal du mécanicien : prêt à repartir",RELEASED:"Arrêt terminé"};
