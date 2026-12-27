@@ -3907,3 +3907,22 @@ Branche de référence : `feature/v276-race-fuel-season-launcher` ; tête contr�
 - L'interface de Nouvelle partie possède les essais libres V267 et le manifeste ; le parcours qualification Q1/Q2 doit encore produire les tentatives et se raccorder au ledger V286. Aucun nombre d'éliminés, ordre de passage ou règle de grille n'est inventé.
 - Aucune simulation de saison complète n'a été lancée depuis l'écran ; ne pas annoncer le jeu comme prêt à jouer tant que le parcours complet n'a pas été validé.
 - Aucun changement sur `main`, aucune fusion vers production, aucune dépense ni modification de facturation.
+
+
+## Consolidation complémentaire V221/V229/V237 et V262/V263 — 27 décembre 2026
+
+- V221 (garde de durée exacte V161) est intégré et testé. Il refuse les horizons non multiples du pas de temps et vérifie l'horloge finale ainsi que les 18 véhicules. V214 reçoit toujours un MotionRun déjà construit ; le contrat V221 doit être utilisé par le producteur du MotionRun lorsqu'il sera raccordé. Aucune trajectoire n'est générée ici.
+- V229 (ingestion de preuves physiques) est intégré et testé. Il n'accepte que des valeurs approuvées, spécifiques à la voiture, avec unité, source et date. Aucune donnée physique non prouvée n'est remplie ; le registre reste fail-closed.
+- Le contrat V237 de cibles de réglage approuvées est intégré et testé. Le flux de course actif continue d'utiliser les optima approuvés V242/V244/V248–V251 ; les cibles non approuvées ne sont jamais exposées ni utilisées.
+- V262 est raccordé à V266 : les choix privés de programme/carburant et la projection publique du classement sont validés par le contrat V262. V267 conserve la simulation des trois séances.
+- V262/V263 sont raccordés à V101/V261/V111 et à la page live : les pertes voie des stands et changement de pneus sont séparées ; STOP et RELEASE interrompent/reprennent le moteur uniquement aux événements réels de la boîte. Le temps d'attente des boutons n'ajoute aucune seconde sportive. Le classement conserve les livrées V277.
+- `render.yaml` compile V262/V263/V221/V229 ; le workflow V86 inclut les tests concernés.
+- Régression V86 [run 52143299179](https://github.com/arnorafter/jeu-f1/actions/runs/52143299179) : **627 tests réussis, 1 ignoré, 117 sous-tests réussis**.
+- PR #86, #94, #103, #125, #126 et #129 clôturées sans fusion dans `main` après reprise des livrables dans la branche. Les PR V264–V282 reprises précédemment sont également clôturées sans fusion. `main` demeure inchangée.
+
+### Raccordement restant pour pouvoir jouer depuis Nouvelle partie
+- La page live V261 sait maintenant gérer une course réelle à 18 voitures et les arrêts STOP/RELEASE, mais elle demande encore un JSON V117 complet importé manuellement.
+- L'écran Nouvelle partie ne génère pas encore ce payload complet. Le manifeste V264 compte 162 instances non résolues : chronos/rythme de base, choix pneus et plans d'arrêts, compétences d'équipe, variations, températures, perte de voie des stands et politique Safety Car/incidents. Les tours V272, graines V265 et carburant V279/V280 sont raccordés.
+- V284–V287 fournissent les contrats Q1/Q2 et le ledger des tentatives, mais pas encore un générateur de tours de qualification ni la règle de classement/grille. Q3 reste strictement absent.
+- Prochaine priorité : construire le payload de saison à partir des sources approuvées et relier le flux Q1/Q2 au parcours de lancement, sans valeurs fictives ni suppression de GP.
+- Référence d'avancement : conserver 81 % comme plancher documentaire corrigé ; ne pas réannoncer de nouveau pourcentage avant validation d'un parcours complet jouable. Aucun changement sur `main`, aucun coût ni changement de facturation.
