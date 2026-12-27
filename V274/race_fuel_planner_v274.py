@@ -28,7 +28,7 @@ def plan_explicit_race_fuel_v274(
         raise ValueError("V274 requires an explicit engine mode for every race lap")
     if set(engine_mode_by_lap) != set(range(1, laps + 1)):
         raise ValueError("V274 engine mode schedule must cover every race lap exactly once")
-    if any(mode not in ENGINE_MODES for mode in engine_mode_by_lap.values()):
+    if any(not isinstance(mode, str) or mode not in ENGINE_MODES for mode in engine_mode_by_lap.values()):
         raise ValueError("V274 engine mode must be Economy, Normal or Performance")
     if (isinstance(reserve_kg, bool) or not isinstance(reserve_kg, (int, float))
             or not math.isfinite(reserve_kg) or reserve_kg < 0):
