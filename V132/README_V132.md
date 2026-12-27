@@ -22,3 +22,18 @@ V132 ajoute l'import du classeur source `Geometrie_portions_F1_v2_audit_et_segme
 
 ## Tests
 `python -m pytest -q V132/test_f1_detailed_portion_chrono_v132.py`
+
+
+## Intégration complète du calendrier — V269
+
+La matrice détaillée conserve maintenant les 18 GP dans leur ordre officiel et
+les 1 350 portions. Les 16 circuits disposant d'une ancre 2024 conservent leur
+chrono calculé selon la méthode existante. Hockenheim (74 portions) et
+Nürburgring (82 portions) sont intégrés à la matrice géométrique et aux lignes
+des six écuries, mais leur chrono de base et le chrono après voiture restent
+explicitement nuls/en attente.
+
+Les 12 cellules écurie/circuit correspondantes conservent les gains moteur et
+châssis V120, sans calculer de temps final. Les références de qualification
+historiques 2019/2020 restent informatives et ne sont pas utilisées comme
+calibration physique. Aucun chrono manquant n'est extrapolé ou inventé.
