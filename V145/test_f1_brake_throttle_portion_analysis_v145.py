@@ -21,8 +21,11 @@ class V145AustraliaTelemetryTests(unittest.TestCase):
         }
 
     def test_intervals_are_allocated_once_without_double_count(self):
-        gps = [(10.0, 0.0), (90.0, 0.0), (100.0, 80.0), (20.0, 100.0)]
-        gps_times = [0.0, 1.0, 2.0, 3.0]
+        gps = [
+            (10.0, 0.0), (90.0, 0.0), (100.0, 40.0), (100.0, 80.0),
+            (60.0, 100.0), (20.0, 100.0), (0.0, 50.0),
+        ]
+        gps_times = [0.0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0]
         car = [
             {"timestamp_s": 0.0, "brake": 0, "throttle": 100, "speed": 250},
             {"timestamp_s": 0.5, "brake": 100, "throttle": 20, "speed": 180},
@@ -80,7 +83,7 @@ class V145AustraliaTelemetryTests(unittest.TestCase):
             {"driver_number": 81, "timestamp_s": 0.5, "brake": 10, "throttle": 90, "speed": 190},
         ]
         report = map_car_data_exposure_to_portions_v145(
-            track_points=self.track, gps_points=gps, gps_timestamps_s=[0.0, 1.0, 2.0],
+            track_points=self.track, gps_points=gps, gps_timestamps_s=[0.0, 0.5, 1.0],
             alignment=self.alignment, portions=self.portions, car_data_samples=car,
         )
         self.assertEqual(report["driver_number"], 81)
