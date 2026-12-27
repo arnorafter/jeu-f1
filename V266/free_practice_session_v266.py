@@ -83,9 +83,28 @@ def build_public_practice_classification_v266(rows: Any, session: Any) -> dict[s
             if value is not None and (isinstance(value, bool) or not isinstance(value, (int, float))
                                       or not math.isfinite(value) or value < 0):
                 raise FreePracticeSessionError(f"{name} must be a finite non-negative number or null")
+        sector_times = row.get("sector_times_s")
+        cumulative = row.get("sector_cumulative_times_s")
+        if (sector_times is None) != (cumulative is None):
+            raise FreePracticeSessionError("sector times and cumulative times must be supplied together")
+        if sector_times is not None:
+            if (not isinstance(sector_times, (list, tuple)) or len(sector_times) != 3
+                    or not isinstance(cumulative, (list, tuple)) or len(cumulative) != 3):
+                raise FreePracticeSessionError("sector timing must contain exactly three sectors")
+            if any(isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(v) or v <= 0
+                   for v in list(sector_times) + list(cumulative)):
+                raise FreePracticeSessionError("sector and cumulative times must be finite positive numbers")
+            if elapsed is None or abs(sum(sector_times) - elapsed) > 0.002:
+                raise FreePracticeSessionError("three sector times must reconcile to the best lap time")
+            if (abs(cumulative[0] - sector_times[0]) > 0.002
+                    or abs(cumulative[1] - sum(sector_times[:2])) > 0.002
+                    or abs(cumulative[2] - sum(sector_times)) > 0.002):
+                raise FreePracticeSessionError("cumulative sector times do not reconcile")
         normalized.append({
             "driver_id": driver_id, "driver": driver, "team": team,
             "tyre_compound": tyre, "elapsed_s": elapsed, "last_lap_s": last_lap,
+            **({"sector_times_s": list(sector_times), "sector_cumulative_times_s": list(cumulative)}
+               if sector_times is not None else {}),
         })
     normalized.sort(key=lambda r: (r["elapsed_s"] is None,
                                    r["elapsed_s"] if r["elapsed_s"] is not None else math.inf,
@@ -102,7 +121,7 @@ def build_public_practice_classification_v266(rows: Any, session: Any) -> dict[s
     return {
         "version": VERSION, "session": session, "driver_count": 18,
         "classification": classification,
-        "public_fields": ["position", "driver", "team", "elapsed_s", "gap_to_leader_s", "last_lap_s", "tyre_compound", "status"],
+        "public_fields": ["position", "driver", "team", "elapsed_s", "gap_to_leader_s", "last_lap_s", "sector_times_s", "sector_cumulative_times_s", "tyre_compound", "status"],
         "private_fields": ["programme", "technical_program", "fuel_percent"],
         "complete_classification": True,
     }
