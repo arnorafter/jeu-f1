@@ -26,7 +26,7 @@ def load_base_chrono_reference_v130() -> dict[str, Any]:
         raise ValueError("V130 unsupported base chrono reference schema")
     method = data.get("method", {})
     if method.get("perfect_car_offset_s") != -1.0:
-        raise ValueError("V130 perfect-car anchor must remain exactly 1.000 s below the 2024 best qualifying lap")
+        raise ValueError("V130 perfect-car anchor must remain exactly 1.000 s below the approved qualifying anchor")
     if tuple(method.get("physical_segments", ())) != SEGMENTS:
         raise ValueError("V130 physical segment definition has changed")
     if method.get("overlay_policy") != "braking and traction are overlapping exposures and are not added as extra physical segment times":
@@ -35,8 +35,8 @@ def load_base_chrono_reference_v130() -> dict[str, Any]:
     if set(speeds) != set(SEGMENTS) or any(not isinstance(v, (int, float)) or v <= 0 for v in speeds.values()):
         raise ValueError("V130 segment speed references are incomplete")
     circuits = data.get("circuits", {})
-    if not isinstance(circuits, dict) or len(circuits) != 16:
-        raise ValueError("V130 requires exactly 16 qualifying reference circuits")
+    if not isinstance(circuits, dict) or len(circuits) != 18:
+        raise ValueError("V130 requires qualifying reference anchors for all 18 official circuits")
     if set(circuits) & set(data.get("missing_circuits", [])):
         raise ValueError("V130 circuit is both covered and missing")
     return data
@@ -67,7 +67,7 @@ def calculate_circuit_base_chrono_v130(gp: str) -> dict[str, Any]:
     data = load_base_chrono_reference_v130()
     if gp not in data["circuits"]:
         if gp in data.get("missing_circuits", []):
-            raise ValueError(f"V130 no 2024 qualifying anchor is available for {gp}")
+            raise ValueError(f"V130 no qualifying anchor is available for {gp}")
         raise ValueError(f"V130 unknown Grand Prix: {gp!r}")
     geometry_by_gp = {row["gp"]: row for row in load_simplified_circuit_geometry_v115()}
     if gp not in geometry_by_gp:
@@ -79,13 +79,18 @@ def calculate_circuit_base_chrono_v130(gp: str) -> dict[str, Any]:
         raise ValueError(f"V130 segment times do not reconcile to the base chrono for {gp}")
     return {
         "gp": gp,
-        "best_qualifying_lap_2024_s": reference["best_qualifying_lap_s"],
+        "best_qualifying_lap_2024_s": reference["best_qualifying_lap_s"] if reference.get("anchor_source_year") == 2024 else None,
+        "anchor_qualifying_lap_s": reference["best_qualifying_lap_s"],
+        "anchor_source_year": reference.get("anchor_source_year", 2024),
+        "anchor_session": reference.get("anchor_session"),
+        "anchor_source_url": reference.get("anchor_source_url"),
         "perfect_car_offset_s": data["method"]["perfect_car_offset_s"],
         "base_chrono_s": base,
         "segment_times_s": segment_times,
         "overlay_exposures": ["braking", "traction"],
         "status": "calibrated_anchor_with_provisional_segment_distribution",
         "source_driver": reference.get("driver"),
+        "anchor_source_description": reference.get("anchor_source_description"),
         "scope": "neutral_circuit_base_only_no_team_setup_or_driver_effects",
     }
 
@@ -110,11 +115,11 @@ def calculate_team_car_chrono_v130(team: str, gp: str) -> dict[str, Any]:
 
 
 def build_base_chrono_matrix_v130() -> tuple[dict[str, Any], ...]:
-    """Return the 16 anchored base laps; keep the two uncovered GPs explicit."""
+    """Return all 18 anchored base laps in official calendar order."""
     data = load_base_chrono_reference_v130()
-    rows = tuple(calculate_circuit_base_chrono_v130(gp) for gp in OFFICIAL_GPS if gp in data["circuits"])
-    if len(rows) != 16:
-        raise ValueError(f"V130 expected 16 anchored circuits, found {len(rows)}")
+    rows = tuple(calculate_circuit_base_chrono_v130(gp) for gp in OFFICIAL_GPS)
+    if len(rows) != 18:
+        raise ValueError(f"V130 expected 18 anchored circuits, found {len(rows)}")
     return rows
 
 
@@ -122,11 +127,11 @@ def build_team_car_chrono_matrix_v130() -> tuple[dict[str, Any], ...]:
     data = load_base_chrono_reference_v130()
     rows = tuple(
         calculate_team_car_chrono_v130(team, gp)
-        for gp in OFFICIAL_GPS if gp in data["circuits"]
+        for gp in OFFICIAL_GPS
         for team in OFFICIAL_TEAMS
     )
-    if len(rows) != 96:
-        raise ValueError(f"V130 expected 96 team/circuit cells, found {len(rows)}")
+    if len(rows) != 108:
+        raise ValueError(f"V130 expected 108 team/circuit cells, found {len(rows)}")
     return rows
 
 
