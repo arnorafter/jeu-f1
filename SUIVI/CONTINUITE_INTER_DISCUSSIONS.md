@@ -1620,3 +1620,11 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Ajout de trois tests HTTP : roster officiel + 17 absents, rejet pilote inconnu, rejet session Q4. Ajout du test au workflow V86 et du module V286 au `PYTHONPATH`.
 - Le module est raccordé au backend API, mais l’interface utilisateur de qualification et le simulateur complet Q1/Q2 restent à intégrer ; ne pas annoncer la chaîne qualification complète.
 - Aucun merge vers `main`, aucun déploiement, aucune facturation ou dépense.
+
+
+## Rectificatif impératif — qualification Q1/Q2 uniquement — 27 décembre 2026
+
+- Rectification de l’entrée V286/V287 précédente : toute mention de **Q1/Q2/Q3** était erronée. Les qualifications du jeu comportent uniquement **Q1 et Q2** ; **Q3 n’existe pas**.
+- La note V285 déjà présente dans cette continuité indiquait correctement Q1/Q2 uniquement. V286 a introduit à tort Q3 dans `SESSIONS`, un test et son README. Ces éléments sont corrigés dans la branche V287.
+- Les séances d’essais libres sont **EL1, EL2 et EL3** et restent distinctes. L’API `/qualifying/attempts` doit refuser Q3 et EL1/EL2/EL3.
+- La mention antérieure « simulateur complet Q1/Q2 » est cohérente ; ne jamais la transformer en Q1/Q2/Q3.
