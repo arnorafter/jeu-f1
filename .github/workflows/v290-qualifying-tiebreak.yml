@@ -9,6 +9,7 @@ on:
       - "V286/**"
       - "V187/**"
       - "V111/f1_web_service_v111.py"
+      - "V111/test_f1_web_service_v111.py"
       - "V113/new_game.html"
       - ".github/workflows/v290-qualifying-tiebreak.yml"
   pull_request:
