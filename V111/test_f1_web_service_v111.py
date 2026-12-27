@@ -510,8 +510,14 @@ class V111WebServiceTests(unittest.TestCase):
         self.assertEqual(result["grand_prix_count"], 18)
         self.assertFalse(result["ready_for_simulation"])
         self.assertFalse(result["simulation_started"])
-        self.assertEqual(result["unresolved_field_instances"], 198)
+        self.assertEqual(result["unresolved_field_instances"], 180)
         self.assertEqual(result["generation_policy"], "explicit_sources_only_no_unapproved_defaults")
+        self.assertEqual(len(result["rounds"]), 18)
+        for round_item in result["rounds"]:
+            laps = next(field for field in round_item["fields"] if field["key"] == "race_laps")
+            self.assertEqual(laps["status"], "available")
+            self.assertIsInstance(laps["value"], int)
+            self.assertTrue(laps["source_url"].startswith("https://"))
 
 
 if __name__ == "__main__":
