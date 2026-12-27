@@ -53,7 +53,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: v185-dense-car-data-portion-exposure
-          path: V185/dense_car_data_portion_exposure_v185.json
+          path: |
+            V185/dense_car_data_portion_exposure_v185.json
+            V185/dense_car_data_portion_exposure_v185_summary.json
           if-no-files-found: error
           retention-days: 30
       - name: Download verified V190 position context for V198
