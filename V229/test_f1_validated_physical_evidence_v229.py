@@ -69,6 +69,18 @@ class ValidatedPhysicalEvidenceV229Tests(unittest.TestCase):
                         row(self.car_id, "max_speed_kmh", 340, **overrides)
                     ])
 
+    def test_rejects_non_scalar_identity_and_source_metadata(self):
+        for overrides in (
+            {"car_id": ["not", "scalar"]},
+            {"field": ["max_speed_kmh"]},
+            {"source_kind": ["manufacturer_specification"]},
+        ):
+            with self.subTest(overrides=overrides):
+                with self.assertRaises(ValueError):
+                    ingest_approved_physical_evidence_v229([
+                        row(self.car_id, "max_speed_kmh", 340, **overrides)
+                    ])
+
     def test_rejects_non_http_url_reference(self):
         with self.assertRaises(ValueError):
             ingest_approved_physical_evidence_v229([
