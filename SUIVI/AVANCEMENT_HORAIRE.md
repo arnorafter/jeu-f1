@@ -3605,3 +3605,14 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Tests locaux non exécutables via le connecteur GitHub ; les workflows PR doivent valider la modification. Aucun succès de test nouveau n'est revendiqué à cette étape.
 - La PR #151 reste en brouillon jusqu'à la CI complète après cette mise à jour. Aucune fusion vers `main` n'est effectuée dans ce cycle.
 - Aucune règle sportive, chronométrique, pneu, carburant ou réglage n'a été modifiée. Aucune facturation ou dépense.
+
+
+## Relevé — 27 décembre 2026 — commande explicite de reprise en course live V261
+
+- Référentiel : branche `main`, après la livraison V264. Aucun changement de règle sportive, de chronométrage ou de physique.
+- Constat : le moteur V261 acceptait déjà `continue: true` sur l'API de commande pour réveiller la boucle au cours d'une fenêtre de décision, mais l'écran `/race` ne proposait aucun bouton de reprise explicite.
+- Correction additive : ajout du bouton « Valider et continuer », activé uniquement lorsque la session indique qu'elle attend une décision du joueur. Le bouton appelle l'API existante avec `continue: true`. Les choix moteur/pneu saisis restent en attente et sont appliqués au tour ciblé ; le délai de reprise automatique demeure inchangé si le joueur ne clique pas.
+- Commits : écran `a32a2defc129a0ebeccb477696d3f0676881158c` ; test HTTP `1ee05a399d3ed0a15369ade3a8bea15e08c8ed46` ; README V261 `ae8ab0ba1b444f0e2eeae0d5e08ebef53b6ae0c5`.
+- Le test de route vérifie la présence du bouton, son libellé et le branchement vers `command({continue:true})`. CI à vérifier sur la tête après les commits de suivi.
+- Limite : ceci ne réalise pas encore les commandes physiques STOP/RELEASE au box ; cela rend simplement accessible dans l'interface la reprise de la boucle déjà implémentée.
+- Avancement global : inchangé, delta +0 pt ; amélioration d'ergonomie et de contrôle, pas clôture du parcours complet.
