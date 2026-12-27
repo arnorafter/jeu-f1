@@ -1,5 +1,6 @@
 import json
 import threading
+from urllib.parse import quote
 import unittest
 from http.server import ThreadingHTTPServer
 from urllib.error import HTTPError
@@ -55,7 +56,7 @@ class V133DetailedChronoApiTests(unittest.TestCase):
             self.assertEqual(len(payload["results"]), 18)
             self.assertFalse(payload["simulation_started"])
             for gp in ("Hockenheim", "Nürburgring"):
-                with urlopen(f"http://127.0.0.1:{server.server_port}/api/new-game/base-chrono-detailed?gp={gp}") as response:
+                with urlopen(f"http://127.0.0.1:{server.server_port}/api/new-game/base-chrono-detailed?gp={quote(gp)}") as response:
                     german = json.load(response)
                 self.assertEqual(len(german["results"]), 6)
                 self.assertEqual(german["base"]["anchor_session"], "Q2")

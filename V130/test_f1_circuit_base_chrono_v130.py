@@ -20,7 +20,7 @@ class V130CircuitBaseChronoTests(unittest.TestCase):
         self.assertEqual(data["circuits"]["Hockenheim"]["anchor_session"], "Q2")
         self.assertEqual(data["circuits"]["Nürburgring"]["anchor_source_year"], 2020)
         self.assertEqual(data["circuits"]["Nürburgring"]["anchor_session"], "Q2")
-        self.assertEqual(len(build_base_chrono_matrix_v130()), 16)
+        self.assertEqual(len(build_base_chrono_matrix_v130()), 18)
 
     def test_four_physical_segments_reconcile_to_perfect_car_base(self):
         for row in build_base_chrono_matrix_v130():

@@ -15,10 +15,10 @@ class V131BaseChronoApiTests(unittest.TestCase):
     def test_default_payload_returns_sixteen_base_circuits_without_simulation(self):
         payload = build_base_chrono_api_payload_v131()
         self.assertEqual(payload["api_version"], "V131")
-        self.assertEqual(payload["covered_circuit_count"], 16)
+        self.assertEqual(payload["covered_circuit_count"], 18)
         self.assertEqual(set(payload["missing_circuits"]), {"Hockenheim", "Nürburgring"})
         self.assertFalse(payload["simulation_started"])
-        self.assertEqual(len(payload["results"]), 16)
+        self.assertEqual(len(payload["results"]), 18)
 
     def test_gp_filter_returns_all_six_team_car_chronos(self):
         payload = build_base_chrono_api_payload_v131(gp="Monza")
@@ -36,13 +36,14 @@ class V131BaseChronoApiTests(unittest.TestCase):
     def test_team_filter_returns_sixteen_chrono_rows(self):
         payload = build_base_chrono_api_payload_v131(team="Ferrari")
         self.assertEqual(payload["kind"], "selected_team_season")
-        self.assertEqual(payload["covered_circuit_count"], 16)
-        self.assertEqual(len(payload["results"]), 16)
+        self.assertEqual(payload["covered_circuit_count"], 18)
+        self.assertEqual(len(payload["results"]), 18)
         self.assertTrue(all(row["team"] == "Ferrari" for row in payload["results"]))
 
-    def test_missing_gp_is_rejected(self):
-        with self.assertRaisesRegex(ValueError, "No 2024 qualifying anchor"):
-            build_base_chrono_api_payload_v131(gp="Hockenheim")
+    def test_german_gp_is_available_for_all_six_teams(self):
+        for gp in ("Hockenheim", "Nürburgring"):
+            payload = build_base_chrono_api_payload_v131(gp=gp)
+            self.assertEqual(len(payload["results"]), 6)
 
     def test_http_endpoint_exposes_base_chronos(self):
         server = ThreadingHTTPServer(("127.0.0.1", 0), service.F1Handler)
@@ -52,7 +53,7 @@ class V131BaseChronoApiTests(unittest.TestCase):
             with urlopen(f"http://127.0.0.1:{server.server_port}/api/new-game/base-chrono") as response:
                 payload = json.load(response)
             self.assertEqual(payload["api_version"], "V131")
-            self.assertEqual(payload["covered_circuit_count"], 16)
+            self.assertEqual(payload["covered_circuit_count"], 18)
             with urlopen(f"http://127.0.0.1:{server.server_port}/api/new-game/base-chrono?team=Ferrari") as response:
                 selected = json.load(response)
             self.assertEqual(selected["kind"], "selected_team_season")
