@@ -3944,3 +3944,16 @@ Branche de référence : `feature/v276-race-fuel-season-launcher` ; tête contr�
 - Comparaison actuelle : consolidation **266 commits en avance et 19 en retard**, 92 fichiers différents ; branches divergentes. Ne pas fusionner directement et ne pas déclarer Render à jour. Réconcilier d'abord les 19 commits de retard et vérifier les conflits.
 - Dernier run V86 complet sur le dernier changement de code : [52143698374](https://github.com/arnorafter/jeu-f1/actions/runs/52143698374), **627 passed, 1 skipped, 117 sous-tests passed**. Les deux commits suivants ne touchent qu'aux fichiers de suivi.
 - Aucun merge de la branche de consolidation vers `main` n'a été effectué pendant ce cycle.
+
+
+## V288 — interface de saisie des chronos observés Q1/Q2 — 27 décembre 2026, 20h50 Europe/Paris
+
+- Reprise depuis la branche de consolidation `feature/v276-race-fuel-season-launcher`, dont la tête antérieure vérifiée était `9154d4131f3780c683a9ee028b0ac739223cbc85`. Cette branche est divergente de `main` ; aucune fusion globale n'est tentée.
+- Ajout dans `V113/new_game.html` d'un panneau de saisie des tentatives réellement observées : sélection d'un pilote officiel, saisie de trois secteurs positifs, chrono du tour calculé par somme, puis appel de `POST /api/new-game/qualifying/attempts`.
+- Le classement affiche les 18 pilotes et leur meilleur tour observé ; les pilotes sans temps restent sans position. Les tentatives sont séparées par séance Q1/Q2, enregistrées immédiatement dans le stockage local et dans le brouillon, restaurées après rechargement et effacées si le nom de saison change.
+- Le serveur et le registre V286 ne sont pas modifiés dans cette livraison. Aucune tentative, aucun chrono, aucune élimination ni règle de grille n'est inventé ; l'interface ne simule pas encore les tours de qualification.
+- Tests HTTP V111 renforcés sur les contrôles Q1/Q2, l'appel API et la persistance. README V286 complété.
+- Commits code/test/doc : UI initiale `15d34393a2575472bf8f830e782c94e16fc35f13`, tests `886f795101892143d31d08c7adce5f1de458beb4`, doc `8662f097b7c793cfe62385703a6af459539d5fc7`, persistance immédiate `c83beeb4bf1576b91ae20e6d16b31fb8c7796b6d`, test persistance `883e82730747828f1c32be12b73c178efa60f2fc`, restauration sans brouillon `ce9d453e7edcda98d8dcf34cfab33f608b0ac69d`.
+- PR [#157](https://github.com/arnorafter/jeu-f1/pull/157) ouverte en brouillon vers la branche de consolidation, 7 commits en avance, sans retard sur sa base. Non fusionnée.
+- CI dédiée V286 sur la PR : succès, 6 tests et 10 sous-tests. V235 et V236 PR : succès. V86 globale (push et PR) encore en cours au moment du relevé ; aucune validation globale anticipée.
+- Progression de référence conservée à **81 %**, delta **+0 pt**. Ce raccordement rend la saisie et le classement des temps observés accessibles, mais ne remplace pas le simulateur Q1/Q2 ni la génération complète du payload V117.
