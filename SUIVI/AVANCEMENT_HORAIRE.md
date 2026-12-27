@@ -3765,3 +3765,13 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Extension des tests : lancement d'une saison complète avec les cinq équipes IA rivales activées, et vérification de la présence des 15 pilotes IA + 3 pilotes humains sur les 18 GP.
 - Ajout d'une vérification de physique réelle : les pertes de carburant enregistrées par V91 sur deux tours sont comparées au calcul prévu pour les modes moteur effectivement planifiés.
 - Nouvelle CI déclenchée après ces tests complémentaires ; validation en attente.
+
+
+## V277 — identités visuelles historiques et correction de précision V276 — 27 décembre 2026
+
+- Vérification du run V276 #52073796044 : 554 tests réussis, 1 ignoré, 35 sous-tests réussis, 1 échec. L'unique échec est le contrôle de consommation en direct : écart de 0,000000465 kg dû à l'arrondi du registre physique à six décimales, alors que le test exigeait huit décimales. Le seuil du test est ajusté à 0,000001 kg ; aucune formule moteur ou physique n'est changée.
+- Ajout du manifeste V277 des six livrées historiques : Ferrari rouge ; McLaren MP4/7A 1992 de Senna rouge et blanc ; Mercedes Flèches d'argent ; Williams FW14B 1992 de Mansell bleu/blanc/jaune avec le numéro 5 rouge ; Benetton B194 (1994) / B195 (1995) de Schumacher multicolore ; Red Bull bleu nuit/rouge/jaune de l'ère Verstappen.
+- Première intégration visuelle dans le classement du GP en direct : badges et liserés colorés par écurie. La carrosserie dessinée de chaque voiture (SVG/3D) reste une étape graphique distincte ; aucune maquette inexistante n'est présentée comme déjà faite.
+- Tests V277 ajoutés pour les six équipes, les références historiques et l'application des classes couleur dans l'écran. Résultat CI sur la nouvelle branche à confirmer.
+- Aucune règle sportive, performance, motorisation ou donnée de simulation modifiée. Aucun merge, déploiement, service payant ou dépense.
+- Avancement global maintenu à 81 % : la correction V276 et la première couche visuelle sont en cours de validation, pas encore intégrées à main.
