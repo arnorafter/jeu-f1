@@ -4109,3 +4109,16 @@ Branche de référence : `feature/v276-race-fuel-season-launcher` ; tête contr�
 - V86 après correction V111 : run [52178794922](https://github.com/arnorafter/jeu-f1/actions/runs/52178794922) lancé ; installation en cours au relevé, aucun résultat final revendiqué. Le workflow V292 dédié n'a pas encore fourni de run visible.
 - Blocage physique inchangé : V224 ne dispose toujours pas des trois entrées dynamiques approuvées par voiture (accélération, freinage, vitesse maximale) ; les 13 champs V228 ne sont pas remplis. Les notes de pilotes, gains V120 et enveloppes provisoires V229 ne seront pas convertis en physique.
 - Avancement global maintenu à **81 %**, delta **+0 pt**. PR #164 brouillon ; aucune fusion ni aucun déploiement.
+
+
+## V292 — matrice complète des preuves physiques des 18 voitures — 27 décembre 2026
+
+- Ajout de `V292/physical_evidence_readiness_v292.py` : rapport déterministe par voiture, séparant les quatre champs de mouvement des neuf champs de forces, et refusant tout champ rempli sans preuve approuvée avec unité correspondante.
+- Le rapport expose les écarts réels du registre V228 : **18 voitures × 13 champs = 234 preuves physiques manquantes**. Aucune valeur n'a été créée ou estimée.
+- Tests V292 : cas vide (234 lacunes), voiture partiellement renseignée avec fixtures de test, preuve sans valeur, valeur sans preuve, mauvais effectif et doublon d'identifiant.
+- CI V292 dédiée [run 52179281609](https://github.com/arnorafter/jeu-f1/actions/runs/52179281609) : **19 tests réussis, 14 sous-tests réussis**.
+- Régression globale V86 sur la tête incluant le correctif de fixture V229 [run 52179098603](https://github.com/arnorafter/jeu-f1/actions/runs/52179098603) : **643 tests réussis, 1 ignoré, 124 sous-tests réussis** ; audit GPS V198 et artefact [18003896127](https://github.com/arnorafter/jeu-f1/actions/runs/52179098603) réussis.
+- Le premier essai V292 avait révélé un défaut dans le test lui-même (arguments dupliqués) ; la fixture a été corrigée, puis la CI dédiée est passée au vert. Le run push précédent reste un échec historique, non masqué.
+- V291 ciblé demeure vert : 18 tests end-to-end sur l'orchestration réelle V216 ; V290 : 29 tests + 10 sous-tests. La grille Q1/Q2 sauvegardée reste reliée au brouillon.
+- **Prochaine étape bloquante :** obtenir une source technique applicable à chaque voiture/écurie et une année/modèle de référence explicites pour les 3 grandeurs exigées par V161. Sans cette correspondance, aucun chiffre public d'une autre génération ne sera injecté.
+- Avancement global maintenu à **81 %**, delta **+0 pt** : la matrice clarifie le volume du travail restant, mais ne constitue pas une calibration physique. PR #164 toujours brouillon ; aucun merge ni déploiement.
