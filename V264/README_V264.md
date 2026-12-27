@@ -24,3 +24,7 @@ Aucune valeur de démonstration ou valeur neutre non approuvée n'est injectée.
 `python -m pytest -q V264/test_f1_v117_input_manifest_v264.py`
 
 Le workflow V86 inclut ce test dans la régression intégrée.
+
+## Distinction carburant essais / carburant course — V270
+
+Le moteur V267 possède un calcul de charge de carburant pour les essais libres, basé sur 305 km et la marge de deux tours déjà retenue pour cette fonctionnalité. Cette charge ne peut pas être réutilisée comme carburant initial d'un Grand Prix : le nombre exact de tours et la consommation de course doivent être calculés par circuit et par voiture à partir des entrées approuvées. Le champ initial_fuel_kg du contrat V117 reste donc bloquant.
