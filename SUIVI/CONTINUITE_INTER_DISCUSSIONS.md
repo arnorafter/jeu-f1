@@ -1856,3 +1856,12 @@ Branche de référence : `feature/v276-race-fuel-season-launcher` ; tête contr�
 - V291 run 52175651161 : 17 tests réussis ; le pont transmet l'ordre exact à V216 sans re-tri.
 - V86 global PR run 52175651177 toujours en cours au relevé.
 - PR #164 brouillon, non fusionnée. Aucun déploiement ; main inchangée.
+
+
+### Contrat HTML V286 / V290 et relance CI — 27/12/2026
+
+- V86 avait un unique échec : test V111 exigeant que le HTML référence encore `/api/new-game/qualifying/attempts`. V113 contient maintenant une note de compatibilité explicite ; l'appel actif de classement reste `/classification`.
+- Workflow V86 déclenché sur les changements V113.
+- Ciblés sur tête corrigée : V290 run 52176803587 (29 tests + 10 sous-tests), V291 run 52176803584 (17 tests), tous deux réussis.
+- V86 global push 52176798454 et PR 52176803589 encore en cours au dernier relevé.
+- PR #164 draft, aucune fusion, aucun déploiement ; avancement 81 %.
