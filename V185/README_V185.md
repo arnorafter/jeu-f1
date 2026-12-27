@@ -20,5 +20,5 @@ La première exécution a détecté un échantillon brut hors domaine sur un tou
 - Un seul échantillon brut hors plage est mis en quarantaine (Canada, pilote 63, tour 19 : brake=104, throttle=104). Aucune valeur n'est plafonnée.
 - Les erreurs de projection maximales nécessitent une revue avant calibration : Australie 28,507 m et Espagne 42,789 m. Elles ne sont pas masquées par le bon RMSE global.
 - Le temps est conservé sur les 60 tours : temps alloué + temps explicitement exclu = durée car_data source.
-- Profil complet (expositions par tour et par portion) : workflow V86 [run 52171953848](https://github.com/arnorafter/jeu-f1/actions/runs/52171953848), artefact 18001180640, conservation 30 jours. Résumé compact versionné dans dense_car_data_portion_exposure_v185_summary.json.
+- Profil complet (expositions par tour et par portion) : workflow V86 [run 52172542233](https://github.com/arnorafter/jeu-f1/actions/runs/52172542233), artefact 18000454905, conservation 30 jours. Résumé compact versionné dans dense_car_data_portion_exposure_v185_summary.json.
 - V86 : 560 tests passés, 1 ignoré, 20 sous-tests passés ; audit V198 et publication des artefacts réussis.
