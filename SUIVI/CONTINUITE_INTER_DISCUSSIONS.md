@@ -1603,3 +1603,12 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - PR #140 (V275 vers V274) reste ouverte ; CI de sa nouvelle tête en cours. Ne pas promouvoir vers main avant la validation et la fusion de cette chaîne parent.
 - Rappels : secteurs S1/S2/S3 encore estimés aux tiers de distance, pas boucles FIA officielles ; calcul Q1/Q2 disponible par API mais simulateur complet de qualification non raccordé ; Hockenheim et Nürburgring sans ancre de chrono de base pour FP.
 - Aucun autre coefficient ou règle sportive modifié ; aucune dépense, facturation ou déploiement.
+
+
+## Promotion V285 dans la branche V274 — 27 décembre 2026
+
+- PR #140 fusionnée par squash dans `feature/v274-race-fuel-planner`, commit `2a242d78907e7712810157b155e7a68e227dc6e3`. Elle inclut les fusions antérieures PR #141 et PR #148 ; V275/V276/V284/V285 sont maintenant dans la branche V274.
+- CI V86 de la tête V275 avant promotion : 568 passed, 1 skipped, 53 subtests passed (run #52113379470). Workflows ciblés V284, V125–V127, V211, V225, V227, V235 et V236 tous réussis sur cette tête.
+- PR #138 (V274 vers V273) est maintenant le prochain niveau de la chaîne ; CI déclenchée et en attente de conclusion. Aucune promotion vers main avant validation de ce niveau et des PR parentes.
+- Rappels : secteurs estimés aux tiers de distance, pas boucles FIA officielles ; simulateur complet Q1/Q2 encore à développer ; Hockenheim et Nürburgring sans ancre de chrono de base approuvée pour FP.
+- Aucun autre coefficient, règle sportive ou résultat historique modifié. Pas de dépense, facturation ou déploiement.
