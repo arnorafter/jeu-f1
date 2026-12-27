@@ -4122,3 +4122,15 @@ Branche de référence : `feature/v276-race-fuel-season-launcher` ; tête contr�
 - V291 ciblé demeure vert : 18 tests end-to-end sur l'orchestration réelle V216 ; V290 : 29 tests + 10 sous-tests. La grille Q1/Q2 sauvegardée reste reliée au brouillon.
 - **Prochaine étape bloquante :** obtenir une source technique applicable à chaque voiture/écurie et une année/modèle de référence explicites pour les 3 grandeurs exigées par V161. Sans cette correspondance, aucun chiffre public d'une autre génération ne sera injecté.
 - Avancement global maintenu à **81 %**, delta **+0 pt** : la matrice clarifie le volume du travail restant, mais ne constitue pas une calibration physique. PR #164 toujours brouillon ; aucun merge ni déploiement.
+
+
+## V293 — suppression de la dépendance documentaire physique du parcours jouable — 27 décembre 2026
+
+- Vérification du chemin réel : V261 lance la course interactive via V101 ; V276 lance une saison de 18 GP via V117, V275 et V110. Leurs modules ne doivent pas importer le registre physique V224/V228/V229/V292.
+- V224 n'est pas consommé par les lanceurs de jeu ; il reste un registre de traçabilité distinct. Sa documentation précise désormais explicitement qu'il est facultatif et que les champs V161 manquants ne bloquent pas le jeu de gestion.
+- V291/V216 est documenté comme pont avancé d'orchestration physique et test de transfert de grille, distinct du parcours de gestion V261/V276. L'absence de télémétrie V161 n'est plus présentée comme un préalable à la saison de gestion.
+- Nouveau contrôle V293 : audit AST des imports de V117, V119, V261 et V276 ; refus de toute dépendance runtime vers V224/V228/V229/V292. Le workflow V86 a été étendu au test V293.
+- Aucun paramètre validé, coefficient, règle, note pilote ou donnée de production n'a été modifié. Aucun chiffre physique n'a été inventé.
+- État réel V118 toujours utile : le jeu de gestion a des données disponibles pour roster, calendrier, distances, carburant et potentiel statique ; les sujets à terminer sont chronos/rythme, réglages joueur, stratégie pneus/météo et politique d'incidents. Ce sont les vrais travaux de finition, pas la collecte des 234 valeurs physiques.
+- V293 et sa CI push restent à confirmer par GitHub Actions avant d'annoncer le contrôle comme vert.
+- Avancement global inchangé à 81 % ; delta +0 pt tant que la CI et le parcours de lancement ne sont pas validés sur le head final.
