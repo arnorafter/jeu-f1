@@ -1,6 +1,6 @@
 # Jeu F1 — tableau de bord
 
-Dernier relevé vérifié : **27 décembre 2026 — V271.3/V183, garde GPS et matrice 18 circuits validées par V86**  
+Dernier relevé vérifié : **27 décembre 2026 — V271.3/V183/V184, V86 : 534 tests réussis**  
 Branche de travail : `feature/v265-season-seeds-main-integration` · PR #153 brouillon ; `main` inchangée.
 
 **État au 26/12/2026 :** tâche 55 terminée ; tâche 54 toujours partielle mais renforcée par V187/V207–V212/V214–V218. V216 relie la formation physique V91, les états V215, le contrôle V212/V214, le départ V210 et le classement V211/V95. V217 conserve les incidents explicitement observés sans inventer leur fréquence ni leurs conséquences ; V218 les rattache à la course complète sans modifier les pénalités ni le classement. Limites restantes : pas de couplage causal V91/V161 à chaque pas de temps, ni de politique validée pour les incidents de départ. La tâche 56 existante reste gelée jusqu'à la clôture de la tâche 54. Cumul : **76 %** · delta de cet audit : **+0 pt**.
@@ -3805,3 +3805,14 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - V86 sur le commit fc3a4125a3d46ebf6cbaf24be055b22c4e2e5614 : [run 52168911029](https://github.com/arnorafter/jeu-f1/actions/runs/52168911029), succès — **534 tests passés, 1 ignoré, 8 sous-tests passés** ; audit V198 et artefact réussis.
 - Aucune géométrie de production, chrono, coefficient, règle sportive ou note pilote n'a été modifié. Les 18 circuits restent représentés ; la matrice des candidats reste à 9 tant que Zandvoort n'est pas clarifié.
 - Avancement global maintenu à 76 %, delta +0 pt : cette étape répare le diagnostic d'une piste, mais la calibration physique des portions reste à réaliser.
+
+
+## Validation V86/V184 et correction de collecte V180.1 — 27 décembre 2026
+
+- V86 sur la tête PR fc3a4125a3d46ebf6cbaf24be055b22c4e2e5614 : run 52168911029, success — 534 tests passés, 1 ignoré, 8 sous-tests passés. V182, V183 et V184 sont inclus ; audit V198 et artefact réussis.
+- V184 : Zandvoort via centreline TUMFTM, 6 tours ; 864 points ; RMSE max 4,355 m ; couverture min 98,727 % ; cohérence de direction min 99,636 % ; écart de longueur +1,35 %. Statut conditional_layout_check, pas encore candidat plein.
+- Contrôle de provenance V180 : l'ancien artefact 52166197190 est écarté de la calibration car la sélection meilleur tour par pilote ne correspondait pas aux références sèches V140 (Brésil 0/6, Canada 3/6).
+- Correctif V180.1 sur la branche de collecte : sélection des six couples pilote/tour exacts de V140, contrôle de durée à 0,001 s, aucun remplacement en cas d'absence. Monza ajouté comme 13e cible ; test de sélection sèche et concurrence des runs ajoutés.
+- Nouvelle collecte V180.1 en cours sur le run 52168314566. La matrice V183 9 candidats / 54 tours reste provisoire jusqu'à la régénération V181/V182 à partir de cette collecte sèche exacte.
+- Aucun chrono, coefficient, réglage, paramètre véhicule ou règle sportive modifié. Avancement global maintenu à 76 %, delta +0 pt : la calibration empirique n'est pas encore terminée.
+- PR #153 toujours ouverte en brouillon, non fusionnée ; main inchangée.
