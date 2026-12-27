@@ -1,5 +1,7 @@
 import unittest
-from V180.fetch_qualifying_telemetry_v180 import match_target, session_label, TARGETS
+from V180.fetch_qualifying_telemetry_v180 import (
+    match_target, session_label, TARGETS, select_reference_laps_v180,
+)
 
 
 class V180SessionMatchingTests(unittest.TestCase):
@@ -28,6 +30,30 @@ class V180SessionMatchingTests(unittest.TestCase):
     def test_session_label_prefers_official_meeting_name(self):
         session = {"meeting_name": "Australian Grand Prix", "circuit_short_name": "Albert Park"}
         self.assertEqual(session_label(session), "Australian Grand Prix")
+
+    def test_exact_v140_dry_lap_references_are_selected_for_brazil(self):
+        laps = [
+            {"driver_number": 81, "lap_number": 14, "lap_duration": 85.179, "date_start": "2024-11-03T11:09:13.434000+00:00", "is_pit_out_lap": False},
+            {"driver_number": 63, "lap_number": 16, "lap_duration": 86.307, "date_start": "2024-11-03T11:10:28.145000+00:00", "is_pit_out_lap": False},
+            {"driver_number": 18, "lap_number": 15, "lap_duration": 86.910, "date_start": "2024-11-03T11:10:31.828000+00:00", "is_pit_out_lap": False},
+            {"driver_number": 1, "lap_number": 13, "lap_duration": 87.771, "date_start": "2024-11-03T11:06:30.354000+00:00", "is_pit_out_lap": False},
+            {"driver_number": 30, "lap_number": 17, "lap_duration": 88.130, "date_start": "2024-11-03T11:10:19.460000+00:00", "is_pit_out_lap": False},
+            {"driver_number": 11, "lap_number": 12, "lap_duration": 88.158, "date_start": "2024-11-03T11:05:48.730000+00:00", "is_pit_out_lap": False},
+            {"driver_number": 4, "lap_number": 32, "lap_duration": 83.405, "date_start": "2024-11-03T11:12:00+00:00", "is_pit_out_lap": False},
+        ]
+        selected = select_reference_laps_v180("Brazil", laps)
+        self.assertEqual(
+            {(row["driver_number"], row["lap_number"]) for row in selected},
+            {(81, 14), (63, 16), (18, 15), (1, 13), (30, 17), (11, 12)},
+        )
+        self.assertTrue(all("_derived_date_end" in row for row in selected))
+
+    def test_missing_v140_dry_lap_aborts_instead_of_substituting(self):
+        with self.assertRaises(RuntimeError):
+            select_reference_laps_v180("Brazil", [
+                {"driver_number": 4, "lap_number": 32, "lap_duration": 83.405,
+                 "date_start": "2024-11-03T11:12:00+00:00", "is_pit_out_lap": False},
+            ])
 
     def test_twelve_target_circuits(self):
         self.assertEqual(len(TARGETS), 12)
