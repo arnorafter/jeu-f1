@@ -1592,3 +1592,14 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - V267 transmet les temps S1/S2/S3 et cumuls du meilleur tour de FP1–FP3 à la classification V266 ; la table V113 les affiche. Une API `/api/new-game/qualifying/sector-time` applique la caractéristique pilote à Q1/Q2 et répartit le delta proportionnellement. Le simulateur complet des séances Q1/Q2 et leur raccordement à la grille ne sont pas encore développés.
 - Les chronos de base de Hockenheim et Nürburgring restent bloqués faute d'ancre approuvée ; la géométrie des 18 circuits est néanmoins couverte par le répartiteur sectoriel.
 - Aucun changement des autres coefficients, paramètres de voiture, règles sportives ou résultats historiques. Aucun merge, déploiement, service payant ou dépense.
+
+
+## Intégration V285 dans la chaîne carburant — 27 décembre 2026
+
+- PR #148 (V285) fusionnée par squash dans `feature/v276-race-fuel-season-launcher`, commit `e944ffaf81b243e75f226309ef28de9f76b5a3f6`.
+- PR #141 (V276 + V285) fusionnée par squash dans `feature/v275-per-gp-fuel-integration`, commit `2dc8e2bea4057381bdca43f8521a7684e02c355d`. Les corrections carburant Safety Car, la règle Qualifications et les partiels sont désormais intégrés dans cette branche de la chaîne, pas encore dans main.
+- CI V86 sur la tête V276 avec le test explicite de prévision carburant Safety Car : 568 passed, 1 skipped, 53 subtests passed (run #52113023317). La dernière tête avec l'étiquette de provenance sectorielle a également terminé l'étape de tests avec succès ; l'étape finale de téléversement de l'audit V198 était encore en cours au dernier relevé.
+- Workflows ciblés V284, V227, V225, V211, V236, V235, V127, V126 et V125 réussis sur la tête V276.
+- PR #140 (V275 vers V274) reste ouverte ; CI de sa nouvelle tête en cours. Ne pas promouvoir vers main avant la validation et la fusion de cette chaîne parent.
+- Rappels : secteurs S1/S2/S3 encore estimés aux tiers de distance, pas boucles FIA officielles ; calcul Q1/Q2 disponible par API mais simulateur complet de qualification non raccordé ; Hockenheim et Nürburgring sans ancre de chrono de base pour FP.
+- Aucun autre coefficient ou règle sportive modifié ; aucune dépense, facturation ou déploiement.
