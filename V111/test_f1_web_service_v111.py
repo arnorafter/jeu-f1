@@ -165,6 +165,7 @@ class V111WebServiceTests(unittest.TestCase):
             self.assertIn("À chrono égal, le pilote ayant terminé son tour le premier est classé devant.", html)
             self.assertIn('<option value="Q1">Q1</option><option value="Q2">Q2</option>', html)
             self.assertIn('fetch("./api/new-game/qualifying/attempts"', html)
+            self.assertIn('fetch("./api/new-game/qualifying/classification"', html)
             self.assertIn('id="calculateQualifyingGrid"', html)
             self.assertIn('id="qualifyingGrid"', html)
             self.assertIn('fetch("./api/new-game/qualifying/grid"', html)
