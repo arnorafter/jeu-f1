@@ -1451,3 +1451,13 @@ Aucun changement aux règles sportives ou à la physique. Avancement global cert
 - Le workflow V86 inclut V265 et se déclenche sur les changements `V265/**`. Résultat CI à vérifier avant toute fusion.
 - Aucun paramètre sportif, chrono, carburant, nombre de tours, météo, stratégie, coefficient ou règle de qualification n'est modifié. Q1 et Q2 restent les seules phases de qualification ; EL1, EL2 et EL3 restent les essais libres.
 - Avancement certifié inchangé : 76 %, delta +0 pt tant que la CI complète et l'intégration ne sont pas confirmées.
+
+
+## Complément V265 — raccordement à l'écran Nouvelle partie — 27 décembre 2026
+
+- L'écran `/new-game` expose maintenant un bouton « Générer les 18 graines techniques ».
+- Le bouton transmet le nom de saison à `POST /api/new-game/seeds`, affiche les 18 graines dans l'ordre officiel et distingue les graines générées des graines préservées.
+- La génération reste consultative : aucun brouillon de paramètres de course n'est modifié et aucune simulation n'est démarrée.
+- Un test HTTP vérifie la présence du panneau, du bouton, du nom de saison et de la route appelée.
+- Nouveau run V86 déclenché sur la tête UI/test ; attendre sa conclusion avant de considérer V265 validée.
+- Avancement certifié inchangé : 76 %, delta +0 pt.
