@@ -27,8 +27,8 @@ _DRIVER_FIELDS = (
     },
     {
         "key": "initial_fuel_kg", "label": "Carburant initial",
-        "status": "calculation_not_integrated", "source": "Règle de marge carburant validée ; physique V40",
-        "detail": "Le modèle V267 calcule déjà une charge de référence pour les essais libres (305 km + deux tours) ; cette charge est propre aux séances et ne constitue pas le carburant de course. Le calcul de course par GP et par voiture reste à raccorder à V117 avec les distances et consommations de course approuvées.",
+        "status": "auto_assignable", "source": "V279/V280 — consommation V40 en mode Performance + deux tours de réserve",
+        "detail": "V280 construit les plans avec une valeur technique temporaire en mémoire, puis V279 la remplace pour chaque GP par (nombre de tours + 2) × consommation théorique maximale V40 avant toute simulation. Aucune charge provisoire n'est utilisée en course ; le joueur n'a pas à saisir le carburant.",
     },
     {
         "key": "starting_compound", "label": "Pneu de départ",
