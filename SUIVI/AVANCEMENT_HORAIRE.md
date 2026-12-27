@@ -3785,3 +3785,15 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - V285 : calcul de trois zones sectorielles estimées à partir des 1 350 portions de géométrie des 18 circuits ; temps S1/S2/S3 et cumuls. V267/V266/V113 transmettent et affichent les partiels en essais libres. L'API Q1/Q2 applique le delta pilote au prorata.
 - Limites explicites : frontières sectorielles provisoires (tiers de distance, pas boucles FIA officielles), Q1/Q2 n'a pas encore son simulateur complet raccordé au parcours de lancement, Hockenheim/Nürburgring restent sans ancre de chrono de base. Ne pas annoncer une intégration complète avant résolution.
 - Aucun merge, déploiement, dépense ou facturation ; historique préservé.
+
+
+## V286 — registre des tentatives de qualification observées — 27 décembre 2026
+
+- Ajout d'un registre versionné des tentatives Q1/Q2/Q3 déjà terminées : roster explicite de 18 pilotes, identifiants de tentative uniques, trois secteurs positifs et contrôle de réconciliation du chrono à 0,002 s.
+- Le tableau retient le meilleur tour effectivement observé de chaque pilote. Les pilotes sans tentative restent sans chrono et sans position ; aucune tentative n'est simulée.
+- Les égalités reçoivent uniquement un ordre d'affichage stable par identifiant pilote. Aucun départage sportif ni règle d'élimination n'est inventé.
+- V284 conserve le coefficient de qualification validé et V285 le calcul des partiels ; V286 ne modifie aucun coefficient, barème ou résultat antérieur.
+- Fichiers : `V286/qualifying_attempt_ledger_v286.py`, tests et README. Workflow dédié ajouté : `.github/workflows/v286-qualifying-attempt-ledger.yml`.
+- Tests V286 : déclenchés automatiquement par GitHub Actions sur la branche de travail ; résultat à vérifier avant toute validation.
+- Aucun merge, déploiement, facturation ou dépense. Progression globale inchangée.
+
