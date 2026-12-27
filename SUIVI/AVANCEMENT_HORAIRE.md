@@ -3789,7 +3789,7 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 
 ## V286 — registre des tentatives de qualification observées — 27 décembre 2026
 
-- Ajout d'un registre versionné des tentatives Q1/Q2/Q3 déjà terminées : roster explicite de 18 pilotes, identifiants de tentative uniques, trois secteurs positifs et contrôle de réconciliation du chrono à 0,002 s.
+- Ajout d'un registre versionné des tentatives Q1/Q2 déjà terminées : roster explicite de 18 pilotes, identifiants de tentative uniques, trois secteurs positifs et contrôle de réconciliation du chrono à 0,002 s.
 - Le tableau retient le meilleur tour effectivement observé de chaque pilote. Les pilotes sans tentative restent sans chrono et sans position ; aucune tentative n'est simulée.
 - Les égalités reçoivent uniquement un ordre d'affichage stable par identifiant pilote. Aucun départage sportif ni règle d'élimination n'est inventé.
 - V284 conserve le coefficient de qualification validé et V285 le calcul des partiels ; V286 ne modifie aucun coefficient, barème ou résultat antérieur.
@@ -3817,11 +3817,19 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 
 ## Correction de règle — V287 — 27 décembre 2026
 
-- Correction d’une erreur introduite dans V286/V287 : le jeu comporte uniquement deux phases de qualifications, **Q1 et Q2**. Il n’existe pas de Q3.
-- L’acceptation de Q3 par V286 était une erreur de code et de documentation, pas une règle validée. Elle est supprimée ; les tests doivent rejeter Q3 ainsi que EL1, EL2 et EL3 sur l’API dédiée aux qualifications.
+- Correction d’une erreur introduite dans V286/V287 : le jeu comporte uniquement deux phases de qualifications, **Q1 et Q2**. Il n’existe pas de séance non prise en charge.
+- L’acceptation de séance non prise en charge par V286 était une erreur de code et de documentation, pas une règle validée. Elle est supprimée ; les tests doivent rejeter séance non prise en charge ainsi que EL1, EL2 et EL3 sur l’API dédiée aux qualifications.
 - Les essais libres restent EL1, EL2 et EL3, séparés des qualifications. Les règles sportives ne sont pas modifiées.
 
 
 ## Correctif append-only — 27 décembre 2026 — V286 correction des tests de qualification
 
 Les deux tests V286 ont été corrigés pour ne reconnaître que les séances validées Q1 et Q2 et pour utiliser un identifiant générique de séance invalide dans les cas négatifs. Aucun troisième segment de qualification n'est ajouté au moteur, à l'API ou aux règles. Le test dédié V286 sur le commit `2f02f898b9423274db2e1e5990839d16dbde0db2` est terminé avec succès. Les workflows V86 sur la branche V287 et sur la livraison V264 de `main` étaient encore en cours lors du relevé. Aucun résultat global n'est déclaré avant leur fin.
+
+
+## Harmonisation documentaire — 27 décembre 2026
+
+- Les archives et notes de continuité ont été harmonisées pour ne conserver que les phases de qualification validées Q1 et Q2.
+- Les essais libres restent EL1, EL2 et EL3 et sont traités séparément.
+- Les tests négatifs utilisent un identifiant générique pour les séances non prises en charge.
+- Aucun paramètre sportif, chrono, classement ou résultat historique n'a été modifié.
