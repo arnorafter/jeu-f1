@@ -502,6 +502,39 @@ class V111WebServiceTests(unittest.TestCase):
         self.assertIn("F1 Manager", html)
         self.assertIn('name="viewport"', html)
 
+    def test_v273_seed_endpoint_is_reproducible_and_preserves_explicit_values(self):
+        payload = {"schema_version": 1, "season_name": "Saison 2027"}
+        def post(body):
+            request = Request(
+                self.base + "/api/new-game/seeds",
+                data=json.dumps(body).encode(),
+                headers={"Content-Type": "application/json"},
+                method="POST",
+            )
+            with urlopen(request) as response:
+                return json.load(response)
+        first = post(payload)
+        second = post(payload)
+        self.assertEqual(first, second)
+        self.assertEqual(first["generator_version"], "V273")
+        self.assertEqual(first["grand_prix_count"], 18)
+        self.assertEqual(len(first["seeds"]), 18)
+        gp = first["seeds"][0]["gp"]
+        preserved = post({**payload, "seeds": {gp: 987654321}})
+        self.assertEqual(preserved["seeds"][0]["seed"], 987654321)
+        self.assertEqual(preserved["seeds"][0]["source"], "explicit")
+
+    def test_v273_seed_endpoint_rejects_invalid_payload(self):
+        request = Request(
+            self.base + "/api/new-game/seeds",
+            data=json.dumps({"schema_version": 1, "season_name": ""}).encode(),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with self.assertRaises(HTTPError) as error:
+            urlopen(request)
+        self.assertEqual(error.exception.code, 400)
+
     def test_v117_input_manifest_endpoint_reports_blockers_without_starting_simulation(self):
         with urlopen(self.base + "/api/new-game/input-manifest") as response:
             result = json.load(response)

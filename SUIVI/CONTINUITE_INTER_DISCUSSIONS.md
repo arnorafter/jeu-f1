@@ -1457,3 +1457,18 @@ Aucun changement aux règles sportives ou à la physique. Avancement global cert
 - Le README V272 et les présents fichiers de suivi ont été ajoutés dans le commit documentaire `736a6d40adedf0770893c5e3b78ae51c4c66c958`.
 - Ce commit ne modifie pas le moteur ; les 506 tests réussis couvrent le commit de code précédent `4f024de2d65ea005225f64c624745fce27c318a4`.
 - Tête actuelle de `main` : `736a6d40adedf0770893c5e3b78ae51c4c66c958`.
+
+
+## V273 — graines techniques reproductibles — 27 décembre 2026
+
+- La tête de référence `main` vérifiée au début du cycle était `d53c6e888dae0607e511dceca3906942f0514c39`. Le registre horaire conserve le détail des commits V273, de la PR brouillon #155 et des runs CI ; V235/V236 sont verts et V86 reste en cours au dernier relevé.
+- V273 implémente réellement la génération déterministe des 18 graines annoncée auparavant dans le manifeste V264, avec conservation des graines explicitement fournies. L'API est `POST /api/new-game/seeds`.
+- La graine reste une métadonnée technique ; elle ne remplit aucun autre champ V117 et ne modifie aucune règle sportive. Le lancement saison reste verrouillé tant que les autres entrées obligatoires et la politique Safety Car dynamique ne sont pas raccordées.
+- À la prochaine reprise : vérifier la CI de la branche V273, ouvrir/mettre à jour la PR vers `main`, puis choisir le prochain champ V117 uniquement lorsqu'une source ou règle approuvée permet un raccordement réel. Ne pas inventer tours, carburant course, chronos pilote, météo, stratégie, pit loss, compétence stand ou politique d'incident.
+
+
+## Validation CI V273 — complément — 27 décembre 2026
+
+- Régression V86 validée sur le commit code `9c33fb6b30715cc18f7d042fcd6abab12a033a5a` : run 52165299411, **512 passed, 1 skipped, 11 subtests passed**. Les contrôles V235 et V236 sont également verts.
+- La PR #155 reste en brouillon et n'est pas fusionnée ; le run V86 pull_request sur la tête documentaire ultérieure était encore en cours lors du dernier relevé. La preuve V86 verte correspond au commit qui contient tous les changements de code V273 ; les commits postérieurs n'ajoutent que le compte rendu et la continuité.
+- La tête de `main` n'a pas été modifiée. À la prochaine reprise, vérifier le statut final de la PR #155 avant toute fusion, puis poursuivre le raccordement des autres entrées V117 uniquement à partir de sources/règles approuvées.

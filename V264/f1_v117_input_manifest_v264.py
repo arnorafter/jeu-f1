@@ -79,7 +79,7 @@ _ROUND_FIELDS = (
     },
     {
         "key": "seed", "label": "Graine de simulation",
-        "status": "auto_assignable", "source": "V265 — graines déterministes par saison et par GP",
+        "status": "auto_assignable", "source": "V273 — graines déterministes par saison et par GP",
         "detail": "POST /api/new-game/seeds génère les 18 graines depuis le nom de saison ; toute graine fournie est conservée.",
     },
     {

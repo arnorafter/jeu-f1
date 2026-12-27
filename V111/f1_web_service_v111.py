@@ -126,14 +126,17 @@ class F1Handler(SimpleHTTPRequestHandler):
             except (UnicodeDecodeError, json.JSONDecodeError, TypeError, ValueError) as error:
                 return self._json(400, {"error": "invalid_race_request", "message": str(error)})
             return self._json(200, result)
-        if path not in ("/api/new-game/validate", "/api/new-game/validate-engine-inputs", "/api/new-game/validate-dynamic-season-inputs", "/api/new-game/free-practice/plan", "/api/new-game/ai-practice/plan", "/api/new-game/tyre-window", "/api/new-game/run-season"):
+        if path not in ("/api/new-game/seeds", "/api/new-game/validate", "/api/new-game/validate-engine-inputs", "/api/new-game/validate-dynamic-season-inputs", "/api/new-game/free-practice/plan", "/api/new-game/ai-practice/plan", "/api/new-game/tyre-window", "/api/new-game/run-season"):
             return self._json(404, {"error": "not_found"})
         try:
             length = int(self.headers.get("Content-Length", "0"))
             if length <= 0 or length > 65536:
                 return self._json(413, {"error": "invalid_request_size"})
             payload = json.loads(self.rfile.read(length).decode("utf-8"))
-            if path == "/api/new-game/validate":
+            if path == "/api/new-game/seeds":
+                from V273.f1_season_seed_generator_v273 import generate_season_seeds_v273
+                result = generate_season_seeds_v273(payload)
+            elif path == "/api/new-game/validate":
                 result = validate_new_game_draft_v114(payload)
                 from V246.practice_race_setup_bridge_v246 import attach_practice_race_setup_status_v246
                 result = attach_practice_race_setup_status_v246(result)

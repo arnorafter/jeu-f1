@@ -3662,3 +3662,27 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Après la validation V86 sur le commit code `4f024de2d65ea005225f64c624745fce27c318a4`, le README V272 et les fichiers de continuité ont été publiés dans `736a6d40adedf0770893c5e3b78ae51c4c66c958`.
 - Ce dernier commit ne modifie aucun code moteur ni aucune donnée de chrono ; le commit de code validé par les 506 tests reste `4f024de2d65ea005225f64c624745fce27c318a4`.
 - Tête actuelle de `main) : `736a6d40adedf0770893c5e3b78ae51c4c66c958`.
+
+
+## V273 — génération déterministe des graines de saison — 27 décembre 2026 — 21h15 Europe/Paris
+
+- Contrôle initial : dépôt `arnorafter/jeu-f1`, branche de référence `main`, tête vérifiée `d53c6e888dae0607e511dceca3906942f0514c39`. Le dépôt GitHub permet les écritures. L'API distante ne donne pas accès à un éventuel état de travail local non committé ; aucune affirmation n'est faite à ce sujet.
+- Audit : V264 déclarait les graines comme auto-assignables et citait `POST /api/new-game/seeds` / V265, mais aucun dossier V265, générateur V265 ni route correspondante n'existait dans l'arbre de la tête contrôlée. La capacité était annoncée sans implémentation.
+- Livraison additive V273 : nouveau générateur SHA-256 stable, une graine technique par GP du calendrier officiel, déterminée par le nom de saison et le nom du GP. Les graines explicitement fournies sont conservées sans altération ; les entrées inconnues, booléennes ou mal formées sont rejetées.
+- API V111 : ajout de `POST /api/new-game/seeds`. La réponse contient les 18 GP dans l'ordre officiel, la provenance de chaque graine et un indicateur de reproductibilité. Cette opération ne lance aucune simulation et ne modifie aucun paramètre sportif.
+- V264 : correction de la référence de provenance V265 → V273. Le nombre de champs bloquants ne change pas : la graine était déjà correctement classée auto-assignable dans le manifeste ; l'implémentation est maintenant réelle.
+- Tests ajoutés : déterminisme, différence entre noms de saison, conservation d'une graine explicite, rejet des payloads invalides et tests HTTP de la route. Le workflow V86 inclut V273 et son test.
+- Commits de la branche : générateur `f0c87fd867cb54646be38b6bd8dd9434ddd98abb`, tests `86cbfbdbfa89e57fa23e0c9554a3848de78b45de`, API `5383ca164683e3c9858fcc662002b56f0ddc5550`, tests HTTP `108bc14cf29c520c57e5ce6c6d8b244cdacd44d1`, correction manifeste `2dab3efb093d3eddb3a5796284ec22435b1d00ed`, workflow `9c33fb6b30715cc18f7d042fcd6abab12a033a5a`.
+- PR brouillon #155 ouverte vers `main` : https://github.com/arnorafter/jeu-f1/pull/155. Comparaison Git : branche en avance de 9 commits, sans retard sur `main`.
+- CI : V235 run `52165391632` success ; V236 run `52165391604` success ; régression V86 run `52165391672` toujours `in_progress` au relevé. Le résultat V86 reste non validé tant que le run n'est pas terminé.
+- Règles, calibrations, coefficients, résultats antérieurs et calendrier inchangés. Progression globale inchangée à 76 %, delta +0 point : cette brique technique est utile mais ne débloque pas le lancement V117.
+
+
+## Résultat CI V273 — 27 décembre 2026 — 21h17 Europe/Paris
+
+- La régression globale V86 a terminé avec succès sur le commit code + workflow `9c33fb6b30715cc18f7d042fcd6abab12a033a5a` : run [52165299411](https://github.com/arnorafter/jeu-f1/actions/runs/52165299411), **512 tests réussis, 1 ignoré, 11 sous-tests réussis** en 55,77 s. L'étape V198 et le dépôt de son artefact ont également réussi.
+- Contrôles complémentaires V235 run [52165391632](https://github.com/arnorafter/jeu-f1/actions/runs/52165391632) et V236 run [52165391604](https://github.com/arnorafter/jeu-f1/actions/runs/52165391604) : success.
+- Le commit testé `9c33fb6` contient le générateur V273, l'API V111, les tests unitaires/HTTP, la correction V264 et le workflow V86. Les commits ultérieurs du relevé et de continuité sont documentaires uniquement.
+- PR #155 reste ouverte en brouillon vers `main`; le run V86 déclenché par l'événement pull_request sur la tête documentaire ultérieure était encore en cours au contrôle. Aucun merge ni déploiement n'est revendiqué.
+- Vérification Git : branche V273 en avance de 9 commits sur la base main au moment de la comparaison, sans commit manquant derrière main. La tête courante de main reste inchangée.
+- Avancement global : 76 %, delta +0 pt. Les graines sont maintenant réellement générables ; tous les autres champs bloquants V117 demeurent bloquants.
