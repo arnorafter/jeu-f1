@@ -302,18 +302,28 @@ class V111WebServiceTests(unittest.TestCase):
         self.assertEqual(data["four_category_global_fit_diagnostic"]["status"],
                          "rejected_diagnostic_only_not_production")
 
-    def test_detailed_portion_chrono_endpoint_returns_16_circuits_and_1350_portions(self):
+    def test_detailed_portion_chrono_endpoint_returns_all_18_gps_and_1350_portions(self):
         with urlopen(self.base + "/api/new-game/base-chrono-detailed?team=Ferrari") as response:
             data = json.load(response)
         self.assertEqual(data["api_version"], "V133")
         self.assertEqual(data["portion_count"], 1350)
-        self.assertEqual(data["covered_circuit_count"], 16)
-        self.assertEqual(len(data["results"]), 16)
+        self.assertEqual(data["official_circuit_count"], 18)
+        self.assertEqual(data["covered_circuit_count"], 18)
+        self.assertEqual(data["anchored_circuit_count"], 16)
+        self.assertEqual(data["unanchored_circuit_count"], 2)
+        self.assertEqual(len(data["results"]), 18)
         self.assertEqual(data["results"][0]["team"], "Ferrari")
         self.assertEqual(data["results"][0]["portion_count"], 112)
         self.assertAlmostEqual(data["results"][0]["base_chrono_s"],
                                data["results"][0]["best_qualifying_lap_2024_s"] - 1.0, places=10)
+        pending = {row["gp"] for row in data["results"] if not row["base_chrono_available"]}
+        self.assertEqual(pending, {"Hockenheim", "Nürburgring"})
         self.assertFalse(data["simulation_started"])
+        with urlopen(self.base + "/api/new-game/base-chrono-detailed?gp=N%C3%BCrburgring") as response:
+            nurburgring = json.load(response)
+        self.assertEqual(nurburgring["base"]["portion_count"], 82)
+        self.assertEqual(len(nurburgring["results"]), 6)
+        self.assertIsNone(nurburgring["base"]["base_chrono_s"])
 
     def test_car_potential_endpoint_returns_selected_team_18_gp_matrix(self):
         with urlopen(self.base + "/api/new-game/car-potential?team=Ferrari") as response:
