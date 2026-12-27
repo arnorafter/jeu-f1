@@ -76,6 +76,9 @@ class V265SeasonSeedsTests(unittest.TestCase):
             self.assertIn('id="generateSeasonSeeds"', html)
             self.assertIn('./api/new-game/seeds', html)
             self.assertIn('id="seasonName"', html)
+            self.assertIn("roundSeeds:generatedRoundSeeds", html)
+            self.assertIn("saved.roundSeeds", html)
+            self.assertIn("fetchSeasonSeeds(seasonName)", html)
         finally:
             server.shutdown()
             server.server_close()
