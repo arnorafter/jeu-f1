@@ -24,13 +24,13 @@ V153/V154 restent des expériences d'observation et ne valident aucun coefficien
 La règle suivante est validée pour le jeu et doit être intégrée dans la prochaine version fonctionnelle du calcul carburant :
 
 - Note de référence : **75**, sans bonus ni pénalité.
-- Chaque point au-dessus de 75 réduit la consommation de **0,5 %**.
-- Chaque point en dessous de 75 augmente la consommation de **0,5 %**.
-- Exemples : 60 = +7,5 % ; 75 = 0 % ; 85 = −5 % ; 97 = −11 %.
+- Chaque point au-dessus de 75 réduit la consommation de **1 %**.
+- Chaque point en dessous de 75 augmente la consommation de **1 %**.
+- Exemples : 60 = +15 % ; 75 = 0 % ; 85 = −10 % ; 97 = −22 %.
 - La correction s'applique à la consommation théorique du pilote et donc au carburant embarqué : en course, nombre de tours × consommation corrigée par tour, avec les deux tours de réserve déjà validés ; en qualifications, quantité correspondant exactement aux tours prévus, sans réserve de course.
 - Le carburant économisé ou ajouté modifie le poids de la voiture et donc le chrono, selon l'hypothèse de calibration déjà retenue de **0,005 seconde par kilogramme et par tour**.
 - La réserve de sécurité doit être calculée après correction et validée par des tests de simulation, y compris en mode moteur Performance et sous Safety Car. Aucun scénario ne doit provoquer une panne par sous-estimation.
 
-Exemple indicatif déjà discuté : pour 60 tours et 1,5 kg/tour de référence, l'écart entre les notes 60 et 85 est de 12,5 % de consommation, soit environ 11,6 kg d'écart au départ et un gain estimatif de 0,029 s/tour (environ 1,7 s sur 60 tours), sous l'hypothèse d'une consommation régulière et d'un écart moyen de masse égal à la moitié de l'écart initial.
+Exemple indicatif déjà discuté : pour 60 tours et 1,5 kg/tour de référence, l'écart entre les notes 60 et 85 est de 25 % de consommation, soit environ 23,25 kg d'écart au départ et un gain estimatif de 0,058 s/tour (environ 3,5 s sur 60 tours), sous l'hypothèse d'une consommation régulière et d'un écart moyen de masse égal à la moitié de l'écart initial.
 
-**Statut : règle sportive validée par l'utilisateur ; intégration dans le moteur et validation quantitative encore à réaliser.** Le coefficient de 0,5 % par point est désormais la règle retenue, pas une simple proposition. Ne pas modifier les règles carburant précédemment validées ni la réserve de deux tours.
+**Statut : règle sportive validée par l'utilisateur ; intégration dans le moteur et validation quantitative encore à réaliser.** Le coefficient de 1 % par point est désormais la règle retenue, pas une simple proposition. Ne pas modifier les règles carburant précédemment validées ni la réserve de deux tours.
