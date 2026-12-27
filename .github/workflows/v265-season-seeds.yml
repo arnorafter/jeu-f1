@@ -1,0 +1,41 @@
+name: V265 season seed integration
+
+on:
+  push:
+    branches: ["main", "feature/v265-deterministic-season-seeds-20261227"]
+    paths:
+      - "V265/**"
+      - "V264/**"
+      - "V111/f1_web_service_v111.py"
+      - "V113/new_game.html"
+      - "V114/**"
+      - "V115/**"
+      - ".github/workflows/v265-season-seeds.yml"
+  pull_request:
+    paths:
+      - "V265/**"
+      - "V264/**"
+      - "V111/f1_web_service_v111.py"
+      - "V113/new_game.html"
+      - "V114/**"
+      - "V115/**"
+      - ".github/workflows/v265-season-seeds.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  season-seeds:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install test dependencies
+        run: python -m pip install pytest numpy scipy
+      - name: Test seed generation, API and draft persistence
+        env:
+          PYTHONPATH: .:runtime:V111:V113:V114:V115:V116:V117:V123:V264:V265
+        run: python -m pytest -q V265/test_f1_season_seeds_v265.py V264/test_f1_v117_input_manifest_v264.py V114/test_f1_new_game_setup_v114.py
