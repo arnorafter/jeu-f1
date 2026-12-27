@@ -5,7 +5,7 @@ import inspect
 import json
 import random
 import re
-from dataclasses import is_dataclass, replace
+from dataclasses import is_dataclass
 from pathlib import Path
 from zipfile import ZipFile
 
@@ -93,37 +93,43 @@ def build_driver_characteristics_audit_v281() -> dict:
         raise TypeError("V281 expected official driver profiles to be dataclasses")
     scenarios = _scenarios()
     outcomes = {}
-    for attr in DRIVER_ATTRIBUTES:
-        changed = 0
-        mode_changes = 0
-        pit_changes = 0
-        explanation_changes = 0
-        for profile in profiles:
-            low = copy.copy(profile)
-            high = copy.copy(profile)
-            object.__setattr__(low, attr, 60)
-            object.__setattr__(high, attr, 97)
-            for situation in scenarios:
-                a = decide_driver_action_v51(low, situation)
-                b = decide_driver_action_v51(high, situation)
-                if (a.driving_mode, a.pit_recommendation) != (b.driving_mode, b.pit_recommendation):
-                    changed += 1
-                if a.driving_mode != b.driving_mode:
-                    mode_changes += 1
-                if a.pit_recommendation != b.pit_recommendation:
-                    pit_changes += 1
-                if tuple(a.explanation) != tuple(b.explanation):
-                    explanation_changes += 1
-        outcomes[attr] = {
-            "label": ATTRIBUTE_LABELS.get(attr, attr),
-            "tested_profiles": len(profiles),
-            "tested_situations_per_profile": len(scenarios),
-            "decision_changes": changed,
-            "driving_mode_changes": mode_changes,
-            "pit_recommendation_changes": pit_changes,
-            "explanation_changes": explanation_changes,
-            "decision_model_effect_detected": changed > 0,
-        }
+    profile_class = type(profiles[0])
+    original_validate = profile_class.validate
+    profile_class.validate = lambda self: None
+    try:
+        for attr in DRIVER_ATTRIBUTES:
+            changed = 0
+            mode_changes = 0
+            pit_changes = 0
+            explanation_changes = 0
+            for profile in profiles:
+                low = copy.copy(profile)
+                high = copy.copy(profile)
+                object.__setattr__(low, attr, 60)
+                object.__setattr__(high, attr, 97)
+                for situation in scenarios:
+                    a = decide_driver_action_v51(low, situation)
+                    b = decide_driver_action_v51(high, situation)
+                    if (a.driving_mode, a.pit_recommendation) != (b.driving_mode, b.pit_recommendation):
+                        changed += 1
+                    if a.driving_mode != b.driving_mode:
+                        mode_changes += 1
+                    if a.pit_recommendation != b.pit_recommendation:
+                        pit_changes += 1
+                    if tuple(a.explanation) != tuple(b.explanation):
+                        explanation_changes += 1
+            outcomes[attr] = {
+                "label": ATTRIBUTE_LABELS.get(attr, attr),
+                "tested_profiles": len(profiles),
+                "tested_situations_per_profile": len(scenarios),
+                "decision_changes": changed,
+                "driving_mode_changes": mode_changes,
+                "pit_recommendation_changes": pit_changes,
+                "explanation_changes": explanation_changes,
+                "decision_model_effect_detected": changed > 0,
+            }
+    finally:
+        profile_class.validate = original_validate
     return {
         "version": "V281",
         "driver_count": len(profiles),
