@@ -12,8 +12,8 @@ Abu Dhabi, Mexico, Canada, Brazil, Australia, Imola, Barcelona, Austria, Zandvoo
 Les trois GP Bahreïn, Silverstone et Spa restent couverts par le classeur télémétrique séparé. Hockenheim 2019 et Nürburgring 2020 ne sont pas inclus dans les qualifications 2024.
 
 ## Résultat de collecte — workflow 51137541833 (ancienne sélection, non exploitable pour la calibration sèche)
-- 12 cibles sur 12 avec inventaire exploitable ; aucune cible manquante.
-- 72 tours retenus : six tours, un par pilote, pour chacun des 12 circuits.
+- 13 cibles sur 12 avec inventaire exploitable ; aucune cible manquante.
+- 72 tours retenus : six tours, un par pilote, pour chacun des 13 circuits.
 - 21 701 échantillons `car_data` et 22 087 positions GPS.
 - Chaque tour retenu possède des échantillons dans les deux flux.
 - L'artefact brut `v180-openf1-qualifying-raw` a été téléversé pour audit ; il n'est pas commité dans Git.
@@ -36,3 +36,8 @@ Les pilotes 2024 restent des échantillons de mesure du circuit, jamais les 18 p
 ## Correction V180.1 — sélection sèche contrôlée
 
 La collecte a révélé que « meilleur tour par pilote » ne garantit pas les six tours secs retenus par V140 : au Canada et au Brésil, les pilotes/tours retenus divergeaient. V180.1 importe donc l'inventaire V140 et télécharge uniquement les six couples pilote/tour exacts. La durée OpenF1 doit correspondre à la durée V140 à 0,001 s près ; sinon le job échoue sans substituer un tour potentiellement humide.
+
+
+## Extension V180.2 — Monza
+
+Monza est ajouté aux 13 cibles : V140 possède déjà six tours secs de référence pour ce circuit, et la géométrie détaillée est présente dans le classeur source. Les six couples pilote/tour sont sélectionnés exactement depuis V140, comme pour les douze autres circuits ; la validation d'alignement V182 reste obligatoire avant toute exploitation.
