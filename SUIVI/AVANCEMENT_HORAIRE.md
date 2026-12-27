@@ -3889,7 +3889,7 @@ Branche de référence : `feature/v276-race-fuel-season-launcher` ; tête contr�
 - V277 ajoute les livrées des six équipes au classement live. La modification de test V275 qui échouait sur la consommation réelle n'a pas été reprise ; le différentiel reste distinct de la livrée.
 - Le panneau Nouvelle partie affiche maintenant les valeurs sourcées, notamment les tours et la distance officielle.
 - V118 reflète les raccordements : distances et carburant disponibles ; rythme de base encore partiel ; préparation globale toujours verrouillée tant que les entrées restantes et la politique d'incidents ne sont pas reliées.
-- V284–V287 restent strictement limités à Q1 et Q2 ; aucune référence à Q3 n'est autorisée. Le ledger V286 classe uniquement des tentatives déjà observées et ne simule pas encore les tours ni les règles d'élimination/grille.
+- V284–V287 restent strictement limités à Q1 et Q2 ; seules les séances Q1 et Q2 sont autorisées. Le ledger V286 classe uniquement des tentatives déjà observées et ne simule pas encore les tours ni les règles d'élimination/grille.
 
 ### Mesure du manifeste V264
 - Instances non résolues : **162**, contre 198 avant raccordement des tours V272 et du carburant V279/V280.
@@ -3923,7 +3923,7 @@ Branche de référence : `feature/v276-race-fuel-season-launcher` ; tête contr�
 ### Raccordement restant pour pouvoir jouer depuis Nouvelle partie
 - La page live V261 sait maintenant gérer une course réelle à 18 voitures et les arrêts STOP/RELEASE, mais elle demande encore un JSON V117 complet importé manuellement.
 - L'écran Nouvelle partie ne génère pas encore ce payload complet. Le manifeste V264 compte 162 instances non résolues : chronos/rythme de base, choix pneus et plans d'arrêts, compétences d'équipe, variations, températures, perte de voie des stands et politique Safety Car/incidents. Les tours V272, graines V265 et carburant V279/V280 sont raccordés.
-- V284–V287 fournissent les contrats Q1/Q2 et le ledger des tentatives, mais pas encore un générateur de tours de qualification ni la règle de classement/grille. Q3 reste strictement absent.
+- V284–V287 fournissent les contrats Q1/Q2 et le ledger des tentatives, mais pas encore un générateur de tours de qualification ni la règle de classement/grille. les qualifications restent limitées à Q1 et Q2.
 - Prochaine priorité : construire le payload de saison à partir des sources approuvées et relier le flux Q1/Q2 au parcours de lancement, sans valeurs fictives ni suppression de GP.
 - Référence d'avancement : conserver 81 % comme plancher documentaire corrigé ; ne pas réannoncer de nouveau pourcentage avant validation d'un parcours complet jouable. Aucun changement sur `main`, aucun coût ni changement de facturation.
 
@@ -3934,7 +3934,7 @@ Branche de référence : `feature/v276-race-fuel-season-launcher` ; tête contr�
 - Le modèle de rythme direct du pilote doit rester fondé sur les six caractéristiques FP/FM/VR/VL/AP/AM ; ne pas substituer le vieux profil V53 à 12 attributs comme modèle direct de secondes au tour. Le modèle comportemental V53 ne doit pas être confondu avec le calcul de rythme.
 - Le classeur de coefficients V4 et le dossier de demande empirique V62 existent dans la Library. Avant d'appliquer les coefficients aux 18 pilotes, réconcilier exactement les six expositions par GP, les affinités et la table de notes actuelle. Les indicateurs V62 sont de niveaux de preuve différents (télémétrie continue, agrégats, géométrie seule) ; ne pas les convertir arbitrairement en nombres d'événements. Les deux circuits allemands historiques ne disposent pas de télémétrie V62.
 - Point d'architecture important : V117 construit actuellement les 18 objets voiture une seule fois puis les réutilise pour les 18 plans. Son champ `base_lap_time_s` est donc par pilote, pas par couple pilote/GP. Le raccordement du chrono doit produire une base distincte par GP (adaptateur versionné ou clonage contrôlé des voitures par manche), sans réutiliser le chrono d'un circuit sur les 17 autres.
-- Ne pas déclarer la saison jouable tant que le payload complet est généré sans import JSON manuel et que le parcours essais libres → Q1 → Q2 → grille → course → classement est testé sur les 18 pilotes et les 18 GP. Q3 reste interdit.
+- Ne pas déclarer la saison jouable tant que le payload complet est généré sans import JSON manuel et que le parcours essais libres → Q1 → Q2 → grille → course → classement est testé sur les 18 pilotes et les 18 GP. les qualifications restent limitées à Q1 et Q2.
 
 
 ## Vérification de divergence et précision sur main — 27 décembre 2026
