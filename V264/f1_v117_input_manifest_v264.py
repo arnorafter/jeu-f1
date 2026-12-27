@@ -10,6 +10,7 @@ from collections import Counter
 from typing import Any
 
 from V114.f1_new_game_setup_v114 import OFFICIAL_GPS, OFFICIAL_TEAMS, load_official_roster_v114
+from V115.f1_simplified_circuit_geometry_v115 import load_simplified_circuit_geometry_v115
 
 
 _DRIVER_FIELDS = (
@@ -107,10 +108,19 @@ def build_v117_input_manifest_v264() -> dict[str, Any]:
          "fields": [dict(field) for field in _DRIVER_FIELDS]}
         for row in roster
     ]
-    rounds = [
-        {"gp": gp, "fields": [dict(field) for field in _ROUND_FIELDS]}
-        for gp in OFFICIAL_GPS
-    ]
+    geometry = load_simplified_circuit_geometry_v115()
+    geometry_by_gp = {item["gp"]: item for item in geometry}
+    if set(geometry_by_gp) != set(OFFICIAL_GPS):
+        raise ValueError("V264 V115 geometry must cover the official 18-GP calendar exactly")
+
+    rounds = []
+    for gp in OFFICIAL_GPS:
+        fields = [dict(field) for field in _ROUND_FIELDS]
+        lap_length = next(field for field in fields if field["key"] == "lap_length_km")
+        lap_length["value"] = geometry_by_gp[gp]["lap_length_km"]
+        lap_length["value_unit"] = "km"
+        lap_length["value_scope"] = "geometry_only_not_race_calibration"
+        rounds.append({"gp": gp, "fields": fields})
     counts = Counter(
         field["status"]
         for group in drivers + rounds
