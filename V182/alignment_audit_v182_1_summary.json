@@ -1,0 +1,121 @@
+{
+  "version": "V182.1",
+  "sources": {
+    "raw_telemetry": "V180.1 artifact run 52168314566; exact V140 dry references",
+    "geometry_workbook": "Calcul_geometrie_portions_18_circuits_v1.xlsx",
+    "geometry_workbook_sha256": "91e1d41b22943d239a314f926a954841c601616e7dce7cc2e75670fe4d0d969e"
+  },
+  "method": {
+    "max_alignment_rmse_m": 10,
+    "min_centerline_coverage_pct": 95,
+    "min_direction_consistency_pct": 95,
+    "length_error_status": "pass <=1%; conditional >1% and <=2%; reject >2%"
+  },
+  "summary": {
+    "circuits_with_detailed_geometry": 12,
+    "laps": 72,
+    "pass": 10,
+    "conditional_layout_check": 0,
+    "reject": 2,
+    "max_alignment_rmse_m": 43.695,
+    "max_alignment_rmse_accepted_m": 7.653
+  },
+  "circuits": [
+    {
+      "circuit": "abu_dhabi",
+      "status": "reject",
+      "max_alignment_rmse_m": 43.695,
+      "min_centerline_coverage_pct": 97.744,
+      "min_direction_consistency_pct": 99.689
+    },
+    {
+      "circuit": "australia",
+      "status": "pass",
+      "max_alignment_rmse_m": 6.481,
+      "min_centerline_coverage_pct": 98.585,
+      "min_direction_consistency_pct": 100
+    },
+    {
+      "circuit": "austria",
+      "status": "pass",
+      "max_alignment_rmse_m": 4.344,
+      "min_centerline_coverage_pct": 98.958,
+      "min_direction_consistency_pct": 100
+    },
+    {
+      "circuit": "barcelona",
+      "status": "pass",
+      "max_alignment_rmse_m": 7.653,
+      "min_centerline_coverage_pct": 97.852,
+      "min_direction_consistency_pct": 100
+    },
+    {
+      "circuit": "brazil",
+      "status": "pass",
+      "max_alignment_rmse_m": 3.876,
+      "min_centerline_coverage_pct": 98.608,
+      "min_direction_consistency_pct": 100
+    },
+    {
+      "circuit": "canada",
+      "status": "pass",
+      "max_alignment_rmse_m": 3.839,
+      "min_centerline_coverage_pct": 98.509,
+      "min_direction_consistency_pct": 100
+    },
+    {
+      "circuit": "china",
+      "status": "pass",
+      "max_alignment_rmse_m": 5.034,
+      "min_centerline_coverage_pct": 98.991,
+      "min_direction_consistency_pct": 100
+    },
+    {
+      "circuit": "japan",
+      "status": "pass",
+      "max_alignment_rmse_m": 2.316,
+      "min_centerline_coverage_pct": 98.622,
+      "min_direction_consistency_pct": 99.714
+    },
+    {
+      "circuit": "mexico",
+      "status": "pass",
+      "max_alignment_rmse_m": 4.369,
+      "min_centerline_coverage_pct": 98.953,
+      "min_direction_consistency_pct": 100
+    },
+    {
+      "circuit": "zandvoort",
+      "status": "reject",
+      "max_alignment_rmse_m": 30.949,
+      "min_centerline_coverage_pct": 98.319,
+      "min_direction_consistency_pct": 98.141
+    },
+    {
+      "circuit": "austin",
+      "status": "pass",
+      "max_alignment_rmse_m": 3.873,
+      "min_centerline_coverage_pct": 98.367,
+      "min_direction_consistency_pct": 100
+    },
+    {
+      "circuit": "monza",
+      "status": "pass",
+      "max_alignment_rmse_m": 4.408,
+      "min_centerline_coverage_pct": 98.878,
+      "min_direction_consistency_pct": 100
+    }
+  ],
+  "exclusions": [
+    {
+      "circuit": "imola",
+      "reason": "Only 84 geometry points from bacinger GeoJSON; insufficient"
+    }
+  ],
+  "governance": {
+    "game_driver_scores_used": false,
+    "game_coefficients_modified": false,
+    "sporting_rules_modified": false,
+    "2024_drivers_are_instrumentation_only": true
+  }
+}
