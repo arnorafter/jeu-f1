@@ -3688,3 +3688,14 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Aucun barème, optimum, chrono, réglage validé, règle sportive ou résultat antérieur modifié. Échelle 0–100 intégralement conservée ; calendrier des 18 GP intact.
 - Tests locaux non exécutés dans cet environnement. Le workflow GitHub Actions V86 doit confirmer la régression sur la tête de branche avant validation finale.
 - Avancement global maintenu à 81 %, delta 0. Aucun merge, déploiement, service payant ou dépense.
+
+
+## V270 — distinction carburant essais libres / carburant de course — 27 décembre 2026, 07h42 Europe/Paris
+
+- Reprise vérifiée sur arnorafter/jeu-f1 : main reste au commit 15bdc4fe950050c7b6a9a05c01a831fa513533d3 ; branche de travail créée depuis feature/v269-practice-setup-preflight (tête V269 63105cd2f5c4c0b749007fabc219b34e9bea06f6). PR #133 reste ouverte/non fusionnée.
+- Relecture des contrats V117/V118/V119, de l'inventaire V264, des graines V265, des essais V267 et des workflows de régression.
+- Constat : V267 calcule déjà le carburant des essais libres à partir du modèle V40, d'une référence de 305 km et de deux tours de marge. Ce calcul est propre aux essais et ne résout pas le champ initial_fuel_kg des courses V117. Les distances/tours de course par GP et le calcul course par voiture restent à raccorder ; aucune capacité de réservoir ni consommation de course n'est inventée.
+- Modification V270 limitée à la clarification du statut et de la provenance du champ carburant dans l'inventaire V264, avec un test empêchant de confondre charge d'essais et carburant de course. Le statut bloquant et le verrou de lancement restent inchangés.
+- Documentation V264 complétée. Aucun coefficient, règle sportive, chrono, stratégie, charge de carburant ou résultat antérieur modifié.
+- Tests locaux non exécutés dans cet environnement ; le workflow V86 de GitHub Actions doit confirmer le nouveau test.
+- Avancement global conservé à 81 %, delta 0. Aucun merge, déploiement, service payant ou dépense.
