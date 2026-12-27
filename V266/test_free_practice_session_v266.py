@@ -80,7 +80,7 @@ class FreePracticeSessionV266Tests(unittest.TestCase):
         self.assertNotIn("technical_program", data["classification"][0])
 
     def test_qualifying_sector_time_api_applies_driver_rating_only_to_q1_q2(self):
-        for session, expected in (("Q1", 79.875), ("Q2", 79.875), ("FP1", 80.0)):
+        for session, expected in (("Q1", 79.875), ("Q2", 79.875), ("EL1", 80.0)):
             request = Request(
                 self.base + "/api/new-game/qualifying/sector-time",
                 data=json.dumps({
