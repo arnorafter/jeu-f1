@@ -3724,3 +3724,11 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - 180 occurrences de champs restent non résolues dans l'inventaire. La saison n'est pas déclarée prête à simuler.
 - Carburant : la distance de course est maintenant disponible. La charge en kg sera raccordée au calcul V40/V41 existant (consommation par km × distance × charge moteur), sans capacité de réservoir inventée et sans réutiliser à tort la charge de référence des essais libres.
 - Avancement global maintenu à 81 %, delta 0. Aucun paramètre sportif gelé n'a été modifié. Aucun coût ni service payant activé.
+
+
+### Complément V272 — référence carburant — 27 décembre 2026
+
+- La formule V40/V267 est maintenant réutilisée pour calculer, par GP, une charge de carburant de référence en kg : consommation V40 par km × distance officielle de course + deux tours de réserve × facteur de charge circuit V116 × multiplicateur moteur × facteur météo.
+- Référence publiée dans le manifeste V264 sous le nom `fuel_reference_kg_normal_dry` : mode moteur Normal, météo neutre, deux tours de réserve.
+- Cette valeur sert au dimensionnement et n'est pas injectée comme carburant initial définitif : le choix du mode moteur et la météo de course restent à intégrer. Le champ `initial_fuel_kg` reste bloquant.
+- Tests spécifiques ajoutés pour les 18 GP et pour l'effet de la marge explicite. CI V86 de la tête finale à confirmer.
