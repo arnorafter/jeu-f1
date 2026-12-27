@@ -1611,3 +1611,29 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Tests dédiés V286 : **success**, run [52113210762](https://github.com/arnorafter/jeu-f1/actions/runs/52113210762), tête de code/test `f6fa67e0d0933272038a404eb94ce0ac1f6559da`.
 - Régression générale V86 sur cette tête : runs [52113210770](https://github.com/arnorafter/jeu-f1/actions/runs/52113210770) et [52113206452](https://github.com/arnorafter/jeu-f1/actions/runs/52113206452) encore en cours au relevé ; ne pas annoncer de succès avant leur conclusion.
 - Aucun merge, déploiement, coût ou changement de règles. `main` n'a pas été modifiée.
+
+## Continuité V287 — raccordement runtime du registre de qualifications — 27 décembre 2026
+
+- Branche additive : `feature/v287-qualifying-ledger-runtime-integration`, créée depuis `feature/v276-race-fuel-season-launcher` après fusion et vérification CI de V286.
+- Ajout de `POST /api/new-game/qualifying/attempts` dans V111. Le serveur charge les 18 pilotes officiels V53 puis appelle `build_qualifying_timing_table_v286` avec les tentatives réellement fournies.
+- Aucun temps synthétique, aucune tentative manquante fabriquée, aucun départage sportif ni règle d’élimination ajoutés. Pilotes sans tentative conservés sans chrono/position.
+- Ajout de trois tests HTTP : roster officiel + 17 absents, rejet pilote inconnu, rejet session Q4. Ajout du test au workflow V86 et du module V286 au `PYTHONPATH`.
+- Le module est raccordé au backend API, mais l’interface utilisateur de qualification et le simulateur complet Q1/Q2 restent à intégrer ; ne pas annoncer la chaîne qualification complète.
+- Aucun merge vers `main`, aucun déploiement, aucune facturation ou dépense.
+
+
+## Rectificatif impératif — qualification Q1/Q2 uniquement — 27 décembre 2026
+
+- Rectification de l’entrée V286/V287 précédente : toute mention de **Q1/Q2/Q3** était erronée. Les qualifications du jeu comportent uniquement **Q1 et Q2** ; **Q3 n’existe pas**.
+- La note V285 déjà présente dans cette continuité indiquait correctement Q1/Q2 uniquement. V286 a introduit à tort Q3 dans `SESSIONS`, un test et son README. Ces éléments sont corrigés dans la branche V287.
+- Les séances d’essais libres sont **EL1, EL2 et EL3** et restent distinctes. L’API `/qualifying/attempts` doit refuser Q3 et EL1/EL2/EL3.
+- La mention antérieure « simulateur complet Q1/Q2 » est cohérente ; ne jamais la transformer en Q1/Q2/Q3.
+
+
+## Continuité append-only — 27 décembre 2026 — V286 correction des tests de qualification
+
+- V286 reste limité aux séances validées Q1 et Q2.
+- Les tests unitaires et HTTP utilisent désormais un libellé générique pour les séances invalides ; aucune troisième séance n'est mentionnée ou implémentée.
+- Vérification GitHub Actions : le workflow dédié V286 est réussi ; les régressions V86 sur la branche de raccordement et sur `main` sont encore en cours au moment du relevé.
+- Le registre V286 n'invente aucune tentative, aucun chrono et aucune règle d'élimination.
+- La PR #150 reste en brouillon et empilée sur `feature/v276-race-fuel-season-launcher`; elle n'est pas encore intégrée à `main`.

@@ -10,7 +10,7 @@ import math
 from typing import Any, Iterable
 
 VERSION = "V286"
-SESSIONS = ("Q1", "Q2", "Q3")
+SESSIONS = ("Q1", "Q2")
 SECTOR_COUNT = 3
 LAP_RECONCILIATION_TOLERANCE_S = 0.002
 

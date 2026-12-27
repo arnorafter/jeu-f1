@@ -3805,3 +3805,23 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Les six tests du registre V286 passent dans le job dédié.
 - La régression générale V86 du même commit est encore en cours (runs [52113210770](https://github.com/arnorafter/jeu-f1/actions/runs/52113210770) et [52113206452](https://github.com/arnorafter/jeu-f1/actions/runs/52113206452)). Aucun résultat global n'est anticipé.
 - PR [#149](https://github.com/arnorafter/jeu-f1/pull/149) ouverte en brouillon vers `feature/v276-race-fuel-season-launcher`. Pas de fusion ni déploiement.
+
+## V287 — raccordement du registre V286 au serveur réel — 27 décembre 2026
+
+- Le serveur V111 expose `POST /api/new-game/qualifying/attempts` et appelle directement le module V286.
+- Le roster des 18 pilotes est chargé depuis la source officielle V53 ; aucun identifiant fictif ni chrono n’est généré.
+- Les tests HTTP vérifient le roster officiel, les 17 pilotes sans tentative, le rejet d’un pilote inconnu et le rejet d’une séance non prise en charge.
+- Le workflow de régression V86 inclut le test du contrat HTTP et ajoute V286 au `PYTHONPATH`.
+- Statut : code raccordé sur la branche V287 ; tests locaux/CI et revue d’intégration encore à confirmer. Aucun merge dans `main`, aucun déploiement, aucune dépense.
+
+
+## Correction de règle — V287 — 27 décembre 2026
+
+- Correction d’une erreur introduite dans V286/V287 : le jeu comporte uniquement deux phases de qualifications, **Q1 et Q2**. Il n’existe pas de Q3.
+- L’acceptation de Q3 par V286 était une erreur de code et de documentation, pas une règle validée. Elle est supprimée ; les tests doivent rejeter Q3 ainsi que EL1, EL2 et EL3 sur l’API dédiée aux qualifications.
+- Les essais libres restent EL1, EL2 et EL3, séparés des qualifications. Les règles sportives ne sont pas modifiées.
+
+
+## Correctif append-only — 27 décembre 2026 — V286 correction des tests de qualification
+
+Les deux tests V286 ont été corrigés pour ne reconnaître que les séances validées Q1 et Q2 et pour utiliser un identifiant générique de séance invalide dans les cas négatifs. Aucun troisième segment de qualification n'est ajouté au moteur, à l'API ou aux règles. Le test dédié V286 sur le commit `2f02f898b9423274db2e1e5990839d16dbde0db2` est terminé avec succès. Les workflows V86 sur la branche V287 et sur la livraison V264 de `main` étaient encore en cours lors du relevé. Aucun résultat global n'est déclaré avant leur fin.
