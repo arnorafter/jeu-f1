@@ -2,8 +2,8 @@
   "version": "V185.3",
   "source_artifact_run_id": 52168314566,
   "full_report_artifact": {
-    "workflow_run_id": 52171953848,
-    "artifact_id": 18001180640,
+    "workflow_run_id": 52172542233,
+    "artifact_id": 18000454905,
     "name": "v185-dense-car-data-portion-exposure",
     "retention_days": 30
   },
