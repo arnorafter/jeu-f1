@@ -69,7 +69,7 @@ def build_new_game_readiness_v118() -> dict[str, Any]:
               "Les 18 nombres de tours et distances officielles publiées sont intégrés au manifeste V264 ; la longueur géométrique V115 reste distincte."),
         _item("fuel", "Carburant et consommation", "partial",
               "V279/V280 — calcul conservateur et lanceur saison",
-              "Le calcul de carburant de course et son application après construction des plans existent ; le payload V117 doit encore être raccordé sans fournir de carburant provisoire non approuvé.")
+              "Le calcul de carburant de course et son application après construction des plans existent ; le payload V117 doit encore être raccordé sans fournir de carburant provisoire non approuvé."),
         _item("settings", "Réglages de la voiture", "partial",
               "Snapshots approuvés V248–V251, pont de course V253 et IA adverse V254",
               "Les optima sont disponibles sans être révélés. V254 permet aux cinq écuries adverses de choisir trois séances et huit valeurs imparfaites ; le choix joueur et le raccord complet au lanceur V119 restent à terminer."),
