@@ -96,6 +96,14 @@ def map_car_data_exposure_to_portions_v145(
     if any(not math.isfinite(x) for x in gps_times) or any(b <= a for a, b in zip(gps_times, gps_times[1:])):
         raise ValueError("GPS timestamps must be finite and strictly increasing")
 
+    driver_numbers = [row.get("driver_number") for row in car_data_samples if row.get("driver_number") is not None]
+    if driver_numbers and (
+        len(driver_numbers) != len(car_data_samples)
+        or len(set(driver_numbers)) != 1
+    ):
+        raise ValueError("car_data samples must carry one consistent driver_number")
+    driver_number = driver_numbers[0] if driver_numbers else None
+
     samples = []
     for row in car_data_samples:
         values = [float(row[key]) for key in ("timestamp_s", "brake", "throttle", "speed")]
@@ -104,7 +112,11 @@ def map_car_data_exposure_to_portions_v145(
         timestamp, brake, throttle, speed = values
         if not (0 <= brake <= 100 and 0 <= throttle <= 100 and speed >= 0):
             raise ValueError("brake/throttle must be 0..100 and speed must be non-negative")
-        samples.append({"timestamp_s": timestamp, "brake": brake, "throttle": throttle, "speed": speed})
+        samples.append({
+            "driver_number": driver_number,
+            "timestamp_s": timestamp, "brake": brake,
+            "throttle": throttle, "speed": speed,
+        })
     car_times = [x["timestamp_s"] for x in samples]
     if any(b <= a for a, b in zip(car_times, car_times[1:])):
         raise ValueError("car_data timestamps must be strictly increasing")
@@ -284,7 +296,15 @@ def compare_six_pilot_portion_signatures_v145(
                 "remise_des_gaz": low[driver] - min(low.values()),
                 "passage_en_courbe": max(speed.values()) - speed[driver],
             }
-            cause = max(scores, key=scores.get)
+            highest_score = max(scores.values())
+            if highest_score <= 1e-12:
+                cause = "aucune_difference_mesuree"
+            else:
+                leaders = [
+                    name for name, score in scores.items()
+                    if math.isclose(score, highest_score, rel_tol=0.0, abs_tol=1e-12)
+                ]
+                cause = leaders[0] if len(leaders) == 1 else "signatures_mixtes"
             ranked.append({
                 "driver_number": driver,
                 "portion_time_s": times[driver],
