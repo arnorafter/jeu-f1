@@ -48,6 +48,25 @@ class V275PerGrandPrixFuelIntegrationTests(unittest.TestCase):
                     self.assertIn((car.car_id, lap), plan.config.engine_mode_by_car_lap)
                     self.assertIn(plan.config.engine_mode_by_car_lap[(car.car_id, lap)], ("Economy", "Normal", "Performance"))
 
+
+    def test_live_race_consumption_uses_the_same_per_lap_engine_modes(self):
+        from f1_integrated_race_engine_v91 import _expected_fuel_burn
+        from f1_safety_car_season_v103 import simulate_classified_safety_car_race_v103
+        plan = build_season_plans_with_race_fuel_v275(self._payload())[0]
+        live = simulate_classified_safety_car_race_v103(
+            plan.cars, plan.config, plan.gp, plan.safety_car_plan,
+            plan.historical_reference,
+        )
+        ledger = live.classified.race.result.physics_ledger
+        car = plan.cars[0]
+        for lap in (1, 2):
+            entry = next(item for item in ledger if item.car_id == car.car_id and item.lap == lap)
+            mode = plan.config.engine_mode_by_car_lap[(car.car_id, lap)]
+            expected = _expected_fuel_burn(plan.config, mode)
+            self.assertAlmostEqual(
+                entry.fuel_before_kg - entry.fuel_after_kg, expected, places=8,
+            )
+
     def test_rejects_missing_driver_fuel_inputs(self):
         payload = self._payload()
         payload["race_fuel"][0]["reserve_kg_by_driver"].pop(next(iter(payload["race_fuel"][0]["reserve_kg_by_driver"])))
