@@ -3695,3 +3695,13 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Les workflows post-fusion main sont déclenchés sur le commit de merge : V86 run `52165603663`, V235 run `52165603668`, V236 run `52165603609`. Ils étaient queued/in progress au moment du relevé ; leur succès post-fusion n'est pas encore revendiqué.
 - La branche de référence `main` pointe sur le commit de fusion V273. Aucun déploiement Render n'est revendiqué dans cette livraison.
 - Progression globale inchangée à **76 %**, delta **+0 pt** : une capacité technique de graine manquante est intégrée, mais les autres entrées V117 bloquent toujours le lancement réel.
+
+
+## Relevé de reprise — V274 — 27 décembre 2026 — 20h26 Europe/Paris
+
+- Contrôle de reprise : la V273 est maintenant fusionnée sur `main` (commit `f22e8975863b78036ddd93f1431baa39aa7f29e2`). Les contrôles post-fusion V86/V235/V236 sont tous verts sur ce commit (run V86 `52165603663`, V235 `52165603668`, V236 `52165603609`).
+- Le formulaire Nouvelle partie ne consommait pas encore `POST /api/new-game/seeds` et n'enregistrait donc pas les graines V273 dans le brouillon. V274 raccorde cette API : affichage des 18 graines, génération à la demande et avant sauvegarde, persistance locale sous `roundSeeds`, restauration, invalidation si le nom de saison change et conservation des valeurs déjà présentes.
+- Fichiers modifiés : `V113/new_game.html`, `V111/test_f1_web_service_v111.py`, `V113/README_V113.md`. Le test de route contrôle le panneau et le contrat de sauvegarde/restauration ; les tests API V273 existants continuent de couvrir déterminisme et préservation explicite.
+- PR [#156](https://github.com/arnorafter/jeu-f1/pull/156) ouverte en brouillon vers `main`. CI pull_request à contrôler. Aucun merge effectué.
+- Aucun champ sportif supplémentaire V117 n'est renseigné ; aucun chrono, carburant, nombre de tours, pneu, météo, stratégie, réglage, coefficient ou règle n'est modifié. La simulation reste verrouillée.
+- Avancement global certifié maintenu à **76 %**, delta **+0 pt** : intégration d'une entrée technique déjà auto-assignable, sans clôture d'une tâche globale complète.
