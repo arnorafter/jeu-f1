@@ -3571,3 +3571,14 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Test ciblé : 5 tests réussis dans un environnement Python local isolé à partir du contenu relu sur la branche GitHub. Vérification CI GitHub : aucun workflow/run associé remonté pour la tête PR au moment du relevé ; le test n'est donc pas présenté comme une CI verte ni comme un test effectué sur un clone du dépôt.
 - Limite : V262 est un contrat de données testé, pas encore une simulation de séance ni un raccordement UI/moteur. Aucun chrono, coefficient de carburant ou effet de programme n'est inventé.
 - Avancement global : inchangé ; aucun pourcentage supplémentaire revendiqué. Aucun paramètre, tableau, règle ou résultat historique n'a été remplacé.
+
+
+
+## Contrôle CI V262 — 27 décembre 2026, 01h05 Europe/Paris
+
+- Ajout du workflow GitHub Actions `.github/workflows/v262-free-practice-contract.yml` sur la branche additive `feature/v262-free-practice-privacy-contract`.
+- Le workflow exécute `python -m unittest V262.test_free_practice_contract_v262 -v` puis `python -m compileall -q V262` sur les changements V262.
+- Commit workflow : `b9d4f27f7a1475b10519ad6fa80ae00a8d537797`.
+- Au contrôle immédiatement après publication, aucun run GitHub Actions n'était encore visible pour ce SHA ; aucun résultat CI n'est donc revendiqué.
+- La PR #129 reste ouverte en brouillon. V262 reste une brique de contrat/confidentialité et ne constitue pas le raccordement prioritaire du formulaire Nouvelle partie au constructeur V117.
+- Aucun élément antérieur n'a été modifié ; aucune valeur, règle sportive, calibration ou progression globale n'est changée.
