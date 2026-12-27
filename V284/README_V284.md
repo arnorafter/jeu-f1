@@ -5,7 +5,7 @@
 - 24 points d'écart : 0,200 seconde par tour.
 - Coefficient : 0,200 / 24 = 0,008333333… seconde par point.
 - Formule : (75 - note) × (0,200 / 24) seconde par tour.
-- Effet limité à Q1 et Q2 ; aucun effet en essais libres, Q3 ou course.
+- Effet limité à Q1 et Q2 ; aucun effet en EL1, EL2, EL3 ou course.
 - Exemple : note 90 = −0,125 s/tour ; note 60 = +0,125 s/tour.
 
 ## Répartition en trois secteurs
