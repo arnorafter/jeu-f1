@@ -1831,3 +1831,10 @@ Branche de référence : `feature/v276-race-fuel-season-launcher` ; tête contr�
 - V86 a révélé que deux tests runtime historiques V286 envoient des tentatives sans `completed_at_s` et sans égalité. V290 a été ajusté : le timestamp est obligatoire uniquement lorsqu'une égalité exacte nécessite un départage, ou lorsque le même pilote a plusieurs meilleurs tours identiques.
 - L'UI continue d'exiger la saisie de l'instant réel du tour pour chaque tentative ; elle ne confond jamais heure d'encodage et heure de réalisation.
 - Échec V86 [run 52174896921](https://github.com/arnorafter/jeu-f1/actions/runs/52174896921) : 634 passed, 1 skipped, 117 sous-tests, 2 échecs liés aux contrats V286 sans égalité. Correctif poussé ; CI globale à relancer.
+
+
+### Préservation du contrat historique V286 — 27/12/2026
+
+- V86 [run 52175172513](https://github.com/arnorafter/jeu-f1/actions/runs/52175172513) a échoué sur deux assertions de compatibilité : l'API historique V286 doit conserver son champ `version=V286` et `elimination_rules_applied`.
+- L'API `/qualifying/attempts` est donc revenue à V286 sans changement de contrat. Nouveau endpoint `/qualifying/classification` pour V290 ; `/qualifying/grid` reste V290. L'UI appelle le nouvel endpoint.
+- Relancer les suites ciblée et globale après cette séparation. Aucun déploiement, aucune fusion.
