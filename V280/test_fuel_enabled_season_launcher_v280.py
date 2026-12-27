@@ -1,3 +1,4 @@
+import copy
 import json
 import tempfile
 import unittest
@@ -12,6 +13,10 @@ from V280.fuel_enabled_season_launcher_v280 import launch_season_v280
 class FuelEnabledSeasonLauncherV280Tests(unittest.TestCase):
     def test_application_launcher_passes_fuelled_plans_to_real_season_runner(self):
         captured = {}
+        payload = synthetic_complete_input()
+        for driver in payload["drivers"]:
+            driver.pop("initial_fuel_kg", None)
+        original_payload = copy.deepcopy(payload)
         def fake_runner(plans, destination):
             captured["plans"] = tuple(plans)
             Path(destination).write_text(json.dumps({
@@ -23,10 +28,13 @@ class FuelEnabledSeasonLauncherV280Tests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             target = Path(folder) / "season.json"
             with patch("V280.fuel_enabled_season_launcher_v280.run_and_publish_season_v110", side_effect=fake_runner):
-                result = launch_season_v280(synthetic_complete_input(), target)
+                result = launch_season_v280(payload, target)
+        self.assertEqual(payload, original_payload)
         self.assertEqual(result["status"], "completed")
         self.assertEqual(result["completed_grands_prix"], 18)
         self.assertEqual(result["driver_count"], 18)
+        self.assertTrue(result["fuel_applied_before_simulation"])
+        self.assertTrue(result["construction_placeholder_used_only_in_memory"])
         self.assertEqual(len(captured["plans"]), 18)
         for plan in captured["plans"]:
             expected = plan_race_fuel_v279(plan.config)["initial_fuel_kg"]
