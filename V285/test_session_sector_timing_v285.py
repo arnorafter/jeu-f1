@@ -49,6 +49,17 @@ class V285ThreeSectorTimingTests(unittest.TestCase):
             self.assertEqual(result["lap_delta_s"], 0.0)
             self.assertAlmostEqual(result["lap_time_s"], 80.0, places=8)
 
+    def test_only_official_session_labels_are_accepted(self):
+        for session in ("EL1", "EL2", "EL3", "Q1", "Q2", "RACE"):
+            with self.subTest(session=session):
+                result = build_session_sector_timing_v285(
+                    "Monza", session, 80.0, 90 if session in ("Q1", "Q2") else None
+                )
+                self.assertEqual(result["session"], session)
+        for session in ("OTHER", "FP1"):
+            with self.subTest(session=session), self.assertRaises(ValueError):
+                build_session_sector_timing_v285("Monza", session, 80.0, 90)
+
     def test_q1_q2_require_a_valid_driver_note(self):
         with self.assertRaisesRegex(ValueError, "qualifying note"):
             build_session_sector_timing_v285("Monza", "Q1", 80.0)
