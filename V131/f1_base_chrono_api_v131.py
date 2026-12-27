@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from V114.f1_new_game_setup_v114 import OFFICIAL_TEAMS
+from V114.f1_new_game_setup_v114 import OFFICIAL_GPS, OFFICIAL_TEAMS
 from V130.f1_circuit_base_chrono_v130 import (
     build_base_chrono_matrix_v130,
     calculate_circuit_base_chrono_v130,
@@ -26,7 +26,7 @@ def build_base_chrono_api_payload_v131(*, gp: str | None = None, team: str | Non
             "team": team,
             "covered_circuit_count": len(data["circuits"]),
             "missing_circuits": list(data.get("missing_circuits", [])),
-            "results": [calculate_team_car_chrono_v130(team, name) for name in data["circuits"]],
+            "results": [calculate_team_car_chrono_v130(team, name) for name in OFFICIAL_GPS],
         }
     if gp:
         if gp not in data["circuits"]:
