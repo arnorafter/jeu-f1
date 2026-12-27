@@ -1874,3 +1874,13 @@ Branche de référence : `feature/v276-race-fuel-season-launcher` ; tête contr�
 - V86 run 52176959749 : 639 passed, 1 skipped, 117 subtests ; audit GPS V198 success. Run plus récent 52177122794 : job moteur/régression terminé avec succès ; audit GPS V198 encore en cours au relevé.
 - V290 ciblé : 29 passed + 10 subtests. Pas de merge, pas de déploiement.
 - Ne pas déclarer la saison jouable : V224 ne fournit toujours pas les paramètres physiques de production requis par V161. Avancement global 81 %, delta 0.
+
+
+### Validation finale V86 avec V291 end-to-end — 27/12/2026
+
+- V86 run 52177122794 : 640 passed, 1 skipped, 117 subtests passed. La commande inclut `V291/test_qualifying_race_bridge_v291.py`.
+- Audit GPS V198 success ; artefact Artifact ID 18003345926.
+- V291 ciblé run 52177231255 : 18 passed, dont le test réel V216.
+- V290 ciblé run 52177008749 : success (29 tests + 10 sous-tests sur run ciblé antérieur 52176803587).
+- Le transfert d'ordre de qualification vers la vraie orchestration V216 est maintenant prouvé sur données de test. La saison réelle demeure bloquée par les paramètres physiques de production manquants de V224/V161.
+- PR #164 draft, aucun merge/déploiement. Avancement 81 %, delta 0.
