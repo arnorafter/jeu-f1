@@ -3634,3 +3634,12 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Commits code `cd6a0b05e9a3fe2bb9914e61983d763ed86e634e`, test `7f6c00cc20ca943b3e11e2aa085ae9d6f3599763`, UI `becb864ef13f90ec0b74765153a116bf607f847b`, documentation `f9b3826ba058052945a0bc922e4de37818b72c4f`.
 - CI V235 et V236 : succès sur le commit UI. CI V86 : run `52133875234` sur le commit UI encore en cours à la dernière vérification. Le run V86 précédent avait échoué uniquement sur le nouveau test V261 non déterministe (1 échec, 507 réussites, 1 ignoré, 5 sous-tests) ; correction de déterminisme publiée dans `4e6bedc035c82984f9b10c6008ad79c83d50796c`, run `52133929470` à vérifier.
 - Aucun paramètre de course, chrono, pneu ou carburant modifié. Avancement global : 76 %, delta +0 pt ; donnée géométrique raccordée, pas de clôture de la génération complète de partie.
+
+## Relevé — 27 décembre 2026 — V265, raccordement de la graine technique
+
+- Branche de travail : `feature/v265-season-seeds-main-integration`, créée depuis la tête `main` vérifiée `1df086f7b389a3b3a19b50ef3e80e5cf5c5dd6f1`.
+- V265 ajoute un générateur SHA-256 déterministe pour attribuer une graine à chacun des 18 GP depuis l’identité de saison. Les valeurs explicitement fournies sont conservées sans remplacement.
+- L’API `POST /api/new-game/seeds` est raccordée au serveur V111. Les tests unitaires et HTTP sont ajoutés à la régression V86.
+- PR [#153](https://github.com/arnorafter/jeu-f1/pull/153) ouverte en brouillon. CI V86 sur la tête `a5cd693f124dbd42b7e01e40914de86750967972` encore en cours au moment de ce relevé ; résultat final non revendiqué.
+- Cette livraison ne fournit que la donnée technique auto-assignable déjà déclarée dans V264. Elle ne modifie aucune règle sportive, n’invente aucune entrée de course et ne lance pas de simulation.
+- Cumul global : aucun recalcul ni delta revendiqué avant validation CI et clôture d’un ensemble fonctionnel complet.
