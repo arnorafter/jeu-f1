@@ -3665,3 +3665,11 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - La validation V114 reste strictement celle de l'identité, de l'écurie et du calendrier ; les graines sont stockées comme métadonnées techniques et ne sont pas interprétées comme données sportives ni injectées dans V117 à ce stade.
 - Tests V265 renforcés pour vérifier le contrôle UI, la présence du manifeste dans le brouillon, la restauration et le calcul automatique à l'enregistrement.
 - Aucun paramètre sportif ou résultat antérieur modifié. Avancement certifié inchangé à 76 % tant que l'ensemble des dépendances de lancement demeure bloquant.
+
+
+## Complément V265 — workflow de validation ciblée — 27 décembre 2026
+
+- Ajout du workflow GitHub Actions `.github/workflows/v265-season-seeds.yml` pour isoler les tests de génération, API, persistance du brouillon et contrat V264/V114.
+- Déclenchement sur les modifications des composants concernés et exécution manuelle possible.
+- Ce workflow ciblé complète, sans remplacer, la régression globale V86.
+- La livraison reste en PR #152, branche dédiée ; aucun changement sur `main` ni fusion automatique.
