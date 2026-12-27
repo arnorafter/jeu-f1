@@ -4040,3 +4040,12 @@ Branche de référence : `feature/v276-race-fuel-season-launcher` ; tête contr�
 - V86 inclut maintenant le test V291 dans la régression globale ; workflow dédié V291 ajouté. Validation CI V291 et V86 encore à confirmer sur la prochaine tête.
 - Limite matérielle inchangée : V224 signale que les paramètres physiques V161 de production (accélération, freinage, vitesse maximale) ne sont pas encore validés. V291 raccorde le classement au contrat du moteur, mais ne rend pas à lui seul la saison entièrement jouable.
 - Progression globale maintenue à **81 %**, delta **+0 pt**.
+
+
+### Validation ciblée V290/V291 — 27 décembre 2026
+
+- Workflow V290 [run 52175651174](https://github.com/arnorafter/jeu-f1/actions/runs/52175651174) : **29 tests réussis, 10 sous-tests réussis**.
+- Workflow V291 [run 52175651161](https://github.com/arnorafter/jeu-f1/actions/runs/52175651161) : **17 tests réussis**. Le test vérifie que l'ordre V290 est transmis à V216 sans permutation dans la grille, `expected_car_ids` et `starting_order`.
+- Régression globale V86 PR [run 52175651177](https://github.com/arnorafter/jeu-f1/actions/runs/52175651177) encore en cours au relevé ; ne pas annoncer son succès avant son résultat.
+- PR [#164](https://github.com/arnorafter/jeu-f1/pull/164) ouverte en brouillon vers la branche Q1/Q2 ; non fusionnée. `main` inchangée, aucun déploiement.
+- Avancement global maintenu à **81 %**, delta **+0 pt**.
