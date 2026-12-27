@@ -1938,3 +1938,13 @@ Le test V290 qui énumérait des séances hors périmètre a été supprimé. La
 - V224 : Actions run 52184350583 success.
 - V292 : Actions run 52184350593 success.
 - Régression V86 complète incluant V293 : run 52184342436 encore en cours ; ne pas annoncer sa réussite avant conclusion finale.
+
+
+### V119 — déclenchement du raccord V257/V253 par les choix de réglages explicites — 27/12/2026 23:58 Europe/Paris
+
+- Le lanceur V119 ne déclenchait auparavant le pont V257/V253 que si `opponent_ai_enabled=true`. Il ignore maintenant ce drapeau redondant dès que `player_setups_by_gp` est présent : les choix explicites du joueur ne sont plus écartés du parcours standard.
+- Les tests vérifient le déclenchement automatique et le refus fail-closed d'une carte incomplète ; aucune configuration partielle n'est publiée.
+- Commits code/tests : `8dbe324b8c959fd096fb00317ee0152009d0e65e` / `b8dbd035303c3b1f5a9a5f1f2be9017366d94683`.
+- V86 [52184768807](https://github.com/arnorafter/jeu-f1/actions/runs/52184768807) en cours à l'installation au relevé ; résultat global en attente.
+- Aucun optimum ou paramètre de réglage n'est révélé ni modifié ; aucune donnée météo ou physique inventée. Le pont V253 demeure sec uniquement.
+- PR #164 brouillon ; pas de fusion ni déploiement ; avancement 81 %, delta 0 tant que la CI et le raccord UI ne sont pas validés.
