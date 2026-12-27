@@ -3571,3 +3571,14 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Test ajouté : session réelle 18 voitures, contrôle au début du tour 3 que la télémétrie décrit le tour 2, que la Safety Car active sur ce tour est reflétée et que le carburant après tour correspond au classement.
 - Exécution locale non disponible dans ce cycle via le connecteur GitHub ; la validation d'exécution sera faite par GitHub Actions sur la PR. Aucun résultat de test n'est revendiqué avant ce retour.
 - Avancement global inchangé : correction de fiabilité d'affichage, sans clôture d'un bloc fonctionnel complet.
+
+
+## V263 — correction après retour CI — 27 décembre 2026, 10h
+
+- La première exécution GitHub Actions de la PR #145 (run [52078615702](https://github.com/arnorafter/jeu-f1/actions/runs/52078615702)) a échoué : 498 tests réussis, 1 ignoré, 5 sous-tests réussis et 3 échecs dans la suite V261.
+- Cause 1 : le registre physique conserve le carburant avec une précision supérieure au classement, qui publie une valeur arrondie à 0,01 kg. Le test exigeait à tort une égalité à 0,00001 kg.
+- Cause 2 : l'échec de cette assertion interrompait le test avant la fin de course ; la session unique restait active et faisait échouer les deux tests suivants.
+- Correction additive sur la branche PR : comparaison au centième de kilogramme, conformément à la précision du classement, et attente de fin de course dans un bloc `finally` pour libérer systématiquement le slot de session.
+- Documentation V261 complétée sur la différence de précision entre registre physique et classement. Aucun code de consommation, arrondi de production, coefficient ou règle sportive n'a été changé.
+- Commit correctif du test : `ff569576f8071f680173e814191070d4cbdf9953`. La nouvelle exécution CI doit confirmer la correction ; aucun succès n'est revendiqué à ce stade.
+- Avancement global maintenu à 81 % (+0 pt).
