@@ -6,7 +6,7 @@ from urllib.error import HTTPError
 from urllib.request import urlopen
 from unittest.mock import patch
 
-from V114.f1_new_game_setup_v114 import OFFICIAL_TEAMS
+from V114.f1_new_game_setup_v114 import OFFICIAL_GPS, OFFICIAL_TEAMS
 from V131.f1_base_chrono_api_v131 import build_base_chrono_api_payload_v131
 import f1_web_service_v111 as service
 
@@ -19,6 +19,7 @@ class V131BaseChronoApiTests(unittest.TestCase):
         self.assertEqual(payload["missing_circuits"], [])
         self.assertFalse(payload["simulation_started"])
         self.assertEqual(len(payload["results"]), 18)
+        self.assertEqual(tuple(row["gp"] for row in payload["results"]), OFFICIAL_GPS)
 
     def test_gp_filter_returns_all_six_team_car_chronos(self):
         payload = build_base_chrono_api_payload_v131(gp="Monza")
