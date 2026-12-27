@@ -73,12 +73,12 @@ def test_real_http_api_rejects_missing_observed_completion_time():
     thread.start()
     try:
         roster = load_official_roster_v114()
-        driver = roster[0]["driver"]
-        attempt = make_attempt("Q1", driver, 80.0, 100.0, "missing-time")
-        del attempt["completed_at_s"]
+        first = make_attempt("Q1", roster[0]["driver"], 80.0, 100.0, "missing-time")
+        second = make_attempt("Q1", roster[1]["driver"], 80.0, 110.0, "known-time")
+        del first["completed_at_s"]
         with __import__("pytest").raises(HTTPError) as caught:
             post(server, "/api/new-game/qualifying/attempts", {
-                "schema_version": 1, "session": "Q1", "attempts": [attempt],
+                "schema_version": 1, "session": "Q1", "attempts": [first, second],
             })
         assert caught.value.code == 400
     finally:
