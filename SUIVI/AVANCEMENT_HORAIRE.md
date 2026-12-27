@@ -3868,3 +3868,12 @@ Les deux tests V286 ont été corrigés pour ne reconnaître que les séances va
 - Le test HTTP V111 vérifie maintenant le panneau et le endpoint `/api/new-game/input-manifest`. Le test V264 est aussi inclus dans la commande de régression V86.
 - Workflows V235/V236 sur le nouvel écran : réussis. Régression V86 sur le commit UI : en cours ; régression V86 sur le commit ajoutant le test HTTP : en cours. Aucun succès global n'est revendiqué avant leurs conclusions.
 - Le manifeste demeure consultatif et le lancement reste bloqué par les entrées sans source approuvée ; aucune donnée de course n'a été créée.
+
+
+## Validation après réintégration V264 dans l'interface moteur — 27 décembre 2026
+
+- V86 sur le commit qui inclut le panneau V264, le test HTTP du manifeste et le test V264 dans la suite globale : **581 réussis, 1 ignoré, 84 sous-tests réussis** en 54,05 secondes ; audit GPS V198 et artefact réussis (run 52131721752).
+- V235 et V236 sont également réussis sur le commit UI précédent (runs 52131697144 et 52131697194).
+- Le panneau V264 est présent dans la page Nouvelle partie de la branche moteur, avec le endpoint existant, les compteurs par statut et le détail des 18 pilotes et 18 GP. Le test HTTP vérifie l'affichage et la réponse du endpoint.
+- La branche moteur conserve aussi les libellés EL1–EL3, les contrats Q1/Q2 et les modules V265–V287. Aucun changement de règle sportive ni aucune donnée de course fictive.
+- `main` n'a pas été modifiée. La branche reste divergente et doit être réconciliée par tranches ; aucune fusion globale n'est revendiquée.
