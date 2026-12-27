@@ -53,7 +53,7 @@ def rigid_icp_alignment(points_m: np.ndarray, centerline_m: np.ndarray) -> dict[
     forward = np.mod(delta, len(centerline_m))
     backward = np.mod(-delta, len(centerline_m))
     direction = 100.0 * max(float(np.mean(forward < len(centerline_m) / 2)), float(np.mean(backward < len(centerline_m) / 2)))
-    return {"alignment_rmse_m": round(float(np.sqrt(np.mean(distances ** 2)), 3), "median_distance_m": round(float(np.median(distances)), 3), "p95_distance_m": round(float(np.quantile(distances, 0.95)), 3), "centerline_coverage_pct": round(coverage, 3), "direction_consistency_pct": round(direction, 3)}
+    return {"alignment_rmse_m": round(float(np.sqrt(np.mean(distances ** 2))), 3), "median_distance_m": round(float(np.median(distances)), 3), "p95_distance_m": round(float(np.quantile(distances, 0.95)), 3), "centerline_coverage_pct": round(coverage, 3), "direction_consistency_pct": round(direction, 3)}
 
 def read_gps_points(path: Path) -> np.ndarray:
     with gzip.open(path, "rt", newline="", encoding="utf-8") as handle: rows = list(csv.DictReader(handle))
