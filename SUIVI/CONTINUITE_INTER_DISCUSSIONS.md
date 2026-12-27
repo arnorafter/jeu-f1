@@ -1490,3 +1490,12 @@ Aucun changement aux règles sportives ou à la physique. Avancement global cert
 - Commits : UI `e0b56c5081cc907c58fc486b6dd83848f83dcc26`, test `7a11a1e6929fbfe94676f38aa3c06a2deeb0a742`, documentation `1421f3a8bb14ba44d2b71239bc509f7c697bc47e`.
 - PR [#156](https://github.com/arnorafter/jeu-f1/pull/156) ouverte en brouillon, non fusionnée. Vérifier V86/V235/V236 sur la tête PR avant toute fusion.
 - Aucun autre champ V117 ni aucune règle sportive n'est modifié. La saison ne peut toujours pas être simulée tant que les autres entrées obligatoires ne sont pas approuvées. Avancement global certifié : 76 %, delta +0 pt.
+
+
+## Validation CI V274 — 27 décembre 2026 — 20h28 Europe/Paris
+
+- GitHub Actions V86 : run [52166716085](https://github.com/arnorafter/jeu-f1/actions/runs/52166716085) terminé avec succès sur la tête documentaire `cbb042c94ea02bcb0908628d041b32d6d7121e3f`, qui contient les changements V274.
+- Régression intégrée : **512 tests réussis, 1 ignoré, 11 sous-tests réussis** en 52,63 s. L'audit V198 et le téléversement de son artefact ont également réussi.
+- Le test HTTP V111 vérifie le panneau des graines, l'appel à l'API V273, l'enregistrement de `roundSeeds` et la restauration du brouillon. Les tests V273 continuent de vérifier le déterminisme sur les 18 GP et la conservation des graines explicitement fournies.
+- PR [#156](https://github.com/arnorafter/jeu-f1/pull/156) reste ouverte en brouillon, non fusionnée. `main` est inchangée.
+- Aucun gain de progression globale revendiqué : **76 %, delta +0 pt**. V274 rend les graines visibles et persistantes mais ne résout pas les 198 instances bloquantes restantes du contrat V117.
