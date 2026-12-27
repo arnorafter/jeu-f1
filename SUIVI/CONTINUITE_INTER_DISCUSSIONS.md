@@ -1563,3 +1563,10 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Le workflow V86 exécute désormais les tests V275 et V276. Résultat CI V276 en attente de confirmation.
 - Aucun changement des règles sportives, coefficients, caractéristiques pilotes/voitures, barème ou résultats historiques. Aucun lancement de saison utilisateur, merge, déploiement, service payant ou dépense.
 - Avancement global maintenu à 81 % jusqu'à validation CI et vérification de bout en bout ; delta 0 à ce stade.
+
+
+### Compléments de vérification V276 — 27 décembre 2026
+
+- Le test de lancement V276 couvre aussi le parcours avec les cinq équipes rivales IA V257 activées : 15 pilotes rivaux, 3 pilotes humains, 18 GP et 18 classements complets.
+- Test physique ajouté dans V275 : une course réelle d'essai vérifie que la baisse de carburant observée dans le registre physique V91, pour les tours 1 et 2, correspond exactement au mode moteur planifié et au calcul V91. Ce contrôle vérifie le raccordement au moteur, pas seulement la présence de la configuration.
+- Ces tests supplémentaires ont déclenché une nouvelle exécution CI ; le résultat de la tête la plus récente reste à confirmer.
