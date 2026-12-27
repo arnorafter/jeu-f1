@@ -1824,3 +1824,10 @@ Branche de référence : `feature/v276-race-fuel-season-launcher` ; tête contr�
 - CI ciblée V290 : run 52174896891 success, **29 passed, 10 subtests passed**. Régression globale V86 PR run 52174896921 encore en cours au moment du dernier relevé.
 - PR de travail : #161, branche `feature/v290-qualifying-tiebreak-verified`, base `feature/v288-qualifying-observed-times-ui`, brouillon et non fusionnée. Ne pas fusionner vers `main` directement ; la branche de consolidation reste divergente de main.
 - Progression de référence inchangée à **81 %**, delta **+0 pt** tant que le parcours complet Q1/Q2 et le payload V117 ne sont pas terminés.
+
+
+### Correctif de compatibilité V290 — 27/12/2026
+
+- V86 a révélé que deux tests runtime historiques V286 envoient des tentatives sans `completed_at_s` et sans égalité. V290 a été ajusté : le timestamp est obligatoire uniquement lorsqu'une égalité exacte nécessite un départage, ou lorsque le même pilote a plusieurs meilleurs tours identiques.
+- L'UI continue d'exiger la saisie de l'instant réel du tour pour chaque tentative ; elle ne confond jamais heure d'encodage et heure de réalisation.
+- Échec V86 [run 52174896921](https://github.com/arnorafter/jeu-f1/actions/runs/52174896921) : 634 passed, 1 skipped, 117 sous-tests, 2 échecs liés aux contrats V286 sans égalité. Correctif poussé ; CI globale à relancer.
