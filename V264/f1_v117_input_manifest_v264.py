@@ -26,7 +26,7 @@ _DRIVER_FIELDS = (
     {
         "key": "initial_fuel_kg", "label": "Carburant initial",
         "status": "calculation_not_integrated", "source": "Règle de marge carburant validée ; physique V40",
-        "detail": "La marge d'un à deux tours est une règle de conception, mais le calcul automatique par GP et par voiture n'est pas encore raccordé au générateur V117.",
+        "detail": "Le modèle V267 calcule déjà une charge de référence pour les essais libres (305 km + deux tours) ; cette charge est propre aux séances et ne constitue pas le carburant de course. Le calcul de course par GP et par voiture reste à raccorder à V117 avec les distances et consommations de course approuvées.",
     },
     {
         "key": "starting_compound", "label": "Pneu de départ",
