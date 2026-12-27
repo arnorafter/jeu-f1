@@ -56,7 +56,7 @@ _ROUND_FIELDS = (
     {
         "key": "lap_length_km", "label": "Longueur du tour (km)",
         "status": "available", "source": "V115 — géométrie simplifiée des 18 circuits",
-        "detail": "Longueur géométrique disponible pour chaque circuit ; elle ne définit pas le nombre de tours ni la distance totale de course.",
+        "detail": "Longueur géométrique disponible via V115 ; la distance de course est calculée séparément avec le nombre de tours sourcé V272.",
     },
     {
         "key": "race_laps", "label": "Nombre de tours",
