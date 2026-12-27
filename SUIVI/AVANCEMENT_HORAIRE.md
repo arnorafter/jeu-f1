@@ -3582,3 +3582,14 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Documentation V261 complétée sur la différence de précision entre registre physique et classement. Aucun code de consommation, arrondi de production, coefficient ou règle sportive n'a été changé.
 - Commit correctif du test : `ff569576f8071f680173e814191070d4cbdf9953`. La nouvelle exécution CI doit confirmer la correction ; aucun succès n'est revendiqué à ce stade.
 - Avancement global maintenu à 81 % (+0 pt).
+
+
+## Relevé horaire — 27 décembre 2026 — 15h00 Europe/Paris — V264 raccordement backend
+
+- Branche additive depuis la tête de `main` : `feature/v264-v117-input-manifest-main-integration` (base `90867b6674c1961d0760bb534453da2de09f61d9`).
+- V264 et ses tests ont été portés sur cette branche. Le serveur V111 expose maintenant `GET /api/new-game/input-manifest` ; un test HTTP vérifie les 18 pilotes, 6 équipes, 18 GP, 198 champs encore non résolus et l'absence de démarrage de simulation.
+- Le workflow V86 inclut le test V264. Au moment du relevé, le run de tête [52119446054](https://github.com/arnorafter/jeu-f1/actions/runs/52119446054) est encore en cours ; aucun résultat vert n'est revendiqué.
+- PR [#151](https://github.com/arnorafter/jeu-f1/pull/151) ouverte en brouillon vers `main`. Pas de fusion et pas de déploiement revendiqués.
+- Le manifeste distingue explicitement les données disponibles, générables sans règle sportive, et les entrées encore bloquantes. Aucune valeur de chrono, carburant course, stratégie, météo ou politique Safety Car n'est fabriquée.
+- Travail restant : afficher le manifeste dans le formulaire Nouvelle partie, puis raccorder les seules valeurs disposant d'une source approuvée. Le lancement doit rester bloqué tant que les entrées V117 manquantes ne sont pas résolues.
+- Progression globale inchangée : **76 %**, delta **+0 pt** (raccordement backend partiel, pas une livraison de lancement complet).
