@@ -3705,3 +3705,12 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - PR [#156](https://github.com/arnorafter/jeu-f1/pull/156) ouverte en brouillon vers `main`. CI pull_request à contrôler. Aucun merge effectué.
 - Aucun champ sportif supplémentaire V117 n'est renseigné ; aucun chrono, carburant, nombre de tours, pneu, météo, stratégie, réglage, coefficient ou règle n'est modifié. La simulation reste verrouillée.
 - Avancement global certifié maintenu à **76 %**, delta **+0 pt** : intégration d'une entrée technique déjà auto-assignable, sans clôture d'une tâche globale complète.
+
+
+## Validation CI V274 — 27 décembre 2026 — 20h28 Europe/Paris
+
+- GitHub Actions V86 : run [52166716085](https://github.com/arnorafter/jeu-f1/actions/runs/52166716085) terminé avec succès sur la tête documentaire `cbb042c94ea02bcb0908628d041b32d6d7121e3f`, qui contient les changements V274.
+- Régression intégrée : **512 tests réussis, 1 ignoré, 11 sous-tests réussis** en 52,63 s. L'audit V198 et le téléversement de son artefact ont également réussi.
+- Le test HTTP V111 vérifie le panneau des graines, l'appel à l'API V273, l'enregistrement de `roundSeeds` et la restauration du brouillon. Les tests V273 continuent de vérifier le déterminisme sur les 18 GP et la conservation des graines explicitement fournies.
+- PR [#156](https://github.com/arnorafter/jeu-f1/pull/156) reste ouverte en brouillon, non fusionnée. `main` est inchangée.
+- Aucun gain de progression globale revendiqué : **76 %, delta +0 pt**. V274 rend les graines visibles et persistantes mais ne résout pas les 198 instances bloquantes restantes du contrat V117.
