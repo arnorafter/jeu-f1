@@ -1451,3 +1451,15 @@ Aucun changement aux règles sportives ou à la physique. Avancement global cert
 - PR [#153](https://github.com/arnorafter/jeu-f1/pull/153) ouverte en brouillon vers `main`. Le workflow V86 sur la tête `a5cd693f124dbd42b7e01e40914de86750967972` est en cours de vérification ; aucune réussite globale n’est revendiquée à ce stade.
 - Aucun chrono, carburant de course, nombre de tours, pneu, météo, stratégie, réglage, coefficient ou paramètre de course n’a été modifié. Aucune simulation n’a été lancée.
 - Prochaine étape : confirmer la régression V86, corriger toute régression éventuelle, puis seulement demander la revue et la fusion de la PR.
+
+
+## Continuité — 27 décembre 2026 — V266 raccordement des graines au formulaire Nouvelle partie
+
+- Branche additive : `feature/v265-season-seeds-main-integration`, PR #153 vers `main`.
+- Après contrôle de la PR et de la tête, la régression V86 du commit `3a516f5f33d86086874c92a0e28c588c9324b0db` est confirmée verte : run 52141929911, avec V235 et V236 également en succès.
+- V266 ajoute dans `V113/new_game.html` une prévisualisation des 18 graines via l'API V265. À la sauvegarde, les graines sont demandées au serveur et enregistrées dans le brouillon local sous `roundSeeds`.
+- Les graines déjà présentes pour le même nom de saison sont transmises comme `existing_seeds` et doivent être préservées. La restauration du brouillon réaffiche les graines et leur provenance.
+- Test HTTP ajouté dans `V111/test_f1_web_service_v111.py` pour contrôler l'interface, l'appel API, la sauvegarde/restauration et la conservation des graines.
+- Commits V266 : UI `0af1c1b275dd09c1bf3b024b15cee8d33ca4107c`, restauration UI `2f1bc09cda50537ce4f57c4c794b398b73439d82`, test HTTP `8946a00372d3cda7edaf33756a13a32500247ef4`, documentation `4c17a273f11c11178a91cc353e24346f08e0a8bc`.
+- CI de la nouvelle tête à confirmer après le dernier commit de suivi. Aucune réussite V266 n'est revendiquée avant les résultats GitHub Actions.
+- Aucun champ sportif V117 autre que la graine technique n'est rempli. Aucun chrono, carburant de course, nombre de tours, pneu, météo, stratégie, réglage, coefficient ou règle n'est modifié. Simulation non démarrée.
