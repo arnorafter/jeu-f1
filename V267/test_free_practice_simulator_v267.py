@@ -94,8 +94,8 @@ class FreePracticeSimulatorV267Tests(unittest.TestCase):
         self.assertIn("Aucun classement partiel n’a été calculé", html)
         stage_results = html.index("const sessionResults=[]")
         render_results = html.index("fpRenderClassificationV267(i,sessionResults[i-1])")
-        self.assertLess(simulation, stage_results)
-        self.assertLess(stage_results, render_results)
+        self.assertLess(stage_results, simulation)
+        self.assertLess(simulation, render_results)
         self.assertIn('for(let i=1;i<=3;i++)document.getElementById("fpClassificationTable"+i).innerHTML=""', html)
 
     def test_simulates_complete_18_driver_public_classification(self):
