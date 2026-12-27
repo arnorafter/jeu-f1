@@ -3634,3 +3634,13 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Commits code `cd6a0b05e9a3fe2bb9914e61983d763ed86e634e`, test `7f6c00cc20ca943b3e11e2aa085ae9d6f3599763`, UI `becb864ef13f90ec0b74765153a116bf607f847b`, documentation `f9b3826ba058052945a0bc922e4de37818b72c4f`.
 - CI V235 et V236 : succès sur le commit UI. CI V86 : run `52133875234` sur le commit UI encore en cours à la dernière vérification. Le run V86 précédent avait échoué uniquement sur le nouveau test V261 non déterministe (1 échec, 507 réussites, 1 ignoré, 5 sous-tests) ; correction de déterminisme publiée dans `4e6bedc035c82984f9b10c6008ad79c83d50796c`, run `52133929470` à vérifier.
 - Aucun paramètre de course, chrono, pneu ou carburant modifié. Avancement global : 76 %, delta +0 pt ; donnée géométrique raccordée, pas de clôture de la génération complète de partie.
+
+## Correctif de non-régression V264 — calendrier strict des 18 GP — 27 décembre 2026 — 19h
+
+- Branche additive : `fix/v264-explicit-18-gp-regression`, créée depuis `main` au commit `1df086f7b389a3b3a19b50ef3e80e5cf5c5dd6f1`.
+- Ajout d'un test dédié qui compare l'ordre complet du manifeste V264 au calendrier officiel V114, exige exactement 18 manches uniques et vérifie explicitement la présence de Hockenheim et du Nürburgring.
+- Le test protège contre une régression qui ramènerait silencieusement le calendrier à 16 circuits, même si les autres contrôles de structure passaient.
+- Aucun calendrier, circuit, paramètre sportif ou résultat antérieur n'est modifié ; aucune donnée de course n'est inventée.
+- Commit du test : `7cb141c24c4658aa65f54bcd747623429c05c717`.
+- Exécution locale non disponible par le connecteur GitHub utilisé dans ce cycle. La validation doit venir de GitHub Actions ; aucun test n'est déclaré réussi avant son résultat.
+- Branche non fusionnée. Avancement global non modifié : +0 point, car il s'agit d'un verrou de non-régression et non d'une fonctionnalité de course terminée.
