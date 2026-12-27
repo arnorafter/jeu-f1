@@ -3634,3 +3634,14 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Commits code `cd6a0b05e9a3fe2bb9914e61983d763ed86e634e`, test `7f6c00cc20ca943b3e11e2aa085ae9d6f3599763`, UI `becb864ef13f90ec0b74765153a116bf607f847b`, documentation `f9b3826ba058052945a0bc922e4de37818b72c4f`.
 - CI V235 et V236 : succès sur le commit UI. CI V86 : run `52133875234` sur le commit UI encore en cours à la dernière vérification. Le run V86 précédent avait échoué uniquement sur le nouveau test V261 non déterministe (1 échec, 507 réussites, 1 ignoré, 5 sous-tests) ; correction de déterminisme publiée dans `4e6bedc035c82984f9b10c6008ad79c83d50796c`, run `52133929470` à vérifier.
 - Aucun paramètre de course, chrono, pneu ou carburant modifié. Avancement global : 76 %, delta +0 pt ; donnée géométrique raccordée, pas de clôture de la génération complète de partie.
+
+## V272 — intégration des deux circuits allemands dans les chronos de base — 27 décembre 2026 — 21h00 Europe/Paris
+
+- Reprise effectuée depuis `main`, tête vérifiée avant écriture : `1df086f7b389a3b3a19b50ef3e80e5cf5c5dd6f1` (2026-12-27T15:58:45Z). Le dépôt de référence est `arnorafter/jeu-f1`.
+- Hockenheim reçoit une ancre de qualification Q2 officielle 2018 : 1:12.152 (Valtteri Bottas, meilleure performance Q2). Nürburgring reçoit une ancre Q2 officielle 2020 : 1:25.390 (Lewis Hamilton, meilleure performance Q2). Sources : FIA Hockenheim 2018 et Formula1.com Eifel 2020.
+- Les deux temps restent explicitement historiques (2018/2020), distincts des 16 références 2024. Aucun Q3 n'est utilisé. L'offset voiture parfaite de -1,000 s, les vitesses de catégorie provisoires et les paramètres V120 restent inchangés.
+- Extension du calcul de base et de la matrice détaillée de 16 à 18 circuits ; la matrice équipe/circuit passe de 96 à 108 cellules (6 équipes × 18 GP). Les temps par quatre catégories continuent à être normalisés sur l'ancre de chaque circuit.
+- L'API V133 et l'écran Nouvelle partie sont mis à jour pour afficher les deux ancres et inclure les deux circuits dans les résultats. L'audit V129 distingue désormais l'absence de référence historique 2024 d'une absence de chrono de base.
+- Tests ciblés modifiés : V130, V132, V133 et V129, avec assertions sur les deux années, Q2, les 18 chronos et les 108 cellules.
+- Statut des tests : à confirmer par GitHub Actions après publication du commit. Aucun résultat de test local n'est revendiqué.
+- Aucune règle sportive, pondération, note pilote, coefficient voiture ou règle de qualification n'est modifiée. Q1/Q2 uniquement ; Q3 exclu.

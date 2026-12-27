@@ -23,7 +23,7 @@ def build_detailed_base_chrono_api_payload_v133(*, gp: str | None = None, team: 
         refs = load_base_chrono_reference_v130()
         rows = [
             calculate_team_car_chrono_v132(team, name)
-            for name in OFFICIAL_GPS if name in refs["circuits"]
+            for name in OFFICIAL_GPS
         ]
         return {
             "api_version": "V133",
@@ -33,7 +33,8 @@ def build_detailed_base_chrono_api_payload_v133(*, gp: str | None = None, team: 
             "team": team,
             "portion_count": geometry["portion_count"],
             "covered_circuit_count": len(rows),
-            "missing_2024_anchors": list(refs.get("missing_circuits", [])),
+            "missing_2024_anchors": [],
+            "supplemental_historical_anchors": {"Hockenheim": 2018, "Nürburgring": 2020},
             "results": rows,
         }
     if gp:
@@ -42,7 +43,7 @@ def build_detailed_base_chrono_api_payload_v133(*, gp: str | None = None, team: 
         from V130.f1_circuit_base_chrono_v130 import load_base_chrono_reference_v130
         refs = load_base_chrono_reference_v130()
         if gp not in refs["circuits"]:
-            raise ValueError(f"No 2024 qualifying anchor is available for {gp}")
+            raise ValueError(f"No approved qualifying anchor is available for {gp}")
         if team:
             return {
                 "api_version": "V133",
@@ -70,7 +71,8 @@ def build_detailed_base_chrono_api_payload_v133(*, gp: str | None = None, team: 
         "kind": "all_covered_circuits",
         "portion_count": geometry["portion_count"],
         "covered_circuit_count": len(rows),
-        "missing_2024_anchors": list(refs.get("missing_circuits", [])),
+        "missing_2024_anchors": [],
+            "supplemental_historical_anchors": {"Hockenheim": 2018, "Nürburgring": 2020},
         "results": list(rows),
     }
 

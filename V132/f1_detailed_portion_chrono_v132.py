@@ -2,7 +2,7 @@
 
 Uses the audited 1,350 successive geometric portions. Category speeds remain
 the explicitly provisional V0 GPS means; each circuit is normalized to its
-approved 2024 qualifying anchor minus exactly 1.000 s. No radius-speed law or
+approved qualifying anchor minus exactly 1.000 s. No radius-speed law or
 new vehicle coefficient is invented.
 """
 from __future__ import annotations
@@ -86,7 +86,7 @@ def calculate_detailed_circuit_base_chrono_v132(gp: str) -> dict[str, Any]:
         raise ValueError(f"V132 unknown Grand Prix: {gp!r}")
     if gp not in data["circuits"]:
         if gp in data.get("missing_circuits", []):
-            raise ValueError(f"V132 no 2024 qualifying anchor is available for {gp}")
+            raise ValueError(f"V132 no approved qualifying anchor is available for {gp}")
         raise ValueError(f"V132 no approved qualifying reference is configured for {gp}")
     method = data["method"]
     speeds = method["segment_speed_reference_kmh"]
@@ -120,7 +120,12 @@ def calculate_detailed_circuit_base_chrono_v132(gp: str) -> dict[str, Any]:
         geometry_warnings.append(quality_note)
     return {
         "gp": gp,
-        "best_qualifying_lap_2024_s": reference["best_qualifying_lap_s"],
+        "best_qualifying_lap_2024_s": reference["best_qualifying_lap_s"] if reference.get("anchor_source_year", 2024) == 2024 else None,
+        "anchor_qualifying_lap_s": reference["best_qualifying_lap_s"],
+        "anchor_source_year": reference.get("anchor_source_year", 2024),
+        "anchor_session": reference.get("anchor_session", "2024 qualifying reference"),
+        "anchor_source_url": reference.get("anchor_source_url"),
+        "anchor_source_description": reference.get("anchor_source_description"),
         "perfect_car_offset_s": method["perfect_car_offset_s"],
         "base_chrono_s": base,
         "segment_times_s": segment_times,
@@ -167,9 +172,9 @@ def build_detailed_base_chrono_matrix_v132() -> tuple[dict[str, Any], ...]:
     data = load_base_chrono_reference_v130()
     rows = tuple(
         calculate_detailed_circuit_base_chrono_v132(gp)
-        for gp in OFFICIAL_GPS if gp in data["circuits"]
+        for gp in OFFICIAL_GPS
     )
-    if len(rows) != 16:
+    if len(rows) != 18:
         raise ValueError(f"V132 expected 16 anchored circuits, found {len(rows)}")
     return rows
 
@@ -181,7 +186,7 @@ def build_detailed_team_car_chrono_matrix_v132() -> tuple[dict[str, Any], ...]:
         for gp in OFFICIAL_GPS if gp in data["circuits"]
         for team in OFFICIAL_TEAMS
     )
-    if len(rows) != 96:
+    if len(rows) != 108:
         raise ValueError(f"V132 expected 96 team/circuit cells, found {len(rows)}")
     return rows
 
