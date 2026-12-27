@@ -13,6 +13,8 @@ from typing import Any
 
 import requests
 
+from V140.f1_qualifying_telemetry_inventory_v140 import build_qualifying_telemetry_inventory_v140
+
 BASE = "https://api.openf1.org/v1"
 YEAR = 2024
 REQUEST_GAP_S = 2.1
@@ -34,6 +36,21 @@ TARGETS = {
     "China": {"circuit": ["shanghai"], "location": ["shanghai"], "meeting": ["chinesegrandprix"]},
 }
 
+V140_CIRCUIT_NAMES = {
+    "Abu Dhabi": "Abu Dhabi",
+    "Mexico": "Mexique",
+    "Canada": "Canada",
+    "Brazil": "Brésil",
+    "Australia": "Australie",
+    "Imola": "Imola",
+    "Barcelona": "Espagne",
+    "Austria": "Autriche",
+    "Zandvoort": "Zandvoort",
+    "Japan": "Japon",
+    "Austin": "États-Unis (COTA)",
+    "China": "Chine",
+}
+
 
 def norm(value: Any) -> str:
     return re.sub(r"[^a-z0-9]+", "", str(value or "").lower())
@@ -47,6 +64,53 @@ def session_label(session: dict[str, Any]) -> str:
     circuit = session.get("circuit_short_name") or "Unknown circuit"
     location = session.get("location")
     return f"{circuit} — {location}" if location else str(circuit)
+
+
+def select_reference_laps_v180(target: str, laps: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Select the exact six dry driver/lap references validated by V140.
+
+    Never substitute a different driver's fastest lap: a missing reference
+    aborts the collection rather than silently admitting a wet/other-session lap.
+    """
+    if target not in V140_CIRCUIT_NAMES:
+        raise ValueError(f"No V140 dry-lap mapping for target {target!r}")
+    inventory = build_qualifying_telemetry_inventory_v140()
+    circuit_name = V140_CIRCUIT_NAMES[target]
+    circuit = next((row for row in inventory["circuits"] if row["circuit"] == circuit_name), None)
+    if circuit is None:
+        raise ValueError(f"V140 dry-lap inventory is missing {circuit_name!r}")
+    references = circuit["selected_laps"]
+    if len(references) != 6 or len({row["driver_number"] for row in references}) != 6:
+        raise ValueError(f"V140 must provide six distinct dry-lap references for {circuit_name}")
+    selected = []
+    for reference in references:
+        matches = [
+            row for row in laps
+            if int(row.get("driver_number", -1)) == int(reference["driver_number"])
+            and int(row.get("lap_number", -1)) == int(reference["lap_number"])
+        ]
+        if len(matches) != 1:
+            raise RuntimeError(
+                f"V180 {target}: expected exactly one V140 dry lap "
+                f"driver={reference['driver_number']} lap={reference['lap_number']}, found {len(matches)}"
+            )
+        lap = dict(matches[0])
+        if lap.get("is_pit_out_lap") is True:
+            raise RuntimeError(f"V180 {target}: V140 reference unexpectedly marked as pit-out")
+        duration = lap.get("lap_duration")
+        start = lap.get("date_start")
+        if duration is None or start is None:
+            raise RuntimeError(f"V180 {target}: V140 reference has no duration or date_start")
+        duration = float(duration)
+        if abs(duration - float(reference["lap_s"])) > 0.001:
+            raise RuntimeError(
+                f"V180 {target}: V140 duration mismatch for driver={reference['driver_number']} "
+                f"lap={reference['lap_number']}: OpenF1={duration:.3f}s V140={float(reference['lap_s']):.3f}s"
+            )
+        start_dt = datetime.fromisoformat(str(start).replace("Z", "+00:00"))
+        lap["_derived_date_end"] = (start_dt + timedelta(seconds=duration)).isoformat()
+        selected.append(lap)
+    return selected
 
 
 def match_target(session: dict[str, Any]) -> str | None:
@@ -187,7 +251,7 @@ def fetch_inventory(out_dir: Path, inventory_path: Path) -> dict[str, Any]:
         "year": YEAR,
         "session_name": "Qualifying",
         "target_count": len(TARGETS),
-        "selection_rule": "six fastest valid laps, one best lap per driver; telemetry fetched per driver and lap time window",
+        "selection_rule": "exact six dry driver/lap references from V140; one distinct driver each; OpenF1 lap duration must match V140 within 0.001 s",
         "circuits": [],
         "missing_targets": [],
         "miami_rejected": sorted(set(rejected_miami)),
@@ -210,26 +274,7 @@ def fetch_inventory(out_dir: Path, inventory_path: Path) -> dict[str, Any]:
         laps = client.get_json("laps", {"session_key": session_key})
         driver_names = {str(d.get("driver_number")): d for d in drivers}
 
-        best_by_driver: dict[str, dict[str, Any]] = {}
-        for lap in laps:
-            if lap.get("is_pit_out_lap") is True:
-                continue
-            duration = lap.get("lap_duration")
-            start = lap.get("date_start")
-            driver = str(lap.get("driver_number"))
-            if duration is None or start is None or driver == "None":
-                continue
-            try:
-                duration = float(duration)
-                start_dt = datetime.fromisoformat(str(start).replace("Z", "+00:00"))
-            except (TypeError, ValueError):
-                continue
-            lap["_derived_date_end"] = (start_dt + timedelta(seconds=duration)).isoformat()
-            current = best_by_driver.get(driver)
-            if current is None or duration < float(current["lap_duration"]):
-                best_by_driver[driver] = lap
-
-        selected = sorted(best_by_driver.values(), key=lambda x: float(x["lap_duration"]))[:6]
+        selected = select_reference_laps_v180(target, laps)
         write_json(folder / "drivers.json", drivers)
         write_json(folder / "laps.json", laps)
 
@@ -255,6 +300,7 @@ def fetch_inventory(out_dir: Path, inventory_path: Path) -> dict[str, Any]:
             selected_rows.append({
                 "driver_number_2024_sample": int(driver),
                 "driver_name_2024_sample": meta.get("full_name") or meta.get("name_acronym"),
+                "dry_lap_reference_v140": True,
                 "lap_number": lap.get("lap_number"),
                 "lap_duration_s": float(lap["lap_duration"]),
                 "date_start": lap["date_start"],
