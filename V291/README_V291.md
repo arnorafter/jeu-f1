@@ -20,3 +20,6 @@ horodatages de départ et le joueur doivent être fournis explicitement.
 raccorder une grille à V216 lorsque ces entrées validées sont disponibles, mais
 ne fabrique pas ces valeurs et ne prétend pas lancer une saison jouable depuis
 la seule saisie des chronos.
+
+
+Validation complémentaire : la régression générale V86 doit inclure le test de contrat HTML V111 qui vérifie la conservation de la route historique V286 ; la classification V290 est exposée séparément.
