@@ -15,7 +15,7 @@ SECONDS_PER_24_POINTS = 0.200
 SECONDS_PER_POINT = SECONDS_PER_24_POINTS / 24.0
 SECTOR_NAMES = ("S1", "S2", "S3")
 QUALIFYING_SESSIONS = ("Q1", "Q2")
-NON_QUALIFYING_SESSIONS = ("FP1", "FP2", "FP3", "Q3", "RACE")
+NON_QUALIFYING_SESSIONS = ("EL1", "EL2", "EL3", "RACE")
 
 
 def _validate_note(note: Any) -> int:
@@ -70,7 +70,7 @@ def build_session_sector_timing_v284(
 ) -> dict[str, Any]:
     """Build sector and cumulative splits; driver rating affects Q1/Q2 only."""
     if session not in QUALIFYING_SESSIONS + NON_QUALIFYING_SESSIONS:
-        raise ValueError("V284 session must be FP1, FP2, FP3, Q1, Q2, Q3 or RACE")
+        raise ValueError("V284 session must be EL1, EL2, EL3, Q1, Q2 or RACE")
     if session in QUALIFYING_SESSIONS:
         if qualifying_note is None:
             raise ValueError("V284 Q1/Q2 timing requires the driver's qualifying note")
@@ -83,7 +83,7 @@ def build_session_sector_timing_v284(
         "session": session,
         "qualifying_note": qualifying_note,
         "qualifying_effect_applied": session in QUALIFYING_SESSIONS,
-        "effect_scope": "Q1 and Q2 only; never free practice, Q3 or race",
+        "effect_scope": "Q1 and Q2 only; never EL1, EL2, EL3 or race",
         "sector_share_method": "proportional to supplied base sector durations",
     })
     return result
