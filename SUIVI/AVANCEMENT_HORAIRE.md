@@ -4030,3 +4030,13 @@ Branche de référence : `feature/v276-race-fuel-season-launcher` ; tête contr�
 - Correction d'architecture : `POST /api/new-game/qualifying/attempts` reste strictement V286 ; V290 reçoit sa propre route `POST /api/new-game/qualifying/classification`. La grille complète reste sur `POST /api/new-game/qualifying/grid` en V290. L'interface appelle maintenant la route de classement dédiée.
 - Les tests ciblés V290 avaient réussi (29 tests, 10 sous-tests) avant cette séparation. La suite doit être relancée sur la nouvelle tête ; la CI globale est à relancer également.
 - Progression globale inchangée : **81 %**, delta **+0 pt**.
+
+
+## V291 — transfert de la grille Q1/Q2 vers le moteur V216 — 27 décembre 2026
+
+- Ajout de `V291/qualifying_race_bridge_v291.py` : prend le classement complet V290, construit la grille officielle V187 dans le même ordre, puis transmet cet ordre sans re-tri à V216 dans `expected_car_ids` et `RaceConfigV91.starting_order`.
+- Le raccordement conserve le résultat complet V216 (course, états, pénalités et classement). Les 18 identifiants de voitures doivent correspondre exactement à ceux de V290/V224 ; positions 1–9 doivent provenir de Q2, 10–18 de Q1.
+- Les données de course et de mouvement restent des entrées explicites. V291 ne crée aucun carburant, chrono de base, pneu, vitesse, accélération, freinage, écart de grille ou timestamp de départ.
+- V86 inclut maintenant le test V291 dans la régression globale ; workflow dédié V291 ajouté. Validation CI V291 et V86 encore à confirmer sur la prochaine tête.
+- Limite matérielle inchangée : V224 signale que les paramètres physiques V161 de production (accélération, freinage, vitesse maximale) ne sont pas encore validés. V291 raccorde le classement au contrat du moteur, mais ne rend pas à lui seul la saison entièrement jouable.
+- Progression globale maintenue à **81 %**, delta **+0 pt**.
