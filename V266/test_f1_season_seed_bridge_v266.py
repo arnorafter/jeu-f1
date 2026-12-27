@@ -11,6 +11,9 @@ from V266.f1_season_seed_bridge_v266 import attach_round_seeds_v266
 class V266SeasonSeedBridgeTests(unittest.TestCase):
     def setUp(self):
         self.payload = synthetic_complete_input()
+        # The bridge is responsible for adding seeds; remove fixture-only defaults.
+        for row in self.payload["rounds"]:
+            row.pop("seed", None)
         self.manifest = build_round_seeds_v265("Saison 2027")
 
     def test_attaches_all_18_manifest_seeds_and_builds_v117_plans(self):
