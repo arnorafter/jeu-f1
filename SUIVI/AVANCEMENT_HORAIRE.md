@@ -1,6 +1,6 @@
 # Jeu F1 — tableau de bord
 
-Dernier relevé vérifié : **27 décembre 2026 — V271.2, identité pilote et diagnostics V145 validés par V86**  
+Dernier relevé vérifié : **27 décembre 2026 — V271.3/V183, garde GPS et matrice 18 circuits validées par V86**  
 Branche de travail : `feature/v265-season-seeds-main-integration` · PR #153 brouillon ; `main` inchangée.
 
 **État au 26/12/2026 :** tâche 55 terminée ; tâche 54 toujours partielle mais renforcée par V187/V207–V212/V214–V218. V216 relie la formation physique V91, les états V215, le contrôle V212/V214, le départ V210 et le classement V211/V95. V217 conserve les incidents explicitement observés sans inventer leur fréquence ni leurs conséquences ; V218 les rattache à la course complète sans modifier les pénalités ni le classement. Limites restantes : pas de couplage causal V91/V161 à chaque pas de temps, ni de politique validée pour les incidents de départ. La tâche 56 existante reste gelée jusqu'à la clôture de la tâche 54. Cumul : **76 %** · delta de cet audit : **+0 pt**.
