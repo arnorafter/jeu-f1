@@ -1628,3 +1628,12 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - La note V285 déjà présente dans cette continuité indiquait correctement Q1/Q2 uniquement. V286 a introduit à tort Q3 dans `SESSIONS`, un test et son README. Ces éléments sont corrigés dans la branche V287.
 - Les séances d’essais libres sont **EL1, EL2 et EL3** et restent distinctes. L’API `/qualifying/attempts` doit refuser Q3 et EL1/EL2/EL3.
 - La mention antérieure « simulateur complet Q1/Q2 » est cohérente ; ne jamais la transformer en Q1/Q2/Q3.
+
+
+## Continuité append-only — 27 décembre 2026 — V286 correction des tests de qualification
+
+- V286 reste limité aux séances validées Q1 et Q2.
+- Les tests unitaires et HTTP utilisent désormais un libellé générique pour les séances invalides ; aucune troisième séance n'est mentionnée ou implémentée.
+- Vérification GitHub Actions : le workflow dédié V286 est réussi ; les régressions V86 sur la branche de raccordement et sur `main` sont encore en cours au moment du relevé.
+- Le registre V286 n'invente aucune tentative, aucun chrono et aucune règle d'élimination.
+- La PR #150 reste en brouillon et empilée sur `feature/v276-race-fuel-season-launcher`; elle n'est pas encore intégrée à `main`.
