@@ -1571,3 +1571,14 @@ Aucun changement aux règles sportives ou à la physique. Avancement global cert
 - Les nouveaux artefacts doivent être vérifiés contre V140 avant exploitation ; seules les géométries passées V182 peuvent entrer dans l'analyse GPS-vers-portions. Hockenheim et Nürburgring restent sans télémétrie continue ; les ancres Q2 seules ne suffisent pas.
 - V86 final V271.3 à confirmer ; les runs initiaux ont mis en évidence le test V145 historique à 96 % sur GPS peu dense, maintenant corrigé pour refléter explicitement l'insuffisance de couverture.
 - Aucun changement de chrono, coefficient, réglage, pilote ou règle sportive. Avancement global 76 %, delta +0 pt.
+
+
+## Continuité — 27 décembre 2026 — V271.3 / V183
+
+- V271.3 exclut les intervalles car_data dont une extrémité ne peut être positionnée à cause d'un trou GPS >0,75 s ; ils sont explicitement comptés et ne sont pas interpolés. La conservation du temps s'applique à la couverture réellement projetable.
+- Les essais V86 intermédiaires ont échoué sur des seuils de couverture historiques qui ne tenaient pas compte de ces exclusions. Les assertions ont été alignées sur le statut du pilote V144 clairsemé : couverture exploratoire insuffisante pour calibration. Les chronos et coefficients de production n'ont pas bougé.
+- V86 réussi sur SHA `417c0c81100915e5f81c2c0dc543517dd3cffce9` : 521 passed, 1 skipped, 8 subtests passed ; V198 GPS audit et artifact upload réussis.
+- V183 croise V130/V181/V182 : 18 circuits conservés ; 12 circuits avec 6 tours 2024 de qualité ; 9 géométries acceptées ; 9 candidats et 54 tours pour le mapping dense. Abu Dhabi/Zandvoort rejetés, Imola géométrie insuffisante, six circuits sans télémétrie 2024.
+- V183 est une porte de préparation, pas un résultat de calibration. Le test V183 et le workflow complet sur la tête courante restent à confirmer.
+- Tête connue au dernier relevé : `bc56d48f24c357c72e93b7b08e836f3da5fa8031`; PR #153 ouverte en brouillon, non fusionnée ; `main` inchangée. Global 76 %, delta +0 pt.
+- Prochaine tâche : lancer V183 en CI, puis commencer le mapping dense sur les 9 candidats (priorité aux circuits dont V182 a validé le centreline), en maintenant un gate séparé pour la couverture après projection.
