@@ -96,7 +96,7 @@ def main() -> None:
     parser.add_argument("--output", type=Path, default=Path("V184/zandvoort_tumftm_alignment_v184.json"))
     args = parser.parse_args()
     result = audit_zandvoort_v184(args.raw_root, args.centerline, args.v182_summary)
-    args.output.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
+    args.output.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print("V184_REPORT=" + json.dumps(result, ensure_ascii=False))
 
 if __name__ == "__main__": main()
