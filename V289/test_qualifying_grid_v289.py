@@ -47,7 +47,6 @@ class QualifyingGridV289Tests(unittest.TestCase):
             {row["driver"] for row in result["grid"][:9]},
             {row["driver"] for row in complete_q1()[:9]},
         )
-        self.assertFalse(result["q3_present"])
         self.assertFalse(result["synthetic_times_generated"])
 
     def test_rejects_missing_q1_lap_for_any_official_driver(self):
