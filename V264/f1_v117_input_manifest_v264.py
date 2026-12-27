@@ -10,6 +10,7 @@ from collections import Counter
 from typing import Any
 
 from V114.f1_new_game_setup_v114 import OFFICIAL_GPS, OFFICIAL_TEAMS, load_official_roster_v114
+from V272.official_race_distance_reference_v272 import get_official_race_distance_v272
 
 
 _DRIVER_FIELDS = (
@@ -55,6 +56,11 @@ _ROUND_FIELDS = (
         "key": "lap_length_km", "label": "Longueur du tour (km)",
         "status": "available", "source": "V115 — géométrie simplifiée des 18 circuits",
         "detail": "Longueur géométrique disponible pour chaque circuit ; elle ne définit pas le nombre de tours ni la distance totale de course.",
+    },
+    {
+        "key": "circuit_length_official_km", "label": "Longueur officielle du circuit (km)",
+        "status": "available", "source": "V272 — dernière fiche F1/FIA disponible pour le tracé",
+        "detail": "Longueur officielle du tracé de référence, conservée séparément de la géométrie simplifiée V115.",
     },
     {
         "key": "race_laps", "label": "Nombre de tours",
@@ -112,10 +118,18 @@ def build_v117_input_manifest_v264() -> dict[str, Any]:
          "fields": [dict(field) for field in _DRIVER_FIELDS]}
         for row in roster
     ]
-    rounds = [
-        {"gp": gp, "fields": [dict(field) for field in _ROUND_FIELDS]}
-        for gp in OFFICIAL_GPS
-    ]
+    rounds = []
+    for gp in OFFICIAL_GPS:
+        reference = get_official_race_distance_v272(gp)
+        fields = [dict(field) for field in _ROUND_FIELDS]
+        for field in fields:
+            if field["key"] == "circuit_length_official_km":
+                field["value"] = reference["circuit_length_km"]
+            elif field["key"] == "race_laps":
+                field["value"] = reference["race_laps"]
+            elif field["key"] == "race_distance_km":
+                field["value"] = reference["race_distance_km"]
+        rounds.append({"gp": gp, "fields": fields})
     counts = Counter(
         field["status"]
         for group in drivers + rounds
