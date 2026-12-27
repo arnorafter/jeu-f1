@@ -1,7 +1,6 @@
 import unittest
 from dataclasses import replace
 from types import SimpleNamespace
-from f1_integrated_race_engine_v91 import ENGINE_MODES
 from f1_race_physics_v40 import PhysicsConfig, Weather
 from f1_simplified_engine_inputs_v116 import build_simplified_circuit_profile_v116
 from fixtures_v117 import synthetic_complete_input
@@ -21,7 +20,7 @@ class SimpleFuelRulesV279Tests(unittest.TestCase):
         race = config(60)
         result = plan_race_fuel_v279(race)
         burn = theoretical_fuel_per_lap_kg(race)
-        self.assertEqual(WORST_CASE_ENGINE_MODE, max(ENGINE_MODES, key=ENGINE_MODES.__getitem__))
+        self.assertEqual(WORST_CASE_ENGINE_MODE, "Performance")
         self.assertAlmostEqual(result["initial_fuel_kg"], 62 * burn, places=5)
         self.assertAlmostEqual(result["reserve_kg"], 2 * burn, places=5)
         self.assertEqual(result["reserve_laps"], 2)
