@@ -51,12 +51,12 @@ def _rank_session(
 
     # V286 remains the authoritative validator for session, roster, sectors and lap reconciliation.
     build_qualifying_timing_table_v286(session, driver_ids, attempts)
+    if not set(best).issubset(expected_ids):
+        raise ValueError(f"V290 {session} contains a driver outside the required session roster")
     if require_complete and set(best) != expected_ids:
         raise ValueError(
             f"V290 {session} requires observed laps from exactly {len(expected_ids)} drivers"
         )
-    if not set(best).issubset(expected_ids):
-        raise ValueError(f"V290 {session} contains a driver outside the required session roster")
 
     ranked = list(best.values())
     by_lap: dict[float, list[dict[str, Any]]] = {}
