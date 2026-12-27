@@ -24,3 +24,10 @@ Moyennes par tour : 8,921 s de frein actif ; 53,897 s à accélérateur >=95 ; 3
 ## Correction V271.1 — fiabilité des diagnostics
 
 Le rapprochement des expositions par portion conserve maintenant le numéro du pilote dans le résultat et rejette un mélange de pilotes au sein d'un même tour. La signature dominante n'attribue plus artificiellement le freinage lorsqu'aucune différence n'est mesurée ; les expositions ex æquo sont signalées comme signatures mixtes. Cette correction ne change aucune mesure source, aucun chrono, aucun coefficient ni aucune règle.
+
+
+## Correction V271.3 — garde contre les trous GPS
+
+L'interpolation de `car_data` vers la position GPS exclut désormais tout échantillon situé dans un intervalle GPS supérieur à 0,75 s ; les intervalles car_data adjacents sont exclus et comptabilisés au lieu d'être interpolés à travers un trou. La couverture réellement allouée est recalculée sur les seuls intervalles géolocalisables.
+
+Conséquence vérifiée sur l'ancien échantillon australien V144 à 150 points : la couverture descend sous le seuil V181 de 94 % (environ 80–88 % selon le tour). Cet échantillon reste un overlay exploratoire, mais il est désormais explicitement marqué `insufficient_for_calibration`. Les données GPS denses V146/V147 et les nouvelles collectes V180 doivent être privilégiées pour toute mesure de calibration. Aucun chrono ni coefficient de production n'est modifié.
