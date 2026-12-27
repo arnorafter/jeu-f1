@@ -3664,7 +3664,7 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Tête actuelle de `main) : `736a6d40adedf0770893c5e3b78ae51c4c66c958`.
 
 
-## V273 — génération déterministe des graines de saison — 27 décembre 2026 — 21hxx Europe/Paris
+## V273 — génération déterministe des graines de saison — 27 décembre 2026 — 21h15 Europe/Paris
 
 - Contrôle initial : dépôt `arnorafter/jeu-f1`, branche de référence `main`, tête vérifiée `d53c6e888dae0607e511dceca3906942f0514c39`. Le dépôt GitHub permet les écritures. L'API distante ne donne pas accès à un éventuel état de travail local non committé ; aucune affirmation n'est faite à ce sujet.
 - Audit : V264 déclarait les graines comme auto-assignables et citait `POST /api/new-game/seeds` / V265, mais aucun dossier V265, générateur V265 ni route correspondante n'existait dans l'arbre de la tête contrôlée. La capacité était annoncée sans implémentation.
@@ -3673,5 +3673,6 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - V264 : correction de la référence de provenance V265 → V273. Le nombre de champs bloquants ne change pas : la graine était déjà correctement classée auto-assignable dans le manifeste ; l'implémentation est maintenant réelle.
 - Tests ajoutés : déterminisme, différence entre noms de saison, conservation d'une graine explicite, rejet des payloads invalides et tests HTTP de la route. Le workflow V86 inclut V273 et son test.
 - Commits de la branche : générateur `f0c87fd867cb54646be38b6bd8dd9434ddd98abb`, tests `86cbfbdbfa89e57fa23e0c9554a3848de78b45de`, API `5383ca164683e3c9858fcc662002b56f0ddc5550`, tests HTTP `108bc14cf29c520c57e5ce6c6d8b244cdacd44d1`, correction manifeste `2dab3efb093d3eddb3a5796284ec22435b1d00ed`, workflow `9c33fb6b30715cc18f7d042fcd6abab12a033a5a`.
-- CI : déclenchée par la mise à jour de la branche ; statut à confirmer après retour GitHub Actions. Aucun succès de test n'est revendiqué avant le résultat du workflow.
+- PR brouillon #155 ouverte vers `main` : https://github.com/arnorafter/jeu-f1/pull/155. Comparaison Git : branche en avance de 9 commits, sans retard sur `main`.
+- CI : V235 run `52165391632` success ; V236 run `52165391604` success ; régression V86 run `52165391672` toujours `in_progress` au relevé. Le résultat V86 reste non validé tant que le run n'est pas terminé.
 - Règles, calibrations, coefficients, résultats antérieurs et calendrier inchangés. Progression globale inchangée à 76 %, delta +0 point : cette brique technique est utile mais ne débloque pas le lancement V117.
