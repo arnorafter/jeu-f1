@@ -1,0 +1,27 @@
+name: V286 qualifying attempt ledger
+
+on:
+  push:
+    branches:
+      - feature/v285-qualifying-sectors-fuel-correction
+    paths:
+      - "V286/**"
+      - ".github/workflows/v286-qualifying-attempt-ledger.yml"
+  pull_request:
+    paths:
+      - "V286/**"
+      - ".github/workflows/v286-qualifying-attempt-ledger.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install pytest
+      - run: python -m pytest -q V286/test_qualifying_attempt_ledger_v286.py
