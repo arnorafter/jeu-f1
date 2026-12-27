@@ -31,71 +31,122 @@
   "circuits": {
     "Abu Dhabi": {
       "best_qualifying_lap_s": 82.595,
-      "driver": "NOR"
+      "driver": "NOR",
+      "anchor_source_year": 2024,
+      "anchor_session": "2024 qualifying reference"
     },
     "Mexico": {
       "best_qualifying_lap_s": 75.946,
-      "driver": "SAI"
+      "driver": "SAI",
+      "anchor_source_year": 2024,
+      "anchor_session": "2024 qualifying reference"
     },
     "Canada": {
       "best_qualifying_lap_s": 71.742,
-      "driver": "RUS"
+      "driver": "RUS",
+      "anchor_source_year": 2024,
+      "anchor_session": "2024 qualifying reference"
     },
     "Brazil": {
       "best_qualifying_lap_s": 83.405,
-      "driver": "NOR"
+      "driver": "NOR",
+      "anchor_source_year": 2024,
+      "anchor_session": "2024 qualifying reference"
     },
     "Australia": {
       "best_qualifying_lap_s": 75.915,
-      "driver": "VER"
+      "driver": "VER",
+      "anchor_source_year": 2024,
+      "anchor_session": "2024 qualifying reference"
     },
     "Silverstone": {
       "best_qualifying_lap_s": 85.819,
-      "driver": "RUS"
+      "driver": "RUS",
+      "anchor_source_year": 2024,
+      "anchor_session": "2024 qualifying reference"
     },
     "Monza": {
       "best_qualifying_lap_s": 79.327,
-      "driver": "NOR"
+      "driver": "NOR",
+      "anchor_source_year": 2024,
+      "anchor_session": "2024 qualifying reference"
     },
     "Imola": {
       "best_qualifying_lap_s": 74.746,
-      "driver": "VER"
+      "driver": "VER",
+      "anchor_source_year": 2024,
+      "anchor_session": "2024 qualifying reference"
     },
     "Espagne": {
       "best_qualifying_lap_s": 71.383,
-      "driver": "NOR"
+      "driver": "NOR",
+      "anchor_source_year": 2024,
+      "anchor_session": "2024 qualifying reference"
     },
     "Autriche": {
       "best_qualifying_lap_s": 64.314,
-      "driver": "VER"
+      "driver": "VER",
+      "anchor_source_year": 2024,
+      "anchor_session": "2024 qualifying reference"
     },
     "Zandvoort": {
       "best_qualifying_lap_s": 69.673,
-      "driver": "NOR"
+      "driver": "NOR",
+      "anchor_source_year": 2024,
+      "anchor_session": "2024 qualifying reference"
     },
     "Japon": {
       "best_qualifying_lap_s": 88.197,
-      "driver": "VER"
+      "driver": "VER",
+      "anchor_source_year": 2024,
+      "anchor_session": "2024 qualifying reference"
     },
     "Belgique": {
       "best_qualifying_lap_s": 113.159,
-      "driver": "VER"
+      "driver": "VER",
+      "anchor_source_year": 2024,
+      "anchor_session": "2024 qualifying reference"
     },
     "Bahreïn": {
       "best_qualifying_lap_s": 89.179,
-      "driver": "VER"
+      "driver": "VER",
+      "anchor_source_year": 2024,
+      "anchor_session": "2024 qualifying reference"
     },
     "États-Unis": {
       "best_qualifying_lap_s": 92.33,
-      "driver": "NOR"
+      "driver": "NOR",
+      "anchor_source_year": 2024,
+      "anchor_session": "2024 qualifying reference"
     },
     "Chine": {
       "best_qualifying_lap_s": 93.66,
-      "driver": "VER"
+      "driver": "VER",
+      "anchor_source_year": 2024,
+      "anchor_session": "2024 qualifying reference"
+    },
+    "Hockenheim": {
+      "best_qualifying_lap_s": 72.152,
+      "driver": "BOT",
+      "anchor_source_year": 2018,
+      "anchor_session": "Q2",
+      "anchor_source_url": "https://www.formula1.com/en/results/2018/races/989/germany/qualifying",
+      "anchor_source_description": "2018 German Grand Prix official qualifying results; fastest Q2 lap, Valtteri Bottas."
+    },
+    "Nürburgring": {
+      "best_qualifying_lap_s": 85.39,
+      "driver": "HAM",
+      "anchor_source_year": 2020,
+      "anchor_session": "Q2",
+      "anchor_source_url": "https://www.formula1.com/en/results/2020/races/1055/germany/qualifying",
+      "anchor_source_description": "2020 Eifel Grand Prix official qualifying results; fastest Q2 lap, Lewis Hamilton."
     }
   },
-  "missing_circuits": [
-    "Hockenheim",
-    "Nürburgring"
-  ]
+  "missing_circuits": [],
+  "supplemental_anchor_policy": {
+    "authorized_by_user": "2026-12-27",
+    "scope": "Hockenheim and Nürburgring circuit base chrono anchors only",
+    "method": "fastest Q2 lap from official F1 qualifying result; subtract the existing frozen 1.000 s perfect-car offset",
+    "excluded": "No non-approved qualifying phase, sector data, telemetry, driver/team calibration, or rule/coefficient change"
+  }
 }
