@@ -2,7 +2,7 @@
 
 Consumes only observed attempts. Implements the already-approved format:
 18 drivers in Q1, the fastest 9 advance to Q2, and Q2 sets grid positions 1–9.
-The remaining Q1 drivers fill positions 10–18 in Q1 order. No Q3, synthetic
+The remaining Q1 drivers fill positions 10–18 in Q1 order. No synthetic
 lap, tie-break, penalty, or additional sporting rule is introduced.
 """
 from __future__ import annotations
@@ -112,7 +112,6 @@ def build_qualifying_grid_v289(
         "source_policy": "observed_attempts_only",
         "attempt_policy": "maximum_two_per_driver_per_session",
         "tie_policy": "reject_equal_best_lap_times_no_sporting_tie_break",
-        "q3_present": False,
         "synthetic_times_generated": False,
     }
 
