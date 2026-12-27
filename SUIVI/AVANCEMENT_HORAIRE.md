@@ -3820,3 +3820,8 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Correction d’une erreur introduite dans V286/V287 : le jeu comporte uniquement deux phases de qualifications, **Q1 et Q2**. Il n’existe pas de Q3.
 - L’acceptation de Q3 par V286 était une erreur de code et de documentation, pas une règle validée. Elle est supprimée ; les tests doivent rejeter Q3 ainsi que EL1, EL2 et EL3 sur l’API dédiée aux qualifications.
 - Les essais libres restent EL1, EL2 et EL3, séparés des qualifications. Les règles sportives ne sont pas modifiées.
+
+
+## Correctif append-only — 27 décembre 2026 — V286 correction des tests de qualification
+
+Les deux tests V286 ont été corrigés pour ne reconnaître que les séances validées Q1 et Q2 et pour utiliser un identifiant générique de séance invalide dans les cas négatifs. Aucun troisième segment de qualification n'est ajouté au moteur, à l'API ou aux règles. Le test dédié V286 sur le commit `2f02f898b9423274db2e1e5990839d16dbde0db2` est terminé avec succès. Les workflows V86 sur la branche V287 et sur la livraison V264 de `main` étaient encore en cours lors du relevé. Aucun résultat global n'est déclaré avant leur fin.
