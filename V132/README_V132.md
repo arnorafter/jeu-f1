@@ -18,7 +18,7 @@ V132 ajoute l'import du classeur source `Geometrie_portions_F1_v2_audit_et_segme
 - Les catégories géométriques utilisent des seuils de rayon provisoires et ne sont pas des vitesses mesurées.
 
 ## Couverture
-La matrice couvre les 18 circuits et dispose de 18 chronos de base : 16 références 2024, Hockenheim ancré au meilleur Q2 officiel 2018 (72,152 s) et Nürburgring au meilleur Q2 officiel 2020 (85,390 s). Les temps sont normalisés selon la même méthode et l'offset de −1,000 s.
+La matrice couvre les 18 circuits et dispose de 18 chronos de base : 16 références 2024, Hockenheim ancré au meilleur Q2 officiel 2019 (72,149 s) et Nürburgring au meilleur Q2 officiel 2020 (85,390 s). Les temps sont normalisés selon la même méthode et l'offset de −1,000 s.
 
 ## Tests
 `python -m pytest -q V132/test_f1_detailed_portion_chrono_v132.py`
