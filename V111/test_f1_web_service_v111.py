@@ -194,11 +194,11 @@ class V111WebServiceTests(unittest.TestCase):
         self.assertEqual(data["portion_geometry"]["portion_count"], 1350)
         self.assertEqual(categories["car_potential"]["status"], "available")
         self.assertEqual(categories["base_pace"]["status"], "in_development")
-        self.assertEqual(data["base_chrono"]["anchored_circuit_count"], 16)
+        self.assertEqual(data["base_chrono"]["anchored_circuit_count"], 18)
         self.assertEqual(data["base_chrono"]["integrated_geometry_circuit_count"], 18)
         self.assertEqual(data["base_chrono"]["detailed_matrix_circuit_count"], 18)
-        self.assertEqual(data["base_chrono"]["unanchored_circuit_count"], 2)
-        self.assertEqual(set(data["base_chrono"]["unanchored_circuits"]), {"Hockenheim", "Nürburgring"})
+        self.assertEqual(data["base_chrono"]["unanchored_circuit_count"], 0)
+        self.assertEqual(set(data["base_chrono"]["unanchored_circuits"]), set())
         self.assertEqual(categories["race_distance"]["status"], "in_development")
         self.assertEqual(categories["fuel"]["status"], "in_development")
         self.assertEqual(categories["settings"]["status"], "in_development")
@@ -314,21 +314,28 @@ class V111WebServiceTests(unittest.TestCase):
         self.assertEqual(data["portion_count"], 1350)
         self.assertEqual(data["official_circuit_count"], 18)
         self.assertEqual(data["covered_circuit_count"], 18)
-        self.assertEqual(data["anchored_circuit_count"], 16)
-        self.assertEqual(data["unanchored_circuit_count"], 2)
+        self.assertEqual(data["anchored_circuit_count"], 18)
+        self.assertEqual(data["unanchored_circuit_count"], 0)
         self.assertEqual(len(data["results"]), 18)
         self.assertEqual(data["results"][0]["team"], "Ferrari")
         self.assertEqual(data["results"][0]["portion_count"], 112)
         self.assertAlmostEqual(data["results"][0]["base_chrono_s"],
                                data["results"][0]["best_qualifying_lap_2024_s"] - 1.0, places=10)
         pending = {row["gp"] for row in data["results"] if not row["base_chrono_available"]}
-        self.assertEqual(pending, {"Hockenheim", "Nürburgring"})
+        self.assertEqual(pending, set())
+        german = {row["gp"]: row for row in data["results"] if row["gp"] in ("Hockenheim", "Nürburgring")}
+        self.assertEqual(german["Hockenheim"]["anchor_source_year"], 2018)
+        self.assertEqual(german["Hockenheim"]["anchor_session"], "Q2")
+        self.assertEqual(german["Nürburgring"]["anchor_source_year"], 2020)
+        self.assertEqual(german["Nürburgring"]["anchor_session"], "Q2")
         self.assertFalse(data["simulation_started"])
         with urlopen(self.base + "/api/new-game/base-chrono-detailed?gp=N%C3%BCrburgring") as response:
             nurburgring = json.load(response)
         self.assertEqual(nurburgring["base"]["portion_count"], 82)
         self.assertEqual(len(nurburgring["results"]), 6)
-        self.assertIsNone(nurburgring["base"]["base_chrono_s"])
+        self.assertIsNotNone(nurburgring["base"]["base_chrono_s"])
+        self.assertEqual(nurburgring["base"]["anchor_source_year"], 2020)
+        self.assertEqual(nurburgring["base"]["anchor_session"], "Q2")
 
     def test_car_potential_endpoint_returns_selected_team_18_gp_matrix(self):
         with urlopen(self.base + "/api/new-game/car-potential?team=Ferrari") as response:
