@@ -46,6 +46,21 @@ class SimpleFuelRulesV279Tests(unittest.TestCase):
             self.assertEqual([car.profile.driver for car in before.cars],
                              [car.profile.driver for car in after.cars])
 
+    def test_season_rejects_duplicate_or_empty_car_ids(self):
+        plans = list(build_season_plans_v117(synthetic_complete_input()))
+        first = plans[0]
+        duplicated = replace(first.cars[1], car_id=first.cars[0].car_id)
+        plans[0] = replace(first, cars=(first.cars[0], duplicated, *first.cars[2:]))
+        with self.assertRaisesRegex(ValueError, "distinct car_id"):
+            apply_simple_race_fuel_v279(plans)
+
+        plans = list(build_season_plans_v117(synthetic_complete_input()))
+        first = plans[0]
+        blank = replace(first.cars[0], car_id=" ")
+        plans[0] = replace(first, cars=(blank, *first.cars[1:]))
+        with self.assertRaisesRegex(ValueError, "non-empty car_id"):
+            apply_simple_race_fuel_v279(plans)
+
     def test_full_power_all_race_and_safety_car_cannot_create_a_fuel_shortage(self):
         from f1_safety_car_season_v103 import simulate_classified_safety_car_race_v103
         plans = apply_simple_race_fuel_v279(build_season_plans_v117(synthetic_complete_input()))
