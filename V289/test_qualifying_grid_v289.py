@@ -83,6 +83,12 @@ class QualifyingGridV289Tests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "equal best lap times"):
             build_qualifying_grid_v289(ROSTER, complete_q1(), q2)
 
+    def test_rejects_non_string_or_unhashable_driver_identifiers(self):
+        q1 = complete_q1()
+        q1[0] = observed_attempt("q1-invalid-driver", ["driver-01"], 80.0)
+        with self.assertRaisesRegex(ValueError, "unknown driver"):
+            build_qualifying_grid_v289(ROSTER, q1, complete_q2())
+
     def test_rejects_duplicate_roster_names(self):
         roster = list(ROSTER)
         roster[-1] = dict(roster[0])
