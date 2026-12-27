@@ -32,6 +32,15 @@ class V183_1CalibrationReadinessTests(unittest.TestCase):
     def test_committed_summary_matches_recomputed_audit(self):
         committed = json.loads((ROOT / "V183_1/calibration_readiness_audit_v183_1_summary.json").read_text(encoding="utf-8"))
         self.assertEqual(committed, self.report)
+    def test_v180_1_inventory_has_13_targets_and_78_exact_dry_laps(self):
+        inventory = json.loads((ROOT / "V180/telemetry_inventory_v180_20261227_run52168314566.json").read_text(encoding="utf-8"))
+        self.assertEqual(inventory["target_count"], 13)
+        self.assertEqual(len(inventory["circuits"]), 13)
+        self.assertEqual(sum(len(row["selected_laps"]) for row in inventory["circuits"]), 78)
+        for circuit in inventory["circuits"]:
+            self.assertEqual(len(circuit["selected_laps"]), 6)
+            self.assertEqual(len({lap["driver_number_2024_sample"] for lap in circuit["selected_laps"]}), 6)
+            self.assertTrue(all(lap["dry_lap_reference_v140"] for lap in circuit["selected_laps"]))
     def test_audit_does_not_change_production_or_sporting_rules(self):
         for key in ("chrono_anchors_modified", "production_coefficients_modified", "sporting_rules_modified", "game_simulation_started"): self.assertFalse(self.report["governance"][key])
 if __name__ == "__main__": unittest.main()
