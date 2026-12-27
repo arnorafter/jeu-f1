@@ -3785,3 +3785,13 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - V285 : calcul de trois zones sectorielles estimées à partir des 1 350 portions de géométrie des 18 circuits ; temps S1/S2/S3 et cumuls. V267/V266/V113 transmettent et affichent les partiels en essais libres. L'API Q1/Q2 applique le delta pilote au prorata.
 - Limites explicites : frontières sectorielles provisoires (tiers de distance, pas boucles FIA officielles), Q1/Q2 n'a pas encore son simulateur complet raccordé au parcours de lancement, Hockenheim/Nürburgring restent sans ancre de chrono de base. Ne pas annoncer une intégration complète avant résolution.
 - Aucun merge, déploiement, dépense ou facturation ; historique préservé.
+
+
+## V285 — intégration dans la chaîne V276/V275 — 27 décembre 2026
+
+- PR #148 fusionnée dans V276 ; PR #141 fusionnée dans V275. Le code V285 (Safety Car dans la prévision et la consommation, trois partiels et calcul Qualifications Q1/Q2) est intégré à la branche V275.
+- Régression complète V86 : 568 réussis, 1 ignoré, 53 sous-tests réussis sur la tête V276 (run #52113023317). Sur la tête suivante, l'étape de tests V86 est également réussie ; finalisation de l'audit V198 en cours.
+- CI ciblées V284 et V125/V126/V127/V211/V225/V227/V235/V236 réussies.
+- PR #140 vers V274 reste en cours de validation ; aucune promotion sur main tant que les PR parentes de la chaîne ne sont pas validées.
+- Limites conservées : limites de secteurs provisoires, moteur complet Q1/Q2 restant à construire, ancres de chrono FP manquantes pour Hockenheim et Nürburgring.
+- Historique append-only préservé ; aucun déploiement ni dépense.
