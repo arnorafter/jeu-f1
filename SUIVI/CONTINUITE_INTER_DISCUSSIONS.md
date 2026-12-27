@@ -1645,3 +1645,13 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Les essais libres restent EL1, EL2 et EL3 et sont traités séparément.
 - Les tests négatifs utilisent un identifiant générique pour les séances non prises en charge.
 - Aucun paramètre sportif, chrono, classement ou résultat historique n'a été modifié.
+
+
+## Correctif et raccordement des séances — 27 décembre 2026
+
+- V284 et V285 n'acceptent désormais que les essais libres EL1, EL2, EL3, les qualifications Q1 et Q2, ainsi que la course. Les anciens libellés de séance non conformes ont été retirés des modules et tests concernés.
+- Ajout de tests de contrat vérifiant les séances autorisées et le rejet des valeurs non reconnues.
+- La régression V86 a révélé un ancien test V266 qui envoyait un mauvais libellé d'essais libres ; il a été corrigé pour utiliser EL1. Le premier passage avait 579 tests réussis, 1 échec et 1 test ignoré.
+- L'écran Nouvelle partie affiche maintenant explicitement EL1, EL2 et EL3 dans les choix, réglages, classements, messages d'exécution et synthèses des équipes adverses.
+- La qualification Q1/Q2 reste un registre de temps observés côté serveur ; le simulateur complet et son raccordement à la grille restent à développer. Aucun chrono, nombre de tentatives ou règle d'élimination n'a été inventé.
+- Validation globale après ces corrections : en attente des workflows V86, V235 et V236 déclenchés sur la dernière version de l'écran.
