@@ -3655,3 +3655,10 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Vérification finale : la tête de `main` est `4f024de2d65ea005225f64c624745fce27c318a4`. Les deux GP allemands sont présents dans les 18 chronos de base et dans les 108 cellules équipe/GP.
 - Limites inchangées : les ancres allemandes sont historiques (Q2 2018/2020), pas des résultats 2024 ; les vitesses de catégorie restent provisoires ; les réglages et le pilote ne sont pas inclus dans le chrono détaillé. Le référentiel historique de course 2024 reste à 16 GP, ce qui est distinct de la présence des chronos de base allemands.
 - Progression globale conservée à **76 %**, delta **+0 pt** : intégration ciblée validée, mais pas de clôture du moteur ni d'autorisation de lancer une saison complète. Aucune règle sportive, pondération, note ou coefficient modifié.
+
+
+## Dernière tête documentaire V272 — 27 décembre 2026
+
+- Après la validation V86 sur le commit code `4f024de2d65ea005225f64c624745fce27c318a4`, le README V272 et les fichiers de continuité ont été publiés dans `736a6d40adedf0770893c5e3b78ae51c4c66c958`.
+- Ce dernier commit ne modifie aucun code moteur ni aucune donnée de chrono ; le commit de code validé par les 506 tests reste `4f024de2d65ea005225f64c624745fce27c318a4`.
+- Tête actuelle de `main) : `736a6d40adedf0770893c5e3b78ae51c4c66c958`.

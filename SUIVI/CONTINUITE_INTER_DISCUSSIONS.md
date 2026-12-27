@@ -1450,3 +1450,10 @@ Aucun changement aux règles sportives ou à la physique. Avancement global cert
 - CI finale : run 52164517416 SUCCESS ; 506 tests réussis, 1 ignoré, 5 sous-tests réussis. L'audit V198 et son artefact ont également terminé avec succès.
 - Réserve : les deux ancres allemandes sont des références de qualification historiques, pas des données de course 2024. Les vitesses par catégorie restent provisoires et la calibration physique n'est pas certifiée. La génération complète de saison reste bloquée par les autres champs V117 non résolus.
 - Prochaine reprise : poursuivre le raccordement des entrées V117 non résolues sans retoucher les ancres validées ni commencer une calibration pilote/réglages non approuvée.
+
+
+## Mise à jour documentaire finale — 27 décembre 2026
+
+- Le README V272 et les présents fichiers de suivi ont été ajoutés dans le commit documentaire `736a6d40adedf0770893c5e3b78ae51c4c66c958`.
+- Ce commit ne modifie pas le moteur ; les 506 tests réussis couvrent le commit de code précédent `4f024de2d65ea005225f64c624745fce27c318a4`.
+- Tête actuelle de `main` : `736a6d40adedf0770893c5e3b78ae51c4c66c958`.
