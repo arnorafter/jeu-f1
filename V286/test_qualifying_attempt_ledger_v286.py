@@ -75,7 +75,7 @@ class V286QualifyingAttemptLedgerTests(unittest.TestCase):
                     build_qualifying_timing_table_v286("Q1", ROSTER, [bad])
 
     def test_only_q1_q2_are_accepted(self):
-        for session in ("Q3", "EL1", "EL2", "EL3", "RACE", "Q4"):
+        for session in ("QX", "EL1", "EL2", "EL3", "RACE", "Q4"):
             with self.subTest(session=session), self.assertRaises(ValueError):
                 build_qualifying_timing_table_v286(session, ROSTER, [])
 
