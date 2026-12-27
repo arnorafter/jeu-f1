@@ -3648,3 +3648,12 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Relecture GitHub après publication : le garde-fou V268 est présent dans `V113/new_game.html`, le test d'intégration est présent dans `V267/test_free_practice_simulator_v267.py`, et le relevé V268 est bien présent dans ce fichier.
 - Les consultations des exécutions Actions pour le commit de suivi `6dddc4702c7f41aef3d6dbf5cc90609d0eaadfd7` (événements `push` et `pull_request`) ont renvoyé zéro exécution ; le statut combiné du commit ne contient aucun statut. La phrase « CI déclenchée par le push » du relevé initial n'est donc pas confirmée et doit être comprise comme attente de déclenchement, pas comme preuve d'un run.
 - Aucun test n'est revendiqué comme exécuté dans cet environnement. Attendre une exécution GitHub Actions réelle avant de qualifier V268 de validé.
+
+
+## Correctif V268 — classements d'essais atomiques — 27 décembre 2026, 02h56
+
+- Interface `V113/new_game.html` modifiée : les classements des séances ne sont plus affichés au fil de l'eau. Ils sont tous publiés ensemble après succès des trois simulations ; les trois panneaux sont effacés en cas d'échec.
+- Test d'intégration ajouté au test V267 pour contrôler l'ordre simulation → mise en mémoire → rendu final et le nettoyage en cas d'erreur.
+- Commits interface/test : `61a2ac47679a298fbbcebbca6455bd34ff41eb9d`, `073619ea9aba94ef0fe448d5bb6f227c97581d5e`.
+- V86/V235/V236 déclenchés sur la tête d'interface ; runs encore queued au relevé. Résultat des tests à confirmer, aucun succès anticipé.
+- PR #131 ouverte, non fusionnée ; `main` inchangée (`15bdc4fe950050c7b6a9a05c01a831fa513533d3`). Avancement 81 %, +0 pt. Aucun déploiement ni dépense.
