@@ -76,8 +76,10 @@ class QualifyingGridV290Tests(unittest.TestCase):
 
     def test_missing_timestamp_and_ambiguous_equal_timestamp_are_rejected(self):
         q1 = q1_times()
+        q1[1]["lap_time_s"] = q1[0]["lap_time_s"]
+        q1[1]["sector_times_s"] = list(q1[0]["sector_times_s"])
         del q1[0]["completed_at_s"]
-        with self.assertRaisesRegex(ValueError, "completed_at_s"):
+        with self.assertRaisesRegex(ValueError, "require completed_at_s"):
             build_qualifying_session_table_v290("Q1", ROSTER, q1)
         q1 = q1_times()
         q1[0]["lap_time_s"] = 80.2
