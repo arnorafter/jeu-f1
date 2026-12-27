@@ -15,7 +15,7 @@
 
 ## Référence de carburant
 
-Le modèle V40 contient un taux de consommation et une pénalité de masse, mais aucune capacité de réservoir. Pour éviter d'inventer une capacité en kilogrammes, V267 définit une charge de référence calculée à partir du modèle physique : consommation V40 sur 305 km, plus deux tours de marge (marge déjà admise dans les règles du jeu). Les pourcentages choisis sont appliqués à cette charge de référence. Ce n'est pas présenté comme une capacité de réservoir mesurée.
+Le modèle V40 contient un taux de consommation et une pénalité de masse, mais aucune capacité de réservoir. Pour éviter d'inventer une capacité en kilogrammes, V267 définit désormais, pour chaque GP, une charge de référence calculée à partir de la distance officielle de course de ce tracé, augmentée de deux tours de réserve déjà admis dans les règles. Le modèle V40 applique ensuite le facteur de charge moteur et le mode Normal. Les pourcentages choisis sont appliqués à cette charge de référence. Ce n'est pas présenté comme une capacité de réservoir mesurée.
 
 ## Limites explicites
 
