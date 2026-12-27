@@ -3711,3 +3711,11 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Aucun chrono, coefficient, règle, nombre de tours, résultat de simulation ou donnée historique antérieure n'est modifié. Les 18 GP restent présents.
 - Tests locaux non exécutés dans cet environnement ; le workflow V86 doit confirmer les tests V264 et V271 sur cette branche.
 - Progression globale maintenue à 81 %, delta 0. Aucun merge, déploiement, service payant ou dépense.
+
+
+## Correctif V272 — correction du test V264 et couverture V271 — 27 décembre 2026, 08h01
+
+- Diagnostic confirmé sur le run V86 #52071576025 : 531 réussis, 1 ignoré, 30 sous-tests, 1 échec. L'assertion `round_fields[5] == seed` était devenue obsolète après l'insertion de `lap_length_km` ; la clé et le statut du champ seed sont inchangés.
+- Correctif publié à préparer sur une branche dédiée : recherche du champ `seed` par sa clé au lieu d'un index fragile.
+- Workflow V86 renforcé pour inclure `V271` dans le chemin d'import et exécuter son test de référence géométrique, en plus de la suite V264 déjà présente.
+- Tests locaux non exécutés ; validation CI sur la nouvelle tête obligatoire. Aucune valeur de production, règle, chrono ou résultat antérieur modifié. `main` reste inchangée. Progression 81 %, delta 0 ; aucune dépense.
