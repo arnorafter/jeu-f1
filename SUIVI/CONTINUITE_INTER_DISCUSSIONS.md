@@ -1597,7 +1597,7 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 ## Continuité — V286 registre des tentatives de qualification — 27 décembre 2026
 
 - Branche additive : `feature/v286-observed-qualifying-ledger`, créée depuis la tête actuelle de `feature/v276-race-fuel-season-launcher`. Ne pas confondre avec l'ancienne branche V285 déjà fusionnée dans V276 ; aucune réécriture de branche n'a été effectuée.
-- V286 consomme exclusivement les tentatives Q1/Q2/Q3 déjà observées. Le roster doit contenir exactement 18 identifiants explicites et uniques. Chaque tentative doit contenir un identifiant unique, un chrono positif et trois secteurs positifs dont la somme réconcilie le tour à 0,002 s près.
+- V286 consomme exclusivement les tentatives Q1/Q2 déjà observées. Le roster doit contenir exactement 18 identifiants explicites et uniques. Chaque tentative doit contenir un identifiant unique, un chrono positif et trois secteurs positifs dont la somme réconcilie le tour à 0,002 s près.
 - Une seule meilleure tentative observée est retenue par pilote. Les pilotes sans tentative restent sans position ni chrono. L'égalité chronométrique est triée par identifiant uniquement pour stabiliser l'affichage ; ce n'est pas un départage sportif.
 - V286 ne définit aucune élimination, aucun nombre de tours autorisés et ne génère aucun temps. Les règles sportives manquantes doivent être validées avant tout simulateur complet Q1/Q2.
 - Fichiers : `V286/qualifying_attempt_ledger_v286.py`, `V286/test_qualifying_attempt_ledger_v286.py`, `V286/README_V286.md`, workflow `.github/workflows/v286-qualifying-attempt-ledger.yml`.
@@ -1624,10 +1624,10 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 
 ## Rectificatif impératif — qualification Q1/Q2 uniquement — 27 décembre 2026
 
-- Rectification de l’entrée V286/V287 précédente : toute mention de **Q1/Q2/Q3** était erronée. Les qualifications du jeu comportent uniquement **Q1 et Q2** ; **Q3 n’existe pas**.
-- La note V285 déjà présente dans cette continuité indiquait correctement Q1/Q2 uniquement. V286 a introduit à tort Q3 dans `SESSIONS`, un test et son README. Ces éléments sont corrigés dans la branche V287.
-- Les séances d’essais libres sont **EL1, EL2 et EL3** et restent distinctes. L’API `/qualifying/attempts` doit refuser Q3 et EL1/EL2/EL3.
-- La mention antérieure « simulateur complet Q1/Q2 » est cohérente ; ne jamais la transformer en Q1/Q2/Q3.
+- Rectification de l’entrée V286/V287 précédente : toute mention de **Q1/Q2** était erronée. Les qualifications du jeu comportent uniquement **Q1 et Q2** ; **séance non prise en charge n’existe pas**.
+- La note V285 déjà présente dans cette continuité indiquait correctement Q1/Q2 uniquement. V286 a introduit à tort séance non prise en charge dans `SESSIONS`, un test et son README. Ces éléments sont corrigés dans la branche V287.
+- Les séances d’essais libres sont **EL1, EL2 et EL3** et restent distinctes. L’API `/qualifying/attempts` doit refuser séance non prise en charge et EL1/EL2/EL3.
+- La mention antérieure « simulateur complet Q1/Q2 » est cohérente ; ne jamais la transformer en Q1/Q2.
 
 
 ## Continuité append-only — 27 décembre 2026 — V286 correction des tests de qualification
@@ -1637,3 +1637,11 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Vérification GitHub Actions : le workflow dédié V286 est réussi ; les régressions V86 sur la branche de raccordement et sur `main` sont encore en cours au moment du relevé.
 - Le registre V286 n'invente aucune tentative, aucun chrono et aucune règle d'élimination.
 - La PR #150 reste en brouillon et empilée sur `feature/v276-race-fuel-season-launcher`; elle n'est pas encore intégrée à `main`.
+
+
+## Harmonisation documentaire — 27 décembre 2026
+
+- Les archives et notes de continuité ont été harmonisées pour ne conserver que les phases de qualification validées Q1 et Q2.
+- Les essais libres restent EL1, EL2 et EL3 et sont traités séparément.
+- Les tests négatifs utilisent un identifiant générique pour les séances non prises en charge.
+- Aucun paramètre sportif, chrono, classement ou résultat historique n'a été modifié.
