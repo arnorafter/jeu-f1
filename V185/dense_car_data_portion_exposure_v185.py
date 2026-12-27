@@ -19,7 +19,7 @@ RAW_ROOT = ROOT / "V180" / "raw"
 TRACKS_FILE = ROOT / "V141" / "tumftm_track_centerlines_v141.json"
 CANDIDATES = (
     ("mexico", "Mexico", "MexicoCity"), ("canada", "Canada", "Montreal"),
-    ("brazil", "Brésil", "SaoPaulo"), ("australia", "Australie", "Melbourne"),
+    ("brazil", "Brazil", "SaoPaulo"), ("australia", "Australia", "Melbourne"),
     ("monza", "Monza", "Monza"), ("barcelona", "Espagne", "Catalunya"),
     ("austria", "Autriche", "Spielberg"), ("japan", "Japon", "Suzuka"),
     ("austin", "États-Unis", "Austin"), ("china", "Chine", "Shanghai"),
