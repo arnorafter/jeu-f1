@@ -9,7 +9,7 @@ class V185DenseCarDataPortionExposureTests(unittest.TestCase):
         cls.report = build_dense_car_data_portion_exposure_v185(ROOT / "V180/raw")
         print("V185_SUMMARY=" + json.dumps(cls.report["summary"], ensure_ascii=False))
         output = ROOT / "V185/dense_car_data_portion_exposure_v185.json"
-        output.write_text(json.dumps(cls.report, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
+        output.write_text(json.dumps(cls.report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
         for circuit in cls.report["circuits"]:
             print("V185_CIRCUIT=" + json.dumps({key: circuit[key] for key in ("circuit", "minimum_effective_coverage_pct", "median_effective_coverage_pct", "laps_passing_94pct_effective_coverage", "dense_mapping_status")}, ensure_ascii=False))
     def test_ten_v183_1_candidates_and_sixty_exact_laps_are_processed(self):
