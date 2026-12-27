@@ -3775,3 +3775,13 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Commit publié sur la branche de PR #141 : `46459891e88ed009a1906825e0bd057162e7e213`. Documentation V283 ajoutée et continuité/suivi complétés en append-only.
 - CI V86 run [52110260277](https://github.com/arnorafter/jeu-f1/actions/runs/52110260277) : queued au dernier contrôle. Aucun succès anticipé ; vérifier la conclusion avant de considérer V283 validé.
 - Aucun merge, déploiement, service payant, facturation ou dépense. Progression globale inchangée jusqu'à validation CI et vérification de bout en bout.
+
+
+## V285 — correctif carburant et affichage des partiels — 27 décembre 2026
+
+- Correctif V91/V274 : prévision et marge de carburant alignées sur le facteur Safety Car V40 (0,65) pendant les tours neutralisés. V275 compare maintenant chaque tour du registre physique, pas seulement les deux premiers.
+- Validation complète V86 réussie sur commit c8591737b1a955beca3442a8432cb8218d960b1f : 555 tests réussis, 1 ignoré, 35 sous-tests réussis. CI des ajouts sectoriels/API encore en cours.
+- V284 test corrigé : la note de 51, hors échelle, remplacée par une comparaison valide de 24 points entre notes 60 et 84. Coefficient pilote inchangé.
+- V285 : calcul de trois zones sectorielles estimées à partir des 1 350 portions de géométrie des 18 circuits ; temps S1/S2/S3 et cumuls. V267/V266/V113 transmettent et affichent les partiels en essais libres. L'API Q1/Q2 applique le delta pilote au prorata.
+- Limites explicites : frontières sectorielles provisoires (tiers de distance, pas boucles FIA officielles), Q1/Q2 n'a pas encore son simulateur complet raccordé au parcours de lancement, Hockenheim/Nürburgring restent sans ancre de chrono de base. Ne pas annoncer une intégration complète avant résolution.
+- Aucun merge, déploiement, dépense ou facturation ; historique préservé.

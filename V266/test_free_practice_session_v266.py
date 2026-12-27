@@ -79,6 +79,24 @@ class FreePracticeSessionV266Tests(unittest.TestCase):
         self.assertNotIn("programme", data["classification"][0])
         self.assertNotIn("technical_program", data["classification"][0])
 
+    def test_qualifying_sector_time_api_applies_driver_rating_only_to_q1_q2(self):
+        for session, expected in (("Q1", 79.875), ("Q2", 79.875), ("FP1", 80.0)):
+            request = Request(
+                self.base + "/api/new-game/qualifying/sector-time",
+                data=json.dumps({
+                    "schema_version": 1, "gp": "Australia", "session": session,
+                    "base_lap_time_s": 80.0, "qualifying_note": 90,
+                }).encode(),
+                headers={"Content-Type": "application/json"},
+            )
+            with urlopen(request) as response:
+                data = json.load(response)
+            self.assertEqual(len(data["sector_times_s"]), 3)
+            self.assertEqual(len(data["cumulative_times_s"]), 3)
+            self.assertAlmostEqual(data["lap_time_s"], expected, places=8)
+            self.assertEqual(data["qualifying_effect_applied"], session in ("Q1", "Q2"))
+            self.assertAlmostEqual(data["cumulative_times_s"][-1], expected, places=8)
+
     def test_new_game_screen_exposes_each_session_choice_and_classification_hook(self):
         with urlopen(self.base + "/new-game") as response:
             html = response.read().decode("utf-8")

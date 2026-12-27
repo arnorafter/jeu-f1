@@ -59,10 +59,14 @@ class V275PerGrandPrixFuelIntegrationTests(unittest.TestCase):
         )
         ledger = live.classified.race.result.physics_ledger
         car = plan.cars[0]
-        for lap in (1, 2):
+        self.assertEqual(len(ledger), plan.config.race_laps * len(plan.cars))
+        for lap in range(1, plan.config.race_laps + 1):
             entry = next(item for item in ledger if item.car_id == car.car_id and item.lap == lap)
             mode = plan.config.engine_mode_by_car_lap[(car.car_id, lap)]
-            expected = _expected_fuel_burn(plan.config, mode)
+            self.assertEqual(entry.safety_car, lap in plan.config.safety_car_laps)
+            expected = _expected_fuel_burn(
+                plan.config, mode, safety_car=entry.safety_car,
+            )
             self.assertAlmostEqual(
                 entry.fuel_before_kg - entry.fuel_after_kg, expected, places=6,
             )
