@@ -3681,3 +3681,14 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Aucun échec relevé dans les tests propres V265 ; la dépendance manquante provenait du montage incomplet du runtime historique dans le nouveau workflow.
 - Correctif : le workflow V265 restaure désormais les modules depuis l'archive source versionnée, vérifie l'intégrité de l'archive et recopie le roster officiel, comme le workflow V86 de référence.
 - Le run ciblé suivant doit confirmer la correction ; aucune fusion avant son résultat vert.
+
+
+## Livraison V266 — pont des graines de saison vers V117 — 27 décembre 2026
+
+- V266 ajoute `attach_round_seeds_v266`, adaptateur pur qui copie le payload V117 et injecte uniquement les graines issues du manifeste V265 dans les 18 manches officielles.
+- Contrôles stricts : schéma version 1, calendrier et ordre exacts des 18 GP, compte déclaré égal à 18, graines entières, refus d'une graine explicite contradictoire. Les entrées d'origine ne sont pas mutées.
+- Les autres paramètres V117 restent obligatoires et inchangés : chronos, carburant, pneus, météo, tours, arrêts et Safety Car ne sont jamais générés par ce pont. Le constructeur V117 et ses validations complètes restent l'autorité finale ; aucune simulation n'est lancée automatiquement.
+- Tests V266 prévus : 18 graines traversent le constructeur V117, conservation d'une graine concordante, rejet des conflits/calendriers incomplets ou désordonnés/types invalides, absence de mutation.
+- Le workflow ciblé V265 est étendu aux tests V266 et au test de constructeur V117. Résultat CI à confirmer sur le nouveau commit.
+- Avancement global maintenu à 76 %, delta +0 point : livraison d'un adaptateur technique et de ses tests, sans clôture d'une tâche globale pondérée.
+- PR #152 reste ouverte en brouillon, non fusionnée. Aucun changement sur main, aucune dépense ni modification de facturation.
