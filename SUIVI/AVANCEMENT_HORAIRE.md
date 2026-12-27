@@ -3641,3 +3641,10 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Tests : ajout du test d'intégration ; aucune exécution locale n'est revendiquée. CI GitHub déclenchée par le push, résultat à confirmer.
 - Aucun merge, déploiement, service payant ou dépense effectués.
 - Avancement global maintenu à 81 %, delta +0 pt : ce correctif évite un état partiel trompeur mais ne clôt pas à lui seul un bloc fonctionnel.
+
+
+### Vérification CI complémentaire V268 — 27 décembre 2026, 02h00 Europe/Paris
+
+- Relecture GitHub après publication : le garde-fou V268 est présent dans `V113/new_game.html`, le test d'intégration est présent dans `V267/test_free_practice_simulator_v267.py`, et le relevé V268 est bien présent dans ce fichier.
+- Les consultations des exécutions Actions pour le commit de suivi `6dddc4702c7f41aef3d6dbf5cc90609d0eaadfd7` (événements `push` et `pull_request`) ont renvoyé zéro exécution ; le statut combiné du commit ne contient aucun statut. La phrase « CI déclenchée par le push » du relevé initial n'est donc pas confirmée et doit être comprise comme attente de déclenchement, pas comme preuve d'un run.
+- Aucun test n'est revendiqué comme exécuté dans cet environnement. Attendre une exécution GitHub Actions réelle avant de qualifier V268 de validé.
