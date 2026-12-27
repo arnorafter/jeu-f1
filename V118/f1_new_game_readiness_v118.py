@@ -67,9 +67,9 @@ def build_new_game_readiness_v118() -> dict[str, Any]:
         _item("race_distance", "Distance et nombre de tours", "available",
               "V272 — dernières courses F1 réellement disputées sur les 18 tracés",
               "Les 18 nombres de tours et distances officielles publiées sont intégrés au manifeste V264 ; la longueur géométrique V115 reste distincte."),
-        _item("fuel", "Carburant et consommation", "partial",
-              "V279/V280 — calcul conservateur et lanceur saison",
-              "Le calcul de carburant de course et son application après construction des plans existent ; le payload V117 doit encore être raccordé sans fournir de carburant provisoire non approuvé."),
+        _item("fuel", "Carburant et consommation", "available",
+              "V279/V280 — calcul V40 en mode Performance avec deux tours de réserve",
+              "Le lanceur remplace le carburant de construction V117 par le calcul V279 pour chaque GP avant de démarrer la simulation ; aucune saisie de carburant n'est requise."),
         _item("settings", "Réglages de la voiture", "partial",
               "Snapshots approuvés V248–V251, pont de course V253 et IA adverse V254",
               "Les optima sont disponibles sans être révélés. V254 permet aux cinq écuries adverses de choisir trois séances et huit valeurs imparfaites ; le choix joueur et le raccord complet au lanceur V119 restent à terminer."),
@@ -94,7 +94,7 @@ def build_new_game_readiness_v118() -> dict[str, Any]:
         "setup_parameters": list(SETUP_PARAMETERS_V118),
         "checks": checks, "missing_categories": missing, "partial_categories": partial,
         "generation_policy": "fail_closed_no_unapproved_defaults",
-        "message": ("Le roster, les 18 nombres de tours et le calcul de carburant sont désormais raccordés. "
+        "message": ("Le roster, les 18 nombres de tours et le calcul automatique du carburant sont désormais raccordés. "
                     "La saison reste verrouillée tant que les chronos individuels, le payload V117 complet "
                     "et la politique dynamique d'incidents/Safety Car ne sont pas reliés de bout en bout."),
     }
