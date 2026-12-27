@@ -2,9 +2,9 @@
 from __future__ import annotations
 import math
 from typing import Any
-from f1_integrated_race_engine_v91 import ENGINE_MODES, _expected_fuel_burn
+from f1_integrated_race_engine_v91 import _expected_fuel_burn
 VERSION = "V279"
-WORST_CASE_ENGINE_MODE = max(ENGINE_MODES, key=ENGINE_MODES.__getitem__)
+WORST_CASE_ENGINE_MODE = "Performance"
 RACE_RESERVE_LAPS = 2
 
 def _validate_laps(value: Any, label: str, *, minimum: int = 1, maximum: int = 200) -> int:
