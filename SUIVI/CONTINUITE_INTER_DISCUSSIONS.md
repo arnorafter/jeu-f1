@@ -1603,3 +1603,11 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Fichiers : `V286/qualifying_attempt_ledger_v286.py`, `V286/test_qualifying_attempt_ledger_v286.py`, `V286/README_V286.md`, workflow `.github/workflows/v286-qualifying-attempt-ledger.yml`.
 - CI V86 et V284/V285 sur la tête V285 précédente : verts (runs #52112709207 et #52112709091). La CI V286 doit être vérifiée sur cette nouvelle tête.
 - `main` reste distinct et n'a pas été modifiée. Aucune ancienne version ni règle validée n'est remplacée.
+
+
+### Contrôle CI V286 — 27 décembre 2026, 14h08
+
+- Branche `feature/v286-observed-qualifying-ledger`, PR #149 (brouillon) vers `feature/v276-race-fuel-season-launcher`.
+- Tests dédiés V286 : **success**, run [52113210762](https://github.com/arnorafter/jeu-f1/actions/runs/52113210762), tête de code/test `f6fa67e0d0933272038a404eb94ce0ac1f6559da`.
+- Régression générale V86 sur cette tête : runs [52113210770](https://github.com/arnorafter/jeu-f1/actions/runs/52113210770) et [52113206452](https://github.com/arnorafter/jeu-f1/actions/runs/52113206452) encore en cours au relevé ; ne pas annoncer de succès avant leur conclusion.
+- Aucun merge, déploiement, coût ou changement de règles. `main` n'a pas été modifiée.
