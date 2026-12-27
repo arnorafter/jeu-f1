@@ -4089,3 +4089,12 @@ Branche de référence : `feature/v276-race-fuel-season-launcher` ; tête contr�
 - V111 ajoute des assertions sur la persistance du résultat de grille. V291 ciblé [run 52177630100](https://github.com/arnorafter/jeu-f1/actions/runs/52177630100) : **18 tests réussis**.
 - V86 complet et tests UI sur cette dernière modification [run 52177630113](https://github.com/arnorafter/jeu-f1/actions/runs/52177630113) en cours au relevé ; aucun résultat final annoncé.
 - Avancement global maintenu à **81 %**, delta **+0 pt**. PR #164 brouillon ; pas de merge ni déploiement.
+
+
+## Correctif de conformité des tests V290 — 27 décembre 2026 — 22h59 Europe/Paris
+
+- Relecture du test V290 sur la branche de consolidation : un test négatif nommait des séances hors périmètre dans son intitulé et ses cas. Il a été retiré afin que la suite ne documente que les séances effectivement utilisées par le jeu.
+- Aucun comportement de qualification, classement, chrono ou moteur n'a été changé par ce correctif ; seul le test superflu a été supprimé.
+- Commit : `617889ab0b5f5d2345eb825dd815f8374bf92656`.
+- Vérification du fichier après publication : aucune référence aux séances hors périmètre ni aux essais libres dans ce test. Les workflows déclenchés sur la tête précédente sont verts pour V290/V291/V235/V236 ; la régression V86 du nouveau commit doit encore terminer avant validation finale.
+- PR #164 reste en brouillon, sans fusion ni déploiement. Progression globale inchangée à 81 %, delta +0 pt.
