@@ -1550,3 +1550,16 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - V275 ne lance aucune course et n'invente ni distance, ni nombre de tours, ni réserve. Aucun paramètre sportif ou résultat antérieur modifié.
 - CI V86 à confirmer sur la branche V275. Aucun merge, déploiement, service payant ou dépense.
 - Avancement global conservé à 81 %, delta 0 tant que la chaîne complète n'a pas été validée et intégrée.
+
+
+## V276 — lancement réel de saison avec carburant par GP — 27 décembre 2026
+
+- CI V86 de V275 confirmée : 550 tests réussis, 1 ignoré, 35 sous-tests réussis. L'artefact V198 d'audit GPS a également été produit par le workflow ; il ne valide pas de dépassement confirmé (0 pass confirmé) et reste un audit séparé du carburant.
+- Le contrôle du code a montré que V275 préparait correctement les plans et les programmes moteur, mais ne fournissait pas encore un point d'entrée de lancement de saison. V276 ferme cet écart sans changer V119.
+- Refactorisation additive de V275 : nouvelle fonction `apply_race_fuel_to_plans_v275` qui applique les données de carburant à des plans déjà préparés, y compris les plans préparés par V257.
+- Nouveau lanceur V276 : prépare les plans via V117 ou via V257 lorsque les cinq équipes rivales IA sont activées, applique V275, puis appelle le chemin de simulation et publication existant V110/V103/V109.
+- Contrôles de sortie : 18 GP dans l'ordre officiel, 18 pilotes classés par GP, tableau de saison publié uniquement après réussite. Refus de lancer avec données carburant incomplètes ; refus d'écraser un tableau de saison existant.
+- Tests V276 ajoutés : lancement réel d'une saison synthétique complète de 18 GP avec 18 classements de 18 pilotes, blocage des données incomplètes et protection contre l'écrasement. Aucun nombre de tours, mode, réserve ou distance n'est inventé.
+- Le workflow V86 exécute désormais les tests V275 et V276. Résultat CI V276 en attente de confirmation.
+- Aucun changement des règles sportives, coefficients, caractéristiques pilotes/voitures, barème ou résultats historiques. Aucun lancement de saison utilisateur, merge, déploiement, service payant ou dépense.
+- Avancement global maintenu à 81 % jusqu'à validation CI et vérification de bout en bout ; delta 0 à ce stade.
