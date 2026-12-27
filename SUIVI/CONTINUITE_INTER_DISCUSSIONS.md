@@ -1893,3 +1893,8 @@ Branche de référence : `feature/v276-race-fuel-season-launcher` ; tête contr�
 - V111 vérifie la présence de ces champs et la mise à jour du brouillon. V291 ciblé run 52177630100 : 18 passed.
 - V86 run 52177630113 et son doublon push 52177624534 encore en cours au relevé ; attendre leur résultat avant de déclarer la dernière modification validée.
 - Progression 81 %, delta 0. PR #164 reste draft ; aucun merge/déploiement.
+
+
+## Correctif de conformité V290 — 27 décembre 2026
+
+Le test V290 qui énumérait des séances hors périmètre a été supprimé. La suite conserve les contrôles utiles de classement Q1/Q2, de départage chronologique, de roster et de compatibilité. Aucun calcul ni aucune règle sportive ne changent. Commit `617889ab0b5f5d2345eb825dd815f8374bf92656`. La CI doit confirmer ce commit précis avant validation complète ; PR #164 demeure brouillon et non fusionnée.
