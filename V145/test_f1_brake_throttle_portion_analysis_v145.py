@@ -52,6 +52,27 @@ class V145AustraliaTelemetryTests(unittest.TestCase):
                 alignment=self.alignment, portions=self.portions, car_data_samples=car,
             )
 
+    def test_car_data_intervals_crossing_gps_dropouts_are_excluded(self):
+        gps = [(10.0, 0.0), (90.0, 0.0), (100.0, 80.0), (20.0, 100.0)]
+        gps_times = [0.0, 0.5, 2.0, 2.5]
+        car = [
+            {"driver_number": 81, "timestamp_s": 0.1, "brake": 0, "throttle": 100, "speed": 200},
+            {"driver_number": 81, "timestamp_s": 0.3, "brake": 10, "throttle": 90, "speed": 190},
+            {"driver_number": 81, "timestamp_s": 1.0, "brake": 20, "throttle": 80, "speed": 180},
+            {"driver_number": 81, "timestamp_s": 1.5, "brake": 30, "throttle": 70, "speed": 170},
+            {"driver_number": 81, "timestamp_s": 2.2, "brake": 40, "throttle": 60, "speed": 160},
+            {"driver_number": 81, "timestamp_s": 2.4, "brake": 50, "throttle": 50, "speed": 150},
+        ]
+        report = map_car_data_exposure_to_portions_v145(
+            track_points=self.track, gps_points=gps, gps_timestamps_s=gps_times,
+            alignment=self.alignment, portions=self.portions, car_data_samples=car,
+        )
+        self.assertTrue(report["time_conserved"])
+        self.assertEqual(report["excluded_gps_gap_interval_count"], 3)
+        self.assertAlmostEqual(report["excluded_gps_gap_interval_s"], 1.9, places=7)
+        self.assertAlmostEqual(report["elapsed_s"], 0.4, places=7)
+        self.assertAlmostEqual(report["allocated_elapsed_s"], 0.4, places=7)
+
     def test_car_data_driver_number_is_preserved(self):
         gps = [(10.0, 0.0), (90.0, 0.0), (100.0, 80.0)]
         car = [
