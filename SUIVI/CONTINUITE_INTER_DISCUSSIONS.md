@@ -1570,3 +1570,11 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Le test de lancement V276 couvre aussi le parcours avec les cinq équipes rivales IA V257 activées : 15 pilotes rivaux, 3 pilotes humains, 18 GP et 18 classements complets.
 - Test physique ajouté dans V275 : une course réelle d'essai vérifie que la baisse de carburant observée dans le registre physique V91, pour les tours 1 et 2, correspond exactement au mode moteur planifié et au calcul V91. Ce contrôle vérifie le raccordement au moteur, pas seulement la présence de la configuration.
 - Ces tests supplémentaires ont déclenché une nouvelle exécution CI ; le résultat de la tête la plus récente reste à confirmer.
+
+
+## Correctif candidat V282 — 27 décembre 2026
+
+- PR [#146](https://github.com/arnorafter/jeu-f1/pull/146), branche `fix/v282-unique-car-ids-v279`, cible `fix/v279-simple-race-fuel` (chaîne additive, pas main).
+- V282 complète le contrôle des 18 voitures par GP : chaque `car_id` doit être non vide et unique. Deux tests négatifs sont ajoutés. Aucun champ ni aucune caractéristique pilote n'est modifié.
+- CI V86 run 52105027078 déclenchée sur la tête `5dc28728e4efbda56c3cdb75bc30fc1a9eb7e393` ; état queued au relevé initial. Vérifier la conclusion avant toute promotion de la PR.
+- Cette livraison ne règle pas l'intégration de la nouvelle règle validée de Tactique dans la consommation réelle : ce chantier reste séparé des caractéristiques pilotes et ne doit pas être entrepris dans cette branche sans réconciliation avec leur conversation dédiée.
