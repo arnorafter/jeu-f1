@@ -94,6 +94,9 @@ class V111WebServiceTests(unittest.TestCase):
             self.assertIn("/api/race/session", html)
             self.assertIn("Ingénieur de course", html)
             self.assertIn("Appliquer le moteur", html)
+            self.assertIn('id="resumeRace"', html)
+            self.assertIn("Valider et continuer", html)
+            self.assertIn('command({continue:true})', html)
             self.assertIn("STOP et RELEASE", html)
 
     def test_unknown_live_race_session_returns_404(self):
