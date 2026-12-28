@@ -171,7 +171,7 @@ def build_v117_input_manifest_v264() -> dict[str, Any]:
                 "candidate_pit_lane_loss_s": candidate["median_pit_lane_loss_excluding_stationary_s"],
                 "counted_green_stop_count": candidate["counted_green_stop_count"],
                 "stationary_available_count": candidate["stationary_available_count"],
-                "source": candidate["source"],
+                "source": "Reference Lap 2025 event-level stop analysis (Jolpica F1 + OpenF1)",
                 "source_url": candidate["source_url"],
                 "source_license": "CC BY-NC-SA 4.0; non-commercial use",
                 "status": candidate["status"],
