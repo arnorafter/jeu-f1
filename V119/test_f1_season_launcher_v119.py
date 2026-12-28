@@ -208,6 +208,7 @@ class V119SeasonLauncherTests(unittest.TestCase):
         from unittest.mock import patch
 
         payload = synthetic_complete_input()
+        payload["season_name"] = "Saison météo explicite 2027"
         payload["rounds"][0].pop("air_temp_c")
         payload["rounds"][0].pop("track_temp_c")
         payload["rounds"][0]["openf1_session_key"] = 9662
@@ -244,6 +245,7 @@ class V119SeasonLauncherTests(unittest.TestCase):
 
     def test_auto_resolve_payload_flag_uses_gp_and_reference_year_providers(self):
         payload = synthetic_complete_input()
+        payload["season_name"] = "Saison météo auto 2027"
         payload["openf1_auto_resolve"] = True
         payload["rounds"][0].pop("air_temp_c")
         payload["rounds"][0].pop("track_temp_c")
