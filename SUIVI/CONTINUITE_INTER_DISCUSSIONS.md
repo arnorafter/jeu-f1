@@ -1855,3 +1855,14 @@ Un premier raccord V111 avait construit V288 même pour les prévalidations hist
 CI V284 sur le commit `148b4e407db58acdd500d213215426ad92564828` : [run 52319029941](https://github.com/arnorafter/jeu-f1/actions/runs/52319029941), **58 tests stratégie/régression + 5 tests API/UI réussis**, incluant l'assertion de variation effective des tours d'arrêt et le sélecteur V113. Régression V86 [run 52319029781](https://github.com/arnorafter/jeu-f1/actions/runs/52319029781) encore en cours ; ne pas annoncer sa réussite avant résultat. Une précédente exécution V86 sur le commit df07 a échoué sur la construction V288 inconditionnelle, corrigée ensuite.
 
 Aucun merge, rebase, déploiement, facturation ou dépense. PR #165 reste en brouillon. Aucun paramètre sportif ou physique validé n'a été changé.
+
+
+### Résultat final des CI V288 — 28 décembre 2026
+
+Les deux workflows requis sont maintenant verts sur le code testé au commit `148b4e407db58acdd500d213215426ad92564828` :
+- V284/V288 [run 52319029941](https://github.com/arnorafter/jeu-f1/actions/runs/52319029941) : **58 tests stratégie/régression + 5 tests API/UI réussis**. Le sélecteur V113 est inclus dans les tests de page ; les tours d'arrêt varient effectivement entre facile et difficile sans changer composés ni nombre d'arrêts.
+- V86 [run 52319029781](https://github.com/arnorafter/jeu-f1/actions/runs/52319029781) : **555 tests réussis, 1 ignoré, 17 sous-tests réussis** ; audit GPS V198 terminé et artefact publié.
+
+L'échec antérieur de la régression V86 sur df07 provenait de la création inconditionnelle du fournisseur V288 pour des parcours sans stratégie pneus. Le raccord V111 a été corrigé pour n'instancier V288 que lorsque le payload contient les stratégies explicites du joueur ; la nouvelle régression complète est verte. Les commits de suivi et documentation ultérieurs n'ont pas modifié le code testé.
+
+PR #165 reste ouverte, en brouillon, et GitHub la signale en conflit (`mergeable_state=dirty`). Ne pas fusionner ni rebaser automatiquement ; aucun déploiement n'a été effectué. La suite prioritaire reste l'adaptation IA en cours de saison fondée sur les résultats réellement observés, puis les 54 dépendances météo/pit lane, sans inventer de données.
