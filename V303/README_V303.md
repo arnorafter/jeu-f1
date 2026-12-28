@@ -9,7 +9,7 @@ V303 formalise la distinction entre les **12 notes générales du profil V51/V11
 - performance accélération (AP) ;
 - maîtrise accélération (AM).
 
-Le roster général contient bien 18 pilotes et 12 notes par pilote, mais le contrat V171 indique explicitement que les six notes directes ne sont ni présentes dans ce roster ni jointes aux 18 pilotes du jeu. Il interdit de les déduire des 12 notes générales ou des pilotes de télémétrie 2024.
+Le roster de référence V19 contient bien 18 pilotes, 12 notes chacun et 900 points par pilote. Ses classements contextuels sont explicitement qualifiés d'exploratoires. Le contrat V171 indique que les six notes directes ne sont ni présentes dans ce roster ni jointes aux 18 pilotes du jeu. Ces classements et les 12 notes générales ne peuvent donc pas être substitués aux six notes directes.
 
 ## Résultat de l'audit
 
