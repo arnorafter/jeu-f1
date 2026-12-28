@@ -1892,3 +1892,8 @@ Limite connue : le lancement complet reste verrouillé par la readiness V118 ; l
 - Ne pas déclarer les 36 températures résolues avant extraction réelle des 18 sessions et contrôle de complétude. Les 18 pertes pit lane restent distinctes et bloquantes ; ne pas assimiler le temps d'immobilisation au temps de voie des stands.
 - Prochaine tâche : obtenir et valider les 18 résultats météo de course, les intégrer à V264/V118 avec provenance ; poursuivre séparément la recherche d'une source de durée de voie des stands couvrant aussi Hockenheim 2019 et Nürburgring 2020.
 - Aucun changement des paramètres sportifs/physiques, aucune Q3, aucun merge/rebase/déploiement ni frais. Historique append-only.
+
+
+## Correctif V290-A — 28 décembre 2026
+
+Le run 52325269492 a révélé une erreur du test mocké : la session FastF1 factice ne fournissait pas la méthode load() que le fournisseur appelle. Le test a été corrigé pour fournir load(**kwargs), commit b49ecf739cba07f78f8e3bf9aff428a330ad81b4. Nouveau run 52325477397 en cours au dernier contrôle, dépendances en installation et tests en attente. Aucun succès de test revendiqué. Les 54 occurrences restent bloquantes tant que l'extraction réelle des 18 sessions météo et la source de 18 durées pit lane ne sont pas validées et intégrées.
