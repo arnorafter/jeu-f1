@@ -1953,3 +1953,9 @@ La régression globale V86 sur le dernier head 5fda2388e015c7d8aa6775da5db1af984
 La régression globale V86 [run 52335539754](https://github.com/arnorafter/jeu-f1/actions/runs/52335539754) est terminée **success** sur le commit 32970a6ff493dd26070a34e086855e89d5991bf5 : 575 tests réussis, 1 ignoré, 17 sous-tests réussis. La suite inclut les contrats API V111, readiness V118, lanceur V119, manifeste V264, données V290, moteur de course et audit GPS V198.
 
 Le référentiel V290 est complet (18/18) via le run 52334428142 ; les 36 températures sont désormais intégrées dans V264 et V119. Il reste 18 occurrences non résolues, exclusivement les pertes pit lane. Ne pas les remplir avec un temps de transit absolu qui double-compterait une partie du temps ou du changement de pneus. PR #173 reste brouillon, aucun merge ni déploiement.
+
+## V291 — collecte brute des durées de transit des stands
+
+[Run V291 52336275140](https://github.com/arnorafter/jeu-f1/actions/runs/52336275140) terminé success. Tests verts ; artefact 18065684264 contrôlé (SHA-256 7231a3351b7e95fe67ac5ae28a5acf7b3720ef77e0874cc525ef55408b1c73b7). 16/18 GP possèdent des observations OpenF1 complètes de lane_duration et stop_duration. Hockenheim 2019 et Nürburgring 2020 restent sans stop_duration car l'API ne le fournit qu'à partir du GP des États-Unis 2024.
+
+Le fichier V291/pit_lane_transit_reference_v291.json conserve les médianes de lane_duration - stop_duration et le nombre d'arrêts, sous le champ pit_lane_transit_s. C'est le transit absolu sans immobilisation, pas la perte nette versus un tour sur la piste. Il n'est pas lié au moteur V91 ; le compteur V264 reste à 18 pertes pit lane non résolues. Aucune valeur n'est inventée pour les deux GP allemands.
