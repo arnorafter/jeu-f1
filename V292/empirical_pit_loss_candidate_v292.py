@@ -12,12 +12,6 @@ import statistics
 import unicodedata
 from typing import Any
 
-from V114.f1_new_game_setup_v114 import OFFICIAL_GPS
-from V272.official_race_distance_reference_v272 import get_official_race_distance_v272
-from V290.race_weather_reference_v290 import (
-    _openf1_get_json_v290, _normalise_openf1_text,
-)
-
 SESSIONS_URL = "https://api.openf1.org/v1/sessions"
 PIT_URL = "https://api.openf1.org/v1/pit"
 LAPS_URL = "https://api.openf1.org/v1/laps"
@@ -25,7 +19,9 @@ GERMAN_LOCATIONS = {"Hockenheim": "Hockenheim", "Nürburgring": "Nürburg"}
 
 
 def _race_session_v292(requests_module: Any, gp: str, year: int) -> dict[str, Any]:
-    from V290.race_weather_reference_v290 import _openf1_race_session_v290
+    from V290.race_weather_reference_v290 import (
+        _openf1_get_json_v290, _openf1_race_session_v290, _normalise_openf1_text,
+    )
     if gp not in GERMAN_LOCATIONS:
         return _openf1_race_session_v290(requests_module, gp, year)
     rows = _openf1_get_json_v290(
@@ -107,6 +103,9 @@ def analyse_pit_stop_v292(pit: dict[str, Any], laps: list[dict[str, Any]]) -> di
 
 
 def collect_pit_loss_candidates_v292(gp: str) -> dict[str, Any]:
+    from V114.f1_new_game_setup_v114 import OFFICIAL_GPS
+    from V272.official_race_distance_reference_v272 import get_official_race_distance_v272
+    from V290.race_weather_reference_v290 import _openf1_get_json_v290
     if gp not in OFFICIAL_GPS:
         raise ValueError(f"V292 unknown GP: {gp!r}")
     year = get_official_race_distance_v272(gp)["reference_year"]
