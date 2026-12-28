@@ -1961,3 +1961,16 @@ Sur le commit UI `e00e3f65011903453d355d5e5fcc0b503324afa3` :
 Le code V289 reste testé et validé sur b0a99a9 ; le commit e00e3f65011903453d355d5e5fcc0b503324afa3 ne change que les textes UI et passe également les deux workflows.
 
 La boucle V289 est raccordée au simulateur séquentiel V103/V110/V119. Elle n'est pas encore raccordée au mode course interactive V261, qui gère une session isolée : la continuité d'un championnat interactif sera un chantier distinct. Le lancement complet reste verrouillé par les 54 champs météo/pit lane V118 non résolus. PR #165 reste ouverte en brouillon et en conflit GitHub ; aucune fusion, aucun rebase, aucun déploiement.
+
+
+## V291 — source pit lane intégrée et testée — 28/12/2026
+
+- Nouveau module `V291/openf1_pit_lane_source_v291.py` : vérifie que la clé OpenF1 correspond à une session Race, puis agrège les valeurs `lane_duration - stop_duration`. Il refuse les lignes sans les deux durées, les durées non finies ou un transit nul/négatif.
+- Justification moteur : V91 ajoute déjà `pit.tyre_change_s` à `config.pit_lane_loss_s`. V291 soustrait donc `stop_duration` de `lane_duration` avant d'alimenter le champ ; le temps d'immobilisation n'est pas compté deux fois. La mesure n'est pas présentée comme une perte nette par rapport à un tour normal sur la piste.
+- V119 accepte désormais `pit_lane_provider` dans `prepare_season_plans_v119` et `launch_season_v119`, en plus du fournisseur météo V290. Le test d'intégration contrôle que la valeur atteint `RaceConfigV91.pit_lane_loss_s`.
+- V264 affiche V290/V291 comme sources dynamiques conditionnelles, avec clé de session explicite. Le statut reste non résolu tant que la source n'est pas présente pour chaque GP.
+- CI isolée V290/V291 [run 52326484528](https://github.com/arnorafter/jeu-f1/actions/runs/52326484528) : **12 passed, 8 subtests passed**.
+- CI intégrée V86 [run 52326806480](https://github.com/arnorafter/jeu-f1/actions/runs/52326806480) : **579 passed, 1 skipped, 25 subtests passed**.
+- V264/V284 [run 52326806430](https://github.com/arnorafter/jeu-f1/actions/runs/52326806430) : success.
+- PR #165 tête `65a140663c9a13122c4a4d0ca60543082eb8704e`, toujours ouverte, draft, non mergeable. Aucun merge ni déploiement.
+- **État réel : 54 champs bloquants, ready_for_simulation=false.** Les clés de session ne sont pas encore générées par l'interface ; les deux GP allemands demandent une source historique distincte ; les sessions sans `stop_duration` sont rejetées. Ne pas utiliser `lane_duration` seule.
