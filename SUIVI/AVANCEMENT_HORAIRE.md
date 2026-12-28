@@ -4317,3 +4317,12 @@ Le workflow dédié [V284/V285 — run 52306247397](https://github.com/arnorafte
 - Tests V294 : physique isolée comparant sec/pluie et contrôlant les coefficients, simulation de 18 voitures sur 4 tours avec pluie, injection V292→V294→V40, reproductibilité, validation de plages, maintien du blocage direct V91 et rejet de pluie en tour de formation.
 - GitHub Actions push run [52341915525](https://github.com/arnorafter/jeu-f1/actions/runs/52341915525) success : **9 tests réussis, 6 sous-cas validés**. Les premiers runs ont détecté une mauvaise appellation de champ du résultat V40 ; corrigée à partir du vrai objet runtime, et le run final est vert.
 - Limite restante : pneus intermédiaires/pluie, sélection automatique et stratégie de changement de composé non intégrés ; V292 ne calibre pas encore l'intensité de précipitation, qui reste un paramètre explicite du scénario. Aucun coefficient nouveau, aucune règle sportive modifiée, aucune fusion ni dépense.
+
+
+### V294-A — pont météo V292 vers physique de course — 28 décembre 2026, 17h57 Europe/Paris
+
+- Extension testée : rain_schedule_from_timeline_v294 transforme uniquement les tours RAIN/NONE de la timeline V292 en entrées rain_by_lap, avec une intensité de scénario explicitement fournie. Le niveau d'humidité de piste n'est jamais utilisé comme intensité de pluie.
+- simulate_procedural_weather_race_v294 connecte maintenant la météo V292 à la simulation physique complète V91/V40 des 18 voitures.
+- CI push finale [run 52341915525](https://github.com/arnorafter/jeu-f1/actions/runs/52341915525) : success, 9 tests et 6 sous-cas.
+- CI pull_request V294 [run 52342074655](https://github.com/arnorafter/jeu-f1/actions/runs/52342074655) : success. CI de non-régression V293 [run 52342074539](https://github.com/arnorafter/jeu-f1/actions/runs/52342074539) : success, 9 tests réussis en 0,71 s.
+- PR #176 brouillon, non fusionnée. PR #175 V293 non fusionnée. Les fichiers V40/V91/V255 et leurs coefficients/règles n'ont pas été modifiés.
