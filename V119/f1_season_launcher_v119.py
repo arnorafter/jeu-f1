@@ -13,7 +13,7 @@ def launch_season_v119(payload: Any, destination: str | Path) -> dict[str, Any]:
     if target.exists():
         raise FileExistsError("An active season dashboard already exists; archive it explicitly before launching another season")
     opponent_ai_summary = None
-    if payload.get("opponent_ai_enabled") is True:
+    if payload.get("opponent_ai_enabled") is True or "player_setups_by_gp" in payload:
         from V257.opponent_ai_season_binding_v257 import prepare_opponent_ai_season_v257
         plans, opponent_ai = prepare_opponent_ai_season_v257(payload)
         opponent_ai_summary = {
