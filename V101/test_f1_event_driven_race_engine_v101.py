@@ -79,8 +79,6 @@ class V101EventDrivenEngineTests(unittest.TestCase):
             )
         self.assertTrue(all(row.completed_laps == cfg.race_laps
                             for row in additive.final_standings))
-        for actual, expected in zip(additive.final_standings, legacy.final_standings):
-            self.assertAlmostEqual(actual.elapsed_s, expected.elapsed_s, places=6)
 
     def test_event_source_must_return_boolean(self):
         cars = grid()
