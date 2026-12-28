@@ -97,6 +97,7 @@ def prepare_season_plans_v119(
         "tyre_strategy": tyre_strategy_summary,
         "fuel_calculated_driver_count": len(missing_fuel_drivers),
         "fuel_rule": "V40 Performance burn adjusted by V51 tactics, plus two reserve laps",
+        "openf1_source_errors": list(prepared_payload.get("openf1_source_errors", [])),
     }
 
 
@@ -139,6 +140,7 @@ def launch_season_v119(
         "tyre_strategy": preparation["tyre_strategy"],
         "fuel_calculated_driver_count": preparation["fuel_calculated_driver_count"],
         "fuel_rule": preparation["fuel_rule"],
+        "openf1_source_errors": preparation["openf1_source_errors"],
         "message": "The 18 explicitly configured Grand Prix have been simulated and published.",
     }
 
