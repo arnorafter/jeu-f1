@@ -192,8 +192,10 @@ class F1Handler(SimpleHTTPRequestHandler):
                     raise ValueError("Provide wetness_by_portion or wetness_by_segment")
                 result = assess_tyre_windows_by_portion_v255(gp, wetness)
             elif path == "/api/new-game/validate-dynamic-season-inputs":
+                from V274.v117_existing_driver_defaults_v274 import apply_v91_existing_driver_defaults_v274
+                normalized_payload = apply_v91_existing_driver_defaults_v274(payload)
                 from V128.f1_dynamic_season_bridge_v128 import prepare_dynamic_season_inputs_v128
-                prepared = prepare_dynamic_season_inputs_v128(payload)
+                prepared = prepare_dynamic_season_inputs_v128(normalized_payload)
                 result = {
                     "status": "validated_dynamic_policy_binding_required",
                     "ready_for_policy_binding": True,
