@@ -49,3 +49,10 @@ Aucun pourcentage global supplémentaire n'est revendiqué avant validation CI e
 - Cette exécution inclut le test V300 de sensibilité, V299, V298 et le socle historique intégré. Les étapes du job, y compris l'audit GPS V198 et le dépôt de son artefact, ont toutes terminé avec succès.
 - La CI ciblée V300 reste verte : 87 tests + 15 sous-tests (run 52357674686).
 - Un second run ciblé sur la version qui publie l'artefact JSON du banc est en cours : [run 52358099278](https://github.com/arnorafter/jeu-f1/actions/runs/52358099278). La version du workflow qui ajoute explicitement V292/V294 au PYTHONPATH est suivie dans ce run ; aucun artefact n'est déclaré disponible avant son upload.
+
+
+### Correctif du runner de rapport — 28 décembre 2026
+
+- Le premier lancement du runner JSON [run 52358099278](https://github.com/arnorafter/jeu-f1/actions/runs/52358099278) a échoué avant la simulation : le PYTHONPATH dédié au script n'exposait pas le module de snapshot V215 importé par V91. Les suites de tests ciblées et générale précédentes étaient vertes ; l'échec concernait uniquement le nouveau runner d'artefact.
+- Correction minimale du workflow : ajout explicite de V215 dans le PYTHONPATH du runner. Aucun code physique ni module historique n'a été modifié.
+- Nouveau run ciblé [52358298487](https://github.com/arnorafter/jeu-f1/actions/runs/52358298487) en attente ; l'artefact JSON ne sera déclaré disponible qu'après succès de l'étape de génération et de l'upload.
