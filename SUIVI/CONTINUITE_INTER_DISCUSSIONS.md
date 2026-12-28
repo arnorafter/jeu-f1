@@ -1913,3 +1913,12 @@ Pour dépasser cette validation simulée, V290/collect_real_race_weather_v290.py
 Commits : script 9dc9686900eb8a6b47450270151d10ae6ff0e300 ; workflow b0be92d6bb50188e6e63805441d878497d0d658a. Attendre la conclusion du run déclenché par ces changements et examiner l'artefact avant toute intégration. Le décompte V264 reste à 54 jusqu'à validation effective et raccordement des 36 champs météo. Les 18 durées pit lane restent bloquantes et ne doivent pas être confondues avec les durées d'immobilisation.
 
 Ne pas fusionner/rebaser la PR #173, ne pas déployer, ne pas activer de facturation. Aucune modification des règles gelées ; 18 GP, qualifications Q1/Q2, jamais Q3.
+
+
+## V291 — contrat de perte de temps pit lane
+
+V91 ajoute par arrêt le champ pit_lane_loss_s puis tyre_change_s. Il faut donc fournir une perte distincte du changement de pneus. OpenF1 définit lane_duration comme le temps passé dans la voie des stands et stop_duration comme le temps d'immobilisation ; ce dernier n'est disponible qu'à partir du GP des États-Unis 2024. FastF1 fournit PitInTime/PitOutTime mais avertit que les horodatages sont reconstruits et non garantis à la milliseconde. Les rapports FIA/Paddockwise fournissent des temps d'arrêt, de passage ou des cumuls, pas directement la perte nette par rapport à un passage équivalent sur piste.
+
+La décision et les références sont consignées dans V291/README_V291.md (commit 23620dfc3f67aa6207eb99a0b0327eaf4a48da4e). Ne pas assimiler une durée entrée-sortie à pit_lane_loss_s et ne pas double-compter le service pneus. Les 18 valeurs restent non résolues tant que le calcul net et sa couverture historique ne sont pas vérifiés.
+
+La collecte météo réelle des 18 sessions tourne dans GitHub Actions : run 52325994524. Tests V290 terminés avec succès ; extraction réseau toujours en cours au dernier relevé. Artefact à examiner avant intégration.
