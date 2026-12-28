@@ -25,6 +25,16 @@ class RainRaceConfigErrorV294(ValueError):
     """Invalid per-lap rain schedule or unsupported wet-tyre scope."""
 
 
+def _is_valid_rain_intensity(value: Any) -> bool:
+    """Return False for invalid numeric values, including huge ints that overflow float conversion."""
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return False
+    try:
+        return math.isfinite(value) and 0 <= value <= 1
+    except (OverflowError, TypeError, ValueError):
+        return False
+
+
 class RainEnabledRaceConfigV294(RaceConfigV91):
     """V91 race contract with per-lap rain passed to existing V40."""
 
@@ -40,8 +50,7 @@ class RainEnabledRaceConfigV294(RaceConfigV91):
         for lap, intensity in self.rain_by_lap.items():
             if type(lap) is not int or not 1 <= lap <= self.race_laps:
                 raise RainRaceConfigErrorV294("Rain schedule lap must be within race distance")
-            if (isinstance(intensity, bool) or not isinstance(intensity, (int, float))
-                    or not math.isfinite(intensity) or not 0 <= intensity <= 1):
+            if not _is_valid_rain_intensity(intensity):
                 raise RainRaceConfigErrorV294(
                     "Rain intensity must be a finite number from 0 to 1"
                 )
@@ -80,8 +89,7 @@ def rain_schedule_from_timeline_v294(
     Intensity is mandatory and caller-supplied. Track wetness is deliberately
     not converted into rain intensity because they are different quantities.
     """
-    if (isinstance(rain_intensity, bool) or not isinstance(rain_intensity, (int, float))
-            or not math.isfinite(rain_intensity) or not 0 <= rain_intensity <= 1):
+    if not _is_valid_rain_intensity(rain_intensity):
         raise RainRaceConfigErrorV294("rain_intensity must be a finite number from 0 to 1")
     rows = weather_timeline.get("timeline") if isinstance(weather_timeline, Mapping) else weather_timeline
     if not isinstance(rows, (list, tuple)) or not rows:
