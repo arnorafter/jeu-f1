@@ -47,3 +47,9 @@ réels déjà enregistrés dans la même exécution du championnat.
 python -m pytest -q V289/test_observed_results_opponent_adaptation_v289.py
 python -m pytest -q V103/test_f1_safety_car_season_v103.py V110/test_f1_season_runner_v110.py
 ```
+
+
+## Couverture étendue
+Les tests V289 vérifient la génération de plans sur les 18 distances officielles
+V272 et un enchaînement V103 de deux Grands Prix : le premier sans historique,
+le second adapté à partir du classement réellement produit par le premier.
