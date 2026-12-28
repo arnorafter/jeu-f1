@@ -4573,3 +4573,11 @@ Régression générale V86 terminée : **570 tests réussis, 1 ignoré et 17 sou
 - Tests V305 intégrés aux workflows ciblé V295/V296 et régression V86. CI déclenchée par le HEAD final ; attendre les résultats avant de déclarer vert.
 - Travail de cette exécution : cartographie des expositions réelles, audit des manques et garde-fous de non-imputation. Blocs non travaillés : intégration production chrono pilote, incidents/Safety Car, finalisation des entrées pit lane.
 - Aucun changement des règles sportives, des paramètres voiture, des pneus, du calendrier, des réglages ou des qualifications. Q1/Q2 uniquement ; aucune Q3. Aucune fusion, aucun déploiement, aucune dépense ni activation de facturation.
+
+
+### V305-A — correction du test neutre et CI ciblée validée — 28 décembre 2026
+
+- Le premier passage CI a révélé une assertion de test erronée : George Russell n'a pas six notes toutes égales à 75 (VR=78), donc son delta total n'est pas nul. Le test V304 est corrigé pour vérifier la neutralité trait par trait uniquement lorsque la note du trait vaut 75. Aucune note pilote ni aucun coefficient n'a été changé.
+- CI V295/V296 sur le commit `4226a7210c4ea1fadc8b32440030b66836671091` : **success** (run 52386638104). La suite a exécuté les tests V302, V303, V304 et V305 ainsi que les tests V118/V295–V301/V261/V290/V111.
+- Régression V86 : run 52386681162 sur HEAD `841cf69d153234426a9ada2b9a015d95e2c5311a` toujours en cours au relevé ; le run antérieur 52386638236 sur le commit précédent est également en cours. Aucun succès global annoncé.
+- La PR #183 reste ouverte en brouillon, non fusionnée. Aucun déploiement, aucune dépense ni activation de facturation.
