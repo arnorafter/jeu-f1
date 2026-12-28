@@ -17,9 +17,12 @@ class OpponentTyrePolicyV287Tests(unittest.TestCase):
         }
 
     def test_all_five_rival_teams_make_valid_decisions_for_all_18_gps(self):
+        player_team = OFFICIAL_TEAMS[0]
+        rival_teams = tuple(team for team in OFFICIAL_TEAMS if team != player_team)
+        self.assertEqual(len(rival_teams), 5)
         for gp in OFFICIAL_GPS:
             laps = get_official_race_distance_v272(gp)["race_laps"]
-            for team in OFFICIAL_TEAMS:
+            for team in rival_teams:
                 drivers = self.by_team[team]
                 choices = build_opponent_tyre_strategies_v287(gp, team, drivers, laps, 2027)
                 self.assertEqual(set(choices), set(drivers))
