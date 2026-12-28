@@ -79,6 +79,7 @@ class OpponentTyreDifficultyV288Tests(unittest.TestCase):
         easy_choices = easy(gp, OFFICIAL_TEAMS[1], self.by_team[OFFICIAL_TEAMS[1]], laps, 7)
         hard_choices = hard(gp, OFFICIAL_TEAMS[1], self.by_team[OFFICIAL_TEAMS[1]], laps, 7)
         self.assertEqual(set(easy_choices), set(hard_choices))
+        timing_changed = False
         for driver in easy_choices:
             self.assertEqual(
                 easy_choices[driver]["starting_compound"],
@@ -88,6 +89,15 @@ class OpponentTyreDifficultyV288Tests(unittest.TestCase):
                 len(easy_choices[driver]["pit_stops"]),
                 len(hard_choices[driver]["pit_stops"]),
             )
+            self.assertEqual(
+                [stop["compound"] for stop in easy_choices[driver]["pit_stops"]],
+                [stop["compound"] for stop in hard_choices[driver]["pit_stops"]],
+            )
+            easy_laps = [stop["lap"] for stop in easy_choices[driver]["pit_stops"]]
+            hard_laps = [stop["lap"] for stop in hard_choices[driver]["pit_stops"]]
+            self.assertTrue(all(hard_lap >= easy_lap for easy_lap, hard_lap in zip(easy_laps, hard_laps)))
+            timing_changed = timing_changed or easy_laps != hard_laps
+        self.assertTrue(timing_changed, "easy and hard must produce observably different pit timing")
 
     def test_invalid_player_team_is_rejected(self):
         with self.assertRaises(ValueError):
