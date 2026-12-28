@@ -4278,3 +4278,13 @@ Le workflow dédié [V284/V285 — run 52306247397](https://github.com/arnorafte
 - La vérification V264/V284 est également verte [run 52326806430](https://github.com/arnorafter/jeu-f1/actions/runs/52326806430).
 
 **Cumul global conservé : 76 % · delta : +0 point.** La porte de lancement reste fermée : les sessions ne sont pas sélectionnées automatiquement, Hockenheim et Nürburgring ne sont pas présents dans l'archive OpenF1 publique 2024, et la disponibilité d'un `stop_duration` exploitable doit être confirmée pour chaque session. **54 champs bloquants**, aucune simulation débloquée.
+
+
+## V292 — sélection automatique des sessions OpenF1 — 28 décembre 2026 — 16:10 Europe/Paris
+
+- Nouveau résolveur `V292/openf1_race_session_resolver_v292.py` : depuis le GP et l'année de référence V272, il cherche le meeting non annulé par alias de circuit, puis la session Race. Il refuse toute absence ou ambiguïté.
+- V290 et V291 savent maintenant utiliser cette résolution lorsque le payload contient explicitement `openf1_auto_resolve: true`. Une clé `openf1_session_key` explicite reste acceptée et prioritaire.
+- V119 transmet ce mode aux deux adaptateurs ; V264 et ses tests décrivent les conditions de résolution.
+- Hockenheim (2019) et Nürburgring (2020) sont rejetés proprement, car la couverture historique OpenF1 publique débute en 2023. Aucun identifiant de session n'est inventé.
+- Tests ajoutés : résolution meeting/session, absence/ambiguïté, année non couverte, appels météo et pit lane, et intégration V119. Les workflows ciblés et la régression V86 ont été relancés. **CI en attente au moment de cette entrée** ; un premier run isolé a révélé une dépendance importée trop tôt à V272, corrigée par import différé.
+- Compteur V264 inchangé à **54 champs bloquants** jusqu'à validation des données réelles et disponibilité de `stop_duration` pour chaque session. Aucune simulation autorisée.
