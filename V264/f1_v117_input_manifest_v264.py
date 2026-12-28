@@ -12,6 +12,7 @@ from typing import Any
 from V114.f1_new_game_setup_v114 import OFFICIAL_GPS, OFFICIAL_TEAMS, load_official_roster_v114
 from V290.verified_race_weather_dataset_v290 import load_verified_race_weather_reference_v290
 from V291.verified_pit_lane_transit_dataset_v291 import load_pit_lane_transit_reference_v291
+from V293.verified_reference_lap_pit_loss_dataset_v293 import get_reference_lap_candidate_v293
 from V115.f1_simplified_circuit_geometry_v115 import load_simplified_circuit_geometry_v115
 from V272.official_race_distance_reference_v272 import get_official_race_distance_v272
 from V275.circuit_base_chrono_binding_v275 import build_circuit_base_chrono_by_gp_v275
@@ -101,7 +102,7 @@ _ROUND_FIELDS = (
     {
         "key": "pit_lane_loss_s", "label": "Temps perdu dans la voie des stands",
         "status": "missing_approved_source", "source": "Calibration par circuit non raccordée",
-        "detail": "V291 fournit des durées observées de passage et, pour 16 GP, un transit séparé du temps immobilisé. Ces mesures ne sont pas la perte nette par rapport à un tour en piste : elles ne peuvent donc pas être injectées comme pit_lane_loss_s. La calibration nette par GP reste à établir, sans double compter tyre_change_s.",
+        "detail": "V291 conserve les durées de passage observées. V293 apporte pour 16 GP un candidat 2025 calculé par arrêt (perte de tour moins immobilisation) ; c’est une corroboration tierce, non approuvée. Hockenheim 2019 et Nürburgring 2020 restent sans séparation historique de l’immobilisation. Aucun candidat n’est injecté dans V91 : les 18 occurrences restent bloquantes tant que la calibration n’est pas validée.",
     },
     {
         "key": "seed", "label": "Graine de simulation",
@@ -149,6 +150,7 @@ def build_v117_input_manifest_v264() -> dict[str, Any]:
         weather = weather_by_gp[gp]
         pit_field = next(field for field in fields if field["key"] == "pit_lane_loss_s")
         pit_evidence = pit_evidence_by_gp[gp]
+        candidate = get_reference_lap_candidate_v293(gp)
         pit_field["evidence"] = {
             "reference": "V291",
             "status": pit_evidence["status"],
@@ -161,6 +163,23 @@ def build_v117_input_manifest_v264() -> dict[str, Any]:
             "source_url": pit_evidence["source_url"],
             "semantics": pit_evidence["semantics"],
             "usable_as_pit_lane_loss": False,
+            "candidate_crosscheck": ({
+                "reference": "V293",
+                "reference_year": candidate["season_year"],
+                "candidate_pit_lane_loss_s": candidate["median_pit_lane_loss_excluding_stationary_s"],
+                "counted_green_stop_count": candidate["counted_green_stop_count"],
+                "stationary_available_count": candidate["stationary_available_count"],
+                "source": candidate["source"],
+                "source_url": candidate["source_url"],
+                "source_license": "CC BY-NC-SA 4.0; non-commercial use",
+                "status": candidate["status"],
+                "usable_as_pit_lane_loss": False,
+            } if candidate is not None else {
+                "reference": "V293",
+                "status": "no_2025_event_at_historical_venue",
+                "candidate_pit_lane_loss_s": None,
+                "usable_as_pit_lane_loss": False,
+            }),
         }
         for weather_key in ("air_temp_c", "track_temp_c"):
             weather_field = next(field for field in fields if field["key"] == weather_key)
@@ -217,9 +236,10 @@ def build_v117_input_manifest_v264() -> dict[str, Any]:
         "simulation_started": False,
         "generation_policy": "explicit_sources_only_no_unapproved_defaults",
         "message": (
-            "Les chronos neutres V132 et les 36 températures météo V290 sont maintenant sourcés "
-            "pour les 18 GP ; V92 applique le potentiel V120 une seule fois. "
-            "Les 18 pertes de temps pit lane et les autres dépendances restent bloquantes."
+            "Les chronos neutres V132 et les 36 températures météo V290 sont sourcés pour les 18 GP. "
+            "V293 fournit 16 candidats 2025 ajustés de l’immobilisation ; les deux manches allemandes historiques "
+            "restent sans séparation stationnaire. Aucun candidat n’est injecté dans V91 : les 18 pertes pit lane "
+            "restent à valider avant le lancement."
         ),
     }
 
