@@ -570,12 +570,12 @@ class V111WebServiceTests(unittest.TestCase):
         with urlopen(self.base + "/new-game") as response:
             html = response.read().decode("utf-8")
 
-        gps_match = re.search(r"const gps=(\[.*?\]);const params=", html, re.S)
+        gps_match = re.search(r"</script><script>\\s*\\(\\(\\)=>\\{const gps=(\\[.*?\\]);const params=", html, re.S)
         self.assertIsNotNone(gps_match)
         editor_gps = json.loads(gps_match.group(1))
         self.assertEqual(editor_gps, list(OFFICIAL_GPS))
 
-        params_match = re.search(r"const params=(\[.*?\]);const key=", html, re.S)
+        params_match = re.search(r"</script><script>\\s*\\(\\(\\)=>\\{const gps=\\[.*?\\];const params=(\\[.*?\\]);const key=", html, re.S)
         self.assertIsNotNone(params_match)
         editor_params = [item[0] for item in json.loads(params_match.group(1))]
         self.assertEqual(editor_params, list(PARAMETER_ORDER))
