@@ -4336,3 +4336,13 @@ Le workflow dédié [V284/V285 — run 52306247397](https://github.com/arnorafte
 - Ajout de cinq tests couvrant championnat 18 GP sous pluie forcée, traces physiques par tour humide, reproductibilité, rejet des intensités manquantes/superflues et verrouillage du calendrier.
 - Limite : V295 produit le résultat structuré du championnat et le rapport météo, mais ne remplace pas encore le dashboard/export du runner V110 appelé par le parcours UI V119. Les températures tour par tour V292 sont consignées mais non injectées dans V40 ; seule la pluie tour par tour est active.
 - Validation GitHub Actions : déclenchée sur la branche V295 ; résultats à consigner après consultation des jobs. PR à créer en brouillon après validation. Aucun changement de règle sportive, aucun Q3, aucune fusion, dépense ou activation de facturation.
+
+
+### V295-A — correction runtime et validation finale — 28 décembre 2026, 18h12 Europe/Paris
+
+- La première CI V295 a révélé une erreur d'import de type Safety Car. Le type a été importé depuis son module de définition V102, puis la suite a été relancée sur le commit final 41e846300f1dc53e1db5f02d9288f5cdcbe1b76e.
+- GitHub Actions push V295 [run 52344450448](https://github.com/arnorafter/jeu-f1/actions/runs/52344450448) : success, **5 tests réussis en 1,14 s**.
+- GitHub Actions pull_request V295 [run 52344463311](https://github.com/arnorafter/jeu-f1/actions/runs/52344463311) : success. Non-régression V294 [run 52344463315](https://github.com/arnorafter/jeu-f1/actions/runs/52344463315) : success.
+- Le test de saison exécute bien les 18 GP avec pluie forcée, vérifie les tours pluvieux dans les 18 journaux physiques, les 18 classifications, le championnat de 18 pilotes et 6 équipes, puis la reproductibilité.
+- PR #177 ouverte en brouillon, non fusionnée : https://github.com/arnorafter/jeu-f1/pull/177. PR #176 reste distincte et non fusionnée. Aucune fusion n'a été effectuée.
+- Correction de suivi : l'entrée V295 initiale comportait un horaire provisoire « 18h1x » et indiquait que la PR restait à créer ; le présent addendum établit l'heure de clôture et l'état réels.
