@@ -1492,3 +1492,8 @@ Aucun changement aux règles sportives ou à la physique. Avancement global cert
 - Le workflow V86 de main inclut déjà V119 et V257 ; une exécution PR doit confirmer les tests après publication. Aucun test local n'est revendiqué via le connecteur GitHub.
 - Aucun coefficient, règle, chrono, pilote, pneu, calendrier ou physique modifié. Q1/Q2 uniquement ; les 18 GP et les deux circuits allemands sont conservés. Aucun merge, déploiement, paiement ou facturation.
 - Avancement global inchangé : 76 %. Le branchement backend est corrigé, mais l'interface joueur ne collecte pas encore les huit valeurs explicites par pilote/GP et le lancement complet reste verrouillé.
+
+
+## Continuité — validation CI du raccord V119/V257 — 28 décembre 2026
+
+La tête de la PR #166 (`ca4744f69ed769a4c813d99f8f374509a38a9e80`) est validée par V86 : run [52213718785](https://github.com/arnorafter/jeu-f1/actions/runs/52213718785), SUCCESS, **514 tests passés, 1 ignoré, 11 sous-tests**. L'audit GPS V198 et le téléversement de son artefact ont également réussi. Limite toujours ouverte : l'écran V113 n'envoie pas les huit réglages explicites du joueur ; le correctif backend V119/V257 ne suffit donc pas à lui seul à achever le parcours Nouvelle partie. PR #166 reste brouillon. Aucune règle sportive ni donnée historique modifiée.
