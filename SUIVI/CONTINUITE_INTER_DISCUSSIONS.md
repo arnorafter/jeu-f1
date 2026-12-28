@@ -1881,3 +1881,14 @@ CI ciblée V284/V288/V289 [run 52324539534](https://github.com/arnorafter/jeu-f1
 Régression complète V86 [run 52324317645](https://github.com/arnorafter/jeu-f1/actions/runs/52324317645), commit `c3ae630199676e14e6c0770d38011f9f300692f8` : **561 tests réussis, 1 ignoré, 17 sous-tests réussis**, audit GPS V198 publié. La nouvelle exécution complète incluant le dernier test V289 et le test V110 est encore en cours : [run 52324539463](https://github.com/arnorafter/jeu-f1/actions/runs/52324539463).
 
 Limite connue : le lancement complet reste verrouillé par la readiness V118 ; les 54 champs météo/pit lane ne sont pas encore fournis. Le raccord V289 n'ouvre pas ce verrou. Pas de fusion, rebase, déploiement, facturation ni dépense. Aucun changement de règles sportives gelées.
+
+
+### Résultat final des validations V289
+
+La livraison V289 est maintenant couverte par les deux workflows requis, sur le commit de code/test `b86e529d9c716c8ba9b3b6aa7c2e0005b7aacbd4` :
+- CI ciblée V284/V288/V289 [run 52324539534](https://github.com/arnorafter/jeu-f1/actions/runs/52324539534) : **62 tests stratégie/régression + 5 tests API/UI réussis**.
+- Régression générale V86 [run 52324539463](https://github.com/arnorafter/jeu-f1/actions/runs/52324539463) : **562 tests réussis, 1 ignoré, 17 sous-tests réussis**, audit GPS V198 et artefact publiés.
+
+Les deux validations incluent le test qui démontre qu'un classement constructeur observé change réellement au moins une fenêtre d'arrêt d'une IA, sans changer les composés, le nombre d'arrêts ou la stratégie du joueur. Elles incluent aussi les tests du callback entre courses et la garde interdisant toute modification de la physique, du circuit ou du Safety Car.
+
+Les commits suivants sur la branche ne modifient que les fichiers de suivi et de continuité. PR #165 reste ouverte en brouillon et en conflit GitHub ; ne pas fusionner ni rebaser automatiquement. Les 54 champs météo/pit lane restent le verrou de readiness V118 ; aucun contournement n'est permis.
