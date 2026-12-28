@@ -144,11 +144,14 @@ class F1Handler(SimpleHTTPRequestHandler):
                 result = attach_practice_race_setup_status_v246(result)
             elif path == "/api/new-game/validate-engine-inputs":
                 from V119.f1_season_launcher_v119 import prepare_season_plans_v119
-                from V288.opponent_tyre_difficulty_v288 import build_opponent_tyre_strategy_provider_v288
-                tyre_provider, difficulty_report = build_opponent_tyre_strategy_provider_v288(
-                    payload.get("player_team"),
-                    payload.get("opponent_ai_difficulty", "adaptive"),
-                )
+                tyre_provider = None
+                difficulty_report = None
+                if "player_tyre_strategies_by_gp" in payload:
+                    from V288.opponent_tyre_difficulty_v288 import build_opponent_tyre_strategy_provider_v288
+                    tyre_provider, difficulty_report = build_opponent_tyre_strategy_provider_v288(
+                        payload.get("player_team"),
+                        payload.get("opponent_ai_difficulty", "adaptive"),
+                    )
                 plans, preparation = prepare_season_plans_v119(
                     payload, opponent_tyre_strategy_provider=tyre_provider
                 )
@@ -163,8 +166,11 @@ class F1Handler(SimpleHTTPRequestHandler):
                     "grand_prix_count": len(plans),
                     "grand_prix_order": [plan.gp for plan in plans],
                     "tyre_strategy": preparation["tyre_strategy"],
-                    "opponent_ai_difficulty": difficulty_report,
-                    "tyre_policy": "V288 public-roster-adaptive difficulty wrapper over V287; no player setup, race-result, weather, wear or hidden-optimum access",
+                    "tyre_policy": (
+                        "V288 public-roster-adaptive difficulty wrapper over V287; no player setup, "
+                        "race-result, weather, wear or hidden-optimum access"
+                        if difficulty_report else "No player tyre-strategy payload supplied; no rival tyre policy invoked"
+                    ),
                     "fuel_calculated_driver_count": preparation["fuel_calculated_driver_count"],
                     "fuel_rule": preparation["fuel_rule"],
                     "message": "All 18 dry-slick race plans and 324 tyre decisions passed validation. Other championship dependencies remain subject to the full readiness gate; no simulation was started.",
@@ -242,11 +248,14 @@ class F1Handler(SimpleHTTPRequestHandler):
                         "message": readiness["message"],
                     })
                 from V119.f1_season_launcher_v119 import launch_season_v119
-                from V288.opponent_tyre_difficulty_v288 import build_opponent_tyre_strategy_provider_v288
-                tyre_provider, difficulty_report = build_opponent_tyre_strategy_provider_v288(
-                    payload.get("player_team"),
-                    payload.get("opponent_ai_difficulty", "adaptive"),
-                )
+                tyre_provider = None
+                difficulty_report = None
+                if "player_tyre_strategies_by_gp" in payload:
+                    from V288.opponent_tyre_difficulty_v288 import build_opponent_tyre_strategy_provider_v288
+                    tyre_provider, difficulty_report = build_opponent_tyre_strategy_provider_v288(
+                        payload.get("player_team"),
+                        payload.get("opponent_ai_difficulty", "adaptive"),
+                    )
                 launched = launch_season_v119(
                     payload, SEASON_FILE,
                     opponent_tyre_strategy_provider=tyre_provider,
@@ -255,7 +264,8 @@ class F1Handler(SimpleHTTPRequestHandler):
                     "status", "simulation_started", "completed_grands_prix",
                     "driver_count", "grand_prix_order", "opponent_ai", "tyre_strategy", "message"
                 )}
-                result["opponent_ai_difficulty"] = difficulty_report
+                if difficulty_report is not None:
+                    result["opponent_ai_difficulty"] = difficulty_report
         except FileExistsError as error:
             return self._json(409, {"error": "season_already_published", "message": str(error)})
         except (UnicodeDecodeError, json.JSONDecodeError, TypeError, KeyError, ValueError) as error:
