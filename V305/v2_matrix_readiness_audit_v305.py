@@ -33,10 +33,10 @@ CIRCUIT_ALIASES = {
     "Spa-Francorchamps": "Belgique",
     "Abu Dhabi": "Abu Dhabi",
     "Canada": "Canada",
-    "Imola": "Italy – Imola",
-    "Monza": "Italy – Monza",
+    "Imola": "Imola",
+    "Monza": "Monza",
     "Bahrain": "Bahreïn",
-    "Silverstone": "Great Britain",
+    "Silverstone": "Silverstone",
 }
 
 
