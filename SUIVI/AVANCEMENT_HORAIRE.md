@@ -4167,3 +4167,12 @@ Le workflow dédié [V284/V285 — run 52306247397](https://github.com/arnorafte
 - Le rapport de difficulté est ajouté à la réponse uniquement lorsqu'une politique V288 a réellement été exécutée.
 - Sur le commit `148b4e407db58acdd500d213215426ad92564828`, CI V284 [run 52319029941](https://github.com/arnorafter/jeu-f1/actions/runs/52319029941) : **58 tests stratégie/régression + 5 tests API/UI réussis**, incluant le sélecteur V113 et le contrôle que facile/difficile changent effectivement les tours d'arrêt.
 - CI V86 [run 52319029781](https://github.com/arnorafter/jeu-f1/actions/runs/52319029781) encore en cours à l'heure de cet ajout ; la tentative antérieure sur df07 a échoué à cause du raccord V288 inconditionnel, corrigé ensuite dans 148b4e. Attendre la nouvelle régression avant validation finale.
+
+
+### Vérification finale V288 — toutes les CI requises vertes — 28 décembre 2026, 15h51
+
+- V284/V288 [run 52319029941](https://github.com/arnorafter/jeu-f1/actions/runs/52319029941), commit testé `148b4e407db58acdd500d213215426ad92564828` : **58 tests stratégie/régression + 5 tests API/UI réussis**.
+- V86 [run 52319029781](https://github.com/arnorafter/jeu-f1/actions/runs/52319029781), même commit : **555 tests réussis, 1 ignoré, 17 sous-tests réussis** ; audit GPS V198 terminé et artefact publié.
+- La première régression V86 df07 avait exposé le raccord V288 inconditionnel ; la correction conditionnelle de V111 est incluse dans le commit testé 148b4e et la régression complète passe désormais.
+- La livraison V288 et son sélecteur V113 sont donc testés par les deux workflows. Les commits de documentation postérieurs ne changent pas le code.
+- PR #165 reste ouverte en brouillon et signalée en conflit par GitHub ; ne pas fusionner ni rebaser automatiquement. Aucun déploiement.
