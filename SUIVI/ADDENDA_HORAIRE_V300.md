@@ -1,0 +1,35 @@
+# Addendum append-only — V300 — 28 décembre 2026
+
+Branche : `feature/v295-season-rain-integration` · PR #177 · base `feature/v294-rain-slick-physics`.
+
+## Banc de sensibilité isolé de l'intensité de pluie
+
+V300 ajoute `run_rain_sensitivity_v300`, un banc d'expérience qui exécute la même course live V101/V299 sur la timeline météo V292 avec plusieurs intensités de pluie explicitement fournies par l'appelant.
+
+Chaque scénario expose la couverture des 18 voitures et des tours, puis ventile entre tours RAIN et NONE :
+- usure moyenne par tour ;
+- consommation de carburant moyenne ;
+- delta physique pneus moyen ;
+- temps moyen au tour ;
+- gomme et carburant restants ;
+- temps final moyen et nombre d'arrêts.
+
+## Garde-fous
+
+- Statut explicite `EXPLORATORY_NOT_APPROVED`.
+- Les intensités de scénario (0,25 / 0,50 / 0,75 dans le test) sont uniquement des entrées expérimentales. Ce ne sont ni des valeurs par défaut, ni une recommandation, ni une calibration de production.
+- Aucun mapping `track_wetness` → `rain_intensity`, aucune intensité par défaut, aucun composé humide, aucun changement de coefficient V40/V41.
+- Aucun raccord automatique à V261, aucun changement de paramètres de production ou de règles sportives.
+- Le banc refuse les scénarios vides, dupliqués, non numériques, non finis ou hors bornes, ainsi qu'une grille autre que les 18 voitures.
+
+## CI
+
+- Nouveau module : `V300/rain_sensitivity_v300.py`.
+- Tests : `V300/test_rain_sensitivity_v300.py`.
+- Documentation : `V300/README_V300.md`.
+- Workflow ciblé : [run 52357674686](https://github.com/arnorafter/jeu-f1/actions/runs/52357674686), en cours au moment de ce relevé.
+- Régression générale : [run 52357683730](https://github.com/arnorafter/jeu-f1/actions/runs/52357683730), en attente au moment de ce relevé. Aucun résultat n'est présumé.
+
+Commits : module `0cfb307c`, tests `9d1540cf`, documentation `a4b16e3b`, CI ciblée `74b084af`, CI générale `8ef68cab`.
+
+Aucun pourcentage global supplémentaire n'est revendiqué avant validation CI et clôture des tâches de readiness. Aucun merge, rebase, déploiement, service externe, coût ou facturation.
