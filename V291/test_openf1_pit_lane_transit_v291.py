@@ -64,10 +64,14 @@ class OpenF1PitLaneTransitV291Tests(unittest.TestCase):
     def test_versioned_reference_keeps_16_transit_values_and_two_historical_gaps(self):
         records = load_pit_lane_transit_reference_v291()
         self.assertEqual(len(records), 18)
-        self.assertEqual(sum(row["status"] == "available" for row in records.values()), 16)
-        self.assertEqual(records["Hockenheim"]["status"], "unavailable")
-        self.assertEqual(records["Nürburgring"]["status"], "unavailable")
+        self.assertEqual(sum(row["status"] == "transit_available" for row in records.values()), 16)
+        self.assertEqual(sum(row["status"] == "total_only" for row in records.values()), 2)
+        self.assertEqual(records["Hockenheim"]["status"], "total_only")
+        self.assertEqual(records["Hockenheim"]["pit_lane_total_duration_s"], 21.106)
+        self.assertIsNone(records["Hockenheim"]["pit_lane_transit_s"])
+        self.assertEqual(records["Nürburgring"]["pit_lane_total_duration_s"], 22.700)
         self.assertEqual(records["Monza"]["pit_lane_transit_s"], 22.197)
+        self.assertEqual(records["Monza"]["pit_lane_total_duration_s"], 26.394)
         self.assertNotIn("pit_lane_loss_s", records["Monza"])
 
     def test_rejects_unknown_gp(self):
