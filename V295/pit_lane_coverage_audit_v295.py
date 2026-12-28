@@ -51,7 +51,7 @@ def audit_official_pit_lane_coverage_v295(
                 "aggregation": provenance.get("aggregation"),
                 "semantics": provenance.get("semantics"),
             })
-        except (ValueError, RuntimeError, OSError) as error:
+        except Exception as error:
             rows.append({
                 "gp": gp, "status": "unresolved", "pit_lane_transit_s": None,
                 "sample_count": 0, "years_requested": list(years),
