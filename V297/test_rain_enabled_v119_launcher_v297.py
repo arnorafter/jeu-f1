@@ -1,6 +1,7 @@
 import json
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 from V111.f1_web_service_v111 import validate_dashboard
@@ -25,7 +26,10 @@ class RainEnabledV119LaunchV297Tests(unittest.TestCase):
             observations.append((plan.gp, len(completed)))
             return plan
 
-        with tempfile.TemporaryDirectory() as folder:
+        with tempfile.TemporaryDirectory() as folder, patch(
+            "V297.rain_enabled_v119_launcher_v297.build_new_game_readiness_v118",
+            return_value={"ready_for_simulation": True, "missing_categories": [], "partial_categories": []},
+        ):
             target = Path(folder) / "season-v297.json"
             result = launch_rain_enabled_season_v297(
                 payload,
@@ -61,22 +65,47 @@ class RainEnabledV119LaunchV297Tests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             target = Path(folder) / "season.json"
             target.write_text('{"saved":"previous"}', encoding="utf-8")
-            with self.assertRaisesRegex(FileExistsError, "already exists"):
-                launch_rain_enabled_season_v297(
+            with patch("V297.rain_enabled_v119_launcher_v297.build_new_game_readiness_v118", side_effect=AssertionError("readiness must not run when target exists")):
+                with self.assertRaisesRegex(FileExistsError, "already exists"):
+                    launch_rain_enabled_season_v297(
                     payload, target,
                     rain_intensity_by_gp={gp: 0.5 for gp in OFFICIAL_GPS},
-                    rain_override=True,
-                )
+                        rain_override=True,
+                    )
             self.assertEqual(json.loads(target.read_text(encoding="utf-8")), {"saved": "previous"})
 
     def test_requires_explicit_intensity_and_does_not_publish_partial_season(self):
         payload = synthetic_complete_input()
         with tempfile.TemporaryDirectory() as folder:
             target = Path(folder) / "season.json"
-            with self.assertRaisesRegex(ValueError, "explicit rain intensity"):
-                launch_rain_enabled_season_v297(
-                    payload, target, rain_intensity_by_gp={}, rain_override=True
-                )
+            with patch(
+                "V297.rain_enabled_v119_launcher_v297.build_new_game_readiness_v118",
+                return_value={"ready_for_simulation": True, "missing_categories": [], "partial_categories": []},
+            ):
+                with self.assertRaisesRegex(ValueError, "explicit rain intensity"):
+                    launch_rain_enabled_season_v297(
+                        payload, target, rain_intensity_by_gp={}, rain_override=True
+                    )
+            self.assertFalse(target.exists())
+
+    def test_fails_closed_when_v118_readiness_is_not_satisfied(self):
+        payload = synthetic_complete_input()
+        with tempfile.TemporaryDirectory() as folder:
+            target = Path(folder) / "season.json"
+            with patch(
+                "V297.rain_enabled_v119_launcher_v297.build_new_game_readiness_v118",
+                return_value={
+                    "ready_for_simulation": False,
+                    "missing_categories": ["base_pace", "incident_policy"],
+                    "partial_categories": ["weather_safety_car"],
+                },
+            ):
+                with self.assertRaisesRegex(RuntimeError, "V118 readiness gate"):
+                    launch_rain_enabled_season_v297(
+                        payload, target,
+                        rain_intensity_by_gp={gp: 0.5 for gp in OFFICIAL_GPS},
+                        rain_override=True,
+                    )
             self.assertFalse(target.exists())
 
 
