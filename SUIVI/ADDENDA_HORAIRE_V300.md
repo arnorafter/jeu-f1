@@ -33,3 +33,11 @@ Chaque scénario expose la couverture des 18 voitures et des tours, puis ventile
 Commits : module `0cfb307c`, tests `9d1540cf`, documentation `a4b16e3b`, CI ciblée `74b084af`, CI générale `8ef68cab`.
 
 Aucun pourcentage global supplémentaire n'est revendiqué avant validation CI et clôture des tâches de readiness. Aucun merge, rebase, déploiement, service externe, coût ou facturation.
+
+
+### Résultat CI ciblée — V300 — 28 décembre 2026
+
+- Workflow V295/V296 [run 52357674686](https://github.com/arnorafter/jeu-f1/actions/runs/52357674686) : **success — 87 tests réussis et 15 sous-tests réussis**.
+- Les trois scénarios d'intensité sont exécutés sur 18 voitures et 4 tours ; les journaux physiques et classements sont complets pour chaque scénario.
+- Les contrôles de saisie (liste vide, doublons, booléen, NaN, hors bornes), grille incomplète et timeline non contiguë sont verts.
+- La régression générale V86 [run 52357683730](https://github.com/arnorafter/jeu-f1/actions/runs/52357683730) reste en cours. Aucun succès global n'est annoncé avant son achèvement.
