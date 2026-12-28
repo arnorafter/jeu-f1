@@ -96,6 +96,14 @@ class V119SeasonLauncherTests(unittest.TestCase):
                 launch_season_v119(payload, target)
             self.assertFalse(target.exists())
 
+    def test_rejects_non_object_payload_before_touching_destination(self):
+        for payload in (None, [], "season"):
+            with self.subTest(payload=payload), tempfile.TemporaryDirectory() as folder:
+                target = Path(folder) / "season.json"
+                with self.assertRaisesRegex(ValueError, "JSON object payload"):
+                    launch_season_v119(payload, target)
+                self.assertFalse(target.exists())
+
     def test_refuses_to_overwrite_an_existing_published_season(self):
         with tempfile.TemporaryDirectory() as folder:
             target = Path(folder) / "season.json"
