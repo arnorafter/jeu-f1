@@ -4357,3 +4357,17 @@ Le workflow dédié [V284/V285 — run 52306247397](https://github.com/arnorafte
 - Correction V296 : le test ne suppose plus un ordre de clés dans un objet JSON ; l'ordre officiel du calendrier reste contrôlé dans grand_prix_order. Le sérialiseur conserve aussi les clés d'insertion.
 - CI sur le HEAD 0d8fb7073963df6aeb53624a5a0da297de84e318 : pull_request V295/V296 [run 52345195890](https://github.com/arnorafter/jeu-f1/actions/runs/52345195890), success, **6 tests réussis en 1,42 s** ; non-régression V294 [run 52345195844](https://github.com/arnorafter/jeu-f1/actions/runs/52345195844), success.
 - PR #177 reste en brouillon, non fusionnée. V296 fournit un dashboard compatible V104 mais ne détourne pas automatiquement le parcours UI V119 : ce dernier raccord reste à réaliser. Aucun Q3, aucune règle sportive ou coefficient modifié, aucune fusion, dépense ou activation de facturation.
+
+
+## V297 — raccordement du lanceur pluie à la préparation V119 — 28 décembre 2026, 18h35 Europe/Paris
+
+- Création de V297/rain_enabled_v119_launcher_v297.py : préparation météo/températures via V293/V292, préparation réelle des 18 plans via prepare_season_plans_v119, exécution V295/V294 et publication atomique V296/V104.
+- La copie de prétraitement V293 reçoit un carburant technique provisoire uniquement si une charge manque ; cette valeur n'est jamais réinjectée dans le payload réel. V119 conserve donc son calcul tactique V282.
+- V295 reprend le callback entre GP de V103/V110 : il ne reçoit que les classifications déjà terminées et ne peut modifier que les slicks de départ et les plans d'arrêts. Le roster, la configuration physique, la Safety Car et les références historiques restent protégés.
+- Le contrôle de préparation V118 est appelé avant toute simulation. Si ready_for_simulation n'est pas explicitement true, V297 bloque le lancement et ne publie aucun fichier.
+- Intégration du travail parallèle déjà présent sur la branche de référence : onglet météo V105 et validation serveur V111 des métadonnées V296/V292. Le README V297 documente désormais les deux volets.
+- Tests ajoutés : lancement complet (18 GP, 18 pilotes, 6 équipes), carburant tactique, météo manquante complétée, callback observé sur les 18 manches, validation du JSON par V111, refus d'écrasement, intensité explicite et refus du gate V118.
+- Aucun Q3, aucune règle sportive ou coefficient validé modifié. Pas de pneus intermédiaires/pluie ni de stratégie automatique ajoutés. Aucun paiement, aucune activation de facturation.
+- La readiness réelle V118 demeure false à ce jour (notamment base_pace et incident_policy manquants, weather_safety_car partiel) : le test du parcours complet simule une approbation V118 uniquement pour vérifier l'orchestration. En production, la barrière reste fermée tant que les critères réels ne sont pas levés.
+- Le premier passage sur la branche de développement a validé 65 tests en 27,38 s (run 52350060918). La validation finale sur la branche réconciliée est déclenchée par le workflow combiné V295/V296/V297.
+- Une branche intégrée a été recréée depuis le HEAD avancé de la branche de référence bf10c14ccde1fad7c9570aa9adc7a09532743f21 afin de conserver les modifications parallèles V297 et V290. Les PRs antérieures basées sur des HEAD divergents ne sont pas à fusionner.
