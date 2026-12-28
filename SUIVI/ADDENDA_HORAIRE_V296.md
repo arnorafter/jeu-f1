@@ -41,3 +41,10 @@ Les tests GitHub Actions V295/V296 sont déclenchés par le commit du workflow. 
 - La non-régression V294 [run 52344982149](https://github.com/arnorafter/jeu-f1/actions/runs/52344982149) était encore en cours lors de ce relevé ; aucun résultat n'est présumé.
 - Le contrôle d'ordre a été corrigé dans le test seulement : le calendrier reste validé dans grand_prix_order, les clés d'un objet JSON ne portent pas d'ordre sémantique.
 - PR #177 reste en brouillon et non fusionnée. Aucune règle sportive, aucun coefficient, aucun chrono, aucune donnée historique et aucun parcours de lancement n'ont été remplacés.
+
+
+## Régression pluie V294 terminée — 28 décembre 2026, 18h15 Europe/Paris
+
+- GitHub Actions V294 pull_request [run 52344982149](https://github.com/arnorafter/jeu-f1/actions/runs/52344982149) : **success, 9 tests et 7 sous-cas réussis en 0,17 s**.
+- Les validations V295/V296 push et pull_request restent vertes : [52344967335](https://github.com/arnorafter/jeu-f1/actions/runs/52344967335) et [52344982072](https://github.com/arnorafter/jeu-f1/actions/runs/52344982072).
+- Aucune régression connue dans le périmètre V294/V295/V296 après le raccord du dashboard.
