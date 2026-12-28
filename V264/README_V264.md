@@ -107,3 +107,12 @@ Le manifeste V264 affiche désormais, pour chacun des 18 GP, l'évidence V291 (a
 **Cette intégration ne clôt pas les 18 champs `pit_lane_loss_s`.** Le transit brut n'est pas la perte nette face au temps qu'aurait pris le même segment sur la piste. V91 ajoute `pit_lane_loss_s` et `tyre_change_s` séparément (`total_loss = pit_lane_loss_s + tyre_change_s`) : substituer le transit ou le passage total au champ de perte nette compterait incorrectement une durée et fausserait le chrono. Les deux GP allemands ne disposent en outre pas de la séparation transit/immobilisation dans les rapports FIA utilisés.
 
 V264 conserve donc explicitement **18 occurrences non résolues** et n'injecte aucune valeur de substitution. Le détail V291 reste consultable par GP dans le manifeste, avec `usable_as_pit_lane_loss=false`. La clôture nécessite encore une mesure par circuit de la perte nette par rapport à la trajectoire normale, avec une méthode commune documentée et validée ; aucun paramètre sportif ou temps de changement de pneus n'est modifié.
+
+
+## V292/V293 — evidence de perte aux stands — 28 décembre 2026
+
+V292 calcule un diagnostic exploratoire à partir des tours d'entrée/sortie, de tours propres voisins et du temps immobilisé OpenF1 quand il existe. Les fenêtres Safety Car/VSC/drapeau rouge, arrêts anormalement longs et chronos aberrants sont écartés. Pour Hockenheim 2019 et Nürburgring 2020, Jolpica fournit les tours et temps de passage mais pas la durée immobilisée : seul un excès brut est conservé. Le résultat reste exploratoire, sans injection dans V91.
+
+V293 ajoute un recoupement indépendant sur 16 circuits présents au calendrier 2025. Il reprend, pour chaque arrêt vert comptabilisé, la perte publiée par tours moins la durée immobilisée de ce même arrêt, puis calcule la médiane des valeurs ajustées. Les 16 valeurs et leurs échantillons sont épinglés dans `V293/reference_lap_pit_loss_2025_v293.json`, avec le snapshot, l'artefact, le hash, les URLs par GP et la licence CC BY-NC-SA 4.0. Les échantillons vont de 6 à 37 arrêts ; Australie (6) et Zandvoort (8) sont à lire avec prudence.
+
+**État du contrat V264 : 16 candidats ajustés et 2 manches historiques sans séparation stationnaire ; 18 champs restent non approuvés et bloquants.** Aucun nombre n'est recopié dans `pit_lane_loss_s` : il faut encore valider la méthode et traiter les deux références historiques sans inventer leur temps immobilisé. V91 continue de séparer la perte de voie des stands et `tyre_change_s`.
