@@ -59,6 +59,19 @@ def _validate_driver_strategy(gp: str, driver: str, raw: Any, race_laps: int) ->
     return {"starting_compound": start, "pit_stops": normalized}
 
 
+def validate_driver_tyre_strategy_v284(
+    gp: str, driver: str, raw: Any, race_laps: int
+) -> dict[str, Any]:
+    """Public validation entry point for one explicit dry-race driver strategy."""
+    if gp not in OFFICIAL_GPS:
+        raise TyreStrategyBindingError(f"Unknown official Grand Prix: {gp}")
+    if not isinstance(driver, str) or not driver.strip():
+        raise TyreStrategyBindingError("Driver name must be explicit")
+    if type(race_laps) is not int or race_laps < 3:
+        raise TyreStrategyBindingError(f"{gp}: race_laps must be an integer of at least 3")
+    return _validate_driver_strategy(gp, driver, raw, race_laps)
+
+
 def bind_tyre_strategies_v284(
     payload: Any,
     player_team: str,
@@ -163,5 +176,5 @@ def bind_tyre_strategies_v284(
 
 
 __all__ = [
-    "VERSION", "TyreStrategyBindingError", "bind_tyre_strategies_v284",
+    "VERSION", "TyreStrategyBindingError", "validate_driver_tyre_strategy_v284", "bind_tyre_strategies_v284",
 ]
