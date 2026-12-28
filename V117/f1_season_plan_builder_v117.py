@@ -11,6 +11,7 @@ from f1_safety_car_season_v103 import GrandPrixPlanV103
 from f1_tyre_strategy_v94 import validate_dry_strategy_v94
 from V114.f1_new_game_setup_v114 import OFFICIAL_GPS
 from V123.f1_historical_race_reference_v123 import get_gp_reference_v123
+from V275.circuit_base_chrono_binding_v275 import bind_circuit_base_chrono_to_cars_v275, build_circuit_base_chrono_by_gp_v275
 from V116.f1_simplified_engine_inputs_v116 import (
     build_simplified_circuit_profile_v116, load_driver_profiles_v116,
 )
@@ -26,7 +27,7 @@ def _finite_number(value: Any, label: str, minimum: float = 0.0) -> float:
     return float(value)
 
 
-def _build_cars(payload: Any) -> tuple[RaceCarV91, ...]:
+def _build_cars(payload: Any, initial_base_lap_time_s: float) -> tuple[RaceCarV91, ...]:
     if not isinstance(payload, list) or len(payload) != 18:
         raise ValueError("V117 requires 18 explicit driver race inputs")
     profiles = load_driver_profiles_v116()
@@ -45,7 +46,6 @@ def _build_cars(payload: Any) -> tuple[RaceCarV91, ...]:
     cars = []
     for index, profile in enumerate(profiles, 1):
         item = inputs[profile.driver]
-        base = _finite_number(item.get("base_lap_time_s"), f"{profile.driver} base_lap_time_s", 1.0)
         fuel = _finite_number(item.get("initial_fuel_kg"), f"{profile.driver} initial_fuel_kg", 0.1)
         compound = item.get("starting_compound")
         if compound not in ("Soft", "Medium", "Hard"):
@@ -60,7 +60,7 @@ def _build_cars(payload: Any) -> tuple[RaceCarV91, ...]:
             f"{profile.driver} pace_variation_s",
         )
         cars.append(RaceCarV91(
-            f"CAR-{index:02d}", profile, base, fuel, compound,
+            f"CAR-{index:02d}", profile, initial_base_lap_time_s, fuel, compound,
             crew_skill=crew, pace_variation_s=variation,
         ))
     return tuple(cars)
@@ -98,7 +98,7 @@ def _rounds_with_v273_seeds(payload: dict[str, Any], rounds: list[Any]) -> list[
     return normalized
 
 
-def _build_round(gp: str, cars: tuple[RaceCarV91, ...], item: Any) -> GrandPrixPlanV103:
+def _build_round(gp: str, cars: tuple[RaceCarV91, ...], item: Any, base_chrono_s: float) -> GrandPrixPlanV103:
     if not isinstance(item, dict) or item.get("gp") != gp:
         raise ValueError(f"V117 round order mismatch; expected {gp!r}")
     laps = item["race_laps"] if "race_laps" in item else get_official_race_distance_v272(gp)["race_laps"]
@@ -147,20 +147,22 @@ def _build_round(gp: str, cars: tuple[RaceCarV91, ...], item: Any) -> GrandPrixP
         pit_plans=tuple(pit_plans),
         seed=seed,
     )
-    validate_dry_strategy_v94(cars, config)
-    return GrandPrixPlanV103(gp, cars, config, sc_plan, get_gp_reference_v123(gp))
+    round_cars = bind_circuit_base_chrono_to_cars_v275(cars, gp, base_chrono_s)
+    validate_dry_strategy_v94(round_cars, config)
+    return GrandPrixPlanV103(gp, round_cars, config, sc_plan, get_gp_reference_v123(gp))
 
 
 def build_season_plans_v117(payload: Any) -> tuple[GrandPrixPlanV103, ...]:
     """Build all 18 V103 plans from explicit race inputs and V273 technical seeds."""
     if not isinstance(payload, dict) or payload.get("schema_version") != 1:
         raise ValueError("V117 unsupported season input schema")
-    cars = _build_cars(payload.get("drivers"))
+    base_chronos = build_circuit_base_chrono_by_gp_v275()
+    cars = _build_cars(payload.get("drivers"), base_chronos[OFFICIAL_GPS[0]])
     rounds = payload.get("rounds")
     if not isinstance(rounds, list) or len(rounds) != 18:
         raise ValueError("V117 requires 18 explicit Grand Prix configurations")
     rounds = _rounds_with_v273_seeds(payload, rounds)
-    plans = tuple(_build_round(gp, cars, item) for gp, item in zip(OFFICIAL_GPS, rounds))
+    plans = tuple(_build_round(gp, cars, item, base_chronos[gp]) for gp, item in zip(OFFICIAL_GPS, rounds))
     if tuple(plan.gp for plan in plans) != OFFICIAL_GPS:
         raise ValueError("V117 season calendar does not match the validated 18-GP order")
     return plans

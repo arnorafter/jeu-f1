@@ -6,6 +6,9 @@ from f1_safety_car_season_v103 import run_safety_car_season_v103
 from f1_season_runner_v110 import run_and_publish_season_v110
 from f1_simplified_engine_inputs_v116 import load_driver_profiles_v116
 from f1_season_plan_builder_v117 import build_season_plans_v117
+from V92.f1_vehicle_potential_v92 import prepare_grid_v92
+from V120.f1_car_potential_generator_v120 import calculate_team_gp_car_potential_v120
+from V275.circuit_base_chrono_binding_v275 import build_circuit_base_chrono_by_gp_v275
 from fixtures_v117 import synthetic_complete_input
 
 
@@ -64,6 +67,22 @@ class V117SeasonPlanBuilderTests(unittest.TestCase):
         payload["rounds"][0].pop("seed")
         with self.assertRaisesRegex(ValueError, "provide season_name"):
             build_season_plans_v117(payload)
+
+    def test_uses_each_circuits_neutral_v132_chrono_and_leaves_v120_to_v92(self):
+        payload = synthetic_complete_input()
+        for driver in payload["drivers"]:
+            driver.pop("base_lap_time_s", None)
+        plans = build_season_plans_v117(payload)
+        chronos = build_circuit_base_chrono_by_gp_v275()
+        self.assertEqual(tuple(plan.gp for plan in plans), tuple(chronos))
+        self.assertEqual(len(plans), 18)
+        for plan in plans:
+            self.assertTrue(all(abs(car.base_lap_time_s - chronos[plan.gp]) < 1e-10 for car in plan.cars))
+            prepared = prepare_grid_v92(plan.cars, plan.gp)
+            for car in prepared.cars:
+                gain = calculate_team_gp_car_potential_v120(car.profile.team, plan.gp)["car_gain_s_per_lap"]
+                self.assertAlmostEqual(car.base_lap_time_s, chronos[plan.gp] - gain, places=9)
+        self.assertNotEqual(chronos["Hockenheim"], chronos["Nürburgring"])
 
     def test_rejects_missing_driver_inputs(self):
         payload = synthetic_complete_input()

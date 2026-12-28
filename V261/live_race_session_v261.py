@@ -11,6 +11,7 @@ from threading import Event, RLock, Thread
 from typing import Any, Mapping
 from uuid import uuid4
 
+from V92.f1_vehicle_potential_v92 import prepare_grid_v92
 from f1_event_driven_race_engine_v101 import (
     ENGINE_MODES, SLICK_COMPOUNDS, simulate_event_driven_race_v101,
 )
@@ -183,7 +184,8 @@ def start_live_race_v261(payload: Mapping[str, Any], gp: str, player_driver: str
     plan = next((item for item in plans if item.gp == gp), None)
     if plan is None:
         raise ValueError("The selected Grand Prix is not in the official calendar")
-    player_car = next((car for car in plan.cars if car.profile.driver == player_driver), None)
+    prepared_grid = prepare_grid_v92(plan.cars, gp)
+    player_car = next((car for car in prepared_grid.cars if car.profile.driver == player_driver), None)
     if player_car is None:
         raise ValueError("The selected player driver is not in this race")
     with _SESSIONS_LOCK:
@@ -224,7 +226,7 @@ def start_live_race_v261(payload: Mapping[str, Any], gp: str, player_driver: str
 
     def run():
         try:
-            result = simulate_event_driven_race_v101(plan.cars, plan.config,
+            result = simulate_event_driven_race_v101(prepared_grid.cars, plan.config,
                                                       lap_control_source=lap_control)
             with session.lock:
                 session.final_classification = [_standing(row) for row in result.final_standings]
@@ -248,6 +250,7 @@ def start_live_race_v261(payload: Mapping[str, Any], gp: str, player_driver: str
     session.thread.start()
     return {"session_id": sid, "gp": gp, "player_driver": player_driver,
             "race_laps": plan.config.race_laps, "status": "starting",
+            "vehicle_potential_applied": True, "vehicle_potential_source": "V92/V120",
             "message": "Grand Prix lancé sur le moteur de course réel."}
 
 
