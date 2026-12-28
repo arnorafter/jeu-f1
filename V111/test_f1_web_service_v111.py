@@ -604,7 +604,7 @@ class V111WebServiceTests(unittest.TestCase):
         editor_params = [item[0] for item in json.loads(params_match.group(1))]
         self.assertEqual(editor_params, list(PARAMETER_ORDER))
 
-        self.assertEqual(html.count('const key="f1-manager-new-game-draft-v1"'), 3)
+        self.assertEqual(html.count('const key="f1-manager-new-game-draft-v1"'), 2)
         self.assertIn("player_team:team", html)
         self.assertIn("saved.player_setups_by_gp=payload()", html)
         self.assertIn("saved.player_setup_draft=draftInputs", html)
