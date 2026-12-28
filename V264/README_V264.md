@@ -39,3 +39,7 @@ Le référentiel V115 fournit une longueur géométrique pour chacun des 18 circ
 ### Valeurs géométriques affichées — intégration V115
 
 Le manifeste joint maintenant à chaque GP la longueur du tour provenant du profil V115 validé. L'écran Nouvelle partie affiche cette valeur en km et précise qu'elle ne constitue pas une distance de course. Les autres champs restent sans valeur lorsqu'aucune source approuvée ne les fournit. Le raccordement ne modifie pas le payload V117 et ne débloque pas la simulation.
+
+## V274 — Safety Car facultative en l'absence de déploiement
+
+Le contrat V117 accepte explicitement `safety_car: null` lorsqu'aucun incident ne déclenche la Safety Car. V264 ne doit donc pas compter ces 18 valeurs nulles possibles comme des données obligatoires manquantes. Le manifeste les classe désormais `optional_no_deployment`, sans fournir d'horaire ni d'incident fictif. Lorsqu'un déploiement existe, les tours restent soumis à une politique dynamique validée. Le total passe de 198 à 180 occurrences réellement non résolues. Cette correction ne rend pas la saison prête à simuler.

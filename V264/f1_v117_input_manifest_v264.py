@@ -88,9 +88,9 @@ _ROUND_FIELDS = (
         "detail": "Les arrêts doivent respecter l'utilisation d'au moins deux types de pneus slick par pilote ; aucune stratégie complète par GP n'est encore produite.",
     },
     {
-        "key": "safety_car", "label": "Incidents et Safety Car",
-        "status": "requires_dynamic_policy", "source": "Contrat dynamique V127/V128",
-        "detail": "La production doit utiliser une source d'incidents et une politique Safety Car dynamique ; une grille d'horaires préprogrammés ne doit pas servir de substitut.",
+        "key": "safety_car", "label": "Déploiement éventuel de la Safety Car",
+        "status": "optional_no_deployment", "source": "Contrat V117/V98 — safety_car accepte explicitement null",
+        "detail": "Aucun déploiement n'est requis si aucun incident ne déclenche la Safety Car : V117 accepte safety_car=null. Si un déploiement est fourni, ses tours doivent provenir d'une politique d'incidents dynamique ; aucun horaire fixe n'est inventé.",
     },
 )
 
@@ -128,7 +128,7 @@ def build_v117_input_manifest_v264() -> dict[str, Any]:
     )
     unresolved = sum(
         count for status, count in counts.items()
-        if status not in ("available", "auto_assignable")
+        if status not in ("available", "auto_assignable", "optional_no_deployment")
     )
     return {
         "schema_version": 1,

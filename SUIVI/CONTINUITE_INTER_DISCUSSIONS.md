@@ -1628,3 +1628,14 @@ La route `POST /api/new-game/run-season` valide désormais le type du payload JS
 - Aucun test local n'est revendiqué via le connecteur. La CI du nouveau commit doit confirmer le résultat.
 - Aucun paramètre sportif, coefficient, chrono, pneu, nombre de tours, calendrier ou qualification modifié ; 18 GP conservés, Q1/Q2 uniquement, aucune Q3. Aucun merge, déploiement, paiement ou facturation.
 - Avancement global inchangé : ce test ferme un trou de couverture d'intégration, mais ne résout pas les sources approuvées encore absentes du manifeste V264 (198 instances).
+
+
+## Relevé horaire — 28 décembre 2026, 10h45 (Europe/Paris) — réduction du manifeste V264 (V274)
+
+- État initial vérifié : branche `fix/v119-auto-bind-player-setups` à `8c58ab228b8a59ad0f8b70dca9c06ea6aba88710`, `main` à `20e4bea032460cbec406626485384d8cc1ffd01d`. Le workflow V86 run `52274611146` sur la tête initiale est terminé `success`.
+- Analyse de contrat : V117 accepte explicitement `safety_car=None` pour une manche sans déploiement. Le manifeste V264 classait pourtant ce champ comme bloquant sur les 18 GP. Ces 18 occurrences n'étaient donc pas des entrées obligatoires manquantes.
+- Correction V274 : le champ devient `optional_no_deployment`, exclu du décompte des entrées non résolues. Une Safety Car effectivement déclenchée reste soumise à une politique dynamique ; aucun incident, tour de déploiement ou horaire fixe n'est inventé.
+- Nouveau total vérifiable : 180 occurrences non résolues au lieu de 198, soit 18 de moins. Tests V264 renforcés pour vérifier le statut facultatif et le nouveau total.
+- Les autres 180 occurrences restent bloquantes : 90 champs pilote (chrono de base, carburant course, pneu de départ, compétence des stands, variation de rythme) et 90 champs GP (nombre de tours, températures, perte voie des stands, stratégie d'arrêts/compounds). Aucun statut n'est abaissé sans source approuvée.
+- Aucun changement des règles sportives, des coefficients, du calendrier de 18 GP, des notes, des chronos de production ou des qualifications Q1/Q2 ; aucune Q3. Pas de merge, pas de déploiement, aucune dépense.
+- Les tests locaux ne sont pas exécutés via le connecteur. La CI du commit V274 doit confirmer la correction avant validation finale.

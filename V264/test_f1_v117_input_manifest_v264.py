@@ -14,7 +14,8 @@ class V117InputManifestV264Tests(unittest.TestCase):
         self.assertFalse(manifest["ready_for_simulation"])
         self.assertFalse(manifest["simulation_started"])
         self.assertEqual(manifest["generation_policy"], "explicit_sources_only_no_unapproved_defaults")
-        self.assertEqual(manifest["unresolved_field_instances"], 198)
+        self.assertEqual(manifest["unresolved_field_instances"], 180)
+        self.assertEqual(manifest["status_counts"]["optional_no_deployment"], 18)
         for driver in manifest["drivers"]:
             self.assertEqual(len(driver["fields"]), 6)
             self.assertTrue(driver["driver"])
@@ -53,11 +54,13 @@ class V117InputManifestV264Tests(unittest.TestCase):
         seed_field = next(field for field in manifest["round_fields"] if field["key"] == "seed")
         self.assertEqual(seed_field["status"], "auto_assignable")
 
-    def test_safety_car_requires_dynamic_policy_not_a_fixed_schedule(self):
+    def test_safety_car_is_optional_when_no_deployment_occurs(self):
         manifest = build_v117_input_manifest_v264()
         field = next(item for item in manifest["round_fields"] if item["key"] == "safety_car")
-        self.assertEqual(field["status"], "requires_dynamic_policy")
-        self.assertIn("dynamique", field["detail"])
+        self.assertEqual(field["status"], "optional_no_deployment")
+        self.assertIn("accepte explicitement null", field["source"])
+        self.assertIn("politique d'incidents dynamique", field["detail"])
+        self.assertEqual(manifest["unresolved_field_instances"], 180)
 
 
 if __name__ == "__main__":
