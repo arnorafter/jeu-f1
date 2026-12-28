@@ -1,0 +1,198 @@
+{
+  "reference_version": "V293",
+  "source": "Reference Lap 2025 event pages",
+  "source_strategy_url": "https://www.referencelap.racing/seasons/2025/strategy",
+  "source_snapshot": "20261207T183349Z",
+  "source_license": "CC BY-NC-SA 4.0; non-commercial use",
+  "collection_run_id": 52346756146,
+  "artifact_id": 18072221423,
+  "artifact_sha256": "0de6152db837886579aff59128e32dd0f8a6780be2b002223ba95605ff5ea8fc",
+  "approved_for_v91": false,
+  "definition": "For each counted green stop, subtract that same stop's stationary duration from the published laps-based lane loss; take the median of adjusted per-stop values. This separates the engine's tyre-change term from the net pit-lane loss candidate.",
+  "records": [
+    {
+      "gp": "Australia",
+      "season_year": 2025,
+      "round": 1,
+      "counted_green_stop_count": 6,
+      "stationary_available_count": 6,
+      "median_lane_loss_including_stationary_s": 28.9,
+      "median_pit_lane_loss_excluding_stationary_s": 25.4,
+      "source_url": "https://www.referencelap.racing/seasons/2025/events/1",
+      "status": "low_sample_candidate"
+    },
+    {
+      "gp": "Chine",
+      "season_year": 2025,
+      "round": 2,
+      "counted_green_stop_count": 23,
+      "stationary_available_count": 22,
+      "median_lane_loss_including_stationary_s": 22,
+      "median_pit_lane_loss_excluding_stationary_s": 19.65,
+      "source_url": "https://www.referencelap.racing/seasons/2025/events/2",
+      "status": "candidate_crosscheck"
+    },
+    {
+      "gp": "Japon",
+      "season_year": 2025,
+      "round": 3,
+      "counted_green_stop_count": 21,
+      "stationary_available_count": 21,
+      "median_lane_loss_including_stationary_s": 22.8,
+      "median_pit_lane_loss_excluding_stationary_s": 19.9,
+      "source_url": "https://www.referencelap.racing/seasons/2025/events/3",
+      "status": "candidate_crosscheck"
+    },
+    {
+      "gp": "Bahreïn",
+      "season_year": 2025,
+      "round": 4,
+      "counted_green_stop_count": 27,
+      "stationary_available_count": 25,
+      "median_lane_loss_including_stationary_s": 22.4,
+      "median_pit_lane_loss_excluding_stationary_s": 19.5,
+      "source_url": "https://www.referencelap.racing/seasons/2025/events/4",
+      "status": "candidate_crosscheck"
+    },
+    {
+      "gp": "Imola",
+      "season_year": 2025,
+      "round": 7,
+      "counted_green_stop_count": 10,
+      "stationary_available_count": 10,
+      "median_lane_loss_including_stationary_s": 28.35,
+      "median_pit_lane_loss_excluding_stationary_s": 25,
+      "source_url": "https://www.referencelap.racing/seasons/2025/events/7",
+      "status": "candidate_crosscheck"
+    },
+    {
+      "gp": "Espagne",
+      "season_year": 2025,
+      "round": 9,
+      "counted_green_stop_count": 37,
+      "stationary_available_count": 37,
+      "median_lane_loss_including_stationary_s": 21.5,
+      "median_pit_lane_loss_excluding_stationary_s": 19.1,
+      "source_url": "https://www.referencelap.racing/seasons/2025/events/9",
+      "status": "candidate_crosscheck"
+    },
+    {
+      "gp": "Canada",
+      "season_year": 2025,
+      "round": 10,
+      "counted_green_stop_count": 28,
+      "stationary_available_count": 28,
+      "median_lane_loss_including_stationary_s": 19.35,
+      "median_pit_lane_loss_excluding_stationary_s": 16.85,
+      "source_url": "https://www.referencelap.racing/seasons/2025/events/10",
+      "status": "candidate_crosscheck"
+    },
+    {
+      "gp": "Autriche",
+      "season_year": 2025,
+      "round": 11,
+      "counted_green_stop_count": 29,
+      "stationary_available_count": 29,
+      "median_lane_loss_including_stationary_s": 20.4,
+      "median_pit_lane_loss_excluding_stationary_s": 17.7,
+      "source_url": "https://www.referencelap.racing/seasons/2025/events/11",
+      "status": "candidate_crosscheck"
+    },
+    {
+      "gp": "Silverstone",
+      "season_year": 2025,
+      "round": 12,
+      "counted_green_stop_count": 27,
+      "stationary_available_count": 21,
+      "median_lane_loss_including_stationary_s": 22.8,
+      "median_pit_lane_loss_excluding_stationary_s": 19.7,
+      "source_url": "https://www.referencelap.racing/seasons/2025/events/12",
+      "status": "candidate_crosscheck"
+    },
+    {
+      "gp": "Belgique",
+      "season_year": 2025,
+      "round": 13,
+      "counted_green_stop_count": 26,
+      "stationary_available_count": 26,
+      "median_lane_loss_including_stationary_s": 17.5,
+      "median_pit_lane_loss_excluding_stationary_s": 15,
+      "source_url": "https://www.referencelap.racing/seasons/2025/events/13",
+      "status": "candidate_crosscheck"
+    },
+    {
+      "gp": "Zandvoort",
+      "season_year": 2025,
+      "round": 15,
+      "counted_green_stop_count": 8,
+      "stationary_available_count": 8,
+      "median_lane_loss_including_stationary_s": 18.05,
+      "median_pit_lane_loss_excluding_stationary_s": 15.4,
+      "source_url": "https://www.referencelap.racing/seasons/2025/events/15",
+      "status": "candidate_crosscheck"
+    },
+    {
+      "gp": "Monza",
+      "season_year": 2025,
+      "round": 16,
+      "counted_green_stop_count": 18,
+      "stationary_available_count": 18,
+      "median_lane_loss_including_stationary_s": 25,
+      "median_pit_lane_loss_excluding_stationary_s": 22.35,
+      "source_url": "https://www.referencelap.racing/seasons/2025/events/16",
+      "status": "candidate_crosscheck"
+    },
+    {
+      "gp": "États-Unis",
+      "season_year": 2025,
+      "round": 19,
+      "counted_green_stop_count": 20,
+      "stationary_available_count": 20,
+      "median_lane_loss_including_stationary_s": 20.6,
+      "median_pit_lane_loss_excluding_stationary_s": 17.4,
+      "source_url": "https://www.referencelap.racing/seasons/2025/events/19",
+      "status": "candidate_crosscheck"
+    },
+    {
+      "gp": "Mexico",
+      "season_year": 2025,
+      "round": 20,
+      "counted_green_stop_count": 22,
+      "stationary_available_count": 22,
+      "median_lane_loss_including_stationary_s": 21.45,
+      "median_pit_lane_loss_excluding_stationary_s": 18.55,
+      "source_url": "https://www.referencelap.racing/seasons/2025/events/20",
+      "status": "candidate_crosscheck"
+    },
+    {
+      "gp": "Brazil",
+      "season_year": 2025,
+      "round": 21,
+      "counted_green_stop_count": 29,
+      "stationary_available_count": 28,
+      "median_lane_loss_including_stationary_s": 21.1,
+      "median_pit_lane_loss_excluding_stationary_s": 18.65,
+      "source_url": "https://www.referencelap.racing/seasons/2025/events/21",
+      "status": "candidate_crosscheck"
+    },
+    {
+      "gp": "Abu Dhabi",
+      "season_year": 2025,
+      "round": 24,
+      "counted_green_stop_count": 26,
+      "stationary_available_count": 25,
+      "median_lane_loss_including_stationary_s": 22.35,
+      "median_pit_lane_loss_excluding_stationary_s": 19.4,
+      "source_url": "https://www.referencelap.racing/seasons/2025/events/24",
+      "status": "candidate_crosscheck"
+    }
+  ],
+  "limitations": [
+    "Only 16 game circuits ran in the 2025 F1 season; Hockenheim and Nürburgring are absent.",
+    "Third-party timing analysis, not an official FIA calibration.",
+    "Australia has only six counted green stops; its estimate is low confidence.",
+    "Zandvoort has eight counted green stops; its estimate is also read with caution.",
+    "Stationary timing is missing for some stops; those stops are excluded from the adjusted median.",
+    "No candidate is automatically bound to V91 pit_lane_loss_s."
+  ]
+}
