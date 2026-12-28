@@ -1511,3 +1511,10 @@ Le premier V86 a révélé une assertion obsolète dans le test HTTP du manifest
 - Le commit `80ba160ea762e3c696b50173dedddcfc31bf2f39` porte les workflows PR V86, V225, V235 et V236 au statut `success`.
 - Un test additionnel a été publié au commit `9705fd69cb561305d59b941fed823539f5624bf5` pour garantir que `0`, `0.0`, `None` et `False` fournis explicitement restent inchangés. Le résultat CI de ce nouveau commit est en attente ; ne pas assimiler les succès du commit précédent à une validation de cette extension.
 - `main` reste à `20e4bea032460cbec406626485384d8cc1ffd01d`. La branche V274 est 16 commits en avance et sans retard. PR #172 demeure ouverte et non fusionnée. Aucun déploiement, paiement ou changement de facturation.
+
+
+## Validation CI V274 confirmée — 28 décembre 2026 — 12h55 Europe/Paris
+
+Les quatre workflows déclenchés sur le commit de code `9705fd69cb561305d59b941fed823539f5624bf5` sont terminés avec succès : V86 run 52280343134, V225 run 52280343122, V235 run 52280343155 et V236 run 52280343123. Le test supplémentaire de préservation des valeurs explicitement fournies (0, 0.0, None, False) est donc couvert par ces suites sur ce SHA. La tête documentaire de la branche est `ad52e8525c4b214954ff63799390bd942e57ae00` ; aucun run par SHA n'a été retourné pour cette tête, et les succès ne sont pas extrapolés à ce commit documentaire.
+
+La comparaison distante confirme 18 commits d'avance et 0 de retard face à main (`20e4bea032460cbec406626485384d8cc1ffd01d`). PR #172 reste ouverte. Le worktree local n'est pas accessible via l'API GitHub. Étape suivante : audit strict des sept champs V227 et recherche de leur correspondance dans les règles et versions validées vers V161. Tant que la source de correspondance n'est pas retrouvée, aucun champ supplémentaire ne sera auto-rempli et aucun paramètre ne sera inventé. Q1/Q2 uniquement ; aucun Q3. Aucun déploiement, paiement ou changement de facturation.
