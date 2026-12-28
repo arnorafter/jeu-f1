@@ -1,42 +1,25 @@
 # V290 — météo historique réelle des 18 GP
 
-V290 ajoute un fournisseur de météo de course historique fondé sur FastF1.
-Il extrait exclusivement la session de course (R) de l'année de référence
-déjà conservée dans V272.
+V290 construit un référentiel météo exclusivement à partir des données de la session Race. Pour les éditions 2023+, la source primaire est l'API publique OpenF1. Les températures sont calculées par médiane des relevés finis air/piste de la course, avec provenance, année, nombre d'échantillons et URL.
 
-- air_temp_c : médiane des relevés AirTemp valides.
-- track_temp_c : médiane des relevés TrackTemp appariés.
-- sample_count, season_year, session, source_url et aggregation assurent la traçabilité.
+Pour les deux références antérieures à 2023, les valeurs viennent des rapports officiels de course :
+- Hockenheim 2019 : air 22 °C et piste 28 °C au départ de la course, rapport officiel Pirelli : https://press.pirelli.com/2019-german-grand-prix---race/
+- Nürburgring / Eifel 2020 : air 8 °C et piste 17 °C, récapitulatif officiel Haas de la course : https://www.haasf1team.com/news/race-recap-eifel-grand-prix
 
-Aucune donnée d'essais ou de qualification n'est utilisée. Les valeurs
-manquantes, hors plage ou non finies sont écartées. Si aucune paire valide
-ne subsiste, l'import échoue explicitement, sans valeur par défaut.
+Aucune donnée d'essais ou de qualification n'est utilisée. Les valeurs absentes, non finies ou hors plage ne sont pas remplacées par une estimation. Le mapping comprend les 18 GP et garde les deux courses allemandes distinctes.
 
-Circuits allemands : Hockenheim utilise le Grand Prix d'Allemagne 2019 ;
-Nürburgring utilise le Grand Prix de l'Eifel 2020.
+## Collecte réelle du 28 décembre 2026
 
-Utilisation : load_race_weather_v290(gp) pour un GP ;
-build_race_weather_reference_v290() exige les 18 GP exacts et échoue
-si une seule session est indisponible.
+Le premier essai FastF1 3.10.0 puis 3.8.3 a échoué car les endpoints Live Timing de F1 ne fournissaient pas la météo au runner (échecs d'authentification / réponses indisponibles). La source OpenF1 a ensuite fourni 14 GP réels sur 18 lors du run [52333355927](https://github.com/arnorafter/jeu-f1/actions/runs/52333355927). L'artefact a été téléchargé et contrôlé : les 14 lignes contiennent des observations OpenF1 réelles, avec médianes et nombres d'échantillons ; les échecs restants étaient Canada (filtre de lieu trop strict), Chine (HTTP 429), Hockenheim et Nürburgring (ancien fallback FastF1 inaccessible).
 
-Tests : python -m pytest -q V290/test_race_weather_reference_v290.py
+Le correctif courant :
+- interroge l'index des sessions Race par année puis normalise les accents et le lieu pour retrouver exactement le GP (notamment Montréal) ;
+- réessaie les réponses HTTP 429 avec temporisation bornée ;
+- utilise les deux rapports officiels ci-dessus pour Hockenheim 2019 et Nürburgring 2020 ;
+- conserve un artefact JSON par GP, succès et erreurs, et fait échouer le job si la couverture n'est pas complète.
 
-La disponibilité réelle des 18 sessions et leur complétude doivent être
-confirmées par l'exécution CI. V290 ne débloque pas encore les pertes pit lane.
+Les tests du fournisseur sont unitaires/mokés ; seule la nouvelle exécution réseau peut confirmer les dernières corrections. V264 ne doit être réduit qu'après lecture de l'artefact et intégration des valeurs dans le manifeste et le parcours V118/V119.
 
+Tests : `python -m pytest -q V290/test_race_weather_reference_v290.py`
 
-## Résultat de collecte réelle — 28 décembre 2026
-
-Le workflow [run 52325994524](https://github.com/arnorafter/jeu-f1/actions/runs/52325994524) a bien exécuté le collecteur, mais l'artefact `v290-real-race-weather-collection` prouve **0/18 session météo chargée** : les 18 sessions retournent `DataNotLoadedError: The data you are trying to access has not been loaded yet` après `Session.load`. Il ne s'agit pas d'une collecte réussie. Le statut GitHub success de ce premier workflow signifiait seulement que le script avait produit et téléversé son rapport, pas que les données existaient.
-
-Le problème public FastF1 [issue #978](https://github.com/theOehrly/Fast-F1/issues/978), signalé en octobre 2026 et toujours visible le 28 décembre, rapporte des réponses HTTP 401 de l'archive livetiming.formula1.com et l'absence de couverture du miroir pour de nombreuses saisons. La documentation FastF1 confirme que la météo est issue du flux Live Timing. OpenF1 propose une API météo historique gratuite depuis 2023 seulement : elle peut aider certains GP récents, mais ne couvre pas les références 2019/2020 Hockenheim et Nürburgring. Sources : https://github.com/theOehrly/Fast-F1/issues/978 ; https://openf1.org/ ; https://openf1.org/docs/.
-
-Correctif de qualité CI : le collecteur échoue désormais avec un code de sortie non nul si une seule session est manquante, tout en conservant l'artefact JSON grâce au step `if: always()`. Ainsi un run rouge signalera réellement l'indisponibilité des données, au lieu de confondre production d'un rapport et extraction complète. Les 36 champs météo restent non résolus dans V264 jusqu'à l'obtention de 18 paires de valeurs sourcées et intégrées.
-
-## V290-B — fournisseur OpenF1 et repli historique
-
-Le fournisseur privilégie désormais l'API météo publique OpenF1 pour les éditions de référence 2023 et ultérieures. Il sélectionne explicitement la session Race par année, pays et lieu, puis calcule les médianes à partir des paires `air_temperature` / `track_temperature`. Les observations de toutes les autres sessions (essais et qualifications) sont exclues.
-
-Les références antérieures à 2023 (Hockenheim 2019 et Nürburgring 2020) restent sur FastF1, sans valeur de substitution. La première collecte FastF1 3.10.0 a échoué pour les 18 GP : les logs indiquent des échecs d'authentification aux endpoints F1. Le client a été épinglé à 3.8.3, mais cette version échoue aussi à charger la météo depuis le runner. Les deux GP allemands restent donc non résolus tant qu'une source historique accessible n'est pas trouvée.
-
-Les tests du fournisseur OpenF1 sont mockés pour vérifier les requêtes, le choix Race, les champs appariés et le refus explicite de la couverture antérieure à 2023. Ils ne prouvent pas à eux seuls la disponibilité réseau réelle ; seul l'artefact de collecte peut le faire.
+V290 ne résout pas les 18 pertes de temps pit lane, qui restent distinctes du changement de pneus et font l'objet de V291.
