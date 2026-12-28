@@ -4240,3 +4240,15 @@ Le workflow dédié [V284/V285 — run 52306247397](https://github.com/arnorafte
 - CI ciblée V284/V288/V289 sur le même commit : [run 52325506294](https://github.com/arnorafter/jeu-f1/actions/runs/52325506294) réussie. La CI code/test précédente b0a99a9 a passé 64 tests ciblés + 5 API/UI et 570 tests complets + 1 ignoré + 25 sous-tests.
 - Le HEAD de branche `d170ead30cde4ddf5b0310e4137dcbadcd42cf42` ne contient que les fichiers de suivi/continuité et le texte de PR depuis le commit de code/test vert ; aucune modification de code non testée.
 - PR #165 reste ouverte, en brouillon et en conflit GitHub (`mergeable_state=dirty`). Aucun merge, rebase ni déploiement.
+
+
+## Validation CI V290 — 28 décembre 2026 — 16:28 (Europe/Paris)
+
+**Livraison technique confirmée :** V290 vérifie désormais d'abord que la clé OpenF1 désigne exactement une session `Race`, puis agrège les températures air/piste à partir des seuls échantillons finis et appariés. V119 transmet le fournisseur jusqu'à la configuration V91. Les températures déjà saisies ne sont jamais remplacées.
+
+- Régression intégrée V86 [run 52325792529](https://github.com/arnorafter/jeu-f1/actions/runs/52325792529) : **572 tests réussis, 1 ignoré, 25 sous-tests réussis**.
+- CI isolée V290 [run 52326031231](https://github.com/arnorafter/jeu-f1/actions/runs/52326031231) : **7 tests réussis, 8 sous-tests réussis**.
+- Le premier lancement de la CI isolée a échoué faute d'installation de `pytest` ; le workflow a été corrigé et le run suivant est vert. Un premier run V86 lancé entre le module et ses tests complets a également échoué sur un faux décalage de test ; le run V86 final sur le code complet est vert.
+- PR #165 reste ouverte, en brouillon et non fusionnable. Dernière tête de branche après ajout de la CI ciblée : `768fcabfaa006c72b5abd0dcb5ff56ebe84d9762`.
+
+**Avancement global conservé : 76 % · delta : +0 point.** Le raccord météo est conditionnel et n'apporte pas encore la source de session aux 18 manches. Les deux circuits allemands et les 18 pertes pit lane restent sans source de production intégrée. **V264 reste à 54 champs bloquants ; aucune simulation n'est débloquée.**
