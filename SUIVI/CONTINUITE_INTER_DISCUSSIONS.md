@@ -1947,3 +1947,9 @@ Référentiel versionné : V290/race_weather_reference_v290.json (60d4ebf5ce5552
 V264 consomme désormais le dataset : les 36 températures (air + piste sur 18 GP) sont disponibles et sourcées. Le compteur passe de 54 à 18, correspondant exclusivement à pit_lane_loss_s. V119 remplit automatiquement les paires absentes, préserve les valeurs explicites et rejette les paires partielles. V118 marque météo disponible et conserve Safety Car comme dépendance partielle séparée.
 
 La régression globale V86 sur le dernier head 5fda2388e015c7d8aa6775da5db1af984e2efb47 (run 52335079745) est encore en cours au moment de cette note. Vérifier son résultat avant toute déclaration finale. Les 18 pertes pit lane restent bloquantes ; ne pas assimiler transit de voie à perte nette ni compter deux fois le changement pneus. Aucun paramètre gelé n'est modifié ; 18 GP et Q1/Q2 uniquement, aucun Q3.
+
+## Validation V86 après raccordement météo — 28 décembre 2026
+
+La régression globale V86 [run 52335539754](https://github.com/arnorafter/jeu-f1/actions/runs/52335539754) est terminée **success** sur le commit 32970a6ff493dd26070a34e086855e89d5991bf5 : 575 tests réussis, 1 ignoré, 17 sous-tests réussis. La suite inclut les contrats API V111, readiness V118, lanceur V119, manifeste V264, données V290, moteur de course et audit GPS V198.
+
+Le référentiel V290 est complet (18/18) via le run 52334428142 ; les 36 températures sont désormais intégrées dans V264 et V119. Il reste 18 occurrences non résolues, exclusivement les pertes pit lane. Ne pas les remplir avec un temps de transit absolu qui double-compterait une partie du temps ou du changement de pneus. PR #173 reste brouillon, aucun merge ni déploiement.
