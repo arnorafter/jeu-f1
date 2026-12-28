@@ -33,7 +33,7 @@ def prepare_season_plans_v119(
         prepared_payload, pit_lane_provider=pit_lane_pool_provider
     )
     prepared_payload = bind_openf1_pit_lane_transit_v291(
-        prepared_payload, pit_lane_provider=pit_lane_provider
+        prepared_payload, pit_lane_provider=pit_lane_provider, allow_auto_resolve=False
     )
     driver_inputs = prepared_payload.get("drivers")
     if not isinstance(driver_inputs, list) or len(driver_inputs) != 18:
