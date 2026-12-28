@@ -562,5 +562,31 @@ class V111WebServiceTests(unittest.TestCase):
         self.assertEqual(result["generation_policy"], "explicit_sources_only_no_unapproved_defaults")
 
 
+    def test_new_game_player_setup_editor_matches_official_v257_contract(self):
+        import re
+        from V114.f1_new_game_setup_v114 import OFFICIAL_GPS
+        from V257.opponent_ai_season_binding_v257 import PARAMETER_ORDER
+
+        with urlopen(self.base + "/new-game") as response:
+            html = response.read().decode("utf-8")
+
+        gps_match = re.search(r"const gps=(\\[.*?\\]);const params=", html, re.S)
+        self.assertIsNotNone(gps_match)
+        editor_gps = json.loads(gps_match.group(1))
+        self.assertEqual(editor_gps, list(OFFICIAL_GPS))
+
+        params_match = re.search(r"const params=(\\[.*?\\]);const key=", html, re.S)
+        self.assertIsNotNone(params_match)
+        editor_params = [item[0] for item in json.loads(params_match.group(1))]
+        self.assertEqual(editor_params, list(PARAMETER_ORDER))
+
+        self.assertEqual(html.count('const key="f1-manager-new-game-draft-v1"'), 2)
+        self.assertIn("player_team:team", html)
+        self.assertIn("saved.player_setups_by_gp=payload()", html)
+        self.assertIn("saved.player_setup_draft=draftInputs", html)
+        self.assertIn("Number.isInteger(Number(raw))", html)
+        self.assertIn("Number(raw)>=0&&Number(raw)<=100", html)
+
+
 if __name__ == "__main__":
     unittest.main()
