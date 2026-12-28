@@ -3746,3 +3746,15 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - La PR #172 reste ouverte et non fusionnée. Aucune fusion ni publication de production n'est effectuée.
 - Prochaine priorité technique : auditer les contrats V224/V225/V227 et retrouver, dans les règles et versions déjà validées, une correspondance existante vers V161. L'audit de continuité indique que V227 exige sept champs par pilote et que la table de conversion approuvée n'a pas encore été identifiée. Aucun adaptateur de données physiques ne sera inventé. La réduction du manifeste V264 ne doit se faire que champ par champ avec une provenance explicite.
 - Aucun paramètre sportif, coefficient, chronologie, grille, circuit ou règle de qualification n'est modifié. Q1/Q2 uniquement ; aucun Q3. Aucun déploiement, paiement ou changement de facturation.
+
+
+## Relevé de reprise — 28 décembre 2026, 14h20 (Europe/Paris)
+
+- Dépôt contrôlé : `arnorafter/jeu-f1`, branche de référence `main` ; intégration précédente V274 conservée.
+- Reprise PR #165 / branche `fix/v119-auto-bind-player-setups`. Sa tête initiale contrôlée était `c715b22d62ad35d2a9bae7fe63d92251c0a51553`. Comparaison avec main : branche divergée, 109 commits en avance et 4 en retard ; aucune fusion tentée.
+- Régression GitHub Actions V284 run 52301962937 en échec. Analyse du log : trois modules de tests ne se collectent pas car V91 importe `f1_physics_state_snapshot_v215`, mais le workflow V284 n'expose pas le dossier V215 dans PYTHONPATH.
+- Correction ciblée publiée sur la branche PR : ajout de `V215/**` aux filtres de déclenchement et ajout de `V215` au PYTHONPATH. Commit : `3b2898a60f831627314d917dec42a0a7207f1d89`.
+- Après correction, le workflow associé n'est pas encore apparu dans les runs consultables (push et pull_request : aucun run retourné). Correction publiée, mais test de confirmation non revendiqué.
+- État PR #165 après correction : toujours brouillon, non fusionnable ; branche divergée de main de 111 commits en avance et 4 en retard. Aucun merge effectué.
+- Aucun paramètre sportif, chrono, calendrier, pneus ou qualification modifié. Q1/Q2 uniquement ; aucun Q3. Aucune dépense, facturation ou déploiement.
+- Prochaine action : obtenir un run V284 sur le nouveau commit et vérifier qu'une éventuelle erreur suivante est traitée avant toute intégration. Réconcilier la branche V119 avec main dans une branche propre avant toute proposition de merge.
