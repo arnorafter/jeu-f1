@@ -55,3 +55,8 @@ Le générateur d'incidents et la politique Safety Car de production restent
 **missing**. Aucun taux, seuil, durée, panne, ou comportement par défaut n'est
 inventé. Les références historiques et fixtures QA ne sont jamais injectées
 dans une partie.
+
+
+## Mise à jour V272 / V282
+
+Les 18 nombres de tours sont maintenant disponibles via V272. Le carburant initial manquant est calculé par V119 à partir de la consommation V40 en Performance, de la note `tactics` V51 et de la réserve de deux tours ; V91 applique le même facteur à la consommation réelle. Le readiness reste bloqué par les chronos de base et la politique dynamique d'incidents/Safety Car, entre autres entrées partielles.

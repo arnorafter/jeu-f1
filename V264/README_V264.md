@@ -53,3 +53,10 @@ Les 18 niveaux d'équipe des stands et les 18 variations de rythme ne sont plus 
 ## Raccordement V272 — nombres de tours sourcés pour les 18 circuits
 
 Le champ `race_laps` est désormais alimenté par V272 : nombre de tours de la dernière édition réelle de F1 disputée sur chaque tracé, avec année, distance officielle publiée et URL de source conservées dans le manifeste. Hockenheim (2019, 67 tours) et Nürburgring (2020, 60 tours) restent distincts. V117 reprend ce nombre uniquement lorsque `race_laps` est absent ; une valeur explicitement fournie continue d'être validée. La longueur géométrique V115 n'est jamais utilisée pour inventer un nombre de tours. Le manifeste passe de 144 à 126 occurrences non résolues. Le carburant reste bloquant : il n'est pas calculé dans cette livraison.
+
+
+## V282 — calcul carburant de course par pilote
+
+V119 calcule maintenant les charges initiales manquantes avant de lancer V110. Le calcul utilise les tours sourcés V272, la consommation V40 en mode Performance, la note `tactics` du profil V51 et la réserve validée de deux tours. La formule est appliquée au chargement initial et, dans V91, au carburant effectivement brûlé à chaque tour par chaque voiture. Une charge fournie explicitement est préservée ; le marqueur de construction de 0,1 kg n'existe que dans une copie mémoire privée et est remplacé avant simulation.
+
+Le manifeste classe ces champs `launcher_calculation` et le total passe de 126 à 108 occurrences non résolues. Les autres blocages ne sont pas levés.

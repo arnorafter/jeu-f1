@@ -27,8 +27,8 @@ _DRIVER_FIELDS = (
     },
     {
         "key": "initial_fuel_kg", "label": "Carburant initial",
-        "status": "calculation_not_integrated", "source": "Règle de marge carburant validée ; physique V40",
-        "detail": "Le modèle V267 calcule déjà une charge de référence pour les essais libres (305 km + deux tours) ; cette charge est propre aux séances et ne constitue pas le carburant de course. Le calcul de course par GP et par voiture reste à raccorder à V117 avec les distances et consommations de course approuvées.",
+        "status": "launcher_calculation", "source": "V282 — consommation V40 en Performance, note tactics V51, nombre de tours V272 et réserve validée de deux tours",
+        "detail": "V119 calcule automatiquement le carburant de course manquant par pilote et par GP : consommation V40 en mode Performance, corrigée de 1 % par point de la note tactics au-dessus ou en dessous de 75, puis deux tours de réserve. Les charges explicitement fournies restent inchangées.",
     },
     {
         "key": "starting_compound", "label": "Pneu de départ",
@@ -139,7 +139,7 @@ def build_v117_input_manifest_v264() -> dict[str, Any]:
     )
     unresolved = sum(
         count for status, count in counts.items()
-        if status not in ("available", "auto_assignable", "optional_no_deployment", "engine_default")
+        if status not in ("available", "auto_assignable", "optional_no_deployment", "engine_default", "launcher_calculation")
     )
     return {
         "schema_version": 1,

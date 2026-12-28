@@ -31,11 +31,20 @@ class V118NewGameReadinessTests(unittest.TestCase):
     def test_missing_and_partial_inputs_are_explicit(self):
         report = build_new_game_readiness_v118()
         self.assertEqual(set(report["missing_categories"]),
-                         {"base_pace", "race_distance", "fuel", "incident_policy"})
+                         {"base_pace", "incident_policy"})
         self.assertIn("circuit_geometry", report["partial_categories"])
         self.assertIn("settings", report["partial_categories"])
         self.assertIn("tyre_strategy", report["partial_categories"])
         self.assertIn("weather_safety_car", report["partial_categories"])
+
+    def test_race_distance_and_tactical_fuel_are_now_integrated(self):
+        report = build_new_game_readiness_v118()
+        checks = {item["key"]: item for item in report["checks"]}
+        self.assertEqual(checks["race_distance"]["status"], "available")
+        self.assertIn("V272", checks["race_distance"]["source"])
+        self.assertEqual(checks["fuel"]["status"], "available")
+        self.assertIn("V282", checks["fuel"]["source"])
+        self.assertFalse(report["ready_for_simulation"])
 
     def test_never_returns_synthetic_defaults_for_engine_inputs(self):
         serialized = str(build_new_game_readiness_v118())
