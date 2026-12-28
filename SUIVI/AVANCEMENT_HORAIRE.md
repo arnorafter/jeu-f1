@@ -4451,3 +4451,11 @@ Régression générale V86 terminée : **570 tests réussis, 1 ignoré et 17 sou
 - Rapport V300 : [artefact JSON](https://github.com/arnorafter/jeu-f1/actions/runs/52363537862/artifacts/18078458196).
 - Rapport V301 : [artefact JSON apparié](https://github.com/arnorafter/jeu-f1/actions/runs/52363537862/artifacts/18078691861), avec contrôle explicite 0.0 et deltas pour 0.25 / 0.50 / 0.75. Ce contrôle conserve les marqueurs RAIN/NONE : ce n'est pas une course sèche.
 - Régression générale V86 [run 52363540649](https://github.com/arnorafter/jeu-f1/actions/runs/52363540649) toujours en cours ; ne pas la déclarer verte avant la fin.
+
+
+### Régression générale V86 V301 — 28 décembre 2026
+
+- Régression générale [run 52363540649](https://github.com/arnorafter/jeu-f1/actions/runs/52363540649) : **579 tests réussis, 1 ignoré et 22 sous-tests réussis** en 65,27 s.
+- Cette suite couvre désormais les tests V299, V300 et V301 en plus du moteur intégré, Safety Car, météo, V261 et des dépendances historiques.
+- CI ciblée [run 52363537862](https://github.com/arnorafter/jeu-f1/actions/runs/52363537862) : 89 tests + 15 sous-tests réussis ; rapports V300 et V301 téléversés comme artefacts.
+- Avancement global maintenu à **76 % (+0 pt)** ; aucun bloc majeur de readiness n'est clôturé par ce banc d'expérience.
