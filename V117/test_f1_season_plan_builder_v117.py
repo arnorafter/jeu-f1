@@ -39,12 +39,12 @@ class V117SeasonPlanBuilderTests(unittest.TestCase):
             round_input.pop("seed")
         plans = build_season_plans_v117(payload)
         self.assertEqual(len(plans), 18)
-        seeds = [plan.race_config.seed for plan in plans]
+        seeds = [plan.config.seed for plan in plans]
         self.assertEqual(len(seeds), 18)
         self.assertTrue(all(type(seed) is int for seed in seeds))
         self.assertEqual(
             seeds,
-            [plan.race_config.seed for plan in build_season_plans_v117(payload)],
+            [plan.config.seed for plan in build_season_plans_v117(payload)],
         )
 
     def test_v273_seed_generation_preserves_explicit_gp_seed(self):
@@ -56,8 +56,8 @@ class V117SeasonPlanBuilderTests(unittest.TestCase):
             if index != 3:
                 round_input.pop("seed")
         plans = build_season_plans_v117(payload)
-        self.assertEqual(plans[3].race_config.seed, 123456789)
-        self.assertTrue(all(type(plan.race_config.seed) is int for plan in plans))
+        self.assertEqual(plans[3].config.seed, 123456789)
+        self.assertTrue(all(type(plan.config.seed) is int for plan in plans))
 
     def test_missing_seed_requires_season_name_or_all_explicit_seeds(self):
         payload = synthetic_complete_input()
