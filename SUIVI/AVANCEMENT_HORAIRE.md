@@ -4497,3 +4497,16 @@ Régression générale V86 terminée : **570 tests réussis, 1 ignoré et 17 sou
 - V302 est livré sur PR #183, brouillon et non fusionnée : https://github.com/arnorafter/jeu-f1/pull/183. V301 reste sur PR #182, non fusionnée. Aucune fusion n'a été effectuée.
 - État fonctionnel : readiness encore fermé à cause de `driver_pace`, `incident_policy` et des entrées partielles (géométrie, réglages, stratégie pneus, météo/Safety Car). Aucun coefficient pilote n'a été inventé ; aucune règle sportive, aucun Q3, aucune dépense ni activation de facturation.
 - Travail de cette réponse : bloc préparation nouvelle saison — audit des chronos neutres, correction API, tests et CI. Blocs non travaillés : calibration pilote-vers-secondes, incidents/Safety Car, complétion réglages/pneus/météo, interface de lancement.
+
+
+### V302-A — cohérence du diagnostic chronos / rythme pilote — 28 décembre 2026
+
+- Reprise sur la branche additive `feature/v302-readiness-chrono-audit`, HEAD avant correction `da40d1f317ecf16d0b03232f5ad9ab95596ba9a2`. La branche de référence documentaire `main` n'a pas été modifiée.
+- Audit du rapport V118/V302 : V118 distingue déjà les chronos neutres (`base_pace`, 18 circuits) du rythme individuel (`driver_pace`, non calibré), mais l'overlay V302 écrasait à tort `base_pace` en « en développement » et laissait `driver_pace` classé « manquant ». Cela contredisait le README et le message de synthèse.
+- Correctif V302 : `base_pace` est désormais `available` avec sources V130/V132/V275 ; `driver_pace` est `in_development` avec profils V51/V116 mais sans conversion secondes approuvée. `incident_policy` reste la seule catégorie `missing`; le verrou de lancement reste fermé.
+- Test de régression renforcé : vérifie séparément les statuts des chronos neutres, du rythme pilote, de la politique incidents/Safety Car, et le maintien de `ready_for_simulation=false`.
+- README V302 corrigé pour refléter exactement ces statuts.
+- Commits : overlay `d164aeced58271297038b74620cb146fd1327fef` ; test `33624087efaf9763a95b6ac5864fa7b1529468e2` ; documentation `5da299c8710072793a62ea07666c7d8e2fd46884`.
+- Validation antérieure du parent : run [52364855844](https://github.com/arnorafter/jeu-f1/actions/runs/52364855844), succès, 103 tests et 20 sous-tests ; cette preuve ne couvre pas les trois commits ci-dessus. Nouvelle CI attendue après le commit documentaire.
+- Travail de cette exécution : chantier readiness V302, cohérence des catégories et test anti-régression. Blocs non travaillés : calibration pilote-vers-secondes, politique de production incidents/Safety Car, raccord complet réglages/pneus/météo, interface de lancement.
+- Progression globale inchangée : aucun point ajouté. Aucun changement de règle sportive, coefficient, calendrier, pneu ou qualification ; Q1/Q2 uniquement, aucune Q3. Aucune fusion, aucun déploiement, aucune dépense ou activation de facturation.
