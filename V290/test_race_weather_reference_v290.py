@@ -29,7 +29,7 @@ class RaceWeatherV290Tests(unittest.TestCase):
             validate_weather_samples_v290([], "Monaco", 2020)
 
     def test_loads_nurburgring_2020_eifel_race_session(self):
-        fake = type("Session", (), {"weather_data": pd.DataFrame([
+        fake = type("Session", (), {"load": lambda self, **kwargs: None, "weather_data": pd.DataFrame([
             {"AirTemp": 8.0, "TrackTemp": 17.0}, {"AirTemp": 10.0, "TrackTemp": 19.0}
         ])})()
         with patch("fastf1.get_session", return_value=fake) as get_session:
