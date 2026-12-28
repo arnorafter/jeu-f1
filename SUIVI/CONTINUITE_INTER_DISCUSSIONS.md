@@ -1653,7 +1653,7 @@ La route `POST /api/new-game/run-season` valide désormais le type du payload JS
 - Aucun changement des règles sportives, coefficients, roster, calendrier 18 GP ou Q1/Q2 ; aucune Q3. Pas de merge, pas de déploiement, aucune dépense. CI du nouveau commit en attente.
 
 
-## Relevé horaire — 28 décembre 2026, 12h00 Europe/Paris — V276, 18 nombres de tours sourcés
+## Relevé horaire — 28 décembre 2026, 12h00 Europe/Paris — V272, 18 nombres de tours sourcés
 
 - Base vérifiée : branche `fix/v119-auto-bind-player-setups` à `a1d32692f534848836f32de2ab64c1054a8602a1`; CI V86 run `52281395617` terminée `success` (régression complète et audit V198 inclus).
 - Référentiel V272 repris de la branche de travail documentée : nombres de tours publiés pour la dernière édition réelle de F1 disputée sur chacun des 18 tracés, avec distance officielle, année et URL conservées. Hockenheim : 2019 / 67 tours ; Nürburgring : 2020 / 60 tours.
@@ -1675,3 +1675,9 @@ La route `POST /api/new-game/run-season` valide désormais le type du payload JS
 - V86 run `52282587206` : 530 tests réussis, 1 échoué, 1 ignoré. L'unique échec était une assertion restée à 144 dans le test Safety Car V264 ; le manifeste calcule désormais correctement 126 après l'ajout des 18 nombres de tours V272.
 - Correction du seul attendu obsolète (144 → 126). Aucune logique de production modifiée. Nouveau run CI requis.
 - Documentation : intitulé corrigé pour identifier le raccordement comme V272, sans réutiliser le numéro V276 déjà affecté à un autre chantier dans une branche parallèle.
+
+
+### Déclenchement CI sur V264 — 28 décembre 2026
+
+- Le correctif d'assertion V264 (144 → 126) ne déclenchait pas le workflow sur push, car le filtre `push.paths` ne contenait pas `V264/**`. Le filtre est maintenant ajouté explicitement ; le workflow continue aussi à surveiller `V272/**`.
+- Le commit précédent corrige uniquement le test. Le prochain run doit valider V117/V264/V272 et la régression complète ; aucune réussite n'est revendiquée avant sa conclusion.
