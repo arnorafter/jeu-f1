@@ -1,0 +1,120 @@
+"""V290 — OpenF1 race-session weather adapter.
+
+Only fills weather inputs when a round explicitly supplies an OpenF1 session key.
+It never chooses a session, fabricates missing observations, or changes the
+historical-reference-only policy of V123.
+"""
+from __future__ import annotations
+
+import json
+import math
+import statistics
+from typing import Any, Callable
+from urllib.request import Request, urlopen
+
+
+def _fetch_json(url: str, timeout_s: float = 12.0) -> Any:
+    request = Request(url, headers={"Accept": "application/json", "User-Agent": "jeu-f1-weather-source-v290"})
+    with urlopen(request, timeout=timeout_s) as response:
+        if response.status != 200:
+            raise RuntimeError(f"OpenF1 weather request failed with HTTP {response.status}")
+        return json.loads(response.read().decode("utf-8"))
+
+
+def _finite_values(rows: list[dict[str, Any]], field: str) -> list[float]:
+    values = []
+    for row in rows:
+        value = row.get(field)
+        if isinstance(value, bool) or not isinstance(value, (int, float)):
+            continue
+        value = float(value)
+        if math.isfinite(value):
+            values.append(value)
+    return values
+
+
+def fetch_openf1_weather_v290(
+    session_key: str | int,
+    *,
+    fetch_json: Callable[[str], Any] | None = None,
+) -> dict[str, Any]:
+    """Return median air/track temperatures from one explicitly selected race session."""
+    if isinstance(session_key, bool) or not str(session_key).isdigit():
+        raise ValueError("V290 requires an explicit numeric OpenF1 session_key")
+    url = f"https://api.openf1.org/v1/weather?session_key={session_key}"
+    payload = (fetch_json or _fetch_json)(url)
+    if not isinstance(payload, list):
+        raise ValueError("V290 OpenF1 weather response must be a list")
+    rows = [row for row in payload if isinstance(row, dict)]
+    air = _finite_values(rows, "air_temperature")
+    track = _finite_values(rows, "track_temperature")
+    if not air or not track:
+        raise ValueError(
+            f"V290 session {session_key} has no complete air/track temperature observations"
+        )
+    dates = sorted(
+        row["date"] for row in rows
+        if isinstance(row.get("date"), str) and row["date"]
+    )
+    return {
+        "air_temp_c": round(statistics.median(air), 3),
+        "track_temp_c": round(statistics.median(track), 3),
+        "weather_source": {
+            "provider": "OpenF1",
+            "endpoint": "weather",
+            "session_key": str(session_key),
+            "sample_count": min(len(air), len(track)),
+            "first_observation": dates[0] if dates else None,
+            "last_observation": dates[-1] if dates else None,
+            "aggregation": "median_of_finite_session_observations",
+        },
+    }
+
+
+def bind_openf1_weather_v290(
+    payload: Any,
+    *,
+    weather_provider: Callable[[str | int], dict[str, Any]] | None = None,
+) -> dict[str, Any]:
+    """Copy a season payload and fill only absent paired weather values.
+
+    A session key is an explicit opt-in to a live OpenF1 lookup. Existing
+    explicit temperatures always win; partial pairs are rejected.
+    """
+    if not isinstance(payload, dict):
+        raise ValueError("V290 requires a season payload object")
+    result = dict(payload)
+    rounds = result.get("rounds")
+    if not isinstance(rounds, list):
+        return result
+    copied_rounds = []
+    for original in rounds:
+        if not isinstance(original, dict):
+            copied_rounds.append(original)
+            continue
+        item = dict(original)
+        has_air = "air_temp_c" in item
+        has_track = "track_temp_c" in item
+        if has_air != has_track:
+            raise ValueError(
+                f"V290 {item.get('gp', 'round')} must provide both air_temp_c and track_temp_c"
+            )
+        session_key = item.get("openf1_session_key")
+        if not has_air and session_key is not None:
+            provider = weather_provider or fetch_openf1_weather_v290
+            weather = provider(session_key)
+            if not isinstance(weather, dict):
+                raise ValueError("V290 weather provider must return an object")
+            for key in ("air_temp_c", "track_temp_c"):
+                value = weather.get(key)
+                if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
+                    raise ValueError(f"V290 provider returned an invalid {key}")
+                item[key] = float(value)
+            if "weather_source" in weather:
+                item["weather_source"] = dict(weather["weather_source"])
+        copied_rounds.append(item)
+    result["rounds"] = copied_rounds
+    return result
+
+
+__all__ = ["fetch_openf1_weather_v290", "bind_openf1_weather_v290"]
