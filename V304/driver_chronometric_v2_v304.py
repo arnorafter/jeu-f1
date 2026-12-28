@@ -23,6 +23,20 @@ COEFFICIENTS_V2 = {
     "AP": 0.002414,
     "AM": 0.001736,
 }
+# Historical V2 seasonal reference from the 21/12/2026 18x18 optimization.
+# It is retained as a benchmark, not asserted as reproduced by this isolated function.
+V2_REFERENCE_SEASON_AVERAGE_DELTAS_S = {
+    "Michael Schumacher": -0.103, "Alain Prost": -0.103, "Jenson Button": -0.103,
+    "Mika Häkkinen": -0.103, "Juan Pablo Montoya": -0.103,
+    "Sebastian Vettel": -0.093, "Nigel Mansell": -0.076, "Lando Norris": -0.072,
+    "Kimi Räikkönen": -0.069, "Nelson Piquet": -0.068, "Charles Leclerc": -0.049,
+    "Damon Hill": -0.022, "George Russell": -0.002, "Max Verstappen": -0.002,
+    "Ayrton Senna": 0.000, "Kimi Antonelli": 0.044, "Lewis Hamilton": 0.082,
+    "Fernando Alonso": 0.096,
+}
+V2_REFERENCE_SPREAD_S_PER_GP = 0.199
+V1_REFERENCE_SPREAD_S_PER_GP = 0.205
+
 # R = réflexes. It is not a chrono coefficient and is never included below.
 DRIVER_SCORES_V2 = {
     "Michael Schumacher": {"FP": 82, "FM": 82, "VR": 72, "VL": 76, "AP": 76, "AM": 72, "R": 65},
@@ -75,6 +89,11 @@ def audit_driver_chronometric_v2_v304() -> dict[str, Any]:
         "coefficient_sum": sum(COEFFICIENTS_V2.values()),
         "driver_score_total_each": 525,
         "driver_score_total_all": 9450,
+        "historical_18x18_reference_driver_count": len(V2_REFERENCE_SEASON_AVERAGE_DELTAS_S),
+        "historical_v2_spread_s_per_gp": V2_REFERENCE_SPREAD_S_PER_GP,
+        "historical_v1_spread_s_per_gp": V1_REFERENCE_SPREAD_S_PER_GP,
+        "historical_v2_spread_improvement_pct": (1 - V2_REFERENCE_SPREAD_S_PER_GP / V1_REFERENCE_SPREAD_S_PER_GP) * 100,
+        "historical_benchmark_reproduced_by_isolated_calculator": False,
         "reflexes_separate": True,
     }
 
