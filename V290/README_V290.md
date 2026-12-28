@@ -32,3 +32,11 @@ Le workflow [run 52325994524](https://github.com/arnorafter/jeu-f1/actions/runs/
 Le problème public FastF1 [issue #978](https://github.com/theOehrly/Fast-F1/issues/978), signalé en octobre 2026 et toujours visible le 28 décembre, rapporte des réponses HTTP 401 de l'archive livetiming.formula1.com et l'absence de couverture du miroir pour de nombreuses saisons. La documentation FastF1 confirme que la météo est issue du flux Live Timing. OpenF1 propose une API météo historique gratuite depuis 2023 seulement : elle peut aider certains GP récents, mais ne couvre pas les références 2019/2020 Hockenheim et Nürburgring. Sources : https://github.com/theOehrly/Fast-F1/issues/978 ; https://openf1.org/ ; https://openf1.org/docs/.
 
 Correctif de qualité CI : le collecteur échoue désormais avec un code de sortie non nul si une seule session est manquante, tout en conservant l'artefact JSON grâce au step `if: always()`. Ainsi un run rouge signalera réellement l'indisponibilité des données, au lieu de confondre production d'un rapport et extraction complète. Les 36 champs météo restent non résolus dans V264 jusqu'à l'obtention de 18 paires de valeurs sourcées et intégrées.
+
+## V290-B — fournisseur OpenF1 et repli historique
+
+Le fournisseur privilégie désormais l'API météo publique OpenF1 pour les éditions de référence 2023 et ultérieures. Il sélectionne explicitement la session Race par année, pays et lieu, puis calcule les médianes à partir des paires `air_temperature` / `track_temperature`. Les observations de toutes les autres sessions (essais et qualifications) sont exclues.
+
+Les références antérieures à 2023 (Hockenheim 2019 et Nürburgring 2020) restent sur FastF1, sans valeur de substitution. La première collecte FastF1 3.10.0 a échoué pour les 18 GP : les logs indiquent des échecs d'authentification aux endpoints F1. Le client a été épinglé à 3.8.3, mais cette version échoue aussi à charger la météo depuis le runner. Les deux GP allemands restent donc non résolus tant qu'une source historique accessible n'est pas trouvée.
+
+Les tests du fournisseur OpenF1 sont mockés pour vérifier les requêtes, le choix Race, les champs appariés et le refus explicite de la couverture antérieure à 2023. Ils ne prouvent pas à eux seuls la disponibilité réseau réelle ; seul l'artefact de collecte peut le faire.
