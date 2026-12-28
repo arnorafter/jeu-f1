@@ -300,7 +300,8 @@ class V111WebServiceTests(unittest.TestCase):
             data = json.load(response)
         checks = {row["key"]: row for row in data["checks"]}
         self.assertEqual(checks["circuit_geometry"]["status"], "available")
-        self.assertEqual(checks["base_pace"]["status"], "in_development")
+        self.assertEqual(checks["base_pace"]["status"], "available")
+        self.assertEqual(checks["driver_pace"]["status"], "in_development")
         self.assertEqual(checks["race_distance"]["status"], "in_development")
         self.assertEqual(checks["fuel"]["status"], "in_development")
         self.assertEqual(checks["settings"]["status"], "in_development")
@@ -308,7 +309,8 @@ class V111WebServiceTests(unittest.TestCase):
         self.assertEqual(checks["weather_safety_car"]["status"], "in_development_randomized")
         self.assertEqual(checks["incident_policy"]["status"], "in_development_randomized")
         self.assertFalse(data["ready_for_simulation"])
-        self.assertIn("base_pace", data["development_categories"])
+        self.assertNotIn("base_pace", data["development_categories"])
+        self.assertIn("driver_pace", data["development_categories"])
         self.assertIn("incident_policy", data["development_categories"])
         self.assertEqual(data["missing_categories"], [])
 
