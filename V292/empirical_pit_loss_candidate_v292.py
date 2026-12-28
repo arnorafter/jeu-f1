@@ -9,7 +9,6 @@ from __future__ import annotations
 
 import math
 import statistics
-import unicodedata
 from typing import Any
 
 SESSIONS_URL = "https://api.openf1.org/v1/sessions"
@@ -17,6 +16,8 @@ PIT_URL = "https://api.openf1.org/v1/pit"
 LAPS_URL = "https://api.openf1.org/v1/laps"
 RACE_CONTROL_URL = "https://api.openf1.org/v1/race_control"
 GERMAN_LOCATIONS = {"Hockenheim": "Hockenheim", "Nürburgring": "Nürburg"}
+JOLPICA_ROUNDS = {"Hockenheim": 11, "Nürburgring": 11}
+JOLPICA_BASE = "https://api.jolpi.ca/ergast/f1"
 
 
 def _race_session_v292(requests_module: Any, gp: str, year: int) -> dict[str, Any]:
@@ -66,18 +67,19 @@ def _neutralized_laps_v292(messages: list[dict[str, Any]]) -> set[int]:
 def analyse_pit_stop_v292(
     pit: dict[str, Any], laps: list[dict[str, Any]],
     neutralized_laps: set[int] | None = None,
+    *, require_outlap_flag: bool = True,
 ) -> dict[str, Any] | None:
     """Return one paired in/out lap excess; None means evidence is incomplete."""
     driver = pit.get("driver_number")
     pit_lap = pit.get("lap_number")
     stop = _number(pit.get("stop_duration"))
     lane = _number(pit.get("lane_duration", pit.get("pit_duration")))
-    if type(driver) is not int or type(pit_lap) is not int:
+    if not ((type(driver) is int) or (isinstance(driver, str) and driver.strip())) or type(pit_lap) is not int:
         return None
     neutralized_laps = neutralized_laps or set()
     if any(n in neutralized_laps for n in (pit_lap - 1, pit_lap, pit_lap + 1, pit_lap + 2)):
         return None
-    if stop is None or not 1.0 <= stop <= 8.0:
+    if stop is not None and not 1.0 <= stop <= 8.0:
         return None
     by_lap = {
         row.get("lap_number"): row for row in laps
@@ -89,7 +91,7 @@ def analyse_pit_stop_v292(
     if not isinstance(inlap, dict) or not isinstance(outlap, dict):
         return None
     in_s, out_s = _number(inlap.get("lap_duration")), _number(outlap.get("lap_duration"))
-    if in_s is None or out_s is None or outlap.get("is_pit_out_lap") is not True:
+    if in_s is None or out_s is None or (require_outlap_flag and outlap.get("is_pit_out_lap") is not True):
         return None
 
     pre = []
@@ -111,8 +113,10 @@ def analyse_pit_stop_v292(
     paired_excess = (in_s - pre_baseline) + (out_s - post_baseline)
     if in_s > pre_baseline * 1.35 or out_s > post_baseline * 1.35:
         return None
-    net_candidate = paired_excess - stop
-    if not 0.0 < net_candidate < 40.0:
+    net_candidate = paired_excess - stop if stop is not None else None
+    if stop is not None and not 0.0 < net_candidate < 40.0:
+        return None
+    if stop is None and not 0.0 < paired_excess < 40.0:
         return None
     result = {
         "driver_number": driver,
@@ -126,11 +130,103 @@ def analyse_pit_stop_v292(
         "paired_excess_including_stationary_s": round(paired_excess, 3),
         "stop_duration_s": round(stop, 3) if stop is not None else None,
         "lane_duration_s": round(lane, 3) if lane is not None else None,
-        "net_pit_loss_candidate_s": round(net_candidate, 3),
+        "net_pit_loss_candidate_s": round(net_candidate, 3) if net_candidate is not None else None,
         "gross_excess_only_s": round(paired_excess, 3) if stop is None else None,
         "baseline_sample_counts": {"before": len(pre), "after": len(post)},
     }
     return result
+
+
+
+def _parse_jolpica_time_v292(value: Any) -> float | None:
+    if not isinstance(value, str) or not value.strip():
+        return None
+    try:
+        parts = value.strip().split(":")
+        if len(parts) == 2:
+            result = float(parts[0]) * 60.0 + float(parts[1])
+        elif len(parts) == 1:
+            result = float(parts[0])
+        else:
+            return None
+    except (TypeError, ValueError):
+        return None
+    return result if math.isfinite(result) and result > 0 else None
+
+
+def _collect_german_jolpica_v292(requests_module: Any, gp: str, year: int) -> dict[str, Any]:
+    """Collect historical lap and pit-stop records; no stationary split is published."""
+    round_number = JOLPICA_ROUNDS[gp]
+    root = f"{JOLPICA_BASE}/{year}/{round_number}"
+    pit_url = f"{root}/pitstops.json"
+    laps_url = f"{root}/laps.json"
+    pit_response = requests_module.get(pit_url, params={"limit": 100}, timeout=30)
+    pit_response.raise_for_status()
+    lap_response = requests_module.get(laps_url, params={"limit": 1000}, timeout=30)
+    lap_response.raise_for_status()
+    pit_payload, lap_payload = pit_response.json(), lap_response.json()
+    try:
+        pit_races = pit_payload["MRData"]["RaceTable"]["Races"]
+        lap_races = lap_payload["MRData"]["RaceTable"]["Races"]
+        if len(pit_races) != 1 or len(lap_races) != 1:
+            raise ValueError("expected exactly one Jolpica race object")
+        raw_pits = pit_races[0].get("PitStops", [])
+        raw_laps = lap_races[0].get("Laps", [])
+    except (KeyError, TypeError) as exc:
+        raise ValueError(f"V292 malformed Jolpica payload for {gp} {year}") from exc
+    laps = []
+    for lap in raw_laps:
+        try:
+            number = int(lap["number"])
+        except (KeyError, TypeError, ValueError):
+            continue
+        for timing in lap.get("Timings", []):
+            driver_id = timing.get("driverId")
+            duration = _parse_jolpica_time_v292(timing.get("time"))
+            if isinstance(driver_id, str) and duration is not None:
+                laps.append({
+                    "driver_number": driver_id, "lap_number": number,
+                    "lap_duration": duration,
+                })
+    pits = []
+    for pit in raw_pits:
+        try:
+            driver_id = pit["driverId"]
+            lap_number = int(pit["lap"])
+        except (KeyError, TypeError, ValueError):
+            continue
+        pits.append({
+            "driver_number": driver_id, "lap_number": lap_number,
+            "stop_duration": None,
+            "lane_duration": _parse_jolpica_time_v292(pit.get("duration")),
+        })
+    records = []
+    for pit in pits:
+        item = analyse_pit_stop_v292(pit, laps, set(), require_outlap_flag=False)
+        if item is not None:
+            item["outlap_association"] = "lap_n_plus_1_inferred_from_pit_lap; no source outlap flag"
+            records.append(item)
+    gross = [r["gross_excess_only_s"] for r in records if r["gross_excess_only_s"] is not None]
+    return {
+        "gp": gp, "season_year": year, "session": "R",
+        "pit_event_count": len(pits), "paired_event_count": len(records),
+        "neutralized_lap_count": None,
+        "net_candidate_event_count": 0, "gross_only_event_count": len(gross),
+        "median_net_pit_loss_candidate_s": None,
+        "median_gross_excess_only_s": round(statistics.median(gross), 3) if gross else None,
+        "records": records,
+        "source": "Jolpica Ergast-compatible historical race lap and pit-stop endpoints",
+        "source_url": pit_url,
+        "lap_source_url": laps_url,
+        "method": "paired inlap/outlap excess vs same-driver adjacent clean-lap medians; no stationary duration available, therefore gross-only",
+        "status": "gross_only_not_net_not_approved",
+        "limitations": [
+            "Jolpica pit-stop duration is total pit passage, not stationary tyre-change duration",
+            "outlap is inferred as lap n+1 because the historical feed has no is_pit_out_lap flag",
+            "no race-control neutralization filter is available in this extraction",
+            "gross excess cannot be used as V91 pit_lane_loss_s",
+        ],
+    }
 
 
 def collect_pit_loss_candidates_v292(gp: str) -> dict[str, Any]:
@@ -141,6 +237,8 @@ def collect_pit_loss_candidates_v292(gp: str) -> dict[str, Any]:
         raise ValueError(f"V292 unknown GP: {gp!r}")
     year = get_official_race_distance_v272(gp)["reference_year"]
     import requests
+    if gp in JOLPICA_ROUNDS:
+        return _collect_german_jolpica_v292(requests, gp, year)
     session = _race_session_v292(requests, gp, year)
     session_key = session.get("session_key")
     if type(session_key) is not int:
