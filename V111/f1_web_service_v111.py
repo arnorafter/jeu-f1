@@ -305,10 +305,10 @@ class F1Handler(SimpleHTTPRequestHandler):
                         seed=payload.get("opponent_tyre_strategy_seed", payload.get("opponent_ai_seed", 20261228)),
                     )
                 if path == "/api/new-game/run-rain-season":
-                    from V300.rain_season_launch_v300 import launch_rain_season_v297
+                    from V300.rain_season_launch_v300 import launch_rain_season_v300
                     if "rain_intensity" not in payload:
                         raise ValueError("Rain-enabled launch requires an explicit rain_intensity from 0 to 1")
-                    launched_rain = launch_rain_season_v297(
+                    launched_rain = launch_rain_season_v300(
                         payload, SEASON_FILE,
                         rain_intensity=payload.get("rain_intensity"),
                         rain_override=payload.get("rain_override"),
