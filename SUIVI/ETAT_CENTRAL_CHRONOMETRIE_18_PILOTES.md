@@ -408,3 +408,8 @@ V308/V309 récupèrent les sept expositions qui manquaient au périmètre initia
 V311 construit les 324 lignes pilote × GP avec les notes V304 et les événements par tour V310. La formule candidate est delta = (75 − note) × coefficient V2 × événements par tour. Événements appliqués à 100 %, sans affinité pilote-circuit, sans compensation ; gain négatif/perte positive ; somme directe des 18 GP par pilote. L'objectif utilisateur est l'écart entre le cumul du meilleur et celui du pire pilote ; pas de moyenne, pas de dispersion par circuit et pas de contrainte de somme des coefficients.
 
 Base V2 diagnostique : Jenson Button −4,322210 s ; Kimi Antonelli +3,330188 s ; spread cumulé 7,652398 s. Le benchmark historique 0,199 s/GP n'est pas reproduit. Le classeur Optimisation_coefficients_v2_18_pilotes_18_circuits.xlsx n'a pas été retrouvé dans la Library ou le dépôt ; l'historique indique une optimisation des moyennes saisonnières avec somme de coefficients 0,009, méthode rejetée par la consigne utilisateur ultérieure. Les coefficients V2 sont conservés comme base de travail uniquement, non comme résultat final certifié. Aucune intégration production.
+
+
+### Correction de statut V311 — CI confirmée le 28 décembre 2026
+
+V86 run 52400285428 sur le commit 99db397960a0f3dfbbb70631a7faa001ae96b3a4 : succès, 621 passed, 1 skipped, 51 subtests passed. V311 ne vérifie plus une somme cible des coefficients ; il exige seulement les six traits. Les coefficients V2 courants ne sont pas modifiés. Tête documentaire actuelle : af46bec354de7f8f692881a27e5938043a03dc16. PR #183 ouverte en brouillon, non fusionnée.
