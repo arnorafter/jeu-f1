@@ -1510,3 +1510,12 @@ Aucun changement aux règles sportives ou à la physique. Avancement global cert
 - Les workflows GitHub Actions déclenchés par la PR doivent encore valider la tête après ces commits ; aucun résultat vert n'est revendiqué à ce stade. Le connecteur GitHub permet les écritures distantes mais pas l'exécution locale des tests dans ce contexte.
 - Aucun paramètre, coefficient, chrono, classement, calendrier, règle de pneus ou qualification n'est modifié. Aucun merge, déploiement, achat ou activation de facturation.
 - Avancement global : inchangé ; correction de robustesse, pas clôture du parcours Nouvelle partie ni du lancement de championnat.
+
+
+## Reprise suivante — éditeur de réglages joueur V113/V119 — 28 décembre 2026
+
+- L'éditeur de réglages est ajouté dans `V113/new_game.html` sur la branche `fix/v119-auto-bind-player-setups`. Il sélectionne un des 18 GP V114 et un des trois pilotes de l'écurie choisie, puis expose les huit paramètres V257.
+- Les champs sont volontairement vides au départ ; aucune valeur n'est présumée. Les valeurs partielles sont conservées sous `player_setup_draft`; seules les fiches complètes (8 entiers 0–100) alimentent `player_setups_by_gp`.
+- La forme sérialisée est `GP -> pilote -> 8 paramètres`. Le compteur mesure les 54 fiches attendues. La validation stricte V257 reste l'autorité finale et doit rejeter tout payload incomplet.
+- La sauvegarde locale inclut les deux structures, mais ne déclenche pas la simulation. Ne pas annoncer le raccordement bout en bout tant que le payload V117 complet, l'appel V119 et la course sur 18 GP ne sont pas testés.
+- Contrôler le workflow V86 sur la tête de branche après les commits UI, tests et suivi. Si échec, corriger la régression et relancer. Aucune fusion automatique ; PR #165 reste en brouillon. Aucun déploiement, dépense ou changement de facturation.
