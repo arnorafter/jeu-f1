@@ -4483,3 +4483,17 @@ Régression générale V86 terminée : **570 tests réussis, 1 ignoré et 17 sou
 - Blocs non travaillés : calibration pilote-vers-secondes, politique d'incidents/Safety Car, complétion réglages/pneus/météo, interface de lancement.
 - Validation CI : en attente du run sur le HEAD de la branche V302 ; aucun résultat de test distant n'est anticipé.
 - Aucune fusion, aucun déploiement, aucune dépense ni activation de facturation.
+
+
+### Correctif API V111 et validation V302 — 28 décembre 2026
+
+- Le premier run ciblé a mis en évidence une compatibilité manquante dans V111 : l'API readiness reclassait encore `base_pace` en développement et ne connaissait pas `driver_pace`. Résultat initial : 102 tests réussis, 1 échec, 20 sous-tests.
+- Correctif V111 : les 18 chronos neutres passent en statut `available` avec leurs sources V130/V132/V275 ; `driver_pace` est exposé comme composant en développement faute de calibration approuvée. Le message API ne prétend plus que seuls 16 circuits disposent d'un chrono.
+- Tests API V111 adaptés au contrat séparé. Le garde-fou reste strict : `ready_for_simulation=false`, pas de lancement réel.
+- Validation finale sur le commit `63397b7e3fa77edabcdfea9e651af3860cfec80d` :
+  - V295/V296/V301 + V302/V118/V111 : **103 tests réussis, 20 sous-tests réussis** — [run 52364434216](https://github.com/arnorafter/jeu-f1/actions/runs/52364434216).
+  - Régression générale V86 : **580 tests réussis, 1 ignoré, 22 sous-tests réussis** — [run 52364434076](https://github.com/arnorafter/jeu-f1/actions/runs/52364434076).
+  - V284 stratégies pneus : success — [run 52364434156](https://github.com/arnorafter/jeu-f1/actions/runs/52364434156).
+- V302 est livré sur PR #183, brouillon et non fusionnée : https://github.com/arnorafter/jeu-f1/pull/183. V301 reste sur PR #182, non fusionnée. Aucune fusion n'a été effectuée.
+- État fonctionnel : readiness encore fermé à cause de `driver_pace`, `incident_policy` et des entrées partielles (géométrie, réglages, stratégie pneus, météo/Safety Car). Aucun coefficient pilote n'a été inventé ; aucune règle sportive, aucun Q3, aucune dépense ni activation de facturation.
+- Travail de cette réponse : bloc préparation nouvelle saison — audit des chronos neutres, correction API, tests et CI. Blocs non travaillés : calibration pilote-vers-secondes, incidents/Safety Car, complétion réglages/pneus/météo, interface de lancement.
