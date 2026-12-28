@@ -92,3 +92,9 @@ Le statut n'est pas présenté comme une valeur fixe disponible : le lancement e
 Le manifeste V264 passe donc de **90 à 54 occurrences réellement non résolues**. Les 54 restantes correspondent exactement à 18 températures d'air, 18 températures de piste et 18 pertes de temps dans la voie des stands. Aucune température météo, aucun coefficient de perte pit lane et aucune valeur physique ne sont inventés. Le compteur ne sera réduit davantage qu'après raccordement d'une source météo de course et d'une calibration pit lane approuvée.
 
 Tests ajoutés pour vérifier les deux statuts de stratégie, les 36 occurrences résolues et le maintien des 54 blocages externes. La simulation reste non démarrée dans le manifeste.
+
+## V290 — raccordement des 36 températures météo — 28 décembre 2026
+
+Le référentiel V290 couvre maintenant les 18 sessions Race et est versionné dans `V290/race_weather_reference_v290.json`. La collecte GitHub Actions [run 52334428142](https://github.com/arnorafter/jeu-f1/actions/runs/52334428142) est terminée avec succès : 18/18 GP, 0 échec. Les données OpenF1 des éditions 2023+ sont complétées par les rapports officiels de course Pirelli (Hockenheim 2019) et Haas (Nürburgring 2020). Chaque paire conserve l'année, la session, le nombre d'observations, la méthode et l'URL source.
+
+V264 charge le jeu de données vérifié et marque `air_temp_c` et `track_temp_c` comme disponibles pour chaque GP. Le nombre d'occurrences réellement non résolues passe de **54 à 18**. Les 18 occurrences restantes correspondent uniquement à `pit_lane_loss_s`. Le lancement reste verrouillé.
