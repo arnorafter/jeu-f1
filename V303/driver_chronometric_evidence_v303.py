@@ -38,6 +38,9 @@ def audit_driver_chronometric_evidence_v303() -> dict[str, Any]:
         raise ValueError("V303 six direct chronometric traits differ from the V171 contract")
 
     score_source = manifest["pilot_score_source_status"]
+    prior_calibration = manifest.get("sources", {}).get("prior_calibration")
+    if not isinstance(prior_calibration, str) or "non-validated exploratory" not in prior_calibration:
+        raise ValueError("V303 prior calibration provenance is missing or unexpectedly approved")
     if score_source.get("current_roster_file_has_six_direct_scores") is not False:
         raise ValueError("V303 source contract unexpectedly claims direct scores in the general roster")
     if score_source.get("six_direct_scores_joined") is not False:
@@ -62,6 +65,9 @@ def audit_driver_chronometric_evidence_v303() -> dict[str, Any]:
         "qualification_characteristic_started": False,
         "seconds_calibration_permitted": False,
         "missing_source_traits": list(DIRECT_TRAITS),
+        "prior_calibration_reference": prior_calibration,
+        "prior_calibration_status": "non_validated_exploratory",
+        "prior_calibration_eligible_as_six_trait_source": False,
         "rule": (
             "Do not derive FP/FM/VR/VL/AP/AM from the 12 general V51 profile traits "
             "or from the 2024 telemetry drivers. Preserve missing direct scores."
