@@ -1,4 +1,6 @@
 import unittest
+import sys
+from types import SimpleNamespace
 from unittest.mock import patch, Mock
 import pandas as pd
 from V290.race_weather_reference_v290 import (
@@ -32,9 +34,10 @@ class RaceWeatherV290Tests(unittest.TestCase):
         fake = type("Session", (), {"load": lambda self, **kwargs: None, "weather_data": pd.DataFrame([
             {"AirTemp": 8.0, "TrackTemp": 17.0}, {"AirTemp": 10.0, "TrackTemp": 19.0}
         ])})()
-        with patch("fastf1.get_session", return_value=fake) as get_session:
+        fastf1 = SimpleNamespace(get_session=Mock(return_value=fake))
+        with patch.dict(sys.modules, {"fastf1": fastf1}):
             result = load_race_weather_v290("Nürburgring")
-        get_session.assert_called_once_with(2020, "Eifel Grand Prix", "R")
+        fastf1.get_session.assert_called_once_with(2020, "Eifel Grand Prix", "R")
         self.assertEqual((result["air_temp_c"], result["track_temp_c"]), (9.0, 18.0))
 
     def test_openf1_public_weather_provider_uses_race_session_and_paired_fields(self):
@@ -48,14 +51,15 @@ class RaceWeatherV290Tests(unittest.TestCase):
             {"air_temperature": 22.0, "track_temperature": 32.0},
         ]
         weather.raise_for_status.return_value = None
-        with patch("requests.get", side_effect=[sessions, weather]) as get:
+        requests = SimpleNamespace(get=Mock(side_effect=[sessions, weather]))
+        with patch.dict(sys.modules, {"requests": requests}):
             result = load_openf1_weather_v290("Monza")
         self.assertEqual((result["air_temp_c"], result["track_temp_c"]), (22.0, 32.0))
         self.assertEqual(result["sample_count"], 3)
         self.assertEqual(result["source"], "OpenF1 public historical race weather API")
-        self.assertEqual(get.call_count, 2)
-        self.assertEqual(get.call_args_list[0].kwargs["params"]["session_name"], "Race")
-        self.assertEqual(get.call_args_list[1].kwargs["params"]["session_key"], 12345)
+        self.assertEqual(requests.get.call_count, 2)
+        self.assertEqual(requests.get.call_args_list[0].kwargs["params"]["session_name"], "Race")
+        self.assertEqual(requests.get.call_args_list[1].kwargs["params"]["session_key"], 12345)
 
     def test_openf1_rejects_pre_2023_german_races_without_fallback_values(self):
         with self.assertRaisesRegex(ValueError, "coverage starts in 2023"):
