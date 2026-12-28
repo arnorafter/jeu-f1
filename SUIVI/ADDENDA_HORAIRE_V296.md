@@ -30,3 +30,14 @@ Les tests GitHub Actions V295/V296 sont déclenchés par le commit du workflow. 
 - Correction limitée au test : comparaison de l'ensemble des 18 clés météo, tandis que l'ordre du calendrier reste contrôlé séparément dans `grand_prix_order`.
 - Commit de correction : `f8322b483321248d123fa0ba249fa728d9ae0b00`.
 - Nouveau run push [52344967335](https://github.com/arnorafter/jeu-f1/actions/runs/52344967335) : en cours lors de ce relevé. Aucun succès n'est présumé.
+
+
+## Validation V296 — 28 décembre 2026, 18h14 Europe/Paris
+
+- Correction V296 validée sur le commit code/test `f8322b483321248d123fa0ba249fa728d9ae0b00`.
+- GitHub Actions push [run 52344967335](https://github.com/arnorafter/jeu-f1/actions/runs/52344967335) : **success, 6 tests réussis en 1,29 s** (5 V295 + 1 V296).
+- GitHub Actions pull_request [run 52344982072](https://github.com/arnorafter/jeu-f1/actions/runs/52344982072) : **success**.
+- La suite vérifie la simulation pluvieuse sur 18 GP, la conversion au schéma dashboard V104, les 18 classements de 18 voitures, les championnats 18 pilotes/6 équipes, les métadonnées météo et le refus d'écrasement.
+- La non-régression V294 [run 52344982149](https://github.com/arnorafter/jeu-f1/actions/runs/52344982149) était encore en cours lors de ce relevé ; aucun résultat n'est présumé.
+- Le contrôle d'ordre a été corrigé dans le test seulement : le calendrier reste validé dans grand_prix_order, les clés d'un objet JSON ne portent pas d'ordre sémantique.
+- PR #177 reste en brouillon et non fusionnée. Aucune règle sportive, aucun coefficient, aucun chrono, aucune donnée historique et aucun parcours de lancement n'ont été remplacés.
