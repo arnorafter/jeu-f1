@@ -1745,3 +1745,12 @@ La route `POST /api/new-game/run-season` valide désormais le type du payload JS
 - Tests CI V86 run 52292088865 : success, 549 passed, 1 skipped, 17 subtests passed ; V198 GPS audit success.
 - Code testé : `2812415838bb5d17eab901e6ac82197abeb66821`. Aucun coefficient V4, note pilote, conversion note→secondes ou règle sportive n'a changé. V118 reste bloqué sur le rythme individuel.
 - Ne pas confondre l'expérimentation V283 avec une calibration validée ou un chrono officiel des pilotes.
+
+
+## Continuité V94 — inventaire pneus complet du week-end — 28 décembre 2026
+
+- Le validateur V94 publie maintenant les stocks disponibles par pilote : 6 trains slicks, 3 intermédiaires, 3 pluie. Deux trains slicks restent réservés aux essais, donc quatre slicks au plus sont affectables à la course.
+- Les validations de stratégie sèche conservent la règle gelée d'au moins deux composés slicks. Les stocks intermédiaires/pluie sont documentés comme inventaire, pas comme autorisation de les utiliser dans le moteur.
+- V91 n'intègre toujours pas la physique intermédiaire/pluie et refuse les conditions humides. Aucune stratégie humide, fenêtre météo ou durée d'arrêt n'a été inventée.
+- Le test V94 est déjà exécuté par le workflow V86 ; le résultat doit être vérifié sur le nouveau commit avant de déclarer la livraison validée.
+- Aucun merge/rebase/déploiement/dépense ; Q1/Q2 uniquement, aucune Q3.

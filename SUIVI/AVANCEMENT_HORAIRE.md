@@ -3988,3 +3988,12 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Cette mesure reste exploratoire et ne crée aucun coefficient note→secondes. Les résultats V40/V41 ne sont pas promus en calibration de production ; aucun coefficient V4, note ou règle sportive n'est modifié.
 - CI V86 [run 52292088865](https://github.com/arnorafter/jeu-f1/actions/runs/52292088865), commit testé `2812415838bb5d17eab901e6ac82197abeb66821` : **549 tests réussis, 1 ignoré, 17 sous-tests réussis** ; audit GPS V198 success.
 - V118 garde le rythme individuel comme catégorie manquante. Prochaine étape de ce sous-chantier : vérifier les sources traçables des quatre notes FP/FM/AP/AM et la reproduction V178, sans forcer une calibration.
+
+
+## Livraison V94 — inventaire complet des pneus par pilote — 28 décembre 2026
+
+- Le contrat de validation V94 expose désormais, pour chacun des 18 pilotes, l'inventaire du week-end : 6 trains slicks (dont 2 réservés aux essais, soit 4 au maximum en course), 3 trains intermédiaires et 3 trains pluie.
+- La validation dry conserve l'obligation d'utiliser au moins deux composés slicks et ne consomme pas artificiellement les trains pluie/intermédiaires.
+- Tests V94 étendus pour vérifier les stocks intermédiaires/pluie sur les 18 allocations et les limites slick existantes.
+- Limite explicite : V91 reste fail-closed sur la pluie ; ce changement ne simule ni l'usure ni la performance des pneus intermédiaires/pluie et ne crée aucun plan d'arrêt.
+- Aucun paramètre sportif gelé modifié. Pas de merge, rebase, déploiement, paiement ou facturation.

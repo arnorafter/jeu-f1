@@ -8,6 +8,8 @@ from f1_tyre_strategy_v94 import (
     PRACTICE_SLICK_SETS_V94,
     RACE_SLICK_SETS_PER_DRIVER_V94,
     WEEKEND_SLICK_SETS_V94,
+    WEEKEND_INTERMEDIATE_SETS_PER_DRIVER_V94,
+    WEEKEND_WET_SETS_PER_DRIVER_V94,
     validate_dry_strategy_v94,
 )
 
@@ -29,6 +31,8 @@ class V94DryStrategyValidationTests(unittest.TestCase):
         self.assertEqual(WEEKEND_SLICK_SETS_V94, 6)
         self.assertEqual(PRACTICE_SLICK_SETS_V94, 2)
         self.assertEqual(RACE_SLICK_SETS_PER_DRIVER_V94, 4)
+        self.assertEqual(WEEKEND_INTERMEDIATE_SETS_PER_DRIVER_V94, 3)
+        self.assertEqual(WEEKEND_WET_SETS_PER_DRIVER_V94, 3)
 
     def test_accepts_up_to_four_race_sets_and_two_compounds(self):
         cars = official_cars()
@@ -36,6 +40,8 @@ class V94DryStrategyValidationTests(unittest.TestCase):
         self.assertEqual(len(result.allocations), 18)
         self.assertTrue(all(row.race_sets == 4 for row in result.allocations))
         self.assertTrue(all(len(row.compounds) >= 2 for row in result.allocations))
+        self.assertTrue(all(row.intermediate_sets_available == 3 for row in result.allocations))
+        self.assertTrue(all(row.wet_sets_available == 3 for row in result.allocations))
 
     def test_rejects_more_than_four_race_sets(self):
         cars = official_cars()
