@@ -1,10 +1,14 @@
+import json
+import tempfile
 import unittest
+from pathlib import Path
 
 from V114.f1_new_game_setup_v114 import OFFICIAL_GPS
 from V117.fixtures_v117 import synthetic_complete_input
 from V293.season_weather_binding_v293 import (
     SeasonWeatherBindingError,
     build_season_plans_v293,
+    launch_season_v293,
 )
 
 
@@ -94,6 +98,22 @@ class SeasonWeatherBindingV293Tests(unittest.TestCase):
         build_season_plans_v293(payload)
         self.assertEqual(payload["rounds"], original["rounds"])
         self.assertEqual(payload["drivers"], original["drivers"])
+
+    def test_launches_full_season_through_v119_and_persists_weather_report(self):
+        payload = synthetic_complete_input()
+        for row in payload["rounds"]:
+            row.pop("air_temp_c")
+            row.pop("track_temp_c")
+        with tempfile.TemporaryDirectory() as folder:
+            target = Path(folder) / "season-v293.json"
+            result = launch_season_v293(payload, target)
+            saved = json.loads(target.read_text(encoding="utf-8"))
+        self.assertEqual(result["status"], "completed")
+        self.assertTrue(result["simulation_started"])
+        self.assertEqual(result["completed_grands_prix"], 18)
+        self.assertEqual(len(saved["rounds"]), 18)
+        self.assertEqual(saved["procedural_weather"]["generated_grand_prix_count"], 18)
+        self.assertEqual(result["procedural_weather"]["grand_prix_count"], 18)
 
     def test_missing_seed_without_season_name_is_rejected(self):
         payload = synthetic_complete_input()
