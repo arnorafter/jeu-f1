@@ -114,6 +114,7 @@ def bind_openf1_pit_lane_transit_v291(
     if not isinstance(rounds, list):
         return result
     copied_rounds = []
+    source_errors = []
     for original in rounds:
         if not isinstance(original, dict):
             copied_rounds.append(original)
@@ -130,10 +131,17 @@ def bind_openf1_pit_lane_transit_v291(
             elif item.get("openf1_session_key") is not None:
                 source = fetch_openf1_pit_lane_transit_v291(item["openf1_session_key"])
             else:
-                source = fetch_openf1_pit_lane_transit_v291(
-                    gp=item.get("gp"),
-                    reference_year=item.get("openf1_reference_year"),
-                )
+                try:
+                    source = fetch_openf1_pit_lane_transit_v291(
+                        gp=item.get("gp"),
+                        reference_year=item.get("openf1_reference_year"),
+                    )
+                except (ValueError, RuntimeError, OSError) as error:
+                    source_errors.append({
+                        "gp": item.get("gp"), "source": "V291", "error": str(error)
+                    })
+                    copied_rounds.append(item)
+                    continue
             if not isinstance(source, dict):
                 raise ValueError("V291 pit-lane provider must return an object")
             value = _number(source.get("pit_lane_loss_s"))
@@ -146,6 +154,7 @@ def bind_openf1_pit_lane_transit_v291(
                 item["pit_lane_source"] = dict(source["pit_lane_source"])
         copied_rounds.append(item)
     result["rounds"] = copied_rounds
+    result["openf1_source_errors"] = list(result.get("openf1_source_errors", [])) + source_errors
     return result
 
 
