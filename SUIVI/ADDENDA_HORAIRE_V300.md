@@ -64,3 +64,20 @@ Aucun pourcentage global supplémentaire n'est revendiqué avant validation CI e
 - Cette exécution valide le test V300 ajouté, le pont V299 et le socle historique sur la référence PR.
 - Une précision a été ajoutée au contrat V300 : la timeline V292 fournit uniquement les marqueurs RAIN/NONE ; les températures et le vent restent ceux de la configuration V91 de base et ne sont pas injectés tour par tour. Le rapport expose maintenant explicitement `temperature_timeline_applied=false`, `wind_timeline_applied=false` et les températures de base utilisées.
 - Les nouveaux tests de ce contrat et le workflow avec l'artefact JSON sont suivis dans les runs [52358474578](https://github.com/arnorafter/jeu-f1/actions/runs/52358474578) et [52358474727](https://github.com/arnorafter/jeu-f1/actions/runs/52358474727), encore en attente.
+
+
+### Premier rapport numérique reproductible — artefact CI — 28 décembre 2026
+
+Le runner V300 [run 52358298487](https://github.com/arnorafter/jeu-f1/actions/runs/52358298487) a généré et téléversé l'artefact [v300-rain-sensitivity-report](https://github.com/arnorafter/jeu-f1/actions/runs/52358298487/artifacts/18077660320).
+
+Scénario de démonstration contrôlé : 18 voitures, 4 tours, un seul tour pluvieux (tour 2), 18 arrêts planifiés au tour 2 pour conserver un protocole identique. Températures de base fixes ; seuls les marqueurs RAIN/NONE sont repris de V292.
+
+| Intensité expérimentale | Temps moyen au tour (ensemble) | Temps final moyen | Delta physique pneus moyen sur le tour pluvieux |
+|---:|---:|---:|---:|
+| 0,25 | 92,2732 s | 390,9471 s | 1,3361 s |
+| 0,50 | 92,3524 s | 391,2642 s | 1,6531 s |
+| 0,75 | 92,4317 s | 391,5812 s | 1,9701 s |
+
+Sur le seul tour pluvieux, l'usure moyenne observée baisse de 0,02279 à 0,02039 et la consommation moyenne de 1,485 à 1,455 kg lorsque l'entrée d'intensité augmente de 0,25 à 0,75 ; le delta physique pneus augmente. Ce sont les effets des coefficients V40 déjà existants, pas une calibration nouvelle.
+
+**Portée limitée :** quatre tours synthétiques, un seul tour de pluie, température/vent fixes, arrêts identiques. Ces valeurs ne suffisent pas à calibrer les 18 GP ni à valider un mapping de l'humidité de piste. Elles restent exploratoires et non approuvées.
