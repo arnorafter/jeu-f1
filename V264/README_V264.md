@@ -124,3 +124,8 @@ Les 36 occurrences de températures (air et piste pour 18 GP) sont maintenant co
 ## V293 — températures de jeu reproductibles
 
 Les températures d'air et de piste ne nécessitent plus de flux externe pour démarrer une partie : V293 génère une paire déterministe par GP à partir du nom de saison et d'enveloppes climatiques de conception. Les valeurs sont explicitement étiquetées comme données de simulation et non comme observations historiques. Les températures fournies explicitement restent prioritaires. Le manifeste V264 compte maintenant les 36 champs météo comme disponibles ; les **18 champs pit lane** restent bloquants.
+
+
+## V294 — pooling multi-saison du transit pit lane
+
+Le fournisseur V294 agrège les observations OpenF1 disponibles sur 2024–2026 pour chaque circuit, au lieu de dépendre d'une seule édition de référence. Il retient uniquement les passages avec `lane_duration` et `stop_duration` finis, un transit positif et une durée de voie dans la fenêtre normale documentée par le module. Il conserve les années ignorées et le nombre d'échantillons. Aucune valeur n'est fournie lorsqu'aucune observation valide n'existe. Hockenheim 2019 et Nürburgring 2020 restent à sourcer historiquement.
