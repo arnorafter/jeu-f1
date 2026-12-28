@@ -16,6 +16,7 @@ from V116.f1_simplified_engine_inputs_v116 import (
 )
 from V120.f1_car_potential_generator_v120 import build_car_potential_matrix_v120
 from V272.official_race_distance_reference_v272 import get_official_race_distance_v272
+from V290.verified_race_weather_dataset_v290 import load_verified_race_weather_reference_v290
 
 SETUP_PARAMETERS_V118 = (
     "front_wing", "rear_wing", "ride_height", "engine_race_mode",
@@ -42,6 +43,9 @@ def build_new_game_readiness_v118() -> dict[str, Any]:
     if {row["team"] for row in roster} != set(OFFICIAL_TEAMS):
         raise ValueError("V118 roster does not match the six validated teams")
     race_distances = tuple(get_official_race_distance_v272(gp) for gp in OFFICIAL_GPS)
+    race_weather = load_verified_race_weather_reference_v290()
+    if tuple(race_weather) != OFFICIAL_GPS:
+        raise ValueError("V118 V290 weather reference must cover the exact 18-GP calendar")
     if len(geometry) != 18 or len(circuits) != 18 or len(race_distances) != 18:
         raise ValueError("V118 requires 18 geometry, engine circuit and sourced race-distance profiles")
     if any(type(item.get("race_laps")) is not int or item["race_laps"] < 3 for item in race_distances):
@@ -76,9 +80,12 @@ def build_new_game_readiness_v118() -> dict[str, Any]:
         _item("tyre_strategy", "Pneus et stratégie", "partial",
               "Validation sèche V94 / fenêtres par portion V255",
               "V255 compare chaque portion aux fenêtres sec 0–20, intermédiaire 30–60 et pluie 70–100, avec transitions 21–29 et 61–69. La physique intermédiaire/pluie et ses effets chronométriques restent à intégrer."),
-        _item("weather_safety_car", "Météo et Safety Car", "partial",
-              "Entrées explicites V117 / orchestration V98-V103",
-              "Le constructeur accepte des plans explicites ; aucun calendrier météo ou événementiel de saison n'est inventé. Le nouveau pont V128 refuse les Safety Cars préprogrammées."),
+        _item("weather", "Météo de course", "available",
+              "V290 — 18 paires de températures de course, OpenF1 et rapports officiels Pirelli/Haas",
+              "Les températures d'air et de piste des 18 GP sont vérifiées, sourcées et injectées automatiquement par V119. Les données proviennent exclusivement de la session Race."),
+        _item("safety_car", "Safety Car dynamique", "partial",
+              "Orchestration V98-V103 / pont strict V128",
+              "Les déploiements ne sont pas préprogrammés ; une politique d'incidents dynamique de production reste à finaliser."),
         _item("incident_policy", "Génération d'incidents et décision Safety Car dynamique", "missing",
               "Contrat de contexte V127 + pont strict V128",
               "Le contexte physique de chaque tour est disponible, mais aucune source d'incidents ni politique Safety Car de production n'est encore définie. Les deux dépendances restent obligatoires ; aucun taux, seuil ou événement par défaut n'est activé."),
