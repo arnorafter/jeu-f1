@@ -14,7 +14,7 @@ class V117InputManifestV264Tests(unittest.TestCase):
         self.assertFalse(manifest["ready_for_simulation"])
         self.assertFalse(manifest["simulation_started"])
         self.assertEqual(manifest["generation_policy"], "explicit_sources_only_no_unapproved_defaults")
-        self.assertEqual(manifest["unresolved_field_instances"], 54)
+        self.assertEqual(manifest["unresolved_field_instances"], 18)
         self.assertEqual(manifest["resolved_strategy_field_instances"], 36)
         self.assertEqual(manifest["status_counts"]["optional_no_deployment"], 18)
         self.assertEqual(manifest["status_counts"]["engine_default"], 36)
@@ -110,9 +110,17 @@ class V117InputManifestV264Tests(unittest.TestCase):
         self.assertEqual(manifest["grand_prix_count"], 18)
         self.assertFalse(manifest["ready_for_simulation"])
 
+    def test_weather_temperatures_are_generated_by_v293_v292_when_absent(self):
+        manifest = build_v117_input_manifest_v264()
+        for key in ("air_temp_c", "track_temp_c"):
+            field = next(item for item in manifest["round_fields"] if item["key"] == key)
+            self.assertEqual(field["status"], "auto_assignable")
+            self.assertIn("V293/V292", field["source"])
+            self.assertIn("première valeur", field["detail"])
+
     def test_seed_is_the_only_auto_assignable_round_field(self):
         manifest = build_v117_input_manifest_v264()
-        self.assertEqual(manifest["status_counts"]["auto_assignable"], 18)
+        self.assertEqual(manifest["status_counts"]["auto_assignable"], 54)
         seed_field = next(field for field in manifest["round_fields"] if field["key"] == "seed")
         self.assertEqual(seed_field["status"], "auto_assignable")
 
@@ -127,7 +135,7 @@ class V117InputManifestV264Tests(unittest.TestCase):
         self.assertIn("V286", pit_plans["source"])
         self.assertIn("V284/V94", pit_plans["source"])
         self.assertEqual(manifest["resolved_strategy_field_instances"], 36)
-        self.assertEqual(manifest["unresolved_field_instances"], 54)
+        self.assertEqual(manifest["unresolved_field_instances"], 18)
         self.assertFalse(manifest["ready_for_simulation"])
 
     def test_safety_car_is_optional_when_no_deployment_occurs(self):
