@@ -13,3 +13,8 @@ Les fixtures synthétiques du test servent uniquement à vérifier l'exécution 
 V119 expose l'API interne POST /api/new-game/run-season pour exécuter un paquet V117 complet. L'écran joueur n'affiche volontairement aucun champ JSON ni saisie technique : les plans doivent être générés automatiquement à partir de données approuvées avant d'activer le lancement depuis l'interface. V118 signale encore l'absence de calibrations de production (rythme, distance/tours, carburant et optima des réglages). Tant que ces sources ne sont pas raccordées, aucun lancement de championnat réel ne doit être proposé. Les fixtures synthétiques restent strictement réservées aux tests.
 
 Tests : python -m pytest -q V119/test_f1_season_launcher_v119.py
+
+
+## Raccord automatique des réglages joueur
+
+Depuis le correctif additif V119, la présence de `player_setups_by_gp` active automatiquement le parcours V257 des cinq équipes adverses. Le drapeau historique `opponent_ai_enabled: true` reste accepté, mais n'est plus nécessaire lorsque les choix explicites du joueur sont présents. Les huit valeurs par pilote et les 18 GP restent validés par V257 ; aucun réglage n'est généré ou deviné.
