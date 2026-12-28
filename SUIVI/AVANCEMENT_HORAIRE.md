@@ -4210,3 +4210,12 @@ Le workflow dédié [V284/V285 — run 52306247397](https://github.com/arnorafte
 - Le test a été corrigé pour simuler load(**kwargs) ; commit `b49ecf739cba07f78f8e3bf9aff428a330ad81b4`.
 - Nouveau run V290 52325477397 : workflow lancé, installation des dépendances en cours ; étape pytest pas encore démarrée au dernier contrôle. V86 de régression également lancé.
 - Aucun test n'est encore déclaré vert. Le décompte V264 reste à 54 : le fournisseur météo est codé, mais les 18 sessions n'ont pas encore été extraites et intégrées ; les 18 valeurs pit lane restent non résolues.
+
+
+### Validation V290 — 28 décembre 2026, 16h35 Europe/Paris
+
+- Correctif mock publié au commit b49ecf739cba07f78f8e3bf9aff428a330ad81b4.
+- GitHub Actions V290 [run 52325477397](https://github.com/arnorafter/jeu-f1/actions/runs/52325477397) : conclusion success, **5 tests réussis en 0,99 s**, sur le commit b49ecf7.
+- Le workflow restaure désormais les modules runtime historiques nécessaires à V272 ; le test de session Eifel 2020 vérifie l'appel FastF1 et les médianes retournées.
+- La régression complète V86 [run 52325477246](https://github.com/arnorafter/jeu-f1/actions/runs/52325477246) est encore en cours ; ne pas la déclarer verte avant sa conclusion.
+- Cette preuve valide le code et ses tests unitaires mockés, pas encore l'extraction réseau des 18 sessions. Les 36 champs météo restent comptés non résolus jusqu'à extraction, vérification des données et intégration à V264/V118. Les 18 champs pit lane restent non résolus.
