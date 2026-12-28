@@ -19,6 +19,26 @@ class V119SeasonLauncherTests(unittest.TestCase):
         self.assertEqual(len(saved["rounds"]), 18)
         self.assertTrue(all(len(r["classification"]) == 18 for r in saved["rounds"]))
 
+    def test_launches_all_18_rounds_with_v273_generated_seeds(self):
+        payload = synthetic_complete_input()
+        payload["season_name"] = "Saison 2027 — graines V273"
+        for round_input in payload["rounds"]:
+            round_input.pop("seed")
+        with tempfile.TemporaryDirectory() as folder:
+            target = Path(folder) / "season.json"
+            result = launch_season_v119(payload, target)
+            saved = json.loads(target.read_text(encoding="utf-8"))
+
+        self.assertEqual(result["status"], "completed")
+        self.assertTrue(result["simulation_started"])
+        self.assertEqual(result["completed_grands_prix"], 18)
+        self.assertEqual(saved["completed_grands_prix"], 18)
+        self.assertEqual(len(saved["rounds"]), 18)
+        self.assertEqual(
+            [row["grand_prix"] for row in saved["rounds"]],
+            result["grand_prix_order"],
+        )
+
     def test_launches_all_18_rounds_with_five_ai_rival_teams(self):
         from V114.f1_new_game_setup_v114 import OFFICIAL_GPS
         from V116.f1_simplified_engine_inputs_v116 import load_driver_profiles_v116
