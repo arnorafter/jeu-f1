@@ -604,12 +604,77 @@ class V111WebServiceTests(unittest.TestCase):
         editor_params = [item[0] for item in json.loads(params_match.group(1))]
         self.assertEqual(editor_params, list(PARAMETER_ORDER))
 
-        self.assertEqual(html.count('const key="f1-manager-new-game-draft-v1"'), 2)
+        self.assertEqual(html.count('const key="f1-manager-new-game-draft-v1"'), 3)
         self.assertIn("player_team:team", html)
         self.assertIn("saved.player_setups_by_gp=payload()", html)
         self.assertIn("saved.player_setup_draft=draftInputs", html)
         self.assertIn("Number.isInteger(Number(raw))", html)
         self.assertIn("Number(raw)>=0&&Number(raw)<=100", html)
+
+
+    def test_player_tyre_strategy_endpoint_validates_all_54_explicit_choices(self):
+        from V114.f1_new_game_setup_v114 import OFFICIAL_GPS, load_official_roster_v114
+        drivers = [row["driver"] for row in load_official_roster_v114() if row["team"] == "Ferrari"]
+        choices = {
+            gp: {
+                driver: {"starting_compound": "Soft",
+                         "pit_stops": [{"lap": 10, "compound": "Hard"}]}
+                for driver in drivers
+            }
+            for gp in OFFICIAL_GPS
+        }
+        request = Request(
+            self.base + "/api/new-game/validate-tyre-strategies",
+            data=json.dumps({"schema_version": 1, "player_team": "Ferrari",
+                             "player_tyre_strategies_by_gp": choices}).encode(),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with urlopen(request) as response:
+            result = json.load(response)
+        self.assertEqual(result["version"], "V285")
+        self.assertEqual(result["status"], "validated_not_started")
+        self.assertFalse(result["simulation_started"])
+        self.assertEqual(result["validated_driver_gp_strategies"], 54)
+        self.assertEqual(result["explicit_pit_stops"], 54)
+        self.assertFalse(result["ai_strategies_generated"])
+
+    def test_player_tyre_strategy_endpoint_rejects_missing_driver_choice(self):
+        from V114.f1_new_game_setup_v114 import OFFICIAL_GPS, load_official_roster_v114
+        drivers = [row["driver"] for row in load_official_roster_v114() if row["team"] == "Ferrari"]
+        choices = {
+            gp: {
+                driver: {"starting_compound": "Soft",
+                         "pit_stops": [{"lap": 10, "compound": "Hard"}]}
+                for driver in drivers
+            }
+            for gp in OFFICIAL_GPS
+        }
+        choices[OFFICIAL_GPS[0]].pop(drivers[0])
+        request = Request(
+            self.base + "/api/new-game/validate-tyre-strategies",
+            data=json.dumps({"schema_version": 1, "player_team": "Ferrari",
+                             "player_tyre_strategies_by_gp": choices}).encode(),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with self.assertRaises(HTTPError) as caught:
+            urlopen(request)
+        self.assertEqual(caught.exception.code, 400)
+        self.assertIn("exactly the three drivers", json.loads(caught.exception.read())["message"])
+
+    def test_new_game_page_exposes_player_tyre_strategy_editor_and_validation(self):
+        with urlopen(self.base + "/new-game") as response:
+            html = response.read().decode("utf-8")
+        self.assertIn('id="playerTyreStrategyPanel"', html)
+        self.assertIn('id="playerTyreGp"', html)
+        self.assertIn('id="playerTyreDriver"', html)
+        self.assertIn('id="validatePlayerTyres"', html)
+        self.assertIn("./api/new-game/validate-tyre-strategies", html)
+        self.assertIn("player_tyre_strategies_by_gp", html)
+        self.assertIn("player_tyre_strategy_draft", html)
+        self.assertIn("V272", html)
+        self.assertIn("aucune simulation", html.lower())
 
 
 if __name__ == "__main__":
