@@ -4362,3 +4362,15 @@ Le workflow dédié [V284/V285 — run 52306247397](https://github.com/arnorafte
 ## Complément de validation — V298 / 28 décembre 2026
 
 Régression générale V86 terminée : **570 tests réussis, 1 ignoré et 17 sous-tests réussis en 68,35 s** ([run 52351245433](https://github.com/arnorafter/jeu-f1/actions/runs/52351245433)). La suite ciblée V295/V296/V297/V298 + V261/V290/V111 est verte : **80 tests et 10 sous-tests réussis en 39,88 s** ([run 52351245350](https://github.com/arnorafter/jeu-f1/actions/runs/52351245350)). V294, V284, V235 et V236 sont également verts. La collecte historique externe V290 reste en échec sur les appels réseau de sessions historiques ; elle n'est pas utilisée par le moteur de jeu, qui génère sa météo via V292. Le cumul de référence reste 76 % (+0 pt) : le raccord live météo est livré, mais la tâche 54 et les blocages readiness ne sont pas clos. Détail : SUIVI/ADDENDA_HORAIRE_V298.md.
+
+
+## Relevé horaire — 28 décembre 2026 — V299 pont physique pluie live
+
+**Cumul conservé : 76 % · delta global : +0 pt.** V299 démontre que V101 peut utiliser la configuration gardée V294 sans modifier sa boucle : validation polymorphique V294, lecture de rain_by_lap par V101 et transmission de l'intensité explicite à V40 à chaque tour. Le pont est testé sur 18 voitures et garde les callbacks de contrôle/commandes par tour.
+
+- Module : V299/live_rain_bridge_v299.py ; tests : V299/test_live_rain_bridge_v299.py.
+- CI ciblée [run 52352085184](https://github.com/arnorafter/jeu-f1/actions/runs/52352085184) : **84 tests et 10 sous-tests réussis en 39,60 s**.
+- Régression générale V86 incluant désormais V299 : [run 52352351593](https://github.com/arnorafter/jeu-f1/actions/runs/52352351593), en attente au moment du relevé.
+- Aucune conversion track_wetness → rain_intensity ni intensité par défaut. V261 n'active pas automatiquement la pluie tant qu'une politique d'intensité n'est pas approuvée. Slicks uniquement, paramètres V40 inchangés.
+- PR #177 reste en brouillon, non fusionnée. Aucun déploiement ou dépense.
+- Détail : SUIVI/ADDENDA_HORAIRE_V299.md.
