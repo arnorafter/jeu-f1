@@ -1668,3 +1668,10 @@ La route `POST /api/new-game/run-season` valide désormais le type du payload JS
 - V86 run `52282243851` : 523 tests réussis, 8 échoués, 1 ignoré. Les 8 échecs ont une cause unique : le manifeste V264 appelait `get_official_race_distance_v272` sans importer cette fonction ; la route V111 a été interrompue par la même exception.
 - Correctif : import explicite de la fonction V272 dans V264. Le workflow V86 surveille désormais également les changements du dossier V272 sur push. Le calcul des 18 valeurs et le contrat V117 ne sont pas modifiés.
 - Nouveau run CI requis ; aucun succès n'est revendiqué pour le commit de correction.
+
+
+### Alignement du test Safety Car après V272 — 28 décembre 2026
+
+- V86 run `52282587206` : 530 tests réussis, 1 échoué, 1 ignoré. L'unique échec était une assertion restée à 144 dans le test Safety Car V264 ; le manifeste calcule désormais correctement 126 après l'ajout des 18 nombres de tours V272.
+- Correction du seul attendu obsolète (144 → 126). Aucune logique de production modifiée. Nouveau run CI requis.
+- Documentation : intitulé corrigé pour identifier le raccordement comme V272, sans réutiliser le numéro V276 déjà affecté à un autre chantier dans une branche parallèle.
