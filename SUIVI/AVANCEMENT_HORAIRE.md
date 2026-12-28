@@ -3786,3 +3786,10 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - V225 run `52245543354` a terminé l'installation des dépendances et est encore en cours sur l'étape `Validate official grid bridge` au dernier relevé. Aucun résultat final annoncé.
 - Aucun nouveau run V86 n'est associé au dernier SHA via push ou pull_request au relevé ; le run V86 1327 reste le succès de régression complète antérieur au dernier groupe de modifications.
 - V224, V130 et V132 tests ont été ajoutés/corrigés mais restent à confirmer par un runner sur la tête courante. Aucun succès de test local n'est revendiqué.
+
+
+### Clôture V225 — 28 décembre 2026
+
+- V225 run `52245543354` est terminé `success`. Étapes validées : restauration des dépendances historiques, installation et `Validate official grid bridge`.
+- V235 run `52245543389` et V236 run `52245543278` sont également terminés `success` sur la tête PR contrôlée `c36d088c69d7933c6826d1e267a31590dc54c1f6`.
+- V86 complet n'a pas été relancé sur les derniers changements. Les nouveaux tests V224/V111 et les renommages V130/V132 restent non vérifiés par un run dédié sur le dernier SHA. Ne pas généraliser les trois workflows réussis à l'ensemble des tests.
