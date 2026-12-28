@@ -71,6 +71,7 @@ def prepare_season_plans_v119(
                     "opponent_tyre_strategy_seed",
                     prepared_payload.get("opponent_ai_seed", 20261228),
                 ),
+                replace_existing_pit_plans=True,
             )
         except ValueError as error:
             raise ValueError(f"V119 tyre strategy preparation failed: {error}") from error
