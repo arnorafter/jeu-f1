@@ -1,8 +1,8 @@
 """V302 — reconcile the public readiness report with integrated F1 subsystems.
 
-This overlay is deliberately stricter than a feature checklist: it reports
-implemented capabilities accurately while keeping production launch blocked
-until an approved incident and Safety Car policy exists.
+This overlay reports implemented capabilities accurately while keeping the
+production launch blocked until an approved incident and Safety Car policy
+exists.
 """
 from __future__ import annotations
 
@@ -15,11 +15,18 @@ def build_new_game_readiness_v302() -> dict[str, Any]:
     report = build_new_game_readiness_v118()
     updates = {
         "base_pace": (
+            "available",
+            "V130/V132 neutral circuit chronos + V275 plan binding",
+            "All 18 neutral circuit lap references are verified in official GP order "
+            "and bound to V117 plans. They remain separate from car potential V120 "
+            "and driver pace; no driver-rating coefficient is inferred.",
+        ),
+        "driver_pace": (
             "in_development",
-            "V132/V275 neutral lap references + V120 car potential",
-            "Neutral base lap times are available for all 18 circuits. Conversion of "
-            "the validated driver characteristics into an approved per-driver time "
-            "delta remains uncalibrated; no seconds-per-rating coefficient is inferred.",
+            "Driver profiles V51/V116; no approved driver-to-seconds calibration",
+            "The 12 validated driver characteristics are available, but their "
+            "conversion into an approved per-driver lap-time delta is not calibrated. "
+            "No seconds-per-rating coefficient is invented.",
         ),
         "race_distance": (
             "available",
@@ -82,11 +89,11 @@ def build_new_game_readiness_v302() -> dict[str, Any]:
     report["simulation_started"] = False
     report["readiness_overlay_version"] = "V302"
     report["message"] = (
-        "Les références chronométriques neutres, les distances, le carburant, les "
-        "stratégies slick et la météo de saison disposent maintenant de raccordements "
-        "identifiés. Le rythme individuel pilote, la chaîne complète des réglages et "
-        "les composés pluie restent en développement. Le lancement demeure verrouillé : "
-        "aucune politique de production incidents/Safety Car n'est encore approuvée."
+        "Les chronos neutres des 18 circuits, les distances, le carburant, les "
+        "stratégies slick et la météo de saison disposent de raccordements identifiés. "
+        "Le rythme individuel pilote, la chaîne complète des réglages et les composés "
+        "pluie restent en développement. Le lancement demeure verrouillé : aucune "
+        "politique de production incidents/Safety Car n'est encore approuvée."
     )
     return report
 
