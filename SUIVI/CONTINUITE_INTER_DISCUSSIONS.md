@@ -1490,3 +1490,12 @@ Le chantier réellement prioritaire est désormais la suppression du faux verrou
 Aucun code n'a été modifié dans ce cycle, car l'unique changement moteur possible sans cette table serait une invention de paramètres. Aucun test n'a été exécuté : l'accès GitHub en écriture est disponible, mais aucun environnement d'exécution Python ni déclencheur de workflow n'est exposé dans la session. Le statut CI du commit de tête est vide. Le worktree local n'est pas observable via l'API GitHub et ne doit pas être qualifié de propre ou sale.
 
 Prochaine action : retrouver la source déjà validée de la correspondance physique/coefficients dans les versions antérieures et les règles de calibration, puis produire un adaptateur additif V224→V161 sans changer les versions historiques. Les qualifications restent strictement Q1 et Q2 ; aucun Q3.
+
+
+## Livraison additive V274 — 28 décembre 2026 — 11h18 Europe/Paris
+
+La branche de référence `main` a été vérifiée au SHA `20e4bea032460cbec406626485384d8cc1ffd01d`. Une branche dédiée `feature/v274-v117-existing-driver-defaults` porte une correction ciblée : les champs V117 `crew_skill` et `pace_variation_s` réutilisent maintenant, à la frontière HTTP, les valeurs par défaut déjà existantes dans V91 (70 et 0,0 s). Seuls les champs absents sont ajoutés ; toute valeur explicite est préservée afin que le validateur V117 la contrôle. Le payload entrant n'est pas muté.
+
+V111 applique l'adaptateur à la validation de plan de saison, au lancement V119 et à la création de session live V261. V264 documente les deux champs comme auto-assignables. Le nombre d'occurrences non résolues passe de 198 à 162 ; ce calcul est celui du manifeste, pas un taux d'achèvement du jeu. Les autres entrées demeurent bloquantes lorsqu'elles n'ont pas de source approuvée. Aucun paramètre sportif ou physique n'a été déduit ni changé.
+
+Tests ciblés ajoutés et workflow V225 étendu pour les exécuter. Statut CI à confirmer après ouverture de la PR ; aucune exécution locale n'est revendiquée. Aucun déploiement, paiement ou changement de facturation.
