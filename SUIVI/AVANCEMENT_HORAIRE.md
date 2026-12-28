@@ -4326,3 +4326,16 @@ Le workflow dédié [V284/V285 — run 52306247397](https://github.com/arnorafte
 
 **Avancement général : 81 % (+5 points).** Le bloc météo est clôturé et testé sur les 18 GP. Le lancement complet reste verrouillé par les 18 valeurs pit lane et les autres contrôles de readiness ; `ready_for_simulation=false`. Aucune règle sportive, pondération, note, coefficient ou circuit n'a été modifié.
 PR #165 reste ouverte en brouillon, non fusionnable. Aucun merge, rebase, déploiement ou paiement.
+
+
+## V294 — pooling multi-saison du transit pit lane — 28 décembre 2026, 16h25 Europe/Paris
+
+- Nouveau module V294 : collecte les sessions Race disponibles sur 2024–2026 pour un même GP et agrège les observations OpenF1 possédant à la fois `lane_duration` et `stop_duration`.
+- Filtrage explicite : durée de voie dans la plage normale documentée par le module, arrêt stationnaire fini et cohérent, transit positif. La médiane est calculée sur les observations valides, avec détail par année, meeting, session et nombre d'échantillons.
+- V119 utilise V294 en auto-résolution multi-saison ; V291 reste disponible lorsqu'une clé de session est explicitement fournie. V294 ne remplace jamais une valeur pit lane déjà renseignée.
+- Les années sans meeting ou sans observations complètes sont journalisées et les autres années/circuits continuent. Aucun nombre de remplacement n'est inventé.
+- CI ciblée V290–V294 [run 52335930837](https://github.com/arnorafter/jeu-f1/actions/runs/52335930837) : **26 tests réussis, 8 sous-tests réussis**.
+- Régression complète V86 après raccord V294 à V119 [run 52335937618](https://github.com/arnorafter/jeu-f1/actions/runs/52335937618) : **599 tests réussis, 1 ignoré, 25 sous-tests réussis**, audit GPS V198 publié.
+- **Limite inchangée : 18 champs pit lane restent non résolus** tant qu'une collecte réelle n'a pas confirmé des échantillons exploitables pour chaque GP. Hockenheim 2019 et Nürburgring 2020 ne sont pas couverts par OpenF1 2023+.
+- Les rapports FIA Hockenheim 2019 et Nürburgring 2020 donnent des durées totales de pit lane, pas la séparation stationnaire nécessaire à V91. Ces durées ne sont donc pas injectées brutes.
+- **Avancement global : 81 % · delta +0 point.** V294 améliore la collecte, mais aucune des 18 valeurs n'est encore considérée comme définitivement résolue sur la base d'un audit live complet. `ready_for_simulation=false`.
