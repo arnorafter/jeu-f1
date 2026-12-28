@@ -36,3 +36,8 @@ de valeurs inventées ou d'événements historiques.
 Le brouillon local V113 passe au schéma 2 et conserve, en plus du nom, de l'écurie et du calendrier, le Grand Prix sélectionné pour les réglages, les trois programmes d'essais libres et les quatre valeurs d'humidité saisies pour l'analyse des fenêtres de pneus. À la réouverture, les sélections ne sont restaurées que si elles correspondent aux options de l'interface ; les humidités sont restaurées uniquement si elles sont des entiers compris entre 0 et 100. Les brouillons historiques de schéma 1 restent lisibles. Cette persistance ne transforme pas les analyses en réglages de course et ne lève aucun blocage V117.
 
 Test HTTP statique ajouté à `V111/test_f1_web_service_v111.py` : `test_new_game_page_persists_setup_and_practice_draft_inputs`.
+
+
+## Garde-fou brouillon local V113 — 28 décembre 2026
+
+Le chargement du brouillon V113 ignore et supprime désormais aussi les valeurs JSON valides mais de forme incorrecte (tableau, chaîne, nombre ou booléen), au lieu de les laisser stockées sans restauration. Les objets valides restent compatibles avec le schéma historique v1 et le schéma courant v2 ; les champs étendus continuent d'être restaurés uniquement après validation de leur type et de leur domaine. Test HTTP statique V111 ajouté pour verrouiller le garde-fou. Aucun paramètre sportif, chrono, réglage moteur ou calendrier modifié.
