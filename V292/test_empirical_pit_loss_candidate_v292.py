@@ -27,12 +27,13 @@ class EmpiricalPitLossCandidateV292Tests(unittest.TestCase):
         self.assertEqual(result["net_pit_loss_candidate_s"], 14.0)
         self.assertIsNone(result["gross_excess_only_s"])
 
-    def test_historical_total_only_never_fabricates_stationary_time(self):
+    def test_missing_stationary_time_is_not_promoted_to_net_candidate(self):
         pit, laps = self.make_rows(stop=None)
-        result = analyse_pit_stop_v292(pit, laps)
-        self.assertIsNotNone(result)
-        self.assertIsNone(result["net_pit_loss_candidate_s"])
-        self.assertEqual(result["gross_excess_only_s"], 17.0)
+        self.assertIsNone(analyse_pit_stop_v292(pit, laps))
+
+    def test_neutralized_window_is_rejected(self):
+        pit, laps = self.make_rows()
+        self.assertIsNone(analyse_pit_stop_v292(pit, laps, {8, 9, 10}))
 
     def test_rejects_missing_outlap_flag_or_baselines(self):
         pit, laps = self.make_rows()
