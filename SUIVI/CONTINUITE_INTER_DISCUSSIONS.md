@@ -1489,3 +1489,12 @@ Aucun changement aux règles sportives ou à la physique. Avancement global cert
 - Test ajouté : suppression du drapeau, fourniture des réglages explicites, lancement de la fixture complète et vérification des cinq équipes adverses / quinze pilotes rivaux sur les 18 GP.
 - Commits code : `3141936d488a2cbb9235db1e90ecd9f24c5ab5ee`; test : `1f7ddb7617cbf395a8fab073ee399674b3d9c2b5`. README V119 mis à jour. PR brouillon vers main à ouvrir ; CI V86 à confirmer après publication.
 - Aucun paramètre sportif, chrono, note, coefficient, calendrier, règle Q1/Q2 ou comportement de physique n'est modifié. Aucun déploiement, paiement ou lancement de saison réelle.
+
+
+## V119 — test de refus des configurations de réglages incomplètes — 28 décembre 2026
+
+- Après la correction du déclenchement automatique de V257, ajout d'un scénario négatif ciblé : présence de `player_setups_by_gp` avec un objet vide.
+- Résultat attendu par le test : V257 refuse explicitement l'absence des huit réglages sur les 18 GP et V119 ne crée aucun fichier de saison. Cela protège contre un retour silencieux au constructeur V117 standard.
+- Commit test publié : `3846b5f39c218e920a98a07126339293c1b36607`. CI V86 à confirmer après cette extension ; aucun résultat vert n'est revendiqué.
+- Audit interface : `V113/new_game.html` ne contient pas encore `player_setups_by_gp`. La saisie et la transmission utilisateur des huit paramètres ne sont donc pas terminées. Priorité suivante : raccorder les huit commandes à la validation API existante sans inventer d'optima ni de valeurs par défaut.
+- PR #165 ouverte en brouillon, aucun merge ni déploiement.
