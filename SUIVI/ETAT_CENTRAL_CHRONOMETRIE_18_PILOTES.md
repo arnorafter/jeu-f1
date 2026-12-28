@@ -335,3 +335,15 @@ Conclusion : le moteur historique exact n'est pas récupérable dans les branche
 - La différence isolé/grille mesure une sensibilité aux interactions de course. Elle ne constitue pas un effet causal individuel ni une conversion note→secondes. Les physiques V40/V41 restent exploratoires.
 - CI V86 run 52292088865 : 549 tests réussis, 1 ignoré, 17 sous-tests réussis ; audit V198 réussi.
 - Aucun volume V178, note FP/FM/AP/AM ou coefficient V4 n'est modifié/promu. La catégorie rythme individuel reste manquante ; toute calibration reste bloquée jusqu'à des notes sourcées et une reproduction télémétrique conforme.
+
+
+## V303 — audit de traçabilité des six caractéristiques pilote — 28 décembre 2026
+
+- Le contrat V171 et le roster V114/V116 ont été rapprochés sur les 18 identités du jeu.
+- Les 12 attributs généraux V51/V116 ne sont pas substituables aux six caractéristiques directes au chrono FP/FM/VR/VL/AP/AM.
+- Le contrat source V171 indique explicitement que les six notes directes ne sont ni présentes dans le fichier roster actuel ni jointes aux 18 pilotes du jeu. Les pilotes de télémétrie 2024 sont des instruments de mesure, pas les pilotes du jeu ; aucun rapprochement ou transfert de notes n'est autorisé.
+- La couverture documentaire reste 13 circuits avec télémétrie continue, 3 avec données agrégées uniquement et 2 sans télémétrie. Cela ne permet pas de fabriquer les six scores manquants.
+- Les expériences V150/V152/V153/V154/V283 restent exploratoires et ne produisent pas de coefficient causal note→secondes.
+- V303 ajoute un audit automatique et un diagnostic de préparation fail-closed : driver_pace est explicitement manquant ; aucune formule n'est calculée ; Qualifications reste hors périmètre.
+- Aucun score FP/FM/AP/VR/VL/AM, coefficient V4 ou règle sportive n'est modifié. Les notes générales restent intactes.
+- Les tests V303 sont intégrés aux workflows ciblé V295/V296 et général V86. Résultats CI à attendre sur le HEAD courant avant de considérer la livraison validée.
