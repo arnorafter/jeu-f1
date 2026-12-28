@@ -3725,3 +3725,15 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Les workflows GitHub Actions déclenchés par la PR doivent encore valider la tête après ces commits ; aucun résultat vert n'est revendiqué à ce stade. Le connecteur GitHub permet les écritures distantes mais pas l'exécution locale des tests dans ce contexte.
 - Aucun paramètre, coefficient, chrono, classement, calendrier, règle de pneus ou qualification n'est modifié. Aucun merge, déploiement, achat ou activation de facturation.
 - Avancement global : inchangé ; correction de robustesse, pas clôture du parcours Nouvelle partie ni du lancement de championnat.
+
+
+## V119 — interface de saisie des huit réglages joueur — 28 décembre 2026
+
+- Reprise depuis le dépôt public réel `arnorafter/jeu-f1`. Référence `main` contrôlée au SHA `b4e3e0d61b21e15f3ce459d62f4f9628f7d4b431`. La branche historique `feature/v276-race-fuel-season-launcher` est divergente (268 commits en avance, 29 en retard) et n'a pas été fusionnée.
+- Poursuite sur la branche PR #165 `fix/v119-auto-bind-player-setups`, issue de la tête main sans retard. Le raccord backend V119→V257 y est déjà présent et son contrat strict exige 18 GP × 3 pilotes humains × 8 entiers explicites entre 0 et 100.
+- Modification UI V113 commitée : `a733a95d11059d90fec5569f9efd413c12e3cca7`. Le formulaire propose un éditeur compact par GP et pilote, avec les huit champs numériques, tous vides initialement. Les pilotes sont chargés du roster officiel serveur et les clés GP utilisent les identifiants V114 exacts.
+- Les valeurs partielles sont conservées dans `player_setup_draft`. Le brouillon inclut aussi `player_setups_by_gp`, limité aux fiches complètes. Le compteur affiche le nombre de fiches complètes sur 54 ; aucune donnée par défaut n'est inventée.
+- Test HTTP V111 étendu pour vérifier le panneau, les deux sélecteurs, le compteur, les huit paramètres et les identifiants officiels des circuits. Commits de test successifs : `94edd2080d14bee108041a074ac6d9afa559fe5a`, puis correction de l'assertion dynamique à enregistrer.
+- La sauvegarde ne lance pas de simulation. Le lancement réel reste fail-closed tant que le payload V117 complet et les 54 fiches de réglages ne sont pas valides. Aucun coefficient, optimum, note, chrono, pneu, calendrier ou règle Q1/Q2 n'est modifié ; aucune Q3.
+- Tests locaux non exécutés via le connecteur GitHub. Attendre la conclusion GitHub Actions V86 après les commits de code et de test ; aucun succès n'est revendiqué à ce stade. Aucun merge, déploiement, paiement ou changement de facturation.
+- Progression globale non augmentée : la saisie explicite est désormais présente, mais le parcours Nouvelle partie → payload V117/V119 → saison jouable n'est pas encore validé de bout en bout.
