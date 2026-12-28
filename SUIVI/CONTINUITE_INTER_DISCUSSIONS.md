@@ -1600,3 +1600,8 @@ Les huit workflows GitHub déclenchés sur la tête précédente `b275d13` ont t
 Nouvelle couverture ajoutée dans V119 : le test `test_launches_all_18_rounds_with_v273_generated_seeds` enlève les graines des 18 manches, fournit `season_name`, appelle le lanceur de production V119 puis vérifie la publication effective des 18 GP avec 18 pilotes classés par manche. Le test suit V119 → V117 → V273 → V103/V110 et ne remplace aucun composant par un mock. Documentation ajoutée à `V119/README_V119.md`.
 
 Commits : test `353d901805581433ebd83e2f2cb3e8052b49c8e1`, README `b16a9a0b6077c8a64ba4457f6e0e6dc2bd901a9a`. La suite V86 exécute explicitement le test V119 et inclut V273 dans son PYTHONPATH ; attendre le résultat de la CI déclenchée par ce changement avant de valider la livraison. Aucun test local, merge ou déploiement revendiqué. Règles sportives et les 18 circuits intacts ; qualifications Q1/Q2 uniquement.
+
+
+## Continuité — 28 décembre 2026 — garde API V111
+
+La route `POST /api/new-game/run-season` valide désormais le type du payload JSON immédiatement après décodage et avant le calcul de readiness. Seuls les objets peuvent atteindre cette étape ; les payloads `null`, tableaux et chaînes sont refusés avec HTTP 400. Le test HTTP associé vérifie aussi que le readiness builder n'est pas appelé et qu'aucun fichier n'est créé. Les commits code/test/documentation et l'état CI doivent être relus sur la tête courante avant toute affirmation de validation. Aucun changement de règles sportives ou de paramètres gelés.
