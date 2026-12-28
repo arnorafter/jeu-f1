@@ -4385,3 +4385,12 @@ Le workflow dédié [V284/V285 — run 52306247397](https://github.com/arnorafte
 - Résultats exacts : **63 tests stratégie / manifeste / intégration réussis**, puis **5 tests API/UI réussis** (43 autres tests API/UI filtrés par ce workflow).
 - Le test V264 confirme maintenant que les 36 températures air/piste sont auto-assignables via V293/V292 et que seules les 18 pertes pit lane restent non résolues.
 - La régression globale V86 du même commit [run 52357939401](https://github.com/arnorafter/jeu-f1/actions/runs/52357939401) est encore en cours ; elle n'est pas déclarée réussie.
+
+
+### V264-A / V290 — corrections des deux régressions V86 — 28 décembre 2026, 19h35 Europe/Paris
+
+- Lecture des logs complets V86 [run 52357939401](https://github.com/arnorafter/jeu-f1/actions/runs/52357939401) : **568 tests réussis, 2 échoués, 1 ignoré, 17 sous-tests réussis**.
+- Échec 1 : le test d'API V111 attendait encore 54 champs non résolus alors que le manifeste V264 en expose désormais 18. Assertion mise à jour à 18, sans changement du comportement serveur. Commit `b2d75b309048a081742fc8bc730ec8ec94a47a75`.
+- Échec 2 : V290 vérifiait la présence d'une localisation OpenF1 avant de contrôler la couverture temporelle. Hockenheim étant une référence antérieure à 2023 et absente du mapping OpenF1, le code renvoyait une erreur de localisation au lieu du message de couverture attendu. L'ordre des gardes est corrigé : année de référence/couverture d'abord, localisation ensuite. Aucune valeur météo n'est ajoutée. Commit `e2082f21c62f2daad2acd56d371e3dfc8d1f3461`.
+- CI déclenchées sur les commits de correction : V290 [run 52363306465](https://github.com/arnorafter/jeu-f1/actions/runs/52363306465), V86 [run 52363306594](https://github.com/arnorafter/jeu-f1/actions/runs/52363306594), V86 [run 52363311972](https://github.com/arnorafter/jeu-f1/actions/runs/52363311972) et V284 [run 52363311994](https://github.com/arnorafter/jeu-f1/actions/runs/52363311994). Statuts à confirmer ; aucun succès anticipé.
+- Aucun changement des règles sportives, des coefficients, du calendrier, des pneus ou des qualifications (Q1/Q2 uniquement). Aucun merge, déploiement, coût ou changement de facturation.
