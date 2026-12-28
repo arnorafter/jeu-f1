@@ -21,6 +21,7 @@ class GermanTelemetryRecoveryV308Tests(unittest.TestCase):
         self.assertEqual(self.report["source_commits"]["2019"], "71871ce0e4c1d24489a328a568f11ce3b8d386bb")
         self.assertEqual(self.report["source_commits"]["2020"], "3b0db1211fbd7dbadc87a8c680a2ac070a02224a")
         self.assertEqual(self.report["source_file_count"], len(self.report["source_files"]))
+        self.assertEqual(self.report["source_file_count"], 163)
         paths = [item["path"] for item in self.report["source_files"]]
         self.assertEqual(len(paths), len(set(paths)))
         self.assertTrue(all(len(item["sha256"]) == 64 for item in self.report["source_files"]))
@@ -46,8 +47,8 @@ class GermanTelemetryRecoveryV308Tests(unittest.TestCase):
     def test_incomplete_coordinate_traces_are_rejected_and_replaced(self):
         hockenheim = self.by_gp["Hockenheim"]
         rejected = hockenheim["coordinate_path_rejected_laps"]
-        self.assertGreaterEqual(len(rejected), 3)
-        self.assertTrue({"RIC", "ALB", "KUB"}.issubset({x["driver_code"] for x in rejected}))
+        self.assertEqual(len(rejected), 6)
+        self.assertTrue({"RIC", "ALB", "KUB", "MAG", "KVY", "LEC"}.issubset({x["driver_code"] for x in rejected}))
         self.assertEqual(hockenheim["selected_laps_count"], hockenheim["laps"])
 
     def test_weather_midpoints_are_matched_and_selected_laps_are_dry(self):
