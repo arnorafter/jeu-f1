@@ -6,6 +6,7 @@ on:
       - "V285/**"
       - "V286/**"
       - "V287/**"
+      - "V288/**"
       - "V119/**"
       - "V264/**"
       - "V111/**"
@@ -71,7 +72,7 @@ jobs:
         run: python -m pip install pytest numpy scipy
       - name: Validate per-GP tyre decisions and legacy V117 regressions
         env:
-          PYTHONPATH: runtime:V220:V219:V218:V217:V216:V215:V161:V208:V207:V86:V87:V88:V89:V90:V91:V92:V93:V94:V95:V96:V97:V98:V99:V100:V101:V102:V103:V104:V105:V106:V107:V108:V109:V110:V111:V112:V113:V114:V115:V116:V117:V119:V127:V128:V129:V130:V131:V132:V133:V134:V135:V136:V137:V138:V139:V140:V141:V142:V143:V144:V145:V146:V147:V148:V149:V150:V151:V152:V153:V154:V187:V198:V209:V210:V211:V212:V214:V238:V242:V244:V245:V246:V247:V248:V249:V250:V251:V252:V253:V254:V255:V257:V258:V260:V261:V237:V239:V240:V273:V272:V275:V283:V284:V285:V286
+          PYTHONPATH: runtime:V220:V219:V218:V217:V216:V215:V161:V208:V207:V86:V87:V88:V89:V90:V91:V92:V93:V94:V95:V96:V97:V98:V99:V100:V101:V102:V103:V104:V105:V106:V107:V108:V109:V110:V111:V112:V113:V114:V115:V116:V117:V119:V127:V128:V129:V130:V131:V132:V133:V134:V135:V136:V137:V138:V139:V140:V141:V142:V143:V144:V145:V146:V147:V148:V149:V150:V151:V152:V153:V154:V187:V198:V209:V210:V211:V212:V214:V238:V242:V244:V245:V246:V247:V248:V249:V250:V251:V252:V253:V254:V255:V257:V258:V260:V261:V237:V239:V240:V273:V272:V275:V283:V284:V285:V286:V288
         run: |
-          python -m pytest -q V287/test_opponent_tyre_strategy_policy_v287.py V284/test_tyre_strategy_binding_v284.py V285/test_player_tyre_strategy_draft_v285.py V117/test_f1_season_plan_builder_v117.py V94/test_f1_tyre_strategy_v94.py V264/test_f1_v117_input_manifest_v264.py V286/test_prepared_tyre_strategy_binding_v286.py V286/test_v119_tyre_strategy_integration_v286.py
+          python -m pytest -q V287/test_opponent_tyre_strategy_policy_v287.py V288/test_opponent_tyre_difficulty_v288.py V284/test_tyre_strategy_binding_v284.py V285/test_player_tyre_strategy_draft_v285.py V117/test_f1_season_plan_builder_v117.py V94/test_f1_tyre_strategy_v94.py V264/test_f1_v117_input_manifest_v264.py V286/test_prepared_tyre_strategy_binding_v286.py V286/test_v119_tyre_strategy_integration_v286.py
           python -m pytest -q V111/test_f1_web_service_v111.py -k "player_tyre_strategy or new_game_page_exposes_player_tyre or new_game_player_setup_editor_matches_official_v257_contract"
