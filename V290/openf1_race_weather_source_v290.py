@@ -129,6 +129,7 @@ def bind_openf1_weather_v290(
     if not isinstance(rounds, list):
         return result
     copied_rounds = []
+    source_errors = []
     for original in rounds:
         if not isinstance(original, dict):
             copied_rounds.append(original)
@@ -151,10 +152,17 @@ def bind_openf1_weather_v290(
             elif session_key is not None:
                 weather = fetch_openf1_weather_v290(session_key)
             else:
-                weather = fetch_openf1_weather_v290(
-                    gp=item.get("gp"),
-                    reference_year=item.get("openf1_reference_year"),
-                )
+                try:
+                    weather = fetch_openf1_weather_v290(
+                        gp=item.get("gp"),
+                        reference_year=item.get("openf1_reference_year"),
+                    )
+                except (ValueError, RuntimeError, OSError) as error:
+                    source_errors.append({
+                        "gp": item.get("gp"), "source": "V290", "error": str(error)
+                    })
+                    copied_rounds.append(item)
+                    continue
             if not isinstance(weather, dict):
                 raise ValueError("V290 weather provider must return an object")
             for key in ("air_temp_c", "track_temp_c"):
@@ -166,6 +174,7 @@ def bind_openf1_weather_v290(
                 item["weather_source"] = dict(weather["weather_source"])
         copied_rounds.append(item)
     result["rounds"] = copied_rounds
+    result["openf1_source_errors"] = list(result.get("openf1_source_errors", [])) + source_errors
     return result
 
 
