@@ -1928,3 +1928,12 @@ Validations sur le commit code/test `b0a99a9afdeb34b844c77c9d8aade7cb5f162d2b` :
 Le commit documentation suivant `4c19b8afcee81ed5f9e96cf8eed6399818711be1` passe aussi la CI ciblée [run 52325506294](https://github.com/arnorafter/jeu-f1/actions/runs/52325506294). La régression V86 correspondante [run 52325506009](https://github.com/arnorafter/jeu-f1/actions/runs/52325506009) est encore en cours lors de cette note. Aucun code n'a changé après le commit code/test déjà vert.
 
 PR #165 reste ouverte en brouillon et signalée en conflit. Le lancement complet reste verrouillé par les 54 dépendances météo/pit lane V118 non résolues. Aucun merge, rebase, déploiement, facturation ou dépense.
+
+
+### Validation finale après extension V289
+
+La dernière régression complète, sur le commit documentaire `4c19b8afcee81ed5f9e96cf8eed6399818711be1`, est verte : [V86 run 52325506009](https://github.com/arnorafter/jeu-f1/actions/runs/52325506009), **571 tests réussis, 1 ignoré, 25 sous-tests réussis**, audit GPS V198 et artefact publiés. La CI ciblée V284/V288/V289 [run 52325506294](https://github.com/arnorafter/jeu-f1/actions/runs/52325506294) est également verte.
+
+Le code/test V289 avait déjà passé le commit `b0a99a9afdeb34b844c77c9d8aade7cb5f162d2b` : 64 tests ciblés + 5 API/UI et 570 tests complets + 1 ignoré + 25 sous-tests. Le commit documentaire 4c ajoute la description de la couverture sur les 18 GP et le test séquentiel ; il n'a pas changé le code. Les derniers commits de suivi sont également sans modification de code.
+
+PR #165 demeure ouverte en brouillon, en conflit GitHub. Les 54 champs météo/pit lane restent le verrou de readiness V118. Ne pas fusionner, rebaser ou déployer automatiquement.
