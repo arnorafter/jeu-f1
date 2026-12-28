@@ -130,6 +130,21 @@ class V117InputManifestV264Tests(unittest.TestCase):
         self.assertEqual(manifest["unresolved_field_instances"], 54)
         self.assertFalse(manifest["ready_for_simulation"])
 
+    def test_weather_and_pit_lane_sources_are_explicitly_documented_without_resolving_inputs(self):
+        manifest = build_v117_input_manifest_v264()
+        fields = {field["key"]: field for field in manifest["round_fields"]}
+        for key in ("air_temp_c", "track_temp_c"):
+            self.assertEqual(fields[key]["status"], "requires_dynamic_source")
+            self.assertIn("V290", fields[key]["source"])
+            self.assertIn("openf1_session_key", fields[key]["detail"])
+            self.assertNotIn("value", fields[key])
+        self.assertEqual(fields["pit_lane_loss_s"]["status"], "requires_dynamic_source")
+        self.assertIn("V291", fields["pit_lane_loss_s"]["source"])
+        self.assertIn("lane_duration - stop_duration", fields["pit_lane_loss_s"]["source"])
+        self.assertIn("hors immobilisation", fields["pit_lane_loss_s"]["label"])
+        self.assertEqual(manifest["unresolved_field_instances"], 54)
+        self.assertFalse(manifest["ready_for_simulation"])
+
     def test_safety_car_is_optional_when_no_deployment_occurs(self):
         manifest = build_v117_input_manifest_v264()
         field = next(item for item in manifest["round_fields"] if item["key"] == "safety_car")
