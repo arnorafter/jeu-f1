@@ -355,3 +355,11 @@ Conclusion : le moteur historique exact n'est pas récupérable dans les branche
 - Il reprend 17 profils et laisse Damon Hill sans notes. Son essai chronométrique utilise trois attributs généraux (virages rapides, virages lents, pilotage sec) et des coefficients testés de 0,0001 à 0,0030 s/point/tour ; aucun coefficient n'est approuvé.
 - Il ne remplace donc pas la source manquante des six caractéristiques directes FP/FM/VR/VL/AP/AM pour les 18 pilotes. Aucune valeur ni aucun coefficient n'en est importé.
 - V303 enregistre cette provenance et teste explicitement l'interdiction de promouvoir le classeur V4 en source approuvée.
+
+
+### V303-C — contrôle du roster V19 — 28 décembre 2026
+
+- Le CSV roster actuel et le classeur de référence V19 retrouvés dans la Library contiennent 18 pilotes, 12 attributs par pilote et un total de 900 points par pilote.
+- Les classements contextuels V19 sont explicitement exploratoires. Ils ne constituent pas les six caractéristiques directes au chrono FP/FM/VR/VL/AP/AM du contrat V171.
+- Les profils généraux restent utilisés pour leur périmètre prévu, sans dériver les six notes directes ni importer de coefficient note→secondes.
+- V303 vérifie désormais la source du roster général et interdit explicitement la promotion des classements contextuels en scores directs.
