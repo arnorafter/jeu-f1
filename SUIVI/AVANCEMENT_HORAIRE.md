@@ -4394,3 +4394,13 @@ Le workflow dédié [V284/V285 — run 52306247397](https://github.com/arnorafte
 - Échec 2 : V290 vérifiait la présence d'une localisation OpenF1 avant de contrôler la couverture temporelle. Hockenheim étant une référence antérieure à 2023 et absente du mapping OpenF1, le code renvoyait une erreur de localisation au lieu du message de couverture attendu. L'ordre des gardes est corrigé : année de référence/couverture d'abord, localisation ensuite. Aucune valeur météo n'est ajoutée. Commit `e2082f21c62f2daad2acd56d371e3dfc8d1f3461`.
 - CI déclenchées sur les commits de correction : V290 [run 52363306465](https://github.com/arnorafter/jeu-f1/actions/runs/52363306465), V86 [run 52363306594](https://github.com/arnorafter/jeu-f1/actions/runs/52363306594), V86 [run 52363311972](https://github.com/arnorafter/jeu-f1/actions/runs/52363311972) et V284 [run 52363311994](https://github.com/arnorafter/jeu-f1/actions/runs/52363311994). Statuts à confirmer ; aucun succès anticipé.
 - Aucun changement des règles sportives, des coefficients, du calendrier, des pneus ou des qualifications (Q1/Q2 uniquement). Aucun merge, déploiement, coût ou changement de facturation.
+
+
+### V264-A / V290 — validation après corrections — 28 décembre 2026, 19h39 Europe/Paris
+
+- CI V284 sur le commit `b2d75b309048a081742fc8bc730ec8ec94a47a75` : **succès**, [run 52363311994](https://github.com/arnorafter/jeu-f1/actions/runs/52363311994). Le contrôle stratégie pneus et les régressions V117 ciblées passent.
+- CI V86 sur le même commit : encore en cours au dernier relevé [run 52363311972](https://github.com/arnorafter/jeu-f1/actions/runs/52363311972).
+- CI V86 sur le correctif V290 : encore en cours [run 52363306594](https://github.com/arnorafter/jeu-f1/actions/runs/52363306594).
+- CI dédiée météo historique V290 : encore en cours [run 52363306465](https://github.com/arnorafter/jeu-f1/actions/runs/52363306465).
+- La correction V290 est volontairement limitée à l'ordre de validation des prérequis OpenF1 ; elle n'ajoute aucune localisation ni donnée météo. Le test d'API V111 reflète le décompte V264 actuel de 18 blocages.
+- Tête de branche vérifiée après mise à jour du suivi : `fb5f84dc6e44a2e7daf81e878eb4edafa443ca59`. Branche `main` non modifiée, aucune fusion ni publication de release.
