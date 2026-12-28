@@ -229,6 +229,43 @@ class V119SeasonLauncherTests(unittest.TestCase):
         self.assertEqual(seen["plans"][0].config.weather.track_temp_c, 31.3)
         self.assertNotIn("air_temp_c", payload["rounds"][0])
 
+
+    def test_explicit_openf1_session_pit_lane_transit_reaches_v91_without_double_count(self):
+        from types import SimpleNamespace
+        from unittest.mock import patch
+
+        payload = synthetic_complete_input()
+        payload["rounds"][0].pop("pit_lane_loss_s")
+        payload["rounds"][0]["openf1_session_key"] = 9662
+        seen = {}
+        def pit_lane_provider(session_key):
+            seen["session_key"] = session_key
+            return {"pit_lane_loss_s": 19.75}
+
+        def fake_runner(plans, destination, plan_adjuster=None):
+            seen["plans"] = tuple(plans)
+            path = Path(destination)
+            path.write_text(json.dumps({
+                "completed_grands_prix": 18,
+                "grand_prix_order": [plan.gp for plan in plans],
+            }), encoding="utf-8")
+            return SimpleNamespace(dashboard_path=path)
+
+        with tempfile.TemporaryDirectory() as folder:
+            target = Path(folder) / "season.json"
+            with patch(
+                "V119.f1_season_launcher_v119.run_and_publish_season_v110",
+                side_effect=fake_runner,
+            ):
+                result = launch_season_v119(
+                    payload, target, pit_lane_provider=pit_lane_provider
+                )
+
+        self.assertEqual(result["completed_grands_prix"], 18)
+        self.assertEqual(seen["session_key"], 9662)
+        self.assertEqual(seen["plans"][0].config.pit_lane_loss_s, 19.75)
+        self.assertNotIn("pit_lane_loss_s", payload["rounds"][0])
+
 if __name__ == "__main__":
     unittest.main()
 
