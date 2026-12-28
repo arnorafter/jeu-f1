@@ -1479,3 +1479,14 @@ Aucun changement aux règles sportives ou à la physique. Avancement global cert
 - PR #155 fusionnée par squash sur `main`, commit `f22e8975863b78036ddd93f1431baa39aa7f29e2`. V273, l'API /seeds, les tests et la correction V264 sont maintenant intégrés à la branche de référence.
 - Preuve pré-fusion : V86 run 52165299411 success, 512 tests passés, 1 ignoré, 11 sous-tests. Les workflows post-fusion V86/V235/V236 ont été déclenchés sur le commit de merge ; vérifier leurs conclusions avant de qualifier le contrôle post-fusion.
 - Aucun déploiement Render n'est revendiqué. La génération de graines ne débloque pas les autres champs du contrat V117.
+
+## Continuité — 28 décembre 2026 — V275 chronos circuit et correction V261
+
+V275 corrige deux écarts de raccordement sans introduire de nouvelle calibration :
+
+1. V132 fournit un chrono neutre distinct pour chacun des 18 circuits. V117 affecte ce chrono aux 18 voitures du plan correspondant ; le champ historique `base_lap_time_s` par pilote n'est plus une entrée de vérité. Les brouillons qui le contiennent restent tolérés.
+2. V92/V120 reste l'unique couche qui soustrait le gain moteur/châssis gelé. V103 l'utilisait déjà ; V261 appelle maintenant explicitement V92 avant le moteur direct V101. Les malus de réglage éventuellement présents sur les voitures sont conservés.
+
+Le manifeste V264 déplace le chrono de base du niveau pilote au niveau GP et le déclare disponible depuis V132. Les autres entrées non résolues restent inchangées ; aucune donnée externe de masse, puissance, freinage ou accélération n'est requise pour cette couche. Les vitesses de catégorie V132 restent provisoires et leurs réserves géométriques sont conservées.
+
+Tests V275/V117/V261/V264 ajoutés ou renforcés ; V86 inclut le nouveau test V275. Branche `feature/v275-circuit-chrono-binding-20261228` basée sur la tête `b4e3e0d61b21e15f3ce459d62f4f9628f7d4b431`. CI de cette livraison à vérifier. Ne pas fusionner automatiquement les PR #168–#170 ; V275 est une proposition additive indépendante.
