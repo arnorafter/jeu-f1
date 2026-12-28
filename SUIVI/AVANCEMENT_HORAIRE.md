@@ -4394,3 +4394,10 @@ Régression générale V86 terminée : **570 tests réussis, 1 ignoré et 17 sou
 - Garde-fous : 18 voitures obligatoires, timeline contiguë, intensités finies/uniques/dans [0,1], aucune conversion humidité de piste → intensité, aucune modification V40/V41/V261.
 - CI ciblée [run 52357674686](https://github.com/arnorafter/jeu-f1/actions/runs/52357674686) : en cours au moment du relevé. Régression générale V86 [run 52357683730](https://github.com/arnorafter/jeu-f1/actions/runs/52357683730) : en attente. Résultats à confirmer.
 - Avancement global conservé à **76 %**, delta **+0 pt** jusqu'à validation des tests et fermeture des blocages de lancement. Aucun Q3, aucun merge/rebase/déploiement, aucune dépense ni facturation.
+
+
+### Complément de validation V300 — 28 décembre 2026
+
+- CI ciblée [run 52357674686](https://github.com/arnorafter/jeu-f1/actions/runs/52357674686) : **87 tests réussis et 15 sous-tests réussis**.
+- Les trois scénarios explicites sont bien évalués sur la grille de 18 pilotes et les quatre tours ; les mesures de journal physique et de classement sont complètes. Les tests de rejet des entrées invalides passent.
+- Régression générale V86 [run 52357683730](https://github.com/arnorafter/jeu-f1/actions/runs/52357683730) encore en cours ; son résultat reste à confirmer.
