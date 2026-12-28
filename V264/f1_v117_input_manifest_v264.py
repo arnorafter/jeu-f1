@@ -11,6 +11,7 @@ from typing import Any
 
 from V114.f1_new_game_setup_v114 import OFFICIAL_GPS, OFFICIAL_TEAMS, load_official_roster_v114
 from V115.f1_simplified_circuit_geometry_v115 import load_simplified_circuit_geometry_v115
+from V272.official_race_distance_reference_v272 import get_official_race_distance_v272
 
 
 _DRIVER_FIELDS = (

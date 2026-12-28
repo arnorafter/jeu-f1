@@ -1661,3 +1661,10 @@ La route `POST /api/new-game/run-season` valide désormais le type du payload JS
 - Tests V117/V264/V272/V111 et workflow V86 étendus. Nouveau compteur attendu : 126 occurrences non résolues (18 de moins), à confirmer par la CI du nouveau commit.
 - Le carburant reste bloquant : aucun calcul automatique n'est encore raccordé ici. Les règles de réserve de deux tours et la correction de consommation liée à la note tactique devront être respectées lors de l'intégration carburant. Météo, composé de départ, perte voie des stands et plans d'arrêts restent non résolus.
 - Aucune règle sportive, coefficient, calendrier, chrono de production ou donnée physique par voiture n'est modifié. Q1/Q2 uniquement ; aucune Q3. Pas de merge, pas de déploiement, aucune dépense.
+
+
+### Correctif CI V272 — 28 décembre 2026
+
+- V86 run `52282243851` : 523 tests réussis, 8 échoués, 1 ignoré. Les 8 échecs ont une cause unique : le manifeste V264 appelait `get_official_race_distance_v272` sans importer cette fonction ; la route V111 a été interrompue par la même exception.
+- Correctif : import explicite de la fonction V272 dans V264. Le workflow V86 surveille désormais également les changements du dossier V272 sur push. Le calcul des 18 valeurs et le contrat V117 ne sont pas modifiés.
+- Nouveau run CI requis ; aucun succès n'est revendiqué pour le commit de correction.
