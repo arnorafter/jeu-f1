@@ -93,8 +93,9 @@ def launch_season_v119(
     destination: str | Path,
     *,
     opponent_tyre_strategy_provider=None,
+    plan_adjuster=None,
 ) -> dict[str, Any]:
-    """Run all 18 supplied plans; never invent inputs or overwrite a season."""
+    """Run all 18 supplied plans; optionally adapt future rounds from completed results."""
     if not isinstance(payload, dict):
         raise ValueError("V119 requires a JSON object payload")
     target = Path(destination)
@@ -105,7 +106,9 @@ def launch_season_v119(
     plans, preparation = prepare_season_plans_v119(
         payload, opponent_tyre_strategy_provider=opponent_tyre_strategy_provider
     )
-    published = run_and_publish_season_v110(plans, target)
+    published = run_and_publish_season_v110(
+        plans, target, plan_adjuster=plan_adjuster
+    )
     result = json.loads(published.dashboard_path.read_text(encoding="utf-8"))
     if result.get("completed_grands_prix") != 18 or result.get("grand_prix_order") != list(OFFICIAL_GPS):
         raise RuntimeError("V119 season export did not contain all 18 validated rounds")
