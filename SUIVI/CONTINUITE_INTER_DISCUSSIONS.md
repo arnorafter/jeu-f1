@@ -1479,3 +1479,14 @@ Aucun changement aux règles sportives ou à la physique. Avancement global cert
 - PR #155 fusionnée par squash sur `main`, commit `f22e8975863b78036ddd93f1431baa39aa7f29e2`. V273, l'API /seeds, les tests et la correction V264 sont maintenant intégrés à la branche de référence.
 - Preuve pré-fusion : V86 run 52165299411 success, 512 tests passés, 1 ignoré, 11 sous-tests. Les workflows post-fusion V86/V235/V236 ont été déclenchés sur le commit de merge ; vérifier leurs conclusions avant de qualifier le contrôle post-fusion.
 - Aucun déploiement Render n'est revendiqué. La génération de graines ne débloque pas les autres champs du contrat V117.
+
+
+## Reprise auditée — 28 décembre 2026 — 11h02 Europe/Paris
+
+La tête distante de `main` est `b4e3e0d61b21e15f3ce459d62f4f9628f7d4b431`. V117, V224, V225, V227 et V273 sont déjà présents sur cette branche. L'API V111 raccorde déjà la validation des entrées V117 ; V273 est fusionnée.
+
+Le chantier réellement prioritaire est désormais la suppression du faux verrou « données physiques externes obligatoires » dans la chaîne V224/V225/V227, conformément à la décision utilisateur : employer exclusivement les caractéristiques et coefficients déjà validés. L'audit confirme que V224 n'émet aucune dynamique, que V225 crée la grille V91 sans conserver de pont vers la référence statique et que V227 exige sept champs explicites par pilote. La table de conversion approuvée entre les paramètres gelés et ces champs n'a pas encore été retrouvée dans les fichiers consultés. Ne pas fabriquer cette table ni introduire de nouvelle calibration.
+
+Aucun code n'a été modifié dans ce cycle, car l'unique changement moteur possible sans cette table serait une invention de paramètres. Aucun test n'a été exécuté : l'accès GitHub en écriture est disponible, mais aucun environnement d'exécution Python ni déclencheur de workflow n'est exposé dans la session. Le statut CI du commit de tête est vide. Le worktree local n'est pas observable via l'API GitHub et ne doit pas être qualifié de propre ou sale.
+
+Prochaine action : retrouver la source déjà validée de la correspondance physique/coefficients dans les versions antérieures et les règles de calibration, puis produire un adaptateur additif V224→V161 sans changer les versions historiques. Les qualifications restent strictement Q1 et Q2 ; aucun Q3.
