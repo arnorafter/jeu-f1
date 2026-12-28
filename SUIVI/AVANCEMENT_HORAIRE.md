@@ -4229,3 +4229,12 @@ Le workflow dédié [V284/V285 — run 52306247397](https://github.com/arnorafte
 - Commits de cette étape : script 9dc9686900eb8a6b47450270151d10ae6ff0e300 ; workflow b0be92d6bb50188e6e63805441d878497d0d658a.
 - Résultat de collecte en attente de l'exécution CI déclenchée par ces commits. Le compteur V264 demeure à 54 : aucune des 36 valeurs météo n'est comptée résolue avant lecture du rapport, vérification des 18 courses et intégration V264/V118. Les 18 durées pit lane restent distinctes.
 - Aucune règle sportive/physique modifiée ; 18 GP conservés, Q1/Q2 uniquement, aucun Q3. PR #173 reste en brouillon. Aucun merge, rebase, déploiement, activation de facturation ou dépense.
+
+
+## V291 — définition stricte de la perte pit lane — 28 décembre 2026
+
+- Lecture du contrat V91 : chaque arrêt ajoute pit_lane_loss_s + tyre_change_s. Le champ manquant est donc une perte distincte du temps de changement de pneus.
+- Vérification des sources : OpenF1 distingue lane_duration (temps passé dans la voie) et stop_duration (immobilisation, disponible seulement à partir du GP des États-Unis 2024). FastF1 expose PitInTime/PitOutTime mais indique que ces horodatages sont reconstruits et ne garantissent pas la précision à la milliseconde. Les rapports FIA et Paddockwise donnent des durées de passage/arrêt ou des cumuls, pas directement une perte nette équivalente à celle ajoutée par V91.
+- Création V291/README_V291.md, commit 23620dfc3f67aa6207eb99a0b0327eaf4a48da4e : contrat, provenance, distinction des mesures et règle de non-confusion documentés. Les valeurs brutes ne seront pas copiées directement dans pit_lane_loss_s ; cela risquerait de compter deux fois le service pneus.
+- Le workflow d'extraction météo réel [run 52325994524](https://github.com/arnorafter/jeu-f1/actions/runs/52325994524) est encore en cours au relevé : tests V290 verts, extraction des sessions en cours, artefact pas encore disponible.
+- Les 18 pit_lane_loss_s restent bloquantes ; les 36 températures météo ne sont pas déclarées résolues avant l'artefact complet et l'intégration. Aucune valeur inventée, aucune règle sportive ou physique modifiée.
