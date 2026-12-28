@@ -1844,3 +1844,14 @@ V111 raccorde V288 au précontrôle `/api/new-game/validate-engine-inputs` et au
 Sur le commit `6ecbee129890cca8d05605825a3bab68307b4211`, la CI stratégie V288 [run 52318379952](https://github.com/arnorafter/jeu-f1/actions/runs/52318379952) a passé **58 tests stratégie/régression et 5 tests API/UI**. Une assertion supplémentaire a été ajoutée ensuite afin de prouver que easy et hard changent effectivement les tours d'arrêt tout en gardant les mêmes composés et le même nombre d'arrêts ; sa CI doit être contrôlée. La régression V86 [run 52318356315](https://github.com/arnorafter/jeu-f1/actions/runs/52318356315) était encore en cours lors de la mise à jour précédente.
 
 La suite devra traiter séparément l'adaptation en cours de saison, seulement lorsque le moteur fournit des résultats observés et vérifiables. Ne jamais inventer un classement ou des performances pour ajuster l'IA. Les 54 champs météo/pit lane restent bloquants ; aucun lancement, fusion, rebase, déploiement ou paiement n'est effectué.
+
+
+### Complément V288 — interface et garde de compatibilité
+
+V113 présente désormais le sélecteur de difficulté des cinq écuries adverses (adaptatif par défaut, facile, normal, difficile), restaure ce choix depuis le brouillon local et l'inclut dans le payload sous `opponent_ai_difficulty`. README V288 décrit ce raccordement.
+
+Un premier raccord V111 avait construit V288 même pour les prévalidations historiques sans stratégie pneus et provoquait trois régressions HTTP. Correction : le fournisseur V288 est créé uniquement si `player_tyre_strategies_by_gp` est explicitement présent ; le rapport n'est renvoyé que lorsque V288 a réellement été appelé. Cela conserve les anciens parcours V119 sans exiger une équipe joueur pour une fonctionnalité qu'ils n'utilisent pas.
+
+CI V284 sur le commit `148b4e407db58acdd500d213215426ad92564828` : [run 52319029941](https://github.com/arnorafter/jeu-f1/actions/runs/52319029941), **58 tests stratégie/régression + 5 tests API/UI réussis**, incluant l'assertion de variation effective des tours d'arrêt et le sélecteur V113. Régression V86 [run 52319029781](https://github.com/arnorafter/jeu-f1/actions/runs/52319029781) encore en cours ; ne pas annoncer sa réussite avant résultat. Une précédente exécution V86 sur le commit df07 a échoué sur la construction V288 inconditionnelle, corrigée ensuite.
+
+Aucun merge, rebase, déploiement, facturation ou dépense. PR #165 reste en brouillon. Aucun paramètre sportif ou physique validé n'a été changé.
