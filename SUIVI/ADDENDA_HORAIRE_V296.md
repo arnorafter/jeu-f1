@@ -1,0 +1,24 @@
+# Addendum append-only — V296 — 28 décembre 2026, 18h10 Europe/Paris
+
+Ce fichier complète sans réécrire l'historique de SUIVI/AVANCEMENT_HORAIRE.md. Il est rattaché à la branche feature/v295-season-rain-integration et à la PR #177.
+
+## V296 — raccord du résultat météo au dashboard V104
+
+- Ajout de V296/rain_season_dashboard_v296.py : projection des classifications V95 et du championnat V96 calculés par V295 dans le contrat de dashboard V104 déjà consommé par l'API V111.
+- Le JSON conserve les champs historiques du dashboard et ajoute weather_by_gp ainsi que weather_integration (provenance V292/V294/V295, déterminisme et périmètre slicks uniquement).
+- Les références historiques attachées aux plans sont conservées comme métadonnées descriptives.
+- Publication atomique vers un fichier .json ; un dashboard de saison déjà existant est refusé et n'est pas remplacé.
+- Le raccord ne contourne pas la readiness V118/V119 et n'active pas le lancement réel depuis l'interface. Les entrées de production non résolues restent bloquantes.
+- Ajout d'un test de bout en bout sur les 18 GP : contrat V104, 18 classements de 18 voitures, 18/6 championnats, 18 rapports météo, cohérence des points et protection contre l'écrasement.
+- Workflow .github/workflows/v295-season-rain.yml étendu pour exécuter les tests V295 et V296.
+
+## Commits publiés
+
+- Code V296 : a9130742cf2529924441fd162b7e0ec5cba31865
+- Tests V296 : 2c59b4d2304968b4bd41e9d9a14cd6c31d471674
+- Documentation V296 : 9ae9ce6b3206c54b18b006b981d9cb57cb05a79a
+- Workflow CI V295/V296 : 4ddcc0d917572576e531b18c55b7daea6d7ab931
+
+## Validation
+
+Les tests GitHub Actions V295/V296 sont déclenchés par le commit du workflow. Aucun résultat n'est présumé avant lecture du run. Aucun merge, déploiement, dépense ou activation de facturation. Aucun Q3 ni changement de règle sportive.
