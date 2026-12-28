@@ -1812,3 +1812,22 @@ Le manifeste V264 a été corrigé de façon additive après vérification du co
 Les 54 dépendances restantes sont 18 températures d'air, 18 températures de piste et 18 pertes de temps dans la voie des stands. Aucune source météo de course ou calibration pit lane approuvée n'a été trouvée dans le périmètre examiné. Ne pas les remplacer par des constantes, ne pas recycler la météo d'essais libres, ne pas déduire la perte pit lane de la géométrie. Le prochain travail est de rechercher un fournisseur météo de course fiable et une source/calibration pit lane distincte, puis de créer des adaptateurs versionnés et testés. Maintenir le verrou de lancement tant que les données obligatoires ne sont pas réellement fournies.
 
 Tests V264 et endpoint V111 mis à jour pour attendre 54 et contrôler 36 raccordements stratégie. Les tests ne sont pas encore déclarés exécutés sur la tête courante : attendre les workflows GitHub Actions. Aucun changement de règle sportive, coefficient, pondération, note, chrono ou calendrier. Q1/Q2 uniquement ; aucun Q3. Pas de merge/rebase/déploiement ni dépense/facturation.
+
+
+## Mise à jour V287 — CI complète confirmée — 28 décembre 2026, 14h15
+
+La première politique de stratégie pneus des cinq écuries IA est maintenant codée en V287 et injectée dans V111/V119. Elle produit les décisions adverses par GP et par pilote, puis V286 les compose avec les décisions explicites du joueur ; V284/V94 valident les stratégies et les plans d'arrêts. Le test V287 couvre exactement les cinq équipes adverses, sans inclure l'équipe contrôlée par le joueur.
+
+La baseline V287 est déterministe et n'expose pas d'optimum caché au fournisseur. Ses seuils et fractions de relais sont des heuristiques IA provisoires, pas des règles sportives approuvées ou gelées. Le prochain travail devra les calibrer et intégrer la difficulté adaptative sans modifier les règles, les stocks ni les coefficients validés.
+
+V264 a été corrigé après vérification des raccordements : `starting_compound` et `pit_plans` sont désormais classés comme champs raccordés conditionnellement à la saisie joueur et à la politique IA. Le compteur passe de 90 à **54 champs externes non résolus**, et le manifeste expose **36 champs de stratégie raccordés**. Les 54 champs restants sont exactement 18 températures d'air, 18 températures de piste et 18 pertes de temps voie des stands.
+
+V111 distingue maintenant la validation technique des plans de la disponibilité réelle du championnat : `engine_plans_ready=true`, `strategy_binding_complete=true`, mais `ready_for_simulation=false`. Le verrou de lancement global reste donc actif.
+
+Preuves GitHub Actions sur le commit `ad5f9cd8e75228c21c72b835ef8fe39e0776c15b` :
+- [CI stratégie V284/V285/V286/V287/V119/V264/V111 — run 52312159237](https://github.com/arnorafter/jeu-f1/actions/runs/52312159237) : **53 tests + 5 tests API/UI réussis**.
+- [Régression complète V86 — run 52312159229](https://github.com/arnorafter/jeu-f1/actions/runs/52312159229) : **555 tests réussis, 1 ignoré, 17 sous-tests réussis**, audit GPS V198 et artefact publiés.
+
+Audit des dépendances météo : V239 décrit des optima de réglages en conditions WET/SOAKED, pas les températures météo réelles des 18 GP. V272 contient les distances officielles, pas les températures. Aucune source de météo de course ni calibration pit lane approuvée n'a été identifiée dans les fichiers examinés. Ne pas utiliser de constantes, ne pas recycler les données de pratique et ne pas fabriquer les pertes de temps.
+
+Pas de merge, rebase, déploiement, facturation ou dépense. Aucun changement de règle sportive, coefficient, pondération, note, calibration ou circuit. Q1/Q2 uniquement ; aucun Q3.
