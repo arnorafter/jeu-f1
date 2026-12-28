@@ -100,5 +100,13 @@ class V119SeasonLauncherTests(unittest.TestCase):
                 launch_season_v119(payload, target)
             self.assertFalse(target.exists())
 
+    def test_non_object_payload_is_rejected_before_publication(self):
+        for payload in (None, [], "not-an-object"):
+            with tempfile.TemporaryDirectory() as folder:
+                target = Path(folder) / "season.json"
+                with self.assertRaisesRegex(ValueError, "payload must be a JSON object"):
+                    launch_season_v119(payload, target)
+                self.assertFalse(target.exists())
+
 if __name__ == "__main__":
     unittest.main()
