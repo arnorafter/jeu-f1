@@ -1494,3 +1494,7 @@ Tests V275/V117/V261/V264 ajoutés ou renforcés ; V86 inclut le nouveau test V2
 ### État de publication V275 — 28 décembre 2026
 
 PR brouillon [#171](https://github.com/arnorafter/jeu-f1/pull/171), branche `feature/v275-circuit-chrono-binding-20261228`, tête à l'ouverture `19d150fb4754b45ae3f06af2271083bfd07539e2`. V86 run `52242982502` déclenché et encore `in_progress` au dernier contrôle ; les tests n'avaient pas encore démarré. Ne pas annoncer leur réussite avant la conclusion GitHub Actions. Aucun merge ni déploiement.
+
+### Régression V275 — assertion API V111 corrigée
+
+Le premier run V86 `52242982502` a exécuté 518 tests avec un seul échec : le test HTTP V111 attendait l'ancien compte de 198 champs non résolus et l'ancien libellé de politique. Le manifeste V264 actualisé compte 180 champs non résolus et fournit les 18 chronos neutres. Le test V111 a été corrigé dans `3f08a52d89c8f4fd1ed8ff04be3561cd0a2538e4` et vérifie maintenant la présence d'un chrono disponible sur les 18 manches. Attendre le nouveau run V86 avant validation.
