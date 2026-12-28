@@ -6,6 +6,8 @@ import json
 import math
 import urllib.parse
 import urllib.request
+import urllib.error
+import time
 import sys
 from pathlib import Path
 from typing import Any
@@ -58,10 +60,23 @@ def _url(year: str, path: str) -> str:
 
 
 def _fetch_json(year: str, path: str) -> tuple[dict[str, Any], dict[str, str]]:
-    request = urllib.request.Request(_url(year, path), headers={"User-Agent": "f1-game-research-v308"})
-    with urllib.request.urlopen(request, timeout=60) as response:
-        raw = response.read()
-    return json.loads(raw), {"path": f"{SOURCE_REPOS[year]['repo']}/{path}", "sha256": hashlib.sha256(raw).hexdigest()}
+    url = _url(year, path)
+    request = urllib.request.Request(url, headers={"User-Agent": "f1-game-research-v308"})
+    last_error = None
+    for attempt in range(6):
+        try:
+            with urllib.request.urlopen(request, timeout=90) as response:
+                raw = response.read()
+            return json.loads(raw), {"path": f"{SOURCE_REPOS[year]['repo']}/{path}", "sha256": hashlib.sha256(raw).hexdigest()}
+        except urllib.error.HTTPError as error:
+            last_error = error
+            if error.code not in (429, 500, 502, 503, 504):
+                raise
+        except urllib.error.URLError as error:
+            last_error = error
+        if attempt < 5:
+            time.sleep(min(2 ** attempt, 20))
+    raise RuntimeError(f"Could not retrieve pinned source file after retries: {url}: {last_error}")
 
 
 def _number(value: Any) -> float | None:
@@ -252,7 +267,7 @@ def _recover_one(year: str) -> tuple[dict[str, Any], list[dict[str, str]]]:
 
     if len(driver_items) < 18:
         raise ValueError(f"{year}: fewer than 18 qualifying telemetry drivers")
-    with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
+    with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
         driver_payloads = list(pool.map(load_driver_laps, driver_items))
 
     telemetry_jobs = []
@@ -300,7 +315,7 @@ def _recover_one(year: str) -> tuple[dict[str, Any], list[dict[str, str]]]:
         data, digest = _fetch_json(year, path)
         return driver, lap, data.get("tel", {}), digest, path
 
-    with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
+    with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
         telemetry_payloads = list(pool.map(load_telemetry, telemetry_jobs))
 
     for driver, lap, tel, digest, path in telemetry_payloads:
