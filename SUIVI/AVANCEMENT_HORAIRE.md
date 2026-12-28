@@ -4238,3 +4238,12 @@ Le workflow dédié [V284/V285 — run 52306247397](https://github.com/arnorafte
 - Création V291/README_V291.md, commit 23620dfc3f67aa6207eb99a0b0327eaf4a48da4e : contrat, provenance, distinction des mesures et règle de non-confusion documentés. Les valeurs brutes ne seront pas copiées directement dans pit_lane_loss_s ; cela risquerait de compter deux fois le service pneus.
 - Le workflow d'extraction météo réel [run 52325994524](https://github.com/arnorafter/jeu-f1/actions/runs/52325994524) est encore en cours au relevé : tests V290 verts, extraction des sessions en cours, artefact pas encore disponible.
 - Les 18 pit_lane_loss_s restent bloquantes ; les 36 températures météo ne sont pas déclarées résolues avant l'artefact complet et l'intégration. Aucune valeur inventée, aucune règle sportive ou physique modifiée.
+
+
+## V290-C — résultat réel 0/18 et garde-fou CI — 28 décembre 2026
+
+- Inspection de l'artefact GitHub #18062787195 du run 52325994524 : rapport JSON complet, mais **0 succès / 18 échecs**. Chaque GP échoue avec FastF1 `DataNotLoadedError` après le chargement de session. Les 18 GP sont présents dans le rapport ; aucune valeur n'a été créée.
+- Vérification publique : l'issue FastF1 #978 décrit des HTTP 401 du flux livetiming et un miroir incomplet depuis octobre 2026. OpenF1 donne l'accès météo historique gratuit depuis 2023 seulement ; il ne couvre donc pas les références 2019 et 2020 des deux circuits allemands.
+- Modification concrète : V290/collect_real_race_weather_v290.py sort maintenant en erreur si une seule des 18 sessions manque, tout en laissant téléverser le rapport grâce au step always. Commit 0299ad580234a2c67a17cf45065ebe84ff6a3e8f.
+- V86 sur le commit précédent [run 52325967543](https://github.com/arnorafter/jeu-f1/actions/runs/52325967543) : **success**. Nouveau run du garde-fou à contrôler après le commit.
+- V264 demeure à 54 : 36 valeurs météo non intégrées + 18 pertes pit lane. Ne pas remplacer les températures de piste par une température de sol ou des normales météo : ce ne serait pas la même mesure. Aucun changement de règle, aucune Q3, aucun merge/rebase/déploiement ni dépense.
