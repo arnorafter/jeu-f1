@@ -1692,3 +1692,11 @@ La route `POST /api/new-game/run-season` valide désormais le type du payload JS
 - Aucun test local n'est revendiqué. La CI verte ci-dessus ne valide pas le chantier carburant non encore intégré.
 - Prochaine action : inspecter les dépendances runtime V39–V53 et le modèle de profil pilote, puis concevoir le raccord tactique par voiture avec tests de consommation et réserve. Ne pas inventer de valeur ni supprimer les champs bloquants V264.
 - Aucun merge/rebase/déploiement/paiement. 18 GP, Q1/Q2 uniquement, aucune Q3.
+
+
+## V282 — audit du champ tactique des profils (28 décembre 2026)
+
+- Le code V91 partage actuellement le même `PhysicsConfig` entre les voitures. L'application de la règle tactique nécessite un réglage de consommation propre à chaque pilote.
+- Avant d'injecter ce facteur, V282 inspecte le dataclass V51 et les 18 profils V53 réellement restaurés depuis l'archive runtime du workflow. Le champ n'est pas supposé à l'avance : les candidats et valeurs sont publiés dans les logs CI.
+- Après confirmation, appliquer le multiplicateur validé `1 + (75 - tactique) / 100` à la charge de départ et au burn réel de chaque tour. La réserve de course reste de deux tours. Les 18 champs carburant restent bloquants jusque-là.
+- Test local non revendiqué ; le workflow V86 doit confirmer l'audit. Pas de modification des règles gelées, pas de fusion/rebase/déploiement/dépense.

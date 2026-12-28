@@ -3927,3 +3927,12 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Aucun test local n'est revendiqué via le connecteur. La CI V86 est verte, mais elle ne valide pas encore un raccord carburant tactique, qui n'est pas livré.
 - Avancement global inchangé : **aucun point ajouté**. Prochaine étape : établir le champ tactique autoritaire et le point d'injection par voiture dans V91, puis implémenter une version additive testée avant de résoudre les 18 carburants V264.
 - 18 GP conservés, dont Hockenheim et Nürburgring ; qualifications Q1/Q2 uniquement, aucune Q3. Aucun merge, rebase, déploiement, paiement ou activation de facturation.
+
+
+## Relevé de travail — 28 décembre 2026 — V282 audit de la note tactique source
+
+- Tête vérifiée avant modification : `2678ba19e709d658208e9897cc2c22e95dfbabac`; branche `fix/v119-auto-bind-player-setups`; `main` reste distincte. PR #165 reste ouverte et en brouillon.
+- Ajout V282 : audit des champs du dataclass `DriverProfileV51` réellement chargé depuis l'archive runtime épinglée, pour les 18 profils officiels V53. L'audit affiche uniquement le schéma, les candidats de champ tactique et les notes associées ; il ne modifie aucune note.
+- Ajout d'un test dédié et raccordement du test au workflow V86 afin d'obtenir la preuve CI du nom exact du champ tactique avant le changement du moteur V91.
+- Aucun multiplicateur carburant n'est encore injecté dans V91 ; aucune entrée V264 n'est retirée. Cette étape évite de coder contre un nom de champ supposé.
+- Aucun paramètre sportif modifié, aucun Q3, aucune fusion, aucun déploiement, aucun paiement ni activation de facturation.
