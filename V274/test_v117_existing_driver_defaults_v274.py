@@ -40,6 +40,15 @@ class ExistingV91DriverDefaultsV274Tests(unittest.TestCase):
         self.assertEqual(result["drivers"][0]["crew_skill"], "invalid")
         self.assertEqual(result["drivers"][0]["pace_variation_s"], -1)
 
+    def test_preserves_explicit_falsey_values_for_v117_validation(self):
+        payload = {"schema_version": 1, "drivers": [
+            {"driver": "A", "crew_skill": 0, "pace_variation_s": 0.0},
+            {"driver": "B", "crew_skill": None, "pace_variation_s": False},
+        ]}
+        result = apply_v91_existing_driver_defaults_v274(payload)
+        self.assertEqual(result["drivers"], payload["drivers"])
+        self.assertIsNot(result["drivers"], payload["drivers"])
+
     def test_leaves_non_driver_or_malformed_payloads_unchanged(self):
         for payload in (None, [], {"schema_version": 1}, {"drivers": "invalid"}):
             self.assertIs(apply_v91_existing_driver_defaults_v274(payload), payload)
