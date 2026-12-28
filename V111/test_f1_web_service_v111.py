@@ -223,7 +223,7 @@ class V111WebServiceTests(unittest.TestCase):
             "V118.f1_new_game_readiness_v118.build_new_game_readiness_v118",
             return_value={"ready_for_simulation": True, "missing_categories": [], "partial_categories": []},
         ), patch(
-            "V297.rain_season_launch_v297.launch_rain_season_v297",
+            "V300.rain_season_launch_v300.launch_rain_season_v297",
             return_value=expected,
         ) as launch:
             with urlopen(request) as response:
