@@ -102,7 +102,7 @@ class V117InputManifestV264Tests(unittest.TestCase):
         self.assertEqual(field["status"], "optional_no_deployment")
         self.assertIn("accepte explicitement null", field["source"])
         self.assertIn("politique d'incidents dynamique", field["detail"])
-        self.assertEqual(manifest["unresolved_field_instances"], 108)
+        self.assertEqual(manifest["unresolved_field_instances"], 90)
 
 
 if __name__ == "__main__":
