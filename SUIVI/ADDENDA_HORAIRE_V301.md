@@ -30,3 +30,12 @@ V301 ajoute `run_paired_rain_comparison_v301` au-dessus de V300. L'appelant doit
 - Régression générale : [run 52363540649](https://github.com/arnorafter/jeu-f1/actions/runs/52363540649), en file d'attente au moment de ce relevé.
 
 Aucun résultat n'est présumé avant la fin des deux workflows. Aucun gain de progression globale revendiqué à ce stade. Pas de Q3, pas de merge/rebase/déploiement, aucune dépense ni facturation.
+
+
+### Validation ciblée et rapport apparié — 28 décembre 2026
+
+- CI V295/V296 [run 52363537862](https://github.com/arnorafter/jeu-f1/actions/runs/52363537862) : **89 tests réussis et 15 sous-tests réussis**.
+- Rapport V300 conservé : [artefact v300-rain-sensitivity-report](https://github.com/arnorafter/jeu-f1/actions/runs/52363537862/artifacts/18078458196).
+- Nouveau rapport V301 généré et téléversé : [artefact v301-paired-rain-comparison](https://github.com/arnorafter/jeu-f1/actions/runs/52363537862/artifacts/18078691861).
+- Le JSON contient quatre scénarios explicites : contrôle 0.0, puis 0.25 / 0.50 / 0.75 ; chaque scénario fournit ses deltas par rapport au contrôle. Le contrôle 0.0 conserve le calendrier RAIN/NONE et n'est pas assimilé à une course sèche.
+- Régression générale V86 [run 52363540649](https://github.com/arnorafter/jeu-f1/actions/runs/52363540649) toujours en cours au moment de ce relevé ; résultat à confirmer.
