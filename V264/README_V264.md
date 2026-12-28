@@ -92,3 +92,8 @@ Le statut n'est pas présenté comme une valeur fixe disponible : le lancement e
 Le manifeste V264 passe donc de **90 à 54 occurrences réellement non résolues**. Les 54 restantes correspondent exactement à 18 températures d'air, 18 températures de piste et 18 pertes de temps dans la voie des stands. Aucune température météo, aucun coefficient de perte pit lane et aucune valeur physique ne sont inventés. Le compteur ne sera réduit davantage qu'après raccordement d'une source météo de course et d'une calibration pit lane approuvée.
 
 Tests ajoutés pour vérifier les deux statuts de stratégie, les 36 occurrences résolues et le maintien des 54 blocages externes. La simulation reste non démarrée dans le manifeste.
+
+
+## Météo procédurale V292/V293 — températures sans collecte externe
+
+Les températures d'air et de piste ne sont plus des dépendances de collecte externe : V293 génère une météo de jeu déterministe par saison et par GP à partir de V292, en conservant toute température explicitement fournie. Le manifeste classe donc ces deux champs comme `auto_assignable` (36 occurrences résolues), sans prétendre qu'il s'agit de relevés historiques. Les pertes de temps de voie des stands restent distinctes et non résolues pour les 18 GP ; le lancement complet demeure verrouillé tant qu'une source approuvée ne les fournit pas.
