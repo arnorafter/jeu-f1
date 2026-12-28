@@ -4255,3 +4255,23 @@ Le workflow dédié [V284/V285 — run 52306247397](https://github.com/arnorafte
 - Commits correctifs : workflow d7092b808b4062be4063428dd357cbc2ca1f5cbc ; adaptateur d6fa648fe298dc1fc7f34da55877c86d8b5279de.
 - Nouveaux runs à vérifier : [V290 52333095558](https://github.com/arnorafter/jeu-f1/actions/runs/52333095558) et [V86 52333095454](https://github.com/arnorafter/jeu-f1/actions/runs/52333095454), en attente au moment de cette note.
 - Aucun chiffre météo n'est validé tant que le rapport n'affiche pas des observations de course réelles. V264 reste à 54. Règles sportives inchangées ; aucune dépense ni fusion.
+
+
+## V292 — météo procédurale déterministe des 18 GP — 28 décembre 2026
+
+- Décision validée par l'utilisateur : la météo nécessaire au gameplay peut être générée par le jeu ; les archives météo historiques ne doivent pas bloquer le moteur.
+- Livraison additive V292 : 18 profils climatiques de gameplay, Hockenheim et Nürburgring distincts ; température air/piste, humidité, vent, humidité de piste 0–100 et évolution par tour.
+- Génération déterministe à graine stable, scénario sec/pluie, fenêtre de pluie et décroissance progressive de l'humidité de piste. Sortie explicitement marquée comme générée, jamais comme observation historique.
+- V290 et V291 conservées sans écrasement ; aucune règle sportive, coefficient, fenêtre pneumatique V255, ni donnée historique modifiée.
+- Tests ajoutés : couverture exacte des 18 GP, reproductibilité, variation par graine, scénarios sec/pluie, bornes physiques et validation des entrées. Workflow CI V292 dédié créé ; résultat CI à contrôler après déclenchement.
+- Commits V292 : moteur c5f1521805d778613536d40334a0f611b0b0b8cc ; tests 413040e41c66af7f4091f849b21b7e45d391d6b1 ; documentation f6ab8f8e5b5f5fcff8f162efc89b47cf9ebe7792 ; workflow 297ca3b5dee6d398b1d83b0ffd56e7fa1093b56c.
+- Branche additive : feature/v292-procedural-weather, créée depuis le HEAD vérifié 62feac34ba6ed027dbb413bf29ed9fa424154de9 de feature/v290-historical-race-weather. PR V290 #173 reste distincte ; aucun merge/rebase/déploiement, aucune dépense.
+- Limite de cette livraison : météo générée disponible par API Python, mais pas encore raccordée au générateur de plans V117/V119 ni aux pneus en course. Aucun effet chronométrique ou usure de gomme revendiqué.
+
+
+## V292 — résultat de régression CI — 28 décembre 2026
+
+- Workflow GitHub Actions V292 [run 52333844119](https://github.com/arnorafter/jeu-f1/actions/runs/52333844119) terminé **success**.
+- Log pytest confirmé : **7 tests réussis en 0,06 s** ; couverture exacte des 18 profils, déterminisme, différenciation des graines, scénario sec, scénario pluvieux, bornes de sortie et validation des entrées.
+- Le test est exécuté sur Python 3.12 avec les modules historiques requis restaurés depuis l'archive déjà versionnée. Aucune dépendance réseau ou météo externe dans le générateur.
+- PR #174 reste en brouillon et non fusionnée. Le run déclenché par l'événement pull_request est séparé et son état doit être suivi ; aucun résultat n'est anticipé.
