@@ -4199,3 +4199,13 @@ Le workflow dédié [V284/V285 — run 52306247397](https://github.com/arnorafte
 - Les deux workflows couvrent maintenant V289, le callback séquentiel V103/V110/V119, le maintien strict des stratégies joueur et la modification effective des fenêtres d'arrêt IA à partir d'un classement antérieur.
 - Le HEAD de branche est ensuite avancé par des commits de documentation et de suivi uniquement ; aucun code n'a changé après le commit testé.
 - PR #165 reste ouverte en brouillon, GitHub signale toujours `mergeable_state=dirty`. Pas de fusion, rebase ni déploiement.
+
+
+## V289 — validation CI finale et état de livraison — 28 décembre 2026, 16h05
+
+- Relecture du dépôt réel : branche `fix/v119-auto-bind-player-setups`, tête actuelle `37b0bd86a7721b84990259790549ddf460795045`. La tête contient les livraisons V289 précédentes et les mises à jour de continuité.
+- CI ciblées sur le code V289 : [V284 run 52324539534](https://github.com/arnorafter/jeu-f1/actions/runs/52324539534) **succès** : 62 tests stratégie/régression + 5 tests API/UI. [V86 run 52324539463](https://github.com/arnorafter/jeu-f1/actions/runs/52324539463) **succès** : 561 tests réussis, 1 ignoré, 17 sous-tests réussis ; audit GPS V198 et artefact publiés.
+- V289 est donc validé par les deux workflows requis. La boucle séquentielle observe uniquement les classements V95 achevés ; elle adapte les tours d'arrêt des quinze IA adverses en fonction du rang constructeur. Les composés et nombres d'arrêts, la stratégie joueur, les paramètres physiques et les règles sportives restent inchangés.
+- Vérification de l'API V111 : l'ajusteur est créé uniquement pour un lancement avec stratégies pneus joueur ; les rapports V289 sont renvoyés après exécution du championnat. Le contrôle de préparation V118 reste prioritaire et bloque toujours le lancement tant que la saison n'est pas prête.
+- PR #165 reste ouverte en brouillon et GitHub la signale en conflit (`mergeable_state=dirty`). Aucun merge, rebase automatique ou déploiement. Aucun paiement ou activation de facturation.
+- Prochain chantier : lever proprement les dépendances de préparation restantes (météo/pit lane et catégories de simulation), sans contourner le verrou V118 ni remplacer les paramètres validés par des données inventées.
