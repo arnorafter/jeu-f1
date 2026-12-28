@@ -35,7 +35,15 @@ class V118NewGameReadinessTests(unittest.TestCase):
         self.assertIn("circuit_geometry", report["partial_categories"])
         self.assertIn("settings", report["partial_categories"])
         self.assertIn("tyre_strategy", report["partial_categories"])
-        self.assertIn("weather_safety_car", report["partial_categories"])
+        self.assertIn("safety_car", report["partial_categories"])
+
+    def test_v290_weather_is_available_for_all_18_gp(self):
+        report = build_new_game_readiness_v118()
+        weather = next(item for item in report["checks"] if item["key"] == "weather")
+        self.assertEqual(weather["status"], "available")
+        self.assertIn("V290", weather["source"])
+        self.assertIn("18 paires", weather["detail"])
+        self.assertFalse(report["ready_for_simulation"])
 
     def test_race_distance_and_tactical_fuel_are_now_integrated(self):
         report = build_new_game_readiness_v118()
