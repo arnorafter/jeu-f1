@@ -1590,3 +1590,13 @@ La branche de travail PR #165 relie maintenant les deux : `season_name` permet �
 Tests unitaires ajoutés pour la génération reproductible, la préservation d'une graine explicitement fournie et le refus fail-closed sans nom de saison. CI GitHub Actions sur la tête `126d3be68d8581a483373ed627a5c02311b6886c` : V86 run `52256233699` queued, V224 `52256233673` queued, V223 `52256233714` queued, V225 `52256233722` queued, V234 `52256233725` queued, V235 `52256233729` queued, V236 `52256233756` queued et V227 `52256233701` in progress ; V86 push run `52256226580` in progress. Attendre les conclusions avant validation.
 
 Aucune règle sportive, aucun coefficient, aucune note, aucun chrono ou aucune règle Q1/Q2 n'est modifié. Aucune Q3. Pas de merge, pas de déploiement, pas de simulation réelle et aucune dépense.
+
+
+
+## Continuité — 28 décembre 2026 — validation V119/V117/V273 de bout en bout
+
+Les huit workflows GitHub déclenchés sur la tête précédente `b275d13` ont terminé en succès : V86, V223, V224, V225, V227, V234, V235 et V236. Cette CI confirme la livraison précédente du raccord de graines V117/V273.
+
+Nouvelle couverture ajoutée dans V119 : le test `test_launches_all_18_rounds_with_v273_generated_seeds` enlève les graines des 18 manches, fournit `season_name`, appelle le lanceur de production V119 puis vérifie la publication effective des 18 GP avec 18 pilotes classés par manche. Le test suit V119 → V117 → V273 → V103/V110 et ne remplace aucun composant par un mock. Documentation ajoutée à `V119/README_V119.md`.
+
+Commits : test `353d901805581433ebd83e2f2cb3e8052b49c8e1`, README `b16a9a0b6077c8a64ba4457f6e0e6dc2bd901a9a`. La suite V86 exécute explicitement le test V119 et inclut V273 dans son PYTHONPATH ; attendre le résultat de la CI déclenchée par ce changement avant de valider la livraison. Aucun test local, merge ou déploiement revendiqué. Règles sportives et les 18 circuits intacts ; qualifications Q1/Q2 uniquement.
