@@ -3751,3 +3751,10 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Vérification du chemin serveur `/api/new-game/run-season` : V119/V257 attend explicitement `player_team`, tandis que le formulaire historique conservait le champ d'affichage `team`. Le brouillon transmet maintenant les deux noms, avec `player_team: team`, sans changer le schéma historique du champ `team`.
 - Test HTTP V111 complété pour exiger cette transmission. Commits : UI `86a2814d8a8ca5c685859de7fa8d4be19e432131`, test `779e03136f4e39b403aadd668a4659d07fae8dca`.
 - La route `run-season` reste protégée par le readiness V118 et ne démarre pas la simulation tant que les entrées obligatoires V117 manquent. Aucune saison n'a été lancée.
+
+
+### Garde de cohérence après changement d'écurie — 28 décembre 2026
+
+- Un changement d'écurie recalcule maintenant immédiatement `player_setups_by_gp` pour les trois pilotes nouvellement sélectionnés, tout en conservant les saisies partielles de l'écurie précédente dans le brouillon. Cela évite d'associer silencieusement les réglages d'une ancienne équipe au nouveau champ `player_team`.
+- Test HTTP V111 : présence de l'écouteur de changement d'écurie qui reconstruit l'affichage et resauvegarde le payload. Commits UI `c67fd42f3a397c7950d44e13bb72d7c651124375`, test `2a0ae6a9faba86ddc607af7056e867ec7f4cb26a`.
+- Régression V86 déclenchée sur le nouveau commit de test ; attendre son résultat avant validation finale.
