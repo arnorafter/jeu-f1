@@ -80,6 +80,29 @@ class V117InputManifestV264Tests(unittest.TestCase):
         self.assertEqual(manifest["unresolved_field_instances"], 18)
         self.assertFalse(manifest["ready_for_simulation"])
 
+    def test_v293_2025_stationary_adjusted_candidates_are_visible_but_unapproved(self):
+        manifest = build_v117_input_manifest_v264()
+        candidates = []
+        missing = []
+        for gp in manifest["rounds"]:
+            field = next(item for item in gp["fields"] if item["key"] == "pit_lane_loss_s")
+            crosscheck = field["evidence"]["candidate_crosscheck"]
+            self.assertFalse(crosscheck["usable_as_pit_lane_loss"])
+            if crosscheck["candidate_pit_lane_loss_s"] is None:
+                missing.append(gp["gp"])
+                self.assertEqual(crosscheck["status"], "no_2025_event_at_historical_venue")
+            else:
+                candidates.append(crosscheck)
+                self.assertEqual(crosscheck["reference"], "V293")
+                self.assertEqual(crosscheck["reference_year"], 2025)
+                self.assertGreater(crosscheck["candidate_pit_lane_loss_s"], 0)
+                self.assertGreaterEqual(crosscheck["stationary_available_count"], 1)
+                self.assertTrue(crosscheck["source_url"].startswith("https://"))
+        self.assertEqual(len(candidates), 16)
+        self.assertEqual(set(missing), {"Hockenheim", "Nürburgring"})
+        self.assertEqual(manifest["unresolved_field_instances"], 18)
+        self.assertFalse(manifest["ready_for_simulation"])
+
     def test_v290_weather_is_available_and_sourced_for_all_18_rounds(self):
         manifest = build_v117_input_manifest_v264()
         self.assertEqual(manifest["unresolved_field_instances"], 18)
