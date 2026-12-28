@@ -63,7 +63,7 @@ class V132DetailedPortionChronoTests(unittest.TestCase):
                 self.assertAlmostEqual(row["car_gain_s_per_lap"], approved["car_gain_s_per_lap"], places=12)
                 self.assertAlmostEqual(row["chrono_after_car_s"], row["base_chrono_s"] - approved["car_gain_s_per_lap"], places=12)
 
-    def test_full_vehicle_matrix_is_96_cells(self):
+    def test_full_vehicle_matrix_is_108_cells(self):
         rows = build_detailed_team_car_chrono_matrix_v132()
         self.assertEqual(len(rows), 108)
         self.assertEqual({row["team"] for row in rows}, set(OFFICIAL_TEAMS))
