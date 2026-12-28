@@ -4288,3 +4288,11 @@ Le workflow dédié [V284/V285 — run 52306247397](https://github.com/arnorafte
 - Les premiers runs CI ont révélé des chemins d'import incomplets ; le workflow V293 a été corrigé pour reprendre le PYTHONPATH déjà validé par la régression V86. Les runs ultérieurs sur b870062 et 13df803 sont verts. Les anciens échecs restent dans l'historique Actions et ne sont pas effacés.
 - Limite physique vérifiée dans V91 : intensité de pluie non nulle explicitement rejetée. V293 est donc volontairement sec et ne transmet au moteur que la température de référence statique du premier tour. La timeline est conservée pour le futur raccordement, mais aucun effet tour par tour sur chronos, usure ou stratégie pneus n'est revendiqué. Fenêtres V255 inchangées (sec 0–20, intermédiaire 30–60, pluie 70–100).
 - Aucun fichier V91/V117/V119 historique modifié ; aucune règle sportive, aucun coefficient, aucune donnée de référence historique ou paramètre de qualification modifié. Aucun Q3 introduit. Aucun paiement, activation de facturation, fusion ou déploiement.
+
+
+### V293-A — robustesse des champs météo absents — 28 décembre 2026, 17h40 Europe/Paris
+
+- Correctif V293 : une température absente ou explicitement à null est maintenant traitée comme manquante. Les valeurs numériques explicites restent prioritaires et inchangées.
+- Test de régression supplémentaire : les deux températures à null sont automatiquement générées et consignées dans filled_fields.
+- CI sur le HEAD de code/test 1622b11f0b7030eb3980dd75446cbb9af4f667ba : push [run 52339060583](https://github.com/arnorafter/jeu-f1/actions/runs/52339060583) et pull_request [run 52339072939](https://github.com/arnorafter/jeu-f1/actions/runs/52339072939), tous deux success. **8 tests réussis en 0,56 s**.
+- Aucune extension du périmètre physique : météo générée sèche uniquement, V91 statique, pluie non raccordée aux chronos/usure. PR #175 reste en brouillon et non fusionnée.
