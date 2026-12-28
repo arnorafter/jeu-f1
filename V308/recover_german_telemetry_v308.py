@@ -6,11 +6,16 @@ import json
 import math
 import urllib.parse
 import urllib.request
+import sys
 from pathlib import Path
 from typing import Any
 
 import numpy as np
 import pandas as pd
+
+REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
+if str(REPOSITORY_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPOSITORY_ROOT))
 
 from V174.f1_six_feature_telemetry_exposure_v174 import (
     FEATURE_KEYS,
