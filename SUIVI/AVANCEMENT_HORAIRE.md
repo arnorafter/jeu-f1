@@ -4374,3 +4374,15 @@ Régression générale V86 terminée : **570 tests réussis, 1 ignoré et 17 sou
 - Aucune conversion track_wetness → rain_intensity ni intensité par défaut. V261 n'active pas automatiquement la pluie tant qu'une politique d'intensité n'est pas approuvée. Slicks uniquement, paramètres V40 inchangés.
 - PR #177 reste en brouillon, non fusionnée. Aucun déploiement ou dépense.
 - Détail : SUIVI/ADDENDA_HORAIRE_V299.md.
+
+
+## V300 — raccord du lancement pluvieux aux entrées V119 — 28 décembre 2026, 19h30 Europe/Paris
+
+- Vérification du dépôt : la version V297 était déjà occupée par le dashboard météo V297. Pour ne pas réutiliser ni écraser cette version, le raccord de lancement a été livré en V300.
+- Ajout de V300/rain_season_launch_v300.py : réutilise prepare_season_plans_v119 sur le payload complet de nouvelle partie, puis transmet les plans à V295/V296. L'intensité est un paramètre explicite de 0 à 1 appliqué à chaque GP dont la timeline V292 déterministe comporte de la pluie ; aucun calcul depuis track_wetness.
+- Le service V111 expose POST /api/new-game/run-rain-season. Le verrou V118 est vérifié avant tout appel à V300 ; si ready_for_simulation est faux, HTTP 423 et aucune simulation/publication. Le parcours standard run-season reste inchangé.
+- Le parcours pluvieux transmet le fournisseur IA pneus injecté par V111 et l'ajusteur V289 lorsqu'ils sont fournis. V295 valide les mêmes limites V103 : seuls les pneus slicks de départ et les plans d'arrêts peuvent changer ; l'ajusteur ne reçoit que les classements des GP terminés.
+- Ajout de tests V300 de lancement complet 18 GP, pluie forcée, scénario sec, intensité invalide et protection anti-écrasement. Tests HTTP V111 : payload invalide, refus HTTP 423 tant que V118 bloque, et appel de V300 uniquement après ouverture simulée du verrou. V295 teste la chronologie d'observation de l'ajusteur.
+- Les CI du code V300 et de la route HTTP étaient déclenchées sur plusieurs commits successifs ; résultat final à confirmer sur le HEAD après cet addendum. Les résultats des anciens commits ne sont pas substitués à la validation du HEAD.
+- Limite réelle : V118 est toujours fail-closed. Il déclare notamment base_pace et incident_policy manquants, avec settings, tyre_strategy et weather_safety_car partiels. Le nouvel endpoint ne débloque pas artificiellement le jeu et aucun bouton de lancement n'est ajouté à l'écran. Les fixtures V117 restent réservées aux tests.
+- Aucune règle sportive, aucun coefficient validé, aucune qualification Q3, aucun historique météo externe, aucune fusion ou dépense n'a été introduit.
