@@ -3786,3 +3786,12 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Correction de déclenchement CI publiée : les filtres `push` couvrent désormais aussi `V111/**`, `V113/**` et `V285/**`, comme les tests HTTP ciblés. Commit : `680387a3696a8ac35156084d48bca776f6789f0f`.
 - Run de confirmation V284 #12 (`52305944423`) associé à la tête `680387a3696a8ac35156084d48bca776f6789f0f` : en cours au moment de ce relevé ; aucun succès n'est revendiqué.
 - Aucune règle sportive, note, pondération, coefficient, chrono, pneu ou calendrier n'a été modifié. 18 GP préservés dont Hockenheim et Nürburgring ; Q1/Q2 uniquement, aucun Q3. Aucune dépense, facturation ou déploiement.
+
+
+## Rectification de contrat UI et CI — 28 décembre 2026, 14h52 Europe/Paris
+
+- La première correction de forme du script V113 a été annulée après lecture du test actualisé : le contrat courant accepte au moins deux occurrences explicites de la clé de brouillon commune. La déclaration d'origine `const compounds=[...], key=...` est donc conservée ; aucune modification fonctionnelle du stockage n'est nécessaire.
+- La PR #165 a reçu des commits concurrents pendant l'intervention ; sa tête observée est devenue `b8e035d21bf448447439670987dfefdb96c386cd`. Le test V111 correspondant exige désormais `html.count(... ) >= 2`, cohérent avec les deux scripts de formulaire et l'éditeur de réglages, tandis que le script pneus partage la même clé dans sa déclaration groupée.
+- Le run V284 #15 (`52306061371`) et le run V86 #1422 (`52306061404`) ont été déclenchés sur la tête courante `b8e035d21bf448447439670987dfefdb96c386cd`. Au moment du relevé, V284 est encore en cours d'exécution ; aucun résultat final n'est revendiqué.
+- La divergence de la PR avec main est passée à 132 commits en avance et 8 en retard au dernier contrôle. Aucun merge ni déploiement n'est tenté.
+- Aucun paramètre sportif ou de simulation n'a été changé. Calendrier 18 GP et qualifications Q1/Q2 préservés, aucune Q3. Aucune dépense ni facturation.
