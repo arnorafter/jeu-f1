@@ -1,0 +1,21 @@
+name: V290 historical race weather
+on:
+  pull_request:
+    paths: ["V290/**", "V264/**", "V272/**", "V114/**", ".github/workflows/v290-historical-race-weather.yml"]
+  push:
+    paths: ["V290/**", ".github/workflows/v290-historical-race-weather.yml"]
+  workflow_dispatch:
+jobs:
+  weather:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install test dependencies
+        run: python -m pip install pytest pandas fastf1
+      - name: Test V290
+        env:
+          PYTHONPATH: .
+        run: python -m pytest -q V290/test_race_weather_reference_v290.py
