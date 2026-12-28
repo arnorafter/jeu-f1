@@ -4536,3 +4536,13 @@ Régression générale V86 terminée : **570 tests réussis, 1 ignoré et 17 sou
 - Commits : code `35af55e04fff87ec5f73f9a2d31602f58d90bfd9`, test `2a3e3717ec95389fd36b617beb10d530db5a924f`, README `b9c97450da34971d21202fad44e5251da7bb6c9f`.
 - CI précédente V303/V295 et V86 lancée avant cette dernière précision ; nouvelle CI attendue sur les commits de correction. Aucun résultat n'est anticipé.
 - Aucun score, coefficient V4, note pilote ou règle sportive n'est modifié. La qualification reste hors périmètre, Q1/Q2 uniquement dans le jeu, aucune Q3.
+
+
+### V303-C — contrôle du roster V19 et des classements contextuels — 28 décembre 2026
+
+- Recherche complémentaire Library : le CSV roster actuel et le classeur de référence V19 ont été retrouvés. V19 contient les 18 pilotes du jeu, 12 attributs chacun et un total de 900 points par pilote ; les classements contextuels (rapide/lignes droites, équilibré, technique lent/rapide, pluie, qualification sèche) sont explicitement qualifiés d'exploratoires.
+- Ces données confirment l'identité et les profils généraux déjà raccordés dans V114/V116, mais elles ne créent pas les six scores directs FP/FM/VR/VL/AP/AM définis par V171. Les classements contextuels ne sont pas des mesures directes et ne sont pas utilisés comme substituts.
+- V303 expose désormais la source exacte du roster général et teste explicitement que les classements contextuels ne sont pas promus en données chronométriques directes.
+- Commits : code `1e7201560e18a831ade9f53870cf790565f1207e`, test `2172146c39fafb71d1030ce9d6cbd5f576c480bb`, README `538b5713e078d49928e6cc87b67a5a622aaafc50`.
+- Validation CI : run ciblé précédent [52379034116](https://github.com/arnorafter/jeu-f1/actions/runs/52379034116) a passé 107 tests et 20 sous-tests sur la version V303 précédente ; cette extension de traçabilité attend sa propre CI.
+- Aucun chiffre, coefficient ou classement contextuel n'est importé dans le calcul chrono. Aucune règle sportive, aucun coefficient gelé et aucune caractéristique Qualifications modifiés.
