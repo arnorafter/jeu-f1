@@ -570,7 +570,7 @@ class V111WebServiceTests(unittest.TestCase):
         self.assertEqual(result["grand_prix_count"], 18)
         self.assertFalse(result["ready_for_simulation"])
         self.assertFalse(result["simulation_started"])
-        self.assertEqual(result["unresolved_field_instances"], 126)
+        self.assertEqual(result["unresolved_field_instances"], 108)
         self.assertEqual(result["status_counts"]["engine_default"], 36)
         self.assertTrue(all(
             next(field for field in gp["fields"] if field["key"] == "race_laps")["status"] == "available"

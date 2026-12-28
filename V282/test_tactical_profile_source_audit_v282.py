@@ -77,7 +77,13 @@ def test_v282_plans_per_driver_fuel_with_two_lap_reserve():
     high = plan_race_fuel_v282(config, 100)
     assert low["initial_fuel_kg"] > neutral["initial_fuel_kg"] > high["initial_fuel_kg"]
     assert low["reserve_laps"] == neutral["reserve_laps"] == high["reserve_laps"] == 2
-    assert low["initial_fuel_kg"] == round(62 * low["theoretical_burn_per_lap_kg"], 6)
+    from f1_race_physics_v40 import ENGINE_MODES
+    base_burn = (
+        config.physics_config.fuel_burn_kg_per_km * config.circuit.lap_distance_km
+        * config.circuit.engine_load_index * ENGINE_MODES["Performance"]
+        * config.weather.wind_factor
+    )
+    assert low["initial_fuel_kg"] == round(62 * base_burn * 1.15, 6)
 
 
 def test_v91_actual_per_lap_fuel_burn_uses_each_drivers_tactics_rating():

@@ -15,6 +15,7 @@ from V116.f1_simplified_engine_inputs_v116 import (
     load_driver_profiles_v116,
 )
 from V120.f1_car_potential_generator_v120 import build_car_potential_matrix_v120
+from V272.official_race_distance_reference_v272 import get_official_race_distance_v272
 
 SETUP_PARAMETERS_V118 = (
     "front_wing", "rear_wing", "ride_height", "engine_race_mode",
