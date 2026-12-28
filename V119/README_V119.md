@@ -18,3 +18,8 @@ Tests : python -m pytest -q V119/test_f1_season_launcher_v119.py
 ## Raccord automatique des réglages joueur
 
 Depuis le correctif additif V119, la présence de `player_setups_by_gp` active automatiquement le parcours V257 des cinq équipes adverses. Le drapeau historique `opponent_ai_enabled: true` reste accepté, mais n'est plus nécessaire lorsque les choix explicites du joueur sont présents. Les huit valeurs par pilote et les 18 GP restent validés par V257 ; aucun réglage n'est généré ou deviné.
+
+
+## Vérification fail-closed des réglages incomplets
+
+Le test V119 vérifie également qu'un payload qui contient `player_setups_by_gp` mais ne fournit pas les 18 jeux de réglages est rejeté par V257. Le lanceur ne retombe pas silencieusement sur le parcours standard et aucun tableau de saison n'est publié. Test : `test_present_but_incomplete_player_setup_payload_fails_closed`.
