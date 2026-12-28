@@ -1761,3 +1761,16 @@ La route `POST /api/new-game/run-season` valide désormais le type du payload JS
 - Le manifeste API V264 reprend les stocks V94 par pilote (6 slicks / 3 intermédiaires / 3 pluie, avec 2 slicks réservés aux essais et 4 slicks course).
 - Cette intégration rend la règle visible dans les données de nouvelle partie sans la transformer en stratégie d'arrêt. Les pneus intermédiaires/pluie restent non utilisables dans V91 tant que leur physique n'est pas raccordée.
 - Le test V264 contrôle désormais les 18 inventaires. Les 90 champs bloquants restent 90 : aucun champ météo, composé de départ, perte pit lane ou stratégie n'a été artificiellement résolu.
+
+
+## V285 — stratégie pneus joueur, continuité au 28 décembre 2026 14h36
+
+- La branche de travail demeure `fix/v119-auto-bind-player-setups`, PR #165 ouverte et en brouillon. Ne pas fusionner, déployer ou rebaser sans instruction explicite.
+- V284 reste un adaptateur de stratégies par GP : il sait valider 18 décisions explicites et construire les plans V117 à partir d'un fournisseur IA injecté. Il ne contient pas encore de politique IA de stratégie d'arrêt en production et V119 ne l'appelle pas encore.
+- V285 fournit le validateur public d'une décision individuelle dans V284 et le validateur des 54 fiches de l'écurie joueur : 18 GP × 3 pilotes, avec distance de course V272 et règles slick V94.
+- V113 contient maintenant l'éditeur de stratégie pneus : composé de départ, 1 à 3 arrêts, tour et composé après chaque arrêt. Les brouillons incomplets restent locaux ; les choix complets sont sauvegardés dans `player_tyre_strategies_by_gp`. L'API `POST /api/new-game/validate-tyre-strategies` vérifie sans lancer de simulation.
+- V264 décrit précisément le périmètre : les trois pilotes joueur sont saisissables/validables ; les 15 adversaires restent sans politique de stratégie pneus. Le manifeste conserve 90 occurrences non résolues.
+- CI dédiée V284/V285 [run 52306061371](https://github.com/arnorafter/jeu-f1/actions/runs/52306061371) : 31 tests de stratégie/régression + 4 tests API/UI réussis. Une nouvelle exécution intégrant aussi le test du manifeste V264 est en attente : [run 52306247397](https://github.com/arnorafter/jeu-f1/actions/runs/52306247397).
+- Les règles de stock restent inchangées : 6 slicks, 2 réservés aux essais, 4 au maximum en course, 3 intermédiaires et 3 pluie. Aucune valeur de météo, dégradation, tour d'arrêt ou perte voie des stands n'est inventée.
+- **Prochaine tâche obligatoire :** établir un véritable fournisseur IA de stratégie course, sans accès aux optima cachés, avec seulement des entrées autorisées. Tant que les critères de choix des composés et tours d'arrêt ne sont pas validés, ne pas inventer d'heuristique de production. Ensuite raccorder les stratégies joueur/IA au lanceur V119 ; météo et perte de voie des stands restent des entrées séparées.
+- Aucun pourcentage global ou par bloc n'est recalculé faute de dénominateur validé. Aucun changement de règle sportive, coefficient, pondération, note, calibration ou circuit. Aucun merge, déploiement, paiement ou facturation.
