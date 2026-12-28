@@ -4371,3 +4371,10 @@ PR #165 reste ouverte en brouillon, non fusionnable. Aucun merge, rebase, déplo
 - Commits : test `0cc420d91935787953f4dc92764c834cfda962b9`, raccord CI `6558a44d7d1ca9fb2895c13e26c0e9648c9a2dd9`. Tête de branche vérifiée : `6558a44d7d1ca9fb2895c13e26c0e9648c9a2dd9`.
 - **CI du nouveau test : en attente/non retrouvée dans les runs consultables à cet instant**. Ne pas déclarer la nouvelle couverture testée avant résultat GitHub Actions.
 - Avancement global maintenu à **81 % · delta +0 point**. Les 18 champs transit pit lane demeurent non résolus ; aucun chiffre n'a été inventé et `ready_for_simulation=false` reste inchangé. PR #165 ouverte en brouillon, non fusionnée ; aucun déploiement ni dépense.
+
+
+### Résultat CI — couverture calendrier V292 — 28 décembre 2026, 17h48
+
+- Le workflow ciblé a été retrouvé et vérifié sur le commit `6558a44d7d1ca9fb2895c13e26c0e9648c9a2dd9` : [run 52339364577](https://github.com/arnorafter/jeu-f1/actions/runs/52339364577), conclusion **success**.
+- Job `weather-source` et étape `Run isolated OpenF1 weather adapter tests` : succès. La nouvelle suite d'exhaustivité V292 est incluse dans cette commande de test.
+- Cette validation couvre le registre des 18 alias et les limites historiques ; elle ne résout pas les 18 valeurs transit pit lane.
