@@ -9,7 +9,7 @@ from f1_season_runner_v110 import run_and_publish_season_v110
 from V114.f1_new_game_setup_v114 import OFFICIAL_GPS
 from V282.tactical_profile_source_audit_v282 import apply_tactical_fuel_to_plans_v282
 
-def prepare_season_plans_v119(payload: Any) -> tuple[tuple, dict[str, Any]]:
+def prepare_season_plans_v119(payload: Any, *, opponent_tyre_strategy_provider=None) -> tuple[tuple, dict[str, Any]]:
     """Build validated 18-GP plans and resolve only missing fuel before any simulation."""
     if not isinstance(payload, dict):
         raise ValueError("V119 requires a JSON object payload")
@@ -41,6 +41,22 @@ def prepare_season_plans_v119(payload: Any) -> tuple[tuple, dict[str, Any]]:
         }
     else:
         plans = build_season_plans_v117(prepared_payload)
+    if "player_tyre_strategies_by_gp" in prepared_payload:
+        if not use_opponent_ai:
+            raise ValueError("V119 tyre strategies require the complete player setup payload and five-team V257 preparation")
+        if opponent_tyre_strategy_provider is None:
+            raise ValueError("V119 tyre strategies require an explicit rival tyre-strategy provider; no AI pit laps or compounds are fabricated")
+        from V286.prepared_tyre_strategy_binding_v286 import bind_prepared_tyre_strategies_v286
+        try:
+            plans, tyre_strategy_summary = bind_prepared_tyre_strategies_v286(
+                plans,
+                prepared_payload.get("player_team"),
+                prepared_payload["player_tyre_strategies_by_gp"],
+                opponent_tyre_strategy_provider,
+                seed=prepared_payload.get("opponent_tyre_strategy_seed", prepared_payload.get("opponent_ai_seed", 20261228)),
+            )
+        except ValueError as error:
+            raise ValueError(f"V119 tyre strategy preparation failed: {error}") from error
     if tuple(plan.gp for plan in plans) != OFFICIAL_GPS or len(plans) != 18:
         raise ValueError("V119 requires the complete validated 18-GP calendar")
     if missing_fuel_drivers:
@@ -52,21 +68,21 @@ def prepare_season_plans_v119(payload: Any) -> tuple[tuple, dict[str, Any]]:
     }
 
 
-def launch_season_v119(payload: Any, destination: str | Path) -> dict[str, Any]:
+def launch_season_v119(payload: Any, destination: str | Path, *, opponent_tyre_strategy_provider=None) -> dict[str, Any]:
     """Run all 18 supplied plans; never invent inputs or overwrite a season."""
     if not isinstance(payload, dict):
         raise ValueError("V119 requires a JSON object payload")
     target = Path(destination)
     if target.exists():
         raise FileExistsError("An active season dashboard already exists; archive it explicitly before launching another season")
-    plans, preparation = prepare_season_plans_v119(payload)
+    plans, preparation = prepare_season_plans_v119(\n        payload, opponent_tyre_strategy_provider=opponent_tyre_strategy_provider\n    )
     published = run_and_publish_season_v110(plans, target)
     result = json.loads(published.dashboard_path.read_text(encoding="utf-8"))
     if result.get("completed_grands_prix") != 18 or result.get("grand_prix_order") != list(OFFICIAL_GPS):
         raise RuntimeError("V119 season export did not contain all 18 validated rounds")
     return {"status":"completed","simulation_started":True,"completed_grands_prix":18,
             "driver_count":18,"grand_prix_order":list(OFFICIAL_GPS),
-            "dashboard":result,"opponent_ai":preparation["opponent_ai"],
+            "dashboard":result,"opponent_ai":preparation["opponent_ai"],\n            "tyre_strategy":preparation["tyre_strategy"],
             "fuel_calculated_driver_count":preparation["fuel_calculated_driver_count"],
             "fuel_rule":preparation["fuel_rule"],
             "message":"The 18 explicitly configured Grand Prix have been simulated and published."}
