@@ -175,12 +175,14 @@ def _collect_german_jolpica_v292(requests_module: Any, gp: str, year: int) -> di
     except (KeyError, TypeError) as exc:
         raise ValueError(f"V292 malformed Jolpica payload for {gp} {year}") from exc
     laps = []
+    timing_count = 0
     for lap in raw_laps:
         try:
             number = int(lap["number"])
         except (KeyError, TypeError, ValueError):
             continue
         for timing in lap.get("Timings", []):
+            timing_count += 1
             driver_id = timing.get("driverId")
             duration = _parse_jolpica_time_v292(timing.get("time"))
             if isinstance(driver_id, str) and duration is not None:
@@ -210,6 +212,9 @@ def _collect_german_jolpica_v292(requests_module: Any, gp: str, year: int) -> di
     return {
         "gp": gp, "season_year": year, "session": "R",
         "pit_event_count": len(pits), "paired_event_count": len(records),
+        "raw_lap_row_count": len(raw_laps), "timing_row_count": timing_count,
+        "first_lap_row_sample": raw_laps[0] if raw_laps else None,
+        "first_pit_row_sample": raw_pits[0] if raw_pits else None,
         "neutralized_lap_count": None,
         "net_candidate_event_count": 0, "gross_only_event_count": len(gross),
         "median_net_pit_loss_candidate_s": None,
