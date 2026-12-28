@@ -4411,3 +4411,12 @@ PR #165 reste ouverte en brouillon, non fusionnable. Aucun merge, rebase, déplo
 - CI ciblée V290–V295 : [run 52343921726](https://github.com/arnorafter/jeu-f1/actions/runs/52343921726) — job `weather-source` réussi ; 35 tests + 10 sous-tests attendus sur le périmètre (journal à conserver comme preuve de réussite du job).
 - Aucun temps pit lane généré, aucun champ V264 renseigné artificiellement, aucune règle de course modifiée.
 - PR #165 reste brouillon ; aucun merge, rebase ou déploiement.
+
+
+## Correctif V295 — contrat fournisseur aligné — 28 décembre 2026, 18h35 Europe/Paris
+
+- Relecture de la tête réelle de la PR #165 et des modules V295 : le fournisseur V294 expose `years` en argument nommé, et l'audit l'appelle correctement sous cette forme.
+- Un test négatif conservait toutefois une fonction de test acceptant uniquement un argument positionnel ; il provoquait donc un `TypeError` non intercepté au lieu de tester le rejet d'une valeur/provenance invalide.
+- Signature du mock corrigée pour respecter le contrat keyword-only réel ; annotation du fournisseur assouplie à `Callable[..., dict[str, Any]]` pour refléter cette interface nommée.
+- CI V290–V295 relancée automatiquement par les modifications V295 ; résultat à contrôler avant de déclarer la correction validée.
+- Aucun temps pit lane, aucune valeur de substitution, aucune règle sportive modifiée. V264 reste bloqué sur les 18 champs transit. Avancement global maintenu à 81 % (+0). PR #165 reste en brouillon ; aucun merge, rebase, déploiement ou paiement.
