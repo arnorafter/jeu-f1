@@ -4131,3 +4131,16 @@ Le workflow dédié [V284/V285 — run 52306247397](https://github.com/arnorafte
 - README V111 complété pour décrire le statut exact de l'endpoint de manifeste et distinguer validation préalable et lancement soumis à readiness globale.
 - Commits additionnels : test HTTP `ed10cdd740a2893473edc975b4e10386323bf680`, documentation `b615db80ac0fa3046de58eba409949b26ed45aa0`.
 - Les tests V264 et V111 n'ont pas encore été exécutés dans cette session. Le workflow V86 est configuré pour les chemins V264/V111 ; le workflow V284 inclut les tests V287 et V264. Résultats à confirmer par GitHub Actions avant déclaration de succès.
+
+
+## V287 — première politique pneus IA et CI complète verte — 28 décembre 2026, 14h15
+
+- Vérification du dépôt et de la branche publiée : travail poursuivi sur `fix/v119-auto-bind-player-setups`, PR #165 toujours en brouillon. Aucun merge ni déploiement.
+- V287 fournit une politique déterministe et reproductible pour les cinq écuries adverses. V111 l'injecte dans V119 pour les parcours `validate-engine-inputs` et `run-season`. V119 transmet ensuite les décisions à V286 ; V286 construit les plans d'arrêts pour les 18 pilotes et les fait valider par V284/V94.
+- Le test V287 a été corrigé pour exercer exactement les cinq adversaires de l'équipe du joueur, pas les six écuries à la fois.
+- V264 : correction d'une assertion historique qui attendait encore 90 champs non résolus ; le manifeste courant en compte **54**, avec **36 occurrences de stratégie raccordées conditionnellement**. Les 54 restantes sont 18 températures d'air, 18 températures de piste et 18 pertes de temps voie des stands.
+- V111 : l'endpoint de validation indique maintenant explicitement `engine_plans_ready=true` et `strategy_binding_complete=true`, mais `ready_for_simulation=false`. Valider les plans et les 324 choix pneus ne contourne donc pas le verrou global de disponibilité du championnat.
+- CI V284/V285/V286/V287/V119/V264/V111 [run 52312159237](https://github.com/arnorafter/jeu-f1/actions/runs/52312159237), commit testé `ad5f9cd8e75228c21c72b835ef8fe39e0776c15b` : **53 tests stratégie/régression réussis + 5 tests API/UI réussis**.
+- Régression complète V86 [run 52312159229](https://github.com/arnorafter/jeu-f1/actions/runs/52312159229), même commit : **555 tests réussis, 1 ignoré et 17 sous-tests réussis** ; audit GPS V198 et upload de l'artefact réussis.
+- La politique V287 constitue une première baseline déterministe ; ses seuils et fractions de relais restent des heuristiques IA à calibrer, pas des règles sportives gelées. Aucun coefficient ou règle de course validée n'a été modifié. Pas de pourcentage global recalculé.
+- Prochain chantier : rendre la baseline IA plus intelligente et configurable par niveau de difficulté sans fuite d'information cachée, puis traiter séparément les 54 dépendances externes. La météo V239 concerne les réglages/pratique et ne fournit pas une météo de course ; V272 ne fournit que les distances. Ne pas détourner ces sources ni inventer températures ou pertes pit lane.
