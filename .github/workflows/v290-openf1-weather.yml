@@ -12,6 +12,7 @@ on:
       - "V290/**"
       - "V291/**"
       - "V292/**"
+      - "V294/**"
       - ".github/workflows/v290-openf1-weather.yml"
   workflow_dispatch:
 jobs:
