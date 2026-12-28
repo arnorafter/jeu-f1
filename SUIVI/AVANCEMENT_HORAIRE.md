@@ -3708,3 +3708,11 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Le workflow V86 de main inclut déjà V119 et V257 ; une exécution PR doit confirmer les tests après publication. Aucun test local n'est revendiqué via le connecteur GitHub.
 - Aucun coefficient, règle, chrono, pilote, pneu, calendrier ou physique modifié. Q1/Q2 uniquement ; les 18 GP et les deux circuits allemands sont conservés. Aucun merge, déploiement, paiement ou facturation.
 - Avancement global inchangé : 76 %. Le branchement backend est corrigé, mais l'interface joueur ne collecte pas encore les huit valeurs explicites par pilote/GP et le lancement complet reste verrouillé.
+
+
+## Validation CI V119 — 28 décembre 2026 — 06h00 Europe/Paris
+
+- La PR #166 (tête testée : `ca4744f69ed769a4c813d99f8f374509a38a9e80`) a reçu une validation V86 complète : run [52213718785](https://github.com/arnorafter/jeu-f1/actions/runs/52213718785), conclusion SUCCESS.
+- Résultat pytest extrait des logs : **514 passed, 1 skipped, 11 subtests passed**. L'audit V198 de position GPS a également réussi et son artefact a été téléversé.
+- Cette exécution couvre le raccord V119→V257 sans drapeau redondant, les rejets de payloads non objets, et les régressions intégrées listées dans le workflow V86. Elle ne prouve pas encore que l'interface V113 collecte les huit réglages explicites : son HTML actuel ne contient ni `player_setups_by_gp` ni `opponent_ai_enabled`.
+- Aucun paramètre sportif, pilote, chrono ou circuit modifié. PR #166 reste en brouillon, non fusionnée ; aucun déploiement ni dépense.
