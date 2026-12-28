@@ -56,3 +56,11 @@ Aucun pourcentage global supplémentaire n'est revendiqué avant validation CI e
 - Le premier lancement du runner JSON [run 52358099278](https://github.com/arnorafter/jeu-f1/actions/runs/52358099278) a échoué avant la simulation : le PYTHONPATH dédié au script n'exposait pas le module de snapshot V215 importé par V91. Les suites de tests ciblées et générale précédentes étaient vertes ; l'échec concernait uniquement le nouveau runner d'artefact.
 - Correction minimale du workflow : ajout explicite de V215 dans le PYTHONPATH du runner. Aucun code physique ni module historique n'a été modifié.
 - Nouveau run ciblé [52358298487](https://github.com/arnorafter/jeu-f1/actions/runs/52358298487) en attente ; l'artefact JSON ne sera déclaré disponible qu'après succès de l'étape de génération et de l'upload.
+
+
+### Seconde régression générale V86 validée — 28 décembre 2026
+
+- GitHub Actions V86 [run 52358099375](https://github.com/arnorafter/jeu-f1/actions/runs/52358099375) : **success — 577 tests réussis, 1 ignoré et 22 sous-tests réussis**.
+- Cette exécution valide le test V300 ajouté, le pont V299 et le socle historique sur la référence PR.
+- Une précision a été ajoutée au contrat V300 : la timeline V292 fournit uniquement les marqueurs RAIN/NONE ; les températures et le vent restent ceux de la configuration V91 de base et ne sont pas injectés tour par tour. Le rapport expose maintenant explicitement `temperature_timeline_applied=false`, `wind_timeline_applied=false` et les températures de base utilisées.
+- Les nouveaux tests de ce contrat et le workflow avec l'artefact JSON sont suivis dans les runs [52358474578](https://github.com/arnorafter/jeu-f1/actions/runs/52358474578) et [52358474727](https://github.com/arnorafter/jeu-f1/actions/runs/52358474727), encore en attente.
