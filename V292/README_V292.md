@@ -26,3 +26,10 @@ python -m V292.collect_empirical_pit_loss_candidates_v292
 ```
 
 Le workflow GitHub Actions `V292 empirical pit loss candidate audit` collecte les 18 manches et publie le JSON brut en artefact. Aucun résultat n'est automatiquement injecté dans V264.
+
+
+## Résultat de collecte du 28 décembre 2026
+
+Le workflow [52346929393](https://github.com/arnorafter/jeu-f1/actions/runs/52346929393) a réussi pour les 18 manches : 16 GP disposent de candidats nets exploratoires issus d'OpenF1 ; Hockenheim 2019 et Nürburgring 2020 disposent de 38 et 23 paires de tours respectivement, mais seulement d'un excès brut incluant l'immobilisation. Les médianes brutes sont 22,264 s et 24,850 s. Le rapport complet est conservé dans l'artefact du workflow (SHA-256 `522f75f0403185624baec44c33e1a297ab75d131a0b1ed40f00bfa75a4c80081`).
+
+Le flux Jolpica pagine les chronos par échantillons de 100 et applique un délai/retry HTTP 429. Les deux manches allemandes sont épinglées séparément dans `historical_gross_only_pit_loss_v292.json`. **Aucune de ces deux durées brutes n'est utilisable comme perte nette V91.**
