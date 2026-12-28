@@ -3707,3 +3707,14 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Tests : aucun test n'a été exécuté dans cette session ; le connecteur GitHub permet de lire/écrire le dépôt mais ne fournit pas d'environnement Python local ni d'action de lancement de workflow. Le commit de tête ne rapporte aucun statut CI associé. Aucun résultat de test n'est revendiqué.
 - Livraison de ce cycle : audit et mise à jour append-only du suivi uniquement. Pas de modification moteur, pas de fusion, pas de déploiement. Prochaine tâche prioritaire : établir depuis les versions et tableaux déjà validés la correspondance exacte des sept champs V161 (ou réduire le contrat V227 aux seules données déjà définies), puis coder cette intégration additive avec tests V224/V225/V227 et régression V86. Ne pas demander de données physiques externes et ne pas modifier les règles gelées.
 - Aucun Q3 introduit ; les qualifications restent Q1/Q2. Aucun changement aux 18 circuits, aux 18 pilotes, aux notes, coefficients ou règles sportives.
+
+
+## Livraison V274 — réutilisation des valeurs par défaut V91 — 28 décembre 2026 — 11h18 Europe/Paris
+
+- Branche de travail : `feature/v274-v117-existing-driver-defaults`, créée depuis `main` après vérification de la tête distante `20e4bea032460cbec406626485384d8cc1ffd01d`. Branche de référence inchangée : `main`.
+- Modification additive V274 : nouvel adaptateur HTTP qui remplit uniquement les champs absents `crew_skill=70` et `pace_variation_s=0.0`, valeurs par défaut déjà portées par `RaceCarV91` et confirmées dans V225. Les valeurs explicites, même invalides, sont préservées pour validation par V117. L'entrée originale n'est pas mutée.
+- Raccordements réalisés dans V111 : validation des entrées V117, création de session live V261 et lancement V119 passent par l'adaptateur. Aucune valeur de chrono, carburant, météo, nombre de tours, pneu, stratégie ou Safety Car n'est ajoutée.
+- Manifeste V264 : les deux champs passent de `missing_approved_source` à `auto_assignable`, avec la provenance et la valeur affichées. Réduction calculée : 36 occurrences de blocage en moins (18 pilotes × 2 champs), de 198 à 162 ; les 18 graines V273 restent auto-assignables, total 54.
+- Tests ajoutés : 4 tests V274 (défauts, non-mutation, conservation des valeurs explicites, payloads malformés) et assertions V264 mises à jour. Workflow V225 étendu aux suites V274 et V264, avec filtres PR et push.
+- À ce stade, tests non encore exécutés : ils doivent être confirmés par GitHub Actions sur la PR. Aucun résultat CI n'est anticipé ou revendiqué. Aucun déploiement Render, aucune dépense et aucune modification de facturation.
+- Les 18 GP, les 18 pilotes, les coefficients, les règles sportives et les versions historiques sont conservés. Qualifications Q1/Q2 uniquement ; aucun Q3.
