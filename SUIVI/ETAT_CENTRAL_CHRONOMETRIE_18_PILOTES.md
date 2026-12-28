@@ -392,3 +392,10 @@ Le classeur source `Calcul_geometrie_portions_18_circuits_v1.xlsx` a été retro
 Cette source complète la géométrie, pas la télémétrie. Les zones freinage/traction sont des estimations structurelles, sans vitesse, freinage ou accélération mesurés ; elles ne sont pas converties en événements FP/FM/VR/VL/AP/AM. V174 reste 11/18 avec les mêmes sept circuits absents. Aucune valeur n'est imputée et aucune seconde n'est calculée.
 
 Le workflow V86 inclut le test V306 ; run `52391573209` queued au relevé. V2 demeure la base sélectionnée, sans intégration au moteur ni validation finale du benchmark 0,199 s/GP.
+
+
+## V307 — raisons primaires des sept expositions absentes
+
+Le JSON V178 est désormais lu comme source primaire. Les sept absences V174 sont qualifiées : 4 GP sans car_data de qualifications (Mexique, Chine, Zandvoort, Australie), 1 GP avec données de sprint seulement (Brésil), 2 GP sans flux GPS/car_data continu de qualifications (Hockenheim, Nürburgring). V178 valide 7 autres GP sur 42 tours, déjà compris dans V174 : aucune couverture supplémentaire. Les exclusions d'alignement V178 sur Abu Dhabi, Imola et Espagne/Barcelone ne signifient pas que ces GP sont absents de V174 ; le dossier Austin identifie Miami.
+
+V307 automatise ce crosswalk et vérifie les motifs contre le fichier V178 réel. V306 corrigé : écart de longueur signé accepté, mesures physiques négatives et valeurs non finies refusées. La première CI V306 a eu 595 succès et 2 échecs dus à ce validateur ; V86 run 52395841317 (correction) encore en cours au relevé, V86 run 52396007683 (V307) queued. Pas de validation finale du benchmark V2 0,199 s/GP.
