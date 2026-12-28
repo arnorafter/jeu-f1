@@ -64,7 +64,7 @@ def build_rain_season_dashboard_v296(
         "historical_observations_used_as_weather": False,
         "tyre_scope": "slicks_only",
     }
-    json.dumps(dashboard, ensure_ascii=False, allow_nan=False, sort_keys=True)
+    json.dumps(dashboard, ensure_ascii=False, allow_nan=False, sort_keys=False)
     return dashboard
 
 
@@ -102,7 +102,7 @@ def publish_rain_enabled_season_v296(
             delete=False,
         ) as temporary:
             temporary_name = temporary.name
-            json.dump(dashboard, temporary, ensure_ascii=False, allow_nan=False, sort_keys=True)
+            json.dump(dashboard, temporary, ensure_ascii=False, allow_nan=False, sort_keys=False)
             temporary.flush()
             os.fsync(temporary.fileno())
         # Hard-link publication is atomic and refuses to replace an existing season.
