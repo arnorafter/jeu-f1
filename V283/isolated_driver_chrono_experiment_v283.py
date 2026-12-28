@@ -32,12 +32,13 @@ def run_isolated_driver_chrono_v283(target_driver: str) -> dict[str, Any]:
     by_name = {profile.driver: profile for profile in profiles}
     if len(profiles) != 18 or target_driver not in by_name:
         raise ValueError("V283 requires one of the official 18 drivers")
+    target_profile = by_name[target_driver]
+    ordered_profiles = [target_profile] + [profile for profile in profiles if profile.driver != target_driver]
     cars = []
-    target_car_id = None
-    for index, profile in enumerate(profiles, 1):
+    target_car_id = "CAR-01"
+    for index, profile in enumerate(ordered_profiles, 1):
         car_id = f"CAR-{index:02d}"
         if profile.driver == target_driver:
-            target_car_id = car_id
             base = AUSTRALIA_BASE_CAR_S
         else:
             base = AUSTRALIA_BASE_CAR_S + DECOY_OFFSET_S
