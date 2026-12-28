@@ -9,10 +9,13 @@ from f1_race_physics_v40 import (
 from f1_integrated_race_engine_v91 import (
     PitPlanV91, RaceCarV91, RaceConfigV91, simulate_integrated_race_v91,
 )
+from V292.procedural_race_weather_v292 import generate_race_weather_v292
 from V294.rain_enabled_race_v294 import (
     RainEnabledRaceConfigV294,
     RainRaceConfigErrorV294,
     simulate_rain_enabled_race_v294,
+    rain_schedule_from_timeline_v294,
+    simulate_procedural_weather_race_v294,
 )
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -99,6 +102,55 @@ class RainEnabledRaceV294Tests(unittest.TestCase):
         self.assertEqual(a.final_standings, b.final_standings)
         self.assertEqual(a.physics_ledger, b.physics_ledger)
         self.assertEqual(a.pit_events, b.pit_events)
+
+    def test_v292_rain_window_maps_to_explicit_v40_intensity(self):
+        timeline = generate_race_weather_v292(
+            "Abu Dhabi", 4, 2942026, rain_override=True
+        )
+        schedule = rain_schedule_from_timeline_v294(timeline, 0.5)
+        expected = {
+            row["lap"]: 0.5 for row in timeline["timeline"]
+            if row["rainfall"] == "RAIN"
+        }
+        self.assertEqual(schedule, expected)
+        self.assertGreater(len(schedule), 0)
+
+    def test_v292_generated_rain_runs_through_full_18_car_physics(self):
+        cars = official_cars()
+        timeline = generate_race_weather_v292(
+            "Abu Dhabi", 4, 2942026, rain_override=True
+        )
+        result = simulate_procedural_weather_race_v294(
+            cars, config(cars), timeline, rain_intensity=0.6
+        )
+        wet_laps = {
+            row["lap"] for row in timeline["timeline"]
+            if row["rainfall"] == "RAIN"
+        }
+        self.assertEqual(len(result.final_standings), 18)
+        self.assertEqual(len(result.physics_ledger), 72)
+        wet_rows = [row for row in result.physics_ledger if row.lap in wet_laps]
+        self.assertEqual(len(wet_rows), 18 * len(wet_laps))
+        self.assertTrue(all(any("Slick-only model" in warning for warning in row.warnings)
+                            for row in wet_rows))
+
+    def test_timeline_rejects_mismatched_distance_and_unapproved_intensity(self):
+        timeline = generate_race_weather_v292(
+            "Abu Dhabi", 4, 2942026, rain_override=True
+        )
+        with self.assertRaisesRegex(RainRaceConfigErrorV294, "intensity"):
+            rain_schedule_from_timeline_v294(timeline, 1.1)
+        with self.assertRaisesRegex(RainRaceConfigErrorV294, "contiguous"):
+            rain_schedule_from_timeline_v294(
+                [{"lap": 2, "rainfall": "RAIN"}], 0.5
+            )
+        cars = official_cars()
+        with self.assertRaisesRegex(RainRaceConfigErrorV294, "length"):
+            simulate_procedural_weather_race_v294(
+                cars, config(cars), generate_race_weather_v292(
+                    "Abu Dhabi", 3, 2942026, rain_override=True
+                ), rain_intensity=0.5
+            )
 
     def test_original_v91_dry_gate_remains_unchanged(self):
         cars = official_cars()
