@@ -154,6 +154,14 @@ class V111WebServiceTests(unittest.TestCase):
         self.assertIn("saved.wetnessBySegment", html)
         self.assertIn("value>=0&&value<=100", html)
 
+
+    def test_new_game_page_discards_invalid_local_draft_shape(self):
+        with urlopen(self.base + "/new-game") as response:
+            html = response.read().decode("utf-8")
+        self.assertIn('saved&&typeof saved==="object"&&!Array.isArray(saved)', html)
+        self.assertIn('else{localStorage.removeItem(key)}', html)
+        self.assertIn('catch(_){localStorage.removeItem(key)}', html)
+
     def test_free_practice_plan_includes_setup_race_integration_status(self):
         payload = {
             "schema_version": 1,
