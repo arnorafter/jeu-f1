@@ -50,6 +50,26 @@ class OpenF1PitLanePoolV294Tests(unittest.TestCase):
         self.assertEqual(result["pit_lane_source"]["sample_count"], 1)
         self.assertEqual(result["pit_lane_source"]["skipped_years"][0]["year"], 2024)
 
+    def test_skips_failed_pit_endpoint_and_uses_later_season(self):
+        def fetch(url):
+            if "/meetings?year=2024" in url:
+                return [{"meeting_key": 1208, "circuit_short_name": "Yas Marina", "is_cancelled": False}]
+            if "/meetings?year=2025" in url:
+                return [{"meeting_key": 1300, "circuit_short_name": "Yas Marina", "is_cancelled": False}]
+            if "/sessions?" in url:
+                key = 1208 if "meeting_key=1208" in url else 1300
+                return [{"session_key": key + 8000, "session_name": "Race", "meeting_key": key}]
+            if "session_key=9208" in url:
+                raise OSError("temporary network failure")
+            return [{"lane_duration": 23.0, "stop_duration": 2.0}]
+        result = fetch_openf1_pit_lane_transit_pool_v294(
+            "Abu Dhabi", years=(2024, 2025), fetch_json=fetch
+        )
+        self.assertEqual(result["pit_lane_loss_s"], 21.0)
+        self.assertEqual(result["pit_lane_source"]["sample_count"], 1)
+        self.assertEqual(result["pit_lane_source"]["skipped_years"][0]["year"], 2024)
+        self.assertIn("temporary network failure", result["pit_lane_source"]["skipped_years"][0]["reason"])
+
     def test_fails_closed_when_no_stop_duration_is_available(self):
         def fetch(url):
             if "/meetings?" in url:
