@@ -24,6 +24,7 @@ Le callback reçoit le plan du GP à venir et uniquement les classements déjà 
 - Le serveur V111 valide la provenance V296/V292, la couverture du calendrier, les tours, les marqueurs de pluie et les plages numériques avant diffusion.
 
 ## Contrats conservés et limites
+- Le contrôle V118 est exécuté avant toute préparation et doit explicitement retourner ready_for_simulation=true ; sinon V297 s'arrête sans produire de saison.
 - 18 GP dans l'ordre officiel, 18 pilotes et 6 équipes.
 - Températures explicites conservées ; seules les valeurs absentes sont complétées.
 - Le carburant tactique V282 reste actif : la valeur provisoire de préparation V293 ne remplace jamais le calcul V119.
@@ -34,4 +35,4 @@ Le callback reçoit le plan du GP à venir et uniquement les classements déjà 
 - La readiness existante reste souveraine ; aucune entrée de production manquante n'est contournée.
 
 ## Tests
-python -m pytest -q V297/test_rain_enabled_v119_launcher_v297.py V297/test_weather_dashboard_v297.py V111/test_f1_web_service_v111.py
+python -m pytest -q V295/test_season_rain_integration_v295.py V296/test_rain_season_dashboard_v296.py V297/test_rain_enabled_v119_launcher_v297.py V297/test_weather_dashboard_v297.py V111/test_f1_web_service_v111.py
