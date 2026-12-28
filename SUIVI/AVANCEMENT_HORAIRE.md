@@ -4190,3 +4190,15 @@ Le workflow dédié [V284/V285 — run 52306247397](https://github.com/arnorafte
 - Régression générale V86 sur le commit précédent `c3ae630199676e14e6c0770d38011f9f300692f8` : [run 52324317645](https://github.com/arnorafter/jeu-f1/actions/runs/52324317645), **561 tests réussis, 1 ignoré, 17 sous-tests réussis**, audit GPS V198 et artefact publiés. La nouvelle exécution complète intégrant le dernier test V289 et le test V110 est encore en cours : [run 52324539463](https://github.com/arnorafter/jeu-f1/actions/runs/52324539463).
 - Le lancement de saison demeure conditionné par la porte globale V118 : les 54 champs météo/pit lane précédemment recensés restent non résolus. V289 est raccordé au moteur mais ne permet pas de contourner ce verrou.
 - Aucun pourcentage global recalculé ; aucune règle sportive gelée modifiée. Aucun paiement, merge ou déploiement.
+
+
+## Relevé de développement — V290 météo historique — 28 décembre 2026, 16h24 Europe/Paris
+
+- Branche additive : feature/v290-historical-race-weather ; PR #173 ouverte en brouillon vers fix/v119-auto-bind-player-setups. Aucun merge ni rebase.
+- V290 ajoute un fournisseur FastF1 pour charger uniquement les sessions de course (R) de l'année de référence V272 et calculer les médianes AirTemp/TrackTemp à partir de paires observées. Les résultats incluent la provenance, l'année, la méthode et le nombre de relevés.
+- Les 18 GP disposent d'un mapping FastF1 explicite ; Hockenheim 2019 utilise German Grand Prix et Nürburgring 2020 utilise Eifel Grand Prix.
+- Tests unitaires ajoutés : 5 cas couvrant calendrier, médianes, données absentes/invalides, session Eifel 2020 et couverture des 18 GP.
+- Commits code/tests/doc/CI : 603b0670e4785dd245455214fb1c640ef2cbac41 ; 0787053bb0fe6f1ae5e982c034e5ff32075ffbfd ; 9baa04402f6d05b3917586589ab3e40c1cdfbaa6 ; d79f0743c2b4dae2770ec8eba8baae1dbd0b3be4. Raccord CI V86 : d24c6a625bfa232b1bddbaf6e0ec6c6daa9d2018 puis f78e980dee0f8f7a89f35f8414ae2ce88308afec.
+- Premier workflow V290 run 52325061826 : échec à la collecte, car V272 importe f1_race_physics_v40 depuis l'archive historique. Correctif ajouté pour restaurer les modules runtime depuis l'archive versionnée. Run V290 de correction 52325269492 en cours au moment de ce relevé ; V86 PR run 52325215933 également en cours. Ne pas annoncer de réussite avant leur conclusion.
+- Aucun des 36 champs météo n'est encore déclaré résolu : V290 construit et teste le fournisseur, mais la disponibilité et l'extraction réelle des 18 sessions restent à confirmer. Les 18 pertes pit lane restent non résolues. Le verrou V118 reste en place.
+- Aucune valeur météo n'est inventée, aucune donnée d'essais/qualification n'est utilisée, aucune règle sportive ou physique n'est modifiée. Q1/Q2 uniquement ; aucun Q3. Pas de dépense, facturation, merge, rebase ni déploiement.
