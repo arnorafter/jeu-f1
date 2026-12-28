@@ -41,3 +41,15 @@ Terminer le raccord de l'expérience de course en direct avec les timelines mét
 - La suite V290 spécifique [run 52350172059](https://github.com/arnorafter/jeu-f1/actions/runs/52350172059) a validé le step de tests ; son étape séparée de collecte historique réelle a échoué sur 4 GP (14/18 disponibles, Hockenheim/Nürburgring FastF1 non chargés, Canada 404 et Chine 429). Cette collecte historique externe n'est pas utilisée par le moteur de jeu : les conditions de jeu restent générées localement et déterministement par V292, conformément au choix de ne pas dépendre de données météo externes.
 - La régression générale V86 [run 52350172076](https://github.com/arnorafter/jeu-f1/actions/runs/52350172076) était encore en cours lors de ce relevé ; aucun succès global n'est revendiqué.
 - PR #177 reste en brouillon, non fusionnée. Aucun paramètre sportif, barème, classement ou résultat historique n'a été modifié. Aucun déploiement, facturation ou dépense.
+
+
+## Régression générale clôturée — 28 décembre 2026, 18h52 Europe/Paris
+
+- GitHub Actions V86 dependency regression [run 52350172076](https://github.com/arnorafter/jeu-f1/actions/runs/52350172076) : **success — 569 tests réussis, 1 ignoré et 17 sous-tests réussis en 66,65 s**.
+- Le contrôle général qui échouait précédemment sur l'ordre des validations OpenF1 passe maintenant après la correction V290.
+- CI V295/V296/V297 + V290 + V111 [run 52350172237](https://github.com/arnorafter/jeu-f1/actions/runs/52350172237) : success — 68 tests et 3 sous-cas.
+- CI V294 [run 52350172026](https://github.com/arnorafter/jeu-f1/actions/runs/52350172026) : success.
+- CI V284 [run 52350172036](https://github.com/arnorafter/jeu-f1/actions/runs/52350172036) : success.
+- Les workflows V235 et V236 sont également verts : [52350171979](https://github.com/arnorafter/jeu-f1/actions/runs/52350171979) et [52350172087](https://github.com/arnorafter/jeu-f1/actions/runs/52350172087).
+- Le workflow de collecte météo historique V290 [run 52350172059](https://github.com/arnorafter/jeu-f1/actions/runs/52350172059) reste rouge uniquement sur la collecte externe de 4 sessions ; son step unitaire V290 est vert. Ce flux n'est pas une dépendance du jeu : V292 produit les timelines jouables localement.
+- PR #177 reste ouverte, en brouillon et non fusionnée. Le HEAD de suivi est mis à jour sans fusion ni déploiement.
