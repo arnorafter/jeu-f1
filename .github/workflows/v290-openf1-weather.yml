@@ -26,4 +26,4 @@ jobs:
       - name: Install test runner
         run: python -m pip install pytest
       - name: Run isolated OpenF1 weather adapter tests
-        run: python -m pytest -q V290/test_openf1_race_weather_source_v290.py V291/test_openf1_pit_lane_source_v291.py V292/test_openf1_race_session_resolver_v292.py V294/test_openf1_pit_lane_pool_v294.py
+        run: python -m pytest -q V290/test_openf1_race_weather_source_v290.py V291/test_openf1_pit_lane_source_v291.py V292/test_openf1_race_session_resolver_v292.py V292/test_openf1_official_calendar_coverage_v292.py V294/test_openf1_pit_lane_pool_v294.py
