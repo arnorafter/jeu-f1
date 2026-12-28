@@ -37,11 +37,12 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,t
 <div class="card"><div class="metriclabel">Tours Safety Car</div><div class="metric" id="metricSc">—</div></div>
 </div>
 <nav class="tabs" aria-label="Sections du tableau de bord">
-<button class="tab" data-tab="drivers" aria-selected="true">Pilotes</button><button class="tab" data-tab="teams" aria-selected="false">Constructeurs</button><button class="tab" data-tab="rounds" aria-selected="false">Grands Prix</button><button class="tab" data-tab="events" aria-selected="false">Course & Safety Car</button><button class="tab" data-tab="team" aria-selected="false">Mon écurie</button>
+<button class="tab" data-tab="drivers" aria-selected="true">Pilotes</button><button class="tab" data-tab="teams" aria-selected="false">Constructeurs</button><button class="tab" data-tab="rounds" aria-selected="false">Grands Prix</button><button class="tab" data-tab="events" aria-selected="false">Course & Safety Car</button><button class="tab hidden" id="weatherTab" data-tab="weather" aria-selected="false">Météo</button><button class="tab" data-tab="team" aria-selected="false">Mon écurie</button>
 </nav>
 <section id="tab-drivers" class="panel"><div class="panelhead"><h3>Championnat pilotes</h3><span class="muted" id="driverCount"></span></div><div class="tablewrap"><table><thead><tr><th>Pos.</th><th>Pilote</th><th>Écurie</th><th>Départs</th><th style="text-align:right">Points</th></tr></thead><tbody id="driverRows"></tbody></table></div></section>
 <section id="tab-teams" class="panel hidden"><div class="panelhead"><h3>Championnat constructeurs</h3><span class="muted" id="teamCount"></span></div><div class="tablewrap"><table><thead><tr><th>Pos.</th><th>Écurie</th><th>Départs</th><th style="text-align:right">Points</th></tr></thead><tbody id="teamRows"></tbody></table></div></section>
 <section id="tab-rounds" class="panel hidden"><div class="panelhead"><h3>Calendrier et résultats</h3><span class="muted" id="roundCount"></span></div><div class="panelbody"><div id="roundRows" class="rounds"></div></div></section>
+<section id="tab-weather" class="panel hidden"><div class="panelhead"><h3>Météo générée par Grand Prix</h3><span class="muted" id="weatherCount">Aucun rapport météo</span></div><div class="panelbody"><div id="weatherRows" class="rounds"></div><div class="notice">Météo de jeu déterministe V292. Ces informations décrivent les conditions simulées ; elles ne constituent pas des observations météorologiques réelles. La physique pluie reste limitée aux slicks dans cette version.</div></div></section>
 <section id="tab-team" class="panel hidden"><div class="panelhead"><h3>Mon écurie</h3><span class="muted">Vue de gestion</span></div><div class="panelbody"><label for="teamSelect" class="muted">Écurie sélectionnée</label><select id="teamSelect" style="display:block;width:100%;max-width:420px;margin:8px 0 16px;padding:11px;background:var(--panel2);border:1px solid var(--line);border-radius:9px;color:var(--text);font:inherit"></select><div id="teamSummary" class="cards"></div><h3 style="font-size:15px">Pilotes de l’écurie</h3><div class="tablewrap"><table><thead><tr><th>Pilote</th><th>Départs</th><th>Points</th></tr></thead><tbody id="teamDriverRows"></tbody></table></div></div></section><section id="tab-events" class="panel hidden"><div class="panelhead"><h3>Événements de course</h3><span class="muted">Données V104</span></div><div class="panelbody"><div id="eventRows" class="rounds"></div></div></section>
 <div class="notice" id="integrityNotice"></div>
 </div>
@@ -84,13 +85,29 @@ function render(p){
  }
  $("teamSelect").onchange=renderTeam;renderTeam();
  $("eventRows").innerHTML=p.rounds.map(x=>'<div class="round"><div><strong>'+safe(x.grand_prix)+'</strong><small>Tours SC : '+(x.safety_car_laps.length?safe(x.safety_car_laps.join(", ")):"aucun")+' · Transitions : '+safe(x.safety_car_transitions.length)+'</small></div><span class="tag">'+(x.safety_car_laps.length?'Safety Car':'Course normale')+'</span></div>').join("");
+ const hasWeather=!!(p.weather_by_gp&&p.weather_integration);
+ $("weatherTab").classList.toggle("hidden",!hasWeather);
+ if(hasWeather){
+  const weatherOrder=p.grand_prix_order;
+  $("weatherCount").textContent=weatherOrder.length+" rapports déterministes V292";
+  $("weatherRows").innerHTML=weatherOrder.map((gp,index)=>{
+   const report=p.weather_by_gp[gp], timeline=report.timeline||[];
+   const wet=timeline.filter(row=>row.rainfall==="RAIN").length;
+   const peak=timeline.reduce((best,row)=>Math.max(best,Number(row.track_wetness)||0),0);
+   const rows=timeline.map(row=>'<tr><td>'+safe(row.lap)+'</td><td>'+safe(row.condition)+'</td><td>'+safe(row.rainfall==="RAIN"?"Pluie":"Aucune")+'</td><td>'+safe(row.air_temp_c)+' °C</td><td>'+safe(row.track_temp_c)+' °C</td><td>'+safe(row.track_wetness)+' %</td><td>'+safe(row.wind_kph)+' km/h</td></tr>').join("");
+   return '<details class="round-detail"><summary><span><strong>'+safe(index+1)+'. '+safe(gp)+'</strong><br><span class="round-meta">'+safe(report.rain_scenario)+' · '+timeline.length+' tours · '+wet+' tours de pluie · humidité piste max. '+safe(peak)+' %</span></span><span class="tag">'+(wet?'Pluie':'Sec')+'</span></summary><div class="detail-table"><table><thead><tr><th>Tour</th><th>État</th><th>Précipitations</th><th>Air</th><th>Piste</th><th>Humidité piste</th><th>Vent</th></tr></thead><tbody>'+rows+'</tbody></table><div class="round-meta">Graine : '+safe(report.seed)+' · Source : météo de jeu V292 · observations historiques utilisées : non</div></div></details>';
+  }).join("");
+ }else{
+  $("weatherCount").textContent="Aucun rapport météo";
+  $("weatherRows").innerHTML='<p class="muted">Ce fichier V104 ne contient pas de rapport météo V296.</p>';
+ }
  $("integrityNotice").textContent="Contrôles réussis : "+p.rounds.length+" manches, 18 pilotes, 6 écuries, 18 voitures par classement. Total points pilotes = constructeurs ("+p.points_totals.drivers+").";
 }
 $("jsonFile").addEventListener("change",async e=>{const f=e.target.files?.[0];if(!f)return;try{render(JSON.parse(await f.text()));}catch(err){$("dataStatus").textContent="Import refusé";alert("Impossible de charger ce fichier : "+err.message);}e.target.value="";});
 try{const saved=localStorage.getItem(STORAGE_KEY);if(saved)render(JSON.parse(saved));}catch(_){localStorage.removeItem(STORAGE_KEY);}
 if(location.protocol!=="file:"){fetch("./api/season",{cache:"no-store"}).then(response=>{if(response.status===404){$("dataStatus").textContent=payload?"Données locales · aucune saison serveur":"Aucune saison publiée sur le serveur";return null;}if(!response.ok)throw Error("API indisponible");return response.json();}).then(data=>{if(data)render(data);}).catch(()=>{if(!payload)$("dataStatus").textContent="Serveur indisponible · import JSON possible";});}
 if("serviceWorker" in navigator && location.protocol!=="file:"){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}
-document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(x=>x.setAttribute("aria-selected",String(x===b)));["drivers","teams","rounds","events","team"].forEach(t=>$("tab-"+t).classList.toggle("hidden",t!==b.dataset.tab));}));
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(x=>x.setAttribute("aria-selected",String(x===b)));["drivers","teams","rounds","events","weather","team"].forEach(t=>$("tab-"+t).classList.toggle("hidden",t!==b.dataset.tab));}));
 $("resetBtn").addEventListener("click",()=>{payload=null;localStorage.removeItem(STORAGE_KEY);$("dashboard").classList.add("hidden");$("emptyState").classList.remove("hidden");$("seasonLabel").textContent="Aucune saison chargée";$("dataStatus").textContent="En attente des données";});
 })();
 </script></body></html>
