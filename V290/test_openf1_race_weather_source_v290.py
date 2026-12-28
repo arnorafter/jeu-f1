@@ -32,6 +32,28 @@ class OpenF1WeatherSourceV290Tests(unittest.TestCase):
         self.assertEqual(result["weather_source"]["sample_count"], 3)
         self.assertEqual(result["weather_source"]["aggregation"], "median_of_finite_session_observations")
 
+    def test_auto_resolves_race_session_from_gp_and_reference_year(self):
+        seen = []
+        def fetch(url):
+            seen.append(url)
+            if "/meetings?" in url:
+                return [{"meeting_key": 1208, "circuit_short_name": "Yas Marina", "is_cancelled": False}]
+            if "/sessions?" in url:
+                return [{"session_key": 9662, "session_name": "Race", "meeting_key": 1208}]
+            return [
+                {"air_temperature": 25, "track_temperature": 35},
+                {"air_temperature": 27, "track_temperature": 39},
+            ]
+        result = fetch_openf1_weather_v290(gp="Abu Dhabi", reference_year=2024, fetch_json=fetch)
+        self.assertEqual(result["air_temp_c"], 26)
+        self.assertEqual(result["track_temp_c"], 37)
+        self.assertEqual(result["weather_source"]["session_key"], "9662")
+        self.assertEqual(seen, [
+            "https://api.openf1.org/v1/meetings?year=2024",
+            "https://api.openf1.org/v1/sessions?meeting_key=1208",
+            "https://api.openf1.org/v1/weather?session_key=9662",
+        ])
+
     def test_rejects_missing_or_invalid_session_key(self):
         for key in (None, "", "latest", True, "abc"):
             with self.subTest(key=key):
