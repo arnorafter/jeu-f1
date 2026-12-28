@@ -56,7 +56,6 @@ class _Session:
     race_laps: int
     tick_seconds: float
     weather_report: Mapping[str, Any]
-    previous_weather_condition: str | None = None
     status: str = "starting"
     current_lap: int = 0
     waiting: bool = False
@@ -81,22 +80,22 @@ def _build_live_state(session: _Session, lap: int, standings, ledger, pits, conf
     rows = sorted(standings, key=lambda row: row.position)
     own = next((row for row in rows if row.car_id == session.player_car_id), None)
     if own is None:
-        return {"lap": max(0, lap - 1), "standings": [], "engineer_state": {},
-                "next_flash": None, "waiting_for_player": False}
+        weather = observe_live_weather_v298(session.weather_report, lap)
+        return {
+            "lap": max(0, lap - 1), "standings": [], "engineer_state": {
+                "weather_now": dict(weather), "track_condition": weather["condition"],
+                "rain_observed": weather["rainfall"],
+            },
+            "weather": weather, "weather_physics_applied": False,
+            "wet_race_enabled": False, "future_information_used": False,
+            "hidden_optima_accessed": False, "next_flash": None,
+            "waiting_for_player": False,
+        }
     player_ledger = next((row for row in ledger if row.car_id == session.player_car_id and row.lap == lap - 1), None)
     pit_ids = {event.car_id for event in pits}
     signals: list[RaceSignalV258] = []
     sc_now = any(row.safety_car for row in ledger)
     weather = observe_live_weather_v298(session.weather_report, lap)
-    if (session.previous_weather_condition is not None
-            and weather["condition"] != session.previous_weather_condition):
-        signals.append(RaceSignalV258(
-            f"weather-change-{weather['condition']}-lap-{lap}",
-            lap, "WEATHER_CHANGE",
-            f"Météo de jeu : {weather['condition'].lower()} au tour {lap}.",
-            80, False, dict(weather),
-        ))
-    session.previous_weather_condition = weather["condition"]
     if sc_now != session.previous_sc_active:
         status = "déployée" if sc_now else "rentrée"
         signals.append(RaceSignalV258(
