@@ -66,3 +66,8 @@ L'endpoint `GET /api/new-game/input-manifest` reflète désormais le raccordemen
 ## V293 — correction du manifeste météo
 
 Le précédent addendum décrivait encore les températures comme deux dépendances externes par GP. V293 génère maintenant une paire de températures déterministe à partir du nom de saison et du profil climatique de conception de chaque circuit. Il s'agit de valeurs de jeu reproductibles, pas de relevés météorologiques historiques. Le manifeste V264 classe donc les 36 champs météo comme disponibles ; **18 champs pit lane** restent bloquants. Le verrou de lancement demeure fermé tant que la source pit lane et les autres prérequis sont incomplets.
+
+
+## V294 — collecte pit lane multi-saison
+
+V294 étend la collecte OpenF1 à 2024–2026 pour agréger les durées de voie et durées stationnaires disponibles. Le champ reste bloquant tant que des observations complètes ne sont pas obtenues pour chacun des 18 GP. Les rapports FIA historiques de Hockenheim 2019 et Nürburgring 2020 donnent des durées totales, sans durée stationnaire séparée ; ils ne sont pas injectés bruts.
