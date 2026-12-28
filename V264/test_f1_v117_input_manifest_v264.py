@@ -14,11 +14,11 @@ class V117InputManifestV264Tests(unittest.TestCase):
         self.assertFalse(manifest["ready_for_simulation"])
         self.assertFalse(manifest["simulation_started"])
         self.assertEqual(manifest["generation_policy"], "explicit_sources_only_no_unapproved_defaults")
-        self.assertEqual(manifest["unresolved_field_instances"], 108)
+        self.assertEqual(manifest["unresolved_field_instances"], 90)
         self.assertEqual(manifest["status_counts"]["optional_no_deployment"], 18)
         self.assertEqual(manifest["status_counts"]["engine_default"], 36)
         for driver in manifest["drivers"]:
-            self.assertEqual(len(driver["fields"]), 6)
+            self.assertEqual(len(driver["fields"]), 5)
             self.assertTrue(driver["driver"])
             self.assertTrue(driver["team"])
             for field in driver["fields"]:
@@ -27,18 +27,23 @@ class V117InputManifestV264Tests(unittest.TestCase):
                 else:
                     self.assertNotIn("value", field)
         for gp in manifest["rounds"]:
-            self.assertEqual(len(gp["fields"]), 9)
+            self.assertEqual(len(gp["fields"]), 10)
             self.assertTrue(gp["gp"])
             geometry = next(field for field in gp["fields"] if field["key"] == "lap_length_km")
             self.assertIsInstance(geometry["value"], (int, float))
             self.assertEqual(geometry["value_unit"], "km")
             self.assertEqual(geometry["value_scope"], "geometry_only_not_race_calibration")
+            chrono = next(field for field in gp["fields"] if field["key"] == "base_lap_time_s")
+            self.assertEqual(chrono["status"], "available")
+            self.assertGreater(chrono["value"], 0)
+            self.assertEqual(chrono["value_unit"], "s")
+            self.assertEqual(chrono["value_scope"], "neutral_circuit_base_before_v120_vehicle_gain")
             laps = next(field for field in gp["fields"] if field["key"] == "race_laps")
             self.assertIsInstance(laps["value"], int)
             self.assertGreater(laps["reference_race_distance_km"], 0)
             self.assertIn(laps["reference_year"], (2019, 2020, 2025, 2026))
             self.assertTrue(laps["source_url"].startswith("https://"))
-            self.assertTrue(all("value" not in field for field in gp["fields"] if field["key"] not in ("lap_length_km", "race_laps")))
+            self.assertTrue(all("value" not in field for field in gp["fields"] if field["key"] not in ("lap_length_km", "race_laps", "base_lap_time_s")))
 
     def test_crew_and_pace_are_resolved_by_existing_v91_engine_defaults(self):
         manifest = build_v117_input_manifest_v264()
@@ -75,6 +80,15 @@ class V117InputManifestV264Tests(unittest.TestCase):
         self.assertTrue(all(field["status"] == "available" for field in laps))
         self.assertTrue(all(type(field["value"]) is int for field in laps))
         self.assertTrue(all(field["source_url"].startswith("https://") for field in laps))
+
+    def test_circuit_base_chrono_is_available_without_external_vehicle_specs(self):
+        manifest = build_v117_input_manifest_v264()
+        field = next(item for item in manifest["round_fields"] if item["key"] == "base_lap_time_s")
+        self.assertEqual(field["status"], "available")
+        self.assertIn("V132", field["source"])
+        self.assertIn("V120", field["detail"])
+        self.assertEqual(manifest["grand_prix_count"], 18)
+        self.assertFalse(manifest["ready_for_simulation"])
 
     def test_seed_is_the_only_auto_assignable_round_field(self):
         manifest = build_v117_input_manifest_v264()

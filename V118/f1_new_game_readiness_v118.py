@@ -63,7 +63,7 @@ def build_new_game_readiness_v118() -> dict[str, Any]:
               "Les 18 profils de sollicitations et les 108 résultats moteur/châssis/voiture sont intégrés et recalculés à l’identique du classeur figé. Ce potentiel statique n’est pas un chrono de base."),
         _item("base_pace", "Chronos de base et rythme pilote", "missing",
               "Aucune calibration approuvée raccordée au générateur",
-              "Aucun chrono de base par voiture ni règle validée de conversion pilote/voiture en secondes n'est généré."),
+              "Les chronos neutres propres aux 18 circuits sont maintenant fournis par V132 et raccordés à V117 ; la conversion des caractéristiques pilote en secondes reste non calibrée et bloque encore le rythme individuel de production."),
         _item("race_distance", "Distance et nombre de tours", "available",
               "Référentiel V272 — dernière course réelle de F1 sur chacun des 18 tracés",
               "Les nombres de tours des 18 GP sont sourcés et intégrés dans V117 ; Hockenheim et Nürburgring restent deux références distinctes."),
