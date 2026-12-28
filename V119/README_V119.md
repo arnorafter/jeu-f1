@@ -78,3 +78,7 @@ Le marqueur de construction de 0,1 kg est ajouté uniquement à une copie mémoi
 
 ### Précision sur les plans d'arrêts existants
 V117 exige déjà un plan slick sec valide pour construire ses plans de course. Quand un jeu complet `player_tyre_strategies_by_gp` et un fournisseur IA explicite sont ensuite présents, V119 autorise explicitement V286 à remplacer ces plans de préparation par les décisions complètes validées du joueur et des cinq IA. Sans ces deux entrées, aucune substitution n'a lieu ; V286 refuse par défaut les plans contenant déjà des arrêts.
+
+## V290 — météo de course automatique
+
+Avant de construire les plans V117, V119 remplit uniquement les paires météo entièrement absentes avec le référentiel vérifié V290. Les températures explicites fournies par le payload restent prioritaires ; une paire partielle est rejetée. Les 18 plans reçoivent donc les températures d'air et de piste de leur session Race sourcée, sans saisie manuelle ni valeur synthétique. Le résumé de préparation expose `weather_auto_filled_round_count` et la source. Les autres entrées obligatoires, notamment la perte pit lane, restent exigées.
