@@ -3945,3 +3945,17 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Contrôles de rejet ajoutés pour notes hors plage, booléens, nombres non entiers et consommations de base non positives/non finies.
 - Ce helper ne modifie aucun `PhysicsConfig` et n'est pas encore raccordé à V91/V117 ; le carburant reste non résolu dans V264 jusqu'à l'intégration complète de la charge initiale et du burn réel.
 - CI V86 de l'audit du schéma V51 (commit `952dac01651b535022aaf7ff22a6fc592131607e`) est toujours en cours au moment de ce relevé ; aucun résultat n'est anticipé.
+
+
+## Relevé de livraison — 28 décembre 2026 — V282 carburant tactique intégré et validé
+
+- État réel avant mise à jour documentaire : branche `fix/v119-auto-bind-player-setups` à `fb9b5d90597a6d86b7c9c43439cfc4c43106a561`; PR #165 toujours ouverte et en brouillon, non fusionnée. `main` reste distincte.
+- Audit V51 confirmé par CI : le champ exact est `DriverProfileV51.tactics`, présent dans les 18 profils officiels ; valeurs observées de 64 à 97, aucune note modifiée.
+- V91 applique le facteur `1 + (75 - tactics) / 100` au carburant réel de chaque voiture en transmettant une copie de PhysicsConfig ne changeant que `fuel_burn_kg_per_km`. Le calcul de marge de tours utilise la même configuration par voiture.
+- V282 calcule le carburant initial manquant par pilote et GP avec le burn V40 en Performance, les tours V272 et deux tours de réserve. Les charges explicitement fournies restent inchangées.
+- V119 expose `prepare_season_plans_v119`, qui construit les plans et remplace les marqueurs de construction avant simulation. V111 utilise cette préparation pour l'endpoint de validation ; le test vérifie que le payload sans carburant est validé sans démarrer de course. Le scénario V273/V257 avec cinq équipes rivales teste aussi les 18 charges manquantes.
+- V264 : 108 occurrences non résolues (contre 126 avant le calcul V282). Les 18 carburants sont classés `launcher_calculation`. V118 : distance V272 et carburant V282 disponibles ; readiness global reste fermé par le chrono de base et la politique d'incidents/Safety Car dynamique.
+- CI V86 run [52288045999](https://github.com/arnorafter/jeu-f1/actions/runs/52288045999) sur le commit `32a2e2b157439ac73bc72d3a14fbd6c40e75732c` : **539 passed, 1 skipped, 17 subtests passed**, audit V198 success.
+- CI sur la tête `fb9b5d90597a6d86b7c9c43439cfc4c43106a561` : V86 run [52288543836](https://github.com/arnorafter/jeu-f1/actions/runs/52288543836) success ; V236 run [52288543831](https://github.com/arnorafter/jeu-f1/actions/runs/52288543831) success ; V235 run [52288543812](https://github.com/arnorafter/jeu-f1/actions/runs/52288543812) success. Le V86 sur cette tête confirme également 539 tests réussis, 1 ignoré et 17 sous-tests réussis, plus V198.
+- Aucun paramètre sportif gelé, chrono de base, météo, composé de départ ou plan d'arrêt inventé. 18 GP, Hockenheim et Nürburgring conservés ; Q1/Q2 uniquement, aucune Q3. Pas de merge, rebase, déploiement, paiement ou facturation.
+- Avancement global non recalculé : aucune modification artificielle de pourcentage. Le bloc carburant est réellement raccordé et testé ; les 108 autres occurrences restent à traiter avec sources/règles approuvées.

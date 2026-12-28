@@ -1707,3 +1707,14 @@ La route `POST /api/new-game/run-season` valide désormais le type du payload JS
 
 - Helper pur ajouté pour la formule validée `1 + (75 - note_tactique) / 100`, avec validations strictes et tests aux bornes 60/75/100.
 - La formule n'est pas encore branchée au moteur V91 ni au calcul de charge initiale V117/V280. Il faut d'abord confirmer le nom exact du champ tactique du profil V51 par l'audit CI, puis appliquer le même facteur à chaque pilote dans la planification et dans le burn de chaque tour.
+
+
+## Continuité V282 — carburant par pilote et validation API (28 décembre 2026)
+
+- Le champ tactique autoritaire est `DriverProfileV51.tactics`, confirmé sur les 18 profils V53 par l'audit CI. Le multiplicateur validé est `1 + (75 - tactics) / 100`.
+- V91 applique la correction au burn réel V40 par voiture, et au calcul de marge de tours. Seul le taux de consommation carburant du PhysicsConfig copié est modifié ; aucune autre caractéristique physique ou sportive ne bouge.
+- V282 calcule les charges manquantes par pilote/GP en mode Performance, avec deux tours de réserve et le nombre de tours V272. V119 conserve les charges explicitement fournies et ne mute pas le payload original. Le marqueur 0,1 kg est strictement transitoire en mémoire et remplacé avant V110.
+- `prepare_season_plans_v119` est partagé avec l'API V111 `validate-engine-inputs`. Le scénario V257 avec cinq équipes IA est testé avec les 18 charges absentes ; l'API valide sans simuler.
+- V264 passe à 108 occurrences non résolues. V118 marque les tours et le carburant disponibles. Le readiness global reste fermé par les chronos de base et la politique d'incidents/Safety Car dynamique ; aucun championnat complet n'est déclaré prêt.
+- CI V86 run 52288045999 et run 52288543836 : success, 539 tests, 1 skipped, 17 subtests ; audit GPS V198 success. V235 et V236 success sur la tête fb9b5d9.
+- Aucun merge/rebase/déploiement/dépense ; 18 GP, Q1/Q2 uniquement, aucune Q3.

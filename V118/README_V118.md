@@ -60,3 +60,10 @@ dans une partie.
 ## Mise à jour V272 / V282
 
 Les 18 nombres de tours sont maintenant disponibles via V272. Le carburant initial manquant est calculé par V119 à partir de la consommation V40 en Performance, de la note `tactics` V51 et de la réserve de deux tours ; V91 applique le même facteur à la consommation réelle. Le readiness reste bloqué par les chronos de base et la politique dynamique d'incidents/Safety Car, entre autres entrées partielles.
+
+
+## Confirmation CI — intégration carburant V282
+
+Le workflow V86 sur le commit `32a2e2b157439ac73bc72d3a14fbd6c40e75732c` est terminé avec succès : 539 tests réussis, 1 ignoré et 17 sous-tests réussis ; l'audit GPS V198 est également vert. Sur le commit suivant `fb9b5d90597a6d86b7c9c43439cfc4c43106a561`, les workflows V86, V236 et V235 sont tous terminés avec succès. Le test V119 couvre maintenant le scénario V273/V257 avec les 18 carburants absents ; V111 valide le même payload sans lancer la simulation.
+
+Le readiness global reste volontairement fermé : les chronos de base et la politique d'incidents/Safety Car dynamique ne sont pas encore raccordés. Aucun lancement complet de championnat n'est revendiqué.

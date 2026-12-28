@@ -57,3 +57,10 @@ Le test d'intégration `test_launches_all_18_rounds_with_v273_generated_seeds` s
 Un test supplémentaire exécute la chaîne complète avec les 18 graines omises et générées par V273 à partir du nom de saison, puis les choix explicites des trois pilotes de l'équipe humaine et les décisions des cinq équipes IA via V257. Le lanceur V119 publie les 18 GP et le test vérifie les 18 classements de 18 pilotes.
 
 Ce test n'introduit aucune valeur par défaut de production : les réglages humains à 50 sont des données explicites du scénario de test uniquement. Les graines sont des métadonnées techniques déterministes. Les règles sportives et les paramètres gelés restent inchangés.
+
+
+## V282 — carburant de course calculé avant le lancement
+
+Le lanceur expose maintenant `prepare_season_plans_v119(payload)`, utilisé aussi par `POST /api/new-game/validate-engine-inputs`. Les charges initiales absentes sont calculées individuellement pour chaque pilote et chaque GP : consommation V40 en mode Performance, corrigée par la note `tactics` V51, puis deux tours de réserve sur le nombre de tours V272. Les charges explicitement fournies sont préservées.
+
+Le marqueur de construction de 0,1 kg est ajouté uniquement à une copie mémoire du payload pour permettre le constructeur V117 strict ; il est remplacé avant tout appel à V110. Le payload original n'est pas modifié. Le test V119 vérifie également ce calcul avec les cinq équipes rivales V257, 18 pilotes et 18 GP.
