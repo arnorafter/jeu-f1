@@ -26,7 +26,7 @@ document.getElementById("newGame").addEventListener("submit",async e=>{e.prevent
 <script>
 (()=> {
  const gps=["Abu Dhabi","Mexico","Canada","Brazil","Australia","Silverstone","Monza","Imola","Espagne","Autriche","Hockenheim","Nürburgring","Zandvoort","Japon","Belgique","Bahreïn","États-Unis","Chine"];
- const key="f1-manager-new-game-draft-v1", compounds=["Soft","Medium","Hard"];
+ const compounds=["Soft","Medium","Hard"], key="f1-manager-new-game-draft-v1";
  const team=document.getElementById("team"), gpSelect=document.getElementById("playerTyreGp"), driverSelect=document.getElementById("playerTyreDriver");
  const fields=document.getElementById("playerTyreFields"), progress=document.getElementById("playerTyreProgress"), validation=document.getElementById("playerTyreValidation"), validateButton=document.getElementById("validatePlayerTyres");
  let roster=[], draft={};
