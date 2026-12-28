@@ -1,9 +1,9 @@
 import unittest
-from unittest.mock import patch
+from unittest.mock import patch, Mock
 import pandas as pd
 from V290.race_weather_reference_v290 import (
     _EVENT_NAMES, build_race_weather_reference_v290,
-    load_race_weather_v290, validate_weather_samples_v290,
+    load_race_weather_v290, load_openf1_weather_v290, validate_weather_samples_v290,
 )
 
 class RaceWeatherV290Tests(unittest.TestCase):
@@ -36,6 +36,32 @@ class RaceWeatherV290Tests(unittest.TestCase):
             result = load_race_weather_v290("Nürburgring")
         get_session.assert_called_once_with(2020, "Eifel Grand Prix", "R")
         self.assertEqual((result["air_temp_c"], result["track_temp_c"]), (9.0, 18.0))
+
+    def test_openf1_public_weather_provider_uses_race_session_and_paired_fields(self):
+        sessions = Mock()
+        sessions.json.return_value = [{"session_key": 12345}]
+        sessions.raise_for_status.return_value = None
+        weather = Mock()
+        weather.json.return_value = [
+            {"air_temperature": 21.0, "track_temperature": 30.0},
+            {"air_temperature": 23.0, "track_temperature": 34.0},
+            {"air_temperature": 22.0, "track_temperature": 32.0},
+        ]
+        weather.raise_for_status.return_value = None
+        with patch("requests.get", side_effect=[sessions, weather]) as get:
+            result = load_openf1_weather_v290("Monza")
+        self.assertEqual((result["air_temp_c"], result["track_temp_c"]), (22.0, 32.0))
+        self.assertEqual(result["sample_count"], 3)
+        self.assertEqual(result["source"], "OpenF1 public historical race weather API")
+        self.assertEqual(get.call_count, 2)
+        self.assertEqual(get.call_args_list[0].kwargs["params"]["session_name"], "Race")
+        self.assertEqual(get.call_args_list[1].kwargs["params"]["session_key"], 12345)
+
+    def test_openf1_rejects_pre_2023_german_races_without_fallback_values(self):
+        with self.assertRaisesRegex(ValueError, "coverage starts in 2023"):
+            load_openf1_weather_v290("Hockenheim")
+        with self.assertRaisesRegex(ValueError, "coverage starts in 2023"):
+            load_openf1_weather_v290("Nürburgring")
 
     def test_builder_requires_exact_18_gp_coverage(self):
         with patch("V290.race_weather_reference_v290.load_race_weather_v290",
