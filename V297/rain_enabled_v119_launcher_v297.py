@@ -11,6 +11,7 @@ from pathlib import Path
 from typing import Any, Callable, Mapping
 
 from V114.f1_new_game_setup_v114 import OFFICIAL_GPS
+from V118.f1_new_game_readiness_v118 import build_new_game_readiness_v118
 from V119.f1_season_launcher_v119 import prepare_season_plans_v119
 from V293.season_weather_binding_v293 import build_season_plans_v293
 from V296.rain_season_dashboard_v296 import publish_rain_enabled_season_v296
@@ -62,6 +63,14 @@ def launch_rain_enabled_season_v297(
     if target.exists():
         raise FileExistsError(
             "An active season dashboard already exists; archive it explicitly before launching another season"
+        )
+
+    readiness = build_new_game_readiness_v118()
+    if readiness.get("ready_for_simulation") is not True:
+        raise RuntimeError(
+            "V297 launch blocked by the V118 readiness gate; "
+            f"missing={readiness.get('missing_categories', [])}; "
+            f"partial={readiness.get('partial_categories', [])}"
         )
 
     launch_payload, temperature_preparation = _prepare_weather_without_changing_fuel(payload)
