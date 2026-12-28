@@ -42,7 +42,7 @@ class V118NewGameReadinessTests(unittest.TestCase):
         weather = next(item for item in report["checks"] if item["key"] == "weather")
         self.assertEqual(weather["status"], "available")
         self.assertIn("V290", weather["source"])
-        self.assertIn("18 paires", weather["detail"])
+        self.assertIn("18 GP", weather["detail"])
         self.assertFalse(report["ready_for_simulation"])
 
     def test_race_distance_and_tactical_fuel_are_now_integrated(self):
