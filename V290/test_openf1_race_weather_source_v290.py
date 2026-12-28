@@ -18,10 +18,15 @@ class OpenF1WeatherSourceV290Tests(unittest.TestCase):
 
         def fetch(url):
             seen.append(url)
+            if "/sessions?" in url:
+                return [{"session_key": 9662, "session_name": "Race", "meeting_key": 1208}]
             return rows
 
         result = fetch_openf1_weather_v290("9662", fetch_json=fetch)
-        self.assertEqual(seen, ["https://api.openf1.org/v1/weather?session_key=9662"])
+        self.assertEqual(seen, [
+            "https://api.openf1.org/v1/sessions?session_key=9662",
+            "https://api.openf1.org/v1/weather?session_key=9662",
+        ])
         self.assertEqual(result["air_temp_c"], 22)
         self.assertEqual(result["track_temp_c"], 35)
         self.assertEqual(result["weather_source"]["sample_count"], 3)
@@ -36,8 +41,18 @@ class OpenF1WeatherSourceV290Tests(unittest.TestCase):
     def test_rejects_empty_or_incomplete_weather(self):
         for rows in ([], [{"air_temperature": 20}], [{"track_temperature": 30}]):
             with self.subTest(rows=rows):
+                def fetch(url):
+                    if "/sessions?" in url:
+                        return [{"session_key": 9662, "session_name": "Race"}]
+                    return rows
                 with self.assertRaises(ValueError):
-                    fetch_openf1_weather_v290(9662, fetch_json=lambda _: rows)
+                    fetch_openf1_weather_v290(9662, fetch_json=fetch)
+
+    def test_rejects_non_race_sessions(self):
+        def fetch(url):
+            return [{"session_key": 9662, "session_name": "Qualifying"}]
+        with self.assertRaisesRegex(ValueError, "completed Race session"):
+            fetch_openf1_weather_v290(9662, fetch_json=fetch)
 
     def test_binds_only_when_round_explicitly_selects_session(self):
         calls = []
