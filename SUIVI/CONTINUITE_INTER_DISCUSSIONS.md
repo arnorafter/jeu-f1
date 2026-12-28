@@ -1993,3 +1993,17 @@ La boucle V289 est raccordée au simulateur séquentiel V103/V110/V119. Elle n'e
 - V119 applique V293 avant V290 : aucune session OpenF1 n'est requise pour lancer les plans avec des températures. V290 reste un adaptateur optionnel d'import/audit, pas une dépendance gameplay.
 - V264 : 36 occurrences météo deviennent disponibles ; 18 occurrences pit lane restent non résolues. Le compteur passe de 54 à 18. Ne pas confondre cela avec l'intégration de la pluie ou de la physique des pneus intermédiaires/pluie, qui restent distinctes.
 - CI V86/V284 étendue à V293 ; attendre les runs correspondants avant toute déclaration de validation.
+
+
+## État courant — V293 météo, V292 résolution de session, V291 pit lane — 28/12/2026
+
+- **V293 terminé** : génération déterministe de la météo de jeu sur les 18 GP depuis le nom de saison et des enveloppes climatiques de conception. Ce ne sont pas des relevés historiques ; les entrées explicites restent prioritaires.
+- **Ordre V119 réel** : V290 importe d'abord les observations OpenF1 lorsqu'une clé/session ou le mode auto est demandé ; V293 génère ensuite uniquement les paires encore absentes. L'absence de service météo externe ne bloque plus une partie.
+- **V292** : résolution stricte meeting non annulé → session Race depuis le GP et l'année de référence. Hockenheim 2019 et Nürburgring 2020 restent hors couverture OpenF1 2023+ ; les autres alias et clés sont vérifiés à l'exécution, sans identifiants codés en dur.
+- **V291** : médiane `lane_duration - stop_duration`, afin de ne pas doubler le changement de pneus déjà ajouté par V91. Les erreurs par GP sont conservées et les autres manches continuent à être traitées. Cela reste une composante de transit, pas la perte nette par rapport à un tour normal sur piste.
+- **V264 : 18 champs bloquants**, tous liés au transit pit lane. Les 36 températures air/piste sont disponibles via V293. Le lancement reste interdit tant que les 18 valeurs pit lane ne sont pas résolues.
+- CI V86 [52334680870](https://github.com/arnorafter/jeu-f1/actions/runs/52334680870) : **594 passed, 1 skipped, 25 subtests passed**.
+- CI V284 [52334673049](https://github.com/arnorafter/jeu-f1/actions/runs/52334673049) : **69 tests + 5 API/UI réussis**.
+- CI ciblée V290/V291/V292 [52334246620](https://github.com/arnorafter/jeu-f1/actions/runs/52334246620) : **19 passed, 8 subtests passed**.
+- Avancement général recalé à **81 % (+5 points)** : la météo des 18 GP est maintenant une fonction complète, raccordée à V119 et testée. Le bloc pit lane reste ouvert.
+- PR #165 reste en brouillon et non fusionnable. Pas de merge, rebase, déploiement, modification de règle sportive ou dépense.
