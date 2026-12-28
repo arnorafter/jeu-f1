@@ -16,7 +16,7 @@ class PitLaneCoverageAuditV295Tests(unittest.TestCase):
                 "semantics": "pit_lane_transit_excluding_stationary_tyre_change_not_net_loss_vs_on_track",
             }}
         report = audit_official_pit_lane_coverage_v295(provider=provider, years=(2024, 2025))
-        self.assertEqual([row["gp"] for row in report["grand_prix"]], OFFICIAL_GPS)
+        self.assertEqual(tuple(row["gp"] for row in report["grand_prix"]), OFFICIAL_GPS)
         self.assertEqual((report["grand_prix_count"], report["sourced_count"], report["unresolved_count"]), (18, 16, 2))
         self.assertFalse(report["ready_for_simulation"])
         self.assertFalse(report["values_are_fallbacks"])
