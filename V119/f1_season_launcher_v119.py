@@ -11,6 +11,7 @@ from f1_season_runner_v110 import run_and_publish_season_v110
 from V114.f1_new_game_setup_v114 import OFFICIAL_GPS
 from V282.tactical_profile_source_audit_v282 import apply_tactical_fuel_to_plans_v282
 from V290.openf1_race_weather_source_v290 import bind_openf1_weather_v290
+from V293.f1_generated_weather_v293 import bind_generated_weather_v293
 from V291.openf1_pit_lane_source_v291 import bind_openf1_pit_lane_transit_v291
 
 
