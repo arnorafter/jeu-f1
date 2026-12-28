@@ -3828,3 +3828,14 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Workflow V86 inclut explicitement le test V119, V117 et V273, avec les chemins d'import correspondants. CI sur la nouvelle tête à vérifier ; aucun résultat vert du nouveau test n'est revendiqué à ce relevé.
 - Aucun test local n'a été exécuté via le connecteur GitHub. Pas de modification des règles, coefficients, pneus, chronos, roster, circuits ou qualifications. Aucune Q3, aucun merge, aucun déploiement, aucune dépense.
 - Les autres champs V117 non alimentés restent bloquants ; le test valide uniquement le raccord des graines, pas l'état prêt à simuler d'une saison réelle.
+
+
+## Vérification automatisée — 28 décembre 2026 — garde API V111
+
+- Contrôle initial du dépôt réel : `main` = `b4e3e0d61b21e15f3ce459d62f4f9628f7d4b431` ; branche PR #165 `fix/v119-auto-bind-player-setups` = `fd02703c7cc7f4840b77447aaab1297b6f75b7bb`, 63 commits d'avance et 0 en retard selon l'état relevé ; PR ouverte, brouillon, mergeable.
+- Les huit workflows de la tête initiale `fd02703` sont terminés `success` : V86, V223, V224, V225, V227, V234, V235 et V236. Cela valide les changements présents avant cette exécution, pas la modification ci-dessous.
+- Chantier réalisé : `POST /api/new-game/run-season` rejette maintenant un JSON de premier niveau qui n'est pas un objet avant de calculer la readiness globale. Les valeurs `null`, tableau et chaîne produisent HTTP 400 `invalid_new_game_input` ; elles ne déclenchent ni contrôle de disponibilité ni publication de saison.
+- Test HTTP V111 ajouté : vérifie les trois formes malformées, le statut 400, l'absence d'appel au calcul de readiness et l'absence de fichier de saison. Documentation V111 mise à jour.
+- Commits confirmés : code `1fca31ec4936b9b414b7f45719178559f1a0e7ec`, test `974a913d89ad9dfff917aa530c14b65d6359ff5a`, documentation à suivre dans la séquence de commits.
+- Tests locaux non exécutés via le connecteur GitHub. Attendre les workflows GitHub Actions déclenchés sur la nouvelle tête avant de déclarer ce test réussi. Aucun paramètre, coefficient, chrono, pneu, calendrier ou règle de qualification modifié ; aucune Q3. Aucun merge, déploiement, paiement ou activation de facturation.
+- Avancement global inchangé : garde de robustesse API, sans résolution des champs de simulation V117 encore non alimentés.
