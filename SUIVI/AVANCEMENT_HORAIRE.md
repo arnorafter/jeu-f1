@@ -4368,3 +4368,12 @@ Le workflow dédié [V284/V285 — run 52306247397](https://github.com/arnorafte
 - Le manifeste passe de 54 à **18 champs non résolus**, uniquement les 18 pertes de temps pit lane. Le lancement complet reste verrouillé tant que ces 18 valeurs ne disposent pas d'une source approuvée. Aucun fallback, zéro ou coefficient pit lane n'est créé.
 - Tests V264 étendus : vérification explicite de la provenance météo, des 36 occurrences résolues et du maintien des 18 blocages pit lane. CI V86 et V284 sur le HEAD `fb42ae3dfd39fb5b8b82b7615365019f12426ddc` déclenchées ; runs [52357714729](https://github.com/arnorafter/jeu-f1/actions/runs/52357714729) et [52357714743](https://github.com/arnorafter/jeu-f1/actions/runs/52357714743) encore en attente au moment du relevé.
 - Aucun changement des règles sportives, coefficients, chronos, pneus, calendrier ou qualifications ; Q1/Q2 uniquement, aucune Q3. Aucune fusion, aucun déploiement, aucune dépense ni activation de facturation.
+
+
+### V264-A — correction de la régression de comptage — 28 décembre 2026, 19h27 Europe/Paris
+
+- La première CI V284 après reclassement météo a détecté une assertion historique restée à 54 dans le test `test_safety_car_is_optional_when_no_deployment_occurs`. Le manifeste calculait correctement 18 ; seule l'attente du test était obsolète.
+- Assertion corrigée à 18 sans modifier le calcul ni le statut du blocage Safety Car.
+- Commit correctif : `1ed0f08db60c3e533c2132bdbeadb896f22d1a17`.
+- CI de revalidation sur ce commit : V86 [run 52357939401](https://github.com/arnorafter/jeu-f1/actions/runs/52357939401) et V284 [run 52357939341](https://github.com/arnorafter/jeu-f1/actions/runs/52357939341), en attente au moment de ce relevé. La CI V284 précédente [run 52357714743](https://github.com/arnorafter/jeu-f1/actions/runs/52357714743) a échoué sur cette unique assertion : **62 tests passés, 1 échoué**.
+- Aucun statut de test vert n'est attribué à cette correction avant la fin des deux nouveaux runs.
