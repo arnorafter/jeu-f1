@@ -1479,3 +1479,8 @@ Aucun changement aux règles sportives ou à la physique. Avancement global cert
 - PR #155 fusionnée par squash sur `main`, commit `f22e8975863b78036ddd93f1431baa39aa7f29e2`. V273, l'API /seeds, les tests et la correction V264 sont maintenant intégrés à la branche de référence.
 - Preuve pré-fusion : V86 run 52165299411 success, 512 tests passés, 1 ignoré, 11 sous-tests. Les workflows post-fusion V86/V235/V236 ont été déclenchés sur le commit de merge ; vérifier leurs conclusions avant de qualifier le contrôle post-fusion.
 - Aucun déploiement Render n'est revendiqué. La génération de graines ne débloque pas les autres champs du contrat V117.
+
+
+## Continuité — 28 décembre 2026 — validation stricte du type de payload V119
+
+Depuis `main` (`b4e3e0d61b21e15f3ce459d62f4f9628f7d4b431`), branche additive `fix/v119-reject-non-object-payload-20261228`. Le lanceur appelait `.get` sans garde de type ; il rejette désormais les payloads qui ne sont pas des objets JSON (`dict`) avec `ValueError` avant toute publication. Test couvrant `None`, liste, chaîne et entier, avec vérification d'absence de fichier produit. Commits : `7bbc027d0f0d5784847b2aa9df57c14bd8be2b7a` et `6718b4c57c291737fc6015b4429875d0224218c6`. Attendre la CI V86 sur la tête finale. Aucun changement de règle sportive ni de données. Le chantier fonctionnel prioritaire demeure le raccordement des champs V117 non résolus à partir de sources/règles approuvées ; ne pas inventer les entrées manquantes. Progression globale inchangée à 76 %.
