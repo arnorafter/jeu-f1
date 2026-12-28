@@ -1,4 +1,4 @@
-name: V295/V296 full-season rain integration and dashboard publication
+name: V295/V296/V297 rainy season, V119 launch and weather dashboard
 on:
   pull_request:
     paths: ["V295/**", "V296/**", "V297/**", "V105/**", "V111/**", "SUIVI/AVANCEMENT_HORAIRE.md", ".github/workflows/v295-season-rain.yml"]
