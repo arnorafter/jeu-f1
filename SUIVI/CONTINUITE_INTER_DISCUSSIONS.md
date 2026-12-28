@@ -1504,3 +1504,10 @@ Tests ciblés ajoutés et workflow V225 étendu pour les exécuter. Statut CI à
 ## Correctif de régression V274 — 28 décembre 2026
 
 Le premier V86 a révélé une assertion obsolète dans le test HTTP du manifeste V264 (198 attendu au lieu de 162). Elle a été alignée sur le nouveau manifeste. Un test HTTP supplémentaire vérifie que les 18 pilotes peuvent omettre uniquement `crew_skill` et `pace_variation_s` et que la route V111 valide ensuite les 18 plans via V117. La route de validation dynamique V128 reçoit aussi le même adaptateur. Les tests ciblés V225/V227/V223/V160, V274 et V264 sont verts ; V86 final doit encore terminer avant fusion.
+
+
+### Vérification V274 — 28 décembre 2026, 11h55 Europe/Paris
+
+- Le commit `80ba160ea762e3c696b50173dedddcfc31bf2f39` porte les workflows PR V86, V225, V235 et V236 au statut `success`.
+- Un test additionnel a été publié au commit `9705fd69cb561305d59b941fed823539f5624bf5` pour garantir que `0`, `0.0`, `None` et `False` fournis explicitement restent inchangés. Le résultat CI de ce nouveau commit est en attente ; ne pas assimiler les succès du commit précédent à une validation de cette extension.
+- `main` reste à `20e4bea032460cbec406626485384d8cc1ffd01d`. La branche V274 est 16 commits en avance et sans retard. PR #172 demeure ouverte et non fusionnée. Aucun déploiement, paiement ou changement de facturation.
