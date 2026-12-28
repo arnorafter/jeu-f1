@@ -7,9 +7,10 @@ from __future__ import annotations
 
 from dataclasses import replace
 import math
-from typing import Mapping, Sequence
+from typing import Any, Mapping, Sequence
 
 from f1_race_physics_v40 import Weather
+from V292.procedural_race_weather_v292 import generate_race_weather_v292
 from f1_integrated_race_engine_v91 import (
     RaceCarV91,
     RaceConfigV91,
@@ -70,9 +71,57 @@ def simulate_rain_enabled_race_v294(
     return simulate_integrated_race_v91(cars, config)
 
 
+def rain_schedule_from_timeline_v294(
+    weather_timeline: Mapping[str, Any] | Sequence[Mapping[str, Any]],
+    rain_intensity: float,
+) -> dict[int, float]:
+    """Convert V292's explicit RAIN/NONE laps to V40 intensity inputs.
+
+    Intensity is mandatory and caller-supplied. Track wetness is deliberately
+    not converted into rain intensity because they are different quantities.
+    """
+    if (isinstance(rain_intensity, bool) or not isinstance(rain_intensity, (int, float))
+            or not math.isfinite(rain_intensity) or not 0 <= rain_intensity <= 1):
+        raise RainRaceConfigErrorV294("rain_intensity must be a finite number from 0 to 1")
+    rows = weather_timeline.get("timeline") if isinstance(weather_timeline, Mapping) else weather_timeline
+    if not isinstance(rows, (list, tuple)) or not rows:
+        raise RainRaceConfigErrorV294("V292 weather timeline must contain lap rows")
+    schedule: dict[int, float] = {}
+    for expected_lap, row in enumerate(rows, 1):
+        if not isinstance(row, Mapping) or type(row.get("lap")) is not int or row["lap"] != expected_lap:
+            raise RainRaceConfigErrorV294("V292 timeline laps must be contiguous and start at lap 1")
+        rainfall = row.get("rainfall")
+        if rainfall not in ("RAIN", "NONE"):
+            raise RainRaceConfigErrorV294("V292 timeline rainfall must be RAIN or NONE")
+        if rainfall == "RAIN":
+            schedule[expected_lap] = float(rain_intensity)
+    return schedule
+
+
+def simulate_procedural_weather_race_v294(
+    cars: Sequence[RaceCarV91],
+    config: RainEnabledRaceConfigV294,
+    weather_timeline: Mapping[str, Any] | Sequence[Mapping[str, Any]],
+    *,
+    rain_intensity: float,
+) -> RaceResultV91:
+    """Run V91/V40 with V292 rain laps and an explicit intensity scenario."""
+    if config.rain_by_lap:
+        raise RainRaceConfigErrorV294(
+            "Provide either a V292 timeline or a prebuilt rain_by_lap schedule, not both"
+        )
+    schedule = rain_schedule_from_timeline_v294(weather_timeline, rain_intensity)
+    if len(weather_timeline["timeline"] if isinstance(weather_timeline, Mapping) else weather_timeline) != config.race_laps:
+        raise RainRaceConfigErrorV294("V292 timeline length must match race_laps")
+    prepared = replace(config, rain_by_lap=schedule)
+    return simulate_rain_enabled_race_v294(cars, prepared)
+
+
 __all__ = [
     "VERSION",
     "RainRaceConfigErrorV294",
     "RainEnabledRaceConfigV294",
     "simulate_rain_enabled_race_v294",
+    "rain_schedule_from_timeline_v294",
+    "simulate_procedural_weather_race_v294",
 ]
