@@ -301,16 +301,16 @@ class V111WebServiceTests(unittest.TestCase):
         checks = {row["key"]: row for row in data["checks"]}
         self.assertEqual(checks["circuit_geometry"]["status"], "available")
         self.assertEqual(checks["base_pace"]["status"], "in_development")
-        self.assertEqual(checks["race_distance"]["status"], "in_development")
-        self.assertEqual(checks["fuel"]["status"], "in_development")
+        self.assertEqual(checks["race_distance"]["status"], "available")
+        self.assertEqual(checks["fuel"]["status"], "available")
         self.assertEqual(checks["settings"]["status"], "in_development")
         self.assertEqual(checks["tyre_strategy"]["status"], "in_development")
-        self.assertEqual(checks["weather_safety_car"]["status"], "in_development_randomized")
-        self.assertEqual(checks["incident_policy"]["status"], "in_development_randomized")
+        self.assertEqual(checks["weather_safety_car"]["status"], "in_development")
+        self.assertEqual(checks["incident_policy"]["status"], "missing")
         self.assertFalse(data["ready_for_simulation"])
         self.assertIn("base_pace", data["development_categories"])
-        self.assertIn("incident_policy", data["development_categories"])
-        self.assertEqual(data["missing_categories"], [])
+        self.assertNotIn("incident_policy", data["development_categories"])
+        self.assertEqual(data["missing_categories"], ["incident_policy"])
 
     def test_historical_race_reference_endpoint_returns_16_real_gp_profiles(self):
         with urlopen(self.base + "/api/new-game/race-reference") as response:
