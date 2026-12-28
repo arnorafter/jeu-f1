@@ -119,3 +119,8 @@ La résolution échoue volontairement en cas de meeting absent, annulé, ambigu,
 ## Actualisation météo V293 — 28/12/2026
 
 Les 36 occurrences de températures (air et piste pour 18 GP) sont maintenant couvertes par V293, génération interne déterministe. Elles ne requièrent plus OpenF1 ni clé de session. Le manifeste classe ces champs comme disponibles par génération et conserve explicitement la provenance synthétique. Le nombre d'occurrences réellement non résolues passe de 54 à 18 : il reste les 18 champs de transit pit lane V291. Ce décompte ne déclare pas la physique pluie/intermédiaire intégrée et ne lève pas les autres blocages de disponibilité.
+
+
+## V293 — températures de jeu reproductibles
+
+Les températures d'air et de piste ne nécessitent plus de flux externe pour démarrer une partie : V293 génère une paire déterministe par GP à partir du nom de saison et d'enveloppes climatiques de conception. Les valeurs sont explicitement étiquetées comme données de simulation et non comme observations historiques. Les températures fournies explicitement restent prioritaires. Le manifeste V264 compte maintenant les 36 champs météo comme disponibles ; les **18 champs pit lane** restent bloquants.
