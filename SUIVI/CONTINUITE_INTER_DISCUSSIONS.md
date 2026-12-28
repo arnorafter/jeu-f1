@@ -2041,3 +2041,12 @@ La boucle V289 est raccordée au simulateur séquentiel V103/V110/V119. Elle n'e
 - Rappel sémantique : V91 additionne `pit_lane_loss_s + tyre_change_s`; V294/V295 cherchent donc `lane_duration - stop_duration`. Une durée totale d'arrêt issue de feuilles historiques n'est pas interchangeable sans double comptage.
 - Le rapport de couverture n'a pas encore été exécuté en collecte réelle 18 GP ; aucun des 18 champs n'est réputé résolu par cette seule livraison.
 - Avancement global maintenu à 81 %, delta 0. PR #165 en brouillon ; aucun merge/rebase/déploiement/dépense.
+
+
+## V295 — durcissement de la preuve de provenance (28 décembre 2026)
+
+- V295 exige désormais un `sample_count` strictement positif, l'agrégation exacte `median(lane_duration - stop_duration)` et la sémantique exacte du transit hors immobilisation pneus.
+- Les données numériques dont la provenance est vide ou incohérente restent `unresolved` ; elles ne sont pas propagées dans le rapport comme mesures sourcées.
+- Test négatif ajouté pour la provenance invalide.
+- CI ciblée run 52343921726 : job `weather-source` terminé avec succès.
+- Toujours aucune donnée de remplacement pour les 18 manches ; les deux manches allemandes historiques restent à documenter avec une source compatible. Le niveau global reste 81 % (aucun gain de complétion fonctionnelle revendiqué).
