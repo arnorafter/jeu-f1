@@ -78,3 +78,8 @@ Le marqueur de construction de 0,1 kg est ajouté uniquement à une copie mémoi
 
 ### Précision sur les plans d'arrêts existants
 V117 exige déjà un plan slick sec valide pour construire ses plans de course. Quand un jeu complet `player_tyre_strategies_by_gp` et un fournisseur IA explicite sont ensuite présents, V119 autorise explicitement V286 à remplacer ces plans de préparation par les décisions complètes validées du joueur et des cinq IA. Sans ces deux entrées, aucune substitution n'a lieu ; V286 refuse par défaut les plans contenant déjà des arrêts.
+
+
+## V293 — météo générée en interne
+
+V119 appelle maintenant V293 avant l'adaptateur OpenF1. Si le payload ne contient pas une paire complète de températures, V293 génère les températures d'air et de piste pour les 18 GP à partir du nom de saison et du profil climatique de conception. Les températures explicites restent prioritaires. Le lancement ne nécessite donc plus de session OpenF1 ni de flux météo externe. Les sorties sont identifiées comme générées, non observées. Les conditions de pluie et la physique intermédiaire/pluie ne sont pas déclarées intégrées par ce module.
