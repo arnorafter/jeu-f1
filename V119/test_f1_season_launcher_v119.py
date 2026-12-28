@@ -189,3 +189,44 @@ class V119SeasonLauncherTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+    def test_missing_race_fuel_is_calculated_per_driver_before_the_runner_and_explicit_fuel_is_preserved(self):
+        from types import SimpleNamespace
+        from unittest.mock import patch
+        from V282.tactical_profile_source_audit_v282 import plan_race_fuel_v282
+
+        payload = synthetic_complete_input()
+        explicit_driver = payload["drivers"][0]["driver"]
+        explicit_value = payload["drivers"][0]["initial_fuel_kg"]
+        for item in payload["drivers"][1:]:
+            item.pop("initial_fuel_kg")
+        original = json.loads(json.dumps(payload))
+        captured = {}
+
+        def fake_runner(plans, destination):
+            captured["plans"] = tuple(plans)
+            Path(destination).write_text(json.dumps({
+                "completed_grands_prix": 18,
+                "grand_prix_order": [plan.gp for plan in plans],
+                "rounds": [{"classification": [{} for _ in range(18)]} for _ in plans],
+            }), encoding="utf-8")
+            return SimpleNamespace(dashboard_path=Path(destination))
+
+        with tempfile.TemporaryDirectory() as folder:
+            target = Path(folder) / "season.json"
+            with patch("V119.f1_season_launcher_v119.run_and_publish_season_v110", side_effect=fake_runner):
+                result = launch_season_v119(payload, target)
+
+        self.assertEqual(payload, original)
+        self.assertEqual(result["fuel_calculated_driver_count"], 17)
+        self.assertEqual(len(captured["plans"]), 18)
+        for plan in captured["plans"]:
+            for car in plan.cars:
+                if car.profile.driver == explicit_driver:
+                    self.assertEqual(car.initial_fuel_kg, explicit_value)
+                else:
+                    expected = plan_race_fuel_v282(plan.config, car.profile.tactics)["initial_fuel_kg"]
+                    self.assertEqual(car.initial_fuel_kg, expected)
+                    self.assertGreater(car.initial_fuel_kg, 0.1)
+
