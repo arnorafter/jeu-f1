@@ -4076,3 +4076,16 @@ Le workflow dédié [V284/V285 — run 52306247397](https://github.com/arnorafte
 - **4 tests API/UI réussis** : endpoint V285, rejets de saisies incomplètes, affichage de l'éditeur et contrat historique de l'éditeur de réglages.
 - Le manifeste V264 conserve bien **90 occurrences non résolues** après la mise à jour descriptive.
 - Le run confirme les changements code et manifeste ; les commits documentaires ultérieurs du tableau de bord/continuité ne modifient pas les fichiers exécutés.
+
+
+## V286 — raccordement des stratégies pneus aux plans préparés V257/V119 — 28 décembre 2026, 14h42
+
+- V286 applique les 18 décisions explicites de chaque GP aux plans V103 déjà préparés par V257. Il préserve les pénalités de réglages V253, la météo, la perte voie des stands, les graines et les autres champs de configuration.
+- Les 54 décisions joueur et 270 décisions adverses sont validées par V284 ; le fournisseur IA est appelé 90 fois (cinq écuries × 18 GP). Les arrêts sont convertis en objets PitPlanV91, puis l'allocation est revalidée par V94.
+- V119 accepte désormais un paramètre d'injection `opponent_tyre_strategy_provider`. Si le payload comprend `player_tyre_strategies_by_gp`, V119 exige le parcours V257 et un fournisseur IA explicite, puis appelle V286.
+- V117 exige un plan slick sec valide pour construire ses plans. V119 n'autorise leur remplacement par les décisions joueur/IA qu'après réception des deux entrées complètes ; V286 refuse toujours par défaut le remplacement non autorisé.
+- Tests V286 : composition de 324 décisions, 90 appels IA, conservation des pénalités de réglages, changement des composés par GP, rejet des décisions manquantes et rejet du remplacement non autorisé.
+- CI dédiée [V284/V285/V286 — run 52307267514](https://github.com/arnorafter/jeu-f1/actions/runs/52307267514), commit testé `e5f047e7987b5bcc5b9f772e8aeb8b47b6f7218f) : **47 tests réussis** (stratégies, V119, V117, V94, V264) et **4 tests API/UI réussis**.
+- **Limite de production :** aucun fournisseur IA pneus n'est encore installé dans le serveur V111. La voie d'injection Python V119 est testée, mais un lancement HTTP avec stratégies pneus reste bloqué explicitement tant que la véritable politique IA n'est pas branchée. V254 reste uniquement l'IA des essais/réglages, pas une politique d'arrêts.
+- V264 conserve **90 occurrences non résolues**. Météo, dégradation, perte voie des stands et physique intermédiaire/pluie restent non raccordées. Aucun tour d'arrêt ni composé IA n'est inventé.
+- Aucun pourcentage global ou par bloc recalculé. Aucun changement de règle sportive, coefficient, pondération, note, calibration ou circuit. Aucun merge ni déploiement.
