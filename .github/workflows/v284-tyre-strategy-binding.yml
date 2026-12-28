@@ -22,6 +22,7 @@ on:
       - ".github/workflows/v284-tyre-strategy-binding.yml"
   push:
     paths:
+      - "V293/**"
       - "V288/**"
       - "V289/**"
       - "V284/**"
