@@ -14,6 +14,13 @@ from V118.f1_new_game_readiness_v118 import build_new_game_readiness_v118
 def build_new_game_readiness_v302() -> dict[str, Any]:
     report = build_new_game_readiness_v118()
     updates = {
+        "circuit_geometry": (
+            "available",
+            "V115/V67-V68 circuit geometry",
+            "All 18 circuit geometry profiles are present. Known quality reservations "
+            "for Abu Dhabi, Zandvoort and Imola remain visible; geometry is not treated "
+            "as a detailed physical calibration.",
+        ),
         "base_pace": (
             "in_development",
             "V132/V275 neutral lap references + V120 car potential",
