@@ -171,7 +171,7 @@ class F1Handler(SimpleHTTPRequestHandler):
             if length <= 0 or length > 65536:
                 return self._json(413, {"error": "invalid_request_size"})
             payload = json.loads(self.rfile.read(length).decode("utf-8"))
-            if path == "/api/new-game/run-season" and not isinstance(payload, dict):
+            if path in ("/api/new-game/run-season", "/api/new-game/run-rain-season") and not isinstance(payload, dict):
                 raise ValueError("Season launch requires a JSON object payload")
             if path == "/api/new-game/seeds":
                 from V273.f1_season_seed_generator_v273 import generate_season_seeds_v273
