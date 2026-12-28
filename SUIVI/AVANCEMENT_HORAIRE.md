@@ -4423,3 +4423,13 @@ Régression générale V86 terminée : **570 tests réussis, 1 ignoré et 17 sou
 - Régression générale V86 [run 52358099375](https://github.com/arnorafter/jeu-f1/actions/runs/52358099375) : **577 tests réussis, 1 ignoré et 22 sous-tests réussis**.
 - Précision de périmètre ajoutée au rapport V300 : seuls les marqueurs RAIN/NONE de V292 sont utilisés pour les tours concernés. Températures et vent de la timeline ne sont pas appliqués au moteur physique ; les températures statiques de la configuration V91 restent en vigueur et sont inscrites dans le rapport.
 - Tests mis à jour et nouveau run V300/V86 [52358474578](https://github.com/arnorafter/jeu-f1/actions/runs/52358474578) / [52358474727](https://github.com/arnorafter/jeu-f1/actions/runs/52358474727) en attente.
+
+
+### Résultats numériques exploratoires V300 — 28 décembre 2026
+
+- Le runner [run 52358298487](https://github.com/arnorafter/jeu-f1/actions/runs/52358298487) a généré l'artefact JSON [v300-rain-sensitivity-report](https://github.com/arnorafter/jeu-f1/actions/runs/52358298487/artifacts/18077660320).
+- Protocole : 18 voitures, 4 tours, un seul tour pluvieux (tour 2), températures/vent de base fixes, 18 arrêts identiques au tour 2.
+- Intensité 0,25 : temps moyen 92,2732 s/tour ; temps final moyen 390,9471 s ; delta physique pneus moyen du tour humide 1,3361 s.
+- Intensité 0,50 : 92,3524 s/tour ; 391,2642 s ; delta pneus 1,6531 s.
+- Intensité 0,75 : 92,4317 s/tour ; 391,5812 s ; delta pneus 1,9701 s.
+- Sur ce seul tour humide, usure et consommation diminuent légèrement lorsque l'entrée augmente, conformément aux effets existants de V40. Cela ne constitue pas une calibration : scénario court, une seule manche pluvieuse, température/vent fixes. Aucun mapping ou paramètre de production approuvé.
