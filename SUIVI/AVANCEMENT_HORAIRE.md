@@ -4089,3 +4089,10 @@ Le workflow dédié [V284/V285 — run 52306247397](https://github.com/arnorafte
 - **Limite de production :** aucun fournisseur IA pneus n'est encore installé dans le serveur V111. La voie d'injection Python V119 est testée, mais un lancement HTTP avec stratégies pneus reste bloqué explicitement tant que la véritable politique IA n'est pas branchée. V254 reste uniquement l'IA des essais/réglages, pas une politique d'arrêts.
 - V264 conserve **90 occurrences non résolues**. Météo, dégradation, perte voie des stands et physique intermédiaire/pluie restent non raccordées. Aucun tour d'arrêt ni composé IA n'est inventé.
 - Aucun pourcentage global ou par bloc recalculé. Aucun changement de règle sportive, coefficient, pondération, note, calibration ou circuit. Aucun merge ni déploiement.
+
+
+### Complément de régression complète — 28 décembre 2026, 14h44
+
+- GitHub Actions V86 [run 52307267513](https://github.com/arnorafter/jeu-f1/actions/runs/52307267513), commit testé `e5f047e7987b5bcc5b9f772e8aeb8b47b6f7218f) : **553 tests réussis, 1 ignoré et 17 sous-tests réussis**.
+- Le job intégré moteur/Safety Car/V92/V93 a réussi ; les téléchargements des sources V190/V192, l'audit GPS ponctuel V198 et l'upload de son artefact ont également réussi.
+- Cette régression complète confirme que le raccord V119/V286 ne casse pas le socle historique. Elle ne constitue pas une preuve de politique IA pneus en production : le fournisseur V111 reste à brancher.
