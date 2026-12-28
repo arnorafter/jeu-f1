@@ -37,7 +37,7 @@ def fetch_openf1_pit_lane_transit_v291(gp: str) -> dict[str, Any]:
     )
     if not isinstance(rows, list):
         raise ValueError(f"V291 OpenF1 pit response is invalid for {gp} {year}")
-    transit, complete_rows = [], 0
+    transit, lane_values, stop_values, complete_rows = [], [], [], 0
     for row in rows:
         if not isinstance(row, dict):
             continue
@@ -49,6 +49,8 @@ def fetch_openf1_pit_lane_transit_v291(gp: str) -> dict[str, Any]:
         if lane <= 0 or stop <= 0 or lane <= stop:
             continue
         complete_rows += 1
+        lane_values.append(lane)
+        stop_values.append(stop)
         transit.append(lane - stop)
     if not transit:
         raise ValueError(
@@ -58,15 +60,50 @@ def fetch_openf1_pit_lane_transit_v291(gp: str) -> dict[str, Any]:
         "gp": gp,
         "season_year": year,
         "session": "R",
+        "pit_lane_total_duration_s": round(statistics.median(lane_values), 3),
+        "pit_stop_stationary_s": round(statistics.median(stop_values), 3),
         "pit_lane_transit_s": round(statistics.median(transit), 3),
         "sample_count": len(transit),
         "rows_with_both_durations": complete_rows,
         "source": "OpenF1 public historical pit endpoint",
         "source_url": "https://openf1.org/docs/",
-        "aggregation": "median(lane_duration - stop_duration)",
+        "aggregation": "median per field; transit median(lane_duration - stop_duration)",
         "semantics": "pit_lane_transit_excluding_stationary_time_not_net_loss_vs_on_track",
         "session_key": session_key,
     }
 
 
-__all__ = ["fetch_openf1_pit_lane_transit_v291"]
+
+def load_fia_historical_pit_duration_v291(gp: str) -> dict[str, Any]:
+    """Load documented total pit-passage medians for the two German references.
+
+    FIA reports publish per-stop DURATION but no separate stationary duration.
+    These values are retained as total-passage evidence only.
+    """
+    historical = {
+        "Hockenheim": {
+            "season_year": 2019, "pit_lane_total_duration_s": 21.106,
+            "sample_count": 73,
+            "source": "FIA 2019 German Grand Prix Race Pit Stop Summary",
+            "source_url": "https://www.fia.com/sites/default/files/2019_11_ger_f1_r0_timing_racepitstopsummary_v01.pdf",
+        },
+        "Nürburgring": {
+            "season_year": 2020, "pit_lane_total_duration_s": 22.700,
+            "sample_count": 33,
+            "source": "FIA 2020 Eifel Grand Prix Race Pit Stop Summary",
+            "source_url": "https://www.fia.com/sites/default/files/2020_11_ger_f1_r0_timing_racepitstopsummary_v01.pdf",
+        },
+    }
+    if gp not in historical:
+        raise ValueError(f"V291 no FIA historical pit report configured for {gp!r}")
+    item = historical[gp]
+    return {
+        "gp": gp, **item, "session": "R",
+        "pit_stop_stationary_s": None,
+        "pit_lane_transit_s": None,
+        "aggregation": "median_of_FIA_per_stop_DURATION",
+        "semantics": "total_pit_passage_including_stationary_time_not_transit_only_or_net_loss",
+    }
+
+
+__all__ = ["fetch_openf1_pit_lane_transit_v291", "load_fia_historical_pit_duration_v291"]
