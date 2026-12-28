@@ -6,7 +6,8 @@ V302 ajoute une couche de lecture au-dessus de l'audit historique V118 sans modi
 
 - Distances des 18 GP : disponibles via V272.
 - Charges initiales de carburant : calculées via V282.
-- Chronos neutres : disponibles via V132/V275, mais la conversion des caractéristiques pilote en secondes reste non calibrée.
+- Chronos neutres : disponibles via V130/V132 et raccordés aux plans via V275. Ils sont distincts du rythme individuel des pilotes.
+- Rythme pilote : les profils V51/V116 existent, mais leur conversion en secondes par tour reste non calibrée ; cette seule sous-catégorie reste en développement.
 - Stratégies slick : raccordées via V284–V288 ; la pluie agit désormais sur les slicks via V294/V295. Les composés intermédiaires/pluie et les changements automatiques restent hors périmètre.
 - Météo : génération déterministe de saison raccordée via V292/V295/V301. Cela ne constitue pas une politique Safety Car.
 - Incidents/Safety Car : toujours manquants côté production ; V127/V128 fournissent le contrat, pas un générateur validé.
