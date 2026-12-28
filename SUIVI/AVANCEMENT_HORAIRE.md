@@ -4443,3 +4443,11 @@ Régression générale V86 terminée : **570 tests réussis, 1 ignoré et 17 sou
 - Statut toujours `EXPLORATORY_NOT_APPROVED` ; aucun mapping track_wetness → rain_intensity, aucun composé humide, aucun changement V40/V41 ou activation V261.
 - Runner JSON et artefact CI ajoutés. CI ciblée [run 52363537862](https://github.com/arnorafter/jeu-f1/actions/runs/52363537862) et régression générale [run 52363540649](https://github.com/arnorafter/jeu-f1/actions/runs/52363540649) en attente.
 - Avancement global maintenu à **76 % (+0 pt)** jusqu'à validation des tests et fermeture d'une tâche de readiness. Aucun Q3, aucun merge/rebase/déploiement, aucune dépense ni facturation.
+
+
+### Validation V301 et artefacts de comparaison — 28 décembre 2026
+
+- CI ciblée [run 52363537862](https://github.com/arnorafter/jeu-f1/actions/runs/52363537862) : **89 tests réussis, 15 sous-tests réussis**.
+- Rapport V300 : [artefact JSON](https://github.com/arnorafter/jeu-f1/actions/runs/52363537862/artifacts/18078458196).
+- Rapport V301 : [artefact JSON apparié](https://github.com/arnorafter/jeu-f1/actions/runs/52363537862/artifacts/18078691861), avec contrôle explicite 0.0 et deltas pour 0.25 / 0.50 / 0.75. Ce contrôle conserve les marqueurs RAIN/NONE : ce n'est pas une course sèche.
+- Régression générale V86 [run 52363540649](https://github.com/arnorafter/jeu-f1/actions/runs/52363540649) toujours en cours ; ne pas la déclarer verte avant la fin.
