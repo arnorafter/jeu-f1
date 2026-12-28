@@ -6,6 +6,18 @@ from fixtures_v117 import synthetic_complete_input
 from V119.f1_season_launcher_v119 import launch_season_v119, prepare_season_plans_v119
 
 class V119SeasonLauncherTests(unittest.TestCase):
+    def test_generates_weather_internally_for_all_18_rounds_without_external_feed(self):
+        from V114.f1_new_game_setup_v114 import OFFICIAL_GPS
+        payload = synthetic_complete_input()
+        payload["season_name"] = "Saison météo interne 2027"
+        for row in payload["rounds"]:
+            row.pop("air_temp_c", None)
+            row.pop("track_temp_c", None)
+        plans, _ = prepare_season_plans_v119(payload)
+        self.assertEqual(tuple(plan.gp for plan in plans), OFFICIAL_GPS)
+        for plan in plans:
+            self.assertGreaterEqual(plan.config.weather.track_temp_c,
+                                    plan.config.weather.air_temp_c + 3.0)
     def test_runs_and_publishes_all_18_explicitly_configured_grands_prix(self):
         with tempfile.TemporaryDirectory() as folder:
             target = Path(folder) / "season.json"
