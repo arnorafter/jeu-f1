@@ -1539,3 +1539,12 @@ Aucun changement aux règles sportives ou à la physique. Avancement global cert
 
 - Le changement d'écurie recalcule le payload complet à partir des trois pilotes actuellement sélectionnés. Les entrées partielles de l'ancienne écurie restent conservées dans le brouillon et ne sont pas réaffectées aux pilotes de la nouvelle équipe.
 - Test HTTP V111 ajouté pour verrouiller cette synchronisation. Commits : UI `c67fd42f3a397c7950d44e13bb72d7c651124375`, test `2a0ae6a9faba86ddc607af7056e867ec7f4cb26a`.
+
+
+### Continuité — test de conformité éditeur / V257 — 28 décembre 2026
+
+- Un test HTTP V111 compare maintenant les 18 identifiants de GP du panneau avec `OFFICIAL_GPS` et les huit clés avec `PARAMETER_ORDER`, vérifie la clé locale commune aux deux scripts, `player_team` et la sérialisation.
+- Le motif d'extraction est ancré au second script de l'éditeur (et non au calendrier historique du premier script). Les expressions régulières ont été corrigées et contrôlées dans le contenu publié.
+- V86 run 1327 est réussi sur l'état antérieur. Aucun nouveau run Actions n'a été trouvé pour les commits de test ultérieurs : ne pas annoncer la validation CI de ce test tant qu'un run sur la tête courante n'est pas disponible.
+- Contrôle statique : 18 GP exacts, huit paramètres exacts, clé de brouillon identique, transmission `player_team` et `player_setups_by_gp` confirmées.
+- Le parcours de simulation reste soumis à V117/V118 ; les 198 entrées manquantes ne sont pas inventées. PR #165 reste ouverte en brouillon.
