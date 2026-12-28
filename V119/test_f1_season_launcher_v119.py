@@ -81,6 +81,21 @@ class V119SeasonLauncherTests(unittest.TestCase):
         self.assertEqual(result["opponent_ai"]["rival_team_count"], 5)
         self.assertEqual(result["opponent_ai"]["rival_driver_count"], 15)
 
+    def test_present_but_incomplete_player_setup_payload_fails_closed(self):
+        from V257.opponent_ai_season_binding_v257 import OpponentSeasonBindingError
+
+        payload = synthetic_complete_input()
+        payload["player_team"] = "Ferrari"
+        payload["player_setups_by_gp"] = {}
+        with tempfile.TemporaryDirectory() as folder:
+            target = Path(folder) / "season.json"
+            with self.assertRaisesRegex(
+                OpponentSeasonBindingError,
+                "eight setup values for all 18 Grand Prix",
+            ):
+                launch_season_v119(payload, target)
+            self.assertFalse(target.exists())
+
     def test_refuses_to_overwrite_an_existing_published_season(self):
         with tempfile.TemporaryDirectory() as folder:
             target = Path(folder) / "season.json"
