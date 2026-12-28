@@ -53,6 +53,33 @@ class V117InputManifestV264Tests(unittest.TestCase):
             self.assertTrue(laps["source_url"].startswith("https://"))
             self.assertTrue(all("value" not in field for field in gp["fields"] if field["key"] not in ("lap_length_km", "race_laps", "base_lap_time_s", "air_temp_c", "track_temp_c")))
 
+    def test_v291_pit_evidence_is_visible_but_never_misbound_as_net_loss(self):
+        manifest = build_v117_input_manifest_v264()
+        evidence_rows = []
+        for gp in manifest["rounds"]:
+            field = next(item for item in gp["fields"] if item["key"] == "pit_lane_loss_s")
+            self.assertEqual(field["status"], "missing_approved_source")
+            self.assertNotIn("value", field)
+            evidence = field["evidence"]
+            self.assertEqual(evidence["reference"], "V291")
+            self.assertFalse(evidence["usable_as_pit_lane_loss"])
+            self.assertGreater(evidence["pit_lane_total_duration_s"], 0)
+            self.assertGreaterEqual(evidence["sample_count"], 1)
+            self.assertTrue(evidence["source_url"].startswith("https://"))
+            evidence_rows.append(evidence)
+        self.assertEqual(len(evidence_rows), 18)
+        self.assertEqual(sum(row["status"] == "transit_available" for row in evidence_rows), 16)
+        self.assertEqual(sum(row["status"] == "total_only" for row in evidence_rows), 2)
+        for row in evidence_rows:
+            if row["status"] == "total_only":
+                self.assertIsNone(row["pit_lane_transit_s"])
+                self.assertIsNone(row["pit_stop_stationary_s"])
+            else:
+                self.assertGreater(row["pit_lane_transit_s"], 0)
+                self.assertGreater(row["pit_stop_stationary_s"], 0)
+        self.assertEqual(manifest["unresolved_field_instances"], 18)
+        self.assertFalse(manifest["ready_for_simulation"])
+
     def test_v290_weather_is_available_and_sourced_for_all_18_rounds(self):
         manifest = build_v117_input_manifest_v264()
         self.assertEqual(manifest["unresolved_field_instances"], 18)
