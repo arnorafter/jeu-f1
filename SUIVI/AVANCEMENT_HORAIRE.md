@@ -4067,3 +4067,12 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 
 ### Prochaine tâche
 Créer la politique IA de course uniquement lorsque ses entrées autorisées et sa règle de décision sont clairement définies ; raccorder ensuite le payload V285 au lanceur V119. Traiter séparément les sources météo et voie des stands. Aucun changement de règle sportive, coefficient, pondération, note ou calibration gelée.
+
+
+### Complément de validation CI — 28 décembre 2026, 14h37 (Europe/Paris)
+
+Le workflow dédié [V284/V285 — run 52306247397](https://github.com/arnorafter/jeu-f1/actions/runs/52306247397) est terminé avec succès sur le commit testé `fe24a4556193f208ad12e984dea793636099e855` :
+- **40 tests réussis** : V284, V285, V117, V94 et manifeste V264.
+- **4 tests API/UI réussis** : endpoint V285, rejets de saisies incomplètes, affichage de l'éditeur et contrat historique de l'éditeur de réglages.
+- Le manifeste V264 conserve bien **90 occurrences non résolues** après la mise à jour descriptive.
+- Le run confirme les changements code et manifeste ; les commits documentaires ultérieurs du tableau de bord/continuité ne modifient pas les fichiers exécutés.
