@@ -41,3 +41,11 @@ Aucun pourcentage global supplémentaire n'est revendiqué avant validation CI e
 - Les trois scénarios d'intensité sont exécutés sur 18 voitures et 4 tours ; les journaux physiques et classements sont complets pour chaque scénario.
 - Les contrôles de saisie (liste vide, doublons, booléen, NaN, hors bornes), grille incomplète et timeline non contiguë sont verts.
 - La régression générale V86 [run 52357683730](https://github.com/arnorafter/jeu-f1/actions/runs/52357683730) reste en cours. Aucun succès global n'est annoncé avant son achèvement.
+
+
+### Régression générale V86 validée — V300 — 28 décembre 2026
+
+- GitHub Actions V86 [run 52357683730](https://github.com/arnorafter/jeu-f1/actions/runs/52357683730) : **success — 577 tests réussis, 1 ignoré et 22 sous-tests réussis**.
+- Cette exécution inclut le test V300 de sensibilité, V299, V298 et le socle historique intégré. Les étapes du job, y compris l'audit GPS V198 et le dépôt de son artefact, ont toutes terminé avec succès.
+- La CI ciblée V300 reste verte : 87 tests + 15 sous-tests (run 52357674686).
+- Un second run ciblé sur la version qui publie l'artefact JSON du banc est en cours : [run 52358099278](https://github.com/arnorafter/jeu-f1/actions/runs/52358099278). La version du workflow qui ajoute explicitement V292/V294 au PYTHONPATH est suivie dans ce run ; aucun artefact n'est déclaré disponible avant son upload.
