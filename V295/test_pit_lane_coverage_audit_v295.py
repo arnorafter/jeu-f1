@@ -29,7 +29,7 @@ class PitLaneCoverageAuditV295Tests(unittest.TestCase):
                 self.assertEqual(row["pit_lane_transit_s"], 22.5)
 
     def test_invalid_provider_values_are_not_counted_as_sourced(self):
-        def provider(gp, years):
+        def provider(gp, *, years):
             return {"pit_lane_loss_s": 0, "pit_lane_source": {"sample_count": 1}}
         report = audit_official_pit_lane_coverage_v295(provider=provider)
         self.assertEqual(report["sourced_count"], 0)
