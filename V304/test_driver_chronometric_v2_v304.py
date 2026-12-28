@@ -33,6 +33,14 @@ class DriverChronometricV2V304Tests(unittest.TestCase):
         slower = calculate_driver_chrono_delta_v304("Kimi Antonelli")
         self.assertGreater(slower["chrono_delta_s"], 0)
 
+    def test_historical_18x18_optimization_benchmark_is_preserved_not_overclaimed(self):
+        report = audit_driver_chronometric_v2_v304()
+        self.assertEqual(report["historical_18x18_reference_driver_count"], 18)
+        self.assertAlmostEqual(report["historical_v2_spread_s_per_gp"], 0.199)
+        self.assertAlmostEqual(report["historical_v1_spread_s_per_gp"], 0.205)
+        self.assertAlmostEqual(report["historical_v2_spread_improvement_pct"], 2.9268292683, places=8)
+        self.assertFalse(report["historical_benchmark_reproduced_by_isolated_calculator"])
+
     def test_reflexes_do_not_enter_chrono_and_event_scaling_is_linear(self):
         one = calculate_driver_chrono_delta_v304("Michael Schumacher", 1)
         two = calculate_driver_chrono_delta_v304("Michael Schumacher", 2)
