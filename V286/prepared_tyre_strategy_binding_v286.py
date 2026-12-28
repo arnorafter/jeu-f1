@@ -130,7 +130,7 @@ def bind_prepared_tyre_strategies_v286(
         "player_driver_decisions": 54,
         "opponent_team_policy_calls": ai_calls,
         "opponent_driver_decisions": 270,
-        "explicit_pit_stops": pit_stop_count,
+        "explicit_pit_stops": pit_stop_count,\n        "existing_pit_plans_replaced": replace_existing_pit_plans,
         "all_18_drivers_decide_each_gp": True,
         "two_slick_compounds_enforced_by_v94": True,
         "prepared_v257_setup_penalties_preserved": True,
