@@ -134,11 +134,11 @@ def _openf1_race_session_v290(requests_module: Any, gp: str, year: int) -> dict[
 
 def load_openf1_weather_v290(gp: str) -> dict[str, Any]:
     """Load public OpenF1 Race weather for supported 2023+ reference editions."""
-    if gp not in _OPENF1_LOCATIONS:
-        raise ValueError(f"V290 OpenF1 has no configured location for {gp!r}")
     year = get_official_race_distance_v272(gp)["reference_year"]
     if year < 2023:
         raise ValueError(f"OpenF1 historical weather coverage starts in 2023; {gp} reference is {year}")
+    if gp not in _OPENF1_LOCATIONS:
+        raise ValueError(f"V290 OpenF1 has no configured location for {gp!r}")
     try:
         import requests
     except ImportError as exc:
