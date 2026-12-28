@@ -3714,3 +3714,9 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - GitHub Actions V86 run [52242982502](https://github.com/arnorafter/jeu-f1/actions/runs/52242982502) : déclenché sur l'événement pull_request, statut **in_progress** au dernier contrôle. Installation du runner en cours ; l'étape pytest n'avait pas encore démarré.
 - PR #171 est ouverte, non fusionnée ; aucune publication Render. Attendre la conclusion V86 avant de qualifier les tests de réussis.
 - Les PR #168, #169 et #170 restent distinctes et non fusionnées.
+
+### Correction de la première régression V275 — 28 décembre 2026
+
+- V86 run [52242982502](https://github.com/arnorafter/jeu-f1/actions/runs/52242982502) : **518 tests réussis, 1 échec, 1 ignoré, 11 sous-tests réussis**. L'unique échec était une assertion historique dans `V111/test_f1_web_service_v111.py`, qui attendait encore 198 champs bloquants et l'ancien identifiant de politique, alors que V264 en expose désormais 180.
+- Correction du test V111 dans le commit `3f08a52d89c8f4fd1ed8ff04be3561cd0a2538e4` : attente de 180, vérification de la nouvelle politique de provenance et présence d'un chrono neutre disponible pour chacun des 18 GP.
+- Un nouveau run V86 doit confirmer le correctif. Aucun résultat positif n'est revendiqué à ce stade.
