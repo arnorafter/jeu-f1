@@ -51,6 +51,11 @@ class RainSensitivityV300Tests(unittest.TestCase):
         self.assertFalse(report["production_parameters_changed"])
         self.assertFalse(report["track_wetness_converted"])
         self.assertFalse(report["wet_compounds_enabled"])
+        self.assertEqual(report["rainfall_schedule_source"], "V292 RAIN/NONE labels only")
+        self.assertFalse(report["temperature_timeline_applied"])
+        self.assertFalse(report["wind_timeline_applied"])
+        self.assertEqual(report["base_weather"]["air_temp_c"], 22.0)
+        self.assertEqual(report["base_weather"]["track_temp_c"], 30.0)
         self.assertTrue(report["scenario_intensities_are_not_approved_defaults"])
         self.assertEqual([x["rain_intensity_input"] for x in report["scenarios"]], [0.25, 0.5, 0.75])
         for scenario in report["scenarios"]:
