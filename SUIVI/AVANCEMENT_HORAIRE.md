@@ -4454,3 +4454,11 @@ Régression générale V86 terminée : **570 tests réussis, 1 ignoré et 17 sou
 - Régression pluie V294 pull_request [run 52360017141](https://github.com/arnorafter/jeu-f1/actions/runs/52360017141) : success. V284 stratégies pneus et V235/V236 ont également réussi sur ce HEAD.
 - PR #182 ouverte en brouillon, non fusionnée et fusionnable selon GitHub : https://github.com/arnorafter/jeu-f1/pull/182. Elle est basée sur le HEAD actuel de la branche V295. PR #181, issue de la première tentative de numérotation V300, a été fermée sans fusion après découverte de la collision de versions.
 - Le run de régression générale V86 du même commit était encore en cours au moment de ce relevé ; aucune conclusion n'est anticipée. Le readiness gate V118 reste fermé, donc le nouveau endpoint refuse toujours le lancement réel tant que les catégories manquantes/partielles ne sont pas closes.
+
+
+### Régression générale V86 clôturée — 28 décembre 2026, 19h42 Europe/Paris
+
+- Sur le même HEAD 7116bd75de37ec3961acdd76e3ad84332ec8e092, GitHub Actions V86 [run 52360292398](https://github.com/arnorafter/jeu-f1/actions/runs/52360292398) : **success, 580 tests réussis, 1 ignoré et 22 sous-tests réussis en 63,55 s**.
+- Le contrôle intégré moteur/Safety Car/V92/V93 a réussi ; les téléchargements de contexte V190/V192 et l'audit GPS V198 ont également réussi.
+- Les validations V295/V296/V301 (95 tests, 20 sous-tests), V294, V284, V235 et V236 sont toutes vertes sur ce HEAD.
+- Aucun blocage CI restant identifié. La seule barrière fonctionnelle au lancement d'une saison réelle est le readiness gate V118 décrit plus haut.
