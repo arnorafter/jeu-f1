@@ -4247,3 +4247,11 @@ Le workflow dédié [V284/V285 — run 52306247397](https://github.com/arnorafte
 - Modification concrète : V290/collect_real_race_weather_v290.py sort maintenant en erreur si une seule des 18 sessions manque, tout en laissant téléverser le rapport grâce au step always. Commit 0299ad580234a2c67a17cf45065ebe84ff6a3e8f.
 - V86 sur le commit précédent [run 52325967543](https://github.com/arnorafter/jeu-f1/actions/runs/52325967543) : **success**. Nouveau run du garde-fou à contrôler après le commit.
 - V264 demeure à 54 : 36 valeurs météo non intégrées + 18 pertes pit lane. Ne pas remplacer les températures de piste par une température de sol ou des normales météo : ce ne serait pas la même mesure. Aucun changement de règle, aucune Q3, aucun merge/rebase/déploiement ni dépense.
+
+## V290-C — diagnostic de l'échec réel et correction du client FastF1 — 28 décembre 2026
+
+- Lecture de l'artefact du run [52332227472](https://github.com/arnorafter/jeu-f1/actions/runs/52332227472) : 0/18 GP chargés, tous en DataNotLoadedError. Lecture des logs complets : FastF1 3.10.0 échoue à charger tous les endpoints F1 et affiche « Failed to authenticate with Formula 1 account » puis « Failed to load weather data ». Ce n'était pas un problème de mapping des 18 GP ni du calcul des médianes ; le client FastF1 3.10.0 dépendait d'un flux d'authentification F1 sans identifiants disponibles dans le runner.
+- Correction appliquée : épinglage de FastF1 3.8.3 (client antérieur au changement d'authentification observé) avec pandas <3 dans le workflow, et chargement météo uniquement (laps=False, telemetry=False, messages=False) pour éviter les endpoints non nécessaires.
+- Commits correctifs : workflow d7092b808b4062be4063428dd357cbc2ca1f5cbc ; adaptateur d6fa648fe298dc1fc7f34da55877c86d8b5279de.
+- Nouveaux runs à vérifier : [V290 52333095558](https://github.com/arnorafter/jeu-f1/actions/runs/52333095558) et [V86 52333095454](https://github.com/arnorafter/jeu-f1/actions/runs/52333095454), en attente au moment de cette note.
+- Aucun chiffre météo n'est validé tant que le rapport n'affiche pas des observations de course réelles. V264 reste à 54. Règles sportives inchangées ; aucune dépense ni fusion.
