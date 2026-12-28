@@ -1,8 +1,7 @@
 """V291 — OpenF1 pit-lane transit component, excluding stationary tyre change.
 
-V91 adds pit_lane_loss_s to its simulated tyre-change duration. This adapter
-therefore uses lane_duration - stop_duration, never lane_duration alone. The
-result is a transit component, not net loss versus remaining on track.
+Uses an explicit session key or opt-in V292 resolution. V91 adds the tyre
+change separately, so only lane_duration - stop_duration is accepted.
 """
 from __future__ import annotations
 
