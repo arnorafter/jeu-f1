@@ -85,6 +85,39 @@ class V103SafetyCarSeasonTests(unittest.TestCase):
             sum(x.points for x in out.championship.teams),
         )
 
+    def test_plan_adjuster_receives_only_completed_prior_race_classifications(self):
+        from dataclasses import replace
+        cars = official_cars()
+        rounds = (gp_plan("Abu Dhabi", cars), gp_plan("Monza", cars))
+        observations = []
+
+        def adjust(plan, completed):
+            observations.append((plan.gp, len(completed), tuple(
+                len(race.classification) for race in completed
+            )))
+            if completed:
+                changed = tuple(replace(stop, lap=3) for stop in plan.config.pit_plans)
+                return replace(plan, config=replace(plan.config, pit_plans=changed))
+            return plan
+
+        result = run_safety_car_season_v103(rounds, plan_adjuster=adjust)
+        self.assertEqual(observations, [
+            ("Abu Dhabi", 0, ()),
+            ("Monza", 1, (18,)),
+        ])
+        self.assertEqual(result.championship.completed_grands_prix, 2)
+
+    def test_plan_adjuster_cannot_change_physics_or_roster(self):
+        from dataclasses import replace
+        cars = official_cars()
+        rounds = (gp_plan("Abu Dhabi", cars),)
+
+        def invalid_adjustment(plan, completed):
+            return replace(plan, config=replace(plan.config, pit_lane_loss_s=plan.config.pit_lane_loss_s + 1))
+
+        with self.assertRaisesRegex(ValueError, "only starting slicks and pit plans"):
+            run_safety_car_season_v103(rounds, plan_adjuster=invalid_adjustment)
+
     def test_rejects_duplicate_round_and_roster_change(self):
         cars = official_cars()
         with self.assertRaisesRegex(ValueError, "duplicate Grand Prix"):
