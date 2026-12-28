@@ -85,7 +85,6 @@ def fetch_openf1_pit_lane_transit_v291(
         raise ValueError(
             f"V291 session {session_key} has no pit observations with both lane_duration and stop_duration"
         )
-    session = sessions[0]
     return {
         "pit_lane_loss_s": round(statistics.median(transit), 3),
         "pit_lane_source": {
