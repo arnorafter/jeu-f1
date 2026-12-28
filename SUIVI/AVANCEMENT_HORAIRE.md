@@ -3936,3 +3936,12 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Ajout d'un test dédié et raccordement du test au workflow V86 afin d'obtenir la preuve CI du nom exact du champ tactique avant le changement du moteur V91.
 - Aucun multiplicateur carburant n'est encore injecté dans V91 ; aucune entrée V264 n'est retirée. Cette étape évite de coder contre un nom de champ supposé.
 - Aucun paramètre sportif modifié, aucun Q3, aucune fusion, aucun déploiement, aucun paiement ni activation de facturation.
+
+
+
+### V282 — formalisation testée de la règle tactique carburant
+
+- La règle validée est désormais codée dans un helper pur : multiplicateur = `1 + (75 - note_tactique) / 100`. Valeurs vérifiées : 60 → 1,15 ; 75 → 1,00 ; 100 → 0,75.
+- Contrôles de rejet ajoutés pour notes hors plage, booléens, nombres non entiers et consommations de base non positives/non finies.
+- Ce helper ne modifie aucun `PhysicsConfig` et n'est pas encore raccordé à V91/V117 ; le carburant reste non résolu dans V264 jusqu'à l'intégration complète de la charge initiale et du burn réel.
+- CI V86 de l'audit du schéma V51 (commit `952dac01651b535022aaf7ff22a6fc592131607e`) est toujours en cours au moment de ce relevé ; aucun résultat n'est anticipé.

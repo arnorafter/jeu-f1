@@ -31,3 +31,21 @@ def inspect_tactical_rating_source_v282() -> dict[str, Any]:
 
 
 __all__ = ["inspect_tactical_rating_source_v282"]
+
+import math
+
+
+def tactic_fuel_multiplier_v282(tactical_rating: Any) -> float:
+    """Apply the validated ±1% per rating point around the neutral score 75."""
+    if type(tactical_rating) is not int or not 60 <= tactical_rating <= 100:
+        raise ValueError("V282 tactical rating must be an integer from 60 to 100")
+    return 1.0 + (75 - tactical_rating) / 100.0
+
+
+def adjusted_fuel_burn_v282(base_burn_kg: Any, tactical_rating: Any) -> float:
+    """Scale a positive finite base burn without mutating its source physics config."""
+    if (isinstance(base_burn_kg, bool)
+            or not isinstance(base_burn_kg, (int, float))
+            or not math.isfinite(base_burn_kg) or base_burn_kg <= 0):
+        raise ValueError("V282 base fuel burn must be positive and finite")
+    return float(base_burn_kg) * tactic_fuel_multiplier_v282(tactical_rating)

@@ -1700,3 +1700,10 @@ La route `POST /api/new-game/run-season` valide désormais le type du payload JS
 - Avant d'injecter ce facteur, V282 inspecte le dataclass V51 et les 18 profils V53 réellement restaurés depuis l'archive runtime du workflow. Le champ n'est pas supposé à l'avance : les candidats et valeurs sont publiés dans les logs CI.
 - Après confirmation, appliquer le multiplicateur validé `1 + (75 - tactique) / 100` à la charge de départ et au burn réel de chaque tour. La réserve de course reste de deux tours. Les 18 champs carburant restent bloquants jusque-là.
 - Test local non revendiqué ; le workflow V86 doit confirmer l'audit. Pas de modification des règles gelées, pas de fusion/rebase/déploiement/dépense.
+
+
+
+### V282 — formule tactique carburant testée, intégration encore à faire
+
+- Helper pur ajouté pour la formule validée `1 + (75 - note_tactique) / 100`, avec validations strictes et tests aux bornes 60/75/100.
+- La formule n'est pas encore branchée au moteur V91 ni au calcul de charge initiale V117/V280. Il faut d'abord confirmer le nom exact du champ tactique du profil V51 par l'audit CI, puis appliquer le même facteur à chaque pilote dans la planification et dans le burn de chaque tour.
