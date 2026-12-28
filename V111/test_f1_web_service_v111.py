@@ -155,6 +155,73 @@ class V111WebServiceTests(unittest.TestCase):
                 self.assertIn('"'+gp+'"', html)
             self.assertIn("tyre_management", html)
 
+    def test_rain_season_route_remains_blocked_until_v118_readiness_is_complete(self):
+        from unittest.mock import patch
+        payload = synthetic_complete_input()
+        payload.update({"rain_intensity": 0.6, "rain_override": True})
+        request = Request(
+            self.base + "/api/new-game/run-rain-season",
+            data=json.dumps(payload).encode(),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with patch(
+            "V118.f1_new_game_readiness_v118.build_new_game_readiness_v118",
+            return_value={
+                "ready_for_simulation": False,
+                "missing_categories": [],
+                "partial_categories": ["base_pace", "race_distance", "fuel", "settings"],
+                "message": "Readiness gate intentionally closed in test",
+            },
+        ):
+            with self.assertRaises(HTTPError) as caught:
+                urlopen(request)
+        self.assertEqual(caught.exception.code, 423)
+        result = json.loads(caught.exception.read())
+        self.assertEqual(result["error"], "season_not_ready")
+        self.assertFalse(self.file.exists())
+
+    def test_rain_season_route_calls_v297_only_after_readiness_gate(self):
+        from types import SimpleNamespace
+        from unittest.mock import patch
+        payload = synthetic_complete_input()
+        payload.update({"rain_intensity": 0.42, "rain_override": None})
+        expected = SimpleNamespace(
+            published=SimpleNamespace(
+                season=SimpleNamespace(
+                    completed_grands_prix=18,
+                    championship=SimpleNamespace(drivers=[{}] * 18),
+                    grand_prix_order=tuple(payload["rounds"][i]["gp"] for i in range(18)),
+                ),
+                dashboard_path=self.file,
+                dashboard={"weather_integration": {"version": "V296"}},
+            ),
+            preparation={"opponent_ai": None, "tyre_strategy": None},
+            rain_intensity=0.42,
+            rain_override=None,
+        )
+        request = Request(
+            self.base + "/api/new-game/run-rain-season",
+            data=json.dumps(payload).encode(),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with patch(
+            "V118.f1_new_game_readiness_v118.build_new_game_readiness_v118",
+            return_value={"ready_for_simulation": True, "missing_categories": [], "partial_categories": []},
+        ), patch(
+            "V297.rain_season_launch_v297.launch_rain_season_v297",
+            return_value=expected,
+        ) as launch:
+            with urlopen(request) as response:
+                result = json.load(response)
+        self.assertEqual(result["status"], "completed")
+        self.assertEqual(result["completed_grands_prix"], 18)
+        self.assertEqual(result["weather_integration"]["version"], "V296")
+        self.assertEqual(launch.call_args.kwargs["rain_intensity"], 0.42)
+        self.assertIsNone(launch.call_args.kwargs["rain_override"])
+        self.assertIsNone(launch.call_args.kwargs["plan_adjuster"])
+
     def test_free_practice_plan_includes_setup_race_integration_status(self):
         payload = {
             "schema_version": 1,
