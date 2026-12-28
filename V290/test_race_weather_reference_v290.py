@@ -2,10 +2,10 @@ import unittest
 from unittest.mock import patch, Mock
 from V290.race_weather_reference_v290 import (
     _EVENT_NAMES, build_race_weather_reference_v290,
-    load_race_weather_v290, load_openf1_weather_v290, validate_weather_samples_v290,
+    load_race_weather_v290, load_openf1_weather_v290, validate_weather_samples_v290,\n
 )
 
-class RaceWeatherV290Tests(unittest.TestCase):
+from V290.verified_race_weather_dataset_v290 import load_verified_race_weather_reference_v290\n\nclass RaceWeatherV290Tests(unittest.TestCase):
     def test_exact_18_gp_mapping_includes_both_german_references(self):
         self.assertEqual(len(_EVENT_NAMES), 18)
         self.assertEqual(_EVENT_NAMES["Hockenheim"], "German Grand Prix")
@@ -79,6 +79,16 @@ class RaceWeatherV290Tests(unittest.TestCase):
             load_openf1_weather_v290("Hockenheim")
         with self.assertRaisesRegex(ValueError, "coverage starts in 2023"):
             load_openf1_weather_v290("Nürburgring")
+
+    def test_verified_weather_dataset_covers_all_18_gp_with_provenance(self):
+        records = load_verified_race_weather_reference_v290()
+        self.assertEqual(len(records), 18)
+        self.assertEqual(records["Hockenheim"]["air_temp_c"], 22.0)
+        self.assertEqual(records["Hockenheim"]["track_temp_c"], 28.0)
+        self.assertEqual(records["Nürburgring"]["air_temp_c"], 8.0)
+        self.assertEqual(records["Nürburgring"]["track_temp_c"], 17.0)
+        self.assertTrue(all(row["session"] == "R" for row in records.values()))
+        self.assertTrue(all(row["source_url"].startswith("https://") for row in records.values()))
 
     def test_builder_requires_exact_18_gp_coverage(self):
         with patch("V290.race_weather_reference_v290.load_race_weather_v290",
