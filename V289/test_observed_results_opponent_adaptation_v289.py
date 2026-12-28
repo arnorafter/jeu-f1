@@ -54,6 +54,7 @@ class ObservedResultsAdaptationV289Tests(unittest.TestCase):
         self.assertEqual(adjusted.config.pit_lane_loss_s, self.plan.config.pit_lane_loss_s)
         self.assertEqual(adjusted.config.weather, self.plan.config.weather)
         self.assertEqual(adjusted.config.race_laps, self.plan.config.race_laps)
+        timing_changed = False
         for team in OFFICIAL_TEAMS:
             if team == self.player_team:
                 continue
@@ -67,8 +68,17 @@ class ObservedResultsAdaptationV289Tests(unittest.TestCase):
                     car.car_id for car in self.plan.cars
                     if car.profile.driver == driver
                 )
-                actual_count = sum(stop.car_id == car_id for stop in adjusted.config.pit_plans)
-                self.assertEqual(actual_count, len(expected[driver]["pit_stops"]))
+                actual_laps = [
+                    stop.lap for stop in adjusted.config.pit_plans
+                    if stop.car_id == car_id
+                ]
+                expected_laps = [
+                    stop["lap"] for stop in expected[driver]["pit_stops"]
+                ]
+                self.assertEqual(len(actual_laps), len(expected_laps))
+                if report["pit_lap_offsets"][team] != 0:
+                    timing_changed = timing_changed or actual_laps != expected_laps
+        self.assertTrue(timing_changed, "observed standings must alter at least one rival pit window")
 
     def test_no_completed_race_keeps_first_round_strategy_unchanged(self):
         adjusted, report = adapt_rival_tyre_plan_v289(
