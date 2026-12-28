@@ -80,9 +80,9 @@ Le marqueur de construction de 0,1 kg est ajouté uniquement à une copie mémoi
 V117 exige déjà un plan slick sec valide pour construire ses plans de course. Quand un jeu complet `player_tyre_strategies_by_gp` et un fournisseur IA explicite sont ensuite présents, V119 autorise explicitement V286 à remplacer ces plans de préparation par les décisions complètes validées du joueur et des cinq IA. Sans ces deux entrées, aucune substitution n'a lieu ; V286 refuse par défaut les plans contenant déjà des arrêts.
 
 
-## V297 — parcours de lancement météo pluvieuse
+## V300 — parcours de lancement météo pluvieuse
 
-Le parcours V297 réutilise prepare_season_plans_v119 plutôt que de reconstruire les plans en parallèle. Le nouveau endpoint HTTP /api/new-game/run-rain-season est soumis au verrou de préparation V118 avant toute simulation. Il exige une intensité de pluie explicite et transmet les plans préparés au moteur V295 puis au dashboard V296.
+Le parcours V300 réutilise prepare_season_plans_v119 plutôt que de reconstruire les plans en parallèle. Le nouveau endpoint HTTP /api/new-game/run-rain-season est soumis au verrou de préparation V118 avant toute simulation. Il exige une intensité de pluie explicite et transmet les plans préparés au moteur V295 puis au dashboard V296.
 
 Le parcours standard /api/new-game/run-season reste inchangé. Le parcours pluvieux conserve le fournisseur de stratégies adverses injecté par le service et l'ajusteur V289 fondé uniquement sur les résultats déjà terminés. V295 valide les mêmes limites d'ajustement V103 : seuls les composés slicks de départ et les plans d'arrêts peuvent changer.
 
