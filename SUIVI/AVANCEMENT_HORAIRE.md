@@ -4510,3 +4510,18 @@ Régression générale V86 terminée : **570 tests réussis, 1 ignoré et 17 sou
 - Validation antérieure du parent : run [52364855844](https://github.com/arnorafter/jeu-f1/actions/runs/52364855844), succès, 103 tests et 20 sous-tests ; cette preuve ne couvre pas les trois commits ci-dessus. Nouvelle CI attendue après le commit documentaire.
 - Travail de cette exécution : chantier readiness V302, cohérence des catégories et test anti-régression. Blocs non travaillés : calibration pilote-vers-secondes, politique de production incidents/Safety Car, raccord complet réglages/pneus/météo, interface de lancement.
 - Progression globale inchangée : aucun point ajouté. Aucun changement de règle sportive, coefficient, calendrier, pneu ou qualification ; Q1/Q2 uniquement, aucune Q3. Aucune fusion, aucun déploiement, aucune dépense ou activation de facturation.
+
+
+### V303 — verrou de traçabilité des caractéristiques chronométriques pilote — 28 décembre 2026
+
+- Relecture du dossier central de chronométrie 18 pilotes, du contrat V171, du roster V114/V116 et des expériences V150/V152/V153/V154/V283.
+- Constat décisif : les 12 attributs généraux du profil V51/V116 ne sont pas les six caractéristiques directes au chrono définies par V171 (FP, FM, VR, VL, AP, AM). Le contrat V171 confirme que ces six notes ne sont ni présentes dans le roster général ni jointes aux 18 pilotes du jeu. Il interdit de les reconstruire depuis les 12 attributs ou depuis les pilotes télémétriques 2024.
+- Les expériences V150–V154 et V283 mesurent des réponses de décision ou des effets de simulation exploratoires ; elles ne valident aucune conversion note→secondes. V283 isole partiellement les interactions de trafic mais précise explicitement que son delta n'est pas un coefficient causal.
+- Livraison additive V303 : audit qui rapproche les 18 identités V114/V171, distingue les 12 attributs des six notes directes, conserve la couverture de preuve documentaire (13 circuits continus, 3 agrégés, 2 sans télémétrie) et interdit toute conversion en secondes tant que les notes directes ne sont pas sourcées.
+- Le diagnostic de préparation V303 classe désormais driver_pace comme manquant, et non simplement en développement. Le lancement reste verrouillé ; incident_policy reste également manquant. Les catégories partielles/en développement ne sont pas promues artificiellement.
+- Tests ajoutés : 4 tests V303 couvrant les deux référentiels de caractéristiques, l'identité des 18 pilotes, la couverture télémétrique, l'exclusion de Qualifications et le maintien du verrou.
+- CI ciblée V295/V296 mise à jour pour inclure V303 ; CI de régression générale V86 mise à jour pour déclencher et exécuter le test V303.
+- Commits V303 : audit `01d741673ac8eceb52340f1d69d29fcd80f4a974`, tests `f6c32eb0cf3f8e9421500c0fa4ceb369c799a65a`, README `98d8faec6637e1bb01af82998347a9320096de93`, CI V295 `ef703776f0d50581ef0355aa19590a51487bda42`, CI V86 `2c28e11d8ed909a78a511089b8178e6a37cda469`.
+- Validation distante : en attente du résultat des workflows déclenchés sur le HEAD final ; aucun succès n'est annoncé avant leur clôture.
+- Travail de cette exécution : chantier préparation / chronométrie pilote, audit de source et garde-fou de readiness. Blocs non travaillés : récupération des notes FP/FM/AP/VR/VL/AM sources, reproduction télémétrique V178, calibration pilote-vers-secondes, politique de production incidents/Safety Car.
+- Aucun score, coefficient V4, chrono, règle sportive, calendrier ou paramètre de course modifié. Qualifications reste hors périmètre ; aucune Q3. Aucune fusion, aucun déploiement, aucune dépense ni activation de facturation.
