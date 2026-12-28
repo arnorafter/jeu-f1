@@ -88,13 +88,13 @@ _ROUND_FIELDS = (
     },
     {
         "key": "air_temp_c", "label": "Température de l'air",
-        "status": "requires_dynamic_source", "source": "V290 — OpenF1 /weather sur une session Race explicitement sélectionnée",
-        "detail": "V119 peut charger la médiane des températures d'air finies depuis V290 si openf1_session_key est fourni. La clé de session n'est pas encore sélectionnée automatiquement ; aucune valeur historique V123 n'est injectée.",
+        "status": "available", "source": "V293 — génération interne déterministe par saison et GP",
+        "detail": "V119 génère automatiquement une température d'air reproductible pour chacun des 18 GP à partir du nom de saison et du profil climatique de conception V293. Les valeurs sont des données de jeu, pas des observations historiques ; toute paire explicite reste prioritaire.",
     },
     {
         "key": "track_temp_c", "label": "Température de piste",
-        "status": "requires_dynamic_source", "source": "V290 — OpenF1 /weather sur une session Race explicitement sélectionnée",
-        "detail": "V119 peut charger la médiane des températures de piste finies depuis V290 si openf1_session_key est fourni. La clé de session n'est pas encore sélectionnée automatiquement ; aucune valeur historique V123 n'est injectée.",
+        "status": "available", "source": "V293 — génération interne déterministe par saison et GP",
+        "detail": "V119 génère automatiquement une température de piste reproductible pour chacun des 18 GP. Les valeurs sont des données de jeu, pas des observations historiques ; toute paire explicite reste prioritaire.",
     },
     {
         "key": "pit_lane_loss_s", "label": "Temps de transit dans la voie des stands (hors immobilisation)",
