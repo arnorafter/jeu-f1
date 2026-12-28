@@ -13,6 +13,8 @@ class DriverChronometricEvidenceV303Tests(unittest.TestCase):
         report = audit_driver_chronometric_evidence_v303()
         self.assertEqual(report["game_driver_count"], 18)
         self.assertEqual(report["general_profile_attribute_count"], 12)
+        self.assertIn("F1_Profils_18_pilotes_ROSTER_ACTUEL_16-12-2026.csv", report["general_profile_source"])
+        self.assertFalse(report["contextual_rankings_are_direct_chrono_scores"])
         self.assertEqual(report["general_profile_attributes"], list(DRIVER_ATTRIBUTES))
         self.assertEqual(report["direct_chronometric_trait_count"], 6)
         self.assertEqual(report["direct_chronometric_traits"], list(DIRECT_TRAITS))
