@@ -67,3 +67,12 @@ Le référentiel distingue donc maintenant :
 - Hockenheim et Nürburgring avec durée totale FIA uniquement, sans transit isolé.
 
 Cela donne une durée totale de passage documentée pour les 18 GP, mais seulement 16 transits isolés. Aucune de ces mesures n'est automatiquement la perte nette du moteur. Les 18 champs V264 pit_lane_loss_s restent non résolus.
+
+## V291-D — 18 durées totales, 16 transits isolés
+
+La nouvelle collecte [run 52336979821](https://github.com/arnorafter/jeu-f1/actions/runs/52336979821) fournit désormais les deux types de mesures :
+- 16 GP OpenF1 : médiane de lane_duration, médiane de stop_duration et médiane de lane_duration - stop_duration.
+- Hockenheim 2019 : médiane FIA de 73 durées DURATION = 21.106 s.
+- Nürburgring 2020 : médiane FIA de 33 durées DURATION = 22.700 s.
+
+Les 18 GP disposent donc d'une durée totale de passage documentée ; seuls 16 ont une séparation transit / immobilisation. Le référentiel V291 distingue explicitement les statuts transit_available et total_only. Le compteur V264 reste à 18, car une durée totale ou un transit absolu ne constitue pas automatiquement une perte nette validée pour le contrat V91.
