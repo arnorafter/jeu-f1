@@ -1490,3 +1490,7 @@ V275 corrige deux écarts de raccordement sans introduire de nouvelle calibratio
 Le manifeste V264 déplace le chrono de base du niveau pilote au niveau GP et le déclare disponible depuis V132. Les autres entrées non résolues restent inchangées ; aucune donnée externe de masse, puissance, freinage ou accélération n'est requise pour cette couche. Les vitesses de catégorie V132 restent provisoires et leurs réserves géométriques sont conservées.
 
 Tests V275/V117/V261/V264 ajoutés ou renforcés ; V86 inclut le nouveau test V275. Branche `feature/v275-circuit-chrono-binding-20261228` basée sur la tête `b4e3e0d61b21e15f3ce459d62f4f9628f7d4b431`. CI de cette livraison à vérifier. Ne pas fusionner automatiquement les PR #168–#170 ; V275 est une proposition additive indépendante.
+
+### État de publication V275 — 28 décembre 2026
+
+PR brouillon [#171](https://github.com/arnorafter/jeu-f1/pull/171), branche `feature/v275-circuit-chrono-binding-20261228`, tête à l'ouverture `19d150fb4754b45ae3f06af2271083bfd07539e2`. V86 run `52242982502` déclenché et encore `in_progress` au dernier contrôle ; les tests n'avaient pas encore démarré. Ne pas annoncer leur réussite avant la conclusion GitHub Actions. Aucun merge ni déploiement.
