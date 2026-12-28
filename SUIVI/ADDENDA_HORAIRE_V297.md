@@ -30,3 +30,14 @@ Rattaché à la branche `feature/v295-season-rain-integration` et à la PR #177.
 ## Prochaine priorité
 
 Terminer le raccord de l'expérience de course en direct avec les timelines météo V292, en respectant les limites physiques V294 et le verrou de préparation de saison. Avant tout lancement complet, traiter les entrées de production encore manquantes dans V118 (notamment conversion du rythme pilote et politique d'incidents/Safety Car) à partir de sources et décisions approuvées, sans fixtures synthétiques en production.
+
+
+## Correction V290 détectée par la régression générale — 28 décembre 2026, 18h48 Europe/Paris
+
+- La suite générale V86 avait révélé un échec de contrat dans `load_openf1_weather_v290("Hockenheim")` : la fonction rejetait l'absence de localisation avant d'indiquer que l'année de référence 2019 est hors couverture OpenF1 (qui commence en 2023).
+- Correction minimale dans `V290/race_weather_reference_v290.py` : vérifier d'abord l'année de référence V272 et lever l'erreur de couverture attendue, puis seulement contrôler la localisation pour les années couvertes. Aucun fallback météo n'est introduit.
+- Les tests V290 ont été rendus autonomes vis-à-vis des paquets réseau optionnels en injectant des doubles `fastf1` et `requests` via `sys.modules`. Aucune connexion externe n'est nécessaire pour les tests unitaires.
+- CI V295/V296/V297 + V290 + V111 [run 52350172237](https://github.com/arnorafter/jeu-f1/actions/runs/52350172237) : success, **68 tests et 3 sous-cas réussis en 26,67 s**.
+- La suite V290 spécifique [run 52350172059](https://github.com/arnorafter/jeu-f1/actions/runs/52350172059) a validé le step de tests ; son étape séparée de collecte historique réelle a échoué sur 4 GP (14/18 disponibles, Hockenheim/Nürburgring FastF1 non chargés, Canada 404 et Chine 429). Cette collecte historique externe n'est pas utilisée par le moteur de jeu : les conditions de jeu restent générées localement et déterministement par V292, conformément au choix de ne pas dépendre de données météo externes.
+- La régression générale V86 [run 52350172076](https://github.com/arnorafter/jeu-f1/actions/runs/52350172076) était encore en cours lors de ce relevé ; aucun succès global n'est revendiqué.
+- PR #177 reste en brouillon, non fusionnée. Aucun paramètre sportif, barème, classement ou résultat historique n'a été modifié. Aucun déploiement, facturation ou dépense.
