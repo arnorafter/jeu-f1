@@ -4433,3 +4433,15 @@ Régression générale V86 terminée : **570 tests réussis, 1 ignoré et 17 sou
 - Intensité 0,50 : 92,3524 s/tour ; 391,2642 s ; delta pneus 1,6531 s.
 - Intensité 0,75 : 92,4317 s/tour ; 391,5812 s ; delta pneus 1,9701 s.
 - Sur ce seul tour humide, usure et consommation diminuent légèrement lorsque l'entrée augmente, conformément aux effets existants de V40. Cela ne constitue pas une calibration : scénario court, une seule manche pluvieuse, température/vent fixes. Aucun mapping ou paramètre de production approuvé.
+
+
+## V301 — lancement pluvieux depuis les entrées de nouvelle partie V119 — 28 décembre 2026, 19h38 Europe/Paris
+
+- Vérification du dépôt et des branches de continuité : V297 était déjà affectée au dashboard météo et V300 aux scénarios de sensibilité de pluie. Le nouveau raccord de lancement est donc numéroté V301 ; les versions existantes V297/V300 et leurs rapports restent intacts.
+- Ajout de V301/rain_season_launch_v301.py : prépare les 18 plans avec prepare_season_plans_v119, puis exécute V295 et publie le dashboard V104 via V296.
+- Contrôle météo : rain_intensity doit être explicitement fourni entre 0 et 1 ; il s'applique uniquement aux GP dont la timeline V292 déterministe comporte de la pluie. Aucun mapping depuis track_wetness.
+- V111 expose POST /api/new-game/run-rain-season, mais seulement après le readiness gate V118. Le payload doit être un objet JSON. Le lancement standard reste inchangé.
+- V295 accepte maintenant le plan_adjuster V103/V289 et reproduit ses limites : seuls starting slicks et pit plans peuvent changer ; l'ajusteur ne reçoit que les classements des GP précédemment terminés. Les paramètres et températures statiques ne sont pas altérés.
+- Tests ajoutés : 4 tests V301 (pluie forcée sur 18 GP, sec forcé, intensité invalide, anti-écrasement), 3 tests HTTP V111 (payload invalide, HTTP 423 avec verrou fermé, délégation V301 après ouverture simulée) et un test V295 pour la chronologie de l'ajusteur.
+- Limite de production confirmée dans V118 : base_pace et incident_policy restent manquants ; settings, tyre_strategy et weather_safety_car restent partiels. Le serveur doit donc refuser le lancement réel par HTTP 423. Aucune fixture synthétique n'est assimilée à une configuration de production ; aucun bouton de lancement n'est ajouté à l'écran.
+- Les validations CI finales du HEAD seront consignées après consultation des jobs. Aucune fusion, règle sportive, coefficient, Q3, donnée météo historique ou dépense.
