@@ -1,4 +1,5 @@
 import unittest
+from unittest.mock import patch
 
 from V290.openf1_race_weather_source_v290 import (
     bind_openf1_weather_v290,
@@ -99,6 +100,21 @@ class OpenF1WeatherSourceV290Tests(unittest.TestCase):
         self.assertEqual(result["rounds"][1]["air_temp_c"], 20)
         self.assertNotIn("air_temp_c", result["rounds"][2])
         self.assertNotIn("air_temp_c", payload["rounds"][0])
+
+    def test_auto_resolution_skips_unsupported_gp_and_continues(self):
+        payload = {"openf1_auto_resolve": True, "rounds": [
+            {"gp": "Hockenheim"},
+            {"gp": "Monza"},
+        ]}
+        def provider(*, gp, reference_year=None):
+            if gp == "Hockenheim":
+                raise ValueError("reference year 2019 is outside OpenF1 coverage")
+            return {"air_temp_c": 24.0, "track_temp_c": 33.0}
+        with patch("V290.openf1_race_weather_source_v290.fetch_openf1_weather_v290", side_effect=provider):
+            result = bind_openf1_weather_v290(payload)
+        self.assertNotIn("air_temp_c", result["rounds"][0])
+        self.assertEqual(result["rounds"][1]["air_temp_c"], 24.0)
+        self.assertEqual(result["openf1_source_errors"][0]["gp"], "Hockenheim")
 
     def test_rejects_partial_explicit_weather_pair(self):
         with self.assertRaisesRegex(ValueError, "both air_temp_c and track_temp_c"):
