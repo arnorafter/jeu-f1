@@ -14,7 +14,8 @@ class V117InputManifestV264Tests(unittest.TestCase):
         self.assertFalse(manifest["ready_for_simulation"])
         self.assertFalse(manifest["simulation_started"])
         self.assertEqual(manifest["generation_policy"], "explicit_sources_only_no_unapproved_defaults")
-        self.assertEqual(manifest["unresolved_field_instances"], 90)
+        self.assertEqual(manifest["unresolved_field_instances"], 54)
+        self.assertEqual(manifest["resolved_strategy_field_instances"], 36)
         self.assertEqual(manifest["status_counts"]["optional_no_deployment"], 18)
         self.assertEqual(manifest["status_counts"]["engine_default"], 36)
         for driver in manifest["drivers"]:
@@ -114,6 +115,20 @@ class V117InputManifestV264Tests(unittest.TestCase):
         self.assertEqual(manifest["status_counts"]["auto_assignable"], 18)
         seed_field = next(field for field in manifest["round_fields"] if field["key"] == "seed")
         self.assertEqual(seed_field["status"], "auto_assignable")
+
+    def test_tyre_strategy_fields_are_resolved_by_player_input_and_v287_provider(self):
+        manifest = build_v117_input_manifest_v264()
+        starting = next(field for field in manifest["driver_fields"] if field["key"] == "starting_compound")
+        pit_plans = next(field for field in manifest["round_fields"] if field["key"] == "pit_plans")
+        self.assertEqual(starting["status"], "player_input_and_ai_policy")
+        self.assertIn("V285/V286", starting["source"])
+        self.assertIn("V287", starting["source"])
+        self.assertEqual(pit_plans["status"], "launcher_strategy_binding")
+        self.assertIn("V286", pit_plans["source"])
+        self.assertIn("V284/V94", pit_plans["source"])
+        self.assertEqual(manifest["resolved_strategy_field_instances"], 36)
+        self.assertEqual(manifest["unresolved_field_instances"], 54)
+        self.assertFalse(manifest["ready_for_simulation"])
 
     def test_safety_car_is_optional_when_no_deployment_occurs(self):
         manifest = build_v117_input_manifest_v264()
