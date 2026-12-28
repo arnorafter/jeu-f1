@@ -23,7 +23,7 @@ jobs:
       - name: Install dependencies
         run: python -m pip install --upgrade pip requests beautifulsoup4 pytest
       - name: Test page parser
-        run: python -m pytest -q V293/test_reference_lap_pit_loss_2025_v293.py
+        run: python -m pytest -q V293/test_reference_lap_pit_loss_2025_v293.py V293/test_verified_reference_lap_pit_loss_dataset_v293.py
       - name: Collect 16 matching 2025 GP pages
         run: python -m V293.collect_reference_lap_pit_loss_2025_v293
       - name: Upload V293 source evidence
