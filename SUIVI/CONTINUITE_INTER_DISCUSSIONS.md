@@ -1913,3 +1913,18 @@ La simulation de championnat reste bloquée par la porte de préparation V118 ta
 - **État V264 inchangé : 54 champs bloquants ; `ready_for_simulation=false`.** Ne pas réduire ce compteur sans sources réellement intégrées et tests sur les 18 manches.
 - CI sur le dernier commit au moment du relevé : V86 run 52325401670 et V284 run 52325401706 en attente. Recontrôler les conclusions avant de revendiquer des tests réussis.
 - Prochaine action : trouver une source de sélection de sessions météo adaptée aux 18 manches, sans contourner les deux circuits allemands ; en parallèle, établir une mesure pit-lane compatible avec V91 (temps de transit hors immobilisation) et une source par circuit. Ne pas confondre `lane_duration` avec une perte nette, ni utiliser V123 pour modifier les entrées météo.
+
+
+### Couverture étendue V289 et correction d'intégration
+
+V289 vérifie maintenant la génération de stratégies sur les **18 distances officielles V272**. Un test d'intégration fait également tourner deux GP du moteur V103 : le premier sans historique, le second avec adaptation alimentée par le classement V95 réellement calculé du premier GP.
+
+Cette intégration a révélé que V117/V110 importent `GrandPrixPlanV103` via le module historique de premier niveau, tandis que V289 importait le même fichier sous le nom de package `V103.*`. Les deux classes Python étaient donc distinctes malgré le même code. V289 a été corrigé pour utiliser exactement l'identité de classe attendue par le moteur de production.
+
+Validations sur le commit code/test `b0a99a9afdeb34b844c77c9d8aade7cb5f162d2b` :
+- CI ciblée [run 52325272949](https://github.com/arnorafter/jeu-f1/actions/runs/52325272949) : **64 tests stratégie/régression + 5 API/UI réussis**.
+- Régression complète V86 [run 52325272994](https://github.com/arnorafter/jeu-f1/actions/runs/52325272994) : **570 tests réussis, 1 ignoré, 25 sous-tests réussis**, audit GPS V198 et artefact publiés.
+
+Le commit documentation suivant `4c19b8afcee81ed5f9e96cf8eed6399818711be1` passe aussi la CI ciblée [run 52325506294](https://github.com/arnorafter/jeu-f1/actions/runs/52325506294). La régression V86 correspondante [run 52325506009](https://github.com/arnorafter/jeu-f1/actions/runs/52325506009) est encore en cours lors de cette note. Aucun code n'a changé après le commit code/test déjà vert.
+
+PR #165 reste ouverte en brouillon et signalée en conflit. Le lancement complet reste verrouillé par les 54 dépendances météo/pit lane V118 non résolues. Aucun merge, rebase, déploiement, facturation ou dépense.
