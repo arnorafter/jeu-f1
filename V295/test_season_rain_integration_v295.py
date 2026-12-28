@@ -40,6 +40,20 @@ class SeasonRainIntegrationV295Tests(unittest.TestCase):
             self.assertTrue(all(any("Slick-only model" in warning for warning in row.warnings)
                                 for row in wet_rows))
 
+    def test_preserves_v103_future_round_adjuster_contract(self):
+        observed_completed_counts = []
+        def adjuster(plan, completed):
+            observed_completed_counts.append(len(completed))
+            return plan
+        result = simulate_rain_enabled_season_v295(
+            self.plans,
+            rain_intensity_by_gp={gp: 0.5 for gp in OFFICIAL_GPS},
+            rain_override=True,
+            plan_adjuster=adjuster,
+        )
+        self.assertEqual(result.completed_grands_prix, 18)
+        self.assertEqual(observed_completed_counts, list(range(18)))
+
     def test_weather_and_season_results_are_reproducible(self):
         intensities = {gp: 0.45 for gp in OFFICIAL_GPS}
         first = simulate_rain_enabled_season_v295(
