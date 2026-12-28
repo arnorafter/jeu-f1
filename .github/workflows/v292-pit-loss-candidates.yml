@@ -47,7 +47,7 @@ jobs:
       - name: Test estimator
         env:
           PYTHONPATH: runtime:.
-        run: python -m pytest -q V292/test_empirical_pit_loss_candidate_v292.py
+        run: python -m pytest -q V292/test_empirical_pit_loss_candidate_v292.py V292/test_verified_historical_gross_only_pit_loss_v292.py
       - name: Collect paired-lap evidence for all 18 rounds
         env:
           PYTHONPATH: runtime:.
