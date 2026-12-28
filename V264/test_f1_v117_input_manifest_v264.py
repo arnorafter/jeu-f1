@@ -14,13 +14,18 @@ class V117InputManifestV264Tests(unittest.TestCase):
         self.assertFalse(manifest["ready_for_simulation"])
         self.assertFalse(manifest["simulation_started"])
         self.assertEqual(manifest["generation_policy"], "explicit_sources_only_no_unapproved_defaults")
-        self.assertEqual(manifest["unresolved_field_instances"], 180)
+        self.assertEqual(manifest["unresolved_field_instances"], 144)
         self.assertEqual(manifest["status_counts"]["optional_no_deployment"], 18)
+        self.assertEqual(manifest["status_counts"]["engine_default"], 36)
         for driver in manifest["drivers"]:
             self.assertEqual(len(driver["fields"]), 6)
             self.assertTrue(driver["driver"])
             self.assertTrue(driver["team"])
-            self.assertTrue(all("value" not in field for field in driver["fields"]))
+            for field in driver["fields"]:
+                if field["status"] == "engine_default":
+                    self.assertEqual(field["value_scope"], "existing_engine_default_when_input_omitted")
+                else:
+                    self.assertNotIn("value", field)
         for gp in manifest["rounds"]:
             self.assertEqual(len(gp["fields"]), 9)
             self.assertTrue(gp["gp"])
@@ -29,6 +34,15 @@ class V117InputManifestV264Tests(unittest.TestCase):
             self.assertEqual(geometry["value_unit"], "km")
             self.assertEqual(geometry["value_scope"], "geometry_only_not_race_calibration")
             self.assertTrue(all("value" not in field for field in gp["fields"] if field["key"] != "lap_length_km"))
+
+    def test_crew_and_pace_are_resolved_by_existing_v91_engine_defaults(self):
+        manifest = build_v117_input_manifest_v264()
+        fields = {field["key"]: field for field in manifest["driver_fields"]}
+        self.assertEqual(fields["crew_skill"]["status"], "engine_default")
+        self.assertEqual(fields["crew_skill"]["value"], 70)
+        self.assertEqual(fields["pace_variation_s"]["status"], "engine_default")
+        self.assertEqual(fields["pace_variation_s"]["value"], 0.0)
+        self.assertFalse(manifest["ready_for_simulation"])
 
     def test_race_fuel_remains_blocked_and_is_not_confused_with_practice_fuel(self):
         manifest = build_v117_input_manifest_v264()
@@ -60,7 +74,7 @@ class V117InputManifestV264Tests(unittest.TestCase):
         self.assertEqual(field["status"], "optional_no_deployment")
         self.assertIn("accepte explicitement null", field["source"])
         self.assertIn("politique d'incidents dynamique", field["detail"])
-        self.assertEqual(manifest["unresolved_field_instances"], 180)
+        self.assertEqual(manifest["unresolved_field_instances"], 144)
 
 
 if __name__ == "__main__":

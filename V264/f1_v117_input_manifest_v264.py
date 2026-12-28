@@ -36,13 +36,15 @@ _DRIVER_FIELDS = (
     },
     {
         "key": "crew_skill", "label": "Niveau de l'équipe des stands",
-        "status": "missing_approved_source", "source": "Aucune table de compétence approuvée raccordée",
-        "detail": "Le niveau d'équipe ne reçoit pas automatiquement une valeur neutre non validée.",
+        "status": "engine_default", "source": "V91 RaceCarV91.__dataclass_fields__['crew_skill'].default",
+        "value": 70, "value_unit": "points", "value_scope": "existing_engine_default_when_input_omitted",
+        "detail": "Le moteur V91 définit déjà 70 comme valeur par défaut. V117 la reprend uniquement si le champ est omis ; toute valeur explicite reste prioritaire.",
     },
     {
         "key": "pace_variation_s", "label": "Variation de rythme",
-        "status": "missing_approved_source", "source": "Aucun niveau de dispersion de production validé",
-        "detail": "Aucune amplitude aléatoire n'est inventée pour les chronos.",
+        "status": "engine_default", "source": "V91 RaceCarV91.__dataclass_fields__['pace_variation_s'].default",
+        "value": 0.0, "value_unit": "s", "value_scope": "existing_engine_default_when_input_omitted",
+        "detail": "Le moteur V91 définit déjà 0.0 s comme valeur par défaut. V117 la reprend uniquement si le champ est omis ; toute valeur explicite reste prioritaire.",
     },
 )
 
@@ -128,7 +130,7 @@ def build_v117_input_manifest_v264() -> dict[str, Any]:
     )
     unresolved = sum(
         count for status, count in counts.items()
-        if status not in ("available", "auto_assignable", "optional_no_deployment")
+        if status not in ("available", "auto_assignable", "optional_no_deployment", "engine_default")
     )
     return {
         "schema_version": 1,

@@ -43,3 +43,8 @@ Le manifeste joint maintenant à chaque GP la longueur du tour provenant du prof
 ## V274 — Safety Car facultative en l'absence de déploiement
 
 Le contrat V117 accepte explicitement `safety_car: null` lorsqu'aucun incident ne déclenche la Safety Car. V264 ne doit donc pas compter ces 18 valeurs nulles possibles comme des données obligatoires manquantes. Le manifeste les classe désormais `optional_no_deployment`, sans fournir d'horaire ni d'incident fictif. Lorsqu'un déploiement existe, les tours restent soumis à une politique dynamique validée. Le total passe de 198 à 180 occurrences réellement non résolues. Cette correction ne rend pas la saison prête à simuler.
+
+
+## V275 — réutilisation des valeurs par défaut déjà définies par V91
+
+Les 18 niveaux d'équipe des stands et les 18 variations de rythme ne sont plus comptés comme données manquantes lorsque l'entrée ne les fournit pas : V91 définit déjà `crew_skill=70` et `pace_variation_s=0.0` dans le dataclass `RaceCarV91`. V117 réutilise ces valeurs existantes uniquement en cas d'omission ; une valeur explicitement fournie garde la priorité. Le manifeste les classe `engine_default`, avec provenance et valeur visibles. Réduction supplémentaire de 36 occurrences : 144 restent non résolues. Les autres paramètres bloquants restent inchangés.

@@ -71,6 +71,17 @@ class V117SeasonPlanBuilderTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "18 explicit driver"):
             build_season_plans_v117(payload)
 
+    def test_uses_existing_engine_defaults_when_optional_driver_fields_are_omitted(self):
+        payload = synthetic_complete_input()
+        for driver in payload["drivers"]:
+            driver.pop("crew_skill")
+            driver.pop("pace_variation_s")
+        plans = build_season_plans_v117(payload)
+        cars = plans[0].cars
+        self.assertEqual(len(cars), 18)
+        self.assertTrue(all(car.crew_skill == 70 for car in cars))
+        self.assertTrue(all(car.pace_variation_s == 0.0 for car in cars))
+
     def test_rejects_missing_second_compound(self):
         payload = synthetic_complete_input()
         payload["rounds"][0]["pit_plans"] = []

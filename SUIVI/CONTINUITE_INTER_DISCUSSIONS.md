@@ -1641,3 +1641,13 @@ La route `POST /api/new-game/run-season` valide désormais le type du payload JS
 - Les tests locaux ne sont pas exécutés via le connecteur. La CI du commit V274 doit confirmer la correction avant validation finale.
 
 - Complément CI V274 : le workflow V86 ne surveillait pas encore le dossier V264 et n'exécutait pas son test. Le workflow est maintenant étendu à `V264/**` et lance `V264/test_f1_v117_input_manifest_v264.py`, afin que la correction du compteur soit effectivement contrôlée sur la PR.
+
+
+## Relevé horaire — 28 décembre 2026, 11h59 (Europe/Paris) — V275, réduction à 144
+
+- CI V86 run `52275278631` : 521 tests réussis, 1 échoué, 1 ignoré. L'unique échec était une assertion API V111 restée à 198 après la baisse à 180 ; correction publiée dans `728a0bc19a97792007445d64af4cad47eaf77196`.
+- Audit V91 : `RaceCarV91` définit déjà `crew_skill=70` et `pace_variation_s=0.0` comme valeurs par défaut. V117 reprend désormais ces valeurs exactes uniquement si les champs sont omis ; les entrées explicites restent prioritaires et validées.
+- V264 classe ces deux champs `engine_default`, expose les valeurs et leur provenance, et les exclut des non-résolus. Tests ajoutés à V117/V264/V111 ; le workflow exécute déjà le test V264.
+- Total : 144 occurrences non résolues (54 pilote : chrono, carburant, composé de départ ; 90 GP : nombre de tours, températures, perte voie des stands, plans d'arrêts/compounds). Réduction de 36 supplémentaires, 54 au total depuis 198.
+- Les chronos V130/V129, les médianes météo et distances V123, et les expériences V152/V153 ne sont pas des sources de production approuvées ; aucune donnée historique ou expérimentale n'est promue en paramètre de course.
+- Aucun changement des règles sportives, coefficients, roster, calendrier 18 GP ou Q1/Q2 ; aucune Q3. Pas de merge, pas de déploiement, aucune dépense. CI du nouveau commit en attente.

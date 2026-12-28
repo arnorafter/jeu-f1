@@ -49,10 +49,15 @@ def _build_cars(payload: Any) -> tuple[RaceCarV91, ...]:
         compound = item.get("starting_compound")
         if compound not in ("Soft", "Medium", "Hard"):
             raise ValueError(f"V117 {profile.driver} starting_compound must be Soft, Medium or Hard")
-        crew = item.get("crew_skill")
+        crew_default = RaceCarV91.__dataclass_fields__["crew_skill"].default
+        crew = item.get("crew_skill", crew_default)
         if type(crew) is not int or not 0 <= crew <= 100:
             raise ValueError(f"V117 {profile.driver} crew_skill must be an integer in 0..100")
-        variation = _finite_number(item.get("pace_variation_s"), f"{profile.driver} pace_variation_s")
+        variation_default = RaceCarV91.__dataclass_fields__["pace_variation_s"].default
+        variation = _finite_number(
+            item.get("pace_variation_s", variation_default),
+            f"{profile.driver} pace_variation_s",
+        )
         cars.append(RaceCarV91(
             f"CAR-{index:02d}", profile, base, fuel, compound,
             crew_skill=crew, pace_variation_s=variation,
