@@ -3,7 +3,7 @@ on:
   pull_request:
     paths: ["V290/**", "V295/**", "V296/**", "V297/**", "V300/**", "V298/**", "V299/**", "V261/**", "V105/**", "V111/**", "SUIVI/AVANCEMENT_HORAIRE.md", ".github/workflows/v295-season-rain.yml"]
   push:
-    paths: ["V290/**", "V295/**", "V296/**", "V297/**", "V298/**", "V261/**", "V105/**", "V111/**", ".github/workflows/v295-season-rain.yml"]
+    paths: ["V290/**", "V295/**", "V296/**", "V297/**", "V300/**", "V298/**", "V299/**", "V261/**", "V105/**", "V111/**", "SUIVI/AVANCEMENT_HORAIRE.md", ".github/workflows/v295-season-rain.yml"]
   workflow_dispatch:
 jobs:
   season-rain:
