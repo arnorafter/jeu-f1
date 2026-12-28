@@ -114,3 +114,8 @@ V119 transmet maintenant ce fournisseur à la préparation des plans. Les valeur
 V292 résout le meeting à partir du nom de GP, de l'alias de circuit OpenF1 et de l'année de référence V272 (ou de `openf1_reference_year`), puis sélectionne exactement une session Race. L'option explicite `openf1_auto_resolve: true` active ce chemin dans V119 pour V290 (météo) et V291 (transit pit lane). Les clés sont lues dans l'API ; elles ne sont pas codées en dur.
 
 La résolution échoue volontairement en cas de meeting absent, annulé, ambigu, de session Race absente/ambiguë ou d'année antérieure à 2023. Hockenheim 2019 et Nürburgring 2020 restent donc à traiter avec une source historique distincte. Pour les autres circuits, la disponibilité effective de chaque session et de `stop_duration` doit encore être confirmée par la réponse OpenF1 ; le manifeste reste bloquant tant que les valeurs ne sont pas effectivement chargées dans le payload de partie.
+
+
+## Actualisation météo V293 — 28/12/2026
+
+Les 36 occurrences de températures (air et piste pour 18 GP) sont maintenant couvertes par V293, génération interne déterministe. Elles ne requièrent plus OpenF1 ni clé de session. Le manifeste classe ces champs comme disponibles par génération et conserve explicitement la provenance synthétique. Le nombre d'occurrences réellement non résolues passe de 54 à 18 : il reste les 18 champs de transit pit lane V291. Ce décompte ne déclare pas la physique pluie/intermédiaire intégrée et ne lève pas les autres blocages de disponibilité.
