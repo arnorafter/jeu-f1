@@ -1783,3 +1783,16 @@ La route `POST /api/new-game/run-season` valide désormais le type du payload JS
 - Le test V264 confirme que les 90 occurrences non résolues sont conservées.
 - Les documents de suivi ont été actualisés après le commit testé ; aucun code ni test du périmètre CI n'a changé après cette preuve.
 - Prochaine étape inchangée : définir une politique IA de stratégie pneus fondée sur des entrées autorisées et une règle de décision validée, puis raccorder V285 à V119. Ne pas inventer les tours d'arrêt, la météo, la dégradation ou la perte de voie des stands.
+
+
+## V286 — composition finale préparée des stratégies pneus (28 décembre 2026, 14h42)
+
+- V286 applique les décisions de stratégie pneus sur les plans V103 préparés par V257, sans reconstruire ces plans et sans perdre les pénalités de réglages V253.
+- V119 expose désormais l'argument d'injection `opponent_tyre_strategy_provider`. Lorsque `player_tyre_strategies_by_gp` est présent, V119 exige le parcours V257 et un fournisseur IA explicite, puis appelle V286.
+- Le fournisseur IA est appelé 90 fois, une fois par écurie adverse et GP ; il reçoit GP, équipe, ses trois pilotes, tours sourcés V272 et graine technique. Les 324 décisions (54 joueur + 270 adverses) sont validées par V284/V94.
+- V117 exige un plan slick sec pour construire les plans de course. V119 n'autorise leur remplacement par les décisions complètes joueur/IA qu'après fourniture des stratégies joueur et du fournisseur IA ; V286 refuse le remplacement par défaut.
+- CI dédiée [run 52307267514](https://github.com/arnorafter/jeu-f1/actions/runs/52307267514) : **47 tests réussis** (V284/V285/V286/V119/V117/V94/V264) + **4 tests API/UI réussis**.
+- Le serveur V111 ne possède pas encore de fournisseur de production : l'injection Python V119 est testée, mais le lancement HTTP reste fail-closed pour les stratégies pneus tant que la vraie politique IA n'est pas branchée. V254 est uniquement une IA d'essais/réglages, pas une IA d'arrêts pneus.
+- Le manifeste V264 reste à 90 occurrences non résolues. Météo, dégradation, perte de voie des stands et physique intermédiaire/pluie restent séparément non raccordées. Aucun arrêt ni composé IA n'est inventé.
+- Le relevé précédent V285 est complété : V119 consomme maintenant le payload de stratégie lorsque le fournisseur est injecté. Le point restant est l'implémentation et l'intégration de ce fournisseur IA de course.
+- Pas de merge, déploiement, rebase, paiement ou facturation. Aucun changement de règle sportive, coefficient, pondération, note, calibration ou circuit.
