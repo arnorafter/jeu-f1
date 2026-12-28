@@ -1557,3 +1557,9 @@ Aucun changement aux règles sportives ou à la physique. Avancement global cert
 - V292 : aucun dossier/module identifié dans les arbres de main, branche courante ou branche historique V276 ; à ne pas supposer ni créer sans référence réelle.
 - Les 18 ancres V130/V132 incluent les 16 références 2024, Hockenheim Q2 2018 et Nürburgring Q2 2020. Q3 absent. Les noms des tests de matrices ont été corrigés de 96 à 108 cellules (18 × 6), assertions inchangées.
 - Les nouveaux tests V111/V224 n'ont pas encore de résultat CI sur la tête courante ; attendre un runner. V86 run 1327 reste une validation antérieure seulement.
+
+
+### Dernier relevé CI — PR #165 — 28 décembre 2026
+
+- Tête contrôlée : `c36d088c69d7933c6826d1e267a31590dc54c1f6`. V235 run `52245543389` SUCCESS ; V236 run `52245543278` SUCCESS ; V225 run `52245543354` toujours en cours sur validation du raccord grille V91.
+- Aucun V86 nouveau associé à cette tête. Le succès V86 run 1327 couvre un SHA antérieur uniquement. Les nouveaux tests V224/V111 et renommages V130/V132 ne sont pas déclarés exécutés tant qu'un run couvrant leur SHA n'est pas disponible.
