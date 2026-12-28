@@ -1,0 +1,2526 @@
+{
+  "version": "V308",
+  "method": {
+    "event_definitions": "V174 six exclusive feature definitions and thresholds unchanged",
+    "source_adapter": "FastF1-derived telemetry; 50ms to 400ms valid sample interval; raw timestamps retained",
+    "lap_selection": "two fastest sector-complete non-pit-out laps per driver after timestamped weather filter",
+    "gps_car_alignment_tolerance_ms": 350,
+    "speed_smoothing": "centered five-sample rolling median; acceleration from numpy.gradient on actual timestamps",
+    "feature_masks_exclusive": true,
+    "minimum_valid_distance_vs_reference_pct": 65,
+    "aggregation": "mean by driver across selected laps, then median across drivers"
+  },
+  "source_commits": {
+    "2019": "71871ce0e4c1d24489a328a568f11ce3b8d386bb",
+    "2020": "3b0db1211fbd7dbadc87a8c680a2ac070a02224a"
+  },
+  "source_file_count": 124,
+  "source_files": [
+    {
+      "path": "TracingInsights/2019/German Grand Prix/Qualifying/session_info.json",
+      "sha256": "8540a854378b36b13ded2250eab637c1077b34a509aa708f90ed85959ee7624e"
+    },
+    {
+      "path": "TracingInsights/2019/German Grand Prix/Qualifying/drivers.json",
+      "sha256": "2bdcec4dff6cc51ed035223e52059bcc6ee8ec672295d572ecf7640530780101"
+    },
+    {
+      "path": "TracingInsights/2019/German Grand Prix/Qualifying/weather.json",
+      "sha256": "dbfd110afada47d27078e23930e74fedd04f7a1de743c66e41cac4993e70d827"
+    },
+    {
+      "path": "TracingInsights/2019/German Grand Prix/Qualifying/HAM/laptimes.json",
+      "sha256": "3b870048df3e8cc8c22a7a3c20862f1788406904e26239bc5ee4ba69010a3887"
+    },
+    {
+      "path": "TracingInsights/2019/German Grand Prix/Qualifying/VER/laptimes.json",
+      "sha256": "984d7e5693ae06b8b05ffc52421a12834532e63a5e7a78cc8739d8b72796c099"
+    },
+    {
+      "path": "TracingInsights/2019/German Grand Prix/Qualifying/BOT/laptimes.json",
+      "sha256": "ded7a37d032ad6a588663b0b69288b9782cc1b0ab8d636169d646df6b2d722c1"
+    },
+    {
+      "path": "TracingInsights/2019/German Grand Prix/Qualifying/GAS/laptimes.json",
+      "sha256": "4e2cf01d19ba38459e6dfd223a3f75f960c0d0b6d0c4e5ceabad003426a6a601"
+    },
+    {
+      "path": "TracingInsights/2019/German Grand Prix/Qualifying/RAI/laptimes.json",
+      "sha256": "ac5b2a2c93db994d56da832eaa5675ed8ece8931a69a1b24a6ce02b2cbd6d9e9"
+    },
+    {
+      "path": "TracingInsights/2019/German Grand Prix/Qualifying/GRO/laptimes.json",
+      "sha256": "c22313b0827e3646b24a6c6268d3ccf236260ce50fc73b55f35be51ebe8029b6"
+    },
+    {
+      "path": "TracingInsights/2019/German Grand Prix/Qualifying/SAI/laptimes.json",
+      "sha256": "bef7d6fdf1bb1d8302e00637a5a04dfc975e3ad07c35fc5cb18638435f3b312f"
+    },
+    {
+      "path": "TracingInsights/2019/German Grand Prix/Qualifying/PER/laptimes.json",
+      "sha256": "9bfd9dedaa430098a57537518bcd17c768ae0527e655caeda664fc7bccff96ff"
+    },
+    {
+      "path": "TracingInsights/2019/German Grand Prix/Qualifying/HUL/laptimes.json",
+      "sha256": "2177af167379720644dd5e107e08b98a8bdb6b541d57943dd10f1dcf18e6f0da"
+    },
+    {
+      "path": "TracingInsights/2019/German Grand Prix/Qualifying/LEC/laptimes.json",
+      "sha256": "d8fe203cdc09c99a5afa1d5a45c253e6c6f5511602211be1780741a2cd3aa24a"
+    },
+    {
+      "path": "TracingInsights/2019/German Grand Prix/Qualifying/GIO/laptimes.json",
+      "sha256": "9c5ba0641f56f6f837487e60bdf3a901c4a01d65f487ce4dee0a7dc1c325e8e1"
+    },
+    {
+      "path": "TracingInsights/2019/German Grand Prix/Qualifying/MAG/laptimes.json",
+      "sha256": "bb850c53b9ce26d9d42e77e9213016d1a2f8515550826c6e9cc66e6f1b82f4c6"
+    },
+    {
+      "path": "TracingInsights/2019/German Grand Prix/Qualifying/RIC/laptimes.json",
+      "sha256": "0116b154480c9c24987f32793679943966ca491dd3102757307378be40cfa6f7"
+    },
+    {
+      "path": "TracingInsights/2019/German Grand Prix/Qualifying/KVY/laptimes.json",
+      "sha256": "2298da5e34ad41dfe05c72805cf9b689ad09130cb53b471a6e7d33543d6766e6"
+    },
+    {
+      "path": "TracingInsights/2019/German Grand Prix/Qualifying/STR/laptimes.json",
+      "sha256": "28fb6271be68fab816976962a9cf964c5c6336efd22bb6f1388c5d79858f6f5d"
+    },
+    {
+      "path": "TracingInsights/2019/German Grand Prix/Qualifying/NOR/laptimes.json",
+      "sha256": "81517f308fc945f465eb8058706a56a84ee04e3431bf003622efd91ca55ed04f"
+    },
+    {
+      "path": "TracingInsights/2019/German Grand Prix/Qualifying/ALB/laptimes.json",
+      "sha256": "8719c71ffbd30452c3d040c0448338cb2a4c146b07f23e45414f5ff75c93aa07"
+    },
+    {
+      "path": "TracingInsights/2019/German Grand Prix/Qualifying/RUS/laptimes.json",
+      "sha256": "5f19830f5d76f57224b86ed727dcfc9d63c0b463668c198f6caaf8a05c441657"
+    },
+    {
+      "path": "TracingInsights/2019/German Grand Prix/Qualifying/KUB/laptimes.json",
+      "sha256": "7dc0394c61d4fa35bcdad56ef78b496746e9cb6e95cd022dd1218faa6e2f22cc"
+    },
+    {
+      "path": "TracingInsights/2019/German Grand Prix/Qualifying/VET/laptimes.json",
+      "sha256": "8996331d2bf8cb619d46829b8779a4189e9623ddab14c029e9d935c2eebb2771"
+    },
+    {
+      "path": "TracingInsights/2019/German Grand Prix/Qualifying/HAM/15_tel.json",
+      "sha256": "51ef85a86c696f1938037949e3e7e4539e7ba79f222c9ecf055f62c538f02655"
+    },
+    {
+      "path": "TracingInsights/2019/German Grand Prix/Qualifying/HAM/18_tel.json",
+      "sha256": "d42d1d00f0e8873ec7e7dc646bc15e74f74c0cc8e22015d2a277b4c879f74baf"
+    },
+    {
+      "path": "TracingInsights/2019/German Grand Prix/Qualifying/VER/13_tel.json",
+      "sha256": "18f10bc6adfef7d44a63e27f0a0d51197c9e869c73c1a6f50542624af44f7946"
+    },
+    {
+      "path": "TracingInsights/2019/German Grand Prix/Qualifying/VER/16_tel.json",
+      "sha256": "2bda1ed951dd5ab6b9c8123d5c77182653b43057199dac452ce657836ab18c25"
+    },
+    {
+      "path": "TracingInsights/2019/German Grand Prix/Qualifying/BOT/18_tel.json",
+      "sha256": "ad81f9b3688db4b100f204327d8817ad83e28c6ff2d138fe51f93d3b83a8b01e"
+    },
+    {
+      "path": "TracingInsights/2019/German Grand Prix/Qualifying/BOT/15_tel.json",
+      "sha256": "f341d2776657890003330dd9b12c71dece484ab0fe2fb8e998205cb22137ddcc"
+    },
+    {
+      "path": "TracingInsights/2019/German Grand Prix/Qualifying/GAS/14_tel.json",
+      "sha256": "484bee64deacf9fbfe20a360c59e9c81bf324bf9d1b5f7ad5d7a2f4ccaa054b3"
+    },
+    {
+      "path": "TracingInsights/2019/German Grand Prix/Qualifying/GAS/8_tel.json",
+      "sha256": "0de8a1c86c975bda636fccf72ac0661904a1189328145389f8939a9288dd64af"
+    },
+    {
+      "path": "TracingInsights/2019/German Grand Prix/Qualifying/RAI/14_tel.json",
+      "sha256": "c09dfed3304a2e66c544b54513bc1686364f52f6079c14fd9221c59a0a1720b7"
+    },
+    {
+      "path": "TracingInsights/2019/German Grand Prix/Qualifying/RAI/17_tel.json",
+      "sha256": "60433035ebb378065c343c46cc096a7556270dd45431d1cce7c903fac8ca8fe8"
+    },
+    {
+      "path": "TracingInsights/2019/German Grand Prix/Qualifying/GRO/10_tel.json",
+      "sha256": "74d9ba96fb1aa60526b97ddf3daf1aa92af617a37130ca577814602736d4fe16"
+    },
+    {
+      "path": "TracingInsights/2019/German Grand Prix/Qualifying/GRO/19_tel.json",
+      "sha256": "1be41920e8fe68d4c81c4dfca6af4bd8668c46530011486f4d7aae11595d940e"
+    },
+    {
+      "path": "TracingInsights/2019/German Grand Prix/Qualifying/SAI/11_tel.json",
+      "sha256": "59d3cf73bedbc8dfdc8a3f65ba77906e4948349666470e24b03286ec04f18ea3"
+    },
+    {
+      "path": "TracingInsights/2019/German Grand Prix/Qualifying/SAI/20_tel.json",
+      "sha256": "ca7e7bfe54585e7aa57824f8588d8c681b5e886f76928b5e3a0e895387fa1090"
+    },
+    {
+      "path": "TracingInsights/2019/German Grand Prix/Qualifying/PER/11_tel.json",
+      "sha256": "f885337cd0cd447245ef56060b0f211b573f6e38126cb3a8fabfa9e6ce92149c"
+    },
+    {
+      "path": "TracingInsights/2019/German Grand Prix/Qualifying/PER/8_tel.json",
+      "sha256": "172d1f57c219dcba67fdb95783ca4bc622dfb1aeacde35be4122af26c2e00d4e"
+    },
+    {
+      "path": "TracingInsights/2019/German Grand Prix/Qualifying/HUL/11_tel.json",
+      "sha256": "63ca8fb6fa27eb142d24a3807410beaab6a03bb4aec2aa07dcbc99c5c05f3d9d"
+    },
+    {
+      "path": "TracingInsights/2019/German Grand Prix/Qualifying/HUL/8_tel.json",
+      "sha256": "11b7db7c7113127f710ab2d170eaeae4c224872534c87fa58ef70c4964b8b64d"
+    },
+    {
+      "path": "TracingInsights/2019/German Grand Prix/Qualifying/LEC/2_tel.json",
+      "sha256": "fb58bf2773203ca123a866205fb6430334ef06af743b698083304cb6e44217b2"
+    },
+    {
+      "path": "TracingInsights/2019/German Grand Prix/Qualifying/LEC/8_tel.json",
+      "sha256": "e2e3355125792ea63ff27003521c15f8bb6673107d70db8dbd3bc9e73666a16b"
+    },
+    {
+      "path": "TracingInsights/2019/German Grand Prix/Qualifying/GIO/14_tel.json",
+      "sha256": "963967900a16f1b8e712cdb00cdf3e4889d5751cd1d1cd3cc6324e139de37f9e"
+    },
+    {
+      "path": "TracingInsights/2019/German Grand Prix/Qualifying/GIO/11_tel.json",
+      "sha256": "0ace56417cb301a9af55f08547a399c41930b386ca334d9e18758f18760c4d3f"
+    },
+    {
+      "path": "TracingInsights/2019/German Grand Prix/Qualifying/MAG/8_tel.json",
+      "sha256": "6dad495b9d1480c78f73cc5b94c4e22a5c00859629807aa015d236b88837babb"
+    },
+    {
+      "path": "TracingInsights/2019/German Grand Prix/Qualifying/MAG/5_tel.json",
+      "sha256": "88e19ba5773ae9cffb239567b994f0992d880336a10bb10d6539a22cd110a472"
+    },
+    {
+      "path": "TracingInsights/2019/German Grand Prix/Qualifying/RIC/11_tel.json",
+      "sha256": "e9820a2e834e1fb6afdc0c782d0a8dcd62fd158ebff2cf1b2092955222a89fff"
+    },
+    {
+      "path": "TracingInsights/2019/German Grand Prix/Qualifying/RIC/2_tel.json",
+      "sha256": "0d12534b5db9353cd1c561a47272deb0b0917e377eaf6e07d4dc8e9964637e66"
+    },
+    {
+      "path": "TracingInsights/2019/German Grand Prix/Qualifying/KVY/11_tel.json",
+      "sha256": "291bcbd6487cd7485c3c7e4c0b3e2db5185c5069f31b58a5d15c168ae2c1362a"
+    },
+    {
+      "path": "TracingInsights/2019/German Grand Prix/Qualifying/KVY/2_tel.json",
+      "sha256": "0198e873c72dcae72b64dfe63335112e8c0cdfe8efa57032cc4225e3256e5ed0"
+    },
+    {
+      "path": "TracingInsights/2019/German Grand Prix/Qualifying/STR/5_tel.json",
+      "sha256": "7d9b386184013cb56b246333cc7f9dc37a3bbbb2b21f91229b70af90f3b01748"
+    },
+    {
+      "path": "TracingInsights/2019/German Grand Prix/Qualifying/STR/2_tel.json",
+      "sha256": "c64f482b9004bacc25e650a5f0a5f1a1ad7963dbb54acf271c8ad25bf167d6da"
+    },
+    {
+      "path": "TracingInsights/2019/German Grand Prix/Qualifying/NOR/7_tel.json",
+      "sha256": "e19c88f43d3bfdb07384fc5f21379e93b03ba313d5bbbebc708c2d9775fbfb76"
+    },
+    {
+      "path": "TracingInsights/2019/German Grand Prix/Qualifying/NOR/4_tel.json",
+      "sha256": "4c2b5477f2f33d9346e56c5b4b7d77ac4631df2e5c3c3eaea8d6263607d2e2fb"
+    },
+    {
+      "path": "TracingInsights/2019/German Grand Prix/Qualifying/ALB/5_tel.json",
+      "sha256": "74dd9cf92deb245f3985d56e913c55230da7a96cc94abf770981c18a4032a906"
+    },
+    {
+      "path": "TracingInsights/2019/German Grand Prix/Qualifying/ALB/8_tel.json",
+      "sha256": "ce6a169b6b49a61fa26a88ee1d36711069a852a497de393b4b90a27d84528525"
+    },
+    {
+      "path": "TracingInsights/2019/German Grand Prix/Qualifying/RUS/10_tel.json",
+      "sha256": "8d4793f4eb175d9bca963d0c0de517921ad80bba88d5dff5cc9afa6a4adefd0a"
+    },
+    {
+      "path": "TracingInsights/2019/German Grand Prix/Qualifying/RUS/7_tel.json",
+      "sha256": "af1cb6a54afbd34d921d7a0566a0753bb80e3bdb3aced81ebf53d40104701db4"
+    },
+    {
+      "path": "TracingInsights/2019/German Grand Prix/Qualifying/KUB/10_tel.json",
+      "sha256": "d0db55cb8fe92e25f6e2e11c7913490e85ba5ae60c755a2a367543c1979908cc"
+    },
+    {
+      "path": "TracingInsights/2019/German Grand Prix/Qualifying/KUB/7_tel.json",
+      "sha256": "87210147007ff928ed4070b0a561990224ed5d585d4f996d520c659fe1a12b87"
+    },
+    {
+      "path": "TracingInsights/2020/Eifel Grand Prix/Qualifying/session_info.json",
+      "sha256": "ce37eede71ce895a8c598249e7b5f7ac34347429702c4081ca0f28f4f7fa192c"
+    },
+    {
+      "path": "TracingInsights/2020/Eifel Grand Prix/Qualifying/drivers.json",
+      "sha256": "cc611e04298b121e0da592cd7ad584ca632cb5e03e7084f7354e0ecf08b28cd6"
+    },
+    {
+      "path": "TracingInsights/2020/Eifel Grand Prix/Qualifying/weather.json",
+      "sha256": "5de212338a4a7601aea5bee94feb12f194a2afa0c786f1df9d807a3451c22a05"
+    },
+    {
+      "path": "TracingInsights/2020/Eifel Grand Prix/Qualifying/BOT/laptimes.json",
+      "sha256": "fa45798ede2a72eca62544dba45e10983cca6c985497ea534b309dbccc5ff91c"
+    },
+    {
+      "path": "TracingInsights/2020/Eifel Grand Prix/Qualifying/HAM/laptimes.json",
+      "sha256": "95ce25b34c7dc570141cb80a9329de928ba11ea97e25a1665d9410a0675c85f7"
+    },
+    {
+      "path": "TracingInsights/2020/Eifel Grand Prix/Qualifying/VER/laptimes.json",
+      "sha256": "3681642f3d3669cbfc0bfa51d1d22f69bb32f299ea55073de06d77b02a1a2992"
+    },
+    {
+      "path": "TracingInsights/2020/Eifel Grand Prix/Qualifying/LEC/laptimes.json",
+      "sha256": "e23cfca834a4d7bf3c1e2c9c970f994726dbb60e0c4542ab6b750ec698b3b05d"
+    },
+    {
+      "path": "TracingInsights/2020/Eifel Grand Prix/Qualifying/ALB/laptimes.json",
+      "sha256": "5746bfd545aea7a6f205e317cf6bee7e1910933e3afe490deecb3ccdc0904074"
+    },
+    {
+      "path": "TracingInsights/2020/Eifel Grand Prix/Qualifying/RIC/laptimes.json",
+      "sha256": "a29e0343dec9e10a847b2ff39e1b8582c5eca16ad91eddab0415ca54b9fd137f"
+    },
+    {
+      "path": "TracingInsights/2020/Eifel Grand Prix/Qualifying/OCO/laptimes.json",
+      "sha256": "1b1a6768e0303a88e3732e50246bc3b5d619341f27d004ea7ba89aedc1c34dea"
+    },
+    {
+      "path": "TracingInsights/2020/Eifel Grand Prix/Qualifying/NOR/laptimes.json",
+      "sha256": "11a1ccf8d3d30def01344974869ff8e9c8e590797dc878d28508cf7a8327b5dd"
+    },
+    {
+      "path": "TracingInsights/2020/Eifel Grand Prix/Qualifying/PER/laptimes.json",
+      "sha256": "daece89051ee9074e0c7b71ac78231b4bc42011671857e1ef1fa3e8bb43458c9"
+    },
+    {
+      "path": "TracingInsights/2020/Eifel Grand Prix/Qualifying/SAI/laptimes.json",
+      "sha256": "6fd28775948f957bdbe9298130c399eb4def8cced02c06c081675adcf66d9e5a"
+    },
+    {
+      "path": "TracingInsights/2020/Eifel Grand Prix/Qualifying/VET/laptimes.json",
+      "sha256": "86857b9685169912cacab1563661ada0c237a3a37de869d7951ffac2b7caccd8"
+    },
+    {
+      "path": "TracingInsights/2020/Eifel Grand Prix/Qualifying/GAS/laptimes.json",
+      "sha256": "cc8ba5748c891b9ad656d5ab1826b5bb43e1032c60136041b04b8c0b30124d1c"
+    },
+    {
+      "path": "TracingInsights/2020/Eifel Grand Prix/Qualifying/KVY/laptimes.json",
+      "sha256": "20b7f5ff1f49208be9ada1455382a4f6faecdb5b26f1b57f261c30056b752e45"
+    },
+    {
+      "path": "TracingInsights/2020/Eifel Grand Prix/Qualifying/GIO/laptimes.json",
+      "sha256": "aee5f99d8deef76744478ed1cbd963ca3db377942f7c91041dd22e39480df987"
+    },
+    {
+      "path": "TracingInsights/2020/Eifel Grand Prix/Qualifying/MAG/laptimes.json",
+      "sha256": "48cf890fb421a4512de29ccf818d1bfa890caae59e98cc8bf23cc96c0f6d06cc"
+    },
+    {
+      "path": "TracingInsights/2020/Eifel Grand Prix/Qualifying/GRO/laptimes.json",
+      "sha256": "5397b2103fbb0b8825c96140120f300671ede10a634b3b7cdba519dd8358cf0e"
+    },
+    {
+      "path": "TracingInsights/2020/Eifel Grand Prix/Qualifying/RUS/laptimes.json",
+      "sha256": "a273a5d79193eda7ae762030cae82c09083eac7dfbe84879819e11b487d5405a"
+    },
+    {
+      "path": "TracingInsights/2020/Eifel Grand Prix/Qualifying/LAT/laptimes.json",
+      "sha256": "8954a6d841a1a8c1388eabd00b043d0bd2284ae8954e7c6921f3ebea85f76f4f"
+    },
+    {
+      "path": "TracingInsights/2020/Eifel Grand Prix/Qualifying/RAI/laptimes.json",
+      "sha256": "4a03aa007bbe8a90da79af551c013ddf31bcbc26387141358448f3726e4ce233"
+    },
+    {
+      "path": "TracingInsights/2020/Eifel Grand Prix/Qualifying/HUL/laptimes.json",
+      "sha256": "59d846017005b339ecda7dc7376b41d2016c6b3c5b4ad946f70b9da49151c557"
+    },
+    {
+      "path": "TracingInsights/2020/Eifel Grand Prix/Qualifying/BOT/18_tel.json",
+      "sha256": "bcdc57d9e20876c3fad523dee1e79873f9c9c33f90fd9a538e77ff3fe85e8487"
+    },
+    {
+      "path": "TracingInsights/2020/Eifel Grand Prix/Qualifying/BOT/15_tel.json",
+      "sha256": "ec08baa1cff8da0ca3c313d7f56e5d62c47f636904f9b2a2f6b75b156590c91f"
+    },
+    {
+      "path": "TracingInsights/2020/Eifel Grand Prix/Qualifying/HAM/11_tel.json",
+      "sha256": "70cdabfea17647f6c115a1a1ab470a2fa0a776570008bce965e59df0cb02cd60"
+    },
+    {
+      "path": "TracingInsights/2020/Eifel Grand Prix/Qualifying/HAM/17_tel.json",
+      "sha256": "088e25f1c51c0eb31994b528ebce032be3836d0c437e214c7c24e413b1f29f08"
+    },
+    {
+      "path": "TracingInsights/2020/Eifel Grand Prix/Qualifying/VER/8_tel.json",
+      "sha256": "a76e99b46efab378c695fcc14467f247a71f906c58bc002a5dca07e60a8c735e"
+    },
+    {
+      "path": "TracingInsights/2020/Eifel Grand Prix/Qualifying/VER/14_tel.json",
+      "sha256": "614bab9f759abab63c23aba77262002afb3f04f987b1fb688171462d67072eb0"
+    },
+    {
+      "path": "TracingInsights/2020/Eifel Grand Prix/Qualifying/LEC/17_tel.json",
+      "sha256": "d0dc3e03e38fedf99f0ab931df678e700de58693b67e9e341da88aa1487e026b"
+    },
+    {
+      "path": "TracingInsights/2020/Eifel Grand Prix/Qualifying/LEC/11_tel.json",
+      "sha256": "d8dfd814c19aa40468f6175e6db538754694b1867f18c3f623cf78a3ca4f6388"
+    },
+    {
+      "path": "TracingInsights/2020/Eifel Grand Prix/Qualifying/ALB/14_tel.json",
+      "sha256": "0666522cfb46ac80a55e7852c5dc8fb936424c37c143d1dbc2486e95467361c1"
+    },
+    {
+      "path": "TracingInsights/2020/Eifel Grand Prix/Qualifying/ALB/8_tel.json",
+      "sha256": "0d857bf8d4db2809e38bc74badc6d58558bf9178d029fe91d3c852dd85c59fc3"
+    },
+    {
+      "path": "TracingInsights/2020/Eifel Grand Prix/Qualifying/RIC/11_tel.json",
+      "sha256": "72f61afc77e9118f115a9cfa1f85cca2fcbfb1bb36583da9528863d425562f61"
+    },
+    {
+      "path": "TracingInsights/2020/Eifel Grand Prix/Qualifying/RIC/17_tel.json",
+      "sha256": "2a18028e460e21069197b6a20ab2630a64e382ec938e833c0b559fb399a50109"
+    },
+    {
+      "path": "TracingInsights/2020/Eifel Grand Prix/Qualifying/OCO/19_tel.json",
+      "sha256": "1eadee49bdf62bb8d0e20db0c7e847b6f8c1c75a4cc54a51212f90c6435a86fe"
+    },
+    {
+      "path": "TracingInsights/2020/Eifel Grand Prix/Qualifying/OCO/13_tel.json",
+      "sha256": "0008ea4f505e458249a1d7f95aa9f6249b95d1e65960b6a4543bdefa14d74698"
+    },
+    {
+      "path": "TracingInsights/2020/Eifel Grand Prix/Qualifying/NOR/11_tel.json",
+      "sha256": "972eb425dcf5fe02fe5c525152ef4e1b17eca18d3281d84c471231a57407b36d"
+    },
+    {
+      "path": "TracingInsights/2020/Eifel Grand Prix/Qualifying/NOR/8_tel.json",
+      "sha256": "acaa7f086c2bb77e8eb40845164e12274d3c6302986bbbf42091f68a979f9b0d"
+    },
+    {
+      "path": "TracingInsights/2020/Eifel Grand Prix/Qualifying/PER/13_tel.json",
+      "sha256": "7f8f3050ea780743344b8bfbff3f4c463447eee6713229091572ea369d63140b"
+    },
+    {
+      "path": "TracingInsights/2020/Eifel Grand Prix/Qualifying/PER/16_tel.json",
+      "sha256": "36967c8b4e8b00b59bc1d14a0acb89e0738c3fa6b696efd28a2e4835d2bbaf32"
+    },
+    {
+      "path": "TracingInsights/2020/Eifel Grand Prix/Qualifying/SAI/13_tel.json",
+      "sha256": "86587299df4edf37bfe45782b3d91328953eb9880b50ab356548bfbd812bfdfe"
+    },
+    {
+      "path": "TracingInsights/2020/Eifel Grand Prix/Qualifying/SAI/10_tel.json",
+      "sha256": "a38f622387bffa9f339cce3e5b02334c527c4b1f0edba70c342b3d7a7c07becb"
+    },
+    {
+      "path": "TracingInsights/2020/Eifel Grand Prix/Qualifying/VET/15_tel.json",
+      "sha256": "703e953e6270f4a63c620f36a00885ccb9a52b7ebaa3c538a0ca7afa8ecd9ff4"
+    },
+    {
+      "path": "TracingInsights/2020/Eifel Grand Prix/Qualifying/VET/7_tel.json",
+      "sha256": "d8b9ab9cab1edf2a3978168508b3baaa438494a044e213583af3e05e44fa3802"
+    },
+    {
+      "path": "TracingInsights/2020/Eifel Grand Prix/Qualifying/GAS/15_tel.json",
+      "sha256": "322e9df7d25b10490364d624f40c8847b6806fef8d9166598e3d071611b7ab65"
+    },
+    {
+      "path": "TracingInsights/2020/Eifel Grand Prix/Qualifying/GAS/7_tel.json",
+      "sha256": "0555cf9eeab80fb18ecae7d67de147e15fd6c3815d167bef178b772de4873d2a"
+    },
+    {
+      "path": "TracingInsights/2020/Eifel Grand Prix/Qualifying/KVY/15_tel.json",
+      "sha256": "355063cc365ef52fa6d825a15f5639360922f6616b248d8292fc6f0cb28eb1fe"
+    },
+    {
+      "path": "TracingInsights/2020/Eifel Grand Prix/Qualifying/KVY/7_tel.json",
+      "sha256": "a7152d0897149b8f7536d74649532ac6864c81f2dfab52023b10e5ce312f852e"
+    },
+    {
+      "path": "TracingInsights/2020/Eifel Grand Prix/Qualifying/GIO/13_tel.json",
+      "sha256": "6894e354c40d58627a79034d32a9ee3c51787dae4285e79d8589e001e2ec60d8"
+    },
+    {
+      "path": "TracingInsights/2020/Eifel Grand Prix/Qualifying/GIO/7_tel.json",
+      "sha256": "d60bdd7134c0ef8f4668aa1f557f6e68288b2b0f549d98534cc31054dfeaf509"
+    },
+    {
+      "path": "TracingInsights/2020/Eifel Grand Prix/Qualifying/MAG/15_tel.json",
+      "sha256": "7a97e9aae52b665e85ba22894b5cd46152ec22f16e5d254562836db838ca7022"
+    },
+    {
+      "path": "TracingInsights/2020/Eifel Grand Prix/Qualifying/MAG/7_tel.json",
+      "sha256": "8a2370c73e823654426208d8bc4da71c063369a9dde042c124da365ed7cce81a"
+    },
+    {
+      "path": "TracingInsights/2020/Eifel Grand Prix/Qualifying/GRO/7_tel.json",
+      "sha256": "bdc86be9ba8abbf9b71504d96958218457ddf56053f5a1e305de275b0fd2fb3f"
+    },
+    {
+      "path": "TracingInsights/2020/Eifel Grand Prix/Qualifying/GRO/9_tel.json",
+      "sha256": "80c845e25d37c75c71fe6663b131ba9ec92582f9d0ac625dcd200d8f72c9439e"
+    },
+    {
+      "path": "TracingInsights/2020/Eifel Grand Prix/Qualifying/RUS/8_tel.json",
+      "sha256": "2ea428a679f59ab196a5fa7c3fa0bc75453884c19f0b32b5a4f305d3078c4eb3"
+    },
+    {
+      "path": "TracingInsights/2020/Eifel Grand Prix/Qualifying/RUS/3_tel.json",
+      "sha256": "6bff6d015065043be2b6ddb704fdca9d0e3b820cfac246c8cb889a7e1471f026"
+    },
+    {
+      "path": "TracingInsights/2020/Eifel Grand Prix/Qualifying/LAT/8_tel.json",
+      "sha256": "21fc8c9d051184e22558c9a4604338edcf9fa19b18083842dba613668a479060"
+    },
+    {
+      "path": "TracingInsights/2020/Eifel Grand Prix/Qualifying/LAT/5_tel.json",
+      "sha256": "0f5a210722b3b2252749c35023d080e4ce426c33c436abf16709f7a425681e8c"
+    },
+    {
+      "path": "TracingInsights/2020/Eifel Grand Prix/Qualifying/RAI/7_tel.json",
+      "sha256": "49587cc8e0f63e94a243c3e77f71db7a116209e24da944ef2355da16a7bfab83"
+    },
+    {
+      "path": "TracingInsights/2020/Eifel Grand Prix/Qualifying/RAI/2_tel.json",
+      "sha256": "6cb2bf5c7c12d2a9ba5899d5f7fe7421a1c1a8ad3161359cf81e0bc3fcd762e6"
+    },
+    {
+      "path": "TracingInsights/2020/Eifel Grand Prix/Qualifying/HUL/9_tel.json",
+      "sha256": "275775f7151d3e46bf1f7a0240c781e51ba042fe0648bea38b051f585c062fd6"
+    },
+    {
+      "path": "TracingInsights/2020/Eifel Grand Prix/Qualifying/HUL/7_tel.json",
+      "sha256": "f5dab0964d62f538f21b4d457cf8b3880cd79b85f93f8c96f359e484056f9c53"
+    }
+  ],
+  "circuits": [
+    {
+      "official_gp": "Hockenheim",
+      "status": "diagnostic_extraction",
+      "laps": 38,
+      "drivers": 19,
+      "reference_length_m": 4574,
+      "median_valid_distance_m": 4419.493145598944,
+      "median_coverage_pct": 96.6220626497364,
+      "sample_count_median_per_lap": 445.0,
+      "double_count_check": "PASS",
+      "strong_braking_m_per_lap": 352.76421387002335,
+      "strong_braking_events_per_lap": 7.5,
+      "medium_braking_m_per_lap": 168.34978146367158,
+      "medium_braking_events_per_lap": 6.5,
+      "fast_corner_m_per_lap": 1550.5556348145656,
+      "fast_corner_events_per_lap": 25.0,
+      "slow_corner_m_per_lap": 289.64588266254805,
+      "slow_corner_events_per_lap": 10.0,
+      "accel_after_slow_corner_m_per_lap": 71.79158240646113,
+      "accel_after_slow_corner_events_per_lap": 2.0,
+      "accel_after_fast_corner_m_per_lap": 899.065119269252,
+      "accel_after_fast_corner_events_per_lap": 14.0,
+      "slow_corner_exit_opportunities_per_lap": 10.0,
+      "unclassified_valid_m_per_lap": 1091.5149684139046,
+      "selected_laps_count": 38,
+      "selected_laps_rejected_by_65pct_distance_gate": 0,
+      "source": "TracingInsights public FastF1-derived per-lap telemetry",
+      "source_repo": "TracingInsights/2019",
+      "source_commit": "71871ce0e4c1d24489a328a568f11ce3b8d386bb",
+      "source_session": {
+        "event": "German Grand Prix",
+        "session_type": "Qualifying",
+        "session_name": "Qualifying",
+        "date": "2019-07-27T15:00:00",
+        "circuit_short_name": "Hockenheim",
+        "driver_count": 20,
+        "weather_samples": 78
+      },
+      "weather_audit": {
+        "sector_complete_non_pit_laps_before_weather": 184,
+        "dry_laps_weather_matched": 184,
+        "wet_laps_excluded": 0,
+        "weather_unmatched_laps_excluded": 0,
+        "selected_dry_laps": 38
+      },
+      "quality_gate_v181": {
+        "method": "V181 raw-stream gate: >=200 samples and >=94% of timestamp span covered by gaps <=0.75s; no extra interpolation",
+        "selected_laps_checked": 38,
+        "valid_laps": 38,
+        "min_car_samples": 521,
+        "min_gps_samples": 521,
+        "min_car_coverage_pct": 100.0,
+        "min_gps_coverage_pct": 100.0,
+        "lap_checks": [
+          {
+            "driver_number": 44,
+            "lap_number": 15,
+            "car_samples": 521,
+            "gps_samples": 521,
+            "car_coverage_pct": 100.0,
+            "gps_coverage_pct": 100.0,
+            "car_max_gap_s": 0.3000001907348633,
+            "gps_max_gap_s": 0.3000001907348633
+          },
+          {
+            "driver_number": 44,
+            "lap_number": 18,
+            "car_samples": 539,
+            "gps_samples": 539,
+            "car_coverage_pct": 100.0,
+            "gps_coverage_pct": 100.0,
+            "car_max_gap_s": 0.2999999523162842,
+            "gps_max_gap_s": 0.2999999523162842
+          },
+          {
+            "driver_number": 33,
+            "lap_number": 13,
+            "car_samples": 530,
+            "gps_samples": 530,
+            "car_coverage_pct": 100.0,
+            "gps_coverage_pct": 100.0,
+            "car_max_gap_s": 0.3000001907348633,
+            "gps_max_gap_s": 0.3000001907348633
+          },
+          {
+            "driver_number": 33,
+            "lap_number": 16,
+            "car_samples": 542,
+            "gps_samples": 542,
+            "car_coverage_pct": 100.0,
+            "gps_coverage_pct": 100.0,
+            "car_max_gap_s": 0.2999999523162842,
+            "gps_max_gap_s": 0.2999999523162842
+          },
+          {
+            "driver_number": 77,
+            "lap_number": 18,
+            "car_samples": 541,
+            "gps_samples": 541,
+            "car_coverage_pct": 100.0,
+            "gps_coverage_pct": 100.0,
+            "car_max_gap_s": 0.2999999523162842,
+            "gps_max_gap_s": 0.2999999523162842
+          },
+          {
+            "driver_number": 77,
+            "lap_number": 15,
+            "car_samples": 526,
+            "gps_samples": 526,
+            "car_coverage_pct": 100.0,
+            "gps_coverage_pct": 100.0,
+            "car_max_gap_s": 0.3000004291534424,
+            "gps_max_gap_s": 0.3000004291534424
+          },
+          {
+            "driver_number": 10,
+            "lap_number": 14,
+            "car_samples": 542,
+            "gps_samples": 542,
+            "car_coverage_pct": 100.0,
+            "gps_coverage_pct": 100.0,
+            "car_max_gap_s": 0.2999999523162842,
+            "gps_max_gap_s": 0.2999999523162842
+          },
+          {
+            "driver_number": 10,
+            "lap_number": 8,
+            "car_samples": 546,
+            "gps_samples": 546,
+            "car_coverage_pct": 100.0,
+            "gps_coverage_pct": 100.0,
+            "car_max_gap_s": 0.2800002098083496,
+            "gps_max_gap_s": 0.2800002098083496
+          },
+          {
+            "driver_number": 7,
+            "lap_number": 14,
+            "car_samples": 545,
+            "gps_samples": 545,
+            "car_coverage_pct": 100.0,
+            "gps_coverage_pct": 100.0,
+            "car_max_gap_s": 0.2999999523162842,
+            "gps_max_gap_s": 0.2999999523162842
+          },
+          {
+            "driver_number": 7,
+            "lap_number": 17,
+            "car_samples": 544,
+            "gps_samples": 544,
+            "car_coverage_pct": 100.0,
+            "gps_coverage_pct": 100.0,
+            "car_max_gap_s": 0.27699995040893555,
+            "gps_max_gap_s": 0.27699995040893555
+          },
+          {
+            "driver_number": 8,
+            "lap_number": 10,
+            "car_samples": 548,
+            "gps_samples": 548,
+            "car_coverage_pct": 100.0,
+            "gps_coverage_pct": 100.0,
+            "car_max_gap_s": 0.2800002098083496,
+            "gps_max_gap_s": 0.2800002098083496
+          },
+          {
+            "driver_number": 8,
+            "lap_number": 19,
+            "car_samples": 545,
+            "gps_samples": 545,
+            "car_coverage_pct": 100.0,
+            "gps_coverage_pct": 100.0,
+            "car_max_gap_s": 0.2999999523162842,
+            "gps_max_gap_s": 0.2999999523162842
+          },
+          {
+            "driver_number": 55,
+            "lap_number": 11,
+            "car_samples": 546,
+            "gps_samples": 546,
+            "car_coverage_pct": 100.0,
+            "gps_coverage_pct": 100.0,
+            "car_max_gap_s": 0.2990000247955322,
+            "gps_max_gap_s": 0.2990000247955322
+          },
+          {
+            "driver_number": 55,
+            "lap_number": 20,
+            "car_samples": 547,
+            "gps_samples": 547,
+            "car_coverage_pct": 100.0,
+            "gps_coverage_pct": 100.0,
+            "car_max_gap_s": 0.2999999523162842,
+            "gps_max_gap_s": 0.2999999523162842
+          },
+          {
+            "driver_number": 11,
+            "lap_number": 11,
+            "car_samples": 547,
+            "gps_samples": 547,
+            "car_coverage_pct": 100.0,
+            "gps_coverage_pct": 100.0,
+            "car_max_gap_s": 0.2999999523162842,
+            "gps_max_gap_s": 0.2999999523162842
+          },
+          {
+            "driver_number": 11,
+            "lap_number": 8,
+            "car_samples": 549,
+            "gps_samples": 549,
+            "car_coverage_pct": 100.0,
+            "gps_coverage_pct": 100.0,
+            "car_max_gap_s": 0.2799999713897705,
+            "gps_max_gap_s": 0.2799999713897705
+          },
+          {
+            "driver_number": 27,
+            "lap_number": 11,
+            "car_samples": 546,
+            "gps_samples": 546,
+            "car_coverage_pct": 100.0,
+            "gps_coverage_pct": 100.0,
+            "car_max_gap_s": 0.2999999523162842,
+            "gps_max_gap_s": 0.2999999523162842
+          },
+          {
+            "driver_number": 27,
+            "lap_number": 8,
+            "car_samples": 549,
+            "gps_samples": 549,
+            "car_coverage_pct": 100.0,
+            "gps_coverage_pct": 100.0,
+            "car_max_gap_s": 0.2869997024536133,
+            "gps_max_gap_s": 0.2869997024536133
+          },
+          {
+            "driver_number": 16,
+            "lap_number": 2,
+            "car_samples": 543,
+            "gps_samples": 543,
+            "car_coverage_pct": 100.0,
+            "gps_coverage_pct": 100.0,
+            "car_max_gap_s": 0.2949998378753662,
+            "gps_max_gap_s": 0.2949998378753662
+          },
+          {
+            "driver_number": 16,
+            "lap_number": 8,
+            "car_samples": 544,
+            "gps_samples": 544,
+            "car_coverage_pct": 100.0,
+            "gps_coverage_pct": 100.0,
+            "car_max_gap_s": 0.2799999713897705,
+            "gps_max_gap_s": 0.2799999713897705
+          },
+          {
+            "driver_number": 99,
+            "lap_number": 14,
+            "car_samples": 547,
+            "gps_samples": 547,
+            "car_coverage_pct": 100.0,
+            "gps_coverage_pct": 100.0,
+            "car_max_gap_s": 0.2999999523162842,
+            "gps_max_gap_s": 0.2999999523162842
+          },
+          {
+            "driver_number": 99,
+            "lap_number": 11,
+            "car_samples": 550,
+            "gps_samples": 550,
+            "car_coverage_pct": 100.0,
+            "gps_coverage_pct": 100.0,
+            "car_max_gap_s": 0.2869997024536133,
+            "gps_max_gap_s": 0.2869997024536133
+          },
+          {
+            "driver_number": 20,
+            "lap_number": 8,
+            "car_samples": 549,
+            "gps_samples": 549,
+            "car_coverage_pct": 100.0,
+            "gps_coverage_pct": 100.0,
+            "car_max_gap_s": 0.2799999713897705,
+            "gps_max_gap_s": 0.2799999713897705
+          },
+          {
+            "driver_number": 20,
+            "lap_number": 5,
+            "car_samples": 549,
+            "gps_samples": 549,
+            "car_coverage_pct": 100.0,
+            "gps_coverage_pct": 100.0,
+            "car_max_gap_s": 0.29900026321411133,
+            "gps_max_gap_s": 0.29900026321411133
+          },
+          {
+            "driver_number": 3,
+            "lap_number": 11,
+            "car_samples": 546,
+            "gps_samples": 546,
+            "car_coverage_pct": 100.0,
+            "gps_coverage_pct": 100.0,
+            "car_max_gap_s": 0.2999999523162842,
+            "gps_max_gap_s": 0.2999999523162842
+          },
+          {
+            "driver_number": 3,
+            "lap_number": 2,
+            "car_samples": 549,
+            "gps_samples": 549,
+            "car_coverage_pct": 100.0,
+            "gps_coverage_pct": 100.0,
+            "car_max_gap_s": 0.2999999523162842,
+            "gps_max_gap_s": 0.2999999523162842
+          },
+          {
+            "driver_number": 26,
+            "lap_number": 11,
+            "car_samples": 550,
+            "gps_samples": 550,
+            "car_coverage_pct": 100.0,
+            "gps_coverage_pct": 100.0,
+            "car_max_gap_s": 0.2869997024536133,
+            "gps_max_gap_s": 0.2869997024536133
+          },
+          {
+            "driver_number": 26,
+            "lap_number": 2,
+            "car_samples": 551,
+            "gps_samples": 551,
+            "car_coverage_pct": 100.0,
+            "gps_coverage_pct": 100.0,
+            "car_max_gap_s": 0.28300023078918457,
+            "gps_max_gap_s": 0.28300023078918457
+          },
+          {
+            "driver_number": 18,
+            "lap_number": 5,
+            "car_samples": 550,
+            "gps_samples": 550,
+            "car_coverage_pct": 100.0,
+            "gps_coverage_pct": 100.0,
+            "car_max_gap_s": 0.2999999523162842,
+            "gps_max_gap_s": 0.2999999523162842
+          },
+          {
+            "driver_number": 18,
+            "lap_number": 2,
+            "car_samples": 551,
+            "gps_samples": 551,
+            "car_coverage_pct": 100.0,
+            "gps_coverage_pct": 100.0,
+            "car_max_gap_s": 0.3000004291534424,
+            "gps_max_gap_s": 0.3000004291534424
+          },
+          {
+            "driver_number": 4,
+            "lap_number": 7,
+            "car_samples": 551,
+            "gps_samples": 551,
+            "car_coverage_pct": 100.0,
+            "gps_coverage_pct": 100.0,
+            "car_max_gap_s": 0.2999999523162842,
+            "gps_max_gap_s": 0.2999999523162842
+          },
+          {
+            "driver_number": 4,
+            "lap_number": 4,
+            "car_samples": 555,
+            "gps_samples": 555,
+            "car_coverage_pct": 100.0,
+            "gps_coverage_pct": 100.0,
+            "car_max_gap_s": 0.2950000762939453,
+            "gps_max_gap_s": 0.2950000762939453
+          },
+          {
+            "driver_number": 23,
+            "lap_number": 5,
+            "car_samples": 551,
+            "gps_samples": 551,
+            "car_coverage_pct": 100.0,
+            "gps_coverage_pct": 100.0,
+            "car_max_gap_s": 0.2999999523162842,
+            "gps_max_gap_s": 0.2999999523162842
+          },
+          {
+            "driver_number": 23,
+            "lap_number": 8,
+            "car_samples": 554,
+            "gps_samples": 554,
+            "car_coverage_pct": 100.0,
+            "gps_coverage_pct": 100.0,
+            "car_max_gap_s": 0.3000001907348633,
+            "gps_max_gap_s": 0.3000001907348633
+          },
+          {
+            "driver_number": 63,
+            "lap_number": 10,
+            "car_samples": 560,
+            "gps_samples": 560,
+            "car_coverage_pct": 100.0,
+            "gps_coverage_pct": 100.0,
+            "car_max_gap_s": 0.3000001907348633,
+            "gps_max_gap_s": 0.3000001907348633
+          },
+          {
+            "driver_number": 63,
+            "lap_number": 7,
+            "car_samples": 563,
+            "gps_samples": 563,
+            "car_coverage_pct": 100.0,
+            "gps_coverage_pct": 100.0,
+            "car_max_gap_s": 0.2999999523162842,
+            "gps_max_gap_s": 0.2999999523162842
+          },
+          {
+            "driver_number": 88,
+            "lap_number": 10,
+            "car_samples": 561,
+            "gps_samples": 561,
+            "car_coverage_pct": 100.0,
+            "gps_coverage_pct": 100.0,
+            "car_max_gap_s": 0.3000001907348633,
+            "gps_max_gap_s": 0.3000001907348633
+          },
+          {
+            "driver_number": 88,
+            "lap_number": 7,
+            "car_samples": 562,
+            "gps_samples": 562,
+            "car_coverage_pct": 100.0,
+            "gps_coverage_pct": 100.0,
+            "car_max_gap_s": 0.2999999523162842,
+            "gps_max_gap_s": 0.2999999523162842
+          }
+        ]
+      },
+      "sampling_adapter": {
+        "minimum_sample_interval_s": 0.05,
+        "maximum_sample_interval_s": 0.4,
+        "reason": "FastF1-derived merged telemetry has a denser native sample cadence than the OpenF1 V174 streams; 50ms lower bound excludes duplicate/near-duplicate samples while preserving raw timestamps.",
+        "additional_interpolation": false,
+        "coordinate_unit": "decimetres; x/y path length divided by 10 reconciles with the source Distance channel"
+      },
+      "selected_laps": [
+        {
+          "driver_code": "HAM",
+          "driver_number": 44,
+          "lap_number": 15,
+          "lap_duration_s": 71.767,
+          "sample_count": 521,
+          "min_sample_interval_s": 0.0009999999999976694,
+          "median_sample_interval_s": 0.14000000000000057,
+          "max_sample_interval_s": 0.29999999999999716,
+          "xy_path_length_m": 4563.94747079917,
+          "distance_channel_m": 4582.98882452268,
+          "coordinate_path_ratio": 0.9958452105268895,
+          "source_file": "TracingInsights/2019/German Grand Prix/Qualifying/HAM/15_tel.json"
+        },
+        {
+          "driver_code": "HAM",
+          "driver_number": 44,
+          "lap_number": 18,
+          "lap_duration_s": 71.793,
+          "sample_count": 539,
+          "min_sample_interval_s": 0.0030000000000000027,
+          "median_sample_interval_s": 0.13600000000000279,
+          "max_sample_interval_s": 0.29999999999999716,
+          "xy_path_length_m": 4568.412241373831,
+          "distance_channel_m": 4578.172078908487,
+          "coordinate_path_ratio": 0.9978681802766614,
+          "source_file": "TracingInsights/2019/German Grand Prix/Qualifying/HAM/18_tel.json"
+        },
+        {
+          "driver_code": "VER",
+          "driver_number": 33,
+          "lap_number": 13,
+          "lap_duration_s": 72.113,
+          "sample_count": 530,
+          "min_sample_interval_s": 0.0009999999999976694,
+          "median_sample_interval_s": 0.13999999999999702,
+          "max_sample_interval_s": 0.29999999999999716,
+          "xy_path_length_m": 4565.6912939781405,
+          "distance_channel_m": 4577.094427552621,          "coordinate_path_ratio": 0.9975086523219103,
+          "source_file": "TracingInsights/2019/German Grand Prix/Qualifying/VER/13_tel.json"
+        },
+        {
+          "driver_code": "VER",
+          "driver_number": 33,
+          "lap_number": 16,
+          "lap_duration_s": 72.158,
+          "sample_count": 542,
+          "min_sample_interval_s": 0.002999999999996561,
+          "median_sample_interval_s": 0.13599999999999568,
+          "max_sample_interval_s": 0.29999999999999716,
+          "xy_path_length_m": 4562.658741030401,
+          "distance_channel_m": 4583.451797821747,
+          "coordinate_path_ratio": 0.9954634503189871,
+          "source_file": "TracingInsights/2019/German Grand Prix/Qualifying/VER/16_tel.json"
+        },
+        {
+          "driver_code": "BOT",
+          "driver_number": 77,
+          "lap_number": 18,
+          "lap_duration_s": 72.129,
+          "sample_count": 541,
+          "min_sample_interval_s": 0.0030000000000000027,
+          "median_sample_interval_s": 0.13600000000000279,
+          "max_sample_interval_s": 0.30000000000000426,
+          "xy_path_length_m": 4569.561736771997,
+          "distance_channel_m": 4574.975012700581,
+          "coordinate_path_ratio": 0.9988167638263474,
+          "source_file": "TracingInsights/2019/German Grand Prix/Qualifying/BOT/18_tel.json"
+        },
+        {
+          "driver_code": "BOT",
+          "driver_number": 77,
+          "lap_number": 15,
+          "lap_duration_s": 72.222,
+          "sample_count": 526,
+          "min_sample_interval_s": 0.000999999999990564,
+          "median_sample_interval_s": 0.14000000000000057,
+          "max_sample_interval_s": 0.30000000000000027,
+          "xy_path_length_m": 4565.859615681006,
+          "distance_channel_m": 4576.157257476089,
+          "coordinate_path_ratio": 0.9977497185486229,
+          "source_file": "TracingInsights/2019/German Grand Prix/Qualifying/BOT/15_tel.json"
+        },
+        {
+          "driver_code": "GAS",
+          "driver_number": 10,
+          "lap_number": 14,
+          "lap_duration_s": 72.18,
+          "sample_count": 542,
+          "min_sample_interval_s": 0.0029999999999992255,
+          "median_sample_interval_s": 0.13599999999999923,
+          "max_sample_interval_s": 0.3000000000000007,
+          "xy_path_length_m": 4567.798449475466,
+          "distance_channel_m": 4574.592803921782,
+          "coordinate_path_ratio": 0.998514763010056,
+          "source_file": "TracingInsights/2019/German Grand Prix/Qualifying/GAS/14_tel.json"
+        },
+        {
+          "driver_code": "GAS",
+          "driver_number": 10,
+          "lap_number": 8,
+          "lap_duration_s": 72.385,
+          "sample_count": 546,
+          "min_sample_interval_s": 0.006999999999990791,
+          "median_sample_interval_s": 0.13299999999999912,
+          "max_sample_interval_s": 0.28000000000000114,
+          "xy_path_length_m": 4567.253654209772,
+          "distance_channel_m": 4575.569465677566,
+          "coordinate_path_ratio": 0.9981825625137652,
+          "source_file": "TracingInsights/2019/German Grand Prix/Qualifying/GAS/8_tel.json"
+        },
+        {
+          "driver_code": "RAI",
+          "driver_number": 7,
+          "lap_number": 14,
+          "lap_duration_s": 72.519,
+          "sample_count": 545,
+          "min_sample_interval_s": 0.0030000000000001137,
+          "median_sample_interval_s": 0.13599999999999568,
+          "max_sample_interval_s": 0.29999999999999716,
+          "xy_path_length_m": 4568.457190203362,
+          "distance_channel_m": 4582.131600245304,
+          "coordinate_path_ratio": 0.9970157098846288,
+          "source_file": "TracingInsights/2019/German Grand Prix/Qualifying/RAI/14_tel.json"
+        },
+        {
+          "driver_code": "RAI",
+          "driver_number": 7,
+          "lap_number": 17,
+          "lap_duration_s": 72.538,
+          "sample_count": 544,
+          "min_sample_interval_s": 0.0019999999999997797,
+          "median_sample_interval_s": 0.13700000000000045,
+          "max_sample_interval_s": 0.277000000000001,
+          "xy_path_length_m": 4538.936937319606,
+          "distance_channel_m": 4586.727827816752,
+          "coordinate_path_ratio": 0.9895806133934277,
+          "source_file": "TracingInsights/2019/German Grand Prix/Qualifying/RAI/17_tel.json"
+        },
+        {
+          "driver_code": "GRO",
+          "driver_number": 8,
+          "lap_number": 10,
+          "lap_duration_s": 72.769,
+          "sample_count": 548,
+          "min_sample_interval_s": 0.006000000000000227,
+          "median_sample_interval_s": 0.13299999999999912,
+          "max_sample_interval_s": 0.28000000000000114,
+          "xy_path_length_m": 4563.83670095694,
+          "distance_channel_m": 4579.573279194748,
+          "coordinate_path_ratio": 0.9965637457294767,
+          "source_file": "TracingInsights/2019/German Grand Prix/Qualifying/GRO/10_tel.json"
+        },
+        {
+          "driver_code": "GRO",
+          "driver_number": 8,
+          "lap_number": 19,
+          "lap_duration_s": 72.851,
+          "sample_count": 545,
+          "min_sample_interval_s": 0.002000000000000668,
+          "median_sample_interval_s": 0.13700000000000045,
+          "max_sample_interval_s": 0.29999999999999716,
+          "xy_path_length_m": 4565.157188918681,
+          "distance_channel_m": 4581.904045839177,
+          "coordinate_path_ratio": 0.9963450005166075,
+          "source_file": "TracingInsights/2019/German Grand Prix/Qualifying/GRO/19_tel.json"
+        },
+        {
+          "driver_code": "SAI",
+          "driver_number": 55,
+          "lap_number": 11,
+          "lap_duration_s": 72.632,
+          "sample_count": 546,
+          "min_sample_interval_s": 0.006999999999997897,
+          "median_sample_interval_s": 0.13200000000000056,
+          "max_sample_interval_s": 0.29899999999999993,
+          "xy_path_length_m": 4569.159304865493,
+          "distance_channel_m": 4567.46613018831,
+          "coordinate_path_ratio": 1.000370703280314,
+          "source_file": "TracingInsights/2019/German Grand Prix/Qualifying/SAI/11_tel.json"
+        },
+        {
+          "driver_code": "SAI",
+          "driver_number": 55,
+          "lap_number": 20,
+          "lap_duration_s": 72.897,
+          "sample_count": 547,
+          "min_sample_interval_s": 0.002000000000000224,
+          "median_sample_interval_s": 0.13700000000000045,
+          "max_sample_interval_s": 0.29999999999999716,
+          "xy_path_length_m": 4565.3510652769355,
+          "distance_channel_m": 4571.538680887555,
+          "coordinate_path_ratio": 0.9986464916863794,
+          "source_file": "TracingInsights/2019/German Grand Prix/Qualifying/SAI/20_tel.json"
+        },
+        {
+          "driver_code": "PER",
+          "driver_number": 11,
+          "lap_number": 11,
+          "lap_duration_s": 72.776,
+          "sample_count": 547,
+          "min_sample_interval_s": 0.0030000000000001137,
+          "median_sample_interval_s": 0.13599999999999746,
+          "max_sample_interval_s": 0.3000000000000007,
+          "xy_path_length_m": 4435.273745581205,
+          "distance_channel_m": 4571.609987919853,
+          "coordinate_path_ratio": 0.9701776304849044,
+          "source_file": "TracingInsights/2019/German Grand Prix/Qualifying/PER/11_tel.json"
+        },
+        {
+          "driver_code": "PER",
+          "driver_number": 11,
+          "lap_number": 8,
+          "lap_duration_s": 73.032,
+          "sample_count": 549,
+          "min_sample_interval_s": 0.006000000000000227,
+          "median_sample_interval_s": 0.13200000000000078,
+          "max_sample_interval_s": 0.2799999999999976,
+          "xy_path_length_m": 4565.454666115037,
+          "distance_channel_m": 4584.073077166279,
+          "coordinate_path_ratio": 0.9959384567527987,
+          "source_file": "TracingInsights/2019/German Grand Prix/Qualifying/PER/8_tel.json"
+        },
+        {
+          "driver_code": "HUL",
+          "driver_number": 27,
+          "lap_number": 11,
+          "lap_duration_s": 72.766,
+          "sample_count": 546,
+          "min_sample_interval_s": 0.0030000000000001137,
+          "median_sample_interval_s": 0.13599999999999568,
+          "max_sample_interval_s": 0.29999999999999716,
+          "xy_path_length_m": 4564.598624878221,
+          "distance_channel_m": 4578.308977763536,
+          "coordinate_path_ratio": 0.9970053674944385,
+          "source_file": "TracingInsights/2019/German Grand Prix/Qualifying/HUL/11_tel.json"
+        },
+        {
+          "driver_code": "HUL",
+          "driver_number": 27,
+          "lap_number": 8,
+          "lap_duration_s": 73.061,
+          "sample_count": 549,
+          "min_sample_interval_s": 0.006999999999990791,
+          "median_sample_interval_s": 0.13299999999999557,
+          "max_sample_interval_s": 0.28699999999999903,
+          "xy_path_length_m": 4570.761082646381,
+          "distance_channel_m": 4579.328983862095,
+          "coordinate_path_ratio": 0.9981290050909406,
+          "source_file": "TracingInsights/2019/German Grand Prix/Qualifying/HUL/8_tel.json"
+        },
+        {
+          "driver_code": "LEC",
+          "driver_number": 16,
+          "lap_number": 2,
+          "lap_duration_s": 72.229,
+          "sample_count": 543,
+          "min_sample_interval_s": 0.0030000000000001137,
+          "median_sample_interval_s": 0.14000000000000057,
+          "max_sample_interval_s": 0.2950000000000017,
+          "xy_path_length_m": 4359.894798179761,
+          "distance_channel_m": 4579.213722829503,
+          "coordinate_path_ratio": 0.9521055495714612,
+          "source_file": "TracingInsights/2019/German Grand Prix/Qualifying/LEC/2_tel.json"
+        },
+        {
+          "driver_code": "LEC",
+          "driver_number": 16,
+          "lap_number": 8,
+          "lap_duration_s": 72.344,
+          "sample_count": 544,
+          "min_sample_interval_s": 0.006000000000000227,
+          "median_sample_interval_s": 0.13199999999999967,
+          "max_sample_interval_s": 0.28000000000000025,
+          "xy_path_length_m": 4569.272959969608,
+          "distance_channel_m": 4577.5292636951945,
+          "coordinate_path_ratio": 0.9981963405911857,
+          "source_file": "TracingInsights/2019/German Grand Prix/Qualifying/LEC/8_tel.json"
+        },
+        {
+          "driver_code": "GIO",
+          "driver_number": 99,
+          "lap_number": 14,
+          "lap_duration_s": 72.786,
+          "sample_count": 547,
+          "min_sample_interval_s": 0.0029999999999930083,
+          "median_sample_interval_s": 0.13599999999999568,
+          "max_sample_interval_s": 0.30000000000000426,
+          "xy_path_length_m": 4562.6890692727875,
+          "distance_channel_m": 4579.234602729833,
+          "coordinate_path_ratio": 0.9963868342872886,
+          "source_file": "TracingInsights/2019/German Grand Prix/Qualifying/GIO/14_tel.json"
+        },
+        {
+          "driver_code": "GIO",
+          "driver_number": 99,
+          "lap_number": 11,
+          "lap_duration_s": 73.023,
+          "sample_count": 550,
+          "min_sample_interval_s": 0.006999999999997897,
+          "median_sample_interval_s": 0.13299999999999912,
+          "max_sample_interval_s": 0.2869999999999999,
+          "xy_path_length_m": 4560.8719681969405,
+          "distance_channel_m": 4589.146390681826,
+          "coordinate_path_ratio": 0.9938388493027165,
+          "source_file": "TracingInsights/2019/German Grand Prix/Qualifying/GIO/11_tel.json"
+        },
+        {
+          "driver_code": "MAG",
+          "driver_number": 20,
+          "lap_number": 8,
+          "lap_duration_s": 72.789,
+          "sample_count": 549,
+          "min_sample_interval_s": 0.006999999999990791,
+          "median_sample_interval_s": 0.13299999999999557,
+          "max_sample_interval_s": 0.28000000000000114,
+          "xy_path_length_m": 4563.424273412647,
+          "distance_channel_m": 4584.166484297522,
+          "coordinate_path_ratio": 0.9954752492179495,
+          "source_file": "TracingInsights/2019/German Grand Prix/Qualifying/MAG/8_tel.json"
+        },
+        {
+          "driver_code": "MAG",
+          "driver_number": 20,
+          "lap_number": 5,
+          "lap_duration_s": 73.103,
+          "sample_count": 549,
+          "min_sample_interval_s": 0.007999999999995566,
+          "median_sample_interval_s": 0.1319999999999979,
+          "max_sample_interval_s": 0.2989999999999995,
+          "xy_path_length_m": 4566.837496027989,
+          "distance_channel_m": 4581.715511743858,
+          "coordinate_path_ratio": 0.9967527412652022,
+          "source_file": "TracingInsights/2019/German Grand Prix/Qualifying/MAG/5_tel.json"
+        },
+        {
+          "driver_code": "RIC",
+          "driver_number": 3,
+          "lap_number": 11,
+          "lap_duration_s": 72.799,
+          "sample_count": 546,
+          "min_sample_interval_s": 0.003,
+          "median_sample_interval_s": 0.13599999999999568,
+          "max_sample_interval_s": 0.29999999999999716,
+          "xy_path_length_m": 4570.995048415493,
+          "distance_channel_m": 4573.5846007542705,
+          "coordinate_path_ratio": 0.9994338024624383,
+          "source_file": "TracingInsights/2019/German Grand Prix/Qualifying/RIC/11_tel.json"
+        },
+        {
+          "driver_code": "RIC",
+          "driver_number": 3,
+          "lap_number": 2,
+          "lap_duration_s": 73.131,
+          "sample_count": 549,
+          "min_sample_interval_s": 0.004000000000001336,
+          "median_sample_interval_s": 0.134999999999998,
+          "max_sample_interval_s": 0.30000000000000426,
+          "xy_path_length_m": 4265.228135500812,
+          "distance_channel_m": 4587.152777968215,
+          "coordinate_path_ratio": 0.9298203792091719,
+          "source_file": "TracingInsights/2019/German Grand Prix/Qualifying/RIC/2_tel.json"
+        },
+        {
+          "driver_code": "KVY",
+          "driver_number": 26,
+          "lap_number": 11,
+          "lap_duration_s": 73.135,
+          "sample_count": 550,
+          "min_sample_interval_s": 0.006999999999990791,
+          "median_sample_interval_s": 0.13299999999999557,
+          "max_sample_interval_s": 0.28699999999999903,
+          "xy_path_length_m": 4565.2439579950615,
+          "distance_channel_m": 4577.625310526408,
+          "coordinate_path_ratio": 0.9972952455276594,
+          "source_file": "TracingInsights/2019/German Grand Prix/Qualifying/KVY/11_tel.json"
+        },
+        {
+          "driver_code": "KVY",
+          "driver_number": 26,
+          "lap_number": 2,
+          "lap_duration_s": 73.278,
+          "sample_count": 551,
+          "min_sample_interval_s": 0.0020000000000000018,
+          "median_sample_interval_s": 0.13600000000000279,
+          "max_sample_interval_s": 0.28300000000000125,
+          "xy_path_length_m": 4565.650451302079,
+          "distance_channel_m": 4578.06801145716,
+          "coordinate_path_ratio": 0.9972875981475146,
+          "source_file": "TracingInsights/2019/German Grand Prix/Qualifying/KVY/2_tel.json"
+        },
+        {
+          "driver_code": "STR",
+          "driver_number": 18,
+          "lap_number": 5,
+          "lap_duration_s": 73.256,
+          "sample_count": 550,
+          "min_sample_interval_s": 0.004000000000000448,
+          "median_sample_interval_s": 0.12600000000000122,
+          "max_sample_interval_s": 0.3000000000000007,
+          "xy_path_length_m": 4567.115285356851,
+          "distance_channel_m": 4586.7443800699275,
+          "coordinate_path_ratio": 0.9957204733714031,
+          "source_file": "TracingInsights/2019/German Grand Prix/Qualifying/STR/5_tel.json"
+        },
+        {
+          "driver_code": "STR",
+          "driver_number": 18,
+          "lap_number": 2,
+          "lap_duration_s": 73.393,
+          "sample_count": 551,
+          "min_sample_interval_s": 0.001999999999995339,
+          "median_sample_interval_s": 0.13700000000000023,
+          "max_sample_interval_s": 0.29999999999999716,
+          "xy_path_length_m": 4566.717829487236,
+          "distance_channel_m": 4572.561487860375,
+          "coordinate_path_ratio": 0.9987220164477496,
+          "source_file": "TracingInsights/2019/German Grand Prix/Qualifying/STR/2_tel.json"
+        },
+        {
+          "driver_code": "NOR",
+          "driver_number": 4,
+          "lap_number": 7,
+          "lap_duration_s": 73.333,
+          "sample_count": 551,
+          "min_sample_interval_s": 0.006000000000000227,
+          "median_sample_interval_s": 0.1330000000000009,
+          "max_sample_interval_s": 0.29999999999999893,
+          "xy_path_length_m": 4562.901501955608,
+          "distance_channel_m": 4563.640921844901,
+          "coordinate_path_ratio": 0.9998379758833011,
+          "source_file": "TracingInsights/2019/German Grand Prix/Qualifying/NOR/7_tel.json"
+        },
+        {
+          "driver_code": "NOR",
+          "driver_number": 4,
+          "lap_number": 4,
+          "lap_duration_s": 73.581,
+          "sample_count": 555,
+          "min_sample_interval_s": 0.0030000000000001137,
+          "median_sample_interval_s": 0.13549999999999862,
+          "max_sample_interval_s": 0.2950000000000017,
+          "xy_path_length_m": 4562.652894991302,
+          "distance_channel_m": 4569.360282537787,
+          "coordinate_path_ratio": 0.9985320948378447,
+          "source_file": "TracingInsights/2019/German Grand Prix/Qualifying/NOR/4_tel.json"
+        },
+        {
+          "driver_code": "ALB",
+          "driver_number": 23,
+          "lap_number": 5,
+          "lap_duration_s": 73.461,
+          "sample_count": 551,
+          "min_sample_interval_s": 0.003999999999997783,
+          "median_sample_interval_s": 0.12600000000000477,
+          "max_sample_interval_s": 0.3000000000000007,
+          "xy_path_length_m": 4237.344119895928,
+          "distance_channel_m": 4574.768488018119,
+          "coordinate_path_ratio": 0.9262423073416838,
+          "source_file": "TracingInsights/2019/German Grand Prix/Qualifying/ALB/5_tel.json"
+        },
+        {
+          "driver_code": "ALB",
+          "driver_number": 23,
+          "lap_number": 8,
+          "lap_duration_s": 73.958,
+          "sample_count": 554,
+          "min_sample_interval_s": 0.007999999999995566,
+          "median_sample_interval_s": 0.13100000000000023,
+          "max_sample_interval_s": 0.29999999999999716,
+          "xy_path_length_m": 4561.338613151384,
+          "distance_channel_m": 4574.451099938817,
+          "coordinate_path_ratio": 0.9971335387566811,
+          "source_file": "TracingInsights/2019/German Grand Prix/Qualifying/ALB/8_tel.json"
+        },
+        {
+          "driver_code": "RUS",
+          "driver_number": 63,
+          "lap_number": 10,
+          "lap_duration_s": 74.721,
+          "sample_count": 560,
+          "min_sample_interval_s": 0.007999999999995566,
+          "median_sample_interval_s": 0.13100000000000023,
+          "max_sample_interval_s": 0.30000000000000426,
+          "xy_path_length_m": 4562.91125178868,
+          "distance_channel_m": 4578.134952881043,
+          "coordinate_path_ratio": 0.9966746936800578,
+          "source_file": "TracingInsights/2019/German Grand Prix/Qualifying/RUS/10_tel.json"
+        },
+        {
+          "driver_code": "RUS",
+          "driver_number": 63,
+          "lap_number": 7,
+          "lap_duration_s": 74.977,
+          "sample_count": 563,
+          "min_sample_interval_s": 0.004999999999999005,
+          "median_sample_interval_s": 0.13400000000000034,
+          "max_sample_interval_s": 0.3000000000000007,
+          "xy_path_length_m": 4569.305619476008,
+          "distance_channel_m": 4568.051464553653,
+          "coordinate_path_ratio": 1.0002745492103333,
+          "source_file": "TracingInsights/2019/German Grand Prix/Qualifying/RUS/7_tel.json"
+        },
+        {
+          "driver_code": "KUB",
+          "driver_number": 88,
+          "lap_number": 10,
+          "lap_duration_s": 74.839,
+          "sample_count": 561,
+          "min_sample_interval_s": 0.002,
+          "median_sample_interval_s": 0.1319999999999979,
+          "max_sample_interval_s": 0.29999999999999716,
+          "xy_path_length_m": 4062.0212195305476,
+          "distance_channel_m": 4565.688298124548,
+          "coordinate_path_ratio": 0.8896843048175469,
+          "source_file": "TracingInsights/2019/German Grand Prix/Qualifying/KUB/10_tel.json"
+        },
+        {
+          "driver_code": "KUB",
+          "driver_number": 88,
+          "lap_number": 7,
+          "lap_duration_s": 74.915,
+          "sample_count": 562,
+          "min_sample_interval_s": 0.0049999999999954525,
+          "median_sample_interval_s": 0.13400000000000034,
+          "max_sample_interval_s": 0.3000000000000007,
+          "xy_path_length_m": 4564.877585093736,
+          "distance_channel_m": 4571.220310555239,
+          "coordinate_path_ratio": 0.9986124655932997,
+          "source_file": "TracingInsights/2019/German Grand Prix/Qualifying/KUB/7_tel.json"
+        }
+      ],
+      "selected_driver_count": 19
+    },
+    {
+      "official_gp": "Nürburgring",
+      "status": "diagnostic_extraction",
+      "laps": 40,
+      "drivers": 20,
+      "reference_length_m": 5148,
+      "median_valid_distance_m": 4874.036315559833,
+      "median_coverage_pct": 94.67825010799986,
+      "sample_count_median_per_lap": 587.25,
+      "double_count_check": "PASS",
+      "strong_braking_m_per_lap": 434.41893557254474,
+      "strong_braking_events_per_lap": 7.0,
+      "medium_braking_m_per_lap": 241.69875991417578,
+      "medium_braking_events_per_lap": 5.5,
+      "fast_corner_m_per_lap": 1363.5084435268823,
+      "fast_corner_events_per_lap": 16.0,
+      "slow_corner_m_per_lap": 543.1458496920479,
+      "slow_corner_events_per_lap": 9.75,
+      "accel_after_slow_corner_m_per_lap": 0.0,
+      "accel_after_slow_corner_events_per_lap": 0.0,
+      "accel_after_fast_corner_m_per_lap": 1354.8668972776154,
+      "accel_after_fast_corner_events_per_lap": 13.5,
+      "slow_corner_exit_opportunities_per_lap": 9.75,
+      "unclassified_valid_m_per_lap": 948.1027443418639,
+      "selected_laps_count": 40,
+      "selected_laps_rejected_by_65pct_distance_gate": 0,
+      "source": "TracingInsights public FastF1-derived per-lap telemetry",
+      "source_repo": "TracingInsights/2020",
+      "source_commit": "3b0db1211fbd7dbadc87a8c680a2ac070a02224a",
+      "source_session": {
+        "event": "Eifel Grand Prix",
+        "session_type": "Qualifying",
+        "session_name": "Qualifying",
+        "date": "2020-10-10T15:00:00",
+        "circuit_short_name": "Nürburgring",
+        "driver_count": 20,
+        "weather_samples": 75
+      },
+      "weather_audit": {
+        "sector_complete_non_pit_laps_before_weather": 216,
+        "dry_laps_weather_matched": 216,
+        "wet_laps_excluded": 0,
+        "weather_unmatched_laps_excluded": 0,
+        "selected_dry_laps": 40
+      },
+      "quality_gate_v181": {
+        "method": "V181 raw-stream gate: >=200 samples and >=94% of timestamp span covered by gaps <=0.75s; no extra interpolation",
+        "selected_laps_checked": 40,
+        "valid_laps": 40,
+        "min_car_samples": 741,
+        "min_gps_samples": 741,
+        "min_car_coverage_pct": 100.0,
+        "min_gps_coverage_pct": 100.0,
+        "lap_checks": [
+          {
+            "driver_number": 77,
+            "lap_number": 18,
+            "car_samples": 743,
+            "gps_samples": 743,
+            "car_coverage_pct": 100.0,
+            "gps_coverage_pct": 100.0,
+            "car_max_gap_s": 0.2200000286102295,
+            "gps_max_gap_s": 0.2200000286102295
+          },
+          {
+            "driver_number": 77,
+            "lap_number": 15,
+            "car_samples": 751,
+            "gps_samples": 751,
+            "car_coverage_pct": 100.0,
+            "gps_coverage_pct": 100.0,
+            "car_max_gap_s": 0.2200000286102295,
+            "gps_max_gap_s": 0.2200000286102295
+          },
+          {
+            "driver_number": 44,
+            "lap_number": 11,
+            "car_samples": 741,
+            "gps_samples": 741,
+            "car_coverage_pct": 100.0,
+            "gps_coverage_pct": 100.0,
+            "car_max_gap_s": 0.2200000286102295,
+            "gps_max_gap_s": 0.2200000286102295
+          },
+          {
+            "driver_number": 44,
+            "lap_number": 17,
+            "car_samples": 744,
+            "gps_samples": 744,
+            "car_coverage_pct": 100.0,
+            "gps_coverage_pct": 100.0,
+            "car_max_gap_s": 0.2200000286102295,
+            "gps_max_gap_s": 0.2200000286102295
+          },
+          {
+            "driver_number": 33,
+            "lap_number": 8,
+            "car_samples": 747,
+            "gps_samples": 747,
+            "car_coverage_pct": 100.0,
+            "gps_coverage_pct": 100.0,
+            "car_max_gap_s": 0.2200000286102295,
+            "gps_max_gap_s": 0.2200000286102295
+          },
+          {
+            "driver_number": 33,
+            "lap_number": 14,
+            "car_samples": 745,
+            "gps_samples": 745,
+            "car_coverage_pct": 100.0,
+            "gps_coverage_pct": 100.0,
+            "car_max_gap_s": 0.2200000286102295,
+            "gps_max_gap_s": 0.2200000286102295
+          },
+          {
+            "driver_number": 16,
+            "lap_number": 17,
+            "car_samples": 750,
+            "gps_samples": 750,
+            "car_coverage_pct": 100.0,
+            "gps_coverage_pct": 100.0,
+            "car_max_gap_s": 0.2200000286102295,
+            "gps_max_gap_s": 0.2200000286102295
+          },
+          {
+            "driver_number": 16,
+            "lap_number": 11,
+            "car_samples": 754,
+            "gps_samples": 754,
+            "car_coverage_pct": 100.0,
+            "gps_coverage_pct": 100.0,
+            "car_max_gap_s": 0.2200000286102295,
+            "gps_max_gap_s": 0.2200000286102295
+          },
+          {
+            "driver_number": 23,
+            "lap_number": 14,
+            "car_samples": 749,
+            "gps_samples": 749,
+            "car_coverage_pct": 100.0,
+            "gps_coverage_pct": 100.0,
+            "car_max_gap_s": 0.2200000286102295,
+            "gps_max_gap_s": 0.2200000286102295
+          },
+          {
+            "driver_number": 23,
+            "lap_number": 8,
+            "car_samples": 753,
+            "gps_samples": 753,
+            "car_coverage_pct": 100.0,
+            "gps_coverage_pct": 100.0,
+            "car_max_gap_s": 0.2200000286102295,
+            "gps_max_gap_s": 0.2200000286102295
+          },
+          {
+            "driver_number": 3,
+            "lap_number": 11,
+            "car_samples": 750,
+            "gps_samples": 750,
+            "car_coverage_pct": 100.0,
+            "gps_coverage_pct": 100.0,
+            "car_max_gap_s": 0.2200000286102295,
+            "gps_max_gap_s": 0.2200000286102295
+          },
+          {
+            "driver_number": 3,
+            "lap_number": 17,
+            "car_samples": 750,
+            "gps_samples": 750,
+            "car_coverage_pct": 100.0,
+            "gps_coverage_pct": 100.0,
+            "car_max_gap_s": 0.2200000286102295,
+            "gps_max_gap_s": 0.2200000286102295
+          },
+          {
+            "driver_number": 31,
+            "lap_number": 19,
+            "car_samples": 751,
+            "gps_samples": 751,
+            "car_coverage_pct": 100.0,
+            "gps_coverage_pct": 100.0,
+            "car_max_gap_s": 0.2200000286102295,
+            "gps_max_gap_s": 0.2200000286102295
+          },
+          {
+            "driver_number": 31,
+            "lap_number": 13,
+            "car_samples": 753,
+            "gps_samples": 753,
+            "car_coverage_pct": 100.0,
+            "gps_coverage_pct": 100.0,
+            "car_max_gap_s": 0.2200000286102295,
+            "gps_max_gap_s": 0.2200000286102295
+          },
+          {
+            "driver_number": 4,
+            "lap_number": 11,
+            "car_samples": 751,
+            "gps_samples": 751,
+            "car_coverage_pct": 100.0,
+            "gps_coverage_pct": 100.0,
+            "car_max_gap_s": 0.2200000286102295,
+            "gps_max_gap_s": 0.2200000286102295
+          },
+          {
+            "driver_number": 4,
+            "lap_number": 8,
+            "car_samples": 754,
+            "gps_samples": 754,
+            "car_coverage_pct": 100.0,
+            "gps_coverage_pct": 100.0,
+            "car_max_gap_s": 0.2200000286102295,
+            "gps_max_gap_s": 0.2200000286102295
+          },
+          {
+            "driver_number": 11,
+            "lap_number": 13,
+            "car_samples": 752,
+            "gps_samples": 752,
+            "car_coverage_pct": 100.0,
+            "gps_coverage_pct": 100.0,
+            "car_max_gap_s": 0.2200000286102295,
+            "gps_max_gap_s": 0.2200000286102295
+          },
+          {
+            "driver_number": 11,
+            "lap_number": 16,
+            "car_samples": 752,
+            "gps_samples": 752,
+            "car_coverage_pct": 100.0,
+            "gps_coverage_pct": 100.0,
+            "car_max_gap_s": 0.2200000286102295,
+            "gps_max_gap_s": 0.2200000286102295
+          },
+          {
+            "driver_number": 55,
+            "lap_number": 13,
+            "car_samples": 752,
+            "gps_samples": 752,
+            "car_coverage_pct": 100.0,
+            "gps_coverage_pct": 100.0,
+            "car_max_gap_s": 0.2200000286102295,
+            "gps_max_gap_s": 0.2200000286102295
+          },
+          {
+            "driver_number": 55,
+            "lap_number": 10,
+            "car_samples": 756,
+            "gps_samples": 756,
+            "car_coverage_pct": 100.0,
+            "gps_coverage_pct": 100.0,
+            "car_max_gap_s": 0.2200000286102295,
+            "gps_max_gap_s": 0.2200000286102295
+          },
+          {
+            "driver_number": 5,
+            "lap_number": 15,
+            "car_samples": 757,
+            "gps_samples": 757,
+            "car_coverage_pct": 100.0,
+            "gps_coverage_pct": 100.0,
+            "car_max_gap_s": 0.2200000286102295,
+            "gps_max_gap_s": 0.2200000286102295
+          },
+          {
+            "driver_number": 5,
+            "lap_number": 7,
+            "car_samples": 758,
+            "gps_samples": 758,
+            "car_coverage_pct": 100.0,
+            "gps_coverage_pct": 100.0,
+            "car_max_gap_s": 0.2200000286102295,
+            "gps_max_gap_s": 0.2200000286102295
+          },
+          {
+            "driver_number": 10,
+            "lap_number": 15,
+            "car_samples": 755,
+            "gps_samples": 755,
+            "car_coverage_pct": 100.0,
+            "gps_coverage_pct": 100.0,
+            "car_max_gap_s": 0.2200000286102295,
+            "gps_max_gap_s": 0.2200000286102295
+          },
+          {
+            "driver_number": 10,
+            "lap_number": 7,
+            "car_samples": 758,
+            "gps_samples": 758,
+            "car_coverage_pct": 100.0,
+            "gps_coverage_pct": 100.0,
+            "car_max_gap_s": 0.2200000286102295,
+            "gps_max_gap_s": 0.2200000286102295
+          },
+          {
+            "driver_number": 26,
+            "lap_number": 15,
+            "car_samples": 758,
+            "gps_samples": 758,
+            "car_coverage_pct": 100.0,
+            "gps_coverage_pct": 100.0,
+            "car_max_gap_s": 0.2200000286102295,
+            "gps_max_gap_s": 0.2200000286102295
+          },
+          {
+            "driver_number": 26,
+            "lap_number": 7,
+            "car_samples": 759,
+            "gps_samples": 759,
+            "car_coverage_pct": 100.0,
+            "gps_coverage_pct": 100.0,
+            "car_max_gap_s": 0.2200000286102295,
+            "gps_max_gap_s": 0.2200000286102295
+          },
+          {
+            "driver_number": 99,
+            "lap_number": 13,
+            "car_samples": 759,
+            "gps_samples": 759,
+            "car_coverage_pct": 100.0,
+            "gps_coverage_pct": 100.0,
+            "car_max_gap_s": 0.2200000286102295,
+            "gps_max_gap_s": 0.2200000286102295
+          },
+          {
+            "driver_number": 99,
+            "lap_number": 7,
+            "car_samples": 761,
+            "gps_samples": 761,
+            "car_coverage_pct": 100.0,
+            "gps_coverage_pct": 100.0,
+            "car_max_gap_s": 0.2200000286102295,
+            "gps_max_gap_s": 0.2200000286102295
+          },
+          {
+            "driver_number": 20,
+            "lap_number": 15,
+            "car_samples": 760,
+            "gps_samples": 760,
+            "car_coverage_pct": 100.0,
+            "gps_coverage_pct": 100.0,
+            "car_max_gap_s": 0.2200000286102295,
+            "gps_max_gap_s": 0.2200000286102295
+          },
+          {
+            "driver_number": 20,
+            "lap_number": 7,
+            "car_samples": 758,
+            "gps_samples": 758,
+            "car_coverage_pct": 100.0,
+            "gps_coverage_pct": 100.0,
+            "car_max_gap_s": 0.2200000286102295,
+            "gps_max_gap_s": 0.2200000286102295
+          },
+          {
+            "driver_number": 8,
+            "lap_number": 7,
+            "car_samples": 758,
+            "gps_samples": 758,
+            "car_coverage_pct": 100.0,
+            "gps_coverage_pct": 100.0,
+            "car_max_gap_s": 0.2200000286102295,
+            "gps_max_gap_s": 0.2200000286102295
+          },
+          {
+            "driver_number": 8,
+            "lap_number": 9,
+            "car_samples": 761,
+            "gps_samples": 761,
+            "car_coverage_pct": 100.0,
+            "gps_coverage_pct": 100.0,
+            "car_max_gap_s": 0.2200000286102295,
+            "gps_max_gap_s": 0.2200000286102295
+          },
+          {
+            "driver_number": 63,
+            "lap_number": 8,
+            "car_samples": 761,
+            "gps_samples": 761,
+            "car_coverage_pct": 100.0,
+            "gps_coverage_pct": 100.0,
+            "car_max_gap_s": 0.2200000286102295,
+            "gps_max_gap_s": 0.2200000286102295
+          },
+          {
+            "driver_number": 63,
+            "lap_number": 3,
+            "car_samples": 764,
+            "gps_samples": 764,
+            "car_coverage_pct": 100.0,
+            "gps_coverage_pct": 100.0,
+            "car_max_gap_s": 0.2200000286102295,
+            "gps_max_gap_s": 0.2200000286102295
+          },
+          {
+            "driver_number": 6,
+            "lap_number": 8,
+            "car_samples": 764,
+            "gps_samples": 764,
+            "car_coverage_pct": 100.0,
+            "gps_coverage_pct": 100.0,
+            "car_max_gap_s": 0.2200000286102295,
+            "gps_max_gap_s": 0.2200000286102295
+          },
+          {
+            "driver_number": 6,
+            "lap_number": 5,
+            "car_samples": 761,
+            "gps_samples": 761,
+            "car_coverage_pct": 100.0,
+            "gps_coverage_pct": 100.0,
+            "car_max_gap_s": 0.23000025749206543,
+            "gps_max_gap_s": 0.23000025749206543
+          },
+          {
+            "driver_number": 7,
+            "lap_number": 7,
+            "car_samples": 763,
+            "gps_samples": 763,
+            "car_coverage_pct": 100.0,
+            "gps_coverage_pct": 100.0,
+            "car_max_gap_s": 0.2200000286102295,
+            "gps_max_gap_s": 0.2200000286102295
+          },
+          {
+            "driver_number": 7,
+            "lap_number": 2,
+            "car_samples": 768,
+            "gps_samples": 768,
+            "car_coverage_pct": 100.0,
+            "gps_coverage_pct": 100.0,
+            "car_max_gap_s": 0.2200000286102295,
+            "gps_max_gap_s": 0.2200000286102295
+          },
+          {
+            "driver_number": 27,
+            "lap_number": 9,
+            "car_samples": 768,
+            "gps_samples": 768,
+            "car_coverage_pct": 100.0,
+            "gps_coverage_pct": 100.0,
+            "car_max_gap_s": 0.2200000286102295,
+            "gps_max_gap_s": 0.2200000286102295
+          },
+          {
+            "driver_number": 27,
+            "lap_number": 7,
+            "car_samples": 770,
+            "gps_samples": 770,
+            "car_coverage_pct": 100.0,
+            "gps_coverage_pct": 100.0,
+            "car_max_gap_s": 0.2200000286102295,
+            "gps_max_gap_s": 0.2200000286102295
+          }
+        ]
+      },
+      "sampling_adapter": {
+        "minimum_sample_interval_s": 0.05,
+        "maximum_sample_interval_s": 0.4,
+        "reason": "FastF1-derived merged telemetry has a denser native sample cadence than the OpenF1 V174 streams; 50ms lower bound excludes duplicate/near-duplicate samples while preserving raw timestamps.",
+        "additional_interpolation": false,
+        "coordinate_unit": "decimetres; x/y path length divided by 10 reconciles with the source Distance channel"
+      },
+      "selected_laps": [
+        {
+          "driver_code": "BOT",
+          "driver_number": 77,
+          "lap_number": 18,
+          "lap_duration_s": 85.269,
+          "sample_count": 743,
+          "min_sample_interval_s": 0.001999999999995339,
+          "median_sample_interval_s": 0.11799999999999677,
+          "max_sample_interval_s": 0.22000000000000597,
+          "xy_path_length_m": 5083.754283529893,
+          "distance_channel_m": 5113.843344688737,
+          "coordinate_path_ratio": 0.9941161550851779,
+          "source_file": "TracingInsights/2020/Eifel Grand Prix/Qualifying/BOT/18_tel.json"
+        },
+        {
+          "driver_code": "BOT",
+          "driver_number": 77,
+          "lap_number": 15,
+          "lap_duration_s": 85.812,
+          "sample_count": 751,
+          "min_sample_interval_s": 0.0030000000000001137,
+          "median_sample_interval_s": 0.11599999999999966,
+          "max_sample_interval_s": 0.22000000000000597,
+          "xy_path_length_m": 5088.356654908959,
+          "distance_channel_m": 5117.617275295761,
+          "coordinate_path_ratio": 0.9942823742353593,
+          "source_file": "TracingInsights/2020/Eifel Grand Prix/Qualifying/BOT/15_tel.json"
+        },
+        {
+          "driver_code": "HAM",
+          "driver_number": 44,
+          "lap_number": 11,
+          "lap_duration_s": 85.39,
+          "sample_count": 741,
+          "min_sample_interval_s": 0.0049999999999954525,
+          "median_sample_interval_s": 0.11400000000000032,
+          "max_sample_interval_s": 0.22000000000000597,
+          "xy_path_length_m": 5088.2344662620635,
+          "distance_channel_m": 5111.40712894332,
+          "coordinate_path_ratio": 0.9954664807367738,          "source_file": "TracingInsights/2020/Eifel Grand Prix/Qualifying/HAM/11_tel.json"
+        },
+        {
+          "driver_code": "HAM",
+          "driver_number": 44,
+          "lap_number": 17,
+          "lap_duration_s": 85.525,
+          "sample_count": 744,
+          "min_sample_interval_s": 0.001999999999995339,
+          "median_sample_interval_s": 0.11799999999999855,
+          "max_sample_interval_s": 0.22000000000000597,
+          "xy_path_length_m": 5085.289153652334,
+          "distance_channel_m": 5116.481777877718,
+          "coordinate_path_ratio": 0.9939035013551202,
+          "source_file": "TracingInsights/2020/Eifel Grand Prix/Qualifying/HAM/17_tel.json"
+        },
+        {
+          "driver_code": "VER",
+          "driver_number": 33,
+          "lap_number": 8,
+          "lap_duration_s": 85.467,
+          "sample_count": 747,
+          "min_sample_interval_s": 0.0049999999999954525,
+          "median_sample_interval_s": 0.11499999999999488,
+          "max_sample_interval_s": 0.22000000000001307,
+          "xy_path_length_m": 5086.708587988045,
+          "distance_channel_m": 5119.133382207924,
+          "coordinate_path_ratio": 0.9936659602712102,
+          "source_file": "TracingInsights/2020/Eifel Grand Prix/Qualifying/VER/8_tel.json"
+        },
+        {
+          "driver_code": "VER",
+          "driver_number": 33,
+          "lap_number": 14,
+          "lap_duration_s": 85.562,
+          "sample_count": 745,
+          "min_sample_interval_s": 0.001999999999995339,
+          "median_sample_interval_s": 0.11800000000000122,
+          "max_sample_interval_s": 0.22000000000000597,
+          "xy_path_length_m": 5086.419591045311,
+          "distance_channel_m": 5111.35450284161,
+          "coordinate_path_ratio": 0.9951216626077418,
+          "source_file": "TracingInsights/2020/Eifel Grand Prix/Qualifying/VER/14_tel.json"
+        },
+        {
+          "driver_code": "LEC",
+          "driver_number": 16,
+          "lap_number": 17,
+          "lap_duration_s": 86.035,
+          "sample_count": 750,
+          "min_sample_interval_s": 0.001999999999995339,
+          "median_sample_interval_s": 0.11799999999999855,
+          "max_sample_interval_s": 0.22000000000000242,
+          "xy_path_length_m": 5086.490720373471,
+          "distance_channel_m": 5121.131481363704,
+          "coordinate_path_ratio": 0.9932357212236604,
+          "source_file": "TracingInsights/2020/Eifel Grand Prix/Qualifying/LEC/17_tel.json"
+        },
+        {
+          "driver_code": "LEC",
+          "driver_number": 16,
+          "lap_number": 11,
+          "lap_duration_s": 86.24,
+          "sample_count": 754,
+          "min_sample_interval_s": 0.0049999999999954525,
+          "median_sample_interval_s": 0.11499999999999488,
+          "max_sample_interval_s": 0.22000000000000597,
+          "xy_path_length_m": 5088.07446444838,
+          "distance_channel_m": 5122.734889141577,
+          "coordinate_path_ratio": 0.9932339999154232,
+          "source_file": "TracingInsights/2020/Eifel Grand Prix/Qualifying/LEC/11_tel.json"
+        },
+        {
+          "driver_code": "ALB",
+          "driver_number": 23,
+          "lap_number": 14,
+          "lap_duration_s": 86.047,
+          "sample_count": 749,
+          "min_sample_interval_s": 0.001999999999995339,
+          "median_sample_interval_s": 0.11799999999999855,
+          "max_sample_interval_s": 0.22000000000001307,
+          "xy_path_length_m": 5087.519096823677,
+          "distance_channel_m": 5122.896233491167,
+          "coordinate_path_ratio": 0.9930943093408353,
+          "source_file": "TracingInsights/2020/Eifel Grand Prix/Qualifying/ALB/14_tel.json"
+        },
+        {
+          "driver_code": "ALB",
+          "driver_number": 23,
+          "lap_number": 8,
+          "lap_duration_s": 86.285,
+          "sample_count": 753,
+          "min_sample_interval_s": 0.0059999999999860165,
+          "median_sample_interval_s": 0.11299999999999955,
+          "max_sample_interval_s": 0.22000000000001307,
+          "xy_path_length_m": 5086.374112623413,
+          "distance_channel_m": 5124.043454724044,
+          "coordinate_path_ratio": 0.9926485123646048,
+          "source_file": "TracingInsights/2020/Eifel Grand Prix/Qualifying/ALB/8_tel.json"
+        },
+        {
+          "driver_code": "RIC",
+          "driver_number": 3,
+          "lap_number": 11,
+          "lap_duration_s": 86.096,
+          "sample_count": 750,
+          "min_sample_interval_s": 0.002,
+          "median_sample_interval_s": 0.11499999999999488,
+          "max_sample_interval_s": 0.22000000000000597,
+          "xy_path_length_m": 5086.946722178526,
+          "distance_channel_m": 5128.534905246341,
+          "coordinate_path_ratio": 0.9918908257745753,
+          "source_file": "TracingInsights/2020/Eifel Grand Prix/Qualifying/RIC/11_tel.json"
+        },
+        {
+          "driver_code": "RIC",
+          "driver_number": 3,
+          "lap_number": 17,
+          "lap_duration_s": 86.223,
+          "sample_count": 750,
+          "min_sample_interval_s": 0.001999999999995339,
+          "median_sample_interval_s": 0.117999999999995,
+          "max_sample_interval_s": 0.22000000000000242,
+          "xy_path_length_m": 5087.249533405736,
+          "distance_channel_m": 5127.635649436992,
+          "coordinate_path_ratio": 0.9921238327384492,
+          "source_file": "TracingInsights/2020/Eifel Grand Prix/Qualifying/RIC/17_tel.json"
+        },
+        {
+          "driver_code": "OCO",
+          "driver_number": 31,
+          "lap_number": 19,
+          "lap_duration_s": 86.242,
+          "sample_count": 751,
+          "min_sample_interval_s": 0.001,
+          "median_sample_interval_s": 0.117999999999995,
+          "max_sample_interval_s": 0.22000000000001307,
+          "xy_path_length_m": 5085.682177755893,
+          "distance_channel_m": 5124.284683001911,
+          "coordinate_path_ratio": 0.9924667524085715,
+          "source_file": "TracingInsights/2020/Eifel Grand Prix/Qualifying/OCO/19_tel.json"
+        },
+        {
+          "driver_code": "OCO",
+          "driver_number": 31,
+          "lap_number": 13,
+          "lap_duration_s": 86.364,
+          "sample_count": 753,
+          "min_sample_interval_s": 0.0049999999999954525,
+          "median_sample_interval_s": 0.11499999999999921,
+          "max_sample_interval_s": 0.22000000000000597,
+          "xy_path_length_m": 5086.609966756124,
+          "distance_channel_m": 5122.910657746718,
+          "coordinate_path_ratio": 0.9929140495675635,
+          "source_file": "TracingInsights/2020/Eifel Grand Prix/Qualifying/OCO/13_tel.json"
+        },
+        {
+          "driver_code": "NOR",
+          "driver_number": 4,
+          "lap_number": 11,
+          "lap_duration_s": 86.316,
+          "sample_count": 751,
+          "min_sample_interval_s": 0.0049999999999954525,
+          "median_sample_interval_s": 0.11499999999999921,
+          "max_sample_interval_s": 0.22000000000000597,
+          "xy_path_length_m": 5084.476224948822,
+          "distance_channel_m": 5119.710040839965,
+          "coordinate_path_ratio": 0.9931180055881911,
+          "source_file": "TracingInsights/2020/Eifel Grand Prix/Qualifying/NOR/11_tel.json"
+        },
+        {
+          "driver_code": "NOR",
+          "driver_number": 4,
+          "lap_number": 8,
+          "lap_duration_s": 86.432,
+          "sample_count": 754,
+          "min_sample_interval_s": 0.006000000000000227,
+          "median_sample_interval_s": 0.11299999999999955,
+          "max_sample_interval_s": 0.22000000000001307,
+          "xy_path_length_m": 5085.030396002876,
+          "distance_channel_m": 5120.672033700814,
+          "coordinate_path_ratio": 0.9930396562280559,
+          "source_file": "TracingInsights/2020/Eifel Grand Prix/Qualifying/NOR/8_tel.json"
+        },
+        {
+          "driver_code": "PER",
+          "driver_number": 11,
+          "lap_number": 13,
+          "lap_duration_s": 86.33,
+          "sample_count": 752,
+          "min_sample_interval_s": 0.0049999999999954525,
+          "median_sample_interval_s": 0.11499999999999488,
+          "max_sample_interval_s": 0.22000000000001307,
+          "xy_path_length_m": 5086.488399188841,
+          "distance_channel_m": 5126.475318695051,
+          "coordinate_path_ratio": 0.992199919628914,
+          "source_file": "TracingInsights/2020/Eifel Grand Prix/Qualifying/PER/13_tel.json"
+        },
+        {
+          "driver_code": "PER",
+          "driver_number": 11,
+          "lap_number": 16,
+          "lap_duration_s": 86.704,
+          "sample_count": 752,
+          "min_sample_interval_s": 0.000999999999990564,
+          "median_sample_interval_s": 0.1169999999999991,
+          "max_sample_interval_s": 0.22000000000001307,
+          "xy_path_length_m": 5085.863852912303,
+          "distance_channel_m": 5125.97824786407,
+          "coordinate_path_ratio": 0.9921742947371104,
+          "source_file": "TracingInsights/2020/Eifel Grand Prix/Qualifying/PER/16_tel.json"
+        },
+        {
+          "driver_code": "SAI",
+          "driver_number": 55,
+          "lap_number": 13,
+          "lap_duration_s": 86.361,
+          "sample_count": 752,
+          "min_sample_interval_s": 0.0049999999999954525,
+          "median_sample_interval_s": 0.11499999999999844,
+          "max_sample_interval_s": 0.22000000000000597,
+          "xy_path_length_m": 5086.01656206329,
+          "distance_channel_m": 5119.113085117477,
+          "coordinate_path_ratio": 0.9935347153884123,
+          "source_file": "TracingInsights/2020/Eifel Grand Prix/Qualifying/SAI/13_tel.json"
+        },
+        {
+          "driver_code": "SAI",
+          "driver_number": 55,
+          "lap_number": 10,
+          "lap_duration_s": 86.618,
+          "sample_count": 756,
+          "min_sample_interval_s": 0.006000000000000227,
+          "median_sample_interval_s": 0.11299999999999955,
+          "max_sample_interval_s": 0.22000000000000597,
+          "xy_path_length_m": 5085.404372903038,
+          "distance_channel_m": 5127.061320107457,
+          "coordinate_path_ratio": 0.9918750830927169,
+          "source_file": "TracingInsights/2020/Eifel Grand Prix/Qualifying/SAI/10_tel.json"
+        },
+        {
+          "driver_code": "VET",
+          "driver_number": 5,
+          "lap_number": 15,
+          "lap_duration_s": 86.738,
+          "sample_count": 757,
+          "min_sample_interval_s": 0.0049999999999954525,
+          "median_sample_interval_s": 0.11499999999999844,
+          "max_sample_interval_s": 0.22000000000000597,
+          "xy_path_length_m": 5087.513601819905,
+          "distance_channel_m": 5128.669604157841,
+          "coordinate_path_ratio": 0.9919753063631608,
+          "source_file": "TracingInsights/2020/Eifel Grand Prix/Qualifying/VET/15_tel.json"
+        },
+        {
+          "driver_code": "VET",
+          "driver_number": 5,
+          "lap_number": 7,
+          "lap_duration_s": 87.107,
+          "sample_count": 758,
+          "min_sample_interval_s": 0.007999999999995566,
+          "median_sample_interval_s": 0.1110000000000042,
+          "max_sample_interval_s": 0.22000000000000597,
+          "xy_path_length_m": 5087.264918908304,
+          "distance_channel_m": 5128.464618541026,
+          "coordinate_path_ratio": 0.9919664650734312,
+          "source_file": "TracingInsights/2020/Eifel Grand Prix/Qualifying/VET/7_tel.json"
+        },
+        {
+          "driver_code": "GAS",
+          "driver_number": 10,
+          "lap_number": 15,
+          "lap_duration_s": 86.776,
+          "sample_count": 755,
+          "min_sample_interval_s": 0.0049999999999954525,
+          "median_sample_interval_s": 0.11499999999999488,
+          "max_sample_interval_s": 0.22000000000001307,
+          "xy_path_length_m": 5085.558523822585,
+          "distance_channel_m": 5110.65900846268,
+          "coordinate_path_ratio": 0.9950886011767698,
+          "source_file": "TracingInsights/2020/Eifel Grand Prix/Qualifying/GAS/15_tel.json"
+        },
+        {
+          "driver_code": "GAS",
+          "driver_number": 10,
+          "lap_number": 7,
+          "lap_duration_s": 87.072,
+          "sample_count": 758,
+          "min_sample_interval_s": 0.008000000000002672,
+          "median_sample_interval_s": 0.11100000000000065,
+          "max_sample_interval_s": 0.22000000000000597,
+          "xy_path_length_m": 5084.607735848282,
+          "distance_channel_m": 5120.0058685238755,
+          "coordinate_path_ratio": 0.9930863101362423,
+          "source_file": "TracingInsights/2020/Eifel Grand Prix/Qualifying/GAS/7_tel.json"
+        },
+        {
+          "driver_code": "KVY",
+          "driver_number": 26,
+          "lap_number": 15,
+          "lap_duration_s": 86.848,
+          "sample_count": 758,
+          "min_sample_interval_s": 0.0049999999999954525,
+          "median_sample_interval_s": 0.11499999999999844,
+          "max_sample_interval_s": 0.22000000000001307,
+          "xy_path_length_m": 5083.99110178574,
+          "distance_channel_m": 5128.74455608032,
+          "coordinate_path_ratio": 0.9912739942874474,
+          "source_file": "TracingInsights/2020/Eifel Grand Prix/Qualifying/KVY/15_tel.json"
+        },
+        {
+          "driver_code": "KVY",
+          "driver_number": 26,
+          "lap_number": 7,
+          "lap_duration_s": 87.285,
+          "sample_count": 759,
+          "min_sample_interval_s": 0.007999999999995566,
+          "median_sample_interval_s": 0.11100000000000065,
+          "max_sample_interval_s": 0.22000000000000597,
+          "xy_path_length_m": 5083.137632626172,
+          "distance_channel_m": 5120.527000182519,
+          "coordinate_path_ratio": 0.9926981407275042,
+          "source_file": "TracingInsights/2020/Eifel Grand Prix/Qualifying/KVY/7_tel.json"
+        },
+        {
+          "driver_code": "GIO",
+          "driver_number": 99,
+          "lap_number": 13,
+          "lap_duration_s": 86.936,
+          "sample_count": 759,
+          "min_sample_interval_s": 0.0049999999999954525,
+          "median_sample_interval_s": 0.11499999999999488,
+          "max_sample_interval_s": 0.22000000000000064,
+          "xy_path_length_m": 5086.898304065089,
+          "distance_channel_m": 5123.1041423873985,
+          "coordinate_path_ratio": 0.992932831869891,
+          "source_file": "TracingInsights/2020/Eifel Grand Prix/Qualifying/GIO/13_tel.json"
+        },
+        {
+          "driver_code": "GIO",
+          "driver_number": 99,
+          "lap_number": 7,
+          "lap_duration_s": 87.532,
+          "sample_count": 761,
+          "min_sample_interval_s": 0.007999999999995566,
+          "median_sample_interval_s": 0.1110000000000042,
+          "max_sample_interval_s": 0.22000000000000242,
+          "xy_path_length_m": 5086.542493322662,
+          "distance_channel_m": 5130.879846980053,
+          "coordinate_path_ratio": 0.9913587230690099,
+          "source_file": "TracingInsights/2020/Eifel Grand Prix/Qualifying/GIO/7_tel.json"
+        },
+        {
+          "driver_code": "MAG",
+          "driver_number": 20,
+          "lap_number": 15,
+          "lap_duration_s": 87.125,
+          "sample_count": 760,
+          "min_sample_interval_s": 0.0049999999999954525,
+          "median_sample_interval_s": 0.11499999999999488,
+          "max_sample_interval_s": 0.22000000000001307,
+          "xy_path_length_m": 5096.53952415734,
+          "distance_channel_m": 5134.65511762812,
+          "coordinate_path_ratio": 0.9925767957929787,
+          "source_file": "TracingInsights/2020/Eifel Grand Prix/Qualifying/MAG/15_tel.json"
+        },
+        {
+          "driver_code": "MAG",
+          "driver_number": 20,
+          "lap_number": 7,
+          "lap_duration_s": 87.231,
+          "sample_count": 758,
+          "min_sample_interval_s": 0.00899999999998613,
+          "median_sample_interval_s": 0.1109999999999971,
+          "max_sample_interval_s": 0.22000000000001307,
+          "xy_path_length_m": 5086.445775156904,
+          "distance_channel_m": 5132.168050622273,
+          "coordinate_path_ratio": 0.991091040859462,
+          "source_file": "TracingInsights/2020/Eifel Grand Prix/Qualifying/MAG/7_tel.json"
+        },
+        {
+          "driver_code": "GRO",
+          "driver_number": 8,
+          "lap_number": 7,
+          "lap_duration_s": 87.118,
+          "sample_count": 758,
+          "min_sample_interval_s": 0.007999999999995566,
+          "median_sample_interval_s": 0.11100000000000065,
+          "max_sample_interval_s": 0.22000000000001307,
+          "xy_path_length_m": 5087.148230537469,
+          "distance_channel_m": 5119.767571465621,
+          "coordinate_path_ratio": 0.99362874574425,
+          "source_file": "TracingInsights/2020/Eifel Grand Prix/Qualifying/GRO/7_tel.json"
+        },
+        {
+          "driver_code": "GRO",
+          "driver_number": 8,
+          "lap_number": 9,
+          "lap_duration_s": 87.552,
+          "sample_count": 761,
+          "min_sample_interval_s": 0.007999999999995566,
+          "median_sample_interval_s": 0.1110000000000042,
+          "max_sample_interval_s": 0.22000000000001307,
+          "xy_path_length_m": 5085.658159077738,
+          "distance_channel_m": 5122.841403156412,
+          "coordinate_path_ratio": 0.9927416757317993,
+          "source_file": "TracingInsights/2020/Eifel Grand Prix/Qualifying/GRO/9_tel.json"
+        },
+        {
+          "driver_code": "RUS",
+          "driver_number": 63,
+          "lap_number": 8,
+          "lap_duration_s": 87.564,
+          "sample_count": 761,
+          "min_sample_interval_s": 0.007999999999995566,
+          "median_sample_interval_s": 0.1110000000000042,
+          "max_sample_interval_s": 0.22000000000001307,
+          "xy_path_length_m": 5087.239706538343,
+          "distance_channel_m": 5119.135135070695,
+          "coordinate_path_ratio": 0.9937693716436905,
+          "source_file": "TracingInsights/2020/Eifel Grand Prix/Qualifying/RUS/8_tel.json"
+        },
+        {
+          "driver_code": "RUS",
+          "driver_number": 63,
+          "lap_number": 3,
+          "lap_duration_s": 88.078,
+          "sample_count": 764,
+          "min_sample_interval_s": 0.008999999999999453,
+          "median_sample_interval_s": 0.1100000000000001,
+          "max_sample_interval_s": 0.22000000000000597,
+          "xy_path_length_m": 5087.440891003105,
+          "distance_channel_m": 5116.954203643041,
+          "coordinate_path_ratio": 0.9942322499937709,
+          "source_file": "TracingInsights/2020/Eifel Grand Prix/Qualifying/RUS/3_tel.json"
+        },
+        {
+          "driver_code": "LAT",
+          "driver_number": 6,
+          "lap_number": 8,
+          "lap_duration_s": 87.812,
+          "sample_count": 764,
+          "min_sample_interval_s": 0.007999999999995566,
+          "median_sample_interval_s": 0.11199999999999477,
+          "max_sample_interval_s": 0.22000000000000597,
+          "xy_path_length_m": 5086.431317078765,
+          "distance_channel_m": 5118.167810874428,
+          "coordinate_path_ratio": 0.9937992471195973,
+          "source_file": "TracingInsights/2020/Eifel Grand Prix/Qualifying/LAT/8_tel.json"
+        },
+        {
+          "driver_code": "LAT",
+          "driver_number": 6,
+          "lap_number": 5,
+          "lap_duration_s": 87.947,
+          "sample_count": 761,
+          "min_sample_interval_s": 0.008999999999996788,
+          "median_sample_interval_s": 0.11099999999999866,
+          "max_sample_interval_s": 0.23000000000000398,
+          "xy_path_length_m": 5088.324284768914,
+          "distance_channel_m": 5121.693559625337,
+          "coordinate_path_ratio": 0.9934847185861577,
+          "source_file": "TracingInsights/2020/Eifel Grand Prix/Qualifying/LAT/5_tel.json"
+        },
+        {
+          "driver_code": "RAI",
+          "driver_number": 7,
+          "lap_number": 7,
+          "lap_duration_s": 87.817,
+          "sample_count": 763,
+          "min_sample_interval_s": 0.007999999999995566,
+          "median_sample_interval_s": 0.1110000000000042,
+          "max_sample_interval_s": 0.22000000000000597,
+          "xy_path_length_m": 5085.92813261948,
+          "distance_channel_m": 5122.200252595777,
+          "coordinate_path_ratio": 0.9929186446863503,
+          "source_file": "TracingInsights/2020/Eifel Grand Prix/Qualifying/RAI/7_tel.json"
+        },
+        {
+          "driver_code": "RAI",
+          "driver_number": 7,
+          "lap_number": 2,
+          "lap_duration_s": 88.219,
+          "sample_count": 768,
+          "min_sample_interval_s": 0.007999999999995566,
+          "median_sample_interval_s": 0.11000000000000298,
+          "max_sample_interval_s": 0.22000000000001307,
+          "xy_path_length_m": 5085.530847716519,
+          "distance_channel_m": 5118.603480276007,
+          "coordinate_path_ratio": 0.9935387390941827,
+          "source_file": "TracingInsights/2020/Eifel Grand Prix/Qualifying/RAI/2_tel.json"
+        },
+        {
+          "driver_code": "HUL",
+          "driver_number": 27,
+          "lap_number": 9,
+          "lap_duration_s": 88.021,
+          "sample_count": 768,
+          "min_sample_interval_s": 0.001,
+          "median_sample_interval_s": 0.11199999999999477,
+          "max_sample_interval_s": 0.22000000000001307,
+          "xy_path_length_m": 5083.98312993648,
+          "distance_channel_m": 5119.991624975993,
+          "coordinate_path_ratio": 0.992967079308517,
+          "source_file": "TracingInsights/2020/Eifel Grand Prix/Qualifying/HUL/9_tel.json"
+        },
+        {
+          "driver_code": "HUL",
+          "driver_number": 27,
+          "lap_number": 7,
+          "lap_duration_s": 88.458,
+          "sample_count": 770,
+          "min_sample_interval_s": 0.007999999999995566,
+          "median_sample_interval_s": 0.11100000000000065,
+          "max_sample_interval_s": 0.22000000000001307,
+          "xy_path_length_m": 5086.460796003875,
+          "distance_channel_m": 5122.29093266672,
+          "coordinate_path_ratio": 0.9930050563051107,
+          "source_file": "TracingInsights/2020/Eifel Grand Prix/Qualifying/HUL/7_tel.json"
+        }
+      ],
+      "selected_driver_count": 20
+    }
+  ],
+  "unresolved_official_gps": [],
+  "production_coefficients_changed": false,
+  "pilot_seconds_calculated": false,
+  "game_driver_scores_used": false
+}
