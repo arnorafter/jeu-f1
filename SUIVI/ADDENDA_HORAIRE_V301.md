@@ -39,3 +39,10 @@ Aucun résultat n'est présumé avant la fin des deux workflows. Aucun gain de p
 - Nouveau rapport V301 généré et téléversé : [artefact v301-paired-rain-comparison](https://github.com/arnorafter/jeu-f1/actions/runs/52363537862/artifacts/18078691861).
 - Le JSON contient quatre scénarios explicites : contrôle 0.0, puis 0.25 / 0.50 / 0.75 ; chaque scénario fournit ses deltas par rapport au contrôle. Le contrôle 0.0 conserve le calendrier RAIN/NONE et n'est pas assimilé à une course sèche.
 - Régression générale V86 [run 52363540649](https://github.com/arnorafter/jeu-f1/actions/runs/52363540649) toujours en cours au moment de ce relevé ; résultat à confirmer.
+
+
+### Régression générale V86 validée — 28 décembre 2026
+
+- Workflow V86 [run 52363540649](https://github.com/arnorafter/jeu-f1/actions/runs/52363540649) : **579 tests réussis, 1 ignoré et 22 sous-tests réussis**.
+- Cette suite générale inclut les tests V299, V300 et V301 ainsi que le moteur intégré, Safety Car, météo et les dépendances historiques.
+- CI ciblée V301 déjà verte : 89 tests + 15 sous-tests ; artefact comparatif V301 disponible dans le run 52363537862.
