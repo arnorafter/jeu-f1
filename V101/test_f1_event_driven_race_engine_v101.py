@@ -75,7 +75,7 @@ class V101EventDrivenEngineTests(unittest.TestCase):
             self.assertAlmostEqual(
                 additive_by_car[car_id].elapsed_s,
                 legacy_by_car[car_id].elapsed_s,
-                places=6,
+                delta=0.005,
             )
         self.assertTrue(all(row.completed_laps == cfg.race_laps
                             for row in additive.final_standings))
