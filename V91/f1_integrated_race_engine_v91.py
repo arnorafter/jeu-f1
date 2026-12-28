@@ -26,6 +26,7 @@ from f1_engine_reliability_v41 import (
     EngineState, EngineLapConditions, EngineWearConfig,
 )
 from f1_integrated_physics_v41 import simulate_integrated_lap
+from V282.tactical_profile_source_audit_v282 import physics_config_for_tactics_v282
 from f1_physics_state_snapshot_v215 import (
     RacePhysicsSnapshotV215, clone_snapshot_v215, create_snapshot_v215,
     validate_snapshot_v215,
@@ -263,9 +264,12 @@ def _initial_car_state_v91(car: RaceCarV91) -> _CarState:
     )
 
 
-def _expected_fuel_burn(config: RaceConfigV91, engine_mode: str) -> float:
+def _expected_fuel_burn(
+    config: RaceConfigV91, engine_mode: str, physics_config: PhysicsConfig | None = None,
+) -> float:
     from f1_race_physics_v40 import ENGINE_MODES
-    return (config.physics_config.fuel_burn_kg_per_km * config.circuit.lap_distance_km
+    physics = config.physics_config if physics_config is None else physics_config
+    return (physics.fuel_burn_kg_per_km * config.circuit.lap_distance_km
             * config.circuit.engine_load_index * ENGINE_MODES[engine_mode]
             * config.weather.wind_factor)
 
@@ -282,6 +286,10 @@ def simulate_integrated_race_v91(cars: Sequence[RaceCarV91], config: RaceConfigV
     config.validate(cars)
     by_id = {c.car_id: c for c in cars}
     states = {c.car_id: _initial_car_state_v91(c) for c in cars}
+    physics_by_car = {
+        c.car_id: physics_config_for_tactics_v282(config.physics_config, c.profile.tactics)
+        for c in cars
+    }
     pit_by_key = {(p.car_id, p.lap): p for p in config.pit_plans}
     order_rank = {car_id: index for index, car_id in enumerate(config.starting_order)}
     def grid_tie_key(car_id: str):
@@ -309,7 +317,7 @@ def simulate_integrated_race_v91(cars: Sequence[RaceCarV91], config: RaceConfigV
         for car in cars:
             st = states[car.car_id]
             engine_mode = config.engine_mode_by_car_lap.get((car.car_id, lap), "Normal")
-            expected_burn = _expected_fuel_burn(config, engine_mode)
+            expected_burn = _expected_fuel_burn(config, engine_mode, physics_by_car[car.car_id])
             fuel_margin_laps = st.fuel_kg / max(expected_burn, 1e-9)
             rain = float(config.rain_by_lap.get(lap, 0.0))
             ahead, behind = gaps[car.car_id]
@@ -353,7 +361,7 @@ def simulate_integrated_race_v91(cars: Sequence[RaceCarV91], config: RaceConfigV
                 compound=st.tyre.compound, tyre_state=st.tyre, engine_state=st.engine,
                 fuel_before_kg=fuel_before, driver_tire_score=car.profile.tyre_management,
                 tire_conditions=tyre_conditions, engine_conditions=engine_conditions,
-                race_config=config.physics_config, engine_config=config.engine_config,
+                race_config=physics_by_car[car.car_id], engine_config=config.engine_config,
             )
             phys = integrated.race_physics
             eng = integrated.engine_physics
