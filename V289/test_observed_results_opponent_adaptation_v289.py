@@ -2,10 +2,13 @@ import unittest
 from dataclasses import replace
 
 from test_f1_safety_car_season_v103 import official_cars, gp_plan
-from V103.f1_safety_car_season_v103 import simulate_classified_safety_car_race_v103
+from V103.f1_safety_car_season_v103 import (
+    run_safety_car_season_v103, simulate_classified_safety_car_race_v103,
+)
 from V288.opponent_tyre_difficulty_v288 import build_opponent_tyre_strategy_provider_v288
 from V289.observed_results_opponent_adaptation_v289 import (
-    adapt_rival_tyre_plan_v289, observed_team_ranks_v289,
+    adapt_rival_tyre_plan_v289, build_observed_results_plan_adjuster_v289,
+    observed_team_ranks_v289,
 )
 from V114.f1_new_game_setup_v114 import OFFICIAL_TEAMS
 
@@ -106,6 +109,22 @@ class ObservedResultsAdaptationV289Tests(unittest.TestCase):
                 for team in OFFICIAL_TEAMS if team != self.player_team
                 for driver in tuple(car.profile.driver for car in plan.cars if car.profile.team == team)
             ))
+
+    def test_v289_callback_adapts_second_round_from_first_real_classification(self):
+        adjuster, reports = build_observed_results_plan_adjuster_v289(
+            self.player_team, self.provider, seed=121
+        )
+        result = run_safety_car_season_v103(
+            (gp_plan("Abu Dhabi", self.cars), gp_plan("Monza", self.cars)),
+            plan_adjuster=adjuster,
+        )
+        self.assertEqual(result.championship.completed_grands_prix, 2)
+        self.assertEqual([item["status"] for item in reports], [
+            "no_prior_completed_results",
+            "adapted_from_completed_results",
+        ])
+        self.assertEqual(reports[1]["completed_rounds_used"], 1)
+        self.assertFalse(reports[1]["future_results_used"])
 
     def test_no_completed_race_keeps_first_round_strategy_unchanged(self):
         adjusted, report = adapt_rival_tyre_plan_v289(
