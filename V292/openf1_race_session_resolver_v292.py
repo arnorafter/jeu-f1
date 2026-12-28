@@ -7,7 +7,6 @@ import unicodedata
 from typing import Any, Callable
 from urllib.request import Request, urlopen
 
-from V272.official_race_distance_reference_v272 import get_official_race_distance_v272
 
 
 _CIRCUIT_ALIASES = {
@@ -55,6 +54,7 @@ def resolve_openf1_race_session_v292(
     if gp not in _CIRCUIT_ALIASES:
         raise ValueError(f"V292 has no approved OpenF1 circuit alias for {gp!r}")
     if reference_year is None:
+        from V272.official_race_distance_reference_v272 import get_official_race_distance_v272
         reference_year = get_official_race_distance_v272(gp)["reference_year"]
     if type(reference_year) is not int or reference_year < 2023:
         raise ValueError(f"V292 OpenF1 public meeting lookup is unavailable for reference year {reference_year}")
