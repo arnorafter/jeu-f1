@@ -1,0 +1,21 @@
+name: V290 OpenF1 weather source
+on:
+  pull_request:
+    paths:
+      - "V290/**"
+      - ".github/workflows/v290-openf1-weather.yml"
+  push:
+    paths:
+      - "V290/**"
+      - ".github/workflows/v290-openf1-weather.yml"
+  workflow_dispatch:
+jobs:
+  weather-source:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run isolated OpenF1 weather adapter tests
+        run: python -m pytest -q V290/test_openf1_race_weather_source_v290.py
