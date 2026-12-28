@@ -10,7 +10,7 @@ L'audit sépare trois états :
 ## Limites explicitement recensées
 
 - Le potentiel moteur/châssis est disponible dans les 108 cellules V120 et appliqué au temps de base par l'adaptateur V92/V103. Il ne remplace pas le chrono de base ni la conversion du pilote en secondes.
-- Les chronos de base, la conversion du potentiel pilote en secondes, les distances/nombres de tours, le carburant et les optima des huit réglages ne sont pas générés.
+- Les 18 chronos neutres sont désormais calculés par V132 et raccordés à V117 via V275. La conversion des caractéristiques pilote en secondes reste manquante ; les distances/tours et le carburant sont disponibles via V272/V282, tandis que les optima des huit réglages restent partiels.
 - V94 valide une stratégie slick explicitement fournie ; il ne choisit pas les arrêts. La physique intermédiaire/pluie n'est pas intégrée.
 - V117 accepte des plans de course explicites mais ne doit pas recevoir de valeurs synthétiques en production.
 
@@ -67,3 +67,8 @@ Les 18 nombres de tours sont maintenant disponibles via V272. Le carburant initi
 Le workflow V86 sur le commit `32a2e2b157439ac73bc72d3a14fbd6c40e75732c` est terminé avec succès : 539 tests réussis, 1 ignoré et 17 sous-tests réussis ; l'audit GPS V198 est également vert. Sur le commit suivant `fb9b5d90597a6d86b7c9c43439cfc4c43106a561`, les workflows V86, V236 et V235 sont tous terminés avec succès. Le test V119 couvre maintenant le scénario V273/V257 avec les 18 carburants absents ; V111 valide le même payload sans lancer la simulation.
 
 Le readiness global reste volontairement fermé : les chronos de base et la politique d'incidents/Safety Car dynamique ne sont pas encore raccordés. Aucun lancement complet de championnat n'est revendiqué.
+
+
+## Correctif readiness V302 — chronos neutres et rythme pilote séparés
+
+V302 vérifie les 18 chronos neutres V132/V275 dans l’ordre officiel. V118 les classe désormais `available` et isole la conversion des caractéristiques pilote en secondes dans une catégorie `driver_pace` distincte, toujours `missing` faute de calibration approuvée. Le readiness global reste fermé ; aucun coefficient pilote ni chrono n’est inventé.
