@@ -1803,3 +1803,12 @@ La route `POST /api/new-game/run-season` valide désormais le type du payload JS
 - GitHub Actions [run 52307267513](https://github.com/arnorafter/jeu-f1/actions/runs/52307267513), commit `e5f047e7987b5bcc5b9f772e8aeb8b47b6f7218f) : **553 tests réussis, 1 ignoré, 17 sous-tests réussis**.
 - Le job intégré moteur/Safety Car/V92/V93 est vert ; les sources V190/V192, l'audit GPS ponctuel V198 et l'upload de l'artefact ont aussi réussi.
 - Cette régression vérifie le socle historique après le raccord V119/V286. Elle ne remplace pas l'absence de politique IA pneus de production dans V111.
+
+
+## État courant — V264 stratégie pneus raccordée, 54 dépendances externes restantes — 28 décembre 2026
+
+Le manifeste V264 a été corrigé de façon additive après vérification du code réel : V111 injecte V287 dans V119 pour la validation moteur et le lancement ; V285 valide les 54 choix explicites de l'équipe joueur ; V287 génère les 270 décisions adverses ; V286 construit les plans et PitPlanV91 pour les 18 pilotes et les fait revalider par V284/V94. Les deux champs auparavant bloquants `starting_compound` (18 occurrences) et `pit_plans` (18 occurrences) sont maintenant des statuts conditionnels `player_input_and_ai_policy` et `launcher_strategy_binding`, pas des valeurs par défaut. Le manifeste expose 36 occurrences résolues et 54 restantes.
+
+Les 54 dépendances restantes sont 18 températures d'air, 18 températures de piste et 18 pertes de temps dans la voie des stands. Aucune source météo de course ou calibration pit lane approuvée n'a été trouvée dans le périmètre examiné. Ne pas les remplacer par des constantes, ne pas recycler la météo d'essais libres, ne pas déduire la perte pit lane de la géométrie. Le prochain travail est de rechercher un fournisseur météo de course fiable et une source/calibration pit lane distincte, puis de créer des adaptateurs versionnés et testés. Maintenir le verrou de lancement tant que les données obligatoires ne sont pas réellement fournies.
+
+Tests V264 et endpoint V111 mis à jour pour attendre 54 et contrôler 36 raccordements stratégie. Les tests ne sont pas encore déclarés exécutés sur la tête courante : attendre les workflows GitHub Actions. Aucun changement de règle sportive, coefficient, pondération, note, chrono ou calendrier. Q1/Q2 uniquement ; aucun Q3. Pas de merge/rebase/déploiement ni dépense/facturation.
