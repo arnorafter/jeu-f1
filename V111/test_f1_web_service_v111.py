@@ -678,7 +678,7 @@ class V111WebServiceTests(unittest.TestCase):
         self.assertIn("aucune simulation", html.lower())
 
 
-    def test_engine_input_endpoint_binds_v287_rival_policy_for_all_324_driver_gp_choices(self):
+    def test_player_tyre_strategy_engine_input_endpoint_binds_v287_rival_policy_for_all_324_driver_gp_choices(self):
         from V114.f1_new_game_setup_v114 import OFFICIAL_GPS
         from V116.f1_simplified_engine_inputs_v116 import load_driver_profiles_v116
 
