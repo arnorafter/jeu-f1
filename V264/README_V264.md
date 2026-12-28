@@ -79,3 +79,16 @@ L'écran V113 permet maintenant de saisir, pour les 18 GP et les trois pilotes d
 V285 contrôle les 54 stratégies à partir du roster V114 et des tours de course sourcés V272, en réutilisant les règles sportives V284/V94 : deux composés slicks au minimum, quatre trains slicks maximum en course, tours d'arrêt uniques et avant le dernier tour. La vérification ne lance aucune simulation.
 
 Le statut du champ `pit_plans` reste bloquant dans le manifeste : les 15 pilotes des cinq écuries IA n'ont pas encore de fournisseur de stratégie de course, et les entrées météo / perte de voie des stands restent séparément non résolues. Le total de 90 occurrences non résolues est donc conservé sans fausse réduction.
+
+
+## V287/V286 — résolution des stratégies pneus dans le manifeste — 28 décembre 2026
+
+Les deux catégories précédemment comptées comme manquantes sont maintenant raccordées au parcours de lancement :
+- **18 occurrences `starting_compound`** : les 3 pilotes de l'écurie joueur saisissent explicitement leurs choix pour chacun des 18 GP (54 décisions, V285) ; les 15 pilotes adverses reçoivent une décision déterministe V287, fondée sur les attributs publics V53, les tours sourcés V272 et une graine technique (270 décisions).
+- **18 occurrences `pit_plans`** : V286 lie les 324 décisions aux 18 plans de course, crée les objets PitPlanV91 et revalide le stock et les règles avec V284/V94.
+
+Le statut n'est pas présenté comme une valeur fixe disponible : le lancement exige toujours les 54 choix explicites du joueur. Les 36 occurrences sont reclassées comme entrées conditionnelles alimentées par le joueur et le fournisseur IA ; elles ne sont plus des dépendances de données absentes.
+
+Le manifeste V264 passe donc de **90 à 54 occurrences réellement non résolues**. Les 54 restantes correspondent exactement à 18 températures d'air, 18 températures de piste et 18 pertes de temps dans la voie des stands. Aucune température météo, aucun coefficient de perte pit lane et aucune valeur physique ne sont inventés. Le compteur ne sera réduit davantage qu'après raccordement d'une source météo de course et d'une calibration pit lane approuvée.
+
+Tests ajoutés pour vérifier les deux statuts de stratégie, les 36 occurrences résolues et le maintien des 54 blocages externes. La simulation reste non démarrée dans le manifeste.
