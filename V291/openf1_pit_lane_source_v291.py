@@ -105,6 +105,7 @@ def bind_openf1_pit_lane_transit_v291(
     payload: Any,
     *,
     pit_lane_provider: Callable[[str | int], dict[str, Any]] | None = None,
+    allow_auto_resolve: bool = True,
 ) -> dict[str, Any]:
     """Copy a season payload and fill only absent pit-lane transit components."""
     if not isinstance(payload, dict):
@@ -121,7 +122,8 @@ def bind_openf1_pit_lane_transit_v291(
             continue
         item = dict(original)
         if "pit_lane_loss_s" not in item and (
-            item.get("openf1_session_key") is not None or result.get("openf1_auto_resolve") is True
+            item.get("openf1_session_key") is not None
+            or (allow_auto_resolve and result.get("openf1_auto_resolve") is True)
         ):
             if pit_lane_provider is not None:
                 source = pit_lane_provider(item.get("openf1_session_key") if item.get("openf1_session_key") is not None else {
