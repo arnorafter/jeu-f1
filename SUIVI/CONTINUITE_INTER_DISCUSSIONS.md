@@ -1892,3 +1892,12 @@ La livraison V289 est maintenant couverte par les deux workflows requis, sur le 
 Les deux validations incluent le test qui démontre qu'un classement constructeur observé change réellement au moins une fenêtre d'arrêt d'une IA, sans changer les composés, le nombre d'arrêts ou la stratégie du joueur. Elles incluent aussi les tests du callback entre courses et la garde interdisant toute modification de la physique, du circuit ou du Safety Car.
 
 Les commits suivants sur la branche ne modifient que les fichiers de suivi et de continuité. PR #165 reste ouverte en brouillon et en conflit GitHub ; ne pas fusionner ni rebaser automatiquement. Les 54 champs météo/pit lane restent le verrou de readiness V118 ; aucun contournement n'est permis.
+
+
+## V289 — validation finale et prochain verrou — 28 décembre 2026
+
+Les workflows V284 et V86 sont tous deux verts sur les commits de livraison V289 : 62 tests stratégie/régression + 5 API/UI ; 561 tests généraux réussis, 1 ignoré et 17 sous-tests réussis, audit GPS V198 publié. La tête de branche actuelle est `37b0bd86a7721b84990259790549ddf460795045`.
+
+V289 est raccordé à V103/V110/V119/V111 et exploite les seuls classements des GP précédents pour ajuster les fenêtres d'arrêt des IA adverses. Les stratégies du joueur et les règles physiques/sportives sont protégées par validations et tests.
+
+La simulation de championnat reste bloquée par la porte de préparation V118 tant que les dépendances météo/pit lane et les autres catégories non finalisées ne sont pas traitées. Ne pas contourner cette porte. PR #165 demeure ouverte en brouillon et signalée en conflit ; aucune fusion ni aucun déploiement.
