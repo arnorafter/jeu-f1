@@ -41,5 +41,5 @@ jobs:
         run: python -m pip install pytest numpy scipy pandas
       - name: Run V293 integration tests
         env:
-          PYTHONPATH: runtime:V91:V92:V93:V94:V95:V96:V98:V102:V103:V110:V114:V115:V116:V117:V120:V215:V282:V123:V130:V132:V237:V239:V240:V272:V273:V275:.
+          PYTHONPATH: runtime:V87:V88:V89:V90:V91:V92:V93:V94:V95:V96:V98:V102:V103:V110:V114:V115:V116:V117:V120:V215:V282:V123:V130:V132:V237:V239:V240:V272:V273:V275:.
         run: python -m pytest -q V293/test_season_weather_binding_v293.py
