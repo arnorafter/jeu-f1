@@ -3736,3 +3736,13 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Les tests ciblés V274 et la régression V86 doivent encore s'exécuter sur ce nouveau SHA ; aucune réussite n'est revendiquée pour ce commit à ce relevé. Aucun test local n'est revendiqué via le connecteur GitHub.
 - V274 conserve les deux valeurs déjà définies par V91 uniquement lorsqu'elles sont absentes : `crew_skill=70` et `pace_variation_s=0.0`. Le manifeste V264 reste à 162 occurrences réellement non résolues ; les autres entrées demeurent bloquantes. Aucune valeur de course non approuvée n'est créée.
 - Aucun changement des règles sportives, notes, coefficients, chronos, pneus, roster ou calendrier. 18 GP conservés, dont Hockenheim et Nürburgring ; qualifications Q1/Q2 uniquement, aucune Q3. PR #172 reste ouverte ; aucun merge, déploiement, paiement ou activation de facturation.
+
+
+## Relevé horaire — 28 décembre 2026, 12h55 Europe/Paris — validation CI V274
+
+- Vérification distante : dépôt public, permissions push/admin disponibles, branche de référence `main` à `20e4bea032460cbec406626485384d8cc1ffd01d`. Branche V274 : 18 commits en avance, 0 en retard. Le connecteur ne donne pas accès à un worktree local ; aucun état local propre/sale n'est affirmé.
+- Le commit de test `9705fd69cb561305d59b941fed823539f5624bf5` a maintenant ses quatre workflows PR terminés avec succès : V86 run 52280343134, V225 run 52280343122, V235 run 52280343155, V236 run 52280343123. Cela valide notamment le test de conservation des valeurs explicites falsey (0, 0.0, None, False) sur ce SHA.
+- La tête documentaire de la branche est `ad52e8525c4b214954ff63799390bd942e57ae00`. Aucun run associé à cette tête n'est retourné par la recherche par SHA ; les quatre succès ci-dessus restent attachés au commit de code `9705fd6`, pas au commit documentaire ultérieur.
+- La PR #172 reste ouverte et non fusionnée. Aucune fusion ni publication de production n'est effectuée.
+- Prochaine priorité technique : auditer les contrats V224/V225/V227 et retrouver, dans les règles et versions déjà validées, une correspondance existante vers V161. L'audit de continuité indique que V227 exige sept champs par pilote et que la table de conversion approuvée n'a pas encore été identifiée. Aucun adaptateur de données physiques ne sera inventé. La réduction du manifeste V264 ne doit se faire que champ par champ avec une provenance explicite.
+- Aucun paramètre sportif, coefficient, chronologie, grille, circuit ou règle de qualification n'est modifié. Q1/Q2 uniquement ; aucun Q3. Aucun déploiement, paiement ou changement de facturation.
