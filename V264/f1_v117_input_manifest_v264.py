@@ -88,18 +88,18 @@ _ROUND_FIELDS = (
     },
     {
         "key": "air_temp_c", "label": "Température de l'air",
-        "status": "requires_dynamic_source", "source": "Météo de course à raccorder",
-        "detail": "La température doit venir de la météo de la course, pas d'une valeur fixe inventée.",
+        "status": "requires_dynamic_source", "source": "V290 — OpenF1 /weather sur une session Race explicitement sélectionnée",
+        "detail": "V119 peut charger la médiane des températures d'air finies depuis V290 si openf1_session_key est fourni. La clé de session n'est pas encore sélectionnée automatiquement ; aucune valeur historique V123 n'est injectée.",
     },
     {
         "key": "track_temp_c", "label": "Température de piste",
-        "status": "requires_dynamic_source", "source": "Météo de course à raccorder",
-        "detail": "La température doit venir de la météo de la course, pas d'une valeur fixe inventée.",
+        "status": "requires_dynamic_source", "source": "V290 — OpenF1 /weather sur une session Race explicitement sélectionnée",
+        "detail": "V119 peut charger la médiane des températures de piste finies depuis V290 si openf1_session_key est fourni. La clé de session n'est pas encore sélectionnée automatiquement ; aucune valeur historique V123 n'est injectée.",
     },
     {
-        "key": "pit_lane_loss_s", "label": "Temps perdu dans la voie des stands",
-        "status": "missing_approved_source", "source": "Calibration par circuit non raccordée",
-        "detail": "Le temps de voie des stands doit rester distinct du changement de pneus et être fourni par une source par GP.",
+        "key": "pit_lane_loss_s", "label": "Temps de transit dans la voie des stands (hors immobilisation)",
+        "status": "requires_dynamic_source", "source": "V291 — OpenF1 /pit : médiane lane_duration - stop_duration",
+        "detail": "V119 peut charger la composante de transit depuis V291 si openf1_session_key est fourni et si la session Race contient les deux durées. V91 ajoute séparément le changement de pneus : la durée d'immobilisation est donc soustraite pour éviter le double comptage. Cette valeur n'est pas la perte nette par rapport à un tour sur la piste. La clé de session n'est pas encore sélectionnée automatiquement.",
     },
     {
         "key": "seed", "label": "Graine de simulation",
