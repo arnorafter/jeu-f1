@@ -48,3 +48,8 @@ Le contrat V117 accepte explicitement `safety_car: null` lorsqu'aucun incident n
 ## V275 — réutilisation des valeurs par défaut déjà définies par V91
 
 Les 18 niveaux d'équipe des stands et les 18 variations de rythme ne sont plus comptés comme données manquantes lorsque l'entrée ne les fournit pas : V91 définit déjà `crew_skill=70` et `pace_variation_s=0.0` dans le dataclass `RaceCarV91`. V117 réutilise ces valeurs existantes uniquement en cas d'omission ; une valeur explicitement fournie garde la priorité. Le manifeste les classe `engine_default`, avec provenance et valeur visibles. Réduction supplémentaire de 36 occurrences : 144 restent non résolues. Les autres paramètres bloquants restent inchangés.
+
+
+## V276 — nombre de tours sourcé pour les 18 circuits
+
+Le champ `race_laps` est désormais alimenté par V272 : nombre de tours de la dernière édition réelle de F1 disputée sur chaque tracé, avec année, distance officielle publiée et URL de source conservées dans le manifeste. Hockenheim (2019, 67 tours) et Nürburgring (2020, 60 tours) restent distincts. V117 reprend ce nombre uniquement lorsque `race_laps` est absent ; une valeur explicitement fournie continue d'être validée. La longueur géométrique V115 n'est jamais utilisée pour inventer un nombre de tours. Le manifeste passe de 144 à 126 occurrences non résolues. Le carburant reste bloquant : il n'est pas calculé dans cette livraison.

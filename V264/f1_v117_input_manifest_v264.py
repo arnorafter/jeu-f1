@@ -61,8 +61,8 @@ _ROUND_FIELDS = (
     },
     {
         "key": "race_laps", "label": "Nombre de tours",
-        "status": "missing_approved_source", "source": "Format de course validé, table par circuit à intégrer",
-        "detail": "Le format autour de 70 tours est connu, mais le nombre exact par circuit n'est pas encore fourni au générateur.",
+        "status": "available", "source": "V272 — dernière édition réelle de F1 disputée sur chaque tracé",
+        "detail": "Nombre de tours par GP repris du référentiel de course documenté V272 ; la distance publiée et l'année de référence sont conservées séparément.",
     },
     {
         "key": "air_temp_c", "label": "Température de l'air",
@@ -118,6 +118,14 @@ def build_v117_input_manifest_v264() -> dict[str, Any]:
     rounds = []
     for gp in OFFICIAL_GPS:
         fields = [dict(field) for field in _ROUND_FIELDS]
+        official_distance = get_official_race_distance_v272(gp)
+        laps_field = next(field for field in fields if field["key"] == "race_laps")
+        laps_field["value"] = official_distance["race_laps"]
+        laps_field["value_unit"] = "laps"
+        laps_field["reference_race_distance_km"] = official_distance["race_distance_km"]
+        laps_field["reference_year"] = official_distance["reference_year"]
+        laps_field["source_url"] = official_distance["source_url"]
+        laps_field["source_policy"] = official_distance["source_policy"]
         lap_length = next(field for field in fields if field["key"] == "lap_length_km")
         lap_length["value"] = geometry_by_gp[gp]["lap_length_km"]
         lap_length["value_unit"] = "km"

@@ -82,6 +82,18 @@ class V117SeasonPlanBuilderTests(unittest.TestCase):
         self.assertTrue(all(car.crew_skill == 70 for car in cars))
         self.assertTrue(all(car.pace_variation_s == 0.0 for car in cars))
 
+    def test_uses_sourced_latest_official_race_laps_when_field_is_omitted(self):
+        from V272.official_race_distance_reference_v272 import get_official_race_distance_v272
+        payload = synthetic_complete_input()
+        for round_input in payload["rounds"]:
+            round_input.pop("race_laps")
+        plans = build_season_plans_v117(payload)
+        self.assertEqual(len(plans), 18)
+        for plan in plans:
+            self.assertEqual(plan.config.race_laps, get_official_race_distance_v272(plan.gp)["race_laps"])
+        self.assertEqual(next(p for p in plans if p.gp == "Hockenheim").config.race_laps, 67)
+        self.assertEqual(next(p for p in plans if p.gp == "Nürburgring").config.race_laps, 60)
+
     def test_rejects_missing_second_compound(self):
         payload = synthetic_complete_input()
         payload["rounds"][0]["pit_plans"] = []

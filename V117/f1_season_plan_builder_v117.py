@@ -15,6 +15,7 @@ from V116.f1_simplified_engine_inputs_v116 import (
     build_simplified_circuit_profile_v116, load_driver_profiles_v116,
 )
 from V273.f1_season_seed_generator_v273 import generate_season_seeds_v273
+from V272.official_race_distance_reference_v272 import get_official_race_distance_v272
 
 
 def _finite_number(value: Any, label: str, minimum: float = 0.0) -> float:
@@ -100,7 +101,7 @@ def _rounds_with_v273_seeds(payload: dict[str, Any], rounds: list[Any]) -> list[
 def _build_round(gp: str, cars: tuple[RaceCarV91, ...], item: Any) -> GrandPrixPlanV103:
     if not isinstance(item, dict) or item.get("gp") != gp:
         raise ValueError(f"V117 round order mismatch; expected {gp!r}")
-    laps = item.get("race_laps")
+    laps = item["race_laps"] if "race_laps" in item else get_official_race_distance_v272(gp)["race_laps"]
     if type(laps) is not int or laps < 3 or laps > 200:
         raise ValueError(f"V117 {gp} race_laps must be an integer from 3 to 200")
     air = _finite_number(item.get("air_temp_c"), f"{gp} air_temp_c", -20.0)
