@@ -3776,3 +3776,13 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Cette réussite valide les trois fichiers de tests ciblés lancés par le workflow : V284 stratégie pneus par GP, V117 constructeur de plan de saison et V94 stratégie pneus. Elle ne constitue pas une validation complète du jeu ni une autorisation de fusion.
 - PR #165 reste en brouillon et non fusionnable. Comparaison avec main après les derniers commits : branche divergée, 118 commits en avance et 6 en retard. Aucun merge effectué ; une réconciliation contrôlée reste nécessaire.
 - Aucun paramètre sportif, coefficient, calendrier, circuit, chrono, pneu ou règle de qualification n'a été changé dans cette intervention. 18 GP préservés, dont Hockenheim et Nürburgring ; Q1/Q2 uniquement, aucun Q3. Aucune dépense, facturation, activation de paiement ou déploiement.
+
+
+## Reprise développement UI pneus — 28 décembre 2026, 14h45 Europe/Paris
+
+- Contrôle PR #165 : tête initiale observée `105ab97fd66365d0c1da9c72c1a4710c61cff682`, PR toujours en brouillon. La comparaison à main indique une divergence (126 commits en avance, 7 en retard au dernier relevé) ; aucune fusion n'est tentée.
+- CI V284 run #11 (`52305787393`) : 31 tests de stratégie pneus et régressions V117/V94 réussissent. La sélection complémentaire de tests HTTP échoue sur une assertion de contrat UI : le test compte trois déclarations explicites `const key="f1-manager-new-game-draft-v1"`, alors que le script du nouvel éditeur pneus déclarait la même clé dans une déclaration groupée `const compounds=..., key=...`. Le comportement de stockage partagé était présent, mais la forme attendue par le test n'était pas uniforme.
+- Correction de code publiée dans `V113/new_game.html` : déclaration de la clé de brouillon commune en premier dans le troisième script, sans changement de logique fonctionnelle. Commit : `98d4174934e37befaf990ee875442cdf22b4f142`.
+- Correction de déclenchement CI publiée : les filtres `push` couvrent désormais aussi `V111/**`, `V113/**` et `V285/**`, comme les tests HTTP ciblés. Commit : `680387a3696a8ac35156084d48bca776f6789f0f`.
+- Run de confirmation V284 #12 (`52305944423`) associé à la tête `680387a3696a8ac35156084d48bca776f6789f0f` : en cours au moment de ce relevé ; aucun succès n'est revendiqué.
+- Aucune règle sportive, note, pondération, coefficient, chrono, pneu ou calendrier n'a été modifié. 18 GP préservés dont Hockenheim et Nürburgring ; Q1/Q2 uniquement, aucun Q3. Aucune dépense, facturation ou déploiement.
