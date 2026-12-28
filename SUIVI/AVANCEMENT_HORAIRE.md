@@ -3695,3 +3695,15 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Les workflows post-fusion main sont déclenchés sur le commit de merge : V86 run `52165603663`, V235 run `52165603668`, V236 run `52165603609`. Ils étaient queued/in progress au moment du relevé ; leur succès post-fusion n'est pas encore revendiqué.
 - La branche de référence `main` pointe sur le commit de fusion V273. Aucun déploiement Render n'est revendiqué dans cette livraison.
 - Progression globale inchangée à **76 %**, delta **+0 pt** : une capacité technique de graine manquante est intégrée, mais les autres entrées V117 bloquent toujours le lancement réel.
+
+## V275 — chronos de base propres aux 18 circuits et correction voiture en course live — 28 décembre 2026
+
+- Contrôle initial : dépôt `arnorafter/jeu-f1`, branche de référence `main`, tête vérifiée `b4e3e0d61b21e15f3ce459d62f4f9628f7d4b431`. Les PR #168, #169 et #170 étaient ouvertes et non fusionnées. Le workflow V86 sur la PR #170 a terminé en succès (run `52241199963`).
+- Constat : V117 construisait les 18 plans avec le même `base_lap_time_s` par pilote, sans chrono neutre propre à chaque circuit. V261 appelait directement V101 et contournait V92 ; contrairement à V103, la course interactive ne recevait donc pas la correction moteur/châssis V120.
+- V275 ajoute un adaptateur qui lit les 18 chronos neutres V132, vérifie le calendrier officiel et les expose par GP. Les plans V117 remplacent le chrono de base de chaque voiture par celui de la manche. Les anciens champs pilote `base_lap_time_s` restent tolérés dans les brouillons, mais ne sont plus utilisés pour déterminer le chrono du GP.
+- La correction V120 reste appliquée une seule fois par V92 : V103 la conserve dans la chaîne championnat ; V261 passe maintenant explicitement par V92 avant son appel direct à V101. Les éventuels malus de réglage présents sur les voitures sont conservés par la copie immutable.
+- V264 classe désormais le chrono neutre au niveau du GP comme disponible via V132. Le nombre d'instances de champs encore non résolues passe de 198 à 180 ; aucun carburant, nombre de tours, météo, stratégie, pit loss, compétence stand ou coefficient pilote n'a été inventé.
+- Hockenheim et Nürburgring sont inclus dans la matrice des 18 chronos et dans les tests de liaison. Les vitesses par catégorie V132 et les réserves géométriques restent explicitement documentées.
+- Tests ajoutés/renforcés : V275 (18 GP, grilles de 18 voitures, validations), V117 (absence de dépendance à un chrono pilote et passage V92/V120 sans double correction), V261 (application réelle de V92/V120 sur une course Hockenheim), V264 (manifeste avec chrono neutre disponible). Le workflow V86 inclut le test V275 et ses chemins.
+- Branche : `feature/v275-circuit-chrono-binding-20261228`. Régression GitHub Actions déclenchée par la PR à vérifier avant toute déclaration de succès. Aucun merge ni déploiement n'est revendiqué.
+- Progression globale conservée à **76 %**, delta **+0 pt** jusqu'à la preuve CI et à la clôture des critères de progression. Aucune règle sportive, pondération ou calibration validée n'a été modifiée.
