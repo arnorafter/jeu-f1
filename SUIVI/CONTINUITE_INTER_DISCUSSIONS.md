@@ -2030,3 +2030,14 @@ La boucle V289 est raccordée au simulateur séquentiel V103/V110/V119. Elle n'e
 - Commits de code/test : `49fe7b656dd8e61372a42754a414bb24d6b8010c` et `368f8dd3278799381a1bf29908e4106bb9f7bfdf`.
 - CI push déclenchée par les commits ; résultats à contrôler avant clôture. Aucun changement de formule, de coefficient, de règle sportive ou de valeur de remplacement. Le compteur V264 reste à 18 champs tant que les données ne sont pas effectivement trouvées pour les 18 GP.
 - Aucun merge, rebase, déploiement ou paiement.
+
+
+## V295 — audit de couverture et provenance pit lane (28 décembre 2026)
+
+- Ajout de `V295/pit_lane_coverage_audit_v295.py` : audit des 18 GP officiels en appelant V294 pour chaque manche. Le résultat conserve statut, valeur uniquement si sourcée, échantillons, sessions, années ignorées et erreurs.
+- Aucune valeur de remplacement n'est produite ; valeur absente/invalidée = `null` et statut `unresolved`. Le diagnostic ne modifie pas V264 et ne peut pas déclarer la saison prête tant que les 18 sources ne sont pas disponibles.
+- Tests : calendrier exact, 16 sources simulées + Hockenheim/Nürburgring manquants, valeurs invalides, années dupliquées/hors couverture.
+- CI ciblée [run 52341252519](https://github.com/arnorafter/jeu-f1/actions/runs/52341252519) : 34 passed, 10 subtests passed.
+- Rappel sémantique : V91 additionne `pit_lane_loss_s + tyre_change_s`; V294/V295 cherchent donc `lane_duration - stop_duration`. Une durée totale d'arrêt issue de feuilles historiques n'est pas interchangeable sans double comptage.
+- Le rapport de couverture n'a pas encore été exécuté en collecte réelle 18 GP ; aucun des 18 champs n'est réputé résolu par cette seule livraison.
+- Avancement global maintenu à 81 %, delta 0. PR #165 en brouillon ; aucun merge/rebase/déploiement/dépense.
