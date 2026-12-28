@@ -136,11 +136,12 @@ class V117InputManifestV264Tests(unittest.TestCase):
         for key in ("air_temp_c", "track_temp_c"):
             self.assertEqual(fields[key]["status"], "requires_dynamic_source")
             self.assertIn("V290", fields[key]["source"])
-            self.assertIn("openf1_session_key", fields[key]["detail"])
+            self.assertIn("openf1_auto_resolve=true", fields[key]["detail"])
             self.assertNotIn("value", fields[key])
         self.assertEqual(fields["pit_lane_loss_s"]["status"], "requires_dynamic_source")
         self.assertIn("V291", fields["pit_lane_loss_s"]["source"])
         self.assertIn("lane_duration - stop_duration", fields["pit_lane_loss_s"]["source"])
+        self.assertIn("openf1_auto_resolve=true", fields["pit_lane_loss_s"]["detail"])
         self.assertIn("hors immobilisation", fields["pit_lane_loss_s"]["label"])
         self.assertEqual(manifest["unresolved_field_instances"], 54)
         self.assertFalse(manifest["ready_for_simulation"])
