@@ -4290,3 +4290,36 @@ Le workflow dédié [V284/V285 — run 52306247397](https://github.com/arnorafte
 - Référentiel V291 versionné et rattaché au dernier artefact. Statuts transit_available (16) et total_only (2), aucun champ pit_lane_loss_s.
 - Cela ne réduit pas le compteur V264 : les 18 pertes nettes pit lane restent non résolues jusqu'à validation d'une formule moteur conforme. Le temps stationnaire est déjà traité séparément par V91.
 - V86 intégration météo reste verte : run 52335539754, 575 passed / 1 skipped / 17 subtests. Aucune règle sportive/physique modifiée.
+
+
+## Projet F1 — 2026 12 28 — 18h35
+
+### Avancement général — moteur, hors visuel/son
+
+Aucun pourcentage de clôture n'est artificiellement augmenté : le contrat V264 conserve **18 occurrences non résolues**. La livraison de cette exécution augmente la couverture de preuves à **18/18 GP**, avec 16 candidats nets ajustés et 2 historiques gross-only. Aucun nombre n'est encore injecté dans V91.
+
+### Travail lancé dans cette réponse
+
+1. **V292 — paires de tours et historiques allemands** : collecte réussie [run 52346929393](https://github.com/arnorafter/jeu-f1/actions/runs/52346929393), 18/18 GP. Les 16 GP modernes disposent de candidats nets exploratoires issus des tours d'entrée/sortie et de la durée stationnaire. Hockenheim 2019 et Nürburgring 2020 disposent de 38 et 23 paires de tours, mais seulement d'un excès brut incluant l'immobilisation : 22,264 s et 24,850 s.
+2. **V293 — recoupement 2025 indépendant** : [run 52346756146](https://github.com/arnorafter/jeu-f1/actions/runs/52346756146), 16/16 pages. Chaque arrêt vert est ajusté individuellement par soustraction de son temps stationnaire avant calcul de la médiane. Dataset épinglé : artefact 18072221423, SHA-256 0de6152db837886579aff59128e32dd0f8a6780be2b002223ba95605ff5ea8fc.
+3. **V264** : expose maintenant l'évidence V291, les 16 candidats V293 et les deux excès bruts historiques V292, tout en conservant pit_lane_loss_s sans valeur. Tests ajoutés pour interdire tout raccord non approuvé.
+4. **Régression globale** : [V86 run 52348140760](https://github.com/arnorafter/jeu-f1/actions/runs/52348140760) terminée success : **589 passed, 1 skipped, 17 subtests passed**. V284 tyre strategy binding : run 52348031887 success.
+
+### Effet sur l'avancement
+
+- Couverture de preuve : **18/18 GP**.
+- Candidats ajustés de l'immobilisation : **16/18**.
+- Historiques gross-only sans immobilisation séparée : **2/18**.
+- Occurrences V264 officiellement résolues : **0/18** ; compteur bloquant conservé à 18.
+- Aucun changement de règle sportive, coefficient, physique V91 ou stratégie pneus.
+
+### Blocs non travaillés
+
+Aucune modification du moteur de course V91, des coefficients physiques, de la logique Safety Car, de l'interface, des graphismes, du son ou de la musique. Aucun Q3 introduit. Aucun merge ni déploiement.
+
+### Prochain chantier
+
+Obtenir une durée stationnaire vérifiable par arrêt pour Hockenheim 2019 et Nürburgring 2020, ou documenter une règle de substitution explicitement approuvée. Ensuite, contrôler les faibles échantillons Australie (6) et Zandvoort (8) et faire valider les 16 candidats avant tout raccord au moteur.
+
+Branche : feature/v290-historical-race-weather. Head : 666fa3e34262de0c37fc122bf76ad090403cbcfc. PR #173 toujours ouverte en brouillon.
+
