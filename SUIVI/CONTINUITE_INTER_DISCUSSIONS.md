@@ -1519,3 +1519,10 @@ Aucun changement aux règles sportives ou à la physique. Avancement global cert
 - La forme sérialisée est `GP -> pilote -> 8 paramètres`. Le compteur mesure les 54 fiches attendues. La validation stricte V257 reste l'autorité finale et doit rejeter tout payload incomplet.
 - La sauvegarde locale inclut les deux structures, mais ne déclenche pas la simulation. Ne pas annoncer le raccordement bout en bout tant que le payload V117 complet, l'appel V119 et la course sur 18 GP ne sont pas testés.
 - Contrôler le workflow V86 sur la tête de branche après les commits UI, tests et suivi. Si échec, corriger la régression et relancer. Aucune fusion automatique ; PR #165 reste en brouillon. Aucun déploiement, dépense ou changement de facturation.
+
+
+### Correctifs de finition — éditeur V113 — 28 décembre 2026
+
+- Le test HTTP vérifie désormais le préfixe d'identifiant dynamique `playerSetup_` au lieu d'attendre un identifiant HTML statique. Commit `7521e261a464f9d631a5c9875cf328cadfe3af35`.
+- L'effacement du brouillon vide les saisies et reconstruit l'état des sélecteurs après la remise à zéro du formulaire. Commit `87bac557e3d503297fc43af7ce2478a478eb9fa5`.
+- Les workflows V86/V235/V236 correspondants sont déclenchés et encore en cours au dernier contrôle. Vérifier leurs conclusions sur cette tête avant de déclarer la livraison validée.
