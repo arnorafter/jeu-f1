@@ -140,6 +140,17 @@ class V111WebServiceTests(unittest.TestCase):
             self.assertEqual(html.count('fetch("./api/new-game/car-potential?team="'), 1)
             self.assertNotIn("carPotentialStatus", html)
             self.assertNotIn("carPotentialRows", html)
+            self.assertIn('id="playerSetupPanel"', html)
+            self.assertIn('id="playerSetupGp"', html)
+            self.assertIn('id="playerSetupDriver"', html)
+            self.assertIn('id="playerSetupProgress"', html)
+            self.assertIn('id="playerSetup_"', html)
+            self.assertIn('player_setups_by_gp:storedDraft.player_setups_by_gp||{}', html)
+            self.assertIn('player_setup_draft:storedDraft.player_setup_draft||{}', html)
+            for parameter in ("front_wing", "rear_wing", "ride_height", "engine_race_mode", "engine_qualifying_mode", "suspension", "brake_balance", "differential"):
+                self.assertIn('"'+parameter+'"', html)
+            for gp in ("Silverstone", "Monza", "Imola", "Hockenheim", "Nürburgring", "Zandvoort", "Bahreïn", "Chine"):
+                self.assertIn('"'+gp+'"', html)
             self.assertIn("tyre_management", html)
 
     def test_free_practice_plan_includes_setup_race_integration_status(self):
