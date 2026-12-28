@@ -678,5 +678,53 @@ class V111WebServiceTests(unittest.TestCase):
         self.assertIn("aucune simulation", html.lower())
 
 
+    def test_engine_input_endpoint_binds_v287_rival_policy_for_all_324_driver_gp_choices(self):
+        from V114.f1_new_game_setup_v114 import OFFICIAL_GPS
+        from V116.f1_simplified_engine_inputs_v116 import load_driver_profiles_v116
+
+        payload = synthetic_complete_input()
+        payload["player_team"] = "Ferrari"
+        payload["opponent_ai_seed"] = 2027
+        player_drivers = tuple(
+            profile.driver for profile in load_driver_profiles_v116()
+            if profile.team == "Ferrari"
+        )
+        self.assertEqual(len(player_drivers), 3)
+        parameters = (
+            "front_wing", "rear_wing", "ride_height", "engine_race_mode",
+            "engine_qualifying_mode", "suspension", "brake_balance", "differential",
+        )
+        payload["player_setups_by_gp"] = {
+            gp: {driver: {parameter: 50 for parameter in parameters} for driver in player_drivers}
+            for gp in OFFICIAL_GPS
+        }
+        payload["player_tyre_strategies_by_gp"] = {
+            gp: {
+                driver: {
+                    "starting_compound": "Soft",
+                    "pit_stops": [{"lap": 2, "compound": "Hard"}],
+                }
+                for driver in player_drivers
+            }
+            for gp in OFFICIAL_GPS
+        }
+        request = Request(
+            self.base + "/api/new-game/validate-engine-inputs",
+            data=json.dumps(payload).encode(),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with urlopen(request) as response:
+            result = json.load(response)
+        self.assertEqual(result["status"], "validated_not_started")
+        self.assertFalse(result["simulation_started"])
+        self.assertEqual(result["grand_prix_count"], 18)
+        self.assertEqual(result["tyre_strategy"]["version"], "V286")
+        self.assertEqual(result["tyre_strategy"]["driver_decisions"], 324)
+        self.assertEqual(result["tyre_strategy"]["opponent_team_policy_calls"], 90)
+        self.assertEqual(result["tyre_strategy"]["opponent_driver_decisions"], 270)
+        self.assertIn("V287 baseline heuristic", result["tyre_policy"])
+
+
 if __name__ == "__main__":
     unittest.main()
