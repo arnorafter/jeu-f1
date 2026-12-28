@@ -1959,3 +1959,9 @@ Le référentiel V290 est complet (18/18) via le run 52334428142 ; les 36 tempé
 [Run V291 52336275140](https://github.com/arnorafter/jeu-f1/actions/runs/52336275140) terminé success. Tests verts ; artefact 18065684264 contrôlé (SHA-256 7231a3351b7e95fe67ac5ae28a5acf7b3720ef77e0874cc525ef55408b1c73b7). 16/18 GP possèdent des observations OpenF1 complètes de lane_duration et stop_duration. Hockenheim 2019 et Nürburgring 2020 restent sans stop_duration car l'API ne le fournit qu'à partir du GP des États-Unis 2024.
 
 Le fichier V291/pit_lane_transit_reference_v291.json conserve les médianes de lane_duration - stop_duration et le nombre d'arrêts, sous le champ pit_lane_transit_s. C'est le transit absolu sans immobilisation, pas la perte nette versus un tour sur la piste. Il n'est pas lié au moteur V91 ; le compteur V264 reste à 18 pertes pit lane non résolues. Aucune valeur n'est inventée pour les deux GP allemands.
+
+## V291-D — données brutes pit lane pour les 18 GP
+
+La collecte [run 52337208323](https://github.com/arnorafter/jeu-f1/actions/runs/52337208323) est verte. Artefact 18068081246, SHA-256 d3fbc7d4b8720d7a07a398fd11fc25686559c035b098d6bc32c15cf3d63259a5, téléchargé et contrôlé : 18/18 durées totales de passage. 16 GP disposent en plus de lane_duration et stop_duration OpenF1, donc d'un transit isolé. Hockenheim 2019 a une médiane FIA de 21.106 s sur 73 arrêts ; Nürburgring 2020 une médiane FIA de 22.700 s sur 33 arrêts. Les deux valeurs FIA sont des durées totales sans décomposition stationnaire.
+
+V291 conserve séparément transit_available (16) et total_only (2). Ce n'est pas la perte nette du moteur. V264 reste à 18 pit_lane_loss_s non résolus ; ne pas assimiler total passage ou transit à la perte nette et ne pas double-compter le changement pneus.
