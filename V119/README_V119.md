@@ -64,3 +64,13 @@ Ce test n'introduit aucune valeur par défaut de production : les réglages huma
 Le lanceur expose maintenant `prepare_season_plans_v119(payload)`, utilisé aussi par `POST /api/new-game/validate-engine-inputs`. Les charges initiales absentes sont calculées individuellement pour chaque pilote et chaque GP : consommation V40 en mode Performance, corrigée par la note `tactics` V51, puis deux tours de réserve sur le nombre de tours V272. Les charges explicitement fournies sont préservées.
 
 Le marqueur de construction de 0,1 kg est ajouté uniquement à une copie mémoire du payload pour permettre le constructeur V117 strict ; il est remplacé avant tout appel à V110. Le payload original n'est pas modifié. Le test V119 vérifie également ce calcul avec les cinq équipes rivales V257, 18 pilotes et 18 GP.
+
+
+## V285/V286 — raccordement préparé des stratégies pneus
+
+- V113 permet au joueur de saisir les stratégies des trois pilotes pour chacun des 18 GP ; V285 valide les 54 fiches avec les distances V272 et les règles slick V94.
+- V119 accepte maintenant le fournisseur de stratégies pneus en injection explicite via l'argument `opponent_tyre_strategy_provider`.
+- Lorsque le payload contient `player_tyre_strategies_by_gp`, V119 exige le parcours V257 (réglages explicites joueur + décisions des cinq IA), puis transmet les plans préparés à V286.
+- V286 applique les composés de départ et les arrêts explicites aux plans existants, sans reconstruire ni perdre les pénalités de réglages V253. V94 revalide chaque allocation.
+- Le fournisseur IA est obligatoire et reçoit seulement le GP, l'écurie, ses trois pilotes, les tours de course V272 et une graine. Aucun tour d'arrêt ou composé n'est inventé.
+- Le serveur web V111 n'a pas encore de fournisseur de production : un lancement HTTP avec des stratégies pneus échoue donc volontairement tant que cette politique n'est pas branchée. La vérification V285 des choix joueur reste indépendante et ne lance aucune course.
