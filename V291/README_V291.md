@@ -45,3 +45,11 @@ Ces deux références doivent être traitées comme les 16 autres GP, sans valeu
 ## Statut
 
 V291 est une décision de contrat et de provenance, pas une livraison de données. Les 18 occurrences `pit_lane_loss_s` restent bloquantes dans V264. Aucune valeur n'est inventée et aucune règle physique n'est changée.
+
+## Collecte réelle OpenF1 — 28 décembre 2026
+
+Le workflow [V291 run 52336275140](https://github.com/arnorafter/jeu-f1/actions/runs/52336275140) a validé les tests et collecté 16/18 GP. L'artefact brut ID 18065684264 (SHA-256 7231a3351b7e95fe67ac5ae28a5acf7b3720ef77e0874cc525ef55408b1c73b7) a été téléchargé et contrôlé.
+
+Pour les 16 éditions 2025/2026, le jeu de données versionné V291/pit_lane_transit_reference_v291.json conserve la médiane de lane_duration - stop_duration, avec le nombre d'arrêts observés. Les deux références allemandes restent sans transit isolé : OpenF1 ne fournit stop_duration qu'à partir du GP des États-Unis 2024. Les valeurs 2019/2020 ne sont pas remplacées par une estimation.
+
+Ce jeu de données expose exclusivement pit_lane_transit_s. Cette mesure retire le temps d'immobilisation, mais reste un temps de transit absolu ; elle n'est pas la perte nette par rapport à un tour effectué sur la piste. Elle n'est donc jamais copiée dans V264 pit_lane_loss_s et ne modifie pas le contrat V91. Les 18 champs pit_lane_loss_s restent bloquants jusqu'à validation d'une formule de perte nette et d'une couverture des deux GP allemands.
