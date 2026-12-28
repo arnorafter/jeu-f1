@@ -4357,3 +4357,8 @@ Le workflow dédié [V284/V285 — run 52306247397](https://github.com/arnorafte
 - Correction V296 : le test ne suppose plus un ordre de clés dans un objet JSON ; l'ordre officiel du calendrier reste contrôlé dans grand_prix_order. Le sérialiseur conserve aussi les clés d'insertion.
 - CI sur le HEAD 0d8fb7073963df6aeb53624a5a0da297de84e318 : pull_request V295/V296 [run 52345195890](https://github.com/arnorafter/jeu-f1/actions/runs/52345195890), success, **6 tests réussis en 1,42 s** ; non-régression V294 [run 52345195844](https://github.com/arnorafter/jeu-f1/actions/runs/52345195844), success.
 - PR #177 reste en brouillon, non fusionnée. V296 fournit un dashboard compatible V104 mais ne détourne pas automatiquement le parcours UI V119 : ce dernier raccord reste à réaliser. Aucun Q3, aucune règle sportive ou coefficient modifié, aucune fusion, dépense ou activation de facturation.
+
+
+## Complément de validation — V298 / 28 décembre 2026
+
+Régression générale V86 terminée : **570 tests réussis, 1 ignoré et 17 sous-tests réussis en 68,35 s** ([run 52351245433](https://github.com/arnorafter/jeu-f1/actions/runs/52351245433)). La suite ciblée V295/V296/V297/V298 + V261/V290/V111 est verte : **80 tests et 10 sous-tests réussis en 39,88 s** ([run 52351245350](https://github.com/arnorafter/jeu-f1/actions/runs/52351245350)). V294, V284, V235 et V236 sont également verts. La collecte historique externe V290 reste en échec sur les appels réseau de sessions historiques ; elle n'est pas utilisée par le moteur de jeu, qui génère sa météo via V292. Le cumul de référence reste 76 % (+0 pt) : le raccord live météo est livré, mais la tâche 54 et les blocages readiness ne sont pas clos. Détail : SUIVI/ADDENDA_HORAIRE_V298.md.
