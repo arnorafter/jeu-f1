@@ -1937,3 +1937,13 @@ Le collecteur V290 a été modifié pour échouer si le rapport n'est pas comple
 L'artefact de collecte du run 52332227472 a été téléchargé et lu : 18/18 erreurs DataNotLoadedError. Les logs complets identifient la cause : FastF1 3.10.0 déclenche un flux d'authentification F1, puis les endpoints échouent à charger les données, dont la météo. Il ne s'agit pas d'une erreur de calendrier ou de médiane.
 
 Le workflow épingle maintenant FastF1 3.8.3 et pandas <3, et l'adaptateur demande uniquement les données météo. Commits : d7092b808b4062be4063428dd357cbc2ca1f5cbc et d6fa648fe298dc1fc7f34da55877c86d8b5279de. Runs à examiner : 52333095558 (V290) et 52333095454 (V86). Attendre les résultats et le nouvel artefact avant de compter une seule température comme résolue. V264 reste à 54.
+
+## V290-C — collecte météo complète et raccordement V264/V119/V118 — 28 décembre 2026
+
+La collecte réelle a été terminée avec succès : [run 52334428142](https://github.com/arnorafter/jeu-f1/actions/runs/52334428142), 18 GP sur 18, zéro échec. Artefact ID 18066806653, SHA-256 2cde4a471259bdccb1fdbf029a3907e5a441e9ef606465ca5faf08d9af8660b1. Le ZIP a été téléchargé et contrôlé. Les 16 éditions 2023+ viennent d'OpenF1 ; Hockenheim 2019 est sourcé Pirelli (22/28 °C au départ) et Nürburgring 2020 sourcé Haas (8/17 °C).
+
+Référentiel versionné : V290/race_weather_reference_v290.json (60d4ebf5ce5552969dce66c8640be64dd67db161) ; loader de validation stricte : V290/verified_race_weather_dataset_v290.py (6b91a32a0fc8b1cd0a6b06fa400d45fca5822da8).
+
+V264 consomme désormais le dataset : les 36 températures (air + piste sur 18 GP) sont disponibles et sourcées. Le compteur passe de 54 à 18, correspondant exclusivement à pit_lane_loss_s. V119 remplit automatiquement les paires absentes, préserve les valeurs explicites et rejette les paires partielles. V118 marque météo disponible et conserve Safety Car comme dépendance partielle séparée.
+
+La régression globale V86 sur le dernier head 5fda2388e015c7d8aa6775da5db1af984e2efb47 (run 52335079745) est encore en cours au moment de cette note. Vérifier son résultat avant toute déclaration finale. Les 18 pertes pit lane restent bloquantes ; ne pas assimiler transit de voie à perte nette ni compter deux fois le changement pneus. Aucun paramètre gelé n'est modifié ; 18 GP et Q1/Q2 uniquement, aucun Q3.
