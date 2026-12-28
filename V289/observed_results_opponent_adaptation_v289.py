@@ -12,7 +12,7 @@ from typing import Any
 
 from f1_integrated_race_engine_v91 import PitPlanV91
 from V94.f1_tyre_strategy_v94 import validate_dry_strategy_v94
-from V103.f1_safety_car_season_v103 import GrandPrixPlanV103
+from f1_safety_car_season_v103 import GrandPrixPlanV103
 from V95.f1_race_classification_v95 import ClassifiedRaceV95
 from V114.f1_new_game_setup_v114 import OFFICIAL_TEAMS
 from V284.tyre_strategy_binding_v284 import validate_driver_tyre_strategy_v284
