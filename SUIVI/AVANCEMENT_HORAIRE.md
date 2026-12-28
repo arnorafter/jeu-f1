@@ -3744,3 +3744,10 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Assertion du test V111 ajustée pour reconnaître les identifiants générés dynamiquement des huit champs. Commit : `7521e261a464f9d631a5c9875cf328cadfe3af35`.
 - Contrôle ergonomique complémentaire : l'action « Effacer le brouillon » réinitialise également l'éditeur et les sélecteurs pilote, sans recréer un brouillon vide. Commit : `87bac557e3d503297fc43af7ce2478a478eb9fa5`.
 - GitHub Actions déclenché sur la tête courante : V86 run `52244179289`, V235 run `52244179240`, V236 run `52244179220`. Tous trois sont en cours au relevé ; aucun succès n'est revendiqué.
+
+
+### Complément de contrat V257 — identité équipe — 28 décembre 2026
+
+- Vérification du chemin serveur `/api/new-game/run-season` : V119/V257 attend explicitement `player_team`, tandis que le formulaire historique conservait le champ d'affichage `team`. Le brouillon transmet maintenant les deux noms, avec `player_team: team`, sans changer le schéma historique du champ `team`.
+- Test HTTP V111 complété pour exiger cette transmission. Commits : UI `86a2814d8a8ca5c685859de7fa8d4be19e432131`, test `779e03136f4e39b403aadd668a4659d07fae8dca`.
+- La route `run-season` reste protégée par le readiness V118 et ne démarre pas la simulation tant que les entrées obligatoires V117 manquent. Aucune saison n'a été lancée.
