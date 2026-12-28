@@ -34,7 +34,7 @@ jobs:
                   (Path("runtime") / name).write_bytes(source.read(members[name]))
           PY
       - name: Install test and extraction dependencies
-        run: python -m pip install pytest 'pandas<3' 'fastf1==3.8.3'
+        run: python -m pip install pytest 'pandas<3' requests
       - name: Test V290
         env:
           PYTHONPATH: runtime:.
