@@ -80,6 +80,33 @@ class ObservedResultsAdaptationV289Tests(unittest.TestCase):
                     timing_changed = timing_changed or actual_laps != expected_laps
         self.assertTrue(timing_changed, "observed standings must alter at least one rival pit window")
 
+    def test_adaptation_builds_valid_rival_plans_for_all_18_official_grands_prix(self):
+        from V272.official_race_distance_reference_v272 import get_official_race_distance_v272
+        from V114.f1_new_game_setup_v114 import OFFICIAL_GPS
+
+        for gp in OFFICIAL_GPS:
+            laps = get_official_race_distance_v272(gp)["race_laps"]
+            plan = replace(
+                self.plan,
+                gp=gp,
+                config=replace(self.plan.config, race_laps=laps),
+            )
+            adjusted, report = adapt_rival_tyre_plan_v289(
+                plan, (self.completed,), self.player_team, self.provider, seed=91
+            )
+            self.assertEqual(adjusted.gp, gp)
+            self.assertEqual(report["status"], "adapted_from_completed_results")
+            self.assertEqual(len(adjusted.cars), 18)
+            self.assertEqual(len(adjusted.config.pit_plans), 18 + sum(
+                max(0, len(self.provider(
+                    gp, team,
+                    tuple(car.profile.driver for car in plan.cars if car.profile.team == team),
+                    laps, 92
+                )[driver]["pit_stops"]) - 1)
+                for team in OFFICIAL_TEAMS if team != self.player_team
+                for driver in tuple(car.profile.driver for car in plan.cars if car.profile.team == team)
+            ))
+
     def test_no_completed_race_keeps_first_round_strategy_unchanged(self):
         adjusted, report = adapt_rival_tyre_plan_v289(
             self.plan, (), self.player_team, self.provider
