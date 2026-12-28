@@ -2,6 +2,7 @@ import unittest
 from unittest.mock import patch
 
 from V291.openf1_pit_lane_transit_v291 import fetch_openf1_pit_lane_transit_v291
+from V291.verified_pit_lane_transit_dataset_v291 import load_pit_lane_transit_reference_v291
 
 
 class OpenF1PitLaneTransitV291Tests(unittest.TestCase):
@@ -45,6 +46,15 @@ class OpenF1PitLaneTransitV291Tests(unittest.TestCase):
                    return_value=rows):
             with self.assertRaisesRegex(ValueError, "no valid paired"):
                 fetch_openf1_pit_lane_transit_v291("Monza")
+
+    def test_versioned_reference_keeps_16_transit_values_and_two_historical_gaps(self):
+        records = load_pit_lane_transit_reference_v291()
+        self.assertEqual(len(records), 18)
+        self.assertEqual(sum(row["status"] == "available" for row in records.values()), 16)
+        self.assertEqual(records["Hockenheim"]["status"], "unavailable")
+        self.assertEqual(records["Nürburgring"]["status"], "unavailable")
+        self.assertEqual(records["Monza"]["pit_lane_transit_s"], 22.197)
+        self.assertNotIn("pit_lane_loss_s", records["Monza"])
 
     def test_rejects_unknown_gp(self):
         with self.assertRaisesRegex(ValueError, "unknown GP"):
