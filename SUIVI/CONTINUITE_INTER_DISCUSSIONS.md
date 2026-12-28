@@ -1984,3 +1984,12 @@ La boucle V289 est raccordée au simulateur séquentiel V103/V110/V119. Elle n'e
 - Les circuits Hockenheim (référence 2019) et Nürburgring (2020) sont hors couverture publique OpenF1 2023+ et restent à traiter avec une source historique distincte.
 - Tests unitaires et d'intégration ajoutés. Le premier lancement CI isolé a échoué à la collecte car V292 importait V272 (dépendant de l'archive moteur) trop tôt ; import rendu paresseux. **Les relances CI sont en cours, résultats non encore confirmés.**
 - Aucun changement des paramètres sportifs, calendrier, règles Q1/Q2, ni lancement de simulation.
+
+
+## Décision et état — météo interne V293 (28 décembre 2026)
+
+- Décision utilisateur : les données météo externes ne sont pas nécessaires ; l'assistant peut générer et gérer les conditions météo du jeu.
+- V293 génère les températures d'air et de piste pour les 18 GP de façon déterministe depuis le nom de saison et le GP. Les valeurs sont des données de simulation, non des relevés historiques. Toute paire explicitement fournie reste prioritaire.
+- V119 applique V293 avant V290 : aucune session OpenF1 n'est requise pour lancer les plans avec des températures. V290 reste un adaptateur optionnel d'import/audit, pas une dépendance gameplay.
+- V264 : 36 occurrences météo deviennent disponibles ; 18 occurrences pit lane restent non résolues. Le compteur passe de 54 à 18. Ne pas confondre cela avec l'intégration de la pluie ou de la physique des pneus intermédiaires/pluie, qui restent distinctes.
+- CI V86/V284 étendue à V293 ; attendre les runs correspondants avant toute déclaration de validation.
