@@ -107,3 +107,10 @@ Cette livraison crée le raccord technique conditionnel, pas la résolution gén
 V291 récupère les durées de voie des stands d'une session Race explicitement sélectionnée et calcule `median(lane_duration - stop_duration)`. Cette différence exclut l'immobilisation, car V91 ajoute déjà séparément le changement de pneus simulé. Le résultat n'est pas présenté comme une perte nette par rapport à un tour sur la piste. Les sessions sans les deux durées restent rejetées.
 
 V119 transmet maintenant ce fournisseur à la préparation des plans. Les valeurs pit lane déjà saisies restent prioritaires. Comme pour V290, une clé de session doit être explicitement fournie ; les deux circuits allemands ne sont pas couverts par l'archive publique 2024. Le total V264 reste **54 champs bloquants** tant que les clés/sources des 18 GP ne sont pas raccordées et que les deux cas allemands ne sont pas résolus.
+
+
+## V292 — sélection automatique des sessions OpenF1
+
+V292 résout le meeting à partir du nom de GP, de l'alias de circuit OpenF1 et de l'année de référence V272 (ou de `openf1_reference_year`), puis sélectionne exactement une session Race. L'option explicite `openf1_auto_resolve: true` active ce chemin dans V119 pour V290 (météo) et V291 (transit pit lane). Les clés sont lues dans l'API ; elles ne sont pas codées en dur.
+
+La résolution échoue volontairement en cas de meeting absent, annulé, ambigu, de session Race absente/ambiguë ou d'année antérieure à 2023. Hockenheim 2019 et Nürburgring 2020 restent donc à traiter avec une source historique distincte. Pour les autres circuits, la disponibilité effective de chaque session et de `stop_duration` doit encore être confirmée par la réponse OpenF1 ; le manifeste reste bloquant tant que les valeurs ne sont pas effectivement chargées dans le payload de partie.
