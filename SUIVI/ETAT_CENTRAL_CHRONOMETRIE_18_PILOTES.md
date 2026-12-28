@@ -363,3 +363,14 @@ Conclusion : le moteur historique exact n'est pas récupérable dans les branche
 - Les classements contextuels V19 sont explicitement exploratoires. Ils ne constituent pas les six caractéristiques directes au chrono FP/FM/VR/VL/AP/AM du contrat V171.
 - Les profils généraux restent utilisés pour leur périmètre prévu, sans dériver les six notes directes ni importer de coefficient note→secondes.
 - V303 vérifie désormais la source du roster général et interdit explicitement la promotion des classements contextuels en scores directs.
+
+
+## V304 — récupération des notes directes et sélection V2 (28/12/2026)
+
+Le relevé historique des notes du 21/12/2026 a été récupéré : les 18 pilotes officiels ont chacun les six caractéristiques directes FP/FM/VR/VL/AP/AM et la note R (Réflexes). Chaque ligne totalise 525 points. Le total des 18 pilotes est de 9 450 points. Les identités sont contrôlées contre le roster officiel V114/V171.
+
+L'utilisateur a explicitement choisi V2 comme base de travail. Coefficients en secondes par point et par événement : FP 0,001125 ; FM 0,000954 ; VR 0,000050 ; VL 0,002721 ; AP 0,002414 ; AM 0,001736 ; somme 0,009. Note neutre 75 ; delta négatif = gain, positif = perte. R est exclu du calcul chrono.
+
+Le module V304 conserve les notes, les coefficients, les contributions détaillées par trait et un calcul isolé testé. Le statut V2 demeure « base de travail sélectionnée », pas « calibration finale gelée ». Aucun branchement dans le moteur de course n'est encore effectué : la prochaine livraison doit mesurer la distribution des écarts sur 18 pilotes × 18 circuits et contrôler l'équilibre de saison avant raccordement contrôlé. V120 moteur/châssis reste séparé.
+
+V303 reste l'audit historique de la situation avant récupération. V304 le supersède sur l'état des notes et coefficients ; il ne rend pas les pilotes 2024 substituables et ne modifie pas les règles sportives ni les caractéristiques de qualification.
