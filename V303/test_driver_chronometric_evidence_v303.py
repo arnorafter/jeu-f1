@@ -18,6 +18,9 @@ class DriverChronometricEvidenceV303Tests(unittest.TestCase):
         self.assertEqual(report["direct_chronometric_traits"], list(DIRECT_TRAITS))
         self.assertFalse(report["direct_scores_present_in_general_roster"])
         self.assertFalse(report["direct_scores_joined_to_game_roster"])
+        self.assertEqual(report["prior_calibration_status"], "non_validated_exploratory")
+        self.assertFalse(report["prior_calibration_eligible_as_six_trait_source"])
+        self.assertIn("Bloc1_socle_chronometrique_pilotes_V4.xlsx", report["prior_calibration_reference"])
 
     def test_preserves_exact_telemetry_coverage_and_no_qualification_scope(self):
         report = audit_driver_chronometric_evidence_v303()
