@@ -142,6 +142,18 @@ class V111WebServiceTests(unittest.TestCase):
             self.assertNotIn("carPotentialRows", html)
             self.assertIn("tyre_management", html)
 
+    def test_new_game_page_persists_setup_and_practice_draft_inputs(self):
+        with urlopen(self.base + "/new-game") as response:
+            html = response.read().decode("utf-8")
+        self.assertIn("schema_version:2", html)
+        self.assertIn("setupGp:setupSelect.value", html)
+        self.assertIn("freePracticePrograms:fpSessionIds.map", html)
+        self.assertIn("wetnessBySegment:{straight:", html)
+        self.assertIn("restoredSetupGp=typeof saved.setupGp", html)
+        self.assertIn("saved.freePracticePrograms.length===3", html)
+        self.assertIn("saved.wetnessBySegment", html)
+        self.assertIn("value>=0&&value<=100", html)
+
     def test_free_practice_plan_includes_setup_race_integration_status(self):
         payload = {
             "schema_version": 1,
