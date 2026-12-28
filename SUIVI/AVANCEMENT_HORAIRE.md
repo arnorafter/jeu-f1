@@ -4266,3 +4266,11 @@ Le workflow dédié [V284/V285 — run 52306247397](https://github.com/arnorafte
 - Régression intégrée V86 après ces changements encore en cours au moment de cette note : run 52335079745 sur la tête 5fda2388e015c7d8aa6775da5db1af984e2efb47. Ne pas annoncer verte avant sa conclusion.
 - Blocage restant : 18 pertes pit lane. V291 différencie le transit de voie du temps d'immobilisation et du temps de changement pneus ; aucune valeur n'est injectée tant que la définition de perte nette est validée.
 - Aucun changement des paramètres sportifs/physiques gelés ; 18 GP, qualifications Q1/Q2 uniquement, jamais Q3. PR #173 reste en brouillon. Pas de merge, déploiement ni dépense.
+
+## V290-C — validation intégrée finale — 28 décembre 2026
+
+- Régression globale V86 [run 52335539754](https://github.com/arnorafter/jeu-f1/actions/runs/52335539754) terminée **success** sur le head 32970a6ff493dd26070a34e086855e89d5991bf5 : **575 passed, 1 skipped, 17 subtests passed**. La suite comprend les tests V111, V118, V119, V264, V290 ainsi que la régression moteur et l'audit GPS V198.
+- Collecte V290 [run 52334428142](https://github.com/arnorafter/jeu-f1/actions/runs/52334428142) : 18/18 GP, zéro échec ; jeu de données vérifié et versionné.
+- V264 est à 18 occurrences non résolues, toutes pit_lane_loss_s. Les 36 températures météo sont disponibles et consommées par le manifeste ; V119 les remplit automatiquement uniquement si elles sont absentes ; V118 et V111 affichent maintenant la météo disponible et distinguent la Safety Car dynamique.
+- PR #173 toujours ouverte en brouillon sur le head 32970a6ff493dd26070a34e086855e89d5991bf5. Aucune fusion, aucun déploiement.
+- Prochain bloc unique : résoudre les 18 pertes pit lane sans confondre transit absolu, immobilisation, changement pneus et perte nette par rapport à la piste. Aucune valeur n'est injectée tant que la définition moteur n'est pas satisfaite.
