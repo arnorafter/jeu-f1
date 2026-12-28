@@ -1,4 +1,5 @@
 import unittest
+from unittest.mock import patch
 
 from V291.openf1_pit_lane_source_v291 import (
     bind_openf1_pit_lane_transit_v291,
@@ -54,6 +55,21 @@ class OpenF1PitLaneSourceV291Tests(unittest.TestCase):
             "https://api.openf1.org/v1/sessions?meeting_key=1208",
             "https://api.openf1.org/v1/pit?session_key=9662",
         ])
+
+    def test_auto_resolution_skips_unsupported_gp_and_continues(self):
+        payload = {"openf1_auto_resolve": True, "rounds": [
+            {"gp": "Nürburgring"},
+            {"gp": "Monza"},
+        ]}
+        def provider(*, gp, reference_year=None):
+            if gp == "Nürburgring":
+                raise ValueError("reference year 2020 is outside OpenF1 coverage")
+            return {"pit_lane_loss_s": 19.5}
+        with patch("V291.openf1_pit_lane_source_v291.fetch_openf1_pit_lane_transit_v291", side_effect=provider):
+            result = bind_openf1_pit_lane_transit_v291(payload)
+        self.assertNotIn("pit_lane_loss_s", result["rounds"][0])
+        self.assertEqual(result["rounds"][1]["pit_lane_loss_s"], 19.5)
+        self.assertEqual(result["openf1_source_errors"][0]["gp"], "Nürburgring")
 
     def test_rejects_non_race_sessions(self):
         def fetch(url):
