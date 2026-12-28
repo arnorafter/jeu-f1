@@ -545,8 +545,13 @@ class V111WebServiceTests(unittest.TestCase):
         self.assertEqual(result["grand_prix_count"], 18)
         self.assertFalse(result["ready_for_simulation"])
         self.assertFalse(result["simulation_started"])
-        self.assertEqual(result["unresolved_field_instances"], 198)
-        self.assertEqual(result["generation_policy"], "explicit_sources_only_no_unapproved_defaults")
+        self.assertEqual(result["unresolved_field_instances"], 180)
+        self.assertEqual(result["generation_policy"], "approved_model_sources_only_no_external_vehicle_specs_or_unapproved_defaults")
+        for round_item in result["rounds"]:
+            chrono = next(field for field in round_item["fields"] if field["key"] == "base_lap_time_s")
+            self.assertEqual(chrono["status"], "available")
+            self.assertIsInstance(chrono["value"], (int, float))
+            self.assertGreater(chrono["value"], 0)
 
 
 if __name__ == "__main__":
