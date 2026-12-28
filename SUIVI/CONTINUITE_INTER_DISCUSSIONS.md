@@ -1569,3 +1569,13 @@ Aucun changement aux règles sportives ou à la physique. Avancement global cert
 
 - V225 run `52245543354` SUCCESS ; le pont de grille V91 est validé. V235 run `52245543389` SUCCESS et V236 run `52245543278` SUCCESS sur la même tête PR.
 - Le run V86 complet demeure antérieur. Les modifications de test V224/V111 et les renommages V130/V132 restent à confirmer par une exécution couvrant leur SHA exact.
+
+
+## Vérification automatisée — 28 décembre 2026 — 09h04 Europe/Paris
+
+- Dépôt réel `arnorafter/jeu-f1`, branche de référence `main` au SHA `b4e3e0d61b21e15f3ce459d62f4f9628f7d4b431` ; branche de travail PR #165 `fix/v119-auto-bind-player-setups` au SHA `f71a5da4beac6ed954e25b421337022d92405f8e` avant ce relevé.
+- Comparaison Git directe : branche de travail en avance de 51 commits, en retard de 0 sur `main`. PR #165 ouverte, brouillon, déclarée mergeable ; aucun merge effectué.
+- Huit checks GitHub Actions sur la tête contrôlée : V86 régression, V224 contrat véhicule, V223 adaptateur 18 circuits, V234 mouvement multi-circuit, V225 pont grille/course, V227 session physique, V235 recommandations de réglage et V236 essais libres — tous terminés `success`.
+- Le périmètre V119/V113 contrôlé inclut la saisie explicite des huit réglages par GP et pilote, la conservation des brouillons partiels, la sérialisation des seules fiches complètes, le transfert de `player_team`, l'activation du raccord V257 et les gardes fail-closed. Les 18 GP et les deux ancres allemandes sont conservés.
+- Le succès CI ne vaut pas validation d'un championnat complet : le manifeste V117 comporte encore des entrées obligatoires non résolues. Tâche 54 toujours partielle ; ne pas inventer les entrées absentes et ne pas modifier les règles, notes, chronos ou coefficients gelés.
+- Aucun test local n'est revendiqué ; aucune dépense, facturation, paiement, fusion ou mise en production n'a été effectuée. Les résultats CI et la comparaison ont été consignés dans le commentaire de la PR #165.
