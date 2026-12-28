@@ -3815,3 +3815,16 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - GitHub Actions déclenchés sur la tête documentaire `126d3be68d8581a483373ed627a5c02311b6886c` : V86 run `52256233699` queued, V224 run `52256233673` queued, V223 run `52256233714` queued, V225 run `52256233722` queued, V234 run `52256233725` queued, V235 run `52256233729` queued, V236 run `52256233756` queued, V227 run `52256233701` in progress. Push V86 run `52256226580` in progress. Aucun succès de ces runs n'est revendiqué à ce relevé.
 - Aucun test local n'a été exécuté via le connecteur GitHub. Aucun merge, déploiement, lancement de saison ou dépense n'est revendiqué. Règles sportives, coefficients, chronos, pneus, calendrier 18 GP et qualifications Q1/Q2 inchangés ; aucune Q3.
 - Le raccord V273 ne réduit que les 18 entrées techniques de graine ; les autres entrées V117 non résolues restent bloquantes. Progression globale non augmentée avant validation CI et intégration des autres sources approuvées.
+
+
+
+## V119 — test de bout en bout des graines V273 — 28 décembre 2026
+
+- Reprise et contrôle du dépôt réel : `main` à `b4e3e0d61b21e15f3ce459d62f4f9628f7d4b431`; PR #165 sur `fix/v119-auto-bind-player-setups`, tête antérieure `b275d13f6f4f822fda3d880ee9bf14207e3430cf`, branche en avance de 59 commits et sans retard sur main. PR ouverte, brouillon, mergeable.
+- Vérification des huit workflows déclenchés sur la tête précédente `b275d13` : V86, V223, V224, V225, V227, V234, V235 et V236 sont tous terminés `success`. Cette validation couvre la livraison V117/V273 précédente, pas le nouveau test V119 ci-dessous.
+- Tâche réalisée : ajout du test d'intégration `test_launches_all_18_rounds_with_v273_generated_seeds` dans `V119/test_f1_season_launcher_v119.py`. Il supprime les 18 graines du payload, fournit `season_name`, appelle le vrai `launch_season_v119` puis vérifie la publication des 18 GP et des classements de 18 pilotes. Le test utilise le vrai chemin V119 → V117 → V273 → V103/V110 ; aucun mock de simulation.
+- Documentation V119 complétée dans `V119/README_V119.md` pour préciser la génération des graines, la préservation des graines explicites et le maintien des autres contrôles fail-closed.
+- Commits publiés : test `353d901805581433ebd83e2f2cb3e8052b49c8e1`, documentation `b16a9a0b6077c8a64ba4457f6e0e6dc2bd901a9a`.
+- Workflow V86 inclut explicitement le test V119, V117 et V273, avec les chemins d'import correspondants. CI sur la nouvelle tête à vérifier ; aucun résultat vert du nouveau test n'est revendiqué à ce relevé.
+- Aucun test local n'a été exécuté via le connecteur GitHub. Pas de modification des règles, coefficients, pneus, chronos, roster, circuits ou qualifications. Aucune Q3, aucun merge, aucun déploiement, aucune dépense.
+- Les autres champs V117 non alimentés restent bloquants ; le test valide uniquement le raccord des graines, pas l'état prêt à simuler d'une saison réelle.
