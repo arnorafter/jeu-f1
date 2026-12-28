@@ -11,7 +11,7 @@ V264 expose les champs exacts attendus par le générateur de saison V117, pilot
 
 ## Politique
 
-Aucune valeur de démonstration ou valeur neutre non approuvée n'est injectée. La graine technique est la seule entrée de manche déclarée automatiquement assignable. Les chronos, carburants, pneus de départ, compétences de stand, variations de rythme, distances, météo, pertes de voie des stands et stratégies restent soumis à leurs sources ou décisions validées.
+Aucune valeur de démonstration ou valeur neutre non approuvée n'est injectée. La graine technique est automatiquement assignable. Pour chaque pilote, les champs crew_skill (70) et pace_variation_s (0,0 s) réutilisent également les valeurs par défaut déjà présentes dans V91 ; V274 ne les applique que si les champs sont absents. Les chronos, carburants, pneus de départ, distances, météo, pertes de voie des stands et stratégies restent soumis à leurs sources ou décisions validées.
 
 ## API et interface
 
