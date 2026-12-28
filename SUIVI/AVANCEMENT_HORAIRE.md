@@ -4617,3 +4617,10 @@ Régression générale V86 terminée : **570 tests réussis, 1 ignoré et 17 sou
 - Résultat du candidat V2 actuel avec la formule explicite V311 : Jenson Button **−4,322210 s**, Kimi Antonelli **+3,330188 s**, écart cumulé **7,652398 s**. Ce n'est pas le résultat historique annoncé de 0,199 s/GP et ce n'est pas une calibration finale.
 - Le classeur original nommé « Optimisation_coefficients_v2_18_pilotes_18_circuits.xlsx » n'a pas été retrouvé dans la Library ni dans l'arborescence GitHub. Les éléments historiques retrouvés indiquent que son optimisation portait sur des moyennes saisonnières et une somme de coefficients de 0,009 ; cette méthode ne correspond pas à la consigne utilisateur du 21/12 : minimiser l'écart des cumuls individuels sur 18 GP, sans moyenne ni contrainte de somme. Le résultat 0,199 n'est donc pas certifié. Les paramètres V3 proposés par l'assistant (VL=0,001, autres coefficients réduits) n'étaient pas une validation utilisateur et ne sont pas repris.
 - **Travail de ce cycle :** récupération et consolidation des 7 sources télémétriques, construction de V310 et matrice pilote-GP V311. La CI V311 doit encore être confirmée sur le commit courant. Aucun coefficient V2 n'est modifié, aucune intégration production, aucun merge ni déploiement.
+
+
+### Vérification CI V311 — 28 décembre 2026, 22h36
+
+- La suite V86 sur le commit 99db397960a0f3dfbbb70631a7faa001ae96b3a4 a terminé avec succès : **621 tests réussis, 1 ignoré, 51 sous-tests réussis**, run [52400285428](https://github.com/arnorafter/jeu-f1/actions/runs/52400285428).
+- Le module V311 a été ajusté pour ne pas imposer la somme des coefficients comme contrainte d'optimisation ; seuls les six coefficients FP/FM/VR/VL/AP/AM sont requis. Les coefficients V2 actuels restent inchangés.
+- La mise à jour documentaire suivante est le commit de tête af46bec354de7f8f692881a27e5938043a03dc16. PR #183 toujours ouverte en brouillon, aucun merge ni déploiement.
