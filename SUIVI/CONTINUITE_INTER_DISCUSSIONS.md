@@ -1548,3 +1548,12 @@ Aucun changement aux règles sportives ou à la physique. Avancement global cert
 - V86 run 1327 est réussi sur l'état antérieur. Aucun nouveau run Actions n'a été trouvé pour les commits de test ultérieurs : ne pas annoncer la validation CI de ce test tant qu'un run sur la tête courante n'est pas disponible.
 - Contrôle statique : 18 GP exacts, huit paramètres exacts, clé de brouillon identique, transmission `player_team` et `player_setups_by_gp` confirmées.
 - Le parcours de simulation reste soumis à V117/V118 ; les 198 entrées manquantes ne sont pas inventées. PR #165 reste ouverte en brouillon.
+
+
+### Reprise suivante — V224 / V229 / V292 et ancrages allemands — 28 décembre 2026
+
+- Le moteur de saison par tours utilise V91/V92/V103 et la référence statique figée V120. Le solveur V161 de mouvement intra-tour est distinct et optionnel pour ce chemin. V224 le précise désormais explicitement ; les trois données physiques manquantes restent requises seulement pour appeler V161, jamais fabriquées pour le moteur par tours.
+- V229 : recommandations de réglage et enveloppes de vitesse déjà présentes pour les 18 GP, avec statut de cibles de conception provisoires.
+- V292 : aucun dossier/module identifié dans les arbres de main, branche courante ou branche historique V276 ; à ne pas supposer ni créer sans référence réelle.
+- Les 18 ancres V130/V132 incluent les 16 références 2024, Hockenheim Q2 2018 et Nürburgring Q2 2020. Q3 absent. Les noms des tests de matrices ont été corrigés de 96 à 108 cellules (18 × 6), assertions inchangées.
+- Les nouveaux tests V111/V224 n'ont pas encore de résultat CI sur la tête courante ; attendre un runner. V86 run 1327 reste une validation antérieure seulement.
