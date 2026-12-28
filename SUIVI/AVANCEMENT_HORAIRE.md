@@ -4470,3 +4470,16 @@ Régression générale V86 terminée : **570 tests réussis, 1 ignoré et 17 sou
 - GitHub Actions V86 [run 52360706065](https://github.com/arnorafter/jeu-f1/actions/runs/52360706065) : **success, 580 tests réussis, 1 ignoré et 22 sous-tests réussis en 62,17 s**.
 - GitHub Actions V295/V296/V301 [run 52360705901](https://github.com/arnorafter/jeu-f1/actions/runs/52360705901) : **success, 95 tests et 20 sous-tests réussis en 43,04 s**.
 - GitHub Actions V294 [run 52360706018](https://github.com/arnorafter/jeu-f1/actions/runs/52360706018) : success. Tous les contrôles du HEAD sont verts ; aucun blocage CI restant.
+
+
+## V302 — correction du readiness des chronos de base — 28 décembre 2026
+
+- Audit réel : V132 calcule déjà les 18 chronos neutres à partir des ancres V130, et V275 les raccorde à chaque plan V117. L'ancien audit V118 les classait pourtant encore dans le blocage `base_pace`.
+- Correctif additif : V302 vérifie la couverture exacte des 18 GP dans l'ordre officiel. V118 classe maintenant `base_pace` comme `available` et isole la conversion des caractéristiques pilote en secondes sous `driver_pace`, toujours `missing`.
+- Les chronos neutres restent séparés du gain moteur/châssis V120. Aucun coefficient pilote, chrono ou valeur par défaut n'est inventé ; aucune règle sportive n'est modifiée.
+- Tests ajoutés : V302 vérifie les 18 entrées et le maintien du blocage pilote ; V118 vérifie la nouvelle classification et conserve le verrouillage global.
+- Limites restantes : `driver_pace` et `incident_policy` manquants ; géométrie, réglages, stratégie pneus et météo/Safety Car encore partiels. Aucun lancement de championnat réel n'est activé.
+- Travail de cette exécution : chantier readiness V302, séparation factuelle du chrono circuit et du rythme pilote ; livrables V302 + mise à jour V118/tests/documentation.
+- Blocs non travaillés : calibration pilote-vers-secondes, politique d'incidents/Safety Car, complétion réglages/pneus/météo, interface de lancement.
+- Validation CI : en attente du run sur le HEAD de la branche V302 ; aucun résultat de test distant n'est anticipé.
+- Aucune fusion, aucun déploiement, aucune dépense ni activation de facturation.
