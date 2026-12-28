@@ -4377,3 +4377,11 @@ Le workflow dédié [V284/V285 — run 52306247397](https://github.com/arnorafte
 - Commit correctif : `1ed0f08db60c3e533c2132bdbeadb896f22d1a17`.
 - CI de revalidation sur ce commit : V86 [run 52357939401](https://github.com/arnorafter/jeu-f1/actions/runs/52357939401) et V284 [run 52357939341](https://github.com/arnorafter/jeu-f1/actions/runs/52357939341), en attente au moment de ce relevé. La CI V284 précédente [run 52357714743](https://github.com/arnorafter/jeu-f1/actions/runs/52357714743) a échoué sur cette unique assertion : **62 tests passés, 1 échoué**.
 - Aucun statut de test vert n'est attribué à cette correction avant la fin des deux nouveaux runs.
+
+
+### V264-A — validation ciblée réussie — 28 décembre 2026, 19h28 Europe/Paris
+
+- La revalidation V284 du commit correctif `1ed0f08db60c3e533c2132bdbeadb896f22d1a17` est verte : [run 52357939341](https://github.com/arnorafter/jeu-f1/actions/runs/52357939341).
+- Résultats exacts : **63 tests stratégie / manifeste / intégration réussis**, puis **5 tests API/UI réussis** (43 autres tests API/UI filtrés par ce workflow).
+- Le test V264 confirme maintenant que les 36 températures air/piste sont auto-assignables via V293/V292 et que seules les 18 pertes pit lane restent non résolues.
+- La régression globale V86 du même commit [run 52357939401](https://github.com/arnorafter/jeu-f1/actions/runs/52357939401) est encore en cours ; elle n'est pas déclarée réussie.
