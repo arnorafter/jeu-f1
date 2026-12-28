@@ -82,8 +82,8 @@ def build_season_plans_v293(payload: Any) -> dict[str, Any]:
             raise SeasonWeatherBindingError(
                 f"V293 {gp} race_laps must be an integer from 3 to 200"
             )
-        has_air = "air_temp_c" in row
-        has_track = "track_temp_c" in row
+        has_air = row.get("air_temp_c") is not None
+        has_track = row.get("track_temp_c") is not None
         if has_air and has_track:
             weather_by_gp[gp] = {
                 "source": "explicit_player_input",
