@@ -4433,3 +4433,13 @@ Régression générale V86 terminée : **570 tests réussis, 1 ignoré et 17 sou
 - Intensité 0,50 : 92,3524 s/tour ; 391,2642 s ; delta pneus 1,6531 s.
 - Intensité 0,75 : 92,4317 s/tour ; 391,5812 s ; delta pneus 1,9701 s.
 - Sur ce seul tour humide, usure et consommation diminuent légèrement lorsque l'entrée augmente, conformément aux effets existants de V40. Cela ne constitue pas une calibration : scénario court, une seule manche pluvieuse, température/vent fixes. Aucun mapping ou paramètre de production approuvé.
+
+
+## Relevé horaire — V301 comparaison appariée de pluie — 28 décembre 2026
+
+- Ajout de V301 : comparaison de scénarios de pluie avec contrôle explicite d'intensité 0.0. Les deltas des indicateurs V300 sont ventilés par tours RAIN, tours NONE et course entière.
+- Le contrôle 0.0 conserve les marqueurs météo V292 RAIN/NONE : **ce n'est pas une course sèche**. Il sert uniquement de référence de comparaison pour isoler l'effet des intensités physiques V40 fournies explicitement.
+- Aucun contrôle n'est injecté automatiquement ; le module refuse une liste qui n'inclut pas explicitement 0.0.
+- Statut toujours `EXPLORATORY_NOT_APPROVED` ; aucun mapping track_wetness → rain_intensity, aucun composé humide, aucun changement V40/V41 ou activation V261.
+- Runner JSON et artefact CI ajoutés. CI ciblée [run 52363537862](https://github.com/arnorafter/jeu-f1/actions/runs/52363537862) et régression générale [run 52363540649](https://github.com/arnorafter/jeu-f1/actions/runs/52363540649) en attente.
+- Avancement global maintenu à **76 % (+0 pt)** jusqu'à validation des tests et fermeture d'une tâche de readiness. Aucun Q3, aucun merge/rebase/déploiement, aucune dépense ni facturation.
