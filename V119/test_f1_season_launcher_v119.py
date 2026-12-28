@@ -3,7 +3,8 @@ import tempfile
 import unittest
 from pathlib import Path
 from fixtures_v117 import synthetic_complete_input
-from V119.f1_season_launcher_v119 import launch_season_v119
+from V119.f1_season_launcher_v119 import launch_season_v119, prepare_season_plans_v119
+from V290.verified_race_weather_dataset_v290 import load_verified_race_weather_reference_v290
 
 class V119SeasonLauncherTests(unittest.TestCase):
     def test_runs_and_publishes_all_18_explicitly_configured_grands_prix(self):
@@ -18,6 +19,39 @@ class V119SeasonLauncherTests(unittest.TestCase):
         self.assertEqual(saved["completed_grands_prix"], 18)
         self.assertEqual(len(saved["rounds"]), 18)
         self.assertTrue(all(len(r["classification"]) == 18 for r in saved["rounds"]))
+
+    def test_v290_weather_fills_all_missing_round_pairs_without_mutating_input(self):
+        payload = synthetic_complete_input()
+        for row in payload["rounds"]:
+            row.pop("air_temp_c")
+            row.pop("track_temp_c")
+            row.pop("weather_source", None)
+        original = json.loads(json.dumps(payload))
+        plans, summary = prepare_season_plans_v119(payload)
+        weather = load_verified_race_weather_reference_v290()
+        self.assertEqual(payload, original)
+        self.assertEqual(summary["weather_auto_filled_round_count"], 18)
+        self.assertEqual(len(plans), 18)
+        for plan in plans:
+            expected = weather[plan.gp]
+            self.assertEqual(plan.config.weather.air_temp_c, expected["air_temp_c"])
+            self.assertEqual(plan.config.weather.track_temp_c, expected["track_temp_c"])
+
+    def test_v119_preserves_explicit_weather_and_rejects_partial_pairs(self):
+        payload = synthetic_complete_input()
+        explicit_air = payload["rounds"][0]["air_temp_c"]
+        explicit_track = payload["rounds"][0]["track_temp_c"]
+        for row in payload["rounds"][1:]:
+            row.pop("air_temp_c")
+            row.pop("track_temp_c")
+        plans, summary = prepare_season_plans_v119(payload)
+        self.assertEqual(summary["weather_auto_filled_round_count"], 17)
+        self.assertEqual(plans[0].config.weather.air_temp_c, explicit_air)
+        self.assertEqual(plans[0].config.weather.track_temp_c, explicit_track)
+        partial = synthetic_complete_input()
+        partial["rounds"][0].pop("track_temp_c")
+        with self.assertRaisesRegex(ValueError, "both air_temp_c and track_temp_c"):
+            prepare_season_plans_v119(partial)
 
     def test_launches_all_18_rounds_with_v273_generated_seeds(self):
         payload = synthetic_complete_input()
