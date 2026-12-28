@@ -1,6 +1,5 @@
 import unittest
 from unittest.mock import patch, Mock
-import pandas as pd
 from V290.race_weather_reference_v290 import (
     _EVENT_NAMES, build_race_weather_reference_v290,
     load_race_weather_v290, load_openf1_weather_v290, validate_weather_samples_v290,
@@ -28,14 +27,15 @@ class RaceWeatherV290Tests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "unknown GP"):
             validate_weather_samples_v290([], "Monaco", 2020)
 
-    def test_loads_nurburgring_2020_eifel_race_session(self):
-        fake = type("Session", (), {"load": lambda self, **kwargs: None, "weather_data": pd.DataFrame([
-            {"AirTemp": 8.0, "TrackTemp": 17.0}, {"AirTemp": 10.0, "TrackTemp": 19.0}
-        ])})()
-        with patch("fastf1.get_session", return_value=fake) as get_session:
-            result = load_race_weather_v290("Nürburgring")
-        get_session.assert_called_once_with(2020, "Eifel Grand Prix", "R")
-        self.assertEqual((result["air_temp_c"], result["track_temp_c"]), (9.0, 18.0))
+    def test_uses_official_race_weather_reports_for_both_german_gps(self):
+        hockenheim = load_race_weather_v290("Hockenheim")
+        eifel = load_race_weather_v290("Nürburgring")
+        self.assertEqual((hockenheim["air_temp_c"], hockenheim["track_temp_c"]), (22.0, 28.0))
+        self.assertIn("Pirelli", hockenheim["source"])
+        self.assertIn("2019-german-grand-prix", hockenheim["source_url"])
+        self.assertEqual((eifel["air_temp_c"], eifel["track_temp_c"]), (8.0, 17.0))
+        self.assertIn("Haas", eifel["source"])
+        self.assertIn("race-recap-eifel-grand-prix", eifel["source_url"])
 
     def test_openf1_public_weather_provider_uses_race_session_and_paired_fields(self):
         import V290.race_weather_reference_v290 as source
