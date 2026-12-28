@@ -611,8 +611,10 @@ class F1Handler(SimpleHTTPRequestHandler):
                 development = {
                     "circuit_geometry": ("available", "Geometrie_portions_F1_v2_audit_et_segments.xlsx / V67-V68",
                                          "18 circuits et 1 350 portions détaillées disponibles ; réserves qualité signalées pour Abu Dhabi, Zandvoort et Imola."),
-                    "base_pace": ("in_development", "V132 géométrie détaillée 1 350 portions + V120",
-                                  "18 chronos sont désormais calculés à partir des longueurs réelles des 1 350 portions. Les vitesses par catégorie restent provisoires ; réglages et pilote restent à raccorder."),
+                    "base_pace": ("available", "Ancres V130 / chronos V132 / raccord V275",
+                                  "Les 18 chronos neutres de circuit sont calculés et raccordés aux plans V117. Les gains voiture V120 restent appliqués séparément."),
+                    "driver_pace": ("in_development", "Profils pilote V51/V116 — calibration pilote-vers-secondes absente",
+                                    "Les caractéristiques des pilotes sont disponibles, mais leur conversion en secondes par tour n'est pas calibrée. Aucun coefficient pilote n'est inventé."),
                     "race_distance": ("in_development", "Règle de format validée",
                                       "Format autour de 70 tours défini ; intégration automatique au calendrier en développement."),
                     "fuel": ("in_development", "Règle carburant validée",
@@ -633,8 +635,8 @@ class F1Handler(SimpleHTTPRequestHandler):
                 readiness["partial_categories"] = [item["key"] for item in readiness["checks"] if item["status"] == "partial"]
                 readiness["development_categories"] = [item["key"] for item in readiness["checks"] if item["status"].startswith("in_development")]
                 readiness["ready_for_simulation"] = False
-                readiness["message"] = ("Les chronos de base sont calculés sur 16 circuits et la correction moteur/châssis est raccordée. "
-                                        "Les autres couches sont en développement ; météo, incidents et Safety Cars seront dynamiques et aléatoires. "
+                readiness["message"]"] = ("Les 18 chronos neutres de circuit sont calculés et la correction moteur/châssis est raccordée. "
+                                        "La conversion pilote-vers-secondes, la politique d'incidents/Safety Car et plusieurs couches restent à terminer. "
                                         "La simulation reste verrouillée jusqu'à l'intégration et la validation de la chaîne complète.")
                 return self._json(200, readiness)
             except (OSError, ValueError, zipfile.BadZipFile) as error:
