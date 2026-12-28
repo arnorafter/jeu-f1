@@ -34,3 +34,5 @@ report = {
 }
 output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
 print(f"V290_COLLECTION_SUMMARY success={ok}/{len(OFFICIAL_GPS)} failed={len(records)-ok} complete={report['complete']}")
+if not report["complete"]:
+    raise SystemExit("V290 real weather collection incomplete; inspect the uploaded JSON artifact.")
