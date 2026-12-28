@@ -1,7 +1,11 @@
 import time
 import unittest
+from unittest.mock import patch
 
 from V116.f1_simplified_engine_inputs_v116 import load_driver_profiles_v116
+from V120.f1_car_potential_generator_v120 import calculate_team_gp_car_potential_v120
+from V132.f1_detailed_portion_chrono_v132 import calculate_detailed_circuit_base_chrono_v132
+from V92.f1_vehicle_potential_v92 import prepare_grid_v92
 from V117.fixtures_v117 import synthetic_complete_input
 from V261 import live_race_session_v261 as live_session
 from V261.live_race_session_v261 import (
@@ -41,6 +45,32 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
         self.assertEqual(state["snapshot"]["lap"], state["race_laps"])
         self.assertFalse(state["snapshot"]["future_information_used"])
         self.assertFalse(state["snapshot"]["hidden_optima_accessed"])
+
+
+    def test_live_race_applies_circuit_chrono_and_frozen_vehicle_gain_once(self):
+        payload = synthetic_complete_input()
+        driver = load_driver_profiles_v116()[0].driver
+        captured = []
+
+        def capture_grid(cars, gp):
+            prepared = prepare_grid_v92(cars, gp)
+            captured.append((gp, prepared.cars))
+            return prepared
+
+        with patch("V261.live_race_session_v261.prepare_grid_v92", side_effect=capture_grid):
+            started = start_live_race_v261(payload, "Hockenheim", driver, tick_seconds=0.1)
+            self.assertTrue(started["vehicle_potential_applied"])
+            self.assertEqual(started["vehicle_potential_source"], "V92/V120")
+            self.wait_for_finish(started["session_id"])
+
+        self.assertEqual(len(captured), 1)
+        gp, prepared_cars = captured[0]
+        self.assertEqual(gp, "Hockenheim")
+        neutral = calculate_detailed_circuit_base_chrono_v132(gp)["base_chrono_s"]
+        self.assertEqual(len(prepared_cars), 18)
+        for car in prepared_cars:
+            gain = calculate_team_gp_car_potential_v120(car.profile.team, gp)["car_gain_s_per_lap"]
+            self.assertAlmostEqual(car.base_lap_time_s, neutral - gain, places=9)
 
     def test_live_physics_snapshot_uses_latest_completed_lap(self):
         payload = synthetic_complete_input()
