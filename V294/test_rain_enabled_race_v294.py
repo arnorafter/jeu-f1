@@ -66,6 +66,7 @@ class RainEnabledRaceV294Tests(unittest.TestCase):
             tyre=wet_tyre, fuel_before_kg=100.0, driver_tire_score=74,
             conditions=LapConditions(rain_intensity=0.5), config=config_v40,
         )
+        print("V40 LapResult fields:", vars(wet))
         self.assertAlmostEqual(
             wet.wet_loss_s,
             config_v40.slick_wet_grip_penalty_s_at_full_rain * 0.5,
