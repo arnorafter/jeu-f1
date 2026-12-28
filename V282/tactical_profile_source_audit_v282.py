@@ -30,7 +30,12 @@ def inspect_tactical_rating_source_v282() -> dict[str, Any]:
     }
 
 
-__all__ = ["inspect_tactical_rating_source_v282"]
+__all__ = [
+    "inspect_tactical_rating_source_v282", "tactic_fuel_multiplier_v282",
+    "adjusted_fuel_burn_v282", "driver_tactics_v282",
+    "physics_config_for_tactics_v282", "plan_race_fuel_v282",
+    "apply_tactical_fuel_to_plans_v282",
+]
 
 import math
 

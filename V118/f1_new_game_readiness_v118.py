@@ -40,8 +40,11 @@ def build_new_game_readiness_v118() -> dict[str, Any]:
         raise ValueError("V118 official roster contains duplicate drivers")
     if {row["team"] for row in roster} != set(OFFICIAL_TEAMS):
         raise ValueError("V118 roster does not match the six validated teams")
-    if len(geometry) != 18 or len(circuits) != 18:
-        raise ValueError("V118 requires 18 geometry and engine circuit profiles")
+    race_distances = tuple(get_official_race_distance_v272(gp) for gp in OFFICIAL_GPS)
+    if len(geometry) != 18 or len(circuits) != 18 or len(race_distances) != 18:
+        raise ValueError("V118 requires 18 geometry, engine circuit and sourced race-distance profiles")
+    if any(type(item.get("race_laps")) is not int or item["race_laps"] < 3 for item in race_distances):
+        raise ValueError("V118 V272 race-distance reference is incomplete")
     if tuple(item["gp"] for item in geometry) != OFFICIAL_GPS:
         raise ValueError("V118 circuit geometry order differs from the validated calendar")
     if len(car_potential) != 108:
