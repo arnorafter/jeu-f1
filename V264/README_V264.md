@@ -98,3 +98,12 @@ Tests ajoutés pour vérifier les deux statuts de stratégie, les 36 occurrences
 Le référentiel V290 couvre maintenant les 18 sessions Race et est versionné dans `V290/race_weather_reference_v290.json`. La collecte GitHub Actions [run 52334428142](https://github.com/arnorafter/jeu-f1/actions/runs/52334428142) est terminée avec succès : 18/18 GP, 0 échec. Les données OpenF1 des éditions 2023+ sont complétées par les rapports officiels de course Pirelli (Hockenheim 2019) et Haas (Nürburgring 2020). Chaque paire conserve l'année, la session, le nombre d'observations, la méthode et l'URL source.
 
 V264 charge le jeu de données vérifié et marque `air_temp_c` et `track_temp_c` comme disponibles pour chaque GP. Le nombre d'occurrences réellement non résolues passe de **54 à 18**. Les 18 occurrences restantes correspondent uniquement à `pit_lane_loss_s`. Le lancement reste verrouillé.
+
+
+## V291 — intégration de l'évidence de voie des stands — 28 décembre 2026
+
+Le manifeste V264 affiche désormais, pour chacun des 18 GP, l'évidence V291 (année, médiane du passage total, échantillon, provenance et URL). Pour 16 GP, il expose aussi le transit séparé du temps immobilisé ; pour Hockenheim 2019 et Nürburgring 2020, seule la durée totale officielle est disponible. La collecte est vérifiée par GitHub Actions [run 52337208323](https://github.com/arnorafter/jeu-f1/actions/runs/52337208323).
+
+**Cette intégration ne clôt pas les 18 champs `pit_lane_loss_s`.** Le transit brut n'est pas la perte nette face au temps qu'aurait pris le même segment sur la piste. V91 ajoute `pit_lane_loss_s` et `tyre_change_s` séparément (`total_loss = pit_lane_loss_s + tyre_change_s`) : substituer le transit ou le passage total au champ de perte nette compterait incorrectement une durée et fausserait le chrono. Les deux GP allemands ne disposent en outre pas de la séparation transit/immobilisation dans les rapports FIA utilisés.
+
+V264 conserve donc explicitement **18 occurrences non résolues** et n'injecte aucune valeur de substitution. Le détail V291 reste consultable par GP dans le manifeste, avec `usable_as_pit_lane_loss=false`. La clôture nécessite encore une mesure par circuit de la perte nette par rapport à la trajectoire normale, avec une méthode commune documentée et validée ; aucun paramètre sportif ou temps de changement de pneus n'est modifié.
