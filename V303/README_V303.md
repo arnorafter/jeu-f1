@@ -1,0 +1,30 @@
+# V303 — verrou de traçabilité des six caractéristiques pilote
+
+V303 formalise la distinction entre les **12 notes générales du profil V51/V116** et les **six caractéristiques directement liées au chrono** du contrat source V171 :
+
+- performance freinage (FP) ;
+- maîtrise freinage (FM) ;
+- performance virages rapides (VR) ;
+- performance virages lents (VL) ;
+- performance accélération (AP) ;
+- maîtrise accélération (AM).
+
+Le roster général contient bien 18 pilotes et 12 notes par pilote, mais le contrat V171 indique explicitement que les six notes directes ne sont ni présentes dans ce roster ni jointes aux 18 pilotes du jeu. Il interdit de les déduire des 12 notes générales ou des pilotes de télémétrie 2024.
+
+## Résultat de l'audit
+
+- 18 pilotes officiels identifiés et rapprochés entre V114 et V171.
+- 12 attributs généraux validés dans le roster.
+- 6 notes directes au chrono toujours sans source approuvée.
+- Couverture télémétrique documentaire : 13 circuits continus, 3 agrégés seulement, 2 sans télémétrie.
+- Aucun rapprochement de pilotes 2024 vers les 18 pilotes du jeu.
+- Aucune formule note→secondes calculée.
+- La caractéristique « Qualifications » reste hors périmètre.
+
+V303 expose driver_pace comme **manquant**, plutôt que comme simple développement, et conserve le verrou de lancement. La politique de production incidents/Safety Car reste elle aussi manquante.
+
+## Validation
+
+Commande de test : python -m pytest -q V303/test_driver_chronometric_evidence_v303.py
+
+Aucune règle sportive, aucun coefficient gelé et aucun code de production de course ne sont modifiés.
