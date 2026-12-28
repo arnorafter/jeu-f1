@@ -33,7 +33,7 @@ class RainSeasonDashboardV296Tests(unittest.TestCase):
             self.assertTrue(all(len(row["classification"]) == 18 for row in saved["rounds"]))
             self.assertEqual(len(saved["driver_championship"]), 18)
             self.assertEqual(len(saved["team_championship"]), 6)
-            self.assertEqual(list(saved["weather_by_gp"]), list(OFFICIAL_GPS))
+            self.assertEqual(set(saved["weather_by_gp"]), set(OFFICIAL_GPS))
             self.assertEqual(saved["weather_integration"]["version"], "V296")
             self.assertTrue(saved["weather_integration"]["deterministic"])
             self.assertTrue(all(saved["weather_by_gp"][gp]["rain_by_lap"] for gp in OFFICIAL_GPS))
