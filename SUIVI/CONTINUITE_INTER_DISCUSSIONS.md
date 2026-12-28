@@ -1901,3 +1901,15 @@ Les workflows V284 et V86 sont tous deux verts sur les commits de livraison V289
 V289 est raccordé à V103/V110/V119/V111 et exploite les seuls classements des GP précédents pour ajuster les fenêtres d'arrêt des IA adverses. Les stratégies du joueur et les règles physiques/sportives sont protégées par validations et tests.
 
 La simulation de championnat reste bloquée par la porte de préparation V118 tant que les dépendances météo/pit lane et les autres catégories non finalisées ne sont pas traitées. Ne pas contourner cette porte. PR #165 demeure ouverte en brouillon et signalée en conflit ; aucune fusion ni aucun déploiement.
+
+
+## Continuité — V290 météo OpenF1 conditionnelle — 28/12/2026
+
+- Branche de travail confirmée : `fix/v119-auto-bind-player-setups`, PR #165, tête après cette livraison `d12fde3b0baa39bf6354f94827aae9fb097efc7d`.
+- V290 fournit `fetch_openf1_weather_v290(session_key)` et `bind_openf1_weather_v290(payload, weather_provider=...)`. L'appel réseau n'est déclenché que lorsqu'une manche fournit explicitement `openf1_session_key` et que la paire `air_temp_c` / `track_temp_c` est absente.
+- V119 expose désormais `weather_provider` dans `prepare_season_plans_v119` et `launch_season_v119`, et transmet ce fournisseur jusqu'à la préparation des 18 plans. Les températures saisies manuellement restent prioritaires.
+- Le test d'intégration contrôle que les valeurs atteignent `RaceConfigV91.weather`. V86 inclut le test V290 et le test V119.
+- Limite : V290 ne choisit pas les sessions. L'interface ne fournit pas encore ces clés ; Hockenheim et Nürburgring n'ont pas de session dans le jeu de données public 2024. V123 demeure historique/descriptif uniquement. Les 18 champs pit lane ne sont pas traités.
+- **État V264 inchangé : 54 champs bloquants ; `ready_for_simulation=false`.** Ne pas réduire ce compteur sans sources réellement intégrées et tests sur les 18 manches.
+- CI sur le dernier commit au moment du relevé : V86 run 52325401670 et V284 run 52325401706 en attente. Recontrôler les conclusions avant de revendiquer des tests réussis.
+- Prochaine action : trouver une source de sélection de sessions météo adaptée aux 18 manches, sans contourner les deux circuits allemands ; en parallèle, établir une mesure pit-lane compatible avec V91 (temps de transit hors immobilisation) et une source par circuit. Ne pas confondre `lane_duration` avec une perte nette, ni utiliser V123 pour modifier les entrées météo.
