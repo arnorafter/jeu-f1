@@ -186,6 +186,10 @@ def start_live_race_v261(payload: Mapping[str, Any], gp: str, player_driver: str
     player_car = next((car for car in plan.cars if car.profile.driver == player_driver), None)
     if player_car is None:
         raise ValueError("The selected player driver is not in this race")
+    if payload.get("opponent_ai_enabled") is True:
+        player_team = payload.get("player_team")
+        if player_car.profile.team != player_team:
+            raise ValueError("The selected player driver must belong to the chosen player team")
     with _SESSIONS_LOCK:
         if _ACTIVE_SESSION is not None:
             active = _SESSIONS.get(_ACTIVE_SESSION)

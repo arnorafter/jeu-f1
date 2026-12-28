@@ -3695,3 +3695,8 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Les workflows post-fusion main sont déclenchés sur le commit de merge : V86 run `52165603663`, V235 run `52165603668`, V236 run `52165603609`. Ils étaient queued/in progress au moment du relevé ; leur succès post-fusion n'est pas encore revendiqué.
 - La branche de référence `main` pointe sur le commit de fusion V273. Aucun déploiement Render n'est revendiqué dans cette livraison.
 - Progression globale inchangée à **76 %**, delta **+0 pt** : une capacité technique de graine manquante est intégrée, mais les autres entrées V117 bloquent toujours le lancement réel.
+
+
+## Garde-fou pilote de la session live V261 — 28 décembre 2026
+
+Lorsque le mode cinq écuries IA est activé, la session de Grand Prix vérifie maintenant que le pilote choisi appartient bien à l'écurie déclarée comme écurie du joueur. Le moteur pouvait auparavant démarrer une course en prenant un pilote rival comme pilote humain, alors que V257 avait préparé les réglages et l'IA autour de l'écurie choisie. Le contrôle est effectué avant l'allocation d'une session/du worker. Test de régression ajouté avec un payload IA complet et les 18 manches ; aucune règle sportive, aucun coefficient, aucune donnée pilote ou stratégie n'est modifié.

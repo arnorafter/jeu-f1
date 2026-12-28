@@ -55,3 +55,8 @@ Le registre physique conserve le carburant avec sa précision de calcul ; le cla
 - La commande API `continue` est maintenant acceptée uniquement avec la valeur booléenne `true` et pendant une véritable fenêtre de décision du joueur. Les appels prématurés et les valeurs `false` sont rejetés, au lieu de produire une reprise silencieusement perdue.
 - Le test de session attend une fenêtre réelle, vérifie le rejet des deux cas invalides, déclenche la reprise, puis confirme que le tour avance. Il libère toujours le slot serveur dans un bloc `finally`.
 - Ceci ne prétend pas simuler l'animation STOP/RELEASE physique : le moteur V101 ne fournit toujours pas les événements/étapes d'animation nécessaires.
+
+
+## Garde-fou pilote de la session live V261 — 28 décembre 2026
+
+Lorsque le mode cinq écuries IA est activé, la session de Grand Prix vérifie maintenant que le pilote choisi appartient bien à l'écurie déclarée comme écurie du joueur. Le moteur pouvait auparavant démarrer une course en prenant un pilote rival comme pilote humain, alors que V257 avait préparé les réglages et l'IA autour de l'écurie choisie. Le contrôle est effectué avant l'allocation d'une session/du worker. Test de régression ajouté avec un payload IA complet et les 18 manches ; aucune règle sportive, aucun coefficient, aucune donnée pilote ou stratégie n'est modifié.

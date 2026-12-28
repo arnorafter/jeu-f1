@@ -123,6 +123,33 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
         self.assertFalse(answer["hidden_optima_accessed"])
         self.wait_for_finish(sid)
 
+
+    def test_opponent_ai_mode_rejects_a_driver_from_a_rival_team(self):
+        from V114.f1_new_game_setup_v114 import OFFICIAL_GPS
+        from V237.setup_penalty_engine_v237 import PARAMETER_ORDER
+
+        payload = synthetic_complete_input()
+        payload["player_team"] = "Ferrari"
+        payload["opponent_ai_enabled"] = True
+        payload["opponent_ai_seed"] = 2027
+        player_drivers = [
+            profile.driver for profile in load_driver_profiles_v116()
+            if profile.team == "Ferrari"
+        ]
+        payload["player_setups_by_gp"] = {
+            gp: {
+                driver: {parameter: 50 for parameter in PARAMETER_ORDER}
+                for driver in player_drivers
+            }
+            for gp in OFFICIAL_GPS
+        }
+        rival_driver = next(
+            profile.driver for profile in load_driver_profiles_v116()
+            if profile.team != "Ferrari"
+        )
+        with self.assertRaisesRegex(ValueError, "must belong to the chosen player team"):
+            start_live_race_v261(payload, "Abu Dhabi", rival_driver, tick_seconds=0.15)
+
     def test_rejects_unknown_session_and_invalid_command(self):
         with self.assertRaises(KeyError):
             get_live_race_v261("missing")

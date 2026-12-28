@@ -1479,3 +1479,8 @@ Aucun changement aux règles sportives ou à la physique. Avancement global cert
 - PR #155 fusionnée par squash sur `main`, commit `f22e8975863b78036ddd93f1431baa39aa7f29e2`. V273, l'API /seeds, les tests et la correction V264 sont maintenant intégrés à la branche de référence.
 - Preuve pré-fusion : V86 run 52165299411 success, 512 tests passés, 1 ignoré, 11 sous-tests. Les workflows post-fusion V86/V235/V236 ont été déclenchés sur le commit de merge ; vérifier leurs conclusions avant de qualifier le contrôle post-fusion.
 - Aucun déploiement Render n'est revendiqué. La génération de graines ne débloque pas les autres champs du contrat V117.
+
+
+## Garde-fou pilote de la session live V261 — 28 décembre 2026
+
+Lorsque le mode cinq écuries IA est activé, la session de Grand Prix vérifie maintenant que le pilote choisi appartient bien à l'écurie déclarée comme écurie du joueur. Le moteur pouvait auparavant démarrer une course en prenant un pilote rival comme pilote humain, alors que V257 avait préparé les réglages et l'IA autour de l'écurie choisie. Le contrôle est effectué avant l'allocation d'une session/du worker. Test de régression ajouté avec un payload IA complet et les 18 manches ; aucune règle sportive, aucun coefficient, aucune donnée pilote ou stratégie n'est modifié.
