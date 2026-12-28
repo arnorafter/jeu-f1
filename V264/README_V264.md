@@ -92,3 +92,10 @@ Le statut n'est pas présenté comme une valeur fixe disponible : le lancement e
 Le manifeste V264 passe donc de **90 à 54 occurrences réellement non résolues**. Les 54 restantes correspondent exactement à 18 températures d'air, 18 températures de piste et 18 pertes de temps dans la voie des stands. Aucune température météo, aucun coefficient de perte pit lane et aucune valeur physique ne sont inventés. Le compteur ne sera réduit davantage qu'après raccordement d'une source météo de course et d'une calibration pit lane approuvée.
 
 Tests ajoutés pour vérifier les deux statuts de stratégie, les 36 occurrences résolues et le maintien des 54 blocages externes. La simulation reste non démarrée dans le manifeste.
+
+
+## V290 — adaptateur météo OpenF1 à session explicitement choisie
+
+V290 permet désormais à V119 de compléter une paire météo absente si le payload de la manche contient explicitement `openf1_session_key`. Les médianes d'air et de piste sont calculées sur les observations finies de la session OpenF1 sélectionnée, avec provenance et intervalle temporel conservés. Une paire déjà saisie reste prioritaire ; une paire partielle ou une session sans observations complètes bloque. Aucun choix automatique de course ni fallback historique V123 n'est appliqué.
+
+Cette livraison crée le raccord technique conditionnel, pas la résolution générale des 36 champs météo : les 18 clés de session ne sont pas encore produites par l'interface, et les deux manches allemandes ne sont pas couvertes par l'archive publique 2024. Les 18 champs de perte pit lane restent également bloquants. **Le compteur reste donc 54** et la saison n'est pas déclarée prête.
