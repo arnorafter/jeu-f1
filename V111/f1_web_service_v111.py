@@ -635,7 +635,7 @@ class F1Handler(SimpleHTTPRequestHandler):
                 readiness["partial_categories"] = [item["key"] for item in readiness["checks"] if item["status"] == "partial"]
                 readiness["development_categories"] = [item["key"] for item in readiness["checks"] if item["status"].startswith("in_development")]
                 readiness["ready_for_simulation"] = False
-                readiness["message"]"] = ("Les 18 chronos neutres de circuit sont calculés et la correction moteur/châssis est raccordée. "
+                readiness["message"] = ("Les 18 chronos neutres de circuit sont calculés et la correction moteur/châssis est raccordée. "
                                         "La conversion pilote-vers-secondes, la politique d'incidents/Safety Car et plusieurs couches restent à terminer. "
                                         "La simulation reste verrouillée jusqu'à l'intégration et la validation de la chaîne complète.")
                 return self._json(200, readiness)
