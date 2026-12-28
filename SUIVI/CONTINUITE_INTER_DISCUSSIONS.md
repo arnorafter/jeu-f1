@@ -1498,3 +1498,7 @@ PR brouillon [#171](https://github.com/arnorafter/jeu-f1/pull/171), branche `fea
 ### Régression V275 — assertion API V111 corrigée
 
 Le premier run V86 `52242982502` a exécuté 518 tests avec un seul échec : le test HTTP V111 attendait l'ancien compte de 198 champs non résolus et l'ancien libellé de politique. Le manifeste V264 actualisé compte 180 champs non résolus et fournit les 18 chronos neutres. Le test V111 a été corrigé dans `3f08a52d89c8f4fd1ed8ff04be3561cd0a2538e4` et vérifie maintenant la présence d'un chrono disponible sur les 18 manches. Attendre le nouveau run V86 avant validation.
+
+### Second run CI V275
+
+Après correction de l'assertion V111, V86 run `52243204418` est en cours sur le commit `3f08a52d89c8f4fd1ed8ff04be3561cd0a2538e4`. Au dernier contrôle, pytest était toujours `in_progress`. PR brouillon #171 reste ouverte et non fusionnée ; main n'a pas bougé.
