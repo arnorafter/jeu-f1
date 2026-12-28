@@ -175,6 +175,8 @@ class F1Handler(SimpleHTTPRequestHandler):
                     "fuel_rule": preparation["fuel_rule"],
                     "message": "All 18 dry-slick race plans and 324 tyre decisions passed validation. Other championship dependencies remain subject to the full readiness gate; no simulation was started.",
                 }
+                if difficulty_report is not None:
+                    result["opponent_ai_difficulty"] = difficulty_report
                 from V246.practice_race_setup_bridge_v246 import attach_practice_race_setup_status_v246
                 result = attach_practice_race_setup_status_v246(result)
             elif path == "/api/new-game/free-practice/plan":
