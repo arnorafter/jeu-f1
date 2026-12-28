@@ -4397,3 +4397,17 @@ PR #165 reste ouverte en brouillon, non fusionnable. Aucun merge, rebase, déplo
 - Les 18 champs V264 restent bloquants tant que les données ne sont pas effectivement chargées ; aucune valeur n'a été ajoutée.
 - Prochaine étape : exploiter le rapport V295 dans un audit réel contrôlé des 18 GP, puis traiter les éventuelles manches sans données avec une source historique qui distingue réellement transit et immobilisation.
 - PR #165 reste en brouillon ; aucun merge, rebase, déploiement ou paiement.
+
+
+## Relevé horaire — 28 décembre 2026, 17h10 (Europe/Paris)
+
+**Cumul global conservé : 81 %** · **Delta : +0 point**.
+
+### Durcissement V295 — provenance obligatoire
+- V295 ne valide plus une valeur numérique simplement accompagnée d'un dictionnaire de provenance.
+- Exigences supplémentaires : `sample_count` entier strictement positif ; agrégation exactement `median(lane_duration - stop_duration)` ; sémantique exactement `pit_lane_transit_excluding_stationary_tyre_change_not_net_loss_vs_on_track`.
+- Une valeur qui échoue à l'un de ces contrôles reste non résolue avec `pit_lane_transit_s = null`.
+- Nouveau test négatif couvrant une provenance vide/incohérente.
+- CI ciblée V290–V295 : [run 52343921726](https://github.com/arnorafter/jeu-f1/actions/runs/52343921726) — job `weather-source` réussi ; 35 tests + 10 sous-tests attendus sur le périmètre (journal à conserver comme preuve de réussite du job).
+- Aucun temps pit lane généré, aucun champ V264 renseigné artificiellement, aucune règle de course modifiée.
+- PR #165 reste brouillon ; aucun merge, rebase ou déploiement.
