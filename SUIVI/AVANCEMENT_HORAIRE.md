@@ -4374,3 +4374,13 @@ Régression générale V86 terminée : **570 tests réussis, 1 ignoré et 17 sou
 - Aucune conversion track_wetness → rain_intensity ni intensité par défaut. V261 n'active pas automatiquement la pluie tant qu'une politique d'intensité n'est pas approuvée. Slicks uniquement, paramètres V40 inchangés.
 - PR #177 reste en brouillon, non fusionnée. Aucun déploiement ou dépense.
 - Détail : SUIVI/ADDENDA_HORAIRE_V299.md.
+
+
+## Complément horaire — V299 et régression V86 — 28 décembre 2026, 19h23 Europe/Paris
+
+- V299 — pont entre la météo V292/V294 et la boucle physique V101 — est maintenant validé à deux niveaux : CI ciblée [run 52352085184](https://github.com/arnorafter/jeu-f1/actions/runs/52352085184), **84 tests + 10 sous-tests**, puis régression générale V86 [run 52352351593](https://github.com/arnorafter/jeu-f1/actions/runs/52352351593), **574 tests réussis, 1 ignoré et 17 sous-tests réussis en 69,24 s**.
+- Commit testé par la régression complète : `05a7eba8d61813a8d6af6b4882beb3efa03fe139`. Le job intégré et ses étapes de récupération/audit GPS sont tous en succès.
+- Audit GPS V198 : 48 événements candidats, 35 comparaisons positionnelles (23 accords, 12 désaccords), 12 sans centerline V141, 5 sans tour correspondant ; **aucun dépassement confirmé**. Ces événements restent non confirmés et ne sont pas utilisés pour fabriquer des dépassements.
+- Avancement global maintenu à **76 %**, delta **+0 pt** : V299 et sa régression sont validés, mais la calibration d'intensité pluie et les blocages de readiness de lancement ne sont pas clôturés. Pas de pourcentage de bloc inventé.
+- Prochaine action technique : préparer un banc de sensibilité reproductible sur des intensités explicitement fournies, isolé des paramètres de production, puis documenter les effets mesurés sans choisir ni figer une calibration à la place de l'utilisateur. Ne pas convertir `track_wetness` en `rain_intensity` sans validation.
+- Aucun coefficient ou règle sportive gelée modifié, aucun Q3, aucun merge/rebase/déploiement, aucun paiement ni facturation.
