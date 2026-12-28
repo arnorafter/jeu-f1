@@ -70,3 +70,12 @@ Le chrono neutre `base_lap_time_s` est désormais un champ de manche, disponible
 ## Inventaire pneus du week-end — raccordement V94
 
 Le manifeste expose pour chacun des 18 pilotes l'inventaire validé V94 : 6 trains slicks, dont 2 réservés aux essais (4 au maximum en course), 3 intermédiaires et 3 pluie. Cette donnée décrit le stock disponible, pas une stratégie d'arrêt. V91 reste limité à la physique slick sèche ; les stocks intermédiaires/pluie ne sont pas déclarés utilisables en course tant que leur physique n'est pas intégrée. Le total des champs bloquants V264 reste inchangé.
+
+
+## V285 — saisie et validation des stratégies pneus du joueur
+
+L'écran V113 permet maintenant de saisir, pour les 18 GP et les trois pilotes de l'écurie dirigée, le composé slick de départ et les arrêts explicites (tour + composé). Le brouillon local conserve les fiches incomplètes ; seules les 54 fiches complètes sont transmises à `POST /api/new-game/validate-tyre-strategies`.
+
+V285 contrôle les 54 stratégies à partir du roster V114 et des tours de course sourcés V272, en réutilisant les règles sportives V284/V94 : deux composés slicks au minimum, quatre trains slicks maximum en course, tours d'arrêt uniques et avant le dernier tour. La vérification ne lance aucune simulation.
+
+Le statut du champ `pit_plans` reste bloquant dans le manifeste : les 15 pilotes des cinq écuries IA n'ont pas encore de fournisseur de stratégie de course, et les entrées météo / perte de voie des stands restent séparément non résolues. Le total de 90 occurrences non résolues est donc conservé sans fausse réduction.
