@@ -1831,3 +1831,16 @@ Preuves GitHub Actions sur le commit `ad5f9cd8e75228c21c72b835ef8fe39e0776c15b` 
 Audit des dépendances météo : V239 décrit des optima de réglages en conditions WET/SOAKED, pas les températures météo réelles des 18 GP. V272 contient les distances officielles, pas les températures. Aucune source de météo de course ni calibration pit lane approuvée n'a été identifiée dans les fichiers examinés. Ne pas utiliser de constantes, ne pas recycler les données de pratique et ne pas fabriquer les pertes de temps.
 
 Pas de merge, rebase, déploiement, facturation ou dépense. Aucun changement de règle sportive, coefficient, pondération, note, calibration ou circuit. Q1/Q2 uniquement ; aucun Q3.
+
+
+## V288 — première difficulté adaptative IA (28 décembre 2026, 15h43)
+
+V288 est une livraison additive au-dessus de V287. Les modes sont `easy`, `normal`, `hard` et `adaptive`. En mode adaptatif, le niveau se base exclusivement sur la moyenne des sept attributs publics V53 des trois pilotes de l'équipe sélectionnée par le joueur : gestion pneus, tactique, risque, sec, dépassement, défense et qualification. Seuils : moins de 75 = easy ; 75 à moins de 85 = normal ; 85 ou plus = hard.
+
+V288 ne change que la fenêtre de décision du tour d'arrêt : easy avance le tour de 2,5 % de la distance officielle, hard le retarde de 2,5 %, normal conserve la décision V287. Les composés, le nombre d'arrêts, l'allocation pneus, les règles V284/V94 et les coefficients physiques sont inchangés. Cette adaptation est une première difficulté basée sur le niveau public du roster, pas encore une adaptation dynamique aux résultats de course.
+
+V111 raccorde V288 au précontrôle `/api/new-game/validate-engine-inputs` et au parcours V119 de lancement. Le champ facultatif `opponent_ai_difficulty` accepte les quatre modes ; défaut `adaptive`. Le résultat expose le niveau demandé, le niveau résolu et la moyenne publique. Aucun réglage joueur, résultat, optimum caché, météo ou usure n'est transmis à l'IA.
+
+Sur le commit `6ecbee129890cca8d05605825a3bab68307b4211`, la CI stratégie V288 [run 52318379952](https://github.com/arnorafter/jeu-f1/actions/runs/52318379952) a passé **58 tests stratégie/régression et 5 tests API/UI**. Une assertion supplémentaire a été ajoutée ensuite afin de prouver que easy et hard changent effectivement les tours d'arrêt tout en gardant les mêmes composés et le même nombre d'arrêts ; sa CI doit être contrôlée. La régression V86 [run 52318356315](https://github.com/arnorafter/jeu-f1/actions/runs/52318356315) était encore en cours lors de la mise à jour précédente.
+
+La suite devra traiter séparément l'adaptation en cours de saison, seulement lorsque le moteur fournit des résultats observés et vérifiables. Ne jamais inventer un classement ou des performances pour ajuster l'IA. Les 54 champs météo/pit lane restent bloquants ; aucun lancement, fusion, rebase, déploiement ou paiement n'est effectué.
