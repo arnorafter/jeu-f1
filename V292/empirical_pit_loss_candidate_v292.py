@@ -162,7 +162,6 @@ def _collect_german_jolpica_v292(requests_module: Any, gp: str, year: int) -> di
     laps_url = f"{root}/laps.json"
     pit_response = requests_module.get(pit_url, params={"limit": 100}, timeout=30)
     pit_response.raise_for_status()
-    pit_response = pit_response
     pit_payload = pit_response.json()
     try:
         pit_races = pit_payload["MRData"]["RaceTable"]["Races"]
@@ -186,7 +185,7 @@ def _collect_german_jolpica_v292(requests_module: Any, gp: str, year: int) -> di
             metadata = lap_payload["MRData"]
             total_rows = int(metadata.get("total", 0))
             page_limit = int(metadata.get("limit", page_limit))
-            lap_races = lap_payload["RaceTable"]["Races"]
+            lap_races = metadata["RaceTable"]["Races"]
             if len(lap_races) != 1:
                 raise ValueError("expected exactly one Jolpica lap race object")
             page_laps = lap_races[0].get("Laps", [])
