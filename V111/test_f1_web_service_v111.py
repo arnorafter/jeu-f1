@@ -449,6 +449,18 @@ class V111WebServiceTests(unittest.TestCase):
         self.assertEqual(json.loads(caught.exception.read())["error"], "season_not_ready")
         self.assertFalse(self.file.exists())
 
+    def test_run_season_rejects_non_object_payload_before_readiness_check(self):
+        for payload in (None, [], "season"):
+            with self.subTest(payload=payload):
+                request = Request(self.base + "/api/new-game/run-season", data=json.dumps(payload).encode(), headers={"Content-Type": "application/json"}, method="POST")
+                with patch("V118.f1_new_game_readiness_v118.build_new_game_readiness_v118") as readiness:
+                    with self.assertRaises(HTTPError) as caught:
+                        urlopen(request)
+                self.assertEqual(caught.exception.code, 400)
+                self.assertEqual(json.loads(caught.exception.read())["error"], "invalid_new_game_input")
+                readiness.assert_not_called()
+                self.assertFalse(self.file.exists())
+
     def test_run_season_endpoint_executes_only_after_readiness_gate_opens(self):
         payload = synthetic_complete_input()
         ready = {"ready_for_simulation": True, "missing_categories": [], "partial_categories": [], "message": "ready"}
