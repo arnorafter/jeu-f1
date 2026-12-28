@@ -43,3 +43,8 @@ Réaliser le raccord physique V101/V294 sans changer les coefficients V40 : étu
 - V86 [run 52351245433](https://github.com/arnorafter/jeu-f1/actions/runs/52351245433) : **success — 570 tests réussis, 1 ignoré et 17 sous-tests réussis en 68,35 s**.
 - La suite de dépendances complète confirme que le raccord météo live V298 ne régresse pas le moteur, le contrôle Safety Car, les réglages, les essais libres ni les interfaces existantes.
 - La collecte historique OpenF1 V290 demeure la seule exécution en échec dans ce groupe, sur ses appels externes indisponibles ; le générateur local V292 et le test live V298 sont verts.
+
+
+## Correction d'architecture V299 — 28 décembre 2026
+
+Le pont V299 a démontré par tests que V101 peut recevoir la sous-classe `RainEnabledRaceConfigV294` sans modifier la boucle V101 : la validation polymorphique passe par le garde-fou V294 et la boucle V101 transmet déjà `rain_by_lap` à V40 à chaque tour. La limite n'est donc pas une incompatibilité de moteur. La véritable condition restante est la fourniture d'une intensité explicite approuvée ; aucune conversion de `track_wetness` n'est supposée. V298 reste une couche d'observation seule dans V261 tant que cette politique n'est pas approuvée.
