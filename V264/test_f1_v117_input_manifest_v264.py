@@ -14,7 +14,7 @@ class V117InputManifestV264Tests(unittest.TestCase):
         self.assertFalse(manifest["ready_for_simulation"])
         self.assertFalse(manifest["simulation_started"])
         self.assertEqual(manifest["generation_policy"], "explicit_sources_only_no_unapproved_defaults")
-        self.assertEqual(manifest["unresolved_field_instances"], 198)
+        self.assertEqual(manifest["unresolved_field_instances"], 162)
         for driver in manifest["drivers"]:
             self.assertEqual(len(driver["fields"]), 6)
             self.assertTrue(driver["driver"])
@@ -49,9 +49,13 @@ class V117InputManifestV264Tests(unittest.TestCase):
 
     def test_seed_is_the_only_auto_assignable_round_field(self):
         manifest = build_v117_input_manifest_v264()
-        self.assertEqual(manifest["status_counts"]["auto_assignable"], 18)
+        self.assertEqual(manifest["status_counts"]["auto_assignable"], 54)
         seed_field = next(field for field in manifest["round_fields"] if field["key"] == "seed")
         self.assertEqual(seed_field["status"], "auto_assignable")
+        crew = next(field for field in manifest["driver_fields"] if field["key"] == "crew_skill")
+        pace = next(field for field in manifest["driver_fields"] if field["key"] == "pace_variation_s")
+        self.assertEqual((crew["status"], crew["default_value"]), ("auto_assignable", 70))
+        self.assertEqual((pace["status"], pace["default_value"]), ("auto_assignable", 0.0))
 
     def test_safety_car_requires_dynamic_policy_not_a_fixed_schedule(self):
         manifest = build_v117_input_manifest_v264()
