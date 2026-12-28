@@ -14,7 +14,7 @@ class V117InputManifestV264Tests(unittest.TestCase):
         self.assertFalse(manifest["ready_for_simulation"])
         self.assertFalse(manifest["simulation_started"])
         self.assertEqual(manifest["generation_policy"], "explicit_sources_only_no_unapproved_defaults")
-        self.assertEqual(manifest["unresolved_field_instances"], 54)
+        self.assertEqual(manifest["unresolved_field_instances"], 18)
         self.assertEqual(manifest["resolved_strategy_field_instances"], 36)
         self.assertEqual(manifest["status_counts"]["optional_no_deployment"], 18)
         self.assertEqual(manifest["status_counts"]["engine_default"], 36)
@@ -51,7 +51,25 @@ class V117InputManifestV264Tests(unittest.TestCase):
             self.assertGreater(laps["reference_race_distance_km"], 0)
             self.assertIn(laps["reference_year"], (2019, 2020, 2025, 2026))
             self.assertTrue(laps["source_url"].startswith("https://"))
-            self.assertTrue(all("value" not in field for field in gp["fields"] if field["key"] not in ("lap_length_km", "race_laps", "base_lap_time_s")))
+            self.assertTrue(all("value" not in field for field in gp["fields"] if field["key"] not in ("lap_length_km", "race_laps", "base_lap_time_s", "air_temp_c", "track_temp_c")))
+
+    def test_v290_weather_is_available_and_sourced_for_all_18_rounds(self):
+        manifest = build_v117_input_manifest_v264()
+        self.assertEqual(manifest["unresolved_field_instances"], 18)
+        for gp in manifest["rounds"]:
+            for key in ("air_temp_c", "track_temp_c"):
+                field = next(item for item in gp["fields"] if item["key"] == key)
+                self.assertEqual(field["status"], "available")
+                self.assertIsInstance(field["value"], (int, float))
+                self.assertEqual(field["value_unit"], "°C")
+                self.assertEqual(field["session"], "R")
+                self.assertGreaterEqual(field["sample_count"], 1)
+                self.assertTrue(field["source_url"].startswith("https://"))
+                self.assertIn(field["reference_year"], (2019, 2020, 2025, 2026))
+        hockenheim = next(row for row in manifest["rounds"] if row["gp"] == "Hockenheim")
+        self.assertEqual(next(x for x in hockenheim["fields"] if x["key"] == "air_temp_c")["value"], 22.0)
+        eifel = next(row for row in manifest["rounds"] if row["gp"] == "Nürburgring")
+        self.assertEqual(next(x for x in eifel["fields"] if x["key"] == "track_temp_c")["value"], 17.0)
 
     def test_validated_weekend_tyre_inventory_is_visible_for_all_18_drivers(self):
         manifest = build_v117_input_manifest_v264()
@@ -127,7 +145,7 @@ class V117InputManifestV264Tests(unittest.TestCase):
         self.assertIn("V286", pit_plans["source"])
         self.assertIn("V284/V94", pit_plans["source"])
         self.assertEqual(manifest["resolved_strategy_field_instances"], 36)
-        self.assertEqual(manifest["unresolved_field_instances"], 54)
+        self.assertEqual(manifest["unresolved_field_instances"], 18)
         self.assertFalse(manifest["ready_for_simulation"])
 
     def test_safety_car_is_optional_when_no_deployment_occurs(self):
@@ -136,7 +154,7 @@ class V117InputManifestV264Tests(unittest.TestCase):
         self.assertEqual(field["status"], "optional_no_deployment")
         self.assertIn("accepte explicitement null", field["source"])
         self.assertIn("politique d'incidents dynamique", field["detail"])
-        self.assertEqual(manifest["unresolved_field_instances"], 54)
+        self.assertEqual(manifest["unresolved_field_instances"], 18)
         self.assertEqual(manifest["resolved_strategy_field_instances"], 36)
 
 
