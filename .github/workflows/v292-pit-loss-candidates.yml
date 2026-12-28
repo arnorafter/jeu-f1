@@ -1,0 +1,37 @@
+name: V292 empirical pit loss candidate audit
+
+on:
+  push:
+    branches:
+      - feature/v290-historical-race-weather
+    paths:
+      - "V292/**"
+      - "V290/race_weather_reference_v290.py"
+      - "V272/**"
+      - ".github/workflows/v292-pit-loss-candidates.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  collect-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: python -m pip install --upgrade pip requests pytest
+      - name: Test estimator
+        run: python -m pytest -q V292/test_empirical_pit_loss_candidate_v292.py
+      - name: Collect paired-lap evidence for all 18 rounds
+        run: python -m V292.collect_empirical_pit_loss_candidates_v292
+      - name: Upload V292 exploratory evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: v292-empirical-pit-loss-candidates
+          path: artifacts/v292_pit_loss_candidates.json
+          if-no-files-found: error
+          retention-days: 30
