@@ -3704,3 +3704,12 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Test de régression ajouté avec les 18 GP, les trois pilotes de l'écurie du joueur et les huit réglages explicites ; vérifie les cinq écuries adverses et leurs quinze pilotes.
 - Commits : code `3141936d488a2cbb9235db1e90ecd9f24c5ab5ee`, test `1f7ddb7617cbf395a8fab073ee399674b3d9c2b5`. CI V86 déclenchée par la PR à confirmer ; aucun succès n'est revendiqué à ce stade.
 - Avancement global non modifié : correction d'un raccordement backend, sans validation du formulaire complet ni de la saison complète.
+
+
+## Reprise V119 — 28 décembre 2026 — contrôle fail-closed
+
+- Relecture effectuée de la continuité, du suivi horaire, de V118, V117, V119 et V257 sur `fix/v119-auto-bind-player-setups`. `main` reste à `b4e3e0d61b21e15f3ce459d62f4f9628f7d4b431` ; comparaison Git : branche V119 en avance de 5 commits, 0 en retard.
+- Audit du formulaire V113 : il ne transmet pas encore `player_setups_by_gp`. Le raccord V119/V257 est donc backend seulement ; le parcours utilisateur complet n'est pas livré. Les plans V117 restent fournis explicitement et les données de test synthétiques ne sont pas des valeurs de production.
+- Ajout ciblé d'un test fail-closed : si la clé `player_setups_by_gp` est présente mais incomplète (`{}`), V119 doit appeler V257, lever `OpponentSeasonBindingError` et ne publier aucun fichier de saison.
+- Commit test : `3846b5f39c218e920a98a07126339293c1b36607`. Test ajouté à `V119/test_f1_season_launcher_v119.py`. Le workflow V86 inclut déjà V119 dans ses filtres et sa commande pytest ; l'exécution CI de ce nouveau commit reste à confirmer.
+- PR #165 reste ouverte en brouillon vers `main`. Aucun merge, déploiement ou lancement réel revendiqué. Règles, notes, coefficients, chronos, 18 GP et qualification Q1/Q2 inchangés ; aucune Q3. Aucun coût engagé.
