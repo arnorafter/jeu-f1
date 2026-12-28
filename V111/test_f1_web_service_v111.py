@@ -679,6 +679,11 @@ class V111WebServiceTests(unittest.TestCase):
         self.assertIn("player_tyre_strategies_by_gp", html)
         self.assertIn("player_tyre_strategy_draft", html)
         self.assertIn("V272", html)
+        self.assertIn('id="opponentAiDifficulty"', html)
+        self.assertIn('value="adaptive"', html)
+        self.assertIn('value="easy"', html)
+        self.assertIn('value="normal"', html)
+        self.assertIn('value="hard"', html)
         self.assertIn("aucune simulation", html.lower())
 
 
