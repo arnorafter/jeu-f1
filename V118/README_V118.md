@@ -67,3 +67,7 @@ Les 18 nombres de tours sont maintenant disponibles via V272. Le carburant initi
 Le workflow V86 sur le commit `32a2e2b157439ac73bc72d3a14fbd6c40e75732c` est terminé avec succès : 539 tests réussis, 1 ignoré et 17 sous-tests réussis ; l'audit GPS V198 est également vert. Sur le commit suivant `fb9b5d90597a6d86b7c9c43439cfc4c43106a561`, les workflows V86, V236 et V235 sont tous terminés avec succès. Le test V119 couvre maintenant le scénario V273/V257 avec les 18 carburants absents ; V111 valide le même payload sans lancer la simulation.
 
 Le readiness global reste volontairement fermé : les chronos de base et la politique d'incidents/Safety Car dynamique ne sont pas encore raccordés. Aucun lancement complet de championnat n'est revendiqué.
+
+## V290 — météo réelle disponible
+
+Le contrôle V118 vérifie désormais le référentiel V290 complet : 18 paires de températures d'air et de piste, toutes sourcées depuis la session Race. La météo est classée disponible. La Safety Car reste une vérification distincte et partielle tant que la politique d'incidents dynamique de production n'est pas finalisée. La saison n'est donc pas déclarée prête.
