@@ -4357,3 +4357,14 @@ Le workflow dédié [V284/V285 — run 52306247397](https://github.com/arnorafte
 - Correction V296 : le test ne suppose plus un ordre de clés dans un objet JSON ; l'ordre officiel du calendrier reste contrôlé dans grand_prix_order. Le sérialiseur conserve aussi les clés d'insertion.
 - CI sur le HEAD 0d8fb7073963df6aeb53624a5a0da297de84e318 : pull_request V295/V296 [run 52345195890](https://github.com/arnorafter/jeu-f1/actions/runs/52345195890), success, **6 tests réussis en 1,42 s** ; non-régression V294 [run 52345195844](https://github.com/arnorafter/jeu-f1/actions/runs/52345195844), success.
 - PR #177 reste en brouillon, non fusionnée. V296 fournit un dashboard compatible V104 mais ne détourne pas automatiquement le parcours UI V119 : ce dernier raccord reste à réaliser. Aucun Q3, aucune règle sportive ou coefficient modifié, aucune fusion, dépense ou activation de facturation.
+
+
+## V297-A / V264 — garde pit lane et météo procédurale au manifeste — 28 décembre 2026, 19h25 Europe/Paris
+
+- Reprise sur le dépôt réel `arnorafter/jeu-f1`, branche additive `feature/v297-rain-enabled-v119-launch`. La branche de référence documentaire reste `main` ; aucun merge ni rebase n'a été effectué.
+- V297 : ajout d'un test de non-régression garantissant qu'une perte de temps pit lane absente pour un GP est rejetée par le préparateur V119 et qu'aucun dashboard partiel n'est publié. Commit `cfe12f64163b977725c57861c8aeea6b952786d4`.
+- CI V295/V296/V297 sur ce commit : [run 52357502571](https://github.com/arnorafter/jeu-f1/actions/runs/52357502571), **10 tests réussis**. Le job et ses logs confirment `10 passed in 1.35s`.
+- V264 : les températures d'air et de piste sont reclassées `auto_assignable` avec provenance V293/V292, car le générateur produit ces deux entrées de façon déterministe par saison et GP lorsque le joueur ne les fournit pas. Les valeurs explicites gardent la priorité ; aucune observation historique n'est revendiquée.
+- Le manifeste passe de 54 à **18 champs non résolus**, uniquement les 18 pertes de temps pit lane. Le lancement complet reste verrouillé tant que ces 18 valeurs ne disposent pas d'une source approuvée. Aucun fallback, zéro ou coefficient pit lane n'est créé.
+- Tests V264 étendus : vérification explicite de la provenance météo, des 36 occurrences résolues et du maintien des 18 blocages pit lane. CI V86 et V284 sur le HEAD `fb42ae3dfd39fb5b8b82b7615365019f12426ddc` déclenchées ; runs [52357714729](https://github.com/arnorafter/jeu-f1/actions/runs/52357714729) et [52357714743](https://github.com/arnorafter/jeu-f1/actions/runs/52357714743) encore en attente au moment du relevé.
+- Aucun changement des règles sportives, coefficients, chronos, pneus, calendrier ou qualifications ; Q1/Q2 uniquement, aucune Q3. Aucune fusion, aucun déploiement, aucune dépense ni activation de facturation.
