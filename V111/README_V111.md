@@ -61,3 +61,8 @@ Test associé : `test_run_season_rejects_non_object_payload_before_readiness_che
 ## Manifeste V264 — stratégies pneus complètes V285/V286/V287
 
 L'endpoint `GET /api/new-game/input-manifest` reflète désormais le raccordement des 54 stratégies joueur (V285) et des 270 stratégies adverses (V287), assemblées dans les 18 plans via V286 et validées par V284/V94. Les 36 occurrences `starting_compound` / `pit_plans` ne sont donc plus comptées comme dépendances absentes. Le manifeste expose `resolved_strategy_field_instances=36` et **54 occurrences restantes** : températures d'air, températures de piste et perte pit lane, 18 GP chacune. `POST /api/new-game/validate-engine-inputs` reste un contrôle préalable sans simulation ; `run-season` reste soumis à la readiness globale.
+
+
+## V293 — correction du manifeste météo
+
+Le précédent addendum décrivait encore les températures comme deux dépendances externes par GP. V293 génère maintenant une paire de températures déterministe à partir du nom de saison et du profil climatique de conception de chaque circuit. Il s'agit de valeurs de jeu reproductibles, pas de relevés météorologiques historiques. Le manifeste V264 classe donc les 36 champs météo comme disponibles ; **18 champs pit lane** restent bloquants. Le verrou de lancement demeure fermé tant que la source pit lane et les autres prérequis sont incomplets.
