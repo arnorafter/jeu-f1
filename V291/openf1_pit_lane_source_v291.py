@@ -10,6 +10,8 @@ import json
 import math
 import statistics
 from typing import Any, Callable
+
+from V292.openf1_race_session_resolver_v292 import resolve_openf1_race_session_v292
 from urllib.request import Request, urlopen
 
 
@@ -29,21 +31,37 @@ def _number(value: Any) -> float | None:
 
 
 def fetch_openf1_pit_lane_transit_v291(
-    session_key: str | int,
+    session_key: str | int | None = None,
     *,
+    gp: str | None = None,
+    reference_year: int | None = None,
     fetch_json: Callable[[str], Any] | None = None,
 ) -> dict[str, Any]:
     """Return median lane transit time, with stationary stop time removed."""
-    if isinstance(session_key, bool) or not str(session_key).isdigit():
-        raise ValueError("V291 requires an explicit numeric OpenF1 session_key")
     request_json = fetch_json or _fetch_json
-    session_url = f"https://api.openf1.org/v1/sessions?session_key={session_key}"
-    session_payload = request_json(session_url)
-    if not isinstance(session_payload, list):
-        raise ValueError("V291 OpenF1 session response must be a list")
-    sessions = [row for row in session_payload if isinstance(row, dict)]
-    if len(sessions) != 1 or str(sessions[0].get("session_name", "")).casefold() != "race":
-        raise ValueError(f"V291 session {session_key} must identify exactly one Race session")
+    if session_key is None:
+        if not isinstance(gp, str) or not gp:
+            raise ValueError("V291 requires a session_key or a GP for automatic session resolution")
+        resolved = resolve_openf1_race_session_v292(
+            gp, reference_year=reference_year, fetch_json=request_json
+        )
+        session_key = resolved["session_key"]
+        session = {
+            "session_name": resolved["session_name"],
+            "meeting_key": resolved["meeting_key"],
+            "date_start": resolved["date_start"],
+        }
+    else:
+        if isinstance(session_key, bool) or not str(session_key).isdigit():
+            raise ValueError("V291 requires an explicit numeric OpenF1 session_key")
+        session_url = f"https://api.openf1.org/v1/sessions?session_key={session_key}"
+        session_payload = request_json(session_url)
+        if not isinstance(session_payload, list):
+            raise ValueError("V291 OpenF1 session response must be a list")
+        sessions = [row for row in session_payload if isinstance(row, dict)]
+        if len(sessions) != 1 or str(sessions[0].get("session_name", "")).casefold() != "race":
+            raise ValueError(f"V291 session {session_key} must identify exactly one Race session")
+        session = sessions[0]
 
     pit_url = f"https://api.openf1.org/v1/pit?session_key={session_key}"
     payload = request_json(pit_url)
@@ -103,9 +121,21 @@ def bind_openf1_pit_lane_transit_v291(
             copied_rounds.append(original)
             continue
         item = dict(original)
-        if "pit_lane_loss_s" not in item and item.get("openf1_session_key") is not None:
-            provider = pit_lane_provider or fetch_openf1_pit_lane_transit_v291
-            source = provider(item["openf1_session_key"])
+        if "pit_lane_loss_s" not in item and (
+            item.get("openf1_session_key") is not None or result.get("openf1_auto_resolve") is True
+        ):
+            if pit_lane_provider is not None:
+                source = pit_lane_provider(item.get("openf1_session_key") if item.get("openf1_session_key") is not None else {
+                    "gp": item.get("gp"),
+                    "reference_year": item.get("openf1_reference_year"),
+                })
+            elif item.get("openf1_session_key") is not None:
+                source = fetch_openf1_pit_lane_transit_v291(item["openf1_session_key"])
+            else:
+                source = fetch_openf1_pit_lane_transit_v291(
+                    gp=item.get("gp"),
+                    reference_year=item.get("openf1_reference_year"),
+                )
             if not isinstance(source, dict):
                 raise ValueError("V291 pit-lane provider must return an object")
             value = _number(source.get("pit_lane_loss_s"))
