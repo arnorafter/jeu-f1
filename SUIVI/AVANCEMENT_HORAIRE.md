@@ -4308,3 +4308,21 @@ Le workflow dédié [V284/V285 — run 52306247397](https://github.com/arnorafte
 - La régression globale V86 du commit plus récent est encore en cours ; elle doit confirmer le test d'intégration V119 et la compatibilité complète.
 - Un workflow météo historique indépendant a échoué sur un SyntaxError dans un autre fichier V290 (race_weather_reference_v290.py) au commit 819cc18474e2716c92279b5dde33c6be43431f72. Cet échec n'est pas celui du générateur V293 ; il reste à réconcilier avant de qualifier toute la chaîne météo historique.
 - Le générateur interne V293 est validé par la CI ciblée ; aucune hausse du pourcentage global n'est revendiquée avant la régression complète.
+
+
+## V293/V292 — clôture météo et réduction du manifeste — 28 décembre 2026, 16h18 Europe/Paris
+
+**Livraison fonctionnelle clôturée :**
+- V293 génère une paire air/piste reproductible pour chacun des 18 GP à partir du nom de saison et des profils climatiques de conception. Les valeurs sont explicitement des entrées de simulation, pas des observations historiques. Les paires explicitement saisies gardent la priorité.
+- V119 exécute d'abord l'import V290 lorsque des sessions OpenF1 sont explicitement fournies ou que `openf1_auto_resolve=true`, puis V293 complète les paires encore absentes. Le jeu ne dépend donc pas d'un service météo externe.
+- V292 résout les meetings non annulés et leur session Race à partir du GP et de l'année de référence. Les ambiguïtés et absences sont rejetées proprement.
+- V291 calcule le transit pit lane hors immobilisation (`lane_duration - stop_duration`) et poursuit le traitement des autres GP lorsqu'une manche est hors couverture ; les erreurs par GP sont conservées.
+- V264 passe de **54 à 18 occurrences non résolues** : les 36 températures sont maintenant disponibles. Les 18 champs restants sont exclusivement les composantes de transit pit lane.
+
+**Validation CI sur la tête courante de code/documentation :**
+- V86 [run 52334680870](https://github.com/arnorafter/jeu-f1/actions/runs/52334680870) : **594 tests réussis, 1 ignoré, 25 sous-tests réussis**.
+- V284 [run 52334673049](https://github.com/arnorafter/jeu-f1/actions/runs/52334673049) : **69 tests réussis**, puis **5 tests API/UI réussis**.
+- V290/V291/V292 ciblée [run 52334246620](https://github.com/arnorafter/jeu-f1/actions/runs/52334246620) : **19 tests réussis, 8 sous-tests réussis**.
+
+**Avancement général : 81 % (+5 points).** Le bloc météo est clôturé et testé sur les 18 GP. Le lancement complet reste verrouillé par les 18 valeurs pit lane et les autres contrôles de readiness ; `ready_for_simulation=false`. Aucune règle sportive, pondération, note, coefficient ou circuit n'a été modifié.
+PR #165 reste ouverte en brouillon, non fusionnable. Aucun merge, rebase, déploiement ou paiement.
