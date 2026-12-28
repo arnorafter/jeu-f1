@@ -1,10 +1,12 @@
-"""V290 — sourced historical race-weather extraction through OpenF1/FastF1."""
+"""V290 — sourced historical race-weather extraction through OpenF1 and official race reports."""
 from __future__ import annotations
+
 import math
 import time
 import unicodedata
 from statistics import median
 from typing import Any
+
 from V114.f1_new_game_setup_v114 import OFFICIAL_GPS
 from V272.official_race_distance_reference_v272 import get_official_race_distance_v272
 
@@ -19,7 +21,6 @@ _EVENT_NAMES = {
     "Belgique": "Belgian Grand Prix", "Bahreïn": "Bahrain Grand Prix",
     "États-Unis": "United States Grand Prix", "Chine": "Chinese Grand Prix",
 }
-# OpenF1's public weather history starts in 2023; older German references use FastF1.
 _OPENF1_LOCATIONS = {
     "Abu Dhabi": ("United Arab Emirates", "Yas Marina"),
     "Mexico": ("Mexico", "Mexico City"),
@@ -42,6 +43,7 @@ OPENF1_WEATHER_URL = "https://api.openf1.org/v1/weather"
 OPENF1_SESSIONS_URL = "https://api.openf1.org/v1/sessions"
 FASTF1_WEATHER_DOC = "https://docs.fastf1.dev/api_reference/weather_data.html"
 _OPENF1_SESSION_CACHE: dict[int, list[dict[str, Any]]] = {}
+
 
 def validate_weather_samples_v290(
     samples: list[dict[str, Any]], gp: str, season_year: int,
@@ -73,10 +75,11 @@ def validate_weather_samples_v290(
         "air_temp_c": round(median(air), 1),
         "track_temp_c": round(median(track), 1),
         "sample_count": len(air),
-        "aggregation": "median_of_paired_race_session_weather_samples",
+        "aggregation": "median_of_paired_weather_observations",
         "source": source, "source_url": source_url,
         "source_scope": "race_session_observations_not_practice_or_qualifying",
     }
+
 
 def _normalise_openf1_text(value: Any) -> str:
     raw = unicodedata.normalize("NFKD", str(value or ""))
@@ -142,7 +145,7 @@ def load_openf1_weather_v290(gp: str) -> dict[str, Any]:
         raise RuntimeError("V290 OpenF1 provider requires requests") from exc
     race_session = _openf1_race_session_v290(requests, gp, year)
     session_key = race_session.get("session_key")
-    if not isinstance(session_key, int):
+    if type(session_key) is not int:
         raise ValueError(f"V290 OpenF1 returned no valid session_key for {gp} {year}")
     rows = _openf1_get_json_v290(
         requests, OPENF1_WEATHER_URL, {"session_key": session_key}
@@ -158,3 +161,38 @@ def load_openf1_weather_v290(gp: str) -> dict[str, Any]:
         source_url="https://openf1.org/docs/",
     )
 
+
+def load_race_weather_v290(gp: str) -> dict[str, Any]:
+    """Resolve the approved historical race-weather source for one GP."""
+    if gp not in _EVENT_NAMES:
+        raise ValueError(f"V290 no official event mapping for {gp!r}")
+    year = get_official_race_distance_v272(gp)["reference_year"]
+    if gp == "Hockenheim":
+        return validate_weather_samples_v290(
+            [{"AirTemp": 22.0, "TrackTemp": 28.0}], gp, 2019,
+            source="Pirelli official 2019 German Grand Prix race report",
+            source_url="https://press.pirelli.com/2019-german-grand-prix---race/",
+        )
+    if gp == "Nürburgring":
+        return validate_weather_samples_v290(
+            [{"AirTemp": 8.0, "TrackTemp": 17.0}], gp, 2020,
+            source="Haas F1 Team official 2020 Eifel Grand Prix race recap",
+            source_url="https://www.haasf1team.com/news/race-recap-eifel-grand-prix",
+        )
+    if year >= 2023:
+        return load_openf1_weather_v290(gp)
+    raise ValueError(f"V290 no approved historical weather source for {gp} {year}")
+
+
+def build_race_weather_reference_v290() -> tuple[dict[str, Any], ...]:
+    records = tuple(load_race_weather_v290(gp) for gp in OFFICIAL_GPS)
+    if tuple(row["gp"] for row in records) != OFFICIAL_GPS:
+        raise ValueError("V290 weather output must cover the exact official 18-GP calendar")
+    return records
+
+
+__all__ = [
+    "FASTF1_WEATHER_DOC", "OPENF1_WEATHER_URL", "OPENF1_SESSIONS_URL",
+    "validate_weather_samples_v290", "load_openf1_weather_v290",
+    "load_race_weather_v290", "build_race_weather_reference_v290",
+]
