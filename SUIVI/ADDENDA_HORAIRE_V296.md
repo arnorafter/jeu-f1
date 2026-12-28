@@ -22,3 +22,11 @@ Ce fichier complète sans réécrire l'historique de SUIVI/AVANCEMENT_HORAIRE.md
 ## Validation
 
 Les tests GitHub Actions V295/V296 sont déclenchés par le commit du workflow. Aucun résultat n'est présumé avant lecture du run. Aucun merge, déploiement, dépense ou activation de facturation. Aucun Q3 ni changement de règle sportive.
+
+
+## Correction et relance CI — 28 décembre 2026, 18h13 Europe/Paris
+
+- Le premier run combiné [52344821458](https://github.com/arnorafter/jeu-f1/actions/runs/52344821458) a exécuté les 5 tests V295 avec succès et échoué sur un seul contrôle V296 : le test comparait l'ordre des clés d'un objet JSON alors que la sérialisation canonique trie ces clés. Le calendrier officiel lui-même était inchangé.
+- Correction limitée au test : comparaison de l'ensemble des 18 clés météo, tandis que l'ordre du calendrier reste contrôlé séparément dans `grand_prix_order`.
+- Commit de correction : `f8322b483321248d123fa0ba249fa728d9ae0b00`.
+- Nouveau run push [52344967335](https://github.com/arnorafter/jeu-f1/actions/runs/52344967335) : en cours lors de ce relevé. Aucun succès n'est présumé.
