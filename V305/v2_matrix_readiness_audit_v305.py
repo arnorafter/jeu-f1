@@ -26,16 +26,16 @@ TRAIT_TO_EVIDENCE = {
     "AM": ("AM_events_per_lap", "accel_after_fast_corner"),
 }
 CIRCUIT_ALIASES = {
-    "Austin / COTA": "USA",
-    "Austria": "Austria",
-    "Barcelona": "Spain",
-    "Japan / Suzuka": "Japan",
-    "Spa-Francorchamps": "Belgium",
+    "Austin / COTA": "États-Unis",
+    "Austria": "Autriche",
+    "Barcelona": "Espagne",
+    "Japan / Suzuka": "Japon",
+    "Spa-Francorchamps": "Belgique",
     "Abu Dhabi": "Abu Dhabi",
     "Canada": "Canada",
     "Imola": "Italy – Imola",
     "Monza": "Italy – Monza",
-    "Bahrain": "Bahrain",
+    "Bahrain": "Bahreïn",
     "Silverstone": "Great Britain",
 }
 
