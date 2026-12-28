@@ -99,7 +99,7 @@ _ROUND_FIELDS = (
     {
         "key": "pit_lane_loss_s", "label": "Temps de transit dans la voie des stands (hors immobilisation)",
         "status": "requires_dynamic_source", "source": "V291 — OpenF1 /pit : médiane lane_duration - stop_duration",
-        "detail": "V119 peut charger la composante de transit depuis V291 si openf1_session_key est fourni et si la session Race contient les deux durées. V91 ajoute séparément le changement de pneus : la durée d'immobilisation est donc soustraite pour éviter le double comptage. Cette valeur n'est pas la perte nette par rapport à un tour sur la piste. La clé de session n'est pas encore sélectionnée automatiquement.",
+        "detail": "Avec openf1_auto_resolve=true, V292 résout la session Race depuis le GP et l'année V272 (ou openf1_reference_year), puis V291 calcule la médiane lane_duration - stop_duration si les deux durées sont disponibles. V91 ajoute séparément le changement de pneus ; la mesure n'est pas la perte nette par rapport à un tour sur la piste. Les années antérieures à 2023 restent hors couverture.",
     },
     {
         "key": "seed", "label": "Graine de simulation",
