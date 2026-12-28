@@ -4123,3 +4123,11 @@ Le workflow dédié [V284/V285 — run 52306247397](https://github.com/arnorafte
 - Aucun test local n'est revendiqué : l'environnement d'exécution n'est pas exposé par le connecteur GitHub. Les exécutions Actions pour les nouveaux commits doivent être contrôlées avant de déclarer les tests verts.
 - Les 54 champs météo/pit lane restent bloquants faute de source météo course et de calibration pit lane approuvées. Aucun chiffre n'est inventé, aucun modèle physique modifié. Les règles pneus, stocks, coefficients, 18 GP (Hockenheim et Nürburgring inclus) et Q1/Q2 sans Q3 sont conservés. Aucun merge, rebase, déploiement, paiement ou facturation.
 - Prochaine action : vérifier les workflows V86 et V284 sur la tête PR après ces changements, corriger tout échec réel, puis travailler sur une source dynamique météo et une calibration pit lane sourcée, séparément.
+
+
+### Complément de régression V111 — compteur V264 mis à jour — 28 décembre 2026
+
+- L'audit des tests a révélé une assertion HTTP historique dans `V111/test_f1_web_service_v111.py` qui attendait encore 90. Elle a été alignée sur le manifeste : 54 occurrences non résolues et 36 occurrences de stratégie raccordées, avec assertions explicites des deux statuts.
+- README V111 complété pour décrire le statut exact de l'endpoint de manifeste et distinguer validation préalable et lancement soumis à readiness globale.
+- Commits additionnels : test HTTP `ed10cdd740a2893473edc975b4e10386323bf680`, documentation `b615db80ac0fa3046de58eba409949b26ed45aa0`.
+- Les tests V264 et V111 n'ont pas encore été exécutés dans cette session. Le workflow V86 est configuré pour les chemins V264/V111 ; le workflow V284 inclut les tests V287 et V264. Résultats à confirmer par GitHub Actions avant déclaration de succès.
