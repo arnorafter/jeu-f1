@@ -42,3 +42,11 @@ Regression coverage checks null, list and string payloads and confirms that no d
 - Le bouton de sauvegarde existant inclut maintenant les deux structures dans le brouillon. Aucun lancement de saison n'est déclenché par cette sauvegarde.
 - Test HTTP V111 : présence du panneau, des sélecteurs, du compteur, des huit clés et des 18 identifiants officiels vérifiés.
 - Limite : la validation d'exécution de l'interface et de la suite globale reste soumise au workflow GitHub Actions. Aucun résultat CI n'est anticipé.
+
+
+
+## Intégration de bout en bout des graines V273
+
+Le lanceur V119 délègue à V117 la construction des 18 plans. Lorsque le payload fournit `season_name` mais omet les graines des manches, V117 les génère de façon déterministe via V273 et V119 peut poursuivre le lancement normal. Les graines explicitement fournies restent inchangées. Ce raccord ne remplit aucun autre champ obligatoire et ne contourne pas les contrôles du constructeur.
+
+Le test d'intégration `test_launches_all_18_rounds_with_v273_generated_seeds` supprime les 18 graines du payload, fournit un nom de saison, appelle le vrai lanceur V119, puis vérifie la publication d'un tableau de championnat comprenant les 18 manches et leurs classements de 18 pilotes.
