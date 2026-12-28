@@ -78,3 +78,39 @@ def test_v282_plans_per_driver_fuel_with_two_lap_reserve():
     assert low["initial_fuel_kg"] > neutral["initial_fuel_kg"] > high["initial_fuel_kg"]
     assert low["reserve_laps"] == neutral["reserve_laps"] == high["reserve_laps"] == 2
     assert low["initial_fuel_kg"] == round(62 * low["theoretical_burn_per_lap_kg"], 6)
+
+
+def test_v91_actual_per_lap_fuel_burn_uses_each_drivers_tactics_rating():
+    from f1_race_physics_v40 import CircuitProfile, PhysicsConfig, Weather, ENGINE_MODES
+    from f1_integrated_race_engine_v91 import RaceCarV91, RaceConfigV91, simulate_integrated_race_v91
+    from V116.f1_simplified_engine_inputs_v116 import load_driver_profiles_v116
+    from V282.tactical_profile_source_audit_v282 import tactic_fuel_multiplier_v282
+
+    profiles = load_driver_profiles_v116()
+    cars = tuple(
+        RaceCarV91(
+            car_id=f"TACTIC-{index:02d}", profile=profile,
+            base_lap_time_s=90.0, initial_fuel_kg=100.0,
+            starting_compound="Medium",
+        )
+        for index, profile in enumerate(profiles, 1)
+    )
+    circuit = CircuitProfile("V282 fuel integration test", 5.0)
+    weather = Weather(air_temp_c=22.0, track_temp_c=30.0)
+    physics = PhysicsConfig()
+    config = RaceConfigV91(
+        race_laps=2, circuit=circuit, weather=weather,
+        physics_config=physics, require_two_slick_compounds=False,
+        seed=20261228,
+    )
+    result = simulate_integrated_race_v91(cars, config)
+    first_lap = {entry.driver: entry for entry in result.physics_ledger if entry.lap == 1}
+    assert len(first_lap) == 18
+    base_burn = (
+        physics.fuel_burn_kg_per_km * circuit.lap_distance_km
+        * circuit.engine_load_index * ENGINE_MODES["Normal"] * weather.wind_factor
+    )
+    for profile in profiles:
+        entry = first_lap[profile.driver]
+        expected = base_burn * tactic_fuel_multiplier_v282(profile.tactics)
+        assert abs((entry.fuel_before_kg - entry.fuel_after_kg) - expected) < 1e-6
