@@ -8,6 +8,7 @@ V293 relie le générateur V292 au contrat réel du constructeur de plans V117 s
 - Si une température d'air ou de piste manque, V292 génère une timeline sèche déterministe et V293 remplit uniquement le ou les champs manquants à partir du premier tour.
 - Si les deux températures sont explicitement fournies, elles sont conservées exactement.
 - Les 18 plans finaux sont construits et validés par le vrai constructeur V117.
+- launch_season_v293(payload, destination, ...) transmet ensuite le payload complété au véritable lanceur V119 : IA rivale, carburant, stratégie pneus, simulation des 18 GP et export restent exécutés par V119. Le rapport météo V293 est ajouté au tableau de saison créé.
 - Le rapport conserve la timeline sèche complète pour chaque GP généré, la provenance, la graine et les champs remplis.
 
 ## Limite physique explicite
