@@ -1526,3 +1526,10 @@ Aucun changement aux règles sportives ou à la physique. Avancement global cert
 - Le test HTTP vérifie désormais le préfixe d'identifiant dynamique `playerSetup_` au lieu d'attendre un identifiant HTML statique. Commit `7521e261a464f9d631a5c9875cf328cadfe3af35`.
 - L'effacement du brouillon vide les saisies et reconstruit l'état des sélecteurs après la remise à zéro du formulaire. Commit `87bac557e3d503297fc43af7ce2478a478eb9fa5`.
 - Les workflows V86/V235/V236 correspondants sont déclenchés et encore en cours au dernier contrôle. Vérifier leurs conclusions sur cette tête avant de déclarer la livraison validée.
+
+
+### Complément de continuité — contrat joueur V257 — 28 décembre 2026
+
+- Le formulaire transmet désormais explicitement `player_team` en plus de `team`, car V257 lit `player_team` pour identifier l'écurie humaine. Le champ historique `team` est conservé.
+- Le test V111 vérifie ce nom de contrat. La route de lancement demeure verrouillée par V118 jusqu'à la disponibilité de tous les champs de course ; aucun lancement artificiel ni valeur manquante n'est ajouté.
+- Commits : UI `86a2814d8a8ca5c685859de7fa8d4be19e432131`, test `779e03136f4e39b403aadd668a4659d07fae8dca`.
