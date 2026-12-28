@@ -3695,3 +3695,16 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Les workflows post-fusion main sont déclenchés sur le commit de merge : V86 run `52165603663`, V235 run `52165603668`, V236 run `52165603609`. Ils étaient queued/in progress au moment du relevé ; leur succès post-fusion n'est pas encore revendiqué.
 - La branche de référence `main` pointe sur le commit de fusion V273. Aucun déploiement Render n'est revendiqué dans cette livraison.
 - Progression globale inchangée à **76 %**, delta **+0 pt** : une capacité technique de graine manquante est intégrée, mais les autres entrées V117 bloquent toujours le lancement réel.
+
+
+## V119 — raccordement depuis la tête main — 28 décembre 2026 — 04h00 Europe/Paris
+
+- Contrôle initial du dépôt réel : `main` pointe sur `b4e3e0d61b21e15f3ce459d62f4f9628f7d4b431` (dernier commit visible au contrôle). La branche `fix/v119-auto-bind-player-setups` de la reprise précédente n'est pas intégrée à main ; PR #165 reste ouverte en brouillon. La branche de travail de cette exécution a été créée directement depuis `main` : `fix/v119-main-auto-bind-player-setups`.
+- Relecture des fichiers de continuité, du suivi, de V118, V117, V119, V257, V264 et du workflow V86. V118 confirme que le choix joueur et son raccord au lanceur restent partiels. V257 sait déjà appliquer les choix explicites du joueur aux trois pilotes de son équipe et générer les quinze rivaux sans accès aux optima cachés.
+- Défaut constaté sur `main` : V119 n'activait V257 que si `opponent_ai_enabled == true`, alors que la présence de `player_setups_by_gp` est déjà le contrat explicite suffisant. Cela pouvait laisser les réglages joueur sans effet si le formulaire n'envoyait pas ce drapeau redondant.
+- Correction additive V119 : la présence de `player_setups_by_gp` active V257, tout en conservant la compatibilité avec le drapeau historique. Un garde-fou rejette explicitement les payloads qui ne sont pas des objets JSON avant publication.
+- Tests ajoutés : lancement des 18 GP avec 3 pilotes joueur et 15 pilotes rivaux sans le drapeau redondant ; rejet de `None`, liste et chaîne sans création de fichier. Les fixtures synthétiques ne sont utilisées qu'en tests.
+- Commits code/tests : `11faaf9ba448910395c1d2ea179cc1c37b275ffa`, `fb00b0c93abcb3e6f9d49160507503eb9345499a`, `4492829ec346b73f8875774a40b5fde943d1a9e8`, `c70e66891289770f7d3de7e47227bbc24e220c17`.
+- Le workflow V86 de main inclut déjà V119 et V257 ; une exécution PR doit confirmer les tests après publication. Aucun test local n'est revendiqué via le connecteur GitHub.
+- Aucun coefficient, règle, chrono, pilote, pneu, calendrier ou physique modifié. Q1/Q2 uniquement ; les 18 GP et les deux circuits allemands sont conservés. Aucun merge, déploiement, paiement ou facturation.
+- Avancement global inchangé : 76 %. Le branchement backend est corrigé, mais l'interface joueur ne collecte pas encore les huit valeurs explicites par pilote/GP et le lancement complet reste verrouillé.
