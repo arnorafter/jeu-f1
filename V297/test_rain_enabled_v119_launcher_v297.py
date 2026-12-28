@@ -78,5 +78,21 @@ class RainEnabledV119LaunchV297Tests(unittest.TestCase):
             self.assertFalse(target.exists())
 
 
+    def test_missing_pit_lane_loss_is_rejected_without_fabricating_a_value(self):
+        payload = synthetic_complete_input()
+        missing_gp = OFFICIAL_GPS[7]
+        next(row for row in payload["rounds"] if row["gp"] == missing_gp).pop("pit_lane_loss_s")
+        with tempfile.TemporaryDirectory() as folder:
+            target = Path(folder) / "season.json"
+            with self.assertRaisesRegex(ValueError, "pit_lane_loss_s"):
+                launch_rain_enabled_season_v297(
+                    payload,
+                    target,
+                    rain_intensity_by_gp={gp: 0.5 for gp in OFFICIAL_GPS},
+                    rain_override=True,
+                )
+            self.assertFalse(target.exists())
+
+
 if __name__ == "__main__":
     unittest.main()
