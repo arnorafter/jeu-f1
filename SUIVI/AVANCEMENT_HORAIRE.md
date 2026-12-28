@@ -4288,3 +4288,15 @@ Le workflow dédié [V284/V285 — run 52306247397](https://github.com/arnorafte
 - Hockenheim (2019) et Nürburgring (2020) sont rejetés proprement, car la couverture historique OpenF1 publique débute en 2023. Aucun identifiant de session n'est inventé.
 - Tests ajoutés : résolution meeting/session, absence/ambiguïté, année non couverte, appels météo et pit lane, et intégration V119. Les workflows ciblés et la régression V86 ont été relancés. **CI en attente au moment de cette entrée** ; un premier run isolé a révélé une dépendance importée trop tôt à V272, corrigée par import différé.
 - Compteur V264 inchangé à **54 champs bloquants** jusqu'à validation des données réelles et disponibilité de `stop_duration` pour chaque session. Aucune simulation autorisée.
+
+
+## Relevé — 28 décembre 2026, 17h07 (Europe/Paris) — V293 météo interne
+
+- Décision utilisateur : aucune donnée météo externe n'est nécessaire ; le jeu peut générer et gérer ses propres conditions météo.
+- V293 ajouté : températures d'air et de piste générées de façon déterministe pour chacun des 18 GP, à partir du nom de saison et du GP. Les profils sont des enveloppes de conception du jeu, pas des observations historiques.
+- V119 appelle V293 avant V290. Les températures explicitement fournies restent prioritaires ; en l'absence de paire, V293 complète automatiquement les 18 manches. OpenF1 n'est donc plus requis pour la météo en partie.
+- V264 reclassifie les 36 températures comme disponibles et le compteur d'occurrences non résolues passe de 54 à 18 (transit pit lane uniquement).
+- Tests ajoutés : couverture des 18 GP, reproductibilité, variation inter-saisons, priorité aux entrées explicites, refus des paires partielles, et test d'intégration V119 sans météo externe.
+- CI V86 et V284 étendues à V293 ; résultats à attendre avant de déclarer la livraison validée.
+- Aucun coefficient, règle sportive, chronométrage ou pondération validée n'est modifié. La physique pluie/intermédiaire n'est pas revendiquée comme terminée. Aucun merge, rebase, déploiement ou dépense.
+- Avancement global non recalculé : delta +0 jusqu'à validation CI et intégration complète.
