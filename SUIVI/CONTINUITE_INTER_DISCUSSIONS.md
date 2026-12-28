@@ -2019,3 +2019,14 @@ La boucle V289 est raccordée au simulateur séquentiel V103/V110/V119. Elle n'e
 - Les feuilles FIA de Hockenheim 2019 et Nürburgring 2020 fournissent la durée totale de passage dans les stands, mais pas la durée stationnaire distincte ; elles ne suffisent donc pas à alimenter le champ sans double comptage avec le changement de pneus V91.
 - **18 champs pit lane restent bloquants** ; pas de valeur de remplacement. Hockenheim et Nürburgring demandent une méthode historique distincte.
 - Avancement global maintenu à **81 % (+0)**. Le lancement reste interdit tant que le manifeste ne passe pas à zéro et que les autres contrôles ne sont pas satisfaits.
+
+
+## Correctif V294 — tolérance aux indisponibilités par saison — 28 décembre 2026, 17h09 Europe/Paris
+
+- Relecture du dépôt réel : branche `fix/v119-auto-bind-player-setups`, tête avant intervention `368f8dd3278799381a1bf29908e4106bb9f7bfdf`. Les runs push de cette tête étaient verts : V86 et V284.
+- Défaut corrigé dans `V294/openf1_pit_lane_pool_v294.py` : une erreur réseau/JSON sur l'endpoint `pit` d'une année interrompait toute la collecte multi-saison, alors que les meetings et sessions étaient déjà traités par année.
+- Désormais, une réponse pit indisponible est inscrite dans `skipped_years` avec l'année et la clé de session ; la collecte continue sur les saisons suivantes. Si aucune observation valide ne subsiste, V294 échoue toujours sans fabriquer de valeur.
+- Test de régression ajouté : endpoint pit 2024 en erreur réseau, données 2025 valides ; la médiane provient uniquement des données 2025 et l'erreur 2024 reste traçable.
+- Commits de code/test : `49fe7b656dd8e61372a42754a414bb24d6b8010c` et `368f8dd3278799381a1bf29908e4106bb9f7bfdf`.
+- CI push déclenchée par les commits ; résultats à contrôler avant clôture. Aucun changement de formule, de coefficient, de règle sportive ou de valeur de remplacement. Le compteur V264 reste à 18 champs tant que les données ne sont pas effectivement trouvées pour les 18 GP.
+- Aucun merge, rebase, déploiement ou paiement.
