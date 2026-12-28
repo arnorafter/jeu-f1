@@ -50,3 +50,10 @@ Regression coverage checks null, list and string payloads and confirms that no d
 Le lanceur V119 délègue à V117 la construction des 18 plans. Lorsque le payload fournit `season_name` mais omet les graines des manches, V117 les génère de façon déterministe via V273 et V119 peut poursuivre le lancement normal. Les graines explicitement fournies restent inchangées. Ce raccord ne remplit aucun autre champ obligatoire et ne contourne pas les contrôles du constructeur.
 
 Le test d'intégration `test_launches_all_18_rounds_with_v273_generated_seeds` supprime les 18 graines du payload, fournit un nom de saison, appelle le vrai lanceur V119, puis vérifie la publication d'un tableau de championnat comprenant les 18 manches et leurs classements de 18 pilotes.
+
+
+## Test d'intégration V273 + V257 sur le vrai lanceur V119
+
+Un test supplémentaire exécute la chaîne complète avec les 18 graines omises et générées par V273 à partir du nom de saison, puis les choix explicites des trois pilotes de l'équipe humaine et les décisions des cinq équipes IA via V257. Le lanceur V119 publie les 18 GP et le test vérifie les 18 classements de 18 pilotes.
+
+Ce test n'introduit aucune valeur par défaut de production : les réglages humains à 50 sont des données explicites du scénario de test uniquement. Les graines sont des métadonnées techniques déterministes. Les règles sportives et les paramètres gelés restent inchangés.

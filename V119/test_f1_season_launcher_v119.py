@@ -141,5 +141,51 @@ class V119SeasonLauncherTests(unittest.TestCase):
                 launch_season_v119(payload, target)
             self.assertFalse(target.exists())
 
+
+    def test_launches_all_18_rounds_with_v273_seeds_and_five_ai_rival_teams(self):
+        from V114.f1_new_game_setup_v114 import OFFICIAL_GPS
+        from V116.f1_simplified_engine_inputs_v116 import load_driver_profiles_v116
+
+        payload = synthetic_complete_input()
+        payload["season_name"] = "Saison 2027 — intégration V273/V257"
+        payload["player_team"] = "Ferrari"
+        payload["opponent_ai_seed"] = 2027
+        payload.pop("opponent_ai_enabled", None)
+        for round_input in payload["rounds"]:
+            round_input.pop("seed")
+        player_drivers = [
+            profile.driver for profile in load_driver_profiles_v116()
+            if profile.team == "Ferrari"
+        ]
+        parameters = (
+            "front_wing", "rear_wing", "ride_height", "engine_race_mode",
+            "engine_qualifying_mode", "suspension", "brake_balance", "differential",
+        )
+        payload["player_setups_by_gp"] = {
+            gp: {
+                driver: {parameter: 50 for parameter in parameters}
+                for driver in player_drivers
+            }
+            for gp in OFFICIAL_GPS
+        }
+
+        with tempfile.TemporaryDirectory() as folder:
+            target = Path(folder) / "season.json"
+            result = launch_season_v119(payload, target)
+            saved = json.loads(target.read_text(encoding="utf-8"))
+
+        self.assertEqual(result["status"], "completed")
+        self.assertTrue(result["simulation_started"])
+        self.assertEqual(result["completed_grands_prix"], 18)
+        self.assertEqual(result["opponent_ai"]["rival_team_count"], 5)
+        self.assertEqual(result["opponent_ai"]["rival_driver_count"], 15)
+        self.assertEqual(saved["completed_grands_prix"], 18)
+        self.assertEqual(len(saved["rounds"]), 18)
+        self.assertEqual(
+            [row["grand_prix"] for row in saved["rounds"]],
+            result["grand_prix_order"],
+        )
+        self.assertTrue(all(len(row["classification"]) == 18 for row in saved["rounds"]))
+
 if __name__ == "__main__":
     unittest.main()

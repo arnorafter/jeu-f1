@@ -1616,3 +1616,15 @@ La route `POST /api/new-game/run-season` valide désormais le type du payload JS
 - Test V227 renforcé pour verrouiller cette séparation ; test V225 ajouté pour démontrer que la grille officielle V91 reste constructible lorsque le statut de mouvement V161 est `NOT_READY`.
 - Aucun paramètre physique, coefficient, chrono, note, règle sportive, pneu ou calendrier n'est inventé ou modifié. Les données physiques manquantes restent un verrou du seul chemin V161. 18 GP, Hockenheim et Nürburgring conservés ; qualifications Q1/Q2 uniquement, aucune Q3.
 - Tests ciblés des nouveaux changements à confirmer par GitHub Actions après publication. Aucun test local revendiqué via le connecteur. Aucun merge, déploiement, paiement ou activation de facturation.
+
+
+## Relevé horaire — 28 décembre 2026, 10h35 (Europe/Paris) — intégration complète V119/V117/V273/V257
+
+- État initial vérifié : dépôt `arnorafter/jeu-f1`, branche de travail `fix/v119-auto-bind-player-setups` à `ef9d77f5560616679198d631105b6422a6eb9254`. `main` est à `20e4bea032460cbec406626485384d8cc1ffd01d` ; la comparaison PR est en avance de 69 commits et en retard de 2. Les deux commits supplémentaires de `main` n'ont pas été réécrits ni fusionnés dans ce cycle.
+- Le workflow V86 sur `ef9d77f5560616679198d631105b6422a6eb9254` est terminé avec succès (run 52266976475). V224, V225, V227 et V234 sont également verts sur le commit précédent.
+- Modification de code : ajout dans V119 d'un test d'intégration qui omet les 18 graines, laisse V273 les générer depuis `season_name`, fournit les 54 fiches de réglages explicites de l'équipe humaine, laisse V257 construire les choix des cinq équipes rivales, puis lance réellement V119/V110/V103 et vérifie les 18 classements complets.
+- Le test utilise des valeurs de réglage synthétiques explicites uniquement dans sa fixture de test. Aucune valeur n'est ajoutée au moteur ou aux valeurs par défaut de production.
+- V86 inclut déjà `V119/test_f1_season_launcher_v119.py` et les chemins V273/V257 dans son PYTHONPATH : le nouveau test sera donc couvert par le workflow de régression existant.
+- Aucun test local n'est revendiqué via le connecteur. La CI du nouveau commit doit confirmer le résultat.
+- Aucun paramètre sportif, coefficient, chrono, pneu, nombre de tours, calendrier ou qualification modifié ; 18 GP conservés, Q1/Q2 uniquement, aucune Q3. Aucun merge, déploiement, paiement ou facturation.
+- Avancement global inchangé : ce test ferme un trou de couverture d'intégration, mais ne résout pas les sources approuvées encore absentes du manifeste V264 (198 instances).
