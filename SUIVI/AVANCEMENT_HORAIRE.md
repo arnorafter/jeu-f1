@@ -4221,3 +4221,14 @@ Le workflow dédié [V284/V285 — run 52306247397](https://github.com/arnorafte
 - GitHub Actions V86 [run 52325401670](https://github.com/arnorafter/jeu-f1/actions/runs/52325401670) et V284 [run 52325401706](https://github.com/arnorafter/jeu-f1/actions/runs/52325401706) : en attente au dernier contrôle.
 
 **Compteur global inchangé : 54 champs bloquants.** V290 est un raccord conditionnel : l'interface ne fournit pas encore les 18 clés de session, les deux GP allemands ne figurent pas dans l'archive OpenF1 publique 2024, et aucune valeur pit lane n'est injectée. La source historique V123 reste descriptive uniquement. Aucun paramètre sportif, coefficient, calendrier ou Q1/Q2 n'a été modifié. PR #165 reste en brouillon, sans fusion ni déploiement.
+
+
+### V289 — couverture complète des 18 GP et boucle séquentielle vérifiée — 28 décembre 2026, 15h25
+
+- Le test V289 parcourt désormais les 18 distances officielles V272 et valide les plans pneus IA de chaque GP.
+- Un test d'intégration exécute deux courses V103 successives : le premier GP part sans historique ; le second reçoit le classement V95 réellement calculé du premier et adapte les fenêtres d'arrêt IA.
+- L'intégration a révélé une différence d'identité de module entre l'import V103 utilisé par V117/V110 et l'import de type utilisé par V289. Correction : V289 importe désormais la même classe V103 que le chemin réel V117/V110 ; le callback séquentiel est accepté par le moteur.
+- CI ciblée V284/V288/V289 sur le commit code/test `b0a99a9afdeb34b844c77c9d8aade7cb5f162d2b` : [run 52325272949](https://github.com/arnorafter/jeu-f1/actions/runs/52325272949) **64 tests stratégie/régression + 5 tests API/UI réussis**.
+- Régression complète V86 sur le même commit : [run 52325272994](https://github.com/arnorafter/jeu-f1/actions/runs/52325272994) **570 tests réussis, 1 ignoré, 25 sous-tests réussis**, audit GPS V198 et artefact publiés.
+- Le commit suivant `4c19b8afcee81ed5f9e96cf8eed6399818711be1` ne contient que la documentation V289. Sa CI ciblée est verte [run 52325506294](https://github.com/arnorafter/jeu-f1/actions/runs/52325506294) ; sa régression complète V86 [run 52325506009](https://github.com/arnorafter/jeu-f1/actions/runs/52325506009) est encore en cours.
+- PR #165 reste en brouillon et en conflit GitHub ; aucune fusion, rebase ou publication. Le verrou de lancement V118 des 54 champs météo/pit lane demeure inchangé.
