@@ -43,15 +43,15 @@ def _venue_key(gp: str) -> str:
     if "australia" in folded: return "Australia"
     if "britain" in folded or "silverstone" in folded: return "Great Britain"
     if "monza" in folded or "imola" in folded or "italy" in folded: return "Italy"
-    if "spain" in folded or "barcelona" in folded: return "Spain"
-    if "austria" in folded: return "Austria"
+    if "spain" in folded or "barcelona" in folded or "espagne" in folded: return "Spain"
+    if "austria" in folded or "autriche" in folded: return "Austria"
     if "germany" in folded or "hockenheim" in folded or "nürburgring" in folded or "nurburgring" in folded: return "Germany"
     if "netherlands" in folded or "zandvoort" in folded: return "Netherlands"
-    if "japan" in folded or "suzuka" in folded: return "Japan"
-    if "spa" in folded or "belgium" in folded: return "Belgium"
-    if "bahrain" in folded or "sakhir" in folded: return "Bahrain"
-    if "usa" in folded or "austin" in folded: return "USA"
-    if "china" in folded or "shanghai" in folded: return "China"
+    if "japan" in folded or "suzuka" in folded or "japon" in folded: return "Japan"
+    if "spa" in folded or "belgium" in folded or "belgique" in folded: return "Belgium"
+    if "bahrain" in folded or "sakhir" in folded or "bahreïn" in folded: return "Bahrain"
+    if "usa" in folded or "austin" in folded or "états-unis" in folded: return "USA"
+    if "china" in folded or "shanghai" in folded or "chine" in folded: return "China"
     raise ValueError(f"V293 has no generated climate envelope for official GP {gp!r}")
 
 def generate_weather_for_gp_v293(gp: str, season_name: str) -> dict[str, Any]:
