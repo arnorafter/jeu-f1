@@ -126,7 +126,7 @@ class F1Handler(SimpleHTTPRequestHandler):
             except (UnicodeDecodeError, json.JSONDecodeError, TypeError, ValueError) as error:
                 return self._json(400, {"error": "invalid_race_request", "message": str(error)})
             return self._json(200, result)
-        if path not in ("/api/new-game/seeds", "/api/new-game/validate", "/api/new-game/validate-engine-inputs", "/api/new-game/validate-dynamic-season-inputs", "/api/new-game/free-practice/plan", "/api/new-game/ai-practice/plan", "/api/new-game/tyre-window", "/api/new-game/run-season"):
+        if path not in ("/api/new-game/seeds", "/api/new-game/validate", "/api/new-game/validate-engine-inputs", "/api/new-game/validate-dynamic-season-inputs", "/api/new-game/free-practice/plan", "/api/new-game/ai-practice/plan", "/api/new-game/tyre-window", "/api/new-game/validate-tyre-strategies", "/api/new-game/run-season"):
             return self._json(404, {"error": "not_found"})
         try:
             length = int(self.headers.get("Content-Length", "0"))
@@ -191,6 +191,14 @@ class F1Handler(SimpleHTTPRequestHandler):
                 else:
                     raise ValueError("Provide wetness_by_portion or wetness_by_segment")
                 result = assess_tyre_windows_by_portion_v255(gp, wetness)
+            elif path == "/api/new-game/validate-tyre-strategies":
+                if not isinstance(payload, dict) or payload.get("schema_version") != 1:
+                    raise ValueError("Unsupported player tyre strategy schema")
+                from V285.player_tyre_strategy_draft_v285 import validate_player_tyre_strategies_v285
+                result = validate_player_tyre_strategies_v285(
+                    payload.get("player_team"),
+                    payload.get("player_tyre_strategies_by_gp"),
+                )
             elif path == "/api/new-game/validate-dynamic-season-inputs":
                 from V128.f1_dynamic_season_bridge_v128 import prepare_dynamic_season_inputs_v128
                 prepared = prepare_dynamic_season_inputs_v128(payload)
