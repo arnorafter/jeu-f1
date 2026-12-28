@@ -4546,3 +4546,16 @@ Régression générale V86 terminée : **570 tests réussis, 1 ignoré et 17 sou
 - Commits : code `1e7201560e18a831ade9f53870cf790565f1207e`, test `2172146c39fafb71d1030ce9d6cbd5f576c480bb`, README `538b5713e078d49928e6cc87b67a5a622aaafc50`.
 - Validation CI : run ciblé précédent [52379034116](https://github.com/arnorafter/jeu-f1/actions/runs/52379034116) a passé 107 tests et 20 sous-tests sur la version V303 précédente ; cette extension de traçabilité attend sa propre CI.
 - Aucun chiffre, coefficient ou classement contextuel n'est importé dans le calcul chrono. Aucune règle sportive, aucun coefficient gelé et aucune caractéristique Qualifications modifiés.
+
+
+### V304 — notes pilote récupérées et base V2 sélectionnée — 28 décembre 2026
+
+- Décision utilisateur : poursuivre sur V2 comme base de travail chronométrique ; V1 n'est pas reprise. V2 reste une calibration de travail et n'est pas présentée comme définitivement gelée.
+- Récupération des 18 lignes de notes directes FP/FM/VR/VL/AP/AM et R dans l'échange du 21 décembre ; rapprochement exact des 18 identités avec le roster V114/V171. Chaque pilote totalise 525 points, soit 9 450 points pour le roster complet.
+- V304 ajoute le jeu de données source et les six coefficients V2 : FP 0,001125 ; FM 0,000954 ; VR 0,000050 ; VL 0,002721 ; AP 0,002414 ; AM 0,001736 seconde/point/événement. Somme : 0,009.
+- Note neutre 75 ; delta négatif = gain, delta positif = perte. R (Réflexes) est explicitement exclu du calcul chrono et conservé comme caractéristique distincte.
+- V304 fournit un calcul isolé et traçable, avec contributions par trait, validation des identités, totaux et multiplicateur d'événements. Les effets moteur/châssis V120 restent séparés.
+- Tests V304 ajoutés aux workflows ciblé V295/V296 et régression V86. Résultats CI déclenchés par cette livraison à vérifier ; aucun statut vert n'est anticipé.
+- Étape suivante : exécuter une matrice reproductible 18 pilotes × 18 circuits pour mesurer la distribution V2, les écarts entre pilotes et la cohérence de l'équilibre saisonnier avant raccordement à la boucle de course. Ne pas injecter silencieusement le coefficient dans V101/V132/V261 avant cette validation de distribution.
+- Travail de cette exécution : récupération des notes, formalisation V2 et tests du calcul pilote. Blocs non travaillés : intégration production chrono pilote, politique incidents/Safety Car, finalisation des autres entrées de course.
+- Aucun changement des règles sportives, coefficients voiture, pneus, calendrier, réglages ou qualifications. Q1/Q2 uniquement ; aucune Q3. Aucune fusion, aucun déploiement, aucune dépense ni activation de facturation.
