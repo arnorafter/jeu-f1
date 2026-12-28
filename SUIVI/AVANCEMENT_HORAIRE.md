@@ -4401,3 +4401,11 @@ Régression générale V86 terminée : **570 tests réussis, 1 ignoré et 17 sou
 - CI ciblée [run 52357674686](https://github.com/arnorafter/jeu-f1/actions/runs/52357674686) : **87 tests réussis et 15 sous-tests réussis**.
 - Les trois scénarios explicites sont bien évalués sur la grille de 18 pilotes et les quatre tours ; les mesures de journal physique et de classement sont complètes. Les tests de rejet des entrées invalides passent.
 - Régression générale V86 [run 52357683730](https://github.com/arnorafter/jeu-f1/actions/runs/52357683730) encore en cours ; son résultat reste à confirmer.
+
+
+### Complément V300 — régression générale V86 — 28 décembre 2026
+
+- Régression générale [run 52357683730](https://github.com/arnorafter/jeu-f1/actions/runs/52357683730) : **577 tests réussis, 1 ignoré et 22 sous-tests réussis**. V300 est désormais couvert dans la suite générale, avec V299/V298 et le socle historique.
+- CI ciblée [run 52357674686](https://github.com/arnorafter/jeu-f1/actions/runs/52357674686) : **87 tests + 15 sous-tests réussis**.
+- Le runner de rapport JSON et son upload d'artefact sont ajoutés au workflow ciblé ; nouvelle exécution [run 52358099278](https://github.com/arnorafter/jeu-f1/actions/runs/52358099278) en cours pour vérifier ce livrable reproductible.
+- Avancement global maintenu à **76 % (+0 pt)** ; le banc d'expérience n'approuve aucune calibration de pluie et ne l'active pas en production.
