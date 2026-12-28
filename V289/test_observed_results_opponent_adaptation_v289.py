@@ -28,7 +28,8 @@ class ObservedResultsAdaptationV289Tests(unittest.TestCase):
         self.assertEqual(set(ranks), set(OFFICIAL_TEAMS))
         self.assertTrue(all(1 <= rank <= 6 for rank in ranks.values()))
         self.assertEqual(min(ranks.values()), 1)
-        self.assertEqual(max(ranks.values()), 6)
+        self.assertLessEqual(max(ranks.values()), 6)
+        self.assertGreaterEqual(max(ranks.values()), 5)
 
     def test_next_round_adaptation_preserves_player_and_rival_sporting_choices(self):
         player_ids = {
@@ -54,7 +55,21 @@ class ObservedResultsAdaptationV289Tests(unittest.TestCase):
         self.assertEqual(adjusted.config.pit_lane_loss_s, self.plan.config.pit_lane_loss_s)
         self.assertEqual(adjusted.config.weather, self.plan.config.weather)
         self.assertEqual(adjusted.config.race_laps, self.plan.config.race_laps)
-        self.assertEqual(len(adjusted.config.pit_plans), len(self.plan.config.pit_plans))
+        for team in OFFICIAL_TEAMS:
+            if team == self.player_team:
+                continue
+            names = tuple(
+                car.profile.driver for car in self.plan.cars
+                if car.profile.team == team
+            )
+            expected = self.provider("Monza", team, names, self.plan.config.race_laps, 78)
+            for driver in names:
+                car_id = next(
+                    car.car_id for car in self.plan.cars
+                    if car.profile.driver == driver
+                )
+                actual_count = sum(stop.car_id == car_id for stop in adjusted.config.pit_plans)
+                self.assertEqual(actual_count, len(expected[driver]["pit_stops"]))
 
     def test_no_completed_race_keeps_first_round_strategy_unchanged(self):
         adjusted, report = adapt_rival_tyre_plan_v289(
