@@ -23,3 +23,10 @@ Depuis le correctif additif V119, la présence de `player_setups_by_gp` active a
 ## Vérification fail-closed des réglages incomplets
 
 Le test V119 vérifie également qu'un payload qui contient `player_setups_by_gp` mais ne fournit pas les 18 jeux de réglages est rejeté par V257. Le lanceur ne retombe pas silencieusement sur le parcours standard et aucun tableau de saison n'est publié. Test : `test_present_but_incomplete_player_setup_payload_fails_closed`.
+
+
+## V119 payload boundary guard
+
+The launcher now rejects non-object payloads before inspecting the destination or calling the plan builder. This keeps the HTTP/JSON contract explicit and ensures malformed top-level inputs cannot create or modify a season artifact.
+
+Regression coverage checks null, list and string payloads and confirms that no destination file is created. This does not add defaults or change any sporting rule.
