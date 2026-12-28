@@ -34,6 +34,27 @@ class OpenF1PitLaneSourceV291Tests(unittest.TestCase):
             "pit_lane_transit_excluding_stationary_tyre_change_not_net_loss_vs_on_track",
         )
 
+    def test_auto_resolves_race_session_from_gp_and_reference_year(self):
+        seen = []
+        def fetch(url):
+            seen.append(url)
+            if "/meetings?" in url:
+                return [{"meeting_key": 1208, "circuit_short_name": "Yas Marina", "is_cancelled": False}]
+            if "/sessions?" in url:
+                return [{"session_key": 9662, "session_name": "Race", "meeting_key": 1208}]
+            return [
+                {"lane_duration": 23.0, "stop_duration": 2.0},
+                {"lane_duration": 24.0, "stop_duration": 3.0},
+            ]
+        result = fetch_openf1_pit_lane_transit_v291(gp="Abu Dhabi", reference_year=2024, fetch_json=fetch)
+        self.assertEqual(result["pit_lane_loss_s"], 21.0)
+        self.assertEqual(result["pit_lane_source"]["session_key"], "9662")
+        self.assertEqual(seen, [
+            "https://api.openf1.org/v1/meetings?year=2024",
+            "https://api.openf1.org/v1/sessions?meeting_key=1208",
+            "https://api.openf1.org/v1/pit?session_key=9662",
+        ])
+
     def test_rejects_non_race_sessions(self):
         def fetch(url):
             return [{"session_key": 9662, "session_name": "Qualifying"}]
