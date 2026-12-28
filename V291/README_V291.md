@@ -1,0 +1,47 @@
+# V291 — qualification sémantique des durées de voie des stands
+
+## Objectif
+
+Préparer une source historique pour le champ V264 `pit_lane_loss_s` sans confondre :
+1. le temps total passé entre l'entrée et la sortie de la voie des stands ;
+2. le temps d'immobilisation au stand ;
+3. la perte nette par rapport à un passage équivalent sur la piste ;
+4. le changement de pneus, déjà simulé séparément par V91.
+
+## Contrat moteur à respecter
+
+Dans V91, chaque arrêt ajoute exactement :
+
+`config.pit_lane_loss_s + pit.tyre_change_s`
+
+Le champ `pit_lane_loss_s` est donc appliqué à chaque arrêt et ne doit pas inclure une seconde fois la durée de changement des pneus. Aucun champ de V91 n'est modifié dans cette version.
+
+## Sources et limites constatées
+
+- OpenF1 documente `lane_duration` comme le temps passé dans la voie des stands, et `stop_duration` comme le temps pendant lequel la voiture reste immobile. La documentation précise que `stop_duration` n'est disponible qu'à partir du Grand Prix des États-Unis 2024 ; elle ne permet donc pas de séparer directement l'immobilisation pour les références historiques 2019/2020. Source : https://openf1.org/docs/
+- FastF1 fournit `PitInTime` et `PitOutTime`, correspondant aux instants d'entrée et de sortie des stands. La documentation précise que ces horodatages sont reconstruits à partir des données disponibles et que leur précision à la milliseconde n'est pas garantie. Sources : https://docs.fastf1.dev/data_reference/time_explanation.html et https://docs.fastf1.dev/api_reference/timing_data.html
+- Le rapport FIA Hockenheim 2019 expose les colonnes STOP DURATION et TOTAL TIME. TOTAL TIME est un cumul de temps des arrêts pour le pilote ; il ne constitue pas à lui seul une perte nette par rapport au temps sur piste. Source : https://www.fia.com/sites/default/files/2019_11_ger_f1_r0_timing_racepitstopsummary_v01.pdf
+- Paddockwise définit explicitement « Total in pit lane » comme la somme des arrêts, chacun mesuré de l'entrée à la sortie de la voie des stands. Cette durée est un temps passé dans la voie, pas directement la perte nette utilisée par le moteur. Source : https://paddockwise.com/en/races/2019/germany/pit-stops
+
+## Décision de qualité des données
+
+Aucune valeur OpenF1 `lane_duration`, FastF1 `PitOutTime - PitInTime`, FIA `STOP DURATION` ou Paddockwise « Total in pit lane » ne sera copiée directement dans V264 `pit_lane_loss_s`. Le moteur ajoute déjà séparément le changement de pneus ; une conversion non validée risquerait de le compter deux fois ou d'ajouter un temps absolu de voie plutôt qu'une perte nette.
+
+La collecte doit conserver séparément, lorsqu'ils existent, les observations brutes :
+- durée entrée-sortie de la voie ;
+- durée d'immobilisation ;
+- durée du changement de pneus si sourcée ;
+- pilote, arrêt, GP, année, session et provenance.
+
+Le calcul de perte nette par GP doit ensuite comparer le temps de traversée pit lane au temps de référence équivalent sur piste, avec une méthode documentée et des contrôles de qualité. Pour les saisons sans durée d'immobilisation distincte, la valeur doit rester non résolue tant qu'une méthode alternative vérifiable n'est pas établie.
+
+## Couverture allemande obligatoire
+
+- Hockenheim : German Grand Prix 2019.
+- Nürburgring : Eifel Grand Prix 2020.
+
+Ces deux références doivent être traitées comme les 16 autres GP, sans valeur de remplacement.
+
+## Statut
+
+V291 est une décision de contrat et de provenance, pas une livraison de données. Les 18 occurrences `pit_lane_loss_s` restent bloquantes dans V264. Aucune valeur n'est inventée et aucune règle physique n'est changée.
