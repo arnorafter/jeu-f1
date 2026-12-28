@@ -4380,3 +4380,12 @@ Le workflow dédié [V284/V285 — run 52306247397](https://github.com/arnorafte
 - PR #178 et #179 fermées comme doublons techniques, non fusionnées. PR #177 reste la PR de base V295, ouverte et non fusionnée.
 - Garde-fou de production confirmé : V118 retourne actuellement ready_for_simulation=false, avec base_pace et incident_policy manquants et weather_safety_car partiel. Le test d'orchestration utilise un mock de readiness true uniquement pour vérifier le pipeline complet ; la fonction réelle bloque le lancement tant que le gate n'est pas levé.
 - Aucun pourcentage global ajouté : aucune clôture pondérée du plan de jeu n'a été démontrée par cette livraison. Aucun Q3, coefficient sportif ou règle validée modifié. Aucun déploiement payant ni fusion.
+
+
+### Résultat final CI et état GitHub — 28 décembre 2026, 18h53 Europe/Paris
+
+- Sur le HEAD 917d372c97628e73c9c8f969c5b400e01b49b540, GitHub Actions [run 52351824095](https://github.com/arnorafter/jeu-f1/actions/runs/52351824095) : **success, 84 tests réussis et 10 sous-tests réussis en 40,47 s**.
+- La non-régression V294 [run 52351824091](https://github.com/arnorafter/jeu-f1/actions/runs/52351824091) : success.
+- PR #180 est ouverte en brouillon et non fusionnée. La branche de référence a encore avancé après la création de cette PR ; mergeable était false au dernier contrôle. Aucun conflit de code n'a été revendiqué sans nouvelle comparaison.
+- PR #178 et #179 ont été fermées comme doublons techniques, non fusionnées. PR #177 reste ouverte, brouillon et non fusionnée.
+- Correction horaire : le relevé précédent « 18h5x » était provisoire ; le présent relevé à 18h53 correspond à la clôture CI observée à 17:53:24 UTC.
