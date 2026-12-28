@@ -4274,3 +4274,11 @@ Le workflow dédié [V284/V285 — run 52306247397](https://github.com/arnorafte
 - V264 est à 18 occurrences non résolues, toutes pit_lane_loss_s. Les 36 températures météo sont disponibles et consommées par le manifeste ; V119 les remplit automatiquement uniquement si elles sont absentes ; V118 et V111 affichent maintenant la météo disponible et distinguent la Safety Car dynamique.
 - PR #173 toujours ouverte en brouillon sur le head 32970a6ff493dd26070a34e086855e89d5991bf5. Aucune fusion, aucun déploiement.
 - Prochain bloc unique : résoudre les 18 pertes pit lane sans confondre transit absolu, immobilisation, changement pneus et perte nette par rapport à la piste. Aucune valeur n'est injectée tant que la définition moteur n'est pas satisfaite.
+
+## V291 — collecte réelle du transit pit lane — 28 décembre 2026
+
+- Workflow [V291 run 52336275140](https://github.com/arnorafter/jeu-f1/actions/runs/52336275140) terminé success : tests de l'adaptateur verts, collecte et artefact téléversés.
+- Artefact 18065684264, SHA-256 7231a3351b7e95fe67ac5ae28a5acf7b3720ef77e0874cc525ef55408b1c73b7. Contrôle du rapport : 16/18 GP disponibles, 2 indisponibles (Hockenheim 2019 et Nürburgring 2020, car stop_duration OpenF1 commence au GP des États-Unis 2024).
+- Référentiel brut versionné V291/pit_lane_transit_reference_v291.json : 16 médianes de lane_duration - stop_duration et compte d'arrêts par GP. Il est explicitement nommé pit_lane_transit_s, jamais pit_lane_loss_s.
+- Sémantique préservée : transit absolu sans immobilisation n'est pas la perte nette par rapport au temps sur piste. Aucun raccord au moteur V91 ni réduction de V264. Les 18 pit_lane_loss_s restent non résolus ; il faut une méthode de perte nette et deux sources historiques allemandes comparables.
+- Aucun paramètre gelé modifié. PR #173 toujours brouillon.
