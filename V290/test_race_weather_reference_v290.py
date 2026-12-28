@@ -39,7 +39,7 @@ class RaceWeatherV290Tests(unittest.TestCase):
 
     def test_openf1_public_weather_provider_uses_race_session_and_paired_fields(self):
         sessions = Mock()
-        sessions.json.return_value = [{"session_key": 12345}]
+        sessions.json.return_value = [{"session_key": 12345, "country_name": "Italy", "location": "Monza"}]
         sessions.raise_for_status.return_value = None
         weather = Mock()
         weather.json.return_value = [
@@ -56,6 +56,21 @@ class RaceWeatherV290Tests(unittest.TestCase):
         self.assertEqual(get.call_count, 2)
         self.assertEqual(get.call_args_list[0].kwargs["params"]["session_name"], "Race")
         self.assertEqual(get.call_args_list[1].kwargs["params"]["session_key"], 12345)
+
+    def test_openf1_matches_accented_canadian_location_from_year_index(self):
+        import V290.race_weather_reference_v290 as source
+        source._OPENF1_SESSION_CACHE.clear()
+        sessions = Mock()
+        sessions.json.return_value = [{"session_key": 456, "country_name": "Canada", "location": "Montréal"}]
+        sessions.raise_for_status.return_value = None
+        weather = Mock()
+        weather.json.return_value = [{"air_temperature": 18, "track_temperature": 25}]
+        weather.raise_for_status.return_value = None
+        with patch("requests.get", side_effect=[sessions, weather]) as get:
+            result = load_openf1_weather_v290("Canada")
+        self.assertEqual(result["sample_count"], 1)
+        self.assertEqual(result["air_temp_c"], 18.0)
+        self.assertEqual(get.call_args_list[0].kwargs["params"], {"year": 2026, "session_name": "Race"})
 
     def test_openf1_rejects_pre_2023_german_races_without_fallback_values(self):
         with self.assertRaisesRegex(ValueError, "coverage starts in 2023"):
