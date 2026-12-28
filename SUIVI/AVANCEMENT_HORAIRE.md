@@ -4384,3 +4384,13 @@ Régression générale V86 terminée : **570 tests réussis, 1 ignoré et 17 sou
 - Avancement global maintenu à **76 %**, delta **+0 pt** : V299 et sa régression sont validés, mais la calibration d'intensité pluie et les blocages de readiness de lancement ne sont pas clôturés. Pas de pourcentage de bloc inventé.
 - Prochaine action technique : préparer un banc de sensibilité reproductible sur des intensités explicitement fournies, isolé des paramètres de production, puis documenter les effets mesurés sans choisir ni figer une calibration à la place de l'utilisateur. Ne pas convertir `track_wetness` en `rain_intensity` sans validation.
 - Aucun coefficient ou règle sportive gelée modifié, aucun Q3, aucun merge/rebase/déploiement, aucun paiement ni facturation.
+
+
+## Relevé horaire — V300 banc de sensibilité pluie — 28 décembre 2026, 19h23 Europe/Paris
+
+- Création additive V300 : banc reproductible qui compare plusieurs intensités V40 explicitement données par l'appelant sur une même timeline V292 et la boucle live V101/V299.
+- Le rapport ventile les mesures physiques et de course entre tours pluvieux et secs : delta d'usure, consommation carburant, delta physique pneus, temps au tour, gomme restante, carburant restant, temps final et couverture.
+- Statut strict : `EXPLORATORY_NOT_APPROVED`. Les valeurs 0,25 / 0,50 / 0,75 ne sont que les scénarios du test automatisé ; aucune n'est approuvée, proposée comme défaut ou injectée en production.
+- Garde-fous : 18 voitures obligatoires, timeline contiguë, intensités finies/uniques/dans [0,1], aucune conversion humidité de piste → intensité, aucune modification V40/V41/V261.
+- CI ciblée [run 52357674686](https://github.com/arnorafter/jeu-f1/actions/runs/52357674686) : en cours au moment du relevé. Régression générale V86 [run 52357683730](https://github.com/arnorafter/jeu-f1/actions/runs/52357683730) : en attente. Résultats à confirmer.
+- Avancement global conservé à **76 %**, delta **+0 pt** jusqu'à validation des tests et fermeture des blocages de lancement. Aucun Q3, aucun merge/rebase/déploiement, aucune dépense ni facturation.
