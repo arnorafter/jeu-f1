@@ -1533,3 +1533,9 @@ Aucun changement aux règles sportives ou à la physique. Avancement global cert
 - Le formulaire transmet désormais explicitement `player_team` en plus de `team`, car V257 lit `player_team` pour identifier l'écurie humaine. Le champ historique `team` est conservé.
 - Le test V111 vérifie ce nom de contrat. La route de lancement demeure verrouillée par V118 jusqu'à la disponibilité de tous les champs de course ; aucun lancement artificiel ni valeur manquante n'est ajouté.
 - Commits : UI `86a2814d8a8ca5c685859de7fa8d4be19e432131`, test `779e03136f4e39b403aadd668a4659d07fae8dca`.
+
+
+### Cohérence de l'équipe sélectionnée — 28 décembre 2026
+
+- Le changement d'écurie recalcule le payload complet à partir des trois pilotes actuellement sélectionnés. Les entrées partielles de l'ancienne écurie restent conservées dans le brouillon et ne sont pas réaffectées aux pilotes de la nouvelle équipe.
+- Test HTTP V111 ajouté pour verrouiller cette synchronisation. Commits : UI `c67fd42f3a397c7950d44e13bb72d7c651124375`, test `2a0ae6a9faba86ddc607af7056e867ec7f4cb26a`.
