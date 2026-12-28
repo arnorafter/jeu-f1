@@ -99,3 +99,11 @@ Tests ajoutés pour vérifier les deux statuts de stratégie, les 36 occurrences
 V290 permet désormais à V119 de compléter une paire météo absente si le payload de la manche contient explicitement `openf1_session_key`. Les médianes d'air et de piste sont calculées sur les observations finies de la session OpenF1 sélectionnée, avec provenance et intervalle temporel conservés. Une paire déjà saisie reste prioritaire ; une paire partielle ou une session sans observations complètes bloque. Aucun choix automatique de course ni fallback historique V123 n'est appliqué.
 
 Cette livraison crée le raccord technique conditionnel, pas la résolution générale des 36 champs météo : les 18 clés de session ne sont pas encore produites par l'interface, et les deux manches allemandes ne sont pas couvertes par l'archive publique 2024. Les 18 champs de perte pit lane restent également bloquants. **Le compteur reste donc 54** et la saison n'est pas déclarée prête.
+
+
+
+## V291 — composante de transit pit lane OpenF1 conditionnelle
+
+V291 récupère les durées de voie des stands d'une session Race explicitement sélectionnée et calcule `median(lane_duration - stop_duration)`. Cette différence exclut l'immobilisation, car V91 ajoute déjà séparément le changement de pneus simulé. Le résultat n'est pas présenté comme une perte nette par rapport à un tour sur la piste. Les sessions sans les deux durées restent rejetées.
+
+V119 transmet maintenant ce fournisseur à la préparation des plans. Les valeurs pit lane déjà saisies restent prioritaires. Comme pour V290, une clé de session doit être explicitement fournie ; les deux circuits allemands ne sont pas couverts par l'archive publique 2024. Le total V264 reste **54 champs bloquants** tant que les clés/sources des 18 GP ne sont pas raccordées et que les deux cas allemands ne sont pas résolus.
