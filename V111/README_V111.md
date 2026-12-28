@@ -61,3 +61,10 @@ Test associé : `test_run_season_rejects_non_object_payload_before_readiness_che
 ## Manifeste V264 — stratégies pneus complètes V285/V286/V287
 
 L'endpoint `GET /api/new-game/input-manifest` reflète désormais le raccordement des 54 stratégies joueur (V285) et des 270 stratégies adverses (V287), assemblées dans les 18 plans via V286 et validées par V284/V94. Les 36 occurrences `starting_compound` / `pit_plans` ne sont donc plus comptées comme dépendances absentes. Le manifeste expose `resolved_strategy_field_instances=36` et **54 occurrences restantes** : températures d'air, températures de piste et perte pit lane, 18 GP chacune. `POST /api/new-game/validate-engine-inputs` reste un contrôle préalable sans simulation ; `run-season` reste soumis à la readiness globale.
+
+
+## Endpoint V301 — lancement d'un championnat météo pluvieuse
+
+POST /api/new-game/run-rain-season accepte un payload de course complet compatible V119, ainsi qu'une intensité de pluie explicite (0 à 1) et rain_override (null/true/false). Il passe d'abord par le contrôle V118. Si ready_for_simulation est faux, la réponse est HTTP 423 et aucune publication n'est effectuée. Si le verrou est ouvert, V301 appelle la préparation V119, le moteur pluvieux V295 et le dashboard V296. Le parcours standard run-season reste inchangé.
+
+La route réutilise le fournisseur pneus IA et l'ajusteur V289 lorsqu'ils sont présents. Les fixtures de tests ne constituent pas une configuration de production. L'interface n'affiche pas encore de bouton de lancement : elle reste en mode configuration tant que le verrou V118 n'est pas ouvert.
