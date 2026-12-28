@@ -4326,3 +4326,13 @@ Le workflow dédié [V284/V285 — run 52306247397](https://github.com/arnorafte
 - CI push finale [run 52341915525](https://github.com/arnorafter/jeu-f1/actions/runs/52341915525) : success, 9 tests et 6 sous-cas.
 - CI pull_request V294 [run 52342074655](https://github.com/arnorafter/jeu-f1/actions/runs/52342074655) : success. CI de non-régression V293 [run 52342074539](https://github.com/arnorafter/jeu-f1/actions/runs/52342074539) : success, 9 tests réussis en 0,71 s.
 - PR #176 brouillon, non fusionnée. PR #175 V293 non fusionnée. Les fichiers V40/V91/V255 et leurs coefficients/règles n'ont pas été modifiés.
+
+
+## V295 — pluie procédurale sur les 18 Grands Prix — 28 décembre 2026, 18h1x Europe/Paris
+
+- Création additive de V295/season_rain_integration_v295.py : orchestration des 18 plans officiels V103, météo déterministe V292 par GP, pluie tour par tour via l'adaptateur V294, classification inchangée V95 et cumul championnat V96.
+- Les seeds, plans de course, arrêts, composés slicks, températures statiques fournies, pilotes, équipes et plans Safety Car sont conservés. Les profils Hockenheim et Nürburgring sont générés séparément par V292.
+- Pour chaque GP pluvieux, l'intensité doit être fournie explicitement dans rain_intensity_by_gp. Aucun calcul arbitraire depuis track_wetness n'est ajouté. Un scénario sec n'exige aucune intensité.
+- Ajout de cinq tests couvrant championnat 18 GP sous pluie forcée, traces physiques par tour humide, reproductibilité, rejet des intensités manquantes/superflues et verrouillage du calendrier.
+- Limite : V295 produit le résultat structuré du championnat et le rapport météo, mais ne remplace pas encore le dashboard/export du runner V110 appelé par le parcours UI V119. Les températures tour par tour V292 sont consignées mais non injectées dans V40 ; seule la pluie tour par tour est active.
+- Validation GitHub Actions : déclenchée sur la branche V295 ; résultats à consigner après consultation des jobs. PR à créer en brouillon après validation. Aucun changement de règle sportive, aucun Q3, aucune fusion, dépense ou activation de facturation.
