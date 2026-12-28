@@ -55,6 +55,18 @@ class SeasonWeatherBindingV293Tests(unittest.TestCase):
         report = result["weather_report"]["weather_by_gp"]["Abu Dhabi"]
         self.assertEqual(report["filled_fields"], ["track_temp_c"])
 
+    def test_null_weather_fields_are_treated_as_missing(self):
+        payload = synthetic_complete_input()
+        payload["rounds"][0]["air_temp_c"] = None
+        payload["rounds"][0]["track_temp_c"] = None
+        result = build_season_plans_v293(payload)
+        self.assertIsNotNone(result["plans"][0].config.weather.air_temp_c)
+        self.assertIsNotNone(result["plans"][0].config.weather.track_temp_c)
+        self.assertEqual(
+            result["weather_report"]["weather_by_gp"]["Abu Dhabi"]["filled_fields"],
+            ["air_temp_c", "track_temp_c"],
+        )
+
     def test_v273_seed_generation_is_reproducible_and_explicit_seed_wins(self):
         payload = synthetic_complete_input()
         payload["season_name"] = "Saison 2027 V293"
