@@ -13,6 +13,7 @@ from V114.f1_new_game_setup_v114 import OFFICIAL_GPS, OFFICIAL_TEAMS, load_offic
 from V290.verified_race_weather_dataset_v290 import load_verified_race_weather_reference_v290
 from V291.verified_pit_lane_transit_dataset_v291 import load_pit_lane_transit_reference_v291
 from V293.verified_reference_lap_pit_loss_dataset_v293 import get_reference_lap_candidate_v293
+from V292.verified_historical_gross_only_pit_loss_v292 import get_historical_gross_only_pit_loss_v292
 from V115.f1_simplified_circuit_geometry_v115 import load_simplified_circuit_geometry_v115
 from V272.official_race_distance_reference_v272 import get_official_race_distance_v272
 from V275.circuit_base_chrono_binding_v275 import build_circuit_base_chrono_by_gp_v275
@@ -151,6 +152,7 @@ def build_v117_input_manifest_v264() -> dict[str, Any]:
         pit_field = next(field for field in fields if field["key"] == "pit_lane_loss_s")
         pit_evidence = pit_evidence_by_gp[gp]
         candidate = get_reference_lap_candidate_v293(gp)
+        historical_gross = get_historical_gross_only_pit_loss_v292(gp)
         pit_field["evidence"] = {
             "reference": "V291",
             "status": pit_evidence["status"],
@@ -180,6 +182,18 @@ def build_v117_input_manifest_v264() -> dict[str, Any]:
                 "candidate_pit_lane_loss_s": None,
                 "usable_as_pit_lane_loss": False,
             }),
+            "historical_gross_only": ({
+                "reference": "V292",
+                "reference_year": historical_gross["season_year"],
+                "gross_excess_including_stationary_s": historical_gross["median_gross_excess_including_stationary_s"],
+                "official_median_total_pit_passage_s": historical_gross["official_median_total_pit_passage_s"],
+                "sample_count": historical_gross["paired_stop_count"],
+                "official_pit_stop_sample_count": historical_gross["official_pit_stop_sample_count"],
+                "source_url": historical_gross["pit_stop_source_url"],
+                "laps_source_url": historical_gross["laps_source_url"],
+                "status": historical_gross["status"],
+                "usable_as_pit_lane_loss": False,
+            } if historical_gross is not None else None),
         }
         for weather_key in ("air_temp_c", "track_temp_c"):
             weather_field = next(field for field in fields if field["key"] == weather_key)
