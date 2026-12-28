@@ -68,5 +68,27 @@ class V297WeatherDashboardValidationTests(unittest.TestCase):
             validate_dashboard(payload)
 
 
+
+    def test_dashboard_ui_exposes_weather_tab_and_timeline_fields(self):
+        from pathlib import Path
+        from V111 import f1_web_service_v111 as service
+        html = (Path(service.WEB_ROOT) / "index.html").read_text(encoding="utf-8")
+        self.assertIn('id="weatherTab"', html)
+        self.assertIn('id="tab-weather"', html)
+        self.assertIn('p.weather_by_gp', html)
+        self.assertIn('report.timeline', html)
+        self.assertIn('safe(row.track_temp_c)', html)
+        self.assertIn('safe(row.track_wetness)', html)
+        self.assertIn('["drivers","teams","rounds","events","weather","team"]', html)
+
+    def test_invalid_rain_intensity_is_rejected(self):
+        payload = valid_dashboard()
+        report = weather_report()
+        report["rain_by_lap"]["2"] = 1.1
+        payload["weather_by_gp"] = {"Abu Dhabi": report}
+        payload["weather_integration"] = {"version": "V296", "weather_generator": "V292", "deterministic": True}
+        with self.assertRaisesRegex(ValueError, "invalid rain intensity schedule"):
+            validate_dashboard(payload)
+
 if __name__ == "__main__":
     unittest.main()
