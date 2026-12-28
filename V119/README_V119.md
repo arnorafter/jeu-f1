@@ -30,3 +30,15 @@ Le test V119 vérifie également qu'un payload qui contient `player_setups_by_gp
 The launcher now rejects non-object payloads before inspecting the destination or calling the plan builder. This keeps the HTTP/JSON contract explicit and ensures malformed top-level inputs cannot create or modify a season artifact.
 
 Regression coverage checks null, list and string payloads and confirms that no destination file is created. This does not add defaults or change any sporting rule.
+
+
+## Complément interface — saisie explicite des réglages joueur
+
+- V113 affiche désormais un éditeur compact par couple Grand Prix / pilote : le joueur choisit une manche et l'un des trois pilotes de son écurie, puis renseigne les huit paramètres officiels.
+- Les 18 clés de Grand Prix suivent exactement `OFFICIAL_GPS` de V114. Les trois pilotes proviennent du roster serveur V53 ; aucune identité n'est déduite du libellé d'affichage.
+- Les huit valeurs sont des entiers saisis explicitement entre 0 et 100. Les champs restent vides tant que le joueur ne les a pas renseignés ; aucune valeur neutre ou optimale n'est injectée.
+- Les entrées partielles sont conservées dans `player_setup_draft` du brouillon local. Seules les fiches complètes sont sérialisées dans `player_setups_by_gp`, au format attendu par V257.
+- Le compteur affiche le nombre de fiches complètes sur 54. V257 conserve son contrôle strict : tant que les 54 fiches ne contiennent pas chacune les huit valeurs, le raccord de saison échoue sans publication.
+- Le bouton de sauvegarde existant inclut maintenant les deux structures dans le brouillon. Aucun lancement de saison n'est déclenché par cette sauvegarde.
+- Test HTTP V111 : présence du panneau, des sélecteurs, du compteur, des huit clés et des 18 identifiants officiels vérifiés.
+- Limite : la validation d'exécution de l'interface et de la suite globale reste soumise au workflow GitHub Actions. Aucun résultat CI n'est anticipé.
