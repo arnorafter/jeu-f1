@@ -138,7 +138,7 @@ class V117InputManifestV264Tests(unittest.TestCase):
             self.assertIn("V293", fields[key]["source"])
             self.assertNotIn("value", fields[key])
         self.assertEqual(fields["pit_lane_loss_s"]["status"], "requires_dynamic_source")
-        self.assertIn("V291", fields["pit_lane_loss_s"]["source"])
+        self.assertIn("V294", fields["pit_lane_loss_s"]["source"])
         self.assertIn("lane_duration - stop_duration", fields["pit_lane_loss_s"]["source"])
         self.assertIn("hors immobilisation", fields["pit_lane_loss_s"]["label"])
         self.assertEqual(manifest["unresolved_field_instances"], 18)
