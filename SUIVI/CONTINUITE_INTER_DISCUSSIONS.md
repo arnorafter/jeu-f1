@@ -1937,3 +1937,14 @@ La dernière régression complète, sur le commit documentaire `4c19b8afcee81ed5
 Le code/test V289 avait déjà passé le commit `b0a99a9afdeb34b844c77c9d8aade7cb5f162d2b` : 64 tests ciblés + 5 API/UI et 570 tests complets + 1 ignoré + 25 sous-tests. Le commit documentaire 4c ajoute la description de la couverture sur les 18 GP et le test séquentiel ; il n'a pas changé le code. Les derniers commits de suivi sont également sans modification de code.
 
 PR #165 demeure ouverte en brouillon, en conflit GitHub. Les 54 champs météo/pit lane restent le verrou de readiness V118. Ne pas fusionner, rebaser ou déployer automatiquement.
+
+
+## V290 — validation complète et état final de l'exécution — 28/12/2026
+
+- Le module V290 vérifie l'endpoint OpenF1 `sessions?session_key=...` et refuse toute clé qui ne retourne pas exactement une session `Race`. Les médianes sont calculées sur les mesures finies ; le nombre d'échantillons appariés air+piste est tracé séparément.
+- V119 propage `weather_provider` de `launch_season_v119` vers `prepare_season_plans_v119` et le payload copié. Test V119 : les deux températures atteignent bien `RaceConfigV91.weather`; le payload d'origine reste inchangé.
+- Régression V86 sur le commit V290 complet `4a1962b5351617d97f834be2b3af025e3abe1b41` : **572 passed, 1 skipped, 25 subtests passed** — run [52325792529](https://github.com/arnorafter/jeu-f1/actions/runs/52325792529), success.
+- CI dédiée V290 après ajout de l'installation pytest : **7 passed, 8 subtests passed** — run [52326031231](https://github.com/arnorafter/jeu-f1/actions/runs/52326031231), success. Le premier run isolé [52325941152](https://github.com/arnorafter/jeu-f1/actions/runs/52325941152) a échoué uniquement parce que pytest n'était pas installé ; workflow corrigé dans le commit `768fcab`.
+- État GitHub : PR #165 ouverte, draft, non mergeable ; tête actuelle `768fcabfaa006c72b5abd0dcb5ff56ebe84d9762`. Aucun merge, déploiement, paiement ou changement de règles.
+- **Manifeste V264 : 54 unresolved, ready_for_simulation=false.** La source météo fonctionne uniquement avec une clé de session fournie explicitement ; l'interface ne la choisit pas encore. Les GP allemands ne sont pas dans l'archive publique 2024. Les 18 valeurs pit lane restent ouvertes.
+- Prochaine action : raccorder une sélection de sessions météo pour les 16 GP disponibles et trouver une source spécifique pour Hockenheim/Nürburgring ; poursuivre séparément la mesure de transit pit lane hors immobilisation, sans la confondre avec la perte nette par rapport à un tour normal.
