@@ -1974,3 +1974,13 @@ La boucle V289 est raccordée au simulateur séquentiel V103/V110/V119. Elle n'e
 - V264/V284 [run 52326806430](https://github.com/arnorafter/jeu-f1/actions/runs/52326806430) : success.
 - PR #165 tête `65a140663c9a13122c4a4d0ca60543082eb8704e`, toujours ouverte, draft, non mergeable. Aucun merge ni déploiement.
 - **État réel : 54 champs bloquants, ready_for_simulation=false.** Les clés de session ne sont pas encore générées par l'interface ; les deux GP allemands demandent une source historique distincte ; les sessions sans `stop_duration` sont rejetées. Ne pas utiliser `lane_duration` seule.
+
+
+## V292 — sélection automatique des sessions de course — 28/12/2026
+
+- Ajout V292 pour résoudre dynamiquement `meetings?year=...` puis `sessions?meeting_key=...`. Les critères sont alias de circuit, meeting non annulé, une seule session Race. Les clés API sont obtenues à l'exécution, jamais codées en dur.
+- V290 (météo) et V291 (pit lane) appellent le résolveur quand `openf1_auto_resolve: true` est présent au niveau du payload saison. La clé de session explicitement fournie continue de fonctionner.
+- V119 transporte le flag et les fournisseurs ; V264 décrit l'option et garde les 54 champs bloquants tant que les valeurs ne sont pas effectivement chargées.
+- Les circuits Hockenheim (référence 2019) et Nürburgring (2020) sont hors couverture publique OpenF1 2023+ et restent à traiter avec une source historique distincte.
+- Tests unitaires et d'intégration ajoutés. Le premier lancement CI isolé a échoué à la collecte car V292 importait V272 (dépendant de l'archive moteur) trop tôt ; import rendu paresseux. **Les relances CI sont en cours, résultats non encore confirmés.**
+- Aucun changement des paramètres sportifs, calendrier, règles Q1/Q2, ni lancement de simulation.
