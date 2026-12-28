@@ -4420,3 +4420,10 @@ PR #165 reste ouverte en brouillon, non fusionnable. Aucun merge, rebase, déplo
 - Signature du mock corrigée pour respecter le contrat keyword-only réel ; annotation du fournisseur assouplie à `Callable[..., dict[str, Any]]` pour refléter cette interface nommée.
 - CI V290–V295 relancée automatiquement par les modifications V295 ; résultat à contrôler avant de déclarer la correction validée.
 - Aucun temps pit lane, aucune valeur de substitution, aucune règle sportive modifiée. V264 reste bloqué sur les 18 champs transit. Avancement global maintenu à 81 % (+0). PR #165 reste en brouillon ; aucun merge, rebase, déploiement ou paiement.
+
+
+### Complément V295 — isolation des erreurs par GP — 28 décembre 2026, 18h38
+
+- L'audit V295 isole maintenant toute exception fournisseur sur la ligne du GP concerné : une erreur inattendue (par exemple changement de signature ou erreur de transport) produit un statut `unresolved` pour ce GP et n'interrompt pas l'examen des 17 autres.
+- Test de régression ajouté : exception `TypeError` sur Monza, 17 autres GP conservés comme sourcés dans le scénario contrôlé ; la ligne Monza reste `null` et non prête.
+- CI V290–V295 relancée par les commits V295 ; résultat à contrôler. Les valeurs réelles pit lane restent non résolues sans observations vérifiées. Avancement global 81 % (+0), aucun changement de règle ni de simulation.
