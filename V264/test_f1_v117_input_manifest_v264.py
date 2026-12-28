@@ -18,12 +18,19 @@ class V117InputManifestV264Tests(unittest.TestCase):
         self.assertEqual(manifest["status_counts"]["optional_no_deployment"], 18)
         self.assertEqual(manifest["status_counts"]["engine_default"], 36)
         for driver in manifest["drivers"]:
-            self.assertEqual(len(driver["fields"]), 5)
+            self.assertEqual(len(driver["fields"]), 6)
             self.assertTrue(driver["driver"])
             self.assertTrue(driver["team"])
             for field in driver["fields"]:
                 if field["status"] == "engine_default":
                     self.assertEqual(field["value_scope"], "existing_engine_default_when_input_omitted")
+                elif field["key"] == "weekend_tyre_inventory":
+                    self.assertEqual(field["status"], "available")
+                    self.assertEqual(field["value"], {
+                        "slick_total": 6, "slick_practice_reserved": 2,
+                        "slick_race_available": 4, "intermediate": 3, "wet": 3,
+                    })
+                    self.assertEqual(field["value_scope"], "weekend_inventory_not_physics_availability")
                 else:
                     self.assertNotIn("value", field)
         for gp in manifest["rounds"]:
@@ -44,6 +51,18 @@ class V117InputManifestV264Tests(unittest.TestCase):
             self.assertIn(laps["reference_year"], (2019, 2020, 2025, 2026))
             self.assertTrue(laps["source_url"].startswith("https://"))
             self.assertTrue(all("value" not in field for field in gp["fields"] if field["key"] not in ("lap_length_km", "race_laps", "base_lap_time_s")))
+
+    def test_validated_weekend_tyre_inventory_is_visible_for_all_18_drivers(self):
+        manifest = build_v117_input_manifest_v264()
+        for driver in manifest["drivers"]:
+            field = next(item for item in driver["fields"] if item["key"] == "weekend_tyre_inventory")
+            self.assertEqual(field["value"]["slick_total"], 6)
+            self.assertEqual(field["value"]["slick_practice_reserved"], 2)
+            self.assertEqual(field["value"]["slick_race_available"], 4)
+            self.assertEqual(field["value"]["intermediate"], 3)
+            self.assertEqual(field["value"]["wet"], 3)
+            self.assertIn("physique n'est pas encore intégrée", field["detail"])
+        self.assertFalse(manifest["ready_for_simulation"])
 
     def test_crew_and_pace_are_resolved_by_existing_v91_engine_defaults(self):
         manifest = build_v117_input_manifest_v264()

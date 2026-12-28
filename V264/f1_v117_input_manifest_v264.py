@@ -13,6 +13,11 @@ from V114.f1_new_game_setup_v114 import OFFICIAL_GPS, OFFICIAL_TEAMS, load_offic
 from V115.f1_simplified_circuit_geometry_v115 import load_simplified_circuit_geometry_v115
 from V272.official_race_distance_reference_v272 import get_official_race_distance_v272
 from V275.circuit_base_chrono_binding_v275 import build_circuit_base_chrono_by_gp_v275
+from V94.f1_tyre_strategy_v94 import (
+    WEEKEND_SLICK_SETS_V94, PRACTICE_SLICK_SETS_V94,
+    RACE_SLICK_SETS_PER_DRIVER_V94,
+    WEEKEND_INTERMEDIATE_SETS_PER_DRIVER_V94, WEEKEND_WET_SETS_PER_DRIVER_V94,
+)
 
 
 _DRIVER_FIELDS = (
@@ -42,6 +47,20 @@ _DRIVER_FIELDS = (
         "status": "engine_default", "source": "V91 RaceCarV91.__dataclass_fields__['pace_variation_s'].default",
         "value": 0.0, "value_unit": "s", "value_scope": "existing_engine_default_when_input_omitted",
         "detail": "Le moteur V91 définit déjà 0.0 s comme valeur par défaut. V117 la reprend uniquement si le champ est omis ; toute valeur explicite reste prioritaire.",
+    },
+    {
+        "key": "weekend_tyre_inventory", "label": "Inventaire pneus du week-end",
+        "status": "available", "source": "V94 — règle d'allocation pneus validée",
+        "value": {
+            "slick_total": WEEKEND_SLICK_SETS_V94,
+            "slick_practice_reserved": PRACTICE_SLICK_SETS_V94,
+            "slick_race_available": RACE_SLICK_SETS_PER_DRIVER_V94,
+            "intermediate": WEEKEND_INTERMEDIATE_SETS_PER_DRIVER_V94,
+            "wet": WEEKEND_WET_SETS_PER_DRIVER_V94,
+        },
+        "value_unit": "sets_per_driver",
+        "value_scope": "weekend_inventory_not_physics_availability",
+        "detail": "Chaque pilote dispose de 6 trains slicks, 3 intermédiaires et 3 pluie ; 2 slicks sont réservés aux essais. Les trains intermédiaires/pluie sont inventoriés mais leur physique n'est pas encore intégrée à V91.",
     },
 )
 

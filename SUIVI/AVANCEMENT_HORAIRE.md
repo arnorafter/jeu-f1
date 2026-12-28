@@ -3997,3 +3997,11 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Tests V94 étendus pour vérifier les stocks intermédiaires/pluie sur les 18 allocations et les limites slick existantes.
 - Limite explicite : V91 reste fail-closed sur la pluie ; ce changement ne simule ni l'usure ni la performance des pneus intermédiaires/pluie et ne crée aucun plan d'arrêt.
 - Aucun paramètre sportif gelé modifié. Pas de merge, rebase, déploiement, paiement ou facturation.
+
+
+## Raccordement V264 — inventaire pneus visible dans la nouvelle partie — 28 décembre 2026
+
+- V264 importe maintenant les constantes d'inventaire V94 et expose le stock de pneus pour chacun des 18 pilotes dans le manifeste de nouvelle partie/API.
+- Les champs affichent explicitement 6 slicks, 2 réservés aux essais, 4 disponibles en course, 3 intermédiaires et 3 pluie.
+- Le stock humide est clairement distingué de la disponibilité physique : V91 reste sec uniquement. Aucun plan d'arrêt ni aucune performance pluie n'est généré.
+- Test dédié ajouté sur les 18 profils ; le nombre de blocages de course reste inchangé à 90.

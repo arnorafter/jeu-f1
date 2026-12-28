@@ -65,3 +65,8 @@ Le manifeste classe ces champs `launcher_calculation` et le total passe de 126 �
 ## Addendum V275 — chrono neutre par Grand Prix
 
 Le chrono neutre `base_lap_time_s` est désormais un champ de manche, disponible pour chacun des 18 GP via V132/V275. Il ne s'agit pas d'un chrono individuel pilote : V92 applique ensuite le gain moteur/châssis V120 une seule fois. Les attributs pilotes restent gérés par le moteur existant ; aucun coefficient note→secondes n'est ajouté. Le manifeste ne compte plus ce champ parmi les occurrences non résolues : **90 restantes**.
+
+
+## Inventaire pneus du week-end — raccordement V94
+
+Le manifeste expose pour chacun des 18 pilotes l'inventaire validé V94 : 6 trains slicks, dont 2 réservés aux essais (4 au maximum en course), 3 intermédiaires et 3 pluie. Cette donnée décrit le stock disponible, pas une stratégie d'arrêt. V91 reste limité à la physique slick sèche ; les stocks intermédiaires/pluie ne sont pas déclarés utilisables en course tant que leur physique n'est pas intégrée. Le total des champs bloquants V264 reste inchangé.

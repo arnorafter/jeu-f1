@@ -1754,3 +1754,10 @@ La route `POST /api/new-game/run-season` valide désormais le type du payload JS
 - V91 n'intègre toujours pas la physique intermédiaire/pluie et refuse les conditions humides. Aucune stratégie humide, fenêtre météo ou durée d'arrêt n'a été inventée.
 - Le test V94 est déjà exécuté par le workflow V86 ; le résultat doit être vérifié sur le nouveau commit avant de déclarer la livraison validée.
 - Aucun merge/rebase/déploiement/dépense ; Q1/Q2 uniquement, aucune Q3.
+
+
+## Continuité V264 — exposition de l'inventaire pneus V94
+
+- Le manifeste API V264 reprend les stocks V94 par pilote (6 slicks / 3 intermédiaires / 3 pluie, avec 2 slicks réservés aux essais et 4 slicks course).
+- Cette intégration rend la règle visible dans les données de nouvelle partie sans la transformer en stratégie d'arrêt. Les pneus intermédiaires/pluie restent non utilisables dans V91 tant que leur physique n'est pas raccordée.
+- Le test V264 contrôle désormais les 18 inventaires. Les 90 champs bloquants restent 90 : aucun champ météo, composé de départ, perte pit lane ou stratégie n'a été artificiellement résolu.
