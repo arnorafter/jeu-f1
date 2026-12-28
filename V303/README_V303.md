@@ -19,6 +19,7 @@ Le roster général contient bien 18 pilotes et 12 notes par pilote, mais le con
 - Couverture télémétrique documentaire : 13 circuits continus, 3 agrégés seulement, 2 sans télémétrie.
 - Aucun rapprochement de pilotes 2024 vers les 18 pilotes du jeu.
 - Aucune formule note→secondes calculée.
+- Le classeur V4 retrouvé dans la Library est explicitement un travail de calibration non validé : il reprend 17 profils, laisse Damon Hill sans notes et teste une formule à partir de trois attributs généraux avec plusieurs coefficients exploratoires. Il ne constitue pas une source approuvée des six notes directes.
 - La caractéristique « Qualifications » reste hors périmètre.
 
 V303 expose driver_pace comme **manquant**, plutôt que comme simple développement, et conserve le verrou de lancement. La politique de production incidents/Safety Car reste elle aussi manquante.
@@ -27,4 +28,4 @@ V303 expose driver_pace comme **manquant**, plutôt que comme simple développem
 
 Commande de test : python -m pytest -q V303/test_driver_chronometric_evidence_v303.py
 
-Aucune règle sportive, aucun coefficient gelé et aucun code de production de course ne sont modifiés.
+Aucune règle sportive, aucun coefficient gelé et aucun code de production de course ne sont modifiés. Le classeur V4 reste une pièce exploratoire non promue.
