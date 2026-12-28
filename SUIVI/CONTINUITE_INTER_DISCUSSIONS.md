@@ -1948,3 +1948,16 @@ PR #165 demeure ouverte en brouillon, en conflit GitHub. Les 54 champs météo/p
 - État GitHub : PR #165 ouverte, draft, non mergeable ; tête actuelle `768fcabfaa006c72b5abd0dcb5ff56ebe84d9762`. Aucun merge, déploiement, paiement ou changement de règles.
 - **Manifeste V264 : 54 unresolved, ready_for_simulation=false.** La source météo fonctionne uniquement avec une clé de session fournie explicitement ; l'interface ne la choisit pas encore. Les GP allemands ne sont pas dans l'archive publique 2024. Les 18 valeurs pit lane restent ouvertes.
 - Prochaine action : raccorder une sélection de sessions météo pour les 16 GP disponibles et trouver une source spécifique pour Hockenheim/Nürburgring ; poursuivre séparément la mesure de transit pit lane hors immobilisation, sans la confondre avec la perte nette par rapport à un tour normal.
+
+
+### Interface V113 actualisée et CI finale
+
+V113 n'indique plus que les stratégies des cinq écuries IA sont un chantier séparé. La page précise maintenant que la difficulté sélectionnée est appliquée et que, dès le deuxième GP, les fenêtres d'arrêt IA s'adaptent aux classements constructeurs réellement obtenus. Le texte de préparation explique également que V257/V288/V289 sont raccordés et que la météo/pit lane reste le verrou de lancement.
+
+Sur le commit UI `e00e3f65011903453d355d5e5fcc0b503324afa3` :
+- CI ciblée V284/V288/V289 [run 52326119353](https://github.com/arnorafter/jeu-f1/actions/runs/52326119353) : **64 tests stratégie/régression + 5 API/UI réussis**.
+- Régression complète V86 [run 52326119314](https://github.com/arnorafter/jeu-f1/actions/runs/52326119314) : **572 tests réussis, 1 ignoré, 25 sous-tests réussis**, audit GPS V198 et artefact publiés.
+
+Le code V289 reste testé et validé sur b0a99a9 ; le commit e00e3f65011903453d355d5e5fcc0b503324afa3 ne change que les textes UI et passe également les deux workflows.
+
+La boucle V289 est raccordée au simulateur séquentiel V103/V110/V119. Elle n'est pas encore raccordée au mode course interactive V261, qui gère une session isolée : la continuité d'un championnat interactif sera un chantier distinct. Le lancement complet reste verrouillé par les 54 champs météo/pit lane V118 non résolus. PR #165 reste ouverte en brouillon et en conflit GitHub ; aucune fusion, aucun rebase, aucun déploiement.
