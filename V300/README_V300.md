@@ -17,3 +17,8 @@ Usure moyenne par tour, consommation de carburant, delta physique pneus, temps m
 `python -m pytest -q V300/test_rain_sensitivity_v300.py`
 
 Le test utilise trois valeurs de scénario (0,25 / 0,50 / 0,75) uniquement pour démontrer la reproductibilité du banc. Elles ne constituent ni une recommandation ni une proposition de calibration de production.
+
+
+## Rapport de scénarios reproductible
+
+Le script `python -m V300.run_rain_sensitivity_demo_v300 --output <fichier.json>` exécute la grille contrôlée utilisée par la CI et écrit un rapport JSON complet. Le workflow ciblé publie ce rapport comme artefact GitHub Actions `v300-rain-sensitivity-report`. Les valeurs restent étiquetées exploratoires et non approuvées.
