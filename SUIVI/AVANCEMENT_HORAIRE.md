@@ -4252,3 +4252,13 @@ Le workflow dédié [V284/V285 — run 52306247397](https://github.com/arnorafte
 - PR #165 reste ouverte, en brouillon et non fusionnable. Dernière tête de branche après ajout de la CI ciblée : `768fcabfaa006c72b5abd0dcb5ff56ebe84d9762`.
 
 **Avancement global conservé : 76 % · delta : +0 point.** Le raccord météo est conditionnel et n'apporte pas encore la source de session aux 18 manches. Les deux circuits allemands et les 18 pertes pit lane restent sans source de production intégrée. **V264 reste à 54 champs bloquants ; aucune simulation n'est débloquée.**
+
+
+### Interface V113 — état IA actualisé — 28 décembre 2026, 15h30
+
+- La page de nouvelle partie ne présente plus les décisions pneus des cinq IA comme un chantier séparé : elle indique désormais le niveau de difficulté choisi et l'adaptation des fenêtres d'arrêt à partir des classements constructeurs réellement obtenus.
+- Le texte de préparation distingue clairement ce qui est raccordé (V257 réglages IA, V288 difficulté, V289 adaptation stratégique) de ce qui bloque encore le lancement (données météo et pertes aux stands non sourcées).
+- CI ciblée V284/V288/V289 sur le commit `e00e3f65011903453d355d5e5fcc0b503324afa3` : [run 52326119353](https://github.com/arnorafter/jeu-f1/actions/runs/52326119353), **64 tests stratégie/régression + 5 tests API/UI réussis**.
+- Régression complète V86 sur le même commit : [run 52326119314](https://github.com/arnorafter/jeu-f1/actions/runs/52326119314), **572 tests réussis, 1 ignoré, 25 sous-tests réussis**, audit GPS V198 et artefact publiés.
+- Le code de la boucle V289 reste testé sur b0a99a9 ; e00e3f65011903453d355d5e5fcc0b503324afa3 ajoute le texte UI et passe les deux workflows.
+- La PR #165 reste ouverte en brouillon et en conflit GitHub. Pas de merge, rebase ou déploiement.
