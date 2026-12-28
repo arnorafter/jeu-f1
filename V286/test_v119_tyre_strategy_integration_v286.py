@@ -1,6 +1,7 @@
 from V114.f1_new_game_setup_v114 import OFFICIAL_GPS
 from V116.f1_simplified_engine_inputs_v116 import load_driver_profiles_v116
 from V119.f1_season_launcher_v119 import prepare_season_plans_v119
+from V287.opponent_tyre_strategy_policy_v287 import build_opponent_tyre_strategies_v287
 from fixtures_v117 import synthetic_complete_input
 
 
@@ -72,3 +73,21 @@ def test_v119_composes_player_and_five_rival_strategies_after_v257():
         assert all(car.setup_penalty_seconds_per_lap is not None for car in plan.cars)
     assert plans[0].config.weather.rain_intensity == 0
     assert plans[0].config.pit_lane_loss_s == 18.0
+
+
+def test_v119_composes_the_installed_v287_production_baseline_policy():
+    payload, player_drivers = complete_payload()
+    plans, report = prepare_season_plans_v119(
+        payload, opponent_tyre_strategy_provider=build_opponent_tyre_strategies_v287
+    )
+    assert report["tyre_strategy"]["version"] == "V286"
+    assert report["tyre_strategy"]["driver_decisions"] == 324
+    assert report["tyre_strategy"]["opponent_team_policy_calls"] == 90
+    assert report["tyre_strategy"]["opponent_driver_decisions"] == 270
+    assert all(len(plan.config.pit_plans) > 0 for plan in plans)
+    assert all(
+        len({car.starting_compound for car in plan.cars} | {
+            pit.compound for pit in plan.config.pit_plans
+        }) >= 2
+        for plan in plans
+    )
