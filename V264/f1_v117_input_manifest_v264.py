@@ -11,6 +11,7 @@ from typing import Any
 
 from V114.f1_new_game_setup_v114 import OFFICIAL_GPS, OFFICIAL_TEAMS, load_official_roster_v114
 from V290.verified_race_weather_dataset_v290 import load_verified_race_weather_reference_v290
+from V291.verified_pit_lane_transit_dataset_v291 import load_pit_lane_transit_reference_v291
 from V115.f1_simplified_circuit_geometry_v115 import load_simplified_circuit_geometry_v115
 from V272.official_race_distance_reference_v272 import get_official_race_distance_v272
 from V275.circuit_base_chrono_binding_v275 import build_circuit_base_chrono_by_gp_v275
@@ -100,7 +101,7 @@ _ROUND_FIELDS = (
     {
         "key": "pit_lane_loss_s", "label": "Temps perdu dans la voie des stands",
         "status": "missing_approved_source", "source": "Calibration par circuit non raccordée",
-        "detail": "Le temps de voie des stands doit rester distinct du changement de pneus et être fourni par une source par GP.",
+        "detail": "V291 fournit des durées observées de passage et, pour 16 GP, un transit séparé du temps immobilisé. Ces mesures ne sont pas la perte nette par rapport à un tour en piste : elles ne peuvent donc pas être injectées comme pit_lane_loss_s. La calibration nette par GP reste à établir, sans double compter tyre_change_s.",
     },
     {
         "key": "seed", "label": "Graine de simulation",
@@ -141,10 +142,26 @@ def build_v117_input_manifest_v264() -> dict[str, Any]:
 
     base_chronos = build_circuit_base_chrono_by_gp_v275()
     weather_by_gp = load_verified_race_weather_reference_v290()
+    pit_evidence_by_gp = load_pit_lane_transit_reference_v291()
     rounds = []
     for gp in OFFICIAL_GPS:
         fields = [dict(field) for field in _ROUND_FIELDS]
         weather = weather_by_gp[gp]
+        pit_field = next(field for field in fields if field["key"] == "pit_lane_loss_s")
+        pit_evidence = pit_evidence_by_gp[gp]
+        pit_field["evidence"] = {
+            "reference": "V291",
+            "status": pit_evidence["status"],
+            "reference_year": pit_evidence["season_year"],
+            "pit_lane_total_duration_s": pit_evidence["pit_lane_total_duration_s"],
+            "pit_lane_transit_s": pit_evidence["pit_lane_transit_s"],
+            "pit_stop_stationary_s": pit_evidence["pit_stop_stationary_s"],
+            "sample_count": pit_evidence["sample_count"],
+            "source": pit_evidence["source"],
+            "source_url": pit_evidence["source_url"],
+            "semantics": pit_evidence["semantics"],
+            "usable_as_pit_lane_loss": False,
+        }
         for weather_key in ("air_temp_c", "track_temp_c"):
             weather_field = next(field for field in fields if field["key"] == weather_key)
             weather_field["value"] = weather[weather_key]
