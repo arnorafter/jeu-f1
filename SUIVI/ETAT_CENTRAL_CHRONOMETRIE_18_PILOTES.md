@@ -374,3 +374,12 @@ L'utilisateur a explicitement choisi V2 comme base de travail. Coefficients en s
 Le module V304 conserve les notes, les coefficients, les contributions détaillées par trait et un calcul isolé testé. Le statut V2 demeure « base de travail sélectionnée », pas « calibration finale gelée ». Aucun branchement dans le moteur de course n'est encore effectué : la prochaine livraison doit mesurer la distribution des écarts sur 18 pilotes × 18 circuits et contrôler l'équilibre de saison avant raccordement contrôlé. V120 moteur/châssis reste séparé.
 
 V303 reste l'audit historique de la situation avant récupération. V304 le supersède sur l'état des notes et coefficients ; il ne rend pas les pilotes 2024 substituables et ne modifie pas les règles sportives ni les caractéristiques de qualification.
+
+
+## V305 — audit de couverture des expositions V2
+
+V305 confronte le calendrier officiel de 18 GP aux lignes d'exposition du diagnostic V174. La couverture est de 11/18 ; Mexique, Brésil, Australie, Hockenheim, Nürburgring, Zandvoort et Chine ne disposent pas de ligne V174. Aucune interpolation n'est permise. Les données V174 proviennent des pilotes de télémétrie 2024, uniquement comme instruments de mesure.
+
+La couverture médiane V174 est 84,59 %. Bahreïn est météo non vérifiée et Spa mixte/non filtrable. Le détecteur AP ne capture que 13,5 événements pour 75,25 opportunités de sortie de virage lent sur les 11 circuits (≈17,9 %). V178 valide la qualité sur sept circuits / 42 tours mais conserve les définitions d'accélération comme candidates et la normalisation comme diagnostic.
+
+Conséquence : V2 demeure la base de coefficients sélectionnée, mais la matrice historique 18 × 18 et son spread annoncé de 0,199 s/GP ne sont pas encore reproductibles à partir des sources présentes. V305 audite les preuves sans calculer de secondes, sans imputer les circuits manquants et sans modifier V2. Le prochain chantier doit résoudre les sept expositions absentes, stabiliser AP et retrouver la conversion historique entre exposition et secondes avant le raccordement au moteur.
