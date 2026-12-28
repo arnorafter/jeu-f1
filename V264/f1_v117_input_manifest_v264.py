@@ -108,7 +108,7 @@ _ROUND_FIELDS = (
     {
         "key": "pit_plans", "label": "Stratégie d'arrêts et composés",
         "status": "requires_strategy", "source": "Règles pneus validées ; générateur de stratégie à raccorder",
-        "detail": "Les arrêts doivent respecter l'utilisation d'au moins deux types de pneus slick par pilote ; aucune stratégie complète par GP n'est encore produite.",
+        "detail": "Les trois pilotes de l'écurie du joueur peuvent saisir et faire valider leurs stratégies pour les 18 GP via V113/V285. Les 15 pilotes des cinq écuries IA attendent encore un fournisseur de stratégie de course ; le champ reste bloquant tant que les 18 pilotes ne sont pas couverts à chaque manche.",
     },
     {
         "key": "safety_car", "label": "Déploiement éventuel de la Safety Car",
