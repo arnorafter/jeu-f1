@@ -4232,3 +4232,11 @@ Le workflow dédié [V284/V285 — run 52306247397](https://github.com/arnorafte
 - Régression complète V86 sur le même commit : [run 52325272994](https://github.com/arnorafter/jeu-f1/actions/runs/52325272994) **570 tests réussis, 1 ignoré, 25 sous-tests réussis**, audit GPS V198 et artefact publiés.
 - Le commit suivant `4c19b8afcee81ed5f9e96cf8eed6399818711be1` ne contient que la documentation V289. Sa CI ciblée est verte [run 52325506294](https://github.com/arnorafter/jeu-f1/actions/runs/52325506294) ; sa régression complète V86 [run 52325506009](https://github.com/arnorafter/jeu-f1/actions/runs/52325506009) est encore en cours.
 - PR #165 reste en brouillon et en conflit GitHub ; aucune fusion, rebase ou publication. Le verrou de lancement V118 des 54 champs météo/pit lane demeure inchangé.
+
+
+### Vérification finale après documentation V289 — 28 décembre 2026, 15h26
+
+- Régression complète V86 sur le commit documentation `4c19b8afcee81ed5f9e96cf8eed6399818711be1` : [run 52325506009](https://github.com/arnorafter/jeu-f1/actions/runs/52325506009) **571 tests réussis, 1 ignoré, 25 sous-tests réussis**, audit GPS V198 et artefact publiés.
+- CI ciblée V284/V288/V289 sur le même commit : [run 52325506294](https://github.com/arnorafter/jeu-f1/actions/runs/52325506294) réussie. La CI code/test précédente b0a99a9 a passé 64 tests ciblés + 5 API/UI et 570 tests complets + 1 ignoré + 25 sous-tests.
+- Le HEAD de branche `d170ead30cde4ddf5b0310e4137dcbadcd42cf42` ne contient que les fichiers de suivi/continuité et le texte de PR depuis le commit de code/test vert ; aucune modification de code non testée.
+- PR #165 reste ouverte, en brouillon et en conflit GitHub (`mergeable_state=dirty`). Aucun merge, rebase ni déploiement.
