@@ -4525,3 +4525,14 @@ Régression générale V86 terminée : **570 tests réussis, 1 ignoré et 17 sou
 - Validation distante : en attente du résultat des workflows déclenchés sur le HEAD final ; aucun succès n'est annoncé avant leur clôture.
 - Travail de cette exécution : chantier préparation / chronométrie pilote, audit de source et garde-fou de readiness. Blocs non travaillés : récupération des notes FP/FM/AP/VR/VL/AM sources, reproduction télémétrique V178, calibration pilote-vers-secondes, politique de production incidents/Safety Car.
 - Aucun score, coefficient V4, chrono, règle sportive, calendrier ou paramètre de course modifié. Qualifications reste hors périmètre ; aucune Q3. Aucune fusion, aucun déploiement, aucune dépense ni activation de facturation.
+
+
+### V303-B — examen du classeur V4 historique — 28 décembre 2026
+
+- Recherche dans la Library : le classeur `Bloc1_socle_chronometrique_pilotes_V4.xlsx` a été retrouvé et lu. Sa feuille Lisez-moi le qualifie explicitement de « travail de calibration, non validé ».
+- Le classeur contient 17 profils raccordés ; Damon Hill est explicitement laissé sans notes. Sa formule exploratoire utilise trois attributs généraux (virages rapides, virages lents, pilotage sec) et teste plusieurs coefficients 0,0001 à 0,0030 s/point/tour, sans en valider aucun.
+- Conclusion : ce classeur ne fournit pas les six scores directs FP/FM/VR/VL/AP/AM pour les 18 pilotes et ne peut pas être promu en source approuvée. Il est conservé comme référence exploratoire, sans importer ses valeurs ni ses coefficients dans le moteur.
+- V303 renforcé : l'audit expose maintenant la provenance V4 et exige son statut non validé ; un test empêche qu'il soit traité comme source des six caractéristiques directes. README complété.
+- Commits : code `35af55e04fff87ec5f73f9a2d31602f58d90bfd9`, test `2a3e3717ec95389fd36b617beb10d530db5a924f`, README `b9c97450da34971d21202fad44e5251da7bb6c9f`.
+- CI précédente V303/V295 et V86 lancée avant cette dernière précision ; nouvelle CI attendue sur les commits de correction. Aucun résultat n'est anticipé.
+- Aucun score, coefficient V4, note pilote ou règle sportive n'est modifié. La qualification reste hors périmètre, Q1/Q2 uniquement dans le jeu, aucune Q3.
