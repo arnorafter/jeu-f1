@@ -1498,3 +1498,15 @@ Aucun changement aux règles sportives ou à la physique. Avancement global cert
 - Commit test publié : `3846b5f39c218e920a98a07126339293c1b36607`. CI V86 à confirmer après cette extension ; aucun résultat vert n'est revendiqué.
 - Audit interface : `V113/new_game.html` ne contient pas encore `player_setups_by_gp`. La saisie et la transmission utilisateur des huit paramètres ne sont donc pas terminées. Priorité suivante : raccorder les huit commandes à la validation API existante sans inventer d'optima ni de valeurs par défaut.
 - PR #165 ouverte en brouillon, aucun merge ni déploiement.
+
+
+## Relevé automatisé — 28 décembre 2026 — garde de payload V119
+
+- Contrôle initial du dépôt : `main` pointe sur `b4e3e0d61b21e15f3ce459d62f4f9628f7d4b431` ; la branche `fix/v119-auto-bind-player-setups` est issue de cette tête, en avance de 9 commits et sans retard avant ce relevé. PR #165 reste ouverte en brouillon.
+- Audit V118/V117/V264 : le lancement complet demeure verrouillé tant que les entrées obligatoires sans source approuvée ne sont pas fournies. Aucune valeur par défaut ni donnée sportive n'est ajoutée.
+- V119 : garde de frontière ajoutée. Les payloads de premier niveau qui ne sont pas des objets JSON sont rejetés par `ValueError` avant inspection de la destination ou lancement du constructeur. Les destinations existantes restent protégées par le contrôle antérieur.
+- Test ajouté pour `None`, liste et chaîne ; chaque cas vérifie qu'aucun fichier de saison n'est créé. Documentation V119 complétée.
+- Commits : code `54639b3ee379daaab3c020fe62b31a72a85a8d3d`, tests `fb41654c04b78c204a71528cb0f155a34a89fada`, documentation `7bc60d5cb52ef5da910dc25d7d5e544a42cb0d8f`.
+- Les workflows GitHub Actions déclenchés par la PR doivent encore valider la tête après ces commits ; aucun résultat vert n'est revendiqué à ce stade. Le connecteur GitHub permet les écritures distantes mais pas l'exécution locale des tests dans ce contexte.
+- Aucun paramètre, coefficient, chrono, classement, calendrier, règle de pneus ou qualification n'est modifié. Aucun merge, déploiement, achat ou activation de facturation.
+- Avancement global : inchangé ; correction de robustesse, pas clôture du parcours Nouvelle partie ni du lancement de championnat.
