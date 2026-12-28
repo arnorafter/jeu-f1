@@ -11,7 +11,7 @@ V286 applique les décisions de pneus au tuple de plans V103 déjà préparé pa
 - Les configurations de course, réglages/penalités V253, météo, pertes voie des stands, Safety Car, distances et graines restent inchangés.
 
 ## Garde-fous
-- Refuse les plans qui contiennent déjà des arrêts : aucune stratégie existante n'est écrasée.
+- Par défaut, refuse les plans qui contiennent déjà des arrêts. Le lanceur V119 n'autorise le remplacement qu'après réception d'un jeu complet de stratégies joueur et d'un fournisseur IA explicite ; les anciens plans V117 sont alors remplacés par ces décisions validées, pas par des valeurs générées.
 - Refuse toute manche, pilote, équipe ou décision manquante.
 - Aucun composé, tour d'arrêt, météo, seuil d'usure ou perte de temps n'est inventé.
 - Le fournisseur est obligatoire ; V286 n'introduit aucune politique IA de production par défaut.
