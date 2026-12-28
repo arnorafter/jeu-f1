@@ -13,10 +13,11 @@ from V282.tactical_profile_source_audit_v282 import apply_tactical_fuel_to_plans
 from V290.openf1_race_weather_source_v290 import bind_openf1_weather_v290
 from V293.f1_generated_weather_v293 import bind_generated_weather_v293
 from V291.openf1_pit_lane_source_v291 import bind_openf1_pit_lane_transit_v291
+from V294.openf1_pit_lane_pool_v294 import bind_openf1_pit_lane_pool_v294
 
 
 def prepare_season_plans_v119(
-    payload: Any, *, opponent_tyre_strategy_provider=None, weather_provider=None, pit_lane_provider=None
+    payload: Any, *, opponent_tyre_strategy_provider=None, weather_provider=None, pit_lane_provider=None, pit_lane_pool_provider=None
 ) -> tuple[tuple, dict[str, Any]]:
     """Build validated 18-GP plans; inject rival tyre policy only when supplied."""
     if not isinstance(payload, dict):
@@ -28,6 +29,9 @@ def prepare_season_plans_v119(
         prepared_payload, weather_provider=weather_provider
     )
     prepared_payload = bind_generated_weather_v293(prepared_payload)
+    prepared_payload = bind_openf1_pit_lane_pool_v294(
+        prepared_payload, pit_lane_provider=pit_lane_pool_provider
+    )
     prepared_payload = bind_openf1_pit_lane_transit_v291(
         prepared_payload, pit_lane_provider=pit_lane_provider
     )
@@ -108,6 +112,7 @@ def launch_season_v119(
     opponent_tyre_strategy_provider=None,
     weather_provider=None,
     pit_lane_provider=None,
+    pit_lane_pool_provider=None,
     plan_adjuster=None,
 ) -> dict[str, Any]:
     """Run all 18 supplied plans; optionally adapt future rounds from completed results."""
@@ -122,6 +127,7 @@ def launch_season_v119(
         payload, opponent_tyre_strategy_provider=opponent_tyre_strategy_provider,
         weather_provider=weather_provider,
         pit_lane_provider=pit_lane_provider,
+        pit_lane_pool_provider=pit_lane_pool_provider,
     )
     published = run_and_publish_season_v110(
         plans, target, plan_adjuster=plan_adjuster
