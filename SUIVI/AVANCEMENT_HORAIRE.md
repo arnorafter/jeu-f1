@@ -4378,3 +4378,22 @@ PR #165 reste ouverte en brouillon, non fusionnable. Aucun merge, rebase, déplo
 - Le workflow ciblé a été retrouvé et vérifié sur le commit `6558a44d7d1ca9fb2895c13e26c0e9648c9a2dd9` : [run 52339364577](https://github.com/arnorafter/jeu-f1/actions/runs/52339364577), conclusion **success**.
 - Job `weather-source` et étape `Run isolated OpenF1 weather adapter tests` : succès. La nouvelle suite d'exhaustivité V292 est incluse dans cette commande de test.
 - Cette validation couvre le registre des 18 alias et les limites historiques ; elle ne résout pas les 18 valeurs transit pit lane.
+
+
+## Relevé horaire — 28 décembre 2026, 17h00 (Europe/Paris)
+
+**Cumul global conservé : 81 %** · **Delta : +0 point**. V295 apporte un audit de couverture, pas encore les 18 valeurs physiques requises ; aucune clôture du bloc pit lane n'est revendiquée.
+
+### Livraison V295 — audit de provenance pit lane
+- Nouveau module `V295/pit_lane_coverage_audit_v295.py` : passe en revue les 18 GP officiels à partir du fournisseur V294 et renvoie, pour chaque manche, la valeur sourcée ou l'erreur de résolution, les sessions/années et la provenance disponible.
+- Le diagnostic refuse les valeurs invalides, conserve les manches non résolues à `null` et expose `ready_for_simulation=false` tant que les 18 sources ne sont pas présentes.
+- Aucun fallback, aucune estimation, aucun changement de V264 ou des paramètres V91. Sémantique inchangée : transit hors immobilisation pneus, pas perte nette vs tour piste.
+- Tests V295 : couverture exacte des 18 GP, cas partiel avec Hockenheim/Nürburgring non résolus, rejet des valeurs invalides et validation des années.
+- CI ciblée V290–V295 : [run 52341252519](https://github.com/arnorafter/jeu-f1/actions/runs/52341252519) — **34 tests réussis, 10 sous-tests réussis**.
+- Commits de livraison : module `4d2857b`, tests et correction `f99ca03`, documentation `116d173`, workflow corrigé `97cda6e`. Tête de branche après le suivi à vérifier.
+
+### Limites et prochaine action
+- Le rapport est un diagnostic d'audit ; il ne collecte pas de manière persistante un snapshot réel des 18 manches à ce stade.
+- Les 18 champs V264 restent bloquants tant que les données ne sont pas effectivement chargées ; aucune valeur n'a été ajoutée.
+- Prochaine étape : exploiter le rapport V295 dans un audit réel contrôlé des 18 GP, puis traiter les éventuelles manches sans données avec une source historique qui distingue réellement transit et immobilisation.
+- PR #165 reste en brouillon ; aucun merge, rebase, déploiement ou paiement.
