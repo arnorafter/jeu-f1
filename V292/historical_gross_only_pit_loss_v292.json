@@ -1,0 +1,42 @@
+{
+  "reference_version": "V292",
+  "source": "Jolpica historical race laps and pit stops; FIA official pit-stop summaries cross-reference",
+  "collection_run_id": 52346929393,
+  "artifact_id": 18070694874,
+  "artifact_sha256": "522f75f0403185624baec44c33e1a297ab75d131a0b1ed40f00bfa75a4c80081",
+  "approved_for_v91": false,
+  "definition": "Gross paired-lap excess = (in-lap minus same-driver pre-stop clean-lap median) + (out-lap minus same-driver post-stop clean-lap median). Stationary duration is not available for these historical races, so no net pit_lane_loss_s is derived.",
+  "records": [
+    {
+      "gp": "Hockenheim",
+      "season_year": 2019,
+      "paired_stop_count": 38,
+      "median_gross_excess_including_stationary_s": 22.264,
+      "official_median_total_pit_passage_s": 21.106,
+      "official_pit_stop_sample_count": 73,
+      "pit_stop_source_url": "https://www.fia.com/sites/default/files/2019_11_ger_f1_r0_timing_racepitstopsummary_v01.pdf",
+      "laps_source_url": "https://api.jolpi.ca/ergast/f1/2019/11/laps.json",
+      "pit_source_url": "https://api.jolpi.ca/ergast/f1/2019/11/pitstops.json",
+      "status": "gross_only_historical_no_stationary"
+    },
+    {
+      "gp": "Nürburgring",
+      "season_year": 2020,
+      "paired_stop_count": 23,
+      "median_gross_excess_including_stationary_s": 24.85,
+      "official_median_total_pit_passage_s": 22.7,
+      "official_pit_stop_sample_count": 33,
+      "pit_stop_source_url": "https://www.fia.com/sites/default/files/2020_11_ger_f1_r0_timing_racepitstopsummary_v01.pdf",
+      "laps_source_url": "https://api.jolpi.ca/ergast/f1/2020/11/laps.json",
+      "pit_source_url": "https://api.jolpi.ca/ergast/f1/2020/11/pitstops.json",
+      "status": "gross_only_historical_no_stationary"
+    }
+  ],
+  "limitations": [
+    "Jolpica historical lap rows do not contain a direct pit-out flag; lap n+1 is inferred from pit lap n.",
+    "Historical pit-stop duration is total pit-lane passage, not stationary tyre-change duration.",
+    "No net pit-lane loss is calculated for either German GP.",
+    "Paired-lap gross excess is exploratory and can include pace, traffic, weather and race-control effects.",
+    "Neither gross value is bound to V91 pit_lane_loss_s."
+  ]
+}
