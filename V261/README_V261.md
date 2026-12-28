@@ -6,6 +6,7 @@
 - Import du fichier JSON complet de nouvelle partie (18 pilotes et 18 GP), choix du Grand Prix et du pilote humain.
 - Démarrage d'une simulation d'un seul GP avec les 18 voitures du plan validé V117, ou les plans enrichis par les cinq IA via V257 si l'option IA est activée.
 - La simulation tourne dans un worker serveur et utilise le moteur physique réel V101.
+- Chaque plan reçoit le chrono neutre propre à son circuit depuis V132 ; V261 passe ensuite explicitement par V92 pour appliquer une seule fois le potentiel moteur/châssis V120, comme la chaîne V103.
 - Publication à chaque fin de tour des 18 positions, écarts, temps du dernier tour, composé, usure, carburant et données physiques disponibles.
 - Le moteur avance automatiquement après une courte fenêtre de commande ; il ne demande pas une validation obligatoire à chaque tour.
 - Le joueur peut régler le mode moteur et choisir le composé au prochain arrêt ; le choix de composé remplace celui du prochain arrêt prévu ou programme un arrêt au tour choisi.
@@ -33,6 +34,10 @@
 
 `python -m pytest -q V260/test_live_lap_control_v260.py V261/test_live_race_session_v261.py V111/test_f1_web_service_v111.py`
 
+
+## V275 — chrono circuit et potentiel voiture en course live
+
+V117 fournit désormais un chrono neutre V132 distinct pour chacun des 18 GP. Comme V261 appelle V101 directement (sans l'orchestration V103), V261 applique maintenant V92/V120 explicitement avant le départ. Les tests contrôlent le cas Hockenheim sur les 18 voitures et vérifient que le gain voiture est soustrait une seule fois.
 
 ## V263 — cohérence du télémètre carburant en course live
 

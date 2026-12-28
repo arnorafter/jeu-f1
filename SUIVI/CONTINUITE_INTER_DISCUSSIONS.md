@@ -1479,3 +1479,26 @@ Aucun changement aux règles sportives ou à la physique. Avancement global cert
 - PR #155 fusionnée par squash sur `main`, commit `f22e8975863b78036ddd93f1431baa39aa7f29e2`. V273, l'API /seeds, les tests et la correction V264 sont maintenant intégrés à la branche de référence.
 - Preuve pré-fusion : V86 run 52165299411 success, 512 tests passés, 1 ignoré, 11 sous-tests. Les workflows post-fusion V86/V235/V236 ont été déclenchés sur le commit de merge ; vérifier leurs conclusions avant de qualifier le contrôle post-fusion.
 - Aucun déploiement Render n'est revendiqué. La génération de graines ne débloque pas les autres champs du contrat V117.
+
+## Continuité — 28 décembre 2026 — V275 chronos circuit et correction V261
+
+V275 corrige deux écarts de raccordement sans introduire de nouvelle calibration :
+
+1. V132 fournit un chrono neutre distinct pour chacun des 18 circuits. V117 affecte ce chrono aux 18 voitures du plan correspondant ; le champ historique `base_lap_time_s` par pilote n'est plus une entrée de vérité. Les brouillons qui le contiennent restent tolérés.
+2. V92/V120 reste l'unique couche qui soustrait le gain moteur/châssis gelé. V103 l'utilisait déjà ; V261 appelle maintenant explicitement V92 avant le moteur direct V101. Les malus de réglage éventuellement présents sur les voitures sont conservés.
+
+Le manifeste V264 déplace le chrono de base du niveau pilote au niveau GP et le déclare disponible depuis V132. Les autres entrées non résolues restent inchangées ; aucune donnée externe de masse, puissance, freinage ou accélération n'est requise pour cette couche. Les vitesses de catégorie V132 restent provisoires et leurs réserves géométriques sont conservées.
+
+Tests V275/V117/V261/V264 ajoutés ou renforcés ; V86 inclut le nouveau test V275. Branche `feature/v275-circuit-chrono-binding-20261228` basée sur la tête `b4e3e0d61b21e15f3ce459d62f4f9628f7d4b431`. CI de cette livraison à vérifier. Ne pas fusionner automatiquement les PR #168–#170 ; V275 est une proposition additive indépendante.
+
+### État de publication V275 — 28 décembre 2026
+
+PR brouillon [#171](https://github.com/arnorafter/jeu-f1/pull/171), branche `feature/v275-circuit-chrono-binding-20261228`, tête à l'ouverture `19d150fb4754b45ae3f06af2271083bfd07539e2`. V86 run `52242982502` déclenché et encore `in_progress` au dernier contrôle ; les tests n'avaient pas encore démarré. Ne pas annoncer leur réussite avant la conclusion GitHub Actions. Aucun merge ni déploiement.
+
+### Régression V275 — assertion API V111 corrigée
+
+Le premier run V86 `52242982502` a exécuté 518 tests avec un seul échec : le test HTTP V111 attendait l'ancien compte de 198 champs non résolus et l'ancien libellé de politique. Le manifeste V264 actualisé compte 180 champs non résolus et fournit les 18 chronos neutres. Le test V111 a été corrigé dans `3f08a52d89c8f4fd1ed8ff04be3561cd0a2538e4` et vérifie maintenant la présence d'un chrono disponible sur les 18 manches. Attendre le nouveau run V86 avant validation.
+
+### Second run CI V275
+
+Après correction de l'assertion V111, V86 run `52243204418` est en cours sur le commit `3f08a52d89c8f4fd1ed8ff04be3561cd0a2538e4`. Au dernier contrôle, pytest était toujours `in_progress`. PR brouillon #171 reste ouverte et non fusionnée ; main n'a pas bougé.

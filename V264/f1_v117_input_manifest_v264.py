@@ -11,6 +11,7 @@ from typing import Any
 
 from V114.f1_new_game_setup_v114 import OFFICIAL_GPS, OFFICIAL_TEAMS, load_official_roster_v114
 from V115.f1_simplified_circuit_geometry_v115 import load_simplified_circuit_geometry_v115
+from V275.circuit_base_chrono_binding_v275 import build_circuit_base_chrono_by_gp_v275
 
 
 _DRIVER_FIELDS = (
@@ -18,11 +19,6 @@ _DRIVER_FIELDS = (
         "key": "driver", "label": "Pilote officiel",
         "status": "available", "source": "Roster officiel V114/V53",
         "detail": "Identité du pilote fournie par le roster officiel.",
-    },
-    {
-        "key": "base_lap_time_s", "label": "Chrono de base par tour",
-        "status": "missing_approved_source", "source": "V132 / V152 — références exploratoires",
-        "detail": "Les chronos de 16 circuits restent fondés sur des vitesses provisoires ; aucune conversion approuvée des notes pilote en secondes n'est gelée pour produire les 18 chronos individuels.",
     },
     {
         "key": "initial_fuel_kg", "label": "Carburant initial",
@@ -56,6 +52,11 @@ _ROUND_FIELDS = (
         "key": "lap_length_km", "label": "Longueur du tour (km)",
         "status": "available", "source": "V115 — géométrie simplifiée des 18 circuits",
         "detail": "Longueur géométrique disponible pour chaque circuit ; elle ne définit pas le nombre de tours ni la distance totale de course.",
+    },
+    {
+        "key": "base_lap_time_s", "label": "Chrono neutre de base par tour",
+        "status": "available", "source": "V132 — 1 350 portions et ancres de qualification des 18 GP",
+        "detail": "Le chrono neutre propre à chaque circuit est calculé par V132. V92 applique ensuite le potentiel moteur/châssis V120 une seule fois ; les attributs pilotes restent traités par le moteur existant. Les vitesses par catégorie V132 restent explicitement provisoires.",
     },
     {
         "key": "race_laps", "label": "Nombre de tours",
@@ -113,6 +114,7 @@ def build_v117_input_manifest_v264() -> dict[str, Any]:
     if set(geometry_by_gp) != set(OFFICIAL_GPS):
         raise ValueError("V264 V115 geometry must cover the official 18-GP calendar exactly")
 
+    base_chronos = build_circuit_base_chrono_by_gp_v275()
     rounds = []
     for gp in OFFICIAL_GPS:
         fields = [dict(field) for field in _ROUND_FIELDS]
@@ -120,6 +122,10 @@ def build_v117_input_manifest_v264() -> dict[str, Any]:
         lap_length["value"] = geometry_by_gp[gp]["lap_length_km"]
         lap_length["value_unit"] = "km"
         lap_length["value_scope"] = "geometry_only_not_race_calibration"
+        base_chrono = next(field for field in fields if field["key"] == "base_lap_time_s")
+        base_chrono["value"] = base_chronos[gp]
+        base_chrono["value_unit"] = "s"
+        base_chrono["value_scope"] = "neutral_circuit_base_before_v120_vehicle_gain"
         rounds.append({"gp": gp, "fields": fields})
     counts = Counter(
         field["status"]
@@ -145,11 +151,11 @@ def build_v117_input_manifest_v264() -> dict[str, Any]:
         "unresolved_field_instances": unresolved,
         "ready_for_simulation": False,
         "simulation_started": False,
-        "generation_policy": "explicit_sources_only_no_unapproved_defaults",
+        "generation_policy": "approved_model_sources_only_no_external_vehicle_specs_or_unapproved_defaults",
         "message": (
-            "Le contrat V117 est maintenant détaillé champ par champ. "
-            "Les données disponibles sont identifiées ; les champs sans source "
-            "approuvée restent bloquants et ne sont pas remplis automatiquement."
+            "Les chronos neutres des 18 circuits sont maintenant fournis par V132 ; "
+            "V92 applique le potentiel V120 une seule fois. Les autres champs "
+            "sans source ou règle de production approuvée restent bloquants."
         ),
     }
 

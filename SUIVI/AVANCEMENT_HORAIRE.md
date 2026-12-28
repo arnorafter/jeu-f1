@@ -3695,3 +3695,35 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Les workflows post-fusion main sont déclenchés sur le commit de merge : V86 run `52165603663`, V235 run `52165603668`, V236 run `52165603609`. Ils étaient queued/in progress au moment du relevé ; leur succès post-fusion n'est pas encore revendiqué.
 - La branche de référence `main` pointe sur le commit de fusion V273. Aucun déploiement Render n'est revendiqué dans cette livraison.
 - Progression globale inchangée à **76 %**, delta **+0 pt** : une capacité technique de graine manquante est intégrée, mais les autres entrées V117 bloquent toujours le lancement réel.
+
+## V275 — chronos de base propres aux 18 circuits et correction voiture en course live — 28 décembre 2026
+
+- Contrôle initial : dépôt `arnorafter/jeu-f1`, branche de référence `main`, tête vérifiée `b4e3e0d61b21e15f3ce459d62f4f9628f7d4b431`. Les PR #168, #169 et #170 étaient ouvertes et non fusionnées. Le workflow V86 sur la PR #170 a terminé en succès (run `52241199963`).
+- Constat : V117 construisait les 18 plans avec le même `base_lap_time_s` par pilote, sans chrono neutre propre à chaque circuit. V261 appelait directement V101 et contournait V92 ; contrairement à V103, la course interactive ne recevait donc pas la correction moteur/châssis V120.
+- V275 ajoute un adaptateur qui lit les 18 chronos neutres V132, vérifie le calendrier officiel et les expose par GP. Les plans V117 remplacent le chrono de base de chaque voiture par celui de la manche. Les anciens champs pilote `base_lap_time_s` restent tolérés dans les brouillons, mais ne sont plus utilisés pour déterminer le chrono du GP.
+- La correction V120 reste appliquée une seule fois par V92 : V103 la conserve dans la chaîne championnat ; V261 passe maintenant explicitement par V92 avant son appel direct à V101. Les éventuels malus de réglage présents sur les voitures sont conservés par la copie immutable.
+- V264 classe désormais le chrono neutre au niveau du GP comme disponible via V132. Le nombre d'instances de champs encore non résolues passe de 198 à 180 ; aucun carburant, nombre de tours, météo, stratégie, pit loss, compétence stand ou coefficient pilote n'a été inventé.
+- Hockenheim et Nürburgring sont inclus dans la matrice des 18 chronos et dans les tests de liaison. Les vitesses par catégorie V132 et les réserves géométriques restent explicitement documentées.
+- Tests ajoutés/renforcés : V275 (18 GP, grilles de 18 voitures, validations), V117 (absence de dépendance à un chrono pilote et passage V92/V120 sans double correction), V261 (application réelle de V92/V120 sur une course Hockenheim), V264 (manifeste avec chrono neutre disponible). Le workflow V86 inclut le test V275 et ses chemins.
+- Branche : `feature/v275-circuit-chrono-binding-20261228`. Régression GitHub Actions déclenchée par la PR à vérifier avant toute déclaration de succès. Aucun merge ni déploiement n'est revendiqué.
+- Progression globale conservée à **76 %**, delta **+0 pt** jusqu'à la preuve CI et à la clôture des critères de progression. Aucune règle sportive, pondération ou calibration validée n'a été modifiée.
+
+### Publication V275 — 28 décembre 2026
+
+- PR brouillon [#171](https://github.com/arnorafter/jeu-f1/pull/171) ouverte vers `main`, branche en avance de 15 commits et sans retard au contrôle initial. Tête documentaire au moment de l'ouverture : `19d150fb4754b45ae3f06af2271083bfd07539e2`.
+- GitHub Actions V86 run [52242982502](https://github.com/arnorafter/jeu-f1/actions/runs/52242982502) : déclenché sur l'événement pull_request, statut **in_progress** au dernier contrôle. Installation du runner en cours ; l'étape pytest n'avait pas encore démarré.
+- PR #171 est ouverte, non fusionnée ; aucune publication Render. Attendre la conclusion V86 avant de qualifier les tests de réussis.
+- Les PR #168, #169 et #170 restent distinctes et non fusionnées.
+
+### Correction de la première régression V275 — 28 décembre 2026
+
+- V86 run [52242982502](https://github.com/arnorafter/jeu-f1/actions/runs/52242982502) : **518 tests réussis, 1 échec, 1 ignoré, 11 sous-tests réussis**. L'unique échec était une assertion historique dans `V111/test_f1_web_service_v111.py`, qui attendait encore 198 champs bloquants et l'ancien identifiant de politique, alors que V264 en expose désormais 180.
+- Correction du test V111 dans le commit `3f08a52d89c8f4fd1ed8ff04be3561cd0a2538e4` : attente de 180, vérification de la nouvelle politique de provenance et présence d'un chrono neutre disponible pour chacun des 18 GP.
+- Un nouveau run V86 doit confirmer le correctif. Aucun résultat positif n'est revendiqué à ce stade.
+
+### Second contrôle CI V275 — 28 décembre 2026
+
+- Après la correction du test API V111, le nouveau run V86 [52243204418](https://github.com/arnorafter/jeu-f1/actions/runs/52243204418) a été déclenché sur le commit correctif `3f08a52d89c8f4fd1ed8ff04be3561cd0a2538e4`.
+- Dernier état consulté : étape de régression pytest **in_progress** ; aucune conclusion n'est encore disponible. Ne pas annoncer de validation.
+- PR [#171](https://github.com/arnorafter/jeu-f1/pull/171) : ouverte, brouillon, mergeable true, non fusionnée. La tête `main` reste `b4e3e0d61b21e15f3ce459d62f4f9628f7d4b431`.
+- Les PR #168, #169 et #170 restent ouvertes et non fusionnées.

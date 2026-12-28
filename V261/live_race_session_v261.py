@@ -6,7 +6,7 @@ automatically. No sample standings or hidden setup/weather data are fabricated.
 """
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from threading import Event, RLock, Thread
 from typing import Any, Mapping
 from uuid import uuid4
@@ -14,6 +14,7 @@ from uuid import uuid4
 from f1_event_driven_race_engine_v101 import (
     ENGINE_MODES, SLICK_COMPOUNDS, simulate_event_driven_race_v101,
 )
+from V92.f1_vehicle_potential_v92 import prepare_grid_v92
 from V258.live_grand_prix_interaction_v258 import (
     RaceSignalV258, answer_engineer_question_v258, select_next_flash_v258,
 )
@@ -183,6 +184,10 @@ def start_live_race_v261(payload: Mapping[str, Any], gp: str, player_driver: str
     plan = next((item for item in plans if item.gp == gp), None)
     if plan is None:
         raise ValueError("The selected Grand Prix is not in the official calendar")
+    # V261 calls V101 directly, so apply the same frozen V120 vehicle gain
+    # that the V103 season path applies through V92.
+    prepared_grid = prepare_grid_v92(plan.cars, gp)
+    plan = replace(plan, cars=prepared_grid.cars)
     player_car = next((car for car in plan.cars if car.profile.driver == player_driver), None)
     if player_car is None:
         raise ValueError("The selected player driver is not in this race")
@@ -248,6 +253,8 @@ def start_live_race_v261(payload: Mapping[str, Any], gp: str, player_driver: str
     session.thread.start()
     return {"session_id": sid, "gp": gp, "player_driver": player_driver,
             "race_laps": plan.config.race_laps, "status": "starting",
+            "vehicle_potential_applied": True,
+            "vehicle_potential_source": "V92/V120",
             "message": "Grand Prix lancé sur le moteur de course réel."}
 
 
