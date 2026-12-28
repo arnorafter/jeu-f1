@@ -39,3 +39,12 @@ résolu et la moyenne publique utilisée.
 ```bash
 python -m pytest -q V288/test_opponent_tyre_difficulty_v288.py
 ```
+
+
+## Interface joueur
+V113 expose les quatre choix dans la configuration de nouvelle saison. Le mode
+adaptatif est présélectionné ; le choix est conservé dans le brouillon local et
+transmis sous `opponent_ai_difficulty` dans le payload. V111 ne crée le
+fournisseur V288 que lorsqu'une stratégie pneus joueur explicite est présente,
+afin de préserver les parcours historiques qui ne demandent pas encore cette
+fonctionnalité.
