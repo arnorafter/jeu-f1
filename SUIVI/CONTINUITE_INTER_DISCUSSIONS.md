@@ -1774,3 +1774,12 @@ La route `POST /api/new-game/run-season` valide désormais le type du payload JS
 - Les règles de stock restent inchangées : 6 slicks, 2 réservés aux essais, 4 au maximum en course, 3 intermédiaires et 3 pluie. Aucune valeur de météo, dégradation, tour d'arrêt ou perte voie des stands n'est inventée.
 - **Prochaine tâche obligatoire :** établir un véritable fournisseur IA de stratégie course, sans accès aux optima cachés, avec seulement des entrées autorisées. Tant que les critères de choix des composés et tours d'arrêt ne sont pas validés, ne pas inventer d'heuristique de production. Ensuite raccorder les stratégies joueur/IA au lanceur V119 ; météo et perte de voie des stands restent des entrées séparées.
 - Aucun pourcentage global ou par bloc n'est recalculé faute de dénominateur validé. Aucun changement de règle sportive, coefficient, pondération, note, calibration ou circuit. Aucun merge, déploiement, paiement ou facturation.
+
+
+### Confirmation CI finale V285/V264 — 28 décembre 2026, 14h37
+
+- Workflow dédié [run 52306247397](https://github.com/arnorafter/jeu-f1/actions/runs/52306247397), commit testé `fe24a4556193f208ad12e984dea793636099e855` : conclusion `success`.
+- **40 tests réussis** couvrant V284, V285, V117, V94 et le manifeste V264 ; **4 tests API/UI réussis** couvrant l'éditeur de stratégie et l'endpoint de validation.
+- Le test V264 confirme que les 90 occurrences non résolues sont conservées.
+- Les documents de suivi ont été actualisés après le commit testé ; aucun code ni test du périmètre CI n'a changé après cette preuve.
+- Prochaine étape inchangée : définir une politique IA de stratégie pneus fondée sur des entrées autorisées et une règle de décision validée, puis raccorder V285 à V119. Ne pas inventer les tours d'arrêt, la météo, la dégradation ou la perte de voie des stands.
