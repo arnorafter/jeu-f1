@@ -4416,3 +4416,10 @@ Régression générale V86 terminée : **570 tests réussis, 1 ignoré et 17 sou
 - Le premier runner JSON a échoué avant simulation sur une dépendance d'import manquante : le module de snapshot V215 n'était pas exposé dans son PYTHONPATH. Aucun défaut V299/V300 ou physique n'a été constaté dans cet échec.
 - Correction minimale : V215 ajouté au PYTHONPATH du runner ; nouveau run ciblé [52358298487](https://github.com/arnorafter/jeu-f1/actions/runs/52358298487) en attente.
 - La régression générale V86 [run 52358099375](https://github.com/arnorafter/jeu-f1/actions/runs/52358099375) est toujours en cours. Ne pas anticiper son résultat.
+
+
+### Deuxième validation V86 et précision de périmètre V300 — 28 décembre 2026
+
+- Régression générale V86 [run 52358099375](https://github.com/arnorafter/jeu-f1/actions/runs/52358099375) : **577 tests réussis, 1 ignoré et 22 sous-tests réussis**.
+- Précision de périmètre ajoutée au rapport V300 : seuls les marqueurs RAIN/NONE de V292 sont utilisés pour les tours concernés. Températures et vent de la timeline ne sont pas appliqués au moteur physique ; les températures statiques de la configuration V91 restent en vigueur et sont inscrites dans le rapport.
+- Tests mis à jour et nouveau run V300/V86 [52358474578](https://github.com/arnorafter/jeu-f1/actions/runs/52358474578) / [52358474727](https://github.com/arnorafter/jeu-f1/actions/runs/52358474727) en attente.
