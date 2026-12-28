@@ -36,6 +36,18 @@ class PitLaneCoverageAuditV295Tests(unittest.TestCase):
         self.assertEqual(report["unresolved_count"], 18)
         self.assertTrue(all(row["pit_lane_transit_s"] is None for row in report["grand_prix"]))
 
+    def test_provenance_must_include_samples_and_approved_semantics(self):
+        def provider(gp, *, years):
+            return {"pit_lane_loss_s": 22.5, "pit_lane_source": {
+                "sample_count": 0,
+                "aggregation": "mean(lane_duration)",
+                "semantics": "unknown",
+            }}
+        report = audit_official_pit_lane_coverage_v295(provider=provider)
+        self.assertEqual(report["sourced_count"], 0)
+        self.assertEqual(report["unresolved_count"], 18)
+        self.assertTrue(all(row["pit_lane_transit_s"] is None for row in report["grand_prix"]))
+
     def test_years_must_be_unique_and_supported(self):
         with self.assertRaises(ValueError):
             audit_official_pit_lane_coverage_v295(years=(2024, 2024))
