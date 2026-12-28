@@ -4,6 +4,7 @@ import unittest
 from fixtures_v117 import synthetic_complete_input
 from V114.f1_new_game_setup_v114 import OFFICIAL_GPS, OFFICIAL_TEAMS
 from V117.f1_season_plan_builder_v117 import build_season_plans_v117
+from f1_integrated_race_engine_v91 import PitPlanV91
 from V286.prepared_tyre_strategy_binding_v286 import (
     PreparedTyreStrategyBindingError, bind_prepared_tyre_strategies_v286,
 )
@@ -94,7 +95,7 @@ class PreparedTyreStrategyBindingV286Tests(unittest.TestCase):
     def test_rejects_existing_pit_plans_instead_of_overwriting_them(self):
         plan = self.plans[0]
         changed = (replace(plan, config=replace(plan.config, pit_plans=(
-            replace(plan.config.pit_plans[0], lap=2, compound="Soft"),
+            PitPlanV91(lap=2, car_id=plan.cars[0].car_id, compound="Medium"),
         ))),) + self.plans[1:]
         with self.assertRaisesRegex(PreparedTyreStrategyBindingError, "refuses to overwrite"):
             bind_prepared_tyre_strategies_v286(
