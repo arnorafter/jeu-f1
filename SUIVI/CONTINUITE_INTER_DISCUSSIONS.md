@@ -1931,3 +1931,9 @@ L'artefact #18062787195 du run 52325994524 a été téléchargé et inspecté. I
 Le contrôle public du 28/12/2026 confirme un problème d'accès à la source FastF1 : issue #978, https://github.com/theOehrly/Fast-F1/issues/978, rapporte des HTTP 401 de l'archive F1 et un miroir incomplet. OpenF1 (https://openf1.org/ et https://openf1.org/docs/) fournit la météo historique à partir de 2023 uniquement ; insuffisant pour les références allemandes Hockenheim 2019 et Nürburgring 2020. Pas de remplacement par température de sol/climatologie.
 
 Le collecteur V290 a été modifié pour échouer si le rapport n'est pas complet (commit 0299ad580234a2c67a17cf45065ebe84ff6a3e8f), tout en gardant l'artefact de diagnostic. V86 du commit antérieur a passé (run 52325967543). Attendre le nouveau run et son artefact avant toute autre intégration. V264 reste à 54.
+
+## V290-C — diagnostic d'extraction et tentative de correction FastF1
+
+L'artefact de collecte du run 52332227472 a été téléchargé et lu : 18/18 erreurs DataNotLoadedError. Les logs complets identifient la cause : FastF1 3.10.0 déclenche un flux d'authentification F1, puis les endpoints échouent à charger les données, dont la météo. Il ne s'agit pas d'une erreur de calendrier ou de médiane.
+
+Le workflow épingle maintenant FastF1 3.8.3 et pandas <3, et l'adaptateur demande uniquement les données météo. Commits : d7092b808b4062be4063428dd357cbc2ca1f5cbc et d6fa648fe298dc1fc7f34da55877c86d8b5279de. Runs à examiner : 52333095558 (V290) et 52333095454 (V86). Attendre les résultats et le nouvel artefact avant de compter une seule température comme résolue. V264 reste à 54.
