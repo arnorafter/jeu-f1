@@ -6,6 +6,14 @@ from fixtures_v117 import synthetic_complete_input
 from V119.f1_season_launcher_v119 import launch_season_v119
 
 class V119SeasonLauncherTests(unittest.TestCase):
+    def test_rejects_non_object_payloads_before_creating_a_season(self):
+        for payload in (None, [], "season", 42):
+            with self.subTest(payload=payload), tempfile.TemporaryDirectory() as folder:
+                target = Path(folder) / "season.json"
+                with self.assertRaisesRegex(ValueError, "JSON object"):
+                    launch_season_v119(payload, target)
+                self.assertFalse(target.exists())
+
     def test_runs_and_publishes_all_18_explicitly_configured_grands_prix(self):
         with tempfile.TemporaryDirectory() as folder:
             target = Path(folder) / "season.json"

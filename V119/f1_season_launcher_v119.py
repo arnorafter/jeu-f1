@@ -9,6 +9,8 @@ from V114.f1_new_game_setup_v114 import OFFICIAL_GPS
 
 def launch_season_v119(payload: Any, destination: str | Path) -> dict[str, Any]:
     """Run all 18 supplied plans; never invent inputs or overwrite a season."""
+    if not isinstance(payload, dict):
+        raise ValueError("V119 requires the season payload to be a JSON object")
     target = Path(destination)
     if target.exists():
         raise FileExistsError("An active season dashboard already exists; archive it explicitly before launching another season")
