@@ -23,3 +23,12 @@ Tests : python -m pytest -q V290/test_race_weather_reference_v290.py
 
 La disponibilité réelle des 18 sessions et leur complétude doivent être
 confirmées par l'exécution CI. V290 ne débloque pas encore les pertes pit lane.
+
+
+## Résultat de collecte réelle — 28 décembre 2026
+
+Le workflow [run 52325994524](https://github.com/arnorafter/jeu-f1/actions/runs/52325994524) a bien exécuté le collecteur, mais l'artefact `v290-real-race-weather-collection` prouve **0/18 session météo chargée** : les 18 sessions retournent `DataNotLoadedError: The data you are trying to access has not been loaded yet` après `Session.load`. Il ne s'agit pas d'une collecte réussie. Le statut GitHub success de ce premier workflow signifiait seulement que le script avait produit et téléversé son rapport, pas que les données existaient.
+
+Le problème public FastF1 [issue #978](https://github.com/theOehrly/Fast-F1/issues/978), signalé en octobre 2026 et toujours visible le 28 décembre, rapporte des réponses HTTP 401 de l'archive livetiming.formula1.com et l'absence de couverture du miroir pour de nombreuses saisons. La documentation FastF1 confirme que la météo est issue du flux Live Timing. OpenF1 propose une API météo historique gratuite depuis 2023 seulement : elle peut aider certains GP récents, mais ne couvre pas les références 2019/2020 Hockenheim et Nürburgring. Sources : https://github.com/theOehrly/Fast-F1/issues/978 ; https://openf1.org/ ; https://openf1.org/docs/.
+
+Correctif de qualité CI : le collecteur échoue désormais avec un code de sortie non nul si une seule session est manquante, tout en conservant l'artefact JSON grâce au step `if: always()`. Ainsi un run rouge signalera réellement l'indisponibilité des données, au lieu de confondre production d'un rapport et extraction complète. Les 36 champs météo restent non résolus dans V264 jusqu'à l'obtention de 18 paires de valeurs sourcées et intégrées.
