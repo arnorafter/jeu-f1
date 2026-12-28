@@ -3758,3 +3758,13 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Un changement d'écurie recalcule maintenant immédiatement `player_setups_by_gp` pour les trois pilotes nouvellement sélectionnés, tout en conservant les saisies partielles de l'écurie précédente dans le brouillon. Cela évite d'associer silencieusement les réglages d'une ancienne équipe au nouveau champ `player_team`.
 - Test HTTP V111 : présence de l'écouteur de changement d'écurie qui reconstruit l'affichage et resauvegarde le payload. Commits UI `c67fd42f3a397c7950d44e13bb72d7c651124375`, test `2a0ae6a9faba86ddc607af7056e867ec7f4cb26a`.
 - Régression V86 déclenchée sur le nouveau commit de test ; attendre son résultat avant validation finale.
+
+
+### Vérification exacte du contrat du panneau de réglages — 28 décembre 2026
+
+- V86 run 1327 (commit antérieur `2a0ae6a9faba86ddc607af7056e867ec7f4cb26a`) est terminé avec succès. Ce succès ne couvre pas les tests ajoutés après ce SHA.
+- Contrôle statique comparatif effectué depuis les fichiers GitHub : le tableau de GP du nouvel éditeur correspond exactement aux 18 valeurs `OFFICIAL_GPS` V114 ; les huit paramètres correspondent exactement à `PARAMETER_ORDER` V257 ; les deux scripts utilisent la même clé locale ; `player_team` et la sérialisation des fiches complètes sont présents.
+- Nouveau test HTTP V111 ajouté pour verrouiller ces invariants. Correctifs de portée/regex successifs : commits `7250b9a6712bb0c8788cf286a00625b662f24627`, `f73317adec4d4a4f7acce156dc79f6443569bd1b`, `c7d602b34ba9e8d6b4ffcbd30c6b5af667f911a6`, `1f067c68bab9e1b05d44f8e8772d11c8ba7bb47e`.
+- Aucun run Actions associé aux derniers commits de test n'a été retourné par GitHub au dernier contrôle. Le nouveau test n'est donc pas déclaré exécuté ni réussi. Contrôle statique JS/contrat effectué séparément, sans le présenter comme test d'intégration.
+- PR #165 actualisée avec le périmètre, les résultats et la limite CI. Branche 34 commits en avance sur main, aucun retard au dernier compare avant les deux derniers commits ; PR toujours brouillon, aucun merge ni déploiement.
+- V117/V118 conservent les blocages des entrées course non renseignées (198 instances manifestes). La saisie des réglages ne prétend pas débloquer artificiellement une saison.
