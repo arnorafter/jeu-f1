@@ -4005,3 +4005,37 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Les champs affichent explicitement 6 slicks, 2 réservés aux essais, 4 disponibles en course, 3 intermédiaires et 3 pluie.
 - Le stock humide est clairement distingué de la disponibilité physique : V91 reste sec uniquement. Aucun plan d'arrêt ni aucune performance pluie n'est généré.
 - Test dédié ajouté sur les 18 profils ; le nombre de blocages de course reste inchangé à 90.
+
+
+## Relevé horaire — 28 décembre 2026, 14h14 (Europe/Paris)
+
+**Chantier livré : V284 — raccordement des stratégies pneus par Grand Prix.** La tête de branche est `7b29d856cbeb99fd3b807eb87e3e8c9e10c419be` sur `fix/v119-auto-bind-player-setups`, PR [#165](https://github.com/arnorafter/jeu-f1/pull/165), toujours ouverte et en brouillon. Aucun merge ni déploiement.
+
+### Travail réellement réalisé
+- V117 accepte désormais un composé de départ distinct pour chaque pilote et chaque GP via `starting_compounds`. Les anciens payloads qui n'utilisent pas ce champ gardent leur comportement antérieur.
+- V284 raccorde les choix explicites des trois pilotes du joueur pour chacun des 18 GP.
+- V284 appelle une politique IA séparée pour chacune des cinq écuries adverses et chacune des 18 manches, soit 90 appels de politique et 270 décisions adverses attendues.
+- Les 18 pilotes sont couverts à chaque manche : 324 décisions de stratégie sur la saison.
+- Chaque décision contient le composé de départ et les arrêts explicites (tour + composé). Validation stricte : composés autorisés, tours entiers avant le dernier tour, pas de doublon, maximum quatre trains slicks en course après les deux réservés aux essais, et au moins deux types slicks par pilote.
+- Les arrêts sont convertis en `pit_plans` V117 ; la validation sportive existante V94 reste l'arbitre final.
+
+### Garde-fous et limites restantes
+- Aucun composé de départ ni tour d'arrêt n'est fabriqué : les trois choix du joueur sont requis et le fournisseur de décisions IA est obligatoire.
+- Le fournisseur IA ne reçoit aucun optimum caché ; il reçoit seulement GP, écurie, ses trois pilotes, tours sourcés V272 et graine technique.
+- V284 ne fabrique pas la météo, la dégradation, la perte de temps de voie des stands, ni une physique pluie/intermédiaire.
+- Le manifeste V264 reste donc à **90 champs bloquants** : les choix de stratégie sont maintenant raccordables, mais la météo, la perte de voie des stands et le fournisseur IA de stratégie doivent encore être intégrés au lanceur et à l'interface. Aucun faux déblocage n'est compté.
+
+### Preuves de tests
+- Workflow dédié [V284 — run 52302475872](https://github.com/arnorafter/jeu-f1/actions/runs/52302475872) : **24 tests réussis**, incluant les tests V284, la régression V117 et V94.
+- Régression historique V86 sur le changement V117 : [run 52301730329](https://github.com/arnorafter/jeu-f1/actions/runs/52301730329), succès.
+- La CI V284 a nécessité l'alignement de son PYTHONPATH sur l'environnement complet déjà validé du workflow V86 ; les échecs initiaux étaient des dépendances de test absentes, pas des régressions fonctionnelles. Le workflow dédié final est maintenant vert.
+
+### Commits de la livraison
+- `e56735b` — V117, composé de départ par GP.
+- `92aaa2b` — module V284.
+- `f06429a` — tests V284.
+- `8a19f41` — workflow CI dédié.
+- `c715b22` — documentation V284.
+- `3c49a97`, `0ea34fa`, `6090e57`, `0697443`, `1d4b2ce`, `7b29d85` — corrections progressives de l'environnement CI, terminées par une exécution verte.
+
+**Prochaine tâche :** fournir la véritable politique de décision pneus des cinq IA à partir des informations de course autorisées, puis raccorder la saisie des choix joueur à l'écran Nouvelle partie et transmettre les stratégies au lanceur V119. Les données météo et la perte de temps de voie des stands restent des entrées séparées à sourcer ; ne pas les remplacer par des valeurs fixes.
