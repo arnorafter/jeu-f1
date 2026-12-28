@@ -3695,3 +3695,14 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Les workflows post-fusion main sont déclenchés sur le commit de merge : V86 run `52165603663`, V235 run `52165603668`, V236 run `52165603609`. Ils étaient queued/in progress au moment du relevé ; leur succès post-fusion n'est pas encore revendiqué.
 - La branche de référence `main` pointe sur le commit de fusion V273. Aucun déploiement Render n'est revendiqué dans cette livraison.
 - Progression globale inchangée à **76 %**, delta **+0 pt** : une capacité technique de graine manquante est intégrée, mais les autres entrées V117 bloquent toujours le lancement réel.
+
+
+## V113 — persistance des choix de préparation — 28 décembre 2026 — 07h01 Europe/Paris
+
+- Contrôle initial sur `main` : tête `b4e3e0d61b21e15f3ce459d62f4f9628f7d4b431`. Les PR #164–#167 restent ouvertes en brouillon et ne sont pas assimilées à des livraisons sur main.
+- Relecture de la continuité, du suivi, des règles V118/V117/V264 et de l'écran V113. Constat : l'écran affichait déjà le GP de réglage, les trois programmes d'essais, les retours de coéquipiers et les quatre niveaux d'humidité, mais le brouillon local ne sauvegardait que le nom, l'écurie et les 18 manches.
+- Livraison additive : schéma local v2, ajout de `setupGp`, `freePracticePrograms` et `wetnessBySegment`. Restauration compatible avec les brouillons v1 ; validation des programmes contre les options existantes et des humidités entières dans [0,100]. Le GP de réglage est restauré après chargement des profils.
+- Test HTTP V111 ajouté pour vérifier la capture et la restauration des nouveaux champs ainsi que le contrôle des humidités.
+- Aucun réglage de course, chrono, carburant ou valeur météo de production n'est généré ; aucun optimum caché n'est exposé ; aucune donnée historique n'est injectée. Aucune règle sportive, aucun coefficient, calendrier ou contrat V117 modifié. La simulation reste verrouillée tant que les entrées obligatoires et la politique Safety Car dynamique ne sont pas complètes.
+- Tests locaux non exécutés : environnement local du dépôt indisponible dans cette action. Validation en attente du workflow GitHub Actions déclenché par la PR.
+- Avancement global certifié maintenu à 76 %, delta +0 pt : amélioration réelle de persistance UI, mais aucun champ moteur V117 supplémentaire débloqué.
