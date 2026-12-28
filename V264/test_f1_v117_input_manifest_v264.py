@@ -118,7 +118,7 @@ class V117InputManifestV264Tests(unittest.TestCase):
             self.assertIn("V293/V292", field["source"])
             self.assertIn("première valeur", field["detail"])
 
-    def test_seed_is_the_only_auto_assignable_round_field(self):
+    def test_seed_is_auto_assignable_alongside_generated_weather(self):
         manifest = build_v117_input_manifest_v264()
         self.assertEqual(manifest["status_counts"]["auto_assignable"], 54)
         seed_field = next(field for field in manifest["round_fields"] if field["key"] == "seed")
