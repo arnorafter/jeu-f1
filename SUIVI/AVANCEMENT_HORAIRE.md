@@ -3767,3 +3767,12 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Aucun run push n'est encore retourné pour ce commit au moment du contrôle ; le test de confirmation reste en attente. Aucun succès V284 n'est revendiqué.
 - La PR #165 reste en brouillon et divergée de main ; aucune fusion n'est tentée. Aucun paramètre sportif, calendrier, circuit, chrono, pneu ou règle de qualification n'a été modifié. Q1/Q2 uniquement ; aucun Q3. Aucune dépense, facturation ou activation de paiement.
 - Étape suivante : obtenir le run CI sur la dernière tête, corriger la prochaine dépendance uniquement à partir du log réel, puis réconcilier la PR sans intégrer ses 117 commits divergents à l'aveugle.
+
+
+## Validation CI — 28 décembre 2026, 14h38 — V284
+
+- La correction de déclenchement CI publiée sur la branche `fix/v119-auto-bind-player-setups` a déclenché le run GitHub Actions V284 #9 : `52305354181`, commit testé `98c02246fdd2d996cebe93cec8b44d1737df403a`.
+- Résultat vérifié : job `tyre-strategy` terminé `success`. L'étape `Validate per-GP tyre decisions and legacy V117 regressions` est elle-même `success` ; la restauration des modules historiques et l'installation des dépendances ont également réussi.
+- Cette réussite valide les trois fichiers de tests ciblés lancés par le workflow : V284 stratégie pneus par GP, V117 constructeur de plan de saison et V94 stratégie pneus. Elle ne constitue pas une validation complète du jeu ni une autorisation de fusion.
+- PR #165 reste en brouillon et non fusionnable. Comparaison avec main après les derniers commits : branche divergée, 118 commits en avance et 6 en retard. Aucun merge effectué ; une réconciliation contrôlée reste nécessaire.
+- Aucun paramètre sportif, coefficient, calendrier, circuit, chrono, pneu ou règle de qualification n'a été changé dans cette intervention. 18 GP préservés, dont Hockenheim et Nürburgring ; Q1/Q2 uniquement, aucun Q3. Aucune dépense, facturation, activation de paiement ou déploiement.
