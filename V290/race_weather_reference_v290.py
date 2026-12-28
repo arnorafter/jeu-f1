@@ -1,6 +1,8 @@
 """V290 — sourced historical race-weather extraction through OpenF1/FastF1."""
 from __future__ import annotations
 import math
+import time
+import unicodedata
 from statistics import median
 from typing import Any
 from V114.f1_new_game_setup_v114 import OFFICIAL_GPS
@@ -38,7 +40,7 @@ _OPENF1_LOCATIONS = {
 }
 OPENF1_WEATHER_URL = "https://api.openf1.org/v1/weather"
 OPENF1_SESSIONS_URL = "https://api.openf1.org/v1/sessions"
-FASTF1_WEATHER_DOC = "https://docs.fastf1.dev/api_reference/weather_data.html"
+FASTF1_WEATHER_DOC = "https://docs.fastf1.dev/api_reference/weather_data.html"\n_OPENF1_SESSION_CACHE: dict[int, list[dict[str, Any]]] = {}
 
 def validate_weather_samples_v290(
     samples: list[dict[str, Any]], gp: str, season_year: int,
@@ -75,6 +77,57 @@ def validate_weather_samples_v290(
         "source_scope": "race_session_observations_not_practice_or_qualifying",
     }
 
+def _normalise_openf1_text(value: Any) -> str:
+    raw = unicodedata.normalize("NFKD", str(value or ""))
+    return "".join(ch for ch in raw if not unicodedata.combining(ch)).casefold().strip()
+
+
+def _openf1_get_json_v290(requests_module: Any, url: str, params: dict[str, Any]) -> Any:
+    """Retry transient OpenF1 rate limits without dropping the GP record."""
+    response = None
+    for attempt in range(4):
+        response = requests_module.get(url, params=params, timeout=30)
+        status = getattr(response, "status_code", 200)
+        if status != 429:
+            response.raise_for_status()
+            return response.json()
+        if attempt == 3:
+            response.raise_for_status()
+        retry_after = getattr(response, "headers", {}).get("Retry-After")
+        try:
+            delay = float(retry_after)
+        except (TypeError, ValueError):
+            delay = 2 ** attempt
+        time.sleep(min(max(delay, 1.0), 15.0))
+    raise RuntimeError("V290 OpenF1 retry loop ended unexpectedly")
+
+
+def _openf1_race_session_v290(requests_module: Any, gp: str, year: int) -> dict[str, Any]:
+    country, location = _OPENF1_LOCATIONS[gp]
+    if year not in _OPENF1_SESSION_CACHE:
+        rows = _openf1_get_json_v290(
+            requests_module, OPENF1_SESSIONS_URL,
+            {"year": year, "session_name": "Race"},
+        )
+        if not isinstance(rows, list):
+            raise ValueError(f"V290 OpenF1 session index invalid for {year}")
+        _OPENF1_SESSION_CACHE[year] = rows
+    wanted_country = _normalise_openf1_text(country)
+    wanted_location = _normalise_openf1_text(location)
+    matches = [
+        row for row in _OPENF1_SESSION_CACHE[year]
+        if isinstance(row, dict)
+        and _normalise_openf1_text(row.get("country_name")) == wanted_country
+        and _normalise_openf1_text(row.get("location")) == wanted_location
+    ]
+    if len(matches) != 1:
+        raise ValueError(
+            f"V290 expected one OpenF1 Race session for {gp} {year}; "
+            f"found {len(matches)} for {country}/{location}"
+        )
+    return matches[0]
+
+
 def load_openf1_weather_v290(gp: str) -> dict[str, Any]:
     """Load public OpenF1 Race weather for supported 2023+ reference editions."""
     if gp not in _OPENF1_LOCATIONS:
@@ -86,24 +139,13 @@ def load_openf1_weather_v290(gp: str) -> dict[str, Any]:
         import requests
     except ImportError as exc:
         raise RuntimeError("V290 OpenF1 provider requires requests") from exc
-    country, location = _OPENF1_LOCATIONS[gp]
-    response = requests.get(
-        OPENF1_SESSIONS_URL,
-        params={"year": year, "session_name": "Race", "country_name": country, "location": location},
-        timeout=30,
-    )
-    response.raise_for_status()
-    sessions = response.json()
-    if not isinstance(sessions, list) or len(sessions) != 1:
-        raise ValueError(f"V290 expected one OpenF1 Race session for {gp} {year}; got {len(sessions) if isinstance(sessions, list) else 'invalid payload'}")
-    session_key = sessions[0].get("session_key")
+    race_session = _openf1_race_session_v290(requests, gp, year)
+    session_key = race_session.get("session_key")
     if not isinstance(session_key, int):
         raise ValueError(f"V290 OpenF1 returned no valid session_key for {gp} {year}")
-    weather_response = requests.get(
-        OPENF1_WEATHER_URL, params={"session_key": session_key}, timeout=30
+    rows = _openf1_get_json_v290(
+        requests, OPENF1_WEATHER_URL, {"session_key": session_key}
     )
-    weather_response.raise_for_status()
-    rows = weather_response.json()
     if not isinstance(rows, list) or not rows:
         raise ValueError(f"V290 OpenF1 returned no weather rows for {gp} {year}")
     samples = [
@@ -115,31 +157,3 @@ def load_openf1_weather_v290(gp: str) -> dict[str, Any]:
         source_url="https://openf1.org/docs/",
     )
 
-def load_race_weather_v290(gp: str) -> dict[str, Any]:
-    if gp not in _EVENT_NAMES:
-        raise ValueError(f"V290 no FastF1 event mapping for {gp!r}")
-    year = get_official_race_distance_v272(gp)["reference_year"]
-    if year >= 2023:
-        return load_openf1_weather_v290(gp)
-    try:
-        import fastf1
-    except ImportError as exc:
-        raise RuntimeError("V290 requires fastf1 for pre-2023 historical weather") from exc
-    session = fastf1.get_session(year, _EVENT_NAMES[gp], "R")
-    session.load(telemetry=False, laps=False, weather=True, messages=False)
-    weather = getattr(session, "weather_data", None)
-    if weather is None or weather.empty:
-        raise ValueError(f"V290 race weather unavailable for {gp} {year}")
-    return validate_weather_samples_v290(
-        weather[["AirTemp", "TrackTemp"]].to_dict(orient="records"), gp, year
-    )
-
-def build_race_weather_reference_v290() -> tuple[dict[str, Any], ...]:
-    records = tuple(load_race_weather_v290(gp) for gp in OFFICIAL_GPS)
-    if tuple(row["gp"] for row in records) != OFFICIAL_GPS:
-        raise ValueError("V290 weather output must cover the exact official 18-GP calendar")
-    return records
-
-__all__ = ["FASTF1_WEATHER_DOC", "OPENF1_WEATHER_URL", "OPENF1_SESSIONS_URL",
-           "validate_weather_samples_v290", "load_openf1_weather_v290",
-           "load_race_weather_v290", "build_race_weather_reference_v290"]
