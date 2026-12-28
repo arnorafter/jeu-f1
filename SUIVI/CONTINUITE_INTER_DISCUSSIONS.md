@@ -1922,3 +1922,12 @@ V91 ajoute par arrêt le champ pit_lane_loss_s puis tyre_change_s. Il faut donc 
 La décision et les références sont consignées dans V291/README_V291.md (commit 23620dfc3f67aa6207eb99a0b0327eaf4a48da4e). Ne pas assimiler une durée entrée-sortie à pit_lane_loss_s et ne pas double-compter le service pneus. Les 18 valeurs restent non résolues tant que le calcul net et sa couverture historique ne sont pas vérifiés.
 
 La collecte météo réelle des 18 sessions tourne dans GitHub Actions : run 52325994524. Tests V290 terminés avec succès ; extraction réseau toujours en cours au dernier relevé. Artefact à examiner avant intégration.
+
+
+## V290-C — échec confirmé de la collecte réelle et correction CI — 28 décembre 2026
+
+L'artefact #18062787195 du run 52325994524 a été téléchargé et inspecté. Il contient les 18 GP, mais **0/18 succès et 18 DataNotLoadedError** après `Session.load`. Le premier workflow était vert uniquement parce qu'il tolérait ces erreurs et téléversait le rapport ; il ne prouvait pas que les températures étaient récupérées.
+
+Le contrôle public du 28/12/2026 confirme un problème d'accès à la source FastF1 : issue #978, https://github.com/theOehrly/Fast-F1/issues/978, rapporte des HTTP 401 de l'archive F1 et un miroir incomplet. OpenF1 (https://openf1.org/ et https://openf1.org/docs/) fournit la météo historique à partir de 2023 uniquement ; insuffisant pour les références allemandes Hockenheim 2019 et Nürburgring 2020. Pas de remplacement par température de sol/climatologie.
+
+Le collecteur V290 a été modifié pour échouer si le rapport n'est pas complet (commit 0299ad580234a2c67a17cf45065ebe84ff6a3e8f), tout en gardant l'artefact de diagnostic. V86 du commit antérieur a passé (run 52325967543). Attendre le nouveau run et son artefact avant toute autre intégration. V264 reste à 54.
