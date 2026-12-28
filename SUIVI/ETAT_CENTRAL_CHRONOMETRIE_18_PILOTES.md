@@ -347,3 +347,11 @@ Conclusion : le moteur historique exact n'est pas récupérable dans les branche
 - V303 ajoute un audit automatique et un diagnostic de préparation fail-closed : driver_pace est explicitement manquant ; aucune formule n'est calculée ; Qualifications reste hors périmètre.
 - Aucun score FP/FM/AP/VR/VL/AM, coefficient V4 ou règle sportive n'est modifié. Les notes générales restent intactes.
 - Les tests V303 sont intégrés aux workflows ciblé V295/V296 et général V86. Résultats CI à attendre sur le HEAD courant avant de considérer la livraison validée.
+
+
+### V303-B — examen du classeur V4 dans la Library — 28 décembre 2026
+
+- Le classeur `Bloc1_socle_chronometrique_pilotes_V4.xlsx` a été retrouvé dans la Library et inspecté. Sa feuille d'introduction le désigne explicitement comme travail de calibration non validé.
+- Il reprend 17 profils et laisse Damon Hill sans notes. Son essai chronométrique utilise trois attributs généraux (virages rapides, virages lents, pilotage sec) et des coefficients testés de 0,0001 à 0,0030 s/point/tour ; aucun coefficient n'est approuvé.
+- Il ne remplace donc pas la source manquante des six caractéristiques directes FP/FM/VR/VL/AP/AM pour les 18 pilotes. Aucune valeur ni aucun coefficient n'en est importé.
+- V303 enregistre cette provenance et teste explicitement l'interdiction de promouvoir le classeur V4 en source approuvée.
