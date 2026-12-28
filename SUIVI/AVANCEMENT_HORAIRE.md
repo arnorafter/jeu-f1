@@ -4255,3 +4255,14 @@ Le workflow dédié [V284/V285 — run 52306247397](https://github.com/arnorafte
 - Commits correctifs : workflow d7092b808b4062be4063428dd357cbc2ca1f5cbc ; adaptateur d6fa648fe298dc1fc7f34da55877c86d8b5279de.
 - Nouveaux runs à vérifier : [V290 52333095558](https://github.com/arnorafter/jeu-f1/actions/runs/52333095558) et [V86 52333095454](https://github.com/arnorafter/jeu-f1/actions/runs/52333095454), en attente au moment de cette note.
 - Aucun chiffre météo n'est validé tant que le rapport n'affiche pas des observations de course réelles. V264 reste à 54. Règles sportives inchangées ; aucune dépense ni fusion.
+
+## V290-C — 18/18 météo réelles intégrées au manifeste et au lanceur — 28 décembre 2026
+
+- Collecte réseau complète : [GitHub Actions V290 run 52334428142](https://github.com/arnorafter/jeu-f1/actions/runs/52334428142) **success**, étapes tests, extraction et artefact toutes vertes. Artefact v290-real-race-weather-collection, ID 18066806653, SHA-256 2cde4a471259bdccb1fdbf029a3907e5a441e9ef606465ca5faf08d9af8660b1. Contrôle du ZIP : complete=true, 18 succès, 0 échec.
+- Jeu de données versionné V290/race_weather_reference_v290.json (commit 60d4ebf5ce5552969dce66c8640be64dd67db161) ; loader strict V290/verified_race_weather_dataset_v290.py (6b91a32a0fc8b1cd0a6b06fa400d45fca5822da8). Les 18 GP ont année, session Race, températures, nombre d'observations et source URL. Hockenheim 2019 vient de Pirelli ; Nürburgring 2020 de Haas.
+- V264 raccordé au dataset : air_temp_c et track_temp_c disponibles pour chaque GP, provenance et méthode visibles. Le nombre d'entrées non résolues passe de 54 à **18** : il reste exactement les 18 pertes de temps pit lane. Tests V264 adaptés.
+- V119 raccordé : il remplit automatiquement uniquement les paires météo totalement absentes depuis V290 ; conserve les paires explicites et rejette les paires partielles. Tests de préservation et d'intégration ajoutés.
+- V118 distingue maintenant météo disponible (18 GP) et Safety Car dynamique toujours partielle.
+- Régression intégrée V86 après ces changements encore en cours au moment de cette note : run 52335079745 sur la tête 5fda2388e015c7d8aa6775da5db1af984e2efb47. Ne pas annoncer verte avant sa conclusion.
+- Blocage restant : 18 pertes pit lane. V291 différencie le transit de voie du temps d'immobilisation et du temps de changement pneus ; aucune valeur n'est injectée tant que la définition de perte nette est validée.
+- Aucun changement des paramètres sportifs/physiques gelés ; 18 GP, qualifications Q1/Q2 uniquement, jamais Q3. PR #173 reste en brouillon. Pas de merge, déploiement ni dépense.
