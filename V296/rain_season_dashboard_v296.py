@@ -74,6 +74,7 @@ def publish_rain_enabled_season_v296(
     *,
     rain_intensity_by_gp: Mapping[str, float],
     rain_override: bool | None = None,
+    plan_adjuster=None,
 ) -> PublishedRainSeasonV296:
     """Run V295, then atomically publish a V104-compatible dashboard with weather."""
     target = Path(destination)
@@ -89,6 +90,7 @@ def publish_rain_enabled_season_v296(
         plans,
         rain_intensity_by_gp=rain_intensity_by_gp,
         rain_override=rain_override,
+        plan_adjuster=plan_adjuster,
     )
     references = tuple(plan.historical_reference for plan in plans)
     dashboard = build_rain_season_dashboard_v296(season, references)
