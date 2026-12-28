@@ -4209,3 +4209,15 @@ Le workflow dédié [V284/V285 — run 52306247397](https://github.com/arnorafte
 - Vérification de l'API V111 : l'ajusteur est créé uniquement pour un lancement avec stratégies pneus joueur ; les rapports V289 sont renvoyés après exécution du championnat. Le contrôle de préparation V118 reste prioritaire et bloque toujours le lancement tant que la saison n'est pas prête.
 - PR #165 reste ouverte en brouillon et GitHub la signale en conflit (`mergeable_state=dirty`). Aucun merge, rebase automatique ou déploiement. Aucun paiement ou activation de facturation.
 - Prochain chantier : lever proprement les dépendances de préparation restantes (météo/pit lane et catégories de simulation), sans contourner le verrou V118 ni remplacer les paramètres validés par des données inventées.
+
+## Relevé horaire — 28 décembre 2026 — 16:24 (Europe/Paris)
+
+**Chantier livré : V290 — source météo OpenF1 à session explicitement choisie.**
+
+- Nouveau module `V290/openf1_race_weather_source_v290.py` : récupère les observations météo d'une session OpenF1 explicitement indiquée, calcule les médianes air/piste et conserve la provenance, la clé de session, le volume d'échantillons et l'intervalle observé.
+- V119 transmet maintenant le fournisseur météo au préparateur de plans. Les températures explicites restent prioritaires ; une paire partielle ou une session sans mesures complètes échoue sans fallback inventé.
+- Tests V290 ajoutés à la régression V86 ; test V119 ajouté pour vérifier que les deux températures atteignent bien `RaceConfigV91.weather`.
+- Commits : `4c2d84e` (module), `246b7c2` (tests), `54f43af` (doc), `ecb4e14` et `2854eab` (V119), `c2551e5` (workflow), `8f90878` (test d'intégration), `d12fde3` (présent relevé/README).
+- GitHub Actions V86 [run 52325401670](https://github.com/arnorafter/jeu-f1/actions/runs/52325401670) et V284 [run 52325401706](https://github.com/arnorafter/jeu-f1/actions/runs/52325401706) : en attente au dernier contrôle.
+
+**Compteur global inchangé : 54 champs bloquants.** V290 est un raccord conditionnel : l'interface ne fournit pas encore les 18 clés de session, les deux GP allemands ne figurent pas dans l'archive OpenF1 publique 2024, et aucune valeur pit lane n'est injectée. La source historique V123 reste descriptive uniquement. Aucun paramètre sportif, coefficient, calendrier ou Q1/Q2 n'a été modifié. PR #165 reste en brouillon, sans fusion ni déploiement.
