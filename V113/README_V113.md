@@ -29,3 +29,10 @@ carburants, distances ou stratégies qui n'ont pas de source approuvée. Le
 panneau de préparation V118 affiche maintenant également l'absence de politique
 d'incidents de production. Aucun bouton de lancement ne sera activé sur la base
 de valeurs inventées ou d'événements historiques.
+
+
+## Persistance étendue des choix de préparation — 28 décembre 2026
+
+Le brouillon local V113 passe au schéma 2 et conserve, en plus du nom, de l'écurie et du calendrier, le Grand Prix sélectionné pour les réglages, les trois programmes d'essais libres et les quatre valeurs d'humidité saisies pour l'analyse des fenêtres de pneus. À la réouverture, les sélections ne sont restaurées que si elles correspondent aux options de l'interface ; les humidités sont restaurées uniquement si elles sont des entiers compris entre 0 et 100. Les brouillons historiques de schéma 1 restent lisibles. Cette persistance ne transforme pas les analyses en réglages de course et ne lève aucun blocage V117.
+
+Test HTTP statique ajouté à `V111/test_f1_web_service_v111.py` : `test_new_game_page_persists_setup_and_practice_draft_inputs`.
