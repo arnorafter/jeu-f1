@@ -4350,3 +4350,14 @@ PR #165 reste ouverte en brouillon, non fusionnable. Aucun merge, rebase, déplo
 - Commits de code/test : `49fe7b656dd8e61372a42754a414bb24d6b8010c` et `368f8dd3278799381a1bf29908e4106bb9f7bfdf`.
 - CI push déclenchée par les commits ; résultats à contrôler avant clôture. Aucun changement de formule, de coefficient, de règle sportive ou de valeur de remplacement. Le compteur V264 reste à 18 champs tant que les données ne sont pas effectivement trouvées pour les 18 GP.
 - Aucun merge, rebase, déploiement ou paiement.
+
+
+## Relevé de reprise — 28 décembre 2026, 17h38 (Europe/Paris) — validation CI V294
+
+- Vérification du dépôt réel : branche `fix/v119-auto-bind-player-setups`, tête `69029e930ab5378edfea02c2c63fed30ab46dadf`. La PR #165 reste ouverte, en brouillon, avec `mergeable=false` ; aucun merge, rebase ni déploiement effectué.
+- Le workflow isolé V290–V294 a terminé avec succès sur cette tête : [run 52338477528](https://github.com/arnorafter/jeu-f1/actions/runs/52338477528), job `weather-source`, étapes toutes vertes. Le job exécute les tests V290, V291, V292 et V294.
+- Le test V294 confirme notamment : pooling des observations valides, exclusion des durées stationnaires absentes/aberrantes, poursuite après erreur réseau d'une année, échec fermé sans observation exploitable, priorité aux valeurs/session explicites et absence d'invention pour Hockenheim.
+- Le manifeste V264 actuel classe bien les températures air/piste comme disponibles via V293 et conserve exactement 18 occurrences non résolues, exclusivement `pit_lane_loss_s` (une par GP). La météo externe n'est donc plus une dépendance.
+- Limite de fond inchangée : Hockenheim 2019 et Nürburgring 2020 ne sont pas couverts par OpenF1 2024–2026 ; les rapports FIA historiques n'isolent pas le transit hors immobilisation requis par V91. Ne pas injecter leurs durées totales ni inventer de calibration.
+- **Avancement global maintenu à 81 % · delta +0 point.** Le workflow isolé valide les adaptateurs, mais ne résout pas les 18 valeurs et ne prouve pas à lui seul la régression globale V86 sur cette tête.
+- Travail de cette reprise : vérification réelle du code et du workflow, confirmation CI V294, contrôle de cohérence du manifeste V264 et mise à jour append-only du suivi. Prochaine tâche : obtenir une source historique compatible avec la définition exacte du transit ou faire valider une calibration interne distincte ; conserver le verrou de lancement tant que ces entrées ne sont pas approuvées.
