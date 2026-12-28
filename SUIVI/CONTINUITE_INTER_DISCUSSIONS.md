@@ -2007,3 +2007,15 @@ La boucle V289 est raccordée au simulateur séquentiel V103/V110/V119. Elle n'e
 - CI ciblée V290/V291/V292 [52334246620](https://github.com/arnorafter/jeu-f1/actions/runs/52334246620) : **19 passed, 8 subtests passed**.
 - Avancement général recalé à **81 % (+5 points)** : la météo des 18 GP est maintenant une fonction complète, raccordée à V119 et testée. Le bloc pit lane reste ouvert.
 - PR #165 reste en brouillon et non fusionnable. Pas de merge, rebase, déploiement, modification de règle sportive ou dépense.
+
+
+## V294 — pooling multi-saison pit lane — 28/12/2026
+
+- V294 collecte les sessions Race disponibles pour le GP sur 2024, 2025 et 2026, puis agrège les observations complètes `lane_duration - stop_duration`. Cela augmente les chances de trouver des arrêts avec la durée stationnaire renseignée, sans confondre transit et immobilisation.
+- V119 appelle V294 en mode `openf1_auto_resolve=true`. V291 reste le chemin direct pour une `openf1_session_key` explicite. Les valeurs existantes restent prioritaires.
+- Le résultat conserve la provenance, les années ignorées et le nombre d'échantillons. Aucune valeur n'est créée en cas d'absence de données.
+- Tests ciblés V290–V294 [52335930837](https://github.com/arnorafter/jeu-f1/actions/runs/52335930837) : **26 passed, 8 subtests passed**.
+- Régression V86 [52335937618](https://github.com/arnorafter/jeu-f1/actions/runs/52335937618) : **599 passed, 1 skipped, 25 subtests passed**.
+- Les feuilles FIA de Hockenheim 2019 et Nürburgring 2020 fournissent la durée totale de passage dans les stands, mais pas la durée stationnaire distincte ; elles ne suffisent donc pas à alimenter le champ sans double comptage avec le changement de pneus V91.
+- **18 champs pit lane restent bloquants** ; pas de valeur de remplacement. Hockenheim et Nürburgring demandent une méthode historique distincte.
+- Avancement global maintenu à **81 % (+0)**. Le lancement reste interdit tant que le manifeste ne passe pas à zéro et que les autres contrôles ne sont pas satisfaits.
