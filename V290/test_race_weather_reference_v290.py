@@ -2,10 +2,13 @@ import unittest
 from unittest.mock import patch, Mock
 from V290.race_weather_reference_v290 import (
     _EVENT_NAMES, build_race_weather_reference_v290,
-    load_race_weather_v290, load_openf1_weather_v290, validate_weather_samples_v290,\n
+    load_race_weather_v290, load_openf1_weather_v290, validate_weather_samples_v290,
+
 )
 
-from V290.verified_race_weather_dataset_v290 import load_verified_race_weather_reference_v290\n\nclass RaceWeatherV290Tests(unittest.TestCase):
+from V290.verified_race_weather_dataset_v290 import load_verified_race_weather_reference_v290
+
+class RaceWeatherV290Tests(unittest.TestCase):
     def test_exact_18_gp_mapping_includes_both_german_references(self):
         self.assertEqual(len(_EVENT_NAMES), 18)
         self.assertEqual(_EVENT_NAMES["Hockenheim"], "German Grand Prix")
