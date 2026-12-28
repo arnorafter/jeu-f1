@@ -3758,3 +3758,12 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - État PR #165 après correction : toujours brouillon, non fusionnable ; branche divergée de main de 111 commits en avance et 4 en retard. Aucun merge effectué.
 - Aucun paramètre sportif, chrono, calendrier, pneus ou qualification modifié. Q1/Q2 uniquement ; aucun Q3. Aucune dépense, facturation ou déploiement.
 - Prochaine action : obtenir un run V284 sur le nouveau commit et vérifier qu'une éventuelle erreur suivante est traitée avant toute intégration. Réconcilier la branche V119 avec main dans une branche propre avant toute proposition de merge.
+
+
+## Relevé de reprise — 28 décembre 2026, 14h35 (Europe/Paris) — V284 déclenchement CI
+
+- Analyse du run V284 #52302106848 sur le commit `3b2898a60f831627314d917dec42a0a7207f1d89` : les tests ne passent pas la collecte. Les imports manquants signalés sont `f1_safety_car_control_v87` et `f1_integrated_race_v93`. Le log de ce run expose un ancien PYTHONPATH réduit ; la version actuelle du workflow sur la branche contient désormais les dossiers V87 et V93.
+- Correction complémentaire publiée sur `fix/v119-auto-bind-player-setups` : ajout de `V215/**` au filtre de déclenchement `push`, afin que la modification du chemin de dépendance déclenche aussi la CI en push (il était présent dans le filtre pull_request mais absent du filtre push). Commit : `98c02246fdd2d996cebe93cec8b44d1737df403a`.
+- Aucun run push n'est encore retourné pour ce commit au moment du contrôle ; le test de confirmation reste en attente. Aucun succès V284 n'est revendiqué.
+- La PR #165 reste en brouillon et divergée de main ; aucune fusion n'est tentée. Aucun paramètre sportif, calendrier, circuit, chrono, pneu ou règle de qualification n'a été modifié. Q1/Q2 uniquement ; aucun Q3. Aucune dépense, facturation ou activation de paiement.
+- Étape suivante : obtenir le run CI sur la dernière tête, corriger la prochaine dépendance uniquement à partir du log réel, puis réconcilier la PR sans intégrer ses 117 commits divergents à l'aveugle.
