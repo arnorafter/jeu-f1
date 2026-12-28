@@ -11,7 +11,6 @@ import math
 import statistics
 from typing import Any, Callable
 
-from V272.official_race_distance_reference_v272 import get_official_race_distance_v272
 from V292.openf1_race_session_resolver_v292 import resolve_openf1_race_session_v292
 from urllib.request import Request, urlopen
 
