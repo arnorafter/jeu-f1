@@ -326,3 +326,12 @@ Conclusion : le moteur historique exact n'est pas récupérable dans les branche
 - Limite inchangée : les vitesses de ventilation par catégorie V132 sont provisoires et la calibration physique des temps de portions reste à valider. Le chrono total est ancré ; la répartition des temps de portions ne doit pas être présentée comme une mesure télémétrique.
 - Le chrono neutre de circuit n'est pas un chrono individuel pilote. Le chantier des six caractéristiques directes au chrono (FP, FM, VR, VL, AP, AM) et de la formule V4 reste soumis à la collecte traçable des données manquantes ; aucun coefficient note→secondes n'est ajouté.
 - Le manifeste V264 passe à 90 occurrences non résolues sur cette branche. Le rythme individuel reste explicitement non prêt dans V118.
+
+
+## Addendum V283 — séparation expérimentale du trafic et de la réponse pilote (28 décembre 2026)
+
+- V283 prolonge V153/V154 avec 18 simulations distinctes, une par pilote officiel, la cible en tête et les 17 voitures témoins décalées de +10 s par tour. Les paramètres de course sont identiques et la graine est fixe.
+- Le résultat V283 conserve les chronos tour par tour, décisions de conduite, usure pneus, delta physique et santé moteur, puis compare le temps isolé au temps V153 en grille complète.
+- La différence isolé/grille mesure une sensibilité aux interactions de course. Elle ne constitue pas un effet causal individuel ni une conversion note→secondes. Les physiques V40/V41 restent exploratoires.
+- CI V86 run 52292088865 : 549 tests réussis, 1 ignoré, 17 sous-tests réussis ; audit V198 réussi.
+- Aucun volume V178, note FP/FM/AP/AM ou coefficient V4 n'est modifié/promu. La catégorie rythme individuel reste manquante ; toute calibration reste bloquée jusqu'à des notes sourcées et une reproduction télémétrique conforme.

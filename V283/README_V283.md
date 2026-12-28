@@ -13,3 +13,8 @@ V283 est un diagnostic d'interaction et d'exposition, pas une mesure causale de 
 **Statut :** `EXPLORATORY_NOT_FROZEN`.
 
 Test : `python -m pytest -q V283/test_isolated_driver_chrono_experiment_v283.py`.
+
+
+## Validation CI V283
+
+GitHub Actions V86 [run 52292088865](https://github.com/arnorafter/jeu-f1/actions/runs/52292088865) : **549 tests réussis, 1 ignoré, 17 sous-tests réussis** ; audit GPS V198 réussi. Le test vérifie les 18 pilotes, 180 tours isolés, la reproductibilité par pilote, la position cible en tête et le statut non gelé.

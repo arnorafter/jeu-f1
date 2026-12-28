@@ -1736,3 +1736,12 @@ La route `POST /api/new-game/run-season` valide désormais le type du payload JS
 - Le run précédent 52290870476 avait 545 réussis et un seul échec : l'assertion de non-résolus dans le test Safety Car V264 était encore à 108. L'attendu a été corrigé à 90, puis la suite entière est verte.
 - La tête de code validée est `36a6ebc175d8f25babb92f6b2171018c3b41f134`; la tête actuelle `4c8018925d1b4b679bd590ffd49d9b1def7ef47d` ajoute uniquement des corrections/clarifications documentaires.
 - Le chrono neutre par GP est intégré dans V117 et V261 ; le gain V120 est appliqué une fois via V92. Le rythme individuel pilote reste bloqué par l'absence de calibration traçable note→secondes. V264 : 90 champs non résolus.
+
+
+## Continuité V283 — expérience pilote isolée
+
+- V283 exécute 18 simulations V86 distinctes, chacune avec un pilote cible en tête et 17 voitures témoins à +10 s/tour. Les entrées de course sont identiques et la graine reste fixe.
+- Les 18 chronos isolés sont comparés aux observations V153 en grille complète. Le delta isolé/grille est une mesure de sensibilité aux interactions, pas une causalité de talent.
+- Tests CI V86 run 52292088865 : success, 549 passed, 1 skipped, 17 subtests passed ; V198 GPS audit success.
+- Code testé : `2812415838bb5d17eab901e6ac82197abeb66821`. Aucun coefficient V4, note pilote, conversion note→secondes ou règle sportive n'a changé. V118 reste bloqué sur le rythme individuel.
+- Ne pas confondre l'expérimentation V283 avec une calibration validée ou un chrono officiel des pilotes.

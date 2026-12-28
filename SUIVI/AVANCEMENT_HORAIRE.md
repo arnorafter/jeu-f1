@@ -3979,3 +3979,12 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - L'échec précédent sur le commit `d5a16d533bc34f44e4cfeeb8e0ef07acc2f5b022` était un attendu de test V264 resté à 108 après passage réel à 90 ; correction dans `36a6ebc175d8f25babb92f6b2171018c3b41f134`.
 - Tête de branche actuelle au moment du relevé : `4c8018925d1b4b679bd590ffd49d9b1def7ef47d`. Elle ne change que les documentations après le commit testé ; code et tests V275 sont identiques.
 - PR #165 reste ouverte et en brouillon. PR #171 source non fusionnée. Aucun déploiement, rebase, merge ou frais.
+
+
+## V283 — comparaison isolée des 18 réponses pilote — 28 décembre 2026
+
+- Extension reproductible de V153 : 18 simulations distinctes, une par pilote cible, avec la cible en première position de grille et les 17 autres voitures décalées de +10 s par tour. Toutes les autres entrées restent identiques : Australie, voiture de référence V153, 40 kg, Medium puis Hard au tour 5, équipe 70, variation 0 s, graine 20261221.
+- 180 tours pilotes isolés sont mesurés ; les chronos par tour, modes de conduite, usure, delta physique, état moteur et positions sont conservés. Le résultat est comparé au même pilote dans la grille complète V153 pour documenter l'effet des interactions.
+- Cette mesure reste exploratoire et ne crée aucun coefficient note→secondes. Les résultats V40/V41 ne sont pas promus en calibration de production ; aucun coefficient V4, note ou règle sportive n'est modifié.
+- CI V86 [run 52292088865](https://github.com/arnorafter/jeu-f1/actions/runs/52292088865), commit testé `2812415838bb5d17eab901e6ac82197abeb66821` : **549 tests réussis, 1 ignoré, 17 sous-tests réussis** ; audit GPS V198 success.
+- V118 garde le rythme individuel comme catégorie manquante. Prochaine étape de ce sous-chantier : vérifier les sources traçables des quatre notes FP/FM/AP/AM et la reproduction V178, sans forcer une calibration.
