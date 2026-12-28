@@ -144,9 +144,13 @@ class F1Handler(SimpleHTTPRequestHandler):
                 result = attach_practice_race_setup_status_v246(result)
             elif path == "/api/new-game/validate-engine-inputs":
                 from V119.f1_season_launcher_v119 import prepare_season_plans_v119
-                from V287.opponent_tyre_strategy_policy_v287 import build_opponent_tyre_strategies_v287
+                from V288.opponent_tyre_difficulty_v288 import build_opponent_tyre_strategy_provider_v288
+                tyre_provider, difficulty_report = build_opponent_tyre_strategy_provider_v288(
+                    payload.get("player_team"),
+                    payload.get("opponent_ai_difficulty", "adaptive"),
+                )
                 plans, preparation = prepare_season_plans_v119(
-                    payload, opponent_tyre_strategy_provider=build_opponent_tyre_strategies_v287
+                    payload, opponent_tyre_strategy_provider=tyre_provider
                 )
                 result = {
                     "status": "validated_not_started",
@@ -159,7 +163,8 @@ class F1Handler(SimpleHTTPRequestHandler):
                     "grand_prix_count": len(plans),
                     "grand_prix_order": [plan.gp for plan in plans],
                     "tyre_strategy": preparation["tyre_strategy"],
-                    "tyre_policy": "V287 baseline heuristic; public driver attributes and sourced race laps only; no wear, weather or hidden-optimum access",
+                    "opponent_ai_difficulty": difficulty_report,
+                    "tyre_policy": "V288 public-roster-adaptive difficulty wrapper over V287; no player setup, race-result, weather, wear or hidden-optimum access",
                     "fuel_calculated_driver_count": preparation["fuel_calculated_driver_count"],
                     "fuel_rule": preparation["fuel_rule"],
                     "message": "All 18 dry-slick race plans and 324 tyre decisions passed validation. Other championship dependencies remain subject to the full readiness gate; no simulation was started.",
@@ -237,15 +242,20 @@ class F1Handler(SimpleHTTPRequestHandler):
                         "message": readiness["message"],
                     })
                 from V119.f1_season_launcher_v119 import launch_season_v119
-                from V287.opponent_tyre_strategy_policy_v287 import build_opponent_tyre_strategies_v287
+                from V288.opponent_tyre_difficulty_v288 import build_opponent_tyre_strategy_provider_v288
+                tyre_provider, difficulty_report = build_opponent_tyre_strategy_provider_v288(
+                    payload.get("player_team"),
+                    payload.get("opponent_ai_difficulty", "adaptive"),
+                )
                 launched = launch_season_v119(
                     payload, SEASON_FILE,
-                    opponent_tyre_strategy_provider=build_opponent_tyre_strategies_v287,
+                    opponent_tyre_strategy_provider=tyre_provider,
                 )
                 result = {key: launched[key] for key in (
                     "status", "simulation_started", "completed_grands_prix",
                     "driver_count", "grand_prix_order", "opponent_ai", "tyre_strategy", "message"
                 )}
+                result["opponent_ai_difficulty"] = difficulty_report
         except FileExistsError as error:
             return self._json(409, {"error": "season_already_published", "message": str(error)})
         except (UnicodeDecodeError, json.JSONDecodeError, TypeError, KeyError, ValueError) as error:
