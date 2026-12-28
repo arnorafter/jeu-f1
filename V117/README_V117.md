@@ -39,3 +39,13 @@ python -m unittest discover -s V122 -p "test_*.py" -v
 python -m unittest discover -s V123 -p "test_*.py" -v
 python V123/f1_historical_race_reference_v123.py
 ```
+
+
+
+## Intégration des graines techniques V273
+
+V117 est maintenant raccordé directement au générateur déterministe V273. Si une manche ne fournit pas de graine et que le payload contient `season_name`, le constructeur complète uniquement les graines manquantes pour les 18 GP. Les graines explicitement fournies dans `rounds[].seed` sont conservées exactement ; les autres sont dérivées du nom de saison et du nom officiel du GP.
+
+Si une graine manque sans `season_name`, V117 refuse le payload et demande soit un nom de saison pour V273, soit 18 graines explicites. Les graines ne déterminent aucun choix sportif et cette intégration ne remplit aucun autre champ obligatoire. Le calendrier officiel et l'ordre des 18 GP restent contrôlés.
+
+Tests ajoutés : génération reproductible des 18 graines, préservation d'une graine explicitement fournie et refus d'une graine manquante sans nom de saison.
