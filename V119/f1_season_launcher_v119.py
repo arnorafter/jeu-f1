@@ -9,7 +9,41 @@ from typing import Any
 from V117.f1_season_plan_builder_v117 import build_season_plans_v117
 from f1_season_runner_v110 import run_and_publish_season_v110
 from V114.f1_new_game_setup_v114 import OFFICIAL_GPS
+from V290.verified_race_weather_dataset_v290 import load_verified_race_weather_reference_v290
 from V282.tactical_profile_source_audit_v282 import apply_tactical_fuel_to_plans_v282
+
+
+def _apply_v290_weather_defaults_v119(payload: dict[str, Any]) -> int:
+    """Fill only absent complete weather pairs from the verified V290 race dataset."""
+    rounds = payload.get("rounds")
+    if not isinstance(rounds, list) or len(rounds) != 18:
+        return 0
+    weather_by_gp = load_verified_race_weather_reference_v290()
+    filled = 0
+    for expected_gp, item in zip(OFFICIAL_GPS, rounds):
+        if not isinstance(item, dict) or item.get("gp") != expected_gp:
+            return 0  # let the strict V117 calendar validator report the mismatch
+        has_air = "air_temp_c" in item
+        has_track = "track_temp_c" in item
+        if has_air != has_track:
+            raise ValueError(
+                f"V119 {expected_gp} must provide both air_temp_c and track_temp_c"
+            )
+        if has_air:
+            continue
+        reference = weather_by_gp[expected_gp]
+        item["air_temp_c"] = reference["air_temp_c"]
+        item["track_temp_c"] = reference["track_temp_c"]
+        item["weather_source"] = {
+            "provider": reference["source"],
+            "source_url": reference["source_url"],
+            "reference_year": reference["season_year"],
+            "session": reference["session"],
+            "sample_count": reference["sample_count"],
+            "aggregation": reference["aggregation"],
+        }
+        filled += 1
+    return filled
 
 
 def prepare_season_plans_v119(
@@ -19,6 +53,7 @@ def prepare_season_plans_v119(
     if not isinstance(payload, dict):
         raise ValueError("V119 requires a JSON object payload")
     prepared_payload = deepcopy(payload)
+    weather_auto_filled_round_count = _apply_v290_weather_defaults_v119(prepared_payload)
     driver_inputs = prepared_payload.get("drivers")
     if not isinstance(driver_inputs, list) or len(driver_inputs) != 18:
         raise ValueError("V119 requires the explicit 18-driver roster before fuel planning")
@@ -84,6 +119,8 @@ def prepare_season_plans_v119(
         "opponent_ai": opponent_ai_summary,
         "tyre_strategy": tyre_strategy_summary,
         "fuel_calculated_driver_count": len(missing_fuel_drivers),
+        "weather_auto_filled_round_count": weather_auto_filled_round_count,
+        "weather_source": "V290 verified 18-GP historical Race weather reference",
         "fuel_rule": "V40 Performance burn adjusted by V51 tactics, plus two reserve laps",
     }
 
@@ -122,6 +159,8 @@ def launch_season_v119(
         "opponent_ai": preparation["opponent_ai"],
         "tyre_strategy": preparation["tyre_strategy"],
         "fuel_calculated_driver_count": preparation["fuel_calculated_driver_count"],
+        "weather_auto_filled_round_count": preparation["weather_auto_filled_round_count"],
+        "weather_source": preparation["weather_source"],
         "fuel_rule": preparation["fuel_rule"],
         "message": "The 18 explicitly configured Grand Prix have been simulated and published.",
     }
