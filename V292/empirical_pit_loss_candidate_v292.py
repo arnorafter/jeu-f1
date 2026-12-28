@@ -15,6 +15,7 @@ from typing import Any
 SESSIONS_URL = "https://api.openf1.org/v1/sessions"
 PIT_URL = "https://api.openf1.org/v1/pit"
 LAPS_URL = "https://api.openf1.org/v1/laps"
+RACE_CONTROL_URL = "https://api.openf1.org/v1/race_control"
 GERMAN_LOCATIONS = {"Hockenheim": "Hockenheim", "Nürburgring": "Nürburg"}
 
 
@@ -45,13 +46,38 @@ def _number(value: Any) -> float | None:
     return value if math.isfinite(value) and value > 0 else None
 
 
-def analyse_pit_stop_v292(pit: dict[str, Any], laps: list[dict[str, Any]]) -> dict[str, Any] | None:
+def _neutralized_laps_v292(messages: list[dict[str, Any]]) -> set[int]:
+    """Conservatively mark laps around SC/VSC/red-flag race-control messages."""
+    marked: set[int] = set()
+    for row in messages:
+        if not isinstance(row, dict) or type(row.get("lap_number")) is not int:
+            continue
+        category = str(row.get("category") or "").casefold()
+        message = str(row.get("message") or "").casefold()
+        flag = str(row.get("flag") or "").casefold()
+        if category == "safetycar" or flag == "red" or any(
+            token in message for token in ("safety car", "virtual safety car", "vsc", "red flag")
+        ):
+            lap = row["lap_number"]
+            marked.update(range(max(1, lap - 2), lap + 3))
+    return marked
+
+
+def analyse_pit_stop_v292(
+    pit: dict[str, Any], laps: list[dict[str, Any]],
+    neutralized_laps: set[int] | None = None,
+) -> dict[str, Any] | None:
     """Return one paired in/out lap excess; None means evidence is incomplete."""
     driver = pit.get("driver_number")
     pit_lap = pit.get("lap_number")
     stop = _number(pit.get("stop_duration"))
     lane = _number(pit.get("lane_duration", pit.get("pit_duration")))
     if type(driver) is not int or type(pit_lap) is not int:
+        return None
+    neutralized_laps = neutralized_laps or set()
+    if any(n in neutralized_laps for n in (pit_lap - 1, pit_lap, pit_lap + 1, pit_lap + 2)):
+        return None
+    if stop is None or not 1.0 <= stop <= 8.0:
         return None
     by_lap = {
         row.get("lap_number"): row for row in laps
@@ -83,6 +109,11 @@ def analyse_pit_stop_v292(pit: dict[str, Any], laps: list[dict[str, Any]]) -> di
 
     pre_baseline, post_baseline = statistics.median(pre), statistics.median(post)
     paired_excess = (in_s - pre_baseline) + (out_s - post_baseline)
+    if in_s > pre_baseline * 1.35 or out_s > post_baseline * 1.35:
+        return None
+    net_candidate = paired_excess - stop
+    if not 0.0 < net_candidate < 40.0:
+        return None
     result = {
         "driver_number": driver,
         "pit_lap": pit_lap,
@@ -95,7 +126,7 @@ def analyse_pit_stop_v292(pit: dict[str, Any], laps: list[dict[str, Any]]) -> di
         "paired_excess_including_stationary_s": round(paired_excess, 3),
         "stop_duration_s": round(stop, 3) if stop is not None else None,
         "lane_duration_s": round(lane, 3) if lane is not None else None,
-        "net_pit_loss_candidate_s": round(paired_excess - stop, 3) if stop is not None else None,
+        "net_pit_loss_candidate_s": round(net_candidate, 3),
         "gross_excess_only_s": round(paired_excess, 3) if stop is None else None,
         "baseline_sample_counts": {"before": len(pre), "after": len(post)},
     }
@@ -116,12 +147,14 @@ def collect_pit_loss_candidates_v292(gp: str) -> dict[str, Any]:
         raise ValueError(f"V292 invalid Race session key for {gp} {year}")
     pits = _openf1_get_json_v290(requests, PIT_URL, {"session_key": session_key})
     laps = _openf1_get_json_v290(requests, LAPS_URL, {"session_key": session_key})
-    if not isinstance(pits, list) or not isinstance(laps, list):
+    race_control = _openf1_get_json_v290(requests, RACE_CONTROL_URL, {"session_key": session_key})
+    if not isinstance(pits, list) or not isinstance(laps, list) or not isinstance(race_control, list):
         raise ValueError(f"V292 invalid OpenF1 pit/laps payload for {gp} {year}")
+    neutralized = _neutralized_laps_v292(race_control)
     records = []
     for pit in pits:
         if isinstance(pit, dict):
-            item = analyse_pit_stop_v292(pit, laps)
+            item = analyse_pit_stop_v292(pit, laps, neutralized)
             if item is not None:
                 records.append(item)
     net = [r["net_pit_loss_candidate_s"] for r in records if r["net_pit_loss_candidate_s"] is not None]
@@ -129,6 +162,7 @@ def collect_pit_loss_candidates_v292(gp: str) -> dict[str, Any]:
     return {
         "gp": gp, "season_year": year, "session_key": session_key,
         "pit_event_count": len(pits), "paired_event_count": len(records),
+        "neutralized_lap_count": len(neutralized),
         "net_candidate_event_count": len(net), "gross_only_event_count": len(gross),
         "median_net_pit_loss_candidate_s": round(statistics.median(net), 3) if net else None,
         "median_gross_excess_only_s": round(statistics.median(gross), 3) if gross else None,
@@ -137,13 +171,14 @@ def collect_pit_loss_candidates_v292(gp: str) -> dict[str, Any]:
         "records": records,
         "source": "OpenF1 race pit and laps endpoints",
         "source_url": "https://openf1.org/docs/",
-        "method": "paired inlap/outlap excess vs same-driver adjacent clean-lap medians; subtract measured stop_duration when available",
+        "method": "paired inlap/outlap excess vs same-driver adjacent clean-lap medians; subtract measured stop_duration; reject neutralized windows, stops outside 1-8s, implausible lap multipliers and net candidates outside 0-40s",
         "status": "exploratory_not_approved_calibration",
         "limitations": [
             "pace, tyre age/compound, traffic, weather and race-control effects can bias adjacent-lap baselines",
             "pit-lap association assumes pit lap n is in-lap and n+1 is the out-lap; out-lap flag is required",
             "Hockenheim 2019 and Nürburgring 2020 have no OpenF1 stop_duration; only gross excess is reported",
             "no candidate is bound to V91 pit_lane_loss_s",
+            "filters improve comparability but do not remove all traffic, compound, fuel and weather confounding",
         ],
     }
 
