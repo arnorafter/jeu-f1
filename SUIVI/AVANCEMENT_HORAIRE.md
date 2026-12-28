@@ -4559,3 +4559,17 @@ Régression générale V86 terminée : **570 tests réussis, 1 ignoré et 17 sou
 - Étape suivante : exécuter une matrice reproductible 18 pilotes × 18 circuits pour mesurer la distribution V2, les écarts entre pilotes et la cohérence de l'équilibre saisonnier avant raccordement à la boucle de course. Ne pas injecter silencieusement le coefficient dans V101/V132/V261 avant cette validation de distribution.
 - Travail de cette exécution : récupération des notes, formalisation V2 et tests du calcul pilote. Blocs non travaillés : intégration production chrono pilote, politique incidents/Safety Car, finalisation des autres entrées de course.
 - Aucun changement des règles sportives, coefficients voiture, pneus, calendrier, réglages ou qualifications. Q1/Q2 uniquement ; aucune Q3. Aucune fusion, aucun déploiement, aucune dépense ni activation de facturation.
+
+
+### V305 — audit de couverture de la matrice V2 18 × 18 — 28 décembre 2026
+
+- Reprise des sources techniques historiques V174 (expositions télémétriques) et V178 (validation qualité sur 7 circuits). Le contrôle V305 rapproche les 11 circuits V174 du calendrier officiel V114 sans fabriquer les lignes absentes.
+- Couverture réelle V174 : 11/18 circuits. Les 7 circuits sans ligne d'exposition restent explicitement manquants : Mexique, Brésil, Australie, Hockenheim, Nürburgring, Zandvoort et Chine.
+- Les pilotes télémétriques 2024 restent des instruments de mesure ; aucune donnée pilote 2024 n'est utilisée pour les 18 profils du jeu.
+- V174 signale une couverture télémétrique médiane de 84,59 %, Bahreïn météo non vérifiée et Spa mixte/non filtrable. Le détecteur AP actif mesure 13,5 événements contre 75,25 opportunités de sortie de virage lent sur les 11 circuits (capture ≈17,9 %), insuffisant pour une exposition stable.
+- V178 couvre 7 circuits / 42 tours mais garde les définitions d'accélération comme candidates et la normalisation diagnostic uniquement. Cette validation ne comble pas les 7 lignes manquantes V174 et ne prouve pas une conversion en secondes.
+- V305 ajoute un audit reproductible de correspondance, couverture, météo et blocage AP. Aucun delta en secondes n'est calculé ; aucun coefficient V2 n'est modifié ; aucune donnée manquante n'est imputée.
+- Conclusion : reproduction des moyennes historiques et du spread 0,199 s/GP toujours bloquée par la couverture 11/18, le détecteur AP et l'absence de preuve de la relation événements/volumes → secondes. V2 reste la base de travail sélectionnée ; V1 n'est pas réintroduite.
+- Tests V305 intégrés aux workflows ciblé V295/V296 et régression V86. CI déclenchée par le HEAD final ; attendre les résultats avant de déclarer vert.
+- Travail de cette exécution : cartographie des expositions réelles, audit des manques et garde-fous de non-imputation. Blocs non travaillés : intégration production chrono pilote, incidents/Safety Car, finalisation des entrées pit lane.
+- Aucun changement des règles sportives, des paramètres voiture, des pneus, du calendrier, des réglages ou des qualifications. Q1/Q2 uniquement ; aucune Q3. Aucune fusion, aucun déploiement, aucune dépense ni activation de facturation.
