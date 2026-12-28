@@ -40,7 +40,8 @@ _OPENF1_LOCATIONS = {
 }
 OPENF1_WEATHER_URL = "https://api.openf1.org/v1/weather"
 OPENF1_SESSIONS_URL = "https://api.openf1.org/v1/sessions"
-FASTF1_WEATHER_DOC = "https://docs.fastf1.dev/api_reference/weather_data.html"\n_OPENF1_SESSION_CACHE: dict[int, list[dict[str, Any]]] = {}
+FASTF1_WEATHER_DOC = "https://docs.fastf1.dev/api_reference/weather_data.html"
+_OPENF1_SESSION_CACHE: dict[int, list[dict[str, Any]]] = {}
 
 def validate_weather_samples_v290(
     samples: list[dict[str, Any]], gp: str, season_year: int,
