@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 from fixtures_v117 import synthetic_complete_input
-from V119.f1_season_launcher_v119 import launch_season_v119
+from V119.f1_season_launcher_v119 import launch_season_v119, prepare_season_plans_v119
 
 class V119SeasonLauncherTests(unittest.TestCase):
     def test_runs_and_publishes_all_18_explicitly_configured_grands_prix(self):
@@ -233,6 +233,9 @@ class V119SeasonLauncherTests(unittest.TestCase):
     def test_auto_resolve_payload_flag_uses_gp_and_reference_year_providers(self):
         payload = synthetic_complete_input()
         payload["openf1_auto_resolve"] = True
+        payload["rounds"][0].pop("air_temp_c")
+        payload["rounds"][0].pop("track_temp_c")
+        payload["rounds"][0].pop("pit_lane_loss_s")
         payload["rounds"][0]["openf1_reference_year"] = 2024
         calls = {"weather": [], "pit": []}
         def weather_provider(target):
