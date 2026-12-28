@@ -3718,3 +3718,11 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Tests ajoutés : 4 tests V274 (défauts, non-mutation, conservation des valeurs explicites, payloads malformés) et assertions V264 mises à jour. Workflow V225 étendu aux suites V274 et V264, avec filtres PR et push.
 - À ce stade, tests non encore exécutés : ils doivent être confirmés par GitHub Actions sur la PR. Aucun résultat CI n'est anticipé ou revendiqué. Aucun déploiement Render, aucune dépense et aucune modification de facturation.
 - Les 18 GP, les 18 pilotes, les coefficients, les règles sportives et les versions historiques sont conservés. Qualifications Q1/Q2 uniquement ; aucun Q3.
+
+
+## Correction V274 — assertion historique alignée et contrôle HTTP ajouté — 28 décembre 2026
+
+- Le premier run V86 sur le commit intermédiaire `5a8cd62d8776607ac661739593096ce36a7d777b` a détecté une assertion V111 qui attendait encore 198 occurrences non résolues après la réduction réelle à 162. Le défaut était dans le test de manifeste, pas dans le calcul V264.
+- Correction du test V111 : attente 162 ; ajout d'un test HTTP de bout en bout qui retire les deux champs déjà couverts des 18 pilotes et vérifie que V111/V274 transmet les valeurs V91 existantes à V117 sans démarrer la simulation.
+- Raccordement complémentaire de V274 à la route `/api/new-game/validate-dynamic-season-inputs`, qui appelle elle aussi le constructeur V117 via V128.
+- Les suites ciblées V225/V227/V223/V160, V274 (4 tests) et V264 (5 tests) ont réussi sur le commit `2f7b454cd8fddd93f583913c95b92a38df9e845b` (workflow 52274846753). Les workflows V235/V236 ont également réussi. Le V86 du commit final est en cours ; ne pas fusionner avant sa conclusion.
