@@ -3737,3 +3737,10 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - La sauvegarde ne lance pas de simulation. Le lancement réel reste fail-closed tant que le payload V117 complet et les 54 fiches de réglages ne sont pas valides. Aucun coefficient, optimum, note, chrono, pneu, calendrier ou règle Q1/Q2 n'est modifié ; aucune Q3.
 - Tests locaux non exécutés via le connecteur GitHub. Attendre la conclusion GitHub Actions V86 après les commits de code et de test ; aucun succès n'est revendiqué à ce stade. Aucun merge, déploiement, paiement ou changement de facturation.
 - Progression globale non augmentée : la saisie explicite est désormais présente, mais le parcours Nouvelle partie → payload V117/V119 → saison jouable n'est pas encore validé de bout en bout.
+
+
+### Complément de validation UI — 28 décembre 2026
+
+- Assertion du test V111 ajustée pour reconnaître les identifiants générés dynamiquement des huit champs. Commit : `7521e261a464f9d631a5c9875cf328cadfe3af35`.
+- Contrôle ergonomique complémentaire : l'action « Effacer le brouillon » réinitialise également l'éditeur et les sélecteurs pilote, sans recréer un brouillon vide. Commit : `87bac557e3d503297fc43af7ce2478a478eb9fa5`.
+- GitHub Actions déclenché sur la tête courante : V86 run `52244179289`, V235 run `52244179240`, V236 run `52244179220`. Tous trois sont en cours au relevé ; aucun succès n'est revendiqué.
