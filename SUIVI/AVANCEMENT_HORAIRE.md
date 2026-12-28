@@ -3707,3 +3707,10 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Tests ajoutés/renforcés : V275 (18 GP, grilles de 18 voitures, validations), V117 (absence de dépendance à un chrono pilote et passage V92/V120 sans double correction), V261 (application réelle de V92/V120 sur une course Hockenheim), V264 (manifeste avec chrono neutre disponible). Le workflow V86 inclut le test V275 et ses chemins.
 - Branche : `feature/v275-circuit-chrono-binding-20261228`. Régression GitHub Actions déclenchée par la PR à vérifier avant toute déclaration de succès. Aucun merge ni déploiement n'est revendiqué.
 - Progression globale conservée à **76 %**, delta **+0 pt** jusqu'à la preuve CI et à la clôture des critères de progression. Aucune règle sportive, pondération ou calibration validée n'a été modifiée.
+
+### Publication V275 — 28 décembre 2026
+
+- PR brouillon [#171](https://github.com/arnorafter/jeu-f1/pull/171) ouverte vers `main`, branche en avance de 15 commits et sans retard au contrôle initial. Tête documentaire au moment de l'ouverture : `19d150fb4754b45ae3f06af2271083bfd07539e2`.
+- GitHub Actions V86 run [52242982502](https://github.com/arnorafter/jeu-f1/actions/runs/52242982502) : déclenché sur l'événement pull_request, statut **in_progress** au dernier contrôle. Installation du runner en cours ; l'étape pytest n'avait pas encore démarré.
+- PR #171 est ouverte, non fusionnée ; aucune publication Render. Attendre la conclusion V86 avant de qualifier les tests de réussis.
+- Les PR #168, #169 et #170 restent distinctes et non fusionnées.
