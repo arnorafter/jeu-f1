@@ -4262,3 +4262,19 @@ Le workflow dédié [V284/V285 — run 52306247397](https://github.com/arnorafte
 - Régression complète V86 sur le même commit : [run 52326119314](https://github.com/arnorafter/jeu-f1/actions/runs/52326119314), **572 tests réussis, 1 ignoré, 25 sous-tests réussis**, audit GPS V198 et artefact publiés.
 - Le code de la boucle V289 reste testé sur b0a99a9 ; e00e3f65011903453d355d5e5fcc0b503324afa3 ajoute le texte UI et passe les deux workflows.
 - La PR #165 reste ouverte en brouillon et en conflit GitHub. Pas de merge, rebase ou déploiement.
+
+
+## V291 — transit pit lane séparé du changement pneus — 28 décembre 2026 — 16:34 (Europe/Paris)
+
+**Nouvelle livraison :**
+- V291 lit les durées OpenF1 d'une session Race explicitement choisie et calcule `median(lane_duration - stop_duration)`.
+- Ce choix respecte la structure V91 : la composante de transit est ajoutée au temps de changement de pneus calculé par le moteur. L'immobilisation est donc retirée de la mesure source ; aucun double comptage. Le résultat est explicitement documenté comme transit, pas comme perte nette par rapport à rester en piste.
+- V119 raccorde les deux fournisseurs V290 (météo) et V291 (pit lane) à la préparation des plans. Les valeurs explicites existantes restent prioritaires.
+- Le manifeste V264 affiche maintenant les sources et les conditions réelles de ces champs ; les 54 restent comptés comme bloquants tant que les clés/sources des 18 GP ne sont pas intégrées.
+
+**CI :**
+- V290/V291 isolée [run 52326484528](https://github.com/arnorafter/jeu-f1/actions/runs/52326484528) : **12 tests réussis, 8 sous-tests réussis**.
+- Régression V86 après intégration V291 [run 52326806480](https://github.com/arnorafter/jeu-f1/actions/runs/52326806480) : **579 tests réussis, 1 ignoré, 25 sous-tests réussis**.
+- La vérification V264/V284 est également verte [run 52326806430](https://github.com/arnorafter/jeu-f1/actions/runs/52326806430).
+
+**Cumul global conservé : 76 % · delta : +0 point.** La porte de lancement reste fermée : les sessions ne sont pas sélectionnées automatiquement, Hockenheim et Nürburgring ne sont pas présents dans l'archive OpenF1 publique 2024, et la disponibilité d'un `stop_duration` exploitable doit être confirmée pour chaque session. **54 champs bloquants**, aucune simulation débloquée.
