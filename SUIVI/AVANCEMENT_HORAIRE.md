@@ -3695,3 +3695,15 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Les workflows post-fusion main sont déclenchés sur le commit de merge : V86 run `52165603663`, V235 run `52165603668`, V236 run `52165603609`. Ils étaient queued/in progress au moment du relevé ; leur succès post-fusion n'est pas encore revendiqué.
 - La branche de référence `main` pointe sur le commit de fusion V273. Aucun déploiement Render n'est revendiqué dans cette livraison.
 - Progression globale inchangée à **76 %**, delta **+0 pt** : une capacité technique de graine manquante est intégrée, mais les autres entrées V117 bloquent toujours le lancement réel.
+
+
+## Relevé — 28 décembre 2026 — garde-fou de type du payload V119
+
+- Reprise depuis `main` au SHA `b4e3e0d61b21e15f3ce459d62f4f9628f7d4b431` ; branche additive `fix/v119-reject-non-object-payload-20261228` créée depuis cette tête.
+- Constat : `launch_season_v119` appelait `.get` sans garde de type. Les payloads non objets provoquaient une exception indirecte.
+- Correction additive : V119 exige maintenant un objet `dict` avant tout accès au payload et avant toute publication. Les entrées non conformes lèvent `ValueError` explicitement.
+- Test ajouté : `None`, liste, chaîne et entier sont rejetés ; aucun fichier de saison n'est créé.
+- Commits code `7bbc027d0f0d5784847b2aa9df57c14bd8be2b7a`, test `6718b4c57c291737fc6015b4429875d0224218c6`.
+- CI V86 à contrôler sur la tête finale ; aucun test vert n'est revendiqué avant la conclusion GitHub Actions.
+- Aucun champ sportif ou donnée historique modifié. Q1/Q2 uniquement ; EL1/EL2/EL3 ; 18 GP dont Hockenheim et Nürburgring. Aucun déploiement ni dépense.
+- Avancement global inchangé : 76 %, delta +0 pt.
