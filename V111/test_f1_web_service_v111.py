@@ -179,7 +179,7 @@ class V111WebServiceTests(unittest.TestCase):
             method="POST",
         )
         with patch(
-            "V118.f1_new_game_readiness_v118.build_new_game_readiness_v118",
+            "V302.readiness_overlay_v302.build_new_game_readiness_v302",
             return_value={
                 "ready_for_simulation": False,
                 "missing_categories": [],
@@ -220,7 +220,7 @@ class V111WebServiceTests(unittest.TestCase):
             method="POST",
         )
         with patch(
-            "V118.f1_new_game_readiness_v118.build_new_game_readiness_v118",
+            "V302.readiness_overlay_v302.build_new_game_readiness_v302",
             return_value={"ready_for_simulation": True, "missing_categories": [], "partial_categories": []},
         ), patch(
             "V301.rain_season_launch_v301.launch_rain_season_v301",
@@ -538,7 +538,7 @@ class V111WebServiceTests(unittest.TestCase):
         for payload in (None, [], "season"):
             with self.subTest(payload=payload):
                 request = Request(self.base + "/api/new-game/run-season", data=json.dumps(payload).encode(), headers={"Content-Type": "application/json"}, method="POST")
-                with patch("V118.f1_new_game_readiness_v118.build_new_game_readiness_v118") as readiness:
+                with patch("V302.readiness_overlay_v302.build_new_game_readiness_v302") as readiness:
                     with self.assertRaises(HTTPError) as caught:
                         urlopen(request)
                 self.assertEqual(caught.exception.code, 400)
@@ -549,7 +549,7 @@ class V111WebServiceTests(unittest.TestCase):
     def test_run_season_endpoint_executes_only_after_readiness_gate_opens(self):
         payload = synthetic_complete_input()
         ready = {"ready_for_simulation": True, "missing_categories": [], "partial_categories": [], "message": "ready"}
-        with patch("V118.f1_new_game_readiness_v118.build_new_game_readiness_v118", return_value=ready):
+        with patch("V302.readiness_overlay_v302.build_new_game_readiness_v302", return_value=ready):
             request = Request(self.base + "/api/new-game/run-season", data=json.dumps(payload).encode(), headers={"Content-Type": "application/json"}, method="POST")
             with urlopen(request) as response:
                 result = json.load(response)
@@ -565,7 +565,7 @@ class V111WebServiceTests(unittest.TestCase):
         self.file.write_text('{"previous_season":true}', encoding="utf-8")
         payload = synthetic_complete_input()
         ready = {"ready_for_simulation": True, "missing_categories": [], "partial_categories": [], "message": "ready"}
-        with patch("V118.f1_new_game_readiness_v118.build_new_game_readiness_v118", return_value=ready):
+        with patch("V302.readiness_overlay_v302.build_new_game_readiness_v302", return_value=ready):
             request = Request(self.base + "/api/new-game/run-season", data=json.dumps(payload).encode(), headers={"Content-Type": "application/json"}, method="POST")
             with self.assertRaises(HTTPError) as caught:
                 urlopen(request)
