@@ -1902,3 +1902,14 @@ Le run 52325269492 a révélé une erreur du test mocké : la session FastF1 fac
 ## Validation V290 — 28 décembre 2026
 
 Le workflow dédié V290 [run 52325477397](https://github.com/arnorafter/jeu-f1/actions/runs/52325477397) est terminé success : 5 tests réussis en 0,99 s sur le commit b49ecf739cba07f78f8e3bf9aff428a330ad81b4. Les tests sont unitaires avec session FastF1 simulée ; ils ne prouvent pas encore la disponibilité réseau des 18 sessions. La régression V86 [run 52325477246](https://github.com/arnorafter/jeu-f1/actions/runs/52325477246) reste en cours au relevé. Le compteur V264 reste à 54 jusqu'à extraction réelle et intégration des 18 températures air + 18 températures piste ; les 18 pertes pit lane restent séparément bloquantes.
+
+
+## V290-B — extraction réseau et artefact vérifiable — 28 décembre 2026
+
+La régression globale V86 [run 52325477246](https://github.com/arnorafter/jeu-f1/actions/runs/52325477246) est désormais **success**. La CI V290 [run 52325477397](https://github.com/arnorafter/jeu-f1/actions/runs/52325477397) a validé 5 tests unitaires mockés.
+
+Pour dépasser cette validation simulée, V290/collect_real_race_weather_v290.py tente séparément chacune des 18 sessions de course et écrit artifacts/v290_race_weather_collection.json. Le rapport inclut les succès, erreurs par GP, année, nombre d'échantillons, source et état de complétude. Le workflow téléverse cet artefact même si une extraction partielle échoue.
+
+Commits : script 9dc9686900eb8a6b47450270151d10ae6ff0e300 ; workflow b0be92d6bb50188e6e63805441d878497d0d658a. Attendre la conclusion du run déclenché par ces changements et examiner l'artefact avant toute intégration. Le décompte V264 reste à 54 jusqu'à validation effective et raccordement des 36 champs météo. Les 18 durées pit lane restent bloquantes et ne doivent pas être confondues avec les durées d'immobilisation.
+
+Ne pas fusionner/rebaser la PR #173, ne pas déployer, ne pas activer de facturation. Aucune modification des règles gelées ; 18 GP, qualifications Q1/Q2, jamais Q3.
