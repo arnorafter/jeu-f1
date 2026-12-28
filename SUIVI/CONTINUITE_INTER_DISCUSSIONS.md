@@ -1966,3 +1966,8 @@ La matrice V310 est une matrice circuit × six caractéristiques ; elle ne suffi
 Le calcul candidat V311 sur les coefficients V2 actuels donne Jenson Button −4,322210 s, Kimi Antonelli +3,330188 s, spread cumulé 7,652398 s. Il ne reproduit pas l'ancien résultat 0,199 s/GP. Le classeur Optimisation_coefficients_v2_18_pilotes_18_circuits.xlsx n'a pas été retrouvé dans la Library ni dans le dépôt. Le résultat 0,199 provenait d'une optimisation de moyennes saisonnières avec contrainte de somme 0,009, contraire à la consigne utilisateur ultérieure ; il reste un repère historique non validé. V3 (VL=0,001 etc.) était une proposition de l'assistant, pas une validation utilisateur.
 
 V311 est un diagnostic et ne change ni les coefficients V2, ni le moteur, ni les règles sportives. Attendre la CI du commit V311 avant de déclarer ce diagnostic reproductible. PR #183 reste brouillon/non fusionnée.
+
+
+### Correction de statut V311 — CI confirmée le 28 décembre 2026
+
+V86 run 52400285428 sur le commit 99db397960a0f3dfbbb70631a7faa001ae96b3a4 : succès, 621 passed, 1 skipped, 51 subtests passed. V311 ne vérifie plus une somme cible des coefficients ; il exige seulement les six traits. Les coefficients V2 courants ne sont pas modifiés. Tête documentaire actuelle : af46bec354de7f8f692881a27e5938043a03dc16. PR #183 ouverte en brouillon, non fusionnée.
