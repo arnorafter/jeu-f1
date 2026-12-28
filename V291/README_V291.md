@@ -76,3 +76,7 @@ La nouvelle collecte [run 52336979821](https://github.com/arnorafter/jeu-f1/acti
 - Nürburgring 2020 : médiane FIA de 33 durées DURATION = 22.700 s.
 
 Les 18 GP disposent donc d'une durée totale de passage documentée ; seuls 16 ont une séparation transit / immobilisation. Le référentiel V291 distingue explicitement les statuts transit_available et total_only. Le compteur V264 reste à 18, car une durée totale ou un transit absolu ne constitue pas automatiquement une perte nette validée pour le contrat V91.
+
+## Artefact de référence actualisé
+
+Le jeu de données versionné est désormais rattaché à l'exécution [52337208323](https://github.com/arnorafter/jeu-f1/actions/runs/52337208323), success : artefact 18068081246, SHA-256 d3fbc7d4b8720d7a07a398fd11fc25686559c035b098d6bc32c15cf3d63259a5. Rapport contrôlé : 18/18 durées totales, 16/18 transits séparés, 2/18 durées totales seules. Les 18 valeurs restent des observations brutes et ne remplissent pas V264 pit_lane_loss_s.
