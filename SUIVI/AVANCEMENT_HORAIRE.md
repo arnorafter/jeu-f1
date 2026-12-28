@@ -4581,3 +4581,16 @@ Régression générale V86 terminée : **570 tests réussis, 1 ignoré et 17 sou
 - CI V295/V296 sur le commit `4226a7210c4ea1fadc8b32440030b66836671091` : **success** (run 52386638104). La suite a exécuté les tests V302, V303, V304 et V305 ainsi que les tests V118/V295–V301/V261/V290/V111.
 - Régression V86 : run 52386681162 sur HEAD `841cf69d153234426a9ada2b9a015d95e2c5311a` toujours en cours au relevé ; le run antérieur 52386638236 sur le commit précédent est également en cours. Aucun succès global annoncé.
 - La PR #183 reste ouverte en brouillon, non fusionnée. Aucun déploiement, aucune dépense ni activation de facturation.
+
+
+### V306 — récupération du support géométrique complet des 18 GP — 28 décembre 2026, 22h37 Europe/Paris
+
+- Source Library retrouvée et matérialisée : `Calcul_geometrie_portions_18_circuits_v1.xlsx`. Son SHA-256 calculé (`91e1d41b22943d239a314f926a954841c601616e7dce7cc2e75670fe4d0d969e`) correspond exactement au hash de géométrie déclaré par V178. Les feuilles `Synthèse 18 circuits` et `Portions successives` contiennent les 18 GP du calendrier officiel.
+- Extraction reproductible archivée dans `V306/geometry_support_v306.json` : 18/18 circuits, 1 455 portions géométriques, longueurs et portions par catégorie, drapeaux géométriques de freinage/traction. Écart absolu maximal de longueur : 0,393 %.
+- Distinction conservée : ce fichier est une géométrie classifiée, pas une télémétrie de comportement. Les zones de freinage estimées (160 m avant un rayon inférieur à 100 m) et les drapeaux traction ne sont pas des événements mesurés par tour. Ils ne peuvent pas être substitués aux expositions V174 ni aux définitions candidates V178.
+- V306 ajoute un crosswalk fail-closed avec le calendrier V114 et contrôle que la géométrie ne ferme pas artificiellement le manque de télémétrie : V174 reste à 11/18, avec les sept circuits absents inchangés. Aucun nombre d'événements, delta en secondes ou coefficient n'est inféré.
+- Tests V306 ajoutés : couverture exacte 18 GP, tolérance géométrique, maintien du statut télémétrie 11/18, refus des doublons et des circuits inconnus. Le workflow V86 inclut V306 dans ses filtres, son PYTHONPATH et sa suite de tests.
+- Commit workflow V86 : `89532a6d0611261305480c83464ff96665920ca8`. Run GitHub Actions `52391573209` : **queued** au relevé ; aucun test V306 ni succès de régression globale n'est encore revendiqué. CI ciblée V295/V296 sur le commit précédent `cc38e8d` : success (run `52386905208`).
+- État : V2 demeure la base de travail sélectionnée ; V1 n'est pas réintroduite. La reproduction des moyennes historiques et du spread 0,199 s/GP reste bloquée par les sept expositions télémétriques absentes, la définition AP et la conversion exposition → secondes non retrouvée. Aucun raccordement de V2 au moteur de course.
+- Travail de cette exécution : récupération, empreinte et extraction de la source géométrique 18 GP ; audit V306, tests et CI. Blocs non travaillés : intégration production chrono pilote, incidents/Safety Car, finalisation des entrées pit lane.
+- PR #183 maintenue ouverte en brouillon, non fusionnée. Aucun rebase, déploiement, changement de règle sportive, coefficient, calendrier, pneu ou réglage. Qualifications Q1/Q2 uniquement, aucune Q3. Aucune dépense ni activation de facturation.
