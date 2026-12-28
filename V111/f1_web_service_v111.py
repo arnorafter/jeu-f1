@@ -164,14 +164,14 @@ class F1Handler(SimpleHTTPRequestHandler):
             except (UnicodeDecodeError, json.JSONDecodeError, TypeError, ValueError) as error:
                 return self._json(400, {"error": "invalid_race_request", "message": str(error)})
             return self._json(200, result)
-        if path not in ("/api/new-game/seeds", "/api/new-game/validate", "/api/new-game/validate-engine-inputs", "/api/new-game/validate-dynamic-season-inputs", "/api/new-game/free-practice/plan", "/api/new-game/ai-practice/plan", "/api/new-game/tyre-window", "/api/new-game/validate-tyre-strategies", "/api/new-game/run-season"):
+        if path not in ("/api/new-game/seeds", "/api/new-game/validate", "/api/new-game/validate-engine-inputs", "/api/new-game/validate-dynamic-season-inputs", "/api/new-game/free-practice/plan", "/api/new-game/ai-practice/plan", "/api/new-game/tyre-window", "/api/new-game/validate-tyre-strategies", "/api/new-game/run-season", "/api/new-game/run-rain-season"):
             return self._json(404, {"error": "not_found"})
         try:
             length = int(self.headers.get("Content-Length", "0"))
             if length <= 0 or length > 65536:
                 return self._json(413, {"error": "invalid_request_size"})
             payload = json.loads(self.rfile.read(length).decode("utf-8"))
-            if path == "/api/new-game/run-season" and not isinstance(payload, dict):
+            if path in ("/api/new-game/run-season", "/api/new-game/run-rain-season") and not isinstance(payload, dict):
                 raise ValueError("Season launch requires a JSON object payload")
             if path == "/api/new-game/seeds":
                 from V273.f1_season_seed_generator_v273 import generate_season_seeds_v273
@@ -304,15 +304,41 @@ class F1Handler(SimpleHTTPRequestHandler):
                         tyre_provider,
                         seed=payload.get("opponent_tyre_strategy_seed", payload.get("opponent_ai_seed", 20261228)),
                     )
-                launched = launch_season_v119(
-                    payload, SEASON_FILE,
-                    opponent_tyre_strategy_provider=tyre_provider,
-                    plan_adjuster=plan_adjuster,
-                )
-                result = {key: launched[key] for key in (
-                    "status", "simulation_started", "completed_grands_prix",
-                    "driver_count", "grand_prix_order", "opponent_ai", "tyre_strategy", "message"
-                )}
+                if path == "/api/new-game/run-rain-season":
+                    from V301.rain_season_launch_v301 import launch_rain_season_v301
+                    if "rain_intensity" not in payload:
+                        raise ValueError("Rain-enabled launch requires an explicit rain_intensity from 0 to 1")
+                    launched_rain = launch_rain_season_v301(
+                        payload, SEASON_FILE,
+                        rain_intensity=payload.get("rain_intensity"),
+                        rain_override=payload.get("rain_override"),
+                        opponent_tyre_strategy_provider=tyre_provider,
+                        plan_adjuster=plan_adjuster,
+                    )
+                    result = {
+                        "status": "completed",
+                        "simulation_started": True,
+                        "completed_grands_prix": launched_rain.published.season.completed_grands_prix,
+                        "driver_count": len(launched_rain.published.season.championship.drivers),
+                        "grand_prix_order": list(launched_rain.published.season.grand_prix_order),
+                        "dashboard_file": str(launched_rain.published.dashboard_path),
+                        "weather_integration": launched_rain.published.dashboard["weather_integration"],
+                        "rain_intensity": launched_rain.rain_intensity,
+                        "rain_override": launched_rain.rain_override,
+                        "opponent_ai": launched_rain.preparation["opponent_ai"],
+                        "tyre_strategy": launched_rain.preparation["tyre_strategy"],
+                        "message": "The V119-prepared 18-GP rainy season has been simulated and published.",
+                    }
+                else:
+                    launched = launch_season_v119(
+                        payload, SEASON_FILE,
+                        opponent_tyre_strategy_provider=tyre_provider,
+                        plan_adjuster=plan_adjuster,
+                    )
+                    result = {key: launched[key] for key in (
+                        "status", "simulation_started", "completed_grands_prix",
+                        "driver_count", "grand_prix_order", "opponent_ai", "tyre_strategy", "message"
+                    )}
                 if difficulty_report is not None:
                     result["opponent_ai_difficulty"] = difficulty_report
                 if adaptation_reports is not None:
