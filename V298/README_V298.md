@@ -15,3 +15,8 @@ V298 est un raccordement d'observation et d'interface. Il ne transmet pas d'inte
 ## Tests
 
 `python -m pytest -q V298/test_live_race_weather_v298.py V261/test_live_race_session_v261.py`
+
+
+## Correction d'architecture V299 — 28 décembre 2026
+
+Le pont V299 a démontré par tests que V101 peut recevoir la sous-classe `RainEnabledRaceConfigV294` sans modifier la boucle V101 : la validation polymorphique passe par le garde-fou V294 et la boucle V101 transmet déjà `rain_by_lap` à V40 à chaque tour. La limite n'est donc pas une incompatibilité de moteur. La véritable condition restante est la fourniture d'une intensité explicite approuvée ; aucune conversion de `track_wetness` n'est supposée. V298 reste une couche d'observation seule dans V261 tant que cette politique n'est pas approuvée.
