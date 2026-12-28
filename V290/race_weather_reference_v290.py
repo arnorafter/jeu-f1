@@ -61,7 +61,7 @@ def load_race_weather_v290(gp: str) -> dict[str, Any]:
     except ImportError as exc:
         raise RuntimeError("V290 requires the fastf1 package") from exc
     session = fastf1.get_session(year, _EVENT_NAMES[gp], "R")
-    session.load(telemetry=False, laps=True, weather=True)
+    session.load(telemetry=False, laps=False, weather=True, messages=False)
     weather = getattr(session, "weather_data", None)
     if weather is None or weather.empty:
         raise ValueError(f"V290 race weather unavailable for {gp} {year}")
