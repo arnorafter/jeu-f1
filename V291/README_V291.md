@@ -53,3 +53,17 @@ Le workflow [V291 run 52336275140](https://github.com/arnorafter/jeu-f1/actions/
 Pour les 16 éditions 2025/2026, le jeu de données versionné V291/pit_lane_transit_reference_v291.json conserve la médiane de lane_duration - stop_duration, avec le nombre d'arrêts observés. Les deux références allemandes restent sans transit isolé : OpenF1 ne fournit stop_duration qu'à partir du GP des États-Unis 2024. Les valeurs 2019/2020 ne sont pas remplacées par une estimation.
 
 Ce jeu de données expose exclusivement pit_lane_transit_s. Cette mesure retire le temps d'immobilisation, mais reste un temps de transit absolu ; elle n'est pas la perte nette par rapport à un tour effectué sur la piste. Elle n'est donc jamais copiée dans V264 pit_lane_loss_s et ne modifie pas le contrat V91. Les 18 champs pit_lane_loss_s restent bloquants jusqu'à validation d'une formule de perte nette et d'une couverture des deux GP allemands.
+
+## Complément historique FIA pour les deux GP allemands — 28 décembre 2026
+
+Les rapports officiels FIA contiennent un champ DURATION par arrêt, mais pas de stop_duration séparé :
+- Hockenheim 2019 : médiane des 73 durées FIA = 21.106 s. PDF : https://www.fia.com/sites/default/files/2019_11_ger_f1_r0_timing_racepitstopsummary_v01.pdf
+- Nürburgring / Eifel 2020 : médiane des 33 durées FIA = 22.700 s. PDF : https://www.fia.com/sites/default/files/2020_11_ger_f1_r0_timing_racepitstopsummary_v01.pdf
+
+La méthodologie publique des données de pit stop décrit ces durées officielles comme le temps total de l'entrée à la sortie de la voie, incluant la période stationnaire. La séparation du temps stationnaire n'est pas présente dans ces deux rapports. Source méthodologique : https://tracinginsights.com/stats/races/2020/11/eifel
+
+Le référentiel distingue donc maintenant :
+- 16 GP avec lane_duration, stop_duration et transit = lane_duration - stop_duration via OpenF1 ;
+- Hockenheim et Nürburgring avec durée totale FIA uniquement, sans transit isolé.
+
+Cela donne une durée totale de passage documentée pour les 18 GP, mais seulement 16 transits isolés. Aucune de ces mesures n'est automatiquement la perte nette du moteur. Les 18 champs V264 pit_lane_loss_s restent non résolus.
