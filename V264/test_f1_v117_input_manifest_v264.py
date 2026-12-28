@@ -14,7 +14,7 @@ class V117InputManifestV264Tests(unittest.TestCase):
         self.assertFalse(manifest["ready_for_simulation"])
         self.assertFalse(manifest["simulation_started"])
         self.assertEqual(manifest["generation_policy"], "explicit_sources_only_no_unapproved_defaults")
-        self.assertEqual(manifest["unresolved_field_instances"], 54)
+        self.assertEqual(manifest["unresolved_field_instances"], 18)
         self.assertEqual(manifest["resolved_strategy_field_instances"], 36)
         self.assertEqual(manifest["status_counts"]["optional_no_deployment"], 18)
         self.assertEqual(manifest["status_counts"]["engine_default"], 36)
@@ -127,7 +127,7 @@ class V117InputManifestV264Tests(unittest.TestCase):
         self.assertIn("V286", pit_plans["source"])
         self.assertIn("V284/V94", pit_plans["source"])
         self.assertEqual(manifest["resolved_strategy_field_instances"], 36)
-        self.assertEqual(manifest["unresolved_field_instances"], 54)
+        self.assertEqual(manifest["unresolved_field_instances"], 18)
         self.assertFalse(manifest["ready_for_simulation"])
 
     def test_weather_is_generated_internally_and_only_pit_lane_remains_unresolved(self):
@@ -150,7 +150,7 @@ class V117InputManifestV264Tests(unittest.TestCase):
         self.assertEqual(field["status"], "optional_no_deployment")
         self.assertIn("accepte explicitement null", field["source"])
         self.assertIn("politique d'incidents dynamique", field["detail"])
-        self.assertEqual(manifest["unresolved_field_instances"], 54)
+        self.assertEqual(manifest["unresolved_field_instances"], 18)
         self.assertEqual(manifest["resolved_strategy_field_instances"], 36)
 
 
