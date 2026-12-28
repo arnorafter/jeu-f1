@@ -4370,3 +4370,13 @@ Le workflow dédié [V284/V285 — run 52306247397](https://github.com/arnorafte
 - Aucun Q3, aucune règle sportive ou coefficient validé modifié. Pas de pneus intermédiaires/pluie ni de stratégie automatique ajoutés. Aucun paiement, aucune activation de facturation.
 - La readiness réelle V118 demeure false à ce jour (notamment base_pace et incident_policy manquants, weather_safety_car partiel) : le test du parcours complet simule une approbation V118 uniquement pour vérifier l'orchestration. En production, la barrière reste fermée tant que les critères réels ne sont pas levés.
 - CI sur la branche réconciliée précédente : run 52351046960 à confirmer ; les tests précédents ont passé 72 tests, 3 sous-cas en 26,52 s. La validation finale est relancée sur le HEAD 143bb2b6e7d40e6f68b585eff9e79841a7cd8b0c.
+
+
+### Clôture V297 — 28 décembre 2026, 18h5x Europe/Paris
+
+- CI combinée finale sur le code V297 : [run 52351482805](https://github.com/arnorafter/jeu-f1/actions/runs/52351482805), success, **84 tests réussis et 10 sous-tests réussis en 40,26 s**.
+- La suite vérifie le lanceur V297, les contrôles V118, le pont V295/V296, l'onglet météo V105, la validation V111, les modules météo live V298, la session V261 et la régression V290.
+- PR intégrée [#180](https://github.com/arnorafter/jeu-f1/pull/180) : brouillon, mergeable=true au dernier contrôle, non fusionnée.
+- PR #178 et #179 fermées comme doublons techniques, non fusionnées. PR #177 reste la PR de base V295, ouverte et non fusionnée.
+- Garde-fou de production confirmé : V118 retourne actuellement ready_for_simulation=false, avec base_pace et incident_policy manquants et weather_safety_car partiel. Le test d'orchestration utilise un mock de readiness true uniquement pour vérifier le pipeline complet ; la fonction réelle bloque le lancement tant que le gate n'est pas levé.
+- Aucun pourcentage global ajouté : aucune clôture pondérée du plan de jeu n'a été démontrée par cette livraison. Aucun Q3, coefficient sportif ou règle validée modifié. Aucun déploiement payant ni fusion.
