@@ -1563,3 +1563,9 @@ Aucun changement aux règles sportives ou à la physique. Avancement global cert
 
 - Tête contrôlée : `c36d088c69d7933c6826d1e267a31590dc54c1f6`. V235 run `52245543389` SUCCESS ; V236 run `52245543278` SUCCESS ; V225 run `52245543354` toujours en cours sur validation du raccord grille V91.
 - Aucun V86 nouveau associé à cette tête. Le succès V86 run 1327 couvre un SHA antérieur uniquement. Les nouveaux tests V224/V111 et renommages V130/V132 ne sont pas déclarés exécutés tant qu'un run couvrant leur SHA n'est pas disponible.
+
+
+### Clôture du workflow V225 — 28 décembre 2026
+
+- V225 run `52245543354` SUCCESS ; le pont de grille V91 est validé. V235 run `52245543389` SUCCESS et V236 run `52245543278` SUCCESS sur la même tête PR.
+- Le run V86 complet demeure antérieur. Les modifications de test V224/V111 et les renommages V130/V132 restent à confirmer par une exécution couvrant leur SHA exact.
