@@ -2,7 +2,7 @@ import unittest
 from dataclasses import replace
 
 from test_f1_safety_car_season_v103 import official_cars, gp_plan
-from V103.f1_safety_car_season_v103 import (
+from f1_safety_car_season_v103 import (
     run_safety_car_season_v103, simulate_classified_safety_car_race_v103,
 )
 from V288.opponent_tyre_difficulty_v288 import build_opponent_tyre_strategy_provider_v288
