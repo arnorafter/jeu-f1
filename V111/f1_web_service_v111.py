@@ -144,7 +144,10 @@ class F1Handler(SimpleHTTPRequestHandler):
                 result = attach_practice_race_setup_status_v246(result)
             elif path == "/api/new-game/validate-engine-inputs":
                 from V119.f1_season_launcher_v119 import prepare_season_plans_v119
-                plans, preparation = prepare_season_plans_v119(payload)
+                from V287.opponent_tyre_strategy_policy_v287 import build_opponent_tyre_strategies_v287
+                plans, preparation = prepare_season_plans_v119(
+                    payload, opponent_tyre_strategy_provider=build_opponent_tyre_strategies_v287
+                )
                 result = {
                     "status": "validated_not_started",
                     "ready_for_simulation": True,
@@ -153,6 +156,8 @@ class F1Handler(SimpleHTTPRequestHandler):
                     "driver_count": len(plans[0].cars),
                     "grand_prix_count": len(plans),
                     "grand_prix_order": [plan.gp for plan in plans],
+                    "tyre_strategy": preparation["tyre_strategy"],
+                    "tyre_policy": "V287 baseline heuristic; public driver attributes and sourced race laps only; no wear, weather or hidden-optimum access",
                     "fuel_calculated_driver_count": preparation["fuel_calculated_driver_count"],
                     "fuel_rule": preparation["fuel_rule"],
                     "message": "All 18 race plans passed validation, including per-driver race fuel. No simulation was started.",
@@ -230,7 +235,11 @@ class F1Handler(SimpleHTTPRequestHandler):
                         "message": readiness["message"],
                     })
                 from V119.f1_season_launcher_v119 import launch_season_v119
-                launched = launch_season_v119(payload, SEASON_FILE)
+                from V287.opponent_tyre_strategy_policy_v287 import build_opponent_tyre_strategies_v287
+                launched = launch_season_v119(
+                    payload, SEASON_FILE,
+                    opponent_tyre_strategy_provider=build_opponent_tyre_strategies_v287,
+                )
                 result = {key: launched[key] for key in (
                     "status", "simulation_started", "completed_grands_prix",
                     "driver_count", "grand_prix_order", "opponent_ai", "tyre_strategy", "message"
