@@ -4409,3 +4409,10 @@ Régression générale V86 terminée : **570 tests réussis, 1 ignoré et 17 sou
 - CI ciblée [run 52357674686](https://github.com/arnorafter/jeu-f1/actions/runs/52357674686) : **87 tests + 15 sous-tests réussis**.
 - Le runner de rapport JSON et son upload d'artefact sont ajoutés au workflow ciblé ; nouvelle exécution [run 52358099278](https://github.com/arnorafter/jeu-f1/actions/runs/52358099278) en cours pour vérifier ce livrable reproductible.
 - Avancement global maintenu à **76 % (+0 pt)** ; le banc d'expérience n'approuve aucune calibration de pluie et ne l'active pas en production.
+
+
+### Correctif runner V300 — 28 décembre 2026
+
+- Le premier runner JSON a échoué avant simulation sur une dépendance d'import manquante : le module de snapshot V215 n'était pas exposé dans son PYTHONPATH. Aucun défaut V299/V300 ou physique n'a été constaté dans cet échec.
+- Correction minimale : V215 ajouté au PYTHONPATH du runner ; nouveau run ciblé [52358298487](https://github.com/arnorafter/jeu-f1/actions/runs/52358298487) en attente.
+- La régression générale V86 [run 52358099375](https://github.com/arnorafter/jeu-f1/actions/runs/52358099375) est toujours en cours. Ne pas anticiper son résultat.
