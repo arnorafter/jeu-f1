@@ -1,7 +1,7 @@
 import unittest
 from unittest.mock import patch
 
-from V291.openf1_pit_lane_transit_v291 import fetch_openf1_pit_lane_transit_v291
+from V291.openf1_pit_lane_transit_v291 import fetch_openf1_pit_lane_transit_v291, load_fia_historical_pit_duration_v291
 from V291.verified_pit_lane_transit_dataset_v291 import load_pit_lane_transit_reference_v291
 
 
@@ -19,6 +19,8 @@ class OpenF1PitLaneTransitV291Tests(unittest.TestCase):
                    return_value=rows) as fetch:
             result = fetch_openf1_pit_lane_transit_v291("Monza")
         self.assertEqual(result["pit_lane_transit_s"], 21.0)
+        self.assertEqual(result["pit_lane_total_duration_s"], 24.0)
+        self.assertEqual(result["pit_stop_stationary_s"], 3.0)
         self.assertEqual(result["sample_count"], 3)
         self.assertEqual(result["session"], "R")
         self.assertEqual(result["semantics"],
@@ -32,6 +34,18 @@ class OpenF1PitLaneTransitV291Tests(unittest.TestCase):
             with self.subTest(gp=gp):
                 with self.assertRaisesRegex(ValueError, "coverage starts at the 2024"):
                     fetch_openf1_pit_lane_transit_v291(gp)
+
+    def test_fia_german_reports_provide_total_passage_only(self):
+        hockenheim = load_fia_historical_pit_duration_v291("Hockenheim")
+        eifel = load_fia_historical_pit_duration_v291("Nürburgring")
+        self.assertEqual(hockenheim["pit_lane_total_duration_s"], 21.106)
+        self.assertEqual(hockenheim["sample_count"], 73)
+        self.assertIsNone(hockenheim["pit_lane_transit_s"])
+        self.assertIsNone(hockenheim["pit_stop_stationary_s"])
+        self.assertEqual(eifel["pit_lane_total_duration_s"], 22.700)
+        self.assertEqual(eifel["sample_count"], 33)
+        self.assertIsNone(eifel["pit_lane_transit_s"])
+        self.assertNotIn("pit_lane_loss_s", eifel)
 
     def test_rejects_missing_or_invalid_stop_duration(self):
         rows = [
