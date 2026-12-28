@@ -6,7 +6,6 @@ all existing V91 validations and V40 coefficients remain active.
 """
 from __future__ import annotations
 
-import math
 from dataclasses import dataclass, replace, fields
 from typing import Any, Mapping, Sequence
 
@@ -14,9 +13,9 @@ from f1_integrated_race_engine_v91 import RaceConfigV91
 from f1_safety_car_season_v103 import (
     ClassifiedRaceV95,
     GrandPrixPlanV103,
-    SafetyCarTransitionV102,
     simulate_classified_safety_car_race_v103,
 )
+from f1_safety_car_live_plan_v102 import SafetyCarTransitionV102
 from f1_season_championship_v96 import (
     SeasonChampionshipV96,
     build_season_championship_v96,
