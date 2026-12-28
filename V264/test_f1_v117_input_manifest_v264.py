@@ -130,20 +130,18 @@ class V117InputManifestV264Tests(unittest.TestCase):
         self.assertEqual(manifest["unresolved_field_instances"], 54)
         self.assertFalse(manifest["ready_for_simulation"])
 
-    def test_weather_and_pit_lane_sources_are_explicitly_documented_without_resolving_inputs(self):
+    def test_weather_is_generated_internally_and_only_pit_lane_remains_unresolved(self):
         manifest = build_v117_input_manifest_v264()
         fields = {field["key"]: field for field in manifest["round_fields"]}
         for key in ("air_temp_c", "track_temp_c"):
-            self.assertEqual(fields[key]["status"], "requires_dynamic_source")
-            self.assertIn("V290", fields[key]["source"])
-            self.assertIn("openf1_auto_resolve=true", fields[key]["detail"])
+            self.assertEqual(fields[key]["status"], "available")
+            self.assertIn("V293", fields[key]["source"])
             self.assertNotIn("value", fields[key])
         self.assertEqual(fields["pit_lane_loss_s"]["status"], "requires_dynamic_source")
         self.assertIn("V291", fields["pit_lane_loss_s"]["source"])
         self.assertIn("lane_duration - stop_duration", fields["pit_lane_loss_s"]["source"])
-        self.assertIn("openf1_auto_resolve=true", fields["pit_lane_loss_s"]["detail"])
         self.assertIn("hors immobilisation", fields["pit_lane_loss_s"]["label"])
-        self.assertEqual(manifest["unresolved_field_instances"], 54)
+        self.assertEqual(manifest["unresolved_field_instances"], 18)
         self.assertFalse(manifest["ready_for_simulation"])
 
     def test_safety_car_is_optional_when_no_deployment_occurs(self):
