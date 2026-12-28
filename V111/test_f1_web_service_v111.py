@@ -146,6 +146,7 @@ class V111WebServiceTests(unittest.TestCase):
             self.assertIn('id="playerSetupProgress"', html)
             self.assertIn('playerSetup_', html)
             self.assertIn('player_setups_by_gp:storedDraft.player_setups_by_gp||{}', html)
+            self.assertIn("player_team:team", html)
             self.assertIn('player_setup_draft:storedDraft.player_setup_draft||{}', html)
             for parameter in ("front_wing", "rear_wing", "ride_height", "engine_race_mode", "engine_qualifying_mode", "suspension", "brake_balance", "differential"):
                 self.assertIn('"'+parameter+'"', html)
