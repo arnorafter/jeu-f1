@@ -62,7 +62,15 @@ def fetch_openf1_pit_lane_transit_pool_v294(
             skipped_years.append({"year": year, "reason": str(error)})
             continue
         pit_url = f"https://api.openf1.org/v1/pit?session_key={session['session_key']}"
-        payload = request_json(pit_url)
+        try:
+            payload = request_json(pit_url)
+        except (ValueError, RuntimeError, OSError) as error:
+            skipped_years.append({
+                "year": year,
+                "session_key": session["session_key"],
+                "reason": f"OpenF1 pit observations unavailable: {error}",
+            })
+            continue
         if not isinstance(payload, list):
             skipped_years.append({"year": year, "reason": "OpenF1 pit response was not a list"})
             continue
