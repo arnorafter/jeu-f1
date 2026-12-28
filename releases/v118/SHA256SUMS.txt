@@ -1,0 +1,8 @@
+V118-V119 local release package (full JSON datasets included)
+F1_V118_V119_Empirical_Reference_and_Race_Audit.tar.gz  699b5c159847ac8e3b8c8724ed540e36eacda78649bf36fc5a3a951aff7bd5e5
+F1_V118_V119_Empirical_Reference_and_Race_Audit.tar.xz  f99f061a3b663dd1d94c7df3abf4873b9298088d9ec883e9c8017b42f3ccf825
+
+Companion source-and-summary archive (full JSON datasets excluded)
+F1_V118_V119_Code_and_Summaries.tar.xz  fe1f689b2e9e9820177b2890b45fb6e908ea770490ede33e4c6f584552dc77cb
+
+The full archive is provided as a conversation artifact; these checksums identify the exact local bytes. The GitHub branch currently contains this release README and not the binary archive itself.
