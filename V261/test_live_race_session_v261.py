@@ -149,6 +149,35 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
         self.assertFalse(answer["hidden_optima_accessed"])
         self.wait_for_finish(sid)
 
+    def test_live_race_publishes_current_v292_weather_without_claiming_wet_physics(self):
+        payload = synthetic_complete_input()
+        driver = load_driver_profiles_v116()[0].driver
+        started = start_live_race_v261(payload, "Abu Dhabi", driver, tick_seconds=0.5)
+        sid = started["session_id"]
+        deadline = time.time() + 5
+        state = get_live_race_v261(sid)
+        while not state["waiting_for_player"] and state["status"] == "running" and time.time() < deadline:
+            time.sleep(0.01)
+            state = get_live_race_v261(sid)
+        try:
+            self.assertTrue(state["waiting_for_player"], state["error"])
+            weather = state["snapshot"]["weather"]
+            self.assertEqual(weather["source_version"], "V292")
+            self.assertEqual(weather["gp"], "Abu Dhabi")
+            self.assertEqual(weather["lap"], state["current_lap"])
+            self.assertIn(weather["condition"], ("DRY", "TRANSITION", "INTERMEDIATE", "WET"))
+            self.assertIn(weather["rainfall"], ("RAIN", "NONE"))
+            self.assertFalse(weather["historical_observation"])
+            self.assertFalse(weather["physics_applied"])
+            self.assertFalse(state["snapshot"]["wet_race_enabled"])
+            answer = ask_race_engineer_v261(sid, "WEATHER")
+            self.assertTrue(answer["available"])
+            self.assertEqual(answer["facts"]["weather_now"]["lap"], state["current_lap"])
+            self.assertEqual(answer["facts"]["rain_observed"], weather["rainfall"])
+            self.assertFalse(answer["forecast_invented"])
+        finally:
+            self.wait_for_finish(sid)
+
     def test_rejects_unknown_session_and_invalid_command(self):
         with self.assertRaises(KeyError):
             get_live_race_v261("missing")
