@@ -1796,3 +1796,10 @@ La route `POST /api/new-game/run-season` valide désormais le type du payload JS
 - Le manifeste V264 reste à 90 occurrences non résolues. Météo, dégradation, perte de voie des stands et physique intermédiaire/pluie restent séparément non raccordées. Aucun arrêt ni composé IA n'est inventé.
 - Le relevé précédent V285 est complété : V119 consomme maintenant le payload de stratégie lorsque le fournisseur est injecté. Le point restant est l'implémentation et l'intégration de ce fournisseur IA de course.
 - Pas de merge, déploiement, rebase, paiement ou facturation. Aucun changement de règle sportive, coefficient, pondération, note, calibration ou circuit.
+
+
+### Régression complète V86 après V286 — 28 décembre 2026, 14h44
+
+- GitHub Actions [run 52307267513](https://github.com/arnorafter/jeu-f1/actions/runs/52307267513), commit `e5f047e7987b5bcc5b9f772e8aeb8b47b6f7218f) : **553 tests réussis, 1 ignoré, 17 sous-tests réussis**.
+- Le job intégré moteur/Safety Car/V92/V93 est vert ; les sources V190/V192, l'audit GPS ponctuel V198 et l'upload de l'artefact ont aussi réussi.
+- Cette régression vérifie le socle historique après le raccord V119/V286. Elle ne remplace pas l'absence de politique IA pneus de production dans V111.
