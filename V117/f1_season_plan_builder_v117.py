@@ -2,7 +2,6 @@
 from __future__ import annotations
 
 import math
-from collections import Counter
 from typing import Any
 
 from f1_integrated_race_engine_v91 import PitPlanV91, RaceCarV91, RaceConfigV91
@@ -15,6 +14,7 @@ from V123.f1_historical_race_reference_v123 import get_gp_reference_v123
 from V116.f1_simplified_engine_inputs_v116 import (
     build_simplified_circuit_profile_v116, load_driver_profiles_v116,
 )
+from V273.f1_season_seed_generator_v273 import generate_season_seeds_v273
 
 
 def _finite_number(value: Any, label: str, minimum: float = 0.0) -> float:
@@ -58,6 +58,38 @@ def _build_cars(payload: Any) -> tuple[RaceCarV91, ...]:
             crew_skill=crew, pace_variation_s=variation,
         ))
     return tuple(cars)
+
+
+def _rounds_with_v273_seeds(payload: dict[str, Any], rounds: list[Any]) -> list[dict[str, Any]]:
+    """Fill only absent technical seeds; preserve every explicitly supplied seed."""
+    normalized: list[dict[str, Any]] = []
+    explicit_seeds: dict[str, int] = {}
+    for expected_gp, item in zip(OFFICIAL_GPS, rounds):
+        if not isinstance(item, dict) or item.get("gp") != expected_gp:
+            raise ValueError(f"V117 round order mismatch; expected {expected_gp!r}")
+        row = dict(item)
+        if "seed" in row:
+            explicit_seeds[expected_gp] = row["seed"]
+        normalized.append(row)
+
+    missing = [row["gp"] for row in normalized if "seed" not in row]
+    if not missing:
+        return normalized
+    season_name = payload.get("season_name")
+    if not isinstance(season_name, str) or not season_name.strip():
+        raise ValueError(
+            "V117 missing race seeds: provide season_name to generate them with V273 "
+            "or supply an explicit integer seed for every Grand Prix"
+        )
+    generated = generate_season_seeds_v273({
+        "schema_version": 1,
+        "season_name": season_name,
+        "seeds": explicit_seeds,
+    })
+    by_gp = {row["gp"]: row["seed"] for row in generated["seeds"]}
+    for row in normalized:
+        row["seed"] = by_gp[row["gp"]]
+    return normalized
 
 
 def _build_round(gp: str, cars: tuple[RaceCarV91, ...], item: Any) -> GrandPrixPlanV103:
@@ -114,13 +146,14 @@ def _build_round(gp: str, cars: tuple[RaceCarV91, ...], item: Any) -> GrandPrixP
 
 
 def build_season_plans_v117(payload: Any) -> tuple[GrandPrixPlanV103, ...]:
-    """Build all 18 V103 plans from explicit, complete player/game inputs."""
+    """Build all 18 V103 plans from explicit race inputs and V273 technical seeds."""
     if not isinstance(payload, dict) or payload.get("schema_version") != 1:
         raise ValueError("V117 unsupported season input schema")
     cars = _build_cars(payload.get("drivers"))
     rounds = payload.get("rounds")
     if not isinstance(rounds, list) or len(rounds) != 18:
         raise ValueError("V117 requires 18 explicit Grand Prix configurations")
+    rounds = _rounds_with_v273_seeds(payload, rounds)
     plans = tuple(_build_round(gp, cars, item) for gp, item in zip(OFFICIAL_GPS, rounds))
     if tuple(plan.gp for plan in plans) != OFFICIAL_GPS:
         raise ValueError("V117 season calendar does not match the validated 18-GP order")
