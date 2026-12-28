@@ -4282,3 +4282,11 @@ Le workflow dédié [V284/V285 — run 52306247397](https://github.com/arnorafte
 - Référentiel brut versionné V291/pit_lane_transit_reference_v291.json : 16 médianes de lane_duration - stop_duration et compte d'arrêts par GP. Il est explicitement nommé pit_lane_transit_s, jamais pit_lane_loss_s.
 - Sémantique préservée : transit absolu sans immobilisation n'est pas la perte nette par rapport au temps sur piste. Aucun raccord au moteur V91 ni réduction de V264. Les 18 pit_lane_loss_s restent non résolus ; il faut une méthode de perte nette et deux sources historiques allemandes comparables.
 - Aucun paramètre gelé modifié. PR #173 toujours brouillon.
+
+## V291-D — couverture brute des 18 GP — 28 décembre 2026
+
+- [Run V291 52337208323](https://github.com/arnorafter/jeu-f1/actions/runs/52337208323) : success, tests et collecte terminés. Artefact 18068081246, SHA-256 d3fbc7d4b8720d7a07a398fd11fc25686559c035b098d6bc32c15cf3d63259a5.
+- Contrôle du rapport : **18/18 durées totales de passage documentées**. Pour 16 GP, OpenF1 fournit lane_duration, stop_duration et leur différence (transit). Pour Hockenheim 2019, FIA fournit une médiane de 73 durées DURATION = 21.106 s ; pour Nürburgring 2020, FIA fournit une médiane de 33 durées DURATION = 22.700 s. Les deux historiques n'ont pas de séparation stationnaire.
+- Référentiel V291 versionné et rattaché au dernier artefact. Statuts transit_available (16) et total_only (2), aucun champ pit_lane_loss_s.
+- Cela ne réduit pas le compteur V264 : les 18 pertes nettes pit lane restent non résolues jusqu'à validation d'une formule moteur conforme. Le temps stationnaire est déjà traité séparément par V91.
+- V86 intégration météo reste verte : run 52335539754, 575 passed / 1 skipped / 17 subtests. Aucune règle sportive/physique modifiée.
