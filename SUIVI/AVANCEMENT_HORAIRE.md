@@ -4039,3 +4039,31 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - `3c49a97`, `0ea34fa`, `6090e57`, `0697443`, `1d4b2ce`, `7b29d85` — corrections progressives de l'environnement CI, terminées par une exécution verte.
 
 **Prochaine tâche :** fournir la véritable politique de décision pneus des cinq IA à partir des informations de course autorisées, puis raccorder la saisie des choix joueur à l'écran Nouvelle partie et transmettre les stratégies au lanceur V119. Les données météo et la perte de temps de voie des stands restent des entrées séparées à sourcer ; ne pas les remplacer par des valeurs fixes.
+
+
+## Relevé horaire — 28 décembre 2026, 14h36 (Europe/Paris)
+
+**Livraison fonctionnelle : V285 — saisie et validation des stratégies pneus du joueur.** Branche `fix/v119-auto-bind-player-setups`, PR [#165](https://github.com/arnorafter/jeu-f1/pull/165), toujours ouverte et en brouillon. Aucun merge ni déploiement.
+
+### Travail réellement livré
+- V113 comporte un nouvel éditeur de stratégie de course pour les 18 GP et les trois pilotes de l'écurie choisie.
+- Chaque fiche demande explicitement le composé de départ, le nombre d'arrêts (1 à 3), puis le tour et le composé de chaque arrêt. Aucun tour ni composé n'est prérempli.
+- Les brouillons incomplets sont conservés dans le stockage local ; seules les fiches complètes alimentent `player_tyre_strategies_by_gp` et le payload de configuration sauvegardé.
+- Nouvelle API `POST /api/new-game/validate-tyre-strategies` ; V285 valide exactement 54 décisions, à partir du roster officiel V114 et des distances par GP V272.
+- V285 réutilise le validateur public V284/V94 : au moins deux composés slicks, au maximum quatre trains slicks en course après les deux réservés aux essais, tours d'arrêt entiers, uniques et strictement avant le dernier tour.
+- La validation répond `validated_not_started` ; elle ne démarre aucune simulation.
+- V264 documente désormais que les trois pilotes du joueur peuvent saisir et faire vérifier leurs stratégies, tandis que les quinze pilotes adverses attendent encore le fournisseur IA. Le compteur reste à **90 occurrences bloquantes**.
+
+### Preuves CI
+- Workflow dédié [V284/V285 — run 52306061371](https://github.com/arnorafter/jeu-f1/actions/runs/52306061371), commit testé `b8e035d21bf448447439670987dfefdb96c386cd` : **31 tests réussis** (V284/V285/V117/V94) et **4 tests API/UI réussis** (V111).
+- Le workflow a été étendu à V264 et son test de manifeste ; exécution finale [run 52306247397](https://github.com/arnorafter/jeu-f1/actions/runs/52306247397) en attente au moment du relevé. Ne pas attribuer le succès V284/V285 à cette modification documentaire V264 tant que ce run n'est pas terminé.
+- Les premiers runs dédiés ont échoué sur un test de comptage trop strict des clés de brouillon dans le HTML ; l'assertion est maintenant résiliente et le contrôle explicite du nouveau module pneus est conservé.
+
+### Limites non résolues — ne pas masquer
+- Les choix joueur sont saisis, validables et sauvegardés, mais **V119 ne consomme pas encore `player_tyre_strategies_by_gp`**.
+- Aucune politique IA de stratégie d'arrêt n'est encore produite pour les cinq écuries adverses. V284 reste un adaptateur qui exige un fournisseur explicite ; V254 concerne les réglages/essais libres, pas les arrêts pneus.
+- La météo, la dégradation pneus, la perte de temps de voie des stands et la physique intermédiaire/pluie restent séparément non raccordées. Aucun composé ni tour d'arrêt n'est généré automatiquement.
+- Aucun champ V264 n'est reclassé disponible et aucun des 90 blocages n'est artificiellement retiré.
+
+### Prochaine tâche
+Créer la politique IA de course uniquement lorsque ses entrées autorisées et sa règle de décision sont clairement définies ; raccorder ensuite le payload V285 au lanceur V119. Traiter séparément les sources météo et voie des stands. Aucun changement de règle sportive, coefficient, pondération, note ou calibration gelée.
