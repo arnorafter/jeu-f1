@@ -62,6 +62,18 @@ class OpenF1PitLanePoolV294Tests(unittest.TestCase):
                 "Abu Dhabi", years=(2024,), fetch_json=fetch
             )
 
+    def test_preserves_rounds_with_explicit_session_keys_for_v291(self):
+        payload = {"openf1_auto_resolve": True, "rounds": [
+            {"gp": "Abu Dhabi", "openf1_session_key": 9662},
+        ]}
+        calls = []
+        def provider(gp, years):
+            calls.append(gp)
+            return {"pit_lane_loss_s": 20.0}
+        result = bind_openf1_pit_lane_pool_v294(payload, pit_lane_provider=provider)
+        self.assertEqual(calls, [])
+        self.assertEqual(result["rounds"], payload["rounds"])
+
     def test_binds_only_missing_values_and_preserves_explicit_ones(self):
         payload = {"openf1_auto_resolve": True, "rounds": [
             {"gp": "Hockenheim"},
