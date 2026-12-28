@@ -38,6 +38,8 @@ class RaceWeatherV290Tests(unittest.TestCase):
         self.assertEqual((result["air_temp_c"], result["track_temp_c"]), (9.0, 18.0))
 
     def test_openf1_public_weather_provider_uses_race_session_and_paired_fields(self):
+        import V290.race_weather_reference_v290 as source
+        source._OPENF1_SESSION_CACHE.clear()
         sessions = Mock()
         sessions.json.return_value = [{"session_key": 12345, "country_name": "Italy", "location": "Monza"}]
         sessions.raise_for_status.return_value = None
