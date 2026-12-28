@@ -4300,3 +4300,11 @@ Le workflow dédié [V284/V285 — run 52306247397](https://github.com/arnorafte
 - CI V86 et V284 étendues à V293 ; résultats à attendre avant de déclarer la livraison validée.
 - Aucun coefficient, règle sportive, chronométrage ou pondération validée n'est modifié. La physique pluie/intermédiaire n'est pas revendiquée comme terminée. Aucun merge, rebase, déploiement ou dépense.
 - Avancement global non recalculé : delta +0 jusqu'à validation CI et intégration complète.
+
+
+### Complément de validation V293 — 28 décembre 2026, 17h15
+
+- CI ciblée V284/V293 : run [52333811093](https://github.com/arnorafter/jeu-f1/actions/runs/52333811093), succès : **69 tests stratégie/régression + 5 tests API/UI réussis**. Les tests V293, le manifeste V264 et les raccordements stratégie inclus dans ce workflow sont verts.
+- La régression globale V86 du commit plus récent est encore en cours ; elle doit confirmer le test d'intégration V119 et la compatibilité complète.
+- Un workflow météo historique indépendant a échoué sur un SyntaxError dans un autre fichier V290 (race_weather_reference_v290.py) au commit 819cc18474e2716c92279b5dde33c6be43431f72. Cet échec n'est pas celui du générateur V293 ; il reste à réconcilier avant de qualifier toute la chaîne météo historique.
+- Le générateur interne V293 est validé par la CI ciblée ; aucune hausse du pourcentage global n'est revendiquée avant la régression complète.
