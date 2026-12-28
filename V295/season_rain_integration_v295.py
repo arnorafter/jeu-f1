@@ -7,7 +7,7 @@ all existing V91 validations and V40 coefficients remain active.
 from __future__ import annotations
 
 from dataclasses import dataclass, replace, fields
-from typing import Any, Mapping, Sequence
+from typing import Any, Callable, Mapping, Sequence
 
 from f1_integrated_race_engine_v91 import RaceConfigV91
 from f1_safety_car_season_v103 import (
@@ -56,6 +56,7 @@ def simulate_rain_enabled_season_v295(
     *,
     rain_intensity_by_gp: Mapping[str, float],
     rain_override: bool | None = None,
+    plan_adjuster: Callable | None = None,
 ) -> RainEnabledSeasonResultV295:
     """Simulate all 18 official GPs with deterministic V292 weather and V294 physics.
 
@@ -123,8 +124,39 @@ def simulate_rain_enabled_season_v295(
     classified: list[ClassifiedRaceV95] = []
     transitions: list[tuple[SafetyCarTransitionV102, ...]] = []
     for plan in plans:
-        config = _rain_config(plan, schedules[plan.gp])
-        active_plan = replace(plan, config=config)
+        active_plan = plan
+        if plan_adjuster is not None:
+            active_plan = plan_adjuster(plan, tuple(classified))
+            if not isinstance(active_plan, GrandPrixPlanV103):
+                raise SeasonRainIntegrationErrorV295(
+                    "V295 plan adjuster must return a GrandPrixPlanV103"
+                )
+            if active_plan.gp != plan.gp:
+                raise SeasonRainIntegrationErrorV295(
+                    "V295 plan adjuster cannot change the Grand Prix identity"
+                )
+            adjusted_roster = frozenset(
+                (car.car_id, car.profile.driver, car.profile.team)
+                for car in active_plan.cars
+            )
+            if len(adjusted_roster) != 18 or adjusted_roster != first_roster:
+                raise SeasonRainIntegrationErrorV295(
+                    "V295 plan adjuster cannot change the official driver/team roster"
+                )
+            if (
+                replace(active_plan.config, pit_plans=plan.config.pit_plans) != plan.config
+                or tuple(
+                    replace(new_car, starting_compound=old_car.starting_compound)
+                    for new_car, old_car in zip(active_plan.cars, plan.cars)
+                ) != plan.cars
+                or active_plan.safety_car_plan != plan.safety_car_plan
+                or active_plan.historical_reference != plan.historical_reference
+            ):
+                raise SeasonRainIntegrationErrorV295(
+                    "V295 plan adjuster may change only starting slicks and pit plans"
+                )
+        config = _rain_config(active_plan, schedules[plan.gp])
+        active_plan = replace(active_plan, config=config)
         result = simulate_classified_safety_car_race_v103(
             active_plan.cars,
             active_plan.config,
