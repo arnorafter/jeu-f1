@@ -4346,3 +4346,14 @@ Le workflow dédié [V284/V285 — run 52306247397](https://github.com/arnorafte
 - Le test de saison exécute bien les 18 GP avec pluie forcée, vérifie les tours pluvieux dans les 18 journaux physiques, les 18 classifications, le championnat de 18 pilotes et 6 équipes, puis la reproductibilité.
 - PR #177 ouverte en brouillon, non fusionnée : https://github.com/arnorafter/jeu-f1/pull/177. PR #176 reste distincte et non fusionnée. Aucune fusion n'a été effectuée.
 - Correction de suivi : l'entrée V295 initiale comportait un horaire provisoire « 18h1x » et indiquait que la PR restait à créer ; le présent addendum établit l'heure de clôture et l'état réels.
+
+
+## V296 — publication du championnat pluvieux dans le dashboard V104 — 28 décembre 2026, 18h16 Europe/Paris
+
+- Ajout de V296/rain_season_dashboard_v296.py : projection du résultat V295 vers le schéma JSON historique V104, sans modifier les champs existants de classement, de championnat ou de Safety Car.
+- Le dashboard ajoute weather_by_gp et weather_integration : provenance V292/V294/V295, seeds, timelines, pluie par tour et caractère déterministe.
+- Publication atomique dans un nouveau fichier JSON ; un tableau de saison existant n'est jamais écrasé.
+- Le test de bout en bout contrôle 18 GP, 18 classements de 18 voitures, championnat de 18 pilotes et 6 équipes, métadonnées météo et refus d'écrasement.
+- Correction V296 : le test ne suppose plus un ordre de clés dans un objet JSON ; l'ordre officiel du calendrier reste contrôlé dans grand_prix_order. Le sérialiseur conserve aussi les clés d'insertion.
+- CI sur le HEAD 0d8fb7073963df6aeb53624a5a0da297de84e318 : pull_request V295/V296 [run 52345195890](https://github.com/arnorafter/jeu-f1/actions/runs/52345195890), success, **6 tests réussis en 1,42 s** ; non-régression V294 [run 52345195844](https://github.com/arnorafter/jeu-f1/actions/runs/52345195844), success.
+- PR #177 reste en brouillon, non fusionnée. V296 fournit un dashboard compatible V104 mais ne détourne pas automatiquement le parcours UI V119 : ce dernier raccord reste à réaliser. Aucun Q3, aucune règle sportive ou coefficient modifié, aucune fusion, dépense ou activation de facturation.
