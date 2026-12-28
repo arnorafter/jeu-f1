@@ -1499,3 +1499,8 @@ La branche de référence `main` a été vérifiée au SHA `20e4bea032460cbec406
 V111 applique l'adaptateur à la validation de plan de saison, au lancement V119 et à la création de session live V261. V264 documente les deux champs comme auto-assignables. Le nombre d'occurrences non résolues passe de 198 à 162 ; ce calcul est celui du manifeste, pas un taux d'achèvement du jeu. Les autres entrées demeurent bloquantes lorsqu'elles n'ont pas de source approuvée. Aucun paramètre sportif ou physique n'a été déduit ni changé.
 
 Tests ciblés ajoutés et workflow V225 étendu pour les exécuter. Statut CI à confirmer après ouverture de la PR ; aucune exécution locale n'est revendiquée. Aucun déploiement, paiement ou changement de facturation.
+
+
+## Correctif de régression V274 — 28 décembre 2026
+
+Le premier V86 a révélé une assertion obsolète dans le test HTTP du manifeste V264 (198 attendu au lieu de 162). Elle a été alignée sur le nouveau manifeste. Un test HTTP supplémentaire vérifie que les 18 pilotes peuvent omettre uniquement `crew_skill` et `pace_variation_s` et que la route V111 valide ensuite les 18 plans via V117. La route de validation dynamique V128 reçoit aussi le même adaptateur. Les tests ciblés V225/V227/V223/V160, V274 et V264 sont verts ; V86 final doit encore terminer avant fusion.
