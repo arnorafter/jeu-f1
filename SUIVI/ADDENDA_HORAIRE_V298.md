@@ -36,3 +36,10 @@ V298 est volontairement une livraison d'observation et d'interface, pas une acti
 ## Prochaine priorité technique
 
 Réaliser le raccord physique V101/V294 sans changer les coefficients V40 : étudier un adaptateur additif qui transmet une intensité explicite par tour à V101, puis exiger une source d'intensité approuvée. Tant que l'intensité de pluie n'est pas spécifiée, garder le moteur fail-closed et ne pas assimiler `track_wetness` à `rain_intensity`.
+
+
+## Complément CI — régression générale terminée
+
+- V86 [run 52351245433](https://github.com/arnorafter/jeu-f1/actions/runs/52351245433) : **success — 570 tests réussis, 1 ignoré et 17 sous-tests réussis en 68,35 s**.
+- La suite de dépendances complète confirme que le raccord météo live V298 ne régresse pas le moteur, le contrôle Safety Car, les réglages, les essais libres ni les interfaces existantes.
+- La collecte historique OpenF1 V290 demeure la seule exécution en échec dans ce groupe, sur ses appels externes indisponibles ; le générateur local V292 et le test live V298 sont verts.
