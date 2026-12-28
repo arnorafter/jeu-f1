@@ -1955,3 +1955,14 @@ Le registre V178 confirme précisément la raison des sept absences V174 : Mexiq
 V307 relit le JSON V178 et vérifie les motifs et le crosswalk des sept absences. V306 a été corrigé pour accepter le signe négatif normal de l'écart de longueur et rejeter NaN/longueurs physiques négatives. V86 run 52395841317 encore en cours sur la correction V306 ; run 52396007683 queued avec V307. Ne pas annoncer la CI verte avant les résultats.
 
 Aucune exposition imputée, aucune seconde calculée, aucun changement de coefficient ou d'intégration moteur. V2 reste la base de travail ; PR #183 ouverte en brouillon et non fusionnée.
+
+
+## Reprise V308–V311 — état exact au 28 décembre 2026
+
+Les sept expositions absentes du premier diagnostic V174 ont été récupérées dans deux lots additionnels : V308 couvre Hockenheim 2019 (38 tours retenus / 19 pilotes) et Nürburgring 2020 (40 / 20) ; V309 couvre Mexique (40 / 20), Brésil (34 tours secs / 19, 197 tours humides exclus), Australie (38 / 19), Zandvoort (38 / 19) et Chine (40 / 20). V310 consolide les 18 circuits et six expositions FP/FM/VR/VL/AP/AM, ordre calendrier V114. Sa reconstruction et sa régression sont validées par GitHub Actions run 52399043243 : 616 passed, 1 skipped, 51 subtests passed.
+
+La matrice V310 est une matrice circuit × six caractéristiques ; elle ne suffisait pas à elle seule pour équilibrer les 18 pilotes. V311 produit les 324 résultats pilote × GP à partir des notes directes V304 et des événements par tour V310. Contraintes utilisateur à préserver : ignorer l'affinité pilote-circuit ; appliquer chaque événement à 100 % ; aucune compensation additionnelle ; note >75 = gain (delta négatif), note <75 = perte (delta positif) ; additionner les résultats des 18 GP pour chaque pilote ; minimiser l'écart cumulé meilleur-pire, pas une moyenne ni un écart circuit par circuit ; aucune contrainte de somme des coefficients.
+
+Le calcul candidat V311 sur les coefficients V2 actuels donne Jenson Button −4,322210 s, Kimi Antonelli +3,330188 s, spread cumulé 7,652398 s. Il ne reproduit pas l'ancien résultat 0,199 s/GP. Le classeur Optimisation_coefficients_v2_18_pilotes_18_circuits.xlsx n'a pas été retrouvé dans la Library ni dans le dépôt. Le résultat 0,199 provenait d'une optimisation de moyennes saisonnières avec contrainte de somme 0,009, contraire à la consigne utilisateur ultérieure ; il reste un repère historique non validé. V3 (VL=0,001 etc.) était une proposition de l'assistant, pas une validation utilisateur.
+
+V311 est un diagnostic et ne change ni les coefficients V2, ni le moteur, ni les règles sportives. Attendre la CI du commit V311 avant de déclarer ce diagnostic reproductible. PR #183 reste brouillon/non fusionnée.
