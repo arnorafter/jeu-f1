@@ -7,7 +7,7 @@ from V295.pit_lane_coverage_audit_v295 import audit_official_pit_lane_coverage_v
 
 class PitLaneCoverageAuditV295Tests(unittest.TestCase):
     def test_exact_18_gp_coverage_and_no_fallbacks_when_provider_is_partial(self):
-        def provider(gp, years):
+        def provider(gp, *, years):
             if gp in ("Hockenheim", "Nürburgring"):
                 raise ValueError("No valid lane_duration/stop_duration observations")
             return {"pit_lane_loss_s": 22.5, "pit_lane_source": {
