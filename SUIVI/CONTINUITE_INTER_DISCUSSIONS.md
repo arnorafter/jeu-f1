@@ -1728,3 +1728,11 @@ La route `POST /api/new-game/run-season` valide désormais le type du payload JS
 - V264 passe à 90 champs non résolus : le chrono est disponible au niveau GP. Les notes pilote ne sont pas converties en secondes ; la catégorie rythme individuel reste manquante dans V118.
 - Tests ajoutés : V275, V117, V261, V264 et assertion API V111. Le workflow V86 surveille V275/** et exécute le test V275.
 - La PR #171 source reste ouverte et en brouillon ; aucun merge/rebase. Aucun Q3, aucun déploiement ou frais.
+
+
+### Continuité V275 — résultat de régression complet
+
+- V86 run 52291172075 terminé `success` : 546 tests réussis, 1 ignoré, 17 sous-tests réussis ; audit GPS V198 terminé avec succès.
+- Le run précédent 52290870476 avait 545 réussis et un seul échec : l'assertion de non-résolus dans le test Safety Car V264 était encore à 108. L'attendu a été corrigé à 90, puis la suite entière est verte.
+- La tête de code validée est `36a6ebc175d8f25babb92f6b2171018c3b41f134`; la tête actuelle `4c8018925d1b4b679bd590ffd49d9b1def7ef47d` ajoute uniquement des corrections/clarifications documentaires.
+- Le chrono neutre par GP est intégré dans V117 et V261 ; le gain V120 est appliqué une fois via V92. Le rythme individuel pilote reste bloqué par l'absence de calibration traçable note→secondes. V264 : 90 champs non résolus.

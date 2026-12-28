@@ -3971,3 +3971,11 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - V264 déplace le champ chrono du niveau pilote au niveau GP, le classe disponible par V132 et passe de 108 à 90 occurrences non résolues. V118 conserve un blocage de rythme pilote : aucune conversion note pilote→secondes n'est inventée.
 - Qualifications : les références allemandes restent Q2 (Hockenheim 2018, Nürburgring 2020). Aucun Q3, aucun coefficient de performance pilote créé.
 - Aucun test n'est revendiqué avant la fin du workflow V86 sur le commit d'intégration. Pas de merge, rebase, déploiement, paiement ou facturation.
+
+
+### Validation CI V275 — 28 décembre 2026
+
+- Workflow V86 run [52291172075](https://github.com/arnorafter/jeu-f1/actions/runs/52291172075), commit testé `36a6ebc175d8f25babb92f6b2171018c3b41f134) : **546 tests réussis, 1 ignoré, 17 sous-tests réussis** ; étapes de téléchargement et audit GPS V198 également réussies.
+- L'échec précédent sur le commit `d5a16d533bc34f44e4cfeeb8e0ef07acc2f5b022` était un attendu de test V264 resté à 108 après passage réel à 90 ; correction dans `36a6ebc175d8f25babb92f6b2171018c3b41f134`.
+- Tête de branche actuelle au moment du relevé : `4c8018925d1b4b679bd590ffd49d9b1def7ef47d`. Elle ne change que les documentations après le commit testé ; code et tests V275 sont identiques.
+- PR #165 reste ouverte et en brouillon. PR #171 source non fusionnée. Aucun déploiement, rebase, merge ou frais.

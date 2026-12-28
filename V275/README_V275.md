@@ -7,3 +7,8 @@
 - Les anciens champs pilote base_lap_time_s ne sont plus utilisés comme source de vérité ; le chrono propre au circuit est désormais la référence.
 - Hockenheim et Nürburgring sont compris dans les 18 GP, avec leurs ancres Q2 historiques respectives conservées par V132.
 - Les réserves de géométrie et les vitesses de catégorie provisoires V132 restent visibles ; aucune calibration physique ou règle sportive n'est modifiée.
+
+
+## Validation CI
+
+Workflow V86 [run 52291172075](https://github.com/arnorafter/jeu-f1/actions/runs/52291172075) : 546 tests réussis, 1 ignoré et 17 sous-tests réussis ; audit GPS V198 réussi. La suite couvre V275, V117, V261 et V264.
