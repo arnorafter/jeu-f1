@@ -155,6 +155,19 @@ class V111WebServiceTests(unittest.TestCase):
                 self.assertIn('"'+gp+'"', html)
             self.assertIn("tyre_management", html)
 
+    def test_rain_season_route_rejects_non_object_payload_before_readiness_check(self):
+        request = Request(
+            self.base + "/api/new-game/run-rain-season",
+            data=json.dumps([]).encode(),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with self.assertRaises(HTTPError) as caught:
+            urlopen(request)
+        self.assertEqual(caught.exception.code, 400)
+        self.assertIn("JSON object payload", json.loads(caught.exception.read())["message"])
+        self.assertFalse(self.file.exists())
+
     def test_rain_season_route_remains_blocked_until_v118_readiness_is_complete(self):
         from unittest.mock import patch
         payload = synthetic_complete_input()
