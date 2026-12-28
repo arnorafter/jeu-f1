@@ -74,3 +74,7 @@ Le marqueur de construction de 0,1 kg est ajouté uniquement à une copie mémoi
 - V286 applique les composés de départ et les arrêts explicites aux plans existants, sans reconstruire ni perdre les pénalités de réglages V253. V94 revalide chaque allocation.
 - Le fournisseur IA est obligatoire et reçoit seulement le GP, l'écurie, ses trois pilotes, les tours de course V272 et une graine. Aucun tour d'arrêt ou composé n'est inventé.
 - Le serveur web V111 n'a pas encore de fournisseur de production : un lancement HTTP avec des stratégies pneus échoue donc volontairement tant que cette politique n'est pas branchée. La vérification V285 des choix joueur reste indépendante et ne lance aucune course.
+
+
+### Précision sur les plans d'arrêts existants
+V117 exige déjà un plan slick sec valide pour construire ses plans de course. Quand un jeu complet `player_tyre_strategies_by_gp` et un fournisseur IA explicite sont ensuite présents, V119 autorise explicitement V286 à remplacer ces plans de préparation par les décisions complètes validées du joueur et des cinq IA. Sans ces deux entrées, aucune substitution n'a lieu ; V286 refuse par défaut les plans contenant déjà des arrêts.
