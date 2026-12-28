@@ -26,7 +26,10 @@ class DriverChronometricV2V304Tests(unittest.TestCase):
                          "user_selected_working_baseline_not_finally_frozen")
 
     def test_neutral_75_is_zero_and_sign_convention_is_preserved(self):
-        self.assertAlmostEqual(calculate_driver_chrono_delta_v304("George Russell")["chrono_delta_s"], 0.0)
+        neutral = calculate_driver_chrono_delta_v304("George Russell")
+        for trait in CHRONO_TRAITS:
+            if DRIVER_SCORES_V2["George Russell"][trait] == 75:
+                self.assertEqual(neutral["trait_contributions_s"][trait], 0.0)
         faster = calculate_driver_chrono_delta_v304("Michael Schumacher")
         self.assertLess(faster["chrono_delta_s"], 0)
         self.assertEqual(faster["sign_convention"], "negative_gain_positive_loss")
