@@ -3707,3 +3707,42 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Tests : aucun test n'a été exécuté dans cette session ; le connecteur GitHub permet de lire/écrire le dépôt mais ne fournit pas d'environnement Python local ni d'action de lancement de workflow. Le commit de tête ne rapporte aucun statut CI associé. Aucun résultat de test n'est revendiqué.
 - Livraison de ce cycle : audit et mise à jour append-only du suivi uniquement. Pas de modification moteur, pas de fusion, pas de déploiement. Prochaine tâche prioritaire : établir depuis les versions et tableaux déjà validés la correspondance exacte des sept champs V161 (ou réduire le contrat V227 aux seules données déjà définies), puis coder cette intégration additive avec tests V224/V225/V227 et régression V86. Ne pas demander de données physiques externes et ne pas modifier les règles gelées.
 - Aucun Q3 introduit ; les qualifications restent Q1/Q2. Aucun changement aux 18 circuits, aux 18 pilotes, aux notes, coefficients ou règles sportives.
+
+
+## Livraison V274 — réutilisation des valeurs par défaut V91 — 28 décembre 2026 — 11h18 Europe/Paris
+
+- Branche de travail : `feature/v274-v117-existing-driver-defaults`, créée depuis `main` après vérification de la tête distante `20e4bea032460cbec406626485384d8cc1ffd01d`. Branche de référence inchangée : `main`.
+- Modification additive V274 : nouvel adaptateur HTTP qui remplit uniquement les champs absents `crew_skill=70` et `pace_variation_s=0.0`, valeurs par défaut déjà portées par `RaceCarV91` et confirmées dans V225. Les valeurs explicites, même invalides, sont préservées pour validation par V117. L'entrée originale n'est pas mutée.
+- Raccordements réalisés dans V111 : validation des entrées V117, création de session live V261 et lancement V119 passent par l'adaptateur. Aucune valeur de chrono, carburant, météo, nombre de tours, pneu, stratégie ou Safety Car n'est ajoutée.
+- Manifeste V264 : les deux champs passent de `missing_approved_source` à `auto_assignable`, avec la provenance et la valeur affichées. Réduction calculée : 36 occurrences de blocage en moins (18 pilotes × 2 champs), de 198 à 162 ; les 18 graines V273 restent auto-assignables, total 54.
+- Tests ajoutés : 4 tests V274 (défauts, non-mutation, conservation des valeurs explicites, payloads malformés) et assertions V264 mises à jour. Workflow V225 étendu aux suites V274 et V264, avec filtres PR et push.
+- À ce stade, tests non encore exécutés : ils doivent être confirmés par GitHub Actions sur la PR. Aucun résultat CI n'est anticipé ou revendiqué. Aucun déploiement Render, aucune dépense et aucune modification de facturation.
+- Les 18 GP, les 18 pilotes, les coefficients, les règles sportives et les versions historiques sont conservés. Qualifications Q1/Q2 uniquement ; aucun Q3.
+
+
+## Correction V274 — assertion historique alignée et contrôle HTTP ajouté — 28 décembre 2026
+
+- Le premier run V86 sur le commit intermédiaire `5a8cd62d8776607ac661739593096ce36a7d777b` a détecté une assertion V111 qui attendait encore 198 occurrences non résolues après la réduction réelle à 162. Le défaut était dans le test de manifeste, pas dans le calcul V264.
+- Correction du test V111 : attente 162 ; ajout d'un test HTTP de bout en bout qui retire les deux champs déjà couverts des 18 pilotes et vérifie que V111/V274 transmet les valeurs V91 existantes à V117 sans démarrer la simulation.
+- Raccordement complémentaire de V274 à la route `/api/new-game/validate-dynamic-season-inputs`, qui appelle elle aussi le constructeur V117 via V128.
+- Les suites ciblées V225/V227/V223/V160, V274 (4 tests) et V264 (5 tests) ont réussi sur le commit `2f7b454cd8fddd93f583913c95b92a38df9e845b` (workflow 52274846753). Les workflows V235/V236 ont également réussi. Le V86 du commit final est en cours ; ne pas fusionner avant sa conclusion.
+
+
+## Relevé horaire — 28 décembre 2026, 11h55 Europe/Paris — V274, préservation des valeurs explicites
+
+- Référence `main` vérifiée à `20e4bea032460cbec406626485384d8cc1ffd01d`. Branche de travail `feature/v274-v117-existing-driver-defaults` comparée directement à `main` : 16 commits en avance, 0 en retard après le présent ajout. Aucun changement local n'est exposé par l'API distante ; l'état d'un éventuel worktree local ne peut pas être certifié.
+- Contrôle du commit précédent `80ba160ea762e3c696b50173dedddcfc31bf2f39` : workflows PR V86, V225, V235 et V236 terminés `success`. Cela valide les suites correspondantes sur ce SHA, pas le nouveau test ajouté ci-dessous.
+- Modification de test publiée : V274 vérifie maintenant que les valeurs explicites fausses mais présentes (`0`, `0.0`, `None`, `False`) ne sont jamais remplacées par les valeurs par défaut V91. Le test vérifie aussi que le résultat est une copie distincte du payload. Commit : `9705fd69cb561305d59b941fed823539f5624bf5`.
+- Les tests ciblés V274 et la régression V86 doivent encore s'exécuter sur ce nouveau SHA ; aucune réussite n'est revendiquée pour ce commit à ce relevé. Aucun test local n'est revendiqué via le connecteur GitHub.
+- V274 conserve les deux valeurs déjà définies par V91 uniquement lorsqu'elles sont absentes : `crew_skill=70` et `pace_variation_s=0.0`. Le manifeste V264 reste à 162 occurrences réellement non résolues ; les autres entrées demeurent bloquantes. Aucune valeur de course non approuvée n'est créée.
+- Aucun changement des règles sportives, notes, coefficients, chronos, pneus, roster ou calendrier. 18 GP conservés, dont Hockenheim et Nürburgring ; qualifications Q1/Q2 uniquement, aucune Q3. PR #172 reste ouverte ; aucun merge, déploiement, paiement ou activation de facturation.
+
+
+## Relevé horaire — 28 décembre 2026, 12h55 Europe/Paris — validation CI V274
+
+- Vérification distante : dépôt public, permissions push/admin disponibles, branche de référence `main` à `20e4bea032460cbec406626485384d8cc1ffd01d`. Branche V274 : 18 commits en avance, 0 en retard. Le connecteur ne donne pas accès à un worktree local ; aucun état local propre/sale n'est affirmé.
+- Le commit de test `9705fd69cb561305d59b941fed823539f5624bf5` a maintenant ses quatre workflows PR terminés avec succès : V86 run 52280343134, V225 run 52280343122, V235 run 52280343155, V236 run 52280343123. Cela valide notamment le test de conservation des valeurs explicites falsey (0, 0.0, None, False) sur ce SHA.
+- La tête documentaire de la branche est `ad52e8525c4b214954ff63799390bd942e57ae00`. Aucun run associé à cette tête n'est retourné par la recherche par SHA ; les quatre succès ci-dessus restent attachés au commit de code `9705fd6`, pas au commit documentaire ultérieur.
+- La PR #172 reste ouverte et non fusionnée. Aucune fusion ni publication de production n'est effectuée.
+- Prochaine priorité technique : auditer les contrats V224/V225/V227 et retrouver, dans les règles et versions déjà validées, une correspondance existante vers V161. L'audit de continuité indique que V227 exige sept champs par pilote et que la table de conversion approuvée n'a pas encore été identifiée. Aucun adaptateur de données physiques ne sera inventé. La réduction du manifeste V264 ne doit se faire que champ par champ avec une provenance explicite.
+- Aucun paramètre sportif, coefficient, chronologie, grille, circuit ou règle de qualification n'est modifié. Q1/Q2 uniquement ; aucun Q3. Aucun déploiement, paiement ou changement de facturation.

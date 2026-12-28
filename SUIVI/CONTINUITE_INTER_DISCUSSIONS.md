@@ -1490,3 +1490,31 @@ Le chantier réellement prioritaire est désormais la suppression du faux verrou
 Aucun code n'a été modifié dans ce cycle, car l'unique changement moteur possible sans cette table serait une invention de paramètres. Aucun test n'a été exécuté : l'accès GitHub en écriture est disponible, mais aucun environnement d'exécution Python ni déclencheur de workflow n'est exposé dans la session. Le statut CI du commit de tête est vide. Le worktree local n'est pas observable via l'API GitHub et ne doit pas être qualifié de propre ou sale.
 
 Prochaine action : retrouver la source déjà validée de la correspondance physique/coefficients dans les versions antérieures et les règles de calibration, puis produire un adaptateur additif V224→V161 sans changer les versions historiques. Les qualifications restent strictement Q1 et Q2 ; aucun Q3.
+
+
+## Livraison additive V274 — 28 décembre 2026 — 11h18 Europe/Paris
+
+La branche de référence `main` a été vérifiée au SHA `20e4bea032460cbec406626485384d8cc1ffd01d`. Une branche dédiée `feature/v274-v117-existing-driver-defaults` porte une correction ciblée : les champs V117 `crew_skill` et `pace_variation_s` réutilisent maintenant, à la frontière HTTP, les valeurs par défaut déjà existantes dans V91 (70 et 0,0 s). Seuls les champs absents sont ajoutés ; toute valeur explicite est préservée afin que le validateur V117 la contrôle. Le payload entrant n'est pas muté.
+
+V111 applique l'adaptateur à la validation de plan de saison, au lancement V119 et à la création de session live V261. V264 documente les deux champs comme auto-assignables. Le nombre d'occurrences non résolues passe de 198 à 162 ; ce calcul est celui du manifeste, pas un taux d'achèvement du jeu. Les autres entrées demeurent bloquantes lorsqu'elles n'ont pas de source approuvée. Aucun paramètre sportif ou physique n'a été déduit ni changé.
+
+Tests ciblés ajoutés et workflow V225 étendu pour les exécuter. Statut CI à confirmer après ouverture de la PR ; aucune exécution locale n'est revendiquée. Aucun déploiement, paiement ou changement de facturation.
+
+
+## Correctif de régression V274 — 28 décembre 2026
+
+Le premier V86 a révélé une assertion obsolète dans le test HTTP du manifeste V264 (198 attendu au lieu de 162). Elle a été alignée sur le nouveau manifeste. Un test HTTP supplémentaire vérifie que les 18 pilotes peuvent omettre uniquement `crew_skill` et `pace_variation_s` et que la route V111 valide ensuite les 18 plans via V117. La route de validation dynamique V128 reçoit aussi le même adaptateur. Les tests ciblés V225/V227/V223/V160, V274 et V264 sont verts ; V86 final doit encore terminer avant fusion.
+
+
+### Vérification V274 — 28 décembre 2026, 11h55 Europe/Paris
+
+- Le commit `80ba160ea762e3c696b50173dedddcfc31bf2f39` porte les workflows PR V86, V225, V235 et V236 au statut `success`.
+- Un test additionnel a été publié au commit `9705fd69cb561305d59b941fed823539f5624bf5` pour garantir que `0`, `0.0`, `None` et `False` fournis explicitement restent inchangés. Le résultat CI de ce nouveau commit est en attente ; ne pas assimiler les succès du commit précédent à une validation de cette extension.
+- `main` reste à `20e4bea032460cbec406626485384d8cc1ffd01d`. La branche V274 est 16 commits en avance et sans retard. PR #172 demeure ouverte et non fusionnée. Aucun déploiement, paiement ou changement de facturation.
+
+
+## Validation CI V274 confirmée — 28 décembre 2026 — 12h55 Europe/Paris
+
+Les quatre workflows déclenchés sur le commit de code `9705fd69cb561305d59b941fed823539f5624bf5` sont terminés avec succès : V86 run 52280343134, V225 run 52280343122, V235 run 52280343155 et V236 run 52280343123. Le test supplémentaire de préservation des valeurs explicitement fournies (0, 0.0, None, False) est donc couvert par ces suites sur ce SHA. La tête documentaire de la branche est `ad52e8525c4b214954ff63799390bd942e57ae00` ; aucun run par SHA n'a été retourné pour cette tête, et les succès ne sont pas extrapolés à ce commit documentaire.
+
+La comparaison distante confirme 18 commits d'avance et 0 de retard face à main (`20e4bea032460cbec406626485384d8cc1ffd01d`). PR #172 reste ouverte. Le worktree local n'est pas accessible via l'API GitHub. Étape suivante : audit strict des sept champs V227 et recherche de leur correspondance dans les règles et versions validées vers V161. Tant que la source de correspondance n'est pas retrouvée, aucun champ supplémentaire ne sera auto-rempli et aucun paramètre ne sera inventé. Q1/Q2 uniquement ; aucun Q3. Aucun déploiement, paiement ou changement de facturation.

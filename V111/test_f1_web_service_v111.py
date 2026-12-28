@@ -462,6 +462,25 @@ class V111WebServiceTests(unittest.TestCase):
         self.assertEqual(caught.exception.code, 409)
         self.assertEqual(json.loads(self.file.read_text(encoding="utf-8")), {"previous_season": True})
 
+    def test_engine_input_validation_endpoint_reuses_existing_v91_driver_defaults(self):
+        payload = synthetic_complete_input()
+        for driver in payload["drivers"]:
+            driver.pop("crew_skill", None)
+            driver.pop("pace_variation_s", None)
+        request = Request(
+            self.base + "/api/new-game/validate-engine-inputs",
+            data=json.dumps(payload).encode(),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with urlopen(request) as response:
+            result = json.load(response)
+        self.assertEqual(result["status"], "validated_not_started")
+        self.assertTrue(result["ready_for_simulation"])
+        self.assertFalse(result["simulation_started"])
+        self.assertEqual(result["driver_count"], 18)
+        self.assertEqual(result["grand_prix_count"], 18)
+
     def test_engine_input_validation_endpoint_rejects_incomplete_payload(self):
         request = Request(self.base + "/api/new-game/validate-engine-inputs", data=json.dumps({"schema_version": 1, "drivers": [], "rounds": []}).encode(), headers={"Content-Type": "application/json"}, method="POST")
         with self.assertRaises(HTTPError) as caught:
@@ -545,7 +564,7 @@ class V111WebServiceTests(unittest.TestCase):
         self.assertEqual(result["grand_prix_count"], 18)
         self.assertFalse(result["ready_for_simulation"])
         self.assertFalse(result["simulation_started"])
-        self.assertEqual(result["unresolved_field_instances"], 198)
+        self.assertEqual(result["unresolved_field_instances"], 162)
         self.assertEqual(result["generation_policy"], "explicit_sources_only_no_unapproved_defaults")
 
 

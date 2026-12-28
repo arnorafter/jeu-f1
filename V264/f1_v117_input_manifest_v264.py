@@ -36,13 +36,15 @@ _DRIVER_FIELDS = (
     },
     {
         "key": "crew_skill", "label": "Niveau de l'équipe des stands",
-        "status": "missing_approved_source", "source": "Aucune table de compétence approuvée raccordée",
-        "detail": "Le niveau d'équipe ne reçoit pas automatiquement une valeur neutre non validée.",
+        "status": "auto_assignable", "source": "V91 RaceCarV91 — valeur par défaut existante",
+        "default_value": 70,
+        "detail": "Valeur 70 déjà définie par défaut dans V91 et utilisée par V225 ; V274 la transmet uniquement si le champ est absent.",
     },
     {
         "key": "pace_variation_s", "label": "Variation de rythme",
-        "status": "missing_approved_source", "source": "Aucun niveau de dispersion de production validé",
-        "detail": "Aucune amplitude aléatoire n'est inventée pour les chronos.",
+        "status": "auto_assignable", "source": "V91 RaceCarV91 — valeur par défaut existante",
+        "default_value": 0.0,
+        "detail": "Valeur 0,0 s déjà définie par défaut dans V91 et utilisée par V225 ; V274 la transmet uniquement si le champ est absent.",
     },
 )
 
