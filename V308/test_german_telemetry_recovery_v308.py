@@ -41,6 +41,14 @@ class GermanTelemetryRecoveryV308Tests(unittest.TestCase):
                 self.assertGreaterEqual(quality["min_car_coverage_pct"], 94.0)
                 self.assertGreaterEqual(quality["min_gps_coverage_pct"], 94.0)
                 self.assertEqual(row["double_count_check"], "PASS")
+                self.assertTrue(all(0.95 <= lap["coordinate_path_ratio"] <= 1.05 for lap in row["selected_laps"]))
+
+    def test_incomplete_coordinate_traces_are_rejected_and_replaced(self):
+        hockenheim = self.by_gp["Hockenheim"]
+        rejected = hockenheim["coordinate_path_rejected_laps"]
+        self.assertGreaterEqual(len(rejected), 3)
+        self.assertTrue({"RIC", "ALB", "KUB"}.issubset({x["driver_code"] for x in rejected}))
+        self.assertEqual(hockenheim["selected_laps_count"], hockenheim["laps"])
 
     def test_weather_midpoints_are_matched_and_selected_laps_are_dry(self):
         for row in self.by_gp.values():
