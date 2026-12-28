@@ -56,3 +56,8 @@ python -m pytest -q V111/test_f1_web_service_v111.py
 `POST /api/new-game/run-season` exige maintenant un objet JSON avant d'interroger le contrôle global de disponibilité. Les tableaux, chaînes et valeurs nulles sont refusés en HTTP 400 (`invalid_new_game_input`) ; aucune vérification de disponibilité ni écriture de saison n'est déclenchée. Cette garde complète la validation d'objet déjà présente dans V119 et ne modifie aucun paramètre sportif.
 
 Test associé : `test_run_season_rejects_non_object_payload_before_readiness_check` dans `V111/test_f1_web_service_v111.py`.
+
+
+## Manifeste V264 — stratégies pneus complètes V285/V286/V287
+
+L'endpoint `GET /api/new-game/input-manifest` reflète désormais le raccordement des 54 stratégies joueur (V285) et des 270 stratégies adverses (V287), assemblées dans les 18 plans via V286 et validées par V284/V94. Les 36 occurrences `starting_compound` / `pit_plans` ne sont donc plus comptées comme dépendances absentes. Le manifeste expose `resolved_strategy_field_instances=36` et **54 occurrences restantes** : températures d'air, températures de piste et perte pit lane, 18 GP chacune. `POST /api/new-game/validate-engine-inputs` reste un contrôle préalable sans simulation ; `run-season` reste soumis à la readiness globale.
