@@ -1,0 +1,152 @@
+"""V292 — exploratory empirical net pit-loss estimate from matched race laps.
+
+This is a research diagnostic, not an approved V91 calibration. For each stop,
+compare the in-lap and out-lap with same-driver clean-lap baselines immediately
+around the stop. Subtract the measured stationary interval where OpenF1 exposes
+it. Preserve raw per-stop rows and reject incomplete/ambiguous lap pairs.
+"""
+from __future__ import annotations
+
+import math
+import statistics
+import unicodedata
+from typing import Any
+
+from V114.f1_new_game_setup_v114 import OFFICIAL_GPS
+from V272.official_race_distance_reference_v272 import get_official_race_distance_v272
+from V290.race_weather_reference_v290 import (
+    _openf1_get_json_v290, _normalise_openf1_text,
+)
+
+SESSIONS_URL = "https://api.openf1.org/v1/sessions"
+PIT_URL = "https://api.openf1.org/v1/pit"
+LAPS_URL = "https://api.openf1.org/v1/laps"
+GERMAN_LOCATIONS = {"Hockenheim": "Hockenheim", "Nürburgring": "Nürburg"}
+
+
+def _race_session_v292(requests_module: Any, gp: str, year: int) -> dict[str, Any]:
+    from V290.race_weather_reference_v290 import _openf1_race_session_v290
+    if gp not in GERMAN_LOCATIONS:
+        return _openf1_race_session_v290(requests_module, gp, year)
+    rows = _openf1_get_json_v290(
+        requests_module, SESSIONS_URL, {"year": year, "session_name": "Race"}
+    )
+    wanted = _normalise_openf1_text(GERMAN_LOCATIONS[gp])
+    matches = [
+        row for row in rows if isinstance(row, dict)
+        and _normalise_openf1_text(row.get("country_name")) == "germany"
+        and _normalise_openf1_text(row.get("location")) == wanted
+    ]
+    if len(matches) != 1:
+        raise ValueError(f"V292 expected one German Race session for {gp} {year}; found {len(matches)}")
+    return matches[0]
+
+
+def _number(value: Any) -> float | None:
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return None
+    value = float(value)
+    return value if math.isfinite(value) and value > 0 else None
+
+
+def analyse_pit_stop_v292(pit: dict[str, Any], laps: list[dict[str, Any]]) -> dict[str, Any] | None:
+    """Return one paired in/out lap excess; None means evidence is incomplete."""
+    driver = pit.get("driver_number")
+    pit_lap = pit.get("lap_number")
+    stop = _number(pit.get("stop_duration"))
+    lane = _number(pit.get("lane_duration", pit.get("pit_duration")))
+    if type(driver) is not int or type(pit_lap) is not int:
+        return None
+    by_lap = {
+        row.get("lap_number"): row for row in laps
+        if isinstance(row, dict) and row.get("driver_number") == driver
+        and type(row.get("lap_number")) is int
+    }
+    inlap = by_lap.get(pit_lap)
+    outlap = by_lap.get(pit_lap + 1)
+    if not isinstance(inlap, dict) or not isinstance(outlap, dict):
+        return None
+    in_s, out_s = _number(inlap.get("lap_duration")), _number(outlap.get("lap_duration"))
+    if in_s is None or out_s is None or outlap.get("is_pit_out_lap") is not True:
+        return None
+
+    pre = []
+    post = []
+    for n in (pit_lap - 3, pit_lap - 2, pit_lap - 1):
+        row = by_lap.get(n)
+        value = _number(row.get("lap_duration")) if isinstance(row, dict) else None
+        if value is not None and row.get("is_pit_out_lap") is not True:
+            pre.append(value)
+    for n in (pit_lap + 2, pit_lap + 3, pit_lap + 4):
+        row = by_lap.get(n)
+        value = _number(row.get("lap_duration")) if isinstance(row, dict) else None
+        if value is not None and row.get("is_pit_out_lap") is not True:
+            post.append(value)
+    if len(pre) < 2 or len(post) < 2:
+        return None
+
+    pre_baseline, post_baseline = statistics.median(pre), statistics.median(post)
+    paired_excess = (in_s - pre_baseline) + (out_s - post_baseline)
+    result = {
+        "driver_number": driver,
+        "pit_lap": pit_lap,
+        "inlap_s": round(in_s, 3),
+        "outlap_s": round(out_s, 3),
+        "pre_clean_laps_s": [round(x, 3) for x in pre],
+        "post_clean_laps_s": [round(x, 3) for x in post],
+        "pre_baseline_s": round(pre_baseline, 3),
+        "post_baseline_s": round(post_baseline, 3),
+        "paired_excess_including_stationary_s": round(paired_excess, 3),
+        "stop_duration_s": round(stop, 3) if stop is not None else None,
+        "lane_duration_s": round(lane, 3) if lane is not None else None,
+        "net_pit_loss_candidate_s": round(paired_excess - stop, 3) if stop is not None else None,
+        "gross_excess_only_s": round(paired_excess, 3) if stop is None else None,
+        "baseline_sample_counts": {"before": len(pre), "after": len(post)},
+    }
+    return result
+
+
+def collect_pit_loss_candidates_v292(gp: str) -> dict[str, Any]:
+    if gp not in OFFICIAL_GPS:
+        raise ValueError(f"V292 unknown GP: {gp!r}")
+    year = get_official_race_distance_v272(gp)["reference_year"]
+    import requests
+    session = _race_session_v292(requests, gp, year)
+    session_key = session.get("session_key")
+    if type(session_key) is not int:
+        raise ValueError(f"V292 invalid Race session key for {gp} {year}")
+    pits = _openf1_get_json_v290(requests, PIT_URL, {"session_key": session_key})
+    laps = _openf1_get_json_v290(requests, LAPS_URL, {"session_key": session_key})
+    if not isinstance(pits, list) or not isinstance(laps, list):
+        raise ValueError(f"V292 invalid OpenF1 pit/laps payload for {gp} {year}")
+    records = []
+    for pit in pits:
+        if isinstance(pit, dict):
+            item = analyse_pit_stop_v292(pit, laps)
+            if item is not None:
+                records.append(item)
+    net = [r["net_pit_loss_candidate_s"] for r in records if r["net_pit_loss_candidate_s"] is not None]
+    gross = [r["gross_excess_only_s"] for r in records if r["gross_excess_only_s"] is not None]
+    return {
+        "gp": gp, "season_year": year, "session_key": session_key,
+        "pit_event_count": len(pits), "paired_event_count": len(records),
+        "net_candidate_event_count": len(net), "gross_only_event_count": len(gross),
+        "median_net_pit_loss_candidate_s": round(statistics.median(net), 3) if net else None,
+        "median_gross_excess_only_s": round(statistics.median(gross), 3) if gross else None,
+        "p25_net_candidate_s": round(statistics.quantiles(net, n=4)[0], 3) if len(net) >= 4 else None,
+        "p75_net_candidate_s": round(statistics.quantiles(net, n=4)[2], 3) if len(net) >= 4 else None,
+        "records": records,
+        "source": "OpenF1 race pit and laps endpoints",
+        "source_url": "https://openf1.org/docs/",
+        "method": "paired inlap/outlap excess vs same-driver adjacent clean-lap medians; subtract measured stop_duration when available",
+        "status": "exploratory_not_approved_calibration",
+        "limitations": [
+            "pace, tyre age/compound, traffic, weather and race-control effects can bias adjacent-lap baselines",
+            "pit-lap association assumes pit lap n is in-lap and n+1 is the out-lap; out-lap flag is required",
+            "Hockenheim 2019 and Nürburgring 2020 have no OpenF1 stop_duration; only gross excess is reported",
+            "no candidate is bound to V91 pit_lane_loss_s",
+        ],
+    }
+
+
+__all__ = ["analyse_pit_stop_v292", "collect_pit_loss_candidates_v292"]
