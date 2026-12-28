@@ -140,6 +140,8 @@ class RainEnabledRaceV294Tests(unittest.TestCase):
         )
         with self.assertRaisesRegex(RainRaceConfigErrorV294, "intensity"):
             rain_schedule_from_timeline_v294(timeline, 1.1)
+        with self.assertRaisesRegex(RainRaceConfigErrorV294, "intensity"):
+            rain_schedule_from_timeline_v294(timeline, 10 ** 10000)
         with self.assertRaisesRegex(RainRaceConfigErrorV294, "contiguous"):
             rain_schedule_from_timeline_v294(
                 [{"lap": 2, "rainfall": "RAIN"}], 0.5
@@ -169,8 +171,11 @@ class RainEnabledRaceV294Tests(unittest.TestCase):
             simulate_rain_enabled_race_v294(
                 cars, config(cars, weather=Weather(rain_intensity=0.1))
             )
-        for schedule in ({0: 0.2}, {5: 0.2}, {2: -0.1}, {2: 1.1}, {2: True}, {2: float("nan")}):
-            with self.subTest(schedule=schedule):
+        for schedule in (
+            {0: 0.2}, {5: 0.2}, {2: -0.1}, {2: 1.1}, {2: True},
+            {2: float("nan")}, {2: 10 ** 10000},
+        ):
+            with self.subTest(schedule_keys=list(schedule)):
                 with self.assertRaises(RainRaceConfigErrorV294):
                     simulate_rain_enabled_race_v294(
                         cars, config(cars, rain_by_lap=schedule)
