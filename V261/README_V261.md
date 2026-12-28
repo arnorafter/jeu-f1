@@ -55,3 +55,8 @@ Le registre physique conserve le carburant avec sa précision de calcul ; le cla
 - La commande API `continue` est maintenant acceptée uniquement avec la valeur booléenne `true` et pendant une véritable fenêtre de décision du joueur. Les appels prématurés et les valeurs `false` sont rejetés, au lieu de produire une reprise silencieusement perdue.
 - Le test de session attend une fenêtre réelle, vérifie le rejet des deux cas invalides, déclenche la reprise, puis confirme que le tour avance. Il libère toujours le slot serveur dans un bloc `finally`.
 - Ceci ne prétend pas simuler l'animation STOP/RELEASE physique : le moteur V101 ne fournit toujours pas les événements/étapes d'animation nécessaires.
+
+
+## Addendum V275 — course interactive
+
+Le lancement V261 prépare maintenant la grille avec V92 avant l'appel à V101. La session interactive reçoit donc le chrono neutre propre au GP puis le gain moteur/châssis V120 appliqué une seule fois, comme le parcours de championnat.

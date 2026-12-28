@@ -49,3 +49,8 @@ V117 est maintenant raccordé directement au générateur déterministe V273. Si
 Si une graine manque sans `season_name`, V117 refuse le payload et demande soit un nom de saison pour V273, soit 18 graines explicites. Les graines ne déterminent aucun choix sportif et cette intégration ne remplit aucun autre champ obligatoire. Le calendrier officiel et l'ordre des 18 GP restent contrôlés.
 
 Tests ajoutés : génération reproductible des 18 graines, préservation d'une graine explicitement fournie et refus d'une graine manquante sans nom de saison.
+
+
+## Addendum V275 — chronos propres à chaque circuit
+
+V117 associe à chaque plan de course le chrono neutre V132 du GP correspondant. Le champ pilote `base_lap_time_s` n'est plus requis. Le gain voiture V120 demeure une couche distincte appliquée une seule fois par V92.

@@ -3959,3 +3959,15 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - CI sur la tête `fb9b5d90597a6d86b7c9c43439cfc4c43106a561` : V86 run [52288543836](https://github.com/arnorafter/jeu-f1/actions/runs/52288543836) success ; V236 run [52288543831](https://github.com/arnorafter/jeu-f1/actions/runs/52288543831) success ; V235 run [52288543812](https://github.com/arnorafter/jeu-f1/actions/runs/52288543812) success. Le V86 sur cette tête confirme également 539 tests réussis, 1 ignoré et 17 sous-tests réussis, plus V198.
 - Aucun paramètre sportif gelé, chrono de base, météo, composé de départ ou plan d'arrêt inventé. 18 GP, Hockenheim et Nürburgring conservés ; Q1/Q2 uniquement, aucune Q3. Pas de merge, rebase, déploiement, paiement ou facturation.
 - Avancement global non recalculé : aucune modification artificielle de pourcentage. Le bloc carburant est réellement raccordé et testé ; les 108 autres occurrences restent à traiter avec sources/règles approuvées.
+
+
+## V275 — raccordement des chronos neutres des 18 GP — 28 décembre 2026
+
+- Branche de travail vérifiée : `fix/v119-auto-bind-player-setups`. Intégration du module V275 depuis la branche séparée #171, sans merge ni rebase de cette PR.
+- V275 lit les 18 chronos neutres V132 dans l'ordre officiel et les valide avant de construire les plans. V117 n'utilise plus le champ `base_lap_time_s` pilote ; il affecte le chrono propre à chaque circuit à chacune des 18 voitures du GP.
+- Le chrono V132 reste neutre. V92 applique ensuite le potentiel moteur/châssis V120 une seule fois. La course interactive V261 passe désormais elle aussi par V92 avant V101, ce qui supprime le contournement de la correction voiture dans ce parcours.
+- Test V275 : couverture des 18 GP, des 18 voitures, de la séparation Hockenheim/Nürburgring, du caractère neutre puis du gain V120 une seule fois, et rejet des grilles/chronos invalides.
+- V117 : test de liaison des 18 chronos et de la couche V92/V120 ; V261 : test d'une course live Hockenheim confirmant le chrono neutre et le gain voiture.
+- V264 déplace le champ chrono du niveau pilote au niveau GP, le classe disponible par V132 et passe de 108 à 90 occurrences non résolues. V118 conserve un blocage de rythme pilote : aucune conversion note pilote→secondes n'est inventée.
+- Qualifications : les références allemandes restent Q2 (Hockenheim 2018, Nürburgring 2020). Aucun Q3, aucun coefficient de performance pilote créé.
+- Aucun test n'est revendiqué avant la fin du workflow V86 sur le commit d'intégration. Pas de merge, rebase, déploiement, paiement ou facturation.

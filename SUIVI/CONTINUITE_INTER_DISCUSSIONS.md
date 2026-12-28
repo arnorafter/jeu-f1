@@ -1718,3 +1718,13 @@ La route `POST /api/new-game/run-season` valide désormais le type du payload JS
 - V264 passe à 108 occurrences non résolues. V118 marque les tours et le carburant disponibles. Le readiness global reste fermé par les chronos de base et la politique d'incidents/Safety Car dynamique ; aucun championnat complet n'est déclaré prêt.
 - CI V86 run 52288045999 et run 52288543836 : success, 539 tests, 1 skipped, 17 subtests ; audit GPS V198 success. V235 et V236 success sur la tête fb9b5d9.
 - Aucun merge/rebase/déploiement/dépense ; 18 GP, Q1/Q2 uniquement, aucune Q3.
+
+
+## Continuité V275 — chronos neutres par circuit (28 décembre 2026)
+
+- Source existante : V132 calcule les chronos neutres des 18 circuits depuis les 1 350 portions et les ancres de qualification documentées. Les ancres Hockenheim 2018 Q2 et Nürburgring 2020 Q2 sont conservées distinctement.
+- V275 valide l'ordre exact des 18 GP, le statut neutre et la positivité/validité des chronos. V117 attribue à chaque voiture le chrono neutre du GP correspondant ; les anciennes valeurs pilote `base_lap_time_s` ne sont plus utilisées.
+- V92 reste l'unique couche qui applique le potentiel moteur/châssis V120. V261 utilise maintenant V92 sur la grille avant la simulation interactive V101.
+- V264 passe à 90 champs non résolus : le chrono est disponible au niveau GP. Les notes pilote ne sont pas converties en secondes ; la catégorie rythme individuel reste manquante dans V118.
+- Tests ajoutés : V275, V117, V261, V264 et assertion API V111. Le workflow V86 surveille V275/** et exécute le test V275.
+- La PR #171 source reste ouverte et en brouillon ; aucun merge/rebase. Aucun Q3, aucun déploiement ou frais.

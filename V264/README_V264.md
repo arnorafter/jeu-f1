@@ -60,3 +60,8 @@ Le champ `race_laps` est désormais alimenté par V272 : nombre de tours de la d
 V119 calcule maintenant les charges initiales manquantes avant de lancer V110. Le calcul utilise les tours sourcés V272, la consommation V40 en mode Performance, la note `tactics` du profil V51 et la réserve validée de deux tours. La formule est appliquée au chargement initial et, dans V91, au carburant effectivement brûlé à chaque tour par chaque voiture. Une charge fournie explicitement est préservée ; le marqueur de construction de 0,1 kg n'existe que dans une copie mémoire privée et est remplacé avant simulation.
 
 Le manifeste classe ces champs `launcher_calculation` et le total passe de 126 à 108 occurrences non résolues. Les autres blocages ne sont pas levés.
+
+
+## Addendum V275 — chrono neutre par Grand Prix
+
+Le chrono neutre `base_lap_time_s` est désormais un champ de manche, disponible pour chacun des 18 GP via V132/V275. Il ne s'agit pas d'un chrono individuel pilote : V92 applique ensuite le gain moteur/châssis V120 une seule fois. Les attributs pilotes restent gérés par le moteur existant ; aucun coefficient note→secondes n'est ajouté. Le manifeste ne compte plus ce champ parmi les occurrences non résolues : **90 restantes**.
