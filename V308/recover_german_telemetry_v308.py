@@ -254,9 +254,8 @@ def _recover_one(year: str) -> tuple[dict[str, Any], list[dict[str, str]]]:
     weather_rain = np.asarray(weather_data["wR"], dtype=bool)
     if len(weather_times) != len(weather_rain) or np.any(np.diff(weather_times) <= 0):
         raise ValueError(f"{year}: invalid weather series")
-    car_frames, gps_frames, lap_rows = [], [], []
     source_hashes = [session_hash, drivers_hash, weather_hash]
-    selected_manifest = []
+    rejected_laps = []
     candidate_counts = {"dry": 0, "wet": 0, "unmatched": 0, "eligible": 0}
     driver_items = drivers_data.get("drivers", [])
 
@@ -300,13 +299,15 @@ def _recover_one(year: str) -> tuple[dict[str, Any], list[dict[str, str]]]:
                 "lap_start_session_s": start_s,
             })
         candidates.sort(key=lambda x: x["lap_duration_s"])
-        for selected in candidates[:2]:
-            telemetry_jobs.append((driver, selected))
+        # Fetch a third candidate so a lap rejected by the coordinate integrity gate
+        # can be replaced by the next-fastest dry, sector-complete lap.
+        for candidate in candidates[:3]:
+            telemetry_jobs.append((driver, candidate))
 
     if candidate_counts["unmatched"]:
         raise ValueError(f"{year}: {candidate_counts['unmatched']} lap midpoints have no matching weather sample")
-    if len(telemetry_jobs) < 30:
-        raise ValueError(f"{year}: fewer than 30 dry selected laps")
+    if len(telemetry_jobs) < 45:
+        raise ValueError(f"{year}: insufficient dry telemetry candidates")
 
     def load_telemetry(job):
         driver, lap = job
@@ -318,56 +319,85 @@ def _recover_one(year: str) -> tuple[dict[str, Any], list[dict[str, str]]]:
     with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
         telemetry_payloads = list(pool.map(load_telemetry, telemetry_jobs))
 
+    accepted_by_driver: dict[int, list[dict[str, Any]]] = {}
     for driver, lap, tel, digest, path in telemetry_payloads:
         source_hashes.append({"path": f"{cfg['repo']}/{path}", "sha256": digest["sha256"]})
+        identity = f"{year}/{driver['driver']}/{lap['lap_number']}"
         required = ("time", "rpm", "speed", "throttle", "brake", "x", "y", "distance")
         if any(key not in tel for key in required):
-            raise ValueError(f"{year}/{driver['driver']}/{lap['lap_number']}: missing telemetry channels")
+            rejected_laps.append({"driver_code": driver["driver"], "lap_number": lap["lap_number"], "reason": "missing_telemetry_channel"})
+            continue
         arrays = {key: [_number(x) for x in tel[key]] for key in required}
         lengths = {len(v) for v in arrays.values()}
         if len(lengths) != 1:
-            raise ValueError(f"{year}/{driver['driver']}/{lap['lap_number']}: channel lengths differ")
+            rejected_laps.append({"driver_code": driver["driver"], "lap_number": lap["lap_number"], "reason": "channel_length_mismatch"})
+            continue
         times = np.asarray(arrays["time"], dtype=float)
         if len(times) < 200 or np.any(np.diff(times) <= 0):
-            raise ValueError(f"{year}/{driver['driver']}/{lap['lap_number']}: invalid telemetry time vector")
+            rejected_laps.append({"driver_code": driver["driver"], "lap_number": lap["lap_number"], "reason": "invalid_time_vector"})
+            continue
         if abs(float(times[-1]) - lap["lap_duration_s"]) > 1.0:
-            raise ValueError(f"{year}/{driver['driver']}/{lap['lap_number']}: telemetry duration mismatch")
+            rejected_laps.append({"driver_code": driver["driver"], "lap_number": lap["lap_number"], "reason": "telemetry_duration_mismatch"})
+            continue
         if any(any(value is None for value in arrays[key]) for key in required):
-            raise ValueError(f"{year}/{driver['driver']}/{lap['lap_number']}: nonnumeric telemetry sample")
+            rejected_laps.append({"driver_code": driver["driver"], "lap_number": lap["lap_number"], "reason": "nonnumeric_telemetry_sample"})
+            continue
         x = np.asarray(arrays["x"], dtype=float)
         y = np.asarray(arrays["y"], dtype=float)
         speed = np.asarray(arrays["speed"], dtype=float)
         rpm = np.asarray(arrays["rpm"], dtype=float)
         throttle = np.asarray(arrays["throttle"], dtype=float)
         brake = np.asarray(arrays["brake"], dtype=float)
-        dt = np.diff(times, prepend=times[0])
+        sample_gaps = np.diff(times)
         path_length_m = float(np.hypot(np.diff(x), np.diff(y)).sum() / 10.0)
         distance_channel_m = float(arrays["distance"][-1])
         coordinate_path_ratio = path_length_m / distance_channel_m if distance_channel_m > 0 else 0.0
-        if not 0.70 <= coordinate_path_ratio <= 1.30:
-            raise ValueError(f"{year}/{driver['driver']}/{lap['lap_number']}: coordinate scale/path-length check failed")
+        # A tighter 5% path-vs-distance check rejects incomplete GPS traces.
+        if not 0.95 <= coordinate_path_ratio <= 1.05:
+            rejected_laps.append({"driver_code": driver["driver"], "lap_number": lap["lap_number"],
+                                  "reason": "coordinate_path_ratio_outside_0.95_1.05",
+                                  "coordinate_path_ratio": coordinate_path_ratio})
+            continue
+        raw_gaps = np.diff(np.sort(times))
+        raw_span = float(raw_gaps.sum())
+        raw_coverage = 100.0 * float(raw_gaps[raw_gaps <= 0.75].sum()) / raw_span if raw_span else 0.0
+        if len(times) < 200 or raw_coverage < 94.0:
+            rejected_laps.append({"driver_code": driver["driver"], "lap_number": lap["lap_number"],
+                                  "reason": "V181_raw_stream_quality_gate_failed", "coverage_pct": raw_coverage})
+            continue
         driver_number = int(driver["dn"])
         start = BASE_TIME + pd.to_timedelta(lap["lap_start_session_s"], unit="s")
         dates = start + pd.to_timedelta(times, unit="s")
-        car_frames.append(pd.DataFrame({"date": dates, "driver_number": driver_number, "speed": speed,
-                                        "throttle": throttle, "brake": brake, "rpm": rpm}))
-        gps_frames.append(pd.DataFrame({"date": dates, "driver_number": driver_number, "x": x, "y": y}))
-        lap_rows.append({"date_start": start, "driver_number": driver_number, "lap_number": lap["lap_number"],
-                         "duration_sector_1": lap["duration_sector_1"], "duration_sector_2": lap["duration_sector_2"],
-                         "duration_sector_3": lap["duration_sector_3"], "lap_duration": lap["lap_duration_s"],
-                         "is_pit_out_lap": False})
-        sample_gaps = np.diff(times)
-        selected_manifest.append({"driver_code": driver["driver"], "driver_number": driver_number,
-                                  "lap_number": lap["lap_number"], "lap_duration_s": lap["lap_duration_s"],
-                                  "sample_count": int(len(times)),
-                                  "min_sample_interval_s": float(sample_gaps.min()),
-                                  "median_sample_interval_s": float(np.median(sample_gaps)),
-                                  "max_sample_interval_s": float(sample_gaps.max()),
-                                  "xy_path_length_m": path_length_m,
-                                  "distance_channel_m": distance_channel_m,
-                                  "coordinate_path_ratio": coordinate_path_ratio,
-                                  "source_file": f"{cfg['repo']}/{path}"})
+        candidate = {
+            "lap_duration_s": lap["lap_duration_s"],
+            "car_frame": pd.DataFrame({"date": dates, "driver_number": driver_number, "speed": speed,
+                                        "throttle": throttle, "brake": brake, "rpm": rpm}),
+            "gps_frame": pd.DataFrame({"date": dates, "driver_number": driver_number, "x": x, "y": y}),
+            "lap_row": {"date_start": start, "driver_number": driver_number, "lap_number": lap["lap_number"],
+                        "duration_sector_1": lap["duration_sector_1"], "duration_sector_2": lap["duration_sector_2"],
+                        "duration_sector_3": lap["duration_sector_3"], "lap_duration": lap["lap_duration_s"],
+                        "is_pit_out_lap": False},
+            "manifest": {"driver_code": driver["driver"], "driver_number": driver_number,
+                         "lap_number": lap["lap_number"], "lap_duration_s": lap["lap_duration_s"],
+                         "sample_count": int(len(times)), "min_sample_interval_s": float(sample_gaps.min()),
+                         "median_sample_interval_s": float(np.median(sample_gaps)),
+                         "max_sample_interval_s": float(sample_gaps.max()), "xy_path_length_m": path_length_m,
+                         "distance_channel_m": distance_channel_m, "coordinate_path_ratio": coordinate_path_ratio,
+                         "source_file": f"{cfg['repo']}/{path}"},
+        }
+        accepted_by_driver.setdefault(driver_number, []).append(candidate)
 
+    car_frames, gps_frames, lap_rows, selected_manifest = [], [], [], []
+    for driver_number, accepted in accepted_by_driver.items():
+        accepted.sort(key=lambda item: item["lap_duration_s"])
+        for item in accepted[:2]:
+            car_frames.append(item["car_frame"])
+            gps_frames.append(item["gps_frame"])
+            lap_rows.append(item["lap_row"])
+            selected_manifest.append(item["manifest"])
+
+    if len(selected_manifest) < 30 or len(accepted_by_driver) < 18:
+        raise ValueError(f"{year}: insufficient drivers or coordinate-verified laps after fallback selection")
     car = pd.concat(car_frames, ignore_index=True).sort_values(["driver_number", "date"])
     gps = pd.concat(gps_frames, ignore_index=True).sort_values(["driver_number", "date"])
     laps = pd.DataFrame(lap_rows)
@@ -381,7 +411,10 @@ def _recover_one(year: str) -> tuple[dict[str, Any], list[dict[str, str]]]:
     if summary["drivers"] < 18:
         raise ValueError(f"{year}: fewer than 18 drivers contribute accepted laps")
     summary["selected_laps_count"] = len(selected_manifest)
+    summary["selected_driver_count"] = len(accepted_by_driver)
     summary["selected_laps_rejected_by_65pct_distance_gate"] = len(selected_manifest) - summary["laps"]
+    summary["coordinate_path_rejected_laps"] = [x for x in rejected_laps if x["reason"] == "coordinate_path_ratio_outside_0.95_1.05"]
+    summary["other_rejected_laps"] = [x for x in rejected_laps if x["reason"] != "coordinate_path_ratio_outside_0.95_1.05"]
     summary.update({
         "source": "TracingInsights public FastF1-derived per-lap telemetry",
         "source_repo": cfg["repo"],
@@ -404,13 +437,12 @@ def _recover_one(year: str) -> tuple[dict[str, Any], list[dict[str, str]]]:
             "maximum_sample_interval_s": MAX_SAMPLE_DT_S,
             "reason": "FastF1-derived merged telemetry has a denser native sample cadence than the OpenF1 V174 streams; 50ms lower bound excludes duplicate/near-duplicate samples while preserving raw timestamps.",
             "additional_interpolation": False,
-            "coordinate_unit": "decimetres; x/y path length divided by 10 reconciles with the source Distance channel",
+            "coordinate_unit": "decimetres; selected lap X/Y path length divided by 10 must reconcile with the source Distance channel within 5%",
+            "coordinate_path_ratio_gate": [0.95, 1.05],
         },
         "selected_laps": selected_manifest,
-        "selected_driver_count": len({x["driver_number"] for x in selected_manifest}),
     })
     return summary, source_hashes
-
 
 def recover_german_telemetry_v308() -> dict[str, Any]:
     results, source_files = [], []
