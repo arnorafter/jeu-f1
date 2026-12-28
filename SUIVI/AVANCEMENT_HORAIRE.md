@@ -3706,3 +3706,8 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Aucun réglage de course, chrono, carburant ou valeur météo de production n'est généré ; aucun optimum caché n'est exposé ; aucune donnée historique n'est injectée. Aucune règle sportive, aucun coefficient, calendrier ou contrat V117 modifié. La simulation reste verrouillée tant que les entrées obligatoires et la politique Safety Car dynamique ne sont pas complètes.
 - Tests locaux non exécutés : environnement local du dépôt indisponible dans cette action. Validation en attente du workflow GitHub Actions déclenché par la PR.
 - Avancement global certifié maintenu à 76 %, delta +0 pt : amélioration réelle de persistance UI, mais aucun champ moteur V117 supplémentaire débloqué.
+
+
+## Garde-fou brouillon local V113 — 28 décembre 2026
+
+Le chargement du brouillon V113 ignore et supprime désormais aussi les valeurs JSON valides mais de forme incorrecte (tableau, chaîne, nombre ou booléen), au lieu de les laisser stockées sans restauration. Les objets valides restent compatibles avec le schéma historique v1 et le schéma courant v2 ; les champs étendus continuent d'être restaurés uniquement après validation de leur type et de leur domaine. Test HTTP statique V111 ajouté pour verrouiller le garde-fou. Aucun paramètre sportif, chrono, réglage moteur ou calendrier modifié.
