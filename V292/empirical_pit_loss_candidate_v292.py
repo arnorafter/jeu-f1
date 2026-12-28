@@ -162,18 +162,48 @@ def _collect_german_jolpica_v292(requests_module: Any, gp: str, year: int) -> di
     laps_url = f"{root}/laps.json"
     pit_response = requests_module.get(pit_url, params={"limit": 100}, timeout=30)
     pit_response.raise_for_status()
-    lap_response = requests_module.get(laps_url, params={"limit": 1000}, timeout=30)
-    lap_response.raise_for_status()
-    pit_payload, lap_payload = pit_response.json(), lap_response.json()
+    pit_response = pit_response
+    pit_payload = pit_response.json()
     try:
         pit_races = pit_payload["MRData"]["RaceTable"]["Races"]
-        lap_races = lap_payload["MRData"]["RaceTable"]["Races"]
-        if len(pit_races) != 1 or len(lap_races) != 1:
-            raise ValueError("expected exactly one Jolpica race object")
+        if len(pit_races) != 1:
+            raise ValueError("expected exactly one Jolpica pit-stop race object")
         raw_pits = pit_races[0].get("PitStops", [])
-        raw_laps = lap_races[0].get("Laps", [])
     except (KeyError, TypeError) as exc:
-        raise ValueError(f"V292 malformed Jolpica payload for {gp} {year}") from exc
+        raise ValueError(f"V292 malformed Jolpica pit-stop payload for {gp} {year}") from exc
+
+    # Jolpica paginates the nested lap timing rows, not just the outer lap objects.
+    # A limit of 100 therefore returns only about five laps for a 20-car field.
+    raw_laps_by_number: dict[int, dict[str, Any]] = {}
+    offset, page_count, total_rows, page_limit = 0, 0, None, 100
+    while total_rows is None or offset < total_rows:
+        lap_response = requests_module.get(
+            laps_url, params={"limit": page_limit, "offset": offset}, timeout=30
+        )
+        lap_response.raise_for_status()
+        lap_payload = lap_response.json()
+        try:
+            metadata = lap_payload["MRData"]
+            total_rows = int(metadata.get("total", 0))
+            page_limit = int(metadata.get("limit", page_limit))
+            lap_races = lap_payload["RaceTable"]["Races"]
+            if len(lap_races) != 1:
+                raise ValueError("expected exactly one Jolpica lap race object")
+            page_laps = lap_races[0].get("Laps", [])
+        except (KeyError, TypeError, ValueError) as exc:
+            raise ValueError(f"V292 malformed Jolpica lap payload for {gp} {year}") from exc
+        for lap in page_laps:
+            try:
+                lap_number = int(lap["number"])
+            except (KeyError, TypeError, ValueError):
+                continue
+            target = raw_laps_by_number.setdefault(lap_number, {"number": str(lap_number), "Timings": []})
+            target["Timings"].extend(lap.get("Timings", []))
+        page_count += 1
+        if not page_laps or page_limit <= 0 or total_rows <= offset:
+            break
+        offset += page_limit
+    raw_laps = [raw_laps_by_number[key] for key in sorted(raw_laps_by_number)]
     laps = []
     timing_count = 0
     for lap in raw_laps:
@@ -213,6 +243,7 @@ def _collect_german_jolpica_v292(requests_module: Any, gp: str, year: int) -> di
         "gp": gp, "season_year": year, "session": "R",
         "pit_event_count": len(pits), "paired_event_count": len(records),
         "raw_lap_row_count": len(raw_laps), "timing_row_count": timing_count,
+        "lap_pages_count": page_count,
         "first_lap_row_sample": raw_laps[0] if raw_laps else None,
         "first_pit_row_sample": raw_pits[0] if raw_pits else None,
         "neutralized_lap_count": None,
