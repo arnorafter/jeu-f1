@@ -3778,3 +3778,11 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - V130/V132 contiennent et testent bien les 18 ancres : 16 références 2024 + Hockenheim Q2 2018 + Nürburgring Q2 2020. Addenda de clarification ajoutés aux deux README ; commits `08698dd3487bb641d9668ac0d6d0da9813e28026`, `fc83e1145414953bb9082861347dad4994008b5c`.
 - Les noms trompeurs des tests V130/V132 annonçant 96 cellules ont été corrigés en 108 (18 GP × 6 équipes), sans changer les assertions déjà exactes : commits `fc75cc07175375b6b3ae2235e588fbc46f9a2189` et `1912596c81b9fecabfd9eb11298f36aa3bd3b5ba`.
 - Aucun nouveau workflow GitHub Actions n'a été retourné pour ces derniers commits. Les nouveaux tests V224/V111 et les renommages restent à exécuter sur un runner ; V86 run 1327 ne couvre pas ces modifications. PR #165 mise à jour et toujours en brouillon. Aucun merge, déploiement, facturation ou dépense.
+
+
+### Résultats PR sur la tête courante — 28 décembre 2026
+
+- Sur la tête PR #165 `c36d088c69d7933c6826d1e267a31590dc54c1f6`, GitHub Actions V235 run `52245543389` est terminé `success` (test des recommandations de réglage et de l'écran) et V236 run `52245543278` est terminé `success` (planification essais libres et écran).
+- V225 run `52245543354` a terminé l'installation des dépendances et est encore en cours sur l'étape `Validate official grid bridge` au dernier relevé. Aucun résultat final annoncé.
+- Aucun nouveau run V86 n'est associé au dernier SHA via push ou pull_request au relevé ; le run V86 1327 reste le succès de régression complète antérieur au dernier groupe de modifications.
+- V224, V130 et V132 tests ont été ajoutés/corrigés mais restent à confirmer par un runner sur la tête courante. Aucun succès de test local n'est revendiqué.
