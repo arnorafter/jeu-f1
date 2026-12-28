@@ -1479,3 +1479,13 @@ Aucun changement aux règles sportives ou à la physique. Avancement global cert
 - PR #155 fusionnée par squash sur `main`, commit `f22e8975863b78036ddd93f1431baa39aa7f29e2`. V273, l'API /seeds, les tests et la correction V264 sont maintenant intégrés à la branche de référence.
 - Preuve pré-fusion : V86 run 52165299411 success, 512 tests passés, 1 ignoré, 11 sous-tests. Les workflows post-fusion V86/V235/V236 ont été déclenchés sur le commit de merge ; vérifier leurs conclusions avant de qualifier le contrôle post-fusion.
 - Aucun déploiement Render n'est revendiqué. La génération de graines ne débloque pas les autres champs du contrat V117.
+
+
+## V119 — activation du raccord IA à partir des réglages explicites — 28 décembre 2026
+
+- Reprise depuis `main` vérifiée au commit `b4e3e0d61b21e15f3ce459d62f4f9628f7d4b431`. Le dépôt est accessible en lecture/écriture via GitHub. Branche additive créée : `fix/v119-auto-bind-player-setups`.
+- Défaut constaté : V119 n'appelait V257 que si le booléen `opponent_ai_enabled` était strictement vrai. Un payload Nouvelle partie contenant pourtant les réglages explicites des 18 GP pouvait donc passer dans le constructeur standard et ne pas consommer les choix du joueur.
+- Correction additive : la présence de `player_setups_by_gp` active maintenant V257 automatiquement. Le drapeau historique vrai reste compatible. V257 continue d'exiger les trois pilotes de l'écurie choisie, les huit paramètres explicites et les 18 GP ; aucune valeur n'est créée.
+- Test ajouté : suppression du drapeau, fourniture des réglages explicites, lancement de la fixture complète et vérification des cinq équipes adverses / quinze pilotes rivaux sur les 18 GP.
+- Commits code : `3141936d488a2cbb9235db1e90ecd9f24c5ab5ee`; test : `1f7ddb7617cbf395a8fab073ee399674b3d9c2b5`. README V119 mis à jour. PR brouillon vers main à ouvrir ; CI V86 à confirmer après publication.
+- Aucun paramètre sportif, chrono, note, coefficient, calendrier, règle Q1/Q2 ou comportement de physique n'est modifié. Aucun déploiement, paiement ou lancement de saison réelle.
