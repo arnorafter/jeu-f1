@@ -32,6 +32,7 @@ def bind_prepared_tyre_strategies_v286(
     opponent_strategy_provider: StrategyProvider,
     *,
     seed: int = 20261228,
+    replace_existing_pit_plans: bool = False,
 ) -> tuple[tuple[GrandPrixPlanV103, ...], dict[str, Any]]:
     """Apply 18 explicit driver decisions per GP without rebuilding V257 plans."""
     ordered = tuple(plans) if isinstance(plans, (tuple, list)) else ()
@@ -43,6 +44,8 @@ def bind_prepared_tyre_strategies_v286(
         raise PreparedTyreStrategyBindingError("V286 requires an explicit rival tyre-strategy provider")
     if type(seed) is not int:
         raise PreparedTyreStrategyBindingError("V286 seed must be an integer")
+    if type(replace_existing_pit_plans) is not bool:
+        raise PreparedTyreStrategyBindingError("V286 replacement permission must be an explicit boolean")
     if not isinstance(player_strategies_by_gp, Mapping) or set(player_strategies_by_gp) != set(OFFICIAL_GPS):
         raise PreparedTyreStrategyBindingError("V286 requires explicit player strategies for all 18 Grand Prix")
 
@@ -65,8 +68,10 @@ def bind_prepared_tyre_strategies_v286(
     decision_count = 0
     pit_stop_count = 0
     for gp, plan in zip(OFFICIAL_GPS, ordered):
-        if plan.config.pit_plans:
-            raise PreparedTyreStrategyBindingError(f"{gp}: V286 refuses to overwrite existing pit plans")
+        if plan.config.pit_plans and not replace_existing_pit_plans:
+            raise PreparedTyreStrategyBindingError(
+                f"{gp}: V286 refuses to overwrite existing pit plans without explicit replacement permission"
+            )
         race_laps = plan.config.race_laps
         player_rows = player_strategies_by_gp[gp]
         if not isinstance(player_rows, Mapping) or set(player_rows) != set(drivers_by_team[player_team]):
@@ -109,10 +114,11 @@ def bind_prepared_tyre_strategies_v286(
             replace(car, starting_compound=choices[car.profile.driver]["starting_compound"])
             for car in plan.cars
         )
+        car_id_by_driver = {car.profile.driver: car.car_id for car in cars}
         pit_plans = tuple(
             PitPlanV91(
                 lap=stop["lap"],
-                car_id=next(car.car_id for car in cars if car.profile.driver == driver),
+                car_id=car_id_by_driver[driver],
                 compound=stop["compound"],
             )
             for driver, strategy in choices.items()
@@ -130,7 +136,8 @@ def bind_prepared_tyre_strategies_v286(
         "player_driver_decisions": 54,
         "opponent_team_policy_calls": ai_calls,
         "opponent_driver_decisions": 270,
-        "explicit_pit_stops": pit_stop_count,\n        "existing_pit_plans_replaced": replace_existing_pit_plans,
+        "explicit_pit_stops": pit_stop_count,
+        "existing_pit_plans_replaced": replace_existing_pit_plans,
         "all_18_drivers_decide_each_gp": True,
         "two_slick_compounds_enforced_by_v94": True,
         "prepared_v257_setup_penalties_preserved": True,
