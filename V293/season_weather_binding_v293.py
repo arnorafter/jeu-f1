@@ -8,10 +8,13 @@ player inputs, V273 seeds, pit plans, setup and sporting rules.
 from __future__ import annotations
 
 from copy import deepcopy
+import json
+from pathlib import Path
 from typing import Any
 
 from V114.f1_new_game_setup_v114 import OFFICIAL_GPS
 from V117.f1_season_plan_builder_v117 import build_season_plans_v117
+from V119.f1_season_launcher_v119 import launch_season_v119
 from V272.official_race_distance_reference_v272 import get_official_race_distance_v272
 from V273.f1_season_seed_generator_v273 import generate_season_seeds_v273
 from V292.procedural_race_weather_v292 import generate_race_weather_v292
@@ -120,6 +123,7 @@ def build_season_plans_v293(payload: Any) -> dict[str, Any]:
     return {
         "version": VERSION,
         "plans": plans,
+        "prepared_payload": prepared,
         "weather_report": {
             "version": VERSION,
             "generator_version": "V292",
@@ -145,4 +149,37 @@ def build_season_plans_v293(payload: Any) -> dict[str, Any]:
     }
 
 
-__all__ = ["VERSION", "SeasonWeatherBindingError", "build_season_plans_v293"]
+def launch_season_v293(
+    payload: Any,
+    destination: str | Path,
+    *,
+    opponent_tyre_strategy_provider=None,
+    plan_adjuster=None,
+) -> dict[str, Any]:
+    """Launch the complete V119 season with V293-filled weather inputs.
+
+    V119 remains the actual season executor (AI, fuel, tyre strategy, 18-GP
+    simulation and export). V293 adds its weather provenance/timelines to the
+    newly created dashboard after a successful launch.
+    """
+    prepared = build_season_plans_v293(payload)
+    result = launch_season_v119(
+        prepared["prepared_payload"],
+        destination,
+        opponent_tyre_strategy_provider=opponent_tyre_strategy_provider,
+        plan_adjuster=plan_adjuster,
+    )
+    weather_report = prepared["weather_report"]
+    dashboard = dict(result["dashboard"])
+    dashboard["procedural_weather"] = weather_report
+    target = Path(destination)
+    target.write_text(
+        json.dumps(dashboard, ensure_ascii=False, indent=2),
+        encoding="utf-8",
+    )
+    result["dashboard"] = dashboard
+    result["procedural_weather"] = weather_report
+    return result
+
+
+__all__ = ["VERSION", "SeasonWeatherBindingError", "build_season_plans_v293", "launch_season_v293"]
