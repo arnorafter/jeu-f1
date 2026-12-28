@@ -11,7 +11,7 @@ V264 expose les champs exacts attendus par le générateur de saison V117, pilot
 
 ## Politique
 
-Aucune valeur de démonstration ou valeur neutre non approuvée n'est injectée. La graine technique est la seule entrée de manche déclarée automatiquement assignable. Les chronos, carburants, pneus de départ, compétences de stand, variations de rythme, distances, météo, pertes de voie des stands et stratégies restent soumis à leurs sources ou décisions validées.
+Aucune valeur de démonstration ou valeur neutre non approuvée n'est injectée. Les chronos neutres par circuit sont maintenant issus de V132 (1 350 portions, 18 ancres) ; V92 applique ensuite le potentiel V120 une seule fois. La graine technique reste la seule entrée de manche déclarée automatiquement assignable. Les chronos neutres des 18 circuits sont disponibles via V132 ; aucune fiche technique externe des voitures n'est nécessaire pour cette couche, et les notes pilote sont déjà consommées par le moteur. Les carburants, pneus de départ, compétences de stand, variations de rythme, nombres de tours, météo, pertes de voie des stands et stratégies restent soumis à leurs sources ou décisions validées.
 
 ## API et interface
 
@@ -39,3 +39,9 @@ Le référentiel V115 fournit une longueur géométrique pour chacun des 18 circ
 ### Valeurs géométriques affichées — intégration V115
 
 Le manifeste joint maintenant à chaque GP la longueur du tour provenant du profil V115 validé. L'écran Nouvelle partie affiche cette valeur en km et précise qu'elle ne constitue pas une distance de course. Les autres champs restent sans valeur lorsqu'aucune source approuvée ne les fournit. Le raccordement ne modifie pas le payload V117 et ne débloque pas la simulation.
+
+## V275 — chronos neutres des 18 circuits
+
+Le champ `base_lap_time_s` est désormais fourni au niveau du Grand Prix par V132, et non plus demandé séparément pour chaque pilote. V117 affecte le chrono propre au circuit à chacune des 18 voitures de la manche. V92/V120 applique ensuite le potentiel moteur/châssis une seule fois, aussi bien dans la chaîne saison V103 que dans la course interactive V261. Hockenheim et Nürburgring sont inclus.
+
+Les vitesses de catégorie V132 restent provisoires et leurs réserves géométriques restent visibles. Cette livraison ne modifie aucun coefficient, aucune pondération et aucune règle sportive. Les autres champs V117 non résolus continuent de bloquer le lancement complet de saison.
