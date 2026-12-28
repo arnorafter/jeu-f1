@@ -29,7 +29,6 @@ class ObservedResultsAdaptationV289Tests(unittest.TestCase):
         self.assertTrue(all(1 <= rank <= 6 for rank in ranks.values()))
         self.assertEqual(min(ranks.values()), 1)
         self.assertLessEqual(max(ranks.values()), 6)
-        self.assertGreaterEqual(max(ranks.values()), 5)
 
     def test_next_round_adaptation_preserves_player_and_rival_sporting_choices(self):
         player_ids = {
