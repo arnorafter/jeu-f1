@@ -4483,3 +4483,12 @@ Régression générale V86 terminée : **570 tests réussis, 1 ignoré et 17 sou
 - Commits V302 : `541a24c` module ; `30990dc` tests ; `c11f0b1` documentation ; `335b6ea` intégration V111 ; `1e5f5bc` tests API ; `e9176e5` workflow CI ; `67930aa` précision géométrie ; `d719ce4` correction des mocks de readiness dans les tests.
 - Contrôle CI : le run push `52363710336` a été déclenché sur le commit `e9176e5`, avant les deux derniers correctifs `67930aa` et `d719ce4`. Il ne peut donc pas valider le HEAD courant. La validation finale du HEAD `d719ce4` reste à obtenir ; aucun succès de test n'est revendiqué à ce stade.
 - Aucun paramètre, coefficient, chrono, règle sportive, calendrier ou historique de version n'a été remplacé. Q1/Q2 uniquement ; aucune Q3. Aucune dépense ni activation de facturation.
+
+
+### Correctifs après première CI V302 — 28 décembre 2026, 20h04 Europe/Paris
+
+- Le run GitHub Actions `52363710336` a terminé en échec sur son commit `e9176e5` : **94 tests réussis, 5 échoués, 20 sous-tests réussis**.
+- Les échecs ont révélé deux problèmes de tests/intégration, pas une régression des calculs de course : les mocks des tests de lancement ciblaient encore V118 après le déplacement du point d'injection vers V302 ; le statut géométrie conservait le statut partiel historique alors que l'API antérieure le présentait déjà comme disponible avec réserves.
+- Correctifs publiés : tous les mocks du service V111 ciblent maintenant V302 ; V302 marque la géométrie des 18 circuits disponible tout en conservant explicitement les réserves de qualité. Le PYTHONPATH du job d'intégration inclut aussi V302.
+- Les commits `67930aa`, `d719ce4`, `00f1ccd` et `743cb65` portent ces corrections et le suivi append-only. Le HEAD de la PR est `743cb65de2f8d9022a3242b38d943196efbfa95f`.
+- **Validation après correctifs non encore confirmée** : le run `52363710336` concerne le HEAD antérieur `e9176e5`. Aucun succès n'est revendiqué pour le HEAD courant. La PR #182 reste ouverte, en brouillon et non fusionnée.
