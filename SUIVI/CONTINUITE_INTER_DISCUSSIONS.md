@@ -1866,3 +1866,18 @@ Les deux workflows requis sont maintenant verts sur le code testé au commit `14
 L'échec antérieur de la régression V86 sur df07 provenait de la création inconditionnelle du fournisseur V288 pour des parcours sans stratégie pneus. Le raccord V111 a été corrigé pour n'instancier V288 que lorsque le payload contient les stratégies explicites du joueur ; la nouvelle régression complète est verte. Les commits de suivi et documentation ultérieurs n'ont pas modifié le code testé.
 
 PR #165 reste ouverte, en brouillon, et GitHub la signale en conflit (`mergeable_state=dirty`). Ne pas fusionner ni rebaser automatiquement ; aucun déploiement n'a été effectué. La suite prioritaire reste l'adaptation IA en cours de saison fondée sur les résultats réellement observés, puis les 54 dépendances météo/pit lane, sans inventer de données.
+
+
+## V289 — adaptation des IA à partir des classements déjà observés
+
+V289 ajoute une adaptation séquentielle entre les Grands Prix. V103 appelle le callback avant chaque GP avec uniquement les objets `ClassifiedRaceV95` des courses précédemment terminées. V110 et V119 transmettent ce callback jusqu'au moteur. V111 le construit pour le lancement de saison lorsque le joueur fournit les stratégies pneus.
+
+Les points V95 observés alimentent un classement des six constructeurs. Les ex aequo conservent le même rang. Les quinze pilotes IA reçoivent une nouvelle stratégie V288 pour le prochain GP ; l'équipe classée 1re ou 2e avance ses arrêts d'un tour, celle classée 5e ou 6e les retarde d'un tour, les autres gardent la fenêtre V288. C'est une heuristique tactique d'IA, pas une règle sportive ou un coefficient physique.
+
+Les trois stratégies du joueur sont conservées exactement. Le nombre d'arrêts et les composés des IA sont préservés ; seuls les tours d'arrêt changent. V94 revalide les 18 stratégies. V103 bloque les modifications de la météo, du circuit, des distances, du Safety Car, du roster et des paramètres physiques. Le premier GP utilise V288 seul, faute de résultats antérieurs.
+
+CI ciblée V284/V288/V289 [run 52324539534](https://github.com/arnorafter/jeu-f1/actions/runs/52324539534), commit `b86e529d9c716c8ba9b3b6aa7c2e0005b7aacbd4` : **62 tests stratégie/régression + 5 API/UI réussis**. Elle vérifie notamment qu'un classement précédent modifie réellement au moins une fenêtre d'arrêt IA, sans changer les choix du joueur ni le nombre d'arrêts.
+
+Régression complète V86 [run 52324317645](https://github.com/arnorafter/jeu-f1/actions/runs/52324317645), commit `c3ae630199676e14e6c0770d38011f9f300692f8` : **561 tests réussis, 1 ignoré, 17 sous-tests réussis**, audit GPS V198 publié. La nouvelle exécution complète incluant le dernier test V289 et le test V110 est encore en cours : [run 52324539463](https://github.com/arnorafter/jeu-f1/actions/runs/52324539463).
+
+Limite connue : le lancement complet reste verrouillé par la readiness V118 ; les 54 champs météo/pit lane ne sont pas encore fournis. Le raccord V289 n'ouvre pas ce verrou. Pas de fusion, rebase, déploiement, facturation ni dépense. Aucun changement de règles sportives gelées.
