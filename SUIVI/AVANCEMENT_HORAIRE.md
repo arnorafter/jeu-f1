@@ -4176,3 +4176,17 @@ Le workflow dédié [V284/V285 — run 52306247397](https://github.com/arnorafte
 - La première régression V86 df07 avait exposé le raccord V288 inconditionnel ; la correction conditionnelle de V111 est incluse dans le commit testé 148b4e et la régression complète passe désormais.
 - La livraison V288 et son sélecteur V113 sont donc testés par les deux workflows. Les commits de documentation postérieurs ne changent pas le code.
 - PR #165 reste ouverte en brouillon et signalée en conflit par GitHub ; ne pas fusionner ni rebaser automatiquement. Aucun déploiement.
+
+
+## V289 — boucle d'adaptation IA entre les Grands Prix — 28 décembre 2026, 15h20
+
+- Vérification du dépôt réel : branche `fix/v119-auto-bind-player-setups`, PR #165 ouverte en brouillon, conflit GitHub toujours présent. Aucun merge, rebase ni déploiement.
+- Création additive de V289 : le classement constructeur est recalculé exclusivement depuis les points V95 des courses déjà achevées. Les ex aequo conservent le même rang ; chaque équipe doit avoir trois pilotes classés par GP.
+- Avant chaque GP suivant, V289 régénère les stratégies pneus des quinze pilotes IA avec le fournisseur V288, puis applique une réaction tactique limitée au tour d'arrêt : rang constructeur 1–2 = un tour plus tôt ; rang 5–6 = un tour plus tard ; autres rangs = décision V288 conservée.
+- La stratégie des trois pilotes du joueur est conservée à l'identique. Composés, nombre d'arrêts, inventaires, météo, pertes aux stands, circuits, points, coefficients physiques et règles de course ne sont pas modifiés. V94 revalide les stratégies avant simulation.
+- V103 accepte désormais un ajusteur séquentiel qui ne reçoit que les classements des GP précédents. Il refuse les modifications du circuit, de la météo, du moteur, du Safety Car, du roster ou des paramètres physiques ; seuls les composés de départ et les plans d'arrêt peuvent être modifiés.
+- Raccordement effectué dans V110 puis V119. V111 crée l'ajusteur V289 au lancement si le joueur a fourni ses stratégies pneus ; le rapport de chaque GP est renvoyé après simulation. Le premier GP n'a aucun résultat antérieur et conserve donc la stratégie V288 sans adaptation.
+- Tests ciblés V284/V288/V289 et API/UI : [run 52324539534](https://github.com/arnorafter/jeu-f1/actions/runs/52324539534), commit testé `b86e529d9c716c8ba9b3b6aa7c2e0005b7aacbd4` : **62 tests stratégie/régression + 5 tests API/UI réussis**.
+- Régression générale V86 sur le commit précédent `c3ae630199676e14e6c0770d38011f9f300692f8` : [run 52324317645](https://github.com/arnorafter/jeu-f1/actions/runs/52324317645), **561 tests réussis, 1 ignoré, 17 sous-tests réussis**, audit GPS V198 et artefact publiés. La nouvelle exécution complète intégrant le dernier test V289 et le test V110 est encore en cours : [run 52324539463](https://github.com/arnorafter/jeu-f1/actions/runs/52324539463).
+- Le lancement de saison demeure conditionné par la porte globale V118 : les 54 champs météo/pit lane précédemment recensés restent non résolus. V289 est raccordé au moteur mais ne permet pas de contourner ce verrou.
+- Aucun pourcentage global recalculé ; aucune règle sportive gelée modifiée. Aucun paiement, merge ou déploiement.
