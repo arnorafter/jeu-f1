@@ -87,7 +87,15 @@ class V117InputManifestV264Tests(unittest.TestCase):
         for gp in manifest["rounds"]:
             field = next(item for item in gp["fields"] if item["key"] == "pit_lane_loss_s")
             crosscheck = field["evidence"]["candidate_crosscheck"]
+            historical = field["evidence"]["historical_gross_only"]
             self.assertFalse(crosscheck["usable_as_pit_lane_loss"])
+            if gp["gp"] in ("Hockenheim", "Nürburgring"):
+                self.assertIsNotNone(historical)
+                self.assertFalse(historical["usable_as_pit_lane_loss"])
+                self.assertEqual(historical["status"], "gross_only_historical_no_stationary")
+                self.assertGreater(historical["gross_excess_including_stationary_s"], 0)
+            else:
+                self.assertIsNone(historical)
             if crosscheck["candidate_pit_lane_loss_s"] is None:
                 missing.append(gp["gp"])
                 self.assertEqual(crosscheck["status"], "no_2025_event_at_historical_venue")
