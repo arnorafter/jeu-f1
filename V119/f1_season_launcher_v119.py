@@ -10,15 +10,19 @@ from V117.f1_season_plan_builder_v117 import build_season_plans_v117
 from f1_season_runner_v110 import run_and_publish_season_v110
 from V114.f1_new_game_setup_v114 import OFFICIAL_GPS
 from V282.tactical_profile_source_audit_v282 import apply_tactical_fuel_to_plans_v282
+from V290.openf1_race_weather_source_v290 import bind_openf1_weather_v290
 
 
 def prepare_season_plans_v119(
-    payload: Any, *, opponent_tyre_strategy_provider=None
+    payload: Any, *, opponent_tyre_strategy_provider=None, weather_provider=None
 ) -> tuple[tuple, dict[str, Any]]:
     """Build validated 18-GP plans; inject rival tyre policy only when supplied."""
     if not isinstance(payload, dict):
         raise ValueError("V119 requires a JSON object payload")
     prepared_payload = deepcopy(payload)
+    prepared_payload = bind_openf1_weather_v290(
+        prepared_payload, weather_provider=weather_provider
+    )
     driver_inputs = prepared_payload.get("drivers")
     if not isinstance(driver_inputs, list) or len(driver_inputs) != 18:
         raise ValueError("V119 requires the explicit 18-driver roster before fuel planning")
@@ -93,6 +97,7 @@ def launch_season_v119(
     destination: str | Path,
     *,
     opponent_tyre_strategy_provider=None,
+    weather_provider=None,
     plan_adjuster=None,
 ) -> dict[str, Any]:
     """Run all 18 supplied plans; optionally adapt future rounds from completed results."""
