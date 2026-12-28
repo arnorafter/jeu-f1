@@ -13,8 +13,6 @@ class SeasonRainIntegrationV295Tests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         payload = synthetic_complete_input()
-        for row in payload["rounds"]:
-            row["race_laps"] = 4
         cls.plans = build_season_plans_v293(payload)["plans"]
 
     def test_runs_all_18_gps_with_rain_physics_and_championship(self):
