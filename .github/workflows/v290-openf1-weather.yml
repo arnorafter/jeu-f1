@@ -1,8 +1,9 @@
-name: V290 OpenF1 weather source
+name: V290-V291 OpenF1 race inputs
 on:
   pull_request:
     paths:
       - "V290/**"
+      - "V291/**"
       - ".github/workflows/v290-openf1-weather.yml"
   push:
     paths:
@@ -20,4 +21,4 @@ jobs:
       - name: Install test runner
         run: python -m pip install pytest
       - name: Run isolated OpenF1 weather adapter tests
-        run: python -m pytest -q V290/test_openf1_race_weather_source_v290.py
+        run: python -m pytest -q V290/test_openf1_race_weather_source_v290.py V291/test_openf1_pit_lane_source_v291.py
