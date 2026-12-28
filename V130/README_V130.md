@@ -18,3 +18,8 @@ La ventilation par portions est un premier modèle déterministe : ses vitesses 
 
 ## Tests
 `python -m pytest -q V130/test_f1_circuit_base_chrono_v130.py`
+
+
+## Addendum calendrier allemand — 28 décembre 2026
+
+Le référentiel de code actuel `base_chrono_reference_v130.json` contient bien 18 ancres, dans le calendrier V114 : les 16 références de 2024, Hockenheim (Q2 2018) et Nürburgring (Q2 2020). Les deux circuits allemands sont donc intégrés au même calcul de chrono de base, avec leur provenance historique explicitement conservée. Ils ne sont pas présentés comme des résultats 2024. L'offset voiture parfaite de −1,000 s reste inchangé. Aucune Q3 n'est utilisée.
