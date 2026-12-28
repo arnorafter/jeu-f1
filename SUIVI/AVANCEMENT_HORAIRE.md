@@ -4202,3 +4202,11 @@ Le workflow dédié [V284/V285 — run 52306247397](https://github.com/arnorafte
 - Premier workflow V290 run 52325061826 : échec à la collecte, car V272 importe f1_race_physics_v40 depuis l'archive historique. Correctif ajouté pour restaurer les modules runtime depuis l'archive versionnée. Run V290 de correction 52325269492 en cours au moment de ce relevé ; V86 PR run 52325215933 également en cours. Ne pas annoncer de réussite avant leur conclusion.
 - Aucun des 36 champs météo n'est encore déclaré résolu : V290 construit et teste le fournisseur, mais la disponibilité et l'extraction réelle des 18 sessions restent à confirmer. Les 18 pertes pit lane restent non résolues. Le verrou V118 reste en place.
 - Aucune valeur météo n'est inventée, aucune donnée d'essais/qualification n'est utilisée, aucune règle sportive ou physique n'est modifiée. Q1/Q2 uniquement ; aucun Q3. Pas de dépense, facturation, merge, rebase ni déploiement.
+
+
+### Correctif V290-A — test de session simulée — 28 décembre 2026, 16h31 Europe/Paris
+
+- Le run V290 52325269492 a échoué avec 4 tests réussis et 1 échec : le faux objet FastF1 du test d'intégration ne définissait pas la méthode load(), appelée correctement par le fournisseur. Ce n'était pas un échec du calcul météo.
+- Le test a été corrigé pour simuler load(**kwargs) ; commit `b49ecf739cba07f78f8e3bf9aff428a330ad81b4`.
+- Nouveau run V290 52325477397 : workflow lancé, installation des dépendances en cours ; étape pytest pas encore démarrée au dernier contrôle. V86 de régression également lancé.
+- Aucun test n'est encore déclaré vert. Le décompte V264 reste à 54 : le fournisseur météo est codé, mais les 18 sessions n'ont pas encore été extraites et intégrées ; les 18 valeurs pit lane restent non résolues.
