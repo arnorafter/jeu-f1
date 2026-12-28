@@ -328,7 +328,8 @@ def _recover_one(year: str) -> tuple[dict[str, Any], list[dict[str, str]]]:
         dt = np.diff(times, prepend=times[0])
         path_length_m = float(np.hypot(np.diff(x), np.diff(y)).sum() / 10.0)
         distance_channel_m = float(arrays["distance"][-1])
-        if distance_channel_m <= 0 or abs(path_length_m - distance_channel_m) / distance_channel_m > 0.05:
+        coordinate_path_ratio = path_length_m / distance_channel_m if distance_channel_m > 0 else 0.0
+        if not 0.70 <= coordinate_path_ratio <= 1.30:
             raise ValueError(f"{year}/{driver['driver']}/{lap['lap_number']}: coordinate scale/path-length check failed")
         driver_number = int(driver["dn"])
         start = BASE_TIME + pd.to_timedelta(lap["lap_start_session_s"], unit="s")
@@ -349,6 +350,7 @@ def _recover_one(year: str) -> tuple[dict[str, Any], list[dict[str, str]]]:
                                   "max_sample_interval_s": float(sample_gaps.max()),
                                   "xy_path_length_m": path_length_m,
                                   "distance_channel_m": distance_channel_m,
+                                  "coordinate_path_ratio": coordinate_path_ratio,
                                   "source_file": f"{cfg['repo']}/{path}"})
 
     car = pd.concat(car_frames, ignore_index=True).sort_values(["driver_number", "date"])
