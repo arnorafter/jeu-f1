@@ -150,7 +150,9 @@ class F1Handler(SimpleHTTPRequestHandler):
                 )
                 result = {
                     "status": "validated_not_started",
-                    "ready_for_simulation": True,
+                    "ready_for_simulation": False,
+                    "engine_plans_ready": True,
+                    "strategy_binding_complete": True,
                     "strategy_scope": "dry_slicks_only",
                     "simulation_started": False,
                     "driver_count": len(plans[0].cars),
@@ -160,7 +162,7 @@ class F1Handler(SimpleHTTPRequestHandler):
                     "tyre_policy": "V287 baseline heuristic; public driver attributes and sourced race laps only; no wear, weather or hidden-optimum access",
                     "fuel_calculated_driver_count": preparation["fuel_calculated_driver_count"],
                     "fuel_rule": preparation["fuel_rule"],
-                    "message": "All 18 race plans passed validation, including per-driver race fuel. No simulation was started.",
+                    "message": "All 18 dry-slick race plans and 324 tyre decisions passed validation. Other championship dependencies remain subject to the full readiness gate; no simulation was started.",
                 }
                 from V246.practice_race_setup_bridge_v246 import attach_practice_race_setup_status_v246
                 result = attach_practice_race_setup_status_v246(result)
