@@ -34,10 +34,17 @@ def audit_official_pit_lane_coverage_v295(
                 raise ValueError("V294 provider returned no valid positive transit duration")
             if not isinstance(provenance, dict):
                 raise ValueError("V294 provider returned no provenance object")
+            sample_count = provenance.get("sample_count")
+            if type(sample_count) is not int or sample_count <= 0:
+                raise ValueError("V294 provenance has no positive integer sample_count")
+            if provenance.get("aggregation") != "median(lane_duration - stop_duration)":
+                raise ValueError("V294 provenance does not identify the approved transit aggregation")
+            if provenance.get("semantics") != "pit_lane_transit_excluding_stationary_tyre_change_not_net_loss_vs_on_track":
+                raise ValueError("V294 provenance does not identify the approved transit semantics")
             rows.append({
                 "gp": gp, "status": "sourced",
                 "pit_lane_transit_s": round(float(value), 3),
-                "sample_count": provenance.get("sample_count"),
+                "sample_count": sample_count,
                 "years_requested": list(years),
                 "race_sessions": provenance.get("race_sessions", []),
                 "skipped_years": provenance.get("skipped_years", []),
