@@ -4,7 +4,7 @@
 - Hockenheim 2019, séance de qualification : `TracingInsights/2019`, commit `71871ce0e4c1d24489a328a568f11ce3b8d386bb`.
 - Nürburgring 2020, séance de qualification : `TracingInsights/2020`, commit `3b0db1211fbd7dbadc87a8c680a2ac070a02224a`.
 
-Les dépôts publics sous licence MIT (TracingInsights-Archive, 2023) fournissent des données par pilote et par tour : temps, vitesse, régime, accélérateur, frein, coordonnées X/Y et météo horodatée. Les deux sources ont été vérifiées sur les métadonnées de séance et le nom du circuit. Les coordonnées sont conservées en décimètres ; la longueur du chemin X/Y divisée par dix est contrôlée contre le canal Distance.
+Les dépôts publics sous licence MIT (TracingInsights-Archive, 2023) fournissent des données par pilote et par tour : temps, vitesse, régime, accélérateur, frein, coordonnées X/Y et météo horodatée. Les deux sources ont été vérifiées sur les métadonnées de séance et le nom du circuit. Les coordonnées sont conservées en décimètres ; la longueur du chemin X/Y divisée par dix est contrôlée contre le canal Distance avec une tolérance de 30 % destinée à valider l’échelle des coordonnées, pas à certifier une mesure de longueur millimétrique.
 
 ## Méthode
 - Deux tours secs les plus rapides, avec les trois secteurs disponibles et hors tour de sortie, par pilote.
