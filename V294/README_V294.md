@@ -18,7 +18,9 @@ V294 utilise la physique pluie déjà présente dans le module historique V40, s
 ## Utilisation
 Créer une RainEnabledRaceConfigV294 identique à une RaceConfigV91, mais avec weather.rain_intensity=0 et une table rain_by_lap, par exemple {12: 0.35, 13: 0.65, 14: 0.8}. Puis appeler simulate_rain_enabled_race_v294(cars, config).
 
-L'intensité est une entrée météo de scénario, pas une valeur déduite des seuils d'humidité V255. La génération V292 ne fournit pas encore d'intensité de précipitation calibrée ; aucun mapping automatique wetness vers rain_intensity n'est donc inventé.
+L'intensité est une entrée météo de scénario, pas une valeur déduite des seuils d'humidité V255. V294 ajoute rain_schedule_from_timeline_v294 et simulate_procedural_weather_race_v294 : elles lisent les tours RAIN/NONE de V292, puis appliquent l'intensité explicite fournie par le scénario. L'humidité de piste n'est jamais confondue avec l'intensité de précipitation.
+
+Un scénario V292 avec rain_override=True peut ainsi être transmis à la course complète de 18 voitures ; la boucle V91 passe l'intensité à V40 et le journal physique garde les effets par tour.
 
 ## Tests
 python -m pytest -q V294/test_rain_enabled_race_v294.py
