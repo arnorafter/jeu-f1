@@ -389,6 +389,8 @@ class V111WebServiceTests(unittest.TestCase):
 
     def test_engine_input_validation_endpoint_builds_18_plans_without_running(self):
         payload = synthetic_complete_input()
+        for driver_input in payload["drivers"]:
+            driver_input.pop("initial_fuel_kg")
         request = Request(self.base + "/api/new-game/validate-engine-inputs", data=json.dumps(payload).encode(), headers={"Content-Type": "application/json"}, method="POST")
         with urlopen(request) as response:
             result = json.load(response)
@@ -398,6 +400,8 @@ class V111WebServiceTests(unittest.TestCase):
         self.assertFalse(result["simulation_started"])
         self.assertEqual(result["driver_count"], 18)
         self.assertEqual(result["grand_prix_count"], 18)
+        self.assertEqual(result["fuel_calculated_driver_count"], 18)
+        self.assertFalse(result["simulation_started"])
         self.assertIn("setup_integration", result)
         self.assertFalse(result["setup_integration"]["setup_penalty_applied_to_race"])
 

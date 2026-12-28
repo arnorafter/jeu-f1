@@ -9,13 +9,10 @@ from f1_season_runner_v110 import run_and_publish_season_v110
 from V114.f1_new_game_setup_v114 import OFFICIAL_GPS
 from V282.tactical_profile_source_audit_v282 import apply_tactical_fuel_to_plans_v282
 
-def launch_season_v119(payload: Any, destination: str | Path) -> dict[str, Any]:
-    """Run all 18 supplied plans; never invent inputs or overwrite a season."""
+def prepare_season_plans_v119(payload: Any) -> tuple[tuple, dict[str, Any]]:
+    """Build validated 18-GP plans and resolve only missing fuel before any simulation."""
     if not isinstance(payload, dict):
         raise ValueError("V119 requires a JSON object payload")
-    target = Path(destination)
-    if target.exists():
-        raise FileExistsError("An active season dashboard already exists; archive it explicitly before launching another season")
     prepared_payload = deepcopy(payload)
     driver_inputs = prepared_payload.get("drivers")
     if not isinstance(driver_inputs, list) or len(driver_inputs) != 18:
@@ -31,9 +28,6 @@ def launch_season_v119(payload: Any, destination: str | Path) -> dict[str, Any]:
             missing_fuel_drivers.add(name)
             item["initial_fuel_kg"] = 0.1
     opponent_ai_summary = None
-    # Player setup choices are an explicit signal that the five rival teams
-    # must be bound through V257. Do not silently discard the player's inputs
-    # merely because an older UI payload omitted the redundant feature flag.
     use_opponent_ai = (
         prepared_payload.get("opponent_ai_enabled") is True
         or "player_setups_by_gp" in prepared_payload
@@ -51,12 +45,30 @@ def launch_season_v119(payload: Any, destination: str | Path) -> dict[str, Any]:
         raise ValueError("V119 requires the complete validated 18-GP calendar")
     if missing_fuel_drivers:
         plans = apply_tactical_fuel_to_plans_v282(plans, missing_fuel_drivers)
+    return plans, {
+        "opponent_ai": opponent_ai_summary,
+        "fuel_calculated_driver_count": len(missing_fuel_drivers),
+        "fuel_rule": "V40 Performance burn adjusted by V51 tactics, plus two reserve laps",
+    }
+
+
+def launch_season_v119(payload: Any, destination: str | Path) -> dict[str, Any]:
+    """Run all 18 supplied plans; never invent inputs or overwrite a season."""
+    if not isinstance(payload, dict):
+        raise ValueError("V119 requires a JSON object payload")
+    target = Path(destination)
+    if target.exists():
+        raise FileExistsError("An active season dashboard already exists; archive it explicitly before launching another season")
+    plans, preparation = prepare_season_plans_v119(payload)
     published = run_and_publish_season_v110(plans, target)
     result = json.loads(published.dashboard_path.read_text(encoding="utf-8"))
     if result.get("completed_grands_prix") != 18 or result.get("grand_prix_order") != list(OFFICIAL_GPS):
         raise RuntimeError("V119 season export did not contain all 18 validated rounds")
     return {"status":"completed","simulation_started":True,"completed_grands_prix":18,
             "driver_count":18,"grand_prix_order":list(OFFICIAL_GPS),
-            "dashboard":result,"opponent_ai":opponent_ai_summary,"fuel_calculated_driver_count":len(missing_fuel_drivers),"fuel_rule":"V40 Performance burn adjusted by V51 tactics, plus two reserve laps","message":"The 18 explicitly configured Grand Prix have been simulated and published."}
+            "dashboard":result,"opponent_ai":preparation["opponent_ai"],
+            "fuel_calculated_driver_count":preparation["fuel_calculated_driver_count"],
+            "fuel_rule":preparation["fuel_rule"],
+            "message":"The 18 explicitly configured Grand Prix have been simulated and published."}
 
-__all__ = ["launch_season_v119"]
+__all__ = ["prepare_season_plans_v119", "launch_season_v119"]

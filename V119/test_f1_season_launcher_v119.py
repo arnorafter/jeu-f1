@@ -147,7 +147,9 @@ class V119SeasonLauncherTests(unittest.TestCase):
         from V116.f1_simplified_engine_inputs_v116 import load_driver_profiles_v116
 
         payload = synthetic_complete_input()
-        payload["season_name"] = "Saison 2027 — intégration V273/V257"
+        for driver_input in payload["drivers"]:
+            driver_input.pop("initial_fuel_kg")
+        payload["season_name"] = "Saison 2027 — intégration V273/V257 avec carburant tactique"
         payload["player_team"] = "Ferrari"
         payload["opponent_ai_seed"] = 2027
         payload.pop("opponent_ai_enabled", None)
@@ -179,6 +181,7 @@ class V119SeasonLauncherTests(unittest.TestCase):
         self.assertEqual(result["completed_grands_prix"], 18)
         self.assertEqual(result["opponent_ai"]["rival_team_count"], 5)
         self.assertEqual(result["opponent_ai"]["rival_driver_count"], 15)
+        self.assertEqual(result["fuel_calculated_driver_count"], 18)
         self.assertEqual(saved["completed_grands_prix"], 18)
         self.assertEqual(len(saved["rounds"]), 18)
         self.assertEqual(

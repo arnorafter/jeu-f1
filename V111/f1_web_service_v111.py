@@ -143,8 +143,8 @@ class F1Handler(SimpleHTTPRequestHandler):
                 from V246.practice_race_setup_bridge_v246 import attach_practice_race_setup_status_v246
                 result = attach_practice_race_setup_status_v246(result)
             elif path == "/api/new-game/validate-engine-inputs":
-                from V117.f1_season_plan_builder_v117 import build_season_plans_v117
-                plans = build_season_plans_v117(payload)
+                from V119.f1_season_launcher_v119 import prepare_season_plans_v119
+                plans, preparation = prepare_season_plans_v119(payload)
                 result = {
                     "status": "validated_not_started",
                     "ready_for_simulation": True,
@@ -153,7 +153,9 @@ class F1Handler(SimpleHTTPRequestHandler):
                     "driver_count": len(plans[0].cars),
                     "grand_prix_count": len(plans),
                     "grand_prix_order": [plan.gp for plan in plans],
-                    "message": "All 18 race plans passed validation. No simulation was started.",
+                    "fuel_calculated_driver_count": preparation["fuel_calculated_driver_count"],
+                    "fuel_rule": preparation["fuel_rule"],
+                    "message": "All 18 race plans passed validation, including per-driver race fuel. No simulation was started.",
                 }
                 from V246.practice_race_setup_bridge_v246 import attach_practice_race_setup_status_v246
                 result = attach_practice_race_setup_status_v246(result)
