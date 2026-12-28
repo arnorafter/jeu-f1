@@ -21,6 +21,8 @@ on:
     branches: [main]
     paths:
       - "V225/**"
+      - "V274/**"
+      - "V264/**"
       - ".github/workflows/v225-v91-grid-bridge.yml"
 
 jobs:
