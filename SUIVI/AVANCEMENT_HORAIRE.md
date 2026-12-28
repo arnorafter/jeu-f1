@@ -4470,3 +4470,16 @@ Régression générale V86 terminée : **570 tests réussis, 1 ignoré et 17 sou
 - GitHub Actions V86 [run 52360706065](https://github.com/arnorafter/jeu-f1/actions/runs/52360706065) : **success, 580 tests réussis, 1 ignoré et 22 sous-tests réussis en 62,17 s**.
 - GitHub Actions V295/V296/V301 [run 52360705901](https://github.com/arnorafter/jeu-f1/actions/runs/52360705901) : **success, 95 tests et 20 sous-tests réussis en 43,04 s**.
 - GitHub Actions V294 [run 52360706018](https://github.com/arnorafter/jeu-f1/actions/runs/52360706018) : success. Tous les contrôles du HEAD sont verts ; aucun blocage CI restant.
+
+
+## V302 — réconciliation du diagnostic de préparation — 28 décembre 2026, 20h00 Europe/Paris
+
+- Vérification de continuité : V301 est conservée dans la PR #182, branche `feature/v301-v119-rain-launch`. Aucun retour sur `main`, aucune fusion ni aucun déploiement.
+- Constat ciblé : le GET `/api/new-game/readiness` contenait encore des statuts antérieurs à V272/V282/V284–V288/V292/V294/V295/V301. Il présentait notamment les distances et le carburant comme en développement et décrivait à tort les incidents/Safety Cars comme générés dynamiquement.
+- Ajout additif de `V302/readiness_overlay_v302.py` et de ses tests. V118 historique n'est pas réécrit ; V302 actualise uniquement la lecture du diagnostic.
+- Statuts réconciliés : géométrie des 18 circuits disponible avec réserves de qualité ; distances V272 et carburant V282 disponibles ; chrono neutre 18 circuits disponible mais conversion pilote→secondes non calibrée ; réglages et stratégie slick/pluie en développement ; météo de saison V292/V295/V301 raccordée ; politique incidents/Safety Car toujours manquante.
+- V111 utilise maintenant le même rapport V302 pour l'API de readiness et le verrou de lancement. Le verrou reste fermé tant que la politique incidents/Safety Car de production n'est pas approuvée ; aucune donnée ou règle sportive n'est inventée.
+- Tests V302 (4 nouveaux tests) et tests API V111 ajustés pour vérifier les statuts et le refus fail-closed. Le workflow V295 inclut V302.
+- Commits V302 : `541a24c` module ; `30990dc` tests ; `c11f0b1` documentation ; `335b6ea` intégration V111 ; `1e5f5bc` tests API ; `e9176e5` workflow CI ; `67930aa` précision géométrie ; `d719ce4` correction des mocks de readiness dans les tests.
+- Contrôle CI : le run push `52363710336` a été déclenché sur le commit `e9176e5`, avant les deux derniers correctifs `67930aa` et `d719ce4`. Il ne peut donc pas valider le HEAD courant. La validation finale du HEAD `d719ce4` reste à obtenir ; aucun succès de test n'est revendiqué à ce stade.
+- Aucun paramètre, coefficient, chrono, règle sportive, calendrier ou historique de version n'a été remplacé. Q1/Q2 uniquement ; aucune Q3. Aucune dépense ni activation de facturation.
