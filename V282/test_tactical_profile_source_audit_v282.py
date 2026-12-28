@@ -41,3 +41,40 @@ def test_v282_rejects_invalid_tactical_ratings_and_base_burn():
             pass
         else:
             raise AssertionError(f"invalid base burn accepted: {invalid!r}")
+
+
+def test_v282_reads_the_confirmed_tactics_field_and_builds_per_driver_fuel():
+    from V282.tactical_profile_source_audit_v282 import driver_tactics_v282
+    profiles = __import__("V116.f1_simplified_engine_inputs_v116", fromlist=["load_driver_profiles_v116"]).load_driver_profiles_v116()
+    assert len(profiles) == 18
+    assert [driver_tactics_v282(profile) for profile in profiles] == [profile.tactics for profile in profiles]
+
+
+def test_v282_scales_only_fuel_burn_in_a_fresh_physics_config():
+    from f1_race_physics_v40 import PhysicsConfig
+    from V282.tactical_profile_source_audit_v282 import physics_config_for_tactics_v282
+    original = PhysicsConfig()
+    scaled = physics_config_for_tactics_v282(original, 60)
+    assert scaled is not original
+    assert scaled.fuel_burn_kg_per_km == original.fuel_burn_kg_per_km * 1.15
+    assert original.fuel_burn_kg_per_km != scaled.fuel_burn_kg_per_km
+    for field in ("compounds", "tyre_wear_per_km", "engine_mode_factors"):
+        if hasattr(original, field):
+            assert getattr(scaled, field) == getattr(original, field)
+
+
+def test_v282_plans_per_driver_fuel_with_two_lap_reserve():
+    from types import SimpleNamespace
+    from f1_race_physics_v40 import PhysicsConfig, Weather
+    from V116.f1_simplified_engine_inputs_v116 import build_simplified_circuit_profile_v116
+    from V282.tactical_profile_source_audit_v282 import plan_race_fuel_v282
+    config = SimpleNamespace(
+        race_laps=60, circuit=build_simplified_circuit_profile_v116("Monza"),
+        weather=Weather(), physics_config=PhysicsConfig(),
+    )
+    low = plan_race_fuel_v282(config, 60)
+    neutral = plan_race_fuel_v282(config, 75)
+    high = plan_race_fuel_v282(config, 100)
+    assert low["initial_fuel_kg"] > neutral["initial_fuel_kg"] > high["initial_fuel_kg"]
+    assert low["reserve_laps"] == neutral["reserve_laps"] == high["reserve_laps"] == 2
+    assert low["initial_fuel_kg"] == round(62 * low["theoretical_burn_per_lap_kg"], 6)
