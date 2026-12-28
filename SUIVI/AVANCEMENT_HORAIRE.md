@@ -4445,3 +4445,12 @@ Régression générale V86 terminée : **570 tests réussis, 1 ignoré et 17 sou
 - Tests ajoutés : 4 tests V301 (pluie forcée sur 18 GP, sec forcé, intensité invalide, anti-écrasement), 3 tests HTTP V111 (payload invalide, HTTP 423 avec verrou fermé, délégation V301 après ouverture simulée) et un test V295 pour la chronologie de l'ajusteur.
 - Limite de production confirmée dans V118 : base_pace et incident_policy restent manquants ; settings, tyre_strategy et weather_safety_car restent partiels. Le serveur doit donc refuser le lancement réel par HTTP 423. Aucune fixture synthétique n'est assimilée à une configuration de production ; aucun bouton de lancement n'est ajouté à l'écran.
 - Les validations CI finales du HEAD seront consignées après consultation des jobs. Aucune fusion, règle sportive, coefficient, Q3, donnée météo historique ou dépense.
+
+
+### Validation finale V301 — 28 décembre 2026, 19h41 Europe/Paris
+
+- GitHub Actions push V295/V296/V301 [run 52359971403](https://github.com/arnorafter/jeu-f1/actions/runs/52359971403) : **success, 95 tests réussis et 20 sous-tests réussis en 43,04 s**. Le rapport de sensibilité V300 a aussi été généré et téléversé dans le même workflow.
+- GitHub Actions pull_request V295/V296/V301 [run 52360017208](https://github.com/arnorafter/jeu-f1/actions/runs/52360017208) : **success, 95 tests réussis et 20 sous-tests réussis en 42,24 s**.
+- Régression pluie V294 pull_request [run 52360017141](https://github.com/arnorafter/jeu-f1/actions/runs/52360017141) : success. V284 stratégies pneus et V235/V236 ont également réussi sur ce HEAD.
+- PR #182 ouverte en brouillon, non fusionnée et fusionnable selon GitHub : https://github.com/arnorafter/jeu-f1/pull/182. Elle est basée sur le HEAD actuel de la branche V295. PR #181, issue de la première tentative de numérotation V300, a été fermée sans fusion après découverte de la collision de versions.
+- Le run de régression générale V86 du même commit était encore en cours au moment de ce relevé ; aucune conclusion n'est anticipée. Le readiness gate V118 reste fermé, donc le nouveau endpoint refuse toujours le lancement réel tant que les catégories manquantes/partielles ne sont pas closes.
