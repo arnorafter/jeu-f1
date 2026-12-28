@@ -1881,3 +1881,14 @@ CI ciblée V284/V288/V289 [run 52324539534](https://github.com/arnorafter/jeu-f1
 Régression complète V86 [run 52324317645](https://github.com/arnorafter/jeu-f1/actions/runs/52324317645), commit `c3ae630199676e14e6c0770d38011f9f300692f8` : **561 tests réussis, 1 ignoré, 17 sous-tests réussis**, audit GPS V198 publié. La nouvelle exécution complète incluant le dernier test V289 et le test V110 est encore en cours : [run 52324539463](https://github.com/arnorafter/jeu-f1/actions/runs/52324539463).
 
 Limite connue : le lancement complet reste verrouillé par la readiness V118 ; les 54 champs météo/pit lane ne sont pas encore fournis. Le raccord V289 n'ouvre pas ce verrou. Pas de fusion, rebase, déploiement, facturation ni dépense. Aucun changement de règles sportives gelées.
+
+
+## Continuité V290 — fournisseur météo de course historique — 28 décembre 2026
+
+- Nouvelle branche additive feature/v290-historical-race-weather depuis la tête de la PR #165 au moment de la reprise ; PR #173 ouverte en brouillon vers fix/v119-auto-bind-player-setups.
+- Module V290/race_weather_reference_v290.py : chargement FastF1 de la session R de l'année de référence V272, agrégation médiane des températures AirTemp et TrackTemp appariées, provenance et nombre d'échantillons. Aucune séance d'essais/qualification ni valeur de repli.
+- Mapping des 18 GP, y compris Hockenheim 2019 (German Grand Prix) et Nürburgring 2020 (Eifel Grand Prix). Tests dédiés et CI V290 ajoutés.
+- Premier run 52325061826 a échoué à la collecte parce que le workflow isolé ne restaurait pas f1_race_physics_v40 requis indirectement par V272. Le workflow restaure désormais les modules runtime depuis F1_Race_Physics_V57_research_package.zip. Run correctif 52325269492 en cours au relevé ; V86 run 52325215933 en cours également.
+- Ne pas déclarer les 36 températures résolues avant extraction réelle des 18 sessions et contrôle de complétude. Les 18 pertes pit lane restent distinctes et bloquantes ; ne pas assimiler le temps d'immobilisation au temps de voie des stands.
+- Prochaine tâche : obtenir et valider les 18 résultats météo de course, les intégrer à V264/V118 avec provenance ; poursuivre séparément la recherche d'une source de durée de voie des stands couvrant aussi Hockenheim 2019 et Nürburgring 2020.
+- Aucun changement des paramètres sportifs/physiques, aucune Q3, aucun merge/rebase/déploiement ni frais. Historique append-only.
