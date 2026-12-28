@@ -131,7 +131,7 @@ def bind_openf1_pit_lane_pool_v294(
             copied_rounds.append(original)
             continue
         item = dict(original)
-        if "pit_lane_loss_s" not in item:
+        if "pit_lane_loss_s" not in item and item.get("openf1_session_key") is None:
             try:
                 if pit_lane_provider is not None:
                     source = pit_lane_provider(item.get("gp"), years)
