@@ -38,6 +38,9 @@ def audit_driver_chronometric_evidence_v303() -> dict[str, Any]:
         raise ValueError("V303 six direct chronometric traits differ from the V171 contract")
 
     score_source = manifest["pilot_score_source_status"]
+    general_profile_source = manifest.get("sources", {}).get("pilot_profiles")
+    if not isinstance(general_profile_source, str) or not general_profile_source:
+        raise ValueError("V303 general profile source reference is missing")
     prior_calibration = manifest.get("sources", {}).get("prior_calibration")
     if not isinstance(prior_calibration, str) or "non-validated exploratory" not in prior_calibration:
         raise ValueError("V303 prior calibration provenance is missing or unexpectedly approved")
@@ -51,6 +54,9 @@ def audit_driver_chronometric_evidence_v303() -> dict[str, Any]:
         "status": "missing_approved_source",
         "game_driver_count": len(roster),
         "general_profile_attribute_count": len(DRIVER_ATTRIBUTES),
+        "general_profile_source": general_profile_source,
+        "general_profile_scope": "18 game drivers x 12 general attributes; not the six direct chrono scores",
+        "contextual_rankings_are_direct_chrono_scores": False,
         "general_profile_attributes": list(DRIVER_ATTRIBUTES),
         "direct_chronometric_trait_count": len(DIRECT_TRAITS),
         "direct_chronometric_traits": list(DIRECT_TRAITS),
