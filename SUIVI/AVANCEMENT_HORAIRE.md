@@ -3726,3 +3726,13 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Correction du test V111 : attente 162 ; ajout d'un test HTTP de bout en bout qui retire les deux champs déjà couverts des 18 pilotes et vérifie que V111/V274 transmet les valeurs V91 existantes à V117 sans démarrer la simulation.
 - Raccordement complémentaire de V274 à la route `/api/new-game/validate-dynamic-season-inputs`, qui appelle elle aussi le constructeur V117 via V128.
 - Les suites ciblées V225/V227/V223/V160, V274 (4 tests) et V264 (5 tests) ont réussi sur le commit `2f7b454cd8fddd93f583913c95b92a38df9e845b` (workflow 52274846753). Les workflows V235/V236 ont également réussi. Le V86 du commit final est en cours ; ne pas fusionner avant sa conclusion.
+
+
+## Relevé horaire — 28 décembre 2026, 11h55 Europe/Paris — V274, préservation des valeurs explicites
+
+- Référence `main` vérifiée à `20e4bea032460cbec406626485384d8cc1ffd01d`. Branche de travail `feature/v274-v117-existing-driver-defaults` comparée directement à `main` : 16 commits en avance, 0 en retard après le présent ajout. Aucun changement local n'est exposé par l'API distante ; l'état d'un éventuel worktree local ne peut pas être certifié.
+- Contrôle du commit précédent `80ba160ea762e3c696b50173dedddcfc31bf2f39` : workflows PR V86, V225, V235 et V236 terminés `success`. Cela valide les suites correspondantes sur ce SHA, pas le nouveau test ajouté ci-dessous.
+- Modification de test publiée : V274 vérifie maintenant que les valeurs explicites fausses mais présentes (`0`, `0.0`, `None`, `False`) ne sont jamais remplacées par les valeurs par défaut V91. Le test vérifie aussi que le résultat est une copie distincte du payload. Commit : `9705fd69cb561305d59b941fed823539f5624bf5`.
+- Les tests ciblés V274 et la régression V86 doivent encore s'exécuter sur ce nouveau SHA ; aucune réussite n'est revendiquée pour ce commit à ce relevé. Aucun test local n'est revendiqué via le connecteur GitHub.
+- V274 conserve les deux valeurs déjà définies par V91 uniquement lorsqu'elles sont absentes : `crew_skill=70` et `pace_variation_s=0.0`. Le manifeste V264 reste à 162 occurrences réellement non résolues ; les autres entrées demeurent bloquantes. Aucune valeur de course non approuvée n'est créée.
+- Aucun changement des règles sportives, notes, coefficients, chronos, pneus, roster ou calendrier. 18 GP conservés, dont Hockenheim et Nürburgring ; qualifications Q1/Q2 uniquement, aucune Q3. PR #172 reste ouverte ; aucun merge, déploiement, paiement ou activation de facturation.
