@@ -33,8 +33,9 @@ _DRIVER_FIELDS = (
     },
     {
         "key": "starting_compound", "label": "Pneu de départ",
-        "status": "requires_strategy", "source": "Allocation et règles pneus validées",
-        "detail": "Le composé de départ doit provenir d'une stratégie explicite ; aucun choix universel n'est imposé.",
+        "status": "player_input_and_ai_policy",
+        "source": "V285/V286 pour les 3 pilotes joueur ; V287 pour les 15 pilotes adverses ; validation V284/V94",
+        "detail": "Les 54 choix joueur sont saisis explicitement par GP et pilote ; V287 produit les 270 choix adverses depuis les attributs publics et les tours V272. V286 lie les 324 décisions aux plans, puis V284/V94 les valide. Le lanceur exige le payload joueur complet ; aucune stratégie universelle n'est imposée.",
     },
     {
         "key": "crew_skill", "label": "Niveau de l'équipe des stands",
@@ -107,8 +108,9 @@ _ROUND_FIELDS = (
     },
     {
         "key": "pit_plans", "label": "Stratégie d'arrêts et composés",
-        "status": "requires_strategy", "source": "Règles pneus validées ; générateur de stratégie à raccorder",
-        "detail": "Les trois pilotes de l'écurie du joueur peuvent saisir et faire valider leurs stratégies pour les 18 GP via V113/V285. Les 15 pilotes des cinq écuries IA attendent encore un fournisseur de stratégie de course ; le champ reste bloquant tant que les 18 pilotes ne sont pas couverts à chaque manche.",
+        "status": "launcher_strategy_binding",
+        "source": "V285/V287 → V286 → V284/V94 → plans V117/V119",
+        "detail": "Pour chaque GP, V285 valide les 3 stratégies explicites du joueur et V287 fournit les 15 stratégies IA ; V286 convertit les 18 décisions en composés et objets PitPlanV91, puis V284/V94 contrôle les règles et le stock. Le lancement reste conditionné à la saisie complète des 54 choix joueur.",
     },
     {
         "key": "safety_car", "label": "Déploiement éventuel de la Safety Car",
@@ -164,7 +166,7 @@ def build_v117_input_manifest_v264() -> dict[str, Any]:
     )
     unresolved = sum(
         count for status, count in counts.items()
-        if status not in ("available", "auto_assignable", "optional_no_deployment", "engine_default", "launcher_calculation")
+        if status not in ("available", "auto_assignable", "optional_no_deployment", "engine_default", "launcher_calculation", "player_input_and_ai_policy", "launcher_strategy_binding")
     )
     return {
         "schema_version": 1,
@@ -179,6 +181,7 @@ def build_v117_input_manifest_v264() -> dict[str, Any]:
         "rounds": rounds,
         "status_counts": dict(sorted(counts.items())),
         "unresolved_field_instances": unresolved,
+        "resolved_strategy_field_instances": counts.get("player_input_and_ai_policy", 0) + counts.get("launcher_strategy_binding", 0),
         "ready_for_simulation": False,
         "simulation_started": False,
         "generation_policy": "explicit_sources_only_no_unapproved_defaults",
