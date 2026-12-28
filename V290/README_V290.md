@@ -2,7 +2,7 @@
 
 V290 ajoute un adaptateur de données météo de course, sans valeur par défaut ni sélection automatique d'une ancienne course.
 
-- L'appel exige un `session_key` OpenF1 numérique fourni explicitement pour le GP.
+- L'appel exige un `session_key` OpenF1 numérique fourni explicitement pour le GP et vérifie via l'endpoint `sessions` qu'il correspond à une unique session Race.
 - Les températures d'air et de piste sont calculées comme médianes des observations finies de la session Race sélectionnée.
 - Une réponse vide ou incomplète bloque : aucune température n'est fabriquée.
 - V290 ne choisit pas les sessions, ne remplace jamais une paire de températures déjà saisie et refuse les paires partielles.
