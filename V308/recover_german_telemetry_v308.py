@@ -359,7 +359,8 @@ def _recover_one(year: str) -> tuple[dict[str, Any], list[dict[str, str]]]:
     if summary["drivers"] < 18:
         raise ValueError(f"{year}: fewer than 18 drivers contribute accepted laps")
     summary["selected_laps_count"] = len(selected_manifest)
-    summary["selected_laps_rejected_by_65pct_distance_gate"] = len(selected_manifest) - summary["laps"]    summary.update({
+    summary["selected_laps_rejected_by_65pct_distance_gate"] = len(selected_manifest) - summary["laps"]
+    summary.update({
         "source": "TracingInsights public FastF1-derived per-lap telemetry",
         "source_repo": cfg["repo"],
         "source_commit": cfg["commit"],
