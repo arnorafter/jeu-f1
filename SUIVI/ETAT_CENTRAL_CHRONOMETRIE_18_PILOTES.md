@@ -316,3 +316,13 @@ Conclusion : le moteur historique exact n'est pas récupérable dans les branche
 - Le lissage V174 seul ne résout pas les zéros sortie V178 Canada/Japon. Les fenêtres 250/120 m et l'affectation exacte restent à intégrer/valider.
 - Rapport : `V186/V186_V174_MEDIAN5_ACCELERATION_PROBE_13.md`; script : `V186/v174_median5_acceleration_probe_v186.py`.
 - Aucun seuil/coefficient/score pilote modifié ; aucune caractéristique Qualifications commencée.
+
+
+## Addendum V275 — raccordement des chronos neutres aux plans de course (28 décembre 2026)
+
+- Sur la branche de travail PR #165 `fix/v119-auto-bind-player-setups`, V275 lit les 18 chronos neutres V132 et V117 les affecte par circuit aux 18 voitures de chaque manche. Cette intégration n'est pas encore dans `main` : PR #165 reste ouverte et en brouillon.
+- V92 demeure la seule couche appliquant le potentiel moteur/châssis V120, une fois après le chrono neutre. V261 applique également V92 avant le moteur V101 en course interactive.
+- Les ancres sont 16 références qualification 2024, Hockenheim Q2 2018 et Nürburgring Q2 2020. Les deux GP allemands sont au même niveau d'intégration fonctionnelle, mais leurs années historiques sont conservées. Aucune Q3 n'est utilisée.
+- Limite inchangée : les vitesses de ventilation par catégorie V132 sont provisoires et la calibration physique des temps de portions reste à valider. Le chrono total est ancré ; la répartition des temps de portions ne doit pas être présentée comme une mesure télémétrique.
+- Le chrono neutre de circuit n'est pas un chrono individuel pilote. Le chantier des six caractéristiques directes au chrono (FP, FM, VR, VL, AP, AM) et de la formule V4 reste soumis à la collecte traçable des données manquantes ; aucun coefficient note→secondes n'est ajouté.
+- Le manifeste V264 passe à 90 occurrences non résolues sur cette branche. Le rythme individuel reste explicitement non prêt dans V118.
