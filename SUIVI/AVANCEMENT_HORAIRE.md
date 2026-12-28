@@ -4275,3 +4275,32 @@ Le workflow dédié [V284/V285 — run 52306247397](https://github.com/arnorafte
 - Log pytest confirmé : **7 tests réussis en 0,06 s** ; couverture exacte des 18 profils, déterminisme, différenciation des graines, scénario sec, scénario pluvieux, bornes de sortie et validation des entrées.
 - Le test est exécuté sur Python 3.12 avec les modules historiques requis restaurés depuis l'archive déjà versionnée. Aucune dépendance réseau ou météo externe dans le générateur.
 - PR #174 reste en brouillon et non fusionnée. Le run déclenché par l'événement pull_request est séparé et son état doit être suivi ; aucun résultat n'est anticipé.
+
+
+## V293 — raccord météo procédurale aux plans de saison — 28 décembre 2026, 17h39 Europe/Paris
+
+- Branche additive : feature/v293-season-weather-binding, basée sur feature/v292-procedural-weather. HEAD validé après CI : 13df803025731f2644aa8a9e5020da1195e89950. PR brouillon #175 vers feature/v292-procedural-weather : https://github.com/arnorafter/jeu-f1/pull/175. PR #174 V292 reste distincte ; aucune fusion.
+- Nouveau module V293/season_weather_binding_v293.py : build_season_plans_v293(payload) appelle le constructeur V117 réel après avoir complété les températures manquantes à l'aide de V292.
+- Les températures explicitement fournies restent inchangées. Les graines explicitement fournies restent prioritaires ; les graines manquantes utilisent le générateur validé V273 et season_name. Le payload utilisateur n'est jamais muté.
+- Pour chaque GP où au moins une température manque, V293 produit une timeline sèche V292 déterministe et ne remplit que le ou les champs manquants à partir du premier tour. Le rapport retourné conserve la timeline complète, la provenance, la graine et les champs remplis. Hockenheim et Nürburgring gardent leurs profils propres.
+- Tests V293 : 7 tests couvrant construction des 18 plans, météo manquante, conservation exacte des entrées explicites, remplissage partiel, reproductibilité V273/V292, non-mutation du payload et rejet d'un calendrier désaligné.
+- CI finale GitHub Actions : push [run 52338845121](https://github.com/arnorafter/jeu-f1/actions/runs/52338845121) et pull_request [run 52338854696](https://github.com/arnorafter/jeu-f1/actions/runs/52338854696), tous deux success sur HEAD 13df803025731f2644aa8a9e5020da1195e89950. Log pytest : **7 passed in 0.34s**.
+- Les premiers runs CI ont révélé des chemins d'import incomplets ; le workflow V293 a été corrigé pour reprendre le PYTHONPATH déjà validé par la régression V86. Les runs ultérieurs sur b870062 et 13df803 sont verts. Les anciens échecs restent dans l'historique Actions et ne sont pas effacés.
+- Limite physique vérifiée dans V91 : intensité de pluie non nulle explicitement rejetée. V293 est donc volontairement sec et ne transmet au moteur que la température de référence statique du premier tour. La timeline est conservée pour le futur raccordement, mais aucun effet tour par tour sur chronos, usure ou stratégie pneus n'est revendiqué. Fenêtres V255 inchangées (sec 0–20, intermédiaire 30–60, pluie 70–100).
+- Aucun fichier V91/V117/V119 historique modifié ; aucune règle sportive, aucun coefficient, aucune donnée de référence historique ou paramètre de qualification modifié. Aucun Q3 introduit. Aucun paiement, activation de facturation, fusion ou déploiement.
+
+
+### V293-A — robustesse des champs météo absents — 28 décembre 2026, 17h40 Europe/Paris
+
+- Correctif V293 : une température absente ou explicitement à null est maintenant traitée comme manquante. Les valeurs numériques explicites restent prioritaires et inchangées.
+- Test de régression supplémentaire : les deux températures à null sont automatiquement générées et consignées dans filled_fields.
+- CI sur le HEAD de code/test 1622b11f0b7030eb3980dd75446cbb9af4f667ba : push [run 52339060583](https://github.com/arnorafter/jeu-f1/actions/runs/52339060583) et pull_request [run 52339072939](https://github.com/arnorafter/jeu-f1/actions/runs/52339072939), tous deux success. **8 tests réussis en 0,56 s**.
+- Aucune extension du périmètre physique : météo générée sèche uniquement, V91 statique, pluie non raccordée aux chronos/usure. PR #175 reste en brouillon et non fusionnée.
+
+
+### V293-B — lancement de saison raccordé à V119 — 28 décembre 2026, 17h42 Europe/Paris
+
+- Ajout de launch_season_v293(payload, destination, ...) : le payload météo complété passe au véritable lanceur V119, qui conserve l'exécution des 18 GP, l'IA rivale, le calcul du carburant, les stratégies pneus et l'export. Le rapport météo V293 est ensuite ajouté au tableau de saison produit.
+- Test de bout en bout ajouté : lance une saison synthétique complète de 18 GP sans températures explicites, vérifie le statut completed, les 18 résultats et la persistance du rapport météo procédurale dans l'export.
+- Régression finale GitHub Actions : push [run 52339348208](https://github.com/arnorafter/jeu-f1/actions/runs/52339348208) et pull_request [run 52339388315](https://github.com/arnorafter/jeu-f1/actions/runs/52339388315), success. **9 tests réussis** (0,94 s et 0,63 s respectivement).
+- V293 est maintenant raccordé au parcours de lancement de saison V119 pour les entrées météo sèches manquantes. La pluie reste désactivée tant que V91 rejette l'intensité non nulle ; aucune incidence chronométrique, usure ou décision de pneus liée à la pluie n'est annoncée.
