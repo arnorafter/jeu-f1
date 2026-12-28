@@ -1,0 +1,124 @@
+"""V291 — OpenF1 pit-lane transit component, excluding stationary tyre change.
+
+V91 adds pit_lane_loss_s to its simulated tyre-change duration. This adapter
+therefore uses lane_duration - stop_duration, never lane_duration alone. The
+result is a transit component, not net loss versus remaining on track.
+"""
+from __future__ import annotations
+
+import json
+import math
+import statistics
+from typing import Any, Callable
+from urllib.request import Request, urlopen
+
+
+def _fetch_json(url: str, timeout_s: float = 12.0) -> Any:
+    request = Request(url, headers={"Accept": "application/json", "User-Agent": "jeu-f1-pit-source-v291"})
+    with urlopen(request, timeout=timeout_s) as response:
+        if response.status != 200:
+            raise RuntimeError(f"OpenF1 pit request failed with HTTP {response.status}")
+        return json.loads(response.read().decode("utf-8"))
+
+
+def _number(value: Any) -> float | None:
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return None
+    value = float(value)
+    return value if math.isfinite(value) else None
+
+
+def fetch_openf1_pit_lane_transit_v291(
+    session_key: str | int,
+    *,
+    fetch_json: Callable[[str], Any] | None = None,
+) -> dict[str, Any]:
+    """Return median lane transit time, with stationary stop time removed."""
+    if isinstance(session_key, bool) or not str(session_key).isdigit():
+        raise ValueError("V291 requires an explicit numeric OpenF1 session_key")
+    request_json = fetch_json or _fetch_json
+    session_url = f"https://api.openf1.org/v1/sessions?session_key={session_key}"
+    session_payload = request_json(session_url)
+    if not isinstance(session_payload, list):
+        raise ValueError("V291 OpenF1 session response must be a list")
+    sessions = [row for row in session_payload if isinstance(row, dict)]
+    if len(sessions) != 1 or str(sessions[0].get("session_name", "")).casefold() != "race":
+        raise ValueError(f"V291 session {session_key} must identify exactly one Race session")
+
+    pit_url = f"https://api.openf1.org/v1/pit?session_key={session_key}"
+    payload = request_json(pit_url)
+    if not isinstance(payload, list):
+        raise ValueError("V291 OpenF1 pit response must be a list")
+    transit = []
+    observed = 0
+    for row in payload:
+        if not isinstance(row, dict):
+            continue
+        lane = _number(row.get("lane_duration"))
+        stop = _number(row.get("stop_duration"))
+        if lane is None or stop is None:
+            continue
+        observed += 1
+        component = lane - stop
+        if lane <= 0 or stop <= 0 or component <= 0:
+            continue
+        transit.append(component)
+    if not transit:
+        raise ValueError(
+            f"V291 session {session_key} has no pit observations with both lane_duration and stop_duration"
+        )
+    session = sessions[0]
+    return {
+        "pit_lane_loss_s": round(statistics.median(transit), 3),
+        "pit_lane_source": {
+            "provider": "OpenF1",
+            "endpoint": "pit",
+            "session_key": str(session_key),
+            "session_name": session.get("session_name"),
+            "meeting_key": session.get("meeting_key"),
+            "date_start": session.get("date_start"),
+            "sample_count": len(transit),
+            "rows_with_both_durations": observed,
+            "aggregation": "median(lane_duration - stop_duration)",
+            "semantics": "pit_lane_transit_excluding_stationary_tyre_change_not_net_loss_vs_on_track",
+        },
+    }
+
+
+def bind_openf1_pit_lane_transit_v291(
+    payload: Any,
+    *,
+    pit_lane_provider: Callable[[str | int], dict[str, Any]] | None = None,
+) -> dict[str, Any]:
+    """Copy a season payload and fill only absent pit-lane transit components."""
+    if not isinstance(payload, dict):
+        raise ValueError("V291 requires a season payload object")
+    result = dict(payload)
+    rounds = result.get("rounds")
+    if not isinstance(rounds, list):
+        return result
+    copied_rounds = []
+    for original in rounds:
+        if not isinstance(original, dict):
+            copied_rounds.append(original)
+            continue
+        item = dict(original)
+        if "pit_lane_loss_s" not in item and item.get("openf1_session_key") is not None:
+            provider = pit_lane_provider or fetch_openf1_pit_lane_transit_v291
+            source = provider(item["openf1_session_key"])
+            if not isinstance(source, dict):
+                raise ValueError("V291 pit-lane provider must return an object")
+            value = _number(source.get("pit_lane_loss_s"))
+            if value is None or value <= 0:
+                raise ValueError("V291 provider returned an invalid pit_lane_loss_s")
+            item["pit_lane_loss_s"] = value
+            if "pit_lane_source" in source:
+                if not isinstance(source["pit_lane_source"], dict):
+                    raise ValueError("V291 pit_lane_source must be an object")
+                item["pit_lane_source"] = dict(source["pit_lane_source"])
+        copied_rounds.append(item)
+    result["rounds"] = copied_rounds
+    return result
+
+
+__all__ = ["fetch_openf1_pit_lane_transit_v291", "bind_openf1_pit_lane_transit_v291"]
