@@ -88,13 +88,13 @@ _ROUND_FIELDS = (
     },
     {
         "key": "air_temp_c", "label": "Température de l'air",
-        "status": "requires_dynamic_source", "source": "Météo de course à raccorder",
-        "detail": "La température doit venir de la météo de la course, pas d'une valeur fixe inventée.",
+        "status": "auto_assignable", "source": "V293/V292 — météo procédurale déterministe par saison et GP",
+        "detail": "Si le joueur ne fournit pas cette température, V293 reprend la première valeur du scénario météo déterministe V292 ; les valeurs explicites restent prioritaires. Aucune observation historique ni valeur fixe universelle n’est utilisée.",
     },
     {
         "key": "track_temp_c", "label": "Température de piste",
-        "status": "requires_dynamic_source", "source": "Météo de course à raccorder",
-        "detail": "La température doit venir de la météo de la course, pas d'une valeur fixe inventée.",
+        "status": "auto_assignable", "source": "V293/V292 — météo procédurale déterministe par saison et GP",
+        "detail": "Si le joueur ne fournit pas cette température, V293 reprend la première valeur du scénario météo déterministe V292 ; les valeurs explicites restent prioritaires. Aucune observation historique ni valeur fixe universelle n’est utilisée.",
     },
     {
         "key": "pit_lane_loss_s", "label": "Temps perdu dans la voie des stands",
