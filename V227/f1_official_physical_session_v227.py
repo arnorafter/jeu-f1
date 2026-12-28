@@ -170,7 +170,15 @@ def build_physical_session_readiness_v227() -> dict[str, Any]:
         "track_profile_source": "V223",
         "track_profile_status": "PROVISIONAL_DISTRIBUTION_ONLY",
         "pipeline": ["V223 track profile", "V161 synchronized motion", "V160 progress bridge", "V92 intra-lap telemetry"],
+        # This readiness flag is scoped to the optional V161 physical-motion session.
+        # It must never be used to gate the separate V91/V92/V103 lap-based season.
+        "readiness_scope": "V161_PHYSICAL_MOTION_SESSION_ONLY",
+        "physical_session_production_ready": False,
         "production_ready": False,
+        "lap_based_season_status": contract["lap_based_season_status"],
+        "time_step_motion_required_for_lap_based_season": False,
+        "motion_is_optional_for_lap_based_season": True,
+        "lap_based_season_pipeline": ["V117 season plans", "V225 official grid", "V91/V92/V103"],
         "remaining_approval": [
             "Approve traceable acceleration, braking, maximum-speed and response values for all 18 game cars.",
             "Replace provisional category speed envelopes with validated circuit speed profiles.",

@@ -3839,3 +3839,14 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Commits confirmés : code `1fca31ec4936b9b414b7f45719178559f1a0e7ec`, test `974a913d89ad9dfff917aa530c14b65d6359ff5a`, documentation à suivre dans la séquence de commits.
 - Tests locaux non exécutés via le connecteur GitHub. Attendre les workflows GitHub Actions déclenchés sur la nouvelle tête avant de déclarer ce test réussi. Aucun paramètre, coefficient, chrono, pneu, calendrier ou règle de qualification modifié ; aucune Q3. Aucun merge, déploiement, paiement ou activation de facturation.
 - Avancement global inchangé : garde de robustesse API, sans résolution des champs de simulation V117 encore non alimentés.
+
+
+## Relevé horaire — 28 décembre 2026, 10h30 (Europe/Paris) — clarification V224/V225/V227
+
+- État initial contrôlé : `main` = `b4e3e0d61b21e15f3ce459d62f4f9628f7d4b431`; PR #165 ouverte en brouillon, branche `fix/v119-auto-bind-player-setups` à `4167ded8bed237bf3d115fb8110b41b62c6a8835` (68 commits en avance, 0 en retard).
+- V117/V273 : le générateur de graines déterministes est déjà raccordé au constructeur V117 ; les graines explicites sont conservées et les graines absentes sont dérivées du nom de saison. V86 push et PR sont verts sur les commits de cette livraison.
+- Vérification des workflows sur la tête documentaire V117 `126d3be68d8581a483373ed627a5c02311b6886c`: V86, V224, V225, V227, V223, V234, V235 et V236 terminés `success`.
+- Modification ciblée : V227 précise désormais dans son rapport que `production_ready=false` concerne uniquement la session physique optionnelle V161. Le même rapport expose explicitement le chemin saison standard `V117 → V225 → V91/V92/V103`, disponible sans données cinématiques V161.
+- Test V227 renforcé pour verrouiller cette séparation ; test V225 ajouté pour démontrer que la grille officielle V91 reste constructible lorsque le statut de mouvement V161 est `NOT_READY`.
+- Aucun paramètre physique, coefficient, chrono, note, règle sportive, pneu ou calendrier n'est inventé ou modifié. Les données physiques manquantes restent un verrou du seul chemin V161. 18 GP, Hockenheim et Nürburgring conservés ; qualifications Q1/Q2 uniquement, aucune Q3.
+- Tests ciblés des nouveaux changements à confirmer par GitHub Actions après publication. Aucun test local revendiqué via le connecteur. Aucun merge, déploiement, paiement ou activation de facturation.
