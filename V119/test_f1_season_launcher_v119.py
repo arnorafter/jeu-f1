@@ -51,6 +51,38 @@ class V119SeasonLauncherTests(unittest.TestCase):
         self.assertTrue(result["opponent_ai"]["all_18_drivers_have_approved_race_setup_penalty"])
         self.assertEqual(saved["completed_grands_prix"], 18)
 
+    def test_explicit_player_setups_activate_five_rival_teams_without_redundant_flag(self):
+        from V114.f1_new_game_setup_v114 import OFFICIAL_GPS
+        from V116.f1_simplified_engine_inputs_v116 import load_driver_profiles_v116
+        payload = synthetic_complete_input()
+        payload["player_team"] = "Ferrari"
+        payload["opponent_ai_seed"] = 2027
+        player_drivers = [
+            profile.driver for profile in load_driver_profiles_v116()
+            if profile.team == "Ferrari"
+        ]
+        parameters = (
+            "front_wing", "rear_wing", "ride_height", "engine_race_mode",
+            "engine_qualifying_mode", "suspension", "brake_balance", "differential",
+        )
+        payload["player_setups_by_gp"] = {
+            gp: {
+                driver: {parameter: 50 for parameter in parameters}
+                for driver in player_drivers
+            }
+            for gp in OFFICIAL_GPS
+        }
+        self.assertNotIn("opponent_ai_enabled", payload)
+        with tempfile.TemporaryDirectory() as folder:
+            target = Path(folder) / "season.json"
+            result = launch_season_v119(payload, target)
+            saved = json.loads(target.read_text(encoding="utf-8"))
+        self.assertEqual(result["completed_grands_prix"], 18)
+        self.assertEqual(result["opponent_ai"]["rival_team_count"], 5)
+        self.assertEqual(result["opponent_ai"]["rival_driver_count"], 15)
+        self.assertEqual(result["opponent_ai"]["human_driver_count"], 3)
+        self.assertEqual(saved["completed_grands_prix"], 18)
+
     def test_refuses_to_overwrite_an_existing_published_season(self):
         with tempfile.TemporaryDirectory() as folder:
             target = Path(folder) / "season.json"
@@ -67,6 +99,14 @@ class V119SeasonLauncherTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "18 explicit Grand Prix"):
                 launch_season_v119(payload, target)
             self.assertFalse(target.exists())
+
+    def test_non_object_payload_is_rejected_before_publication(self):
+        for payload in (None, [], "not-an-object"):
+            with tempfile.TemporaryDirectory() as folder:
+                target = Path(folder) / "season.json"
+                with self.assertRaisesRegex(ValueError, "payload must be a JSON object"):
+                    launch_season_v119(payload, target)
+                self.assertFalse(target.exists())
 
 if __name__ == "__main__":
     unittest.main()

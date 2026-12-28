@@ -13,3 +13,10 @@ Les fixtures synthétiques du test servent uniquement à vérifier l'exécution 
 V119 expose l'API interne POST /api/new-game/run-season pour exécuter un paquet V117 complet. L'écran joueur n'affiche volontairement aucun champ JSON ni saisie technique : les plans doivent être générés automatiquement à partir de données approuvées avant d'activer le lancement depuis l'interface. V118 signale encore l'absence de calibrations de production (rythme, distance/tours, carburant et optima des réglages). Tant que ces sources ne sont pas raccordées, aucun lancement de championnat réel ne doit être proposé. Les fixtures synthétiques restent strictement réservées aux tests.
 
 Tests : python -m pytest -q V119/test_f1_season_launcher_v119.py
+
+
+## Correction V119 — raccordement automatique des réglages joueur
+
+La présence de `player_setups_by_gp` active désormais le pont V257 même si le drapeau historique `opponent_ai_enabled` est absent. Le drapeau reste accepté pour compatibilité. Un payload qui n'est pas un objet JSON est rejeté explicitement avant toute publication.
+
+Tests ajoutés : activation IA sans drapeau redondant sur les 18 GP (3 pilotes joueur, 15 rivaux), et rejet de payloads non objets sans création de fichier. Les fixtures synthétiques restent réservées aux tests.
