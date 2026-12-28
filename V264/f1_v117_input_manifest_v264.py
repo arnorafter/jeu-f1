@@ -98,8 +98,8 @@ _ROUND_FIELDS = (
     },
     {
         "key": "pit_lane_loss_s", "label": "Temps de transit dans la voie des stands (hors immobilisation)",
-        "status": "requires_dynamic_source", "source": "V291 — OpenF1 /pit : médiane lane_duration - stop_duration",
-        "detail": "Avec openf1_auto_resolve=true, V292 résout la session Race depuis le GP et l'année V272 (ou openf1_reference_year), puis V291 calcule la médiane lane_duration - stop_duration si les deux durées sont disponibles. V91 ajoute séparément le changement de pneus ; la mesure n'est pas la perte nette par rapport à un tour sur la piste. Les années antérieures à 2023 restent hors couverture.",
+        "status": "requires_dynamic_source", "source": "V294/V291 — OpenF1 /pit : pooling 2024–2026, médiane lane_duration - stop_duration",
+        "detail": "Avec openf1_auto_resolve=true, V294 résout les sessions Race disponibles sur 2024–2026 et agrège les observations pit valides ; V292 identifie les meetings et V291 reste disponible pour une session explicitement fournie. V91 ajoute séparément le changement de pneus ; la mesure n'est pas la perte nette par rapport à un tour sur la piste. Hockenheim 2019 et Nürburgring 2020 restent hors couverture.",
     },
     {
         "key": "seed", "label": "Graine de simulation",
