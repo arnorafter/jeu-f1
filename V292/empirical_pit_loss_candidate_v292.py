@@ -154,14 +154,38 @@ def _parse_jolpica_time_v292(value: Any) -> float | None:
     return result if math.isfinite(result) and result > 0 else None
 
 
+
+def _jolpica_request_v292(requests_module: Any, url: str, params: dict[str, Any]) -> Any:
+    import time
+    last_response = None
+    for attempt in range(5):
+        response = requests_module.get(
+            url, params=params, timeout=30,
+            headers={"User-Agent": "F1-simulation-research/1.0"},
+        )
+        if response.status_code == 429:
+            last_response = response
+            retry_after = response.headers.get("Retry-After")
+            try:
+                delay = float(retry_after) if retry_after else min(30.0, 2.0 ** (attempt + 2))
+            except (TypeError, ValueError):
+                delay = min(30.0, 2.0 ** (attempt + 2))
+            time.sleep(max(1.0, delay))
+            continue
+        response.raise_for_status()
+        return response
+    if last_response is not None:
+        last_response.raise_for_status()
+    raise RuntimeError(f"V292 Jolpica request exhausted retries: {url}")
+
+
 def _collect_german_jolpica_v292(requests_module: Any, gp: str, year: int) -> dict[str, Any]:
     """Collect historical lap and pit-stop records; no stationary split is published."""
     round_number = JOLPICA_ROUNDS[gp]
     root = f"{JOLPICA_BASE}/{year}/{round_number}"
     pit_url = f"{root}/pitstops.json"
     laps_url = f"{root}/laps.json"
-    pit_response = requests_module.get(pit_url, params={"limit": 100}, timeout=30)
-    pit_response.raise_for_status()
+    pit_response = _jolpica_request_v292(requests_module, pit_url, {"limit": 100})
     pit_payload = pit_response.json()
     try:
         pit_races = pit_payload["MRData"]["RaceTable"]["Races"]
@@ -176,10 +200,9 @@ def _collect_german_jolpica_v292(requests_module: Any, gp: str, year: int) -> di
     raw_laps_by_number: dict[int, dict[str, Any]] = {}
     offset, page_count, total_rows, page_limit = 0, 0, None, 100
     while total_rows is None or offset < total_rows:
-        lap_response = requests_module.get(
-            laps_url, params={"limit": page_limit, "offset": offset}, timeout=30
+        lap_response = _jolpica_request_v292(
+            requests_module, laps_url, {"limit": page_limit, "offset": offset}
         )
-        lap_response.raise_for_status()
         lap_payload = lap_response.json()
         try:
             metadata = lap_payload["MRData"]
@@ -202,6 +225,9 @@ def _collect_german_jolpica_v292(requests_module: Any, gp: str, year: int) -> di
         if not page_laps or page_limit <= 0 or total_rows <= offset:
             break
         offset += page_limit
+        if offset < total_rows:
+            import time
+            time.sleep(1.05)
     raw_laps = [raw_laps_by_number[key] for key in sorted(raw_laps_by_number)]
     laps = []
     timing_count = 0
