@@ -1,7 +1,7 @@
 name: V294 rain-enabled slick physics regression
 on:
   pull_request:
-    paths: ["V294/**", ".github/workflows/v294-rain-physics.yml"]
+    paths: ["V294/**", "SUIVI/AVANCEMENT_HORAIRE.md", ".github/workflows/v294-rain-physics.yml"]
   push:
     paths: ["V294/**", ".github/workflows/v294-rain-physics.yml"]
   workflow_dispatch:
