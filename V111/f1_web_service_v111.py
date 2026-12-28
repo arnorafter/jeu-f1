@@ -177,6 +177,20 @@ class F1Handler(SimpleHTTPRequestHandler):
                 }
                 if difficulty_report is not None:
                     result["opponent_ai_difficulty"] = difficulty_report
+                if adaptation_reports is not None:
+                    result["opponent_ai_adaptation"] = {
+                        "version": "V289",
+                        "round_reports": adaptation_reports,
+                        "adapted_round_count": sum(
+                            item.get("status") == "adapted_from_completed_results"
+                            for item in adaptation_reports
+                        ),
+                        "first_round_uses_no_prior_results": bool(
+                            adaptation_reports
+                            and adaptation_reports[0].get("status") == "no_prior_completed_results"
+                        ),
+                        "future_results_used": False,
+                    }
                 from V246.practice_race_setup_bridge_v246 import attach_practice_race_setup_status_v246
                 result = attach_practice_race_setup_status_v246(result)
             elif path == "/api/new-game/free-practice/plan":
@@ -252,15 +266,24 @@ class F1Handler(SimpleHTTPRequestHandler):
                 from V119.f1_season_launcher_v119 import launch_season_v119
                 tyre_provider = None
                 difficulty_report = None
+                plan_adjuster = None
+                adaptation_reports = None
                 if "player_tyre_strategies_by_gp" in payload:
                     from V288.opponent_tyre_difficulty_v288 import build_opponent_tyre_strategy_provider_v288
                     tyre_provider, difficulty_report = build_opponent_tyre_strategy_provider_v288(
                         payload.get("player_team"),
                         payload.get("opponent_ai_difficulty", "adaptive"),
                     )
+                    from V289.observed_results_opponent_adaptation_v289 import build_observed_results_plan_adjuster_v289
+                    plan_adjuster, adaptation_reports = build_observed_results_plan_adjuster_v289(
+                        payload.get("player_team"),
+                        tyre_provider,
+                        seed=payload.get("opponent_tyre_strategy_seed", payload.get("opponent_ai_seed", 20261228)),
+                    )
                 launched = launch_season_v119(
                     payload, SEASON_FILE,
                     opponent_tyre_strategy_provider=tyre_provider,
+                    plan_adjuster=plan_adjuster,
                 )
                 result = {key: launched[key] for key in (
                     "status", "simulation_started", "completed_grands_prix",
