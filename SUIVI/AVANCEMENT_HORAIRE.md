@@ -3695,3 +3695,12 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Les workflows post-fusion main sont déclenchés sur le commit de merge : V86 run `52165603663`, V235 run `52165603668`, V236 run `52165603609`. Ils étaient queued/in progress au moment du relevé ; leur succès post-fusion n'est pas encore revendiqué.
 - La branche de référence `main` pointe sur le commit de fusion V273. Aucun déploiement Render n'est revendiqué dans cette livraison.
 - Progression globale inchangée à **76 %**, delta **+0 pt** : une capacité technique de graine manquante est intégrée, mais les autres entrées V117 bloquent toujours le lancement réel.
+
+
+## Relevé — 28 décembre 2026 — V119 raccord automatique des réglages joueur
+
+- Depuis la tête main `b4e3e0d61b21e15f3ce459d62f4f9628f7d4b431`, création de la branche `fix/v119-auto-bind-player-setups`.
+- Correction : V119 sélectionne désormais le chemin V257 lorsque le payload contient `player_setups_by_gp`, même si l'ancien booléen `opponent_ai_enabled` est absent. Cela évite de laisser les choix du joueur inutilisés. La validation stricte V257 reste inchangée.
+- Test de régression ajouté avec les 18 GP, les trois pilotes de l'écurie du joueur et les huit réglages explicites ; vérifie les cinq écuries adverses et leurs quinze pilotes.
+- Commits : code `3141936d488a2cbb9235db1e90ecd9f24c5ab5ee`, test `1f7ddb7617cbf395a8fab073ee399674b3d9c2b5`. CI V86 déclenchée par la PR à confirmer ; aucun succès n'est revendiqué à ce stade.
+- Avancement global non modifié : correction d'un raccordement backend, sans validation du formulaire complet ni de la saison complète.
