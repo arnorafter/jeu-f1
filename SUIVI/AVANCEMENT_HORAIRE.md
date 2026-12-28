@@ -4361,3 +4361,13 @@ PR #165 reste ouverte en brouillon, non fusionnable. Aucun merge, rebase, déplo
 - Limite de fond inchangée : Hockenheim 2019 et Nürburgring 2020 ne sont pas couverts par OpenF1 2024–2026 ; les rapports FIA historiques n'isolent pas le transit hors immobilisation requis par V91. Ne pas injecter leurs durées totales ni inventer de calibration.
 - **Avancement global maintenu à 81 % · delta +0 point.** Le workflow isolé valide les adaptateurs, mais ne résout pas les 18 valeurs et ne prouve pas à lui seul la régression globale V86 sur cette tête.
 - Travail de cette reprise : vérification réelle du code et du workflow, confirmation CI V294, contrôle de cohérence du manifeste V264 et mise à jour append-only du suivi. Prochaine tâche : obtenir une source historique compatible avec la définition exacte du transit ou faire valider une calibration interne distincte ; conserver le verrou de lancement tant que ces entrées ne sont pas approuvées.
+
+
+## Reprise — V292 couverture calendrier officiel — 28 décembre 2026, 17h45 Europe/Paris
+
+- Contrôle du code V292 et du calendrier V114 : les 18 GP possèdent déjà une entrée d'alias, y compris Hockenheim et Nürburgring. En revanche, cette couverture n'avait pas de test dédié garantissant l'exhaustivité, l'absence de collisions entre alias et le refus réseau des années historiques hors couverture.
+- Ajout de `V292/test_openf1_official_calendar_coverage_v292.py` : vérifie que le registre d'alias correspond exactement aux 18 GP officiels, qu'aucun alias normalisé n'est partagé par deux GP, que les deux manches allemandes restent au calendrier, et que Hockenheim 2019 / Nürburgring 2020 échouent avant tout appel réseau.
+- Le workflow `.github/workflows/v290-openf1-weather.yml` inclut désormais ce nouveau fichier dans la commande pytest. Il est déclenché sur les modifications V292.
+- Commits : test `0cc420d91935787953f4dc92764c834cfda962b9`, raccord CI `6558a44d7d1ca9fb2895c13e26c0e9648c9a2dd9`. Tête de branche vérifiée : `6558a44d7d1ca9fb2895c13e26c0e9648c9a2dd9`.
+- **CI du nouveau test : en attente/non retrouvée dans les runs consultables à cet instant**. Ne pas déclarer la nouvelle couverture testée avant résultat GitHub Actions.
+- Avancement global maintenu à **81 % · delta +0 point**. Les 18 champs transit pit lane demeurent non résolus ; aucun chiffre n'a été inventé et `ready_for_simulation=false` reste inchangé. PR #165 ouverte en brouillon, non fusionnée ; aucun déploiement ni dépense.
