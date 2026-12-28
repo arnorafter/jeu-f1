@@ -4158,3 +4158,12 @@ Le workflow dédié [V284/V285 — run 52306247397](https://github.com/arnorafte
 - Régression V86 [run 52318356315](https://github.com/arnorafter/jeu-f1/actions/runs/52318356315) encore en cours au moment de ce relevé. Ne pas annoncer de résultat avant son achèvement.
 - Aucune règle sportive, aucun coefficient physique, aucune pondération, note, calibration, circuit, stock ou format de qualification modifié. Q1/Q2 uniquement ; aucun Q3. Les 54 champs météo/pit lane restent non résolus et le lancement complet reste verrouillé.
 - Prochain chantier : poursuivre la difficulté IA sans fuite d'information et établir une adaptation en cours de saison fondée uniquement sur des résultats effectivement observés ; ne pas la simuler avant que le flux de résultats soit disponible.
+
+
+### Complément V288 — sélecteur joueur et correction de compatibilité — 28 décembre 2026
+
+- V113 expose maintenant un sélecteur visible : adaptatif (par défaut), facile, normal ou difficile. Le choix est restauré depuis le brouillon local et transmis dans `opponent_ai_difficulty`.
+- Correction de compatibilité V111 : V288 n'est construit que lorsqu'un payload contient explicitement `player_tyre_strategies_by_gp`. Les anciens parcours de prévalidation et de lancement qui n'ont pas encore de stratégie pneus continuent sans exiger artificiellement `player_team` ni une difficulté.
+- Le rapport de difficulté est ajouté à la réponse uniquement lorsqu'une politique V288 a réellement été exécutée.
+- Sur le commit `148b4e407db58acdd500d213215426ad92564828`, CI V284 [run 52319029941](https://github.com/arnorafter/jeu-f1/actions/runs/52319029941) : **58 tests stratégie/régression + 5 tests API/UI réussis**, incluant le sélecteur V113 et le contrôle que facile/difficile changent effectivement les tours d'arrêt.
+- CI V86 [run 52319029781](https://github.com/arnorafter/jeu-f1/actions/runs/52319029781) encore en cours à l'heure de cet ajout ; la tentative antérieure sur df07 a échoué à cause du raccord V288 inconditionnel, corrigé ensuite dans 148b4e. Attendre la nouvelle régression avant validation finale.
