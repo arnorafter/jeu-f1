@@ -13,7 +13,7 @@ from V294.openf1_pit_lane_pool_v294 import DEFAULT_YEARS, fetch_openf1_pit_lane_
 
 def audit_official_pit_lane_coverage_v295(
     *,
-    provider: Callable[[str, tuple[int, ...]], dict[str, Any]] | None = None,
+    provider: Callable[..., dict[str, Any]] | None = None,
     years: tuple[int, ...] = DEFAULT_YEARS,
 ) -> dict[str, Any]:
     """Return one evidence row per official GP; failures remain unresolved."""
