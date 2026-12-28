@@ -25,7 +25,7 @@ def audit_official_pit_lane_coverage_v295(
     rows = []
     for gp in OFFICIAL_GPS:
         try:
-            result = source(gp, years)
+            result = source(gp, years=years)
             if not isinstance(result, dict):
                 raise ValueError("V294 provider returned a non-object result")
             value = result.get("pit_lane_loss_s")
