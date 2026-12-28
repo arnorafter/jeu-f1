@@ -6,6 +6,7 @@ on:
       - "V117/**"
       - "V94/**"
       - "V114/**"
+      - "V215/**"
       - "V272/**"
       - "F1_Race_Physics_V57_research_package.zip"
       - ".github/workflows/v284-tyre-strategy-binding.yml"
@@ -54,6 +55,6 @@ jobs:
         run: python -m pip install pytest numpy scipy
       - name: Validate per-GP tyre decisions and legacy V117 regressions
         env:
-          PYTHONPATH: runtime:V91:V94:V98:V103:V114:V115:V116:V117:V120:V123:V129:V130:V132:V272:V273:V275:V284
+          PYTHONPATH: runtime:V215:V91:V94:V98:V103:V114:V115:V116:V117:V120:V123:V129:V130:V132:V272:V273:V275:V284
         run: |
           python -m pytest -q V284/test_tyre_strategy_binding_v284.py V117/test_f1_season_plan_builder_v117.py V94/test_f1_tyre_strategy_v94.py
