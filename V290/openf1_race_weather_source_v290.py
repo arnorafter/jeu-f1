@@ -66,6 +66,15 @@ def fetch_openf1_weather_v290(
         row["date"] for row in rows
         if isinstance(row.get("date"), str) and row["date"]
     )
+    paired = sum(
+        1 for row in rows
+        if isinstance(row.get("air_temperature"), (int, float))
+        and not isinstance(row.get("air_temperature"), bool)
+        and math.isfinite(float(row["air_temperature"]))
+        and isinstance(row.get("track_temperature"), (int, float))
+        and not isinstance(row.get("track_temperature"), bool)
+        and math.isfinite(float(row["track_temperature"]))
+    )
     return {
         "air_temp_c": round(statistics.median(air), 3),
         "track_temp_c": round(statistics.median(track), 3),
@@ -78,16 +87,8 @@ def fetch_openf1_weather_v290(
             "date_start": session.get("date_start"),
             "air_observations": len(air),
             "track_observations": len(track),
-            "paired_observations": sum(
-                1 for row in rows
-                if isinstance(row.get("air_temperature"), (int, float))
-                and not isinstance(row.get("air_temperature"), bool)
-                and math.isfinite(float(row["air_temperature"]))
-                and isinstance(row.get("track_temperature"), (int, float))
-                and not isinstance(row.get("track_temperature"), bool)
-                and math.isfinite(float(row["track_temperature"]))
-            ),
-            "sample_count": min(len(air), len(track)),
+            "paired_observations": paired,
+            "sample_count": paired,
             "first_observation": dates[0] if dates else None,
             "last_observation": dates[-1] if dates else None,
             "aggregation": "median_of_finite_session_observations",
