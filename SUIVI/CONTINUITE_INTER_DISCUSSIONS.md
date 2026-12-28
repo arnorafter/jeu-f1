@@ -1897,3 +1897,8 @@ Limite connue : le lancement complet reste verrouillé par la readiness V118 ; l
 ## Correctif V290-A — 28 décembre 2026
 
 Le run 52325269492 a révélé une erreur du test mocké : la session FastF1 factice ne fournissait pas la méthode load() que le fournisseur appelle. Le test a été corrigé pour fournir load(**kwargs), commit b49ecf739cba07f78f8e3bf9aff428a330ad81b4. Nouveau run 52325477397 en cours au dernier contrôle, dépendances en installation et tests en attente. Aucun succès de test revendiqué. Les 54 occurrences restent bloquantes tant que l'extraction réelle des 18 sessions météo et la source de 18 durées pit lane ne sont pas validées et intégrées.
+
+
+## Validation V290 — 28 décembre 2026
+
+Le workflow dédié V290 [run 52325477397](https://github.com/arnorafter/jeu-f1/actions/runs/52325477397) est terminé success : 5 tests réussis en 0,99 s sur le commit b49ecf739cba07f78f8e3bf9aff428a330ad81b4. Les tests sont unitaires avec session FastF1 simulée ; ils ne prouvent pas encore la disponibilité réseau des 18 sessions. La régression V86 [run 52325477246](https://github.com/arnorafter/jeu-f1/actions/runs/52325477246) reste en cours au relevé. Le compteur V264 reste à 54 jusqu'à extraction réelle et intégration des 18 températures air + 18 températures piste ; les 18 pertes pit lane restent séparément bloquantes.
