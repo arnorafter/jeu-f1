@@ -1579,3 +1579,14 @@ Aucun changement aux règles sportives ou à la physique. Avancement global cert
 - Le périmètre V119/V113 contrôlé inclut la saisie explicite des huit réglages par GP et pilote, la conservation des brouillons partiels, la sérialisation des seules fiches complètes, le transfert de `player_team`, l'activation du raccord V257 et les gardes fail-closed. Les 18 GP et les deux ancres allemandes sont conservés.
 - Le succès CI ne vaut pas validation d'un championnat complet : le manifeste V117 comporte encore des entrées obligatoires non résolues. Tâche 54 toujours partielle ; ne pas inventer les entrées absentes et ne pas modifier les règles, notes, chronos ou coefficients gelés.
 - Aucun test local n'est revendiqué ; aucune dépense, facturation, paiement, fusion ou mise en production n'a été effectuée. Les résultats CI et la comparaison ont été consignés dans le commentaire de la PR #165.
+
+
+## Continuité — 28 décembre 2026 — intégration V117/V273
+
+Le manifeste V264 et son endpoint de consultation sont déjà intégrés à `main` ; V273 et son endpoint de génération de graines le sont également. L'audit a révélé que V117 exigeait encore les 18 graines dans chaque `rounds[]` et ne consommait pas directement V273.
+
+La branche de travail PR #165 relie maintenant les deux : `season_name` permet à V117 de générer uniquement les graines absentes par GP via V273. Les graines explicites sont conservées ; une graine manquante sans `season_name` reste une erreur. Les autres entrées obligatoires (chronos, carburant course, nombre de tours, températures, pit lane, stratégie pneus, incidents et politique Safety Car dynamique) ne sont pas inventées ni débloquées par ce changement.
+
+Tests unitaires ajoutés pour la génération reproductible, la préservation d'une graine explicitement fournie et le refus fail-closed sans nom de saison. CI GitHub Actions sur la tête `126d3be68d8581a483373ed627a5c02311b6886c` : V86 run `52256233699` queued, V224 `52256233673` queued, V223 `52256233714` queued, V225 `52256233722` queued, V234 `52256233725` queued, V235 `52256233729` queued, V236 `52256233756` queued et V227 `52256233701` in progress ; V86 push run `52256226580` in progress. Attendre les conclusions avant validation.
+
+Aucune règle sportive, aucun coefficient, aucune note, aucun chrono ou aucune règle Q1/Q2 n'est modifié. Aucune Q3. Pas de merge, pas de déploiement, pas de simulation réelle et aucune dépense.
