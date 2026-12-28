@@ -21,8 +21,8 @@ def build_pilot_circuit_matrix_v311(exposure: dict[str, Any] | None = None) -> d
         raise ValueError("V311 circuit order must match the exact official 18-GP calendar")
     if len(DRIVER_SCORES_V2) != 18:
         raise ValueError("V311 requires exactly 18 official game-driver profiles")
-    if abs(sum(COEFFICIENTS_V2.values()) - 0.009) > 1e-12:
-        raise ValueError("V311 V2 working coefficient set changed unexpectedly")
+    if set(COEFFICIENTS_V2) != set(CHRONO_TRAITS):
+        raise ValueError("V311 requires exactly the six direct chrono coefficients")
     matrix, cumulative_by_pilot = [], []
     for driver, scores in DRIVER_SCORES_V2.items():
         cumulative = 0.0
