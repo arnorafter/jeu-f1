@@ -1937,3 +1937,12 @@ Le collecteur V290 a été modifié pour échouer si le rapport n'est pas comple
 L'artefact de collecte du run 52332227472 a été téléchargé et lu : 18/18 erreurs DataNotLoadedError. Les logs complets identifient la cause : FastF1 3.10.0 déclenche un flux d'authentification F1, puis les endpoints échouent à charger les données, dont la météo. Il ne s'agit pas d'une erreur de calendrier ou de médiane.
 
 Le workflow épingle maintenant FastF1 3.8.3 et pandas <3, et l'adaptateur demande uniquement les données météo. Commits : d7092b808b4062be4063428dd357cbc2ca1f5cbc et d6fa648fe298dc1fc7f34da55877c86d8b5279de. Runs à examiner : 52333095558 (V290) et 52333095454 (V86). Attendre les résultats et le nouvel artefact avant de compter une seule température comme résolue. V264 reste à 54.
+
+
+## V306 — support géométrique complet 18 GP, sans imputation télémétrique — 28 décembre 2026
+
+Le classeur Library `Calcul_geometrie_portions_18_circuits_v1.xlsx` a été retrouvé, matérialisé et vérifié par SHA-256 (`91e1d41b22943d239a314f926a954841c601616e7dce7cc2e75670fe4d0d969e`), identique à l'empreinte citée par V178. Il contient les 18 circuits officiels et 1 455 portions géométriques. L'écart de longueur maximal est de 0,393 %.
+
+V306 archive les données de synthèse et de portions et contrôle leur correspondance au calendrier V114. Cette couverture géométrique n'est pas une couverture télémétrique : les zones de freinage de 160 m et drapeaux traction sont des estimations structurelles, pas des événements mesurés par tour. La télémétrie V174 reste 11/18 et les sept circuits manquants ne sont pas imputés. Aucun chrono ni coefficient n'est calculé.
+
+Le test V306 est ajouté à la régression V86. Run `52391573209` sur commit `89532a6d0611261305480c83464ff96665920ca8` encore queued au relevé. Attendre son résultat avant toute déclaration de validation. V2 reste sélectionnée comme base de travail, non gelée définitivement ; aucune intégration production, fusion, rebase ou déploiement.
