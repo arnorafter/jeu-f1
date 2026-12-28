@@ -4190,3 +4190,12 @@ Le workflow dédié [V284/V285 — run 52306247397](https://github.com/arnorafte
 - Régression générale V86 sur le commit précédent `c3ae630199676e14e6c0770d38011f9f300692f8` : [run 52324317645](https://github.com/arnorafter/jeu-f1/actions/runs/52324317645), **561 tests réussis, 1 ignoré, 17 sous-tests réussis**, audit GPS V198 et artefact publiés. La nouvelle exécution complète intégrant le dernier test V289 et le test V110 est encore en cours : [run 52324539463](https://github.com/arnorafter/jeu-f1/actions/runs/52324539463).
 - Le lancement de saison demeure conditionné par la porte globale V118 : les 54 champs météo/pit lane précédemment recensés restent non résolus. V289 est raccordé au moteur mais ne permet pas de contourner ce verrou.
 - Aucun pourcentage global recalculé ; aucune règle sportive gelée modifiée. Aucun paiement, merge ou déploiement.
+
+
+### Clôture de la validation V289 — 28 décembre 2026, 15h21
+
+- Régression complète V86 sur le commit de code/test `b86e529d9c716c8ba9b3b6aa7c2e0005b7aacbd4` : [run 52324539463](https://github.com/arnorafter/jeu-f1/actions/runs/52324539463) **562 tests réussis, 1 ignoré, 17 sous-tests réussis** ; audit GPS V198 et artefact publiés.
+- CI ciblée V284/V288/V289 sur le même commit : [run 52324539534](https://github.com/arnorafter/jeu-f1/actions/runs/52324539534) **62 tests stratégie/régression + 5 tests API/UI réussis**.
+- Les deux workflows couvrent maintenant V289, le callback séquentiel V103/V110/V119, le maintien strict des stratégies joueur et la modification effective des fenêtres d'arrêt IA à partir d'un classement antérieur.
+- Le HEAD de branche est ensuite avancé par des commits de documentation et de suivi uniquement ; aucun code n'a changé après le commit testé.
+- PR #165 reste ouverte en brouillon, GitHub signale toujours `mergeable_state=dirty`. Pas de fusion, rebase ni déploiement.
