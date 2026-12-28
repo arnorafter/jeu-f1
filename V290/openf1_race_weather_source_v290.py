@@ -10,6 +10,9 @@ import json
 import math
 import statistics
 from typing import Any, Callable
+
+from V272.official_race_distance_reference_v272 import get_official_race_distance_v272
+from V292.openf1_race_session_resolver_v292 import resolve_openf1_race_session_v292
 from urllib.request import Request, urlopen
 
 
@@ -34,22 +37,37 @@ def _finite_values(rows: list[dict[str, Any]], field: str) -> list[float]:
 
 
 def fetch_openf1_weather_v290(
-    session_key: str | int,
+    session_key: str | int | None = None,
     *,
+    gp: str | None = None,
+    reference_year: int | None = None,
     fetch_json: Callable[[str], Any] | None = None,
 ) -> dict[str, Any]:
-    """Return median air/track temperatures from one explicitly selected race session."""
-    if isinstance(session_key, bool) or not str(session_key).isdigit():
-        raise ValueError("V290 requires an explicit numeric OpenF1 session_key")
+    """Return median air/track temperatures using a session key or strict GP resolver."""
     request_json = fetch_json or _fetch_json
-    session_url = f"https://api.openf1.org/v1/sessions?session_key={session_key}"
-    session_payload = request_json(session_url)
-    if not isinstance(session_payload, list):
-        raise ValueError("V290 OpenF1 session response must be a list")
-    sessions = [row for row in session_payload if isinstance(row, dict)]
-    if len(sessions) != 1 or str(sessions[0].get("session_name", "")).casefold() != "race":
-        raise ValueError(f"V290 session {session_key} must identify exactly one completed Race session")
-    session = sessions[0]
+    if session_key is None:
+        if not isinstance(gp, str) or not gp:
+            raise ValueError("V290 requires a session_key or a GP for automatic session resolution")
+        resolved = resolve_openf1_race_session_v292(
+            gp, reference_year=reference_year, fetch_json=request_json
+        )
+        session_key = resolved["session_key"]
+        session = {
+            "session_name": resolved["session_name"],
+            "meeting_key": resolved["meeting_key"],
+            "date_start": resolved["date_start"],
+        }
+    else:
+        if isinstance(session_key, bool) or not str(session_key).isdigit():
+            raise ValueError("V290 requires an explicit numeric OpenF1 session_key")
+        session_url = f"https://api.openf1.org/v1/sessions?session_key={session_key}"
+        session_payload = request_json(session_url)
+        if not isinstance(session_payload, list):
+            raise ValueError("V290 OpenF1 session response must be a list")
+        sessions = [row for row in session_payload if isinstance(row, dict)]
+        if len(sessions) != 1 or str(sessions[0].get("session_name", "")).casefold() != "race":
+            raise ValueError(f"V290 session {session_key} must identify exactly one completed Race session")
+        session = sessions[0]
 
     url = f"https://api.openf1.org/v1/weather?session_key={session_key}"
     payload = request_json(url)
@@ -125,9 +143,20 @@ def bind_openf1_weather_v290(
                 f"V290 {item.get('gp', 'round')} must provide both air_temp_c and track_temp_c"
             )
         session_key = item.get("openf1_session_key")
-        if not has_air and session_key is not None:
-            provider = weather_provider or fetch_openf1_weather_v290
-            weather = provider(session_key)
+        auto_resolve = result.get("openf1_auto_resolve") is True
+        if not has_air and (session_key is not None or auto_resolve):
+            if weather_provider is not None:
+                weather = weather_provider(session_key if session_key is not None else {
+                    "gp": item.get("gp"),
+                    "reference_year": item.get("openf1_reference_year"),
+                })
+            elif session_key is not None:
+                weather = fetch_openf1_weather_v290(session_key)
+            else:
+                weather = fetch_openf1_weather_v290(
+                    gp=item.get("gp"),
+                    reference_year=item.get("openf1_reference_year"),
+                )
             if not isinstance(weather, dict):
                 raise ValueError("V290 weather provider must return an object")
             for key in ("air_temp_c", "track_temp_c"):
