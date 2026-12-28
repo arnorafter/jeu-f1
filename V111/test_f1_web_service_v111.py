@@ -194,7 +194,7 @@ class V111WebServiceTests(unittest.TestCase):
         self.assertEqual(result["error"], "season_not_ready")
         self.assertFalse(self.file.exists())
 
-    def test_rain_season_route_calls_v297_only_after_readiness_gate(self):
+    def test_rain_season_route_calls_v300_only_after_readiness_gate(self):
         from types import SimpleNamespace
         from unittest.mock import patch
         payload = synthetic_complete_input()
@@ -223,7 +223,7 @@ class V111WebServiceTests(unittest.TestCase):
             "V118.f1_new_game_readiness_v118.build_new_game_readiness_v118",
             return_value={"ready_for_simulation": True, "missing_categories": [], "partial_categories": []},
         ), patch(
-            "V300.rain_season_launch_v300.launch_rain_season_v297",
+            "V300.rain_season_launch_v300.launch_rain_season_v300",
             return_value=expected,
         ) as launch:
             with urlopen(request) as response:
