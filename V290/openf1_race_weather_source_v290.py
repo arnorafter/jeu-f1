@@ -41,8 +41,18 @@ def fetch_openf1_weather_v290(
     """Return median air/track temperatures from one explicitly selected race session."""
     if isinstance(session_key, bool) or not str(session_key).isdigit():
         raise ValueError("V290 requires an explicit numeric OpenF1 session_key")
+    request_json = fetch_json or _fetch_json
+    session_url = f"https://api.openf1.org/v1/sessions?session_key={session_key}"
+    session_payload = request_json(session_url)
+    if not isinstance(session_payload, list):
+        raise ValueError("V290 OpenF1 session response must be a list")
+    sessions = [row for row in session_payload if isinstance(row, dict)]
+    if len(sessions) != 1 or str(sessions[0].get("session_name", "")).casefold() != "race":
+        raise ValueError(f"V290 session {session_key} must identify exactly one completed Race session")
+    session = sessions[0]
+
     url = f"https://api.openf1.org/v1/weather?session_key={session_key}"
-    payload = (fetch_json or _fetch_json)(url)
+    payload = request_json(url)
     if not isinstance(payload, list):
         raise ValueError("V290 OpenF1 weather response must be a list")
     rows = [row for row in payload if isinstance(row, dict)]
@@ -63,6 +73,20 @@ def fetch_openf1_weather_v290(
             "provider": "OpenF1",
             "endpoint": "weather",
             "session_key": str(session_key),
+            "session_name": session.get("session_name"),
+            "meeting_key": session.get("meeting_key"),
+            "date_start": session.get("date_start"),
+            "air_observations": len(air),
+            "track_observations": len(track),
+            "paired_observations": sum(
+                1 for row in rows
+                if isinstance(row.get("air_temperature"), (int, float))
+                and not isinstance(row.get("air_temperature"), bool)
+                and math.isfinite(float(row["air_temperature"]))
+                and isinstance(row.get("track_temperature"), (int, float))
+                and not isinstance(row.get("track_temperature"), bool)
+                and math.isfinite(float(row["track_temperature"]))
+            ),
             "sample_count": min(len(air), len(track)),
             "first_observation": dates[0] if dates else None,
             "last_observation": dates[-1] if dates else None,
