@@ -22,6 +22,9 @@ def prepare_season_plans_v119(
     if not isinstance(payload, dict):
         raise ValueError("V119 requires a JSON object payload")
     prepared_payload = deepcopy(payload)
+    prepared_payload = bind_generated_weather_v293(prepared_payload)
+    # V290 remains an optional audit/import adapter; generated weather already
+    # fills missing pairs so external weather is never required for gameplay.
     prepared_payload = bind_openf1_weather_v290(
         prepared_payload, weather_provider=weather_provider
     )
