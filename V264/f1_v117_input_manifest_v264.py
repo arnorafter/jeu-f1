@@ -10,6 +10,7 @@ from collections import Counter
 from typing import Any
 
 from V114.f1_new_game_setup_v114 import OFFICIAL_GPS, OFFICIAL_TEAMS, load_official_roster_v114
+from V290.verified_race_weather_dataset_v290 import load_verified_race_weather_reference_v290
 from V115.f1_simplified_circuit_geometry_v115 import load_simplified_circuit_geometry_v115
 from V272.official_race_distance_reference_v272 import get_official_race_distance_v272
 from V275.circuit_base_chrono_binding_v275 import build_circuit_base_chrono_by_gp_v275
@@ -88,13 +89,13 @@ _ROUND_FIELDS = (
     },
     {
         "key": "air_temp_c", "label": "Température de l'air",
-        "status": "requires_dynamic_source", "source": "Météo de course à raccorder",
-        "detail": "La température doit venir de la météo de la course, pas d'une valeur fixe inventée.",
+        "status": "available", "source": "V290 — relevés météo réels de la session Race",
+        "detail": "Valeur issue du référentiel V290 vérifié, avec année, nombre d'observations et provenance conservés.",
     },
     {
         "key": "track_temp_c", "label": "Température de piste",
-        "status": "requires_dynamic_source", "source": "Météo de course à raccorder",
-        "detail": "La température doit venir de la météo de la course, pas d'une valeur fixe inventée.",
+        "status": "available", "source": "V290 — relevés météo réels de la session Race",
+        "detail": "Valeur issue du référentiel V290 vérifié, avec année, nombre d'observations et provenance conservés.",
     },
     {
         "key": "pit_lane_loss_s", "label": "Temps perdu dans la voie des stands",
@@ -139,9 +140,22 @@ def build_v117_input_manifest_v264() -> dict[str, Any]:
         raise ValueError("V264 V115 geometry must cover the official 18-GP calendar exactly")
 
     base_chronos = build_circuit_base_chrono_by_gp_v275()
+    weather_by_gp = load_verified_race_weather_reference_v290()
     rounds = []
     for gp in OFFICIAL_GPS:
         fields = [dict(field) for field in _ROUND_FIELDS]
+        weather = weather_by_gp[gp]
+        for weather_key in ("air_temp_c", "track_temp_c"):
+            weather_field = next(field for field in fields if field["key"] == weather_key)
+            weather_field["value"] = weather[weather_key]
+            weather_field["value_unit"] = "°C"
+            weather_field["reference_year"] = weather["season_year"]
+            weather_field["session"] = weather["session"]
+            weather_field["sample_count"] = weather["sample_count"]
+            weather_field["source"] = weather["source"]
+            weather_field["source_url"] = weather["source_url"]
+            weather_field["aggregation"] = weather["aggregation"]
+            weather_field["source_scope"] = weather["source_scope"]
         official_distance = get_official_race_distance_v272(gp)
         laps_field = next(field for field in fields if field["key"] == "race_laps")
         laps_field["value"] = official_distance["race_laps"]
@@ -186,9 +200,9 @@ def build_v117_input_manifest_v264() -> dict[str, Any]:
         "simulation_started": False,
         "generation_policy": "explicit_sources_only_no_unapproved_defaults",
         "message": (
-            "Les chronos neutres des 18 circuits sont maintenant fournis par V132 ; "
-            "V92 applique le potentiel V120 une seule fois. Les autres champs "
-            "sans source ou règle de production approuvée restent bloquants."
+            "Les chronos neutres V132 et les 36 températures météo V290 sont maintenant sourcés "
+            "pour les 18 GP ; V92 applique le potentiel V120 une seule fois. "
+            "Les 18 pertes de temps pit lane et les autres dépendances restent bloquantes."
         ),
     }
 
