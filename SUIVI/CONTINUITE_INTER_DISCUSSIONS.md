@@ -1946,3 +1946,12 @@ Le classeur Library `Calcul_geometrie_portions_18_circuits_v1.xlsx` a été retr
 V306 archive les données de synthèse et de portions et contrôle leur correspondance au calendrier V114. Cette couverture géométrique n'est pas une couverture télémétrique : les zones de freinage de 160 m et drapeaux traction sont des estimations structurelles, pas des événements mesurés par tour. La télémétrie V174 reste 11/18 et les sept circuits manquants ne sont pas imputés. Aucun chrono ni coefficient n'est calculé.
 
 Le test V306 est ajouté à la régression V86. Run `52391573209` sur commit `89532a6d0611261305480c83464ff96665920ca8` encore queued au relevé. Attendre son résultat avant toute déclaration de validation. V2 reste sélectionnée comme base de travail, non gelée définitivement ; aucune intégration production, fusion, rebase ou déploiement.
+
+
+## V307 — provenance primaire des sept trous télémétriques — 28 décembre 2026
+
+Le registre V178 confirme précisément la raison des sept absences V174 : Mexique, Chine, Zandvoort et Australie n'ont pas de car_data de qualifications dans l'archive ; le Brésil n'a que des flux de sprint ; Hockenheim et Nürburgring n'ont pas de flux GPS/car_data continu de qualifications. V178 valide 7 autres circuits sur 42 tours, tous déjà dans les 11 V174 ; cela n'ajoute aucune couverture. Les exclusions V178 d'Abu Dhabi, Imola, Espagne/Barcelone et du dossier Austin/Miami concernent l'alignement ou le mauvais meeting, pas le manque V174.
+
+V307 relit le JSON V178 et vérifie les motifs et le crosswalk des sept absences. V306 a été corrigé pour accepter le signe négatif normal de l'écart de longueur et rejeter NaN/longueurs physiques négatives. V86 run 52395841317 encore en cours sur la correction V306 ; run 52396007683 queued avec V307. Ne pas annoncer la CI verte avant les résultats.
+
+Aucune exposition imputée, aucune seconde calculée, aucun changement de coefficient ou d'intégration moteur. V2 reste la base de travail ; PR #183 ouverte en brouillon et non fusionnée.
