@@ -251,20 +251,20 @@ class V119SeasonLauncherTests(unittest.TestCase):
         payload["rounds"][0].pop("track_temp_c")
         payload["rounds"][0].pop("pit_lane_loss_s")
         payload["rounds"][0]["openf1_reference_year"] = 2024
-        calls = {"weather": [], "pit": []}
+        calls = {"weather": [], "pit_pool": []}
         def weather_provider(target):
             calls["weather"].append(target)
             return {"air_temp_c": 25.0, "track_temp_c": 35.0}
-        def pit_provider(target):
-            calls["pit"].append(target)
+        def pit_pool_provider(gp, years):
+            calls["pit_pool"].append((gp, years))
             return {"pit_lane_loss_s": 20.0}
         plans, _ = prepare_season_plans_v119(
             payload,
             weather_provider=weather_provider,
-            pit_lane_provider=pit_provider,
+            pit_lane_pool_provider=pit_pool_provider,
         )
         self.assertEqual(calls["weather"], [{"gp": "Abu Dhabi", "reference_year": 2024}])
-        self.assertEqual(calls["pit"], [{"gp": "Abu Dhabi", "reference_year": 2024}])
+        self.assertEqual(calls["pit_pool"], [("Abu Dhabi", (2024, 2025, 2026))])
         self.assertEqual(plans[0].config.weather.air_temp_c, 25.0)
         self.assertEqual(plans[0].config.weather.track_temp_c, 35.0)
         self.assertEqual(plans[0].config.pit_lane_loss_s, 20.0)
