@@ -1,8 +1,7 @@
 """V290 — OpenF1 race-session weather adapter.
 
-Only fills weather inputs when a round explicitly supplies an OpenF1 session key.
-It never chooses a session, fabricates missing observations, or changes the
-historical-reference-only policy of V123.
+Fills missing weather only from an explicit session key or the opt-in V292
+meeting-to-Race resolver. It never fabricates observations or rewrites V123.
 """
 from __future__ import annotations
 
