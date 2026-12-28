@@ -36,7 +36,7 @@ class SeasonRainIntegrationV295Tests(unittest.TestCase):
             self.assertTrue(report["rain_by_lap"])
             race = result.classified_races[OFFICIAL_GPS.index(gp)]
             wet_laps = set(report["rain_by_lap"])
-            ledger = race.integrated.race.physics_ledger
+            ledger = race.race.result.physics_ledger
             wet_rows = [row for row in ledger if row.lap in wet_laps]
             self.assertEqual(len(wet_rows), 18 * len(wet_laps))
             self.assertTrue(all(any("Slick-only model" in warning for warning in row.warnings)
