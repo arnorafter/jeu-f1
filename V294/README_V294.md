@@ -10,3 +10,12 @@ La valeur injectée reste strictement `median(lane_duration - stop_duration)` : 
 - L'adaptateur n'agit que si `openf1_auto_resolve: true` est explicitement présent. Les valeurs pit lane déjà fournies restent prioritaires.
 
 Test : `python -m pytest -q V294/test_openf1_pit_lane_pool_v294.py`.
+
+
+## Source et définition retenue
+
+V294 ne confond pas le transit dans la voie des stands avec la perte nette par rapport à un tour normal. Les métriques de perte nette publiées à partir des tours entrée/sortie sont différentes de la durée de transit. Le moteur V91 ajoutant déjà séparément l'immobilisation/changement de pneus, V294 ne conserve que `lane_duration - stop_duration`.
+
+La documentation F1 Analytics indique que la mesure de perte nette par circuit repose sur `(in-lap + out-lap) - 2 × médiane des tours propres`, et précise qu'elle n'est ni le temps de voie ni le temps stationnaire : https://datafield.dev/formula-one-analytics/part-01/chapter-10/ (section 10.6). Son appendice indique également que la durée stationnaire OpenF1 est absente en 2023 et partielle en 2024, puis plus fréquente en 2025–2026 : https://datafield.dev/formula-one-analytics/appendices/d-metric-encyclopedia.html. C'est la raison du pooling 2024–2026.
+
+Les rapports FIA historiques de Hockenheim 2019 et Nürburgring 2020 exposent le champ de durée totale de pit stop, sans durée stationnaire séparée. Ils sont conservés comme références historiques, mais ne sont pas utilisés tels quels pour alimenter V91.
