@@ -383,3 +383,12 @@ V305 confronte le calendrier officiel de 18 GP aux lignes d'exposition du diagno
 La couverture médiane V174 est 84,59 %. Bahreïn est météo non vérifiée et Spa mixte/non filtrable. Le détecteur AP ne capture que 13,5 événements pour 75,25 opportunités de sortie de virage lent sur les 11 circuits (≈17,9 %). V178 valide la qualité sur sept circuits / 42 tours mais conserve les définitions d'accélération comme candidates et la normalisation comme diagnostic.
 
 Conséquence : V2 demeure la base de coefficients sélectionnée, mais la matrice historique 18 × 18 et son spread annoncé de 0,199 s/GP ne sont pas encore reproductibles à partir des sources présentes. V305 audite les preuves sans calculer de secondes, sans imputer les circuits manquants et sans modifier V2. Le prochain chantier doit résoudre les sept expositions absentes, stabiliser AP et retrouver la conversion historique entre exposition et secondes avant le raccordement au moteur.
+
+
+## V306 — couverture géométrique 18 GP récupérée, exposition télémétrique toujours partielle
+
+Le classeur source `Calcul_geometrie_portions_18_circuits_v1.xlsx` a été retrouvé dans la Library. SHA-256 vérifié : `91e1d41b22943d239a314f926a954841c601616e7dce7cc2e75670fe4d0d969e`, identique au hash de géométrie V178. V306 archive 18 lignes de circuit et 1 455 portions ; écart absolu maximal de longueur 0,393 %.
+
+Cette source complète la géométrie, pas la télémétrie. Les zones freinage/traction sont des estimations structurelles, sans vitesse, freinage ou accélération mesurés ; elles ne sont pas converties en événements FP/FM/VR/VL/AP/AM. V174 reste 11/18 avec les mêmes sept circuits absents. Aucune valeur n'est imputée et aucune seconde n'est calculée.
+
+Le workflow V86 inclut le test V306 ; run `52391573209` queued au relevé. V2 demeure la base sélectionnée, sans intégration au moteur ni validation finale du benchmark 0,199 s/GP.
