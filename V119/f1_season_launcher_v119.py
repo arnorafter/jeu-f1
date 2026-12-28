@@ -109,7 +109,8 @@ def launch_season_v119(
             "An active season dashboard already exists; archive it explicitly before launching another season"
         )
     plans, preparation = prepare_season_plans_v119(
-        payload, opponent_tyre_strategy_provider=opponent_tyre_strategy_provider
+        payload, opponent_tyre_strategy_provider=opponent_tyre_strategy_provider,
+        weather_provider=weather_provider,
     )
     published = run_and_publish_season_v110(
         plans, target, plan_adjuster=plan_adjuster
