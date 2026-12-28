@@ -1639,3 +1639,5 @@ La route `POST /api/new-game/run-season` valide désormais le type du payload JS
 - Les autres 180 occurrences restent bloquantes : 90 champs pilote (chrono de base, carburant course, pneu de départ, compétence des stands, variation de rythme) et 90 champs GP (nombre de tours, températures, perte voie des stands, stratégie d'arrêts/compounds). Aucun statut n'est abaissé sans source approuvée.
 - Aucun changement des règles sportives, des coefficients, du calendrier de 18 GP, des notes, des chronos de production ou des qualifications Q1/Q2 ; aucune Q3. Pas de merge, pas de déploiement, aucune dépense.
 - Les tests locaux ne sont pas exécutés via le connecteur. La CI du commit V274 doit confirmer la correction avant validation finale.
+
+- Complément CI V274 : le workflow V86 ne surveillait pas encore le dossier V264 et n'exécutait pas son test. Le workflow est maintenant étendu à `V264/**` et lance `V264/test_f1_v117_input_manifest_v264.py`, afin que la correction du compteur soit effectivement contrôlée sur la PR.
