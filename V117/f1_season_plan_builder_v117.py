@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import math
+from dataclasses import replace
 from typing import Any
 
 from f1_integrated_race_engine_v91 import PitPlanV91, RaceCarV91, RaceConfigV91
@@ -148,6 +149,25 @@ def _build_round(gp: str, cars: tuple[RaceCarV91, ...], item: Any, base_chrono_s
         seed=seed,
     )
     round_cars = bind_circuit_base_chrono_to_cars_v275(cars, gp, base_chrono_s)
+    # V284: starting compounds may vary by Grand Prix. Legacy payloads without
+    # this map retain the original car-level starting_compound unchanged.
+    round_compounds = item.get("starting_compounds")
+    if round_compounds is not None:
+        if not isinstance(round_compounds, dict):
+            raise ValueError(f"V117 {gp} starting_compounds must be an object")
+        expected_drivers = {car.profile.driver for car in round_cars}
+        if set(round_compounds) != expected_drivers:
+            raise ValueError(f"V117 {gp} starting_compounds must cover exactly the 18 official drivers")
+        invalid = {
+            driver: compound for driver, compound in round_compounds.items()
+            if compound not in ("Soft", "Medium", "Hard")
+        }
+        if invalid:
+            raise ValueError(f"V117 {gp} starting_compounds contains an unsupported slick compound")
+        round_cars = tuple(
+            replace(car, starting_compound=round_compounds[car.profile.driver])
+            for car in round_cars
+        )
     validate_dry_strategy_v94(round_cars, config)
     return GrandPrixPlanV103(gp, round_cars, config, sc_plan, get_gp_reference_v123(gp))
 
