@@ -1681,3 +1681,14 @@ La route `POST /api/new-game/run-season` valide désormais le type du payload JS
 
 - Le correctif d'assertion V264 (144 → 126) ne déclenchait pas le workflow sur push, car le filtre `push.paths` ne contenait pas `V264/**`. Le filtre est maintenant ajouté explicitement ; le workflow continue aussi à surveiller `V272/**`.
 - Le commit précédent corrige uniquement le test. Le prochain run doit valider V117/V264/V272 et la régression complète ; aucune réussite n'est revendiquée avant sa conclusion.
+
+
+## Reprise du 28 décembre 2026 — état confirmé après V86 run 52283002077
+
+- Branche PR #165 : `fix/v119-auto-bind-player-setups`, tête `e116dfb6488ad60a980b865bb56dd4bb141eef52`. `main` : `20e4bea032460cbec406626485384d8cc1ffd01d`. PR #165 reste draft/open, non mergée.
+- CI V86 run 52283002077 : conclusion `success` sur la tête ci-dessus. La régression V264/V272 et le déclenchement du workflow sur ces dossiers sont validés.
+- Manifeste V264 : 126 occurrences non résolues, dont 18 carburants initiaux. Ne pas diminuer ce nombre avant raccord réel et tests.
+- V279/V280 carburant sont disponibles sur la branche parallèle `feature/v276-race-fuel-season-launcher`, pas sur la branche PR #165. Leur calcul de base prévoit deux tours de réserve en mode Performance, mais l'application de la règle tactique validée (±1 % de consommation par point d'écart à 75) doit être démontrée dans le calcul initial ET dans la consommation réelle par tour avant intégration. Le code V91 actuel utilise le même `PhysicsConfig` pour chaque voiture ; il faut identifier la source runtime autoritaire de la note tactique et créer un raccord par voiture sans modifier les règles gelées.
+- Aucun test local n'est revendiqué. La CI verte ci-dessus ne valide pas le chantier carburant non encore intégré.
+- Prochaine action : inspecter les dépendances runtime V39–V53 et le modèle de profil pilote, puis concevoir le raccord tactique par voiture avec tests de consommation et réserve. Ne pas inventer de valeur ni supprimer les champs bloquants V264.
+- Aucun merge/rebase/déploiement/paiement. 18 GP, Q1/Q2 uniquement, aucune Q3.

@@ -3915,3 +3915,15 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 
 - Le correctif d'assertion V264 (144 → 126) ne déclenchait pas le workflow sur push, car le filtre `push.paths` ne contenait pas `V264/**`. Le filtre est maintenant ajouté explicitement ; le workflow continue aussi à surveiller `V272/**`.
 - Le commit précédent corrige uniquement le test. Le prochain run doit valider V117/V264/V272 et la régression complète ; aucune réussite n'est revendiquée avant sa conclusion.
+
+
+## Relevé de reprise — 28 décembre 2026 — CI V264/V272 et cadrage carburant
+
+- Vérification réelle au départ : branche `fix/v119-auto-bind-player-setups` à `e116dfb6488ad60a980b865bb56dd4bb141eef52` ; `main` à `20e4bea032460cbec406626485384d8cc1ffd01d`. PR #165 toujours ouverte, en brouillon, non fusionnée.
+- GitHub Actions V86 run [52283002077](https://github.com/arnorafter/jeu-f1/actions/runs/52283002077) terminé `success` sur le commit `e116dfb6488ad60a980b865bb56dd4bb141eef52`. Le filtre de déclenchement sur `V264/**` / `V272/**` et la régression du manifeste sont maintenant validés sur cette tête.
+- V264 reste à **126 occurrences non résolues** : 54 champs pilote (chrono de base, carburant initial, composé de départ) et 72 champs GP (températures air/piste, perte voie des stands, plans d'arrêts/compounds). Aucun champ carburant n'est retiré du compte.
+- Audit carburant : les versions V279/V280 existent sur la branche parallèle `feature/v276-race-fuel-season-launcher`, pas sur la branche de cette PR. V279 calcule `(tours + 2) × consommation théorique Performance` et V280 remplace un placeholder de construction avant simulation ; ces versions ne sont donc pas encore intégrées au lancement de la branche courante.
+- Point de sécurité identifié avant intégration : la règle tactique validée (1 % de variation de consommation par point d'écart à 75) doit agir à la fois sur le calcul de charge initiale et sur le carburant effectivement brûlé à chaque tour. V91 calcule actuellement l'usure carburant via le `PhysicsConfig` commun ; le raccordement par voiture et la source exacte de la note tactique doivent être confirmés dans les dépendances runtime avant modification. Ne pas intégrer V279 tel quel comme si cette règle était déjà appliquée.
+- Aucun test local n'est revendiqué via le connecteur. La CI V86 est verte, mais elle ne valide pas encore un raccord carburant tactique, qui n'est pas livré.
+- Avancement global inchangé : **aucun point ajouté**. Prochaine étape : établir le champ tactique autoritaire et le point d'injection par voiture dans V91, puis implémenter une version additive testée avant de résoudre les 18 carburants V264.
+- 18 GP conservés, dont Hockenheim et Nürburgring ; qualifications Q1/Q2 uniquement, aucune Q3. Aucun merge, rebase, déploiement, paiement ou activation de facturation.
