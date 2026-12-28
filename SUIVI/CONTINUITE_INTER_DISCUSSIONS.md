@@ -1965,3 +1965,46 @@ Le fichier V291/pit_lane_transit_reference_v291.json conserve les médianes de l
 La collecte [run 52337208323](https://github.com/arnorafter/jeu-f1/actions/runs/52337208323) est verte. Artefact 18068081246, SHA-256 d3fbc7d4b8720d7a07a398fd11fc25686559c035b098d6bc32c15cf3d63259a5, téléchargé et contrôlé : 18/18 durées totales de passage. 16 GP disposent en plus de lane_duration et stop_duration OpenF1, donc d'un transit isolé. Hockenheim 2019 a une médiane FIA de 21.106 s sur 73 arrêts ; Nürburgring 2020 une médiane FIA de 22.700 s sur 33 arrêts. Les deux valeurs FIA sont des durées totales sans décomposition stationnaire.
 
 V291 conserve séparément transit_available (16) et total_only (2). Ce n'est pas la perte nette du moteur. V264 reste à 18 pit_lane_loss_s non résolus ; ne pas assimiler total passage ou transit à la perte nette et ne pas double-compter le changement pneus.
+
+
+## V292/V293 — preuve pit lane sur 18 GP — 28 décembre 2026
+
+Le chantier a progressé au-delà du simple transit brut, sans déclarer les 18 champs terminés à tort.
+
+### V293 — 16 candidats ajustés par arrêt (saison 2025)
+
+Source : pages d'événement Reference Lap, données dérivées de Jolpica F1 et OpenF1, licence CC BY-NC-SA 4.0 (usage non commercial). Méthode : perte laps-based publiée (inlap + outlap - deux tours normaux voisins) moins la durée stationnaire du même arrêt ; médiane des arrêts verts comptabilisés. Les arrêts SC/VSC, drapeau rouge et outliers sont exclus par la source.
+
+| GP | Candidat net (s) | Arrêts verts / stationnaire |
+|---|---:|---:|
+| Australia | 25.40 | 6 / 6 |
+| Chine | 19.65 | 23 / 22 |
+| Japon | 19.90 | 21 / 21 |
+| Bahreïn | 19.50 | 27 / 25 |
+| Imola | 25.00 | 10 / 10 |
+| Espagne | 19.10 | 37 / 37 |
+| Canada | 16.85 | 28 / 28 |
+| Autriche | 17.70 | 29 / 29 |
+| Silverstone | 19.70 | 27 / 21 |
+| Belgique | 15.00 | 26 / 26 |
+| Zandvoort | 15.40 | 8 / 8 |
+| Monza | 22.35 | 18 / 18 |
+| États-Unis | 17.40 | 20 / 20 |
+| Mexico | 18.55 | 22 / 22 |
+| Brazil | 18.65 | 29 / 28 |
+| Abu Dhabi | 19.40 | 26 / 25 |
+
+Australie (6 arrêts) et Zandvoort (8) ont un échantillon faible. Les valeurs sont des candidats, pas des constantes validées. Dataset épinglé : V293/reference_lap_pit_loss_2025_v293.json, collecte [run 52346756146](https://github.com/arnorafter/jeu-f1/actions/runs/52346756146), artefact 18072221423, SHA-256 0de6152db837886579aff59128e32dd0f8a6780be2b002223ba95605ff5ea8fc.
+
+### V292 — Hockenheim 2019 et Nürburgring 2020
+
+La collecte historique Jolpica/FIA est complète. Hockenheim : médiane de l'excès apparié brut 22,264 s sur 38 paires ; médiane officielle du passage total 21,106 s sur 73 arrêts. Nürburgring : 24,850 s sur 23 paires ; médiane officielle du passage total 22,700 s sur 33 arrêts. Ces excès bruts comprennent l'immobilisation et ne sont donc pas des pertes nettes utilisables dans V91. Référentiel épinglé : V292/historical_gross_only_pit_loss_v292.json, collecte [run 52346929393](https://github.com/arnorafter/jeu-f1/actions/runs/52346929393), artefact 18070694874, SHA-256 522f75f0403185624baec44c33e1a297ab75d131a0b1ed40f00bfa75a4c80081.
+
+### Contrat V264 et tests
+
+V264 expose désormais les trois niveaux : transit V291, candidats ajustés V293 pour 16 GP, et gross-only V292 pour les deux GP allemands. Les 18 champs pit_lane_loss_s restent sans valeur approuvée ; unresolved_field_instances=18, ready_for_simulation=false. Ne pas substituer le transit absolu ou le gross excess au net ; ne pas compter deux fois tyre_change_s.
+
+Régression globale [V86 run 52348140760](https://github.com/arnorafter/jeu-f1/actions/runs/52348140760) : success, 589 passed, 1 skipped, 17 subtests passed. V284 run 52348031887 : success. Head de travail : 666fa3e34262de0c37fc122bf76ad090403cbcfc. PR #173 ouverte, draft, non fusionnée. Aucun déploiement, aucune dépense, aucun coefficient ou paramètre sportif modifié.
+
+Prochaine tâche : obtenir des mesures stationnaires historiques événementielles pour les deux GP allemands (ou une règle de substitution explicitement approuvée), puis faire valider les 16 candidats et contrôler les faibles effectifs avant intégration V91.
+
