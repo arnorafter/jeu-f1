@@ -4219,3 +4219,13 @@ Le workflow dédié [V284/V285 — run 52306247397](https://github.com/arnorafte
 - Le workflow restaure désormais les modules runtime historiques nécessaires à V272 ; le test de session Eifel 2020 vérifie l'appel FastF1 et les médianes retournées.
 - La régression complète V86 [run 52325477246](https://github.com/arnorafter/jeu-f1/actions/runs/52325477246) est encore en cours ; ne pas la déclarer verte avant sa conclusion.
 - Cette preuve valide le code et ses tests unitaires mockés, pas encore l'extraction réseau des 18 sessions. Les 36 champs météo restent comptés non résolus jusqu'à extraction, vérification des données et intégration à V264/V118. Les 18 champs pit lane restent non résolus.
+
+
+## V290-B — extraction réseau réelle des 18 courses — 28 décembre 2026
+
+- Vérification GitHub : la régression globale V86 [run 52325477246](https://github.com/arnorafter/jeu-f1/actions/runs/52325477246) est terminée avec conclusion **success**. La CI V290 précédente [run 52325477397](https://github.com/arnorafter/jeu-f1/actions/runs/52325477397) a également validé 5 tests unitaires.
+- Nouveau script V290/collect_real_race_weather_v290.py : tente individuellement les 18 sessions de course FastF1, conserve chaque succès et chaque erreur, et produit un rapport JSON horodaté. Aucun chiffre n'est inventé et une session indisponible n'est pas silencieusement omise.
+- Workflow V290 étendu : après les tests, exécute la collecte réseau réelle et téléverse le rapport comme artefact GitHub Actions, même si une session échoue. Cela permet d'identifier précisément les sessions et champs manquants.
+- Commits de cette étape : script 9dc9686900eb8a6b47450270151d10ae6ff0e300 ; workflow b0be92d6bb50188e6e63805441d878497d0d658a.
+- Résultat de collecte en attente de l'exécution CI déclenchée par ces commits. Le compteur V264 demeure à 54 : aucune des 36 valeurs météo n'est comptée résolue avant lecture du rapport, vérification des 18 courses et intégration V264/V118. Les 18 durées pit lane restent distinctes.
+- Aucune règle sportive/physique modifiée ; 18 GP conservés, Q1/Q2 uniquement, aucun Q3. PR #173 reste en brouillon. Aucun merge, rebase, déploiement, activation de facturation ou dépense.
