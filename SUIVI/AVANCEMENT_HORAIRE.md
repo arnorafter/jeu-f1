@@ -4304,3 +4304,25 @@ Le workflow dédié [V284/V285 — run 52306247397](https://github.com/arnorafte
 - Test de bout en bout ajouté : lance une saison synthétique complète de 18 GP sans températures explicites, vérifie le statut completed, les 18 résultats et la persistance du rapport météo procédurale dans l'export.
 - Régression finale GitHub Actions : push [run 52339348208](https://github.com/arnorafter/jeu-f1/actions/runs/52339348208) et pull_request [run 52339388315](https://github.com/arnorafter/jeu-f1/actions/runs/52339388315), success. **9 tests réussis** (0,94 s et 0,63 s respectivement).
 - V293 est maintenant raccordé au parcours de lancement de saison V119 pour les entrées météo sèches manquantes. La pluie reste désactivée tant que V91 rejette l'intensité non nulle ; aucune incidence chronométrique, usure ou décision de pneus liée à la pluie n'est annoncée.
+
+
+## V294 — activation contrôlée de la pluie dans le moteur de course — 28 décembre 2026, 17h56 Europe/Paris
+
+- Diagnostic V40 effectué via le runtime historique réellement restauré depuis F1_Race_Physics_V57_research_package.zip et inspecté dans GitHub Actions. V40 implémente déjà les effets pluie sur les slicks : wet_slick_loss_s = slick_wet_grip_penalty_s_at_full_rain × rain_intensity ; usure slick multipliée par (1 - 0.20 × rain_intensity) ; cible thermique diminuée de 8°C × rain_intensity ; consommation carburant diminuée de 4 % × rain_intensity.
+- Création additive V294/rain_enabled_race_v294.py : nouvel adaptateur RainEnabledRaceConfigV294. Il valide explicitement rain_by_lap (tours et intensités 0..1), puis exécute toutes les validations V91 restantes via une configuration sèche miroir avant d'appeler sans modification simulate_integrated_race_v91. V91 reste fail-closed sur ses appels directs.
+- V294 transmet réellement l'intensité tour par tour au pilote et au moteur V40 pour les 18 voitures. La simulation conserve les slicks Soft/Medium/Hard ; aucun pneu intermédiaire/pluie n'a été inventé.
+- Pont météo V292 ajouté : rain_schedule_from_timeline_v294 lit les tours RAIN/NONE et exige une intensité de scénario explicite. simulate_procedural_weather_race_v294 transmet un scénario V292 à la simulation complète. Aucun mapping arbitraire wetness → rain_intensity n'est fait.
+- Coefficients sportifs V40 réutilisés tels quels, sans modification : 1,20 s de perte d'adhérence slick à pluie 1.0, usure slick réduite de 20 % à pluie 1.0, refroidissement de 8°C par unité de pluie, carburant réduit de 4 % par unité de pluie.
+- Fenêtres V255 inchangées (sec 0–20, intermédiaire 30–60, pluie 70–100). V255 demeure une grille d'analyse humide ; pas de décision pneus intermédiaires/pluie finale, car V40 n'implémente pas ces composés.
+- Tests V294 : physique isolée comparant sec/pluie et contrôlant les coefficients, simulation de 18 voitures sur 4 tours avec pluie, injection V292→V294→V40, reproductibilité, validation de plages, maintien du blocage direct V91 et rejet de pluie en tour de formation.
+- GitHub Actions push run [52341915525](https://github.com/arnorafter/jeu-f1/actions/runs/52341915525) success : **9 tests réussis, 6 sous-cas validés**. Les premiers runs ont détecté une mauvaise appellation de champ du résultat V40 ; corrigée à partir du vrai objet runtime, et le run final est vert.
+- Limite restante : pneus intermédiaires/pluie, sélection automatique et stratégie de changement de composé non intégrés ; V292 ne calibre pas encore l'intensité de précipitation, qui reste un paramètre explicite du scénario. Aucun coefficient nouveau, aucune règle sportive modifiée, aucune fusion ni dépense.
+
+
+### V294-A — pont météo V292 vers physique de course — 28 décembre 2026, 17h57 Europe/Paris
+
+- Extension testée : rain_schedule_from_timeline_v294 transforme uniquement les tours RAIN/NONE de la timeline V292 en entrées rain_by_lap, avec une intensité de scénario explicitement fournie. Le niveau d'humidité de piste n'est jamais utilisé comme intensité de pluie.
+- simulate_procedural_weather_race_v294 connecte maintenant la météo V292 à la simulation physique complète V91/V40 des 18 voitures.
+- CI push finale [run 52341915525](https://github.com/arnorafter/jeu-f1/actions/runs/52341915525) : success, 9 tests et 6 sous-cas.
+- CI pull_request V294 [run 52342074655](https://github.com/arnorafter/jeu-f1/actions/runs/52342074655) : success. CI de non-régression V293 [run 52342074539](https://github.com/arnorafter/jeu-f1/actions/runs/52342074539) : success, 9 tests réussis en 0,71 s.
+- PR #176 brouillon, non fusionnée. PR #175 V293 non fusionnée. Les fichiers V40/V91/V255 et leurs coefficients/règles n'ont pas été modifiés.
