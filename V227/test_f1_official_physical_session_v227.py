@@ -72,6 +72,15 @@ class OfficialPhysicalSessionV227Tests(unittest.TestCase):
         self.assertEqual(report["official_circuit_count"], 18)
         self.assertEqual(tuple(report["vehicle_dynamics_required_per_driver"]), DYNAMICS_FIELDS)
         self.assertFalse(report["production_ready"])
+        self.assertEqual(report["readiness_scope"], "V161_PHYSICAL_MOTION_SESSION_ONLY")
+        self.assertFalse(report["physical_session_production_ready"])
+        self.assertEqual(report["lap_based_season_status"], "READY_V91_V92_V103_STATIC_PATH")
+        self.assertFalse(report["time_step_motion_required_for_lap_based_season"])
+        self.assertTrue(report["motion_is_optional_for_lap_based_season"])
+        self.assertEqual(
+            report["lap_based_season_pipeline"],
+            ["V117 season plans", "V225 official grid", "V91/V92/V103"],
+        )
         self.assertFalse(report["frozen_rules_changed"])
         self.assertFalse(report["frozen_calibration_changed"])
 

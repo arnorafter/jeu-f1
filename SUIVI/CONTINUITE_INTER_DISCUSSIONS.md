@@ -1479,3 +1479,140 @@ Aucun changement aux règles sportives ou à la physique. Avancement global cert
 - PR #155 fusionnée par squash sur `main`, commit `f22e8975863b78036ddd93f1431baa39aa7f29e2`. V273, l'API /seeds, les tests et la correction V264 sont maintenant intégrés à la branche de référence.
 - Preuve pré-fusion : V86 run 52165299411 success, 512 tests passés, 1 ignoré, 11 sous-tests. Les workflows post-fusion V86/V235/V236 ont été déclenchés sur le commit de merge ; vérifier leurs conclusions avant de qualifier le contrôle post-fusion.
 - Aucun déploiement Render n'est revendiqué. La génération de graines ne débloque pas les autres champs du contrat V117.
+
+
+## V119 — activation du raccord IA à partir des réglages explicites — 28 décembre 2026
+
+- Reprise depuis `main` vérifiée au commit `b4e3e0d61b21e15f3ce459d62f4f9628f7d4b431`. Le dépôt est accessible en lecture/écriture via GitHub. Branche additive créée : `fix/v119-auto-bind-player-setups`.
+- Défaut constaté : V119 n'appelait V257 que si le booléen `opponent_ai_enabled` était strictement vrai. Un payload Nouvelle partie contenant pourtant les réglages explicites des 18 GP pouvait donc passer dans le constructeur standard et ne pas consommer les choix du joueur.
+- Correction additive : la présence de `player_setups_by_gp` active maintenant V257 automatiquement. Le drapeau historique vrai reste compatible. V257 continue d'exiger les trois pilotes de l'écurie choisie, les huit paramètres explicites et les 18 GP ; aucune valeur n'est créée.
+- Test ajouté : suppression du drapeau, fourniture des réglages explicites, lancement de la fixture complète et vérification des cinq équipes adverses / quinze pilotes rivaux sur les 18 GP.
+- Commits code : `3141936d488a2cbb9235db1e90ecd9f24c5ab5ee`; test : `1f7ddb7617cbf395a8fab073ee399674b3d9c2b5`. README V119 mis à jour. PR brouillon vers main à ouvrir ; CI V86 à confirmer après publication.
+- Aucun paramètre sportif, chrono, note, coefficient, calendrier, règle Q1/Q2 ou comportement de physique n'est modifié. Aucun déploiement, paiement ou lancement de saison réelle.
+
+
+## V119 — test de refus des configurations de réglages incomplètes — 28 décembre 2026
+
+- Après la correction du déclenchement automatique de V257, ajout d'un scénario négatif ciblé : présence de `player_setups_by_gp` avec un objet vide.
+- Résultat attendu par le test : V257 refuse explicitement l'absence des huit réglages sur les 18 GP et V119 ne crée aucun fichier de saison. Cela protège contre un retour silencieux au constructeur V117 standard.
+- Commit test publié : `3846b5f39c218e920a98a07126339293c1b36607`. CI V86 à confirmer après cette extension ; aucun résultat vert n'est revendiqué.
+- Audit interface : `V113/new_game.html` ne contient pas encore `player_setups_by_gp`. La saisie et la transmission utilisateur des huit paramètres ne sont donc pas terminées. Priorité suivante : raccorder les huit commandes à la validation API existante sans inventer d'optima ni de valeurs par défaut.
+- PR #165 ouverte en brouillon, aucun merge ni déploiement.
+
+
+## Relevé automatisé — 28 décembre 2026 — garde de payload V119
+
+- Contrôle initial du dépôt : `main` pointe sur `b4e3e0d61b21e15f3ce459d62f4f9628f7d4b431` ; la branche `fix/v119-auto-bind-player-setups` est issue de cette tête, en avance de 9 commits et sans retard avant ce relevé. PR #165 reste ouverte en brouillon.
+- Audit V118/V117/V264 : le lancement complet demeure verrouillé tant que les entrées obligatoires sans source approuvée ne sont pas fournies. Aucune valeur par défaut ni donnée sportive n'est ajoutée.
+- V119 : garde de frontière ajoutée. Les payloads de premier niveau qui ne sont pas des objets JSON sont rejetés par `ValueError` avant inspection de la destination ou lancement du constructeur. Les destinations existantes restent protégées par le contrôle antérieur.
+- Test ajouté pour `None`, liste et chaîne ; chaque cas vérifie qu'aucun fichier de saison n'est créé. Documentation V119 complétée.
+- Commits : code `54639b3ee379daaab3c020fe62b31a72a85a8d3d`, tests `fb41654c04b78c204a71528cb0f155a34a89fada`, documentation `7bc60d5cb52ef5da910dc25d7d5e544a42cb0d8f`.
+- Les workflows GitHub Actions déclenchés par la PR doivent encore valider la tête après ces commits ; aucun résultat vert n'est revendiqué à ce stade. Le connecteur GitHub permet les écritures distantes mais pas l'exécution locale des tests dans ce contexte.
+- Aucun paramètre, coefficient, chrono, classement, calendrier, règle de pneus ou qualification n'est modifié. Aucun merge, déploiement, achat ou activation de facturation.
+- Avancement global : inchangé ; correction de robustesse, pas clôture du parcours Nouvelle partie ni du lancement de championnat.
+
+
+## Reprise suivante — éditeur de réglages joueur V113/V119 — 28 décembre 2026
+
+- L'éditeur de réglages est ajouté dans `V113/new_game.html` sur la branche `fix/v119-auto-bind-player-setups`. Il sélectionne un des 18 GP V114 et un des trois pilotes de l'écurie choisie, puis expose les huit paramètres V257.
+- Les champs sont volontairement vides au départ ; aucune valeur n'est présumée. Les valeurs partielles sont conservées sous `player_setup_draft`; seules les fiches complètes (8 entiers 0–100) alimentent `player_setups_by_gp`.
+- La forme sérialisée est `GP -> pilote -> 8 paramètres`. Le compteur mesure les 54 fiches attendues. La validation stricte V257 reste l'autorité finale et doit rejeter tout payload incomplet.
+- La sauvegarde locale inclut les deux structures, mais ne déclenche pas la simulation. Ne pas annoncer le raccordement bout en bout tant que le payload V117 complet, l'appel V119 et la course sur 18 GP ne sont pas testés.
+- Contrôler le workflow V86 sur la tête de branche après les commits UI, tests et suivi. Si échec, corriger la régression et relancer. Aucune fusion automatique ; PR #165 reste en brouillon. Aucun déploiement, dépense ou changement de facturation.
+
+
+### Correctifs de finition — éditeur V113 — 28 décembre 2026
+
+- Le test HTTP vérifie désormais le préfixe d'identifiant dynamique `playerSetup_` au lieu d'attendre un identifiant HTML statique. Commit `7521e261a464f9d631a5c9875cf328cadfe3af35`.
+- L'effacement du brouillon vide les saisies et reconstruit l'état des sélecteurs après la remise à zéro du formulaire. Commit `87bac557e3d503297fc43af7ce2478a478eb9fa5`.
+- Les workflows V86/V235/V236 correspondants sont déclenchés et encore en cours au dernier contrôle. Vérifier leurs conclusions sur cette tête avant de déclarer la livraison validée.
+
+
+### Complément de continuité — contrat joueur V257 — 28 décembre 2026
+
+- Le formulaire transmet désormais explicitement `player_team` en plus de `team`, car V257 lit `player_team` pour identifier l'écurie humaine. Le champ historique `team` est conservé.
+- Le test V111 vérifie ce nom de contrat. La route de lancement demeure verrouillée par V118 jusqu'à la disponibilité de tous les champs de course ; aucun lancement artificiel ni valeur manquante n'est ajouté.
+- Commits : UI `86a2814d8a8ca5c685859de7fa8d4be19e432131`, test `779e03136f4e39b403aadd668a4659d07fae8dca`.
+
+
+### Cohérence de l'équipe sélectionnée — 28 décembre 2026
+
+- Le changement d'écurie recalcule le payload complet à partir des trois pilotes actuellement sélectionnés. Les entrées partielles de l'ancienne écurie restent conservées dans le brouillon et ne sont pas réaffectées aux pilotes de la nouvelle équipe.
+- Test HTTP V111 ajouté pour verrouiller cette synchronisation. Commits : UI `c67fd42f3a397c7950d44e13bb72d7c651124375`, test `2a0ae6a9faba86ddc607af7056e867ec7f4cb26a`.
+
+
+### Continuité — test de conformité éditeur / V257 — 28 décembre 2026
+
+- Un test HTTP V111 compare maintenant les 18 identifiants de GP du panneau avec `OFFICIAL_GPS` et les huit clés avec `PARAMETER_ORDER`, vérifie la clé locale commune aux deux scripts, `player_team` et la sérialisation.
+- Le motif d'extraction est ancré au second script de l'éditeur (et non au calendrier historique du premier script). Les expressions régulières ont été corrigées et contrôlées dans le contenu publié.
+- V86 run 1327 est réussi sur l'état antérieur. Aucun nouveau run Actions n'a été trouvé pour les commits de test ultérieurs : ne pas annoncer la validation CI de ce test tant qu'un run sur la tête courante n'est pas disponible.
+- Contrôle statique : 18 GP exacts, huit paramètres exacts, clé de brouillon identique, transmission `player_team` et `player_setups_by_gp` confirmées.
+- Le parcours de simulation reste soumis à V117/V118 ; les 198 entrées manquantes ne sont pas inventées. PR #165 reste ouverte en brouillon.
+
+
+### Reprise suivante — V224 / V229 / V292 et ancrages allemands — 28 décembre 2026
+
+- Le moteur de saison par tours utilise V91/V92/V103 et la référence statique figée V120. Le solveur V161 de mouvement intra-tour est distinct et optionnel pour ce chemin. V224 le précise désormais explicitement ; les trois données physiques manquantes restent requises seulement pour appeler V161, jamais fabriquées pour le moteur par tours.
+- V229 : recommandations de réglage et enveloppes de vitesse déjà présentes pour les 18 GP, avec statut de cibles de conception provisoires.
+- V292 : aucun dossier/module identifié dans les arbres de main, branche courante ou branche historique V276 ; à ne pas supposer ni créer sans référence réelle.
+- Les 18 ancres V130/V132 incluent les 16 références 2024, Hockenheim Q2 2018 et Nürburgring Q2 2020. Q3 absent. Les noms des tests de matrices ont été corrigés de 96 à 108 cellules (18 × 6), assertions inchangées.
+- Les nouveaux tests V111/V224 n'ont pas encore de résultat CI sur la tête courante ; attendre un runner. V86 run 1327 reste une validation antérieure seulement.
+
+
+### Dernier relevé CI — PR #165 — 28 décembre 2026
+
+- Tête contrôlée : `c36d088c69d7933c6826d1e267a31590dc54c1f6`. V235 run `52245543389` SUCCESS ; V236 run `52245543278` SUCCESS ; V225 run `52245543354` toujours en cours sur validation du raccord grille V91.
+- Aucun V86 nouveau associé à cette tête. Le succès V86 run 1327 couvre un SHA antérieur uniquement. Les nouveaux tests V224/V111 et renommages V130/V132 ne sont pas déclarés exécutés tant qu'un run couvrant leur SHA n'est pas disponible.
+
+
+### Clôture du workflow V225 — 28 décembre 2026
+
+- V225 run `52245543354` SUCCESS ; le pont de grille V91 est validé. V235 run `52245543389` SUCCESS et V236 run `52245543278` SUCCESS sur la même tête PR.
+- Le run V86 complet demeure antérieur. Les modifications de test V224/V111 et les renommages V130/V132 restent à confirmer par une exécution couvrant leur SHA exact.
+
+
+## Vérification automatisée — 28 décembre 2026 — 09h04 Europe/Paris
+
+- Dépôt réel `arnorafter/jeu-f1`, branche de référence `main` au SHA `b4e3e0d61b21e15f3ce459d62f4f9628f7d4b431` ; branche de travail PR #165 `fix/v119-auto-bind-player-setups` au SHA `f71a5da4beac6ed954e25b421337022d92405f8e` avant ce relevé.
+- Comparaison Git directe : branche de travail en avance de 51 commits, en retard de 0 sur `main`. PR #165 ouverte, brouillon, déclarée mergeable ; aucun merge effectué.
+- Huit checks GitHub Actions sur la tête contrôlée : V86 régression, V224 contrat véhicule, V223 adaptateur 18 circuits, V234 mouvement multi-circuit, V225 pont grille/course, V227 session physique, V235 recommandations de réglage et V236 essais libres — tous terminés `success`.
+- Le périmètre V119/V113 contrôlé inclut la saisie explicite des huit réglages par GP et pilote, la conservation des brouillons partiels, la sérialisation des seules fiches complètes, le transfert de `player_team`, l'activation du raccord V257 et les gardes fail-closed. Les 18 GP et les deux ancres allemandes sont conservés.
+- Le succès CI ne vaut pas validation d'un championnat complet : le manifeste V117 comporte encore des entrées obligatoires non résolues. Tâche 54 toujours partielle ; ne pas inventer les entrées absentes et ne pas modifier les règles, notes, chronos ou coefficients gelés.
+- Aucun test local n'est revendiqué ; aucune dépense, facturation, paiement, fusion ou mise en production n'a été effectuée. Les résultats CI et la comparaison ont été consignés dans le commentaire de la PR #165.
+
+
+## Continuité — 28 décembre 2026 — intégration V117/V273
+
+Le manifeste V264 et son endpoint de consultation sont déjà intégrés à `main` ; V273 et son endpoint de génération de graines le sont également. L'audit a révélé que V117 exigeait encore les 18 graines dans chaque `rounds[]` et ne consommait pas directement V273.
+
+La branche de travail PR #165 relie maintenant les deux : `season_name` permet à V117 de générer uniquement les graines absentes par GP via V273. Les graines explicites sont conservées ; une graine manquante sans `season_name` reste une erreur. Les autres entrées obligatoires (chronos, carburant course, nombre de tours, températures, pit lane, stratégie pneus, incidents et politique Safety Car dynamique) ne sont pas inventées ni débloquées par ce changement.
+
+Tests unitaires ajoutés pour la génération reproductible, la préservation d'une graine explicitement fournie et le refus fail-closed sans nom de saison. CI GitHub Actions sur la tête `126d3be68d8581a483373ed627a5c02311b6886c` : V86 run `52256233699` queued, V224 `52256233673` queued, V223 `52256233714` queued, V225 `52256233722` queued, V234 `52256233725` queued, V235 `52256233729` queued, V236 `52256233756` queued et V227 `52256233701` in progress ; V86 push run `52256226580` in progress. Attendre les conclusions avant validation.
+
+Aucune règle sportive, aucun coefficient, aucune note, aucun chrono ou aucune règle Q1/Q2 n'est modifié. Aucune Q3. Pas de merge, pas de déploiement, pas de simulation réelle et aucune dépense.
+
+
+
+## Continuité — 28 décembre 2026 — validation V119/V117/V273 de bout en bout
+
+Les huit workflows GitHub déclenchés sur la tête précédente `b275d13` ont terminé en succès : V86, V223, V224, V225, V227, V234, V235 et V236. Cette CI confirme la livraison précédente du raccord de graines V117/V273.
+
+Nouvelle couverture ajoutée dans V119 : le test `test_launches_all_18_rounds_with_v273_generated_seeds` enlève les graines des 18 manches, fournit `season_name`, appelle le lanceur de production V119 puis vérifie la publication effective des 18 GP avec 18 pilotes classés par manche. Le test suit V119 → V117 → V273 → V103/V110 et ne remplace aucun composant par un mock. Documentation ajoutée à `V119/README_V119.md`.
+
+Commits : test `353d901805581433ebd83e2f2cb3e8052b49c8e1`, README `b16a9a0b6077c8a64ba4457f6e0e6dc2bd901a9a`. La suite V86 exécute explicitement le test V119 et inclut V273 dans son PYTHONPATH ; attendre le résultat de la CI déclenchée par ce changement avant de valider la livraison. Aucun test local, merge ou déploiement revendiqué. Règles sportives et les 18 circuits intacts ; qualifications Q1/Q2 uniquement.
+
+
+## Continuité — 28 décembre 2026 — garde API V111
+
+La route `POST /api/new-game/run-season` valide désormais le type du payload JSON immédiatement après décodage et avant le calcul de readiness. Seuls les objets peuvent atteindre cette étape ; les payloads `null`, tableaux et chaînes sont refusés avec HTTP 400. Le test HTTP associé vérifie aussi que le readiness builder n'est pas appelé et qu'aucun fichier n'est créé. Les commits code/test/documentation et l'état CI doivent être relus sur la tête courante avant toute affirmation de validation. Aucun changement de règles sportives ou de paramètres gelés.
+
+
+## Relevé horaire — 28 décembre 2026, 10h30 (Europe/Paris) — clarification V224/V225/V227
+
+- État initial contrôlé : `main` = `b4e3e0d61b21e15f3ce459d62f4f9628f7d4b431`; PR #165 ouverte en brouillon, branche `fix/v119-auto-bind-player-setups` à `4167ded8bed237bf3d115fb8110b41b62c6a8835` (68 commits en avance, 0 en retard).
+- V117/V273 : le générateur de graines déterministes est déjà raccordé au constructeur V117 ; les graines explicites sont conservées et les graines absentes sont dérivées du nom de saison. V86 push et PR sont verts sur les commits de cette livraison.
+- Vérification des workflows sur la tête documentaire V117 `126d3be68d8581a483373ed627a5c02311b6886c`: V86, V224, V225, V227, V223, V234, V235 et V236 terminés `success`.
+- Modification ciblée : V227 précise désormais dans son rapport que `production_ready=false` concerne uniquement la session physique optionnelle V161. Le même rapport expose explicitement le chemin saison standard `V117 → V225 → V91/V92/V103`, disponible sans données cinématiques V161.
+- Test V227 renforcé pour verrouiller cette séparation ; test V225 ajouté pour démontrer que la grille officielle V91 reste constructible lorsque le statut de mouvement V161 est `NOT_READY`.
+- Aucun paramètre physique, coefficient, chrono, note, règle sportive, pneu ou calendrier n'est inventé ou modifié. Les données physiques manquantes restent un verrou du seul chemin V161. 18 GP, Hockenheim et Nürburgring conservés ; qualifications Q1/Q2 uniquement, aucune Q3.
+- Tests ciblés des nouveaux changements à confirmer par GitHub Actions après publication. Aucun test local revendiqué via le connecteur. Aucun merge, déploiement, paiement ou activation de facturation.

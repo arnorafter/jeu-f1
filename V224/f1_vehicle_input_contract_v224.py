@@ -58,6 +58,7 @@ def build_vehicle_input_contract_v224() -> dict[str, Any]:
             },
             "motion_dynamics": None,
             "motion_readiness": "NOT_READY_MISSING_PHYSICAL_CALIBRATION",
+            "lap_based_season_eligibility": "STATIC_V120_REFERENCE_READY",
             "missing_physical_inputs": list(MISSING_PHYSICAL_INPUTS),
         })
 
@@ -80,6 +81,8 @@ def build_vehicle_input_contract_v224() -> dict[str, Any]:
         "grand_prix_count": len(OFFICIAL_GPS),
         "static_vehicle_reference_status": "VALIDATED_FROZEN",
         "physical_motion_status": "NOT_READY",
+        "lap_based_season_status": "READY_V91_V92_V103_STATIC_PATH",
+        "time_step_motion_required_for_lap_based_season": False,
         "physical_motion_missing": list(MISSING_PHYSICAL_INPUTS),
         "cars": cars,
         "limitations": [

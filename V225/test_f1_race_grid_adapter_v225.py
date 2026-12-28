@@ -65,6 +65,19 @@ class V225RaceGridAdapterTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "starting compound"):
             build_v91_race_grid_v225(inputs)
 
+    def test_static_v224_readiness_is_independent_of_optional_v161_motion(self):
+        contract = build_vehicle_input_contract_v224()
+        self.assertEqual(
+            contract["lap_based_season_status"],
+            "READY_V91_V92_V103_STATIC_PATH",
+        )
+        self.assertFalse(contract["time_step_motion_required_for_lap_based_season"])
+        self.assertEqual(contract["physical_motion_status"], "NOT_READY")
+        # The official V91 grid remains buildable while optional V161 motion is uncalibrated.
+        cars = build_v91_race_grid_v225(explicit_test_inputs())
+        self.assertEqual(len(cars), 18)
+        self.assertEqual(len({car.car_id for car in cars}), 18)
+
     def test_keeps_v91_defaults_for_crew_and_pace_variation(self):
         cars = build_v91_race_grid_v225(explicit_test_inputs())
         self.assertTrue(all(car.crew_skill == 70 for car in cars))

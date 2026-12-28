@@ -49,3 +49,10 @@ version ne prétend donc pas assurer la conservation durable des parties.
 ## Tests
 
 python -m pytest -q V111/test_f1_web_service_v111.py
+
+
+## Garde d'entrée du lancement de saison
+
+`POST /api/new-game/run-season` exige maintenant un objet JSON avant d'interroger le contrôle global de disponibilité. Les tableaux, chaînes et valeurs nulles sont refusés en HTTP 400 (`invalid_new_game_input`) ; aucune vérification de disponibilité ni écriture de saison n'est déclenchée. Cette garde complète la validation d'objet déjà présente dans V119 et ne modifie aucun paramètre sportif.
+
+Test associé : `test_run_season_rejects_non_object_payload_before_readiness_check` dans `V111/test_f1_web_service_v111.py`.

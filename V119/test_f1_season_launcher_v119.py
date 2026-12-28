@@ -19,6 +19,26 @@ class V119SeasonLauncherTests(unittest.TestCase):
         self.assertEqual(len(saved["rounds"]), 18)
         self.assertTrue(all(len(r["classification"]) == 18 for r in saved["rounds"]))
 
+    def test_launches_all_18_rounds_with_v273_generated_seeds(self):
+        payload = synthetic_complete_input()
+        payload["season_name"] = "Saison 2027 — graines V273"
+        for round_input in payload["rounds"]:
+            round_input.pop("seed")
+        with tempfile.TemporaryDirectory() as folder:
+            target = Path(folder) / "season.json"
+            result = launch_season_v119(payload, target)
+            saved = json.loads(target.read_text(encoding="utf-8"))
+
+        self.assertEqual(result["status"], "completed")
+        self.assertTrue(result["simulation_started"])
+        self.assertEqual(result["completed_grands_prix"], 18)
+        self.assertEqual(saved["completed_grands_prix"], 18)
+        self.assertEqual(len(saved["rounds"]), 18)
+        self.assertEqual(
+            [row["grand_prix"] for row in saved["rounds"]],
+            result["grand_prix_order"],
+        )
+
     def test_launches_all_18_rounds_with_five_ai_rival_teams(self):
         from V114.f1_new_game_setup_v114 import OFFICIAL_GPS
         from V116.f1_simplified_engine_inputs_v116 import load_driver_profiles_v116
@@ -50,6 +70,59 @@ class V119SeasonLauncherTests(unittest.TestCase):
         self.assertEqual(result["opponent_ai"]["rival_driver_count"], 15)
         self.assertTrue(result["opponent_ai"]["all_18_drivers_have_approved_race_setup_penalty"])
         self.assertEqual(saved["completed_grands_prix"], 18)
+
+    def test_player_setup_choices_activate_rival_binding_without_redundant_flag(self):
+        from V114.f1_new_game_setup_v114 import OFFICIAL_GPS
+        from V116.f1_simplified_engine_inputs_v116 import load_driver_profiles_v116
+
+        payload = synthetic_complete_input()
+        payload["player_team"] = "Ferrari"
+        payload.pop("opponent_ai_enabled", None)
+        payload["opponent_ai_seed"] = 2027
+        player_drivers = [
+            profile.driver for profile in load_driver_profiles_v116()
+            if profile.team == "Ferrari"
+        ]
+        parameters = (
+            "front_wing", "rear_wing", "ride_height", "engine_race_mode",
+            "engine_qualifying_mode", "suspension", "brake_balance", "differential",
+        )
+        payload["player_setups_by_gp"] = {
+            gp: {
+                driver: {parameter: 50 for parameter in parameters}
+                for driver in player_drivers
+            }
+            for gp in OFFICIAL_GPS
+        }
+        with tempfile.TemporaryDirectory() as folder:
+            result = launch_season_v119(payload, Path(folder) / "season.json")
+
+        self.assertEqual(result["completed_grands_prix"], 18)
+        self.assertEqual(result["opponent_ai"]["rival_team_count"], 5)
+        self.assertEqual(result["opponent_ai"]["rival_driver_count"], 15)
+
+    def test_present_but_incomplete_player_setup_payload_fails_closed(self):
+        from V257.opponent_ai_season_binding_v257 import OpponentSeasonBindingError
+
+        payload = synthetic_complete_input()
+        payload["player_team"] = "Ferrari"
+        payload["player_setups_by_gp"] = {}
+        with tempfile.TemporaryDirectory() as folder:
+            target = Path(folder) / "season.json"
+            with self.assertRaisesRegex(
+                OpponentSeasonBindingError,
+                "eight setup values for all 18 Grand Prix",
+            ):
+                launch_season_v119(payload, target)
+            self.assertFalse(target.exists())
+
+    def test_rejects_non_object_payload_before_touching_destination(self):
+        for payload in (None, [], "season"):
+            with self.subTest(payload=payload), tempfile.TemporaryDirectory() as folder:
+                target = Path(folder) / "season.json"
+                with self.assertRaisesRegex(ValueError, "JSON object payload"):
+                    launch_season_v119(payload, target)
+                self.assertFalse(target.exists())
 
     def test_refuses_to_overwrite_an_existing_published_season(self):
         with tempfile.TemporaryDirectory() as folder:

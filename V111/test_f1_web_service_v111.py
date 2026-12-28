@@ -140,6 +140,19 @@ class V111WebServiceTests(unittest.TestCase):
             self.assertEqual(html.count('fetch("./api/new-game/car-potential?team="'), 1)
             self.assertNotIn("carPotentialStatus", html)
             self.assertNotIn("carPotentialRows", html)
+            self.assertIn('id="playerSetupPanel"', html)
+            self.assertIn('id="playerSetupGp"', html)
+            self.assertIn('id="playerSetupDriver"', html)
+            self.assertIn('id="playerSetupProgress"', html)
+            self.assertIn('playerSetup_', html)
+            self.assertIn('player_setups_by_gp:storedDraft.player_setups_by_gp||{}', html)
+            self.assertIn("player_team:team", html)
+            self.assertIn('teamSelect.addEventListener("change",()=>{renderDrivers();save();});', html)
+            self.assertIn('player_setup_draft:storedDraft.player_setup_draft||{}', html)
+            for parameter in ("front_wing", "rear_wing", "ride_height", "engine_race_mode", "engine_qualifying_mode", "suspension", "brake_balance", "differential"):
+                self.assertIn('"'+parameter+'"', html)
+            for gp in ("Silverstone", "Monza", "Imola", "Hockenheim", "Nürburgring", "Zandvoort", "Bahreïn", "Chine"):
+                self.assertIn('"'+gp+'"', html)
             self.assertIn("tyre_management", html)
 
     def test_free_practice_plan_includes_setup_race_integration_status(self):
@@ -436,6 +449,18 @@ class V111WebServiceTests(unittest.TestCase):
         self.assertEqual(json.loads(caught.exception.read())["error"], "season_not_ready")
         self.assertFalse(self.file.exists())
 
+    def test_run_season_rejects_non_object_payload_before_readiness_check(self):
+        for payload in (None, [], "season"):
+            with self.subTest(payload=payload):
+                request = Request(self.base + "/api/new-game/run-season", data=json.dumps(payload).encode(), headers={"Content-Type": "application/json"}, method="POST")
+                with patch("V118.f1_new_game_readiness_v118.build_new_game_readiness_v118") as readiness:
+                    with self.assertRaises(HTTPError) as caught:
+                        urlopen(request)
+                self.assertEqual(caught.exception.code, 400)
+                self.assertEqual(json.loads(caught.exception.read())["error"], "invalid_new_game_input")
+                readiness.assert_not_called()
+                self.assertFalse(self.file.exists())
+
     def test_run_season_endpoint_executes_only_after_readiness_gate_opens(self):
         payload = synthetic_complete_input()
         ready = {"ready_for_simulation": True, "missing_categories": [], "partial_categories": [], "message": "ready"}
@@ -547,6 +572,32 @@ class V111WebServiceTests(unittest.TestCase):
         self.assertFalse(result["simulation_started"])
         self.assertEqual(result["unresolved_field_instances"], 198)
         self.assertEqual(result["generation_policy"], "explicit_sources_only_no_unapproved_defaults")
+
+
+    def test_new_game_player_setup_editor_matches_official_v257_contract(self):
+        import re
+        from V114.f1_new_game_setup_v114 import OFFICIAL_GPS
+        from V257.opponent_ai_season_binding_v257 import PARAMETER_ORDER
+
+        with urlopen(self.base + "/new-game") as response:
+            html = response.read().decode("utf-8")
+
+        gps_match = re.search(r"</script><script>\s*\(\(\)=>\{const gps=(\[.*?\]);const params=", html, re.S)
+        self.assertIsNotNone(gps_match)
+        editor_gps = json.loads(gps_match.group(1))
+        self.assertEqual(editor_gps, list(OFFICIAL_GPS))
+
+        params_match = re.search(r"</script><script>\s*\(\(\)=>\{const gps=\[.*?\];const params=(\[.*?\]);const key=", html, re.S)
+        self.assertIsNotNone(params_match)
+        editor_params = [item[0] for item in json.loads(params_match.group(1))]
+        self.assertEqual(editor_params, list(PARAMETER_ORDER))
+
+        self.assertEqual(html.count('const key="f1-manager-new-game-draft-v1"'), 2)
+        self.assertIn("player_team:team", html)
+        self.assertIn("saved.player_setups_by_gp=payload()", html)
+        self.assertIn("saved.player_setup_draft=draftInputs", html)
+        self.assertIn("Number.isInteger(Number(raw))", html)
+        self.assertIn("Number(raw)>=0&&Number(raw)<=100", html)
 
 
 if __name__ == "__main__":

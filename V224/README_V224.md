@@ -36,3 +36,17 @@ Commande : `python -m unittest V224.test_f1_vehicle_input_contract_v224 -v`
 
 Aucune règle sportive, note, pondération, constante ou version historique
 n'est modifiée.
+
+
+## Clarification de périmètre — course par tours vs mouvement intra-tour
+
+Le statut `NOT_READY_MISSING_PHYSICAL_CALIBRATION` concerne uniquement le solveur cinématique V161 (accélération, freinage et vitesse maximale). Il ne doit pas être interprété comme un verrou du moteur de course par tours V91/V92/V103.
+
+Le chemin standard de saison conserve les 18 profils officiels, les caractéristiques pilote et le potentiel statique moteur/châssis V120 ; V92 applique ce potentiel au chrono de base. V161 reste une couche de mouvement intra-tour distincte, facultative pour le lancement de la simulation par tours. Aucune valeur physique n'est dérivée ou inventée.
+
+Le contrat V224 expose désormais séparément :
+- `lap_based_season_status = READY_V91_V92_V103_STATIC_PATH` ;
+- `time_step_motion_required_for_lap_based_season = false` ;
+- `motion_readiness = NOT_READY_MISSING_PHYSICAL_CALIBRATION` conservé pour V161.
+
+Le test dédié vérifie que l'absence de calibration V161 ne déclare pas le chemin de course par tours indisponible. Les trois entrées physiques restent obligatoires si et seulement si le solveur V161 est explicitement utilisé.

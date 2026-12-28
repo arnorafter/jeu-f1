@@ -36,3 +36,18 @@ Les fenêtres de dépassement V92/V155 sont les consommateurs possibles des éch
 5. Définir un contrat partagé V91/V161 avant de présenter la cinématique comme le moteur unique de course.
 
 Aucune règle, pondération, note, coefficient ou version historique gelée n'est modifiée.
+
+
+## Clarification de disponibilité — V91/V92/V103 indépendant de V161
+
+Le rapport de disponibilité de V227 concerne exclusivement la session cinématique
+optionnelle V161. Son statut `production_ready = false` ne doit pas être interprété
+comme un blocage de la saison standard par temps au tour.
+
+Le chemin de saison validé reste distinct : V117 construit les 18 plans explicites,
+V225 raccorde la grille officielle à V91, puis V92/V103 appliquent le potentiel
+statique V120 et orchestrent la saison. V224 expose ce chemin comme
+`READY_V91_V92_V103_STATIC_PATH` et confirme que le mouvement intra-tour n'est
+pas requis. Les valeurs physiques manquantes continuent donc de bloquer uniquement
+l'exécution exploratoire V161 ; elles ne sont ni inventées ni exigées pour déclarer
+disponible le moteur standard par tours.

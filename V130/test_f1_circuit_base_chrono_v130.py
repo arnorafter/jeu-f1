@@ -37,7 +37,7 @@ class V130CircuitBaseChronoTests(unittest.TestCase):
                 self.assertAlmostEqual(row["car_gain_s_per_lap"], source["car_gain_s_per_lap"], places=12)
                 self.assertAlmostEqual(row["chrono_after_car_s"], row["base_chrono_s"] - source["car_gain_s_per_lap"], places=12)
 
-    def test_complete_team_matrix_contains_96_cells(self):
+    def test_complete_team_matrix_contains_108_cells(self):
         rows = build_team_car_chrono_matrix_v130()
         self.assertEqual(len(rows), 108)
         self.assertEqual({row["team"] for row in rows}, set(OFFICIAL_TEAMS))

@@ -13,3 +13,40 @@ Les fixtures synthétiques du test servent uniquement à vérifier l'exécution 
 V119 expose l'API interne POST /api/new-game/run-season pour exécuter un paquet V117 complet. L'écran joueur n'affiche volontairement aucun champ JSON ni saisie technique : les plans doivent être générés automatiquement à partir de données approuvées avant d'activer le lancement depuis l'interface. V118 signale encore l'absence de calibrations de production (rythme, distance/tours, carburant et optima des réglages). Tant que ces sources ne sont pas raccordées, aucun lancement de championnat réel ne doit être proposé. Les fixtures synthétiques restent strictement réservées aux tests.
 
 Tests : python -m pytest -q V119/test_f1_season_launcher_v119.py
+
+
+## Raccord automatique des réglages joueur
+
+Depuis le correctif additif V119, la présence de `player_setups_by_gp` active automatiquement le parcours V257 des cinq équipes adverses. Le drapeau historique `opponent_ai_enabled: true` reste accepté, mais n'est plus nécessaire lorsque les choix explicites du joueur sont présents. Les huit valeurs par pilote et les 18 GP restent validés par V257 ; aucun réglage n'est généré ou deviné.
+
+
+## Vérification fail-closed des réglages incomplets
+
+Le test V119 vérifie également qu'un payload qui contient `player_setups_by_gp` mais ne fournit pas les 18 jeux de réglages est rejeté par V257. Le lanceur ne retombe pas silencieusement sur le parcours standard et aucun tableau de saison n'est publié. Test : `test_present_but_incomplete_player_setup_payload_fails_closed`.
+
+
+## V119 payload boundary guard
+
+The launcher now rejects non-object payloads before inspecting the destination or calling the plan builder. This keeps the HTTP/JSON contract explicit and ensures malformed top-level inputs cannot create or modify a season artifact.
+
+Regression coverage checks null, list and string payloads and confirms that no destination file is created. This does not add defaults or change any sporting rule.
+
+
+## Complément interface — saisie explicite des réglages joueur
+
+- V113 affiche désormais un éditeur compact par couple Grand Prix / pilote : le joueur choisit une manche et l'un des trois pilotes de son écurie, puis renseigne les huit paramètres officiels.
+- Les 18 clés de Grand Prix suivent exactement `OFFICIAL_GPS` de V114. Les trois pilotes proviennent du roster serveur V53 ; aucune identité n'est déduite du libellé d'affichage.
+- Les huit valeurs sont des entiers saisis explicitement entre 0 et 100. Les champs restent vides tant que le joueur ne les a pas renseignés ; aucune valeur neutre ou optimale n'est injectée.
+- Les entrées partielles sont conservées dans `player_setup_draft` du brouillon local. Seules les fiches complètes sont sérialisées dans `player_setups_by_gp`, au format attendu par V257.
+- Le compteur affiche le nombre de fiches complètes sur 54. V257 conserve son contrôle strict : tant que les 54 fiches ne contiennent pas chacune les huit valeurs, le raccord de saison échoue sans publication.
+- Le bouton de sauvegarde existant inclut maintenant les deux structures dans le brouillon. Aucun lancement de saison n'est déclenché par cette sauvegarde.
+- Test HTTP V111 : présence du panneau, des sélecteurs, du compteur, des huit clés et des 18 identifiants officiels vérifiés.
+- Limite : la validation d'exécution de l'interface et de la suite globale reste soumise au workflow GitHub Actions. Aucun résultat CI n'est anticipé.
+
+
+
+## Intégration de bout en bout des graines V273
+
+Le lanceur V119 délègue à V117 la construction des 18 plans. Lorsque le payload fournit `season_name` mais omet les graines des manches, V117 les génère de façon déterministe via V273 et V119 peut poursuivre le lancement normal. Les graines explicitement fournies restent inchangées. Ce raccord ne remplit aucun autre champ obligatoire et ne contourne pas les contrôles du constructeur.
+
+Le test d'intégration `test_launches_all_18_rounds_with_v273_generated_seeds` supprime les 18 graines du payload, fournit un nom de saison, appelle le vrai lanceur V119, puis vérifie la publication d'un tableau de championnat comprenant les 18 manches et leurs classements de 18 pilotes.
