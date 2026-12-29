@@ -1983,3 +1983,8 @@ La livraison ne modifie aucun coefficient V2, note pilote, exposition V310, règ
 ### V312 — correction du test de total et CI — 29 décembre 2026
 
 Le premier test supposait à tort que la somme des deltas des 18 pilotes devait être nulle. Cette propriété n'est pas une règle validée : les notes ne sont pas neutres trait par trait sur l'ensemble du roster. Le test contrôle maintenant uniquement la réconciliation arithmétique entre les agrégats par trait et par pilote. Correctif commit `290d4f9c5a9efebd783fa4aa15b9cf3646155e84`. Workflow V86 push run `52624342979` queued au dernier relevé ; validation en attente.
+
+
+### V312 — état intermédiaire de la CI — 29 décembre 2026, 23h09
+
+V86 run 52624342979 (push du commit V312 `290d4f9c5a9efebd783fa4aa15b9cf3646155e84`) est passé de queued à **in_progress**. Checkout et restauration du runtime historique sont réussis ; installation des dépendances en cours ; les tests de régression et l'audit GPS V198 n'ont pas encore commencé. Aucun résultat de test n'est annoncé avant la fin du workflow.
