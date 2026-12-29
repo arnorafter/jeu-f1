@@ -560,8 +560,14 @@ class V111WebServiceTests(unittest.TestCase):
         self.assertEqual(result["completed_grands_prix"], 18)
         self.assertEqual(result["driver_count"], 18)
         self.assertEqual(len(result["grand_prix_order"]), 18)
+        self.assertEqual(result["procedural_weather"]["version"], "V293")
+        self.assertEqual(result["procedural_weather"]["generator_version"], "V292")
+        self.assertEqual(result["procedural_weather"]["grand_prix_count"], 18)
+        self.assertEqual(result["procedural_weather"]["generated_grand_prix_count"], 18)
+        self.assertFalse(result["procedural_weather"]["wet_race_physics_integrated"])
         saved = json.loads(self.file.read_text(encoding="utf-8"))
         self.assertEqual(saved["completed_grands_prix"], 18)
+        self.assertEqual(saved["procedural_weather"]["generated_grand_prix_count"], 18)
 
     def test_run_season_endpoint_preserves_existing_season_after_readiness_gate(self):
         self.file.write_text('{"previous_season":true}', encoding="utf-8")
