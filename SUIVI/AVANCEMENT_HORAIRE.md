@@ -4624,3 +4624,13 @@ Régression générale V86 terminée : **570 tests réussis, 1 ignoré et 17 sou
 - La suite V86 sur le commit 99db397960a0f3dfbbb70631a7faa001ae96b3a4 a terminé avec succès : **621 tests réussis, 1 ignoré, 51 sous-tests réussis**, run [52400285428](https://github.com/arnorafter/jeu-f1/actions/runs/52400285428).
 - Le module V311 a été ajusté pour ne pas imposer la somme des coefficients comme contrainte d'optimisation ; seuls les six coefficients FP/FM/VR/VL/AP/AM sont requis. Les coefficients V2 actuels restent inchangés.
 - La mise à jour documentaire suivante est le commit de tête af46bec354de7f8f692881a27e5938043a03dc16. PR #183 toujours ouverte en brouillon, aucun merge ni déploiement.
+
+
+### V312 — décomposition des contributions pilote × GP — 29 décembre 2026, 23h06 Europe/Paris
+
+- Ajout d'un audit reproductible des 324 lignes V311 : contributions cumulées par pilote, par trait FP/FM/VR/VL/AP/AM et par Grand Prix.
+- Contrôles : couverture exacte 18 × 18, unicité des paires pilote-GP, réconciliation des sommes, cohérence du spread avec V311.
+- Les plages individuelles par trait sont explicitement marquées non additives afin de ne pas confondre leurs pilotes extrêmes avec le spread global.
+- Résultat source conservé : Jenson Button reste le meilleur cumul, Kimi Antonelli le moins favorable ; spread V311 inchangé à 7,65239775 s. Aucun coefficient V2, note, exposition ou règle n'est modifié.
+- V312 est un diagnostic d'explication, pas une calibration ni une intégration production. Le benchmark historique 0,199 s/GP reste non reproduit.
+- Workflow V86 étendu à V312 ; résultat CI à attendre avant validation. Branche de travail dédiée : `feature/v312-pilot-contribution-audit`, issue de `feature/v302-readiness-chrono-audit`. Aucun merge, rebase, déploiement, dépense ou activation de facturation.
