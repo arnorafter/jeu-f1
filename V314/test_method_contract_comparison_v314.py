@@ -6,9 +6,9 @@ class TestV314MethodContracts(unittest.TestCase):
         r = validate_method_contracts_v314()
         self.assertTrue(r["v178_v183_same_acceleration_contract"])
 
-    def test_v183_additional_brake_active_gate(self):
+    def test_brake_active_gate_is_common_to_all_versions(self):
         r = validate_method_contracts_v314()
-        self.assertTrue(r["v183_adds_brake_active_share_gate"])
+        self.assertTrue(r["brake_active_share_gate_common"])
 
     def test_scope_overlap_is_three_circuits(self):
         r = validate_method_contracts_v314()
