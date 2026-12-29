@@ -11,6 +11,9 @@ from __future__ import annotations
 CIRCUIT_DEMAND_V307 = [
     {
         "gp": "Abu Dhabi",
+        "valid_samples": 101241,
+        "average_speed_kmh": 170.0709001293942,
+        "estimated_brake_active_seconds_per_lap": 13.44732081222035,
         "length_m": 5292.7,
         "telemetry_kind": "raw",
         "brake_active_time_pct": 16.13674301913257,
@@ -22,6 +25,9 @@ CIRCUIT_DEMAND_V307 = [
     },
     {
         "gp": "Mexico",
+        "valid_samples": 101411,
+        "average_speed_kmh": 154.6375048071708,
+        "estimated_brake_active_seconds_per_lap": 16.72492249213596,
         "length_m": 4297.2,
         "telemetry_kind": "raw",
         "brake_active_time_pct": 21.72052341461972,
@@ -33,6 +39,9 @@ CIRCUIT_DEMAND_V307 = [
     },
     {
         "gp": "Canada",
+        "valid_samples": 129336,
+        "average_speed_kmh": 174.4792555823591,
+        "estimated_brake_active_seconds_per_lap": 15.20034106513267,
         "length_m": 4357.5,
         "telemetry_kind": "raw",
         "brake_active_time_pct": 20.90678542710459,
@@ -44,6 +53,9 @@ CIRCUIT_DEMAND_V307 = [
     },
     {
         "gp": "Brazil",
+        "valid_samples": 155487,
+        "average_speed_kmh": 145.6122312476284,
+        "estimated_brake_active_seconds_per_lap": 19.52716385807173,
         "length_m": 4304.6,
         "telemetry_kind": "raw",
         "brake_active_time_pct": 22.3928688572035,
@@ -55,6 +67,9 @@ CIRCUIT_DEMAND_V307 = [
     },
     {
         "gp": "Australia",
+        "valid_samples": 108108,
+        "average_speed_kmh": 196.2056832056832,
+        "estimated_brake_active_seconds_per_lap": 12.17421022727273,
         "length_m": 5298.7,
         "telemetry_kind": "raw",
         "brake_active_time_pct": 15.81289081289081,
@@ -66,6 +81,9 @@ CIRCUIT_DEMAND_V307 = [
     },
     {
         "gp": "Silverstone",
+        "valid_samples": 151493,
+        "average_speed_kmh": 190.3,
+        "estimated_brake_active_seconds_per_lap": 14.85033305,
         "length_m": 5886.8,
         "telemetry_kind": "aggregate",
         "brake_active_time_pct": 16.7,
@@ -77,6 +95,9 @@ CIRCUIT_DEMAND_V307 = [
     },
     {
         "gp": "Monza",
+        "valid_samples": 103257,
+        "average_speed_kmh": 195.3172472568446,
+        "estimated_brake_active_seconds_per_lap": 12.76052589751784,
         "length_m": 5790.2,
         "telemetry_kind": "raw",
         "brake_active_time_pct": 15.89432193459039,
@@ -88,6 +109,9 @@ CIRCUIT_DEMAND_V307 = [
     },
     {
         "gp": "Imola",
+        "valid_samples": 102499,
+        "average_speed_kmh": 173.5309222529,
+        "estimated_brake_active_seconds_per_lap": 13.85313141396501,
         "length_m": 4898.2,
         "telemetry_kind": "raw",
         "brake_active_time_pct": 18.27920272392901,
@@ -99,6 +123,9 @@ CIRCUIT_DEMAND_V307 = [
     },
     {
         "gp": "Espagne",
+        "valid_samples": 90067,
+        "average_speed_kmh": 169.2649583088146,
+        "estimated_brake_active_seconds_per_lap": 11.60452203914864,
         "length_m": 4649.8,
         "telemetry_kind": "raw",
         "brake_active_time_pct": 16.06026624623891,
@@ -110,6 +137,9 @@ CIRCUIT_DEMAND_V307 = [
     },
     {
         "gp": "Autriche",
+        "valid_samples": 98924,
+        "average_speed_kmh": 176.9710990255145,
+        "estimated_brake_active_seconds_per_lap": 11.28521548410901,
         "length_m": 4315.4,
         "telemetry_kind": "raw",
         "brake_active_time_pct": 17.28902996239538,
@@ -143,6 +173,9 @@ CIRCUIT_DEMAND_V307 = [
     },
     {
         "gp": "Zandvoort",
+        "valid_samples": 95905,
+        "average_speed_kmh": 164.7401908138262,
+        "estimated_brake_active_seconds_per_lap": 12.96917564256295,
         "length_m": 4255.4,
         "telemetry_kind": "raw",
         "brake_active_time_pct": 18.2764193733382,
@@ -154,6 +187,9 @@ CIRCUIT_DEMAND_V307 = [
     },
     {
         "gp": "Japon",
+        "valid_samples": 91217,
+        "average_speed_kmh": 181.8530756328316,
+        "estimated_brake_active_seconds_per_lap": 12.77646248506309,
         "length_m": 5802.9,
         "telemetry_kind": "raw",
         "brake_active_time_pct": 14.30983259699398,
@@ -165,6 +201,9 @@ CIRCUIT_DEMAND_V307 = [
     },
     {
         "gp": "Belgique",
+        "valid_samples": 174530,
+        "average_speed_kmh": 186.5,
+        "estimated_brake_active_seconds_per_lap": 20.3383797,
         "length_m": 7000.1,
         "telemetry_kind": "aggregate",
         "brake_active_time_pct": 17.7,
@@ -176,6 +215,9 @@ CIRCUIT_DEMAND_V307 = [
     },
     {
         "gp": "Bahreïn",
+        "valid_samples": 114837,
+        "average_speed_kmh": 169.4,
+        "estimated_brake_active_seconds_per_lap": 17.644116,
         "length_m": 5405.7,
         "telemetry_kind": "aggregate",
         "brake_active_time_pct": 19.6,
@@ -187,6 +229,9 @@ CIRCUIT_DEMAND_V307 = [
     },
     {
         "gp": "États-Unis",
+        "valid_samples": 121156,
+        "average_speed_kmh": 161.953390669369,
+        "estimated_brake_active_seconds_per_lap": 16.64232491168411,
         "length_m": 5507.5,
         "telemetry_kind": "raw",
         "brake_active_time_pct": 17.82577833536928,
@@ -198,6 +243,9 @@ CIRCUIT_DEMAND_V307 = [
     },
     {
         "gp": "Chine",
+        "valid_samples": 120471,
+        "average_speed_kmh": 161.1419179719601,
+        "estimated_brake_active_seconds_per_lap": 16.50558419827178,
         "length_m": 5445.2,
         "telemetry_kind": "raw",
         "brake_active_time_pct": 17.40418855990238,
