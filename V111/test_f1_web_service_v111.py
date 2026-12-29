@@ -550,6 +550,9 @@ class V111WebServiceTests(unittest.TestCase):
 
     def test_run_season_endpoint_executes_only_after_readiness_gate_opens(self):
         payload = synthetic_complete_input()
+        for row in payload["rounds"]:
+            row.pop("air_temp_c", None)
+            row.pop("track_temp_c", None)
         ready = {"ready_for_simulation": True, "missing_categories": [], "partial_categories": [], "message": "ready"}
         with patch("V118.f1_new_game_readiness_v118.build_new_game_readiness_v118", return_value=ready):
             request = Request(self.base + "/api/new-game/run-season", data=json.dumps(payload).encode(), headers={"Content-Type": "application/json"}, method="POST")
