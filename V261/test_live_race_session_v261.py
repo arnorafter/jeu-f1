@@ -12,7 +12,7 @@ from V261.live_race_session_v261 import (
 
 class LiveGrandPrixSessionV261Tests(unittest.TestCase):
     def complete_payload(self):
-        payload = self.complete_payload()
+        payload = synthetic_complete_input()
         profiles = load_driver_profiles_v116()
         payload["selected_setups_by_driver"] = {
             profile.driver: {
@@ -34,7 +34,7 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
         return state
 
     def test_runs_real_18_car_race_and_applies_player_commands(self):
-        payload = synthetic_complete_input()
+        payload = self.complete_payload()
         driver = load_driver_profiles_v116()[0].driver
         started = start_live_race_v261(payload, "Abu Dhabi", driver, tick_seconds=0.15)
         sid = started["session_id"]
@@ -56,7 +56,7 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
         self.assertFalse(state["snapshot"]["hidden_optima_accessed"])
 
     def test_live_physics_snapshot_uses_latest_completed_lap(self):
-        payload = synthetic_complete_input()
+        payload = self.complete_payload()
         driver = load_driver_profiles_v116()[0].driver
         started = start_live_race_v261(payload, "Abu Dhabi", driver, tick_seconds=0.4)
         sid = started["session_id"]
@@ -83,7 +83,7 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
             self.wait_for_finish(sid)
 
     def test_continue_is_only_accepted_during_a_live_player_decision_window(self):
-        payload = synthetic_complete_input()
+        payload = self.complete_payload()
         driver = load_driver_profiles_v116()[0].driver
         started = start_live_race_v261(payload, "Abu Dhabi", driver, tick_seconds=1.5)
         sid = started["session_id"]
@@ -121,7 +121,7 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
             self.wait_for_finish(sid)
 
     def test_engineer_answers_only_from_completed_lap_observations(self):
-        payload = synthetic_complete_input()
+        payload = self.complete_payload()
         driver = load_driver_profiles_v116()[0].driver
         started = start_live_race_v261(payload, "Abu Dhabi", driver, tick_seconds=0.15)
         sid = started["session_id"]
@@ -165,7 +165,7 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
     def test_rejects_unknown_session_and_invalid_command(self):
         with self.assertRaises(KeyError):
             get_live_race_v261("missing")
-        payload = synthetic_complete_input()
+        payload = self.complete_payload()
         driver = load_driver_profiles_v116()[0].driver
         sid = start_live_race_v261(payload, "Abu Dhabi", driver, tick_seconds=0.15)["session_id"]
         with self.assertRaises(ValueError):
