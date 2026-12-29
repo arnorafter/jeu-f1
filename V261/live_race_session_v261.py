@@ -81,11 +81,16 @@ _ACTIVE_SESSION: str | None = None
 
 def _build_live_state(session: _Session, lap: int, standings, ledger, pits, config) -> dict[str, Any]:
     rows = sorted(standings, key=lambda row: row.position)
+    rain_physics = session.weather_report.get("live_rain_physics", {})
+    rain_physics_active_this_lap = (
+        bool(rain_physics.get("physics_applied"))
+        and lap in rain_physics.get("rain_laps", ())
+    )
     own = next((row for row in rows if row.car_id == session.player_car_id), None)
     if own is None:
         weather = observe_live_weather_v298(session.weather_report, lap)
         weather = {**weather,
-                   "physics_applied": bool(session.weather_report.get("physics_applied")),
+                   "physics_applied": rain_physics_active_this_lap,
                    "wet_tyre_physics_enabled": bool(session.weather_report.get("wet_race_enabled"))}
         return {
             "lap": max(0, lap - 1), "standings": [], "engineer_state": {
@@ -93,7 +98,7 @@ def _build_live_state(session: _Session, lap: int, standings, ledger, pits, conf
                 "rain_observed": weather["rainfall"],
             },
             "weather": weather,
-            "weather_physics_applied": bool(session.weather_report.get("physics_applied")),
+            "weather_physics_applied": rain_physics_active_this_lap,
             "wet_race_enabled": bool(session.weather_report.get("wet_race_enabled")),
             "future_information_used": False,
             "hidden_optima_accessed": False, "next_flash": None,
@@ -105,7 +110,7 @@ def _build_live_state(session: _Session, lap: int, standings, ledger, pits, conf
     sc_now = any(row.safety_car for row in ledger)
     weather = observe_live_weather_v298(session.weather_report, lap)
     weather = {**weather,
-               "physics_applied": bool(session.weather_report.get("physics_applied")),
+               "physics_applied": rain_physics_active_this_lap,
                "wet_tyre_physics_enabled": bool(session.weather_report.get("wet_race_enabled"))}
     if sc_now != session.previous_sc_active:
         status = "déployée" if sc_now else "rentrée"
@@ -187,7 +192,7 @@ def _build_live_state(session: _Session, lap: int, standings, ledger, pits, conf
         "future_information_used": False, "hidden_optima_accessed": False,
         "wet_race_enabled": bool(session.weather_report.get("wet_race_enabled")),
         "weather": weather,
-        "weather_physics_applied": bool(session.weather_report.get("physics_applied")),
+        "weather_physics_applied": rain_physics_active_this_lap,
         "driver_chronometry": dict(session.driver_chronometry),
     }
 
