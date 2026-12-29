@@ -4682,3 +4682,13 @@ V86 run #1726 `52626803660` inclut en plus le test V313 de rejet des stratégies
 ### V313 — état intermédiaire de validation du garde-pneus live — 29 décembre 2026
 
 Dans V86 run #1726 `52626803660`, l'étape complète de régression intégrée (incluant le nouveau test V261 du refus avant création de session) est **completed / success**. Les téléchargements V190 et V192 sont également réussis ; l'audit GPS V198 est encore en cours au relevé, donc le workflow complet n'est pas encore déclaré vert. Le run V86 #1725 reste entièrement vert : 626 passed, 1 skipped, 51 subtests passed.
+
+
+### V314 — raccordement opt-in du chrono pilote au GP interactif — 29 décembre 2026
+
+- Création du pont V314/driver_chronometry_live_bridge_v314.py : joint les 18 pilotes et le GP choisi à la matrice candidate V311 ; ajoute exactement une fois le delta candidat en secondes par tour au base_lap_time_s de la voiture préparée V92, avant le moteur V101.
+- Raccord dans V261 : désactivé par défaut ; activation uniquement si le payload contient driver_chronometry_enabled: true. Le rapport de lancement et le snapshot de course exposent la provenance et les 18 deltas appliqués.
+- V314 n'altère ni les notes V304, ni les coefficients V2, ni les effets voiture/châssis V92/V120, ni les règles sportives. Le pont est expérimental, car V310 reste une exposition diagnostique et le spread historique 0,199 s/GP n'est pas reproduit.
+- Garde-fou ajouté après inspection des 18 sources V310 : refus du calcul pour Belgique (mixed_weather_not_filterable) et Bahreïn (weather_unverified). Les circuits vérifiés secs, y compris les deux sources V308 à tours secs sélectionnés, restent admissibles à l'essai opt-in.
+- Tests V314 : 18 correspondances pilote-GP, delta par tour appliqué une fois, différenciation par circuit, grilles invalides, GP inconnu, provenance météo et refus des deux circuits non vérifiés. Test V261 vérifie le défaut OFF et l'exposition du rapport 18 pilotes dans le snapshot.
+- PR brouillon #184 créée vers feature/v302-readiness-chrono-audit, sans fusion. La CI V86 run #1727 52633175793 a échoué à la collecte car elle a démarré sur le premier commit V261 avant que le dossier V314 ne soit présent dans ce commit (ModuleNotFoundError: V314). Le workflow de la tête inclut maintenant V314 dans PYTHONPATH, dans les tests et dans les chemins push ; une validation CI sur la tête actuelle n'est pas encore confirmée.
