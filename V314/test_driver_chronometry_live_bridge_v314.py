@@ -49,6 +49,13 @@ class DriverChronometryLiveBridgeV314Tests(unittest.TestCase):
         with self.assertRaises(ValueError):
             apply_driver_chronometry_to_grid_v314(cars[:-1] + (Car(cars[0].profile, 90.0),), "Abu Dhabi", matrix=self.matrix)
 
+    def test_unverified_or_mixed_weather_exposure_is_rejected(self):
+        cars = tuple(Car(Profile(p.driver), 90.0) for p in self.profiles)
+        for gp in ("Bahreïn", "Belgique"):
+            with self.subTest(gp=gp):
+                with self.assertRaisesRegex(ValueError, "only verified-dry"):
+                    apply_driver_chronometry_to_grid_v314(cars, gp, matrix=self.matrix)
+
     def test_invalid_gp_or_incomplete_matrix_is_rejected(self):
         cars = tuple(Car(Profile(p.driver), 90.0) for p in self.profiles)
         with self.assertRaises(ValueError):
