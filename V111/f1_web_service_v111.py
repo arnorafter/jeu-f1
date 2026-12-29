@@ -330,7 +330,7 @@ class F1Handler(SimpleHTTPRequestHandler):
                         "message": "The V119-prepared 18-GP rainy season has been simulated and published.",
                     }
                 else:
-                    launched = launch_season_v119(
+                    launched = launch_season_v293(
                         payload, SEASON_FILE,
                         opponent_tyre_strategy_provider=tyre_provider,
                         plan_adjuster=plan_adjuster,
@@ -339,6 +339,14 @@ class F1Handler(SimpleHTTPRequestHandler):
                         "status", "simulation_started", "completed_grands_prix",
                         "driver_count", "grand_prix_order", "opponent_ai", "tyre_strategy", "message"
                     )}
+                    result["procedural_weather"] = {
+                        "version": launched["procedural_weather"]["version"],
+                        "generator_version": launched["procedural_weather"]["generator_version"],
+                        "grand_prix_count": launched["procedural_weather"]["grand_prix_count"],
+                        "generated_grand_prix_count": launched["procedural_weather"]["generated_grand_prix_count"],
+                        "explicit_grand_prix_count": launched["procedural_weather"]["explicit_grand_prix_count"],
+                        "wet_race_physics_integrated": launched["procedural_weather"]["wet_race_physics_integrated"],
+                    }
                 if difficulty_report is not None:
                     result["opponent_ai_difficulty"] = difficulty_report
                 if adaptation_reports is not None:
