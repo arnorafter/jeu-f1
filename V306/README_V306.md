@@ -42,3 +42,10 @@ Cette table décrit la sollicitation des circuits. Elle ne constitue pas un calc
 Le module V307 expose désormais, pour les 16 circuits disposant d'indicateurs télémétriques, le nombre exact d'échantillons valides, la vitesse moyenne et le temps moyen estimé sous frein actif par tour, en plus des parts frein/pleine charge. Les valeurs sont reprises de l'onglet « Télémétrie 16 circuits » du classeur source. Hockenheim et Nürburgring n'ont volontairement aucun de ces champs. Les tests contrôlent la présence des mesures sur 16 circuits et leur absence sur les deux circuits géométriques seuls.
 
 La méthode source définit frein actif par `brake > 0`, avec filtrage vitesse/régime et intervalle d'échantillonnage de 0,15 à 0,40 s. Ces statistiques proviennent des qualifications 2024 : elles caractérisent la sollicitation, pas une attribution causale aux notes de pilotage.
+
+
+### V308 — inventaire catégoriel des portions des 18 GP
+
+Source : classeur `Referentiel_complet_categorisation_portions_18_circuits_F1.xlsx`, onglet « Toutes les portions », croisé avec « Vue d'ensemble » et « Légende catégories ». V308 reprend les nombres de portions classées par catégorie dominante pour chacun des 18 GP du championnat. Monaco historique (optionnel) est exclu.
+
+**Limite importante :** ces comptes sont des nombres de portions, pas des distances, durées, rayons ou vitesses mesurés. Les catégories restent « Qualitatif – à mesurer » dans le référentiel. V308 constitue donc une cartographie descriptive et un contrôle de couverture, pas une exposition physique pondérée. Elle ne modifie ni les coefficients V4, ni les notes pilotes, ni les chronos officiels. Les tests V308 sont intégrés au workflow CI.
