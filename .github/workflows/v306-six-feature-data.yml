@@ -11,6 +11,7 @@ on:
       - "V309/**"
       - "V310/**"
       - "V311/**"
+      - "V312/**"
       - ".github/workflows/v306-six-feature-data.yml"
   workflow_dispatch:
 permissions:
@@ -35,3 +36,5 @@ jobs:
         run: python -m unittest V310/test_six_feature_geometry_telemetry_crosswalk_v310.py -v
       - name: Validate V311 V177 V178 V183 reconciliation
         run: python -m unittest V311/test_v177_v178_v183_reconciliation_v311.py -v
+      - name: Validate V312 V178 V183 numeric reconciliation
+        run: python -m unittest V312/test_v178_v183_numeric_reconciliation_v312.py -v
