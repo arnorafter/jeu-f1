@@ -11,6 +11,19 @@ from V261.live_race_session_v261 import (
 
 
 class LiveGrandPrixSessionV261Tests(unittest.TestCase):
+    def complete_payload(self):
+        payload = self.complete_payload()
+        profiles = load_driver_profiles_v116()
+        payload["selected_setups_by_driver"] = {
+            profile.driver: {
+                "front_wing": 50, "rear_wing": 50, "ride_height": 50,
+                "engine_race_mode": 50, "engine_qualifying_mode": 50,
+                "suspension": 50, "brake_balance": 50, "differential": 50,
+            }
+            for profile in profiles
+        }
+        return payload
+
     def wait_for_finish(self, session_id):
         deadline = time.time() + 8
         state = get_live_race_v261(session_id)
@@ -146,7 +159,7 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
         payload = synthetic_complete_input()
         with self.assertRaisesRegex(ValueError, "every driver"):
             live_session._build_gp_plan_v261(
-                {**payload, "selected_setups_by_driver": {}}, "Abu Dhabi"
+                {**self.complete_payload(), "selected_setups_by_driver": {}}, "Abu Dhabi"
             )
 
     def test_rejects_unknown_session_and_invalid_command(self):
