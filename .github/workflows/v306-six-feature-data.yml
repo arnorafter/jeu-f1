@@ -8,6 +8,7 @@ on:
       - "V307/**"
       - "V308/**"
       - "V309/**"
+      - ".github/workflows/v306-six-feature-data.yml"
   workflow_dispatch:
 permissions:
   contents: read
