@@ -4799,3 +4799,13 @@ Les deux causes sont corrigées sur la tête de branche. Aucun run de validation
 - Correction : import explicite de `launch_season_v293` dans V111 ; attente de 18 occurrences dans le test HTTP du manifeste ; README V111 corrigé pour indiquer que seules les 18 pertes pit lane restent non résolues et qu'aucune météo historique n'est requise.
 - Les 18 champs pit lane restent distincts du temps d'immobilisation au stand ; aucune valeur n'est inventée. Les règles Q1/Q2 et le gel des données sportives ne sont pas modifiés.
 - Validation : commits correctifs poussés sur `feature/v312-pilot-contribution-audit`. CI à relancer/contrôler sur la nouvelle tête avant toute clôture. PR #184 reste brouillon, aucun merge, aucun déploiement, aucune dépense.
+
+
+### V319 — météo historique explicitement hors dépendances et réparation CI V317 — 30 décembre 2026
+
+- Décision utilisateur confirmée : aucune donnée météo historique réelle n'est nécessaire au jeu. La météo de course est une météo de jeu générée procéduralement, déterministe et traçable via V292/V293 et les graines V273. Aucune collecte OpenF1 ou archive météo ne doit retarder le développement ou le lancement.
+- Audit CI V317 : V86 et V295/V296 avaient échoué sur un import manquant de `launch_season_v293` dans V111 (NameError au POST de lancement) et sur un test HTTP obsolète qui attendait 54 champs non résolus au lieu de 18.
+- Correctifs poussés : import explicite V293 dans V111 ; test du manifeste aligné sur 18 ; README V111 clarifié : les températures air/piste sont générées et non bloquantes, seules les 18 pertes pit lane restent non résolues dans V264.
+- Commits : V111 import `6a3778850739fafdd725f1515dce5259ef6bc96e` ; test HTTP `64f2cf97f5bf0f6afe763e9479547d6d227ae455` ; README `8c7a80de0e8c870b6ebc6004a28bf4941f68e516`.
+- CI des commits correctifs : déclenchement à contrôler sur la nouvelle tête. Aucune réussite n'est revendiquée avant les runs.
+- Le verrou V118 reste en place pour les champs réellement nécessaires. La pit lane reste distincte du temps de changement de pneus ; aucun chiffre n'est inventé. Aucune règle Q1/Q2, donnée sportive gelée ou paramètre de voiture n'est modifié. PR #184 reste brouillon, aucun merge, aucun déploiement, aucune dépense.
