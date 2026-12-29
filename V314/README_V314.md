@@ -25,4 +25,4 @@ Le rapport de lancement et l'état de course exposent la version, le GP, la prov
 - Refus des grilles incomplètes, doublons, matrice invalide et GP inconnu.
 - Test V261 : mode désactivé par défaut ; activation explicite visible dans le snapshot de la course.
 
-Le workflow V86 inclut les tests V314 et V261. Attendre la CI avant de considérer le raccordement techniquement validé.
+Le workflow V86 inclut les tests V314 et V261, et se déclenche sur les modifications de V314. Attendre la CI avant de considérer le raccordement techniquement validé.
