@@ -1,8 +1,10 @@
 import time
 import unittest
+from types import SimpleNamespace
 from unittest.mock import patch
 
 from V116.f1_simplified_engine_inputs_v116 import load_driver_profiles_v116
+from V311.pilot_circuit_chrono_matrix_v311 import build_pilot_circuit_matrix_v311
 from V120.f1_car_potential_generator_v120 import calculate_team_gp_car_potential_v120
 from V132.f1_detailed_portion_chrono_v132 import calculate_detailed_circuit_base_chrono_v132
 from V92.f1_vehicle_potential_v92 import prepare_grid_v92
@@ -177,6 +179,36 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
             self.assertFalse(answer["forecast_invented"])
         finally:
             self.wait_for_finish(sid)
+
+    def test_opt_in_driver_chronometry_reaches_the_real_engine_grid_exactly_once(self):
+        payload = synthetic_complete_input()
+        payload["driver_chronometry_enabled"] = True
+        driver = load_driver_profiles_v116()[0].driver
+        received = []
+
+        def capture_engine(cars, config, *, lap_control_source=None):
+            received.extend(cars)
+            return SimpleNamespace(final_standings=[])
+
+        with patch("V261.live_race_session_v261.simulate_event_driven_race_v101",
+                   side_effect=capture_engine):
+            started = start_live_race_v261(payload, "Hockenheim", driver, tick_seconds=0.1)
+            state = self.wait_for_finish(started["session_id"])
+
+        self.assertEqual(len(received), 18)
+        self.assertTrue(started["driver_chronometry"]["applied"])
+        expected = {
+            (row["driver"], row["game_gp"]): row["gp_cumulative_delta_s"]
+            for row in build_pilot_circuit_matrix_v311()["pilot_circuit_chrono_matrix"]
+        }
+        prepared = prepare_grid_v92(synthetic_complete_input()["cars"], "Hockenheim").cars
+        base_by_driver = {car.profile.driver: car.base_lap_time_s for car in prepared}
+        for car in received:
+            delta = expected[(car.profile.driver, "Hockenheim")]
+            self.assertAlmostEqual(
+                car.base_lap_time_s, base_by_driver[car.profile.driver] + delta, places=12
+            )
+        self.assertEqual(state["status"], "completed")
 
     def test_driver_chronometry_is_explicit_opt_in_and_visible_in_race_snapshot(self):
         driver = load_driver_profiles_v116()[0].driver
