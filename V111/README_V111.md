@@ -68,3 +68,10 @@ L'endpoint `GET /api/new-game/input-manifest` reflète désormais le raccordemen
 POST /api/new-game/run-rain-season accepte un payload de course complet compatible V119, ainsi qu'une intensité de pluie explicite (0 à 1) et rain_override (null/true/false). Il passe d'abord par le contrôle V118. Si ready_for_simulation est faux, la réponse est HTTP 423 et aucune publication n'est effectuée. Si le verrou est ouvert, V301 appelle la préparation V119, le moteur pluvieux V295 et le dashboard V296. Le parcours standard run-season reste inchangé.
 
 La route réutilise le fournisseur pneus IA et l'ajusteur V289 lorsqu'ils sont présents. Les fixtures de tests ne constituent pas une configuration de production. L'interface n'affiche pas encore de bouton de lancement : elle reste en mode configuration tant que le verrou V118 n'est pas ouvert.
+
+
+## V317 — lancement standard raccordé à la météo procédurale
+
+Après ouverture du verrou V118, `POST /api/new-game/run-season` passe désormais par `launch_season_v293` au lieu d'appeler directement V119. Les températures manquantes sont générées par V292 à partir des graines V273 et intégrées aux plans V117 ; les valeurs explicites du joueur restent prioritaires. Le tableau de saison conserve le rapport complet de provenance et les timelines météo. Le parcours pluvieux V301 reste distinct et inchangé. Le mode standard V293 reste sec uniquement : aucune physique pluie n'est revendiquée.
+
+Le test HTTP `test_run_season_endpoint_executes_only_after_readiness_gate_opens` vérifie maintenant le rapport V293/V292 et les 18 timelines générées. Le verrou V118 reste obligatoire avant tout lancement.
