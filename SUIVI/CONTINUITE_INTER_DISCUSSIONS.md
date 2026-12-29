@@ -1978,3 +1978,8 @@ V86 run 52400285428 sur le commit 99db397960a0f3dfbbb70631a7faa001ae96b3a4 : suc
 V312 ajoute `pilot_contribution_audit_v312.py` et son JSON généré à partir de V311. Il agrège les contributions des six traits pour chacun des 18 pilotes, puis par GP, et vérifie les 324 paires uniques. Les totaux par trait, pilote et GP doivent se réconcilier exactement avec la matrice V311. Les plages par trait sont non additives et ne servent pas à reconstruire le spread global.
 
 La livraison ne modifie aucun coefficient V2, note pilote, exposition V310, règle sportive ni paramètre de course. Jenson Button et Kimi Antonelli restent les extrêmes V311 ; le spread demeure 7,65239775 s. Le benchmark 0,199 s/GP n'est toujours pas reproduit. V312 est un audit diagnostic uniquement. Le test V312 est ajouté au workflow V86 ; attendre la CI avant de déclarer la validation terminée. Branche `feature/v312-pilot-contribution-audit`, basée sur `feature/v302-readiness-chrono-audit`, sans fusion ni déploiement.
+
+
+### V312 — correction du test de total et CI — 29 décembre 2026
+
+Le premier test supposait à tort que la somme des deltas des 18 pilotes devait être nulle. Cette propriété n'est pas une règle validée : les notes ne sont pas neutres trait par trait sur l'ensemble du roster. Le test contrôle maintenant uniquement la réconciliation arithmétique entre les agrégats par trait et par pilote. Correctif commit `290d4f9c5a9efebd783fa4aa15b9cf3646155e84`. Workflow V86 push run `52624342979` queued au dernier relevé ; validation en attente.
