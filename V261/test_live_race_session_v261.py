@@ -191,7 +191,10 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
         captured = []
 
         def capture_engine(cars, config, *, lap_control_source=None):
+            config.validate(cars)
             captured.append((tuple(cars), config))
+            if lap_control_source is not None:
+                lap_control_source(1, (), (), ())
             return SimpleNamespace(final_standings=[])
 
         with patch("V261.live_race_session_v261.prepare_live_weather_v298",
