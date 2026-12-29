@@ -20,7 +20,7 @@ GP_TO_V183 = {
     "Espagne": "barcelona",
     "Brazil": "brazil",
     "Canada": "canada",
-    "China": "china",
+    "Chine": "china",
     "Japon": "japan",
     "Mexico": "mexico",
     "États-Unis": "austin",
