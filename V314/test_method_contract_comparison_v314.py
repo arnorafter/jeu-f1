@@ -12,7 +12,7 @@ class TestV314MethodContracts(unittest.TestCase):
 
     def test_scope_overlap_is_three_circuits(self):
         r = validate_method_contracts_v314()
-        self.assertEqual(r["common_circuits"], ("Canada", "Japon", "Autriche"))
+        self.assertEqual(r["common_circuits"], ("Canada", "Japan", "Austria"))
 
     def test_no_unjustified_promotion(self):
         r = validate_method_contracts_v314()
