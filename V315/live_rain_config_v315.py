@@ -34,9 +34,17 @@ class LiveRainRaceConfigV315(RaceConfigV91):
         for lap, intensity in schedule.items():
             if type(lap) is not int or not 1 <= lap <= self.race_laps:
                 raise LiveRainConfigErrorV315("Rain schedule lap must be within race distance")
-            if (isinstance(intensity, bool) or not isinstance(intensity, (int, float))
-                    or not math.isfinite(intensity) or not 0 <= intensity <= 1):
+            if not _valid_intensity(intensity):
                 raise LiveRainConfigErrorV315("Rain intensity must be finite and between 0 and 1")
+
+
+def _valid_intensity(value: Any) -> bool:
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return False
+    try:
+        return math.isfinite(value) and 0 <= value <= 1
+    except (OverflowError, TypeError, ValueError):
+        return False
 
 
 def prepare_live_rain_config_v315(
@@ -70,8 +78,7 @@ def prepare_live_rain_config_v315(
             "reason": "rain intensity not explicitly supplied; weather remains observational",
             "rain_laps": list(rainy_laps), "intensity_source": None,
         }
-    if (isinstance(rain_intensity, bool) or not isinstance(rain_intensity, (int, float))
-            or not math.isfinite(rain_intensity) or not 0 <= rain_intensity <= 1):
+    if not _valid_intensity(rain_intensity):
         raise LiveRainConfigErrorV315("live_rain_intensity must be finite and between 0 and 1")
     try:
         schedule = rain_schedule_from_timeline_v294(weather_report, float(rain_intensity))
