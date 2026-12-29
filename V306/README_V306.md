@@ -63,3 +63,6 @@ Le contrôle V309 vérifie la couverture exacte des 18 GP, l'absence de doublons
 V310 raccorde la matrice géométrique candidate des six caractéristiques V174 aux indicateurs empiriques V307 pour les 18 GP. Chaque ligne conserve séparément les six longueurs géométriques candidates, leur statut non validé, et la classe/champs de télémétrie réellement disponibles. Les deux sources ne sont ni fusionnées en un indicateur unique, ni converties en secondes.
 
 Le module valide la correspondance bijective des 18 GP, la présence des six caractéristiques et l'absence d'imputation des distances télémétriques pour les données agrégées ou géométriques seules. Il ne calcule aucun delta pilote ni aucun nouveau coefficient. Les coefficients V4 et les six notes validées restent intacts.
+
+
+V310 est couvert par le workflow CI : `python -m unittest V310/test_six_feature_geometry_telemetry_crosswalk_v310.py -v`.
