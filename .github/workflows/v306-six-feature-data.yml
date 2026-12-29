@@ -49,4 +49,4 @@ jobs:
       - name: Validate V315 V183 replay pipeline audit
         run: python -m unittest V315/test_v183_replay_pipeline_audit_v315.py -v
       - name: Validate V316 raw telemetry temporal coverage
-        run: python -m unittest V316/test_raw_telemetry_coverage_v316.py -v
+        run: python -m unittest V316/test_raw_telemetry_coverage_v316.py -v\n      - name: Validate V317 GPS projection quality diagnostics\n        run: python -m unittest V317/test_projection_quality_diagnostics_v317.py -v
