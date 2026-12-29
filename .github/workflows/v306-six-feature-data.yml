@@ -24,6 +24,7 @@ on:
       - "V321/**"
       - "V322/**"
       - "V323/**"
+      - "V324/**"
       - ".github/workflows/v306-six-feature-data.yml"
   workflow_dispatch:
 permissions:
@@ -79,3 +80,5 @@ jobs:
         run: python -m unittest V322/test_v183_authoritative_baseline_v322.py -v
       - name: Validate V323 canonical 18-GP V183 ledger
         run: python -m unittest V323/test_authoritative_18_gp_six_feature_ledger_v323.py -v
+      - name: Validate V324 complete 18-GP source coverage
+        run: python -m unittest V324/test_complete_18_gp_source_coverage_v324.py -v
