@@ -2060,3 +2060,15 @@ Les deux causes sont corrigées sur la tête de branche. Aucun run de validation
 - Correction : le test capture désormais la grille V92 réellement préparée via un wrapper autour de prepare_grid_v92, puis compare les 18 voitures reçues par le moteur simulé V101 à cette grille + exactement un delta V311. Il ne lit plus de clé fixture inexistante.
 - Commit correctif : a45f4b7caf9cc2c5e281ac0a526896d2db82506b. Nouvelle CI déclenchée/attendue ; V86 #1744 et V295/V296 #225 du commit précédent étaient encore en cours / en échec au moment de la correction. Ne pas annoncer la validation du test avant les nouvelles conclusions.
 - Aucun paramètre sportif gelé modifié ; aucune fusion ni aucun déploiement.
+
+
+### V315 — raccordement météo pluvieuse au GP live — 30 décembre 2026
+
+- Constat confirmé dans V261/V298 : le GP interactif exposait les observations V292 mais déclarait explicitement `weather_physics_applied=False` et `wet_race_enabled=False`. La météo en direct n'agissait donc pas sur les pneus.
+- Ajout V315 : adaptateur V292 → V294 → V101. Il ne convertit jamais le taux d'humidité ou le track_wetness en intensité de pluie. Pour les tours marqués RAIN par V292, la physique slick sous la pluie V40 est activée uniquement si le payload fournit explicitement `live_rain_intensity` (nombre fini 0..1). Sans cette donnée, la course reste jouable et la météo reste informative ; le rapport annonce clairement l'absence de physique pluie.
+- V315 crée une configuration compatible avec le moteur V101 et remplace uniquement le `rain_by_lap` déjà lu par V101 ; les validations V101 originales sont exécutées sur une configuration témoin sèche, puis le calendrier de pluie est contrôlé séparément. Aucun coefficient V40/V41, règle de pneus, note pilote ou paramètre voiture n'est modifié.
+- V261 transmet désormais cette configuration au moteur réel et expose le statut de la physique pluie au lancement et dans les snapshots. Le snapshot marque `weather_physics_applied` uniquement sur un tour RAIN effectivement soumis à V40.
+- Tests ajoutés : validation des intensités invalides (y compris grands entiers), absence d'intensité, week-end sec, génération déterministe de pluie, et simulation réelle V101 vérifiant les avertissements physiques V40 sur les 18 voitures des tours pluvieux ; test live V261 vérifiant la configuration réellement transmise et le snapshot du tour humide.
+- CI V86 #1761 (run `52638109902`) en cours sur le commit `48b35a99c7add9cb941a0c4731023c820b524c2f`. Le workflow inclut maintenant `V315` dans PYTHONPATH et exécute son test. Ne pas annoncer la validation tant que ce run n'est pas terminé.
+- Limite volontaire : aucun niveau d'intensité n'est inventé. Un GP pluvieux doit recevoir `live_rain_intensity` explicitement dans le payload pour activer V40 ; sinon il reste en mode météo observée, avec état signalé honnêtement.
+- PR #184 reste en brouillon, aucun merge ni déploiement.
