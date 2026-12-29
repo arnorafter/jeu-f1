@@ -180,6 +180,37 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
         finally:
             self.wait_for_finish(sid)
 
+    def test_live_rain_physics_requires_explicit_intensity_and_reaches_v101(self):
+        from V292.procedural_race_weather_v292 import generate_race_weather_v292
+        payload = synthetic_complete_input()
+        payload["rounds"][0]["seed"] = 294315
+        payload["live_rain_intensity"] = 0.6
+        rainy_report = generate_race_weather_v292(
+            "Abu Dhabi", 5, 294315, rain_override=True
+        )
+        captured = []
+
+        def capture_engine(cars, config, *, lap_control_source=None):
+            captured.append((tuple(cars), config))
+            return SimpleNamespace(final_standings=[])
+
+        with patch("V261.live_race_session_v261.prepare_live_weather_v298",
+                   return_value=rainy_report):
+            with patch("V261.live_race_session_v261.simulate_event_driven_race_v101",
+                       side_effect=capture_engine):
+                driver = load_driver_profiles_v116()[0].driver
+                started = start_live_race_v261(payload, "Abu Dhabi", driver, tick_seconds=0.1)
+                state = self.wait_for_finish(started["session_id"])
+
+        self.assertEqual(len(captured), 1)
+        cars, config = captured[0]
+        self.assertEqual(len(cars), 18)
+        self.assertTrue(started["live_rain_physics"]["physics_applied"])
+        self.assertTrue(state["snapshot"]["weather_physics_applied"])
+        self.assertTrue(state["snapshot"]["wet_race_enabled"])
+        self.assertTrue(config.rain_by_lap)
+        config.validate(cars)
+
     def test_opt_in_driver_chronometry_reaches_the_real_engine_grid_exactly_once(self):
         payload = synthetic_complete_input()
         payload["driver_chronometry_enabled"] = True
