@@ -20,6 +20,8 @@ jobs:
           python-version: "3.12"
       - name: Install dependencies
         run: python -m pip install numpy scipy pytest
+      - name: Validate persisted V328 summary
+        run: python -m pytest -q V328/test_tumftm_openf1_alignment_summary_v328.py
       - name: Download V325 raw telemetry
         env:
           GH_TOKEN: ${{ github.token }}
