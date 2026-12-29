@@ -23,7 +23,7 @@ class V114NewGamePreflightTests(unittest.TestCase):
         self.assertEqual(result["roster_count"], 18)
         self.assertEqual(result["team_count"], 6)
         self.assertEqual(result["circuit_geometry_count"], 18)
-        self.assertEqual(result["circuit_geometry_status"], "simplified_geometry_only")
+        self.assertEqual(result["circuit_geometry_status"], "V329_finally_accepted_for_gameplay")
         self.assertEqual(result["engine_driver_profiles_count"], 18)
         self.assertEqual(result["engine_circuit_profiles_count"], 18)
         self.assertEqual(result["grand_prix_order"], list(setup.OFFICIAL_GPS))
