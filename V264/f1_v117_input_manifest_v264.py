@@ -88,13 +88,13 @@ _ROUND_FIELDS = (
     },
     {
         "key": "air_temp_c", "label": "Température de l'air",
-        "status": "requires_dynamic_source", "source": "Météo de course à raccorder",
-        "detail": "La température doit venir de la météo de la course, pas d'une valeur fixe inventée.",
+        "status": "launcher_weather_binding", "source": "V292/V293 — météo de jeu procédurale déterministe",
+        "detail": "V293 génère une timeline météo déterministe par GP à partir de la graine V273 et du profil climatique V292 ; la température du premier tour alimente le contrat Weather statique de V91. Les valeurs explicites du payload restent prioritaires. Le mode V293 est sec uniquement ; les scénarios pluvieux utilisent séparément V295/V296 avec intensité explicite.",
     },
     {
         "key": "track_temp_c", "label": "Température de piste",
-        "status": "requires_dynamic_source", "source": "Météo de course à raccorder",
-        "detail": "La température doit venir de la météo de la course, pas d'une valeur fixe inventée.",
+        "status": "launcher_weather_binding", "source": "V292/V293 — météo de jeu procédurale déterministe",
+        "detail": "V293 génère une timeline météo déterministe par GP à partir de la graine V273 et du profil climatique V292 ; la température du premier tour alimente le contrat Weather statique de V91. Les valeurs explicites du payload restent prioritaires. Le mode V293 est sec uniquement ; les scénarios pluvieux utilisent séparément V295/V296 avec intensité explicite.",
     },
     {
         "key": "pit_lane_loss_s", "label": "Temps perdu dans la voie des stands",
@@ -166,7 +166,7 @@ def build_v117_input_manifest_v264() -> dict[str, Any]:
     )
     unresolved = sum(
         count for status, count in counts.items()
-        if status not in ("available", "auto_assignable", "optional_no_deployment", "engine_default", "launcher_calculation", "player_input_and_ai_policy", "launcher_strategy_binding")
+        if status not in ("available", "auto_assignable", "optional_no_deployment", "engine_default", "launcher_calculation", "player_input_and_ai_policy", "launcher_strategy_binding", "launcher_weather_binding")
     )
     return {
         "schema_version": 1,
@@ -186,9 +186,9 @@ def build_v117_input_manifest_v264() -> dict[str, Any]:
         "simulation_started": False,
         "generation_policy": "explicit_sources_only_no_unapproved_defaults",
         "message": (
-            "Les chronos neutres des 18 circuits sont maintenant fournis par V132 ; "
-            "V92 applique le potentiel V120 une seule fois. Les autres champs "
-            "sans source ou règle de production approuvée restent bloquants."
+            "Les chronos neutres des 18 circuits sont fournis par V132 ; V292/V293 génèrent "
+            "les températures de course de manière déterministe à partir des graines V273. "
+            "Les 18 pertes de voie des stands restent sans calibration approuvée."
         ),
     }
 
