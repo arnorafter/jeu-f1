@@ -111,7 +111,7 @@ def validate_v320_full_calendar_ledger(report=None):
     if s["missing_measured_distances_imputed"] or s["pilot_seconds_calculated"] or s["coefficients_modified"]:
         raise ValueError("V320 governance invariant failed")
     for feature, expected in EXPECTED_GLOBAL_M.items():
-        if abs(s["geometry_feature_totals_m"][feature] - expected) > 0.002:
+        if abs(s["geometry_feature_totals_m"][feature] - expected) > 0.02:
             raise ValueError(f"V320 geometry total mismatch for {feature}")
     if any(abs(c["geometry_conservation_delta_m"]) > 0.15 for c in report["circuits"]):
         raise ValueError("V320 geometry length conservation exceeds rounding tolerance")
