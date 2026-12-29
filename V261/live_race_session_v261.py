@@ -18,6 +18,7 @@ from f1_event_driven_race_engine_v101 import (
 from V298.live_race_weather_v298 import observe_live_weather_v298, prepare_live_weather_v298
 from V314.driver_chronometry_live_bridge_v314 import apply_driver_chronometry_to_grid_v314
 from V315.live_rain_config_v315 import prepare_live_rain_config_v315
+from V187.f1_starting_grid_v187 import build_starting_grid_v187
 from V258.live_grand_prix_interaction_v258 import (
     RaceSignalV258, answer_engineer_question_v258, select_next_flash_v258,
 )
@@ -223,6 +224,22 @@ def start_live_race_v261(payload: Mapping[str, Any], gp: str, player_driver: str
     if type(chrono_flag) is not bool:
         raise ValueError("driver_chronometry_enabled must be an explicit boolean")
     race_cars = tuple(prepared_grid.cars)
+    qualifying_order = payload.get("qualifying_order_car_ids")
+    starting_grid_report = {"version": "V187", "applied": False,
+                            "source": "NO_QUALIFYING_ORDER_SUPPLIED"}
+    if qualifying_order is not None:
+        if not isinstance(qualifying_order, (list, tuple)):
+            raise ValueError("qualifying_order_car_ids must be an ordered list of 18 car IDs")
+        expected_car_ids = tuple(car.car_id for car in race_cars)
+        grid = build_starting_grid_v187(qualifying_order, expected_car_ids)
+        cars_by_id = {car.car_id: car for car in race_cars}
+        race_cars = tuple(cars_by_id[slot.car_id] for slot in grid.slots)
+        starting_grid_report = {
+            "version": "V187", "applied": True,
+            "source": "QUALIFYING_CLASSIFICATION",
+            "slots": [{"position": slot.position, "car_id": slot.car_id}
+                      for slot in grid.slots],
+        }
     chrono_report = {"version": "V314", "applied": False,
                      "reason": "explicit opt-in not requested",
                      "diagnostic_exposure_only": True}
@@ -308,6 +325,7 @@ def start_live_race_v261(payload: Mapping[str, Any], gp: str, player_driver: str
             "race_laps": plan.config.race_laps, "status": "starting",
             "vehicle_potential_applied": True, "vehicle_potential_source": "V92/V120",
             "driver_chronometry": chrono_report,
+            "starting_grid": starting_grid_report,
             "live_rain_physics": rain_physics_report,
             "message": "Grand Prix lancé sur le moteur de course réel."}
 
