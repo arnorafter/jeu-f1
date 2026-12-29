@@ -84,7 +84,7 @@ CIRCUIT_DEMAND_V307 = [
         "full_throttle_time_pct": 31.18432648633991,
         "full_throttle_distance_pct": 44.04072065828423,
         "geometry_braking_pct": 28.79175158025629,
-        "geometry_traction_pct": 24.125230105
+        "geometry_traction_pct": 24.12524610548859
     },
     {
         "gp": "Imola",
