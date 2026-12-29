@@ -17,6 +17,7 @@ on:
       - "V315/**"
       - "V316/**"
       - "V317/**"
+      - "V318/**"
       - ".github/workflows/v306-six-feature-data.yml"
   workflow_dispatch:
 permissions:
@@ -53,3 +54,5 @@ jobs:
         run: python -m unittest V316/test_raw_telemetry_coverage_v316.py -v
       - name: Validate V317 GPS projection quality diagnostics
         run: python -m unittest V317/test_projection_quality_diagnostics_v317.py -v
+      - name: Validate V318 exclusive feature distance allocation
+        run: python -m unittest V318/test_exclusive_distance_allocation_v318.py -v
