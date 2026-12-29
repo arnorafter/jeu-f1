@@ -26,8 +26,8 @@ GP_TO_V183 = {
     "États-Unis": "austin",
 }
 STRICT_KEY = {
-    "strong_braking": "strong_braking",
-    "medium_braking": "medium_braking",
+    "braking_performance_strong": "strong_braking",
+    "braking_mastery_medium": "medium_braking",
     "fast_corner": "fast_corner",
     "slow_corner": "slow_corner",
     "acceleration_out_corner": "acceleration_out",
@@ -47,7 +47,7 @@ def build_v321_integrated_ledger():
         feature = row["feature"]
         key = feature.removesuffix("_m")
         strict = source["strict"].get(STRICT_KEY[key]) if source else None
-        broad = source["broad"].get(BROAD_KEY[key]) if source else None
+        broad = source["broad"].get(STRICT_KEY[key]) if source else None
         rows.append({
             **row,
             "v183_exploratory_strict_m": strict,
