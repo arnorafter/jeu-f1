@@ -2011,3 +2011,11 @@ Ajout dans `V261/test_live_race_session_v261.py` d'un test qui tente de démarre
 
 Commit test `ea63f6836860a90b3d0403d02d896b2c0a957089`. V86 run #1726 `52626803660` lancé sur ce commit ; run #1725 `52626661114` teste la correction de génération V310→V311→V312 et est en cours au relevé. Aucun résultat vert n'est encore revendiqué.
 
+
+
+### V86 #1725 — validation V312 et reconstruction des artefacts — 29 décembre 2026
+
+Run `52626661114` sur commit `872ce6c4938e3ebbd58111cb8895b58ada61ab4a` terminé **success** : **626 passed, 1 skipped, 51 subtests passed**. Les tests intégrés ont réussi, les téléchargements des références V190/V192 ont réussi, l'audit GPS V198 a réussi et les deux artefacts ont été publiés. Artefact `v312-regenerated-chronometric-matrices` (ID `18190136006`, SHA-256 `808b12448efa919092c4b41669b76baa320977d39242c564435af763841e2421`) contient les JSON reconstruits V310, V311 et V312. V312 est maintenant reproductible à partir de la reconstruction V310 dans la CI.
+
+V86 run #1726 `52626803660` inclut en plus le test V313 de rejet des stratégies pneus invalides avant création de session live ; il est encore en cours au relevé.
+
