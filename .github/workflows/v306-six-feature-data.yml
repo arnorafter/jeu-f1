@@ -56,3 +56,5 @@ jobs:
         run: python -m unittest V317/test_projection_quality_diagnostics_v317.py -v
       - name: Validate V318 exclusive feature distance allocation
         run: python -m unittest V318/test_exclusive_distance_allocation_v318.py -v
+      - name: Validate V319 18-GP six-feature coverage consolidation
+        run: python -m unittest V319/test_six_feature_coverage_consolidation_v319.py -v
