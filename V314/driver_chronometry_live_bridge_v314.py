@@ -10,7 +10,7 @@ from math import isfinite
 from typing import Any, Sequence
 from V114.f1_new_game_setup_v114 import OFFICIAL_GPS
 from V311.pilot_circuit_chrono_matrix_v311 import build_pilot_circuit_matrix_v311
-from V310.build_exposure_matrix_v310 import build_complete_18_gp_exposure_matrix_v310
+from V310.build_exposure_matrix_v310 import build_exposure_matrix_v310
 
 VERSION = "V314"
 
@@ -23,8 +23,8 @@ def apply_driver_chronometry_to_grid_v314(cars: Sequence[Any], gp: str, *, matri
     source = matrix or build_pilot_circuit_matrix_v311()
     if source.get("version") != "V311" or source.get("pilot_circuit_row_count") != 324:
         raise ValueError("V314 requires the complete V311 18 x 18 diagnostic matrix")
-    exposure = build_complete_18_gp_exposure_matrix_v310()
-    circuit_rows = exposure.get("per_circuit", [])
+    exposure = build_exposure_matrix_v310()
+    circuit_rows = exposure.get("circuits", [])
     exposure_by_gp = {row.get("official_gp"): row for row in circuit_rows}
     circuit_exposure = exposure_by_gp.get(gp)
     if circuit_exposure is None:
