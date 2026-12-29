@@ -190,7 +190,9 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
         self.assertTrue(started["driver_chronometry"]["applied"])
         self.assertEqual(started["driver_chronometry"]["version"], "V314")
         self.assertTrue(started["driver_chronometry"]["diagnostic_exposure_only"])
-        self.wait_for_finish(started["session_id"])
+        finished = self.wait_for_finish(started["session_id"])
+        self.assertTrue(finished["snapshot"]["driver_chronometry"]["applied"])
+        self.assertEqual(finished["snapshot"]["driver_chronometry"]["version"], "V314")
 
     def test_driver_chronometry_flag_must_be_boolean(self):
         driver = load_driver_profiles_v116()[0].driver
