@@ -23,4 +23,4 @@ jobs:
       - name: Install test runner
         run: python -m pip install pytest
       - name: Test final circuit integration
-        run: python -m pytest -q V330/test_f1_final_circuit_integration_v330.py V133/test_f1_detailed_chrono_api_v133.py V115/test_f1_simplified_circuit_geometry_v115.py
+        run: PYTHONPATH=V111:. python -m pytest -q V330/test_f1_final_circuit_integration_v330.py V133/test_f1_detailed_chrono_api_v133.py V115/test_f1_simplified_circuit_geometry_v115.py
