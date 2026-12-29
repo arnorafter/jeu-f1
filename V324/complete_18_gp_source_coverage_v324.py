@@ -9,7 +9,7 @@ V62_PATH = ROOT / "V324" / "v324_source_extract_v324.json"
 V183_MAP = {
     "Australia": "australia", "Australie": "australia", "Autriche": "austria", "Espagne": "barcelona",
     "Brazil": "brazil", "Brésil": "brazil", "Canada": "canada",
-    "Chine": "china", "Japon": "japan", "Mexico": "mexico",
+    "Chine": "china", "Japon": "japan", "Mexico": "mexico", "Mexique": "mexico",
     "États-Unis": "austin",
 }
 def build_v324_matrix():
