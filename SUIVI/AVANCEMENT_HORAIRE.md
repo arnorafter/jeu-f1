@@ -4701,3 +4701,11 @@ La première CI sur la PR #184 a révélé deux raccordements manquants :
 - V295/V296 run #217 `52633784476` : la suite réutilise le test live V261, qui importe maintenant V314 ; son PYTHONPATH ne contenait pas V314, puis devait aussi contenir les dépendances V310/V311 utilisées par le pont. Workflow corrigé avec `V314:V312:V311:V310:V305:V304` en tête du PYTHONPATH.
 
 Les deux causes sont corrigées sur la tête de branche. Aucun run de validation post-correction n'est encore disponible ; ne pas annoncer V314 validé. V294 rain physics workflow indépendant reste vert. PR #184 reste en brouillon, sans fusion.
+
+
+### V314 — preuve d'injection jusqu'au moteur V101 — 30 décembre 2026
+
+- Vérification des journaux de la CI V86 #1742 : 635 tests réussis, 1 ignoré, 55 sous-tests réussis ; le journal confirme l'exécution explicite de V314/test_driver_chronometry_live_bridge_v314.py et V261/test_live_race_session_v261.py.
+- Ajout dans V261/test_live_race_session_v261.py d'un test d'intégration ciblé : capture des 18 voitures effectivement transmises à simulate_event_driven_race_v101, puis comparaison de leur base_lap_time_s avec la grille V92 préparée plus exactement un delta V311 pour le GP Hockenheim. Cela ferme le trou entre le test unitaire du pont et le simple affichage du rapport de lancement.
+- Commit du test : a049abc823a23b894d568223d5b83432bd745501. Trois workflows relancés automatiquement : V86 #1744 (52635470259), V295/V296 #225 (52635470218), V294 #81 (52635470148). Au moment de cette note, les trois exécutions sont en cours ; ne pas annoncer le nouveau test validé avant leur conclusion.
+- PR #184 reste en brouillon, aucun merge ni déploiement.
