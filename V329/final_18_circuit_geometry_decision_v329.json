@@ -1,0 +1,276 @@
+{
+  "version": "V329",
+  "title": "Décision définitive — géométrie des 18 circuits",
+  "decision": "Les 18 circuits sont validés pour le jeu. On conserve une seule géométrie par circuit telle qu'enregistrée dans V326, sans rouvrir les écarts de longueur de quelques dizaines de mètres. Les longueurs de référence restent celles du calendrier; la géométrie acceptée sert de tracé de jeu.",
+  "rules": [
+    "Aucun circuit n'est bloqué par un écart de longueur géométrique mineur.",
+    "Les distances six caractéristiques V183 déjà validées sont gelées et conservées telles quelles.",
+    "Pour les circuits sans six distances V183, ne pas inventer de distances mesurées : utiliser les réglages/valeurs de gameplay déjà prévus par le moteur, sans prétendre qu'il s'agit de mesures télémétriques.",
+    "Aucune modification des notes pilotes, coefficients V4, moteurs/châssis ou règles sportives.",
+    "Les 18 circuits du calendrier sont définitifs."
+  ],
+  "source_registry": "V326/complete_18_circuit_registry_v326.json",
+  "circuits": [
+    {
+      "circuit": "Abu Dhabi",
+      "slug": "abu_dhabi",
+      "reference_length_m": 5281,
+      "accepted_geometry_length_m": 5292.7,
+      "accepted_geometry_source": "bacinger GeoJSON",
+      "length_delta_pct": 0.222,
+      "geometry_decision": "ACCEPTED_FOR_GAMEPLAY",
+      "six_feature_distances": null,
+      "distance_status": "NOT_AVAILABLE_USE_EXISTING_GAME_BALANCING_DEFAULTS"
+    },
+    {
+      "circuit": "Mexique",
+      "slug": "mexico",
+      "reference_length_m": 4304,
+      "accepted_geometry_length_m": 4297.2,
+      "accepted_geometry_source": "TUMFTM centreline",
+      "length_delta_pct": -0.158,
+      "geometry_decision": "ACCEPTED_FOR_GAMEPLAY",
+      "six_feature_distances": {
+        "strong_braking": 1418.9,
+        "medium_braking": 3253.8,
+        "fast_corner": 2565.9,
+        "slow_corner": 1899.7,
+        "acceleration_out": 2418.2,
+        "acceleration_relaunch": 2449.1
+      },
+      "distance_status": "V183_BROAD_FROZEN"
+    },
+    {
+      "circuit": "Canada",
+      "slug": "canada",
+      "reference_length_m": 4361,
+      "accepted_geometry_length_m": 4357.5,
+      "accepted_geometry_source": "TUMFTM centreline",
+      "length_delta_pct": -0.08,
+      "geometry_decision": "ACCEPTED_FOR_GAMEPLAY",
+      "six_feature_distances": {
+        "strong_braking": 2028.1,
+        "medium_braking": 2081,
+        "fast_corner": 5238.7,
+        "slow_corner": 1897.4,
+        "acceleration_out": 2774.2,
+        "acceleration_relaunch": 3862.1
+      },
+      "distance_status": "V183_BROAD_FROZEN"
+    },
+    {
+      "circuit": "Brésil",
+      "slug": "brazil",
+      "reference_length_m": 4309,
+      "accepted_geometry_length_m": 4304.6,
+      "accepted_geometry_source": "TUMFTM centreline",
+      "length_delta_pct": -0.102,
+      "geometry_decision": "ACCEPTED_FOR_GAMEPLAY",
+      "six_feature_distances": {
+        "strong_braking": 414.1,
+        "medium_braking": 4598,
+        "fast_corner": 3644.2,
+        "slow_corner": 2156.6,
+        "acceleration_out": 2044.1,
+        "acceleration_relaunch": 2177.2
+      },
+      "distance_status": "V183_BROAD_FROZEN"
+    },
+    {
+      "circuit": "Australie",
+      "slug": "australia",
+      "reference_length_m": 5278,
+      "accepted_geometry_length_m": 5298.7,
+      "accepted_geometry_source": "TUMFTM centreline",
+      "length_delta_pct": 0.393,
+      "geometry_decision": "ACCEPTED_FOR_GAMEPLAY",
+      "six_feature_distances": {
+        "strong_braking": 1306.9,
+        "medium_braking": 1845.4,
+        "fast_corner": 6244.8,
+        "slow_corner": 2434.8,
+        "acceleration_out": 2658.3,
+        "acceleration_relaunch": 6880.9
+      },
+      "distance_status": "V183_BROAD_FROZEN"
+    },
+    {
+      "circuit": "Silverstone",
+      "slug": "silverstone",
+      "reference_length_m": 5891,
+      "accepted_geometry_length_m": 5886.8,
+      "accepted_geometry_source": "TUMFTM centreline",
+      "length_delta_pct": -0.071,
+      "geometry_decision": "ACCEPTED_FOR_GAMEPLAY",
+      "six_feature_distances": null,
+      "distance_status": "NOT_AVAILABLE_USE_EXISTING_GAME_BALANCING_DEFAULTS"
+    },
+    {
+      "circuit": "Monza",
+      "slug": "monza",
+      "reference_length_m": 5793,
+      "accepted_geometry_length_m": 5790.2,
+      "accepted_geometry_source": "TUMFTM centreline",
+      "length_delta_pct": -0.048,
+      "geometry_decision": "ACCEPTED_FOR_GAMEPLAY",
+      "six_feature_distances": null,
+      "distance_status": "NOT_AVAILABLE_USE_EXISTING_GAME_BALANCING_DEFAULTS"
+    },
+    {
+      "circuit": "Imola",
+      "slug": "imola",
+      "reference_length_m": 4909,
+      "accepted_geometry_length_m": 4898.2,
+      "accepted_geometry_source": "bacinger GeoJSON",
+      "length_delta_pct": -0.221,
+      "geometry_decision": "ACCEPTED_FOR_GAMEPLAY",
+      "six_feature_distances": null,
+      "distance_status": "NOT_AVAILABLE_USE_EXISTING_GAME_BALANCING_DEFAULTS"
+    },
+    {
+      "circuit": "Espagne",
+      "slug": "barcelona",
+      "reference_length_m": 4655,
+      "accepted_geometry_length_m": 4649.8,
+      "accepted_geometry_source": "TUMFTM centreline",
+      "length_delta_pct": -0.111,
+      "geometry_decision": "ACCEPTED_FOR_GAMEPLAY",
+      "six_feature_distances": {
+        "strong_braking": 1251.3,
+        "medium_braking": 2313.7,
+        "fast_corner": 2443.1,
+        "slow_corner": 3055.1,
+        "acceleration_out": 2732,
+        "acceleration_relaunch": 4899.7
+      },
+      "distance_status": "V183_BROAD_FROZEN"
+    },
+    {
+      "circuit": "Autriche",
+      "slug": "austria",
+      "reference_length_m": 4318,
+      "accepted_geometry_length_m": 4315.4,
+      "accepted_geometry_source": "TUMFTM centreline",
+      "length_delta_pct": -0.059,
+      "geometry_decision": "ACCEPTED_FOR_GAMEPLAY",
+      "six_feature_distances": {
+        "strong_braking": 1288.7,
+        "medium_braking": 2240.3,
+        "fast_corner": 4712.4,
+        "slow_corner": 1852.2,
+        "acceleration_out": 2200.5,
+        "acceleration_relaunch": 4011.1
+      },
+      "distance_status": "V183_BROAD_FROZEN"
+    },
+    {
+      "circuit": "Hockenheim",
+      "slug": "hockenheim",
+      "reference_length_m": 4574,
+      "accepted_geometry_length_m": 4569.2,
+      "accepted_geometry_source": "TUMFTM centreline",
+      "length_delta_pct": -0.105,
+      "geometry_decision": "ACCEPTED_FOR_GAMEPLAY",
+      "six_feature_distances": null,
+      "distance_status": "NOT_AVAILABLE_USE_EXISTING_GAME_BALANCING_DEFAULTS"
+    },
+    {
+      "circuit": "Nürburgring",
+      "slug": "nurburgring",
+      "reference_length_m": 5148,
+      "accepted_geometry_length_m": 5144.1,
+      "accepted_geometry_source": "TUMFTM centreline",
+      "length_delta_pct": -0.076,
+      "geometry_decision": "ACCEPTED_FOR_GAMEPLAY",
+      "six_feature_distances": null,
+      "distance_status": "NOT_AVAILABLE_USE_EXISTING_GAME_BALANCING_DEFAULTS"
+    },
+    {
+      "circuit": "Zandvoort",
+      "slug": "zandvoort",
+      "reference_length_m": 4259,
+      "accepted_geometry_length_m": 4255.4,
+      "accepted_geometry_source": "bacinger GeoJSON",
+      "length_delta_pct": -0.084,
+      "geometry_decision": "ACCEPTED_FOR_GAMEPLAY",
+      "six_feature_distances": null,
+      "distance_status": "NOT_AVAILABLE_USE_EXISTING_GAME_BALANCING_DEFAULTS"
+    },
+    {
+      "circuit": "Japon",
+      "slug": "japan",
+      "reference_length_m": 5807,
+      "accepted_geometry_length_m": 5802.9,
+      "accepted_geometry_source": "TUMFTM centreline",
+      "length_delta_pct": -0.071,
+      "geometry_decision": "ACCEPTED_FOR_GAMEPLAY",
+      "six_feature_distances": {
+        "strong_braking": 891.3,
+        "medium_braking": 3193.5,
+        "fast_corner": 7276.1,
+        "slow_corner": 2399.9,
+        "acceleration_out": 3833.2,
+        "acceleration_relaunch": 4438.7
+      },
+      "distance_status": "V183_BROAD_FROZEN"
+    },
+    {
+      "circuit": "Belgique",
+      "slug": "spa",
+      "reference_length_m": 7004,
+      "accepted_geometry_length_m": 7000.1,
+      "accepted_geometry_source": "TUMFTM centreline",
+      "length_delta_pct": -0.056,
+      "geometry_decision": "ACCEPTED_FOR_GAMEPLAY",
+      "six_feature_distances": null,
+      "distance_status": "NOT_AVAILABLE_USE_EXISTING_GAME_BALANCING_DEFAULTS"
+    },
+    {
+      "circuit": "Bahreïn",
+      "slug": "bahrain",
+      "reference_length_m": 5412,
+      "accepted_geometry_length_m": 5405.7,
+      "accepted_geometry_source": "TUMFTM centreline",
+      "length_delta_pct": -0.116,
+      "geometry_decision": "ACCEPTED_FOR_GAMEPLAY",
+      "six_feature_distances": null,
+      "distance_status": "NOT_AVAILABLE_USE_EXISTING_GAME_BALANCING_DEFAULTS"
+    },
+    {
+      "circuit": "États-Unis",
+      "slug": "austin",
+      "reference_length_m": 5514,
+      "accepted_geometry_length_m": 5507.5,
+      "accepted_geometry_source": "TUMFTM centreline",
+      "length_delta_pct": -0.117,
+      "geometry_decision": "ACCEPTED_FOR_GAMEPLAY",
+      "six_feature_distances": {
+        "strong_braking": 1355.9,
+        "medium_braking": 3578.9,
+        "fast_corner": 2220.3,
+        "slow_corner": 2631.4,
+        "acceleration_out": 4899.5,
+        "acceleration_relaunch": 5647
+      },
+      "distance_status": "V183_BROAD_FROZEN"
+    },
+    {
+      "circuit": "Chine",
+      "slug": "china",
+      "reference_length_m": 5451,
+      "accepted_geometry_length_m": 5445.2,
+      "accepted_geometry_source": "TUMFTM centreline",
+      "length_delta_pct": -0.106,
+      "geometry_decision": "ACCEPTED_FOR_GAMEPLAY",
+      "six_feature_distances": {
+        "strong_braking": 1357.9,
+        "medium_braking": 3963.2,
+        "fast_corner": 1573.7,
+        "slow_corner": 3184.2,
+        "acceleration_out": 5285.8,
+        "acceleration_relaunch": 4190.2
+      },
+      "distance_status": "V183_BROAD_FROZEN"
+    }
+  ]
+}
