@@ -4780,3 +4780,13 @@ Les deux causes sont corrigées sur la tête de branche. Aucun run de validation
 - Tests adaptés : le test du manifeste vérifie le nouveau compteur et le statut météo ; le test HTTP du lancement vérifie le rapport V293/V292 sur les 18 GP.
 - Workflow V86 : PYTHONPATH inclut V292/V293 et les chemins pull_request/push couvrent les deux modules. CI sur la nouvelle tête en attente ; aucun succès annoncé avant la fin.
 - PR #184 reste en brouillon ; aucun merge, aucun déploiement, aucune dépense.
+
+
+### V317 — raccord météo procédurale au lancement standard — 30 décembre 2026
+
+- V264 : les 36 températures air/piste (18 GP × 2) sont désormais classées `launcher_weather_binding`, alimentées par la timeline déterministe V292/V293 et les graines V273. Les valeurs explicitement fournies restent prioritaires. Le manifeste ne compte plus que **18 occurrences non résolues** : les pertes pit lane par GP.
+- V111 : après ouverture du verrou V118, `POST /api/new-game/run-season` appelle désormais `launch_season_v293` (qui délègue à V119), puis renvoie et persiste le rapport météo V293/V292 sur les 18 GP. Les tests HTTP suppriment volontairement les températures synthétiques pour vérifier la génération effective des 18 timelines.
+- Garde-fou : V293 demeure sec uniquement ; le chemin pluvieux V301/V295/V296 est distinct et exige une intensité explicite. Aucun effet de pluie n'est revendiqué par le lancement standard.
+- CI déclenchée sur la tête `76e23608844212675eefd94d334e146208c40bb3` : V86 run `52640585128`, V295/V296 `52640585152`, V284 `52640585179`, V235 `52640585138`, V236 `52640585168`, V290 `52640585158`. Tous sont encore en file d'attente au dernier contrôle ; aucune validation n'est annoncée.
+- Commits de production : V264 manifeste `73349a5e`, test V264 `b571db81`, V111 `cd1670bf`, test HTTP `7d5b8fd0`, workflow `76e23608`. Suivis/PR mis à jour sur la même branche.
+- PR #184 reste en brouillon. Aucun merge, aucun déploiement, aucune dépense. Les données sportives gelées restent inchangées.
