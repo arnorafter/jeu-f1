@@ -14,6 +14,7 @@ on:
       - "V312/**"
       - "V313/**"
       - "V314/**"
+      - "V315/**"
       - ".github/workflows/v306-six-feature-data.yml"
   workflow_dispatch:
 permissions:
@@ -44,3 +45,5 @@ jobs:
         run: python -m unittest V313/test_v177_v178_v183_source_reconciliation_v313.py -v
       - name: Validate V314 method contract comparison
         run: python -m unittest V314/test_method_contract_comparison_v314.py -v
+      - name: Validate V315 V183 replay pipeline audit
+        run: python -m unittest V315/test_v183_replay_pipeline_audit_v315.py -v
