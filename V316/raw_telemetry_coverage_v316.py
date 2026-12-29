@@ -39,11 +39,17 @@ def _series(rows: list[dict]) -> dict:
         "median_gap_s":round(median(positive),6) if positive else 0.0,
     }
 
+def _valid_times(rows: list[dict]) -> list[float]:
+    values=[]
+    for row in rows:
+        try: values.append(_timestamp(row["date"]))
+        except (KeyError,TypeError,ValueError): pass
+    return values
+
 def audit_lap(car_rows: list[dict], gps_rows: list[dict], member: str) -> dict:
     car=_series(car_rows);gps=_series(gps_rows)
-    if car["valid_count"] and gps["valid_count"]:
-        car_times=[_timestamp(r["date"]) for r in car_rows if r.get("date")]
-        gps_times=[_timestamp(r["date"]) for r in gps_rows if r.get("date")]
+    car_times=_valid_times(car_rows);gps_times=_valid_times(gps_rows)
+    if car_times and gps_times:
         g0,g1=min(gps_times),max(gps_times)
         outside=sum(t<g0 or t>g1 for t in car_times)
         overlap=max(0.0,min(car["end"],gps["end"])-max(car["start"],gps["start"]))
