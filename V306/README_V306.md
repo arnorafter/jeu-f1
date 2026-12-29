@@ -73,3 +73,8 @@ V310 test correction: the GP-key assertion now checks the unique 18-GP mapping d
 ### V311 — réconciliation V177 / V178 / V183
 
 V311 formalise le contrat large V178 pour comparer les six caractéristiques et conserve les sorties V177/V178/V183 comme données historiques distinctes. Sur Canada, Japon et Autriche, 18 comparaisons V178↔V183 broad sont enregistrées avec delta en mètres et statut. Les écarts restent visibles ; V183 n'est pas promu tant que les volumes ne sont pas reproduits par replay des intervalles bruts. Le seuil de freinage 22,222222 m/s², les coefficients V4 et les notes pilotes ne changent pas. Voir `V311/README_V311.md`.
+
+
+### V312 — diagnostic numérique V178 / V183
+
+V312 compare exactement les 18 cellules des trois GP communs. Découverte : dans V183, les 12 cellules freinage/virages sont identiques entre strict et broad ; seules les six cellules d'accélération changent. Pourtant, V178 et V183 broad divergent aussi sur freinage et virages. Les seuils d'accélération ne suffisent donc pas à expliquer l'écart global. Le générateur V178 d'origine n'est pas conservé dans l'arborescence : seul son JSON de résultats et son validateur sont présents. Aucun résultat n'est promu et aucun paramètre du jeu n'est modifié. Détails : `V312/README_V312.md`.
