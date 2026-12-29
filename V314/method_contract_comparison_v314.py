@@ -44,7 +44,7 @@ V183 = {
     "relaunch_radius_m": (80.0, 250.0),
     "relaunch_distance_m": 120.0,
     "relaunch_throttle_rule": "mean throttle >=95%",
-    "scope_circuits": ("Australia", "Autriche", "Espagne", "Brazil", "Canada", "Chine", "Japon", "Mexico", "États-Unis"),
+    "scope_circuits": ("Australia", "Austria", "Spain", "Brazil", "Canada", "China", "Japan", "Mexico", "USA"),
     "allocation": "braking > corner > acceleration; split intervals by centreline distance",
 }
 
@@ -89,7 +89,7 @@ def validate_method_contracts_v314():
         raise ValueError("V178/V183 broad acceleration method mismatch")
     if not r["v183_adds_brake_active_share_gate"]:
         raise ValueError("V183 brake-active gate missing")
-    if r["common_circuits"] != ("Canada", "Japon", "Autriche"):
+    if r["common_circuits"] != ("Canada", "Japan", "Austria"):
         raise ValueError("Unexpected overlap between retained V178 and V183 scopes")
     if r["numerical_root_cause_established"] or r["promotion_allowed"]:
         raise ValueError("V314 must remain diagnostic only")
