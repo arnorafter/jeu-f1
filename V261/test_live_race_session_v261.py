@@ -123,6 +123,32 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
         self.assertFalse(answer["hidden_optima_accessed"])
         self.wait_for_finish(sid)
 
+    def test_live_gp_binds_explicit_eight_parameter_setups_through_v253(self):
+        from V116.f1_simplified_engine_inputs_v116 import load_driver_profiles_v116
+        payload = synthetic_complete_input()
+        profiles = load_driver_profiles_v116()
+        setups = {
+            profile.driver: {
+                "front_wing": 50, "rear_wing": 50, "ride_height": 50,
+                "engine_race_mode": 50, "engine_qualifying_mode": 50,
+                "suspension": 50, "brake_balance": 50, "differential": 50,
+            }
+            for profile in profiles
+        }
+        plan = live_session._build_gp_plan_v261(
+            {**payload, "selected_setups_by_driver": setups}, "Abu Dhabi"
+        )
+        self.assertTrue(plan.config.require_setup_penalty)
+        self.assertEqual(len(plan.cars), 18)
+        self.assertTrue(all(car.setup_penalty_seconds_per_lap >= 0 for car in plan.cars))
+
+    def test_live_gp_rejects_incomplete_explicit_setup_map(self):
+        payload = synthetic_complete_input()
+        with self.assertRaisesRegex(ValueError, "18 drivers"):
+            live_session._build_gp_plan_v261(
+                {**payload, "selected_setups_by_driver": {}}, "Abu Dhabi"
+            )
+
     def test_rejects_unknown_session_and_invalid_command(self):
         with self.assertRaises(KeyError):
             get_live_race_v261("missing")
