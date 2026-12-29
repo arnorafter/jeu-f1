@@ -12,8 +12,7 @@ class TestSixFeatureCrosswalkV310(unittest.TestCase):
         self.assertEqual(len(SIX_FEATURE_CROSSWALK_V310), 18)
         self.assertEqual({r["gp"] for r in SIX_FEATURE_CROSSWALK_V310},
                          {r["gp"] for r in CIRCUIT_DEMAND_V307})
-        self.assertEqual({r["geometry_source_gp"] for r in SIX_FEATURE_CROSSWALK_V310},
-                         {r["geometry_source_gp"] for r in SIX_FEATURE_CROSSWALK_V310})
+        self.assertEqual(len({r["gp"] for r in SIX_FEATURE_CROSSWALK_V310}), 18)
 
     def test_six_geometry_candidate_fields_per_gp(self):
         for row in SIX_FEATURE_CROSSWALK_V310:
