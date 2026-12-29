@@ -1,0 +1,784 @@
+{
+  "version": "V327",
+  "source_inventory": "V325/recovered_inventory_v325.json",
+  "year": 2024,
+  "session_name": "Qualifying",
+  "selection_rule": "six fastest valid laps, one best lap per driver; telemetry fetched per driver and lap time window",
+  "summary": {
+    "circuits": 12,
+    "selected_laps": 72,
+    "car_data_samples": 21701,
+    "location_samples": 22087
+  },
+  "governance": "Lap-level source traceability only. Does not promote any auxiliary telemetry to V183 measured distances. V183 broad remains authoritative for accepted circuits only.",
+  "circuits": [
+    {
+      "circuit": "Abu Dhabi",
+      "slug": "abu_dhabi",
+      "session_key": 9658,
+      "date_start": "2024-12-07T14:00:00+00:00",
+      "meeting_name": null,
+      "location": "Yas Island",
+      "selected_laps": [
+        {
+          "driver_number_2024_sample": 4,
+          "lap_number": 15,
+          "lap_duration_s": 82.595,
+          "date_start": "2024-12-07T15:01:59.489000+00:00",
+          "date_end_derived": "2024-12-07T15:03:22.084000+00:00",
+          "car_data_samples": 321,
+          "location_samples": 323
+        },
+        {
+          "driver_number_2024_sample": 81,
+          "lap_number": 15,
+          "lap_duration_s": 82.804,
+          "date_start": "2024-12-07T15:01:27.313000+00:00",
+          "date_end_derived": "2024-12-07T15:02:50.117000+00:00",
+          "car_data_samples": 317,
+          "location_samples": 327
+        },
+        {
+          "driver_number_2024_sample": 55,
+          "lap_number": 15,
+          "lap_duration_s": 82.824,
+          "date_start": "2024-12-07T15:01:53.091000+00:00",
+          "date_end_derived": "2024-12-07T15:03:15.915000+00:00",
+          "car_data_samples": 321,
+          "location_samples": 323
+        },
+        {
+          "driver_number_2024_sample": 27,
+          "lap_number": 16,
+          "lap_duration_s": 82.886,
+          "date_start": "2024-12-07T15:01:03.551000+00:00",
+          "date_end_derived": "2024-12-07T15:02:26.437000+00:00",
+          "car_data_samples": 315,
+          "location_samples": 323
+        },
+        {
+          "driver_number_2024_sample": 1,
+          "lap_number": 11,
+          "lap_duration_s": 82.945,
+          "date_start": "2024-12-07T14:53:27.033000+00:00",
+          "date_end_derived": "2024-12-07T14:54:49.978000+00:00",
+          "car_data_samples": 321,
+          "location_samples": 331
+        },
+        {
+          "driver_number_2024_sample": 16,
+          "lap_number": 11,
+          "lap_duration_s": 82.98,
+          "date_start": "2024-12-07T14:42:03.398000+00:00",
+          "date_end_derived": "2024-12-07T14:43:26.378000+00:00",
+          "car_data_samples": 311,
+          "location_samples": 329
+        }
+      ]
+    },
+    {
+      "circuit": "Mexico",
+      "slug": "mexico",
+      "session_key": 9621,
+      "date_start": "2024-10-26T21:00:00+00:00",
+      "meeting_name": null,
+      "location": "Mexico City",
+      "selected_laps": [
+        {
+          "driver_number_2024_sample": 55,
+          "lap_number": 20,
+          "lap_duration_s": 75.946,
+          "date_start": "2024-10-26T22:03:53.895000+00:00",
+          "date_end_derived": "2024-10-26T22:05:09.841000+00:00",
+          "car_data_samples": 291,
+          "location_samples": 293
+        },
+        {
+          "driver_number_2024_sample": 1,
+          "lap_number": 17,
+          "lap_duration_s": 76.171,
+          "date_start": "2024-10-26T22:04:05.322000+00:00",
+          "date_end_derived": "2024-10-26T22:05:21.493000+00:00",
+          "car_data_samples": 290,
+          "location_samples": 292
+        },
+        {
+          "driver_number_2024_sample": 4,
+          "lap_number": 14,
+          "lap_duration_s": 76.26,
+          "date_start": "2024-10-26T22:04:19.321000+00:00",
+          "date_end_derived": "2024-10-26T22:05:35.581000+00:00",
+          "car_data_samples": 286,
+          "location_samples": 289
+        },
+        {
+          "driver_number_2024_sample": 16,
+          "lap_number": 20,
+          "lap_duration_s": 76.265,
+          "date_start": "2024-10-26T22:03:46.599000+00:00",
+          "date_end_derived": "2024-10-26T22:05:02.864000+00:00",
+          "car_data_samples": 293,
+          "location_samples": 291
+        },
+        {
+          "driver_number_2024_sample": 63,
+          "lap_number": 18,
+          "lap_duration_s": 76.356,
+          "date_start": "2024-10-26T22:04:41.766000+00:00",
+          "date_end_derived": "2024-10-26T22:05:58.122000+00:00",
+          "car_data_samples": 293,
+          "location_samples": 289
+        },
+        {
+          "driver_number_2024_sample": 44,
+          "lap_number": 15,
+          "lap_duration_s": 76.651,
+          "date_start": "2024-10-26T21:56:43.012000+00:00",
+          "date_end_derived": "2024-10-26T21:57:59.663000+00:00",
+          "car_data_samples": 292,
+          "location_samples": 292
+        }
+      ]
+    },
+    {
+      "circuit": "Canada",
+      "slug": "canada",
+      "session_key": 9527,
+      "date_start": "2024-06-08T20:00:00+00:00",
+      "meeting_name": null,
+      "location": "Montréal",
+      "selected_laps": [
+        {
+          "driver_number_2024_sample": 63,
+          "lap_number": 19,
+          "lap_duration_s": 71.742,
+          "date_start": "2024-06-08T20:38:33.680000+00:00",
+          "date_end_derived": "2024-06-08T20:39:45.422000+00:00",
+          "car_data_samples": 277,
+          "location_samples": 276
+        },
+        {
+          "driver_number_2024_sample": 44,
+          "lap_number": 19,
+          "lap_duration_s": 71.979,
+          "date_start": "2024-06-08T20:38:18.792000+00:00",
+          "date_end_derived": "2024-06-08T20:39:30.771000+00:00",
+          "car_data_samples": 278,
+          "location_samples": 274
+        },
+        {
+          "driver_number_2024_sample": 1,
+          "lap_number": 26,
+          "lap_duration_s": 72,
+          "date_start": "2024-06-08T20:59:14.105000+00:00",
+          "date_end_derived": "2024-06-08T21:00:26.105000+00:00",
+          "car_data_samples": 273,
+          "location_samples": 286
+        },
+        {
+          "driver_number_2024_sample": 4,
+          "lap_number": 22,
+          "lap_duration_s": 72.021,
+          "date_start": "2024-06-08T20:56:11.987000+00:00",
+          "date_end_derived": "2024-06-08T20:57:24.008000+00:00",
+          "car_data_samples": 267,
+          "location_samples": 280
+        },
+        {
+          "driver_number_2024_sample": 81,
+          "lap_number": 26,
+          "lap_duration_s": 72.103,
+          "date_start": "2024-06-08T20:55:27.249000+00:00",
+          "date_end_derived": "2024-06-08T20:56:39.352000+00:00",
+          "car_data_samples": 273,
+          "location_samples": 279
+        },
+        {
+          "driver_number_2024_sample": 3,
+          "lap_number": 24,
+          "lap_duration_s": 72.178,
+          "date_start": "2024-06-08T20:58:26.932000+00:00",
+          "date_end_derived": "2024-06-08T20:59:39.110000+00:00",
+          "car_data_samples": 274,
+          "location_samples": 280
+        }
+      ]
+    },
+    {
+      "circuit": "Brazil",
+      "slug": "brazil",
+      "session_key": 9627,
+      "date_start": "2024-11-03T10:30:00+00:00",
+      "meeting_name": null,
+      "location": "São Paulo",
+      "selected_laps": [
+        {
+          "driver_number_2024_sample": 4,
+          "lap_number": 32,
+          "lap_duration_s": 83.405,
+          "date_start": "2024-11-03T12:11:07.329000+00:00",
+          "date_end_derived": "2024-11-03T12:12:30.734000+00:00",
+          "car_data_samples": 324,
+          "location_samples": 307
+        },
+        {
+          "driver_number_2024_sample": 63,
+          "lap_number": 28,
+          "lap_duration_s": 83.578,
+          "date_start": "2024-11-03T12:11:21.752000+00:00",
+          "date_end_derived": "2024-11-03T12:12:45.330000+00:00",
+          "car_data_samples": 326,
+          "location_samples": 310
+        },
+        {
+          "driver_number_2024_sample": 22,
+          "lap_number": 29,
+          "lap_duration_s": 84.111,
+          "date_start": "2024-11-03T12:10:46.935000+00:00",
+          "date_end_derived": "2024-11-03T12:12:11.046000+00:00",
+          "car_data_samples": 322,
+          "location_samples": 312
+        },
+        {
+          "driver_number_2024_sample": 31,
+          "lap_number": 30,
+          "lap_duration_s": 84.475,
+          "date_start": "2024-11-03T12:10:55.960000+00:00",
+          "date_end_derived": "2024-11-03T12:12:20.435000+00:00",
+          "car_data_samples": 325,
+          "location_samples": 310
+        },
+        {
+          "driver_number_2024_sample": 30,
+          "lap_number": 29,
+          "lap_duration_s": 84.484,
+          "date_start": "2024-11-03T12:10:36.259000+00:00",
+          "date_end_derived": "2024-11-03T12:12:00.743000+00:00",
+          "car_data_samples": 318,
+          "location_samples": 308
+        },
+        {
+          "driver_number_2024_sample": 16,
+          "lap_number": 28,
+          "lap_duration_s": 84.525,
+          "date_start": "2024-11-03T12:11:25.908000+00:00",
+          "date_end_derived": "2024-11-03T12:12:50.433000+00:00",
+          "car_data_samples": 329,
+          "location_samples": 314
+        }
+      ]
+    },
+    {
+      "circuit": "Australia",
+      "slug": "australia",
+      "session_key": 9484,
+      "date_start": "2024-03-23T05:00:00+00:00",
+      "meeting_name": null,
+      "location": "Melbourne",
+      "selected_laps": [
+        {
+          "driver_number_2024_sample": 1,
+          "lap_number": 20,
+          "lap_duration_s": 75.915,
+          "date_start": "2024-03-23T05:58:15.936000+00:00",
+          "date_end_derived": "2024-03-23T05:59:31.851000+00:00",
+          "car_data_samples": 284,
+          "location_samples": 302
+        },
+        {
+          "driver_number_2024_sample": 55,
+          "lap_number": 17,
+          "lap_duration_s": 76.185,
+          "date_start": "2024-03-23T05:58:28.514000+00:00",
+          "date_end_derived": "2024-03-23T05:59:44.699000+00:00",
+          "car_data_samples": 289,
+          "location_samples": 304
+        },
+        {
+          "driver_number_2024_sample": 11,
+          "lap_number": 21,
+          "lap_duration_s": 76.274,
+          "date_start": "2024-03-23T05:58:22.744000+00:00",
+          "date_end_derived": "2024-03-23T05:59:39.018000+00:00",
+          "car_data_samples": 287,
+          "location_samples": 303
+        },
+        {
+          "driver_number_2024_sample": 16,
+          "lap_number": 14,
+          "lap_duration_s": 76.304,
+          "date_start": "2024-03-23T05:39:01.823000+00:00",
+          "date_end_derived": "2024-03-23T05:40:18.127000+00:00",
+          "car_data_samples": 287,
+          "location_samples": 290
+        },
+        {
+          "driver_number_2024_sample": 4,
+          "lap_number": 18,
+          "lap_duration_s": 76.315,
+          "date_start": "2024-03-23T05:58:43.932000+00:00",
+          "date_end_derived": "2024-03-23T06:00:00.247000+00:00",
+          "car_data_samples": 295,
+          "location_samples": 303
+        },
+        {
+          "driver_number_2024_sample": 81,
+          "lap_number": 17,
+          "lap_duration_s": 76.572,
+          "date_start": "2024-03-23T05:58:36.209000+00:00",
+          "date_end_derived": "2024-03-23T05:59:52.781000+00:00",
+          "car_data_samples": 293,
+          "location_samples": 307
+        }
+      ]
+    },
+    {
+      "circuit": "Imola",
+      "slug": "imola",
+      "session_key": 9511,
+      "date_start": "2024-05-18T14:00:00+00:00",
+      "meeting_name": null,
+      "location": "Imola",
+      "selected_laps": [
+        {
+          "driver_number_2024_sample": 1,
+          "lap_number": 17,
+          "lap_duration_s": 74.746,
+          "date_start": "2024-05-18T14:59:12.601000+00:00",
+          "date_end_derived": "2024-05-18T15:00:27.347000+00:00",
+          "car_data_samples": 278,
+          "location_samples": 293
+        },
+        {
+          "driver_number_2024_sample": 81,
+          "lap_number": 14,
+          "lap_duration_s": 74.82,
+          "date_start": "2024-05-18T14:59:35.613000+00:00",
+          "date_end_derived": "2024-05-18T15:00:50.433000+00:00",
+          "car_data_samples": 274,
+          "location_samples": 295
+        },
+        {
+          "driver_number_2024_sample": 4,
+          "lap_number": 18,
+          "lap_duration_s": 74.837,
+          "date_start": "2024-05-18T14:59:20.229000+00:00",
+          "date_end_derived": "2024-05-18T15:00:35.066000+00:00",
+          "car_data_samples": 280,
+          "location_samples": 293
+        },
+        {
+          "driver_number_2024_sample": 16,
+          "lap_number": 20,
+          "lap_duration_s": 74.97,
+          "date_start": "2024-05-18T14:58:31.386000+00:00",
+          "date_end_derived": "2024-05-18T14:59:46.356000+00:00",
+          "car_data_samples": 298,
+          "location_samples": 305
+        },
+        {
+          "driver_number_2024_sample": 55,
+          "lap_number": 19,
+          "lap_duration_s": 75.233,
+          "date_start": "2024-05-18T14:58:24.587000+00:00",
+          "date_end_derived": "2024-05-18T14:59:39.820000+00:00",
+          "car_data_samples": 296,
+          "location_samples": 300
+        },
+        {
+          "driver_number_2024_sample": 63,
+          "lap_number": 17,
+          "lap_duration_s": 75.234,
+          "date_start": "2024-05-18T14:58:46.049000+00:00",
+          "date_end_derived": "2024-05-18T15:00:01.283000+00:00",
+          "car_data_samples": 290,
+          "location_samples": 300
+        }
+      ]
+    },
+    {
+      "circuit": "Barcelona",
+      "slug": "barcelona",
+      "session_key": 9535,
+      "date_start": "2024-06-22T14:00:00+00:00",
+      "meeting_name": null,
+      "location": "Barcelona",
+      "selected_laps": [
+        {
+          "driver_number_2024_sample": 4,
+          "lap_number": 11,
+          "lap_duration_s": 71.383,
+          "date_start": "2024-06-22T14:59:40.646000+00:00",
+          "date_end_derived": "2024-06-22T15:00:52.029000+00:00",
+          "car_data_samples": 271,
+          "location_samples": 277
+        },
+        {
+          "driver_number_2024_sample": 1,
+          "lap_number": 11,
+          "lap_duration_s": 71.403,
+          "date_start": "2024-06-22T14:59:13.760000+00:00",
+          "date_end_derived": "2024-06-22T15:00:25.163000+00:00",
+          "car_data_samples": 268,
+          "location_samples": 280
+        },
+        {
+          "driver_number_2024_sample": 44,
+          "lap_number": 17,
+          "lap_duration_s": 71.701,
+          "date_start": "2024-06-22T14:59:48.650000+00:00",
+          "date_end_derived": "2024-06-22T15:01:00.351000+00:00",
+          "car_data_samples": 274,
+          "location_samples": 279
+        },
+        {
+          "driver_number_2024_sample": 63,
+          "lap_number": 15,
+          "lap_duration_s": 71.703,
+          "date_start": "2024-06-22T14:59:51.668000+00:00",
+          "date_end_derived": "2024-06-22T15:01:03.371000+00:00",
+          "car_data_samples": 278,
+          "location_samples": 281
+        },
+        {
+          "driver_number_2024_sample": 16,
+          "lap_number": 11,
+          "lap_duration_s": 71.731,
+          "date_start": "2024-06-22T14:58:53.151000+00:00",
+          "date_end_derived": "2024-06-22T15:00:04.882000+00:00",
+          "car_data_samples": 270,
+          "location_samples": 273
+        },
+        {
+          "driver_number_2024_sample": 55,
+          "lap_number": 11,
+          "lap_duration_s": 71.736,
+          "date_start": "2024-06-22T14:58:45.565000+00:00",
+          "date_end_derived": "2024-06-22T14:59:57.301000+00:00",
+          "car_data_samples": 268,
+          "location_samples": 275
+        }
+      ]
+    },
+    {
+      "circuit": "Austria",
+      "slug": "austria",
+      "session_key": 9541,
+      "date_start": "2024-06-29T14:00:00+00:00",
+      "meeting_name": null,
+      "location": "Spielberg",
+      "selected_laps": [
+        {
+          "driver_number_2024_sample": 1,
+          "lap_number": 17,
+          "lap_duration_s": 64.314,
+          "date_start": "2024-06-29T14:58:29.286000+00:00",
+          "date_end_derived": "2024-06-29T14:59:33.600000+00:00",
+          "car_data_samples": 240,
+          "location_samples": 255
+        },
+        {
+          "driver_number_2024_sample": 4,
+          "lap_number": 19,
+          "lap_duration_s": 64.718,
+          "date_start": "2024-06-29T14:59:13.272000+00:00",
+          "date_end_derived": "2024-06-29T15:00:17.990000+00:00",
+          "car_data_samples": 249,
+          "location_samples": 253
+        },
+        {
+          "driver_number_2024_sample": 81,
+          "lap_number": 16,
+          "lap_duration_s": 64.786,
+          "date_start": "2024-06-29T14:58:49.278000+00:00",
+          "date_end_derived": "2024-06-29T14:59:54.064000+00:00",
+          "car_data_samples": 247,
+          "location_samples": 254
+        },
+        {
+          "driver_number_2024_sample": 63,
+          "lap_number": 17,
+          "lap_duration_s": 64.84,
+          "date_start": "2024-06-29T14:59:57.049000+00:00",
+          "date_end_derived": "2024-06-29T15:01:01.889000+00:00",
+          "car_data_samples": 255,
+          "location_samples": 256
+        },
+        {
+          "driver_number_2024_sample": 55,
+          "lap_number": 17,
+          "lap_duration_s": 64.851,
+          "date_start": "2024-06-29T14:58:54.385000+00:00",
+          "date_end_derived": "2024-06-29T14:59:59.236000+00:00",
+          "car_data_samples": 249,
+          "location_samples": 254
+        },
+        {
+          "driver_number_2024_sample": 44,
+          "lap_number": 17,
+          "lap_duration_s": 64.903,
+          "date_start": "2024-06-29T14:59:45.104000+00:00",
+          "date_end_derived": "2024-06-29T15:00:50.007000+00:00",
+          "car_data_samples": 254,
+          "location_samples": 253
+        }
+      ]
+    },
+    {
+      "circuit": "Zandvoort",
+      "slug": "zandvoort",
+      "session_key": 9578,
+      "date_start": "2024-08-24T13:00:00+00:00",
+      "meeting_name": null,
+      "location": "Zandvoort",
+      "selected_laps": [
+        {
+          "driver_number_2024_sample": 4,
+          "lap_number": 13,
+          "lap_duration_s": 69.673,
+          "date_start": "2024-08-24T13:58:11.451000+00:00",
+          "date_end_derived": "2024-08-24T13:59:21.124000+00:00",
+          "car_data_samples": 257,
+          "location_samples": 273
+        },
+        {
+          "driver_number_2024_sample": 1,
+          "lap_number": 13,
+          "lap_duration_s": 70.029,
+          "date_start": "2024-08-24T13:58:03.385000+00:00",
+          "date_end_derived": "2024-08-24T13:59:13.414000+00:00",
+          "car_data_samples": 263,
+          "location_samples": 270
+        },
+        {
+          "driver_number_2024_sample": 81,
+          "lap_number": 15,
+          "lap_duration_s": 70.172,
+          "date_start": "2024-08-24T13:59:01.341000+00:00",
+          "date_end_derived": "2024-08-24T14:00:11.513000+00:00",
+          "car_data_samples": 261,
+          "location_samples": 279
+        },
+        {
+          "driver_number_2024_sample": 63,
+          "lap_number": 17,
+          "lap_duration_s": 70.244,
+          "date_start": "2024-08-24T13:59:18.054000+00:00",
+          "date_end_derived": "2024-08-24T14:00:28.298000+00:00",
+          "car_data_samples": 265,
+          "location_samples": 276
+        },
+        {
+          "driver_number_2024_sample": 11,
+          "lap_number": 16,
+          "lap_duration_s": 70.416,
+          "date_start": "2024-08-24T13:58:19.834000+00:00",
+          "date_end_derived": "2024-08-24T13:59:30.250000+00:00",
+          "car_data_samples": 256,
+          "location_samples": 281
+        },
+        {
+          "driver_number_2024_sample": 16,
+          "lap_number": 23,
+          "lap_duration_s": 70.582,
+          "date_start": "2024-08-24T13:58:43.689000+00:00",
+          "date_end_derived": "2024-08-24T13:59:54.271000+00:00",
+          "car_data_samples": 261,
+          "location_samples": 283
+        }
+      ]
+    },
+    {
+      "circuit": "Japan",
+      "slug": "japan",
+      "session_key": 9492,
+      "date_start": "2024-04-06T06:00:00+00:00",
+      "meeting_name": null,
+      "location": "Suzuka",
+      "selected_laps": [
+        {
+          "driver_number_2024_sample": 1,
+          "lap_number": 11,
+          "lap_duration_s": 88.197,
+          "date_start": "2024-04-06T06:58:14.889000+00:00",
+          "date_end_derived": "2024-04-06T06:59:43.086000+00:00",
+          "car_data_samples": 344,
+          "location_samples": 341
+        },
+        {
+          "driver_number_2024_sample": 11,
+          "lap_number": 11,
+          "lap_duration_s": 88.263,
+          "date_start": "2024-04-06T06:58:03.188000+00:00",
+          "date_end_derived": "2024-04-06T06:59:31.451000+00:00",
+          "car_data_samples": 346,
+          "location_samples": 345
+        },
+        {
+          "driver_number_2024_sample": 4,
+          "lap_number": 9,
+          "lap_duration_s": 88.489,
+          "date_start": "2024-04-06T06:51:10.055000+00:00",
+          "date_end_derived": "2024-04-06T06:52:38.544000+00:00",
+          "car_data_samples": 339,
+          "location_samples": 351
+        },
+        {
+          "driver_number_2024_sample": 55,
+          "lap_number": 8,
+          "lap_duration_s": 88.682,
+          "date_start": "2024-04-06T06:50:53.087000+00:00",
+          "date_end_derived": "2024-04-06T06:52:21.769000+00:00",
+          "car_data_samples": 344,
+          "location_samples": 348
+        },
+        {
+          "driver_number_2024_sample": 14,
+          "lap_number": 11,
+          "lap_duration_s": 88.686,
+          "date_start": "2024-04-06T06:58:51.421000+00:00",
+          "date_end_derived": "2024-04-06T07:00:20.107000+00:00",
+          "car_data_samples": 339,
+          "location_samples": 346
+        },
+        {
+          "driver_number_2024_sample": 81,
+          "lap_number": 8,
+          "lap_duration_s": 88.76,
+          "date_start": "2024-04-06T06:51:02.211000+00:00",
+          "date_end_derived": "2024-04-06T06:52:30.971000+00:00",
+          "car_data_samples": 345,
+          "location_samples": 354
+        }
+      ]
+    },
+    {
+      "circuit": "Austin",
+      "slug": "austin",
+      "session_key": 9608,
+      "date_start": "2024-10-19T22:00:00+00:00",
+      "meeting_name": null,
+      "location": "Austin",
+      "selected_laps": [
+        {
+          "driver_number_2024_sample": 4,
+          "lap_number": 13,
+          "lap_duration_s": 92.33,
+          "date_start": "2024-10-19T22:50:33.037000+00:00",
+          "date_end_derived": "2024-10-19T22:52:05.367000+00:00",
+          "car_data_samples": 345,
+          "location_samples": 363
+        },
+        {
+          "driver_number_2024_sample": 1,
+          "lap_number": 14,
+          "lap_duration_s": 92.361,
+          "date_start": "2024-10-19T22:51:29.131000+00:00",
+          "date_end_derived": "2024-10-19T22:53:01.492000+00:00",
+          "car_data_samples": 353,
+          "location_samples": 358
+        },
+        {
+          "driver_number_2024_sample": 55,
+          "lap_number": 16,
+          "lap_duration_s": 92.652,
+          "date_start": "2024-10-19T22:50:50.302000+00:00",
+          "date_end_derived": "2024-10-19T22:52:22.954000+00:00",
+          "car_data_samples": 343,
+          "location_samples": 359
+        },
+        {
+          "driver_number_2024_sample": 16,
+          "lap_number": 17,
+          "lap_duration_s": 92.74,
+          "date_start": "2024-10-19T22:50:59.114000+00:00",
+          "date_end_derived": "2024-10-19T22:52:31.854000+00:00",
+          "car_data_samples": 346,
+          "location_samples": 357
+        },
+        {
+          "driver_number_2024_sample": 81,
+          "lap_number": 16,
+          "lap_duration_s": 92.95,
+          "date_start": "2024-10-19T22:50:41.964000+00:00",
+          "date_end_derived": "2024-10-19T22:52:14.914000+00:00",
+          "car_data_samples": 347,
+          "location_samples": 363
+        },
+        {
+          "driver_number_2024_sample": 63,
+          "lap_number": 12,
+          "lap_duration_s": 92.974,
+          "date_start": "2024-10-19T22:50:23.943000+00:00",
+          "date_end_derived": "2024-10-19T22:51:56.917000+00:00",
+          "car_data_samples": 350,
+          "location_samples": 364
+        }
+      ]
+    },
+    {
+      "circuit": "China",
+      "slug": "china",
+      "session_key": 9664,
+      "date_start": "2024-04-20T07:00:00+00:00",
+      "meeting_name": null,
+      "location": "Shanghai",
+      "selected_laps": [
+        {
+          "driver_number_2024_sample": 1,
+          "lap_number": 17,
+          "lap_duration_s": 93.66,
+          "date_start": "2024-04-20T08:11:08.885000+00:00",
+          "date_end_derived": "2024-04-20T08:12:42.545000+00:00",
+          "car_data_samples": 363,
+          "location_samples": 360
+        },
+        {
+          "driver_number_2024_sample": 11,
+          "lap_number": 18,
+          "lap_duration_s": 93.982,
+          "date_start": "2024-04-20T08:11:33.959000+00:00",
+          "date_end_derived": "2024-04-20T08:13:07.941000+00:00",
+          "car_data_samples": 360,
+          "location_samples": 359
+        },
+        {
+          "driver_number_2024_sample": 14,
+          "lap_number": 14,
+          "lap_duration_s": 94.148,
+          "date_start": "2024-04-20T08:11:26.504000+00:00",
+          "date_end_derived": "2024-04-20T08:13:00.652000+00:00",
+          "car_data_samples": 361,
+          "location_samples": 359
+        },
+        {
+          "driver_number_2024_sample": 4,
+          "lap_number": 14,
+          "lap_duration_s": 94.165,
+          "date_start": "2024-04-20T08:10:58.109000+00:00",
+          "date_end_derived": "2024-04-20T08:12:32.274000+00:00",
+          "car_data_samples": 368,
+          "location_samples": 361
+        },
+        {
+          "driver_number_2024_sample": 81,
+          "lap_number": 15,
+          "lap_duration_s": 94.273,
+          "date_start": "2024-04-20T08:10:44.372000+00:00",
+          "date_end_derived": "2024-04-20T08:12:18.645000+00:00",
+          "car_data_samples": 367,
+          "location_samples": 357
+        },
+        {
+          "driver_number_2024_sample": 16,
+          "lap_number": 19,
+          "lap_duration_s": 94.289,
+          "date_start": "2024-04-20T08:10:36.131000+00:00",
+          "date_end_derived": "2024-04-20T08:12:10.420000+00:00",
+          "car_data_samples": 367,
+          "location_samples": 357
+        }
+      ]
+    }
+  ]
+}
