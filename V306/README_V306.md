@@ -49,3 +49,10 @@ La méthode source définit frein actif par `brake > 0`, avec filtrage vitesse/r
 Source : classeur `Referentiel_complet_categorisation_portions_18_circuits_F1.xlsx`, onglet « Toutes les portions », croisé avec « Vue d'ensemble » et « Légende catégories ». V308 reprend les nombres de portions classées par catégorie dominante pour chacun des 18 GP du championnat. Monaco historique (optionnel) est exclu.
 
 **Limite importante :** ces comptes sont des nombres de portions, pas des distances, durées, rayons ou vitesses mesurés. Les catégories restent « Qualitatif – à mesurer » dans le référentiel. V308 constitue donc une cartographie descriptive et un contrôle de couverture, pas une exposition physique pondérée. Elle ne modifie ni les coefficients V4, ni les notes pilotes, ni les chronos officiels. Les tests V308 sont intégrés au workflow CI.
+
+
+### V309 — rapprochement des sources pour les 18 GP
+
+V309 relie les 18 entrées empiriques V307 aux 18 fiches de portions qualitatives V308 par une correspondance univoque des noms de GP. Le résultat conserve dans chaque ligne la classe de télémétrie, les champs réellement présents, et les comptes catégoriels de portions. Les valeurs absentes restent nulles ; les portions qualitatives ne sont jamais converties en distances, durées ou secondes par point.
+
+Le contrôle V309 vérifie la couverture exacte des 18 GP, l'absence de doublons dans le rapprochement et la non-imputation des champs manquants pour les GP géométriques seuls et les données agrégées. Il constitue un socle de traçabilité unifié, pas encore le calcul chronométrique pilote×GP. Les notes pilotes et coefficients V4 restent inchangés.
