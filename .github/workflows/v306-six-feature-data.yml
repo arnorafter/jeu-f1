@@ -22,6 +22,7 @@ on:
       - "V320/**"
       - "V183/**"
       - "V321/**"
+      - "V322/**"
       - ".github/workflows/v306-six-feature-data.yml"
   workflow_dispatch:
 permissions:
@@ -73,3 +74,5 @@ jobs:
 
       - name: Validate V321 integrated 18-GP V183 diagnostics
         run: python -m unittest V321/test_integrated_18_gp_v183_diagnostics_v321.py -v
+      - name: Validate V322 authoritative V183 baseline
+        run: python -m unittest V322/test_v183_authoritative_baseline_v322.py -v
