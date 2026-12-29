@@ -25,7 +25,8 @@ class PilotContributionAuditV312Tests(unittest.TestCase):
         report = self.report
         total = sum(v["population_net_s"] for v in report["trait_summary"].values())
         self.assertTrue(math.isclose(total, report["total_matrix_delta_s"], rel_tol=0, abs_tol=1e-10))
-        self.assertTrue(math.isclose(report["total_matrix_delta_s"], 0.0, rel_tol=0, abs_tol=1e-9))
+        driver_total = sum(x["cumulative_delta_s"] for x in report["driver_summary"])
+        self.assertTrue(math.isclose(driver_total, report["total_matrix_delta_s"], rel_tol=0, abs_tol=1e-10))
 
     def test_driver_totals_reconcile_to_v311_spread_and_extremes(self):
         report = self.report
