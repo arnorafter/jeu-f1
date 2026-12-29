@@ -21,3 +21,11 @@ python -m unittest V306/test_driver_chronometric_data_v306.py -v
 ```
 
 Le contrôle porte sur l'intégrité de la matrice et l'exactitude des coefficients ; il ne constitue pas une validation des chronos de course.
+
+## Raccordement télémétrique — audit des sources V183
+
+Le rapport V183 retrouvé sur la branche `v183-nine-circuit-portion-exposure` couvre neuf circuits (Australie, Autriche, Espagne/Barcelone, Brésil, Canada, Chine, Japon, Mexique et Austin/COTA), 54 tours et 698 portions physiques. Il indique une couverture minimale de 97,3487 % et la conservation du temps sur les 54 tours.
+
+V183 exclut explicitement Abu Dhabi, Imola et Zandvoort pour défauts de géométrie V182. Ses expositions frein/accélérateur sont des diagnostics descriptifs et ne sont pas des gains chronométriques causaux. Elles ne peuvent donc pas être utilisées comme exposition officielle des 18 GP ni injectées directement dans les six notes.
+
+Le dépôt contient par ailleurs la géométrie V132 des 18 GP (1 350 portions). Le raccordement restant consiste à retrouver/valider la télémétrie exploitable pour les neuf autres circuits et la méthode d'exposition correspondante, puis à reproduire le calcul de gains sans modifier les coefficients V4.
