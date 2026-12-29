@@ -22,6 +22,15 @@ def launch_season_v119(payload: Any, destination: str | Path) -> dict[str, Any]:
         }
     else:
         plans = build_season_plans_v117(payload)
+        # Explicit non-AI setup path: bind the same approved V253 race penalty
+        # when the caller supplies complete choices for all 18 drivers/GP.
+        # Keep the legacy batch-simulation path unchanged when no setup map is
+        # supplied; the interactive game must never silently invent choices.
+        if "selected_setups_by_gp" in payload:
+            from V253.live_season_setup_penalty_v253 import prepare_season_plans_v253
+            plans = prepare_season_plans_v253(
+                plans, payload["selected_setups_by_gp"], season=payload.get("season", 2027),
+            )
     if tuple(plan.gp for plan in plans) != OFFICIAL_GPS or len(plans) != 18:
         raise ValueError("V119 requires the complete validated 18-GP calendar")
     published = run_and_publish_season_v110(plans, target)
