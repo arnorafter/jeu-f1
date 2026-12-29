@@ -61,6 +61,8 @@ def prepare_live_rain_config_v315(
     timeline = weather_report.get("timeline")
     if not isinstance(timeline, (list, tuple)) or len(timeline) != base_config.race_laps:
         raise LiveRainConfigErrorV315("Weather timeline must cover the complete live race")
+    if rain_intensity is not None and not _valid_intensity(rain_intensity):
+        raise LiveRainConfigErrorV315("live_rain_intensity must be finite and between 0 and 1")
     rainy_laps = tuple(
         row["lap"] for row in timeline
         if isinstance(row, Mapping) and row.get("rainfall") == "RAIN"
