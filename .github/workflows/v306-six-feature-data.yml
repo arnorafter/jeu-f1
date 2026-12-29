@@ -13,6 +13,7 @@ on:
       - "V311/**"
       - "V312/**"
       - "V313/**"
+      - "V314/**"
       - ".github/workflows/v306-six-feature-data.yml"
   workflow_dispatch:
 permissions:
@@ -41,3 +42,5 @@ jobs:
         run: python -m unittest V312/test_v178_v183_numeric_reconciliation_v312.py -v
       - name: Validate V313 V177 V178 V183 source reconciliation
         run: python -m unittest V313/test_v177_v178_v183_source_reconciliation_v313.py -v
+      - name: Validate V314 method contract comparison
+        run: python -m unittest V314/test_method_contract_comparison_v314.py -v
