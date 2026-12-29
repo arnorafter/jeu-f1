@@ -27,3 +27,14 @@ Aucun temps pilote, aucune note, aucun coefficient V4 et aucune règle du jeu ne
 ## Reproduction
 
 `PYTHONPATH=. python -m pytest -q V313/test_v177_v178_v183_source_reconciliation_v313.py`
+
+## Provenance vérifiée dans Git
+
+- V177 : `V177/event_based_six_features_v177.csv` et `V177/event_based_six_features_v177.json`, branche historique `v178-seven-circuit-event-validation`.
+- V178 : `V178/seven_circuit_event_validation_v178.csv` et `V178/seven_circuit_event_validation_v178.json`, même branche historique.
+- Les deux manifestes déclarent la géométrie `Calcul_geometrie_portions_18_circuits_v1.xlsx`, SHA-256 `91e1d41b22943d239a314f926a954841c601616e7dce7cc2e75670fe4d0d969e`.
+- Les deux manifestes déclarent le classeur télémétrique `OpenF1_4_GP_2024_telemetrie.xlsx`, SHA-256 `d89f7c8e54ce52fa375432026928c88a6918b9f05c4f465253dd27a82b933e36`.
+- V178 référence aussi `DONNEES_F1_COMPLETES_RESULTATS.zip`, SHA-256 `cf65f98ae2b3612ab066eace5baac57573531b94406449a5737bcf3a2f9a5d10`. Le binaire n'est pas présent dans la bibliothèque de fichiers ni dans l'arbre Git consulté ; la recherche de bibliothèque n'a retrouvé que des classeurs de suivi qui en décrivent le contenu.
+- V183 référence l'artefact `v180-openf1-qualifying-raw`, run `51145620029`, SHA-256 `0094b6dd006b874685969ee534d69a0508d5c911b171ef2fdd7922a181192dc6`. L'API Actions ne retourne plus d'artefact pour ce run.
+
+La CI du commit `30d6b6253160f262f164d980f6d5a20573ac90f7` a réussi : V306, V307, V308, V309, V310, V311, V312 et V313 sont tous verts.
