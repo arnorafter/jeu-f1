@@ -7,6 +7,7 @@ on:
       - "V306/**"
       - "V307/**"
       - "V308/**"
+      - "V309/**"
   workflow_dispatch:
 permissions:
   contents: read
@@ -24,3 +25,5 @@ jobs:
         run: python -m unittest V307/test_circuit_empirical_demand_v307.py -v
       - name: Validate V308 categorical circuit exposure
         run: python -m unittest V308/test_circuit_portion_exposure_v308.py -v
+      - name: Validate V309 18-GP source reconciliation
+        run: python -m unittest V309/test_circuit_source_reconciliation_v309.py -v
