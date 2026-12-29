@@ -22,6 +22,7 @@ if RUNTIME_ROOT.is_dir() and str(RUNTIME_ROOT) not in sys.path:
     sys.path.insert(0, str(RUNTIME_ROOT))
 from V114.f1_new_game_setup_v114 import OFFICIAL_TEAMS, load_official_roster_v114, validate_new_game_draft_v114
 from V115.f1_simplified_circuit_geometry_v115 import load_simplified_circuit_geometry_v115
+from V293.season_weather_binding_v293 import launch_season_v293
 
 WEB_ROOT = ROOT / "V105"
 SEASON_FILE = Path(os.environ.get("F1_SEASON_FILE", str(ROOT / "V111" / "data" / "season.json")))
