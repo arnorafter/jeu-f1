@@ -68,3 +68,8 @@ Le module valide la correspondance bijective des 18 GP, la présence des six car
 V310 est couvert par le workflow CI : `python -m unittest V310/test_six_feature_geometry_telemetry_crosswalk_v310.py -v`.
 
 V310 test correction: the GP-key assertion now checks the unique 18-GP mapping directly.
+
+
+### V311 — réconciliation V177 / V178 / V183
+
+V311 formalise le contrat large V178 pour comparer les six caractéristiques et conserve les sorties V177/V178/V183 comme données historiques distinctes. Sur Canada, Japon et Autriche, 18 comparaisons V178↔V183 broad sont enregistrées avec delta en mètres et statut. Les écarts restent visibles ; V183 n'est pas promu tant que les volumes ne sont pas reproduits par replay des intervalles bruts. Le seuil de freinage 22,222222 m/s², les coefficients V4 et les notes pilotes ne changent pas. Voir `V311/README_V311.md`.
