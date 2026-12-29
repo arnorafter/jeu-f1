@@ -2034,3 +2034,12 @@ Dans V86 run #1726 `52626803660`, l'étape complète de régression intégrée (
 - Garde-fou ajouté après inspection des 18 sources V310 : refus du calcul pour Belgique (mixed_weather_not_filterable) et Bahreïn (weather_unverified). Les circuits vérifiés secs, y compris les deux sources V308 à tours secs sélectionnés, restent admissibles à l'essai opt-in.
 - Tests V314 : 18 correspondances pilote-GP, delta par tour appliqué une fois, différenciation par circuit, grilles invalides, GP inconnu, provenance météo et refus des deux circuits non vérifiés. Test V261 vérifie le défaut OFF et l'exposition du rapport 18 pilotes dans le snapshot.
 - PR brouillon #184 créée vers feature/v302-readiness-chrono-audit, sans fusion. La CI V86 run #1727 52633175793 a échoué à la collecte car elle a démarré sur le premier commit V261 avant que le dossier V314 ne soit présent dans ce commit (ModuleNotFoundError: V314). Le workflow de la tête inclut maintenant V314 dans PYTHONPATH, dans les tests et dans les chemins push ; une validation CI sur la tête actuelle n'est pas encore confirmée.
+
+
+### V314 — correction après CI #1738 / V295 #217 — 29 décembre 2026
+
+La première CI sur la PR #184 a révélé deux raccordements manquants :
+- V86 run #1738 `52633784397` : erreur d'import, le pont V314 appelait un nom de fonction V310 inexistant (`build_complete_18_gp_exposure_matrix_v310`). Correction : import de la fonction réelle `build_exposure_matrix_v310()` et lecture de sa clé réelle `circuits`.
+- V295/V296 run #217 `52633784476` : la suite réutilise le test live V261, qui importe maintenant V314 ; son PYTHONPATH ne contenait pas V314, puis devait aussi contenir les dépendances V310/V311 utilisées par le pont. Workflow corrigé avec `V314:V312:V311:V310:V305:V304` en tête du PYTHONPATH.
+
+Les deux causes sont corrigées sur la tête de branche. Aucun run de validation post-correction n'est encore disponible ; ne pas annoncer V314 validé. V294 rain physics workflow indépendant reste vert. PR #184 reste en brouillon, sans fusion.
