@@ -1988,3 +1988,12 @@ Le premier test supposait à tort que la somme des deltas des 18 pilotes devait 
 ### V312 — état intermédiaire de la CI — 29 décembre 2026, 23h09
 
 V86 run 52624342979 (push du commit V312 `290d4f9c5a9efebd783fa4aa15b9cf3646155e84`) est passé de queued à **in_progress**. Checkout et restauration du runtime historique sont réussis ; installation des dépendances en cours ; les tests de régression et l'audit GPS V198 n'ont pas encore commencé. Aucun résultat de test n'est annoncé avant la fin du workflow.
+
+
+### V312 — diagnostic CI V86 #1723 et correction de reproductibilité — 29 décembre 2026
+
+La CI V86 run 52624342979 a terminé en échec : **625 passed, 1 failed, 1 skipped, 51 subtests passed**. L'unique échec était `test_exact_matrix_coverage_and_source_rebuild` : le workflow reconstruisait V310 avant les tests, mais les JSON V311/V312 versionnés n'étaient pas reconstruits ensuite ; le rapport V312 archivé comparé au recalcul frais devenait donc obsolète. Ce n'est pas une divergence des paramètres pilotes ou coefficients, mais un défaut d'ordre de génération des artefacts.
+
+Correction appliquée au workflow : après reconstruction V310, exécuter dans l'ordre `V311/pilot_circuit_chrono_matrix_v311.py` puis `V312/pilot_contribution_audit_v312.py`, avant la suite pytest ; ajouter l'upload de l'ensemble des matrices V310-V312 pour inspection. Commit workflow `505c7f469e6ad6d71cf29b11d0352803dede80e7`. Run V86 #1724 `52626497164` déclenché, statut queued au relevé. Attendre son résultat et vérifier les artefacts avant validation.
+
+Aucune note, coefficient, exposition source, donnée gelée ou règle sportive n'a été modifiée. V312 reste diagnostic uniquement ; aucune intégration production, fusion ou déploiement.
