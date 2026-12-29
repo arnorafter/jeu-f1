@@ -155,6 +155,22 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
         self.assertEqual(len(plan.cars), 18)
         self.assertTrue(all(car.setup_penalty_seconds_per_lap >= 0 for car in plan.cars))
 
+    def test_live_gp_enforces_frozen_two_slick_compound_rule(self):
+        payload = self.complete_payload()
+        payload["drivers"] = [
+            {**driver, "starting_compound": "Medium"}
+            for driver in payload["drivers"]
+        ]
+        payload["rounds"] = [
+            {**round_data, "pit_plans": []}
+            for round_data in payload["rounds"]
+        ]
+        with self.assertRaisesRegex(ValueError, "at least two slick compounds"):
+            live_session._build_gp_plan_v261(payload, "Abu Dhabi")
+            from V94.f1_tyre_strategy_v94 import validate_dry_strategy_v94
+            plan = live_session._build_gp_plan_v261(payload, "Abu Dhabi")
+            validate_dry_strategy_v94(plan.cars, plan.config)
+
     def test_live_gp_rejects_incomplete_explicit_setup_map(self):
         payload = synthetic_complete_input()
         with self.assertRaisesRegex(ValueError, "every driver"):
