@@ -27,6 +27,7 @@ on:
       - "V324/**"
       - "V325/**"
       - "V326/**"
+      - "V327/**"
       - ".github/workflows/v306-six-feature-data.yml"
   workflow_dispatch:
 permissions:
@@ -89,3 +90,6 @@ jobs:
         env:
           PYTHONPATH: .
         run: python V326/test_complete_18_circuit_registry_v326.py
+
+      - name: Validate V327 OpenF1 lap traceability
+        run: python V327/test_openf1_lap_traceability_v327.py
