@@ -67,19 +67,29 @@ class V119SeasonLauncherTests(unittest.TestCase):
             }
             for gp in OFFICIAL_GPS
         }
-        with tempfile.TemporaryDirectory() as folder:
-            target = Path(folder) / "season.json"
-            result = launch_season_v119(payload, target)
-            saved = json.loads(target.read_text(encoding="utf-8"))
+        baseline_payload = synthetic_complete_input()
+        with tempfile.TemporaryDirectory() as baseline_folder, tempfile.TemporaryDirectory() as setup_folder:
+            baseline_target = Path(baseline_folder) / "season.json"
+            setup_target = Path(setup_folder) / "season.json"
+            baseline = launch_season_v119(baseline_payload, baseline_target)
+            result = launch_season_v119(payload, setup_target)
+            baseline_saved = json.loads(baseline_target.read_text(encoding="utf-8"))
+            saved = json.loads(setup_target.read_text(encoding="utf-8"))
         self.assertEqual(result["completed_grands_prix"], 18)
         self.assertEqual(len(saved["rounds"]), 18)
-        self.assertTrue(all(
-            row.get("setup_penalty_applied") is True
-            for row in saved.get("rounds", [])
-        ) or all(
-            plan_status.get("setup_penalty_applied", True)
-            for plan_status in saved.get("rounds", [])
-        ))
+        baseline_rows = {
+            row["driver"]: row["elapsed_s"]
+            for row in baseline_saved["rounds"][0]["classification"]
+        }
+        setup_rows = {
+            row["driver"]: row["elapsed_s"]
+            for row in saved["rounds"][0]["classification"]
+        }
+        self.assertEqual(set(baseline_rows), set(setup_rows))
+        self.assertTrue(any(
+            abs(setup_rows[driver] - baseline_rows[driver]) > 0.001
+            for driver in baseline_rows
+        ), "V253 setup penalties must change the actual V119 race timings")
 
     def test_explicit_non_ai_setup_map_must_cover_all_grands_prix(self):
         from V114.f1_new_game_setup_v114 import OFFICIAL_GPS
