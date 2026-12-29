@@ -144,7 +144,7 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
 
     def test_live_gp_rejects_incomplete_explicit_setup_map(self):
         payload = synthetic_complete_input()
-        with self.assertRaisesRegex(ValueError, "18 drivers"):
+        with self.assertRaisesRegex(ValueError, "every driver"):
             live_session._build_gp_plan_v261(
                 {**payload, "selected_setups_by_driver": {}}, "Abu Dhabi"
             )
