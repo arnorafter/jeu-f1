@@ -21,6 +21,7 @@ on:
       - "V319/**"
       - "V320/**"
       - "V183/**"
+      - "V321/**"
       - ".github/workflows/v306-six-feature-data.yml"
   workflow_dispatch:
 permissions:
@@ -69,3 +70,6 @@ jobs:
         env:
           PYTHONPATH: V183
         run: python -m pytest -q V183/test_v183_event_definition_comparison.py
+
+      - name: Validate V321 integrated 18-GP V183 diagnostics
+        run: python -m unittest V321/test_integrated_18_gp_v183_diagnostics_v321.py -v
