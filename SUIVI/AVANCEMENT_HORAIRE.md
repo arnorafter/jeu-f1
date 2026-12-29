@@ -4641,3 +4641,8 @@ Régression générale V86 terminée : **570 tests réussis, 1 ignoré et 17 sou
 - Relecture du test V312 : le total de toutes les contributions pilotes n'a pas à être nul, car les profils validés n'imposent pas une moyenne neutre séparément sur chacun des six traits. Le test a été corrigé pour vérifier la réconciliation indépendante entre sommes par trait et sommes par pilote, sans ajouter de contrainte sportive.
 - Commit correctif : `290d4f9c5a9efebd783fa4aa15b9cf3646155e84`.
 - GitHub Actions V86 run `52624342979` déclenché sur push : **queued** au dernier contrôle. Aucun succès CI n'est revendiqué avant conclusion.
+
+
+### V312 — état intermédiaire de la CI — 29 décembre 2026, 23h09
+
+V86 run 52624342979 (push du commit V312 `290d4f9c5a9efebd783fa4aa15b9cf3646155e84`) est passé de queued à **in_progress**. Checkout et restauration du runtime historique sont réussis ; installation des dépendances en cours ; les tests de régression et l'audit GPS V198 n'ont pas encore commencé. Aucun résultat de test n'est annoncé avant la fin du workflow.
