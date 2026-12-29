@@ -194,7 +194,7 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
             config.validate(cars)
             captured.append((tuple(cars), config))
             if lap_control_source is not None:
-                lap_control_source(1, (), (), ())
+                lap_control_source(next(iter(config.rain_by_lap)), (), (), ())
             return SimpleNamespace(final_standings=[])
 
         with patch("V261.live_race_session_v261.prepare_live_weather_v298",
