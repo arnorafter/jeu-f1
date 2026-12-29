@@ -20,6 +20,7 @@ on:
       - "V318/**"
       - "V319/**"
       - "V320/**"
+      - "V183/**"
       - ".github/workflows/v306-six-feature-data.yml"
   workflow_dispatch:
 permissions:
@@ -62,3 +63,7 @@ jobs:
         run: python -m unittest V319/test_six_feature_coverage_consolidation_v319.py -v
       - name: Validate V320 complete 18-GP exposure ledger
         run: python -m unittest V320/test_full_calendar_exposure_ledger_v320.py -v
+      - name: Validate restored V183 replay and archived results
+        env:
+          PYTHONPATH: V183
+        run: python -m pytest -q V183/test_v183_event_definition_comparison.py
