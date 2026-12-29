@@ -1,7 +1,7 @@
 import unittest
 from dataclasses import replace
 
-from V101.f1_event_driven_race_engine_v101 import RaceConfigV91
+from V101.f1_event_driven_race_engine_v101 import RaceConfigV91, simulate_event_driven_race_v101
 from V117.f1_season_plan_builder_v117 import build_season_plans_v117
 from V117.fixtures_v117 import synthetic_complete_input
 from V315.live_rain_config_v315 import (
@@ -41,6 +41,14 @@ class LiveRainConfigV315Tests(unittest.TestCase):
             row["lap"]: 0.6 for row in report["timeline"] if row["rainfall"] == "RAIN"
         })
         config.validate(self.plan.cars)
+        result = simulate_event_driven_race_v101(self.plan.cars, config)
+        wet_laps = set(status["rain_laps"])
+        wet_rows = [row for row in result.physics_ledger if row.lap in wet_laps]
+        self.assertEqual(len(wet_rows), 18 * len(wet_laps))
+        self.assertTrue(all(
+            any("Slick-only model" in warning for warning in row.warnings)
+            for row in wet_rows
+        ))
 
     def test_dry_timeline_does_not_enable_wet_physics(self):
         report = generate_race_weather_v292(
@@ -55,7 +63,7 @@ class LiveRainConfigV315Tests(unittest.TestCase):
 
     def test_invalid_intensity_or_timeline_is_rejected(self):
         report = self._rainy_report()
-        for value in (True, -0.1, 1.1, float("nan")):
+        for value in (True, -0.1, 1.1, float("nan"), 10 ** 10000):
             with self.subTest(value=value):
                 with self.assertRaises(LiveRainConfigErrorV315):
                     prepare_live_rain_config_v315(
