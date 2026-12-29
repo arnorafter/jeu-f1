@@ -56,3 +56,10 @@ Source : classeur `Referentiel_complet_categorisation_portions_18_circuits_F1.xl
 V309 relie les 18 entrées empiriques V307 aux 18 fiches de portions qualitatives V308 par une correspondance univoque des noms de GP. Le résultat conserve dans chaque ligne la classe de télémétrie, les champs réellement présents, et les comptes catégoriels de portions. Les valeurs absentes restent nulles ; les portions qualitatives ne sont jamais converties en distances, durées ou secondes par point.
 
 Le contrôle V309 vérifie la couverture exacte des 18 GP, l'absence de doublons dans le rapprochement et la non-imputation des champs manquants pour les GP géométriques seuls et les données agrégées. Il constitue un socle de traçabilité unifié, pas encore le calcul chronométrique pilote×GP. Les notes pilotes et coefficients V4 restent inchangés.
+
+
+### V310 — matrice six caractéristiques × 18 GP
+
+V310 raccorde la matrice géométrique candidate des six caractéristiques V174 aux indicateurs empiriques V307 pour les 18 GP. Chaque ligne conserve séparément les six longueurs géométriques candidates, leur statut non validé, et la classe/champs de télémétrie réellement disponibles. Les deux sources ne sont ni fusionnées en un indicateur unique, ni converties en secondes.
+
+Le module valide la correspondance bijective des 18 GP, la présence des six caractéristiques et l'absence d'imputation des distances télémétriques pour les données agrégées ou géométriques seules. Il ne calcule aucun delta pilote ni aucun nouveau coefficient. Les coefficients V4 et les six notes validées restent intacts.
