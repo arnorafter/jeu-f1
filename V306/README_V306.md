@@ -29,3 +29,9 @@ Le rapport V183 retrouvé sur la branche `v183-nine-circuit-portion-exposure` co
 V183 exclut explicitement Abu Dhabi, Imola et Zandvoort pour défauts de géométrie V182. Ses expositions frein/accélérateur sont des diagnostics descriptifs et ne sont pas des gains chronométriques causaux. Elles ne peuvent donc pas être utilisées comme exposition officielle des 18 GP ni injectées directement dans les six notes.
 
 Le dépôt contient par ailleurs la géométrie V132 des 18 GP (1 350 portions). Le raccordement restant consiste à retrouver/valider la télémétrie exploitable pour les neuf autres circuits et la méthode d'exposition correspondante, puis à reproduire le calcul de gains sans modifier les coefficients V4.
+
+## V307 — inventaire empirique des 18 circuits
+
+La source `Calibration_empirique_F1_donnees_reelles_v2.xlsx` a été retrouvée dans la bibliothèque et relue. Elle distingue exactement **13 circuits avec télémétrie brute**, **3 avec indicateurs agrégés seulement** (Bahreïn, Silverstone, Spa/Belgique) et **2 sans télémétrie continue** (Hockenheim, Nürburgring). V307 reprend les pourcentages source sans imputation et garde séparés les estimations géométriques. Les champs de distance freinée / pleine charge restent nuls pour les trois agrégats ; toutes les mesures télémétriques restent nulles pour Hockenheim et Nürburgring.
+
+Cette table décrit la sollicitation des circuits. Elle ne constitue pas un calcul causal des secondes par point de note pilote et ne modifie pas les coefficients V4. Les neuf circuits du rapport V183 restent le sous-ensemble dont la projection GPS/portions a été contrôlée plus finement.
