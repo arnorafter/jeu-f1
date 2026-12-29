@@ -178,6 +178,27 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
         finally:
             self.wait_for_finish(sid)
 
+    def test_driver_chronometry_is_explicit_opt_in_and_visible_in_race_snapshot(self):
+        driver = load_driver_profiles_v116()[0].driver
+        payload = synthetic_complete_input()
+        default_start = start_live_race_v261(payload, "Abu Dhabi", driver, tick_seconds=0.1)
+        self.assertFalse(default_start["driver_chronometry"]["applied"])
+        self.wait_for_finish(default_start["session_id"])
+        enabled_payload = synthetic_complete_input()
+        enabled_payload["driver_chronometry_enabled"] = True
+        started = start_live_race_v261(enabled_payload, "Abu Dhabi", driver, tick_seconds=0.1)
+        self.assertTrue(started["driver_chronometry"]["applied"])
+        self.assertEqual(started["driver_chronometry"]["version"], "V314")
+        self.assertTrue(started["driver_chronometry"]["diagnostic_exposure_only"])
+        self.wait_for_finish(started["session_id"])
+
+    def test_driver_chronometry_flag_must_be_boolean(self):
+        driver = load_driver_profiles_v116()[0].driver
+        payload = synthetic_complete_input()
+        payload["driver_chronometry_enabled"] = "yes"
+        with self.assertRaisesRegex(ValueError, "explicit boolean"):
+            start_live_race_v261(payload, "Abu Dhabi", driver, tick_seconds=0.1)
+
     def test_live_launch_rejects_v94_invalid_tyre_strategy_before_creating_session(self):
         driver = load_driver_profiles_v116()[0].driver
 
