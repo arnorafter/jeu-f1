@@ -9,7 +9,7 @@ def validate(data):
     assert data['summary']['v183_distance_cells']==54
     japan=next(r for r in rows if r['slug']=='japan')
     assert japan['v183_broad_distances_m']['acceleration_out']==3833.2
-    assert japan['v183_broad_distances_m']['relaunch']==4438.7
+    assert japan['v183_broad_distances_m']['acceleration_relaunch']==4438.7
     assert next(r for r in rows if r['slug']=='hockenheim')['v183_broad_distances_m'] is None
     assert next(r for r in rows if r['slug']=='nurburgring')['v183_broad_distances_m'] is None
     assert data['summary']['openf1_qualifying_circuits_recovered']==12
