@@ -1,0 +1,158 @@
+{
+  "version": "V328",
+  "source": {
+    "geometry": "V141 TUMFTM/racetrack-database",
+    "geometry_commit": "e59595d1f3573b30d1ded6a08984935b957688e0",
+    "license": "LGPL-3.0",
+    "attribution": "TUMFTM racetrack-database; original centerline points from © OpenStreetMap contributors; see https://www.openstreetmap.org/copyright",
+    "telemetry": "V325 OpenF1 qualifying 2024 artifact, 6 selected laps per circuit"
+  },
+  "method": {
+    "alignment": "V193 multi-start rigid 2D ICP; rotation and translation only",
+    "gps_scale_to_meters": 0.1,
+    "interpolation": false,
+    "scale_fitting": false,
+    "thresholds": "none; diagnostic only",
+    "promotion": "No V182 or V183 production promotion; V141 does not replace missing workbook geometry"
+  },
+  "summary": {
+    "mapped_circuits": 11,
+    "aligned_laps": 66,
+    "unmapped_raw_circuit": "Imola (no TUMFTM V141 centerline)",
+    "note": "V325 raw archive has 12 circuits; V328 maps 11 of them. Imola remains unaligned."
+  },
+  "circuits": [
+    {
+      "circuit": "Abu Dhabi",
+      "laps": 6,
+      "points": 1110,
+      "centerline_length_m": 5546.57,
+      "max_rmse_m": 9.76,
+      "median_rmse_m": 8.979,
+      "max_p95_m": 21.985,
+      "min_vertex_coverage_pct": 28.108,
+      "min_direction_pct": 99.695,
+      "status": "DIAGNOSTIC_ONLY; length discrepancy requires investigation"
+    },
+    {
+      "circuit": "Australia",
+      "laps": 6,
+      "points": 1060,
+      "centerline_length_m": 5298.735,
+      "max_rmse_m": 6.553,
+      "median_rmse_m": 6.403,
+      "max_p95_m": 17.046,
+      "min_vertex_coverage_pct": 27.075,
+      "min_direction_pct": 100,
+      "status": "DIAGNOSTIC_ONLY"
+    },
+    {
+      "circuit": "Austria",
+      "laps": 6,
+      "points": 864,
+      "centerline_length_m": 4315.447,
+      "max_rmse_m": 4.277,
+      "median_rmse_m": 4.082,
+      "max_p95_m": 7.742,
+      "min_vertex_coverage_pct": 28.819,
+      "min_direction_pct": 100,
+      "status": "DIAGNOSTIC_ONLY"
+    },
+    {
+      "circuit": "Spain/Barcelona",
+      "laps": 6,
+      "points": 931,
+      "centerline_length_m": 4649.844,
+      "max_rmse_m": 7.653,
+      "median_rmse_m": 7.347,
+      "max_p95_m": 19.826,
+      "min_vertex_coverage_pct": 29.001,
+      "min_direction_pct": 100,
+      "status": "DIAGNOSTIC_ONLY"
+    },
+    {
+      "circuit": "Brazil",
+      "laps": 6,
+      "points": 862,
+      "centerline_length_m": 4304.618,
+      "max_rmse_m": 3.819,
+      "median_rmse_m": 3.758,
+      "max_p95_m": 7.042,
+      "min_vertex_coverage_pct": 35.267,
+      "min_direction_pct": 100,
+      "status": "DIAGNOSTIC_ONLY"
+    },
+    {
+      "circuit": "Canada",
+      "laps": 6,
+      "points": 872,
+      "centerline_length_m": 4357.511,
+      "max_rmse_m": 3.39,
+      "median_rmse_m": 3.15,
+      "max_p95_m": 6.996,
+      "min_vertex_coverage_pct": 30.963,
+      "min_direction_pct": 100,
+      "status": "DIAGNOSTIC_ONLY"
+    },
+    {
+      "circuit": "China",
+      "laps": 6,
+      "points": 1090,
+      "centerline_length_m": 5445.249,
+      "max_rmse_m": 5.034,
+      "median_rmse_m": 4.947,
+      "max_p95_m": 9.611,
+      "min_vertex_coverage_pct": 31.743,
+      "min_direction_pct": 100,
+      "status": "DIAGNOSTIC_ONLY"
+    },
+    {
+      "circuit": "Japan",
+      "laps": 6,
+      "points": 1161,
+      "centerline_length_m": 5802.884,
+      "max_rmse_m": 2.319,
+      "median_rmse_m": 2.268,
+      "max_p95_m": 4.346,
+      "min_vertex_coverage_pct": 29.027,
+      "min_direction_pct": 99.714,
+      "status": "DIAGNOSTIC_ONLY"
+    },
+    {
+      "circuit": "Mexico",
+      "laps": 6,
+      "points": 860,
+      "centerline_length_m": 4297.202,
+      "max_rmse_m": 4.37,
+      "median_rmse_m": 4.234,
+      "max_p95_m": 8.871,
+      "min_vertex_coverage_pct": 32.907,
+      "min_direction_pct": 100,
+      "status": "DIAGNOSTIC_ONLY"
+    },
+    {
+      "circuit": "Zandvoort",
+      "laps": 6,
+      "points": 864,
+      "centerline_length_m": 4316.484,
+      "max_rmse_m": 4.355,
+      "median_rmse_m": 4.249,
+      "max_p95_m": 8.413,
+      "min_vertex_coverage_pct": 30.787,
+      "min_direction_pct": 99.636,
+      "status": "DIAGNOSTIC_ONLY; promising alignment, still needs reference-length audit"
+    },
+    {
+      "circuit": "Austin/COTA",
+      "laps": 6,
+      "points": 1102,
+      "centerline_length_m": 5507.537,
+      "max_rmse_m": 3.873,
+      "median_rmse_m": 3.78,
+      "max_p95_m": 7.364,
+      "min_vertex_coverage_pct": 31.942,
+      "min_direction_pct": 100,
+      "status": "DIAGNOSTIC_ONLY"
+    }
+  ]
+}
