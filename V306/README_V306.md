@@ -35,3 +35,10 @@ Le dépôt contient par ailleurs la géométrie V132 des 18 GP (1 350 portions).
 La source `Calibration_empirique_F1_donnees_reelles_v2.xlsx` a été retrouvée dans la bibliothèque et relue. Elle distingue exactement **13 circuits avec télémétrie brute**, **3 avec indicateurs agrégés seulement** (Bahreïn, Silverstone, Spa/Belgique) et **2 sans télémétrie continue** (Hockenheim, Nürburgring). V307 reprend les pourcentages source sans imputation et garde séparés les estimations géométriques. Les champs de distance freinée / pleine charge restent nuls pour les trois agrégats ; toutes les mesures télémétriques restent nulles pour Hockenheim et Nürburgring.
 
 Cette table décrit la sollicitation des circuits. Elle ne constitue pas un calcul causal des secondes par point de note pilote et ne modifie pas les coefficients V4. Les neuf circuits du rapport V183 restent le sous-ensemble dont la projection GPS/portions a été contrôlée plus finement.
+
+
+### Complément V307 — volumes et intensité télémétriques
+
+Le module V307 expose désormais, pour les 16 circuits disposant d'indicateurs télémétriques, le nombre exact d'échantillons valides, la vitesse moyenne et le temps moyen estimé sous frein actif par tour, en plus des parts frein/pleine charge. Les valeurs sont reprises de l'onglet « Télémétrie 16 circuits » du classeur source. Hockenheim et Nürburgring n'ont volontairement aucun de ces champs. Les tests contrôlent la présence des mesures sur 16 circuits et leur absence sur les deux circuits géométriques seuls.
+
+La méthode source définit frein actif par `brake > 0`, avec filtrage vitesse/régime et intervalle d'échantillonnage de 0,15 à 0,40 s. Ces statistiques proviennent des qualifications 2024 : elles caractérisent la sollicitation, pas une attribution causale aux notes de pilotage.
