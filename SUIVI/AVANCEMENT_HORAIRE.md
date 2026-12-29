@@ -4730,3 +4730,12 @@ Les deux causes sont corrigées sur la tête de branche. Aucun run de validation
 - CI V86 #1761 (run `52638109902`) en cours sur le commit `48b35a99c7add9cb941a0c4731023c820b524c2f`. Le workflow inclut maintenant `V315` dans PYTHONPATH et exécute son test. Ne pas annoncer la validation tant que ce run n'est pas terminé.
 - Limite volontaire : aucun niveau d'intensité n'est inventé. Un GP pluvieux doit recevoir `live_rain_intensity` explicitement dans le payload pour activer V40 ; sinon il reste en mode météo observée, avec état signalé honnêtement.
 - PR #184 reste en brouillon, aucun merge ni déploiement.
+
+
+### V315 — validation complémentaire et écran de lancement — 30 décembre 2026
+
+- V86 run #1761 (`52638109902`) : succès, **641 tests réussis, 1 ignoré, 60 sous-tests réussis** en 69,55 s. Les journaux confirment l'exécution de V315/test_live_rain_config_v315.py et V261/test_live_race_session_v261.py. La simulation V101 réelle vérifie les entrées pluie V40 dans le ledger des 18 voitures.
+- V295/V296 run #249 (`52638397991`) : succès, **122 tests réussis, 26 sous-tests réussis** en 45,54 s ; inclut la suite V261.
+- Écran V261/race.html : champ numérique facultatif 0..1, sans valeur par défaut, transmis sous `live_rain_intensity` dans le payload de lancement. Validation côté navigateur ; si le champ reste vide, la météo reste informative et V315 ne prétend pas appliquer la physique pluie. Le statut météo du snapshot affiche la physique appliquée seulement sur les tours effectivement pluvieux.
+- Le workflow V86 #1766 (`52638397923`) lancé après la mise à jour de l'écran reste en cours au moment de ce relevé ; le run #1761 valide déjà l'intégralité des changements Python V315/V261. Attendre #1766 pour la dernière vérification de la tête contenant aussi l'écran HTML.
+- Le formulaire Nouvelle partie V113 ne génère toujours pas le payload V117 complet : V264 documente encore les températures de course à relier dynamiquement et le temps de voie des stands par circuit sans source approuvée. Aucun chiffre n'a été inventé pour contourner ce verrou.
