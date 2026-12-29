@@ -21,7 +21,7 @@ class V316TemporalCoverageTests(unittest.TestCase):
              {"date":"2024-01-01T00:00:05Z"}]
         gps=[{"date":"2024-01-01T00:00:01Z"},{"date":"2024-01-01T00:00:03Z"}]
         r=audit_lap(car,gps,"lap/location.csv.gz")
-        self.assertEqual(r["car_samples_outside_gps_coverage"],2)
+        self.assertEqual(r["car_samples_outside_gps_coverage"],3)
         self.assertEqual(r["car_data"]["duplicate_count"],1)
         self.assertTrue(r["requires_review"])
 
