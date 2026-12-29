@@ -1971,3 +1971,10 @@ V311 est un diagnostic et ne change ni les coefficients V2, ni le moteur, ni les
 ### Correction de statut V311 — CI confirmée le 28 décembre 2026
 
 V86 run 52400285428 sur le commit 99db397960a0f3dfbbb70631a7faa001ae96b3a4 : succès, 621 passed, 1 skipped, 51 subtests passed. V311 ne vérifie plus une somme cible des coefficients ; il exige seulement les six traits. Les coefficients V2 courants ne sont pas modifiés. Tête documentaire actuelle : af46bec354de7f8f692881a27e5938043a03dc16. PR #183 ouverte en brouillon, non fusionnée.
+
+
+## Reprise V312 — décomposition explicative de la matrice 18 × 18 — 29 décembre 2026
+
+V312 ajoute `pilot_contribution_audit_v312.py` et son JSON généré à partir de V311. Il agrège les contributions des six traits pour chacun des 18 pilotes, puis par GP, et vérifie les 324 paires uniques. Les totaux par trait, pilote et GP doivent se réconcilier exactement avec la matrice V311. Les plages par trait sont non additives et ne servent pas à reconstruire le spread global.
+
+La livraison ne modifie aucun coefficient V2, note pilote, exposition V310, règle sportive ni paramètre de course. Jenson Button et Kimi Antonelli restent les extrêmes V311 ; le spread demeure 7,65239775 s. Le benchmark 0,199 s/GP n'est toujours pas reproduit. V312 est un audit diagnostic uniquement. Le test V312 est ajouté au workflow V86 ; attendre la CI avant de déclarer la validation terminée. Branche `feature/v312-pilot-contribution-audit`, basée sur `feature/v302-readiness-chrono-audit`, sans fusion ni déploiement.
