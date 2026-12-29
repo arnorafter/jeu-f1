@@ -96,7 +96,16 @@ $("start").addEventListener("click",async()=>{
  if(!payload)return;
  $("start").disabled=true;$("message").textContent="Préparation et validation du Grand Prix…";
  try{
-  const result=await api("/api/race/session",{payload,gp:$("gp").value,player_driver:$("driver").value});
+  const launchPayload={...payload};
+  const rawIntensity=$("rainIntensity").value.trim();
+  if(rawIntensity!==""){
+   const intensity=Number(rawIntensity);
+   if(!Number.isFinite(intensity)||intensity<0||intensity>1)throw Error("L'intensité de pluie doit être comprise entre 0 et 1.");
+   launchPayload.live_rain_intensity=intensity;
+  }else{
+   delete launchPayload.live_rain_intensity;
+  }
+  const result=await api("/api/race/session",{payload:launchPayload,gp:$("gp").value,player_driver:$("driver").value});
   sessionId=result.session_id;$("setup").classList.add("hidden");$("race").classList.remove("hidden");$("gpName").textContent=result.gp;
   $("status").textContent="Course en préparation";await refresh();timer=setInterval(refresh,700);
  }catch(err){$("message").textContent=err.message;$("start").disabled=false;}
