@@ -3,12 +3,14 @@ on:
   push:
     branches:
       - integration/six-driver-ratings-v4
+      - integration/v311-v177-v178-v183-reconciliation
     paths:
       - "V306/**"
       - "V307/**"
       - "V308/**"
       - "V309/**"
       - "V310/**"
+      - "V311/**"
       - ".github/workflows/v306-six-feature-data.yml"
   workflow_dispatch:
 permissions:
@@ -31,3 +33,5 @@ jobs:
         run: python -m unittest V309/test_circuit_source_reconciliation_v309.py -v
       - name: Validate V310 six-feature 18-GP crosswalk
         run: python -m unittest V310/test_six_feature_geometry_telemetry_crosswalk_v310.py -v
+      - name: Validate V311 V177 V178 V183 reconciliation
+        run: python -m unittest V311/test_v177_v178_v183_reconciliation_v311.py -v
