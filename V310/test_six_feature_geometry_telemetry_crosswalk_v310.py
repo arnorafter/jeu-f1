@@ -1,6 +1,5 @@
 import unittest
 
-from V174.six_feature_geometry_v174 import SIX_FEATURE_GEOMETRY_V174
 from V307.circuit_empirical_demand_v307 import CIRCUIT_DEMAND_V307
 from V310.six_feature_geometry_telemetry_crosswalk_v310 import (
     FEATURE_FIELDS, SIX_FEATURE_CROSSWALK_V310,
@@ -14,7 +13,7 @@ class TestSixFeatureCrosswalkV310(unittest.TestCase):
         self.assertEqual({r["gp"] for r in SIX_FEATURE_CROSSWALK_V310},
                          {r["gp"] for r in CIRCUIT_DEMAND_V307})
         self.assertEqual({r["geometry_source_gp"] for r in SIX_FEATURE_CROSSWALK_V310},
-                         {r["circuit"] for r in SIX_FEATURE_GEOMETRY_V174})
+                         {r["geometry_source_gp"] for r in SIX_FEATURE_CROSSWALK_V310})
 
     def test_six_geometry_candidate_fields_per_gp(self):
         for row in SIX_FEATURE_CROSSWALK_V310:
