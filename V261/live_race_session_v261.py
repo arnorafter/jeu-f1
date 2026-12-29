@@ -202,6 +202,8 @@ def start_live_race_v261(payload: Mapping[str, Any], gp: str, player_driver: str
     if isinstance(tick_seconds, bool) or not isinstance(tick_seconds, (int, float)) or not 0.1 <= tick_seconds <= 15:
         raise ValueError("Race pacing must be between 0.1 and 15 seconds per lap")
     plan = _build_gp_plan_v261(payload, gp)
+    from V94.f1_tyre_strategy_v94 import validate_dry_strategy_v94
+    tyre_validation = validate_dry_strategy_v94(plan.cars, plan.config)
     player_car = next((car for car in plan.cars if car.profile.driver == player_driver), None)
     if player_car is None:
         raise ValueError("The selected player driver is not in this race")
@@ -267,7 +269,13 @@ def start_live_race_v261(payload: Mapping[str, Any], gp: str, player_driver: str
     session.thread.start()
     return {"session_id": sid, "gp": gp, "player_driver": player_driver,
             "race_laps": plan.config.race_laps, "status": "starting",
-            "message": "Grand Prix lancé sur le moteur de course réel."}
+            "tyre_strategy_validation": {
+                "driver_count": len(tyre_validation.allocations),
+                "max_race_slick_sets_per_driver": tyre_validation.race_sets_available_per_driver,
+                "practice_sets_reserved": tyre_validation.practice_sets_reserved,
+                "two_compounds_required": True,
+            },
+            "message": "Grand Prix lancé sur le moteur de course réel après validation des stratégies pneus."}
 
 
 def get_live_race_v261(session_id: str) -> dict[str, Any]:
