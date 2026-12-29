@@ -4758,3 +4758,14 @@ Les deux causes sont corrigées sur la tête de branche. Aucun run de validation
 - Tests ajoutés : ordre inversé transmis inchangé à l'appel réel du moteur live ; rejet d'une liste dupliquée avant création de session. Le test unitaire V187 est ajouté à la CI V86 et son chemin PYTHONPATH.
 - Limite : V316 raccorde le classement déjà produit par une future/aval qualification, mais ne fabrique pas encore les séances Q1/Q2. Aucun Q3 n'est introduit. La génération du payload complet V117 depuis Nouvelle partie reste non terminée.
 - CI V86 relancée par le commit `e7df736cb75662478fd967ad32c13bad6ff8a6c7` ; validation en attente. Aucun paramètre gelé (pilotes, écuries, voitures, circuits, coefficients, règles) modifié ; aucun merge ni déploiement.
+
+
+### V316 — clôture CI et audit de récupération des règles Q1/Q2 — 30 décembre 2026
+
+- Vérification GitHub : PR #184 toujours ouverte, brouillon, non fusionnée ; tête confirmée `51f83c065af674bfe13162a3fe90015c0184a7dd`.
+- CI de cette tête : V86 dependency regression run `52639266673` terminé avec succès ; V294 rain physics run `52639266714` terminé avec succès ; V295/V296 season integration run `52639266678` terminé avec succès. Les trois jobs de régression sont au statut `completed/success`.
+- Le workflow V86 a également régénéré et publié les artefacts V310–V312 et V198. Cela confirme la bonne exécution de la chaîne de régression sur cette tête, mais ne constitue pas encore la validation fonctionnelle des séances Q1/Q2 qui n'existent pas dans V316.
+- Audit des sources de règles : V187 définit uniquement le transfert d'un classement déjà établi vers 18 places ; V140 et V180 portent sur l'inventaire de télémétrie de qualifications réelles, pas sur les règles du jeu ; la spécification disponible `SPECIFICATIONS/REGLAGES_ESSAIS_LIBRES_REFERENCE.md` ne couvre que EL1–EL3 et les réglages. Aucun document de la branche consultée ne définit le format de progression Q1→Q2 (effectifs retenus/éliminés, éventuelle réinitialisation des chronos, ou durée).
+- Décision de sûreté : ne pas inventer ces règles et ne pas coder un classement Q1/Q2 qui pourrait contredire les décisions antérieures. L'interdiction de Q3 est maintenue. Les résultats qualif explicites restent le seul contrat accepté par V316.
+- Prochain travail possible sans altérer les règles : poursuivre le raccord des sources déjà approuvées au lanceur V117 et réduire les champs bloquants V264 ; pour les règles exactes Q1/Q2, il faut retrouver la spécification historique d'origine dans les archives du projet ou les échanges antérieurs avant d'implémenter la progression.
+- Aucun paramètre sportif gelé modifié ; aucun merge, aucun déploiement, aucune dépense.
