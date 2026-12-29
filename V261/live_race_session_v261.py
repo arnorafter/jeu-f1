@@ -162,6 +162,30 @@ def _build_live_state(session: _Session, lap: int, standings, ledger, pits, conf
     }
 
 
+def _build_gp_plan_v261(payload: Mapping[str, Any], gp: str):
+    """Build one GP and bind explicit player setup choices before live simulation."""
+    if payload.get("opponent_ai_enabled") is True:
+        from V257.opponent_ai_season_binding_v257 import prepare_opponent_ai_season_v257
+        plans, _ = prepare_opponent_ai_season_v257(dict(payload))
+    else:
+        from V117.f1_season_plan_builder_v117 import build_season_plans_v117
+        plans = build_season_plans_v117(dict(payload))
+        setup_map = payload.get("selected_setups_by_driver")
+        if setup_map is None and isinstance(payload.get("selected_setups_by_gp"), Mapping):
+            setup_map = payload["selected_setups_by_gp"].get(gp)
+        if setup_map is not None:
+            from V253.live_season_setup_penalty_v253 import prepare_grand_prix_plan_v253
+            plans = tuple(
+                prepare_grand_prix_plan_v253(plan, setup_map, season=payload.get("season", 2027))
+                if plan.gp == gp else plan
+                for plan in plans
+            )
+    plan = next((item for item in plans if item.gp == gp), None)
+    if plan is None:
+        raise ValueError("The selected Grand Prix is not in the official calendar")
+    return plan
+
+
 def start_live_race_v261(payload: Mapping[str, Any], gp: str, player_driver: str,
                          tick_seconds: float = 4.0) -> dict[str, Any]:
     """Start one real GP from a complete, explicitly supplied season draft."""
@@ -174,15 +198,7 @@ def start_live_race_v261(payload: Mapping[str, Any], gp: str, player_driver: str
         raise ValueError("Choose the player's driver")
     if isinstance(tick_seconds, bool) or not isinstance(tick_seconds, (int, float)) or not 0.1 <= tick_seconds <= 15:
         raise ValueError("Race pacing must be between 0.1 and 15 seconds per lap")
-    if payload.get("opponent_ai_enabled") is True:
-        from V257.opponent_ai_season_binding_v257 import prepare_opponent_ai_season_v257
-        plans, _ = prepare_opponent_ai_season_v257(dict(payload))
-    else:
-        from V117.f1_season_plan_builder_v117 import build_season_plans_v117
-        plans = build_season_plans_v117(dict(payload))
-    plan = next((item for item in plans if item.gp == gp), None)
-    if plan is None:
-        raise ValueError("The selected Grand Prix is not in the official calendar")
+    plan = _build_gp_plan_v261(payload, gp)
     player_car = next((car for car in plan.cars if car.profile.driver == player_driver), None)
     if player_car is None:
         raise ValueError("The selected player driver is not in this race")
