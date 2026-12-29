@@ -16,6 +16,7 @@ from f1_event_driven_race_engine_v101 import (
     ENGINE_MODES, SLICK_COMPOUNDS, simulate_event_driven_race_v101,
 )
 from V298.live_race_weather_v298 import observe_live_weather_v298, prepare_live_weather_v298
+from V314.driver_chronometry_live_bridge_v314 import apply_driver_chronometry_to_grid_v314
 from V258.live_grand_prix_interaction_v258 import (
     RaceSignalV258, answer_engineer_question_v258, select_next_flash_v258,
 )
@@ -56,6 +57,7 @@ class _Session:
     race_laps: int
     tick_seconds: float
     weather_report: Mapping[str, Any]
+    driver_chronometry: Mapping[str, Any] = field(default_factory=dict)
     status: str = "starting"
     current_lap: int = 0
     waiting: bool = False
@@ -177,6 +179,7 @@ def _build_live_state(session: _Session, lap: int, standings, ledger, pits, conf
         "wet_race_enabled": False,
         "weather": weather,
         "weather_physics_applied": False,
+        "driver_chronometry": dict(session.driver_chronometry),
     }
 
 
@@ -202,7 +205,17 @@ def start_live_race_v261(payload: Mapping[str, Any], gp: str, player_driver: str
     if plan is None:
         raise ValueError("The selected Grand Prix is not in the official calendar")
     prepared_grid = prepare_grid_v92(plan.cars, gp)
-    player_car = next((car for car in prepared_grid.cars if car.profile.driver == player_driver), None)
+    chrono_flag = payload.get("driver_chronometry_enabled", False)
+    if type(chrono_flag) is not bool:
+        raise ValueError("driver_chronometry_enabled must be an explicit boolean")
+    race_cars = tuple(prepared_grid.cars)
+    chrono_report = {"version": "V314", "applied": False,
+                     "reason": "explicit opt-in not requested",
+                     "diagnostic_exposure_only": True}
+    if chrono_flag:
+        race_cars, chrono_report = apply_driver_chronometry_to_grid_v314(race_cars, gp)
+        chrono_report = {**chrono_report, "applied": True}
+    player_car = next((car for car in race_cars if car.profile.driver == player_driver), None)
     if player_car is None:
         raise ValueError("The selected player driver is not in this race")
     weather_report = prepare_live_weather_v298(gp, plan.config.race_laps, plan.config.seed)
@@ -214,6 +227,7 @@ def start_live_race_v261(payload: Mapping[str, Any], gp: str, player_driver: str
         sid = uuid4().hex
         session = _Session(sid, gp, player_driver, player_car.car_id,
                            plan.config.race_laps, float(tick_seconds), weather_report)
+        session.driver_chronometry = chrono_report
         _SESSIONS[sid] = session
         _ACTIVE_SESSION = sid
 
@@ -244,7 +258,7 @@ def start_live_race_v261(payload: Mapping[str, Any], gp: str, player_driver: str
 
     def run():
         try:
-            result = simulate_event_driven_race_v101(prepared_grid.cars, plan.config,
+            result = simulate_event_driven_race_v101(race_cars, plan.config,
                                                       lap_control_source=lap_control)
             with session.lock:
                 session.final_classification = [_standing(row) for row in result.final_standings]
@@ -269,6 +283,7 @@ def start_live_race_v261(payload: Mapping[str, Any], gp: str, player_driver: str
     return {"session_id": sid, "gp": gp, "player_driver": player_driver,
             "race_laps": plan.config.race_laps, "status": "starting",
             "vehicle_potential_applied": True, "vehicle_potential_source": "V92/V120",
+            "driver_chronometry": chrono_report,
             "message": "Grand Prix lancé sur le moteur de course réel."}
 
 
