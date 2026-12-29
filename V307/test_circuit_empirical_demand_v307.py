@@ -23,6 +23,18 @@ class TestCircuitEmpiricalDemandV307(unittest.TestCase):
             self.assertIsNone(by_gp[gp]["brake_active_distance_pct"])
             self.assertIsNone(by_gp[gp]["full_throttle_distance_pct"])
 
+    def test_sample_volume_only_exists_where_measured(self):
+        by_gp = {x["gp"]: x for x in CIRCUIT_DEMAND_V307}
+        measured = [x for x in CIRCUIT_DEMAND_V307 if x["telemetry_kind"] != "geometry_only"]
+        self.assertEqual(len(measured), 16)
+        for row in measured:
+            self.assertGreater(row["valid_samples"], 0)
+            self.assertGreater(row["average_speed_kmh"], 0)
+            self.assertGreater(row["estimated_brake_active_seconds_per_lap"], 0)
+        for gp in ("Hockenheim", "Nürburgring"):
+            self.assertNotIn("valid_samples", by_gp[gp])
+            self.assertNotIn("average_speed_kmh", by_gp[gp])
+
     def test_validation(self):
         validate_circuit_demand_v307()
 
