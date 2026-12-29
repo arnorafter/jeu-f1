@@ -48,6 +48,46 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
         self.assertFalse(state["snapshot"]["future_information_used"])
         self.assertFalse(state["snapshot"]["hidden_optima_accessed"])
 
+    def test_validated_qualifying_order_is_passed_to_real_live_engine_unchanged(self):
+        payload = synthetic_complete_input()
+        driver = load_driver_profiles_v116()[0].driver
+        prepared = prepare_grid_v92(
+            __import__("V117.f1_season_plan_builder_v117", fromlist=["build_season_plans_v117"])
+            .build_season_plans_v117(dict(payload))[0].cars, "Abu Dhabi"
+        )
+        expected = tuple(car.car_id for car in reversed(prepared.cars))
+        payload["qualifying_order_car_ids"] = list(expected)
+        captured = []
+
+        def capture_engine(cars, config, *, lap_control_source=None):
+            captured.append(tuple(car.car_id for car in cars))
+            return SimpleNamespace(final_standings=[])
+
+        with patch("V261.live_race_session_v261.simulate_event_driven_race_v101",
+                   side_effect=capture_engine):
+            started = start_live_race_v261(
+                payload, "Abu Dhabi", driver, tick_seconds=0.1
+            )
+            state = self.wait_for_finish(started["session_id"])
+        self.assertEqual(captured, [expected])
+        self.assertTrue(started["starting_grid"]["applied"])
+        self.assertEqual(
+            [slot["car_id"] for slot in started["starting_grid"]["slots"]],
+            list(expected),
+        )
+        self.assertEqual(
+            [slot["position"] for slot in started["starting_grid"]["slots"]],
+            list(range(1, 19)),
+        )
+
+    def test_invalid_qualifying_order_is_rejected_before_session_creation(self):
+        payload = synthetic_complete_input()
+        payload["qualifying_order_car_ids"] = ["DUPLICATE"] * 18
+        driver = load_driver_profiles_v116()[0].driver
+        with self.assertRaises(ValueError):
+            start_live_race_v261(payload, "Abu Dhabi", driver, tick_seconds=0.1)
+        self.assertIsNone(live_session._ACTIVE_SESSION)
+
     def test_live_race_applies_circuit_chrono_and_frozen_vehicle_gain_once(self):
         payload = synthetic_complete_input()
         driver = load_driver_profiles_v116()[0].driver
