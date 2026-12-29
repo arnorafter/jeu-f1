@@ -4790,3 +4790,12 @@ Les deux causes sont corrigées sur la tête de branche. Aucun run de validation
 - CI déclenchée sur la tête `76e23608844212675eefd94d334e146208c40bb3` : V86 run `52640585128`, V295/V296 `52640585152`, V284 `52640585179`, V235 `52640585138`, V236 `52640585168`, V290 `52640585158`. Tous sont encore en file d'attente au dernier contrôle ; aucune validation n'est annoncée.
 - Commits de production : V264 manifeste `73349a5e`, test V264 `b571db81`, V111 `cd1670bf`, test HTTP `7d5b8fd0`, workflow `76e23608`. Suivis/PR mis à jour sur la même branche.
 - PR #184 reste en brouillon. Aucun merge, aucun déploiement, aucune dépense. Les données sportives gelées restent inchangées.
+
+
+### V318 — correction de la régression V317 et clarification météo — 30 décembre 2026
+
+- Décision utilisateur rappelée et appliquée : la météo historique réelle n'est pas une dépendance du jeu. V292/V293 génèrent la météo de jeu de manière procédurale, déterministe et traçable ; aucune collecte ni archive météo réelle ne doit bloquer la préparation ou le lancement d'une saison.
+- CI V317 inspectée : V86 échouait sur deux appels HTTP interrompus par un `NameError` ; la cause était l'absence d'import de `launch_season_v293` dans V111. V295/V296 échouait sur la même cause. Un ancien test du manifeste attendait encore 54 occurrences alors que le total corrigé est 18.
+- Correction : import explicite de `launch_season_v293` dans V111 ; attente de 18 occurrences dans le test HTTP du manifeste ; README V111 corrigé pour indiquer que seules les 18 pertes pit lane restent non résolues et qu'aucune météo historique n'est requise.
+- Les 18 champs pit lane restent distincts du temps d'immobilisation au stand ; aucune valeur n'est inventée. Les règles Q1/Q2 et le gel des données sportives ne sont pas modifiés.
+- Validation : commits correctifs poussés sur `feature/v312-pilot-contribution-audit`. CI à relancer/contrôler sur la nouvelle tête avant toute clôture. PR #184 reste brouillon, aucun merge, aucun déploiement, aucune dépense.
