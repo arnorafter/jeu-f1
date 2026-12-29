@@ -4634,3 +4634,10 @@ Régression générale V86 terminée : **570 tests réussis, 1 ignoré et 17 sou
 - Résultat source conservé : Jenson Button reste le meilleur cumul, Kimi Antonelli le moins favorable ; spread V311 inchangé à 7,65239775 s. Aucun coefficient V2, note, exposition ou règle n'est modifié.
 - V312 est un diagnostic d'explication, pas une calibration ni une intégration production. Le benchmark historique 0,199 s/GP reste non reproduit.
 - Workflow V86 étendu à V312 ; résultat CI à attendre avant validation. Branche de travail dédiée : `feature/v312-pilot-contribution-audit`, issue de `feature/v302-readiness-chrono-audit`. Aucun merge, rebase, déploiement, dépense ou activation de facturation.
+
+
+### V312 — contrôle de cohérence du test et déclenchement CI — 29 décembre 2026, 23h08
+
+- Relecture du test V312 : le total de toutes les contributions pilotes n'a pas à être nul, car les profils validés n'imposent pas une moyenne neutre séparément sur chacun des six traits. Le test a été corrigé pour vérifier la réconciliation indépendante entre sommes par trait et sommes par pilote, sans ajouter de contrainte sportive.
+- Commit correctif : `290d4f9c5a9efebd783fa4aa15b9cf3646155e84`.
+- GitHub Actions V86 run `52624342979` déclenché sur push : **queued** au dernier contrôle. Aucun succès CI n'est revendiqué avant conclusion.
