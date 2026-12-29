@@ -6,6 +6,7 @@ on:
     paths:
       - "V306/**"
       - "V307/**"
+      - "V308/**"
   workflow_dispatch:
 permissions:
   contents: read
@@ -21,3 +22,5 @@ jobs:
         run: python -m unittest V306/test_driver_chronometric_data_v306.py -v
       - name: Validate V307 empirical circuit inventory
         run: python -m unittest V307/test_circuit_empirical_demand_v307.py -v
+      - name: Validate V308 categorical circuit exposure
+        run: python -m unittest V308/test_circuit_portion_exposure_v308.py -v
