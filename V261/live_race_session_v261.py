@@ -303,6 +303,7 @@ def start_live_race_v261(payload: Mapping[str, Any], gp: str, player_driver: str
             "race_laps": plan.config.race_laps, "status": "starting",
             "vehicle_potential_applied": True, "vehicle_potential_source": "V92/V120",
             "driver_chronometry": chrono_report,
+            "live_rain_physics": rain_physics_report,
             "message": "Grand Prix lancé sur le moteur de course réel."}
 
 
