@@ -66,3 +66,5 @@ Le module valide la correspondance bijective des 18 GP, la présence des six car
 
 
 V310 est couvert par le workflow CI : `python -m unittest V310/test_six_feature_geometry_telemetry_crosswalk_v310.py -v`.
+
+V310 test correction: the GP-key assertion now checks the unique 18-GP mapping directly.
