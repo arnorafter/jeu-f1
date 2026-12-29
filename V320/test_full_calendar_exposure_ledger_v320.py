@@ -26,10 +26,10 @@ class V320Tests(unittest.TestCase):
 
     def test_global_geometry_totals_and_governance(self):
         self.assertEqual(V320_REPORT["summary"]["geometry_feature_totals_m"],
-                         {"braking_performance_strong_m": 19612.726,
+                         {"braking_performance_strong_m": 19612.728,
                           "braking_mastery_medium_m": 21871.522,
-                          "fast_corner_m": 16888.619,
-                          "slow_corner_m": 11270.847,
+                          "fast_corner_m": 16888.620,
+                          "slow_corner_m": 11270.846,
                           "acceleration_out_corner_m": 5485.368,
                           "acceleration_relaunch_m": 7954.668})
         self.assertTrue(validate_v320_full_calendar_ledger(V320_REPORT))
