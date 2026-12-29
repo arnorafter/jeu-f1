@@ -2019,3 +2019,8 @@ Run `52626661114` sur commit `872ce6c4938e3ebbd58111cb8895b58ada61ab4a` terminé
 
 V86 run #1726 `52626803660` inclut en plus le test V313 de rejet des stratégies pneus invalides avant création de session live ; il est encore en cours au relevé.
 
+
+
+### V313 — état intermédiaire de validation du garde-pneus live — 29 décembre 2026
+
+Dans V86 run #1726 `52626803660`, l'étape complète de régression intégrée (incluant le nouveau test V261 du refus avant création de session) est **completed / success**. Les téléchargements V190 et V192 sont également réussis ; l'audit GPS V198 est encore en cours au relevé, donc le workflow complet n'est pas encore déclaré vert. Le run V86 #1725 reste entièrement vert : 626 passed, 1 skipped, 51 subtests passed.
