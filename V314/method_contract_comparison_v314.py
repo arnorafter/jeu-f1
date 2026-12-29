@@ -8,7 +8,7 @@ V177 = {
     "braking_threshold_mps2": 22.222222,
     "smoothing_window_s": (0.75, 1.25),
     "max_internal_gap_s": 0.75,
-    "brake_active_share": None,
+    "brake_active_share": 0.50,
     "strong_medium_split": "fixed threshold inherited from V176/V177 calibration",
     "out_corner_radius_m": 50.0,
     "out_corner_distance_m": 120.0,
@@ -22,7 +22,7 @@ V178 = {
     "braking_threshold_mps2": 22.222222,
     "smoothing_window_s": (0.75, 1.25),
     "max_internal_gap_s": 0.75,
-    "brake_active_share": None,
+    "brake_active_share": 0.50,
     "strong_medium_split": "fixed threshold inherited from V177 calibration",
     "out_corner_radius_m": 80.0,
     "out_corner_distance_m": 250.0,
@@ -75,7 +75,7 @@ def compare_method_contracts_v314():
                 "relaunch_distance_m", "relaunch_throttle_rule",
             )
         ),
-        "v183_adds_brake_active_share_gate": V183["brake_active_share"] == 0.50,
+        "brake_active_share_gate_common": V177["brake_active_share"] == V178["brake_active_share"] == V183["brake_active_share"] == 0.50,
         "v183_scope_circuits": len(V183["scope_circuits"]),
         "v178_scope_circuits": len(V178["scope_circuits"]),
         "common_circuits": tuple(x for x in V178["scope_circuits"] if x in V183["scope_circuits"]),
@@ -87,8 +87,8 @@ def validate_method_contracts_v314():
     r = compare_method_contracts_v314()
     if not r["v178_v183_same_acceleration_contract"]:
         raise ValueError("V178/V183 broad acceleration method mismatch")
-    if not r["v183_adds_brake_active_share_gate"]:
-        raise ValueError("V183 brake-active gate missing")
+    if not r["brake_active_share_gate_common"]:
+        raise ValueError("Brake-active share gate differs across the three contracts")
     if r["common_circuits"] != ("Canada", "Japan", "Austria"):
         raise ValueError("Unexpected overlap between retained V178 and V183 scopes")
     if r["numerical_root_cause_established"] or r["promotion_allowed"]:
