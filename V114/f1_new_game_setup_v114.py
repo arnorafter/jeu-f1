@@ -117,6 +117,8 @@ def validate_new_game_draft_v114(payload: Any) -> dict[str, Any]:
 
     roster = load_official_roster_v114()
     circuit_geometry = load_simplified_circuit_geometry_v115()
+    from V330.f1_final_circuit_integration_v330 import load_final_circuit_decisions_v330
+    final_circuit_decisions = load_final_circuit_decisions_v330()
     from V116.f1_simplified_engine_inputs_v116 import (
         load_driver_profiles_v116, build_all_simplified_circuit_profiles_v116,
     )
@@ -131,13 +133,14 @@ def validate_new_game_draft_v114(payload: Any) -> dict[str, Any]:
         "roster_count": len(roster),
         "team_count": len(OFFICIAL_TEAMS),
         "circuit_geometry_count": len(circuit_geometry),
-        "circuit_geometry_status": "simplified_geometry_only",
+        "circuit_geometry_status": "V329_finally_accepted_for_gameplay",
+        "final_circuit_decision_version": "V329",
+        "final_accepted_circuit_count": len(final_circuit_decisions),
         "engine_driver_profiles_count": len(engine_drivers),
         "engine_circuit_profiles_count": len(engine_circuits),
         "ready_for_simulation": False,
         "missing_engine_inputs": [
             "race distance and lap-count policy for each Grand Prix (not yet defined in the validated game rules)",
-            "detailed physical circuit inputs beyond the available geometry-only simplified profiles",
             "approved base lap-time and initial fuel data for all 18 cars",
             "explicit dry tyre allocation and pit strategy for each driver",
             "race-specific settings, weather and engine-mode plans",
