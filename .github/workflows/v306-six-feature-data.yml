@@ -15,7 +15,7 @@ on:
       - "V313/**"
       - "V314/**"
       - "V315/**"
-      - "V316/**"
+      - "V316/**"\n      - "V317/**"
       - ".github/workflows/v306-six-feature-data.yml"
   workflow_dispatch:
 permissions:
