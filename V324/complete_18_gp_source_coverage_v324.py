@@ -7,7 +7,7 @@ ROOT = Path(__file__).resolve().parents[1]
 V183_PATH = ROOT / "V183" / "v183_event_definition_comparison_v183.json"
 V62_PATH = ROOT / "V324" / "v324_source_extract_v324.json"
 V183_MAP = {
-    "Australia": "australia", "Autriche": "austria", "Espagne": "barcelona",
+    "Australia": "australia", "Australie": "australia", "Autriche": "austria", "Espagne": "barcelona",
     "Brazil": "brazil", "Brésil": "brazil", "Canada": "canada",
     "Chine": "china", "Japon": "japan", "Mexico": "mexico",
     "États-Unis": "austin",
