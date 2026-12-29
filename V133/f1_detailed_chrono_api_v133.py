@@ -12,7 +12,7 @@ from V132.f1_detailed_portion_chrono_v132 import (
 )
 
 
-def build_detailed_base_chrono_api_payload_v133(*, gp: str | None = None, team: str | None = None) -> dict[str, Any]:
+def _build_detailed_base_chrono_api_payload_v133_raw(*, gp: str | None = None, team: str | None = None) -> dict[str, Any]:
     """Build read-only detailed chrono results; never launches a simulation."""
     geometry = load_detailed_portion_geometry_v132()
     if team and team not in OFFICIAL_TEAMS:
@@ -75,6 +75,14 @@ def build_detailed_base_chrono_api_payload_v133(*, gp: str | None = None, team: 
             "supplemental_historical_anchors": {"Hockenheim": 2018, "Nürburgring": 2020},
         "results": list(rows),
     }
+
+
+def build_detailed_base_chrono_api_payload_v133(*, gp: str | None = None, team: str | None = None) -> dict[str, Any]:
+    """Build the existing V133 payload and attach the frozen V329 circuit decision."""
+    from V330.f1_final_circuit_integration_v330 import attach_circuit_decisions_v330
+    return attach_circuit_decisions_v330(
+        _build_detailed_base_chrono_api_payload_v133_raw(gp=gp, team=team)
+    )
 
 
 __all__ = ["build_detailed_base_chrono_api_payload_v133"]
