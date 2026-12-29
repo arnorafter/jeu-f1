@@ -173,13 +173,16 @@ def _build_gp_plan_v261(payload: Mapping[str, Any], gp: str):
         setup_map = payload.get("selected_setups_by_driver")
         if setup_map is None and isinstance(payload.get("selected_setups_by_gp"), Mapping):
             setup_map = payload["selected_setups_by_gp"].get(gp)
-        if setup_map is not None:
-            from V253.live_season_setup_penalty_v253 import prepare_grand_prix_plan_v253
-            plans = tuple(
-                prepare_grand_prix_plan_v253(plan, setup_map, season=payload.get("season", 2027))
-                if plan.gp == gp else plan
-                for plan in plans
+        if setup_map is None:
+            raise ValueError(
+                "The interactive Grand Prix requires explicit eight-parameter setup choices for every driver"
             )
+        from V253.live_season_setup_penalty_v253 import prepare_grand_prix_plan_v253
+        plans = tuple(
+            prepare_grand_prix_plan_v253(plan, setup_map, season=payload.get("season", 2027))
+            if plan.gp == gp else plan
+            for plan in plans
+        )
     plan = next((item for item in plans if item.gp == gp), None)
     if plan is None:
         raise ValueError("The selected Grand Prix is not in the official calendar")
