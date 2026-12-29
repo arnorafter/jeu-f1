@@ -4,7 +4,7 @@ from V316.raw_telemetry_coverage_v316 import audit_lap, audit_archive, validate_
 def gz(rows):
     buf=io.BytesIO()
     with gzip.GzipFile(fileobj=buf,mode="wb") as stream:
-        stream.write(("date,speed,throttle,brake,x,y\\n"+"".join(",".join(map(str,r))+"\\n" for r in rows)).encode())
+        stream.write(("date,speed,throttle,brake,x,y\n"+"".join(",".join(map(str,r))+"\n" for r in rows)).encode())
     return buf.getvalue()
 
 class V316TemporalCoverageTests(unittest.TestCase):
