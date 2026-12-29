@@ -178,6 +178,34 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
         finally:
             self.wait_for_finish(sid)
 
+    def test_live_launch_rejects_v94_invalid_tyre_strategy_before_creating_session(self):
+        driver = load_driver_profiles_v116()[0].driver
+
+        invalid_cases = (
+            ("single compound", lambda payload: [
+                plan.update({"compound": "Medium"})
+                for plan in payload["rounds"][0]["pit_plans"]
+            ], "at least two slick compounds"),
+            ("more than four race sets", lambda payload: payload["rounds"][0].update({
+                "pit_plans": [
+                    plan for plan in payload["rounds"][0]["pit_plans"]
+                    if plan["driver"] != driver
+                ] + [
+                    {"driver": driver, "lap": lap, "compound": compound}
+                    for lap, compound in ((1, "Soft"), (2, "Hard"), (3, "Soft"), (4, "Hard"))
+                ]
+            }), "maximum is 4"),
+        )
+
+        for label, mutate, message in invalid_cases:
+            with self.subTest(strategy=label):
+                payload = synthetic_complete_input()
+                mutate(payload)
+                sessions_before = set(live_session._SESSIONS)
+                with self.assertRaisesRegex(ValueError, message):
+                    start_live_race_v261(payload, "Abu Dhabi", driver, tick_seconds=0.1)
+                self.assertEqual(set(live_session._SESSIONS), sessions_before)
+
     def test_rejects_unknown_session_and_invalid_command(self):
         with self.assertRaises(KeyError):
             get_live_race_v261("missing")
