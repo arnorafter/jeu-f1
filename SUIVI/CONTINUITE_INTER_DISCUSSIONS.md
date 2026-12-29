@@ -2081,3 +2081,12 @@ Les deux causes sont corrigées sur la tête de branche. Aucun run de validation
 - Écran V261/race.html : champ numérique facultatif 0..1, sans valeur par défaut, transmis sous `live_rain_intensity` dans le payload de lancement. Validation côté navigateur ; si le champ reste vide, la météo reste informative et V315 ne prétend pas appliquer la physique pluie. Le statut météo du snapshot affiche la physique appliquée seulement sur les tours effectivement pluvieux.
 - Le workflow V86 #1766 (`52638397923`) lancé après la mise à jour de l'écran reste en cours au moment de ce relevé ; le run #1761 valide déjà l'intégralité des changements Python V315/V261. Attendre #1766 pour la dernière vérification de la tête contenant aussi l'écran HTML.
 - Le formulaire Nouvelle partie V113 ne génère toujours pas le payload V117 complet : V264 documente encore les températures de course à relier dynamiquement et le temps de voie des stands par circuit sans source approuvée. Aucun chiffre n'a été inventé pour contourner ce verrou.
+
+
+### V315 — clôture CI de la tête contenant l'écran de course — 30 décembre 2026
+
+- V86 run #1766 (`52638397923`) terminé avec succès sur le commit UI `f8acb4981d9e191a482585ac2168133cc3021f0d` : **641 tests réussis, 1 ignoré, 60 sous-tests réussis** en 73,49 s. Les journaux confirment les tests V315 et V261.
+- V295/V296 run #249 (`52638397991`) : **122 tests réussis, 26 sous-tests réussis** en 45,54 s.
+- V315 est donc validé par les deux régressions sur le code Python et par V86 sur la tête incluant l'écran HTML de lancement.
+- PR #184 reste ouverte en brouillon vers feature/v302-readiness-chrono-audit. Aucun merge ni déploiement. La validation technique V315 est acquise, mais le jeu complet n'est pas encore livré.
+- Prochain chantier de production : connecter la qualification Q1/Q2 à la grille de départ et à la course live, sans créer de Q3 ni modifier les données sportives gelées ; puis achever le générateur de payload V117 en résolvant les champs encore sans source approuvée identifiés par V264.
