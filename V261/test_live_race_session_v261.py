@@ -185,12 +185,19 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
         payload["driver_chronometry_enabled"] = True
         driver = load_driver_profiles_v116()[0].driver
         received = []
+        prepared_cars = []
+
+        def capture_grid(cars, gp):
+            prepared = prepare_grid_v92(cars, gp)
+            prepared_cars.extend(prepared.cars)
+            return prepared
 
         def capture_engine(cars, config, *, lap_control_source=None):
             received.extend(cars)
             return SimpleNamespace(final_standings=[])
 
-        with patch("V261.live_race_session_v261.simulate_event_driven_race_v101",
+        with patch("V261.live_race_session_v261.prepare_grid_v92", side_effect=capture_grid), \
+             patch("V261.live_race_session_v261.simulate_event_driven_race_v101",
                    side_effect=capture_engine):
             started = start_live_race_v261(payload, "Hockenheim", driver, tick_seconds=0.1)
             state = self.wait_for_finish(started["session_id"])
@@ -201,8 +208,8 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
             (row["driver"], row["game_gp"]): row["gp_cumulative_delta_s"]
             for row in build_pilot_circuit_matrix_v311()["pilot_circuit_chrono_matrix"]
         }
-        prepared = prepare_grid_v92(synthetic_complete_input()["cars"], "Hockenheim").cars
-        base_by_driver = {car.profile.driver: car.base_lap_time_s for car in prepared}
+        self.assertEqual(len(prepared_cars), 18)
+        base_by_driver = {car.profile.driver: car.base_lap_time_s for car in prepared_cars}
         for car in received:
             delta = expected[(car.profile.driver, "Hockenheim")]
             self.assertAlmostEqual(
