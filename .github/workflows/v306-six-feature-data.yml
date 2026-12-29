@@ -5,6 +5,7 @@ on:
       - integration/six-driver-ratings-v4
     paths:
       - "V306/**"
+      - "V307/**"
   workflow_dispatch:
 permissions:
   contents: read
@@ -16,5 +17,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Validate V306 data matrix
+      - name: Validate V306 driver matrix
         run: python -m unittest V306/test_driver_chronometric_data_v306.py -v
+      - name: Validate V307 empirical circuit inventory
+        run: python -m unittest V307/test_circuit_empirical_demand_v307.py -v
