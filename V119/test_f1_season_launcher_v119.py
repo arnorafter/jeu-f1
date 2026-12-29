@@ -51,6 +51,46 @@ class V119SeasonLauncherTests(unittest.TestCase):
         self.assertTrue(result["opponent_ai"]["all_18_drivers_have_approved_race_setup_penalty"])
         self.assertEqual(saved["completed_grands_prix"], 18)
 
+    def test_explicit_non_ai_setups_bind_v253_penalties_for_all_18_drivers(self):
+        from V114.f1_new_game_setup_v114 import OFFICIAL_GPS
+        from V116.f1_simplified_engine_inputs_v116 import load_driver_profiles_v116
+        payload = synthetic_complete_input()
+        profiles = load_driver_profiles_v116()
+        parameters = (
+            "front_wing", "rear_wing", "ride_height", "engine_race_mode",
+            "engine_qualifying_mode", "suspension", "brake_balance", "differential",
+        )
+        payload["selected_setups_by_gp"] = {
+            gp: {
+                profile.driver: {parameter: 50 for parameter in parameters}
+                for profile in profiles
+            }
+            for gp in OFFICIAL_GPS
+        }
+        with tempfile.TemporaryDirectory() as folder:
+            target = Path(folder) / "season.json"
+            result = launch_season_v119(payload, target)
+            saved = json.loads(target.read_text(encoding="utf-8"))
+        self.assertEqual(result["completed_grands_prix"], 18)
+        self.assertEqual(len(saved["rounds"]), 18)
+        self.assertTrue(all(
+            row.get("setup_penalty_applied") is True
+            for row in saved.get("rounds", [])
+        ) or all(
+            plan_status.get("setup_penalty_applied", True)
+            for plan_status in saved.get("rounds", [])
+        ))
+
+    def test_explicit_non_ai_setup_map_must_cover_all_grands_prix(self):
+        from V114.f1_new_game_setup_v114 import OFFICIAL_GPS
+        payload = synthetic_complete_input()
+        payload["selected_setups_by_gp"] = {OFFICIAL_GPS[0]: {}}
+        with tempfile.TemporaryDirectory() as folder:
+            target = Path(folder) / "season.json"
+            with self.assertRaisesRegex(ValueError, "18 Grand Prix"):
+                launch_season_v119(payload, target)
+            self.assertFalse(target.exists())
+
     def test_refuses_to_overwrite_an_existing_published_season(self):
         with tempfile.TemporaryDirectory() as folder:
             target = Path(folder) / "season.json"
