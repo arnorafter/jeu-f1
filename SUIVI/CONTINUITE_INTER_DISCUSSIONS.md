@@ -1997,3 +1997,9 @@ La CI V86 run 52624342979 a terminé en échec : **625 passed, 1 failed, 1 skipp
 Correction appliquée au workflow : après reconstruction V310, exécuter dans l'ordre `V311/pilot_circuit_chrono_matrix_v311.py` puis `V312/pilot_contribution_audit_v312.py`, avant la suite pytest ; ajouter l'upload de l'ensemble des matrices V310-V312 pour inspection. Commit workflow `505c7f469e6ad6d71cf29b11d0352803dede80e7`. Run V86 #1724 `52626497164` déclenché, statut queued au relevé. Attendre son résultat et vérifier les artefacts avant validation.
 
 Aucune note, coefficient, exposition source, donnée gelée ou règle sportive n'a été modifiée. V312 reste diagnostic uniquement ; aucune intégration production, fusion ou déploiement.
+
+
+### V312 — second diagnostic CI : chemin d'import de génération — 29 décembre 2026
+
+Le run V86 #1724 `52626497164` s'est arrêté avant pytest : les scripts V311/V312 appelés par chemin de fichier n'avaient pas la racine du dépôt dans `sys.path`, donc `ModuleNotFoundError: No module named 'V114'`. La génération V310 avait réussi. Correction du workflow : préfixer les deux commandes de génération par `PYTHONPATH=.:$PYTHONPATH`, sans modifier le code des modules ni les paramètres. Commit `872ce6c4938e3ebbd58111cb8895b58ada61ab4a`. Run V86 #1725 `52626661114` déclenché, statut queued au relevé.
+
