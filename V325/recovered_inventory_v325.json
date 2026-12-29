@@ -1,0 +1,1154 @@
+{
+  "source": "OpenF1 public historical API",
+  "year": 2024,
+  "session_name": "Qualifying",
+  "target_count": 12,
+  "selection_rule": "six fastest valid laps, one best lap per driver; telemetry fetched per driver and lap time window",
+  "circuits": [
+    {
+      "circuit": "Abu Dhabi",
+      "meeting_name": null,
+      "location": "Yas Island",
+      "circuit_short_name": "Yas Marina Circuit",
+      "session_key": 9658,
+      "date_start": "2024-12-07T14:00:00+00:00",
+      "drivers_in_session": 20,
+      "laps_in_session": 261,
+      "selected_laps": [
+        {
+          "driver_number_2024_sample": 4,
+          "driver_name_2024_sample": "Lando NORRIS",
+          "lap_number": 15,
+          "lap_duration_s": 82.595,
+          "date_start": "2024-12-07T15:01:59.489000+00:00",
+          "date_end_derived": "2024-12-07T15:03:22.084000+00:00",
+          "car_data_samples": 321,
+          "location_samples": 323,
+          "car_data_bytes": 3549,
+          "location_bytes": 3656
+        },
+        {
+          "driver_number_2024_sample": 81,
+          "driver_name_2024_sample": "Oscar PIASTRI",
+          "lap_number": 15,
+          "lap_duration_s": 82.804,
+          "date_start": "2024-12-07T15:01:27.313000+00:00",
+          "date_end_derived": "2024-12-07T15:02:50.117000+00:00",
+          "car_data_samples": 317,
+          "location_samples": 327,
+          "car_data_bytes": 3575,
+          "location_bytes": 3727
+        },
+        {
+          "driver_number_2024_sample": 55,
+          "driver_name_2024_sample": "Carlos SAINZ",
+          "lap_number": 15,
+          "lap_duration_s": 82.824,
+          "date_start": "2024-12-07T15:01:53.091000+00:00",
+          "date_end_derived": "2024-12-07T15:03:15.915000+00:00",
+          "car_data_samples": 321,
+          "location_samples": 323,
+          "car_data_bytes": 3564,
+          "location_bytes": 3699
+        },
+        {
+          "driver_number_2024_sample": 27,
+          "driver_name_2024_sample": "Nico HULKENBERG",
+          "lap_number": 16,
+          "lap_duration_s": 82.886,
+          "date_start": "2024-12-07T15:01:03.551000+00:00",
+          "date_end_derived": "2024-12-07T15:02:26.437000+00:00",
+          "car_data_samples": 315,
+          "location_samples": 323,
+          "car_data_bytes": 3513,
+          "location_bytes": 3682
+        },
+        {
+          "driver_number_2024_sample": 1,
+          "driver_name_2024_sample": "Max VERSTAPPEN",
+          "lap_number": 11,
+          "lap_duration_s": 82.945,
+          "date_start": "2024-12-07T14:53:27.033000+00:00",
+          "date_end_derived": "2024-12-07T14:54:49.978000+00:00",
+          "car_data_samples": 321,
+          "location_samples": 331,
+          "car_data_bytes": 3604,
+          "location_bytes": 3751
+        },
+        {
+          "driver_number_2024_sample": 16,
+          "driver_name_2024_sample": "Charles LECLERC",
+          "lap_number": 11,
+          "lap_duration_s": 82.98,
+          "date_start": "2024-12-07T14:42:03.398000+00:00",
+          "date_end_derived": "2024-12-07T14:43:26.378000+00:00",
+          "car_data_samples": 311,
+          "location_samples": 329,
+          "car_data_bytes": 3498,
+          "location_bytes": 3736
+        }
+      ],
+      "counts": {
+        "selected_drivers": 6,
+        "car_data": 1906,
+        "location": 1956
+      },
+      "bytes": {
+        "car_data": 21303,
+        "location": 22251
+      },
+      "has_car_data": true,
+      "has_location": true
+    },
+    {
+      "circuit": "Mexico",
+      "meeting_name": null,
+      "location": "Mexico City",
+      "circuit_short_name": "Mexico City",
+      "session_key": 9621,
+      "date_start": "2024-10-26T21:00:00+00:00",
+      "drivers_in_session": 20,
+      "laps_in_session": 289,
+      "selected_laps": [
+        {
+          "driver_number_2024_sample": 55,
+          "driver_name_2024_sample": "Carlos SAINZ",
+          "lap_number": 20,
+          "lap_duration_s": 75.946,
+          "date_start": "2024-10-26T22:03:53.895000+00:00",
+          "date_end_derived": "2024-10-26T22:05:09.841000+00:00",
+          "car_data_samples": 291,
+          "location_samples": 293,
+          "car_data_bytes": 3406,
+          "location_bytes": 3210
+        },
+        {
+          "driver_number_2024_sample": 1,
+          "driver_name_2024_sample": "Max VERSTAPPEN",
+          "lap_number": 17,
+          "lap_duration_s": 76.171,
+          "date_start": "2024-10-26T22:04:05.322000+00:00",
+          "date_end_derived": "2024-10-26T22:05:21.493000+00:00",
+          "car_data_samples": 290,
+          "location_samples": 292,
+          "car_data_bytes": 3308,
+          "location_bytes": 3174
+        },
+        {
+          "driver_number_2024_sample": 4,
+          "driver_name_2024_sample": "Lando NORRIS",
+          "lap_number": 14,
+          "lap_duration_s": 76.26,
+          "date_start": "2024-10-26T22:04:19.321000+00:00",
+          "date_end_derived": "2024-10-26T22:05:35.581000+00:00",
+          "car_data_samples": 286,
+          "location_samples": 289,
+          "car_data_bytes": 3303,
+          "location_bytes": 3149
+        },
+        {
+          "driver_number_2024_sample": 16,
+          "driver_name_2024_sample": "Charles LECLERC",
+          "lap_number": 20,
+          "lap_duration_s": 76.265,
+          "date_start": "2024-10-26T22:03:46.599000+00:00",
+          "date_end_derived": "2024-10-26T22:05:02.864000+00:00",
+          "car_data_samples": 293,
+          "location_samples": 291,
+          "car_data_bytes": 3385,
+          "location_bytes": 3221
+        },
+        {
+          "driver_number_2024_sample": 63,
+          "driver_name_2024_sample": "George RUSSELL",
+          "lap_number": 18,
+          "lap_duration_s": 76.356,
+          "date_start": "2024-10-26T22:04:41.766000+00:00",
+          "date_end_derived": "2024-10-26T22:05:58.122000+00:00",
+          "car_data_samples": 293,
+          "location_samples": 289,
+          "car_data_bytes": 3339,
+          "location_bytes": 3163
+        },
+        {
+          "driver_number_2024_sample": 44,
+          "driver_name_2024_sample": "Lewis HAMILTON",
+          "lap_number": 15,
+          "lap_duration_s": 76.651,
+          "date_start": "2024-10-26T21:56:43.012000+00:00",
+          "date_end_derived": "2024-10-26T21:57:59.663000+00:00",
+          "car_data_samples": 292,
+          "location_samples": 292,
+          "car_data_bytes": 3399,
+          "location_bytes": 3235
+        }
+      ],
+      "counts": {
+        "selected_drivers": 6,
+        "car_data": 1745,
+        "location": 1746
+      },
+      "bytes": {
+        "car_data": 20140,
+        "location": 19152
+      },
+      "has_car_data": true,
+      "has_location": true
+    },
+    {
+      "circuit": "Canada",
+      "meeting_name": null,
+      "location": "Montréal",
+      "circuit_short_name": "Montreal",
+      "session_key": 9527,
+      "date_start": "2024-06-08T20:00:00+00:00",
+      "drivers_in_session": 20,
+      "laps_in_session": 408,
+      "selected_laps": [
+        {
+          "driver_number_2024_sample": 63,
+          "driver_name_2024_sample": "George RUSSELL",
+          "lap_number": 19,
+          "lap_duration_s": 71.742,
+          "date_start": "2024-06-08T20:38:33.680000+00:00",
+          "date_end_derived": "2024-06-08T20:39:45.422000+00:00",
+          "car_data_samples": 277,
+          "location_samples": 276,
+          "car_data_bytes": 3147,
+          "location_bytes": 3053
+        },
+        {
+          "driver_number_2024_sample": 44,
+          "driver_name_2024_sample": "Lewis HAMILTON",
+          "lap_number": 19,
+          "lap_duration_s": 71.979,
+          "date_start": "2024-06-08T20:38:18.792000+00:00",
+          "date_end_derived": "2024-06-08T20:39:30.771000+00:00",
+          "car_data_samples": 278,
+          "location_samples": 274,
+          "car_data_bytes": 3196,
+          "location_bytes": 3009
+        },
+        {
+          "driver_number_2024_sample": 1,
+          "driver_name_2024_sample": "Max VERSTAPPEN",
+          "lap_number": 26,
+          "lap_duration_s": 72.0,
+          "date_start": "2024-06-08T20:59:14.105000+00:00",
+          "date_end_derived": "2024-06-08T21:00:26.105000+00:00",
+          "car_data_samples": 273,
+          "location_samples": 286,
+          "car_data_bytes": 3142,
+          "location_bytes": 3145
+        },
+        {
+          "driver_number_2024_sample": 4,
+          "driver_name_2024_sample": "Lando NORRIS",
+          "lap_number": 22,
+          "lap_duration_s": 72.021,
+          "date_start": "2024-06-08T20:56:11.987000+00:00",
+          "date_end_derived": "2024-06-08T20:57:24.008000+00:00",
+          "car_data_samples": 267,
+          "location_samples": 280,
+          "car_data_bytes": 3072,
+          "location_bytes": 3086
+        },
+        {
+          "driver_number_2024_sample": 81,
+          "driver_name_2024_sample": "Oscar PIASTRI",
+          "lap_number": 26,
+          "lap_duration_s": 72.103,
+          "date_start": "2024-06-08T20:55:27.249000+00:00",
+          "date_end_derived": "2024-06-08T20:56:39.352000+00:00",
+          "car_data_samples": 273,
+          "location_samples": 279,
+          "car_data_bytes": 3111,
+          "location_bytes": 3110
+        },
+        {
+          "driver_number_2024_sample": 3,
+          "driver_name_2024_sample": "Daniel RICCIARDO",
+          "lap_number": 24,
+          "lap_duration_s": 72.178,
+          "date_start": "2024-06-08T20:58:26.932000+00:00",
+          "date_end_derived": "2024-06-08T20:59:39.110000+00:00",
+          "car_data_samples": 274,
+          "location_samples": 280,
+          "car_data_bytes": 3181,
+          "location_bytes": 3105
+        }
+      ],
+      "counts": {
+        "selected_drivers": 6,
+        "car_data": 1642,
+        "location": 1675
+      },
+      "bytes": {
+        "car_data": 18849,
+        "location": 18508
+      },
+      "has_car_data": true,
+      "has_location": true
+    },
+    {
+      "circuit": "Brazil",
+      "meeting_name": null,
+      "location": "São Paulo",
+      "circuit_short_name": "Interlagos",
+      "session_key": 9627,
+      "date_start": "2024-11-03T10:30:00+00:00",
+      "drivers_in_session": 20,
+      "laps_in_session": 425,
+      "selected_laps": [
+        {
+          "driver_number_2024_sample": 4,
+          "driver_name_2024_sample": "Lando NORRIS",
+          "lap_number": 32,
+          "lap_duration_s": 83.405,
+          "date_start": "2024-11-03T12:11:07.329000+00:00",
+          "date_end_derived": "2024-11-03T12:12:30.734000+00:00",
+          "car_data_samples": 324,
+          "location_samples": 307,
+          "car_data_bytes": 3627,
+          "location_bytes": 3867
+        },
+        {
+          "driver_number_2024_sample": 63,
+          "driver_name_2024_sample": "George RUSSELL",
+          "lap_number": 28,
+          "lap_duration_s": 83.578,
+          "date_start": "2024-11-03T12:11:21.752000+00:00",
+          "date_end_derived": "2024-11-03T12:12:45.330000+00:00",
+          "car_data_samples": 326,
+          "location_samples": 310,
+          "car_data_bytes": 3679,
+          "location_bytes": 3877
+        },
+        {
+          "driver_number_2024_sample": 22,
+          "driver_name_2024_sample": "Yuki TSUNODA",
+          "lap_number": 29,
+          "lap_duration_s": 84.111,
+          "date_start": "2024-11-03T12:10:46.935000+00:00",
+          "date_end_derived": "2024-11-03T12:12:11.046000+00:00",
+          "car_data_samples": 322,
+          "location_samples": 312,
+          "car_data_bytes": 3633,
+          "location_bytes": 3902
+        },
+        {
+          "driver_number_2024_sample": 31,
+          "driver_name_2024_sample": "Esteban OCON",
+          "lap_number": 30,
+          "lap_duration_s": 84.475,
+          "date_start": "2024-11-03T12:10:55.960000+00:00",
+          "date_end_derived": "2024-11-03T12:12:20.435000+00:00",
+          "car_data_samples": 325,
+          "location_samples": 310,
+          "car_data_bytes": 3637,
+          "location_bytes": 3872
+        },
+        {
+          "driver_number_2024_sample": 30,
+          "driver_name_2024_sample": "Liam LAWSON",
+          "lap_number": 29,
+          "lap_duration_s": 84.484,
+          "date_start": "2024-11-03T12:10:36.259000+00:00",
+          "date_end_derived": "2024-11-03T12:12:00.743000+00:00",
+          "car_data_samples": 318,
+          "location_samples": 308,
+          "car_data_bytes": 3584,
+          "location_bytes": 3849
+        },
+        {
+          "driver_number_2024_sample": 16,
+          "driver_name_2024_sample": "Charles LECLERC",
+          "lap_number": 28,
+          "lap_duration_s": 84.525,
+          "date_start": "2024-11-03T12:11:25.908000+00:00",
+          "date_end_derived": "2024-11-03T12:12:50.433000+00:00",
+          "car_data_samples": 329,
+          "location_samples": 314,
+          "car_data_bytes": 3789,
+          "location_bytes": 3921
+        }
+      ],
+      "counts": {
+        "selected_drivers": 6,
+        "car_data": 1944,
+        "location": 1861
+      },
+      "bytes": {
+        "car_data": 21949,
+        "location": 23288
+      },
+      "has_car_data": true,
+      "has_location": true
+    },
+    {
+      "circuit": "Australia",
+      "meeting_name": null,
+      "location": "Melbourne",
+      "circuit_short_name": "Melbourne",
+      "session_key": 9484,
+      "date_start": "2024-03-23T05:00:00+00:00",
+      "drivers_in_session": 19,
+      "laps_in_session": 316,
+      "selected_laps": [
+        {
+          "driver_number_2024_sample": 1,
+          "driver_name_2024_sample": "Max VERSTAPPEN",
+          "lap_number": 20,
+          "lap_duration_s": 75.915,
+          "date_start": "2024-03-23T05:58:15.936000+00:00",
+          "date_end_derived": "2024-03-23T05:59:31.851000+00:00",
+          "car_data_samples": 284,
+          "location_samples": 302,
+          "car_data_bytes": 3143,
+          "location_bytes": 3361
+        },
+        {
+          "driver_number_2024_sample": 55,
+          "driver_name_2024_sample": "Carlos SAINZ",
+          "lap_number": 17,
+          "lap_duration_s": 76.185,
+          "date_start": "2024-03-23T05:58:28.514000+00:00",
+          "date_end_derived": "2024-03-23T05:59:44.699000+00:00",
+          "car_data_samples": 289,
+          "location_samples": 304,
+          "car_data_bytes": 3249,
+          "location_bytes": 3364
+        },
+        {
+          "driver_number_2024_sample": 11,
+          "driver_name_2024_sample": "Sergio PEREZ",
+          "lap_number": 21,
+          "lap_duration_s": 76.274,
+          "date_start": "2024-03-23T05:58:22.744000+00:00",
+          "date_end_derived": "2024-03-23T05:59:39.018000+00:00",
+          "car_data_samples": 287,
+          "location_samples": 303,
+          "car_data_bytes": 3146,
+          "location_bytes": 3373
+        },
+        {
+          "driver_number_2024_sample": 16,
+          "driver_name_2024_sample": "Charles LECLERC",
+          "lap_number": 14,
+          "lap_duration_s": 76.304,
+          "date_start": "2024-03-23T05:39:01.823000+00:00",
+          "date_end_derived": "2024-03-23T05:40:18.127000+00:00",
+          "car_data_samples": 287,
+          "location_samples": 290,
+          "car_data_bytes": 3234,
+          "location_bytes": 3268
+        },
+        {
+          "driver_number_2024_sample": 4,
+          "driver_name_2024_sample": "Lando NORRIS",
+          "lap_number": 18,
+          "lap_duration_s": 76.315,
+          "date_start": "2024-03-23T05:58:43.932000+00:00",
+          "date_end_derived": "2024-03-23T06:00:00.247000+00:00",
+          "car_data_samples": 295,
+          "location_samples": 303,
+          "car_data_bytes": 3265,
+          "location_bytes": 3360
+        },
+        {
+          "driver_number_2024_sample": 81,
+          "driver_name_2024_sample": "Oscar PIASTRI",
+          "lap_number": 17,
+          "lap_duration_s": 76.572,
+          "date_start": "2024-03-23T05:58:36.209000+00:00",
+          "date_end_derived": "2024-03-23T05:59:52.781000+00:00",
+          "car_data_samples": 293,
+          "location_samples": 307,
+          "car_data_bytes": 3228,
+          "location_bytes": 3401
+        }
+      ],
+      "counts": {
+        "selected_drivers": 6,
+        "car_data": 1735,
+        "location": 1809
+      },
+      "bytes": {
+        "car_data": 19265,
+        "location": 20127
+      },
+      "has_car_data": true,
+      "has_location": true
+    },
+    {
+      "circuit": "Imola",
+      "meeting_name": null,
+      "location": "Imola",
+      "circuit_short_name": "Imola",
+      "session_key": 9511,
+      "date_start": "2024-05-18T14:00:00+00:00",
+      "drivers_in_session": 20,
+      "laps_in_session": 286,
+      "selected_laps": [
+        {
+          "driver_number_2024_sample": 1,
+          "driver_name_2024_sample": "Max VERSTAPPEN",
+          "lap_number": 17,
+          "lap_duration_s": 74.746,
+          "date_start": "2024-05-18T14:59:12.601000+00:00",
+          "date_end_derived": "2024-05-18T15:00:27.347000+00:00",
+          "car_data_samples": 278,
+          "location_samples": 293,
+          "car_data_bytes": 3107,
+          "location_bytes": 3677
+        },
+        {
+          "driver_number_2024_sample": 81,
+          "driver_name_2024_sample": "Oscar PIASTRI",
+          "lap_number": 14,
+          "lap_duration_s": 74.82,
+          "date_start": "2024-05-18T14:59:35.613000+00:00",
+          "date_end_derived": "2024-05-18T15:00:50.433000+00:00",
+          "car_data_samples": 274,
+          "location_samples": 295,
+          "car_data_bytes": 3087,
+          "location_bytes": 3703
+        },
+        {
+          "driver_number_2024_sample": 4,
+          "driver_name_2024_sample": "Lando NORRIS",
+          "lap_number": 18,
+          "lap_duration_s": 74.837,
+          "date_start": "2024-05-18T14:59:20.229000+00:00",
+          "date_end_derived": "2024-05-18T15:00:35.066000+00:00",
+          "car_data_samples": 280,
+          "location_samples": 293,
+          "car_data_bytes": 3129,
+          "location_bytes": 3682
+        },
+        {
+          "driver_number_2024_sample": 16,
+          "driver_name_2024_sample": "Charles LECLERC",
+          "lap_number": 20,
+          "lap_duration_s": 74.97,
+          "date_start": "2024-05-18T14:58:31.386000+00:00",
+          "date_end_derived": "2024-05-18T14:59:46.356000+00:00",
+          "car_data_samples": 298,
+          "location_samples": 305,
+          "car_data_bytes": 3299,
+          "location_bytes": 3811
+        },
+        {
+          "driver_number_2024_sample": 55,
+          "driver_name_2024_sample": "Carlos SAINZ",
+          "lap_number": 19,
+          "lap_duration_s": 75.233,
+          "date_start": "2024-05-18T14:58:24.587000+00:00",
+          "date_end_derived": "2024-05-18T14:59:39.820000+00:00",
+          "car_data_samples": 296,
+          "location_samples": 300,
+          "car_data_bytes": 3345,
+          "location_bytes": 3730
+        },
+        {
+          "driver_number_2024_sample": 63,
+          "driver_name_2024_sample": "George RUSSELL",
+          "lap_number": 17,
+          "lap_duration_s": 75.234,
+          "date_start": "2024-05-18T14:58:46.049000+00:00",
+          "date_end_derived": "2024-05-18T15:00:01.283000+00:00",
+          "car_data_samples": 290,
+          "location_samples": 300,
+          "car_data_bytes": 3181,
+          "location_bytes": 3760
+        }
+      ],
+      "counts": {
+        "selected_drivers": 6,
+        "car_data": 1716,
+        "location": 1786
+      },
+      "bytes": {
+        "car_data": 19148,
+        "location": 22363
+      },
+      "has_car_data": true,
+      "has_location": true
+    },
+    {
+      "circuit": "Barcelona",
+      "meeting_name": null,
+      "location": "Barcelona",
+      "circuit_short_name": "Catalunya",
+      "session_key": 9535,
+      "date_start": "2024-06-22T14:00:00+00:00",
+      "drivers_in_session": 20,
+      "laps_in_session": 257,
+      "selected_laps": [
+        {
+          "driver_number_2024_sample": 4,
+          "driver_name_2024_sample": "Lando NORRIS",
+          "lap_number": 11,
+          "lap_duration_s": 71.383,
+          "date_start": "2024-06-22T14:59:40.646000+00:00",
+          "date_end_derived": "2024-06-22T15:00:52.029000+00:00",
+          "car_data_samples": 271,
+          "location_samples": 277,
+          "car_data_bytes": 2957,
+          "location_bytes": 3497
+        },
+        {
+          "driver_number_2024_sample": 1,
+          "driver_name_2024_sample": "Max VERSTAPPEN",
+          "lap_number": 11,
+          "lap_duration_s": 71.403,
+          "date_start": "2024-06-22T14:59:13.760000+00:00",
+          "date_end_derived": "2024-06-22T15:00:25.163000+00:00",
+          "car_data_samples": 268,
+          "location_samples": 280,
+          "car_data_bytes": 2963,
+          "location_bytes": 3525
+        },
+        {
+          "driver_number_2024_sample": 44,
+          "driver_name_2024_sample": "Lewis HAMILTON",
+          "lap_number": 17,
+          "lap_duration_s": 71.701,
+          "date_start": "2024-06-22T14:59:48.650000+00:00",
+          "date_end_derived": "2024-06-22T15:01:00.351000+00:00",
+          "car_data_samples": 274,
+          "location_samples": 279,
+          "car_data_bytes": 3061,
+          "location_bytes": 3474
+        },
+        {
+          "driver_number_2024_sample": 63,
+          "driver_name_2024_sample": "George RUSSELL",
+          "lap_number": 15,
+          "lap_duration_s": 71.703,
+          "date_start": "2024-06-22T14:59:51.668000+00:00",
+          "date_end_derived": "2024-06-22T15:01:03.371000+00:00",
+          "car_data_samples": 278,
+          "location_samples": 281,
+          "car_data_bytes": 3035,
+          "location_bytes": 3523
+        },
+        {
+          "driver_number_2024_sample": 16,
+          "driver_name_2024_sample": "Charles LECLERC",
+          "lap_number": 11,
+          "lap_duration_s": 71.731,
+          "date_start": "2024-06-22T14:58:53.151000+00:00",
+          "date_end_derived": "2024-06-22T15:00:04.882000+00:00",
+          "car_data_samples": 270,
+          "location_samples": 273,
+          "car_data_bytes": 2992,
+          "location_bytes": 3418
+        },
+        {
+          "driver_number_2024_sample": 55,
+          "driver_name_2024_sample": "Carlos SAINZ",
+          "lap_number": 11,
+          "lap_duration_s": 71.736,
+          "date_start": "2024-06-22T14:58:45.565000+00:00",
+          "date_end_derived": "2024-06-22T14:59:57.301000+00:00",
+          "car_data_samples": 268,
+          "location_samples": 275,
+          "car_data_bytes": 2991,
+          "location_bytes": 3418
+        }
+      ],
+      "counts": {
+        "selected_drivers": 6,
+        "car_data": 1629,
+        "location": 1665
+      },
+      "bytes": {
+        "car_data": 17999,
+        "location": 20855
+      },
+      "has_car_data": true,
+      "has_location": true
+    },
+    {
+      "circuit": "Austria",
+      "meeting_name": null,
+      "location": "Spielberg",
+      "circuit_short_name": "Spielberg",
+      "session_key": 9541,
+      "date_start": "2024-06-29T14:00:00+00:00",
+      "drivers_in_session": 20,
+      "laps_in_session": 320,
+      "selected_laps": [
+        {
+          "driver_number_2024_sample": 1,
+          "driver_name_2024_sample": "Max VERSTAPPEN",
+          "lap_number": 17,
+          "lap_duration_s": 64.314,
+          "date_start": "2024-06-29T14:58:29.286000+00:00",
+          "date_end_derived": "2024-06-29T14:59:33.600000+00:00",
+          "car_data_samples": 240,
+          "location_samples": 255,
+          "car_data_bytes": 2777,
+          "location_bytes": 3182
+        },
+        {
+          "driver_number_2024_sample": 4,
+          "driver_name_2024_sample": "Lando NORRIS",
+          "lap_number": 19,
+          "lap_duration_s": 64.718,
+          "date_start": "2024-06-29T14:59:13.272000+00:00",
+          "date_end_derived": "2024-06-29T15:00:17.990000+00:00",
+          "car_data_samples": 249,
+          "location_samples": 253,
+          "car_data_bytes": 2830,
+          "location_bytes": 3185
+        },
+        {
+          "driver_number_2024_sample": 81,
+          "driver_name_2024_sample": "Oscar PIASTRI",
+          "lap_number": 16,
+          "lap_duration_s": 64.786,
+          "date_start": "2024-06-29T14:58:49.278000+00:00",
+          "date_end_derived": "2024-06-29T14:59:54.064000+00:00",
+          "car_data_samples": 247,
+          "location_samples": 254,
+          "car_data_bytes": 2799,
+          "location_bytes": 3160
+        },
+        {
+          "driver_number_2024_sample": 63,
+          "driver_name_2024_sample": "George RUSSELL",
+          "lap_number": 17,
+          "lap_duration_s": 64.84,
+          "date_start": "2024-06-29T14:59:57.049000+00:00",
+          "date_end_derived": "2024-06-29T15:01:01.889000+00:00",
+          "car_data_samples": 255,
+          "location_samples": 256,
+          "car_data_bytes": 2878,
+          "location_bytes": 3166
+        },
+        {
+          "driver_number_2024_sample": 55,
+          "driver_name_2024_sample": "Carlos SAINZ",
+          "lap_number": 17,
+          "lap_duration_s": 64.851,
+          "date_start": "2024-06-29T14:58:54.385000+00:00",
+          "date_end_derived": "2024-06-29T14:59:59.236000+00:00",
+          "car_data_samples": 249,
+          "location_samples": 254,
+          "car_data_bytes": 2865,
+          "location_bytes": 3183
+        },
+        {
+          "driver_number_2024_sample": 44,
+          "driver_name_2024_sample": "Lewis HAMILTON",
+          "lap_number": 17,
+          "lap_duration_s": 64.903,
+          "date_start": "2024-06-29T14:59:45.104000+00:00",
+          "date_end_derived": "2024-06-29T15:00:50.007000+00:00",
+          "car_data_samples": 254,
+          "location_samples": 253,
+          "car_data_bytes": 2886,
+          "location_bytes": 3150
+        }
+      ],
+      "counts": {
+        "selected_drivers": 6,
+        "car_data": 1494,
+        "location": 1525
+      },
+      "bytes": {
+        "car_data": 17035,
+        "location": 19026
+      },
+      "has_car_data": true,
+      "has_location": true
+    },
+    {
+      "circuit": "Zandvoort",
+      "meeting_name": null,
+      "location": "Zandvoort",
+      "circuit_short_name": "Zandvoort",
+      "session_key": 9578,
+      "date_start": "2024-08-24T13:00:00+00:00",
+      "drivers_in_session": 20,
+      "laps_in_session": 290,
+      "selected_laps": [
+        {
+          "driver_number_2024_sample": 4,
+          "driver_name_2024_sample": "Lando NORRIS",
+          "lap_number": 13,
+          "lap_duration_s": 69.673,
+          "date_start": "2024-08-24T13:58:11.451000+00:00",
+          "date_end_derived": "2024-08-24T13:59:21.124000+00:00",
+          "car_data_samples": 257,
+          "location_samples": 273,
+          "car_data_bytes": 2925,
+          "location_bytes": 3095
+        },
+        {
+          "driver_number_2024_sample": 1,
+          "driver_name_2024_sample": "Max VERSTAPPEN",
+          "lap_number": 13,
+          "lap_duration_s": 70.029,
+          "date_start": "2024-08-24T13:58:03.385000+00:00",
+          "date_end_derived": "2024-08-24T13:59:13.414000+00:00",
+          "car_data_samples": 263,
+          "location_samples": 270,
+          "car_data_bytes": 2995,
+          "location_bytes": 3044
+        },
+        {
+          "driver_number_2024_sample": 81,
+          "driver_name_2024_sample": "Oscar PIASTRI",
+          "lap_number": 15,
+          "lap_duration_s": 70.172,
+          "date_start": "2024-08-24T13:59:01.341000+00:00",
+          "date_end_derived": "2024-08-24T14:00:11.513000+00:00",
+          "car_data_samples": 261,
+          "location_samples": 279,
+          "car_data_bytes": 2995,
+          "location_bytes": 3168
+        },
+        {
+          "driver_number_2024_sample": 63,
+          "driver_name_2024_sample": "George RUSSELL",
+          "lap_number": 17,
+          "lap_duration_s": 70.244,
+          "date_start": "2024-08-24T13:59:18.054000+00:00",
+          "date_end_derived": "2024-08-24T14:00:28.298000+00:00",
+          "car_data_samples": 265,
+          "location_samples": 276,
+          "car_data_bytes": 3006,
+          "location_bytes": 3162
+        },
+        {
+          "driver_number_2024_sample": 11,
+          "driver_name_2024_sample": "Sergio PEREZ",
+          "lap_number": 16,
+          "lap_duration_s": 70.416,
+          "date_start": "2024-08-24T13:58:19.834000+00:00",
+          "date_end_derived": "2024-08-24T13:59:30.250000+00:00",
+          "car_data_samples": 256,
+          "location_samples": 281,
+          "car_data_bytes": 2951,
+          "location_bytes": 3175
+        },
+        {
+          "driver_number_2024_sample": 16,
+          "driver_name_2024_sample": "Charles LECLERC",
+          "lap_number": 23,
+          "lap_duration_s": 70.582,
+          "date_start": "2024-08-24T13:58:43.689000+00:00",
+          "date_end_derived": "2024-08-24T13:59:54.271000+00:00",
+          "car_data_samples": 261,
+          "location_samples": 283,
+          "car_data_bytes": 3033,
+          "location_bytes": 3229
+        }
+      ],
+      "counts": {
+        "selected_drivers": 6,
+        "car_data": 1563,
+        "location": 1662
+      },
+      "bytes": {
+        "car_data": 17905,
+        "location": 18873
+      },
+      "has_car_data": true,
+      "has_location": true
+    },
+    {
+      "circuit": "Japan",
+      "meeting_name": null,
+      "location": "Suzuka",
+      "circuit_short_name": "Suzuka",
+      "session_key": 9492,
+      "date_start": "2024-04-06T06:00:00+00:00",
+      "drivers_in_session": 20,
+      "laps_in_session": 223,
+      "selected_laps": [
+        {
+          "driver_number_2024_sample": 1,
+          "driver_name_2024_sample": "Max VERSTAPPEN",
+          "lap_number": 11,
+          "lap_duration_s": 88.197,
+          "date_start": "2024-04-06T06:58:14.889000+00:00",
+          "date_end_derived": "2024-04-06T06:59:43.086000+00:00",
+          "car_data_samples": 344,
+          "location_samples": 341,
+          "car_data_bytes": 3689,
+          "location_bytes": 4151
+        },
+        {
+          "driver_number_2024_sample": 11,
+          "driver_name_2024_sample": "Sergio PEREZ",
+          "lap_number": 11,
+          "lap_duration_s": 88.263,
+          "date_start": "2024-04-06T06:58:03.188000+00:00",
+          "date_end_derived": "2024-04-06T06:59:31.451000+00:00",
+          "car_data_samples": 346,
+          "location_samples": 345,
+          "car_data_bytes": 3752,
+          "location_bytes": 4204
+        },
+        {
+          "driver_number_2024_sample": 4,
+          "driver_name_2024_sample": "Lando NORRIS",
+          "lap_number": 9,
+          "lap_duration_s": 88.489,
+          "date_start": "2024-04-06T06:51:10.055000+00:00",
+          "date_end_derived": "2024-04-06T06:52:38.544000+00:00",
+          "car_data_samples": 339,
+          "location_samples": 351,
+          "car_data_bytes": 3661,
+          "location_bytes": 4195
+        },
+        {
+          "driver_number_2024_sample": 55,
+          "driver_name_2024_sample": "Carlos SAINZ",
+          "lap_number": 8,
+          "lap_duration_s": 88.682,
+          "date_start": "2024-04-06T06:50:53.087000+00:00",
+          "date_end_derived": "2024-04-06T06:52:21.769000+00:00",
+          "car_data_samples": 344,
+          "location_samples": 348,
+          "car_data_bytes": 3729,
+          "location_bytes": 4194
+        },
+        {
+          "driver_number_2024_sample": 14,
+          "driver_name_2024_sample": "Fernando ALONSO",
+          "lap_number": 11,
+          "lap_duration_s": 88.686,
+          "date_start": "2024-04-06T06:58:51.421000+00:00",
+          "date_end_derived": "2024-04-06T07:00:20.107000+00:00",
+          "car_data_samples": 339,
+          "location_samples": 346,
+          "car_data_bytes": 3691,
+          "location_bytes": 4261
+        },
+        {
+          "driver_number_2024_sample": 81,
+          "driver_name_2024_sample": "Oscar PIASTRI",
+          "lap_number": 8,
+          "lap_duration_s": 88.76,
+          "date_start": "2024-04-06T06:51:02.211000+00:00",
+          "date_end_derived": "2024-04-06T06:52:30.971000+00:00",
+          "car_data_samples": 345,
+          "location_samples": 354,
+          "car_data_bytes": 3739,
+          "location_bytes": 4255
+        }
+      ],
+      "counts": {
+        "selected_drivers": 6,
+        "car_data": 2057,
+        "location": 2085
+      },
+      "bytes": {
+        "car_data": 22261,
+        "location": 25260
+      },
+      "has_car_data": true,
+      "has_location": true
+    },
+    {
+      "circuit": "Austin",
+      "meeting_name": null,
+      "location": "Austin",
+      "circuit_short_name": "Austin",
+      "session_key": 9608,
+      "date_start": "2024-10-19T22:00:00+00:00",
+      "drivers_in_session": 20,
+      "laps_in_session": 282,
+      "selected_laps": [
+        {
+          "driver_number_2024_sample": 4,
+          "driver_name_2024_sample": "Lando NORRIS",
+          "lap_number": 13,
+          "lap_duration_s": 92.33,
+          "date_start": "2024-10-19T22:50:33.037000+00:00",
+          "date_end_derived": "2024-10-19T22:52:05.367000+00:00",
+          "car_data_samples": 345,
+          "location_samples": 363,
+          "car_data_bytes": 3846,
+          "location_bytes": 4361
+        },
+        {
+          "driver_number_2024_sample": 1,
+          "driver_name_2024_sample": "Max VERSTAPPEN",
+          "lap_number": 14,
+          "lap_duration_s": 92.361,
+          "date_start": "2024-10-19T22:51:29.131000+00:00",
+          "date_end_derived": "2024-10-19T22:53:01.492000+00:00",
+          "car_data_samples": 353,
+          "location_samples": 358,
+          "car_data_bytes": 3901,
+          "location_bytes": 4304
+        },
+        {
+          "driver_number_2024_sample": 55,
+          "driver_name_2024_sample": "Carlos SAINZ",
+          "lap_number": 16,
+          "lap_duration_s": 92.652,
+          "date_start": "2024-10-19T22:50:50.302000+00:00",
+          "date_end_derived": "2024-10-19T22:52:22.954000+00:00",
+          "car_data_samples": 343,
+          "location_samples": 359,
+          "car_data_bytes": 3863,
+          "location_bytes": 4322
+        },
+        {
+          "driver_number_2024_sample": 16,
+          "driver_name_2024_sample": "Charles LECLERC",
+          "lap_number": 17,
+          "lap_duration_s": 92.74,
+          "date_start": "2024-10-19T22:50:59.114000+00:00",
+          "date_end_derived": "2024-10-19T22:52:31.854000+00:00",
+          "car_data_samples": 346,
+          "location_samples": 357,
+          "car_data_bytes": 3954,
+          "location_bytes": 4270
+        },
+        {
+          "driver_number_2024_sample": 81,
+          "driver_name_2024_sample": "Oscar PIASTRI",
+          "lap_number": 16,
+          "lap_duration_s": 92.95,
+          "date_start": "2024-10-19T22:50:41.964000+00:00",
+          "date_end_derived": "2024-10-19T22:52:14.914000+00:00",
+          "car_data_samples": 347,
+          "location_samples": 363,
+          "car_data_bytes": 3904,
+          "location_bytes": 4357
+        },
+        {
+          "driver_number_2024_sample": 63,
+          "driver_name_2024_sample": "George RUSSELL",
+          "lap_number": 12,
+          "lap_duration_s": 92.974,
+          "date_start": "2024-10-19T22:50:23.943000+00:00",
+          "date_end_derived": "2024-10-19T22:51:56.917000+00:00",
+          "car_data_samples": 350,
+          "location_samples": 364,
+          "car_data_bytes": 3891,
+          "location_bytes": 4386
+        }
+      ],
+      "counts": {
+        "selected_drivers": 6,
+        "car_data": 2084,
+        "location": 2164
+      },
+      "bytes": {
+        "car_data": 23359,
+        "location": 26000
+      },
+      "has_car_data": true,
+      "has_location": true
+    },
+    {
+      "circuit": "China",
+      "meeting_name": null,
+      "location": "Shanghai",
+      "circuit_short_name": "Shanghai",
+      "session_key": 9664,
+      "date_start": "2024-04-20T07:00:00+00:00",
+      "drivers_in_session": 20,
+      "laps_in_session": 280,
+      "selected_laps": [
+        {
+          "driver_number_2024_sample": 1,
+          "driver_name_2024_sample": "Max VERSTAPPEN",
+          "lap_number": 17,
+          "lap_duration_s": 93.66,
+          "date_start": "2024-04-20T08:11:08.885000+00:00",
+          "date_end_derived": "2024-04-20T08:12:42.545000+00:00",
+          "car_data_samples": 363,
+          "location_samples": 360,
+          "car_data_bytes": 4052,
+          "location_bytes": 4007
+        },
+        {
+          "driver_number_2024_sample": 11,
+          "driver_name_2024_sample": "Sergio PEREZ",
+          "lap_number": 18,
+          "lap_duration_s": 93.982,
+          "date_start": "2024-04-20T08:11:33.959000+00:00",
+          "date_end_derived": "2024-04-20T08:13:07.941000+00:00",
+          "car_data_samples": 360,
+          "location_samples": 359,
+          "car_data_bytes": 4061,
+          "location_bytes": 3992
+        },
+        {
+          "driver_number_2024_sample": 14,
+          "driver_name_2024_sample": "Fernando ALONSO",
+          "lap_number": 14,
+          "lap_duration_s": 94.148,
+          "date_start": "2024-04-20T08:11:26.504000+00:00",
+          "date_end_derived": "2024-04-20T08:13:00.652000+00:00",
+          "car_data_samples": 361,
+          "location_samples": 359,
+          "car_data_bytes": 4076,
+          "location_bytes": 3994
+        },
+        {
+          "driver_number_2024_sample": 4,
+          "driver_name_2024_sample": "Lando NORRIS",
+          "lap_number": 14,
+          "lap_duration_s": 94.165,
+          "date_start": "2024-04-20T08:10:58.109000+00:00",
+          "date_end_derived": "2024-04-20T08:12:32.274000+00:00",
+          "car_data_samples": 368,
+          "location_samples": 361,
+          "car_data_bytes": 4105,
+          "location_bytes": 3998
+        },
+        {
+          "driver_number_2024_sample": 81,
+          "driver_name_2024_sample": "Oscar PIASTRI",
+          "lap_number": 15,
+          "lap_duration_s": 94.273,
+          "date_start": "2024-04-20T08:10:44.372000+00:00",
+          "date_end_derived": "2024-04-20T08:12:18.645000+00:00",
+          "car_data_samples": 367,
+          "location_samples": 357,
+          "car_data_bytes": 4104,
+          "location_bytes": 3978
+        },
+        {
+          "driver_number_2024_sample": 16,
+          "driver_name_2024_sample": "Charles LECLERC",
+          "lap_number": 19,
+          "lap_duration_s": 94.289,
+          "date_start": "2024-04-20T08:10:36.131000+00:00",
+          "date_end_derived": "2024-04-20T08:12:10.420000+00:00",
+          "car_data_samples": 367,
+          "location_samples": 357,
+          "car_data_bytes": 4136,
+          "location_bytes": 3994
+        }
+      ],
+      "counts": {
+        "selected_drivers": 6,
+        "car_data": 2186,
+        "location": 2153
+      },
+      "bytes": {
+        "car_data": 24534,
+        "location": 23963
+      },
+      "has_car_data": true,
+      "has_location": true
+    }
+  ],
+  "missing_targets": [],
+  "miami_rejected": [
+    null
+  ],
+  "raw_data_committed": false
+}
