@@ -2003,3 +2003,11 @@ Aucune note, coefficient, exposition source, donnée gelée ou règle sportive n
 
 Le run V86 #1724 `52626497164` s'est arrêté avant pytest : les scripts V311/V312 appelés par chemin de fichier n'avaient pas la racine du dépôt dans `sys.path`, donc `ModuleNotFoundError: No module named 'V114'`. La génération V310 avait réussi. Correction du workflow : préfixer les deux commandes de génération par `PYTHONPATH=.:$PYTHONPATH`, sans modifier le code des modules ni les paramètres. Commit `872ce6c4938e3ebbd58111cb8895b58ada61ab4a`. Run V86 #1725 `52626661114` déclenché, statut queued au relevé.
 
+
+
+### V313 — test bout-en-bout du verrou pneus au départ du GP interactif — 29 décembre 2026
+
+Ajout dans `V261/test_live_race_session_v261.py` d'un test qui tente de démarrer le GP interactif avec deux stratégies invalides : un seul composé slick et cinq trains slick affectés à la course. Les deux appels doivent être refusés par V94 via le constructeur V117 avant création de la session live ; le test vérifie que le registre des sessions reste inchangé. Cela vérifie le raccordement réel V94 → V117 → V261, au-delà du test unitaire V94/V93.
+
+Commit test `ea63f6836860a90b3d0403d02d896b2c0a957089`. V86 run #1726 `52626803660` lancé sur ce commit ; run #1725 `52626661114` teste la correction de génération V310→V311→V312 et est en cours au relevé. Aucun résultat vert n'est encore revendiqué.
+
