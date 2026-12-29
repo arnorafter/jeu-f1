@@ -4769,3 +4769,14 @@ Les deux causes sont corrigées sur la tête de branche. Aucun run de validation
 - Décision de sûreté : ne pas inventer ces règles et ne pas coder un classement Q1/Q2 qui pourrait contredire les décisions antérieures. L'interdiction de Q3 est maintenue. Les résultats qualif explicites restent le seul contrat accepté par V316.
 - Prochain travail possible sans altérer les règles : poursuivre le raccord des sources déjà approuvées au lanceur V117 et réduire les champs bloquants V264 ; pour les règles exactes Q1/Q2, il faut retrouver la spécification historique d'origine dans les archives du projet ou les échanges antérieurs avant d'implémenter la progression.
 - Aucun paramètre sportif gelé modifié ; aucun merge, aucun déploiement, aucune dépense.
+
+
+### V317 — raccord météo procédurale au lancement standard — 30 décembre 2026
+
+- V264 a été corrigé : les 36 températures air/piste ne sont plus considérées comme des champs sans source. Le générateur V292 crée une météo de jeu déterministe par GP/graine ; V293 remplit les champs manquants de V117 à partir du premier tour et conserve les entrées explicites.
+- V111 `POST /api/new-game/run-season`, après validation du verrou V118, utilise désormais `launch_season_v293` au lieu d'appeler directement V119. Le tableau publié inclut le rapport V293/V292 et les 18 timelines météo. Le parcours pluie V301 reste inchangé.
+- Garde-fou explicite : V293 est sec uniquement et ne prétend pas intégrer la physique pluie. Le mode pluie reste séparé, avec les intensités explicites V301/V295/V296. Aucun chiffre météo externe ni paramètre sportif gelé n'a été ajouté.
+- V264 compte maintenant **18 occurrences non résolues** (les pertes pit lane par GP), contre 54 auparavant. Les 36 températures sont classées `launcher_weather_binding`. Le temps de voie des stands reste non résolu : pas de valeur inventée.
+- Tests adaptés : le test du manifeste vérifie le nouveau compteur et le statut météo ; le test HTTP du lancement vérifie le rapport V293/V292 sur les 18 GP.
+- Workflow V86 : PYTHONPATH inclut V292/V293 et les chemins pull_request/push couvrent les deux modules. CI sur la nouvelle tête en attente ; aucun succès annoncé avant la fin.
+- PR #184 reste en brouillon ; aucun merge, aucun déploiement, aucune dépense.
