@@ -17,8 +17,11 @@ huit valeurs 0–100 des trois pilotes de l'équipe du joueur pour chacun des
 18 GP (54 fiches). V257 complète les 15 pilotes adverses avec les décisions
 V254, sans accès aux optima cachés, puis appelle V253 pour préparer les 18 plans.
 V119 utilise ce parcours dès que `player_setups_by_gp` est présent dans le
-payload. Les fiches humaines incomplètes sont rejetées ; aucune valeur n'est
-inventée.
+payload. Chaque fiche humaine doit également transmettre sa plage ingénieur
+finalisée, identifiée par son GP et son pilote. V257 vérifie côté serveur les
+54 fiches, les 432 valeurs choisies et l'appartenance de chaque valeur à sa
+borne finale ; les fiches absentes, non finalisées, mal identifiées ou hors
+plage sont rejetées. Aucune valeur n'est inventée.
 
 La réponse de validation V119 peut confirmer que les 18 pilotes ont reçu leur
 malus. Une réponse de planification d'essais libres, à elle seule, ne signifie
