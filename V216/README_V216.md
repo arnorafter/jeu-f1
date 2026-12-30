@@ -30,7 +30,7 @@ Aucune règle sportive, pondération, coefficient, calibration gelée, barème o
 
 Le test V216 utilise 18 profils du roster officiel et vérifie :
 - une formation physique V91 et un tour cinématique V212 pour les 18 voitures ;
-- l'égalité stricte des 18 durées ;
+- l'enregistrement des écarts de durée V91/V212 sans blocage artificiel du départ ;
 - la conservation de l'état pneus/carburant/moteur ;
 - la séparation du temps physique cumulé et du chrono officiel ;
 - la simulation des tours de course et le classement V211/V95 ;
