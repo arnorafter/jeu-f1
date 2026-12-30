@@ -5405,3 +5405,9 @@ Aucune règle sportive, aucun coefficient gelé, aucune qualification Q1/Q2, auc
 - Point 2 : tests isolés disponibles ; test combiné pondéré bloqué par l'absence de contrat de normalisation vérifiable.
 - Progression globale : maintenue à 82 % ; aucun point supplémentaire attribué pour une activation de production qui n'a pas eu lieu.
 - Aucun changement des règles Q1/Q2, aucune Q3, aucun coefficient gelé, aucune fusion ni aucun déploiement.
+
+### Résultats CI complémentaires — 30 décembre 2026, 20hxx
+- Le job V322 du commit ff48b82 a terminé avec succès : les tests V304/V311/V312/V314 ajoutés au workflow ont exécuté **22 tests réussis, 0 échec**. Cela valide le calcul V2 candidat, la matrice 18×18, sa décomposition et le pont opt-in sur une grille de 18 voitures — pas son autorisation de production.
+- V235 run 52820925211 : success ; V236 run 52820925459 : success.
+- V86 run 52820924922 était encore en cours lors du contrôle. Ces exécutions portent sur le commit ff48b82 ; le HEAD a ensuite avancé avec le seul ajout de suivi 924ea931aae630b74f881e97a4dc4af5b8f6110b.
+- Aucun point supplémentaire : le résultat positif confirme le sous-système candidat, mais ne résout ni le statut de provenance V303, ni la validation de calibration V2, ni la formule combinée des poids.
