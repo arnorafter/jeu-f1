@@ -31,7 +31,7 @@ class CircuitSetupApiV235Tests(unittest.TestCase):
         self.assertEqual(tuple(row["gp"] for row in data["profiles"]), OFFICIAL_GPS)
         self.assertEqual(
             data["usage_policy"],
-            "provisional_recommendations_only_not_applied_to_race_engine",
+            "provisional_baselines_only; player_selected_race_setups_applied_via_V253",
         )
         for row in data["profiles"]:
             self.assertEqual(
@@ -64,7 +64,7 @@ class CircuitSetupApiV235Tests(unittest.TestCase):
         self.assertIn('id="setupGp"', html)
         self.assertIn('id="setupBaseline"', html)
         self.assertIn("api/new-game/setup-baselines", html)
-        self.assertIn("ne sont pas encore appliqués", html)
+        self.assertIn("V253 calcule et applique leur malus", html)
 
 
 if __name__ == "__main__":
