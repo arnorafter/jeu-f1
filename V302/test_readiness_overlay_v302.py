@@ -43,5 +43,35 @@ class V302ReadinessOverlayTests(unittest.TestCase):
         self.assertEqual(report["readiness_overlay_version"], "V302")
 
 
+    def test_overlay_covers_every_category_and_keeps_status_indexes_consistent(self):
+        report = build_new_game_readiness_v302()
+        expected_keys = {
+            "roster_calendar", "circuit_geometry", "car_potential", "base_pace",
+            "driver_pace", "race_distance", "fuel", "settings",
+            "tyre_strategy", "weather_safety_car", "incident_policy",
+        }
+        checks = report["checks"]
+        self.assertEqual({item["key"] for item in checks}, expected_keys)
+        self.assertEqual(len(checks), len(expected_keys))
+        self.assertTrue(all(item["status"] in {
+            "available", "partial", "missing", "in_development",
+        } for item in checks))
+        self.assertEqual(
+            report["missing_categories"],
+            [item["key"] for item in checks if item["status"] == "missing"],
+        )
+        self.assertEqual(
+            report["partial_categories"],
+            [item["key"] for item in checks if item["status"] == "partial"],
+        )
+        self.assertEqual(
+            report["development_categories"],
+            [item["key"] for item in checks if item["status"].startswith("in_development")],
+        )
+        self.assertFalse(report["ready_for_simulation"])
+        self.assertFalse(report["simulation_started"])
+        self.assertEqual(report["generation_policy"], "fail_closed_no_unapproved_defaults")
+
+
 if __name__ == "__main__":
     unittest.main()
