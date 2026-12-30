@@ -4809,3 +4809,14 @@ Les deux causes sont corrigées sur la tête de branche. Aucun run de validation
 - Commits : V111 import `6a3778850739fafdd725f1515dce5259ef6bc96e` ; test HTTP `64f2cf97f5bf0f6afe763e9479547d6d227ae455` ; README `8c7a80de0e8c870b6ebc6004a28bf4941f68e516`.
 - CI des commits correctifs : déclenchement à contrôler sur la nouvelle tête. Aucune réussite n'est revendiquée avant les runs.
 - Le verrou V118 reste en place pour les champs réellement nécessaires. La pit lane reste distincte du temps de changement de pneus ; aucun chiffre n'est inventé. Aucune règle Q1/Q2, donnée sportive gelée ou paramètre de voiture n'est modifié. PR #184 reste brouillon, aucun merge, aucun déploiement, aucune dépense.
+
+
+### V320 — 18 calibrations pit lane raccordées — 30 décembre 2026
+
+- V320 ajoute 18 valeurs circuit par circuit, en secondes, avec provenance, valeur de référence et méthode de calcul documentées pour chaque GP.
+- Sémantique moteur vérifiée : V91 calcule `total_loss = config.pit_lane_loss_s + pit.tyre_change_s`. Les valeurs V320 excluent donc une immobilisation nominale de 2,5 s pour éviter de compter deux fois le changement de pneus ; le vrai `tyre_change_s` continue de dépendre du modèle d'arrêt/équipe.
+- V117 prend automatiquement la calibration du GP lorsque le payload ne fournit pas `pit_lane_loss_s`. Une valeur explicitement fournie reste prioritaire.
+- V264 expose les 18 valeurs, les sources et le périmètre, et reclasse les 18 champs en `launcher_calculation`. Le nombre d'occurrences non résolues passe de 18 à 0 pour ce manifeste.
+- Tests V320 couvrent la présence exacte des 18 GP, la positivité, les sources et l'exclusion du temps d'immobilisation. Test V264 adapté pour vérifier les 18 valeurs.
+- Aucun paramètre sportif gelé, aucun circuit, aucun pilote, aucun barème et aucune règle Q1/Q2 ne sont modifiés. PR #184 reste brouillon ; aucun merge, déploiement ou achat.
+- CI V86 à surveiller après le push complet ; aucun succès n'est annoncé avant son résultat.
