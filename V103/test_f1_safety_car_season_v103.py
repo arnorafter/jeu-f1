@@ -149,6 +149,18 @@ class V103SafetyCarSeasonTests(unittest.TestCase):
             grid,
         )
 
+    def test_rejects_incomplete_or_duplicate_starting_grid_before_race(self):
+        cars = official_cars()
+        for grid in (
+            tuple(car.car_id for car in cars[:-1]),
+            tuple(car.car_id for car in cars[:-1]) + (cars[0].car_id,),
+        ):
+            with self.subTest(grid=grid), self.assertRaisesRegex(ValueError, "starting grid"):
+                simulate_classified_safety_car_race_v103(
+                    cars, gp_plan("Abu Dhabi", cars).config, "Abu Dhabi", None,
+                    starting_grid_order=grid,
+                )
+
     def test_rejects_plan_calendar_mismatch_before_race(self):
         cars = official_cars()
         bad = gp_plan("Abu Dhabi", cars, True)
