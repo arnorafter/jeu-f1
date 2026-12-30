@@ -13,3 +13,6 @@ Le centre est une estimation de conception provisoire, réutilisant l'estimateur
 API : POST /api/new-game/engineer-ranges avec schema_version=1, gp, zéro à trois programs, zéro ou deux teammate_parameters, et driver facultatif.
 
 Tests : python -m unittest V322.test_engineer_setup_ranges_v322 -v
+
+
+Le endpoint est enregistré dans la liste des routes POST autorisées de V111. La CI V322 couvre les tests API et le contrôle syntaxique JavaScript de l'écran Nouvelle partie.
