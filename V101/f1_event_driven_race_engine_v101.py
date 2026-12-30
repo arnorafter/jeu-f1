@@ -245,6 +245,7 @@ def simulate_event_driven_race_v101(
     event_source=None,
     event_context_source=None,
     lap_control_source=None,
+    starting_grid_order: Sequence[str] | None = None,
 ) -> RaceResultV91:
     """Run 18 driver profiles with a per-lap, externally decided control state.
 
@@ -268,6 +269,13 @@ def simulate_event_driven_race_v101(
     if lap_control_source is not None and not callable(lap_control_source):
         raise TypeError("V101 lap_control_source must be callable")
     config.validate(cars)
+    grid_rank = None
+    if starting_grid_order is not None:
+        grid = tuple(starting_grid_order)
+        car_ids = tuple(car.car_id for car in cars)
+        if len(grid) != 18 or len(set(grid)) != 18 or set(grid) != set(car_ids):
+            raise ValueError("V101 starting grid must contain every race car exactly once")
+        grid_rank = {car_id: index for index, car_id in enumerate(grid)}
     by_id = {c.car_id: c for c in cars}
     states = {
         c.car_id: _CarState(c, TyreState(c.starting_compound),
@@ -328,7 +336,12 @@ def simulate_event_driven_race_v101(
                     raise ValueError("V101 lap control contains an unknown car or invalid engine mode")
                 dynamic_engine_modes[car_id] = mode
 
-        order_before = sorted(cars, key=lambda c: (states[c.car_id].elapsed_s, c.car_id))
+        if lap == 1 and grid_rank is not None:
+            # Grid order resolves the equal-time opening order only; no launch
+            # time, pace delta or sporting coefficient is invented.
+            order_before = sorted(cars, key=lambda c: grid_rank[c.car_id])
+        else:
+            order_before = sorted(cars, key=lambda c: (states[c.car_id].elapsed_s, c.car_id))
         position_before = {c.car_id: i + 1 for i, c in enumerate(order_before)}
         gaps: Dict[str, Tuple[float | None, float | None]] = {}
         for i, car in enumerate(order_before):
