@@ -129,18 +129,25 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
             started = start_live_race_v261(payload, "Mexico", driver, tick_seconds=0.1)
             finished = self.wait_for_finish(started["session_id"])
         matrix = load_affinity_matrix_v316()
-        self.assertTrue(started["circuit_affinity"]["applied"])
-        self.assertTrue(started["circuit_affinity"]["applied_once_as_distance_rate"])
+        report = started["circuit_affinity"]
+        self.assertTrue(report["applied"])
+        self.assertEqual(report["application"], "three_equal_lap_thirds")
+        self.assertTrue(report["per_lap_effect"])
+        self.assertNotIn("circuit_lap_length_m", report)
+        self.assertNotIn("applied_once_as_distance_rate", report)
         self.assertEqual(len(prepared), 18)
         self.assertEqual(len(received), 18)
         base = {car.profile.driver: car.base_lap_time_s for car in prepared}
-        length = started["circuit_affinity"]["circuit_lap_length_m"]
+        report_by_driver = {row["driver"]: row for row in report["drivers"]}
+        self.assertEqual(set(report_by_driver), set(matrix))
         for car in received:
             delta = BARÈME[matrix[car.profile.driver]["Mexico"]]
             self.assertAlmostEqual(car.base_lap_time_s, base[car.profile.driver], places=12)
-            self.assertAlmostEqual(car.circuit_affinity_delta_s_per_meter * length, delta, places=12)
-        self.assertEqual(started["circuit_affinity"]["driver_count"], 18)
-        self.assertEqual(len(started["circuit_affinity"]["drivers"]), 18)
+            self.assertAlmostEqual(car.circuit_affinity_delta_s_per_lap, delta, places=12)
+            self.assertAlmostEqual(report_by_driver[car.profile.driver]["affinity_gain_s_per_lap"], delta, places=12)
+            self.assertAlmostEqual(report_by_driver[car.profile.driver]["gain_per_third_s"] * 3, delta, places=12)
+        self.assertEqual(report["driver_count"], 18)
+        self.assertEqual(len(report["drivers"]), 18)
 
 
     def test_player_setup_payload_routes_live_race_through_v257_even_without_ai_toggle(self):
@@ -340,12 +347,14 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
         for car in received:
             delta = expected[(car.profile.driver, "Hockenheim")]
             affinity_code = load_affinity_matrix_v316()[car.profile.driver]["Hockenheim"]
-            from V316.pilot_circuit_affinity_v316 import BARÈME
             self.assertAlmostEqual(
                 car.base_lap_time_s, base_by_driver[car.profile.driver] + delta, places=12
             )
             self.assertAlmostEqual(
-                car.circuit_affinity_delta_s_per_meter * car.circuit_affinity_lap_length_m,
+                car.circuit_affinity_delta_s_per_lap, BARÈME[affinity_code], places=12,
+            )
+            self.assertAlmostEqual(
+                car.circuit_affinity_delta_s_per_lap / 3.0 * 3.0,
                 BARÈME[affinity_code], places=12,
             )
         self.assertEqual(state["status"], "completed")
