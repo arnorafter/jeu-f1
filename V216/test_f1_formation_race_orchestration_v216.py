@@ -179,3 +179,34 @@ def test_v216_false_start_is_applied_to_official_v95_classification():
     assert len(result.classification.applied_penalties) == 1
     assert result.classification.applied_penalties[0].car_id == IDS[0]
     assert result.classification.applied_penalties[0].seconds == 5.0
+
+
+
+def test_v216_transfers_each_exact_v91_formation_state_into_race(monkeypatch):
+    import f1_formation_race_orchestration_v216 as orchestration
+
+    original_simulate = orchestration.simulate_integrated_race_v91
+    calls = []
+
+    def capture_simulation(cars, config):
+        result = original_simulate(cars, config)
+        calls.append((tuple(cars), result))
+        return result
+
+    monkeypatch.setattr(orchestration, "simulate_integrated_race_v91", capture_simulation)
+    result = run()
+
+    assert len(calls) == 2
+    formation_result = calls[0][1]
+    race_input_cars = {car.car_id: car for car in calls[1][0]}
+    formation_states = {state.car_id: state for state in formation_result.final_states}
+
+    for car_id in IDS:
+        car = race_input_cars[car_id]
+        state = formation_states[car_id]
+        assert car.initial_state == state
+        assert car.initial_fuel_kg == state.fuel_kg
+        assert car.starting_compound == state.tyre_state.compound
+        assert car.initial_engine_state == state.engine_state
+
+    assert result.formation_physics.final_states == formation_result.final_states
