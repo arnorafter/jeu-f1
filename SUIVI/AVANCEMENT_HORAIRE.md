@@ -5311,3 +5311,11 @@ Les sept contrôles de cette branche sont maintenant verts : V86, V235, V236, V2
 - Audit V101 : le parcours événementiel suit également un appel physique par voiture et par tour. L'arrêt aux stands intervient après le calcul du tour et change le composé ; il ne relance pas la physique de ce tour.
 - Ajout d'une régression V216 : 18 voitures × 4 tours = 72 lignes physiques exactement, aucun doublon de couple voiture/tour ; le composé enregistré sur le tour d'arrêt est celui d'avant le changement de pneus.
 - Aucun coefficient ni règle sportive modifié. Avancement global maintenu à **81 % · +0 pt** ; validation CI à venir. Aucun merge, déploiement, simulation utilisateur ou dépense.
+
+
+## Correction du test V216 après retour CI — 30 décembre 2026
+
+- La CI V86 sur le commit `10fc307cc204e2fb6e7f6dd7177f4cb101907489` a révélé une erreur dans l'assertion du test, pas dans le moteur physique : le test utilisait `old_compound`, alors que l'événement V91 expose `compound_before`.
+- Correction limitée au nom du champ dans `V216/test_f1_formation_race_orchestration_v216.py`. Aucun changement du moteur, de la fréquence de calcul, des pneus, du carburant ou des règles.
+- Commit correctif : `64feb5b485f474e739886d3135b7328f131e6d1b`. La CI de ce nouveau HEAD doit encore confirmer le correctif ; aucun succès n'est présumé.
+- Avancement global : **81 % · +0 pt**. PR #183 reste ouverte/non fusionnée. Aucun déploiement, aucune simulation utilisateur et aucune dépense.
