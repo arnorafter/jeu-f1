@@ -10,9 +10,30 @@ complet pour chaque pilote et chaque GP. Le verrou V91 bloque une course si une
 voiture n'a pas reçu son malus approuvé. Les tours de formation ne sont pas
 pénalisés. Les snapshots et les règles sportives restent inchangés.
 
-Cette version ne modifie pas encore le contrat HTTP/UI de V119 : l'écran doit
-encore fournir les huit réglages de chaque pilote pour chaque GP avant que le
-lanceur puisse l'activer. L'intégration V253 est testée au niveau du vrai chemin
-V103 → V102 → V101 → V91, mais le parcours complet depuis l'interface reste à faire.
+## Raccord avec l'interface et le lanceur
 
-Test de régression : `python -m pytest -q V253/test_live_season_setup_penalty_v253.py`.
+Le parcours est désormais raccordé par V257 : V113 collecte explicitement les
+huit valeurs 0–100 des trois pilotes de l'équipe du joueur pour chacun des
+18 GP (54 fiches). V257 complète les 15 pilotes adverses avec les décisions
+V254, sans accès aux optima cachés, puis appelle V253 pour préparer les 18 plans.
+V119 utilise ce parcours dès que `player_setups_by_gp` est présent dans le
+payload. Les fiches humaines incomplètes sont rejetées ; aucune valeur n'est
+inventée.
+
+La réponse de validation V119 peut confirmer que les 18 pilotes ont reçu leur
+malus. Une réponse de planification d'essais libres, à elle seule, ne signifie
+pas que le malus a été appliqué à une course.
+
+## Limites
+
+- Le joueur doit renseigner explicitement les 54 fiches ; aucun réglage n'est
+  prérempli.
+- Les indications V236 des essais libres ne sont pas automatiquement converties
+  en valeurs saisies dans ces fiches.
+- Le raccord V253/V257 documenté ici reste limité à la saison sèche ; les
+  composés intermédiaires/pluie ne sont pas activés par cette version.
+- La porte readiness globale demeure fermée tant que les autres dépendances de
+  production, notamment la politique incidents/Safety Car, ne sont pas approuvées.
+
+Test de régression : `python -m pytest -q V253/test_live_season_setup_penalty_v253.py`
+et `python -m pytest -q V257/test_opponent_ai_season_binding_v257.py`.
