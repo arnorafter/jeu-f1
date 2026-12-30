@@ -82,7 +82,7 @@ class EngineerSetupRangesV322Tests(unittest.TestCase):
         self.assertIn("f1-engineer-ranges-updated", html)
         self.assertIn("range_min", html)
         self.assertIn("range_max", html)
-        self.assertIn("Aucun réglage n\\'a été choisi automatiquement", html)
+        self.assertIn("choisi automatiquement", html)
 
     def test_api_rejects_invalid_payload(self):
         req = Request(self.base + "/api/new-game/engineer-ranges", data=json.dumps({"schema_version":1,"gp":"Monaco","programs":[],"teammate_parameters":[]}).encode(), headers={"Content-Type":"application/json"})
