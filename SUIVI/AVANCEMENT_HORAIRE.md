@@ -5521,3 +5521,11 @@ Aucune pondération globale n'est requise ni appliquée dans les contributions e
 - Historique : les anciennes versions de fichiers sont conservées dans l'historique Git ; elles ne sont plus les sources actives. Les règles actives et les tests courants ne conservent aucune formule alternative.
 - Modifications poussées sur la branche de travail dédiée, sans fusion vers main ni déploiement. Aucun paiement, aucune facturation et aucun moyen de paiement modifié.
 - Validation CI : en attente du résultat GitHub Actions déclenché par ces changements. Aucun succès de test n'est revendiqué à ce stade.
+
+
+### V326 — correction de la dépendance V101 révélée par la CI
+
+- La première exécution GitHub Actions V322 (run 52853426799) a échoué avant les tests métier : V101 importait encore calculate_circuit_affinity_sector_deltas_v91 et utilisait les anciens champs de taux/longueur.
+- Correction V101 : suppression de la validation de géométrie liée à la distance, lecture directe du gain par tour, répartition en trois tiers égaux via la fonction V91, puis retranchement du gain positif au temps de tour.
+- README V101 aligné sur la règle unique. Le test V101 est désormais inclus dans l'étape de tests d'affinité du workflow V322.
+- La première CI est considérée en échec et non validante. Une nouvelle exécution est attendue après ce correctif ; aucun succès n'est revendiqué.
