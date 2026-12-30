@@ -28,6 +28,80 @@ class OpponentSeasonBindingError(ValueError):
     """Invalid or unfair opponent-season input."""
 
 
+def _validate_human_setup_fiches_v257(
+    player_setups: Any,
+    engineer_ranges: Any,
+    player_drivers: set[str],
+) -> dict[str, dict[str, dict[str, int]]]:
+    """Require 54 finalized human fiches and validate all 432 manual values."""
+    if not isinstance(player_setups, Mapping) or set(player_setups) != set(OFFICIAL_GPS):
+        raise OpponentSeasonBindingError(
+            "The human team must supply its eight setup values for all 18 Grand Prix"
+        )
+    if not isinstance(engineer_ranges, Mapping) or set(engineer_ranges) != set(OFFICIAL_GPS):
+        raise OpponentSeasonBindingError(
+            "Final engineer ranges are required for all 54 human driver/GP fiches"
+        )
+
+    normalized: dict[str, dict[str, dict[str, int]]] = {}
+    for gp in OFFICIAL_GPS:
+        human_round = player_setups[gp]
+        range_round = engineer_ranges[gp]
+        if not isinstance(human_round, Mapping) or set(human_round) != player_drivers:
+            raise OpponentSeasonBindingError(
+                f"{gp}: provide setup choices for exactly the three drivers of the player team"
+            )
+        if not isinstance(range_round, Mapping) or set(range_round) != player_drivers:
+            raise OpponentSeasonBindingError(
+                f"{gp}: finalized engineer ranges are required for exactly the three player drivers"
+            )
+        normalized[gp] = {}
+        for driver in sorted(player_drivers):
+            setup = human_round[driver]
+            fiche = range_round[driver]
+            if not isinstance(setup, Mapping) or set(setup) != set(PARAMETER_ORDER):
+                raise OpponentSeasonBindingError(
+                    f"{gp}: {driver} must provide exactly the eight official setup controls"
+                )
+            if not isinstance(fiche, Mapping) or fiche.get("finalized") is not True:
+                raise OpponentSeasonBindingError(
+                    f"{gp}: {driver} engineer fiche must be finalized after EL1–EL3 and two teammate clues"
+                )
+            if fiche.get("gp") != gp or fiche.get("driver") != driver:
+                raise OpponentSeasonBindingError(
+                    f"{gp}: {driver} engineer fiche identity does not match its GP/driver"
+                )
+            bounds_by_parameter = fiche.get("parameters")
+            if not isinstance(bounds_by_parameter, Mapping) or set(bounds_by_parameter) != set(PARAMETER_ORDER):
+                raise OpponentSeasonBindingError(
+                    f"{gp}: {driver} finalized fiche must contain exactly eight engineer ranges"
+                )
+            checked: dict[str, int] = {}
+            for parameter in PARAMETER_ORDER:
+                value = setup[parameter]
+                bounds = bounds_by_parameter[parameter]
+                if type(value) is not int or not 0 <= value <= 100:
+                    raise OpponentSeasonBindingError(
+                        f"{gp}: {driver} {parameter} must be an integer from 0 to 100"
+                    )
+                if not isinstance(bounds, Mapping):
+                    raise OpponentSeasonBindingError(
+                        f"{gp}: {driver} {parameter} engineer range is malformed"
+                    )
+                lower, upper = bounds.get("range_min"), bounds.get("range_max")
+                if type(lower) is not int or type(upper) is not int or not 0 <= lower <= upper <= 100:
+                    raise OpponentSeasonBindingError(
+                        f"{gp}: {driver} {parameter} engineer range must be valid integer bounds from 0 to 100"
+                    )
+                if not lower <= value <= upper:
+                    raise OpponentSeasonBindingError(
+                        f"{gp}: {driver} {parameter} choice {value} is outside finalized engineer range {lower}–{upper}"
+                    )
+                checked[parameter] = value
+            normalized[gp][driver] = checked
+    return normalized
+
+
 def prepare_opponent_ai_season_v257(
     payload: Any,
     *,
@@ -39,6 +113,8 @@ def prepare_opponent_ai_season_v257(
       player_team: one of the six validated teams
       player_setups_by_gp: every GP -> exactly the three human-team drivers ->
                            all eight explicit integer setup values 0..100
+      engineer_setup_ranges_by_gp_driver: every GP/driver -> finalized V322 fiche
+                           with matching identity and eight integer min/max bounds
       opponent_ai_seed: optional deterministic integer seed
     All rounds remain dry-only until the approved intermediate/wet tyre physics
     is implemented. No defaults are fabricated for the human's setup choices.
@@ -60,34 +136,15 @@ def prepare_opponent_ai_season_v257(
         raise OpponentSeasonBindingError("The human team must contain exactly three drivers")
 
     player_setups = payload.get("player_setups_by_gp")
-    if not isinstance(player_setups, Mapping) or set(player_setups) != set(OFFICIAL_GPS):
-        raise OpponentSeasonBindingError(
-            "The human team must supply its eight setup values for all 18 Grand Prix"
-        )
+    engineer_ranges = payload.get("engineer_setup_ranges_by_gp_driver")
+    checked_human_setups = _validate_human_setup_fiches_v257(
+        player_setups, engineer_ranges, player_drivers
+    )
 
     selected_setups_by_gp: dict[str, dict[str, dict[str, int]]] = {}
     practice_summaries = []
     for gp in OFFICIAL_GPS:
-        human_round = player_setups[gp]
-        if not isinstance(human_round, Mapping) or set(human_round) != player_drivers:
-            raise OpponentSeasonBindingError(
-                f"{gp}: provide setup choices for exactly the three drivers of {player_team}"
-            )
-        merged: dict[str, dict[str, int]] = {}
-        for driver, setup in human_round.items():
-            if not isinstance(setup, Mapping) or set(setup) != set(PARAMETER_ORDER):
-                raise OpponentSeasonBindingError(
-                    f"{gp}: {driver} must provide exactly the eight official setup controls"
-                )
-            checked = {}
-            for parameter in PARAMETER_ORDER:
-                value = setup[parameter]
-                if type(value) is not int or not 0 <= value <= 100:
-                    raise OpponentSeasonBindingError(
-                        f"{gp}: {driver} {parameter} must be an integer from 0 to 100"
-                    )
-                checked[parameter] = value
-            merged[driver] = checked
+        merged: dict[str, dict[str, int]] = dict(checked_human_setups[gp])
 
         ai = build_opponent_practice_plan_v254(
             gp, player_team, season=2027, seed=seed,
@@ -148,6 +205,9 @@ def prepare_opponent_ai_season_v257(
         "rival_team_count": 5,
         "rival_driver_count": 15,
         "human_driver_count": 3,
+        "human_setup_fiche_count": 54,
+        "human_setup_values_validated": 432,
+        "human_engineer_ranges_validated": True,
         "sessions_per_rival": 3,
         "setups_per_driver": 8,
         "all_18_drivers_have_approved_race_setup_penalty": True,

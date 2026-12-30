@@ -15,6 +15,9 @@ class V302ReadinessOverlayTests(unittest.TestCase):
         self.assertEqual(checks["race_distance"]["status"], "available")
         self.assertIn("V272", checks["race_distance"]["source"])
         self.assertEqual(checks["fuel"]["status"], "available")
+        self.assertEqual(checks["settings"]["status"], "available")
+        self.assertIn("54 human fiches", checks["settings"]["detail"])
+        self.assertIn("432 choices", checks["settings"]["detail"])
         self.assertIn("V282", checks["fuel"]["source"])
 
     def test_separates_available_neutral_chronos_from_uncalibrated_driver_pace(self):

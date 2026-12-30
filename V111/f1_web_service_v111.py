@@ -165,11 +165,16 @@ class F1Handler(SimpleHTTPRequestHandler):
             except (UnicodeDecodeError, json.JSONDecodeError, TypeError, ValueError) as error:
                 return self._json(400, {"error": "invalid_race_request", "message": str(error)})
             return self._json(200, result)
-        if path not in ("/api/new-game/seeds", "/api/new-game/validate", "/api/new-game/validate-engine-inputs", "/api/new-game/validate-dynamic-season-inputs", "/api/new-game/free-practice/plan", "/api/new-game/ai-practice/plan", "/api/new-game/tyre-window", "/api/new-game/validate-tyre-strategies", "/api/new-game/run-season", "/api/new-game/run-rain-season"):
+        if path not in ("/api/new-game/seeds", "/api/new-game/validate", "/api/new-game/validate-engine-inputs", "/api/new-game/validate-dynamic-season-inputs", "/api/new-game/free-practice/plan", "/api/new-game/engineer-ranges", "/api/new-game/ai-practice/plan", "/api/new-game/tyre-window", "/api/new-game/validate-tyre-strategies", "/api/new-game/run-season", "/api/new-game/run-rain-season"):
             return self._json(404, {"error": "not_found"})
         try:
             length = int(self.headers.get("Content-Length", "0"))
-            if length <= 0 or length > 65536:
+            max_payload_size = 262144 if path in (
+                "/api/new-game/validate-engine-inputs",
+                "/api/new-game/run-season",
+                "/api/new-game/run-rain-season",
+            ) else 65536
+            if length <= 0 or length > max_payload_size:
                 return self._json(413, {"error": "invalid_request_size"})
             payload = json.loads(self.rfile.read(length).decode("utf-8"))
             if path in ("/api/new-game/run-season", "/api/new-game/run-rain-season") and not isinstance(payload, dict):
@@ -204,6 +209,7 @@ class F1Handler(SimpleHTTPRequestHandler):
                     "driver_count": len(plans[0].cars),
                     "grand_prix_count": len(plans),
                     "grand_prix_order": [plan.gp for plan in plans],
+                    "opponent_ai": preparation["opponent_ai"],
                     "tyre_strategy": preparation["tyre_strategy"],
                     "tyre_policy": (
                         "V288 public-roster-adaptive difficulty wrapper over V287; no player setup, "
@@ -216,6 +222,18 @@ class F1Handler(SimpleHTTPRequestHandler):
                 }
                 if difficulty_report is not None:
                     result["opponent_ai_difficulty"] = difficulty_report
+                from V246.practice_race_setup_bridge_v246 import attach_practice_race_setup_status_v246
+                result = attach_practice_race_setup_status_v246(result)
+            elif path == "/api/new-game/engineer-ranges":
+                if not isinstance(payload, dict) or payload.get("schema_version") != 1:
+                    raise ValueError("Unsupported engineer setup ranges schema")
+                from V322.engineer_setup_ranges_v322 import build_engineer_setup_ranges_v322
+                result = build_engineer_setup_ranges_v322(
+                    payload.get("gp"),
+                    payload.get("programs", []),
+                    payload.get("teammate_parameters", []),
+                    payload.get("driver"),
+                )
                 from V246.practice_race_setup_bridge_v246 import attach_practice_race_setup_status_v246
                 result = attach_practice_race_setup_status_v246(result)
             elif path == "/api/new-game/free-practice/plan":
@@ -651,7 +669,7 @@ class F1Handler(SimpleHTTPRequestHandler):
                     "source": "V229 circuit geometry and provisional game-design baselines",
                     "circuit_count": len(profiles),
                     "profiles": list(profiles),
-                    "usage_policy": "provisional_recommendations_only_not_applied_to_race_engine",
+                    "usage_policy": "provisional_baselines_only; player_selected_race_setups_applied_via_V253",
                 })
             except (OSError, ValueError, KeyError, TypeError, json.JSONDecodeError) as error:
                 return self._json(503, {"error": "setup_baselines_unavailable", "message": str(error)})

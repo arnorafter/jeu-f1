@@ -1,6 +1,6 @@
 """V304 — recovered 18-driver chrono scores with the user-selected V2 coefficients.
 
-V2 is the selected working baseline, not a frozen final calibration.
+V2 neutral score and coefficient total are explicitly user-validated and fixed.
 All effects are expressed in seconds per point per application/event.
 A score of 75 is neutral; negative deltas are gains and positive deltas losses.
 The seventh R (reflexes) attribute is deliberately outside this chrono model.
@@ -12,7 +12,7 @@ from typing import Any
 from V114.f1_new_game_setup_v114 import load_official_roster_v114
 
 VERSION = "V304"
-COEFFICIENT_VERSION = "V2"
+COEFFICIENT_VERSION = "V2_USER_VALIDATED"
 NEUTRAL_SCORE = 75
 CHRONO_TRAITS = ("FP", "FM", "VR", "VL", "AP", "AM")
 COEFFICIENTS_V2 = {
@@ -81,7 +81,7 @@ def audit_driver_chronometric_v2_v304() -> dict[str, Any]:
     return {
         "version": VERSION,
         "coefficient_version": COEFFICIENT_VERSION,
-        "status": "user_selected_working_baseline_not_finally_frozen",
+        "status": "user_validated_fixed",
         "driver_count": len(DRIVER_SCORES_V2),
         "chrono_traits": list(CHRONO_TRAITS),
         "neutral_score": NEUTRAL_SCORE,

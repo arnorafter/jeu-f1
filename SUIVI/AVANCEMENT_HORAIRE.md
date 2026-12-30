@@ -5343,3 +5343,137 @@ Les sept contrôles de cette branche sont maintenant verts : V86, V235, V236, V2
 - La documentation distingue maintenant la saisie manuelle des réglages, les indications d'essais libres V236 (non injectées automatiquement dans les champs) et l'application effective des malus RACE après validation des 18 pilotes.
 - Commit documentaire : `ddcaf09f279527687cd5334de8afeda974c4de9b`.
 - Les workflows déclenchés par le commit de code `e609d0257c30de10203505f9ae179a898649ebc7` : V235 et V294 terminés avec succès ; V86, V236, V284, V290 et V295/V296 encore en cours au dernier contrôle. Le commit documentaire ultérieur n'a pas modifié le code.
+
+
+## Relevé de progression — 30 décembre 2026, 19h00 (Europe/Paris)
+
+**Avancement global de pilotage : 82 %** · **référence précédente : 81 %** · **delta reconnu : +1 point**.
+
+Cette progression reconnaît la livraison fonctionnelle du parcours de réglages :
+- 54 fiches pilote/GP prises en charge (3 pilotes × 18 GP).
+- 432 valeurs humaines contrôlées (8 paramètres par fiche).
+- Huit plages d'ingénieur finalisées par fiche ; les valeurs restent saisies manuellement par le joueur et doivent appartenir aux plages.
+- Raccord V113 → V119 → V257 → V253 : le malus RACE est calculé et appliqué aux chronos de course des 18 pilotes après validation des choix.
+- Les tests V253/V257/V119 et le workflow V322 ont réussi sur le HEAD précédent `75d177d991e6b49f3c2eb4d7dbc01f12ee008087`. Le nouveau correctif d'interface ci-dessous a ses workflows en cours ; ne pas le déclarer validé avant leur conclusion.
+
+### Travail lancé dans cette exécution — clarification de l'interface
+Le texte de V113 présentait encore les réglages comme non intégrés aux performances, alors que le chemin V253 les applique déjà en course. Quatre passages ont été corrigés pour distinguer :
+- les chronos de référence par portions (qui ne comprennent pas le malus RACE) ;
+- le potentiel voiture moteur/châssis ;
+- le malus RACE réellement appliqué par V253 ;
+- la contribution chronométrique individuelle du pilote, qui reste à intégrer.
+
+Commit : `73a9d3a684fdc154d69a6f69ea9a1f26ffb142d4`.
+PR : [#185](https://github.com/arnorafter/jeu-f1/pull/185), toujours ouverte en brouillon, non fusionnée et non déployée.
+Workflows déclenchés sur ce commit : V322 run [52818535927](https://github.com/arnorafter/jeu-f1/actions/runs/52818535927) et V235 run [52818536019](https://github.com/arnorafter/jeu-f1/actions/runs/52818536019), en cours au moment de ce relevé.
+
+### Prochaine tâche
+Compléter la contribution chronométrique individuelle du pilote au calcul de performance, sans toucher aux pondérations validées (voiture 10 %, réglages 45 %, pilote 45 %), puis construire un test de bout en bout comparant des choix de réglages distincts sur une même voiture/GP et démontrant que seul le malus validé modifie le chrono. Le test des valeurs réelles sera effectué directement dans les courses par le joueur.
+
+Aucune règle sportive, aucun coefficient gelé, aucune qualification Q1/Q2, aucun calendrier ni aucune donnée historique n'ont été modifiés. Q3 reste exclue. Aucune fusion, aucun déploiement, aucune dépense.
+
+
+### Correctif de cohérence API/UI — 30 décembre 2026, 19hxx
+
+- Le run V235 `52818536019` a échoué sur un test d'écran qui exigeait l'ancien message « ne sont pas encore appliqués ». Le code de course V253 était déjà raccordé ; c'était le test et la formulation historique qui étaient obsolètes.
+- Correction du texte de l'écran V113, de la valeur `usage_policy` de l'API V111 et de l'assertion du test V235. Le contrat précise désormais que les recommandations initiales restent provisoires, tandis que les valeurs de course choisies par le joueur sont appliquées via V253.
+- Commits : `73a9d3a684fdc154d69a6f69ea9a1f26ffb142d4` (écran), `5af8d03fac297e244b00219fe90acb8c623660d1` (API), `752b2945783371808b5fa2b514970391fe65b71f` (test).
+- Le correctif du test est poussé sur la branche PR #185 ; les nouveaux contrôles V235/V322 doivent encore être observés sur le HEAD final avant validation.
+- Avancement de pilotage maintenu à **82 %**. Le delta +1 pt de la livraison des 54 fiches est conservé ; le correctif de cohérence ne crée pas un point supplémentaire.
+- Prochaine tâche : contribution chronométrique individuelle du pilote, en conservant les pondérations validées voiture 10 % / réglages 45 % / pilote 45 %. Ne jamais introduire Q3 ; qualifications Q1/Q2 uniquement.
+
+## Travail demandé — points 1 et 2 : chronométrie pilote puis combinaison des trois contributions — 30 décembre 2026
+
+### Point 1 — état technique établi
+- Le calcul candidat existe déjà en V304 : 18 profils, six traits chronométriques FP/FM/VR/VL/AP/AM, note neutre 75, coefficients V2 totalisant 0,009 s par point/événement. Les réflexes R sont exclus du chrono.
+- V311 construit une matrice diagnostique de 18 pilotes × 18 GP (324 lignes) depuis les expositions V310 ; V312 décompose ces contributions ; V314 peut appliquer une contribution par tour à une grille de 18 voitures en mode opt-in.
+- Ce chemin n'est pas encore autorisé en production : V304 qualifie ses coefficients de baseline de travail non définitivement gelée ; V310 qualifie les expositions de diagnostiques ; V314 exige explicitement un opt-in ; surtout V303/V171 signalent qu'aucune source approuvée des six notes directes n'est jointe au roster. Il existe donc une contradiction de provenance entre le jeu de notes V304 et le verrou de source V303. Je ne transforme pas silencieusement le candidat V2 en calibration approuvée.
+- Aucun score pilote, coefficient ni pondération n'a été changé.
+
+### Travail concret livré
+- Le workflow .github/workflows/v322-engineer-setup-ranges.yml déclenche maintenant aussi les tests V304, V311, V312 et V314, avec les chemins et dépendances Python nécessaires.
+- Commit : ff48b82fb11820e3c86dcfc1032e580157fbb337.
+- Exécutions sur ce commit au moment du relevé : V322 run 52820925108 et V236 run 52820925459 en cours ; V235 run 52820925211 et V86 run 52820924922 en attente. Aucun succès final n'est revendiqué à ce stade.
+
+### Point 2 — combinaison 10 % / 45 % / 45 %
+- Les trois poids validés restent voiture 10 %, réglages 45 %, pilote 45 %.
+- Je n'ai pas ajouté de formule de pondération : les modules existants exposent des secondes par tour et des malus de réglage, mais le dépôt ne fournit pas encore de contrat de normalisation/combinaison approuvé qui permette d'appliquer ces trois pourcentages sans changer implicitement l'échelle des contributions. Un test de bout en bout fondé sur une formule inventée donnerait une fausse validation.
+- Le test V253 prouve déjà l'effet du malus de réglage sur le vrai chemin de course V103/V91 ; V314 teste isolément l'effet candidat pilote sur une grille. Il reste à écrire le test combiné après résolution du verrou de provenance pilote et récupération de la formule exacte des poids.
+
+### Statut / suite
+- Point 1 : calcul candidat et pont diagnostique existants ; validation de provenance et activation en production bloquées.
+- Point 2 : tests isolés disponibles ; test combiné pondéré bloqué par l'absence de contrat de normalisation vérifiable.
+- Progression globale : maintenue à 82 % ; aucun point supplémentaire attribué pour une activation de production qui n'a pas eu lieu.
+- Aucun changement des règles Q1/Q2, aucune Q3, aucun coefficient gelé, aucune fusion ni aucun déploiement.
+
+### Résultats CI complémentaires — 30 décembre 2026, 20hxx
+- Le job V322 du commit ff48b82 a terminé avec succès : les tests V304/V311/V312/V314 ajoutés au workflow ont exécuté **22 tests réussis, 0 échec**. Cela valide le calcul V2 candidat, la matrice 18×18, sa décomposition et le pont opt-in sur une grille de 18 voitures — pas son autorisation de production.
+- V235 run 52820925211 : success ; V236 run 52820925459 : success.
+- V86 run 52820924922 était encore en cours lors du contrôle. Ces exécutions portent sur le commit ff48b82 ; le HEAD a ensuite avancé avec le seul ajout de suivi 924ea931aae630b74f881e97a4dc4af5b8f6110b.
+- Aucun point supplémentaire : le résultat positif confirme le sous-système candidat, mais ne résout ni le statut de provenance V303, ni la validation de calibration V2, ni la formule combinée des poids.
+
+## Recherche de provenance pilote et formule des poids — 30 décembre 2026, 20hxx
+
+### Contrôle du dépôt et CI
+- Branche contrôlée : `feature/v322-engineer-setup-ranges`, HEAD `ccbe0e4e8cf1b5d38e416a1fec0c9a3bf118a689`. PR #185 ouverte, non fusionnée, non déployée ; base déclarée par GitHub : `feature/v302-readiness-chrono-audit`.
+- La régression générale V86 run [52820924922](https://github.com/arnorafter/jeu-f1/actions/runs/52820924922) est maintenant terminée avec succès sur le HEAD de PR associé `ccbe0e4e8cf1b5d38e416a1fec0c9a3bf118a689` (le workflow a été déclenché depuis le commit de code `ff48b82fb11820e3c86dcfc1032e580157fbb337`).
+
+### Résultat de la recherche des notes directes
+- V304/README_V304 indique explicitement que les 18 séries de notes FP/FM/VR/VL/AP/AM/R ont été récupérées dans un échange de travail du 21/12/2026, puis rapprochées du roster V114/V171 ; chaque pilote totalise 525 points.
+- Cette mention identifie une origine conversationnelle, mais aucun document source approuvé, tableau signé ou export de référence contenant les six notes directes n'est présent dans le dépôt contrôlé. V171/source_contract_v171.json déclare toujours `six_direct_scores_joined=false`, et V303 retourne `missing_approved_source`.
+- Le classeur V19/roster ne contient que 12 caractéristiques générales ; V303 interdit explicitement de les convertir ou de les substituer aux six notes directes. Le classeur V4 retrouvé dans la Library est marqué « travail de calibration, non validé », ne contient que 17 profils complets et laisse Damon Hill sans notes ; il n'est donc pas une source de remplacement.
+- Conclusion : la provenance de saisie des notes V304 est mieux documentée qu'une absence totale de piste, mais la preuve primaire et l'approbation des six notes restent absentes. Le verrou V303 doit rester actif ; aucune activation de production ni modification des notes.
+
+### Résultat de la recherche de la formule 10/45/45
+- Les archives de calibration plus anciennes ne donnent pas la formule actuelle : le classeur du 14/12/2026 `Bloc1_calibration_chronometrique_v1.xlsx` décrit `0,10 × C + 0,45 × R + 0,30 × P + 0,15 × A`, avec affinité A distincte ; il est explicitement provisoire et sa conversion en secondes est ouverte.
+- Les scénarios du 12/12/2026 testent trois piliers à poids égaux et des coefficients de conversion exploratoires ; ils ne constituent pas la formule approuvée 10/45/45.
+- Aucun artefact inspecté ne documente la normalisation actuelle qui convertirait les contributions voiture, réglages et pilote dans une même échelle avant application des poids 10/45/45. Les poids validés sont conservés comme règle de pondération ; le contrat de normalisation et la conversion finale en secondes restent à retrouver.
+
+### Décision technique et prochaine étape
+- Ne pas réactiver le vieux modèle 10/45/30/15, ne pas réutiliser les scénarios à tiers égaux et ne pas créer une conversion score→secondes ad hoc.
+- Pour lever les verrous, il faut retrouver ou fournir la source primaire validée des six notes directes des 18 pilotes et le document/formule définissant la normalisation des trois contributions avant pondération. En attendant, V304/V311/V312/V314 restent diagnostiques/opt-in et le test combiné de production n'est pas certifiable.
+- Avancement global maintenu à **82 % · +0 pt**. Aucun coefficient, score, règle Q1/Q2, donnée pilote, fusion ou déploiement n'a été modifié.
+
+
+## Correction de décision — chronométrie pilote et suppression des pondérations globales — 30 décembre 2026
+
+**Décision explicite de l'utilisateur, qui remplace les formulations contradictoires antérieures de ce journal :**
+
+- La note neutre **75** est définitivement validée.
+- Le coefficient total des six traits FP/FM/VR/VL/AP/AM est définitivement validé à **0,009 seconde par point et par événement**. Les six coefficients détaillés V304 totalisent exactement 0,009. Une note au-dessus de 75 produit un gain ; une note sous 75 produit une perte.
+- Il ne faut plus qualifier ces paramètres de « baseline de travail non gelée », ni demander de les recalibrer ou de les faire approuver à nouveau.
+- Les contributions de la voiture, des réglages, du pilote et de l'affinité circuit sont calculées individuellement en secondes. Elles sont combinées directement ; aucune multiplication globale par 10/45/45, 10/45/30/15 ou autre pondération analogue ne doit subsister dans le calcul opérationnel.
+- Les anciennes pondérations globales sont retirées complètement du modèle opérationnel. Les anciennes notes de suivi qui les présentaient comme validées sont historiques et annulées par cette décision ; elles ne constituent plus une règle.
+- Cette décision ne transforme pas les expositions physiques V310 en données validées : leur statut de preuve reste distinct. Elle ne modifie pas les notes individuelles des pilotes, les coefficients détaillés V304, les règles sportives ou les paramètres voiture.
+
+### Travail lancé dans cette exécution
+- V304/README_V304.md : statut et documentation corrigés pour refléter la validation définitive de 75 et de 0,009.
+- V304/driver_chronometric_v2_v304.py : statut machine explicite user_validated_fixed ; coefficients et notes numériques inchangés.
+- V304/test_driver_chronometric_v2_v304.py : test ajusté pour verrouiller ce statut.
+- Aucun poids global n'est appliqué par le calculateur V304 ; les contributions par trait restent exprimées en secondes.
+- À contrôler ensuite : exécuter les tests V304 et rechercher dans la branche toutes les références opérationnelles restantes aux anciennes pondérations, puis corriger sans toucher aux valeurs déjà validées.
+- Avancement global maintenu à **82 %** jusqu'à validation des raccordements de bout en bout. PR #185 reste ouverte en brouillon, non fusionnée et non déployée.
+
+
+## Étape suivante — audit du raccordement des quatre contributions chronométriques — 30 décembre 2026
+
+Contrôle réalisé sur le HEAD de la PR #185 après la décision utilisateur définitive sur V304 et la suppression des pondérations globales.
+
+### Architecture effectivement observée
+- **Voiture (moteur + châssis)** : V261 appelle V92/V120 au lancement. V92 soustrait une fois le gain voiture V120 du temps de base. Le test V261 existant compare les temps ajustés aux références V120.
+- **Pilote** : V261 appelle V314 après V92 uniquement si `driver_chronometry_enabled=true`. V314 ajoute une fois le delta V311 au temps de base. Il reste désactivé par défaut parce que les expositions V310 sont diagnostiques. Cela ne remet pas en cause la validation utilisateur de V304 : note neutre 75 et somme des coefficients 0,009 s/point/événement sont fixes.
+- **Réglages** : V253 sait calculer et ajouter le malus RACE par pilote au plan V103/V91. Le test V253 prouve l'effet sur les chronos réels. En revanche, le chemin de lancement interactif V261 inspecté n'appelle pas V253 et ne lit pas de fiche de huit réglages sélectionnés pour le GP : ce raccordement manque dans la course interactive.
+- **Affinité circuit** : aucune contribution d'affinité n'est appliquée dans V311/V314 ni dans la séquence V261/V92/V314 contrôlée. V311 déclare explicitement `driver_affinity_applied=false`.
+
+### Conclusion de l'audit
+Les quatre effets ne sont donc pas encore réunis dans le moteur live. La voiture est active ; le pilote est calculé mais opt-in sur expositions diagnostiques ; le malus de réglages est actif dans le chemin V103/V91 préparé par V253 mais absent du lancement interactif V261 ; l'affinité circuit n'est pas raccordée dans ce chemin.
+
+Aucune pondération globale n'est requise ni appliquée dans les contributions en secondes. Aucun score, coefficient, réglage validé, règle sportive, ni donnée pilote n'a été modifié.
+
+### Travail lancé dans cette exécution
+- Vérification du dépôt et de la PR #185 : toujours ouverte en brouillon, non fusionnée et non déployée.
+- Lecture des fichiers de continuité, V304, V310–V314, V92, V120, V253, V261, V91 et V103.
+- Ajout du présent constat au README V261 et au journal append-only.
+- Prochaine tâche technique : tracer le contrat de données des huit valeurs réellement sélectionnées par le joueur dans le payload V261 et le raccord de l'affinité circuit existant (si présent dans une autre version/module) avant de modifier le lancement live. Ne pas inventer de structure d'entrée et ne pas activer les expositions diagnostiques.
+- Avancement global maintenu à **82 %** : audit établit les raccordements manquants mais ne constitue pas encore leur livraison.
+- Aucune fusion, aucun déploiement, aucune dépense.

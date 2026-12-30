@@ -60,3 +60,19 @@ Le registre physique conserve le carburant avec sa précision de calcul ; le cla
 ## Addendum V275 — course interactive
 
 Le lancement V261 prépare maintenant la grille avec V92 avant l'appel à V101. La session interactive reçoit donc le chrono neutre propre au GP puis le gain moteur/châssis V120 appliqué une seule fois, comme le parcours de championnat.
+
+
+## Audit de raccordement chronométrique — 30 décembre 2026
+
+Le lancement interactif actuel suit précisément cet ordre :
+1. V117 (ou V257 si l'IA adverse est activée) construit le plan et les 18 voitures.
+2. V92/V120 applique une seule fois le gain moteur + châssis au temps de base.
+3. V314 peut ensuite ajouter une seule fois le delta pilote par tour, mais uniquement si le payload demande explicitement `driver_chronometry_enabled=true`.
+4. V101 exécute la course.
+
+Limites constatées :
+- V314 utilise les expositions circuit V310, qui restent diagnostiques ; son application reste donc désactivée par défaut. La validation définitive des paramètres pilote V304 (note neutre 75 et coefficient total 0,009 s/point/événement) ne transforme pas, à elle seule, les expositions V310 en mesures certifiées.
+- Le lancement interactif V261 ne passe pas actuellement par l'adaptateur V253 : les huit réglages choisis ne sont donc pas ajoutés par ce chemin live au plan V101. V253 sait appliquer un malus RACE dans le chemin V103/V91, à partir de huit valeurs explicites pour chaque pilote.
+- Aucun raccordement de contribution d'affinité pilote-circuit n'est présent dans la séquence V261/V92/V314 contrôlée. V311 indique explicitement que l'affinité n'y est pas appliquée.
+
+Ces éléments doivent rester distingués : le calcul d'une contribution, son activation dans le moteur, et la preuve de ses données d'entrée sont trois états différents. Aucun effet n'est activé implicitement par cet addendum.
