@@ -4907,3 +4907,15 @@ Les deux causes sont corrigées sur la tête de branche. Aucun run de validation
 
 ### Prochaine action
 Examiner les 12 désaccords GPS (et les 12 cas sans centerline / 5 sans appariement) comme diagnostics de qualité des sources, sans modifier la physique ni les règles. Ensuite poursuivre uniquement les raccordements fonctionnels disposant de règles validées.
+
+### Dépendances de fusion — contrôle complémentaire du 30 décembre 2026
+
+La PR #184 est une PR empilée, pas une livraison directement basée sur `main` :
+- #184 cible `feature/v302-readiness-chrono-audit` (tête de #183).
+- #183 cible `feature/v301-v119-rain-launch` (tête de #182).
+- #182 cible `feature/v295-season-rain-integration` (tête de #177).
+- #177 cible `feature/v294-rain-slick-physics` (tête de #176).
+- #176 cible `feature/v293-season-weather-binding` (tête de #175).
+- #175 est elle-même ouverte en brouillon sur `feature/v292-procedural-weather`.
+
+Les PR #175, #176, #177, #182 et #183 sont ouvertes en brouillon. #182 et #183 sont actuellement non fusionnables. Une fusion isolée de #184 n'atteindrait pas `main`. Aucun rebase, retargeting ou merge de PR parente n'a été tenté. Il faut traiter la pile dans l'ordre et revalider chaque tête.
