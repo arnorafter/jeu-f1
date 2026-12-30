@@ -12,7 +12,7 @@ Branche : `main`.
 `🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩░░░░░░`  
 Vert = réalisé (#00D65A) · Bleu = en cours (#008CFF) · Jaune = à faire (#FFE600) · Orange = difficulté (#FF7900) · Rose = critique (#FF35A8).
 
-La progression passe à 76 % après la clôture vérifiée de la tâche 55. Les pourcentages détaillés par bloc restent non chiffrés faute de registre pondéré exhaustif ; aucun autre gain n'est revendiqué.
+Le 76 % mentionné dans les anciens relevés ci-dessous est historique et ne constitue pas le cumul courant. La référence de pilotage reste 81 % ; aucun gain supplémentaire n'est revendiqué sans clôture métier prouvée.
 
 ## Dernière livraison technique
 
@@ -5273,3 +5273,13 @@ Les sept contrôles de cette branche sont maintenant verts : V86, V235, V236, V2
 | Date | Cumul de référence | Delta | Rectification |
 |---|---:|---:|---|
 | 30/12/2026 | 81 % | +0 pt | 76 % reclassé comme ancien relevé du 26/12 ; référence utilisateur 81 % rétablie sans recalcul fictif |
+
+
+## Relevé de reprise — 30 décembre 2026, 14hxx (Europe/Paris)
+
+- HEAD vérifié avant cette mise à jour : `d1e75b7772999ced9cf5f461eb0548d4d8458dc8`, branche `feature/v302-readiness-chrono-audit`, PR #183 toujours ouverte et non fusionnée.
+- Les sept workflows de validation sur ce HEAD sont terminés en succès : V86, V235, V236, V284, V290, V294 et V295/V296. Cela valide le commit précédent, pas les modifications documentaires de ce relevé.
+- Synchronisation de la tâche 54 avec les livraisons réellement présentes sur cette branche : V210 (séquence et faux départ), V214 (pont V161/V212), V216 (orchestration V91 → départ → course), V217/V218 (registre des incidents observés). Le statut reste **partiel** : les modèles V91 et V161/V212 ne sont pas causalement couplés à chaque pas de temps ; les incidents ne reçoivent aucun effet sportif faute de politique validée.
+- Correction du référentiel : les descriptions précédentes qui affirmaient qu'aucun tour de formation physique ni aucune règle de réaction n'existaient étaient devenues obsolètes après V216. Les preuves et la limite résiduelle sont maintenant distinguées.
+- **Avancement global : 81 % conservés · delta +0 pt.** Cette mise à jour corrige le suivi logiciel, mais ne clôt pas une tâche métier du classeur.
+- Aucun changement de règle sportive, aucun Q3, aucune simulation déclenchée, aucune fusion, aucun déploiement et aucune dépense.
