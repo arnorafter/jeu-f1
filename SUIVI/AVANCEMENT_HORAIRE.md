@@ -5228,3 +5228,18 @@ Les sept contrôles de cette branche sont maintenant verts : V86, V235, V236, V2
 | Date/heure | Cumul | Delta | Chantier / preuve |
 |---|---:|---:|---|
 | 30/12/2026 13h27 | 76 % | +0 pt | API publique raccordée à V302 ; test HTTP et doc ; CI finale en cours |
+
+
+## Exécution complémentaire — 30 décembre 2026, contrôle du verrou de lancement V302
+
+- Vérification rétrospective : les sept workflows ciblés V86, V235, V236, V284, V290, V294 et V295/V296 ont tous terminé **success** sur le commit `a3cccfe39127da721f974d13c81efc928f4c8aac`. La correction de l'endpoint de lecture readiness est donc couverte par cette série.
+- Défaut supplémentaire identifié dans `V111/f1_web_service_v111.py` : les routes POST `/api/new-game/run-season` et `/api/new-game/run-rain-season` utilisaient encore V118 comme garde, alors que GET readiness exposait V302. Risque d'écart entre le statut affiché et le contrôle de lancement.
+- Correction : les deux routes de lancement utilisent maintenant `build_new_game_readiness_v302()`. Les tests HTTP associés ont été migrés vers ce même builder : refus à 423 tant que V302 est incomplet, vérification que le fichier de saison n'est pas créé, contrôle du payload avant le gate, et scénarios d'exécution uniquement lorsque le gate est explicitement ouvert.
+- Commits : `b8032bb053c56117a3e54f9e34f3d553a81a4095` (alignement du code), puis `659a1792af50bb5a55015e5b21b21ae687a3583f` (tests HTTP).
+- La CI de cette nouvelle correction est en attente ; le seul run observé à ce stade est V295/V296 sur le commit code `b8032bb`, encore queued. Aucun résultat de validation n'est revendiqué pour `659a179`.
+- Aucun lancement de simulation, aucune politique incident/Safety Car inventée, aucune règle sportive ou calibration modifiée. Q1/Q2 uniquement ; aucune Q3. Aucun merge, déploiement, paiement ou dépense.
+- Avancement maintenu à 76 % (+0 pt) : correction d'intégration utile, mais le bloc readiness n'est pas déclaré fermé avant validation CI complète.
+
+| Date/heure | Cumul | Delta | Chantier / preuve |
+|---|---:|---:|---|
+| 30/12/2026 — contrôle complémentaire | 76 % | +0 pt | Garde des deux routes de lancement alignée sur V302 ; tests HTTP adaptés ; CI en attente |
