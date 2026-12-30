@@ -5549,3 +5549,10 @@ Aucune pondération globale n'est requise ni appliquée dans les contributions e
 - La CI a confirmé que les tests V322 principaux réussissent, puis échouent sur la suite V316. Le calcul du tiers utilise une division flottante (0,30 / 3), dont la représentation binaire ne doit pas être comparée par égalité exacte.
 - Les assertions V316 et V91 comparent désormais chaque tiers avec une tolérance numérique, tout en vérifiant que la somme des trois tiers restitue le gain/malus du tour.
 - Aucun changement de règle ni de calcul moteur : seule la précision des assertions de test est corrigée. Nouvelle CI attendue.
+
+
+### V326 — correction du format réel de la matrice V18
+
+- Les logs CI ont identifié la cause des erreurs V316 : le fichier JSON validé contient, pour chaque pilote, un tableau ordonné de 18 codes (indexé par la liste officielle des GP), et non un dictionnaire indexé par nom de circuit.
+- Le validateur V316 accepte désormais ce format versionné et le normalise en dictionnaire interne par GP. Les matrices explicitement injectées sous forme de dictionnaires restent strictement contrôlées ; les tableaux doivent contenir exactement 18 codes valides.
+- Aucune association ni aucun code du fichier JSON n'a été modifié. Nouvelle CI attendue.
