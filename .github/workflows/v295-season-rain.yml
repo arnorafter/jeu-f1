@@ -1,9 +1,9 @@
 name: V295/V296 full-season rain integration and dashboard publication
 on:
   pull_request:
-    paths: ["V290/**", "V295/**", "V296/**", "V297/**", "V298/**", "V299/**", "V300/**", "V301/**", "V261/**", "V105/**", "V111/**", "SUIVI/AVANCEMENT_HORAIRE.md", ".github/workflows/v295-season-rain.yml"]
+    paths: ["V290/**", "V295/**", "V296/**", "V297/**", "V298/**", "V299/**", "V300/**", "V301/**", "V302/**", "V303/**", "V304/**", "V305/**", "V310/**", "V312/**", "V314/**", "V315/**", "V320/**", "V321/**", "V118/**", "V117/**", "V264/**", "V261/**", "V105/**", "V111/**", "SUIVI/AVANCEMENT_HORAIRE.md", ".github/workflows/v295-season-rain.yml"]
   push:
-    paths: ["V290/**", "V295/**", "V296/**", "V297/**", "V298/**", "V299/**", "V300/**", "V301/**", "V261/**", "V105/**", "V111/**", ".github/workflows/v295-season-rain.yml"]
+    paths: ["V290/**", "V295/**", "V296/**", "V297/**", "V298/**", "V299/**", "V300/**", "V301/**", "V302/**", "V303/**", "V304/**", "V305/**", "V310/**", "V312/**", "V314/**", "V315/**", "V320/**", "V321/**", "V118/**", "V117/**", "V264/**", "V261/**", "V105/**", "V111/**", ".github/workflows/v295-season-rain.yml"]
   workflow_dispatch:
 jobs:
   season-rain:
@@ -63,5 +63,5 @@ jobs:
           retention-days: 30
       - name: Run V295 and V296 full-season tests
         env:
-          PYTHONPATH: runtime:V220:V219:V218:V217:V216:V215:V161:V208:V207:V86:V87:V88:V89:V90:V91:V92:V93:V94:V95:V96:V97:V98:V99:V100:V101:V102:V103:V104:V105:V106:V107:V108:V109:V110:V111:V112:V113:V114:V115:V116:V117:V119:V127:V128:V129:V130:V131:V132:V133:V134:V135:V136:V137:V138:V139:V140:V141:V142:V143:V144:V145:V146:V147:V148:V149:V150:V151:V152:V153:V154:V187:V198:V209:V210:V211:V212:V214:V238:V242:V244:V245:V246:V247:V248:V249:V250:V251:V252:V253:V254:V255:V257:V258:V260:V261:V298:V299:V300:V301:V302:V321:V237:V239:V240:V273:V272:V275:V283:V288:V289
-        run: python -m pytest -q V295/test_season_rain_integration_v295.py V296/test_rain_season_dashboard_v296.py V297/test_weather_dashboard_v297.py V298/test_live_race_weather_v298.py V299/test_live_rain_bridge_v299.py V300/test_rain_sensitivity_v300.py V301/test_paired_rain_comparison_v301.py V321/test_rain_season_launch_v321.py V302/test_readiness_overlay_v302.py V261/test_live_race_session_v261.py V290/test_race_weather_reference_v290.py V111/test_f1_web_service_v111.py
+          PYTHONPATH: V320:V315:V314:V312:V310:V309:V308:V307:V306:V305:V304:V303:V118:runtime:V220:V219:V218:V217:V216:V215:V161:V208:V207:V86:V87:V88:V89:V90:V91:V92:V93:V94:V95:V96:V97:V98:V99:V100:V101:V102:V103:V104:V105:V106:V107:V108:V109:V110:V111:V112:V113:V114:V115:V116:V117:V119:V127:V128:V129:V130:V131:V132:V133:V134:V135:V136:V137:V138:V139:V140:V141:V142:V143:V144:V145:V146:V147:V148:V149:V150:V151:V152:V153:V154:V187:V198:V209:V210:V211:V212:V214:V238:V242:V244:V245:V246:V247:V248:V249:V250:V251:V252:V253:V254:V255:V257:V258:V260:V261:V298:V299:V300:V301:V302:V321:V237:V239:V240:V273:V272:V275:V283:V288:V289
+        run: python -m pytest -q V295/test_season_rain_integration_v295.py V296/test_rain_season_dashboard_v296.py V297/test_weather_dashboard_v297.py V298/test_live_race_weather_v298.py V299/test_live_rain_bridge_v299.py V300/test_rain_sensitivity_v300.py V301/test_paired_rain_comparison_v301.py V321/test_rain_season_launch_v321.py V302/test_readiness_overlay_v302.py V302/test_readiness_pace_audit_v302.py V303/test_driver_chronometric_evidence_v303.py V304/test_driver_chronometric_v2_v304.py V305/test_v2_matrix_readiness_audit_v305.py V118/test_f1_new_game_readiness_v118.py V310/test_exposure_matrix_v310.py V312/test_pilot_contribution_audit_v312.py V314/test_driver_chronometry_live_bridge_v314.py V315/test_live_rain_config_v315.py V320/test_pit_lane_loss_calibration_v320.py V261/test_live_race_session_v261.py V290/test_race_weather_reference_v290.py V111/test_f1_web_service_v111.py

@@ -1,0 +1,71 @@
+{
+  "version": "V308",
+  "source_archive": {
+    "name": "TELEMETRIE_F1_RESULTATS.zip",
+    "library_file_id": "file_000000003eb482109335a9e99b69e8eb",
+    "sha256": "75838d7300ce70f2d9df8c7f91f81635db43925b489dc131535e4e2acfff94de",
+    "size_bytes": 50778196,
+    "session_count": 12,
+    "session_scope": "2024 qualifying only; no race sessions",
+    "weather_files_present": false
+  },
+  "method": {
+    "implementation": "Same V174 process_circuit six-feature telemetry classifier, thresholds and mutually exclusive masks.",
+    "lap_selection": "Two fastest valid sector-complete laps per driver; valid distance threshold 65% of official reference length.",
+    "gps_alignment": "Nearest car_data/GPS timestamp within 350 ms.",
+    "weather": "No weather file in this archive; all five new circuit exposures remain weather_unverified.",
+    "telemetry_drivers_are_game_roster": false,
+    "seconds_or_coefficients_calculated": false
+  },
+  "secondary_archive_inventory": [
+    {"folder":"abu_dhabi","session_key":9658,"session_type":"Qualifying","circuit_short_name":"Abu Dhabi","drivers":20,"game_gp":"Abu Dhabi","classification":"overlap_existing_v174"},
+    {"folder":"mexico","session_key":9621,"session_type":"Qualifying","circuit_short_name":"Mexico City","drivers":20,"game_gp":"Mexico","classification":"new_official_coverage"},
+    {"folder":"canada","session_key":9527,"session_type":"Qualifying","circuit_short_name":"Montreal","drivers":20,"game_gp":"Canada","classification":"overlap_existing_v174"},
+    {"folder":"brazil","session_key":9627,"session_type":"Qualifying","circuit_short_name":"Interlagos","drivers":20,"game_gp":"Brazil","classification":"new_official_coverage"},
+    {"folder":"australia","session_key":9484,"session_type":"Qualifying","circuit_short_name":"Melbourne","drivers":19,"game_gp":"Australia","classification":"new_official_coverage"},
+    {"folder":"imola","session_key":9511,"session_type":"Qualifying","circuit_short_name":"Imola","drivers":20,"game_gp":"Imola","classification":"overlap_existing_v174"},
+    {"folder":"barcelona","session_key":9535,"session_type":"Qualifying","circuit_short_name":"Barcelona","drivers":20,"game_gp":"Espagne","classification":"overlap_existing_v174"},
+    {"folder":"austria","session_key":9541,"session_type":"Qualifying","circuit_short_name":"Spielberg","drivers":20,"game_gp":"Autriche","classification":"overlap_existing_v174"},
+    {"folder":"zandvoort","session_key":9578,"session_type":"Qualifying","circuit_short_name":"Zandvoort","drivers":20,"game_gp":"Zandvoort","classification":"new_official_coverage"},
+    {"folder":"japan","session_key":9492,"session_type":"Qualifying","circuit_short_name":"Suzuka","drivers":20,"game_gp":"Japon","classification":"overlap_existing_v174"},
+    {"folder":"austin","session_key":9498,"session_type":"Qualifying","circuit_short_name":"Miami","drivers":20,"game_gp":null,"classification":"excluded_folder_meeting_mismatch"},
+    {"folder":"china","session_key":9664,"session_type":"Qualifying","circuit_short_name":"Shanghai","drivers":20,"game_gp":"Chine","classification":"new_official_coverage"}
+  ],
+  "new_circuit_exposures": [
+    {"circuit":"Australia","game_gp":"Australia","session_key":9484,"status":"diagnostic_extraction","laps":38,"drivers":19,"weather_status":"weather_unverified","reference_length_m":5278,"median_valid_distance_m":4463.674534,"median_coverage_pct":84.571325,"sample_count_median_per_lap":267.0,"FP_events_per_lap":6.0,"FP_m_per_lap":317.659152,"FM_events_per_lap":3.5,"FM_m_per_lap":108.750416,"VR_events_per_lap":17.5,"VR_m_per_lap":2253.740936,"VL_events_per_lap":4.0,"VL_m_per_lap":200.724035,"AP_events_per_lap":1.0,"AP_m_per_lap":74.122215,"AM_events_per_lap":8.0,"AM_m_per_lap":778.308586,"slow_corner_exit_opportunities_per_lap":4.0,"unclassified_valid_m_per_lap":714.933036,"double_count_check":"PASS"},
+    {"circuit":"Brazil","game_gp":"Brazil","session_key":9627,"status":"diagnostic_extraction","laps":40,"drivers":20,"weather_status":"weather_unverified","reference_length_m":4309,"median_valid_distance_m":3613.315354,"median_coverage_pct":83.855079,"sample_count_median_per_lap":301.5,"FP_events_per_lap":5.0,"FP_m_per_lap":276.379530,"FM_events_per_lap":9.5,"FM_m_per_lap":414.987076,"VR_events_per_lap":12.25,"VR_m_per_lap":1111.068182,"VL_events_per_lap":14.0,"VL_m_per_lap":791.670198,"AP_events_per_lap":0.0,"AP_m_per_lap":0.0,"AM_events_per_lap":5.0,"AM_m_per_lap":452.259312,"slow_corner_exit_opportunities_per_lap":14.0,"unclassified_valid_m_per_lap":553.252214,"double_count_check":"PASS"},
+    {"circuit":"Chine","game_gp":"Chine","session_key":9664,"status":"diagnostic_extraction","laps":40,"drivers":20,"weather_status":"weather_unverified","reference_length_m":5451,"median_valid_distance_m":4670.575468,"median_coverage_pct":85.682911,"sample_count_median_per_lap":330.5,"FP_events_per_lap":6.5,"FP_m_per_lap":364.160485,"FM_events_per_lap":9.0,"FM_m_per_lap":363.663802,"VR_events_per_lap":14.0,"VR_m_per_lap":1341.846433,"VL_events_per_lap":10.0,"VL_m_per_lap":570.741101,"AP_events_per_lap":0.0,"AP_m_per_lap":0.0,"AM_events_per_lap":8.0,"AM_m_per_lap":741.160395,"slow_corner_exit_opportunities_per_lap":10.0,"unclassified_valid_m_per_lap":1289.484499,"double_count_check":"PASS"},
+    {"circuit":"Mexico","game_gp":"Mexico","session_key":9621,"status":"diagnostic_extraction","laps":40,"drivers":20,"weather_status":"weather_unverified","reference_length_m":4304,"median_valid_distance_m":3608.655590,"median_coverage_pct":83.844228,"sample_count_median_per_lap":265.75,"FP_events_per_lap":6.0,"FP_m_per_lap":327.415493,"FM_events_per_lap":9.0,"FM_m_per_lap":281.225194,"VR_events_per_lap":9.0,"VR_m_per_lap":829.596239,"VL_events_per_lap":11.5,"VL_m_per_lap":563.590897,"AP_events_per_lap":1.5,"AP_m_per_lap":113.180556,"AM_events_per_lap":3.0,"AM_m_per_lap":311.969181,"slow_corner_exit_opportunities_per_lap":11.5,"unclassified_valid_m_per_lap":1214.244280,"double_count_check":"PASS"},
+    {"circuit":"Zandvoort","game_gp":"Zandvoort","session_key":9578,"status":"diagnostic_extraction","laps":38,"drivers":19,"weather_status":"weather_unverified","reference_length_m":4259,"median_valid_distance_m":3685.150654,"median_coverage_pct":86.526195,"sample_count_median_per_lap":250.5,"FP_events_per_lap":4.0,"FP_m_per_lap":216.054861,"FM_events_per_lap":9.0,"FM_m_per_lap":309.955576,"VR_events_per_lap":15.0,"VR_m_per_lap":1756.290414,"VL_events_per_lap":8.0,"VL_m_per_lap":417.955403,"AP_events_per_lap":1.0,"AP_m_per_lap":95.005552,"AM_events_per_lap":5.5,"AM_m_per_lap":485.132208,"slow_corner_exit_opportunities_per_lap":8.0,"unclassified_valid_m_per_lap":387.340693,"double_count_check":"PASS"}
+  ],
+  "overlap_cross_check": [
+    {"game_gp":"Abu Dhabi","secondary_median_coverage_pct":84.14,"v174_median_coverage_pct":84.141,"absolute_difference_pp":0.001},
+    {"game_gp":"Canada","secondary_median_coverage_pct":83.79,"v174_median_coverage_pct":83.806,"absolute_difference_pp":0.016},
+    {"game_gp":"Autriche","secondary_median_coverage_pct":85.11,"v174_median_coverage_pct":85.11,"absolute_difference_pp":0.0},
+    {"game_gp":"Espagne","secondary_median_coverage_pct":85.06,"v174_median_coverage_pct":85.078,"absolute_difference_pp":0.018},
+    {"game_gp":"Imola","secondary_median_coverage_pct":84.62,"v174_median_coverage_pct":84.639,"absolute_difference_pp":0.019},
+    {"game_gp":"Japon","secondary_median_coverage_pct":84.60,"v174_median_coverage_pct":84.628,"absolute_difference_pp":0.028}
+  ],
+  "summary": {
+    "v174_primary_official_circuits": 11,
+    "secondary_archive_official_sessions": 11,
+    "secondary_archive_overlap_circuits": 6,
+    "secondary_archive_new_official_circuits": 5,
+    "secondary_archive_folder_mismatch_count": 1,
+    "combined_official_circuit_coverage": 16,
+    "combined_missing_official_circuits": ["Hockenheim","Nürburgring"],
+    "weather_verified_dry_circuits": 9,
+    "weather_unverified_circuits": 6,
+    "mixed_weather_circuits": 1,
+    "new_ap_events_per_lap_sum": 3.5,
+    "new_slow_corner_exit_opportunities_per_lap_sum": 47.5,
+    "new_ap_capture_ratio_pct": 7.3684210526,
+    "combined_ap_events_per_lap_sum": 17.0,
+    "combined_slow_corner_exit_opportunities_per_lap_sum": 122.75,
+    "combined_ap_capture_ratio_pct": 13.849694501,
+    "missing_exposure_imputed": false,
+    "game_driver_roster_joined": false,
+    "chrono_seconds_calculated": false,
+    "production_coefficients_changed": false
+  }
+}

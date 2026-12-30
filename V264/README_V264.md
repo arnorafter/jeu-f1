@@ -92,3 +92,19 @@ Le statut n'est pas présenté comme une valeur fixe disponible : le lancement e
 Le manifeste V264 passe donc de **90 à 54 occurrences réellement non résolues**. Les 54 restantes correspondent exactement à 18 températures d'air, 18 températures de piste et 18 pertes de temps dans la voie des stands. Aucune température météo, aucun coefficient de perte pit lane et aucune valeur physique ne sont inventés. Le compteur ne sera réduit davantage qu'après raccordement d'une source météo de course et d'une calibration pit lane approuvée.
 
 Tests ajoutés pour vérifier les deux statuts de stratégie, les 36 occurrences résolues et le maintien des 54 blocages externes. La simulation reste non démarrée dans le manifeste.
+
+
+## V317 — raccordement des températures au générateur météo V292/V293
+
+Les 36 températures d'air et de piste (18 GP × 2 champs) ne sont plus classées comme données sans source : V292 produit une timeline météo de jeu déterministe par circuit et graine V273, et V293 remplit les champs manquants du contrat V117 à partir du premier tour. Les températures explicitement fournies restent prioritaires. Le mode de V293 est sec uniquement et ne prétend pas intégrer la physique pluie ; le parcours pluvieux reste séparé dans V295/V296 avec intensité explicite. Le compteur V264 passe donc de 54 à **18 occurrences non résolues**, toutes correspondant au temps perdu dans la voie des stands. Aucune valeur pit lane n'est ajoutée.
+
+Test : `test_air_and_track_temperatures_are_generated_by_v292_v293_not_fabricated_constants`.
+
+
+## V320 — calibration des 18 pertes de voie des stands
+
+V320 fournit une valeur de jeu propre à chacun des 18 GP. Les valeurs sont exprimées en secondes et excluent la composante d'immobilisation pour changement des pneus, car V91 ajoute déjà `tyre_change_s` séparément dans le total d'arrêt. La base utilise les références publiques de pit loss par circuit ; Hockenheim 2019 et Nürburgring 2020 utilisent les temps de transit de leurs GP de référence. Une référence nominale de 2,5 s d'immobilisation est retirée des temps totaux publiés afin d'éviter le double comptage avec le changement de pneus calculé par l'équipe. Les sources et la méthode sont conservées dans chaque fiche V320.
+
+V117 utilise automatiquement la valeur V320 lorsque `pit_lane_loss_s` est absent du payload. Une valeur explicitement fournie reste prioritaire. Le manifeste V264 classe désormais les 18 champs en `launcher_calculation` : **0 occurrence non résolue pour ce contrat d'entrée**. Cela ne signifie pas que toutes les autres conditions de préparation de saison sont satisfaites.
+
+Tests : `python -m pytest -q V320/test_pit_lane_loss_calibration_v320.py V264/test_f1_v117_input_manifest_v264.py`.

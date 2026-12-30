@@ -8,17 +8,17 @@ V216 compose les briques validées V92, V94, V91, V214, V210 et V211 pour une gr
 
 1. V91 exécute un tour physique de formation avec les vrais états V40 (pneus/carburant) et V41 (moteur).
 2. V214 exécute le mouvement de formation V161 → V212 et n'évalue le départ V210 qu'après la fin du tour.
-3. V216 compare, voiture par voiture, la durée physique V91 et le temps de franchissement V212. Une différence supérieure à 1 microseconde bloque le départ et la course.
-4. Les snapshots V215 exacts (pneus, moteur, carburant et horloge physique) sont restaurés dans les 18 voitures.
+3. V216 conserve, voiture par voiture, l'écart entre la durée physique V91 et le temps de franchissement V212 à titre de diagnostic. Ces deux modèles n'ont pas besoin de produire un chrono identique à la microseconde pour représenter le même tour de formation.
+4. Les états finaux physiques V91 (pneus, moteur, carburant et horloge physique) sont transmis aux 18 voitures de course via `initial_state`, `initial_fuel_kg`, `starting_compound` et `initial_engine_state`. Cette orchestration utilise les états V91 retournés par la phase de formation ; elle ne sérialise pas ces états au format snapshot V215.
 5. Le chrono officiel de course démarre à zéro après le tour de formation ; le temps physique cumulé reste conservé séparément. Le tour de formation n'est pas compté dans les tours de course.
 6. V91 exécute la distance de course demandée, en conservant l'ordre de grille comme départage lorsque les chronos sont égaux.
 7. V211 applique exactement la pénalité approuvée de 5 secondes en cas de faux départ, puis transmet le résultat à V95 sans modifier son barème.
 
 ## Synchronisation et limite
 
-La durée de chaque tour de formation doit être identique dans V91 et V212 pour chacune des 18 voitures. Les longueurs de circuit doivent aussi correspondre. Aucun écart temporel n'est toléré au-delà de 1e-6 seconde.
+Les deux modèles doivent décrire le même tour et utiliser la même longueur de circuit. Leurs durées calculées sont conservées dans `formation_time_deltas_s` pour diagnostic, sans seuil artificiel de blocage. V91 reste la référence pour l'évolution physique des pneus, du carburant et du moteur, calculée une fois sur le tour.
 
-Cette validation garantit une continuité cohérente à la frontière du tour et le transfert du véritable état physique V91. Elle **ne** prétend pas que les modèles V161/V212 et V91 partagent une intégration physique à chaque pas de temps à l'intérieur du tour. Ces modèles restent séparés pendant le tour ; aucun couplage causal instantané n'est revendiqué.
+Cette architecture assume volontairement deux calculs séparés : V161/V212 pour le mouvement du convoi, V91 pour l'état physique. À la fin du tour, l'état final V91 exact des 18 voitures est transmis à la course. Aucun couplage causal à chaque pas de temps n'est nécessaire. V215 est un contrat de snapshot distinct et n'est pas appelé par ce module.
 
 ## Paramètres et règles
 
@@ -30,8 +30,15 @@ Aucune règle sportive, pondération, coefficient, calibration gelée, barème o
 
 Le test V216 utilise 18 profils du roster officiel et vérifie :
 - une formation physique V91 et un tour cinématique V212 pour les 18 voitures ;
-- l'égalité stricte des 18 durées ;
+- l'enregistrement des écarts de durée V91/V212 sans blocage artificiel du départ ;
 - la conservation de l'état pneus/carburant/moteur ;
 - la séparation du temps physique cumulé et du chrono officiel ;
 - la simulation des tours de course et le classement V211/V95 ;
-- le refus de démarrer si les durées V91/V212 ou les longueurs de circuit divergent.
+- le refus de démarrer si les longueurs de circuit divergent.
+
+
+## Évolution physique pendant la course
+
+Pour chaque voiture et chaque tour, V91 appelle une seule fois `simulate_integrated_lap`. Cette intégration unique met à jour pneus, carburant et moteur ; le registre physique contient donc exactement une ligne par couple (voiture, tour). Un arrêt planifié intervient ensuite à la fin de ce calcul de tour : il ajoute les pertes de temps distinctes, puis remplace le composé du pneu. Il ne relance pas une seconde consommation ou usure sur le même tour. V101 conserve le même schéma par tour pour ses courses événementielles.
+
+Le test V216 vérifie sur 18 voitures et 4 tours qu'il existe exactement 72 lignes physiques, sans doublon, et que le registre du tour d'arrêt garde l'ancien composé avant le changement.

@@ -168,7 +168,7 @@ class V111WebServiceTests(unittest.TestCase):
         self.assertIn("JSON object payload", json.loads(caught.exception.read())["message"])
         self.assertFalse(self.file.exists())
 
-    def test_rain_season_route_remains_blocked_until_v118_readiness_is_complete(self):
+    def test_rain_season_route_remains_blocked_until_v302_readiness_is_complete(self):
         from unittest.mock import patch
         payload = synthetic_complete_input()
         payload.update({"rain_intensity": 0.6, "rain_override": True})
@@ -295,22 +295,28 @@ class V111WebServiceTests(unittest.TestCase):
         self.assertEqual(categories["historical_pace_reference"]["status"], "reference_only")
         self.assertEqual(data["production_generation"]["blocked_categories"], [])
         self.assertIn("incident_policy", data["production_generation"]["development_categories"])
-    def test_readiness_endpoint_reports_development_and_randomized_components_without_opening_simulation(self):
+    def test_readiness_endpoint_serves_v302_evidence_without_opening_simulation(self):
         with urlopen(self.base + "/api/new-game/readiness") as response:
             data = json.load(response)
         checks = {row["key"]: row for row in data["checks"]}
+        self.assertEqual(data["readiness_overlay_version"], "V302")
         self.assertEqual(checks["circuit_geometry"]["status"], "available")
-        self.assertEqual(checks["base_pace"]["status"], "in_development")
+        self.assertEqual(checks["base_pace"]["status"], "available")
+        self.assertEqual(checks["driver_pace"]["status"], "in_development")
         self.assertEqual(checks["race_distance"]["status"], "available")
         self.assertEqual(checks["fuel"]["status"], "available")
-        self.assertEqual(checks["settings"]["status"], "in_development")
+        self.assertEqual(checks["settings"]["status"], "available")
         self.assertEqual(checks["tyre_strategy"]["status"], "in_development")
         self.assertEqual(checks["weather_safety_car"]["status"], "in_development")
         self.assertEqual(checks["incident_policy"]["status"], "missing")
         self.assertFalse(data["ready_for_simulation"])
-        self.assertIn("base_pace", data["development_categories"])
-        self.assertNotIn("incident_policy", data["development_categories"])
+        self.assertFalse(data["simulation_started"])
+        self.assertNotIn("base_pace", data["development_categories"])
+        self.assertIn("driver_pace", data["development_categories"])
         self.assertEqual(data["missing_categories"], ["incident_policy"])
+        self.assertEqual(data["partial_categories"], [])
+        self.assertIn("no approved production", checks["incident_policy"]["detail"])
+        self.assertNotIn("randomized", checks["incident_policy"]["status"])
 
     def test_historical_race_reference_endpoint_returns_16_real_gp_profiles(self):
         with urlopen(self.base + "/api/new-game/race-reference") as response:
@@ -548,6 +554,9 @@ class V111WebServiceTests(unittest.TestCase):
 
     def test_run_season_endpoint_executes_only_after_readiness_gate_opens(self):
         payload = synthetic_complete_input()
+        for row in payload["rounds"]:
+            row.pop("air_temp_c", None)
+            row.pop("track_temp_c", None)
         ready = {"ready_for_simulation": True, "missing_categories": [], "partial_categories": [], "message": "ready"}
         with patch("V302.readiness_overlay_v302.build_new_game_readiness_v302", return_value=ready):
             request = Request(self.base + "/api/new-game/run-season", data=json.dumps(payload).encode(), headers={"Content-Type": "application/json"}, method="POST")
@@ -558,8 +567,14 @@ class V111WebServiceTests(unittest.TestCase):
         self.assertEqual(result["completed_grands_prix"], 18)
         self.assertEqual(result["driver_count"], 18)
         self.assertEqual(len(result["grand_prix_order"]), 18)
+        self.assertEqual(result["procedural_weather"]["version"], "V293")
+        self.assertEqual(result["procedural_weather"]["generator_version"], "V292")
+        self.assertEqual(result["procedural_weather"]["grand_prix_count"], 18)
+        self.assertEqual(result["procedural_weather"]["generated_grand_prix_count"], 18)
+        self.assertFalse(result["procedural_weather"]["wet_race_physics_integrated"])
         saved = json.loads(self.file.read_text(encoding="utf-8"))
         self.assertEqual(saved["completed_grands_prix"], 18)
+        self.assertEqual(saved["procedural_weather"]["generated_grand_prix_count"], 18)
 
     def test_run_season_endpoint_preserves_existing_season_after_readiness_gate(self):
         self.file.write_text('{"previous_season":true}', encoding="utf-8")
@@ -655,7 +670,8 @@ class V111WebServiceTests(unittest.TestCase):
         self.assertEqual(result["grand_prix_count"], 18)
         self.assertFalse(result["ready_for_simulation"])
         self.assertFalse(result["simulation_started"])
-        self.assertEqual(result["unresolved_field_instances"], 54)
+        self.assertEqual(result["unresolved_field_instances"], 0)
+        self.assertEqual(result["status_counts"]["launcher_calculation"], 36)
         self.assertEqual(result["resolved_strategy_field_instances"], 36)
         self.assertEqual(result["status_counts"]["player_input_and_ai_policy"], 18)
         self.assertEqual(result["status_counts"]["launcher_strategy_binding"], 18)
@@ -787,6 +803,19 @@ class V111WebServiceTests(unittest.TestCase):
             gp: {driver: {parameter: 50 for parameter in parameters} for driver in player_drivers}
             for gp in OFFICIAL_GPS
         }
+        payload["engineer_setup_ranges_by_gp_driver"] = {
+            gp: {
+                driver: {
+                    "finalized": True, "gp": gp, "driver": driver,
+                    "parameters": {
+                        parameter: {"range_min": 40, "range_max": 60}
+                        for parameter in parameters
+                    },
+                }
+                for driver in player_drivers
+            }
+            for gp in OFFICIAL_GPS
+        }
         payload["player_tyre_strategies_by_gp"] = {
             gp: {
                 driver: {
@@ -810,6 +839,8 @@ class V111WebServiceTests(unittest.TestCase):
         self.assertFalse(result["ready_for_simulation"])
         self.assertTrue(result["engine_plans_ready"])
         self.assertTrue(result["strategy_binding_complete"])
+        self.assertTrue(result["setup_integration"]["setup_penalty_applied_to_race"])
+        self.assertEqual(result["opponent_ai"]["human_setup_fiche_count"], 54)
         self.assertEqual(result["grand_prix_count"], 18)
         self.assertEqual(result["tyre_strategy"]["version"], "V286")
         self.assertEqual(result["tyre_strategy"]["driver_decisions"], 324)

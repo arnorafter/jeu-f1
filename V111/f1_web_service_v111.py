@@ -22,6 +22,7 @@ if RUNTIME_ROOT.is_dir() and str(RUNTIME_ROOT) not in sys.path:
     sys.path.insert(0, str(RUNTIME_ROOT))
 from V114.f1_new_game_setup_v114 import OFFICIAL_TEAMS, load_official_roster_v114, validate_new_game_draft_v114
 from V115.f1_simplified_circuit_geometry_v115 import load_simplified_circuit_geometry_v115
+from V293.season_weather_binding_v293 import launch_season_v293
 
 WEB_ROOT = ROOT / "V105"
 SEASON_FILE = Path(os.environ.get("F1_SEASON_FILE", str(ROOT / "V111" / "data" / "season.json")))
@@ -164,11 +165,16 @@ class F1Handler(SimpleHTTPRequestHandler):
             except (UnicodeDecodeError, json.JSONDecodeError, TypeError, ValueError) as error:
                 return self._json(400, {"error": "invalid_race_request", "message": str(error)})
             return self._json(200, result)
-        if path not in ("/api/new-game/seeds", "/api/new-game/validate", "/api/new-game/validate-engine-inputs", "/api/new-game/validate-dynamic-season-inputs", "/api/new-game/free-practice/plan", "/api/new-game/ai-practice/plan", "/api/new-game/tyre-window", "/api/new-game/validate-tyre-strategies", "/api/new-game/run-season", "/api/new-game/run-rain-season"):
+        if path not in ("/api/new-game/seeds", "/api/new-game/validate", "/api/new-game/validate-engine-inputs", "/api/new-game/validate-dynamic-season-inputs", "/api/new-game/free-practice/plan", "/api/new-game/engineer-ranges", "/api/new-game/ai-practice/plan", "/api/new-game/tyre-window", "/api/new-game/validate-tyre-strategies", "/api/new-game/run-season", "/api/new-game/run-rain-season"):
             return self._json(404, {"error": "not_found"})
         try:
             length = int(self.headers.get("Content-Length", "0"))
-            if length <= 0 or length > 65536:
+            max_payload_size = 262144 if path in (
+                "/api/new-game/validate-engine-inputs",
+                "/api/new-game/run-season",
+                "/api/new-game/run-rain-season",
+            ) else 65536
+            if length <= 0 or length > max_payload_size:
                 return self._json(413, {"error": "invalid_request_size"})
             payload = json.loads(self.rfile.read(length).decode("utf-8"))
             if path in ("/api/new-game/run-season", "/api/new-game/run-rain-season") and not isinstance(payload, dict):
@@ -203,6 +209,7 @@ class F1Handler(SimpleHTTPRequestHandler):
                     "driver_count": len(plans[0].cars),
                     "grand_prix_count": len(plans),
                     "grand_prix_order": [plan.gp for plan in plans],
+                    "opponent_ai": preparation["opponent_ai"],
                     "tyre_strategy": preparation["tyre_strategy"],
                     "tyre_policy": (
                         "V288 public-roster-adaptive difficulty wrapper over V287; no player setup, "
@@ -215,6 +222,18 @@ class F1Handler(SimpleHTTPRequestHandler):
                 }
                 if difficulty_report is not None:
                     result["opponent_ai_difficulty"] = difficulty_report
+                from V246.practice_race_setup_bridge_v246 import attach_practice_race_setup_status_v246
+                result = attach_practice_race_setup_status_v246(result)
+            elif path == "/api/new-game/engineer-ranges":
+                if not isinstance(payload, dict) or payload.get("schema_version") != 1:
+                    raise ValueError("Unsupported engineer setup ranges schema")
+                from V322.engineer_setup_ranges_v322 import build_engineer_setup_ranges_v322
+                result = build_engineer_setup_ranges_v322(
+                    payload.get("gp"),
+                    payload.get("programs", []),
+                    payload.get("teammate_parameters", []),
+                    payload.get("driver"),
+                )
                 from V246.practice_race_setup_bridge_v246 import attach_practice_race_setup_status_v246
                 result = attach_practice_race_setup_status_v246(result)
             elif path == "/api/new-game/free-practice/plan":
@@ -330,7 +349,7 @@ class F1Handler(SimpleHTTPRequestHandler):
                         "message": "The V119-prepared 18-GP rainy season has been simulated and published.",
                     }
                 else:
-                    launched = launch_season_v119(
+                    launched = launch_season_v293(
                         payload, SEASON_FILE,
                         opponent_tyre_strategy_provider=tyre_provider,
                         plan_adjuster=plan_adjuster,
@@ -339,6 +358,14 @@ class F1Handler(SimpleHTTPRequestHandler):
                         "status", "simulation_started", "completed_grands_prix",
                         "driver_count", "grand_prix_order", "opponent_ai", "tyre_strategy", "message"
                     )}
+                    result["procedural_weather"] = {
+                        "version": launched["procedural_weather"]["version"],
+                        "generator_version": launched["procedural_weather"]["generator_version"],
+                        "grand_prix_count": launched["procedural_weather"]["grand_prix_count"],
+                        "generated_grand_prix_count": launched["procedural_weather"]["generated_grand_prix_count"],
+                        "explicit_grand_prix_count": launched["procedural_weather"]["explicit_grand_prix_count"],
+                        "wet_race_physics_integrated": launched["procedural_weather"]["wet_race_physics_integrated"],
+                    }
                 if difficulty_report is not None:
                     result["opponent_ai_difficulty"] = difficulty_report
                 if adaptation_reports is not None:
@@ -607,7 +634,8 @@ class F1Handler(SimpleHTTPRequestHandler):
         if path == "/api/new-game/readiness":
             try:
                 from V302.readiness_overlay_v302 import build_new_game_readiness_v302
-                return self._json(200, build_new_game_readiness_v302())
+                readiness = build_new_game_readiness_v302()
+                return self._json(200, readiness)
             except (OSError, ValueError, KeyError, TypeError, zipfile.BadZipFile) as error:
                 return self._json(503, {"error": "new_game_readiness_unavailable", "message": str(error)})
         if path == "/api/new-game/circuits":
@@ -641,7 +669,7 @@ class F1Handler(SimpleHTTPRequestHandler):
                     "source": "V229 circuit geometry and provisional game-design baselines",
                     "circuit_count": len(profiles),
                     "profiles": list(profiles),
-                    "usage_policy": "provisional_recommendations_only_not_applied_to_race_engine",
+                    "usage_policy": "provisional_baselines_only; player_selected_race_setups_applied_via_V253",
                 })
             except (OSError, ValueError, KeyError, TypeError, json.JSONDecodeError) as error:
                 return self._json(503, {"error": "setup_baselines_unavailable", "message": str(error)})

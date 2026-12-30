@@ -60,3 +60,40 @@ Le registre physique conserve le carburant avec sa précision de calcul ; le cla
 ## Addendum V275 — course interactive
 
 Le lancement V261 prépare maintenant la grille avec V92 avant l'appel à V101. La session interactive reçoit donc le chrono neutre propre au GP puis le gain moteur/châssis V120 appliqué une seule fois, comme le parcours de championnat.
+
+
+## Audit de raccordement chronométrique — 30 décembre 2026
+
+Le lancement interactif actuel suit précisément cet ordre :
+1. V117 (ou V257 si l'IA adverse est activée) construit le plan et les 18 voitures.
+2. V92/V120 applique une seule fois le gain moteur + châssis au temps de base.
+3. V314 peut ensuite ajouter une seule fois le delta pilote par tour, mais uniquement si le payload demande explicitement `driver_chronometry_enabled=true`.
+4. V101 exécute la course.
+
+Limites constatées :
+- V314 utilise les expositions circuit V310, qui restent diagnostiques ; son application reste donc désactivée par défaut. La validation définitive des paramètres pilote V304 (note neutre 75 et coefficient total 0,009 s/point/événement) ne transforme pas, à elle seule, les expositions V310 en mesures certifiées.
+- Le lancement interactif V261 ne passe pas actuellement par l'adaptateur V253 : les huit réglages choisis ne sont donc pas ajoutés par ce chemin live au plan V101. V253 sait appliquer un malus RACE dans le chemin V103/V91, à partir de huit valeurs explicites pour chaque pilote.
+- Aucun raccordement de contribution d'affinité pilote-circuit n'est présent dans la séquence V261/V92/V314 contrôlée. V311 indique explicitement que l'affinité n'y est pas appliquée.
+
+Ces éléments doivent rester distingués : le calcul d'une contribution, son activation dans le moteur, et la preuve de ses données d'entrée sont trois états différents. Aucun effet n'est activé implicitement par cet addendum.
+
+
+## V316 — affinité pilote-circuit raccordée au moteur live
+
+Après V92/V120, V261 applique automatiquement V316 à chacune des 18 voitures, avant le classement de départ et avant V101. La matrice issue des 324 associations validées du classeur V18 est contrôlée au chargement ; les alias calendrier Mexique→Mexico, Brésil→Brazil et Australie→Australia sont explicites, et l'ancien libellé « Défavorable » est normalisé en « Peu apprécié ».
+
+Le delta par tour est ajouté directement au temps de base : très favorable −0,30 s ; favorable −0,15 s ; neutre 0 s ; peu apprécié +0,15 s ; très défavorable +0,30 s. Le rapport V316 est publié au lancement et dans les snapshots de course. Cette contribution est distincte de la chronométrie pilote V314 ; elle ne change aucun coefficient V304 et n'introduit aucune pondération globale.
+
+Tests : matrice 324 couples, barème signé, application sur 18 voitures sans mutation de l'entrée et intégration V261 avant V101.
+
+
+## V257 — prise en compte des fiches de réglages dans le lancement live
+
+Dès que le payload contient `player_setups_by_gp`, V261 emprunte désormais le parcours V257 même si le commutateur IA adverse n'est pas activé. V257 vérifie les 54 fiches humaines, leurs 432 valeurs manuelles et les plages ingénieur finalisées, complète les 15 adversaires selon leurs propres décisions, puis V253 attache le malus RACE aux 18 voitures. Aucun des huit réglages du joueur n'est rempli automatiquement. Le résumé V257 est retourné au lancement de la course.
+
+Sans fiches humaines, le parcours V117 direct reste inchangé. Le mode IA explicite continue également d'utiliser V257.
+
+
+## Correction V316 — répartition sur la distance
+
+Le delta de référence (±0,30 s ou ±0,15 s par tour) est converti en taux secondes/mètre en le divisant par la longueur du tour fournie par V115. V316 transmet ce taux aux voitures sans changer leur `base_lap_time_s`. V91 cumule le taux sur la distance du circuit à chaque tour et vérifie la cohérence de longueur (tolérance 2 m). Le cumul final du tour retrouve exactement le delta de référence. Les tours de formation sont exclus. L'effet est séparé de V314 et ne modifie aucun autre coefficient.

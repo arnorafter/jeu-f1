@@ -61,6 +61,8 @@ class RaceCarV91:
     initial_engine_state: EngineState = field(default_factory=EngineState, compare=False)
     initial_state: RacePhysicsSnapshotV215 | None = field(default=None, compare=False)
     setup_penalty_seconds_per_lap: float | None = None
+    circuit_affinity_delta_s_per_meter: float = 0.0
+    circuit_affinity_lap_length_m: float | None = None
 
     def validate(self, race_laps: int) -> None:
         self.profile.validate()
@@ -74,6 +76,14 @@ class RaceCarV91:
         if penalty is not None and (isinstance(penalty, bool) or not isinstance(penalty, (int, float)) or not math.isfinite(penalty) or penalty < 0):
             raise ValueError("Setup penalty must be a finite non-negative number of seconds per lap")
         self.initial_engine_state.validate()
+        affinity_rate = self.circuit_affinity_delta_s_per_meter
+        if isinstance(affinity_rate, bool) or not isinstance(affinity_rate, (int, float)) or not math.isfinite(affinity_rate):
+            raise ValueError("Circuit affinity rate must be finite seconds per meter")
+        affinity_length = self.circuit_affinity_lap_length_m
+        if affinity_length is not None and (isinstance(affinity_length, bool) or not isinstance(affinity_length, (int, float)) or not math.isfinite(affinity_length) or affinity_length <= 0):
+            raise ValueError("Circuit affinity lap length must be positive and finite")
+        if affinity_rate != 0 and affinity_length is None:
+            raise ValueError("A non-zero circuit affinity rate requires its validated lap length")
         if self.initial_state is not None:
             validate_snapshot_v215(self.initial_state, self.car_id)
             if self.initial_state.tyre_state.compound != self.starting_compound:
@@ -262,6 +272,26 @@ def _initial_car_state_v91(car: RaceCarV91) -> _CarState:
         stops=snapshot.stops, last_mode=snapshot.last_mode,
         lap_completion_times=list(snapshot.lap_completion_times),
     )
+
+
+def calculate_circuit_affinity_delta_for_lap_v91(rate_s_per_meter: float, lap_distance_m: float, *, formation_lap: bool = False) -> float:
+    """Accumulate a signed seconds-per-meter rate over one complete lap."""
+    if isinstance(rate_s_per_meter, bool) or not isinstance(rate_s_per_meter, (int, float)) or not math.isfinite(rate_s_per_meter):
+        raise ValueError("Affinity rate must be finite seconds per meter")
+    if isinstance(lap_distance_m, bool) or not isinstance(lap_distance_m, (int, float)) or not math.isfinite(lap_distance_m) or lap_distance_m <= 0:
+        raise ValueError("Lap distance must be a positive finite number of meters")
+    return 0.0 if formation_lap else float(rate_s_per_meter) * float(lap_distance_m)
+
+
+def calculate_circuit_affinity_sector_deltas_v91(
+    rate_s_per_meter: float, lap_distance_m: float, *, formation_lap: bool = False,
+) -> Tuple[float, float, float]:
+    """Return three equal signed affinity time contributions for equal-distance sectors."""
+    total = calculate_circuit_affinity_delta_for_lap_v91(
+        rate_s_per_meter, lap_distance_m, formation_lap=formation_lap,
+    )
+    sector = total / 3.0
+    return (sector, sector, sector)
 
 
 def _expected_fuel_burn(
