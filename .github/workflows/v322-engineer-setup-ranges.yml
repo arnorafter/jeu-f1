@@ -14,6 +14,9 @@ on:
       - "V322/**"
       - "V111/f1_web_service_v111.py"
       - "V113/new_game.html"
+      - "V257/**"
+      - "V253/**"
+      - "V302/**"
       - ".github/workflows/v322-engineer-setup-ranges.yml"
 jobs:
   engineer-setup-range-tests:
