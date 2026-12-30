@@ -63,7 +63,7 @@ jobs:
 
       - name: Run V316 affinity matrix integrity regressions
         run: |
-          PYTHONPATH=runtime:V51:V91:V114:V115:V316 python -m unittest V316.test_pilot_circuit_affinity_v316 -v
+          PYTHONPATH=runtime:V51:V91:V91:V114:V115:V215:V316 python -m unittest V316.test_pilot_circuit_affinity_v316 -v
 
       - name: Check embedded game-screen JavaScript syntax
         run: |
