@@ -23,7 +23,7 @@ class DriverChronometricV2V304Tests(unittest.TestCase):
         })
         self.assertAlmostEqual(sum(COEFFICIENTS_V2.values()), 0.009, places=12)
         self.assertEqual(audit_driver_chronometric_v2_v304()["status"],
-                         "user_selected_working_baseline_not_finally_frozen")
+                         "user_validated_fixed")
 
     def test_neutral_75_is_zero_and_sign_convention_is_preserved(self):
         neutral = calculate_driver_chrono_delta_v304("George Russell")
