@@ -111,6 +111,7 @@ class EngineerSetupRangesV322Tests(unittest.TestCase):
         self.assertIn("syncRecommendationsFromPlayerGp", html)
         self.assertIn('playerGpSelect.dispatchEvent(new Event("change"))', html)
         self.assertIn("return !!bounds&&raw!==undefined", html)
+        self.assertIn("result[gpAliases[gp]||gp]=byDriver", html)
         self.assertIn("Terminer EL1–EL3 et les deux retours ingénieur", html)
         self.assertIn("(!bounds?'disabled':'')", html)
 
