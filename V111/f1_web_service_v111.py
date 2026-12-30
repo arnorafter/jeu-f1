@@ -669,7 +669,7 @@ class F1Handler(SimpleHTTPRequestHandler):
                     "source": "V229 circuit geometry and provisional game-design baselines",
                     "circuit_count": len(profiles),
                     "profiles": list(profiles),
-                    "usage_policy": "provisional_recommendations_only_not_applied_to_race_engine",
+                    "usage_policy": "provisional_baselines_only; player_selected_race_setups_applied_via_V253",
                 })
             except (OSError, ValueError, KeyError, TypeError, json.JSONDecodeError) as error:
                 return self._json(503, {"error": "setup_baselines_unavailable", "message": str(error)})
