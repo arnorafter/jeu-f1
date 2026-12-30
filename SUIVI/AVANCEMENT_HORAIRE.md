@@ -5161,3 +5161,12 @@ Les PR #175, #176, #177, #182 et #183 sont ouvertes en brouillon. #182 et #183 s
 Le dernier workflow en attente sur `feature/v295-season-rain-integration` est terminé : V86 run [52725764219](https://github.com/arnorafter/jeu-f1/actions/runs/52725764219) **success**, avec **579 tests réussis, 1 ignoré et 22 sous-tests réussis**. Le rapport GPS V198 reconfirme 48 événements candidats, 35 comparaisons, 23 accords, 12 désaccords, 12 événements sans centerline, 5 sans tour apparié et 0 dépassement confirmé.
 
 Les sept contrôles de cette branche sont maintenant verts : V86, V235, V236, V284, V290, V294 et V295/V296. PR #177 reste en brouillon car elle dépend de #176 ; aucune fusion n'a été effectuée. La météo historique réelle reste facultative ; aucune donnée météo historique n'est requise pour le jeu.
+
+## Réconciliation finale V301/V321, readiness V302 et audit V312 — 30 décembre 2026
+
+- #182, #183 et #184 ont été synchronisées avec leurs bases respectives ; GitHub les signale mergeables. La chaîne conserve V301 pour la comparaison appariée de pluie et V321 pour le lancement de saison.
+- V302 : la géométrie des 18 circuits est maintenant classée disponible avec réserves explicites ; les simplifications neutres V40 restent mentionnées. Le test V302, V86 et V295/V296 de la tête #183 `f96dde31` sont tous success.
+- V312 : le rapport de contributions était désynchronisé du rebuild de la matrice V310. Le workflow V86 régénère désormais V310 puis V312, exécute la suite intégrée et publie les deux fichiers diagnostiques ; le commit généré a été poussé sur la branche PR #184 (HEAD `9f8817ac`). La suite V86 a passé son bloc de tests ; l'audit GPS V198 poursuit son exécution.
+- V295/V296 sur l'ancien HEAD a échoué uniquement sur la comparaison exacte du rapport V312 obsolète. Le workflow V295 inclut maintenant le test V310 et se déclenche sur les changements V310 ; une nouvelle validation est déclenchée par ce commit.
+- PR #175, #176, #177, #182 et #183 sont mergeables ; leurs validations principales sont vertes. La racine de la pile reste cependant PR #165 : branche 371 commits en avance et 10 en retard sur `main`, donc pas de livraison directe sur `main` sans traiter cette divergence. Aucun merge n'a été exécuté.
+- Aucun déploiement, paiement ou dépense. Q1/Q2 uniquement ; aucune Q3. Aucune règle sportive gelée ni calibration physique modifiée.

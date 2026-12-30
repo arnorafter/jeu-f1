@@ -58,9 +58,9 @@ jobs:
           if-no-files-found: error
           retention-days: 30
       - name: Commit regenerated V310/V312 diagnostics to PR branch
-        if: github.event_name == 'pull_request' || github.ref_name == 'feature/v312-pilot-contribution-audit'
+        if: github.event_name == 'pull_request'
         env:
-          BRANCH: ${{ github.head_ref || github.ref_name }}
+          BRANCH: ${{ github.head_ref }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
