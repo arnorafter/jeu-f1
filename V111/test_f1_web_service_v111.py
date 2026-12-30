@@ -305,7 +305,7 @@ class V111WebServiceTests(unittest.TestCase):
         self.assertEqual(checks["driver_pace"]["status"], "in_development")
         self.assertEqual(checks["race_distance"]["status"], "available")
         self.assertEqual(checks["fuel"]["status"], "available")
-        self.assertEqual(checks["settings"]["status"], "in_development")
+        self.assertEqual(checks["settings"]["status"], "available")
         self.assertEqual(checks["tyre_strategy"]["status"], "in_development")
         self.assertEqual(checks["weather_safety_car"]["status"], "in_development")
         self.assertEqual(checks["incident_policy"]["status"], "missing")
@@ -803,6 +803,19 @@ class V111WebServiceTests(unittest.TestCase):
             gp: {driver: {parameter: 50 for parameter in parameters} for driver in player_drivers}
             for gp in OFFICIAL_GPS
         }
+        payload["engineer_setup_ranges_by_gp_driver"] = {
+            gp: {
+                driver: {
+                    "finalized": True, "gp": gp, "driver": driver,
+                    "parameters": {
+                        parameter: {"range_min": 40, "range_max": 60}
+                        for parameter in parameters
+                    },
+                }
+                for driver in player_drivers
+            }
+            for gp in OFFICIAL_GPS
+        }
         payload["player_tyre_strategies_by_gp"] = {
             gp: {
                 driver: {
@@ -826,6 +839,8 @@ class V111WebServiceTests(unittest.TestCase):
         self.assertFalse(result["ready_for_simulation"])
         self.assertTrue(result["engine_plans_ready"])
         self.assertTrue(result["strategy_binding_complete"])
+        self.assertTrue(result["setup_integration"]["setup_penalty_applied_to_race"])
+        self.assertEqual(result["opponent_ai"]["human_setup_fiche_count"], 54)
         self.assertEqual(result["grand_prix_count"], 18)
         self.assertEqual(result["tyre_strategy"]["version"], "V286")
         self.assertEqual(result["tyre_strategy"]["driver_decisions"], 324)
