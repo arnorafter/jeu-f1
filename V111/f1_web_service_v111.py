@@ -204,6 +204,7 @@ class F1Handler(SimpleHTTPRequestHandler):
                     "driver_count": len(plans[0].cars),
                     "grand_prix_count": len(plans),
                     "grand_prix_order": [plan.gp for plan in plans],
+                    "opponent_ai": preparation["opponent_ai"],
                     "tyre_strategy": preparation["tyre_strategy"],
                     "tyre_policy": (
                         "V288 public-roster-adaptive difficulty wrapper over V287; no player setup, "
