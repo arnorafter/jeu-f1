@@ -78,6 +78,12 @@ class EngineerSetupRangesV322Tests(unittest.TestCase):
     def tearDownClass(cls):
         cls.server.shutdown(); cls.server.server_close(); cls.thread.join(timeout=2)
 
+    def test_initial_ranges_allow_no_selected_driver(self):
+        report = build_engineer_setup_ranges_v322("Monza", driver="")
+        self.assertIsNone(report["driver"])
+        self.assertIsNone(report["driver_setup_skill"])
+        self.assertEqual(len(report["parameters"]), 8)
+
     def test_api_returns_initial_and_final_numeric_ranges(self):
         def post(payload):
             req = Request(self.base + "/api/new-game/engineer-ranges", data=json.dumps(payload).encode(), headers={"Content-Type":"application/json"})
