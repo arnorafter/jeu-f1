@@ -157,6 +157,7 @@ def build_v117_input_manifest_v264() -> dict[str, Any]:
         base_chrono["value_scope"] = "neutral_circuit_base_before_v120_vehicle_gain"
         pit_lane = next(field for field in fields if field["key"] == "pit_lane_loss_s")
         pit_lane.update(get_pit_lane_loss_v320(gp))
+        pit_lane["value"] = pit_lane["pit_lane_loss_s"]
         pit_lane["status"] = "launcher_calculation"
         lap_length = next(field for field in fields if field["key"] == "lap_length_km")
         lap_length["value"] = geometry_by_gp[gp]["lap_length_km"]
