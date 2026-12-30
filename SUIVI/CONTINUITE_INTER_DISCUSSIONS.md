@@ -2186,3 +2186,10 @@ Les deux causes sont corrigées sur la tête de branche. Aucun run de validation
 - Corrections poussées : test V111 attend 36 calculs lanceur ; V236 ajoute V98 ; V235 restaure les modules runtime de l'archive et déclare ses dépendances ; V290 conserve les tests unitaires mais retire la collecte réseau obligatoire. La collecte météo historique reste facultative et ne bloque pas la météo procédurale V292/V293.
 - Commits : `6cd8ea25` (assertion), `b67da21c` (V98), `9cb8cbcd` (workflow V235), `4f163a7b` (workflow V290). Validations CI sur les nouvelles têtes à contrôler.
 - Aucune règle sportive, donnée gelée, Q1/Q2, ni calcul de course modifié. Pas de Q3, pas de fusion, pas de déploiement, aucune dépense.
+
+
+### Vérification CI complémentaire — V290 validé, dépendance V235 complétée — 30 décembre 2026
+
+- Workflow V290 run `52716748899` sur commit `4f163a7b` : succès après retrait de la collecte météo historique externe obligatoire. Cela confirme que la CI vérifie les contrats sans dépendre de l'API OpenF1/FastF1 ni retarder la météo procédurale.
+- V235 run `52716763057` a ensuite identifié un import transitif V98 manquant ; V98 a été ajouté à son PYTHONPATH dans le commit `a1c5b79e`. Nouvelle exécution à contrôler.
+- V236 et V295/V296 sont encore en cours sur les têtes récentes ; aucune validation globale annoncée.
