@@ -130,13 +130,15 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
             finished = self.wait_for_finish(started["session_id"])
         matrix = load_affinity_matrix_v316()
         self.assertTrue(started["circuit_affinity"]["applied"])
-        self.assertTrue(started["circuit_affinity"]["applied_once_to_base_lap_time"])
+        self.assertTrue(started["circuit_affinity"]["applied_once_as_distance_rate"])
         self.assertEqual(len(prepared), 18)
         self.assertEqual(len(received), 18)
         base = {car.profile.driver: car.base_lap_time_s for car in prepared}
+        length = started["circuit_affinity"]["circuit_lap_length_m"]
         for car in received:
             delta = BARÈME[matrix[car.profile.driver]["Mexico"]]
-            self.assertAlmostEqual(car.base_lap_time_s, base[car.profile.driver] + delta, places=12)
+            self.assertAlmostEqual(car.base_lap_time_s, base[car.profile.driver], places=12)
+            self.assertAlmostEqual(car.circuit_affinity_delta_s_per_meter * length, delta, places=12)
         self.assertEqual(finished["snapshot"]["circuit_affinity"]["version"], "V316")
         self.assertEqual(len(finished["snapshot"]["circuit_affinity"]["drivers"]), 18)
 
