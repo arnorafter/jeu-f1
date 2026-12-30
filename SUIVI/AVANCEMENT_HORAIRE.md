@@ -5477,3 +5477,16 @@ Aucune pondération globale n'est requise ni appliquée dans les contributions e
 - Prochaine tâche technique : tracer le contrat de données des huit valeurs réellement sélectionnées par le joueur dans le payload V261 et le raccord de l'affinité circuit existant (si présent dans une autre version/module) avant de modifier le lancement live. Ne pas inventer de structure d'entrée et ne pas activer les expositions diagnostiques.
 - Avancement global maintenu à **82 %** : audit établit les raccordements manquants mais ne constitue pas encore leur livraison.
 - Aucune fusion, aucun déploiement, aucune dépense.
+
+
+## Livraison V316 — intégration des affinités pilote-circuit — 30 décembre 2026
+
+- Branche de travail : `feature/v302-readiness-chrono-audit`.
+- Matrice source V18 extraite et normalisée : 18 pilotes × 18 GP = 324 associations uniques ; par pilote, 3 très favorables, 3 favorables, 6 neutres, 3 peu appréciées et 3 très défavorables.
+- Alias calendrier explicites : Mexique→Mexico, Brésil→Brazil, Australie→Australia ; le libellé historique « Défavorable » est normalisé en « Peu apprécié ».
+- Nouveau module V316 et données compactes versionnées : barème direct −0,30 / −0,15 / 0 / +0,15 / +0,30 s par tour selon la catégorie.
+- V261 applique V316 automatiquement après V92/V120, avant la grille de départ et V101 ; le rapport des 18 contributions est inclus dans la réponse de lancement et le snapshot.
+- Test d'intégration ajouté pour comparer les 18 chronos transmis à V101 aux chronos V92 plus le seul delta d'affinité. Les tests V316 couvrent les 324 couples et la non-mutation de la grille source.
+- Chronométrie V314 laissée séparée et opt-in ; aucun coefficient pilote V304, aucune règle Q1/Q2, aucun réglage ni pondération globale modifié.
+- Avancement global maintenu à **82 %** jusqu'à exécution effective des tests sur le dépôt et CI.
+- Aucun merge, aucun déploiement, aucune dépense.
