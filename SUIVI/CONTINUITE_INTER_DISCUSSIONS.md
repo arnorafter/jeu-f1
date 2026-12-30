@@ -1937,3 +1937,37 @@ Le collecteur V290 a été modifié pour échouer si le rapport n'est pas comple
 L'artefact de collecte du run 52332227472 a été téléchargé et lu : 18/18 erreurs DataNotLoadedError. Les logs complets identifient la cause : FastF1 3.10.0 déclenche un flux d'authentification F1, puis les endpoints échouent à charger les données, dont la météo. Il ne s'agit pas d'une erreur de calendrier ou de médiane.
 
 Le workflow épingle maintenant FastF1 3.8.3 et pandas <3, et l'adaptateur demande uniquement les données météo. Commits : d7092b808b4062be4063428dd357cbc2ca1f5cbc et d6fa648fe298dc1fc7f34da55877c86d8b5279de. Runs à examiner : 52333095558 (V290) et 52333095454 (V86). Attendre les résultats et le nouvel artefact avant de compter une seule température comme résolue. V264 reste à 54.
+
+
+## V306 — support géométrique complet 18 GP, sans imputation télémétrique — 28 décembre 2026
+
+Le classeur Library `Calcul_geometrie_portions_18_circuits_v1.xlsx` a été retrouvé, matérialisé et vérifié par SHA-256 (`91e1d41b22943d239a314f926a954841c601616e7dce7cc2e75670fe4d0d969e`), identique à l'empreinte citée par V178. Il contient les 18 circuits officiels et 1 455 portions géométriques. L'écart de longueur maximal est de 0,393 %.
+
+V306 archive les données de synthèse et de portions et contrôle leur correspondance au calendrier V114. Cette couverture géométrique n'est pas une couverture télémétrique : les zones de freinage de 160 m et drapeaux traction sont des estimations structurelles, pas des événements mesurés par tour. La télémétrie V174 reste 11/18 et les sept circuits manquants ne sont pas imputés. Aucun chrono ni coefficient n'est calculé.
+
+Le test V306 est ajouté à la régression V86. Run `52391573209` sur commit `89532a6d0611261305480c83464ff96665920ca8` encore queued au relevé. Attendre son résultat avant toute déclaration de validation. V2 reste sélectionnée comme base de travail, non gelée définitivement ; aucune intégration production, fusion, rebase ou déploiement.
+
+
+## V307 — provenance primaire des sept trous télémétriques — 28 décembre 2026
+
+Le registre V178 confirme précisément la raison des sept absences V174 : Mexique, Chine, Zandvoort et Australie n'ont pas de car_data de qualifications dans l'archive ; le Brésil n'a que des flux de sprint ; Hockenheim et Nürburgring n'ont pas de flux GPS/car_data continu de qualifications. V178 valide 7 autres circuits sur 42 tours, tous déjà dans les 11 V174 ; cela n'ajoute aucune couverture. Les exclusions V178 d'Abu Dhabi, Imola, Espagne/Barcelone et du dossier Austin/Miami concernent l'alignement ou le mauvais meeting, pas le manque V174.
+
+V307 relit le JSON V178 et vérifie les motifs et le crosswalk des sept absences. V306 a été corrigé pour accepter le signe négatif normal de l'écart de longueur et rejeter NaN/longueurs physiques négatives. V86 run 52395841317 encore en cours sur la correction V306 ; run 52396007683 queued avec V307. Ne pas annoncer la CI verte avant les résultats.
+
+Aucune exposition imputée, aucune seconde calculée, aucun changement de coefficient ou d'intégration moteur. V2 reste la base de travail ; PR #183 ouverte en brouillon et non fusionnée.
+
+
+## Reprise V308–V311 — état exact au 28 décembre 2026
+
+Les sept expositions absentes du premier diagnostic V174 ont été récupérées dans deux lots additionnels : V308 couvre Hockenheim 2019 (38 tours retenus / 19 pilotes) et Nürburgring 2020 (40 / 20) ; V309 couvre Mexique (40 / 20), Brésil (34 tours secs / 19, 197 tours humides exclus), Australie (38 / 19), Zandvoort (38 / 19) et Chine (40 / 20). V310 consolide les 18 circuits et six expositions FP/FM/VR/VL/AP/AM, ordre calendrier V114. Sa reconstruction et sa régression sont validées par GitHub Actions run 52399043243 : 616 passed, 1 skipped, 51 subtests passed.
+
+La matrice V310 est une matrice circuit × six caractéristiques ; elle ne suffisait pas à elle seule pour équilibrer les 18 pilotes. V311 produit les 324 résultats pilote × GP à partir des notes directes V304 et des événements par tour V310. Contraintes utilisateur à préserver : ignorer l'affinité pilote-circuit ; appliquer chaque événement à 100 % ; aucune compensation additionnelle ; note >75 = gain (delta négatif), note <75 = perte (delta positif) ; additionner les résultats des 18 GP pour chaque pilote ; minimiser l'écart cumulé meilleur-pire, pas une moyenne ni un écart circuit par circuit ; aucune contrainte de somme des coefficients.
+
+Le calcul candidat V311 sur les coefficients V2 actuels donne Jenson Button −4,322210 s, Kimi Antonelli +3,330188 s, spread cumulé 7,652398 s. Il ne reproduit pas l'ancien résultat 0,199 s/GP. Le classeur Optimisation_coefficients_v2_18_pilotes_18_circuits.xlsx n'a pas été retrouvé dans la Library ni dans le dépôt. Le résultat 0,199 provenait d'une optimisation de moyennes saisonnières avec contrainte de somme 0,009, contraire à la consigne utilisateur ultérieure ; il reste un repère historique non validé. V3 (VL=0,001 etc.) était une proposition de l'assistant, pas une validation utilisateur.
+
+V311 est un diagnostic et ne change ni les coefficients V2, ni le moteur, ni les règles sportives. Attendre la CI du commit V311 avant de déclarer ce diagnostic reproductible. PR #183 reste brouillon/non fusionnée.
+
+
+### Correction de statut V311 — CI confirmée le 28 décembre 2026
+
+V86 run 52400285428 sur le commit 99db397960a0f3dfbbb70631a7faa001ae96b3a4 : succès, 621 passed, 1 skipped, 51 subtests passed. V311 ne vérifie plus une somme cible des coefficients ; il exige seulement les six traits. Les coefficients V2 courants ne sont pas modifiés. Tête documentaire actuelle : af46bec354de7f8f692881a27e5938043a03dc16. PR #183 ouverte en brouillon, non fusionnée.

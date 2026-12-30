@@ -1,0 +1,28 @@
+name: V308 historical German telemetry recovery
+on:
+  push:
+    branches: ["feature/v302-readiness-chrono-audit"]
+    paths: ["V308/**", ".github/workflows/v308-historical-german-telemetry.yml"]
+  workflow_dispatch:
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install analysis dependencies
+        run: python -m pip install numpy pandas pytest
+      - name: Recover historical Hockenheim and Nürburgring telemetry
+        run: python V308/recover_german_telemetry_v308.py --output V308/historical_german_exposures_v308.json
+      - name: Validate recovered telemetry and provenance
+        run: python -m pytest -q V308/test_german_telemetry_recovery_v308.py
+      - name: Upload reproducible exposure report
+        uses: actions/upload-artifact@v4
+        with:
+          name: v308-historical-german-exposures
+          path: V308/historical_german_exposures_v308.json
+          if-no-files-found: error
+          retention-days: 30

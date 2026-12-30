@@ -4,19 +4,22 @@ from V302.readiness_overlay_v302 import build_new_game_readiness_v302
 
 
 class V302ReadinessOverlayTests(unittest.TestCase):
-    def test_reports_integrated_distance_and_fuel_as_available(self):
+    def test_reports_integrated_distance_fuel_and_neutral_chronos_as_available(self):
         report = build_new_game_readiness_v302()
         checks = {item["key"]: item for item in report["checks"]}
+        self.assertEqual(checks["base_pace"]["status"], "available")
+        self.assertIn("V130/V132", checks["base_pace"]["source"])
+        self.assertIn("18 neutral circuit", checks["base_pace"]["detail"])
         self.assertEqual(checks["race_distance"]["status"], "available")
         self.assertIn("V272", checks["race_distance"]["source"])
         self.assertEqual(checks["fuel"]["status"], "available")
         self.assertIn("V282", checks["fuel"]["source"])
 
-    def test_does_not_claim_unapproved_driver_pace_or_incident_policy(self):
+    def test_separates_available_neutral_chronos_from_uncalibrated_driver_pace(self):
         report = build_new_game_readiness_v302()
         checks = {item["key"]: item for item in report["checks"]}
-        self.assertEqual(checks["base_pace"]["status"], "in_development")
-        self.assertIn("uncalibrated", checks["base_pace"]["detail"])
+        self.assertEqual(checks["driver_pace"]["status"], "in_development")
+        self.assertIn("not calibrated", checks["driver_pace"]["detail"])
         self.assertEqual(checks["incident_policy"]["status"], "missing")
         self.assertIn("no approved production", checks["incident_policy"]["detail"])
 
@@ -34,7 +37,7 @@ class V302ReadinessOverlayTests(unittest.TestCase):
         self.assertFalse(report["simulation_started"])
         self.assertEqual(report["missing_categories"], ["incident_policy"])
         self.assertEqual(report["partial_categories"], [])
-        self.assertIn("base_pace", report["development_categories"])
+        self.assertIn("driver_pace", report["development_categories"])
         self.assertEqual(report["readiness_overlay_version"], "V302")
 
 

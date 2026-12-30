@@ -1,0 +1,880 @@
+{
+  "version": "V310",
+  "matrix_kind": "18 official circuits x 6 telemetry exposure features; event counts and classified distance per lap",
+  "official_circuit_count": 18,
+  "covered_circuit_count": 18,
+  "missing_official_circuits": [],
+  "source_version_counts": {
+    "V174": 11,
+    "V309": 5,
+    "V308": 2
+  },
+  "circuits": [
+    {
+      "official_gp": "Abu Dhabi",
+      "source_version": "V174",
+      "source_report": "V174/telemetry_exposure_diagnostic_v174.json",
+      "source": "DONNEES_F1_COMPLETES_RESULTATS.zip / v9",
+      "source_year": 2024,
+      "laps": 40,
+      "drivers": 20,
+      "reference_length_m": 5281,
+      "median_valid_distance_m": 4443.504,
+      "median_coverage_pct": 84.141,
+      "weather_status": "verified_dry",
+      "wet_laps_excluded": 0,
+      "features": {
+        "FP": {
+          "events_per_lap": 6.5,
+          "distance_m_per_lap": 377.73
+        },
+        "FM": {
+          "events_per_lap": 5.5,
+          "distance_m_per_lap": 145.523
+        },
+        "VR": {
+          "events_per_lap": 13.5,
+          "distance_m_per_lap": 1407.503
+        },
+        "VL": {
+          "events_per_lap": 7,
+          "distance_m_per_lap": 389.491
+        },
+        "AP": {
+          "events_per_lap": 0.75,
+          "distance_m_per_lap": 55.188
+        },
+        "AM": {
+          "events_per_lap": 7,
+          "distance_m_per_lap": 605.196
+        }
+      },
+      "slow_corner_exit_opportunities_per_lap": 7,
+      "quality_gate_v181": null,
+      "source_specific_sampling_adapter": null
+    },
+    {
+      "official_gp": "Mexico",
+      "source_version": "V309",
+      "source_report": "V309/missing_circuit_exposures_v309.json",
+      "source": "TELEMETRIE_F1_RESULTATS.zip / dedicated OpenF1 2024 qualifying",
+      "source_year": 2024,
+      "laps": 40,
+      "drivers": 20,
+      "reference_length_m": 4304,
+      "median_valid_distance_m": 3608.6555898686247,
+      "median_coverage_pct": 83.84422838914091,
+      "weather_status": "verified_dry",
+      "wet_laps_excluded": 0,
+      "features": {
+        "FP": {
+          "events_per_lap": 6,
+          "distance_m_per_lap": 327.4154934618208
+        },
+        "FM": {
+          "events_per_lap": 9,
+          "distance_m_per_lap": 281.225194103188
+        },
+        "VR": {
+          "events_per_lap": 9,
+          "distance_m_per_lap": 829.5962391628159
+        },
+        "VL": {
+          "events_per_lap": 11.5,
+          "distance_m_per_lap": 563.5908969740074
+        },
+        "AP": {
+          "events_per_lap": 1.5,
+          "distance_m_per_lap": 113.18055623107486
+        },
+        "AM": {
+          "events_per_lap": 3,
+          "distance_m_per_lap": 311.96918100118637
+        }
+      },
+      "slow_corner_exit_opportunities_per_lap": 11.5,
+      "quality_gate_v181": {
+        "method": "V181: at least 200 samples per stream and at least 94% of timestamp span covered by gaps <=0.75s; no interpolation",
+        "selected_laps_checked": 40,
+        "valid_laps": 40,
+        "min_car_data_samples": 281,
+        "min_location_samples": 289,
+        "min_car_data_coverage_pct": 96.343,
+        "min_location_coverage_pct": 96.907
+      },
+      "source_specific_sampling_adapter": null
+    },
+    {
+      "official_gp": "Canada",
+      "source_version": "V174",
+      "source_report": "V174/telemetry_exposure_diagnostic_v174.json",
+      "source": "DONNEES_F1_COMPLETES_RESULTATS.zip / v9",
+      "source_year": 2024,
+      "laps": 40,
+      "drivers": 20,
+      "reference_length_m": 4361,
+      "median_valid_distance_m": 3654.759,
+      "median_coverage_pct": 83.806,
+      "weather_status": "verified_dry",
+      "wet_laps_excluded": 22,
+      "features": {
+        "FP": {
+          "events_per_lap": 6.5,
+          "distance_m_per_lap": 379.236
+        },
+        "FM": {
+          "events_per_lap": 6.5,
+          "distance_m_per_lap": 167.887
+        },
+        "VR": {
+          "events_per_lap": 11,
+          "distance_m_per_lap": 846.735
+        },
+        "VL": {
+          "events_per_lap": 9,
+          "distance_m_per_lap": 407.96
+        },
+        "AP": {
+          "events_per_lap": 0.25,
+          "distance_m_per_lap": 5.815
+        },
+        "AM": {
+          "events_per_lap": 7,
+          "distance_m_per_lap": 592.199
+        }
+      },
+      "slow_corner_exit_opportunities_per_lap": 9,
+      "quality_gate_v181": null,
+      "source_specific_sampling_adapter": null
+    },
+    {
+      "official_gp": "Brazil",
+      "source_version": "V309",
+      "source_report": "V309/missing_circuit_exposures_v309.json",
+      "source": "TELEMETRIE_F1_RESULTATS.zip / dedicated OpenF1 2024 qualifying",
+      "source_year": 2024,
+      "laps": 34,
+      "drivers": 19,
+      "reference_length_m": 4309,
+      "median_valid_distance_m": 3512.5052222940653,
+      "median_coverage_pct": 81.51555401007346,
+      "weather_status": "verified_dry",
+      "wet_laps_excluded": 197,
+      "features": {
+        "FP": {
+          "events_per_lap": 4.5,
+          "distance_m_per_lap": 224.73318732447098
+        },
+        "FM": {
+          "events_per_lap": 12,
+          "distance_m_per_lap": 536.0617931021584
+        },
+        "VR": {
+          "events_per_lap": 11,
+          "distance_m_per_lap": 932.5423405567806
+        },
+        "VL": {
+          "events_per_lap": 16,
+          "distance_m_per_lap": 953.4231709440548
+        },
+        "AP": {
+          "events_per_lap": 0,
+          "distance_m_per_lap": 0
+        },
+        "AM": {
+          "events_per_lap": 4,
+          "distance_m_per_lap": 356.54719779888785
+        }
+      },
+      "slow_corner_exit_opportunities_per_lap": 16,
+      "quality_gate_v181": {
+        "method": "V181: at least 200 samples per stream and at least 94% of timestamp span covered by gaps <=0.75s; no interpolation",
+        "selected_laps_checked": 34,
+        "valid_laps": 34,
+        "min_car_data_samples": 310,
+        "min_location_samples": 319,
+        "min_car_data_coverage_pct": 97.167,
+        "min_location_coverage_pct": 96.968
+      },
+      "source_specific_sampling_adapter": null
+    },
+    {
+      "official_gp": "Australia",
+      "source_version": "V309",
+      "source_report": "V309/missing_circuit_exposures_v309.json",
+      "source": "TELEMETRIE_F1_RESULTATS.zip / dedicated OpenF1 2024 qualifying",
+      "source_year": 2024,
+      "laps": 38,
+      "drivers": 19,
+      "reference_length_m": 5278,
+      "median_valid_distance_m": 4463.674534062544,
+      "median_coverage_pct": 84.5713250106583,
+      "weather_status": "verified_dry",
+      "wet_laps_excluded": 0,
+      "features": {
+        "FP": {
+          "events_per_lap": 6,
+          "distance_m_per_lap": 317.6591519845856
+        },
+        "FM": {
+          "events_per_lap": 3.5,
+          "distance_m_per_lap": 108.75041590796576
+        },
+        "VR": {
+          "events_per_lap": 17.5,
+          "distance_m_per_lap": 2253.740935756101
+        },
+        "VL": {
+          "events_per_lap": 4,
+          "distance_m_per_lap": 200.72403454118302
+        },
+        "AP": {
+          "events_per_lap": 1,
+          "distance_m_per_lap": 74.122215045823
+        },
+        "AM": {
+          "events_per_lap": 8,
+          "distance_m_per_lap": 778.3085860146417
+        }
+      },
+      "slow_corner_exit_opportunities_per_lap": 4,
+      "quality_gate_v181": {
+        "method": "V181: at least 200 samples per stream and at least 94% of timestamp span covered by gaps <=0.75s; no interpolation",
+        "selected_laps_checked": 38,
+        "valid_laps": 38,
+        "min_car_data_samples": 284,
+        "min_location_samples": 282,
+        "min_car_data_coverage_pct": 97.495,
+        "min_location_coverage_pct": 96.658
+      },
+      "source_specific_sampling_adapter": null
+    },
+    {
+      "official_gp": "Silverstone",
+      "source_version": "V174",
+      "source_report": "V174/telemetry_exposure_diagnostic_v174.json",
+      "source": "OpenF1_4_GP_2024_telemetrie.xlsx",
+      "source_year": 2024,
+      "laps": 40,
+      "drivers": 20,
+      "reference_length_m": 5891,
+      "median_valid_distance_m": 4944.188,
+      "median_coverage_pct": 83.928,
+      "weather_status": "verified_dry",
+      "wet_laps_excluded": 10,
+      "features": {
+        "FP": {
+          "events_per_lap": 4.25,
+          "distance_m_per_lap": 252.904
+        },
+        "FM": {
+          "events_per_lap": 7.25,
+          "distance_m_per_lap": 260.943
+        },
+        "VR": {
+          "events_per_lap": 18.5,
+          "distance_m_per_lap": 2225.836
+        },
+        "VL": {
+          "events_per_lap": 5.5,
+          "distance_m_per_lap": 351.033
+        },
+        "AP": {
+          "events_per_lap": 0,
+          "distance_m_per_lap": 0
+        },
+        "AM": {
+          "events_per_lap": 7.5,
+          "distance_m_per_lap": 746.67
+        }
+      },
+      "slow_corner_exit_opportunities_per_lap": 5.5,
+      "quality_gate_v181": null,
+      "source_specific_sampling_adapter": null
+    },
+    {
+      "official_gp": "Monza",
+      "source_version": "V174",
+      "source_report": "V174/telemetry_exposure_diagnostic_v174.json",
+      "source": "DONNEES_F1_COMPLETES_RESULTATS.zip / v9",
+      "source_year": 2024,
+      "laps": 40,
+      "drivers": 20,
+      "reference_length_m": 5793,
+      "median_valid_distance_m": 4950.772,
+      "median_coverage_pct": 85.461,
+      "weather_status": "verified_dry",
+      "wet_laps_excluded": 0,
+      "features": {
+        "FP": {
+          "events_per_lap": 5.5,
+          "distance_m_per_lap": 358.3
+        },
+        "FM": {
+          "events_per_lap": 5,
+          "distance_m_per_lap": 154.81
+        },
+        "VR": {
+          "events_per_lap": 11,
+          "distance_m_per_lap": 1360.141
+        },
+        "VL": {
+          "events_per_lap": 3,
+          "distance_m_per_lap": 144.182
+        },
+        "AP": {
+          "events_per_lap": 2,
+          "distance_m_per_lap": 77.929
+        },
+        "AM": {
+          "events_per_lap": 7,
+          "distance_m_per_lap": 718.581
+        }
+      },
+      "slow_corner_exit_opportunities_per_lap": 3,
+      "quality_gate_v181": null,
+      "source_specific_sampling_adapter": null
+    },
+    {
+      "official_gp": "Imola",
+      "source_version": "V174",
+      "source_report": "V174/telemetry_exposure_diagnostic_v174.json",
+      "source": "DONNEES_F1_COMPLETES_RESULTATS.zip / v9",
+      "source_year": 2024,
+      "laps": 40,
+      "drivers": 20,
+      "reference_length_m": 4909,
+      "median_valid_distance_m": 4154.923,
+      "median_coverage_pct": 84.639,
+      "weather_status": "verified_dry",
+      "wet_laps_excluded": 0,
+      "features": {
+        "FP": {
+          "events_per_lap": 6.75,
+          "distance_m_per_lap": 370.517
+        },
+        "FM": {
+          "events_per_lap": 6,
+          "distance_m_per_lap": 195.025
+        },
+        "VR": {
+          "events_per_lap": 15.25,
+          "distance_m_per_lap": 1198.422
+        },
+        "VL": {
+          "events_per_lap": 6.25,
+          "distance_m_per_lap": 267.265
+        },
+        "AP": {
+          "events_per_lap": 1.5,
+          "distance_m_per_lap": 118.127
+        },
+        "AM": {
+          "events_per_lap": 10.75,
+          "distance_m_per_lap": 913.178
+        }
+      },
+      "slow_corner_exit_opportunities_per_lap": 6.25,
+      "quality_gate_v181": null,
+      "source_specific_sampling_adapter": null
+    },
+    {
+      "official_gp": "Espagne",
+      "source_version": "V174",
+      "source_report": "V174/telemetry_exposure_diagnostic_v174.json",
+      "source": "DONNEES_F1_COMPLETES_RESULTATS.zip / v9",
+      "source_year": 2024,
+      "laps": 40,
+      "drivers": 20,
+      "reference_length_m": 4655,
+      "median_valid_distance_m": 3960.389,
+      "median_coverage_pct": 85.078,
+      "weather_status": "verified_dry",
+      "wet_laps_excluded": 0,
+      "features": {
+        "FP": {
+          "events_per_lap": 5.5,
+          "distance_m_per_lap": 297.698
+        },
+        "FM": {
+          "events_per_lap": 5.5,
+          "distance_m_per_lap": 171.717
+        },
+        "VR": {
+          "events_per_lap": 16.25,
+          "distance_m_per_lap": 1803.02
+        },
+        "VL": {
+          "events_per_lap": 5,
+          "distance_m_per_lap": 264.267
+        },
+        "AP": {
+          "events_per_lap": 0,
+          "distance_m_per_lap": 0
+        },
+        "AM": {
+          "events_per_lap": 6.75,
+          "distance_m_per_lap": 567.372
+        }
+      },
+      "slow_corner_exit_opportunities_per_lap": 5,
+      "quality_gate_v181": null,
+      "source_specific_sampling_adapter": null
+    },
+    {
+      "official_gp": "Autriche",
+      "source_version": "V174",
+      "source_report": "V174/telemetry_exposure_diagnostic_v174.json",
+      "source": "DONNEES_F1_COMPLETES_RESULTATS.zip / v9",
+      "source_year": 2024,
+      "laps": 40,
+      "drivers": 20,
+      "reference_length_m": 4318,
+      "median_valid_distance_m": 3675.057,
+      "median_coverage_pct": 85.11,
+      "weather_status": "verified_dry",
+      "wet_laps_excluded": 0,
+      "features": {
+        "FP": {
+          "events_per_lap": 5,
+          "distance_m_per_lap": 288.848
+        },
+        "FM": {
+          "events_per_lap": 5.5,
+          "distance_m_per_lap": 215.014
+        },
+        "VR": {
+          "events_per_lap": 11.75,
+          "distance_m_per_lap": 1137.056
+        },
+        "VL": {
+          "events_per_lap": 4,
+          "distance_m_per_lap": 182.726
+        },
+        "AP": {
+          "events_per_lap": 1,
+          "distance_m_per_lap": 60.415
+        },
+        "AM": {
+          "events_per_lap": 5.75,
+          "distance_m_per_lap": 548.555
+        }
+      },
+      "slow_corner_exit_opportunities_per_lap": 4,
+      "quality_gate_v181": null,
+      "source_specific_sampling_adapter": null
+    },
+    {
+      "official_gp": "Hockenheim",
+      "source_version": "V308",
+      "source_report": "V308/historical_german_exposures_v308.json",
+      "source": "TracingInsights public FastF1-derived per-lap telemetry",
+      "source_year": 2019,
+      "laps": 38,
+      "drivers": 19,
+      "reference_length_m": 4574,
+      "median_valid_distance_m": 4419.493145598944,
+      "median_coverage_pct": 96.6220626497364,
+      "weather_status": "verified_dry_selected_laps",
+      "wet_laps_excluded": 0,
+      "features": {
+        "FP": {
+          "events_per_lap": 7.5,
+          "distance_m_per_lap": 351.707311025747
+        },
+        "FM": {
+          "events_per_lap": 6.5,
+          "distance_m_per_lap": 168.34978146367158
+        },
+        "VR": {
+          "events_per_lap": 25,
+          "distance_m_per_lap": 1545.840881398557
+        },
+        "VL": {
+          "events_per_lap": 10.5,
+          "distance_m_per_lap": 289.89742055008884
+        },
+        "AP": {
+          "events_per_lap": 2,
+          "distance_m_per_lap": 71.4874695414611
+        },
+        "AM": {
+          "events_per_lap": 14,
+          "distance_m_per_lap": 907.7038339421283
+        }
+      },
+      "slow_corner_exit_opportunities_per_lap": 10.5,
+      "quality_gate_v181": {
+        "method": "V181 raw-stream gate: >=200 samples and >=94% of timestamp span covered by gaps <=0.75s; no extra interpolation",
+        "selected_laps_checked": 38,
+        "valid_laps": 38,
+        "min_car_samples": 521,
+        "min_gps_samples": 521,
+        "min_car_coverage_pct": 100,
+        "min_gps_coverage_pct": 100
+      },
+      "source_specific_sampling_adapter": {
+        "minimum_sample_interval_s": 0.05,
+        "maximum_sample_interval_s": 0.4,
+        "coordinate_path_ratio_gate": [
+          0.95,
+          1.05
+        ],
+        "coordinate_path_rejected_lap_count": 6
+      }
+    },
+    {
+      "official_gp": "Nürburgring",
+      "source_version": "V308",
+      "source_report": "V308/historical_german_exposures_v308.json",
+      "source": "TracingInsights public FastF1-derived per-lap telemetry",
+      "source_year": 2020,
+      "laps": 40,
+      "drivers": 20,
+      "reference_length_m": 5148,
+      "median_valid_distance_m": 4874.036315559833,
+      "median_coverage_pct": 94.67825010799986,
+      "weather_status": "verified_dry_selected_laps",
+      "wet_laps_excluded": 0,
+      "features": {
+        "FP": {
+          "events_per_lap": 7,
+          "distance_m_per_lap": 434.41893557254474
+        },
+        "FM": {
+          "events_per_lap": 5.5,
+          "distance_m_per_lap": 241.69875991417578
+        },
+        "VR": {
+          "events_per_lap": 16,
+          "distance_m_per_lap": 1363.5084435268823
+        },
+        "VL": {
+          "events_per_lap": 9.75,
+          "distance_m_per_lap": 543.1458496920479
+        },
+        "AP": {
+          "events_per_lap": 0,
+          "distance_m_per_lap": 0
+        },
+        "AM": {
+          "events_per_lap": 13.5,
+          "distance_m_per_lap": 1354.8668972776154
+        }
+      },
+      "slow_corner_exit_opportunities_per_lap": 9.75,
+      "quality_gate_v181": {
+        "method": "V181 raw-stream gate: >=200 samples and >=94% of timestamp span covered by gaps <=0.75s; no extra interpolation",
+        "selected_laps_checked": 40,
+        "valid_laps": 40,
+        "min_car_samples": 741,
+        "min_gps_samples": 741,
+        "min_car_coverage_pct": 100,
+        "min_gps_coverage_pct": 100
+      },
+      "source_specific_sampling_adapter": {
+        "minimum_sample_interval_s": 0.05,
+        "maximum_sample_interval_s": 0.4,
+        "coordinate_path_ratio_gate": [
+          0.95,
+          1.05
+        ],
+        "coordinate_path_rejected_lap_count": 0
+      }
+    },
+    {
+      "official_gp": "Zandvoort",
+      "source_version": "V309",
+      "source_report": "V309/missing_circuit_exposures_v309.json",
+      "source": "TELEMETRIE_F1_RESULTATS.zip / dedicated OpenF1 2024 qualifying",
+      "source_year": 2024,
+      "laps": 38,
+      "drivers": 19,
+      "reference_length_m": 4259,
+      "median_valid_distance_m": 3685.150653587447,
+      "median_coverage_pct": 86.52619520045661,
+      "weather_status": "verified_dry",
+      "wet_laps_excluded": 0,
+      "features": {
+        "FP": {
+          "events_per_lap": 4,
+          "distance_m_per_lap": 216.05486121442584
+        },
+        "FM": {
+          "events_per_lap": 9,
+          "distance_m_per_lap": 309.9555759297477
+        },
+        "VR": {
+          "events_per_lap": 15,
+          "distance_m_per_lap": 1756.2904140353203
+        },
+        "VL": {
+          "events_per_lap": 8,
+          "distance_m_per_lap": 417.9554031292597
+        },
+        "AP": {
+          "events_per_lap": 1,
+          "distance_m_per_lap": 95.00555233822928
+        },
+        "AM": {
+          "events_per_lap": 5.5,
+          "distance_m_per_lap": 485.13220750623276
+        }
+      },
+      "slow_corner_exit_opportunities_per_lap": 8,
+      "quality_gate_v181": {
+        "method": "V181: at least 200 samples per stream and at least 94% of timestamp span covered by gaps <=0.75s; no interpolation",
+        "selected_laps_checked": 38,
+        "valid_laps": 38,
+        "min_car_data_samples": 256,
+        "min_location_samples": 266,
+        "min_car_data_coverage_pct": 96.713,
+        "min_location_coverage_pct": 97.135
+      },
+      "source_specific_sampling_adapter": null
+    },
+    {
+      "official_gp": "Japon",
+      "source_version": "V174",
+      "source_report": "V174/telemetry_exposure_diagnostic_v174.json",
+      "source": "DONNEES_F1_COMPLETES_RESULTATS.zip / v9",
+      "source_year": 2024,
+      "laps": 40,
+      "drivers": 20,
+      "reference_length_m": 5807,
+      "median_valid_distance_m": 4914.359,
+      "median_coverage_pct": 84.628,
+      "weather_status": "verified_dry",
+      "wet_laps_excluded": 0,
+      "features": {
+        "FP": {
+          "events_per_lap": 5.25,
+          "distance_m_per_lap": 284.416
+        },
+        "FM": {
+          "events_per_lap": 7,
+          "distance_m_per_lap": 250.944
+        },
+        "VR": {
+          "events_per_lap": 21.5,
+          "distance_m_per_lap": 2609.746
+        },
+        "VL": {
+          "events_per_lap": 4.5,
+          "distance_m_per_lap": 219.123
+        },
+        "AP": {
+          "events_per_lap": 1.5,
+          "distance_m_per_lap": 90.879
+        },
+        "AM": {
+          "events_per_lap": 4,
+          "distance_m_per_lap": 318.001
+        }
+      },
+      "slow_corner_exit_opportunities_per_lap": 4.5,
+      "quality_gate_v181": null,
+      "source_specific_sampling_adapter": null
+    },
+    {
+      "official_gp": "Belgique",
+      "source_version": "V174",
+      "source_report": "V174/telemetry_exposure_diagnostic_v174.json",
+      "source": "OpenF1_4_GP_2024_telemetrie.xlsx",
+      "source_year": 2024,
+      "laps": 40,
+      "drivers": 20,
+      "reference_length_m": 7004,
+      "median_valid_distance_m": 5870.511,
+      "median_coverage_pct": 83.817,
+      "weather_status": "mixed_weather_not_filterable",
+      "wet_laps_excluded": 0,
+      "features": {
+        "FP": {
+          "events_per_lap": 6.5,
+          "distance_m_per_lap": 395.486
+        },
+        "FM": {
+          "events_per_lap": 9,
+          "distance_m_per_lap": 360.36
+        },
+        "VR": {
+          "events_per_lap": 17,
+          "distance_m_per_lap": 1816.782
+        },
+        "VL": {
+          "events_per_lap": 12,
+          "distance_m_per_lap": 631.007
+        },
+        "AP": {
+          "events_per_lap": 2.5,
+          "distance_m_per_lap": 138.132
+        },
+        "AM": {
+          "events_per_lap": 9.25,
+          "distance_m_per_lap": 741.267
+        }
+      },
+      "slow_corner_exit_opportunities_per_lap": 12,
+      "quality_gate_v181": null,
+      "source_specific_sampling_adapter": null
+    },
+    {
+      "official_gp": "Bahreïn",
+      "source_version": "V174",
+      "source_report": "V174/telemetry_exposure_diagnostic_v174.json",
+      "source": "OpenF1_4_GP_2024_telemetrie.xlsx",
+      "source_year": 2024,
+      "laps": 40,
+      "drivers": 20,
+      "reference_length_m": 5412,
+      "median_valid_distance_m": 4573.408,
+      "median_coverage_pct": 84.505,
+      "weather_status": "weather_unverified",
+      "wet_laps_excluded": 0,
+      "features": {
+        "FP": {
+          "events_per_lap": 7.5,
+          "distance_m_per_lap": 448.726
+        },
+        "FM": {
+          "events_per_lap": 8,
+          "distance_m_per_lap": 237.527
+        },
+        "VR": {
+          "events_per_lap": 11.25,
+          "distance_m_per_lap": 1169.758
+        },
+        "VL": {
+          "events_per_lap": 8.75,
+          "distance_m_per_lap": 419.466
+        },
+        "AP": {
+          "events_per_lap": 2,
+          "distance_m_per_lap": 175.34
+        },
+        "AM": {
+          "events_per_lap": 5.5,
+          "distance_m_per_lap": 510.402
+        }
+      },
+      "slow_corner_exit_opportunities_per_lap": 8.75,
+      "quality_gate_v181": null,
+      "source_specific_sampling_adapter": null
+    },
+    {
+      "official_gp": "États-Unis",
+      "source_version": "V174",
+      "source_report": "V174/telemetry_exposure_diagnostic_v174.json",
+      "source": "DONNEES_F1_COMPLETES_RESULTATS.zip / v9",
+      "source_year": 2024,
+      "laps": 40,
+      "drivers": 20,
+      "reference_length_m": 5514,
+      "median_valid_distance_m": 4664.295,
+      "median_coverage_pct": 84.59,
+      "weather_status": "verified_dry",
+      "wet_laps_excluded": 0,
+      "features": {
+        "FP": {
+          "events_per_lap": 7.5,
+          "distance_m_per_lap": 378.665
+        },
+        "FM": {
+          "events_per_lap": 9.5,
+          "distance_m_per_lap": 294.645
+        },
+        "VR": {
+          "events_per_lap": 15.25,
+          "distance_m_per_lap": 1792.05
+        },
+        "VL": {
+          "events_per_lap": 10.25,
+          "distance_m_per_lap": 468.727
+        },
+        "AP": {
+          "events_per_lap": 2,
+          "distance_m_per_lap": 135.855
+        },
+        "AM": {
+          "events_per_lap": 4,
+          "distance_m_per_lap": 293.728
+        }
+      },
+      "slow_corner_exit_opportunities_per_lap": 10.25,
+      "quality_gate_v181": null,
+      "source_specific_sampling_adapter": null
+    },
+    {
+      "official_gp": "Chine",
+      "source_version": "V309",
+      "source_report": "V309/missing_circuit_exposures_v309.json",
+      "source": "TELEMETRIE_F1_RESULTATS.zip / dedicated OpenF1 2024 qualifying",
+      "source_year": 2024,
+      "laps": 40,
+      "drivers": 20,
+      "reference_length_m": 5451,
+      "median_valid_distance_m": 4670.5754676295655,
+      "median_coverage_pct": 85.6829107985611,
+      "weather_status": "verified_dry",
+      "wet_laps_excluded": 0,
+      "features": {
+        "FP": {
+          "events_per_lap": 6.5,
+          "distance_m_per_lap": 364.1604855159918
+        },
+        "FM": {
+          "events_per_lap": 9,
+          "distance_m_per_lap": 363.66380232903686
+        },
+        "VR": {
+          "events_per_lap": 14,
+          "distance_m_per_lap": 1341.8464332653416
+        },
+        "VL": {
+          "events_per_lap": 10,
+          "distance_m_per_lap": 570.741101188792
+        },
+        "AP": {
+          "events_per_lap": 0,
+          "distance_m_per_lap": 0
+        },
+        "AM": {
+          "events_per_lap": 8,
+          "distance_m_per_lap": 741.1603953109847
+        }
+      },
+      "slow_corner_exit_opportunities_per_lap": 10,
+      "quality_gate_v181": {
+        "method": "V181: at least 200 samples per stream and at least 94% of timestamp span covered by gaps <=0.75s; no interpolation",
+        "selected_laps_checked": 40,
+        "valid_laps": 40,
+        "min_car_data_samples": 345,
+        "min_location_samples": 351,
+        "min_car_data_coverage_pct": 96.891,
+        "min_location_coverage_pct": 96.832
+      },
+      "source_specific_sampling_adapter": null
+    }
+  ],
+  "feature_mapping": {
+    "FP": "strong_braking",
+    "FM": "medium_braking",
+    "VR": "fast_corner",
+    "VL": "slow_corner",
+    "AP": "accel_after_slow_corner",
+    "AM": "accel_after_fast_corner"
+  },
+  "limitations": [
+    "This is a circuit-by-feature exposure matrix, not the 18-pilot by 18-circuit chrono-delta matrix.",
+    "AP/AM event detection remains diagnostic; V178 found low AP capture and V308 records zero AP events at Nürburgring.",
+    "Bahrain weather is unverified and Spa-Francorchamps weather is mixed and not filterable in V174.",
+    "Hockenheim and Nürburgring use historical FastF1-derived data and a source-specific 50ms lower sample-interval gate.",
+    "No V2 coefficient has been applied; no seconds per pilot or per GP have been calculated."
+  ],
+  "pilot_circuit_chrono_matrix_reproduced": false,
+  "v2_0_199_seconds_per_gp_reproduced": false,
+  "production_coefficients_changed": false,
+  "pilot_seconds_calculated": false,
+  "game_driver_scores_used": false
+}
