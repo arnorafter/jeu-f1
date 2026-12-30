@@ -1,5 +1,6 @@
 """V322 tests for real numeric engineer recommendation intervals."""
 import json, threading, unittest
+from unittest.mock import patch
 from http.server import ThreadingHTTPServer
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError
@@ -123,5 +124,35 @@ class EngineerSetupRangesV322Tests(unittest.TestCase):
         req = Request(self.base + "/api/new-game/engineer-ranges", data=json.dumps({"schema_version":1,"gp":"Monaco","programs":[],"teammate_parameters":[]}).encode(), headers={"Content-Type":"application/json"})
         with self.assertRaises(HTTPError) as caught: urlopen(req)
         self.assertEqual(caught.exception.code, 400)
+
+    def test_all_18_official_grands_prix_return_eight_bounded_ranges(self):
+        from V114.f1_new_game_setup_v114 import OFFICIAL_GPS
+        for gp in OFFICIAL_GPS:
+            with self.subTest(gp=gp):
+                report = build_engineer_setup_ranges_v322(gp)
+                self.assertEqual(len(report["parameters"]), 8)
+                self.assertEqual([row["key"] for row in report["parameters"]], list(PARAMETER_ORDER))
+                for row in report["parameters"]:
+                    self.assertIsInstance(row["estimate"], int)
+                    self.assertTrue(0 <= row["range_min"] <= row["estimate"] <= row["range_max"] <= 100)
+
+    def test_rejects_missing_extra_and_malformed_geometry_estimates(self):
+        from V322 import engineer_setup_ranges_v322 as module
+        valid = {key: 50 for key in PARAMETER_ORDER}
+        cases = [
+            ({key: value for key, value in valid.items() if key != PARAMETER_ORDER[0]}, "exactly the eight"),
+            ({**valid, "unexpected": 50}, "exactly the eight"),
+            ({**valid, PARAMETER_ORDER[0]: True}, "finite and within"),
+            ({**valid, PARAMETER_ORDER[0]: float("nan")}, "finite and within"),
+            ({**valid, PARAMETER_ORDER[0]: float("inf")}, "finite and within"),
+            ({**valid, PARAMETER_ORDER[0]: "50"}, "finite and within"),
+            ({**valid, PARAMETER_ORDER[0]: -1}, "finite and within"),
+            ({**valid, PARAMETER_ORDER[0]: 101}, "finite and within"),
+        ]
+        for estimates, message in cases:
+            with self.subTest(estimates=estimates):
+                with patch.object(module, "_geometry_baseline", return_value=estimates):
+                    with self.assertRaisesRegex(ValueError, message):
+                        module.build_engineer_setup_ranges_v322("Monza")
 
 if __name__ == "__main__": unittest.main()
