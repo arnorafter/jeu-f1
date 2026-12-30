@@ -41,3 +41,31 @@ jobs:
       - name: Run V322 engineer range and API regression tests
         run: |
           PYTHONPATH=runtime:V51:V91:V92:V93:V94:V95:V96:V97:V111:V114:V115:V117:V119:V120:V123:V87:V88:V89:V98:V101:V102:V103:V104:V109:V110:V117:V119:V130:V132:V215:V229:V236:V254:V272:V282:V273:V275:V292:V293:V320:V322 python -m unittest V322.test_engineer_setup_ranges_v322 -v
+
+      - name: Check embedded game-screen JavaScript syntax
+        run: |
+          python - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          class Scripts(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.inside = False
+                  self.current = []
+                  self.blocks = []
+              def handle_starttag(self, tag, attrs):
+                  if tag == "script":
+                      self.inside = True
+                      self.current = []
+              def handle_endtag(self, tag):
+                  if tag == "script" and self.inside:
+                      self.blocks.append("".join(self.current))
+                      self.inside = False
+              def handle_data(self, data):
+                  if self.inside:
+                      self.current.append(data)
+          parser = Scripts()
+          parser.feed(Path("V113/new_game.html").read_text(encoding="utf-8"))
+          Path("/tmp/v113-inline.js").write_text("\\n".join(parser.blocks), encoding="utf-8")
+          PY
+          node --check /tmp/v113-inline.js
