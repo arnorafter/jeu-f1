@@ -2207,3 +2207,15 @@ Les deux causes sont corrigées sur la tête de branche. Aucun run de validation
 - Les exécutions après V87 ont exposé le module suivant manquant : `f1_safety_car_v86_bridge_v89`.
 - Ajout de V89 aux chemins Python des workflows V235 et V236 : commits `6382fbd5` (V236) et `9c2d5552` (V235). Nouvelle CI non encore terminée.
 - V290 et V294/V284 ont des exécutions récentes réussies. Les workflows de tests V235/V236 continuent de révéler des dépendances transitives de l'ancien moteur ; continuer à les résoudre jusqu'à exécution réelle des tests, sans prétendre que le moteur est validé.
+
+
+## Reprise confirmée — 30 décembre 2026, 10h53 Europe/Paris
+
+- Branche de travail vérifiée : `feature/v312-pilot-contribution-audit`. PR #184 reste ouverte, en brouillon, non fusionnée et mergeable. Sa base réelle est `feature/v302-readiness-chrono-audit` ; comparaison : 158 commits en avance, 0 en retard.
+- V320 : les 18 valeurs pit lane sont raccordées à V117 ; les entrées explicites restent prioritaires. V264 rapporte 0 champ non résolu dans le contrat V117, sans lever le verrou global V118.
+- Correction de provenance : l'URL officielle Nürburgring 2020 pointe maintenant sur l'événement Eifel et un test dédié protège ce lien. Commits `6cce6687` et `a180a387`.
+- Validation sur la tête code `a180a387` : V86 run 52724837375 **success** (658 passed, 1 skipped, 60 subtests) ; V235 52724837316, V236 52724837499, V284 52724837252, V294 52724837202, V290 52724837234 et V295/V296 52724837329 **success**.
+- Audit GPS V198 : 48 candidats sur 18 circuits ; 35 comparaisons point par point, 23 accords, 12 désaccords ; 12 événements sans centerline et 5 sans tour apparié ; aucun dépassement confirmé. Résultat diagnostique uniquement, aucun calibrage ni promotion de dépassement.
+- V118 demeure non prêt : `driver_pace` et `incident_policy` manquants ; géométrie, réglages, stratégie pneus et météo/Safety Car partiels. V113 ne génère pas encore le payload V117 complet.
+- Q1/Q2 uniquement : les règles de progression (effectifs retenus/éliminés, durées, traitement des chronos) ne sont pas trouvées dans les spécifications présentes. Ne pas inventer ces règles et ne jamais introduire Q3.
+- PR #184 : description actualisée pour inclure V317/V320, les validations et les limites fonctionnelles. Aucun merge, déploiement, paiement ou dépense.
