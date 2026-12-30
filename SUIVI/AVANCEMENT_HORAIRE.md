@@ -1,13 +1,13 @@
 # Jeu F1 — tableau de bord
 
-Dernier relevé vérifié : **26 décembre 2026 — V216 à V218 intégrées**  
+Dernier relevé technique : **30 décembre 2026 — V302 readiness / API / CI**  
 Branche : `main`.
 
-**État au 26/12/2026 :** tâche 55 terminée ; tâche 54 toujours partielle mais renforcée par V187/V207–V212/V214–V218. V216 relie la formation physique V91, les états V215, le contrôle V212/V214, le départ V210 et le classement V211/V95. V217 conserve les incidents explicitement observés sans inventer leur fréquence ni leurs conséquences ; V218 les rattache à la course complète sans modifier les pénalités ni le classement. Limites restantes : pas de couplage causal V91/V161 à chaque pas de temps, ni de politique validée pour les incidents de départ. La tâche 56 existante reste gelée jusqu'à la clôture de la tâche 54. Cumul : **76 %** · delta de cet audit : **+0 pt**.
+**État technique au 30/12/2026 :** tâche 55 est documentée comme terminée sur main dans le registre maître ; le chantier readiness V302 reste verrouillé sur le rythme individuel pilote non calibré et l'absence de politique de production incidents/Safety Car. Le chiffre de 76 % ci-dessous est un ancien relevé de pilotage du 26/12, pas un recalcul actuel. Le dernier niveau global communiqué par l'utilisateur est **81 %** ; il est conservé comme référence de pilotage, sans prétendre qu'un nouveau calcul pondéré a été effectué.
 
 ## Avancement global
 
-**76 % réalisés** — delta du cycle actuel : **+0 point** (aucune clôture de tâche complète revendiquée).
+**81 % — référence de pilotage conservée** · delta de cette exécution : **+0 point**. Le 76 % historique ne doit plus être présenté comme le cumul courant : il provenait d'un ancien relevé du 26/12 et n'a pas été recalculé avec le tableau maître.
 
 `🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩░░░░░░`  
 Vert = réalisé (#00D65A) · Bleu = en cours (#008CFF) · Jaune = à faire (#FFE600) · Orange = difficulté (#FF7900) · Rose = critique (#FF35A8).
@@ -5259,3 +5259,17 @@ Les sept contrôles de cette branche sont maintenant verts : V86, V235, V236, V2
 | Date | Cumul | Delta | Chantier / preuve |
 |---|---:|---:|---|
 | 30/12/2026 — audit V302 | 76 % | +0 pt | Invariants de couverture des catégories readiness ajoutés ; commit `8951e619` ; CI en attente |
+
+
+## Rectification de l'indicateur global — 30 décembre 2026
+
+- Rectification : les **76 %** repris dans les derniers relevés étaient un ancien chiffre du tableau de bord daté du 26/12/2026. Ils n'ont pas été recalculés à partir du tableau maître actuel et ne justifiaient donc pas une baisse du niveau global.
+- Le dernier niveau de référence communiqué par l'utilisateur est **81 %**. Il est rétabli comme référence de pilotage ; aucun recalcul arithmétique n'est revendiqué ici.
+- Rappel de méthode du classeur maître : Fait = 100 %, En cours = 50 %, Non commencé = 0 %. Cet indicateur mesure la définition/validation des tâches, pas la quantité de code écrite ni le nombre de tests CI.
+- Les travaux d'audit API, readiness et tests V302 améliorent la fiabilité technique, mais ne ferment pas à eux seuls une tâche métier du tableau maître. Ils ne doivent donc ni diminuer le cumul historique ni créer artificiellement des points.
+- Pour dépasser 81 %, il faut clôturer une ou plusieurs tâches identifiées du tableau maître, avec critères de sortie satisfaits et preuve vérifiable ; puis recalculer le même indicateur à partir des statuts réels, en conservant son dénominateur.
+- À ne plus faire : mélanger le statut de préparation à la simulation (V302), l'avancement logiciel et l'indicateur global de pilotage dans un seul pourcentage.
+
+| Date | Cumul de référence | Delta | Rectification |
+|---|---:|---:|---|
+| 30/12/2026 | 81 % | +0 pt | 76 % reclassé comme ancien relevé du 26/12 ; référence utilisateur 81 % rétablie sans recalcul fictif |
