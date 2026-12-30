@@ -9,9 +9,13 @@ on:
   workflow_dispatch:
 jobs:
   regression:
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -53,6 +57,18 @@ jobs:
             V312/pilot_contribution_audit_v312.json
           if-no-files-found: error
           retention-days: 30
+      - name: Commit regenerated V310/V312 diagnostics to PR branch
+        if: github.event_name == 'pull_request'
+        env:
+          BRANCH: ${{ github.head_ref }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add V310/18_circuit_exposure_matrix_v310.json V312/pilot_contribution_audit_v312.json
+          if ! git diff --cached --quiet; then
+            git commit -m "data: refresh V310 and V312 diagnostic reports"
+            git push origin HEAD:"$BRANCH"
+          fi
       - name: Download verified V190 position context for V198
         env:
           GH_TOKEN: ${{ github.token }}
