@@ -2157,3 +2157,10 @@ Les deux causes sont corrigées sur la tête de branche. Aucun run de validation
 - Ajout d'un test d'intégration dans `V117/test_f1_season_plan_builder_v117.py` : suppression volontaire du champ `pit_lane_loss_s` des 18 entrées, construction des 18 plans complets et comparaison de chaque valeur injectée à la calibration V320 correspondante.
 - Le même test vérifie qu'une valeur explicitement fournie dans le payload (33,3 s sur un GP témoin) reste prioritaire sur la calibration par défaut.
 - Commit `09d1e5bf9172cb12fbab402238451de2773fa3b7`. Validation CI sur cette nouvelle tête en attente ; aucun succès annoncé avant la fin.
+
+
+### V236 — réparation du PYTHONPATH après raccord V293/V117 — 30 décembre 2026
+
+- CI V236 run `52715305096` échouait avant les tests métier : import transitif `V111 → V293 → V117 → V91`, avec `ModuleNotFoundError: f1_driver_ai_v51`. Le workflow V236 ne déclarait plus les dépendances devenues nécessaires depuis le raccord météo V293 et la calibration V320.
+- Correction du workflow `.github/workflows/v236-free-practice-planner.yml` : ajout explicite de V51, V117, V119, V123, V272, V273, V275, V292, V293 et V320 au PYTHONPATH. Aucun changement de logique des essais libres ni des réglages.
+- Commit `9202e28e25ff5afa419255082bb5a2087c00be74`. CI de validation à contrôler sur la nouvelle tête.
