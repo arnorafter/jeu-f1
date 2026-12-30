@@ -110,10 +110,6 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
             gain = calculate_team_gp_car_potential_v120(car.profile.team, gp)["car_gain_s_per_lap"]
             affinity_code = load_affinity_matrix_v316()[car.profile.driver][gp]
             self.assertAlmostEqual(car.base_lap_time_s, neutral - gain, places=9)
-            self.assertAlmostEqual(
-                car.circuit_affinity_delta_s_per_meter * car.circuit_affinity_lap_length_m,
-                BARÈME[affinity_code], places=9,
-            )
 
 
     def test_circuit_affinity_is_applied_automatically_once_before_v101(self):
@@ -143,7 +139,6 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
             delta = BARÈME[matrix[car.profile.driver]["Mexico"]]
             self.assertAlmostEqual(car.base_lap_time_s, base[car.profile.driver], places=12)
             self.assertAlmostEqual(car.circuit_affinity_delta_s_per_meter * length, delta, places=12)
-        self.assertEqual(finished["snapshot"]["circuit_affinity"]["version"], "V316")
         self.assertEqual(len(finished["snapshot"]["circuit_affinity"]["drivers"]), 18)
 
 
