@@ -130,6 +130,18 @@ def test_v216_runs_18_car_formation_into_same_physical_state_then_full_race():
     assert first_lap_positions == {cid: i for i, cid in enumerate(IDS, 1)}
     assert result.integration_status == "V91_FORMATION_STATE_TO_V214_V212_TO_V91_RACE_TO_V211_V95"
 
+    # Physical tyre/fuel/engine integration is applied exactly once per car/lap.
+    ledger = result.integrated_race.result.physics_ledger
+    assert len(ledger) == 18 * 4
+    pairs = [(row.lap, row.car_id) for row in ledger]
+    assert len(set(pairs)) == 18 * 4
+    assert set(pairs) == {(lap, car_id) for lap in range(1, 5) for car_id in IDS}
+    # The lap-3 ledger records the old compound before the pit stop changes it.
+    pit_events = result.integrated_race.result.pit_events
+    assert len(pit_events) == 18
+    lap_three = {(row.car_id, row.compound) for row in ledger if row.lap == 3}
+    assert all((event.car_id, event.old_compound) in lap_three for event in pit_events)
+
 
 def test_v216_allows_distinct_lap_time_models_and_keeps_v91_state_handoff():
     result = run(motion_run=motion_run(speed_kmh=361.0))
