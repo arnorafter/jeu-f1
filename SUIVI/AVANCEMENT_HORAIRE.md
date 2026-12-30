@@ -5529,3 +5529,10 @@ Aucune pondération globale n'est requise ni appliquée dans les contributions e
 - Correction V101 : suppression de la validation de géométrie liée à la distance, lecture directe du gain par tour, répartition en trois tiers égaux via la fonction V91, puis retranchement du gain positif au temps de tour.
 - README V101 aligné sur la règle unique. Le test V101 est désormais inclus dans l'étape de tests d'affinité du workflow V322.
 - La première CI est considérée en échec et non validante. Une nouvelle exécution est attendue après ce correctif ; aucun succès n'est revendiqué.
+
+
+### V326 — correction du chemin de test V101
+
+- La deuxième CI V322 a confirmé que les tests V322 principaux réussissaient après la correction de l'import V101. L'étape de régression affinité a échoué ensuite.
+- Vérification du workflow : le test d'intégration V101 était lancé sans le dossier V101 dans PYTHONPATH. Ajout du chemin manquant ; aucune logique métier modifiée.
+- Nouvelle CI déclenchée par le correctif. Le test complet des affinités et le test d'intégration V101 restent à confirmer.
