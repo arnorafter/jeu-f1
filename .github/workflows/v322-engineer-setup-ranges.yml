@@ -69,6 +69,11 @@ jobs:
           selected = [block for block in parser.blocks if "sendEngineerRanges" in block]
           if len(selected) != 1:
               raise SystemExit(f"Expected exactly one V322 engineer-ranges script, found {len(selected)}")
-          Path("/tmp/v322-inline.js").write_text(selected[0], encoding="utf-8")
+          block = selected[0]
+          start = block.find("let fpEligible=[];")
+          end = block.find('document.getElementById("fpCalculate")', start)
+          if start < 0 or end < 0:
+              raise SystemExit("V322 engineer range functions could not be isolated")
+          Path("/tmp/v322-inline.js").write_text(block[start:end], encoding="utf-8")
           PY
           node --check /tmp/v322-inline.js
