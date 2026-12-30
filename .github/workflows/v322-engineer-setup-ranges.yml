@@ -6,7 +6,7 @@ on:
       - "V316/**"
       - "V91/f1_integrated_race_engine_v91.py"
       - "V91/test_circuit_affinity_thirds_v91.py"
-      - "V91/test_circuit_affinity_sectors_v91.py"
+      - "V91/test_circuit_affinity_three_thirds_v91.py"
       - "V304/**"
       - "V310/**"
       - "V311/**"
@@ -25,7 +25,7 @@ on:
       - "V316/**"
       - "V91/f1_integrated_race_engine_v91.py"
       - "V91/test_circuit_affinity_thirds_v91.py"
-      - "V91/test_circuit_affinity_sectors_v91.py"
+      - "V91/test_circuit_affinity_three_thirds_v91.py"
       - "V111/f1_web_service_v111.py"
       - "V113/new_game.html"
       - "V257/**"
@@ -71,7 +71,7 @@ jobs:
       - name: Run V316 affinity matrix integrity regressions
         run: |
           PYTHONPATH=runtime:V51:V91:V114:V115:V215:V316 python -m unittest V316.test_pilot_circuit_affinity_v316 V91.test_circuit_affinity_distance_v91 -v
-          PYTHONPATH=runtime:V51:V91:V114:V115:V215:V316 python -m pytest -q V91/test_circuit_affinity_sectors_v91.py
+          PYTHONPATH=runtime:V51:V91:V114:V115:V215:V316 python -m pytest -q V91/test_circuit_affinity_three_thirds_v91.py
 
       - name: Check embedded game-screen JavaScript syntax
         run: |
