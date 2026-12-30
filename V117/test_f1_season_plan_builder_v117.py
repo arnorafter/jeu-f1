@@ -84,6 +84,27 @@ class V117SeasonPlanBuilderTests(unittest.TestCase):
                 self.assertAlmostEqual(car.base_lap_time_s, chronos[plan.gp] - gain, places=9)
         self.assertNotEqual(chronos["Hockenheim"], chronos["Nürburgring"])
 
+    def test_v320_pit_lane_calibration_fills_all_rounds_and_explicit_payload_wins(self):
+        from V320.pit_lane_loss_calibration_v320 import get_pit_lane_loss_v320
+
+        payload = synthetic_complete_input()
+        for round_input in payload["rounds"]:
+            round_input.pop("pit_lane_loss_s", None)
+        plans = build_season_plans_v117(payload)
+        self.assertEqual(len(plans), 18)
+        for plan in plans:
+            self.assertAlmostEqual(
+                plan.config.pit_lane_loss_s,
+                get_pit_lane_loss_v320(plan.gp)["pit_lane_loss_s"],
+                places=9,
+            )
+
+        explicit_gp = payload["rounds"][4]["gp"]
+        payload["rounds"][4]["pit_lane_loss_s"] = 33.3
+        explicit_plans = build_season_plans_v117(payload)
+        explicit_plan = next(plan for plan in explicit_plans if plan.gp == explicit_gp)
+        self.assertAlmostEqual(explicit_plan.config.pit_lane_loss_s, 33.3, places=9)
+
     def test_rejects_missing_driver_inputs(self):
         payload = synthetic_complete_input()
         payload["drivers"] = payload["drivers"][:-1]
