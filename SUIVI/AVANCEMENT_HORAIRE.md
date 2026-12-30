@@ -5542,3 +5542,10 @@ Aucune pondération globale n'est requise ni appliquée dans les contributions e
 
 - La CI V322 principale reste verte, mais l'étape combinée des tests d'affinité échoue. Les commandes ont été séparées en étapes V316, V91, V101 et tests paramétrés V91 afin d'identifier exactement la suite défaillante et éviter qu'une première erreur masque les suivantes.
 - Aucun changement des règles ni des données. Nouvelle exécution requise avant validation.
+
+
+### V326 — correction de précision des assertions de test
+
+- La CI a confirmé que les tests V322 principaux réussissent, puis échouent sur la suite V316. Le calcul du tiers utilise une division flottante (0,30 / 3), dont la représentation binaire ne doit pas être comparée par égalité exacte.
+- Les assertions V316 et V91 comparent désormais chaque tiers avec une tolérance numérique, tout en vérifiant que la somme des trois tiers restitue le gain/malus du tour.
+- Aucun changement de règle ni de calcul moteur : seule la précision des assertions de test est corrigée. Nouvelle CI attendue.
