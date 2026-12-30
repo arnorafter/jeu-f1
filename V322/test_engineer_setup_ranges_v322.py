@@ -1,0 +1,82 @@
+"""V322 tests for real numeric engineer recommendation intervals."""
+import json, threading, unittest
+from http.server import ThreadingHTTPServer
+from urllib.request import Request, urlopen
+from urllib.error import HTTPError
+from V111 import f1_web_service_v111 as service
+from V236.free_practice_planner_v236 import PROGRAMS, PARAMETER_ORDER
+from V322.engineer_setup_ranges_v322 import build_engineer_setup_ranges_v322
+
+class EngineerSetupRangesV322Tests(unittest.TestCase):
+    def test_initial_ranges_cover_eight_controls_and_use_70_points(self):
+        report = build_engineer_setup_ranges_v322("Monza")
+        self.assertEqual(len(report["parameters"]), 8)
+        self.assertEqual({row["key"] for row in report["parameters"]}, set(PARAMETER_ORDER))
+        self.assertFalse(report["finalized"])
+        for row in report["parameters"]:
+            self.assertEqual(row["information_width_points"], 70)
+            self.assertEqual(row["range_min"], max(0, row["estimate"] - 35))
+            self.assertEqual(row["range_max"], min(100, row["estimate"] + 35))
+            self.assertTrue(0 <= row["range_min"] <= row["range_max"] <= 100)
+
+    def test_session_information_narrows_ranges_for_tested_parameters(self):
+        programs = ["aerodynamics", "mechanical_grip", "braking"]
+        reports = [build_engineer_setup_ranges_v322("Monza", programs[:count]) for count in range(4)]
+        rows = [{row["key"]: row for row in report["parameters"]} for report in reports]
+        for key in PARAMETER_ORDER:
+            widths = [rows[count][key]["information_width_points"] for count in range(4)]
+            if key in PROGRAMS["aerodynamics"]:
+                self.assertEqual(widths[0], 70)
+                self.assertLessEqual(widths[1], widths[0])
+            self.assertTrue(all(0 <= rows[count][key]["range_min"] <= rows[count][key]["range_max"] <= 100 for count in range(4)))
+
+    def test_two_teammate_clues_refine_only_two_untested_parameters(self):
+        programs = ["aerodynamics"] * 3
+        intermediate = build_engineer_setup_ranges_v322("Monza", programs)
+        chosen = intermediate["teammate_eligible_parameters"][:2]
+        final = build_engineer_setup_ranges_v322("Monza", programs, chosen, driver="Driver A")
+        by_key = {row["key"]: row for row in final["parameters"]}
+        self.assertTrue(final["finalized"])
+        self.assertEqual(final["driver"], "Driver A")
+        for key in chosen:
+            self.assertTrue(by_key[key]["teammate_feedback"])
+            self.assertEqual(by_key[key]["information_width_points"], 30)
+        self.assertEqual(by_key["front_wing"]["information_width_points"], 5)
+
+    def test_rejects_invalid_teammate_feedback(self):
+        with self.assertRaisesRegex(ValueError, "after all three"):
+            build_engineer_setup_ranges_v322("Monza", ["aerodynamics"], ["engine_race_mode", "engine_qualifying_mode"])
+        with self.assertRaisesRegex(ValueError, "not tested"):
+            build_engineer_setup_ranges_v322("Monza", ["aerodynamics"] * 3, ["front_wing", "engine_race_mode"])
+
+    def test_rejects_invalid_gp_and_session_count(self):
+        with self.assertRaises(ValueError): build_engineer_setup_ranges_v322("Monaco")
+        with self.assertRaises(ValueError): build_engineer_setup_ranges_v322("Monza", ["aerodynamics"] * 4)
+
+    @classmethod
+    def setUpClass(cls):
+        cls.server = ThreadingHTTPServer(("127.0.0.1", 0), service.F1Handler)
+        cls.thread = threading.Thread(target=cls.server.serve_forever, daemon=True); cls.thread.start()
+        cls.base = f"http://127.0.0.1:{cls.server.server_port}"
+    @classmethod
+    def tearDownClass(cls):
+        cls.server.shutdown(); cls.server.server_close(); cls.thread.join(timeout=2)
+
+    def test_api_returns_initial_and_final_numeric_ranges(self):
+        def post(payload):
+            req = Request(self.base + "/api/new-game/engineer-ranges", data=json.dumps(payload).encode(), headers={"Content-Type":"application/json"})
+            with urlopen(req) as response: return json.load(response)
+        initial = post({"schema_version":1,"gp":"Monza","programs":[],"teammate_parameters":[]})
+        self.assertEqual(initial["version"], "V322"); self.assertEqual(len(initial["parameters"]), 8); self.assertFalse(initial["finalized"])
+        programs = ["aerodynamics"] * 3
+        intermediate = post({"schema_version":1,"gp":"Monza","programs":programs,"teammate_parameters":[]})
+        chosen = intermediate["teammate_eligible_parameters"][:2]
+        final = post({"schema_version":1,"gp":"Monza","programs":programs,"teammate_parameters":chosen,"driver":"Driver A"})
+        self.assertTrue(final["finalized"]); self.assertEqual(final["driver"], "Driver A")
+
+    def test_api_rejects_invalid_payload(self):
+        req = Request(self.base + "/api/new-game/engineer-ranges", data=json.dumps({"schema_version":1,"gp":"Monaco","programs":[],"teammate_parameters":[]}).encode(), headers={"Content-Type":"application/json"})
+        with self.assertRaises(HTTPError) as caught: urlopen(req)
+        self.assertEqual(caught.exception.code, 400)
+
+if __name__ == "__main__": unittest.main()
