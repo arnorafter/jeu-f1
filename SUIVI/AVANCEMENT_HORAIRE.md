@@ -5292,3 +5292,13 @@ Les sept contrôles de cette branche sont maintenant verts : V86, V235, V236, V2
 - Le test est intégré au fichier de tests V216 déjà inclus dans la suite V295/V296. Le workflow V86 sur le nouveau HEAD est en file d'attente ; aucun résultat n'est revendiqué avant son achèvement.
 - Tâche 54 toujours partielle en raison de l'absence de couplage causal V91 ↔ V161/V212 à chaque pas de temps et de politique d'effets incidents validée.
 - Avancement global conservé à **81 % · +0 pt** : amélioration de preuve logicielle, pas clôture de tâche métier. Aucune simulation lancée, aucune règle modifiée, aucune fusion, aucun déploiement, aucune dépense.
+
+
+## Simplification validée — tour de formation V216 — 30 décembre 2026
+
+- Décision utilisateur : conserver deux calculs séparés. V161/V212 gèrent le mouvement et les trajectoires ; V91 fait évoluer pneus, carburant et moteur une seule fois sur le tour.
+- Correction V216 : l'écart de durée V91/V212 reste enregistré pour diagnostic, mais l'égalité artificielle à 1 microseconde ne bloque plus le départ. La longueur de circuit et la couverture exacte des 18 voitures restent contrôlées.
+- Le transfert exact de l'état physique final V91 (état complet, carburant, composé, moteur) vers les entrées de course est conservé.
+- Test de régression ajouté : un écart de durée entre les deux modèles n'empêche plus le départ et l'état physique V91 reste la base de reprise.
+- Aucun coefficient, aucune règle sportive et aucune physique nouvelle introduits. Aucune simulation utilisateur lancée ; test automatisé uniquement. PR #183 laissée ouverte, aucune fusion, aucun déploiement, aucune dépense.
+- Avancement global : **81 % · +0 pt**. La tâche 54 reste à vérifier sur l'ensemble de ses critères ; cette simplification retire un verrou technique non nécessaire mais ne clôt pas à elle seule les éléments incidents et classement encore à démontrer.
