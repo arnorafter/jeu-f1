@@ -4459,3 +4459,13 @@ Régression générale V86 terminée : **570 tests réussis, 1 ignoré et 17 sou
 - Cette suite couvre désormais les tests V299, V300 et V301 en plus du moteur intégré, Safety Car, météo, V261 et des dépendances historiques.
 - CI ciblée [run 52363537862](https://github.com/arnorafter/jeu-f1/actions/runs/52363537862) : 89 tests + 15 sous-tests réussis ; rapports V300 et V301 téléversés comme artefacts.
 - Avancement global maintenu à **76 % (+0 pt)** ; aucun bloc majeur de readiness n'est clôturé par ce banc d'expérience.
+
+
+## Réconciliation des branches V295/V301 — 30 décembre 2026
+
+- Synchronisation de `feature/v301-v119-rain-launch` avec la tête V295 `3ad8a08a` via un commit de fusion à deux parents `4a160145`. GitHub confirme maintenant PR #182 `mergeable=true`, `mergeable_state=unstable` (CI en cours).
+- Collision de version détectée et corrigée : V301 existait déjà sur la branche V295 pour la comparaison appariée de pluie. Cette version est conservée intégralement dans `V301/`. Le raccord de lancement pluvieux issu de l'ancienne branche V301 est renuméroté V321 dans `V321/`.
+- V111 appelle désormais `V321.launch_rain_season_v321` ; tests HTTP et documentation mis à jour. V302 conserve le readiness overlay et mentionne V321.
+- Workflow fusionné : exécute toujours le rapport et les tests V301 appariés, et ajoute les tests V302 et V321. La collecte météo historique reste facultative.
+- Contrôles déclenchés sur le nouveau HEAD `4a160145` : V86, V235, V236, V284, V290 et V295/V296 ; résultats encore en cours au moment de ce relevé.
+- Aucun merge de PR, déploiement, paiement ou dépense. Q1/Q2 uniquement ; aucune Q3. Aucune règle sportive, donnée gelée ou calibration modifiée.
