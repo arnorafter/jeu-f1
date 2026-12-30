@@ -66,6 +66,9 @@ jobs:
                       self.current.append(data)
           parser = Scripts()
           parser.feed(Path("V113/new_game.html").read_text(encoding="utf-8"))
-          Path("/tmp/v113-inline.js").write_text("\n".join(parser.blocks), encoding="utf-8")
+          selected = [block for block in parser.blocks if "sendEngineerRanges" in block]
+          if len(selected) != 1:
+              raise SystemExit(f"Expected exactly one V322 engineer-ranges script, found {len(selected)}")
+          Path("/tmp/v322-inline.js").write_text(selected[0], encoding="utf-8")
           PY
-          node --check /tmp/v113-inline.js
+          node --check /tmp/v322-inline.js
