@@ -4842,3 +4842,10 @@ Les deux causes sont corrigées sur la tête de branche. Aucun run de validation
 - CI V236 run `52715305096` échouait avant les tests métier : import transitif `V111 → V293 → V117 → V91`, avec `ModuleNotFoundError: f1_driver_ai_v51`. Le workflow V236 ne déclarait plus les dépendances devenues nécessaires depuis le raccord météo V293 et la calibration V320.
 - Correction du workflow `.github/workflows/v236-free-practice-planner.yml` : ajout explicite de V51, V117, V119, V123, V272, V273, V275, V292, V293 et V320 au PYTHONPATH. Aucun changement de logique des essais libres ni des réglages.
 - Commit `9202e28e25ff5afa419255082bb5a2087c00be74`. CI de validation à contrôler sur la nouvelle tête.
+
+
+### V236 — seconde correction CI : restauration de l'archive runtime — 30 décembre 2026
+
+- Le run V236 `52715462165` a confirmé que le premier correctif PYTHONPATH ne suffisait pas : le module `f1_driver_ai_v51.py` est stocké dans l'archive historique `F1_Race_Physics_V57_research_package.zip`, et non dans un dossier V51 versionné.
+- Le workflow V236 restaure maintenant, comme V86, les sept modules/fichiers runtime requis depuis l'archive, vérifie l'intégrité ZIP et ajoute `runtime` au PYTHONPATH. Le PYTHONPATH inclut aussi les dépendances V111/V293/V117/V320.
+- Commit `65a02e0ac24b006d03dde12a346aa33a2cf4644d`. Nouvelle CI à vérifier ; la première correction seule est considérée insuffisante et ne doit pas être déclarée validée.
