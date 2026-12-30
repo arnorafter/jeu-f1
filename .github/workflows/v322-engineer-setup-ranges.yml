@@ -3,6 +3,12 @@ on:
   push:
     paths:
       - "V322/**"
+      - "V316/**"
+      - "V101/f1_event_driven_race_engine_v101.py"
+      - "V101/test_f1_event_driven_race_engine_v101.py"
+      - "V91/f1_integrated_race_engine_v91.py"
+      - "V91/test_circuit_affinity_thirds_v91.py"
+      - "V91/test_circuit_affinity_three_thirds_v91.py"
       - "V304/**"
       - "V310/**"
       - "V311/**"
@@ -18,6 +24,12 @@ on:
   pull_request:
     paths:
       - "V322/**"
+      - "V316/**"
+      - "V101/f1_event_driven_race_engine_v101.py"
+      - "V101/test_f1_event_driven_race_engine_v101.py"
+      - "V91/f1_integrated_race_engine_v91.py"
+      - "V91/test_circuit_affinity_thirds_v91.py"
+      - "V91/test_circuit_affinity_three_thirds_v91.py"
       - "V111/f1_web_service_v111.py"
       - "V113/new_game.html"
       - "V257/**"
@@ -59,6 +71,15 @@ jobs:
           PYTHONPATH=runtime:V51:V91:V92:V93:V94:V95:V96:V97:V111:V114:V115:V116:V117:V118:V119:V120:V123:V87:V88:V89:V98:V101:V102:V103:V104:V109:V110:V117:V119:V130:V132:V215:V229:V236:V237:V242:V244:V246:V248:V249:V250:V251:V253:V254:V257:V272:V282:V273:V275:V292:V293:V320:V322 python -m unittest V119.test_f1_season_launcher_v119 -v
           PYTHONPATH=runtime:V51:V91:V92:V93:V94:V95:V96:V97:V111:V114:V115:V116:V117:V118:V119:V120:V123:V87:V88:V89:V98:V101:V102:V103:V104:V109:V110:V117:V119:V130:V132:V215:V229:V236:V237:V242:V244:V246:V248:V249:V250:V251:V253:V254:V257:V272:V282:V273:V275:V292:V293:V302:V320:V322 python -m unittest V302.test_readiness_overlay_v302 -v
           PYTHONPATH=runtime:V51:V91:V92:V93:V94:V95:V96:V97:V111:V114:V115:V116:V117:V118:V119:V120:V123:V130:V132:V171:V215:V229:V272:V282:V292:V293:V302:V303:V304:V310:V311:V312:V314:V320 python -m unittest V304.test_driver_chronometric_v2_v304 V311.test_pilot_circuit_chrono_matrix_v311 V312.test_pilot_contribution_audit_v312 V314.test_driver_chronometry_live_bridge_v314 -v
+
+      - name: Run V316 affinity matrix integrity tests
+        run: PYTHONPATH=runtime:V51:V91:V114:V115:V215:V316 python -m unittest V316.test_pilot_circuit_affinity_v316 -v
+
+      - name: Run V91 three-thirds affinity unit tests
+        run: PYTHONPATH=runtime:V51:V91:V114:V115:V215:V316 python -m unittest V91.test_circuit_affinity_thirds_v91 -v
+
+      - name: Run V101 event-driven engine integration tests
+        run: PYTHONPATH=runtime:V51:V91:V101:V114:V115:V215:V316 python -m unittest V101.test_f1_event_driven_race_engine_v101 -v
 
       - name: Check embedded game-screen JavaScript syntax
         run: |

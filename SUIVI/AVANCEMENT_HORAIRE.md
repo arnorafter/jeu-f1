@@ -5509,3 +5509,89 @@ Aucune pondération globale n'est requise ni appliquée dans les contributions e
 - V91 accumule le taux sur chaque tour, vérifie la cohérence de la distance avec V115 (tolérance 2 m) et exclut le tour de formation. Le temps de base reste inchangé.
 - Limite : V91 calcule par événements de tour, pas par segment/mètre intermédiaire ; l'accumulation est exacte sur la distance complète.
 - Avancement global maintenu à **82 %** jusqu'à réussite des tests et CI sur le HEAD final.
+
+
+## Exécution V326 — correction définitive du calcul des affinités circuit — 30 décembre 2026
+
+- Audit réel de la branche feature/v324-affinity-matrix-input-guard : V316 contenait encore une conversion en taux temporel fondé sur la distance, V91 stockait ce taux et la longueur du tour, et les tests V316/V91 validaient explicitement cette méthode. La documentation V316 la décrivait également comme méthode active.
+- Correction du moteur V316 : suppression du chargement des longueurs de circuits, des fonctions de conversion et des champs/reportings liés à la distance. V316 transmet désormais directement le gain/malus validé par tour.
+- Correction du moteur V91 : contrat voiture remplacé par un seul champ de gain par tour ; validation de ce gain ; calcul de trois contributions égales via calculate_circuit_affinity_third_gains_v91. Le total des trois contributions est retranché du temps du tour (gain positif = temps gagné ; malus négatif = temps ajouté). Les tours de formation sont exclus.
+- Tests remplacés : les cinq niveaux (+0,30 ; +0,15 ; 0 ; −0,15 ; −0,30) sont testés en trois tiers identiques, avec vérification de la somme, de l'exclusion du tour de formation et du rejet des valeurs non finies. Les tests ne valident plus de conversion liée à la distance.
+- Documentation V316 et V91 alignée sur la règle unique. Le workflow V322 exécute les tests d'affinité V316 et V91 et se déclenche aussi sur les modifications du moteur V91.
+- Historique : les anciennes versions de fichiers sont conservées dans l'historique Git ; elles ne sont plus les sources actives. Les règles actives et les tests courants ne conservent aucune formule alternative.
+- Modifications poussées sur la branche de travail dédiée, sans fusion vers main ni déploiement. Aucun paiement, aucune facturation et aucun moyen de paiement modifié.
+- Validation CI : en attente du résultat GitHub Actions déclenché par ces changements. Aucun succès de test n'est revendiqué à ce stade.
+
+
+### V326 — correction de la dépendance V101 révélée par la CI
+
+- La première exécution GitHub Actions V322 (run 52853426799) a échoué avant les tests métier : V101 importait encore calculate_circuit_affinity_sector_deltas_v91 et utilisait les anciens champs de taux/longueur.
+- Correction V101 : suppression de la validation de géométrie liée à la distance, lecture directe du gain par tour, répartition en trois tiers égaux via la fonction V91, puis retranchement du gain positif au temps de tour.
+- README V101 aligné sur la règle unique. Le test V101 est désormais inclus dans l'étape de tests d'affinité du workflow V322.
+- La première CI est considérée en échec et non validante. Une nouvelle exécution est attendue après ce correctif ; aucun succès n'est revendiqué.
+
+
+### V326 — correction du chemin de test V101
+
+- La deuxième CI V322 a confirmé que les tests V322 principaux réussissaient après la correction de l'import V101. L'étape de régression affinité a échoué ensuite.
+- Vérification du workflow : le test d'intégration V101 était lancé sans le dossier V101 dans PYTHONPATH. Ajout du chemin manquant ; aucune logique métier modifiée.
+- Nouvelle CI déclenchée par le correctif. Le test complet des affinités et le test d'intégration V101 restent à confirmer.
+
+
+### V326 — séparation des suites de régression pour isoler l'échec CI
+
+- La CI V322 principale reste verte, mais l'étape combinée des tests d'affinité échoue. Les commandes ont été séparées en étapes V316, V91, V101 et tests paramétrés V91 afin d'identifier exactement la suite défaillante et éviter qu'une première erreur masque les suivantes.
+- Aucun changement des règles ni des données. Nouvelle exécution requise avant validation.
+
+
+### V326 — correction de précision des assertions de test
+
+- La CI a confirmé que les tests V322 principaux réussissent, puis échouent sur la suite V316. Le calcul du tiers utilise une division flottante (0,30 / 3), dont la représentation binaire ne doit pas être comparée par égalité exacte.
+- Les assertions V316 et V91 comparent désormais chaque tiers avec une tolérance numérique, tout en vérifiant que la somme des trois tiers restitue le gain/malus du tour.
+- Aucun changement de règle ni de calcul moteur : seule la précision des assertions de test est corrigée. Nouvelle CI attendue.
+
+
+### V326 — correction du format réel de la matrice V18
+
+- Les logs CI ont identifié la cause des erreurs V316 : le fichier JSON validé contient, pour chaque pilote, un tableau ordonné de 18 codes (indexé par la liste officielle des GP), et non un dictionnaire indexé par nom de circuit.
+- Le validateur V316 accepte désormais ce format versionné et le normalise en dictionnaire interne par GP. Les matrices explicitement injectées sous forme de dictionnaires restent strictement contrôlées ; les tableaux doivent contenir exactement 18 codes valides.
+- Aucune association ni aucun code du fichier JSON n'a été modifié. Nouvelle CI attendue.
+
+
+### V326 — suppression de la dépendance pytest non installée
+
+- Les trois suites unittest passent : V316 (10 tests), V91 (3 tests) et V101 (3 tests).
+- La dernière étape CI échouait uniquement parce que pytest n'est pas installé dans ce workflow. Cette étape paramétrée était redondante : les mêmes cinq barèmes, la somme des trois tiers, le tour de formation et les valeurs invalides sont déjà couverts par les tests unittest V91/V316.
+- Suppression du test pytest redondant et de son étape CI ; le workflow reste sans installation de dépendance supplémentaire.
+- Nouvelle CI attendue pour valider l'ensemble du workflow.
+
+
+### V326 — validation finale des régressions — 30 décembre 2026
+
+- GitHub Actions V322 run 52854105337 : **success** sur le commit testé cb97c5a32877f06225ad9ca377a4c4ad372c585c.
+- Étapes toutes vertes : suite V322 engineer/API ; 10 tests V316 (matrice 324 associations et garde-fous) ; 3 tests unitaires V91 (cinq niveaux, somme des trois tiers, tour de formation et valeurs invalides) ; 3 tests d'intégration V101 ; vérification syntaxique JavaScript de l'écran.
+- Les anciens champs et fonctions de calcul par distance ont été retirés des moteurs actifs V316, V91 et V101. La matrice V18 conserve exactement ses 324 associations ; son format tableau indexé par l'ordre officiel des 18 GP est normalisé sans modifier les données.
+- Les tests actuels ne contiennent plus de conversion liée à une longueur de circuit. Les noms de fichiers de test historiques ambigus ont été supprimés/remplacés par des noms centrés sur les tiers.
+- PR #187 mise à jour ; elle reste ouverte en brouillon, sans fusion vers main. Le commit testé est le commit de code ; les commits ultérieurs ne changent que le suivi documentaire.
+- Aucun déploiement, aucune dépense, aucune activation de facturation et aucun moyen de paiement ajouté.
+
+
+## Exécution V327 — alignement des régressions live sur les affinités en trois tiers — 30 décembre 2026, 23h56 Europe/Paris
+
+- Contrôle du dépôt réel : branche de référence `main` ; tête de `main` au dernier contrôle `925799f8b631d02aad2c64978b6ee7054daabe3b`. Branche de travail PR #187 : `feature/v324-affinity-matrix-input-guard`, tête avant cette livraison `ece18bb63a179cc59c5daedb9dc2c16219b462cb`. PR #187 reste ouverte, en brouillon, non fusionnée ; base `feature/v302-readiness-chrono-audit`.
+- Audit des runs déclenchés sur la tête précédente : V322 run 52854105337 **success** sur le commit code `cb97c5a32877f06225ad9ca377a4c4ad372c585c`. En revanche, V86 run 52854225376 échouait avant les tests car son manifeste appelait deux anciens fichiers V91 supprimés. V295/V296 run 52854225388 échouait dans deux assertions V261 encore écrites selon l'ancien contrat secondes/mètre.
+- Correction ciblée de `V261/test_live_race_session_v261.py` : les tests live vérifient désormais `circuit_affinity_delta_s_per_lap`, le rapport `three_equal_lap_thirds` et la restitution des trois contributions. Suppression des assertions obsolètes sur `applied_once_as_distance_rate`, longueur de tour et secondes par mètre. Les tests de chronométrie pilote vérifient également le champ par tour.
+- Correction de `.github/workflows/v86-dependency-regression.yml` : remplacement des deux chemins de tests V91 supprimés par la suite active `V91/test_circuit_affinity_thirds_v91.py`. La suite V316 reste incluse.
+- Commits confirmés : `0c9318fd975bca0a468fcb9b4a332a11a04a0ea8` (tests V261), puis `cdc751308eb391bfce3d198a692132da69c5344a` (workflow V86).
+- Limite : les tests locaux ne peuvent pas être exécutés faute de worktree Python local dans cette session. Les workflows GitHub Actions déclenchés par ces deux commits doivent encore confirmer les corrections. Aucun résultat de test post-correctif n'est revendiqué.
+- Prochaine action : vérifier les exécutions V86 et V295/V296 sur la nouvelle tête ; corriger uniquement les éventuelles régressions réellement démontrées par leurs logs. Ne pas modifier les 324 associations, le barème, les règles Q1/Q2 ni introduire Q3.
+- Aucun merge, déploiement, paiement, activation de facturation ou ajout de moyen de paiement.
+
+
+## Exécution V328 — confirmation CI des corrections V327 — 31 décembre 2026, 00h58 Europe/Paris
+
+- Vérification GitHub Actions sur les commits de correction publiés : V86 run 52857525422 (**success**) et V295/V296 run 52857525519 (**success**) sur le commit `cdc751308eb391bfce3d198a692132da69c5344a`. Les autres workflows associés à ce commit retournés par GitHub sont également terminés avec conclusion success : V322, V225, V227, V125, V126, V127 et V294, ainsi que V211.
+- Contrôle comparatif : le commit de tests antérieur `0c9318fd975bca0a468fcb9b4a332a11a04a0ea8` avait V86 en échec (run 52857516646) ; le correctif de workflow publié ensuite est bien couvert par le V86 vert 52857525422. V295/V296 est vert sur ce même commit de correction.
+- La PR #187 demeure ouverte en brouillon et non fusionnée. Aucune fusion vers main ni retargeting de la pile. La tête de main observée dans le suivi est `925799f8b631d02aad2c64978b6ee7054daabe3b`; le connecteur ne fournit pas ici un état de worktree local.
+- Aucun nouveau défaut moteur n'est démontré par ces résultats. Aucun changement de règle, de matrice d'affinité, de coefficients ou de données historiques n'est justifié dans cette exécution ; ne pas créer un changement artificiel. Prochaine priorité : contrôler la cohérence de la pile de PR et traiter les blocages réels du readiness V118 / contrat V117 uniquement avec des sources approuvées. Q1 et Q2 seulement, jamais Q3.
+- Aucune exécution locale Python revendiquée. Aucun déploiement, paiement, activation de facturation ou moyen de paiement ajouté.
