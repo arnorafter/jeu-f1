@@ -5180,3 +5180,13 @@ Les sept contrôles de cette branche sont maintenant verts : V86, V235, V236, V2
 - V198 : 18 circuits, 48 événements candidats, 35 comparaisons position/GPS ; 23 accords inter-sources, 12 désaccords ; 12 événements sans centerline et 5 sans tour apparié ; **0 dépassement confirmé**. Audit strictement diagnostique, aucune promotion de passage.
 - V310 et V312 ont été reconstruits à partir des sources, puis les deux JSON dérivés ont été commités sur la branche PR #184. V295 teste maintenant aussi le contrat V310 et se déclenche sur les changements V310.
 - Les PR #182/#183/#184 sont mergeables. La PR #184 cible toujours la branche #183, pas `main`. La racine #165 reste divergée de `main` (+371/-10) ; aucune fusion vers `main` n'est annoncée.
+
+
+## Fusion effective de PR #184 — 30 décembre 2026
+
+- PR #184 est maintenant **merged** dans sa branche cible `feature/v302-readiness-chrono-audit` (PR #183), merge commit `e929c982bb46a75ee8c8960953bcc9215217bb5d`.
+- Le code intégré comprend V312/V314/V315/V320, le lanceur pluvieux V321, le maintien de V301 pour la comparaison appariée, le correctif V302 et les rapports V310/V312 synchronisés.
+- Validation avant fusion sur HEAD #184 `62b6780c` : V86, V235, V236, V284, V290, V294 et V295/V296 tous success ; V86 668 tests réussis, 1 ignoré, 65 sous-tests ; V295/V296 154 tests, 51 sous-tests.
+- L'audit V198 a terminé : 48 candidats, 35 comparaisons, 23 accords, 12 désaccords, 0 dépassement confirmé.
+- PR #183 est maintenant actualisée par le merge et ses workflows de régression sont relancés. Elle cible la branche #182 ; aucun merge vers `main` n'a été réalisé. La racine #165 reste divergée de `main` (+371/-10).
+- Aucun déploiement, paiement ou dépense. Règles sportives gelées préservées ; Q1/Q2 uniquement, aucune Q3.
