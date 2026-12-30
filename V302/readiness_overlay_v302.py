@@ -97,10 +97,11 @@ def build_new_game_readiness_v302() -> dict[str, Any]:
     report["readiness_overlay_version"] = "V302"
     report["message"] = (
         "Les chronos neutres des 18 circuits, les distances, le carburant, les "
-        "stratégies slick et la météo de saison disposent de raccordements identifiés. "
-        "Le rythme individuel pilote, la chaîne complète des réglages et les composés "
-        "pluie restent en développement. Le lancement demeure verrouillé : aucune "
-        "politique de production incidents/Safety Car n'est encore approuvée."
+        "stratégies slick, la météo de saison et le parcours complet des réglages secs "
+        "(54 fiches humaines contrôlées et malus raccordés au moteur) disposent de "
+        "raccordements identifiés. Le rythme individuel pilote et les composés pluie "
+        "restent en développement. Le lancement demeure verrouillé : aucune politique "
+        "de production incidents/Safety Car n'est encore approuvée."
     )
     return report
 
