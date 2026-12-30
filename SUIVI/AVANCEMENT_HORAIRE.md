@@ -5509,3 +5509,17 @@ Aucune pondération globale n'est requise ni appliquée dans les contributions e
 - V91 accumule le taux sur chaque tour, vérifie la cohérence de la distance avec V115 (tolérance 2 m) et exclut le tour de formation. Le temps de base reste inchangé.
 - Limite : V91 calcule par événements de tour, pas par segment/mètre intermédiaire ; l'accumulation est exacte sur la distance complète.
 - Avancement global maintenu à **82 %** jusqu'à réussite des tests et CI sur le HEAD final.
+
+
+## Reprise automatisée — V323 / garde de robustesse des plages ingénieur — 30 décembre 2026, 21h55 Europe/Paris
+
+- Dépôt contrôlé : `arnorafter/jeu-f1`. Branche de référence : `main`, tête vérifiée `925799f8b631d02aad2c64978b6ee7054daabe3b` (28/12/2026). Le connecteur GitHub ne donne pas accès à un worktree local : aucun état local propre/sale n'est affirmé.
+- Le travail actif le plus récent est empilé sur les branches `feature/v301-v119-rain-launch` et `feature/v302-readiness-chrono-audit`. Les six workflows de la branche V321 `a4b01ebbc13a00119afb9790b3c7a31ed1a93be5` sont verts ; les workflows V322/V86/V295/V235/V236/V284 et contrôles associés sur le HEAD V302 `3b7cc14d6f4f12d613728e828f024db7c71cb4bc` sont également verts. PR #182 et #183 restent ouvertes ; #183 est en brouillon. Aucun merge vers `main` n'est effectué.
+- Tâche concrète : sécuriser V322 contre une géométrie source incomplète ou corrompue. Avant cette correction, le générateur convertissait directement chaque estimation avec `int(...)`, ce qui pouvait accepter un booléen, tronquer une valeur hors échelle ou lever une erreur peu explicite.
+- Code V322 modifié de façon additive : contrôle du dictionnaire exact des huit paramètres, puis validation de chaque estimation comme nombre fini non booléen compris entre 0 et 100. Les estimations valides conservent leur conversion et leurs bornes existantes ; aucune plage approuvée ni règle de réglage n'est recalibrée.
+- Tests ajoutés : couverture des 18 GP officiels et des huit paramètres, vérification des bornes autour de l'estimation, rejet des clés manquantes/supplémentaires, booléens, chaînes, NaN, infini et valeurs hors 0–100.
+- Commits publiés sur `feature/v323-engineer-range-geometry-guard` : code `71bc7d39540eeb6f5e2ea4f961350ab2c1c5a55f`, tests `0ffb358118cffda5af65abdb6907c15ce88e7ad7`. Les workflows GitHub Actions déclenchés par le push restent à vérifier ; aucun test local n'est revendiqué.
+- Le choix manuel des huit réglages reste obligatoire. Les plages demeurent des recommandations ; aucun optimum caché, valeur préremplie, malus chronométrique ou nouveau coefficient n'est introduit. Aucune règle sportive, aucun pneu, carburant, chrono ou calendrier n'est modifié. Q1/Q2 uniquement ; aucun Q3.
+- Aucun déploiement, paiement, activation de facturation ou moyen de paiement ajouté.
+- Avancement global conservé à **82 %** ; delta **+0 point** tant que les tests du nouveau HEAD ne sont pas terminés.
+
