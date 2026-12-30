@@ -4885,3 +4885,25 @@ Les deux causes sont corrigées sur la tête de branche. Aucun run de validation
 - Les exécutions après V87 ont exposé le module suivant manquant : `f1_safety_car_v86_bridge_v89`.
 - Ajout de V89 aux chemins Python des workflows V235 et V236 : commits `6382fbd5` (V236) et `9c2d5552` (V235). Nouvelle CI non encore terminée.
 - V290 et V294/V284 ont des exécutions récentes réussies. Les workflows de tests V235/V236 continuent de révéler des dépendances transitives de l'ancien moteur ; continuer à les résoudre jusqu'à exécution réelle des tests, sans prétendre que le moteur est validé.
+
+
+## Relevé horaire — 30 décembre 2026, 10h53 Europe/Paris
+
+**Avancement global conservé : 76 %** · **Delta : +0 point**. Les corrections de provenance V320 et la validation CI sont terminées, mais elles ne clôturent pas les blocages fonctionnels de préparation de saison.
+
+### Livraison et vérifications de cette exécution
+- V320 : correction de l'URL officielle du pit-stop summary Nürburgring 2020 vers l'événement Eifel (le slug Tuscan était erroné), commit source `6cce6687e3063da4c6dfd5e5d20bcd6eb3775e01`.
+- Test de non-régression de provenance ajouté, commit `a180a387369ee0be83f448bca60bc207114fa1c8`.
+- V117 consomme les 18 pertes pit lane V320 lorsqu'une valeur n'est pas fournie ; les valeurs explicites restent prioritaires. V264 rapporte 0 champ non résolu pour le seul contrat V117. Le verrou global V118 reste fermé.
+- V86 sur la tête `a180a387` : **658 tests réussis, 1 ignoré, 60 sous-tests réussis** ; GitHub Actions run [52724837375](https://github.com/arnorafter/jeu-f1/actions/runs/52724837375).
+- V235 run [52724837316](https://github.com/arnorafter/jeu-f1/actions/runs/52724837316), V236 [52724837499](https://github.com/arnorafter/jeu-f1/actions/runs/52724837499), V284 [52724837252](https://github.com/arnorafter/jeu-f1/actions/runs/52724837252), V294 [52724837202](https://github.com/arnorafter/jeu-f1/actions/runs/52724837202), V290 [52724837234](https://github.com/arnorafter/jeu-f1/actions/runs/52724837234) et V295/V296 [52724837329](https://github.com/arnorafter/jeu-f1/actions/runs/52724837329) : **tous success**.
+- Audit GPS V198 relancé et archivé par V86 : 48 événements candidats sur 18 circuits ; 35 comparaisons point par point, 23 accords et 12 désaccords ; 12 événements sans centerline et 5 sans tour apparié ; **0 dépassement confirmé**. Politique diagnostique conservée : aucun passage n'est promu sur la base de cet audit.
+
+### État fonctionnel non clôturé
+- V118 reste `ready_for_simulation=false` : conversion pilote-vers-secondes et politique d'incidents/Safety Car de production manquantes ; géométrie, réglages, stratégie pneus et météo/Safety Car encore partielles.
+- Q1/Q2 ne sont pas encore générées : le nombre de pilotes retenus/éliminés, les durées et le traitement des chronos ne sont pas définis dans les spécifications présentes. Aucun format ni Q3 ne sera inventé.
+- V113 ne construit pas encore le payload V117 complet.
+- PR #184 reste ouverte, en brouillon et non fusionnée. Comparaison avec sa base réelle `feature/v302-readiness-chrono-audit` : 158 commits en avance, 0 en retard. Aucun déploiement, paiement ou dépense.
+
+### Prochaine action
+Examiner les 12 désaccords GPS (et les 12 cas sans centerline / 5 sans appariement) comme diagnostics de qualité des sources, sans modifier la physique ni les règles. Ensuite poursuivre uniquement les raccordements fonctionnels disposant de règles validées.
