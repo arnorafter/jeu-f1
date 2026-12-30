@@ -12,7 +12,7 @@ données validées du moteur de nouvelle partie.
 - GET /api/new-game/circuits : 18 profils géométriques simplifiés, non assimilés
   à des distances de course.
 - GET /api/new-game/car-potential : potentiel statique moteur/châssis V120.
-- GET /api/new-game/readiness : audit V118 de préparation au lancement.
+- GET /api/new-game/readiness : audit V302 de préparation au lancement, superposé à V118 ; distingue les chronos neutres disponibles du rythme pilote non calibré et conserve le verrou fail-closed tant qu'aucune politique de production incidents/Safety Car n'est approuvée.
 - GET /api/new-game/race-reference : références OpenF1 2024, 16/18 GP du jeu.
 - GET /api/new-game/legacy-reference : résultats de qualification Hockenheim
   2019 et Nürburgring 2020, plus les deux vues Monaco 2024 conservées hors
