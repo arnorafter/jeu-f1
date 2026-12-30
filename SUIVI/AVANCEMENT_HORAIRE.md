@@ -5509,3 +5509,15 @@ Aucune pondération globale n'est requise ni appliquée dans les contributions e
 - V91 accumule le taux sur chaque tour, vérifie la cohérence de la distance avec V115 (tolérance 2 m) et exclut le tour de formation. Le temps de base reste inchangé.
 - Limite : V91 calcule par événements de tour, pas par segment/mètre intermédiaire ; l'accumulation est exacte sur la distance complète.
 - Avancement global maintenu à **82 %** jusqu'à réussite des tests et CI sur le HEAD final.
+
+
+## Exécution V326 — correction définitive du calcul des affinités circuit — 30 décembre 2026
+
+- Audit réel de la branche feature/v324-affinity-matrix-input-guard : V316 contenait encore une conversion en taux temporel fondé sur la distance, V91 stockait ce taux et la longueur du tour, et les tests V316/V91 validaient explicitement cette méthode. La documentation V316 la décrivait également comme méthode active.
+- Correction du moteur V316 : suppression du chargement des longueurs de circuits, des fonctions de conversion et des champs/reportings liés à la distance. V316 transmet désormais directement le gain/malus validé par tour.
+- Correction du moteur V91 : contrat voiture remplacé par un seul champ de gain par tour ; validation de ce gain ; calcul de trois contributions égales via calculate_circuit_affinity_third_gains_v91. Le total des trois contributions est retranché du temps du tour (gain positif = temps gagné ; malus négatif = temps ajouté). Les tours de formation sont exclus.
+- Tests remplacés : les cinq niveaux (+0,30 ; +0,15 ; 0 ; −0,15 ; −0,30) sont testés en trois tiers identiques, avec vérification de la somme, de l'exclusion du tour de formation et du rejet des valeurs non finies. Les tests ne valident plus de conversion liée à la distance.
+- Documentation V316 et V91 alignée sur la règle unique. Le workflow V322 exécute les tests d'affinité V316 et V91 et se déclenche aussi sur les modifications du moteur V91.
+- Historique : les anciennes versions de fichiers sont conservées dans l'historique Git ; elles ne sont plus les sources actives. Les règles actives et les tests courants ne conservent aucune formule alternative.
+- Modifications poussées sur la branche de travail dédiée, sans fusion vers main ni déploiement. Aucun paiement, aucune facturation et aucun moyen de paiement modifié.
+- Validation CI : en attente du résultat GitHub Actions déclenché par ces changements. Aucun succès de test n'est revendiqué à ce stade.
