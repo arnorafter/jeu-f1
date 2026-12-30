@@ -7,6 +7,8 @@ class V302ReadinessOverlayTests(unittest.TestCase):
     def test_reports_integrated_distance_fuel_and_neutral_chronos_as_available(self):
         report = build_new_game_readiness_v302()
         checks = {item["key"]: item for item in report["checks"]}
+        self.assertEqual(checks["circuit_geometry"]["status"], "available")
+        self.assertIn("neutral simplifications", checks["circuit_geometry"]["detail"])
         self.assertEqual(checks["base_pace"]["status"], "available")
         self.assertIn("V130/V132", checks["base_pace"]["source"])
         self.assertIn("18 neutral circuit", checks["base_pace"]["detail"])
