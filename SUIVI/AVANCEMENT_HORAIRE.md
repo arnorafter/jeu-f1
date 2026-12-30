@@ -5490,3 +5490,12 @@ Aucune pondération globale n'est requise ni appliquée dans les contributions e
 - Chronométrie V314 laissée séparée et opt-in ; aucun coefficient pilote V304, aucune règle Q1/Q2, aucun réglage ni pondération globale modifié.
 - Avancement global maintenu à **82 %** jusqu'à exécution effective des tests sur le dépôt et CI.
 - Aucun merge, aucun déploiement, aucune dépense.
+
+
+## Raccord du parcours réglages V257 au lancement live — 30 décembre 2026
+
+- Le contrat V257/V253 a été relu : les 54 fiches du joueur (3 pilotes × 18 GP), 432 valeurs choisies manuellement et plages ingénieur finalisées sont obligatoires ; V257 ajoute les choix des 15 adversaires et V253 applique les malus RACE.
+- Correction V261 : la présence de `player_setups_by_gp` déclenche désormais V257 même si le commutateur `opponent_ai_enabled` est absent ou faux. Le parcours V117 direct reste inchangé lorsqu'aucune fiche de réglage n'est fournie.
+- Le lancement expose le résumé V257 ; un test vérifie que le payload réglages emprunte bien cette route sans dépendre du commutateur IA.
+- Aucun réglage humain n'est généré ou rempli automatiquement. Aucun optimum caché n'est exposé.
+- Avancement global maintenu à **82 %** jusqu'à réussite des régressions sur le HEAD final.
