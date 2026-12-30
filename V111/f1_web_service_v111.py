@@ -169,7 +169,12 @@ class F1Handler(SimpleHTTPRequestHandler):
             return self._json(404, {"error": "not_found"})
         try:
             length = int(self.headers.get("Content-Length", "0"))
-            if length <= 0 or length > 65536:
+            max_payload_size = 262144 if path in (
+                "/api/new-game/validate-engine-inputs",
+                "/api/new-game/run-season",
+                "/api/new-game/run-rain-season",
+            ) else 65536
+            if length <= 0 or length > max_payload_size:
                 return self._json(413, {"error": "invalid_request_size"})
             payload = json.loads(self.rfile.read(length).decode("utf-8"))
             if path in ("/api/new-game/run-season", "/api/new-game/run-rain-season") and not isinstance(payload, dict):
