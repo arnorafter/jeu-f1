@@ -1,22 +1,24 @@
 import unittest
 
-from V91.f1_integrated_race_engine_v91 import calculate_circuit_affinity_delta_for_lap_v91
+from V91.f1_integrated_race_engine_v91 import calculate_circuit_affinity_third_gains_v91
 
 
-class CircuitAffinityDistanceV91Tests(unittest.TestCase):
-    def test_reference_delta_is_accumulated_over_complete_distance(self):
-        self.assertAlmostEqual(calculate_circuit_affinity_delta_for_lap_v91(0.30 / 3000, 3000), 0.30)
-        self.assertAlmostEqual(calculate_circuit_affinity_delta_for_lap_v91(-0.30 / 6000, 6000), -0.30)
-        self.assertAlmostEqual(calculate_circuit_affinity_delta_for_lap_v91(0.15 / 5000, 5000), 0.15)
+class CircuitAffinityThirdsV91Tests(unittest.TestCase):
+    def test_all_five_validated_gains_are_split_equally(self):
+        cases = ((0.30, 0.10), (0.15, 0.05), (0.0, 0.0), (-0.15, -0.05), (-0.30, -0.10))
+        for lap_gain, expected_third in cases:
+            with self.subTest(lap_gain=lap_gain):
+                thirds = calculate_circuit_affinity_third_gains_v91(lap_gain)
+                self.assertEqual(thirds, (expected_third,) * 3)
+                self.assertAlmostEqual(sum(thirds), lap_gain)
 
-    def test_formation_lap_has_no_affinity_effect(self):
-        self.assertEqual(calculate_circuit_affinity_delta_for_lap_v91(0.30 / 3000, 3000, formation_lap=True), 0.0)
+    def test_formation_lap_has_no_affinity_gain(self):
+        self.assertEqual(calculate_circuit_affinity_third_gains_v91(0.30, formation_lap=True), (0.0, 0.0, 0.0))
 
-    def test_rejects_invalid_rate_or_distance(self):
-        with self.assertRaises(ValueError):
-            calculate_circuit_affinity_delta_for_lap_v91(float("nan"), 3000)
-        with self.assertRaises(ValueError):
-            calculate_circuit_affinity_delta_for_lap_v91(0.0001, 0)
+    def test_rejects_invalid_gain(self):
+        for invalid in (float("nan"), float("inf"), True):
+            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                calculate_circuit_affinity_third_gains_v91(invalid)
 
 
 if __name__ == "__main__":
