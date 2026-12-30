@@ -2249,3 +2249,12 @@ V198 confirme 48 candidats, 35 comparaisons point par point (23 accords, 12 dés
 - Limite : les tests locaux ne peuvent pas être exécutés faute de worktree Python local dans cette session. Les workflows GitHub Actions déclenchés par ces deux commits doivent encore confirmer les corrections. Aucun résultat de test post-correctif n'est revendiqué.
 - Prochaine action : vérifier les exécutions V86 et V295/V296 sur la nouvelle tête ; corriger uniquement les éventuelles régressions réellement démontrées par leurs logs. Ne pas modifier les 324 associations, le barème, les règles Q1/Q2 ni introduire Q3.
 - Aucun merge, déploiement, paiement, activation de facturation ou ajout de moyen de paiement.
+
+
+## Exécution V328 — confirmation CI des corrections V327 — 31 décembre 2026, 00h58 Europe/Paris
+
+- Vérification GitHub Actions sur les commits de correction publiés : V86 run 52857525422 (**success**) et V295/V296 run 52857525519 (**success**) sur le commit `cdc751308eb391bfce3d198a692132da69c5344a`. Les autres workflows associés à ce commit retournés par GitHub sont également terminés avec conclusion success : V322, V225, V227, V125, V126, V127 et V294, ainsi que V211.
+- Contrôle comparatif : le commit de tests antérieur `0c9318fd975bca0a468fcb9b4a332a11a04a0ea8` avait V86 en échec (run 52857516646) ; le correctif de workflow publié ensuite est bien couvert par le V86 vert 52857525422. V295/V296 est vert sur ce même commit de correction.
+- La PR #187 demeure ouverte en brouillon et non fusionnée. Aucune fusion vers main ni retargeting de la pile. La tête de main observée dans le suivi est `925799f8b631d02aad2c64978b6ee7054daabe3b`; le connecteur ne fournit pas ici un état de worktree local.
+- Aucun nouveau défaut moteur n'est démontré par ces résultats. Aucun changement de règle, de matrice d'affinité, de coefficients ou de données historiques n'est justifié dans cette exécution ; ne pas créer un changement artificiel. Prochaine priorité : contrôler la cohérence de la pile de PR et traiter les blocages réels du readiness V118 / contrat V117 uniquement avec des sources approuvées. Q1 et Q2 seulement, jamais Q3.
+- Aucune exécution locale Python revendiquée. Aucun déploiement, paiement, activation de facturation ou moyen de paiement ajouté.
