@@ -2,7 +2,7 @@
 from __future__ import annotations
 from collections import Counter
 from typing import Any
-from V114.f1_new_game_setup_v114 import OFFICIAL_GPS
+from V114.f1_new_game_setup_v114 import OFFICIAL_GPS, load_official_roster_v114
 from V115.f1_simplified_circuit_geometry_v115 import load_simplified_circuit_geometry_v115
 from V236.free_practice_planner_v236 import PROGRAMS, PARAMETER_ORDER, PARAMETER_LABELS, _information_width
 from V254.ai_free_practice_agent_v254 import _geometry_baseline
@@ -27,6 +27,16 @@ def build_engineer_setup_ranges_v322(gp: Any, programs: Any = (), teammate_param
         raise ValueError("V322 contains an unknown teammate parameter")
     if len(set(teammate_parameters)) != len(teammate_parameters):
         raise ValueError("V322 teammate parameters must be distinct")
+    driver_profile = None
+    if driver is not None:
+        if not isinstance(driver, str) or not driver:
+            raise ValueError("V322 driver must be an official roster name")
+        driver_profile = next((row for row in load_official_roster_v114() if row["driver"] == driver), None)
+        if driver_profile is None:
+            raise ValueError("V322 driver must match an official roster entry")
+    setup_skill = int(driver_profile["setup"]) if driver_profile else None
+    engineer_error_radius = max(4, min(42, round(42 - .78 * (setup_skill - 60)))) if setup_skill is not None else 42
+
     counts = Counter(key for program in programs for key in PROGRAMS[program])
     eligible = [key for key in PARAMETER_ORDER if counts[key] == 0]
     selected = list(teammate_parameters)
@@ -41,7 +51,7 @@ def build_engineer_setup_ranges_v322(gp: Any, programs: Any = (), teammate_param
         count = counts[key]
         has_teammate = key in selected
         width = 30 if has_teammate else _information_width(count)
-        radius = max(2, int(round(width / 2)))
+        radius = max(2, min(engineer_error_radius, int(round(width / 2))))
         estimate = int(estimates[key])
         rows.append({
             "key": key, "label": PARAMETER_LABELS[key], "estimate": estimate,
@@ -52,7 +62,9 @@ def build_engineer_setup_ranges_v322(gp: Any, programs: Any = (), teammate_param
     finalized = len(programs) == 3 and len(selected) == 2
     return {
         "version": VERSION, "gp": gp,
-        "driver": driver if isinstance(driver, str) and driver else None,
+        "driver": driver if driver_profile else None,
+        "driver_setup_skill": setup_skill,
+        "engineer_error_radius_points": engineer_error_radius,
         "session_count": len(programs),
         "sessions": [{"session": i + 1, "program": p, "parameters": list(PROGRAMS[p])} for i, p in enumerate(programs)],
         "tested_parameter_count": sum(1 for key in PARAMETER_ORDER if counts[key] > 0),
