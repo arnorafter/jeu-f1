@@ -1,7 +1,7 @@
 {
   "version": "V312",
   "source_version": "V311",
-  "objective": "Decompose, without recalibrating, the current 18-pilot x 18-GP V2 diagnostic into trait, driver and circuit contributions.",
+  "objective": "Decompose the current 18-pilot x 18-GP V2 diagnostic without recalibration.",
   "input": {
     "driver_count": 18,
     "gp_count": 18,
@@ -9,7 +9,7 @@
     "coefficients_v2": {
       "FP": 0.001125,
       "FM": 0.000954,
-      "VR": 0.00005,
+      "VR": 5e-05,
       "VL": 0.002721,
       "AP": 0.002414,
       "AM": 0.001736
@@ -17,7 +17,7 @@
     "neutral_score": 75
   },
   "invariants": {
-    "event_probability": 1,
+    "event_probability": 1.0,
     "driver_affinity_applied": false,
     "extra_compensation_applied": false,
     "average_or_mean_objective_used": false,
@@ -26,22 +26,22 @@
   },
   "trait_summary": {
     "FP": {
-      "population_net_s": -7.0633125,
-      "population_absolute_s": 8.281125000000001,
+      "population_net_s": -7.063312499999999,
+      "population_absolute_s": 8.281125,
       "best_driver": {
         "driver": "Nigel Mansell",
-        "value_s": -1.2178125000000004
+        "value_s": -1.2178125
       },
       "worst_driver": {
         "driver": "Kimi Antonelli",
-        "value_s": 0.6089062500000002
+        "value_s": 0.60890625
       },
-      "range_s": 1.8267187500000006,
+      "range_s": 1.82671875,
       "range_is_additive": false
     },
     "FM": {
-      "population_net_s": -0.7398269999999993,
-      "population_absolute_s": 7.891487999999999,
+      "population_net_s": -0.7398270000000001,
+      "population_absolute_s": 7.891488000000001,
       "best_driver": {
         "driver": "Michael Schumacher",
         "value_s": -0.8631314999999999
@@ -55,7 +55,7 @@
     },
     "VR": {
       "population_net_s": -0.5529875,
-      "population_absolute_s": 0.7148374999999998,
+      "population_absolute_s": 0.7148375,
       "best_driver": {
         "driver": "Ayrton Senna",
         "value_s": -0.0944125
@@ -69,21 +69,21 @@
     },
     "VL": {
       "population_net_s": -5.129085,
-      "population_absolute_s": 13.809075000000005,
+      "population_absolute_s": 13.809075,
       "best_driver": {
         "driver": "Jenson Button",
-        "value_s": -2.761815
+        "value_s": -2.7618149999999995
       },
       "worst_driver": {
         "driver": "Kimi Antonelli",
         "value_s": 1.972725
       },
-      "range_s": 4.73454,
+      "range_s": 4.734539999999999,
       "range_is_additive": false
     },
     "AP": {
-      "population_net_s": -1.2842480000000003,
-      "population_absolute_s": 3.027156000000001,
+      "population_net_s": -1.2842479999999998,
+      "population_absolute_s": 3.0271559999999997,
       "best_driver": {
         "driver": "Nigel Mansell",
         "value_s": -0.45866
@@ -115,37 +115,37 @@
       "gp": "Abu Dhabi",
       "trait_contributions_s": {
         "FP": -0.424125,
-        "FM": -0.03148200000000001,
-        "VR": -0.027674999999999995,
+        "FM": -0.03148199999999999,
+        "VR": -0.027674999999999998,
         "VL": -0.247611,
         "AP": -0.050693999999999996,
         "AM": 0.47392800000000007
       },
-      "population_net_s": -0.30765899999999996
+      "population_net_s": -0.3076589999999999
     },
     {
       "gp": "Mexico",
       "trait_contributions_s": {
         "FP": -0.3915,
-        "FM": -0.05151599999999999,
+        "FM": -0.051516000000000006,
         "VR": -0.01845,
         "VL": -0.4067895,
         "AP": -0.10138799999999999,
         "AM": 0.203112
       },
-      "population_net_s": -0.7665315000000001
+      "population_net_s": -0.7665315
     },
     {
       "gp": "Canada",
       "trait_contributions_s": {
         "FP": -0.424125,
-        "FM": -0.037206,
+        "FM": -0.03720600000000001,
         "VR": -0.022549999999999997,
         "VL": -0.31835699999999995,
-        "AP": -0.016898000000000003,
+        "AP": -0.016898,
         "AM": 0.47392800000000007
       },
-      "population_net_s": -0.3452079999999999
+      "population_net_s": -0.34520799999999985
     },
     {
       "gp": "Brazil",
@@ -154,7 +154,7 @@
         "FM": -0.068688,
         "VR": -0.022549999999999997,
         "VL": -0.565968,
-        "AP": 0,
+        "AP": 0.0,
         "AM": 0.270816
       },
       "population_net_s": -0.680015
@@ -163,13 +163,13 @@
       "gp": "Australia",
       "trait_contributions_s": {
         "FP": -0.3915,
-        "FM": -0.020033999999999996,
+        "FM": -0.02003399999999999,
         "VR": -0.035875000000000004,
         "VL": -0.141492,
-        "AP": -0.06759200000000001,
+        "AP": -0.067592,
         "AM": 0.541632
       },
-      "population_net_s": -0.11486099999999999
+      "population_net_s": -0.11486100000000002
     },
     {
       "gp": "Silverstone",
@@ -177,23 +177,23 @@
         "FP": -0.2773125,
         "FM": -0.04149900000000001,
         "VR": -0.037925,
-        "VL": -0.1945515,
-        "AP": 0,
+        "VL": -0.19455150000000002,
+        "AP": 0.0,
         "AM": 0.50778
       },
-      "population_net_s": -0.04350799999999999
+      "population_net_s": -0.04350800000000003
     },
     {
       "gp": "Monza",
       "trait_contributions_s": {
-        "FP": -0.358875,
+        "FP": -0.35887500000000006,
         "FM": -0.028620000000000013,
         "VR": -0.022549999999999997,
         "VL": -0.106119,
-        "AP": -0.13518400000000003,
+        "AP": -0.135184,
         "AM": 0.47392800000000007
       },
-      "population_net_s": -0.17741999999999997
+      "population_net_s": -0.17742
     },
     {
       "gp": "Imola",
@@ -210,69 +210,69 @@
     {
       "gp": "Espagne",
       "trait_contributions_s": {
-        "FP": -0.358875,
-        "FM": -0.03148200000000001,
-        "VR": -0.033312499999999995,
-        "VL": -0.17686499999999997,
-        "AP": 0,
+        "FP": -0.35887500000000006,
+        "FM": -0.03148199999999999,
+        "VR": -0.03331250000000001,
+        "VL": -0.17686500000000002,
+        "AP": 0.0,
         "AM": 0.457002
       },
-      "population_net_s": -0.14353249999999995
+      "population_net_s": -0.14353250000000006
     },
     {
       "gp": "Autriche",
       "trait_contributions_s": {
-        "FP": -0.32625000000000004,
-        "FM": -0.03148200000000001,
-        "VR": -0.024087499999999998,
+        "FP": -0.32625,
+        "FM": -0.03148199999999999,
+        "VR": -0.0240875,
         "VL": -0.141492,
-        "AP": -0.06759200000000001,
+        "AP": -0.067592,
         "AM": 0.38929800000000003
       },
-      "population_net_s": -0.2016055
+      "population_net_s": -0.20160549999999994
     },
     {
       "gp": "Hockenheim",
       "trait_contributions_s": {
         "FP": -0.48937499999999995,
-        "FM": -0.037206,
+        "FM": -0.03720600000000001,
         "VR": -0.051250000000000004,
         "VL": -0.3714165,
-        "AP": -0.13518400000000003,
+        "AP": -0.135184,
         "AM": 0.9478560000000001
       },
-      "population_net_s": -0.13657549999999985
+      "population_net_s": -0.1365754999999998
     },
     {
       "gp": "Nürburgring",
       "trait_contributions_s": {
         "FP": -0.45675,
-        "FM": -0.03148200000000001,
+        "FM": -0.03148199999999999,
         "VR": -0.032799999999999996,
         "VL": -0.34488675,
-        "AP": 0,
+        "AP": 0.0,
         "AM": 0.914004
       },
-      "population_net_s": 0.04808525000000008
+      "population_net_s": 0.048085250000000045
     },
     {
       "gp": "Zandvoort",
       "trait_contributions_s": {
         "FP": -0.261,
-        "FM": -0.05151599999999999,
-        "VR": -0.030749999999999996,
+        "FM": -0.051516000000000006,
+        "VR": -0.030750000000000006,
         "VL": -0.282984,
-        "AP": -0.06759200000000001,
+        "AP": -0.067592,
         "AM": 0.37237200000000004
       },
-      "population_net_s": -0.3214699999999999
+      "population_net_s": -0.32147
     },
     {
       "gp": "Japon",
       "trait_contributions_s": {
         "FP": -0.34256250000000005,
-        "FM": -0.04006799999999999,
-        "VR": -0.04407499999999999,
+        "FM": -0.04006799999999998,
+        "VR": -0.044074999999999996,
         "VL": -0.15917849999999997,
         "AP": -0.10138799999999999,
         "AM": 0.270816
@@ -283,13 +283,13 @@
       "gp": "Belgique",
       "trait_contributions_s": {
         "FP": -0.424125,
-        "FM": -0.05151599999999999,
+        "FM": -0.051516000000000006,
         "VR": -0.034850000000000006,
         "VL": -0.424476,
-        "AP": -0.16898000000000002,
+        "AP": -0.16898,
         "AM": 0.626262
       },
-      "population_net_s": -0.47768500000000025
+      "population_net_s": -0.477685
     },
     {
       "gp": "Bahreïn",
@@ -298,7 +298,7 @@
         "FM": -0.045792,
         "VR": -0.023062500000000003,
         "VL": -0.30951375,
-        "AP": -0.13518400000000003,
+        "AP": -0.135184,
         "AM": 0.37237200000000004
       },
       "population_net_s": -0.6305552499999999
@@ -307,75 +307,75 @@
       "gp": "États-Unis",
       "trait_contributions_s": {
         "FP": -0.48937499999999995,
-        "FM": -0.05437800000000004,
+        "FM": -0.05437799999999996,
         "VR": -0.0312625,
         "VL": -0.36257324999999996,
-        "AP": -0.13518400000000003,
+        "AP": -0.135184,
         "AM": 0.270816
       },
-      "population_net_s": -0.80195675
+      "population_net_s": -0.8019567499999999
     },
     {
       "gp": "Chine",
       "trait_contributions_s": {
         "FP": -0.424125,
-        "FM": -0.05151599999999999,
+        "FM": -0.051516000000000006,
         "VR": -0.0287,
-        "VL": -0.35372999999999993,
-        "AP": 0,
+        "VL": -0.35373000000000004,
+        "AP": 0.0,
         "AM": 0.541632
       },
-      "population_net_s": -0.3164389999999998
+      "population_net_s": -0.316439
     }
   ],
   "driver_summary": [
     {
       "driver": "Jenson Button",
       "trait_contributions_s": {
-        "FP": 0,
+        "FP": 0.0,
         "FM": -0.6165225000000001,
         "VR": -0.0404625,
-        "VL": -2.761815,
+        "VL": -2.7618149999999995,
         "AP": 0.22933,
         "AM": -1.1327399999999999
       },
-      "cumulative_delta_s": -4.32221
+      "cumulative_delta_s": -4.322209999999999
     },
     {
       "driver": "Alain Prost",
       "trait_contributions_s": {
-        "FP": 0,
+        "FP": 0.0,
         "FM": -0.8631314999999999,
         "VR": -0.0404625,
         "VL": -1.183635,
         "AP": 0.137598,
         "AM": -1.1327399999999999
       },
-      "cumulative_delta_s": -3.0823709999999993
+      "cumulative_delta_s": -3.0823709999999997
     },
     {
       "driver": "Nelson Piquet",
       "trait_contributions_s": {
         "FP": -0.8524687499999999,
         "FM": -0.36991350000000006,
-        "VR": 0,
+        "VR": 0.0,
         "VL": -1.183635,
         "AP": 0.137598,
-        "AM": 0
+        "AM": 0.0
       },
-      "cumulative_delta_s": -2.2684192499999996
+      "cumulative_delta_s": -2.26841925
     },
     {
       "driver": "Mika Häkkinen",
       "trait_contributions_s": {
         "FP": -0.8524687499999999,
-        "FM": 0,
+        "FM": 0.0,
         "VR": -0.06743750000000001,
         "VL": -1.183635,
-        "AP": 0,
-        "AM": 0
+        "AP": 0.0,
+        "AM": 0.0
       },
-      "cumulative_delta_s": -2.10354125
+      "cumulative_delta_s": -2.1035412499999997
     },
     {
       "driver": "Michael Schumacher",
@@ -383,7 +383,7 @@
         "FP": -0.8524687499999999,
         "FM": -0.8631314999999999,
         "VR": 0.0404625,
-        "VL": -0.39454500000000003,
+        "VL": -0.394545,
         "AP": -0.045866,
         "AM": 0.6796439999999999
       },
@@ -392,22 +392,22 @@
     {
       "driver": "Lando Norris",
       "trait_contributions_s": {
-        "FP": 0,
-        "FM": 0,
+        "FP": 0.0,
+        "FM": 0.0,
         "VR": -0.0404625,
-        "VL": -0.39454500000000003,
+        "VL": -0.394545,
         "AP": -0.045866,
         "AM": -0.6796439999999999
       },
-      "cumulative_delta_s": -1.1605175
+      "cumulative_delta_s": -1.1605174999999999
     },
     {
       "driver": "Sebastian Vettel",
       "trait_contributions_s": {
-        "FP": 0,
-        "FM": 0,
-        "VR": 0,
-        "VL": 0,
+        "FP": 0.0,
+        "FM": 0.0,
+        "VR": 0.0,
+        "VL": 0.0,
         "AP": -0.137598,
         "AM": -0.6796439999999999
       },
@@ -417,69 +417,69 @@
       "driver": "Ayrton Senna",
       "trait_contributions_s": {
         "FP": -0.8524687499999999,
-        "FM": 0,
+        "FM": 0.0,
         "VR": -0.0944125,
         "VL": -1.972725,
-        "AP": 0,
+        "AP": 0.0,
         "AM": 2.2654799999999997
       },
-      "cumulative_delta_s": -0.6541262500000005
+      "cumulative_delta_s": -0.6541262500000002
     },
     {
       "driver": "Damon Hill",
       "trait_contributions_s": {
-        "FP": 0,
+        "FP": 0.0,
         "FM": -0.36991350000000006,
-        "VR": 0,
-        "VL": 0,
-        "AP": 0,
-        "AM": 0
+        "VR": 0.0,
+        "VL": 0.0,
+        "AP": 0.0,
+        "AM": 0.0
       },
       "cumulative_delta_s": -0.36991350000000006
     },
     {
       "driver": "Kimi Räikkönen",
       "trait_contributions_s": {
-        "FP": 0,
+        "FP": 0.0,
         "FM": -0.36991350000000006,
         "VR": -0.0944125,
-        "VL": 0.39454500000000003,
+        "VL": 0.394545,
         "AP": -0.137598,
-        "AM": 0
+        "AM": 0.0
       },
-      "cumulative_delta_s": -0.20737900000000004
+      "cumulative_delta_s": -0.2073790000000001
     },
     {
       "driver": "George Russell",
       "trait_contributions_s": {
-        "FP": 0,
-        "FM": 0,
+        "FP": 0.0,
+        "FM": 0.0,
         "VR": -0.0404625,
-        "VL": 0,
-        "AP": 0,
-        "AM": 0
+        "VL": 0.0,
+        "AP": 0.0,
+        "AM": 0.0
       },
       "cumulative_delta_s": -0.0404625
     },
     {
       "driver": "Fernando Alonso",
       "trait_contributions_s": {
-        "FP": 0,
+        "FP": 0.0,
         "FM": -0.36991350000000006,
         "VR": 0.0404625,
-        "VL": 0.39454500000000003,
+        "VL": 0.394545,
         "AP": 0.22933,
         "AM": 0.226548
       },
-      "cumulative_delta_s": 0.520972
+      "cumulative_delta_s": 0.5209719999999999
     },
     {
       "driver": "Lewis Hamilton",
       "trait_contributions_s": {
-        "FP": -0.3653437500000001,
+        "FP": -0.36534375,
         "FM": -0.36991350000000006,
         "VR": -0.0404625,
-        "VL": 0,
+        "VL": 0.0,
         "AP": 0.137598,
         "AM": 1.3592879999999998
       },
@@ -488,26 +488,26 @@
     {
       "driver": "Juan Pablo Montoya",
       "trait_contributions_s": {
-        "FP": -1.2178125000000004,
+        "FP": -1.2178125,
         "FM": 1.2330450000000002,
-        "VR": 0,
-        "VL": 0,
+        "VR": 0.0,
+        "VL": 0.0,
         "AP": -0.45866,
-        "AM": 1.5858360000000002
+        "AM": 1.5858359999999998
       },
       "cumulative_delta_s": 1.1424085
     },
     {
       "driver": "Max Verstappen",
       "trait_contributions_s": {
-        "FP": -0.6089062500000002,
+        "FP": -0.60890625,
         "FM": -0.12330449999999998,
         "VR": -0.06743750000000001,
-        "VL": -0.39454500000000003,
+        "VL": -0.394545,
         "AP": -0.22933,
         "AM": 2.7185759999999997
       },
-      "cumulative_delta_s": 1.2950527499999995
+      "cumulative_delta_s": 1.2950527499999998
     },
     {
       "driver": "Charles Leclerc",
@@ -515,30 +515,30 @@
         "FP": -0.8524687499999999,
         "FM": 0.8631314999999999,
         "VR": -0.06743750000000001,
-        "VL": 0.39454500000000003,
+        "VL": 0.394545,
         "AP": -0.32106199999999996,
         "AM": 1.3592879999999998
       },
-      "cumulative_delta_s": 1.37599625
+      "cumulative_delta_s": 1.3759962499999998
     },
     {
       "driver": "Nigel Mansell",
       "trait_contributions_s": {
-        "FP": -1.2178125000000004,
+        "FP": -1.2178125,
         "FM": 0.8631314999999999,
         "VR": -0.0404625,
         "VL": 1.183635,
         "AP": -0.45866,
         "AM": 1.812384
       },
-      "cumulative_delta_s": 2.1422154999999994
+      "cumulative_delta_s": 2.1422155
     },
     {
       "driver": "Kimi Antonelli",
       "trait_contributions_s": {
-        "FP": 0.6089062500000002,
+        "FP": 0.60890625,
         "FM": 0.6165225000000001,
-        "VR": 0,
+        "VR": 0.0,
         "VL": 1.972725,
         "AP": -0.32106199999999996,
         "AM": 0.453096
@@ -546,8 +546,8 @@
       "cumulative_delta_s": 3.3301877500000003
     }
   ],
-  "total_matrix_delta_s": -5.934088000000001,
-  "cumulative_spread_s": 7.65239775,
+  "total_matrix_delta_s": -5.934087999999999,
+  "cumulative_spread_s": 7.6523977499999996,
   "best_driver": "Jenson Button",
   "worst_driver": "Kimi Antonelli",
   "diagnostic_only": true,
