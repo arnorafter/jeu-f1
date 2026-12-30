@@ -5371,3 +5371,13 @@ Workflows déclenchés sur ce commit : V322 run [52818535927](https://github.com
 Compléter la contribution chronométrique individuelle du pilote au calcul de performance, sans toucher aux pondérations validées (voiture 10 %, réglages 45 %, pilote 45 %), puis construire un test de bout en bout comparant des choix de réglages distincts sur une même voiture/GP et démontrant que seul le malus validé modifie le chrono. Le test des valeurs réelles sera effectué directement dans les courses par le joueur.
 
 Aucune règle sportive, aucun coefficient gelé, aucune qualification Q1/Q2, aucun calendrier ni aucune donnée historique n'ont été modifiés. Q3 reste exclue. Aucune fusion, aucun déploiement, aucune dépense.
+
+
+### Correctif de cohérence API/UI — 30 décembre 2026, 19hxx
+
+- Le run V235 `52818536019` a échoué sur un test d'écran qui exigeait l'ancien message « ne sont pas encore appliqués ». Le code de course V253 était déjà raccordé ; c'était le test et la formulation historique qui étaient obsolètes.
+- Correction du texte de l'écran V113, de la valeur `usage_policy` de l'API V111 et de l'assertion du test V235. Le contrat précise désormais que les recommandations initiales restent provisoires, tandis que les valeurs de course choisies par le joueur sont appliquées via V253.
+- Commits : `73a9d3a684fdc154d69a6f69ea9a1f26ffb142d4` (écran), `5af8d03fac297e244b00219fe90acb8c623660d1` (API), `752b2945783371808b5fa2b514970391fe65b71f` (test).
+- Le correctif du test est poussé sur la branche PR #185 ; les nouveaux contrôles V235/V322 doivent encore être observés sur le HEAD final avant validation.
+- Avancement de pilotage maintenu à **82 %**. Le delta +1 pt de la livraison des 54 fiches est conservé ; le correctif de cohérence ne crée pas un point supplémentaire.
+- Prochaine tâche : contribution chronométrique individuelle du pilote, en conservant les pondérations validées voiture 10 % / réglages 45 % / pilote 45 %. Ne jamais introduire Q3 ; qualifications Q1/Q2 uniquement.
