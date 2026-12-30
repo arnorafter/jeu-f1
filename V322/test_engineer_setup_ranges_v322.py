@@ -107,6 +107,9 @@ class EngineerSetupRangesV322Tests(unittest.TestCase):
         self.assertIn("range_max", html)
         self.assertIn("choisi automatiquement", html)
         self.assertIn('driver:document.getElementById("playerSetupDriver").value||null', html)
+        self.assertIn("syncPlayerGpFromRecommendations", html)
+        self.assertIn("syncRecommendationsFromPlayerGp", html)
+        self.assertIn('playerGpSelect.dispatchEvent(new Event("change"))', html)
 
     def test_api_rejects_invalid_payload(self):
         req = Request(self.base + "/api/new-game/engineer-ranges", data=json.dumps({"schema_version":1,"gp":"Monaco","programs":[],"teammate_parameters":[]}).encode(), headers={"Content-Type":"application/json"})
