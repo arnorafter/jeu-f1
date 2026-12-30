@@ -110,6 +110,9 @@ class EngineerSetupRangesV322Tests(unittest.TestCase):
         self.assertIn("syncPlayerGpFromRecommendations", html)
         self.assertIn("syncRecommendationsFromPlayerGp", html)
         self.assertIn('playerGpSelect.dispatchEvent(new Event("change"))', html)
+        self.assertIn("return !!bounds&&raw!==undefined", html)
+        self.assertIn("Terminer EL1–EL3 et les deux retours ingénieur", html)
+        self.assertIn("(!bounds?'disabled':'')", html)
 
     def test_api_rejects_invalid_payload(self):
         req = Request(self.base + "/api/new-game/engineer-ranges", data=json.dumps({"schema_version":1,"gp":"Monaco","programs":[],"teammate_parameters":[]}).encode(), headers={"Content-Type":"application/json"})
