@@ -5319,3 +5319,19 @@ Les sept contrôles de cette branche sont maintenant verts : V86, V235, V236, V2
 - Correction limitée au nom du champ dans `V216/test_f1_formation_race_orchestration_v216.py`. Aucun changement du moteur, de la fréquence de calcul, des pneus, du carburant ou des règles.
 - Commit correctif : `64feb5b485f474e739886d3135b7328f131e6d1b`. La CI de ce nouveau HEAD doit encore confirmer le correctif ; aucun succès n'est présumé.
 - Avancement global : **81 % · +0 pt**. PR #183 reste ouverte/non fusionnée. Aucun déploiement, aucune simulation utilisateur et aucune dépense.
+
+
+## Correction du statut de raccord des réglages — 30 décembre 2026
+
+- Vérification du chemin réel : l'interface V113 conserve les huit valeurs explicites des trois pilotes de l'équipe pour les 18 GP (54 fiches). V119 délègue à V257 lorsque `player_setups_by_gp` est fourni ; V257 complète les 15 pilotes adverses via V254, puis appelle V253 pour calculer et attacher les malus RACE aux 18 voitures avant le moteur V103/V91.
+- La calibration moteur V251 est présente et contient 216 enregistrements approuvés ; les snapshots V248/V249/V250 sont lus par V244. Aucun optimum n'est exposé à l'interface ni aux IA.
+- Défaut réel corrigé dans V246 : son statut déclarait encore `V253_AVAILABLE_NOT_BOUND_TO_V119` et affirmait que le malus n'était jamais appliqué, ce qui contredisait le raccord effectif V119 → V257 → V253. Le statut indique maintenant la capacité réellement raccordée et ne déclare le malus appliqué que lorsque la réponse V119 confirme la préparation des 18 pilotes.
+- Tests V246 renforcés pour distinguer une réponse d'essais libres (raccord disponible, mais non appliqué à cette réponse) d'une validation V119 ayant effectivement préparé les réglages des 18 pilotes.
+- Commits : `4b092a00d85f4ea7682f575c9246c3f5a35aba02` (correction), `f76492a3a29d5b902ac1133d6d743355021fa664` (tests).
+- La tâche réglages reste en développement dans V302 : les essais libres produisent des indications, mais leur résultat n'est pas automatiquement transformé en valeurs choisies dans les 54 fiches. Cette limite est distincte du raccord de calcul des malus en course, désormais confirmé dans le chemin V119.
+- Validation CI des commits de correction à contrôler ; aucun succès n'est présumé. Avancement global conservé à **81 % · +0 pt** : correction d'un statut logiciel erroné, sans clôture de la tâche métier complète.
+- Aucun changement de règle sportive, aucun coefficient ajouté, aucune simulation lancée, aucune fusion, aucun déploiement, aucun paiement ni dépense. Q1/Q2 uniquement ; aucune Q3.
+
+| Date | Cumul de référence | Delta | Chantier / preuve |
+|---|---:|---:|---|
+| 30/12/2026 — correction V246 | 81 % | +0 pt | Statut V253/V257/V119 corrigé ; commits `4b092a00`, `f76492a3` ; CI à confirmer |
