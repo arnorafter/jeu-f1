@@ -5343,3 +5343,31 @@ Les sept contrôles de cette branche sont maintenant verts : V86, V235, V236, V2
 - La documentation distingue maintenant la saisie manuelle des réglages, les indications d'essais libres V236 (non injectées automatiquement dans les champs) et l'application effective des malus RACE après validation des 18 pilotes.
 - Commit documentaire : `ddcaf09f279527687cd5334de8afeda974c4de9b`.
 - Les workflows déclenchés par le commit de code `e609d0257c30de10203505f9ae179a898649ebc7` : V235 et V294 terminés avec succès ; V86, V236, V284, V290 et V295/V296 encore en cours au dernier contrôle. Le commit documentaire ultérieur n'a pas modifié le code.
+
+
+## Relevé de progression — 30 décembre 2026, 19h00 (Europe/Paris)
+
+**Avancement global de pilotage : 82 %** · **référence précédente : 81 %** · **delta reconnu : +1 point**.
+
+Cette progression reconnaît la livraison fonctionnelle du parcours de réglages :
+- 54 fiches pilote/GP prises en charge (3 pilotes × 18 GP).
+- 432 valeurs humaines contrôlées (8 paramètres par fiche).
+- Huit plages d'ingénieur finalisées par fiche ; les valeurs restent saisies manuellement par le joueur et doivent appartenir aux plages.
+- Raccord V113 → V119 → V257 → V253 : le malus RACE est calculé et appliqué aux chronos de course des 18 pilotes après validation des choix.
+- Les tests V253/V257/V119 et le workflow V322 ont réussi sur le HEAD précédent `75d177d991e6b49f3c2eb4d7dbc01f12ee008087`. Le nouveau correctif d'interface ci-dessous a ses workflows en cours ; ne pas le déclarer validé avant leur conclusion.
+
+### Travail lancé dans cette exécution — clarification de l'interface
+Le texte de V113 présentait encore les réglages comme non intégrés aux performances, alors que le chemin V253 les applique déjà en course. Quatre passages ont été corrigés pour distinguer :
+- les chronos de référence par portions (qui ne comprennent pas le malus RACE) ;
+- le potentiel voiture moteur/châssis ;
+- le malus RACE réellement appliqué par V253 ;
+- la contribution chronométrique individuelle du pilote, qui reste à intégrer.
+
+Commit : `73a9d3a684fdc154d69a6f69ea9a1f26ffb142d4`.
+PR : [#185](https://github.com/arnorafter/jeu-f1/pull/185), toujours ouverte en brouillon, non fusionnée et non déployée.
+Workflows déclenchés sur ce commit : V322 run [52818535927](https://github.com/arnorafter/jeu-f1/actions/runs/52818535927) et V235 run [52818536019](https://github.com/arnorafter/jeu-f1/actions/runs/52818536019), en cours au moment de ce relevé.
+
+### Prochaine tâche
+Compléter la contribution chronométrique individuelle du pilote au calcul de performance, sans toucher aux pondérations validées (voiture 10 %, réglages 45 %, pilote 45 %), puis construire un test de bout en bout comparant des choix de réglages distincts sur une même voiture/GP et démontrant que seul le malus validé modifie le chrono. Le test des valeurs réelles sera effectué directement dans les courses par le joueur.
+
+Aucune règle sportive, aucun coefficient gelé, aucune qualification Q1/Q2, aucun calendrier ni aucune donnée historique n'ont été modifiés. Q3 reste exclue. Aucune fusion, aucun déploiement, aucune dépense.
