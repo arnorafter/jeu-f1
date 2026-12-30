@@ -5564,3 +5564,13 @@ Aucune pondération globale n'est requise ni appliquée dans les contributions e
 - La dernière étape CI échouait uniquement parce que pytest n'est pas installé dans ce workflow. Cette étape paramétrée était redondante : les mêmes cinq barèmes, la somme des trois tiers, le tour de formation et les valeurs invalides sont déjà couverts par les tests unittest V91/V316.
 - Suppression du test pytest redondant et de son étape CI ; le workflow reste sans installation de dépendance supplémentaire.
 - Nouvelle CI attendue pour valider l'ensemble du workflow.
+
+
+### V326 — validation finale des régressions — 30 décembre 2026
+
+- GitHub Actions V322 run 52854105337 : **success** sur le commit testé cb97c5a32877f06225ad9ca377a4c4ad372c585c.
+- Étapes toutes vertes : suite V322 engineer/API ; 10 tests V316 (matrice 324 associations et garde-fous) ; 3 tests unitaires V91 (cinq niveaux, somme des trois tiers, tour de formation et valeurs invalides) ; 3 tests d'intégration V101 ; vérification syntaxique JavaScript de l'écran.
+- Les anciens champs et fonctions de calcul par distance ont été retirés des moteurs actifs V316, V91 et V101. La matrice V18 conserve exactement ses 324 associations ; son format tableau indexé par l'ordre officiel des 18 GP est normalisé sans modifier les données.
+- Les tests actuels ne contiennent plus de conversion liée à une longueur de circuit. Les noms de fichiers de test historiques ambigus ont été supprimés/remplacés par des noms centrés sur les tiers.
+- PR #187 mise à jour ; elle reste ouverte en brouillon, sans fusion vers main. Le commit testé est le commit de code ; les commits ultérieurs ne changent que le suivi documentaire.
+- Aucun déploiement, aucune dépense, aucune activation de facturation et aucun moyen de paiement ajouté.
