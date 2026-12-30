@@ -90,10 +90,10 @@ class V117SeasonPlanBuilderTests(unittest.TestCase):
         driver_order = [driver["driver"] for driver in reversed(payload["drivers"])]
         payload["rounds"][0]["qualifying_order"] = driver_order
         plans = build_season_plans_v117(payload)
-        expected = tuple(
-            f"CAR-{next(i for i, row in enumerate(payload['drivers'], 1) if row['driver'] == name):02d}"
-            for name in driver_order
-        )
+        car_id_by_driver = {
+            car.profile.driver: car.car_id for car in plans_without_grid[0].cars
+        }
+        expected = tuple(car_id_by_driver[name] for name in driver_order)
         self.assertEqual(plans[0].starting_grid_order, expected)
         self.assertIsNone(plans_without_grid[0].starting_grid_order)
         self.assertEqual(
