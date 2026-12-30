@@ -15,19 +15,19 @@ class ReadinessPaceAuditV302Tests(unittest.TestCase):
         self.assertIn("No approved", report["driver_pace_reason"])
 
     def test_rejects_missing_or_reordered_grand_prix_chronos(self):
-        invalid = dict.fromkeys(OFFICIAL_GPS[:-1], 90.0)
-        with patch("V302.readiness_pace_audit_v302.build_circuit_base_chrono_by_gp_v275", return_value=invalid):
+        missing = {gp: 90.0 for gp in OFFICIAL_GPS[:-1]}
+        with patch("V302.readiness_pace_audit_v302.build_circuit_base_chrono_by_gp_v275", return_value=missing):
             with self.assertRaisesRegex(ValueError, "exactly 18"):
                 audit_neutral_base_chronos_v302()
 
-        reordered = dict(reversed(list(dict.fromkeys((gp, 90.0) for gp in OFFICIAL_GPS).items())))
+        reordered = dict(reversed([(gp, 90.0) for gp in OFFICIAL_GPS]))
         with patch("V302.readiness_pace_audit_v302.build_circuit_base_chrono_by_gp_v275", return_value=reordered):
             with self.assertRaisesRegex(ValueError, "official Grand Prix order"):
                 audit_neutral_base_chronos_v302()
 
     def test_rejects_non_numeric_boolean_and_non_positive_chronos(self):
         for bad_value in (True, "90.0", 0, -1):
-            values = dict.fromkeys(OFFICIAL_GPS, 90.0)
+            values = {gp: 90.0 for gp in OFFICIAL_GPS}
             values[OFFICIAL_GPS[0]] = bad_value
             with self.subTest(value=bad_value):
                 with patch("V302.readiness_pace_audit_v302.build_circuit_base_chrono_by_gp_v275", return_value=values):
