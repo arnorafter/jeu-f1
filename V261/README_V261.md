@@ -85,3 +85,10 @@ Après V92/V120, V261 applique automatiquement V316 à chacune des 18 voitures, 
 Le delta par tour est ajouté directement au temps de base : très favorable −0,30 s ; favorable −0,15 s ; neutre 0 s ; peu apprécié +0,15 s ; très défavorable +0,30 s. Le rapport V316 est publié au lancement et dans les snapshots de course. Cette contribution est distincte de la chronométrie pilote V314 ; elle ne change aucun coefficient V304 et n'introduit aucune pondération globale.
 
 Tests : matrice 324 couples, barème signé, application sur 18 voitures sans mutation de l'entrée et intégration V261 avant V101.
+
+
+## V257 — prise en compte des fiches de réglages dans le lancement live
+
+Dès que le payload contient `player_setups_by_gp`, V261 emprunte désormais le parcours V257 même si le commutateur IA adverse n'est pas activé. V257 vérifie les 54 fiches humaines, leurs 432 valeurs manuelles et les plages ingénieur finalisées, complète les 15 adversaires selon leurs propres décisions, puis V253 attache le malus RACE aux 18 voitures. Aucun des huit réglages du joueur n'est rempli automatiquement. Le résumé V257 est retourné au lancement de la course.
+
+Sans fiches humaines, le parcours V117 direct reste inchangé. Le mode IA explicite continue également d'utiliser V257.
