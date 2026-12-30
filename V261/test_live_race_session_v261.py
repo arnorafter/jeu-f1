@@ -109,7 +109,11 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
         for car in prepared_cars:
             gain = calculate_team_gp_car_potential_v120(car.profile.team, gp)["car_gain_s_per_lap"]
             affinity_code = load_affinity_matrix_v316()[car.profile.driver][gp]
-            self.assertAlmostEqual(car.base_lap_time_s, neutral - gain + BARÈME[affinity_code], places=9)
+            self.assertAlmostEqual(car.base_lap_time_s, neutral - gain, places=9)
+            self.assertAlmostEqual(
+                car.circuit_affinity_delta_s_per_meter * car.circuit_affinity_lap_length_m,
+                BARÈME[affinity_code], places=9,
+            )
 
 
     def test_circuit_affinity_is_applied_automatically_once_before_v101(self):
@@ -342,7 +346,11 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
             affinity_code = load_affinity_matrix_v316()[car.profile.driver]["Hockenheim"]
             from V316.pilot_circuit_affinity_v316 import BARÈME
             self.assertAlmostEqual(
-                car.base_lap_time_s, base_by_driver[car.profile.driver] + BARÈME[affinity_code] + delta, places=12
+                car.base_lap_time_s, base_by_driver[car.profile.driver] + delta, places=12
+            )
+            self.assertAlmostEqual(
+                car.circuit_affinity_delta_s_per_meter * car.circuit_affinity_lap_length_m,
+                BARÈME[affinity_code], places=12,
             )
         self.assertEqual(state["status"], "completed")
 
