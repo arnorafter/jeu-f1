@@ -218,6 +218,18 @@ class F1Handler(SimpleHTTPRequestHandler):
                     result["opponent_ai_difficulty"] = difficulty_report
                 from V246.practice_race_setup_bridge_v246 import attach_practice_race_setup_status_v246
                 result = attach_practice_race_setup_status_v246(result)
+            elif path == "/api/new-game/engineer-ranges":
+                if not isinstance(payload, dict) or payload.get("schema_version") != 1:
+                    raise ValueError("Unsupported engineer setup ranges schema")
+                from V322.engineer_setup_ranges_v322 import build_engineer_setup_ranges_v322
+                result = build_engineer_setup_ranges_v322(
+                    payload.get("gp"),
+                    payload.get("programs", []),
+                    payload.get("teammate_parameters", []),
+                    payload.get("driver"),
+                )
+                from V246.practice_race_setup_bridge_v246 import attach_practice_race_setup_status_v246
+                result = attach_practice_race_setup_status_v246(result)
             elif path == "/api/new-game/free-practice/plan":
                 if not isinstance(payload, dict) or payload.get("schema_version") != 1:
                     raise ValueError("Unsupported free-practice plan schema")
