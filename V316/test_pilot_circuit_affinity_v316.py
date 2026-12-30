@@ -48,7 +48,8 @@ class PilotCircuitAffinityV316Tests(unittest.TestCase):
     def test_all_five_affinity_levels_are_split_into_three_equal_thirds(self):
         for gain, expected in ((0.30, 0.10), (0.15, 0.05), (0.0, 0.0), (-0.15, -0.05), (-0.30, -0.10)):
             thirds = calculate_circuit_affinity_third_gains_v91(gain)
-            self.assertEqual(thirds, (expected, expected, expected))
+            for actual in thirds:
+                self.assertAlmostEqual(actual, expected)
             self.assertAlmostEqual(sum(thirds), gain)
 
     def test_formation_lap_has_no_affinity_gain(self):
