@@ -76,3 +76,12 @@ Limites constatées :
 - Aucun raccordement de contribution d'affinité pilote-circuit n'est présent dans la séquence V261/V92/V314 contrôlée. V311 indique explicitement que l'affinité n'y est pas appliquée.
 
 Ces éléments doivent rester distingués : le calcul d'une contribution, son activation dans le moteur, et la preuve de ses données d'entrée sont trois états différents. Aucun effet n'est activé implicitement par cet addendum.
+
+
+## V316 — affinité pilote-circuit raccordée au moteur live
+
+Après V92/V120, V261 applique automatiquement V316 à chacune des 18 voitures, avant le classement de départ et avant V101. La matrice issue des 324 associations validées du classeur V18 est contrôlée au chargement ; les alias calendrier Mexique→Mexico, Brésil→Brazil et Australie→Australia sont explicites, et l'ancien libellé « Défavorable » est normalisé en « Peu apprécié ».
+
+Le delta par tour est ajouté directement au temps de base : très favorable −0,30 s ; favorable −0,15 s ; neutre 0 s ; peu apprécié +0,15 s ; très défavorable +0,30 s. Le rapport V316 est publié au lancement et dans les snapshots de course. Cette contribution est distincte de la chronométrie pilote V314 ; elle ne change aucun coefficient V304 et n'introduit aucune pondération globale.
+
+Tests : matrice 324 couples, barème signé, application sur 18 voitures sans mutation de l'entrée et intégration V261 avant V101.
