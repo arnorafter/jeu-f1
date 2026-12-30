@@ -33,10 +33,11 @@ def run_planned_safety_car_race_v102(
     cars: tuple[RaceCarV91, ...],
     config: RaceConfigV91,
     plan: SafetyCarPlanV98 | None,
+    starting_grid_order: tuple[str, ...] | None = None,
 ) -> PlannedRaceResultV102:
     """Run V101 with the caller-approved V98 plan evaluated live per lap."""
     if plan is None:
-        race = simulate_event_driven_race_v101(cars, config)
+        race = simulate_event_driven_race_v101(cars, config, starting_grid_order=starting_grid_order)
         return PlannedRaceResultV102(
             race, (),
             "V102: no V98 plan supplied; V101's existing static/no-event behavior is preserved.",
@@ -57,7 +58,7 @@ def run_planned_safety_car_race_v102(
             transitions.append(SafetyCarTransitionV102(lap, actions[lap], active))
         return active
 
-    race = simulate_event_driven_race_v101(cars, config, event_source)
+    race = simulate_event_driven_race_v101(cars, config, event_source, starting_grid_order=starting_grid_order)
     return PlannedRaceResultV102(
         race, tuple(transitions),
         "V102: V98 plan drives V101 at each lap boundary. Safety Car state reaches "
