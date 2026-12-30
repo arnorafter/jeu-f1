@@ -5335,3 +5335,11 @@ Les sept contrôles de cette branche sont maintenant verts : V86, V235, V236, V2
 | Date | Cumul de référence | Delta | Chantier / preuve |
 |---|---:|---:|---|
 | 30/12/2026 — correction V246 | 81 % | +0 pt | Statut V253/V257/V119 corrigé ; commits `4b092a00`, `f76492a3` ; CI à confirmer |
+
+
+### Précision documentaire — raccord V253/V257/V119 — 30 décembre 2026
+
+- Le README V253 a été corrigé : il indiquait encore que le contrat HTTP/UI devait être raccordé, alors que V113 fournit les 54 fiches explicites et que V119 délègue à V257, lequel appelle V253.
+- La documentation distingue maintenant la saisie manuelle des réglages, les indications d'essais libres V236 (non injectées automatiquement dans les champs) et l'application effective des malus RACE après validation des 18 pilotes.
+- Commit documentaire : `ddcaf09f279527687cd5334de8afeda974c4de9b`.
+- Les workflows déclenchés par le commit de code `e609d0257c30de10203505f9ae179a898649ebc7` : V235 et V294 terminés avec succès ; V86, V236, V284, V290 et V295/V296 encore en cours au dernier contrôle. Le commit documentaire ultérieur n'a pas modifié le code.
