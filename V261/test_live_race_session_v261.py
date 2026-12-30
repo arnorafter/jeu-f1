@@ -124,7 +124,7 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
         def capture_engine(cars, config, *, lap_control_source=None):
             received.extend(cars)
             return SimpleNamespace(final_standings=[])
-        with patch("V261.live_race_session_v261.prepare_grid_v92", side_effect=capture_grid), \\
+        with patch("V261.live_race_session_v261.prepare_grid_v92", side_effect=capture_grid), \
              patch("V261.live_race_session_v261.simulate_event_driven_race_v101", side_effect=capture_engine):
             started = start_live_race_v261(payload, "Mexico", driver, tick_seconds=0.1)
             finished = self.wait_for_finish(started["session_id"])
