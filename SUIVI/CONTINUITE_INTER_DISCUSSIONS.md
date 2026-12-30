@@ -2142,3 +2142,11 @@ Les deux causes sont corrigées sur la tête de branche. Aucun run de validation
 - Tests V320 couvrent la présence exacte des 18 GP, la positivité, les sources et l'exclusion du temps d'immobilisation. Test V264 adapté pour vérifier les 18 valeurs.
 - Aucun paramètre sportif gelé, aucun circuit, aucun pilote, aucun barème et aucune règle Q1/Q2 ne sont modifiés. PR #184 reste brouillon ; aucun merge, déploiement ou achat.
 - CI V86 à surveiller après le push complet ; aucun succès n'est annoncé avant son résultat.
+
+
+### V320 — correction des attentes V111 après résolution pit lane — 30 décembre 2026
+
+- CI sur la tête V320 `3d293d05` : V86 échouait avec 655 tests réussis, 1 ignoré et 60 sous-tests réussis ; V295/V296 échouait avec 123 tests réussis et 26 sous-tests réussis. Les deux échecs avaient la même cause : le test HTTP historique V111 attendait encore 18 champs non résolus alors que V320 les avait ramenés à 0.
+- Correction du test `V111/test_f1_web_service_v111.py` : attente de 0 occurrence non résolue et vérification des 18 occurrences `launcher_calculation` pour la pit lane.
+- README V111 actualisé : les 18 pertes pit lane sont calculées par V320 ; le manifeste à 0 non résolu ne signifie pas que le verrou global V118 est ouvert ni que le jeu est prêt à démarrer.
+- Aucun code moteur sportif, donnée gelée, règle Q1/Q2 ou paramètre de course modifié. Commit test `08d10df5`, documentation `70e0c88d`. Nouvelle CI à contrôler avant clôture. PR #184 reste brouillon, aucun merge, aucun déploiement, aucune dépense.
