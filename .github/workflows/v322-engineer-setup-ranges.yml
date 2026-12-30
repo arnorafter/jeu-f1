@@ -3,6 +3,11 @@ on:
   push:
     paths:
       - "V322/**"
+      - "V304/**"
+      - "V310/**"
+      - "V311/**"
+      - "V312/**"
+      - "V314/**"
       - "V111/f1_web_service_v111.py"
       - "V113/new_game.html"
       - "V257/**"
@@ -53,6 +58,7 @@ jobs:
           PYTHONPATH=runtime:V51:V91:V92:V93:V94:V95:V96:V97:V111:V114:V115:V116:V117:V118:V119:V120:V123:V87:V88:V89:V98:V101:V102:V103:V104:V109:V110:V117:V119:V130:V132:V215:V229:V236:V237:V242:V244:V246:V248:V249:V250:V251:V253:V254:V257:V272:V282:V273:V275:V292:V293:V320:V322 python -m unittest V253.test_live_season_setup_penalty_v253 -v
           PYTHONPATH=runtime:V51:V91:V92:V93:V94:V95:V96:V97:V111:V114:V115:V116:V117:V118:V119:V120:V123:V87:V88:V89:V98:V101:V102:V103:V104:V109:V110:V117:V119:V130:V132:V215:V229:V236:V237:V242:V244:V246:V248:V249:V250:V251:V253:V254:V257:V272:V282:V273:V275:V292:V293:V320:V322 python -m unittest V119.test_f1_season_launcher_v119 -v
           PYTHONPATH=runtime:V51:V91:V92:V93:V94:V95:V96:V97:V111:V114:V115:V116:V117:V118:V119:V120:V123:V87:V88:V89:V98:V101:V102:V103:V104:V109:V110:V117:V119:V130:V132:V215:V229:V236:V237:V242:V244:V246:V248:V249:V250:V251:V253:V254:V257:V272:V282:V273:V275:V292:V293:V302:V320:V322 python -m unittest V302.test_readiness_overlay_v302 -v
+          PYTHONPATH=runtime:V51:V91:V92:V93:V94:V95:V96:V97:V111:V114:V115:V116:V117:V118:V119:V120:V123:V130:V132:V171:V215:V229:V272:V282:V292:V293:V302:V303:V304:V310:V311:V312:V314:V320 python -m unittest V304.test_driver_chronometric_v2_v304 V311.test_pilot_circuit_chrono_matrix_v311 V312.test_pilot_contribution_audit_v312 V314.test_driver_chronometry_live_bridge_v314 -v
 
       - name: Check embedded game-screen JavaScript syntax
         run: |
