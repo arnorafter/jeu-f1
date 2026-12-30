@@ -1,6 +1,7 @@
-"""V322 — real numeric engineer recommendation intervals for eight setup controls."""
+""""V322 — real numeric engineer recommendation intervals for eight setup controls."""
 from __future__ import annotations
 from collections import Counter
+import math
 from typing import Any
 from V114.f1_new_game_setup_v114 import OFFICIAL_GPS, load_official_roster_v114
 from V115.f1_simplified_circuit_geometry_v115 import load_simplified_circuit_geometry_v115
@@ -48,6 +49,14 @@ def build_engineer_setup_ranges_v322(gp: Any, programs: Any = (), teammate_param
     if geometry is None:
         raise ValueError(f"V322 geometry unavailable for official Grand Prix {gp}")
     estimates = _geometry_baseline(geometry)
+    if not isinstance(estimates, dict) or set(estimates) != set(PARAMETER_ORDER):
+        raise ValueError("V322 engineer geometry estimate must contain exactly the eight setup controls")
+    for key in PARAMETER_ORDER:
+        value = estimates[key]
+        if (isinstance(value, bool) or not isinstance(value, (int, float))
+                or not math.isfinite(value) or not 0 <= value <= 100):
+            raise ValueError(f"V322 engineer geometry estimate for {key} must be finite and within 0..100")
+
     rows = []
     for key in PARAMETER_ORDER:
         count = counts[key]
