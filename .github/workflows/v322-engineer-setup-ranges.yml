@@ -5,6 +5,8 @@ on:
       - "V322/**"
       - "V111/f1_web_service_v111.py"
       - "V113/new_game.html"
+      - "V257/**"
+      - "V253/**"
       - ".github/workflows/v322-engineer-setup-ranges.yml"
   pull_request:
     paths:
@@ -41,6 +43,8 @@ jobs:
       - name: Run V322 engineer range and API regression tests
         run: |
           PYTHONPATH=runtime:V51:V91:V92:V93:V94:V95:V96:V97:V111:V114:V115:V117:V119:V120:V123:V87:V88:V89:V98:V101:V102:V103:V104:V109:V110:V117:V119:V130:V132:V215:V229:V236:V254:V272:V282:V273:V275:V292:V293:V320:V322 python -m unittest V322.test_engineer_setup_ranges_v322 -v
+          PYTHONPATH=runtime:V51:V91:V92:V93:V94:V95:V96:V97:V111:V114:V115:V117:V119:V120:V123:V87:V88:V89:V98:V101:V102:V103:V104:V109:V110:V117:V119:V130:V132:V215:V229:V236:V237:V242:V244:V246:V248:V249:V250:V251:V253:V254:V257:V272:V282:V273:V275:V292:V293:V320:V322 python -m unittest V257.test_opponent_ai_season_binding_v257 -v
+          PYTHONPATH=runtime:V51:V91:V92:V93:V94:V95:V96:V97:V111:V114:V115:V117:V119:V120:V123:V87:V88:V89:V98:V101:V102:V103:V104:V109:V110:V117:V119:V130:V132:V215:V229:V236:V237:V242:V244:V246:V248:V249:V250:V251:V253:V254:V257:V272:V282:V273:V275:V292:V293:V320:V322 python -m unittest V253.test_live_season_setup_penalty_v253 -v
 
       - name: Check embedded game-screen JavaScript syntax
         run: |
