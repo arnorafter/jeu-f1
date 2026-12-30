@@ -1,4 +1,5 @@
 import unittest
+from copy import deepcopy
 from dataclasses import dataclass
 from types import SimpleNamespace
 
@@ -53,6 +54,26 @@ class PilotCircuitAffinityV316Tests(unittest.TestCase):
         self.assertAlmostEqual(calculate_circuit_affinity_delta_for_lap_v91(0.30 / 3000, 3000), 0.30)
         self.assertAlmostEqual(calculate_circuit_affinity_delta_for_lap_v91(-0.30 / 6000, 6000), -0.30)
         self.assertEqual(calculate_circuit_affinity_delta_for_lap_v91(0.30 / 3000, 3000, formation_lap=True), 0.0)
+
+    def test_rejects_empty_injected_matrix_without_fallback(self):
+        with self.assertRaisesRegex(ValueError, "18 driver rows"):
+            calculate_affinity_delta_v316("Alain Prost", "Mexico", matrix={})
+
+    def test_rejects_incomplete_injected_row(self):
+        matrix = deepcopy(load_affinity_matrix_v316())
+        driver = next(iter(matrix))
+        matrix[driver].pop(OFFICIAL_GPS[0])
+        cars = [Car(SimpleNamespace(driver=d), 90.0) for d in matrix]
+        with self.assertRaisesRegex(ValueError, "all 18 official circuits"):
+            apply_circuit_affinity_to_grid_v316(cars, OFFICIAL_GPS[0], matrix=matrix)
+
+    def test_rejects_boolean_injected_category(self):
+        matrix = deepcopy(load_affinity_matrix_v316())
+        driver = next(iter(matrix))
+        matrix[driver][OFFICIAL_GPS[0]] = True
+        cars = [Car(SimpleNamespace(driver=d), 90.0) for d in matrix]
+        with self.assertRaisesRegex(ValueError, "invalid affinity category"):
+            apply_circuit_affinity_to_grid_v316(cars, OFFICIAL_GPS[0], matrix=matrix)
 
     def test_rejects_unknown_gp(self):
         with self.assertRaises(ValueError):
