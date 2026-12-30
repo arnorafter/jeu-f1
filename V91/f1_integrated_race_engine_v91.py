@@ -264,6 +264,15 @@ def _initial_car_state_v91(car: RaceCarV91) -> _CarState:
     )
 
 
+def calculate_circuit_affinity_delta_for_lap_v91(rate_s_per_meter: float, lap_distance_m: float, *, formation_lap: bool = False) -> float:
+    """Accumulate a signed seconds-per-meter rate over one complete lap."""
+    if isinstance(rate_s_per_meter, bool) or not isinstance(rate_s_per_meter, (int, float)) or not math.isfinite(rate_s_per_meter):
+        raise ValueError("Affinity rate must be finite seconds per meter")
+    if isinstance(lap_distance_m, bool) or not isinstance(lap_distance_m, (int, float)) or not math.isfinite(lap_distance_m) or lap_distance_m <= 0:
+        raise ValueError("Lap distance must be a positive finite number of meters")
+    return 0.0 if formation_lap else float(rate_s_per_meter) * float(lap_distance_m)
+
+
 def _expected_fuel_burn(
     config: RaceConfigV91, engine_mode: str, physics_config: PhysicsConfig | None = None,
 ) -> float:
