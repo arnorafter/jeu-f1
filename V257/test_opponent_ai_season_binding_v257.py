@@ -1,6 +1,12 @@
 from __future__ import annotations
 
+import json
+import threading
 import unittest
+from http.server import ThreadingHTTPServer
+from urllib.request import Request, urlopen
+
+from V111 import f1_web_service_v111 as service
 
 from V114.f1_new_game_setup_v114 import OFFICIAL_GPS
 from V116.f1_simplified_engine_inputs_v116 import load_driver_profiles_v116
@@ -48,6 +54,36 @@ def ai_payload():
 
 
 class OpponentAISeasonBindingV257Tests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.server = ThreadingHTTPServer(("127.0.0.1", 0), service.F1Handler)
+        cls.thread = threading.Thread(target=cls.server.serve_forever, daemon=True)
+        cls.thread.start()
+        cls.base = f"http://127.0.0.1:{cls.server.server_port}"
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.server.shutdown()
+        cls.server.server_close()
+        cls.thread.join(timeout=2)
+
+    def test_validate_engine_inputs_api_reports_race_setup_penalty_bound(self):
+        request = Request(
+            self.base + "/api/new-game/validate-engine-inputs",
+            data=json.dumps(ai_payload()).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with urlopen(request) as response:
+            result = json.load(response)
+        self.assertEqual(result["status"], "validated_not_started")
+        self.assertFalse(result["simulation_started"])
+        self.assertTrue(result["engine_plans_ready"])
+        self.assertEqual(result["opponent_ai"]["human_setup_fiche_count"], 54)
+        self.assertEqual(result["opponent_ai"]["human_setup_values_validated"], 432)
+        self.assertTrue(result["setup_integration"]["setup_penalty_applied_to_race"])
+        self.assertIn("V253", result["setup_integration"]["message"])
+
     def test_all_five_rival_teams_are_bound_to_all_18_real_race_plans(self):
         plans, report = prepare_opponent_ai_season_v257(ai_payload())
         self.assertEqual(len(plans), 18)
