@@ -7,13 +7,10 @@ from math import isfinite
 from pathlib import Path
 from typing import Any, Sequence
 from V114.f1_new_game_setup_v114 import OFFICIAL_GPS, load_official_roster_v114
-from V115.f1_simplified_circuit_geometry_v115 import load_simplified_circuit_geometry_v115
 VERSION = "V316"
 BARÈME = {-2: 0.30, -1: 0.15, 0: 0.0, 1: -0.15, 2: -0.30}
 CIRCUIT_ALIASES = {"Mexique": "Mexico", "Brésil": "Brazil", "Australie": "Australia"}
 DATA_PATH = Path(__file__).with_name("pilot_circuit_affinity_v316.json")
-CIRCUIT_LENGTHS_M = {item["gp"]: float(item["lap_length_m"]) for item in load_simplified_circuit_geometry_v115()}
-
 def _validate_affinity_matrix_v316(source: Any) -> dict[str, dict[str, int]]:
     if not isinstance(source, Mapping) or len(source) != 18:
         raise ValueError("V316 requires exactly 18 driver rows")
@@ -28,14 +25,6 @@ def _validate_affinity_matrix_v316(source: Any) -> dict[str, dict[str, int]]:
             raise ValueError(f"V316 invalid affinity category code for {driver}")
         result[driver] = dict(values)
     return result
-
-def circuit_lap_length_m_v316(gp: str) -> float:
-    if gp not in CIRCUIT_LENGTHS_M:
-        raise ValueError(f"V316 has no validated geometry length for {gp!r}")
-    return CIRCUIT_LENGTHS_M[gp]
-
-def calculate_affinity_rate_s_per_meter_v316(driver: str, gp: str, *, matrix=None) -> float:
-    return calculate_affinity_delta_v316(driver, gp, matrix=matrix) / circuit_lap_length_m_v316(gp)
 
 def load_affinity_matrix_v316(path: Path | None = None) -> dict[str, dict[str, int]]:
     try:
@@ -60,7 +49,6 @@ def apply_circuit_affinity_to_grid_v316(cars: Sequence[Any], gp: str, *, matrix=
     if gp not in OFFICIAL_GPS or not isinstance(cars, (tuple, list)) or len(cars) != 18:
         raise ValueError("V316 requires an official GP and exactly 18 prepared cars")
     source = _validate_affinity_matrix_v316(matrix) if matrix is not None else load_affinity_matrix_v316()
-    length = circuit_lap_length_m_v316(gp)
     output, report, seen = [], [], set()
     for car in cars:
         driver = getattr(getattr(car, "profile", None), "driver", None)
@@ -71,19 +59,17 @@ def apply_circuit_affinity_to_grid_v316(cars: Sequence[Any], gp: str, *, matrix=
         if isinstance(base, bool) or not isinstance(base, (int, float)) or not isfinite(base):
             raise ValueError(f"V316 invalid base lap time for {driver}")
         delta = BARÈME[source[driver][gp]]
-        rate = delta / length
-        output.append(replace(car, circuit_affinity_delta_s_per_meter=rate, circuit_affinity_lap_length_m=length))
+        output.append(replace(car, circuit_affinity_delta_s_per_lap=delta))
         report.append({"driver": driver, "gp": gp, "category_code": source[driver][gp],
-                       "affinity_delta_s_per_lap": delta, "circuit_lap_length_m": length,
-                       "affinity_delta_s_per_meter": rate, "base_lap_time_s": float(base)})
+                       "affinity_gain_s_per_lap": delta, "gain_per_third_s": delta / 3.0,
+                       "base_lap_time_s": float(base)})
     if seen != set(source):
         raise ValueError("V316 prepared cars do not cover the complete official driver matrix")
     return tuple(output), {"version": VERSION, "applied": True,
-        "applied_once_as_distance_rate": True, "per_lap_effect": True,
-        "barème_reference_s_per_lap": dict(BARÈME), "circuit_lap_length_m": length,
-        "gp": gp, "driver_count": len(seen),
-        "source": "validated 324-pair V18 affinity matrix", "drivers": report}
+        "application": "three_equal_lap_thirds", "per_lap_effect": True,
+        "barème_reference_gain_s_per_lap": dict(BARÈME), "gp": gp,
+        "driver_count": len(seen), "source": "validated 324-pair V18 affinity matrix",
+        "drivers": report}
 
 __all__ = ["VERSION", "BARÈME", "CIRCUIT_ALIASES", "load_affinity_matrix_v316",
-           "calculate_affinity_delta_v316", "circuit_lap_length_m_v316",
-           "calculate_affinity_rate_s_per_meter_v316", "apply_circuit_affinity_to_grid_v316"]
+           "calculate_affinity_delta_v316", "apply_circuit_affinity_to_grid_v316"]
