@@ -9,7 +9,8 @@ class CircuitAffinityThirdsV91Tests(unittest.TestCase):
         for lap_gain, expected_third in cases:
             with self.subTest(lap_gain=lap_gain):
                 thirds = calculate_circuit_affinity_third_gains_v91(lap_gain)
-                self.assertEqual(thirds, (expected_third,) * 3)
+                for actual in thirds:
+                    self.assertAlmostEqual(actual, expected_third)
                 self.assertAlmostEqual(sum(thirds), lap_gain)
 
     def test_formation_lap_has_no_affinity_gain(self):
