@@ -5283,3 +5283,12 @@ Les sept contrôles de cette branche sont maintenant verts : V86, V235, V236, V2
 - Correction du référentiel : les descriptions précédentes qui affirmaient qu'aucun tour de formation physique ni aucune règle de réaction n'existaient étaient devenues obsolètes après V216. Les preuves et la limite résiduelle sont maintenant distinguées.
 - **Avancement global : 81 % conservés · delta +0 pt.** Cette mise à jour corrige le suivi logiciel, mais ne clôt pas une tâche métier du classeur.
 - Aucun changement de règle sportive, aucun Q3, aucune simulation déclenchée, aucune fusion, aucun déploiement et aucune dépense.
+
+
+### Complément de livraison — 30 décembre 2026, 14hxx
+
+- V216 : correction de la documentation pour distinguer les états physiques V91 transférés à la course du format de snapshot V215, qui n'est pas appelé par l'orchestrateur.
+- V216 : nouveau test de régression qui intercepte les deux appels moteur et vérifie, pour chacune des 18 voitures, que l'état V91 exact de fin de formation est celui transmis au départ de la course (état complet, carburant, composé et moteur).
+- Le test est intégré au fichier de tests V216 déjà inclus dans la suite V295/V296. Le workflow V86 sur le nouveau HEAD est en file d'attente ; aucun résultat n'est revendiqué avant son achèvement.
+- Tâche 54 toujours partielle en raison de l'absence de couplage causal V91 ↔ V161/V212 à chaque pas de temps et de politique d'effets incidents validée.
+- Avancement global conservé à **81 % · +0 pt** : amélioration de preuve logicielle, pas clôture de tâche métier. Aucune simulation lancée, aucune règle modifiée, aucune fusion, aucun déploiement, aucune dépense.
