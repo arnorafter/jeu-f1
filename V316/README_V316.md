@@ -9,3 +9,13 @@ Le taux est réparti sur la distance du circuit : `delta_s_par_mètre = delta_s_
 La physique des pneus, la consommation de carburant et l'usure moteur restent calculées une seule fois par tour via un seul appel à `simulate_integrated_lap`. Seul le chronométrage d'affinité est réparti en trois secteurs. Les tours de formation sont exclus. Aucun coefficient de chronométrie pilote ni aucune pondération globale n'est modifié.
 
 Tests : `python -m pytest -q V316/test_pilot_circuit_affinity_v316.py V91/test_circuit_affinity_distance_v91.py V91/test_circuit_affinity_sectors_v91.py`.
+
+
+## Garde d'intégrité des matrices injectées — V324
+
+Les matrices fournies explicitement sont validées comme les données versionnées :
+18 pilotes officiels, 18 GP officiels par pilote et codes entiers du barème.
+Une matrice vide ne déclenche plus de fallback silencieux vers les données embarquées.
+Le barème, les 324 associations, les distances et les effets chronométriques restent inchangés.
+
+Tests : `python -m unittest V316.test_pilot_circuit_affinity_v316 -v`.
