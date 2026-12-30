@@ -92,3 +92,8 @@ Tests : matrice 324 couples, barème signé, application sur 18 voitures sans mu
 Dès que le payload contient `player_setups_by_gp`, V261 emprunte désormais le parcours V257 même si le commutateur IA adverse n'est pas activé. V257 vérifie les 54 fiches humaines, leurs 432 valeurs manuelles et les plages ingénieur finalisées, complète les 15 adversaires selon leurs propres décisions, puis V253 attache le malus RACE aux 18 voitures. Aucun des huit réglages du joueur n'est rempli automatiquement. Le résumé V257 est retourné au lancement de la course.
 
 Sans fiches humaines, le parcours V117 direct reste inchangé. Le mode IA explicite continue également d'utiliser V257.
+
+
+## Correction V316 — répartition sur la distance
+
+Le delta de référence (±0,30 s ou ±0,15 s par tour) est converti en taux secondes/mètre en le divisant par la longueur du tour fournie par V115. V316 transmet ce taux aux voitures sans changer leur `base_lap_time_s`. V91 cumule le taux sur la distance du circuit à chaque tour et vérifie la cohérence de longueur (tolérance 2 m). Le cumul final du tour retrouve exactement le delta de référence. Les tours de formation sont exclus. L'effet est séparé de V314 et ne modifie aucun autre coefficient.
