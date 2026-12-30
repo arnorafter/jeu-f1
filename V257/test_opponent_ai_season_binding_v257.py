@@ -30,6 +30,19 @@ def ai_payload():
         }
         for gp in OFFICIAL_GPS
     }
+    payload["engineer_setup_ranges_by_gp_driver"] = {
+        gp: {
+            driver: {
+                "finalized": True, "gp": gp, "driver": driver,
+                "parameters": {
+                    parameter: {"range_min": 40, "range_max": 60}
+                    for parameter in parameters
+                },
+            }
+            for driver in player_drivers
+        }
+        for gp in OFFICIAL_GPS
+    }
     return payload
 
 
@@ -41,6 +54,9 @@ class OpponentAISeasonBindingV257Tests(unittest.TestCase):
         self.assertEqual(report["rival_team_count"], 5)
         self.assertEqual(report["rival_driver_count"], 15)
         self.assertEqual(report["human_driver_count"], 3)
+        self.assertEqual(report["human_setup_fiche_count"], 54)
+        self.assertEqual(report["human_setup_values_validated"], 432)
+        self.assertTrue(report["human_engineer_ranges_validated"])
         self.assertTrue(report["all_18_drivers_have_approved_race_setup_penalty"])
         for plan in plans:
             self.assertEqual(len(plan.cars), 18)
@@ -60,6 +76,28 @@ class OpponentAISeasonBindingV257Tests(unittest.TestCase):
             self.assertFalse(gp["hidden_optima_read"])
         self.assertFalse(report["hidden_optima_exposed"])
         self.assertTrue(report["rivals_use_same_information_policy_as_human"])
+
+    def test_missing_final_engineer_fiche_blocks_binding(self):
+        payload = ai_payload()
+        payload["engineer_setup_ranges_by_gp_driver"].pop(OFFICIAL_GPS[-1])
+        with self.assertRaisesRegex(OpponentSeasonBindingError, "all 54 human driver/GP fiches"):
+            prepare_opponent_ai_season_v257(payload)
+
+    def test_selected_value_outside_final_engineer_range_is_rejected(self):
+        payload = ai_payload()
+        gp = OFFICIAL_GPS[0]
+        driver = next(iter(payload["player_setups_by_gp"][gp]))
+        payload["player_setups_by_gp"][gp][driver]["front_wing"] = 61
+        with self.assertRaisesRegex(OpponentSeasonBindingError, "outside finalized engineer range"):
+            prepare_opponent_ai_season_v257(payload)
+
+    def test_engineer_fiche_identity_must_match_gp_and_driver(self):
+        payload = ai_payload()
+        gp = OFFICIAL_GPS[0]
+        driver = next(iter(payload["engineer_setup_ranges_by_gp_driver"][gp]))
+        payload["engineer_setup_ranges_by_gp_driver"][gp][driver]["driver"] = "Another driver"
+        with self.assertRaisesRegex(OpponentSeasonBindingError, "identity does not match"):
+            prepare_opponent_ai_season_v257(payload)
 
     def test_missing_human_setup_blocks_binding_instead_of_guessing(self):
         payload = ai_payload()
