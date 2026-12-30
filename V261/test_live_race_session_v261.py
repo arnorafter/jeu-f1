@@ -140,6 +140,27 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
         self.assertEqual(finished["snapshot"]["circuit_affinity"]["version"], "V316")
         self.assertEqual(len(finished["snapshot"]["circuit_affinity"]["drivers"]), 18)
 
+
+    def test_player_setup_payload_routes_live_race_through_v257_even_without_ai_toggle(self):
+        payload = synthetic_complete_input()
+        payload["player_setups_by_gp"] = {"marker": "human setup choices present"}
+        driver = load_driver_profiles_v116()[0].driver
+        from V117.f1_season_plan_builder_v117 import build_season_plans_v117
+        plans = build_season_plans_v117(dict(synthetic_complete_input()))
+        calls = []
+        def prepare_v257(received):
+            calls.append(received)
+            return plans, {"version": "V257", "all_18_drivers_have_approved_race_setup_penalty": True}
+        def capture_engine(cars, config, *, lap_control_source=None):
+            return SimpleNamespace(final_standings=[])
+        with patch("V261.live_race_session_v261.prepare_opponent_ai_season_v257", side_effect=prepare_v257), \\
+             patch("V261.live_race_session_v261.simulate_event_driven_race_v101", side_effect=capture_engine):
+            started = start_live_race_v261(payload, "Abu Dhabi", driver, tick_seconds=0.1)
+            self.wait_for_finish(started["session_id"])
+        self.assertEqual(len(calls), 1)
+        self.assertEqual(calls[0]["player_setups_by_gp"], payload["player_setups_by_gp"])
+        self.assertTrue(started["opponent_ai"]["all_18_drivers_have_approved_race_setup_penalty"])
+
     def test_live_physics_snapshot_uses_latest_completed_lap(self):
         payload = synthetic_complete_input()
         driver = load_driver_profiles_v116()[0].driver
