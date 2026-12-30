@@ -19,16 +19,21 @@ class EngineerSetupRangesV322Tests(unittest.TestCase):
             self.assertEqual(row["range_max"], min(100, row["estimate"] + 35))
             self.assertTrue(0 <= row["range_min"] <= row["range_max"] <= 100)
 
-    def test_session_information_narrows_ranges_for_tested_parameters(self):
-        programs = ["aerodynamics", "mechanical_grip", "braking"]
-        reports = [build_engineer_setup_ranges_v322("Monza", programs[:count]) for count in range(4)]
+    def test_each_completed_session_progressively_narrows_a_tested_parameter(self):
+        reports = [
+            build_engineer_setup_ranges_v322("Monza", ["aerodynamics"] * count)
+            for count in range(4)
+        ]
         rows = [{row["key"]: row for row in report["parameters"]} for report in reports]
-        for key in PARAMETER_ORDER:
-            widths = [rows[count][key]["information_width_points"] for count in range(4)]
-            if key in PROGRAMS["aerodynamics"]:
-                self.assertEqual(widths[0], 70)
-                self.assertLessEqual(widths[1], widths[0])
-            self.assertTrue(all(0 <= rows[count][key]["range_min"] <= rows[count][key]["range_max"] <= 100 for count in range(4)))
+        front = [rows[count]["front_wing"] for count in range(4)]
+        self.assertEqual([row["information_width_points"] for row in front], [70, 30, 13, 5])
+        self.assertEqual([row["test_count"] for row in front], [0, 1, 2, 3])
+        self.assertTrue(all(
+            0 <= row["range_min"] <= row["range_max"] <= 100
+            for report in rows for row in report.values()
+        ))
+        widths = [row["range_max"] - row["range_min"] for row in front]
+        self.assertTrue(all(widths[i + 1] < widths[i] for i in range(3)))
 
     def test_two_teammate_clues_refine_only_two_untested_parameters(self):
         programs = ["aerodynamics"] * 3
