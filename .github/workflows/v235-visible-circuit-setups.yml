@@ -42,4 +42,4 @@ jobs:
           cp runtime/V53_official_driver_roster.csv V91/V53_official_driver_roster.csv
       - name: Test setup recommendations API and screen
         run: |
-          PYTHONPATH=runtime:V51:V91:V92:V93:V94:V95:V96:V97:V87:V88:V89:V98:V103:V111:V114:V115:V120:V130:V132:V215:V229:V235:V272:V273:V275:V282:V292:V293:V320 python -m unittest V235.test_circuit_setup_api_v235 -v
+          PYTHONPATH=runtime:V51:V91:V92:V93:V94:V95:V96:V97:V87:V88:V89:V98:V101:V102:V103:V111:V114:V115:V120:V130:V132:V215:V229:V235:V272:V273:V275:V282:V292:V293:V320 python -m unittest V235.test_circuit_setup_api_v235 -v
