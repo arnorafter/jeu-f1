@@ -213,9 +213,10 @@ def start_live_race_v261(payload: Mapping[str, Any], gp: str, player_driver: str
         raise ValueError("Choose the player's driver")
     if isinstance(tick_seconds, bool) or not isinstance(tick_seconds, (int, float)) or not 0.1 <= tick_seconds <= 15:
         raise ValueError("Race pacing must be between 0.1 and 15 seconds per lap")
-    if payload.get("opponent_ai_enabled") is True:
+    opponent_ai_summary = None
+    if payload.get("opponent_ai_enabled") is True or "player_setups_by_gp" in payload:
         from V257.opponent_ai_season_binding_v257 import prepare_opponent_ai_season_v257
-        plans, _ = prepare_opponent_ai_season_v257(dict(payload))
+        plans, opponent_ai_summary = prepare_opponent_ai_season_v257(dict(payload))
     else:
         from V117.f1_season_plan_builder_v117 import build_season_plans_v117
         plans = build_season_plans_v117(dict(payload))
@@ -331,6 +332,7 @@ def start_live_race_v261(payload: Mapping[str, Any], gp: str, player_driver: str
             "vehicle_potential_applied": True, "vehicle_potential_source": "V92/V120",
             "driver_chronometry": chrono_report,
             "circuit_affinity": affinity_report,
+            "opponent_ai": opponent_ai_summary,
             "starting_grid": starting_grid_report,
             "live_rain_physics": rain_physics_report,
             "message": "Grand Prix lancé sur le moteur de course réel."}
