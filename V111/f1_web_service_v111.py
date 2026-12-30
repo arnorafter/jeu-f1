@@ -279,8 +279,8 @@ class F1Handler(SimpleHTTPRequestHandler):
                     ),
                 }
             else:
-                from V118.f1_new_game_readiness_v118 import build_new_game_readiness_v118
-                readiness = build_new_game_readiness_v118()
+                from V302.readiness_overlay_v302 import build_new_game_readiness_v302
+                readiness = build_new_game_readiness_v302()
                 if not readiness["ready_for_simulation"]:
                     return self._json(423, {
                         "error": "season_not_ready",
