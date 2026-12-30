@@ -28,6 +28,8 @@ def build_engineer_setup_ranges_v322(gp: Any, programs: Any = (), teammate_param
     if len(set(teammate_parameters)) != len(teammate_parameters):
         raise ValueError("V322 teammate parameters must be distinct")
     driver_profile = None
+    if driver == "":
+        driver = None
     if driver is not None:
         if not isinstance(driver, str) or not driver:
             raise ValueError("V322 driver must be an official roster name")
@@ -74,7 +76,7 @@ def build_engineer_setup_ranges_v322(gp: Any, programs: Any = (), teammate_param
         "finalized": finalized, "setup_scale": [0, 100],
         "estimate_provenance": "V254_COARSE_PUBLIC_CIRCUIT_GEOMETRY_ENGINEER_ESTIMATE",
         "information_policy": "V236: 0 tests=70; 1=30; 2=13; 3+=5; teammate clue on untested parameter=30",
-        "range_policy": "estimate +/- round(information_width_points / 2), minimum radius 2, endpoints clamped to 0..100",
+        "range_policy": "estimate +/- min(round(information_width_points / 2), driver_engineer_error_radius), minimum radius 2, endpoints clamped to 0..100",
         "hidden_optima": True, "lap_time_penalty_calculated": False,
         "automatic_setup_selection": False,
     }
