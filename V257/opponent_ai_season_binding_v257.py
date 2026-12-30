@@ -113,6 +113,8 @@ def prepare_opponent_ai_season_v257(
       player_team: one of the six validated teams
       player_setups_by_gp: every GP -> exactly the three human-team drivers ->
                            all eight explicit integer setup values 0..100
+      engineer_setup_ranges_by_gp_driver: every GP/driver -> finalized V322 fiche
+                           with matching identity and eight integer min/max bounds
       opponent_ai_seed: optional deterministic integer seed
     All rounds remain dry-only until the approved intermediate/wet tyre physics
     is implemented. No defaults are fabricated for the human's setup choices.
