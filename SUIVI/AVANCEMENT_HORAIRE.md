@@ -5556,3 +5556,11 @@ Aucune pondération globale n'est requise ni appliquée dans les contributions e
 - Les logs CI ont identifié la cause des erreurs V316 : le fichier JSON validé contient, pour chaque pilote, un tableau ordonné de 18 codes (indexé par la liste officielle des GP), et non un dictionnaire indexé par nom de circuit.
 - Le validateur V316 accepte désormais ce format versionné et le normalise en dictionnaire interne par GP. Les matrices explicitement injectées sous forme de dictionnaires restent strictement contrôlées ; les tableaux doivent contenir exactement 18 codes valides.
 - Aucune association ni aucun code du fichier JSON n'a été modifié. Nouvelle CI attendue.
+
+
+### V326 — suppression de la dépendance pytest non installée
+
+- Les trois suites unittest passent : V316 (10 tests), V91 (3 tests) et V101 (3 tests).
+- La dernière étape CI échouait uniquement parce que pytest n'est pas installé dans ce workflow. Cette étape paramétrée était redondante : les mêmes cinq barèmes, la somme des trois tiers, le tour de formation et les valeurs invalides sont déjà couverts par les tests unittest V91/V316.
+- Suppression du test pytest redondant et de son étape CI ; le workflow reste sans installation de dépendance supplémentaire.
+- Nouvelle CI attendue pour valider l'ensemble du workflow.
