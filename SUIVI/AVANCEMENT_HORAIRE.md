@@ -5523,3 +5523,11 @@ Aucune pondération globale n'est requise ni appliquée dans les contributions e
 - Aucun déploiement, paiement, activation de facturation ou moyen de paiement ajouté.
 - Avancement global conservé à **82 %** ; delta **+0 point** tant que les tests du nouveau HEAD ne sont pas terminés.
 
+
+
+### Complément de validation V323 — 30 décembre 2026, 21h58 Europe/Paris
+
+- Le workflow GitHub Actions **V322 engineer setup recommendation ranges** a terminé avec succès sur le commit code `71bc7d39540eeb6f5e2ea4f961350ab2c1c5a55f` (run [52838452733](https://github.com/arnorafter/jeu-f1/actions/runs/52838452733)).
+- Le même workflow a terminé avec succès sur le commit de tests `0ffb358118cffda5af65abdb6907c15ce88e7ad7` (run [52838473332](https://github.com/arnorafter/jeu-f1/actions/runs/52838473332)). Le contrôle étendu couvre les 18 GP et les huit réglages ; les entrées géométriques malformées sont rejetées.
+- PR brouillon [#186](https://github.com/arnorafter/jeu-f1/pull/186) créée vers `feature/v302-readiness-chrono-audit`. Elle reste non fusionnée et GitHub la signale non mergeable à ce stade ; aucune intégration à `main` n'est tentée.
+- Le commit documentaire qui ajoute ce complément n'est pas couvert par un nouveau run ; les deux succès restent strictement attachés aux SHA indiqués ci-dessus.
