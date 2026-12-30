@@ -8,6 +8,7 @@ from V117.fixtures_v117 import synthetic_complete_input
 from V257.opponent_ai_season_binding_v257 import (
     OpponentSeasonBindingError, prepare_opponent_ai_season_v257,
 )
+from V119.f1_season_launcher_v119 import prepare_season_plans_v119
 
 
 def ai_payload():
@@ -63,6 +64,17 @@ class OpponentAISeasonBindingV257Tests(unittest.TestCase):
             self.assertTrue(plan.config.require_setup_penalty)
             self.assertTrue(all(car.setup_penalty_seconds_per_lap is not None
                                 for car in plan.cars))
+
+    def test_v119_prepares_all_18_race_plans_with_checked_human_and_ai_setups(self):
+        plans, preparation = prepare_season_plans_v119(ai_payload())
+        self.assertEqual(len(plans), 18)
+        self.assertEqual(preparation["opponent_ai"]["human_setup_fiche_count"], 54)
+        self.assertEqual(preparation["opponent_ai"]["human_setup_values_validated"], 432)
+        self.assertTrue(preparation["opponent_ai"]["human_engineer_ranges_validated"])
+        for plan in plans:
+            self.assertTrue(plan.config.require_setup_penalty)
+            self.assertEqual(len(plan.cars), 18)
+            self.assertTrue(all(car.setup_penalty_seconds_per_lap is not None for car in plan.cars))
 
     def test_ai_uses_three_sessions_and_two_teammate_clues_without_hidden_optima(self):
         _, report = prepare_opponent_ai_season_v257(ai_payload())
