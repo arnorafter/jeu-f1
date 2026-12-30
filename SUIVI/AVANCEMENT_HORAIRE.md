@@ -5214,3 +5214,17 @@ Les sept contrôles de cette branche sont maintenant verts : V86, V235, V236, V2
 | Date/heure | Cumul | Delta | Chantier / preuve |
 |---|---:|---:|---|
 | 30/12/2026 13h20 | 76 % | +0 pt | Renforcement des tests V302 ; commit 0539cbe ; CI complète relancée, résultats en attente |
+
+
+## Exécution complémentaire — 30 décembre 2026, 13h27 (Europe/Paris)
+
+- V86 du commit `0539cbe35f616794b125b62289411acab91134ae` terminé **success** ; les six autres workflows ciblés V235/V236/V284/V290/V294/V295-V296 ont également terminé **success** sur ce commit.
+- Audit d'intégration API : découverte d'un défaut réel dans `GET /api/new-game/readiness`. Le serveur V111 reconstruisait une ancienne table de statut après avoir appelé V118 : elle marquait à tort les distances et le carburant comme en développement et décrivait les incidents/Safety Car comme aléatoires, alors qu'aucune politique de production n'est approuvée. Le nouvel overlay V302 n'était donc pas exposé par l'API publique.
+- Correction : l'endpoint appelle désormais directement `build_new_game_readiness_v302()`. Le test HTTP vérifie la version V302, les 18 chronos neutres et distances/carburant disponibles, le rythme pilote non calibré, la politique incident manquante, l'absence de statut aléatoire et le maintien du verrou de simulation. README V111 actualisé.
+- Commits : `6b9ecbf` (endpoint), `a3cccfe` (test HTTP), `8f1b458` (documentation). CI complète relancée sur les nouveaux commits ; résultats du commit final `a3cccfe` en attente à ce relevé.
+- Le verrou reste fermé : aucune simulation lancée, aucune politique incident/Safety Car inventée. Aucun coefficient ou règle sportive modifié ; Q1/Q2 uniquement, aucune Q3.
+- PR #183 ouverte ; aucune fusion, aucun déploiement, aucun paiement ni dépense.
+
+| Date/heure | Cumul | Delta | Chantier / preuve |
+|---|---:|---:|---|
+| 30/12/2026 13h27 | 76 % | +0 pt | API publique raccordée à V302 ; test HTTP et doc ; CI finale en cours |
