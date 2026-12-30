@@ -2225,3 +2225,10 @@ Les deux causes sont corrigées sur la tête de branche. Aucun run de validation
 La PR #184 ne cible pas directement `main` ; elle est empilée sur une chaîne de branches :
 `#175 (V293) → #176 (V294) → #177 (V295) → #182 (V301) → #183 (V302) → #184 (V312–V320)`.
 Chaque PR cible la branche de tête de la PR précédente. #175, #176, #177, #182 et #183 sont encore ouvertes en brouillon ; #182 et #183 sont non fusionnables à l'instant du contrôle. Une fusion isolée de #184 ne livrerait pas le travail sur `main`. Ne pas retargeter, rebaser ou fusionner la pile en bloc ; traiter les dépendances dans l'ordre, avec validation CI sur chaque nouvelle tête.
+
+## Correctif amont météo historique — 30 décembre 2026
+
+- Décision utilisateur : l'historique météo réel n'est pas requis pour le jeu. Sur la branche parente #177 `feature/v295-season-rain-integration`, le workflow V290 ne requiert désormais plus la collecte réseau des 18 sessions ; le test V290 reste obligatoire. La météo de jeu reste procédurale V292/V293.
+- Commit `3ad8a08a5bd077123461810d3f3d9a182b322bc3`. V290 run 52725764354 **success** ; V235 52725764216, V236 52725764283, V284 52725764388, V294 52725764396 et V295/V296 52725764260 **success**. V86 run 52725764219 encore en cours au dernier contrôle.
+- La pile de PR demeure divergée : #182 par rapport à #177 = +27/-14 ; #183 par rapport à #182 = +123/-8 ; #184 par rapport à #183 = +162/-0. Les PR parentes #175/#176/#177/#182/#183 restent ouvertes en brouillon. Ne pas rebaser, retargeter ni fusionner automatiquement.
+- Aucun déploiement, paiement ou dépense. Aucune règle sportive, donnée gelée ou calibration de course modifiée.
