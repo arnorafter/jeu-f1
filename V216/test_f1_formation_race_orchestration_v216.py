@@ -140,7 +140,7 @@ def test_v216_runs_18_car_formation_into_same_physical_state_then_full_race():
     pit_events = result.integrated_race.result.pit_events
     assert len(pit_events) == 18
     lap_three = {(row.car_id, row.compound) for row in ledger if row.lap == 3}
-    assert all((event.car_id, event.old_compound) in lap_three for event in pit_events)
+    assert all((event.car_id, event.compound_before) in lap_three for event in pit_events)
 
 
 def test_v216_allows_distinct_lap_time_models_and_keeps_v91_state_handoff():
