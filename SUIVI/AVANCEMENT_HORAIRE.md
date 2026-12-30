@@ -5536,3 +5536,9 @@ Aucune pondération globale n'est requise ni appliquée dans les contributions e
 - La deuxième CI V322 a confirmé que les tests V322 principaux réussissaient après la correction de l'import V101. L'étape de régression affinité a échoué ensuite.
 - Vérification du workflow : le test d'intégration V101 était lancé sans le dossier V101 dans PYTHONPATH. Ajout du chemin manquant ; aucune logique métier modifiée.
 - Nouvelle CI déclenchée par le correctif. Le test complet des affinités et le test d'intégration V101 restent à confirmer.
+
+
+### V326 — séparation des suites de régression pour isoler l'échec CI
+
+- La CI V322 principale reste verte, mais l'étape combinée des tests d'affinité échoue. Les commandes ont été séparées en étapes V316, V91, V101 et tests paramétrés V91 afin d'identifier exactement la suite défaillante et éviter qu'une première erreur masque les suivantes.
+- Aucun changement des règles ni des données. Nouvelle exécution requise avant validation.
