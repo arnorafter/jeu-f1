@@ -131,9 +131,18 @@ def test_v216_runs_18_car_formation_into_same_physical_state_then_full_race():
     assert result.integration_status == "V91_FORMATION_STATE_TO_V214_V212_TO_V91_RACE_TO_V211_V95"
 
 
-def test_v216_refuses_to_start_if_v91_and_v212_formation_durations_disagree():
-    with pytest.raises(ValueError, match="formation duration mismatch"):
-        run(motion_run=motion_run(speed_kmh=361.0))
+def test_v216_allows_distinct_lap_time_models_and_keeps_v91_state_handoff():
+    result = run(motion_run=motion_run(speed_kmh=361.0))
+
+    assert len(result.integrated_race.result.final_standings) == 18
+    assert any(abs(delta) > 1e-6 for _, delta in result.formation_time_deltas_s)
+
+    formation_states = {x.car_id: x for x in result.formation_physics.final_states}
+    race_states = {x.car_id: x for x in result.integrated_race.result.final_states}
+    for car_id in IDS:
+        assert race_states[car_id].tyre_state == formation_states[car_id].tyre_state
+        assert race_states[car_id].fuel_kg <= formation_states[car_id].fuel_kg
+        assert race_states[car_id].engine_state == formation_states[car_id].engine_state
 
 
 def test_v216_requires_the_same_authoritative_circuit_length():
