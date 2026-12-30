@@ -5499,3 +5499,13 @@ Aucune pondération globale n'est requise ni appliquée dans les contributions e
 - Le lancement expose le résumé V257 ; un test vérifie que le payload réglages emprunte bien cette route sans dépendre du commutateur IA.
 - Aucun réglage humain n'est généré ou rempli automatiquement. Aucun optimum caché n'est exposé.
 - Avancement global maintenu à **82 %** jusqu'à réussite des régressions sur le HEAD final.
+
+
+## Correction affinité V316 — répartition sur la distance — 30 décembre 2026
+
+- Les ±0,30 s / ±0,15 s ne sont plus ajoutés directement à `base_lap_time_s`.
+- V316 calcule un taux signé en secondes par mètre à partir de la longueur de chaque circuit fournie par V115.
+- Exemple : sur 3 000 m, 0,30 s/tour = 0,0001 s/m = 0,10 s/km ; sur 6 000 m = 0,00005 s/m = 0,05 s/km. Taux × distance retrouve le barème de référence.
+- V91 accumule le taux sur chaque tour, vérifie la cohérence de la distance avec V115 (tolérance 2 m) et exclut le tour de formation. Le temps de base reste inchangé.
+- Limite : V91 calcule par événements de tour, pas par segment/mètre intermédiaire ; l'accumulation est exacte sur la distance complète.
+- Avancement global maintenu à **82 %** jusqu'à réussite des tests et CI sur le HEAD final.
