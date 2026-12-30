@@ -114,6 +114,10 @@ class EngineerSetupRangesV322Tests(unittest.TestCase):
         self.assertIn("result[gpAliases[gp]||gp]=byDriver", html)
         self.assertIn("Terminer EL1–EL3 et les deux retours ingénieur", html)
         self.assertIn("(!bounds?'disabled':'')", html)
+        self.assertIn("rangeRecord.finalized===true", html)
+        self.assertIn("rangeRecord.gp===rangeGp&&rangeRecord.driver===driver", html)
+        self.assertIn("finalized:true,gp:data.gp,driver:data.driver", html)
+        self.assertIn("engineer_setup_ranges_by_gp_driver:storedDraft.engineer_setup_ranges_by_gp_driver||{}", html)
 
     def test_api_rejects_invalid_payload(self):
         req = Request(self.base + "/api/new-game/engineer-ranges", data=json.dumps({"schema_version":1,"gp":"Monaco","programs":[],"teammate_parameters":[]}).encode(), headers={"Content-Type":"application/json"})
