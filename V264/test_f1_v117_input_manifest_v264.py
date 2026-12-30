@@ -56,6 +56,7 @@ class V117InputManifestV264Tests(unittest.TestCase):
             pit = next(field for field in gp["fields"] if field["key"] == "pit_lane_loss_s")
             self.assertEqual(pit["status"], "launcher_calculation")
             self.assertGreater(pit["pit_lane_loss_s"], 0)
+            self.assertEqual(pit["value"], pit["pit_lane_loss_s"])
             self.assertEqual(pit["value_unit"], "s")
             self.assertEqual(pit["value_scope"], "pit_lane_time_loss_excluding_stationary_tyre_change")
 
