@@ -5302,3 +5302,12 @@ Les sept contrôles de cette branche sont maintenant verts : V86, V235, V236, V2
 - Test de régression ajouté : un écart de durée entre les deux modèles n'empêche plus le départ et l'état physique V91 reste la base de reprise.
 - Aucun coefficient, aucune règle sportive et aucune physique nouvelle introduits. Aucune simulation utilisateur lancée ; test automatisé uniquement. PR #183 laissée ouverte, aucune fusion, aucun déploiement, aucune dépense.
 - Avancement global : **81 % · +0 pt**. La tâche 54 reste à vérifier sur l'ensemble de ses critères ; cette simplification retire un verrou technique non nécessaire mais ne clôt pas à elle seule les éléments incidents et classement encore à démontrer.
+
+
+## Confirmation du calcul physique par tour en course — 30 décembre 2026
+
+- Demande utilisateur : appliquer la même simplicité en course ; calcul des pneus et du carburant une fois par tour.
+- Audit V91 : la boucle parcourt chaque tour et chaque voiture, appelle une seule fois `simulate_integrated_lap`, puis met à jour carburant, pneus et moteur. Le registre `physics_ledger` conserve une ligne par voiture/tour.
+- Audit V101 : le parcours événementiel suit également un appel physique par voiture et par tour. L'arrêt aux stands intervient après le calcul du tour et change le composé ; il ne relance pas la physique de ce tour.
+- Ajout d'une régression V216 : 18 voitures × 4 tours = 72 lignes physiques exactement, aucun doublon de couple voiture/tour ; le composé enregistré sur le tour d'arrêt est celui d'avant le changement de pneus.
+- Aucun coefficient ni règle sportive modifié. Avancement global maintenu à **81 % · +0 pt** ; validation CI à venir. Aucun merge, déploiement, simulation utilisateur ou dépense.
