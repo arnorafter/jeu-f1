@@ -159,7 +159,7 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
             return plans, {"version": "V257", "all_18_drivers_have_approved_race_setup_penalty": True}
         def capture_engine(cars, config, *, lap_control_source=None):
             return SimpleNamespace(final_standings=[])
-        with patch("V257.opponent_ai_season_binding_v257.prepare_opponent_ai_season_v257", side_effect=prepare_v257), \\
+        with patch("V257.opponent_ai_season_binding_v257.prepare_opponent_ai_season_v257", side_effect=prepare_v257), \
              patch("V261.live_race_session_v261.simulate_event_driven_race_v101", side_effect=capture_engine):
             started = start_live_race_v261(payload, "Abu Dhabi", driver, tick_seconds=0.1)
             self.wait_for_finish(started["session_id"])
