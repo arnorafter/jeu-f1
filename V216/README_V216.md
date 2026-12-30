@@ -9,7 +9,7 @@ V216 compose les briques validées V92, V94, V91, V214, V210 et V211 pour une gr
 1. V91 exécute un tour physique de formation avec les vrais états V40 (pneus/carburant) et V41 (moteur).
 2. V214 exécute le mouvement de formation V161 → V212 et n'évalue le départ V210 qu'après la fin du tour.
 3. V216 compare, voiture par voiture, la durée physique V91 et le temps de franchissement V212. Une différence supérieure à 1 microseconde bloque le départ et la course.
-4. Les snapshots V215 exacts (pneus, moteur, carburant et horloge physique) sont restaurés dans les 18 voitures.
+4. Les états finaux physiques V91 (pneus, moteur, carburant et horloge physique) sont transmis aux 18 voitures de course via `initial_state`, `initial_fuel_kg`, `starting_compound` et `initial_engine_state`. Cette orchestration utilise les états V91 retournés par la phase de formation ; elle ne sérialise pas ces états au format snapshot V215.
 5. Le chrono officiel de course démarre à zéro après le tour de formation ; le temps physique cumulé reste conservé séparément. Le tour de formation n'est pas compté dans les tours de course.
 6. V91 exécute la distance de course demandée, en conservant l'ordre de grille comme départage lorsque les chronos sont égaux.
 7. V211 applique exactement la pénalité approuvée de 5 secondes en cas de faux départ, puis transmet le résultat à V95 sans modifier son barème.
@@ -18,7 +18,7 @@ V216 compose les briques validées V92, V94, V91, V214, V210 et V211 pour une gr
 
 La durée de chaque tour de formation doit être identique dans V91 et V212 pour chacune des 18 voitures. Les longueurs de circuit doivent aussi correspondre. Aucun écart temporel n'est toléré au-delà de 1e-6 seconde.
 
-Cette validation garantit une continuité cohérente à la frontière du tour et le transfert du véritable état physique V91. Elle **ne** prétend pas que les modèles V161/V212 et V91 partagent une intégration physique à chaque pas de temps à l'intérieur du tour. Ces modèles restent séparés pendant le tour ; aucun couplage causal instantané n'est revendiqué.
+Cette validation garantit une égalité de durée à la frontière du tour et le transfert des états physiques V91 retournés par sa phase de formation. Elle **ne** prétend pas que les modèles V161/V212 et V91 partagent une intégration physique à chaque pas de temps à l'intérieur du tour. Ces modèles restent séparés pendant le tour ; aucun couplage causal instantané n'est revendiqué. V215 est un contrat de snapshot distinct et n'est pas appelé par ce module.
 
 ## Paramètres et règles
 
