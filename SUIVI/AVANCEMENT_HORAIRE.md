@@ -5243,3 +5243,19 @@ Les sept contrôles de cette branche sont maintenant verts : V86, V235, V236, V2
 | Date/heure | Cumul | Delta | Chantier / preuve |
 |---|---:|---:|---|
 | 30/12/2026 — contrôle complémentaire | 76 % | +0 pt | Garde des deux routes de lancement alignée sur V302 ; tests HTTP adaptés ; CI en attente |
+
+
+## Exécution complémentaire — 30 décembre 2026 — contrôle des invariants readiness V302
+
+- État réel au démarrage : branche `feature/v302-readiness-chrono-audit`, HEAD précédent `34c371e448700b34c5ecbfd735a57f51845efff7`. Les sept workflows ciblés étaient tous terminés avec succès sur ce SHA ; PR #183 ouverte, non fusionnée.
+- Audit du code : V118 construit 11 catégories à partir des sources validées ; V302 remplace explicitement les états de géométrie, chronos neutres, rythme pilote, distances, carburant, réglages, stratégie pneus, météo/Safety Car et politique incident. Les listes `missing_categories`, `partial_categories` et `development_categories` sont recalculées depuis les statuts finaux.
+- Vérification des dépendances : V272 fournit les 18 distances ; V282/V119/V91 raccordent le carburant ; V130/V132/V275 fournissent les 18 chronos neutres ; V284–V295 couvrent la stratégie slick et la réponse pluie partielle ; V292/V293/V321 raccordent la météo de saison. Le rythme individuel pilote n'a pas de calibration approuvée ; aucune politique de production incidents/Safety Car n'est raccordée.
+- Aucun défaut de logique actuellement démontré dans le calcul des listes. Point de fragilité préventivement couvert : les tests précédents ne vérifiaient pas que chaque catégorie issue de V118 était représentée exactement une fois, ni que les index de statuts correspondaient aux checks finaux.
+- Test de contrat ajouté dans `V302/test_readiness_overlay_v302.py` : couverture exacte des 11 catégories, unicité, vocabulaire de statuts, cohérence des trois index, maintien de `ready_for_simulation=false`, `simulation_started=false` et de la politique fail-closed. Commit `8951e61975a636be3620513f7934b72211f5220a`.
+- CI sur le nouveau commit à contrôler ; aucun succès n'est revendiqué avant la fin des workflows.
+- Readiness toujours fermé : aucun lancement ni simulation ; aucune règle sportive, coefficient, calibration ou politique d'incidents inventée. Q1/Q2 uniquement ; aucune Q3. Aucun merge, déploiement, paiement ou dépense.
+- Avancement général maintenu à **76 % (+0 pt)** : renforcement de robustesse et de non-régression, sans clôture d'un bloc fonctionnel.
+
+| Date | Cumul | Delta | Chantier / preuve |
+|---|---:|---:|---|
+| 30/12/2026 — audit V302 | 76 % | +0 pt | Invariants de couverture des catégories readiness ajoutés ; commit `8951e619` ; CI en attente |
