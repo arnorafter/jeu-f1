@@ -26,3 +26,8 @@ Aucune règle sportive, note, pondération, constante validée, valeur de voitur
 V91 lit maintenant la note `tactics` du profil V51 et crée une configuration physique propre à chaque voiture, en ne modifiant que `fuel_burn_kg_per_km`. Le multiplicateur validé `1 + (75 - tactics) / 100` agit sur le burn calculé pour la marge de tours et sur la consommation physique réelle transmise à V40 à chaque tour. Les autres paramètres physiques, notes, coefficients et chronos restent inchangés.
 
 Le test V282 simule 18 profils officiels et vérifie le burn réel individuel du premier tour contre la note tactique de chaque pilote.
+
+
+## Affinités pilote/circuit — règle unique
+
+La règle de chronométrage d'affinité est exclusivement la répartition du gain ou malus validé par tour en trois tiers égaux. Le moteur reçoit directement la valeur par tour et la répartit en trois contributions identiques. Un gain positif est retranché au temps de tour ; un malus négatif l'augmente. Les tours de formation n'appliquent aucun effet. Aucun calcul alternatif n'est utilisé.
