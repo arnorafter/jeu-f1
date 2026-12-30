@@ -615,40 +615,10 @@ class F1Handler(SimpleHTTPRequestHandler):
                 return self._json(503, {"error": "source_evidence_audit_unavailable", "message": str(error)})
         if path == "/api/new-game/readiness":
             try:
-                from V118.f1_new_game_readiness_v118 import build_new_game_readiness_v118
-                readiness = build_new_game_readiness_v118()
-                development = {
-                    "circuit_geometry": ("available", "Geometrie_portions_F1_v2_audit_et_segments.xlsx / V67-V68",
-                                         "18 circuits et 1 350 portions détaillées disponibles ; réserves qualité signalées pour Abu Dhabi, Zandvoort et Imola."),
-                    "base_pace": ("available", "Ancres V130 / chronos V132 / raccord V275",
-                                  "Les 18 chronos neutres de circuit sont calculés et raccordés aux plans V117. Les gains voiture V120 restent appliqués séparément."),
-                    "driver_pace": ("in_development", "Profils pilote V51/V116 — calibration pilote-vers-secondes absente",
-                                    "Les caractéristiques des pilotes sont disponibles, mais leur conversion en secondes par tour n'est pas calibrée. Aucun coefficient pilote n'est inventé."),
-                    "race_distance": ("in_development", "Règle de format validée",
-                                      "Format autour de 70 tours défini ; intégration automatique au calendrier en développement."),
-                    "fuel": ("in_development", "Règle carburant validée",
-                             "Charge automatique avec marge d'un ou deux tours ; consommation dynamique en développement."),
-                    "settings": ("in_development", "Huit paramètres officiels validés",
-                                 "Optima par GP et saison et plages ingénieur après essais en cours d'intégration."),
-                    "tyre_strategy": ("in_development", "Règles pneus validées / V94",
-                                      "Allocation, composés et règles d'utilisation validés ; usure et stratégie dynamique en développement."),
-                    "weather_safety_car": ("in_development_randomized", "Moteur météo et événements",
-                                           "Météo évolutive générée dynamiquement et aléatoirement ; aucun historique n'est rejoué."),
-                    "incident_policy": ("in_development_randomized", "Contrat V127 / pont V128",
-                                        "Incidents et décisions Safety Car générés dynamiquement et aléatoirement pendant la course ; aucun tour préprogrammé."),
-                }
-                for item in readiness["checks"]:
-                    if item["key"] in development:
-                        item["status"], item["source"], item["detail"] = development[item["key"]]
-                readiness["missing_categories"] = [item["key"] for item in readiness["checks"] if item["status"] == "missing"]
-                readiness["partial_categories"] = [item["key"] for item in readiness["checks"] if item["status"] == "partial"]
-                readiness["development_categories"] = [item["key"] for item in readiness["checks"] if item["status"].startswith("in_development")]
-                readiness["ready_for_simulation"] = False
-                readiness["message"] = ("Les 18 chronos neutres de circuit sont calculés et la correction moteur/châssis est raccordée. "
-                                        "La conversion pilote-vers-secondes, la politique d'incidents/Safety Car et plusieurs couches restent à terminer. "
-                                        "La simulation reste verrouillée jusqu'à l'intégration et la validation de la chaîne complète.")
+                from V302.readiness_overlay_v302 import build_new_game_readiness_v302
+                readiness = build_new_game_readiness_v302()
                 return self._json(200, readiness)
-            except (OSError, ValueError, zipfile.BadZipFile) as error:
+            except (OSError, ValueError, KeyError, TypeError, zipfile.BadZipFile) as error:
                 return self._json(503, {"error": "new_game_readiness_unavailable", "message": str(error)})
         if path == "/api/new-game/circuits":
             try:
