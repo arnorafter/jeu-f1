@@ -165,7 +165,7 @@ class F1Handler(SimpleHTTPRequestHandler):
             except (UnicodeDecodeError, json.JSONDecodeError, TypeError, ValueError) as error:
                 return self._json(400, {"error": "invalid_race_request", "message": str(error)})
             return self._json(200, result)
-        if path not in ("/api/new-game/seeds", "/api/new-game/validate", "/api/new-game/validate-engine-inputs", "/api/new-game/validate-dynamic-season-inputs", "/api/new-game/free-practice/plan", "/api/new-game/ai-practice/plan", "/api/new-game/tyre-window", "/api/new-game/validate-tyre-strategies", "/api/new-game/run-season", "/api/new-game/run-rain-season"):
+        if path not in ("/api/new-game/seeds", "/api/new-game/validate", "/api/new-game/validate-engine-inputs", "/api/new-game/validate-dynamic-season-inputs", "/api/new-game/free-practice/plan", "/api/new-game/engineer-ranges", "/api/new-game/ai-practice/plan", "/api/new-game/tyre-window", "/api/new-game/validate-tyre-strategies", "/api/new-game/run-season", "/api/new-game/run-rain-season"):
             return self._json(404, {"error": "not_found"})
         try:
             length = int(self.headers.get("Content-Length", "0"))
