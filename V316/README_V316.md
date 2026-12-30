@@ -10,7 +10,6 @@ Les tours de formation sont exclus. Aucun coefficient de chronométrie pilote ni
 
 Tests :
 python -m unittest V316.test_pilot_circuit_affinity_v316 V91.test_circuit_affinity_thirds_v91 -v
-python -m pytest -q V91/test_circuit_affinity_three_thirds_v91.py
 
 ## Garde d'intégrité des matrices injectées — V324
 
