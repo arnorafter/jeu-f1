@@ -25,6 +25,11 @@ class PitLaneLossV320Tests(unittest.TestCase):
                 row["pit_lane_loss_s"],
             )
 
+    def test_nurburgring_2020_provenance_points_to_eifel_gp_not_tuscan_gp(self):
+        row = get_pit_lane_loss_v320("Nürburgring")
+        self.assertIn("/2020/races/1055/eifel/pit-stop-summary", row["url"])
+        self.assertNotIn("tuscan-grand-prix", row["url"])
+
     def test_unknown_gp_is_rejected(self):
         with self.assertRaises(KeyError):
             get_pit_lane_loss_v320("Monaco")
