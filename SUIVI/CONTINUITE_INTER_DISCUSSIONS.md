@@ -2219,3 +2219,9 @@ Les deux causes sont corrigées sur la tête de branche. Aucun run de validation
 - V118 demeure non prêt : `driver_pace` et `incident_policy` manquants ; géométrie, réglages, stratégie pneus et météo/Safety Car partiels. V113 ne génère pas encore le payload V117 complet.
 - Q1/Q2 uniquement : les règles de progression (effectifs retenus/éliminés, durées, traitement des chronos) ne sont pas trouvées dans les spécifications présentes. Ne pas inventer ces règles et ne jamais introduire Q3.
 - PR #184 : description actualisée pour inclure V317/V320, les validations et les limites fonctionnelles. Aucun merge, déploiement, paiement ou dépense.
+
+## Dépendances de fusion vérifiées — 30 décembre 2026
+
+La PR #184 ne cible pas directement `main` ; elle est empilée sur une chaîne de branches :
+`#175 (V293) → #176 (V294) → #177 (V295) → #182 (V301) → #183 (V302) → #184 (V312–V320)`.
+Chaque PR cible la branche de tête de la PR précédente. #175, #176, #177, #182 et #183 sont encore ouvertes en brouillon ; #182 et #183 sont non fusionnables à l'instant du contrôle. Une fusion isolée de #184 ne livrerait pas le travail sur `main`. Ne pas retargeter, rebaser ou fusionner la pile en bloc ; traiter les dépendances dans l'ordre, avec validation CI sur chaque nouvelle tête.
