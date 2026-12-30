@@ -38,6 +38,18 @@ button,input,select{font:inherit;color:inherit}button,.file{border:1px solid var
   <div class="metric"><small>Écart au leader</small><strong id="gap">—</strong></div>
   <div class="metric"><small>Température pneu</small><strong id="tyreTemp">—</strong></div>
  </div>
+ <section class="panel" style="margin-bottom:14px">
+  <div class="head"><h2>Météo de course</h2><span class="quiet" id="weatherPhysicsNotice">Météo générée V292 · physique pluie non activée</span></div>
+  <div class="metrics">
+   <div class="metric"><small>Conditions</small><strong id="weatherCondition">—</strong></div>
+   <div class="metric"><small>Précipitations</small><strong id="weatherRain">—</strong></div>
+   <div class="metric"><small>Piste</small><strong id="weatherTrack">—</strong></div>
+   <div class="metric"><small>Air</small><strong id="weatherAir">—</strong></div>
+   <div class="metric"><small>Humidité</small><strong id="weatherHumidity">—</strong></div>
+   <div class="metric"><small>Vent</small><strong id="weatherWind">—</strong></div>
+  </div>
+  <p class="hint" style="padding:0 16px 12px">Conditions procédurales déterministes, calculées pour ce Grand Prix. L'état de piste affiché n'active pas les pneus pluie : la course reste en modèle slick uniquement tant que le raccord physique V101/V294 n'est pas validé.</p>
+ </section>
  <div class="grid">
   <section class="panel"><div class="head"><h2>Classement de la course</h2><span class="quiet" id="updated">En attente des premières données</span></div><div class="body tablewrap"><table><thead><tr><th>Pos.</th><th>Pilote</th><th>Écurie</th><th>Écart</th><th>Dernier tour</th><th>Pneu</th><th>Usure restante</th></tr></thead><tbody id="rows"><tr><td colspan="7" class="quiet">La course va démarrer…</td></tr></tbody></table></div></section>
   <aside style="display:grid;gap:14px;align-content:start">
@@ -96,6 +108,14 @@ async function refresh(){
   $("lap").textContent=(p.lap??0)+" / "+s.race_laps;
   $("gpName").textContent=s.gp;
   if(p.player){$("position").textContent="P"+p.player.position;$("gap").textContent=p.player.gap_to_leader_s===0?"Leader":"+"+Number(p.player.gap_to_leader_s).toFixed(3)+" s";}
+  const weather=p.weather||{};
+  $("weatherCondition").textContent=weather.condition||"—";
+  $("weatherRain").textContent=weather.rainfall==="RAIN"?"Pluie":"Aucune";
+  $("weatherTrack").textContent=weather.track_temp_c==null?"—":Number(weather.track_temp_c).toFixed(1)+" °C · "+(weather.track_wetness??"—")+" %";
+  $("weatherAir").textContent=weather.air_temp_c==null?"—":Number(weather.air_temp_c).toFixed(1)+" °C";
+  $("weatherHumidity").textContent=weather.humidity_pct==null?"—":Number(weather.humidity_pct).toFixed(1)+" %";
+  $("weatherWind").textContent=weather.wind_kph==null?"—":Number(weather.wind_kph).toFixed(1)+" km/h";
+  $("weatherPhysicsNotice").textContent=weather.physics_applied?"Physique météo appliquée":"Météo V292 · physique pluie non activée";
   const tyreTemp=p.player_physics?.tyre_temperature_after_c;$("tyreTemp").textContent=tyreTemp==null?"—":Number(tyreTemp).toFixed(1)+" °C";
   $("rows").innerHTML=rows.length?rows.map(r=>'<tr class="'+(r.car_id===p.player?.car_id?'me':'')+'"><td class="pos">'+safe(r.position)+'</td><td><strong>'+safe(r.driver)+'</strong></td><td>'+safe(r.team)+'</td><td class="gap">'+(r.position===1?'Leader':'+'+Number(r.gap_to_leader_s).toFixed(3)+' s')+'</td><td>'+Number(r.last_lap_s).toFixed(3)+' s</td><td>'+safe(r.compound)+'</td><td>'+Number(r.rubber_remaining_percent).toFixed(1)+' %</td></tr>').join(""):'<tr><td colspan="7" class="quiet">La première boucle démarre…</td></tr>';
   $("updated").textContent=p.waiting_for_player?"Fenêtre de commande ouverte":"Actualisation automatique";$("resumeRace").disabled=!p.waiting_for_player||s.status!=="running";

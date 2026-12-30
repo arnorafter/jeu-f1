@@ -4326,3 +4326,136 @@ Le workflow dédié [V284/V285 — run 52306247397](https://github.com/arnorafte
 - CI push finale [run 52341915525](https://github.com/arnorafter/jeu-f1/actions/runs/52341915525) : success, 9 tests et 6 sous-cas.
 - CI pull_request V294 [run 52342074655](https://github.com/arnorafter/jeu-f1/actions/runs/52342074655) : success. CI de non-régression V293 [run 52342074539](https://github.com/arnorafter/jeu-f1/actions/runs/52342074539) : success, 9 tests réussis en 0,71 s.
 - PR #176 brouillon, non fusionnée. PR #175 V293 non fusionnée. Les fichiers V40/V91/V255 et leurs coefficients/règles n'ont pas été modifiés.
+
+
+## V295 — pluie procédurale sur les 18 Grands Prix — 28 décembre 2026, 18h1x Europe/Paris
+
+- Création additive de V295/season_rain_integration_v295.py : orchestration des 18 plans officiels V103, météo déterministe V292 par GP, pluie tour par tour via l'adaptateur V294, classification inchangée V95 et cumul championnat V96.
+- Les seeds, plans de course, arrêts, composés slicks, températures statiques fournies, pilotes, équipes et plans Safety Car sont conservés. Les profils Hockenheim et Nürburgring sont générés séparément par V292.
+- Pour chaque GP pluvieux, l'intensité doit être fournie explicitement dans rain_intensity_by_gp. Aucun calcul arbitraire depuis track_wetness n'est ajouté. Un scénario sec n'exige aucune intensité.
+- Ajout de cinq tests couvrant championnat 18 GP sous pluie forcée, traces physiques par tour humide, reproductibilité, rejet des intensités manquantes/superflues et verrouillage du calendrier.
+- Limite : V295 produit le résultat structuré du championnat et le rapport météo, mais ne remplace pas encore le dashboard/export du runner V110 appelé par le parcours UI V119. Les températures tour par tour V292 sont consignées mais non injectées dans V40 ; seule la pluie tour par tour est active.
+- Validation GitHub Actions : déclenchée sur la branche V295 ; résultats à consigner après consultation des jobs. PR à créer en brouillon après validation. Aucun changement de règle sportive, aucun Q3, aucune fusion, dépense ou activation de facturation.
+
+
+### V295-A — correction runtime et validation finale — 28 décembre 2026, 18h12 Europe/Paris
+
+- La première CI V295 a révélé une erreur d'import de type Safety Car. Le type a été importé depuis son module de définition V102, puis la suite a été relancée sur le commit final 41e846300f1dc53e1db5f02d9288f5cdcbe1b76e.
+- GitHub Actions push V295 [run 52344450448](https://github.com/arnorafter/jeu-f1/actions/runs/52344450448) : success, **5 tests réussis en 1,14 s**.
+- GitHub Actions pull_request V295 [run 52344463311](https://github.com/arnorafter/jeu-f1/actions/runs/52344463311) : success. Non-régression V294 [run 52344463315](https://github.com/arnorafter/jeu-f1/actions/runs/52344463315) : success.
+- Le test de saison exécute bien les 18 GP avec pluie forcée, vérifie les tours pluvieux dans les 18 journaux physiques, les 18 classifications, le championnat de 18 pilotes et 6 équipes, puis la reproductibilité.
+- PR #177 ouverte en brouillon, non fusionnée : https://github.com/arnorafter/jeu-f1/pull/177. PR #176 reste distincte et non fusionnée. Aucune fusion n'a été effectuée.
+- Correction de suivi : l'entrée V295 initiale comportait un horaire provisoire « 18h1x » et indiquait que la PR restait à créer ; le présent addendum établit l'heure de clôture et l'état réels.
+
+
+## V296 — publication du championnat pluvieux dans le dashboard V104 — 28 décembre 2026, 18h16 Europe/Paris
+
+- Ajout de V296/rain_season_dashboard_v296.py : projection du résultat V295 vers le schéma JSON historique V104, sans modifier les champs existants de classement, de championnat ou de Safety Car.
+- Le dashboard ajoute weather_by_gp et weather_integration : provenance V292/V294/V295, seeds, timelines, pluie par tour et caractère déterministe.
+- Publication atomique dans un nouveau fichier JSON ; un tableau de saison existant n'est jamais écrasé.
+- Le test de bout en bout contrôle 18 GP, 18 classements de 18 voitures, championnat de 18 pilotes et 6 équipes, métadonnées météo et refus d'écrasement.
+- Correction V296 : le test ne suppose plus un ordre de clés dans un objet JSON ; l'ordre officiel du calendrier reste contrôlé dans grand_prix_order. Le sérialiseur conserve aussi les clés d'insertion.
+- CI sur le HEAD 0d8fb7073963df6aeb53624a5a0da297de84e318 : pull_request V295/V296 [run 52345195890](https://github.com/arnorafter/jeu-f1/actions/runs/52345195890), success, **6 tests réussis en 1,42 s** ; non-régression V294 [run 52345195844](https://github.com/arnorafter/jeu-f1/actions/runs/52345195844), success.
+- PR #177 reste en brouillon, non fusionnée. V296 fournit un dashboard compatible V104 mais ne détourne pas automatiquement le parcours UI V119 : ce dernier raccord reste à réaliser. Aucun Q3, aucune règle sportive ou coefficient modifié, aucune fusion, dépense ou activation de facturation.
+
+
+## Complément de validation — V298 / 28 décembre 2026
+
+Régression générale V86 terminée : **570 tests réussis, 1 ignoré et 17 sous-tests réussis en 68,35 s** ([run 52351245433](https://github.com/arnorafter/jeu-f1/actions/runs/52351245433)). La suite ciblée V295/V296/V297/V298 + V261/V290/V111 est verte : **80 tests et 10 sous-tests réussis en 39,88 s** ([run 52351245350](https://github.com/arnorafter/jeu-f1/actions/runs/52351245350)). V294, V284, V235 et V236 sont également verts. La collecte historique externe V290 reste en échec sur les appels réseau de sessions historiques ; elle n'est pas utilisée par le moteur de jeu, qui génère sa météo via V292. Le cumul de référence reste 76 % (+0 pt) : le raccord live météo est livré, mais la tâche 54 et les blocages readiness ne sont pas clos. Détail : SUIVI/ADDENDA_HORAIRE_V298.md.
+
+
+## Relevé horaire — 28 décembre 2026 — V299 pont physique pluie live
+
+**Cumul conservé : 76 % · delta global : +0 pt.** V299 démontre que V101 peut utiliser la configuration gardée V294 sans modifier sa boucle : validation polymorphique V294, lecture de rain_by_lap par V101 et transmission de l'intensité explicite à V40 à chaque tour. Le pont est testé sur 18 voitures et garde les callbacks de contrôle/commandes par tour.
+
+- Module : V299/live_rain_bridge_v299.py ; tests : V299/test_live_rain_bridge_v299.py.
+- CI ciblée [run 52352085184](https://github.com/arnorafter/jeu-f1/actions/runs/52352085184) : **84 tests et 10 sous-tests réussis en 39,60 s**.
+- Régression générale V86 incluant désormais V299 : [run 52352351593](https://github.com/arnorafter/jeu-f1/actions/runs/52352351593), en attente au moment du relevé.
+- Aucune conversion track_wetness → rain_intensity ni intensité par défaut. V261 n'active pas automatiquement la pluie tant qu'une politique d'intensité n'est pas approuvée. Slicks uniquement, paramètres V40 inchangés.
+- PR #177 reste en brouillon, non fusionnée. Aucun déploiement ou dépense.
+- Détail : SUIVI/ADDENDA_HORAIRE_V299.md.
+
+
+## Complément horaire — V299 et régression V86 — 28 décembre 2026, 19h23 Europe/Paris
+
+- V299 — pont entre la météo V292/V294 et la boucle physique V101 — est maintenant validé à deux niveaux : CI ciblée [run 52352085184](https://github.com/arnorafter/jeu-f1/actions/runs/52352085184), **84 tests + 10 sous-tests**, puis régression générale V86 [run 52352351593](https://github.com/arnorafter/jeu-f1/actions/runs/52352351593), **574 tests réussis, 1 ignoré et 17 sous-tests réussis en 69,24 s**.
+- Commit testé par la régression complète : `05a7eba8d61813a8d6af6b4882beb3efa03fe139`. Le job intégré et ses étapes de récupération/audit GPS sont tous en succès.
+- Audit GPS V198 : 48 événements candidats, 35 comparaisons positionnelles (23 accords, 12 désaccords), 12 sans centerline V141, 5 sans tour correspondant ; **aucun dépassement confirmé**. Ces événements restent non confirmés et ne sont pas utilisés pour fabriquer des dépassements.
+- Avancement global maintenu à **76 %**, delta **+0 pt** : V299 et sa régression sont validés, mais la calibration d'intensité pluie et les blocages de readiness de lancement ne sont pas clôturés. Pas de pourcentage de bloc inventé.
+- Prochaine action technique : préparer un banc de sensibilité reproductible sur des intensités explicitement fournies, isolé des paramètres de production, puis documenter les effets mesurés sans choisir ni figer une calibration à la place de l'utilisateur. Ne pas convertir `track_wetness` en `rain_intensity` sans validation.
+- Aucun coefficient ou règle sportive gelée modifié, aucun Q3, aucun merge/rebase/déploiement, aucun paiement ni facturation.
+
+
+## Relevé horaire — V300 banc de sensibilité pluie — 28 décembre 2026, 19h23 Europe/Paris
+
+- Création additive V300 : banc reproductible qui compare plusieurs intensités V40 explicitement données par l'appelant sur une même timeline V292 et la boucle live V101/V299.
+- Le rapport ventile les mesures physiques et de course entre tours pluvieux et secs : delta d'usure, consommation carburant, delta physique pneus, temps au tour, gomme restante, carburant restant, temps final et couverture.
+- Statut strict : `EXPLORATORY_NOT_APPROVED`. Les valeurs 0,25 / 0,50 / 0,75 ne sont que les scénarios du test automatisé ; aucune n'est approuvée, proposée comme défaut ou injectée en production.
+- Garde-fous : 18 voitures obligatoires, timeline contiguë, intensités finies/uniques/dans [0,1], aucune conversion humidité de piste → intensité, aucune modification V40/V41/V261.
+- CI ciblée [run 52357674686](https://github.com/arnorafter/jeu-f1/actions/runs/52357674686) : en cours au moment du relevé. Régression générale V86 [run 52357683730](https://github.com/arnorafter/jeu-f1/actions/runs/52357683730) : en attente. Résultats à confirmer.
+- Avancement global conservé à **76 %**, delta **+0 pt** jusqu'à validation des tests et fermeture des blocages de lancement. Aucun Q3, aucun merge/rebase/déploiement, aucune dépense ni facturation.
+
+
+### Complément de validation V300 — 28 décembre 2026
+
+- CI ciblée [run 52357674686](https://github.com/arnorafter/jeu-f1/actions/runs/52357674686) : **87 tests réussis et 15 sous-tests réussis**.
+- Les trois scénarios explicites sont bien évalués sur la grille de 18 pilotes et les quatre tours ; les mesures de journal physique et de classement sont complètes. Les tests de rejet des entrées invalides passent.
+- Régression générale V86 [run 52357683730](https://github.com/arnorafter/jeu-f1/actions/runs/52357683730) encore en cours ; son résultat reste à confirmer.
+
+
+### Complément V300 — régression générale V86 — 28 décembre 2026
+
+- Régression générale [run 52357683730](https://github.com/arnorafter/jeu-f1/actions/runs/52357683730) : **577 tests réussis, 1 ignoré et 22 sous-tests réussis**. V300 est désormais couvert dans la suite générale, avec V299/V298 et le socle historique.
+- CI ciblée [run 52357674686](https://github.com/arnorafter/jeu-f1/actions/runs/52357674686) : **87 tests + 15 sous-tests réussis**.
+- Le runner de rapport JSON et son upload d'artefact sont ajoutés au workflow ciblé ; nouvelle exécution [run 52358099278](https://github.com/arnorafter/jeu-f1/actions/runs/52358099278) en cours pour vérifier ce livrable reproductible.
+- Avancement global maintenu à **76 % (+0 pt)** ; le banc d'expérience n'approuve aucune calibration de pluie et ne l'active pas en production.
+
+
+### Correctif runner V300 — 28 décembre 2026
+
+- Le premier runner JSON a échoué avant simulation sur une dépendance d'import manquante : le module de snapshot V215 n'était pas exposé dans son PYTHONPATH. Aucun défaut V299/V300 ou physique n'a été constaté dans cet échec.
+- Correction minimale : V215 ajouté au PYTHONPATH du runner ; nouveau run ciblé [52358298487](https://github.com/arnorafter/jeu-f1/actions/runs/52358298487) en attente.
+- La régression générale V86 [run 52358099375](https://github.com/arnorafter/jeu-f1/actions/runs/52358099375) est toujours en cours. Ne pas anticiper son résultat.
+
+
+### Deuxième validation V86 et précision de périmètre V300 — 28 décembre 2026
+
+- Régression générale V86 [run 52358099375](https://github.com/arnorafter/jeu-f1/actions/runs/52358099375) : **577 tests réussis, 1 ignoré et 22 sous-tests réussis**.
+- Précision de périmètre ajoutée au rapport V300 : seuls les marqueurs RAIN/NONE de V292 sont utilisés pour les tours concernés. Températures et vent de la timeline ne sont pas appliqués au moteur physique ; les températures statiques de la configuration V91 restent en vigueur et sont inscrites dans le rapport.
+- Tests mis à jour et nouveau run V300/V86 [52358474578](https://github.com/arnorafter/jeu-f1/actions/runs/52358474578) / [52358474727](https://github.com/arnorafter/jeu-f1/actions/runs/52358474727) en attente.
+
+
+### Résultats numériques exploratoires V300 — 28 décembre 2026
+
+- Le runner [run 52358298487](https://github.com/arnorafter/jeu-f1/actions/runs/52358298487) a généré l'artefact JSON [v300-rain-sensitivity-report](https://github.com/arnorafter/jeu-f1/actions/runs/52358298487/artifacts/18077660320).
+- Protocole : 18 voitures, 4 tours, un seul tour pluvieux (tour 2), températures/vent de base fixes, 18 arrêts identiques au tour 2.
+- Intensité 0,25 : temps moyen 92,2732 s/tour ; temps final moyen 390,9471 s ; delta physique pneus moyen du tour humide 1,3361 s.
+- Intensité 0,50 : 92,3524 s/tour ; 391,2642 s ; delta pneus 1,6531 s.
+- Intensité 0,75 : 92,4317 s/tour ; 391,5812 s ; delta pneus 1,9701 s.
+- Sur ce seul tour humide, usure et consommation diminuent légèrement lorsque l'entrée augmente, conformément aux effets existants de V40. Cela ne constitue pas une calibration : scénario court, une seule manche pluvieuse, température/vent fixes. Aucun mapping ou paramètre de production approuvé.
+
+
+## Relevé horaire — V301 comparaison appariée de pluie — 28 décembre 2026
+
+- Ajout de V301 : comparaison de scénarios de pluie avec contrôle explicite d'intensité 0.0. Les deltas des indicateurs V300 sont ventilés par tours RAIN, tours NONE et course entière.
+- Le contrôle 0.0 conserve les marqueurs météo V292 RAIN/NONE : **ce n'est pas une course sèche**. Il sert uniquement de référence de comparaison pour isoler l'effet des intensités physiques V40 fournies explicitement.
+- Aucun contrôle n'est injecté automatiquement ; le module refuse une liste qui n'inclut pas explicitement 0.0.
+- Statut toujours `EXPLORATORY_NOT_APPROVED` ; aucun mapping track_wetness → rain_intensity, aucun composé humide, aucun changement V40/V41 ou activation V261.
+- Runner JSON et artefact CI ajoutés. CI ciblée [run 52363537862](https://github.com/arnorafter/jeu-f1/actions/runs/52363537862) et régression générale [run 52363540649](https://github.com/arnorafter/jeu-f1/actions/runs/52363540649) en attente.
+- Avancement global maintenu à **76 % (+0 pt)** jusqu'à validation des tests et fermeture d'une tâche de readiness. Aucun Q3, aucun merge/rebase/déploiement, aucune dépense ni facturation.
+
+
+### Validation V301 et artefacts de comparaison — 28 décembre 2026
+
+- CI ciblée [run 52363537862](https://github.com/arnorafter/jeu-f1/actions/runs/52363537862) : **89 tests réussis, 15 sous-tests réussis**.
+- Rapport V300 : [artefact JSON](https://github.com/arnorafter/jeu-f1/actions/runs/52363537862/artifacts/18078458196).
+- Rapport V301 : [artefact JSON apparié](https://github.com/arnorafter/jeu-f1/actions/runs/52363537862/artifacts/18078691861), avec contrôle explicite 0.0 et deltas pour 0.25 / 0.50 / 0.75. Ce contrôle conserve les marqueurs RAIN/NONE : ce n'est pas une course sèche.
+- Régression générale V86 [run 52363540649](https://github.com/arnorafter/jeu-f1/actions/runs/52363540649) toujours en cours ; ne pas la déclarer verte avant la fin.
+
+
+### Régression générale V86 V301 — 28 décembre 2026
+
+- Régression générale [run 52363540649](https://github.com/arnorafter/jeu-f1/actions/runs/52363540649) : **579 tests réussis, 1 ignoré et 22 sous-tests réussis** en 65,27 s.
+- Cette suite couvre désormais les tests V299, V300 et V301 en plus du moteur intégré, Safety Car, météo, V261 et des dépendances historiques.
+- CI ciblée [run 52363537862](https://github.com/arnorafter/jeu-f1/actions/runs/52363537862) : 89 tests + 15 sous-tests réussis ; rapports V300 et V301 téléversés comme artefacts.
+- Avancement global maintenu à **76 % (+0 pt)** ; aucun bloc majeur de readiness n'est clôturé par ce banc d'expérience.

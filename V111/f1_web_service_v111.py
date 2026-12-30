@@ -76,6 +76,44 @@ def validate_dashboard(payload: object) -> dict:
         raise ValueError("Non-finite points totals")
     if abs(driver_points - team_points) > 0.000001:
         raise ValueError("Driver and constructor points totals differ")
+    weather_by_gp = payload.get("weather_by_gp")
+    weather_integration = payload.get("weather_integration")
+    if weather_by_gp is not None or weather_integration is not None:
+        if not isinstance(weather_by_gp, dict) or not isinstance(weather_integration, dict):
+            raise ValueError("Weather dashboard metadata must be supplied together")
+        if weather_integration.get("version") != "V296" or weather_integration.get("weather_generator") != "V292":
+            raise ValueError("Unsupported weather dashboard provenance")
+        if weather_integration.get("deterministic") is not True:
+            raise ValueError("Weather dashboard must be deterministic")
+        if set(weather_by_gp) != set(order):
+            raise ValueError("Weather report must cover exactly the dashboard Grand Prix")
+        for gp in order:
+            report = weather_by_gp[gp]
+            if not isinstance(report, dict) or report.get("version") != "V292" or report.get("deterministic") is not True:
+                raise ValueError(f"{gp}: invalid V292 weather report")
+            timeline = report.get("timeline")
+            if not isinstance(timeline, list) or not timeline:
+                raise ValueError(f"{gp}: weather timeline is missing")
+            if any(not isinstance(row, dict) for row in timeline):
+                raise ValueError(f"{gp}: malformed weather timeline row")
+            for lap_number, row in enumerate(timeline, start=1):
+                if row.get("lap") != lap_number or row.get("condition") not in {"DRY", "TRANSITION", "INTERMEDIATE", "WET"}:
+                    raise ValueError(f"{gp}: invalid weather lap sequence or condition")
+                if row.get("rainfall") not in {"RAIN", "NONE"}:
+                    raise ValueError(f"{gp}: invalid rainfall marker")
+                for field in ("air_temp_c", "track_temp_c", "humidity_pct", "wind_kph", "track_wetness"):
+                    value = row.get(field)
+                    if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
+                        raise ValueError(f"{gp}: invalid weather field {field}")
+                if not 0 <= row["track_wetness"] <= 100 or not 0 <= row["humidity_pct"] <= 100 or row["wind_kph"] < 0:
+                    raise ValueError(f"{gp}: weather field outside supported range")
+            rain_by_lap = report.get("rain_by_lap")
+            if not isinstance(rain_by_lap, dict):
+                raise ValueError(f"{gp}: rain_by_lap must be an object")
+            for lap, intensity in rain_by_lap.items():
+                if not str(lap).isdigit() or isinstance(intensity, bool) or not isinstance(intensity, (int, float)) or not math.isfinite(intensity) or not 0 <= intensity <= 1:
+                    raise ValueError(f"{gp}: invalid rain intensity schedule")
+
     return payload
 
 

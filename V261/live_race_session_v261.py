@@ -15,6 +15,7 @@ from V92.f1_vehicle_potential_v92 import prepare_grid_v92
 from f1_event_driven_race_engine_v101 import (
     ENGINE_MODES, SLICK_COMPOUNDS, simulate_event_driven_race_v101,
 )
+from V298.live_race_weather_v298 import observe_live_weather_v298, prepare_live_weather_v298
 from V258.live_grand_prix_interaction_v258 import (
     RaceSignalV258, answer_engineer_question_v258, select_next_flash_v258,
 )
@@ -54,6 +55,7 @@ class _Session:
     player_car_id: str
     race_laps: int
     tick_seconds: float
+    weather_report: Mapping[str, Any]
     status: str = "starting"
     current_lap: int = 0
     waiting: bool = False
@@ -78,12 +80,22 @@ def _build_live_state(session: _Session, lap: int, standings, ledger, pits, conf
     rows = sorted(standings, key=lambda row: row.position)
     own = next((row for row in rows if row.car_id == session.player_car_id), None)
     if own is None:
-        return {"lap": max(0, lap - 1), "standings": [], "engineer_state": {},
-                "next_flash": None, "waiting_for_player": False}
+        weather = observe_live_weather_v298(session.weather_report, lap)
+        return {
+            "lap": max(0, lap - 1), "standings": [], "engineer_state": {
+                "weather_now": dict(weather), "track_condition": weather["condition"],
+                "rain_observed": weather["rainfall"],
+            },
+            "weather": weather, "weather_physics_applied": False,
+            "wet_race_enabled": False, "future_information_used": False,
+            "hidden_optima_accessed": False, "next_flash": None,
+            "waiting_for_player": False,
+        }
     player_ledger = next((row for row in ledger if row.car_id == session.player_car_id and row.lap == lap - 1), None)
     pit_ids = {event.car_id for event in pits}
     signals: list[RaceSignalV258] = []
     sc_now = any(row.safety_car for row in ledger)
+    weather = observe_live_weather_v298(session.weather_report, lap)
     if sc_now != session.previous_sc_active:
         status = "déployée" if sc_now else "rentrée"
         signals.append(RaceSignalV258(
@@ -122,6 +134,9 @@ def _build_live_state(session: _Session, lap: int, standings, ledger, pits, conf
     } for row in rows if row.car_id != session.player_car_id]
     state: dict[str, Any] = {
         "rivals": rivals,
+        "weather_now": dict(weather),
+        "track_condition": weather["condition"],
+        "rain_observed": weather["rainfall"],
         "positions": {row.driver: row.position for row in rows},
         "gaps": {row.driver: round(row.elapsed_s-own.elapsed_s, 3)
                  for row in rows if row.car_id != session.player_car_id},
@@ -160,6 +175,8 @@ def _build_live_state(session: _Session, lap: int, standings, ledger, pits, conf
         },
         "future_information_used": False, "hidden_optima_accessed": False,
         "wet_race_enabled": False,
+        "weather": weather,
+        "weather_physics_applied": False,
     }
 
 
@@ -188,6 +205,7 @@ def start_live_race_v261(payload: Mapping[str, Any], gp: str, player_driver: str
     player_car = next((car for car in prepared_grid.cars if car.profile.driver == player_driver), None)
     if player_car is None:
         raise ValueError("The selected player driver is not in this race")
+    weather_report = prepare_live_weather_v298(gp, plan.config.race_laps, plan.config.seed)
     with _SESSIONS_LOCK:
         if _ACTIVE_SESSION is not None:
             active = _SESSIONS.get(_ACTIVE_SESSION)
@@ -195,7 +213,7 @@ def start_live_race_v261(payload: Mapping[str, Any], gp: str, player_driver: str
                 raise RuntimeError("A Grand Prix is already in progress on this server")
         sid = uuid4().hex
         session = _Session(sid, gp, player_driver, player_car.car_id,
-                           plan.config.race_laps, float(tick_seconds))
+                           plan.config.race_laps, float(tick_seconds), weather_report)
         _SESSIONS[sid] = session
         _ACTIVE_SESSION = sid
 
