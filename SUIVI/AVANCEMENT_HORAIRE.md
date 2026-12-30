@@ -5411,3 +5411,25 @@ Aucune règle sportive, aucun coefficient gelé, aucune qualification Q1/Q2, auc
 - V235 run 52820925211 : success ; V236 run 52820925459 : success.
 - V86 run 52820924922 était encore en cours lors du contrôle. Ces exécutions portent sur le commit ff48b82 ; le HEAD a ensuite avancé avec le seul ajout de suivi 924ea931aae630b74f881e97a4dc4af5b8f6110b.
 - Aucun point supplémentaire : le résultat positif confirme le sous-système candidat, mais ne résout ni le statut de provenance V303, ni la validation de calibration V2, ni la formule combinée des poids.
+
+## Recherche de provenance pilote et formule des poids — 30 décembre 2026, 20hxx
+
+### Contrôle du dépôt et CI
+- Branche contrôlée : `feature/v322-engineer-setup-ranges`, HEAD `ccbe0e4e8cf1b5d38e416a1fec0c9a3bf118a689`. PR #185 ouverte, non fusionnée, non déployée ; base déclarée par GitHub : `feature/v302-readiness-chrono-audit`.
+- La régression générale V86 run [52820924922](https://github.com/arnorafter/jeu-f1/actions/runs/52820924922) est maintenant terminée avec succès sur le HEAD de PR associé `ccbe0e4e8cf1b5d38e416a1fec0c9a3bf118a689` (le workflow a été déclenché depuis le commit de code `ff48b82fb11820e3c86dcfc1032e580157fbb337`).
+
+### Résultat de la recherche des notes directes
+- V304/README_V304 indique explicitement que les 18 séries de notes FP/FM/VR/VL/AP/AM/R ont été récupérées dans un échange de travail du 21/12/2026, puis rapprochées du roster V114/V171 ; chaque pilote totalise 525 points.
+- Cette mention identifie une origine conversationnelle, mais aucun document source approuvé, tableau signé ou export de référence contenant les six notes directes n'est présent dans le dépôt contrôlé. V171/source_contract_v171.json déclare toujours `six_direct_scores_joined=false`, et V303 retourne `missing_approved_source`.
+- Le classeur V19/roster ne contient que 12 caractéristiques générales ; V303 interdit explicitement de les convertir ou de les substituer aux six notes directes. Le classeur V4 retrouvé dans la Library est marqué « travail de calibration, non validé », ne contient que 17 profils complets et laisse Damon Hill sans notes ; il n'est donc pas une source de remplacement.
+- Conclusion : la provenance de saisie des notes V304 est mieux documentée qu'une absence totale de piste, mais la preuve primaire et l'approbation des six notes restent absentes. Le verrou V303 doit rester actif ; aucune activation de production ni modification des notes.
+
+### Résultat de la recherche de la formule 10/45/45
+- Les archives de calibration plus anciennes ne donnent pas la formule actuelle : le classeur du 14/12/2026 `Bloc1_calibration_chronometrique_v1.xlsx` décrit `0,10 × C + 0,45 × R + 0,30 × P + 0,15 × A`, avec affinité A distincte ; il est explicitement provisoire et sa conversion en secondes est ouverte.
+- Les scénarios du 12/12/2026 testent trois piliers à poids égaux et des coefficients de conversion exploratoires ; ils ne constituent pas la formule approuvée 10/45/45.
+- Aucun artefact inspecté ne documente la normalisation actuelle qui convertirait les contributions voiture, réglages et pilote dans une même échelle avant application des poids 10/45/45. Les poids validés sont conservés comme règle de pondération ; le contrat de normalisation et la conversion finale en secondes restent à retrouver.
+
+### Décision technique et prochaine étape
+- Ne pas réactiver le vieux modèle 10/45/30/15, ne pas réutiliser les scénarios à tiers égaux et ne pas créer une conversion score→secondes ad hoc.
+- Pour lever les verrous, il faut retrouver ou fournir la source primaire validée des six notes directes des 18 pilotes et le document/formule définissant la normalisation des trois contributions avant pondération. En attendant, V304/V311/V312/V314 restent diagnostiques/opt-in et le test combiné de production n'est pas certifiable.
+- Avancement global maintenu à **82 % · +0 pt**. Aucun coefficient, score, règle Q1/Q2, donnée pilote, fusion ou déploiement n'a été modifié.
