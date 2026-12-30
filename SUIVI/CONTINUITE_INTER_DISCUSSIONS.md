@@ -2171,3 +2171,10 @@ Les deux causes sont corrigées sur la tête de branche. Aucun run de validation
 - Le run V236 `52715462165` a confirmé que le premier correctif PYTHONPATH ne suffisait pas : le module `f1_driver_ai_v51.py` est stocké dans l'archive historique `F1_Race_Physics_V57_research_package.zip`, et non dans un dossier V51 versionné.
 - Le workflow V236 restaure maintenant, comme V86, les sept modules/fichiers runtime requis depuis l'archive, vérifie l'intégrité ZIP et ajoute `runtime` au PYTHONPATH. Le PYTHONPATH inclut aussi les dépendances V111/V293/V117/V320.
 - Commit `65a02e0ac24b006d03dde12a346aa33a2cf4644d`. Nouvelle CI à vérifier ; la première correction seule est considérée insuffisante et ne doit pas être déclarée validée.
+
+
+### V236 — troisième correction CI : dépendances V91 manquantes — 30 décembre 2026
+
+- Le run V236 `52715595216` a confirmé la restauration de l'archive runtime, puis a échoué sur un nouvel import transitif : `f1_physics_state_snapshot_v215` et le fournisseur tactique V282 utilisés par V91.
+- Ajout de V215 et V282 au PYTHONPATH du workflow V236. La restauration runtime est conservée. Commit `a87db7b9ab933195dd3b2ab5608c2a34d707f7ec`.
+- Cette correction reste en attente de CI ; poursuivre l'inspection si un autre import transitif apparaît, sans masquer les erreurs.
