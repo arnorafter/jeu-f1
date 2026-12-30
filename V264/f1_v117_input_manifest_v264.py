@@ -13,6 +13,7 @@ from V114.f1_new_game_setup_v114 import OFFICIAL_GPS, OFFICIAL_TEAMS, load_offic
 from V115.f1_simplified_circuit_geometry_v115 import load_simplified_circuit_geometry_v115
 from V272.official_race_distance_reference_v272 import get_official_race_distance_v272
 from V275.circuit_base_chrono_binding_v275 import build_circuit_base_chrono_by_gp_v275
+from V320.pit_lane_loss_calibration_v320 import get_pit_lane_loss_v320
 from V94.f1_tyre_strategy_v94 import (
     WEEKEND_SLICK_SETS_V94, PRACTICE_SLICK_SETS_V94,
     RACE_SLICK_SETS_PER_DRIVER_V94,
@@ -98,8 +99,8 @@ _ROUND_FIELDS = (
     },
     {
         "key": "pit_lane_loss_s", "label": "Temps perdu dans la voie des stands",
-        "status": "missing_approved_source", "source": "Calibration par circuit non raccordée",
-        "detail": "Le temps de voie des stands doit rester distinct du changement de pneus et être fourni par une source par GP.",
+        "status": "launcher_calculation", "source": "V320 — calibration circuit par circuit depuis références publiques de pit loss",
+        "detail": "V320 fournit une valeur de jeu par GP en secondes, hors immobilisation pour changement des pneus. Le lanceur V117 l’utilise uniquement si le payload omet ce champ ; une valeur explicite reste prioritaire. V91 ajoute ensuite séparément le temps réel de changement des pneus.",
     },
     {
         "key": "seed", "label": "Graine de simulation",
@@ -154,6 +155,9 @@ def build_v117_input_manifest_v264() -> dict[str, Any]:
         base_chrono["value"] = base_chronos[gp]
         base_chrono["value_unit"] = "s"
         base_chrono["value_scope"] = "neutral_circuit_base_before_v120_vehicle_gain"
+        pit_lane = next(field for field in fields if field["key"] == "pit_lane_loss_s")
+        pit_lane.update(get_pit_lane_loss_v320(gp))
+        pit_lane["status"] = "launcher_calculation"
         lap_length = next(field for field in fields if field["key"] == "lap_length_km")
         lap_length["value"] = geometry_by_gp[gp]["lap_length_km"]
         lap_length["value_unit"] = "km"
@@ -166,7 +170,7 @@ def build_v117_input_manifest_v264() -> dict[str, Any]:
     )
     unresolved = sum(
         count for status, count in counts.items()
-        if status not in ("available", "auto_assignable", "optional_no_deployment", "engine_default", "launcher_calculation", "player_input_and_ai_policy", "launcher_strategy_binding", "launcher_weather_binding")
+        if status not in ("available", "auto_assignable", "optional_no_deployment", "engine_default", "launcher_calculation", "player_input_and_ai_policy", "launcher_strategy_binding", "launcher_weather_binding", "launcher_calculation")
     )
     return {
         "schema_version": 1,
@@ -188,7 +192,7 @@ def build_v117_input_manifest_v264() -> dict[str, Any]:
         "message": (
             "Les chronos neutres des 18 circuits sont fournis par V132 ; V292/V293 génèrent "
             "les températures de course de manière déterministe à partir des graines V273. "
-            "Les 18 pertes de voie des stands restent sans calibration approuvée."
+            "V320 fournit les 18 pertes de voie des stands, distinctes du changement des pneus."
         ),
     }
 
