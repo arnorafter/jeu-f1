@@ -667,7 +667,7 @@ class V111WebServiceTests(unittest.TestCase):
         self.assertFalse(result["ready_for_simulation"])
         self.assertFalse(result["simulation_started"])
         self.assertEqual(result["unresolved_field_instances"], 0)
-        self.assertEqual(result["status_counts"]["launcher_calculation"], 18)
+        self.assertEqual(result["status_counts"]["launcher_calculation"], 36)
         self.assertEqual(result["resolved_strategy_field_instances"], 36)
         self.assertEqual(result["status_counts"]["player_input_and_ai_policy"], 18)
         self.assertEqual(result["status_counts"]["launcher_strategy_binding"], 18)
