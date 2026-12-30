@@ -4,6 +4,8 @@ V302 ajoute une couche de lecture au-dessus de l'audit historique V118 sans modi
 
 ## Corrections factuelles du tableau de préparation
 
+- Géométrie des 18 circuits : disponible avec réserves de qualité. Les longueurs et répartitions sont présentes ; les facteurs V40 restent des simplifications neutres, pas des mesures physiques.
+
 - Distances des 18 GP : disponibles via V272.
 - Charges initiales de carburant : calculées via V282.
 - Chronos neutres : disponibles via V130/V132 et raccordés aux plans via V275. Ils sont distincts du rythme individuel des pilotes.
