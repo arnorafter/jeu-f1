@@ -35,3 +35,10 @@ Le test V216 utilise 18 profils du roster officiel et vérifie :
 - la séparation du temps physique cumulé et du chrono officiel ;
 - la simulation des tours de course et le classement V211/V95 ;
 - le refus de démarrer si les longueurs de circuit divergent.
+
+
+## Évolution physique pendant la course
+
+Pour chaque voiture et chaque tour, V91 appelle une seule fois `simulate_integrated_lap`. Cette intégration unique met à jour pneus, carburant et moteur ; le registre physique contient donc exactement une ligne par couple (voiture, tour). Un arrêt planifié intervient ensuite à la fin de ce calcul de tour : il ajoute les pertes de temps distinctes, puis remplace le composé du pneu. Il ne relance pas une seconde consommation ou usure sur le même tour. V101 conserve le même schéma par tour pour ses courses événementielles.
+
+Le test V216 vérifie sur 18 voitures et 4 tours qu'il existe exactement 72 lignes physiques, sans doublon, et que le registre du tour d'arrêt garde l'ancien composé avant le changement.
