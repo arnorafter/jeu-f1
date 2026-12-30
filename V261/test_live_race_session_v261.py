@@ -5,6 +5,7 @@ from unittest.mock import patch
 
 from V116.f1_simplified_engine_inputs_v116 import load_driver_profiles_v116
 from V311.pilot_circuit_chrono_matrix_v311 import build_pilot_circuit_matrix_v311
+from V316.pilot_circuit_affinity_v316 import BARÈME, load_affinity_matrix_v316
 from V120.f1_car_potential_generator_v120 import calculate_team_gp_car_potential_v120
 from V132.f1_detailed_portion_chrono_v132 import calculate_detailed_circuit_base_chrono_v132
 from V92.f1_vehicle_potential_v92 import prepare_grid_v92
@@ -107,7 +108,37 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
         self.assertEqual(len(prepared_cars), 18)
         for car in prepared_cars:
             gain = calculate_team_gp_car_potential_v120(car.profile.team, gp)["car_gain_s_per_lap"]
-            self.assertAlmostEqual(car.base_lap_time_s, neutral - gain, places=9)
+            affinity_code = load_affinity_matrix_v316()[car.profile.driver][gp]
+            self.assertAlmostEqual(car.base_lap_time_s, neutral - gain + BARÈME[affinity_code], places=9)
+
+
+    def test_circuit_affinity_is_applied_automatically_once_before_v101(self):
+        payload = synthetic_complete_input()
+        driver = load_driver_profiles_v116()[0].driver
+        received = []
+        prepared = []
+        def capture_grid(cars, gp):
+            result = prepare_grid_v92(cars, gp)
+            prepared.extend(result.cars)
+            return result
+        def capture_engine(cars, config, *, lap_control_source=None):
+            received.extend(cars)
+            return SimpleNamespace(final_standings=[])
+        with patch("V261.live_race_session_v261.prepare_grid_v92", side_effect=capture_grid), \\
+             patch("V261.live_race_session_v261.simulate_event_driven_race_v101", side_effect=capture_engine):
+            started = start_live_race_v261(payload, "Mexico", driver, tick_seconds=0.1)
+            finished = self.wait_for_finish(started["session_id"])
+        matrix = load_affinity_matrix_v316()
+        self.assertTrue(started["circuit_affinity"]["applied"])
+        self.assertTrue(started["circuit_affinity"]["applied_once_to_base_lap_time"])
+        self.assertEqual(len(prepared), 18)
+        self.assertEqual(len(received), 18)
+        base = {car.profile.driver: car.base_lap_time_s for car in prepared}
+        for car in received:
+            delta = BARÈME[matrix[car.profile.driver]["Mexico"]]
+            self.assertAlmostEqual(car.base_lap_time_s, base[car.profile.driver] + delta, places=12)
+        self.assertEqual(finished["snapshot"]["circuit_affinity"]["version"], "V316")
+        self.assertEqual(len(finished["snapshot"]["circuit_affinity"]["drivers"]), 18)
 
     def test_live_physics_snapshot_uses_latest_completed_lap(self):
         payload = synthetic_complete_input()
@@ -285,8 +316,10 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
         base_by_driver = {car.profile.driver: car.base_lap_time_s for car in prepared_cars}
         for car in received:
             delta = expected[(car.profile.driver, "Hockenheim")]
+            affinity_code = load_affinity_matrix_v316()[car.profile.driver]["Hockenheim"]
+            from V316.pilot_circuit_affinity_v316 import BARÈME
             self.assertAlmostEqual(
-                car.base_lap_time_s, base_by_driver[car.profile.driver] + delta, places=12
+                car.base_lap_time_s, base_by_driver[car.profile.driver] + BARÈME[affinity_code] + delta, places=12
             )
         self.assertEqual(state["status"], "completed")
 
