@@ -19,11 +19,17 @@ def _validate_affinity_matrix_v316(source: Any) -> dict[str, dict[str, int]]:
         raise ValueError("V316 driver rows must match the 18 official drivers")
     result = {}
     for driver, values in source.items():
-        if not isinstance(values, Mapping) or set(values) != set(OFFICIAL_GPS):
-            raise ValueError(f"V316 requires all 18 official circuits for {driver!r}")
-        if any(type(value) is not int or value not in BARÈME for value in values.values()):
+        if isinstance(values, Mapping):
+            if set(values) != set(OFFICIAL_GPS):
+                raise ValueError(f"V316 requires all 18 official circuits for {driver!r}")
+            ordered_values = [values[gp] for gp in OFFICIAL_GPS]
+        elif isinstance(values, (list, tuple)) and len(values) == 18:
+            ordered_values = list(values)
+        else:
+            raise ValueError(f"V316 requires 18 ordered circuit affinity values for {driver!r}")
+        if any(type(value) is not int or value not in BARÈME for value in ordered_values):
             raise ValueError(f"V316 invalid affinity category code for {driver}")
-        result[driver] = dict(values)
+        result[driver] = dict(zip(OFFICIAL_GPS, ordered_values))
     return result
 
 def load_affinity_matrix_v316(path: Path | None = None) -> dict[str, dict[str, int]]:
