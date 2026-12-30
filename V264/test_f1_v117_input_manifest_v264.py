@@ -17,7 +17,7 @@ class V117InputManifestV264Tests(unittest.TestCase):
         self.assertEqual(manifest["unresolved_field_instances"], 0)
         self.assertEqual(manifest["resolved_strategy_field_instances"], 36)
         self.assertEqual(manifest["status_counts"]["launcher_weather_binding"], 36)
-        self.assertEqual(manifest["status_counts"]["launcher_calculation"], 18)
+        self.assertEqual(manifest["status_counts"]["launcher_calculation"], 36)
         self.assertEqual(manifest["status_counts"]["optional_no_deployment"], 18)
         self.assertEqual(manifest["status_counts"]["engine_default"], 36)
         for driver in manifest["drivers"]:
