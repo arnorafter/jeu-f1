@@ -4928,3 +4928,9 @@ Les PR #175, #176, #177, #182 et #183 sont ouvertes en brouillon. #182 et #183 s
 - V86 run [52725764219](https://github.com/arnorafter/jeu-f1/actions/runs/52725764219) est encore en cours ; ne pas annoncer la validation complète de la PR #177 avant sa fin.
 - La pile reste désynchronisée : comparaison #182/base #177 = 27 commits en avance et 14 en retard ; #183/base #182 = 123 en avance et 8 en retard ; #184/base #183 = 162 en avance et 0 en retard. Aucun rebase, retargeting ou merge tenté.
 - Aucun historique météo réel n'est requis pour le jeu ; aucune règle sportive, donnée gelée ou calibration de course n'a été modifiée.
+
+### Clôture CI de la branche parente #177 — 30 décembre 2026, 10h59 Europe/Paris
+
+Le dernier workflow en attente sur `feature/v295-season-rain-integration` est terminé : V86 run [52725764219](https://github.com/arnorafter/jeu-f1/actions/runs/52725764219) **success**, avec **579 tests réussis, 1 ignoré et 22 sous-tests réussis**. Le rapport GPS V198 reconfirme 48 événements candidats, 35 comparaisons, 23 accords, 12 désaccords, 12 événements sans centerline, 5 sans tour apparié et 0 dépassement confirmé.
+
+Les sept contrôles de cette branche sont maintenant verts : V86, V235, V236, V284, V290, V294 et V295/V296. PR #177 reste en brouillon car elle dépend de #176 ; aucune fusion n'a été effectuée. La météo historique réelle reste facultative ; aucune donnée météo historique n'est requise pour le jeu.
