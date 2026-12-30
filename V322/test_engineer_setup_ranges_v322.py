@@ -74,6 +74,16 @@ class EngineerSetupRangesV322Tests(unittest.TestCase):
         final = post({"schema_version":1,"gp":"Monza","programs":programs,"teammate_parameters":chosen,"driver":"Driver A"})
         self.assertTrue(final["finalized"]); self.assertEqual(final["driver"], "Driver A")
 
+    def test_new_game_screen_exposes_initial_ranges_and_manual_bounded_setup(self):
+        with urlopen(self.base + "/new-game") as response:
+            html = response.read().decode("utf-8")
+        self.assertIn("fpInitial", html)
+        self.assertIn("/api/new-game/engineer-ranges", html)
+        self.assertIn("f1-engineer-ranges-updated", html)
+        self.assertIn("range_min", html)
+        self.assertIn("range_max", html)
+        self.assertIn("Aucun réglage n\\'a été choisi automatiquement", html)
+
     def test_api_rejects_invalid_payload(self):
         req = Request(self.base + "/api/new-game/engineer-ranges", data=json.dumps({"schema_version":1,"gp":"Monaco","programs":[],"teammate_parameters":[]}).encode(), headers={"Content-Type":"application/json"})
         with self.assertRaises(HTTPError) as caught: urlopen(req)
