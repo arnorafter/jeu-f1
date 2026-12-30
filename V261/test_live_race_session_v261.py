@@ -139,7 +139,8 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
             delta = BARÈME[matrix[car.profile.driver]["Mexico"]]
             self.assertAlmostEqual(car.base_lap_time_s, base[car.profile.driver], places=12)
             self.assertAlmostEqual(car.circuit_affinity_delta_s_per_meter * length, delta, places=12)
-        self.assertEqual(len(finished["snapshot"]["circuit_affinity"]["drivers"]), 18)
+        self.assertEqual(started["circuit_affinity"]["driver_count"], 18)
+        self.assertEqual(len(started["circuit_affinity"]["drivers"]), 18)
 
 
     def test_player_setup_payload_routes_live_race_through_v257_even_without_ai_toggle(self):
