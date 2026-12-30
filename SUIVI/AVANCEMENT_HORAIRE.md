@@ -5433,3 +5433,23 @@ Aucune règle sportive, aucun coefficient gelé, aucune qualification Q1/Q2, auc
 - Ne pas réactiver le vieux modèle 10/45/30/15, ne pas réutiliser les scénarios à tiers égaux et ne pas créer une conversion score→secondes ad hoc.
 - Pour lever les verrous, il faut retrouver ou fournir la source primaire validée des six notes directes des 18 pilotes et le document/formule définissant la normalisation des trois contributions avant pondération. En attendant, V304/V311/V312/V314 restent diagnostiques/opt-in et le test combiné de production n'est pas certifiable.
 - Avancement global maintenu à **82 % · +0 pt**. Aucun coefficient, score, règle Q1/Q2, donnée pilote, fusion ou déploiement n'a été modifié.
+
+
+## Correction de décision — chronométrie pilote et suppression des pondérations globales — 30 décembre 2026
+
+**Décision explicite de l'utilisateur, qui remplace les formulations contradictoires antérieures de ce journal :**
+
+- La note neutre **75** est définitivement validée.
+- Le coefficient total des six traits FP/FM/VR/VL/AP/AM est définitivement validé à **0,009 seconde par point et par événement**. Les six coefficients détaillés V304 totalisent exactement 0,009. Une note au-dessus de 75 produit un gain ; une note sous 75 produit une perte.
+- Il ne faut plus qualifier ces paramètres de « baseline de travail non gelée », ni demander de les recalibrer ou de les faire approuver à nouveau.
+- Les contributions de la voiture, des réglages, du pilote et de l'affinité circuit sont calculées individuellement en secondes. Elles sont combinées directement ; aucune multiplication globale par 10/45/45, 10/45/30/15 ou autre pondération analogue ne doit subsister dans le calcul opérationnel.
+- Les anciennes pondérations globales sont retirées complètement du modèle opérationnel. Les anciennes notes de suivi qui les présentaient comme validées sont historiques et annulées par cette décision ; elles ne constituent plus une règle.
+- Cette décision ne transforme pas les expositions physiques V310 en données validées : leur statut de preuve reste distinct. Elle ne modifie pas les notes individuelles des pilotes, les coefficients détaillés V304, les règles sportives ou les paramètres voiture.
+
+### Travail lancé dans cette exécution
+- V304/README_V304.md : statut et documentation corrigés pour refléter la validation définitive de 75 et de 0,009.
+- V304/driver_chronometric_v2_v304.py : statut machine explicite user_validated_fixed ; coefficients et notes numériques inchangés.
+- V304/test_driver_chronometric_v2_v304.py : test ajusté pour verrouiller ce statut.
+- Aucun poids global n'est appliqué par le calculateur V304 ; les contributions par trait restent exprimées en secondes.
+- À contrôler ensuite : exécuter les tests V304 et rechercher dans la branche toutes les références opérationnelles restantes aux anciennes pondérations, puis corriger sans toucher aux valeurs déjà validées.
+- Avancement global maintenu à **82 %** jusqu'à validation des raccordements de bout en bout. PR #185 reste ouverte en brouillon, non fusionnée et non déployée.
