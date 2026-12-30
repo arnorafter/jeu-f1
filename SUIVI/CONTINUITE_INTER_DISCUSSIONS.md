@@ -2232,3 +2232,9 @@ Chaque PR cible la branche de tête de la PR précédente. #175, #176, #177, #18
 - Commit `3ad8a08a5bd077123461810d3f3d9a182b322bc3`. V290 run 52725764354 **success** ; V235 52725764216, V236 52725764283, V284 52725764388, V294 52725764396 et V295/V296 52725764260 **success**. V86 run 52725764219 encore en cours au dernier contrôle.
 - La pile de PR demeure divergée : #182 par rapport à #177 = +27/-14 ; #183 par rapport à #182 = +123/-8 ; #184 par rapport à #183 = +162/-0. Les PR parentes #175/#176/#177/#182/#183 restent ouvertes en brouillon. Ne pas rebaser, retargeter ni fusionner automatiquement.
 - Aucun déploiement, paiement ou dépense. Aucune règle sportive, donnée gelée ou calibration de course modifiée.
+
+## Clôture de la validation CI parente #177 — 30 décembre 2026
+
+Sur la tête `3ad8a08a5bd077123461810d3f3d9a182b322bc3` de `feature/v295-season-rain-integration`, les sept workflows sont maintenant tous **success** : V86 run 52725764219 (579 tests réussis, 1 ignoré, 22 sous-tests), V235 52725764216, V236 52725764283, V284 52725764388, V290 52725764354, V294 52725764396 et V295/V296 52725764260. La collecte météo historique réelle est facultative et ne bloque plus la CI ; les tests du contrat V290 restent exécutés.
+
+V198 confirme 48 candidats, 35 comparaisons point par point (23 accords, 12 désaccords), 12 événements sans centerline et 5 sans tour apparié ; aucun dépassement confirmé. Diagnostic seulement, aucune promotion de passage ni modification physique. PR #177 reste en brouillon, empilée sur #176.
