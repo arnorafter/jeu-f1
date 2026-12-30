@@ -6,12 +6,24 @@ from math import isfinite
 from pathlib import Path
 from typing import Any, Sequence
 from V114.f1_new_game_setup_v114 import OFFICIAL_GPS
+from V115.f1_simplified_circuit_geometry_v115 import load_simplified_circuit_geometry_v115
 
 VERSION = "V316"
 # Source workbook category labels are mapped to signed tenths of a second.
 BARÈME = {-2: 0.30, -1: 0.15, 0: 0.0, 1: -0.15, 2: -0.30}
 CIRCUIT_ALIASES = {"Mexique": "Mexico", "Brésil": "Brazil", "Australie": "Australia"}
 DATA_PATH = Path(__file__).with_name("pilot_circuit_affinity_v316.json")
+CIRCUIT_LENGTHS_M = {item["gp"]: float(item["lap_length_m"]) for item in load_simplified_circuit_geometry_v115()}
+
+
+def circuit_lap_length_m_v316(gp: str) -> float:
+    if gp not in CIRCUIT_LENGTHS_M:
+        raise ValueError(f"V316 has no validated geometry length for {gp!r}")
+    return CIRCUIT_LENGTHS_M[gp]
+
+
+def calculate_affinity_rate_s_per_meter_v316(driver: str, gp: str, *, matrix=None) -> float:
+    return calculate_affinity_delta_v316(driver, gp, matrix=matrix) / circuit_lap_length_m_v316(gp)
 
 
 def load_affinity_matrix_v316(path: Path | None = None) -> dict[str, dict[str, int]]:
@@ -56,6 +68,7 @@ def apply_circuit_affinity_to_grid_v316(cars: Sequence[Any], gp: str, *, matrix=
     source = matrix if matrix is not None else load_affinity_matrix_v316()
     if len(source) != 18:
         raise ValueError("V316 requires the complete 18-driver matrix")
+    lap_length_m = circuit_lap_length_m_v316(gp)
     output, report, seen = [], [], set()
     for car in cars:
         driver = getattr(getattr(car, "profile", None), "driver", None)
@@ -69,16 +82,18 @@ def apply_circuit_affinity_to_grid_v316(cars: Sequence[Any], gp: str, *, matrix=
         if type(code) is not int or code not in BARÈME:
             raise ValueError(f"V316 missing affinity for {driver}/{gp}")
         delta = BARÈME[code]
-        adjusted = float(base) + delta
-        output.append(replace(car, base_lap_time_s=adjusted))
+        rate = delta / lap_length_m
+        output.append(replace(car, circuit_affinity_delta_s_per_meter=rate, circuit_affinity_lap_length_m=lap_length_m))
         report.append({"driver": driver, "gp": gp, "category_code": code,
-                       "affinity_delta_s_per_lap": delta, "base_lap_time_s": float(base),
-                       "adjusted_base_lap_time_s": adjusted})
+                       "affinity_delta_s_per_lap": delta, "circuit_lap_length_m": lap_length_m,
+                       "affinity_delta_s_per_meter": rate, "base_lap_time_s": float(base)})
     return tuple(output), {"version": VERSION, "applied": True,
-        "applied_once_to_base_lap_time": True, "per_lap_effect": True,
-        "barème_s_per_lap": dict(BARÈME), "gp": gp, "driver_count": len(seen),
+        "applied_once_as_distance_rate": True, "per_lap_effect": True,
+        "barème_reference_s_per_lap": dict(BARÈME), "circuit_lap_length_m": lap_length_m,
+        "gp": gp, "driver_count": len(seen),
         "source": "validated 324-pair V18 affinity matrix", "drivers": report}
 
 
 __all__ = ["VERSION", "BARÈME", "CIRCUIT_ALIASES", "load_affinity_matrix_v316",
-           "calculate_affinity_delta_v316", "apply_circuit_affinity_to_grid_v316"]
+           "calculate_affinity_delta_v316", "circuit_lap_length_m_v316",
+           "calculate_affinity_rate_s_per_meter_v316", "apply_circuit_affinity_to_grid_v316"]
