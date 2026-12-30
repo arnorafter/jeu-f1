@@ -5453,3 +5453,27 @@ Aucune règle sportive, aucun coefficient gelé, aucune qualification Q1/Q2, auc
 - Aucun poids global n'est appliqué par le calculateur V304 ; les contributions par trait restent exprimées en secondes.
 - À contrôler ensuite : exécuter les tests V304 et rechercher dans la branche toutes les références opérationnelles restantes aux anciennes pondérations, puis corriger sans toucher aux valeurs déjà validées.
 - Avancement global maintenu à **82 %** jusqu'à validation des raccordements de bout en bout. PR #185 reste ouverte en brouillon, non fusionnée et non déployée.
+
+
+## Étape suivante — audit du raccordement des quatre contributions chronométriques — 30 décembre 2026
+
+Contrôle réalisé sur le HEAD de la PR #185 après la décision utilisateur définitive sur V304 et la suppression des pondérations globales.
+
+### Architecture effectivement observée
+- **Voiture (moteur + châssis)** : V261 appelle V92/V120 au lancement. V92 soustrait une fois le gain voiture V120 du temps de base. Le test V261 existant compare les temps ajustés aux références V120.
+- **Pilote** : V261 appelle V314 après V92 uniquement si `driver_chronometry_enabled=true`. V314 ajoute une fois le delta V311 au temps de base. Il reste désactivé par défaut parce que les expositions V310 sont diagnostiques. Cela ne remet pas en cause la validation utilisateur de V304 : note neutre 75 et somme des coefficients 0,009 s/point/événement sont fixes.
+- **Réglages** : V253 sait calculer et ajouter le malus RACE par pilote au plan V103/V91. Le test V253 prouve l'effet sur les chronos réels. En revanche, le chemin de lancement interactif V261 inspecté n'appelle pas V253 et ne lit pas de fiche de huit réglages sélectionnés pour le GP : ce raccordement manque dans la course interactive.
+- **Affinité circuit** : aucune contribution d'affinité n'est appliquée dans V311/V314 ni dans la séquence V261/V92/V314 contrôlée. V311 déclare explicitement `driver_affinity_applied=false`.
+
+### Conclusion de l'audit
+Les quatre effets ne sont donc pas encore réunis dans le moteur live. La voiture est active ; le pilote est calculé mais opt-in sur expositions diagnostiques ; le malus de réglages est actif dans le chemin V103/V91 préparé par V253 mais absent du lancement interactif V261 ; l'affinité circuit n'est pas raccordée dans ce chemin.
+
+Aucune pondération globale n'est requise ni appliquée dans les contributions en secondes. Aucun score, coefficient, réglage validé, règle sportive, ni donnée pilote n'a été modifié.
+
+### Travail lancé dans cette exécution
+- Vérification du dépôt et de la PR #185 : toujours ouverte en brouillon, non fusionnée et non déployée.
+- Lecture des fichiers de continuité, V304, V310–V314, V92, V120, V253, V261, V91 et V103.
+- Ajout du présent constat au README V261 et au journal append-only.
+- Prochaine tâche technique : tracer le contrat de données des huit valeurs réellement sélectionnées par le joueur dans le payload V261 et le raccord de l'affinité circuit existant (si présent dans une autre version/module) avant de modifier le lancement live. Ne pas inventer de structure d'entrée et ne pas activer les expositions diagnostiques.
+- Avancement global maintenu à **82 %** : audit établit les raccordements manquants mais ne constitue pas encore leur livraison.
+- Aucune fusion, aucun déploiement, aucune dépense.
