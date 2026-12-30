@@ -61,8 +61,7 @@ class RaceCarV91:
     initial_engine_state: EngineState = field(default_factory=EngineState, compare=False)
     initial_state: RacePhysicsSnapshotV215 | None = field(default=None, compare=False)
     setup_penalty_seconds_per_lap: float | None = None
-    circuit_affinity_delta_s_per_meter: float = 0.0
-    circuit_affinity_lap_length_m: float | None = None
+    circuit_affinity_delta_s_per_lap: float = 0.0
 
     def validate(self, race_laps: int) -> None:
         self.profile.validate()
@@ -76,14 +75,9 @@ class RaceCarV91:
         if penalty is not None and (isinstance(penalty, bool) or not isinstance(penalty, (int, float)) or not math.isfinite(penalty) or penalty < 0):
             raise ValueError("Setup penalty must be a finite non-negative number of seconds per lap")
         self.initial_engine_state.validate()
-        affinity_rate = self.circuit_affinity_delta_s_per_meter
-        if isinstance(affinity_rate, bool) or not isinstance(affinity_rate, (int, float)) or not math.isfinite(affinity_rate):
-            raise ValueError("Circuit affinity rate must be finite seconds per meter")
-        affinity_length = self.circuit_affinity_lap_length_m
-        if affinity_length is not None and (isinstance(affinity_length, bool) or not isinstance(affinity_length, (int, float)) or not math.isfinite(affinity_length) or affinity_length <= 0):
-            raise ValueError("Circuit affinity lap length must be positive and finite")
-        if affinity_rate != 0 and affinity_length is None:
-            raise ValueError("A non-zero circuit affinity rate requires its validated lap length")
+        affinity_gain = self.circuit_affinity_delta_s_per_lap
+        if isinstance(affinity_gain, bool) or not isinstance(affinity_gain, (int, float)) or not math.isfinite(affinity_gain):
+            raise ValueError("Circuit affinity gain must be finite seconds per lap")
         if self.initial_state is not None:
             validate_snapshot_v215(self.initial_state, self.car_id)
             if self.initial_state.tyre_state.compound != self.starting_compound:
@@ -274,24 +268,14 @@ def _initial_car_state_v91(car: RaceCarV91) -> _CarState:
     )
 
 
-def calculate_circuit_affinity_delta_for_lap_v91(rate_s_per_meter: float, lap_distance_m: float, *, formation_lap: bool = False) -> float:
-    """Accumulate a signed seconds-per-meter rate over one complete lap."""
-    if isinstance(rate_s_per_meter, bool) or not isinstance(rate_s_per_meter, (int, float)) or not math.isfinite(rate_s_per_meter):
-        raise ValueError("Affinity rate must be finite seconds per meter")
-    if isinstance(lap_distance_m, bool) or not isinstance(lap_distance_m, (int, float)) or not math.isfinite(lap_distance_m) or lap_distance_m <= 0:
-        raise ValueError("Lap distance must be a positive finite number of meters")
-    return 0.0 if formation_lap else float(rate_s_per_meter) * float(lap_distance_m)
-
-
-def calculate_circuit_affinity_sector_deltas_v91(
-    rate_s_per_meter: float, lap_distance_m: float, *, formation_lap: bool = False,
+def calculate_circuit_affinity_third_gains_v91(
+    gain_s_per_lap: float, *, formation_lap: bool = False,
 ) -> Tuple[float, float, float]:
-    """Return three equal signed affinity time contributions for equal-distance sectors."""
-    total = calculate_circuit_affinity_delta_for_lap_v91(
-        rate_s_per_meter, lap_distance_m, formation_lap=formation_lap,
-    )
-    sector = total / 3.0
-    return (sector, sector, sector)
+    """Split the validated lap gain evenly across the three fixed lap thirds."""
+    if isinstance(gain_s_per_lap, bool) or not isinstance(gain_s_per_lap, (int, float)) or not math.isfinite(gain_s_per_lap):
+        raise ValueError("Affinity gain must be finite seconds per lap")
+    third_gain = 0.0 if formation_lap else float(gain_s_per_lap) / 3.0
+    return (third_gain, third_gain, third_gain)
 
 
 def _expected_fuel_burn(
@@ -399,7 +383,11 @@ def simulate_integrated_race_v91(cars: Sequence[RaceCarV91], config: RaceConfigV
             rng = Random(f"{config.seed}:{car.car_id}:{lap}")
             noise = rng.uniform(-car.pace_variation_s, car.pace_variation_s)
             setup_penalty = 0.0 if config.formation_lap else (car.setup_penalty_seconds_per_lap or 0.0)
-            st.last_lap_s = max(1.0, car.base_lap_time_s + phys.total_physics_delta_s + noise + setup_penalty)
+            affinity_third_gains = calculate_circuit_affinity_third_gains_v91(
+                car.circuit_affinity_delta_s_per_lap, formation_lap=config.formation_lap,
+            )
+            affinity_lap_gain = sum(affinity_third_gains)
+            st.last_lap_s = max(1.0, car.base_lap_time_s + phys.total_physics_delta_s + noise + setup_penalty - affinity_lap_gain)
             st.elapsed_s += st.last_lap_s
             if not config.formation_lap:
                 st.race_elapsed_s += st.last_lap_s
