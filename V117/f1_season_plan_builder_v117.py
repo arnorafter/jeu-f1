@@ -18,6 +18,7 @@ from V116.f1_simplified_engine_inputs_v116 import (
 )
 from V273.f1_season_seed_generator_v273 import generate_season_seeds_v273
 from V272.official_race_distance_reference_v272 import get_official_race_distance_v272
+from V320.pit_lane_loss_calibration_v320 import get_pit_lane_loss_v320
 
 
 def _finite_number(value: Any, label: str, minimum: float = 0.0) -> float:
@@ -107,7 +108,10 @@ def _build_round(gp: str, cars: tuple[RaceCarV91, ...], item: Any, base_chrono_s
         raise ValueError(f"V117 {gp} race_laps must be an integer from 3 to 200")
     air = _finite_number(item.get("air_temp_c"), f"{gp} air_temp_c", -20.0)
     track = _finite_number(item.get("track_temp_c"), f"{gp} track_temp_c", -20.0)
-    pit_loss = _finite_number(item.get("pit_lane_loss_s"), f"{gp} pit_lane_loss_s", 0.1)
+    pit_loss_input = item.get("pit_lane_loss_s")
+    if pit_loss_input is None:
+        pit_loss_input = get_pit_lane_loss_v320(gp)["pit_lane_loss_s"]
+    pit_loss = _finite_number(pit_loss_input, f"{gp} pit_lane_loss_s", 0.1)
     seed = item.get("seed")
     if type(seed) is not int:
         raise ValueError(f"V117 {gp} seed must be an integer")
