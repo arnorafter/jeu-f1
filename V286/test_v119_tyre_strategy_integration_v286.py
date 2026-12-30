@@ -23,6 +23,19 @@ def complete_payload():
         gp: {driver: {parameter: 50 for parameter in PARAMETERS} for driver in player_drivers}
         for gp in OFFICIAL_GPS
     }
+    payload["engineer_setup_ranges_by_gp_driver"] = {
+        gp: {
+            driver: {
+                "finalized": True, "gp": gp, "driver": driver,
+                "parameters": {
+                    parameter: {"range_min": 40, "range_max": 60}
+                    for parameter in PARAMETERS
+                },
+            }
+            for driver in player_drivers
+        }
+        for gp in OFFICIAL_GPS
+    }
     payload["player_tyre_strategies_by_gp"] = {
         gp: {
             driver: {"starting_compound": "Soft",
