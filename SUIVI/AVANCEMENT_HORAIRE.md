@@ -5381,3 +5381,27 @@ Aucune règle sportive, aucun coefficient gelé, aucune qualification Q1/Q2, auc
 - Le correctif du test est poussé sur la branche PR #185 ; les nouveaux contrôles V235/V322 doivent encore être observés sur le HEAD final avant validation.
 - Avancement de pilotage maintenu à **82 %**. Le delta +1 pt de la livraison des 54 fiches est conservé ; le correctif de cohérence ne crée pas un point supplémentaire.
 - Prochaine tâche : contribution chronométrique individuelle du pilote, en conservant les pondérations validées voiture 10 % / réglages 45 % / pilote 45 %. Ne jamais introduire Q3 ; qualifications Q1/Q2 uniquement.
+
+## Travail demandé — points 1 et 2 : chronométrie pilote puis combinaison des trois contributions — 30 décembre 2026
+
+### Point 1 — état technique établi
+- Le calcul candidat existe déjà en V304 : 18 profils, six traits chronométriques FP/FM/VR/VL/AP/AM, note neutre 75, coefficients V2 totalisant 0,009 s par point/événement. Les réflexes R sont exclus du chrono.
+- V311 construit une matrice diagnostique de 18 pilotes × 18 GP (324 lignes) depuis les expositions V310 ; V312 décompose ces contributions ; V314 peut appliquer une contribution par tour à une grille de 18 voitures en mode opt-in.
+- Ce chemin n'est pas encore autorisé en production : V304 qualifie ses coefficients de baseline de travail non définitivement gelée ; V310 qualifie les expositions de diagnostiques ; V314 exige explicitement un opt-in ; surtout V303/V171 signalent qu'aucune source approuvée des six notes directes n'est jointe au roster. Il existe donc une contradiction de provenance entre le jeu de notes V304 et le verrou de source V303. Je ne transforme pas silencieusement le candidat V2 en calibration approuvée.
+- Aucun score pilote, coefficient ni pondération n'a été changé.
+
+### Travail concret livré
+- Le workflow .github/workflows/v322-engineer-setup-ranges.yml déclenche maintenant aussi les tests V304, V311, V312 et V314, avec les chemins et dépendances Python nécessaires.
+- Commit : ff48b82fb11820e3c86dcfc1032e580157fbb337.
+- Exécutions sur ce commit au moment du relevé : V322 run 52820925108 et V236 run 52820925459 en cours ; V235 run 52820925211 et V86 run 52820924922 en attente. Aucun succès final n'est revendiqué à ce stade.
+
+### Point 2 — combinaison 10 % / 45 % / 45 %
+- Les trois poids validés restent voiture 10 %, réglages 45 %, pilote 45 %.
+- Je n'ai pas ajouté de formule de pondération : les modules existants exposent des secondes par tour et des malus de réglage, mais le dépôt ne fournit pas encore de contrat de normalisation/combinaison approuvé qui permette d'appliquer ces trois pourcentages sans changer implicitement l'échelle des contributions. Un test de bout en bout fondé sur une formule inventée donnerait une fausse validation.
+- Le test V253 prouve déjà l'effet du malus de réglage sur le vrai chemin de course V103/V91 ; V314 teste isolément l'effet candidat pilote sur une grille. Il reste à écrire le test combiné après résolution du verrou de provenance pilote et récupération de la formule exacte des poids.
+
+### Statut / suite
+- Point 1 : calcul candidat et pont diagnostique existants ; validation de provenance et activation en production bloquées.
+- Point 2 : tests isolés disponibles ; test combiné pondéré bloqué par l'absence de contrat de normalisation vérifiable.
+- Progression globale : maintenue à 82 % ; aucun point supplémentaire attribué pour une activation de production qui n'a pas eu lieu.
+- Aucun changement des règles Q1/Q2, aucune Q3, aucun coefficient gelé, aucune fusion ni aucun déploiement.
