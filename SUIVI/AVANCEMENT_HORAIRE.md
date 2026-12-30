@@ -5201,3 +5201,16 @@ Les sept contrôles de cette branche sont maintenant verts : V86, V235, V236, V2
 - La suite V86 contient également V312, V303/V304/V305, V306/V307/V308/V309/V310/V311 et les ponts V314/V315/V320. V312 reste diagnostic uniquement : aucun coefficient ni réglage sportif modifié.
 - V301 est conservé pour la comparaison appariée; le lanceur pluvieux reste V321. Q1/Q2 uniquement; aucune Q3.
 - Aucun merge, déploiement, paiement ou dépense. Les validations restent sur les branches de travail.
+
+
+## Exécution complémentaire — 30 décembre 2026, 13h20 (Europe/Paris)
+
+- V86 du commit `f6820aba34ab9893e9cb335e2cfbaaa7c0864e28` terminé **success**. Étapes intégrées réussies : restauration des modules historiques, installation du runner, régression moteur/Safety Car/V92/V93, génération des diagnostics V310/V312, récupération des sources GPS V190/V192 et audit V198. L'étape de commit des diagnostics a été ignorée car aucun changement n'était à enregistrer.
+- Contrôle V302 : l'audit vérifie 18 chronos neutres dans l'ordre officiel et distingue correctement rythme de base et rythme individuel non calibré. Renforcement réel des tests : cas de liste incomplète, ordre incorrect, booléen, texte, zéro et valeur négative.
+- Nouveau commit de tests : `0539cbe35f616794b125b62289411acab91134ae`. Les workflows ciblés V86, V235, V236, V284, V290, V294 et V295/V296 ont été relancés sur ce commit ; résultats encore en attente à l'heure du relevé. Ne pas considérer le test renforcé comme validé avant la fin du run V86.
+- PR #183 reste ouverte ; aucune fusion vers sa branche cible ni vers `main`. Aucun déploiement, paiement ou dépense.
+- Règles gelées conservées : qualifications Q1/Q2 uniquement ; aucune Q3 ; aucun coefficient sportif ajouté.
+
+| Date/heure | Cumul | Delta | Chantier / preuve |
+|---|---:|---:|---|
+| 30/12/2026 13h20 | 76 % | +0 pt | Renforcement des tests V302 ; commit 0539cbe ; CI complète relancée, résultats en attente |
