@@ -14,9 +14,10 @@ class V117InputManifestV264Tests(unittest.TestCase):
         self.assertFalse(manifest["ready_for_simulation"])
         self.assertFalse(manifest["simulation_started"])
         self.assertEqual(manifest["generation_policy"], "explicit_sources_only_no_unapproved_defaults")
-        self.assertEqual(manifest["unresolved_field_instances"], 18)
+        self.assertEqual(manifest["unresolved_field_instances"], 0)
         self.assertEqual(manifest["resolved_strategy_field_instances"], 36)
         self.assertEqual(manifest["status_counts"]["launcher_weather_binding"], 36)
+        self.assertEqual(manifest["status_counts"]["launcher_calculation"], 18)
         self.assertEqual(manifest["status_counts"]["optional_no_deployment"], 18)
         self.assertEqual(manifest["status_counts"]["engine_default"], 36)
         for driver in manifest["drivers"]:
@@ -52,7 +53,11 @@ class V117InputManifestV264Tests(unittest.TestCase):
             self.assertGreater(laps["reference_race_distance_km"], 0)
             self.assertIn(laps["reference_year"], (2019, 2020, 2025, 2026))
             self.assertTrue(laps["source_url"].startswith("https://"))
-            self.assertTrue(all("value" not in field for field in gp["fields"] if field["key"] not in ("lap_length_km", "race_laps", "base_lap_time_s")))
+            pit = next(field for field in gp["fields"] if field["key"] == "pit_lane_loss_s")
+            self.assertEqual(pit["status"], "launcher_calculation")
+            self.assertGreater(pit["pit_lane_loss_s"], 0)
+            self.assertEqual(pit["value_unit"], "s")
+            self.assertEqual(pit["value_scope"], "pit_lane_time_loss_excluding_stationary_tyre_change")
 
     def test_validated_weekend_tyre_inventory_is_visible_for_all_18_drivers(self):
         manifest = build_v117_input_manifest_v264()
@@ -128,7 +133,7 @@ class V117InputManifestV264Tests(unittest.TestCase):
         self.assertIn("V286", pit_plans["source"])
         self.assertIn("V284/V94", pit_plans["source"])
         self.assertEqual(manifest["resolved_strategy_field_instances"], 36)
-        self.assertEqual(manifest["unresolved_field_instances"], 18)
+        self.assertEqual(manifest["unresolved_field_instances"], 0)
         self.assertFalse(manifest["ready_for_simulation"])
 
     def test_safety_car_is_optional_when_no_deployment_occurs(self):
@@ -137,7 +142,7 @@ class V117InputManifestV264Tests(unittest.TestCase):
         self.assertEqual(field["status"], "optional_no_deployment")
         self.assertIn("accepte explicitement null", field["source"])
         self.assertIn("politique d'incidents dynamique", field["detail"])
-        self.assertEqual(manifest["unresolved_field_instances"], 18)
+        self.assertEqual(manifest["unresolved_field_instances"], 0)
         self.assertEqual(manifest["resolved_strategy_field_instances"], 36)
 
 
@@ -151,7 +156,7 @@ class V117InputManifestV264Tests(unittest.TestCase):
             self.assertIn("V273", field["detail"])
             self.assertIn("sec uniquement", field["detail"])
         self.assertEqual(manifest["status_counts"]["launcher_weather_binding"], 36)
-        self.assertEqual(manifest["unresolved_field_instances"], 18)
+        self.assertEqual(manifest["unresolved_field_instances"], 0)
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
