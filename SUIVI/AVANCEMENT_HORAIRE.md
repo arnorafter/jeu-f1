@@ -4919,3 +4919,12 @@ La PR #184 est une PR empilée, pas une livraison directement basée sur `main` 
 - #175 est elle-même ouverte en brouillon sur `feature/v292-procedural-weather`.
 
 Les PR #175, #176, #177, #182 et #183 sont ouvertes en brouillon. #182 et #183 sont actuellement non fusionnables. Une fusion isolée de #184 n'atteindrait pas `main`. Aucun rebase, retargeting ou merge de PR parente n'a été tenté. Il faut traiter la pile dans l'ordre et revalider chaque tête.
+
+### Correctif amont V290 — 30 décembre 2026, 10h58 Europe/Paris
+
+- Sur la branche parente `feature/v295-season-rain-integration` (PR #177), le workflow V290 rendait encore obligatoire une collecte de météo historique réelle. Conformément à la décision utilisateur, cette collecte réseau a été retirée du chemin CI ; les tests du contrat V290 restent obligatoires et la météo du jeu demeure procédurale V292/V293.
+- Commit `3ad8a08a5bd077123461810d3f3d9a182b322bc3`.
+- Sur cette tête, V290 run [52725764354](https://github.com/arnorafter/jeu-f1/actions/runs/52725764354), V235 [52725764216](https://github.com/arnorafter/jeu-f1/actions/runs/52725764216), V236 [52725764283](https://github.com/arnorafter/jeu-f1/actions/runs/52725764283), V284 [52725764388](https://github.com/arnorafter/jeu-f1/actions/runs/52725764388), V294 [52725764396](https://github.com/arnorafter/jeu-f1/actions/runs/52725764396) et V295/V296 [52725764260](https://github.com/arnorafter/jeu-f1/actions/runs/52725764260) : **success**.
+- V86 run [52725764219](https://github.com/arnorafter/jeu-f1/actions/runs/52725764219) est encore en cours ; ne pas annoncer la validation complète de la PR #177 avant sa fin.
+- La pile reste désynchronisée : comparaison #182/base #177 = 27 commits en avance et 14 en retard ; #183/base #182 = 123 en avance et 8 en retard ; #184/base #183 = 162 en avance et 0 en retard. Aucun rebase, retargeting ou merge tenté.
+- Aucun historique météo réel n'est requis pour le jeu ; aucune règle sportive, donnée gelée ou calibration de course n'a été modifiée.
