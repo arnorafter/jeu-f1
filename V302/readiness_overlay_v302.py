@@ -14,6 +14,11 @@ from V118.f1_new_game_readiness_v118 import build_new_game_readiness_v118
 def build_new_game_readiness_v302() -> dict[str, Any]:
     report = build_new_game_readiness_v118()
     updates = {
+        "circuit_geometry": (
+            "available",
+            "V115 simplified geometry for the 18 official circuits; quality caveats retained",
+            "The 18 circuit lengths and geometric distributions are available. V40 physical factors remain neutral simplifications, not measured physical values; this limitation is preserved explicitly.",
+        ),
         "base_pace": (
             "available",
             "V130/V132 neutral circuit chronos + V275 plan binding",
