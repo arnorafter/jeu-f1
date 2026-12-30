@@ -132,6 +132,35 @@ class V103SafetyCarSeasonTests(unittest.TestCase):
                 gp_plan("Abu Dhabi", cars), gp_plan("Monza", tuple(changed))
             ))
 
+    def test_starting_grid_order_controls_only_opening_lap_tie_order(self):
+        cars = official_cars()
+        grid = tuple(car.car_id for car in reversed(cars))
+        result = simulate_classified_safety_car_race_v103(
+            cars, gp_plan("Abu Dhabi", cars).config, "Abu Dhabi", None,
+            starting_grid_order=grid,
+        )
+        opening = {
+            row.car_id: row.position_before_lap
+            for row in result.classified.race.result.decisions
+            if row.lap == 1
+        }
+        self.assertEqual(
+            tuple(car_id for car_id, _ in sorted(opening.items(), key=lambda item: item[1])),
+            grid,
+        )
+
+    def test_rejects_incomplete_or_duplicate_starting_grid_before_race(self):
+        cars = official_cars()
+        for grid in (
+            tuple(car.car_id for car in cars[:-1]),
+            tuple(car.car_id for car in cars[:-1]) + (cars[0].car_id,),
+        ):
+            with self.subTest(grid=grid), self.assertRaisesRegex(ValueError, "starting grid"):
+                simulate_classified_safety_car_race_v103(
+                    cars, gp_plan("Abu Dhabi", cars).config, "Abu Dhabi", None,
+                    starting_grid_order=grid,
+                )
+
     def test_rejects_plan_calendar_mismatch_before_race(self):
         cars = official_cars()
         bad = gp_plan("Abu Dhabi", cars, True)

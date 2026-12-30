@@ -164,14 +164,14 @@ class F1Handler(SimpleHTTPRequestHandler):
             except (UnicodeDecodeError, json.JSONDecodeError, TypeError, ValueError) as error:
                 return self._json(400, {"error": "invalid_race_request", "message": str(error)})
             return self._json(200, result)
-        if path not in ("/api/new-game/seeds", "/api/new-game/validate", "/api/new-game/validate-engine-inputs", "/api/new-game/validate-dynamic-season-inputs", "/api/new-game/free-practice/plan", "/api/new-game/ai-practice/plan", "/api/new-game/tyre-window", "/api/new-game/validate-tyre-strategies", "/api/new-game/run-season"):
+        if path not in ("/api/new-game/seeds", "/api/new-game/validate", "/api/new-game/validate-engine-inputs", "/api/new-game/validate-dynamic-season-inputs", "/api/new-game/free-practice/plan", "/api/new-game/ai-practice/plan", "/api/new-game/tyre-window", "/api/new-game/validate-tyre-strategies", "/api/new-game/run-season", "/api/new-game/run-rain-season"):
             return self._json(404, {"error": "not_found"})
         try:
             length = int(self.headers.get("Content-Length", "0"))
             if length <= 0 or length > 65536:
                 return self._json(413, {"error": "invalid_request_size"})
             payload = json.loads(self.rfile.read(length).decode("utf-8"))
-            if path == "/api/new-game/run-season" and not isinstance(payload, dict):
+            if path in ("/api/new-game/run-season", "/api/new-game/run-rain-season") and not isinstance(payload, dict):
                 raise ValueError("Season launch requires a JSON object payload")
             if path == "/api/new-game/seeds":
                 from V273.f1_season_seed_generator_v273 import generate_season_seeds_v273
@@ -278,8 +278,8 @@ class F1Handler(SimpleHTTPRequestHandler):
                     ),
                 }
             else:
-                from V118.f1_new_game_readiness_v118 import build_new_game_readiness_v118
-                readiness = build_new_game_readiness_v118()
+                from V302.readiness_overlay_v302 import build_new_game_readiness_v302
+                readiness = build_new_game_readiness_v302()
                 if not readiness["ready_for_simulation"]:
                     return self._json(423, {
                         "error": "season_not_ready",
@@ -304,15 +304,41 @@ class F1Handler(SimpleHTTPRequestHandler):
                         tyre_provider,
                         seed=payload.get("opponent_tyre_strategy_seed", payload.get("opponent_ai_seed", 20261228)),
                     )
-                launched = launch_season_v119(
-                    payload, SEASON_FILE,
-                    opponent_tyre_strategy_provider=tyre_provider,
-                    plan_adjuster=plan_adjuster,
-                )
-                result = {key: launched[key] for key in (
-                    "status", "simulation_started", "completed_grands_prix",
-                    "driver_count", "grand_prix_order", "opponent_ai", "tyre_strategy", "message"
-                )}
+                if path == "/api/new-game/run-rain-season":
+                    from V321.rain_season_launch_v321 import launch_rain_season_v321
+                    if "rain_intensity" not in payload:
+                        raise ValueError("Rain-enabled launch requires an explicit rain_intensity from 0 to 1")
+                    launched_rain = launch_rain_season_v321(
+                        payload, SEASON_FILE,
+                        rain_intensity=payload.get("rain_intensity"),
+                        rain_override=payload.get("rain_override"),
+                        opponent_tyre_strategy_provider=tyre_provider,
+                        plan_adjuster=plan_adjuster,
+                    )
+                    result = {
+                        "status": "completed",
+                        "simulation_started": True,
+                        "completed_grands_prix": launched_rain.published.season.completed_grands_prix,
+                        "driver_count": len(launched_rain.published.season.championship.drivers),
+                        "grand_prix_order": list(launched_rain.published.season.grand_prix_order),
+                        "dashboard_file": str(launched_rain.published.dashboard_path),
+                        "weather_integration": launched_rain.published.dashboard["weather_integration"],
+                        "rain_intensity": launched_rain.rain_intensity,
+                        "rain_override": launched_rain.rain_override,
+                        "opponent_ai": launched_rain.preparation["opponent_ai"],
+                        "tyre_strategy": launched_rain.preparation["tyre_strategy"],
+                        "message": "The V119-prepared 18-GP rainy season has been simulated and published.",
+                    }
+                else:
+                    launched = launch_season_v119(
+                        payload, SEASON_FILE,
+                        opponent_tyre_strategy_provider=tyre_provider,
+                        plan_adjuster=plan_adjuster,
+                    )
+                    result = {key: launched[key] for key in (
+                        "status", "simulation_started", "completed_grands_prix",
+                        "driver_count", "grand_prix_order", "opponent_ai", "tyre_strategy", "message"
+                    )}
                 if difficulty_report is not None:
                     result["opponent_ai_difficulty"] = difficulty_report
                 if adaptation_reports is not None:
@@ -580,38 +606,9 @@ class F1Handler(SimpleHTTPRequestHandler):
                 return self._json(503, {"error": "source_evidence_audit_unavailable", "message": str(error)})
         if path == "/api/new-game/readiness":
             try:
-                from V118.f1_new_game_readiness_v118 import build_new_game_readiness_v118
-                readiness = build_new_game_readiness_v118()
-                development = {
-                    "circuit_geometry": ("available", "Geometrie_portions_F1_v2_audit_et_segments.xlsx / V67-V68",
-                                         "18 circuits et 1 350 portions détaillées disponibles ; réserves qualité signalées pour Abu Dhabi, Zandvoort et Imola."),
-                    "base_pace": ("in_development", "V132 géométrie détaillée 1 350 portions + V120",
-                                  "18 chronos sont désormais calculés à partir des longueurs réelles des 1 350 portions. Les vitesses par catégorie restent provisoires ; réglages et pilote restent à raccorder."),
-                    "race_distance": ("in_development", "Règle de format validée",
-                                      "Format autour de 70 tours défini ; intégration automatique au calendrier en développement."),
-                    "fuel": ("in_development", "Règle carburant validée",
-                             "Charge automatique avec marge d'un ou deux tours ; consommation dynamique en développement."),
-                    "settings": ("in_development", "Huit paramètres officiels validés",
-                                 "Optima par GP et saison et plages ingénieur après essais en cours d'intégration."),
-                    "tyre_strategy": ("in_development", "Règles pneus validées / V94",
-                                      "Allocation, composés et règles d'utilisation validés ; usure et stratégie dynamique en développement."),
-                    "weather_safety_car": ("in_development_randomized", "Moteur météo et événements",
-                                           "Météo évolutive générée dynamiquement et aléatoirement ; aucun historique n'est rejoué."),
-                    "incident_policy": ("in_development_randomized", "Contrat V127 / pont V128",
-                                        "Incidents et décisions Safety Car générés dynamiquement et aléatoirement pendant la course ; aucun tour préprogrammé."),
-                }
-                for item in readiness["checks"]:
-                    if item["key"] in development:
-                        item["status"], item["source"], item["detail"] = development[item["key"]]
-                readiness["missing_categories"] = [item["key"] for item in readiness["checks"] if item["status"] == "missing"]
-                readiness["partial_categories"] = [item["key"] for item in readiness["checks"] if item["status"] == "partial"]
-                readiness["development_categories"] = [item["key"] for item in readiness["checks"] if item["status"].startswith("in_development")]
-                readiness["ready_for_simulation"] = False
-                readiness["message"] = ("Les chronos de base sont calculés sur 16 circuits et la correction moteur/châssis est raccordée. "
-                                        "Les autres couches sont en développement ; météo, incidents et Safety Cars seront dynamiques et aléatoires. "
-                                        "La simulation reste verrouillée jusqu'à l'intégration et la validation de la chaîne complète.")
-                return self._json(200, readiness)
-            except (OSError, ValueError, zipfile.BadZipFile) as error:
+                from V302.readiness_overlay_v302 import build_new_game_readiness_v302
+                return self._json(200, build_new_game_readiness_v302())
+            except (OSError, ValueError, KeyError, TypeError, zipfile.BadZipFile) as error:
                 return self._json(503, {"error": "new_game_readiness_unavailable", "message": str(error)})
         if path == "/api/new-game/circuits":
             try:

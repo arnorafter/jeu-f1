@@ -11,6 +11,7 @@ from f1_safety_car_orchestration_v98 import SafetyCarPlanV98
 from f1_safety_car_season_v103 import GrandPrixPlanV103
 from f1_tyre_strategy_v94 import validate_dry_strategy_v94
 from V114.f1_new_game_setup_v114 import OFFICIAL_GPS
+from V187.f1_starting_grid_v187 import build_starting_grid_v187
 from V123.f1_historical_race_reference_v123 import get_gp_reference_v123
 from V275.circuit_base_chrono_binding_v275 import bind_circuit_base_chrono_to_cars_v275, build_circuit_base_chrono_by_gp_v275
 from V116.f1_simplified_engine_inputs_v116 import (
@@ -169,7 +170,28 @@ def _build_round(gp: str, cars: tuple[RaceCarV91, ...], item: Any, base_chrono_s
             for car in round_cars
         )
     validate_dry_strategy_v94(round_cars, config)
-    return GrandPrixPlanV103(gp, round_cars, config, sc_plan, get_gp_reference_v123(gp))
+    qualifying_order = item.get("qualifying_order")
+    starting_grid_order = None
+    if qualifying_order is not None:
+        if not isinstance(qualifying_order, list) or any(
+            not isinstance(driver, str) or not driver.strip() for driver in qualifying_order
+        ):
+            raise ValueError(f"V117 {gp} qualifying_order must be a list of driver names")
+        driver_to_car = {car.profile.driver: car.car_id for car in round_cars}
+        unknown = set(qualifying_order) - set(driver_to_car)
+        if unknown:
+            raise ValueError(f"V117 {gp} qualifying_order contains unknown drivers")
+        if len(qualifying_order) != 18 or len(set(qualifying_order)) != 18:
+            raise ValueError(f"V117 {gp} qualifying_order must contain all 18 drivers exactly once")
+        qualifying_car_order = tuple(driver_to_car[driver] for driver in qualifying_order)
+        grid = build_starting_grid_v187(
+            qualifying_car_order, tuple(car.car_id for car in round_cars)
+        )
+        starting_grid_order = tuple(slot.car_id for slot in grid.slots)
+    return GrandPrixPlanV103(
+        gp, round_cars, config, sc_plan, get_gp_reference_v123(gp),
+        starting_grid_order,
+    )
 
 
 def build_season_plans_v117(payload: Any) -> tuple[GrandPrixPlanV103, ...]:

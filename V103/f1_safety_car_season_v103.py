@@ -34,6 +34,7 @@ class GrandPrixPlanV103:
     config: RaceConfigV91
     safety_car_plan: SafetyCarPlanV98 | None = None
     historical_reference: Mapping[str, Any] | None = None
+    starting_grid_order: tuple[str, ...] | None = None
 
 
 @dataclass(frozen=True)
@@ -50,6 +51,7 @@ def simulate_classified_safety_car_race_v103(
     gp: str,
     safety_car_plan: SafetyCarPlanV98 | None,
     historical_reference: Mapping[str, Any] | None = None,
+    starting_grid_order: Sequence[str] | None = None,
 ) -> ClassifiedSafetyCarRaceV103:
     """Apply V92/V94, run V102 and award only the frozen V95 points."""
     if not isinstance(gp, str) or not gp.strip():
@@ -57,7 +59,8 @@ def simulate_classified_safety_car_race_v103(
     tyre_allocation = validate_dry_strategy_v94(cars, config)
     prepared = prepare_grid_v92(cars, gp)
     live = run_planned_safety_car_race_v102(
-        prepared.cars, config, safety_car_plan
+        prepared.cars, config, safety_car_plan,
+        tuple(starting_grid_order) if starting_grid_order is not None else None,
     )
     integrated = IntegratedRaceV93(
         gp, live.race, prepared.potentials, tyre_allocation
@@ -120,11 +123,13 @@ def run_safety_car_season_v103(
                 ) != plan.cars
                 or active_plan.safety_car_plan != plan.safety_car_plan
                 or active_plan.historical_reference != plan.historical_reference
+            or active_plan.starting_grid_order != plan.starting_grid_order
             ):
                 raise ValueError("V103 plan adjuster may change only starting slicks and pit plans")
         item = simulate_classified_safety_car_race_v103(
             active_plan.cars, active_plan.config, active_plan.gp,
             active_plan.safety_car_plan, active_plan.historical_reference,
+            active_plan.starting_grid_order,
         )
         results.append(item)
         completed.append(item.classified)

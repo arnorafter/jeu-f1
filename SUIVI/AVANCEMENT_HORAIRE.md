@@ -4459,3 +4459,27 @@ Régression générale V86 terminée : **570 tests réussis, 1 ignoré et 17 sou
 - Cette suite couvre désormais les tests V299, V300 et V301 en plus du moteur intégré, Safety Car, météo, V261 et des dépendances historiques.
 - CI ciblée [run 52363537862](https://github.com/arnorafter/jeu-f1/actions/runs/52363537862) : 89 tests + 15 sous-tests réussis ; rapports V300 et V301 téléversés comme artefacts.
 - Avancement global maintenu à **76 % (+0 pt)** ; aucun bloc majeur de readiness n'est clôturé par ce banc d'expérience.
+
+
+## Réconciliation des branches V295/V301 — 30 décembre 2026
+
+- Synchronisation de `feature/v301-v119-rain-launch` avec la tête V295 `3ad8a08a` via un commit de fusion à deux parents `4a160145`. GitHub confirme maintenant PR #182 `mergeable=true`, `mergeable_state=unstable` (CI en cours).
+- Collision de version détectée et corrigée : V301 existait déjà sur la branche V295 pour la comparaison appariée de pluie. Cette version est conservée intégralement dans `V301/`. Le raccord de lancement pluvieux issu de l'ancienne branche V301 est renuméroté V321 dans `V321/`.
+- V111 appelle désormais `V321.launch_rain_season_v321` ; tests HTTP et documentation mis à jour. V302 conserve le readiness overlay et mentionne V321.
+- Workflow fusionné : exécute toujours le rapport et les tests V301 appariés, et ajoute les tests V302 et V321. La collecte météo historique reste facultative.
+- Contrôles déclenchés sur le nouveau HEAD `4a160145` : V86, V235, V236, V284, V290 et V295/V296 ; résultats encore en cours au moment de ce relevé.
+- Aucun merge de PR, déploiement, paiement ou dépense. Q1/Q2 uniquement ; aucune Q3. Aucune règle sportive, donnée gelée ou calibration modifiée.
+
+
+## V322 — raccordement de la grille de qualification au moteur — 30 décembre 2026
+
+- État vérifié avant intervention : PR #182 ouverte et non fusionnée ; branche `feature/v301-v119-rain-launch`. Les contrôles CI antérieurs sur le HEAD V321/V302 étaient verts : V86, V235, V236, V284, V290 et V295/V296. Le commit de référence était `f7c67f7`.
+- Problème ciblé : V187 savait construire une grille depuis l'ordre de qualification, mais cette grille n'était jamais consommée par V103/V102/V101. Le moteur départageait les temps initiaux identiques par identifiant de voiture, ce qui ignorait l'ordre qualifié.
+- V117 accepte maintenant, par GP, un champ facultatif `qualifying_order` contenant exactement les 18 noms des pilotes classés après Q2. Il le valide, le mappe aux identifiants officiels et utilise le validateur V187.
+- V103 transporte cette grille dans le plan de GP et refuse qu'un ajusteur stratégique la modifie. V102 transmet l'ordre à V101.
+- V101 utilise l'ordre de grille uniquement pour établir les positions avant le premier tour, lorsque les temps écoulés sont égaux. À partir du deuxième tour, les positions intermédiaires sont calculées comme auparavant sur les temps écoulés. Aucun temps de réaction, écart artificiel, coefficient, pénalité ou règle sportive n'a été ajouté.
+- Compatibilité : les anciens payloads sans `qualifying_order` conservent le comportement antérieur. Les séances restent EL1/EL2/EL3 et Q1/Q2 ; aucune Q3 n'est introduite.
+- Tests ajoutés : liaison V117→V187, conservation du roster, rejet d'ordre incomplet, vérification de l'ordre avant le premier tour et rejet des grilles invalides. Les suites V103/V117 sont déjà présentes dans le workflow de régression V86.
+- Commits de code et tests V322 : `637f156`, `eb2ef15`, `486c0ee`, `4f6e7bd`, `a0b6520`, `5a1af63`, `4be6f70`, `6245462`. Documentation : `V322/README_V322.md`.
+- Validation locale indisponible dans cette session ; le contrôle GitHub Actions du nouveau HEAD est attendu. Aucun résultat de test n'est déclaré vert avant confirmation CI.
+- Aucun fichier historique supprimé ou écrasé ; aucune modification des coefficients, chronos, affinités ou points. Aucune dépense ni activation de facturation.

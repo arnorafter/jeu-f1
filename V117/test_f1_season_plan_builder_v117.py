@@ -84,6 +84,31 @@ class V117SeasonPlanBuilderTests(unittest.TestCase):
                 self.assertAlmostEqual(car.base_lap_time_s, chronos[plan.gp] - gain, places=9)
         self.assertNotEqual(chronos["Hockenheim"], chronos["Nürburgring"])
 
+    def test_qualifying_order_is_bound_to_v187_grid_without_reordering_roster(self):
+        payload = synthetic_complete_input()
+        plans_without_grid = build_season_plans_v117(payload)
+        driver_order = [driver["driver"] for driver in reversed(payload["drivers"])]
+        payload["rounds"][0]["qualifying_order"] = driver_order
+        plans = build_season_plans_v117(payload)
+        car_id_by_driver = {
+            car.profile.driver: car.car_id for car in plans_without_grid[0].cars
+        }
+        expected = tuple(car_id_by_driver[name] for name in driver_order)
+        self.assertEqual(plans[0].starting_grid_order, expected)
+        self.assertIsNone(plans_without_grid[0].starting_grid_order)
+        self.assertEqual(
+            tuple(car.car_id for car in plans[0].cars),
+            tuple(car.car_id for car in plans_without_grid[0].cars),
+        )
+
+    def test_rejects_incomplete_qualifying_order(self):
+        payload = synthetic_complete_input()
+        payload["rounds"][0]["qualifying_order"] = [
+            row["driver"] for row in payload["drivers"][:-1]
+        ]
+        with self.assertRaisesRegex(ValueError, "all 18 drivers exactly once"):
+            build_season_plans_v117(payload)
+
     def test_rejects_missing_driver_inputs(self):
         payload = synthetic_complete_input()
         payload["drivers"] = payload["drivers"][:-1]
