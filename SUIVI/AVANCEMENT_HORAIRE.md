@@ -5190,3 +5190,14 @@ Les sept contrôles de cette branche sont maintenant verts : V86, V235, V236, V2
 - L'audit V198 a terminé : 48 candidats, 35 comparaisons, 23 accords, 12 désaccords, 0 dépassement confirmé.
 - PR #183 est maintenant actualisée par le merge et ses workflows de régression sont relancés. Elle cible la branche #182 ; aucun merge vers `main` n'a été réalisé. La racine #165 reste divergée de `main` (+371/-10).
 - Aucun déploiement, paiement ou dépense. Règles sportives gelées préservées ; Q1/Q2 uniquement, aucune Q3.
+
+
+## Exécution du 30 décembre 2026 — audit V302 et régressions
+
+- Branche de travail : `feature/v302-readiness-chrono-audit`, PR #183 vers `feature/v301-v119-rain-launch`. PR #183 est ouverte et GitHub la signale mergeable; aucun merge effectué.
+- Sur le commit `e1dca098`, les workflows ciblés V86, V235, V236, V284, V290, V294 et V295/V296 ont tous terminé avec succès.
+- Audit de couverture : le nouveau test `V302/test_readiness_pace_audit_v302.py` n'était pas inclus dans la commande de la régression V86. Ajout effectué dans `.github/workflows/v86-dependency-regression.yml`.
+- Nouvelle exécution V86 déclenchée sur `f6820aba` (run 52742921160). Au dernier contrôle : installation des dépendances en cours; la suite intégrée n'a pas encore démarré. Ne pas annoncer V86 finalisé sur ce nouveau commit avant le résultat.
+- La suite V86 contient également V312, V303/V304/V305, V306/V307/V308/V309/V310/V311 et les ponts V314/V315/V320. V312 reste diagnostic uniquement : aucun coefficient ni réglage sportif modifié.
+- V301 est conservé pour la comparaison appariée; le lanceur pluvieux reste V321. Q1/Q2 uniquement; aucune Q3.
+- Aucun merge, déploiement, paiement ou dépense. Les validations restent sur les branches de travail.
