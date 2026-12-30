@@ -5,6 +5,7 @@ from urllib.request import Request, urlopen
 from urllib.error import HTTPError
 from V111 import f1_web_service_v111 as service
 from V236.free_practice_planner_v236 import PROGRAMS, PARAMETER_ORDER
+from V114.f1_new_game_setup_v114 import load_official_roster_v114
 from V322.engineer_setup_ranges_v322 import build_engineer_setup_ranges_v322
 
 class EngineerSetupRangesV322Tests(unittest.TestCase):
@@ -39,14 +40,24 @@ class EngineerSetupRangesV322Tests(unittest.TestCase):
         programs = ["aerodynamics"] * 3
         intermediate = build_engineer_setup_ranges_v322("Monza", programs)
         chosen = intermediate["teammate_eligible_parameters"][:2]
-        final = build_engineer_setup_ranges_v322("Monza", programs, chosen, driver="Driver A")
+        driver = load_official_roster_v114()[0]
+        final = build_engineer_setup_ranges_v322("Monza", programs, chosen, driver=driver["driver"])
         by_key = {row["key"]: row for row in final["parameters"]}
         self.assertTrue(final["finalized"])
-        self.assertEqual(final["driver"], "Driver A")
+        self.assertEqual(final["driver"], driver["driver"])
+        self.assertEqual(final["driver_setup_skill"], int(driver["setup"]))
         for key in chosen:
             self.assertTrue(by_key[key]["teammate_feedback"])
             self.assertEqual(by_key[key]["information_width_points"], 30)
         self.assertEqual(by_key["front_wing"]["information_width_points"], 5)
+
+    def test_driver_setup_skill_caps_the_engineer_radius_like_v254(self):
+        driver = load_official_roster_v114()[0]
+        report = build_engineer_setup_ranges_v322("Monza", driver=driver["driver"])
+        expected = max(4, min(42, round(42 - .78 * (int(driver["setup"]) - 60))))
+        self.assertEqual(report["engineer_error_radius_points"], expected)
+        row = next(item for item in report["parameters"] if item["key"] == "front_wing")
+        self.assertEqual(row["error_radius_points"], max(2, min(expected, 35)))
 
     def test_rejects_invalid_teammate_feedback(self):
         with self.assertRaisesRegex(ValueError, "after all three"):
@@ -76,8 +87,9 @@ class EngineerSetupRangesV322Tests(unittest.TestCase):
         programs = ["aerodynamics"] * 3
         intermediate = post({"schema_version":1,"gp":"Monza","programs":programs,"teammate_parameters":[]})
         chosen = intermediate["teammate_eligible_parameters"][:2]
-        final = post({"schema_version":1,"gp":"Monza","programs":programs,"teammate_parameters":chosen,"driver":"Driver A"})
-        self.assertTrue(final["finalized"]); self.assertEqual(final["driver"], "Driver A")
+        driver = load_official_roster_v114()[0]["driver"]
+        final = post({"schema_version":1,"gp":"Monza","programs":programs,"teammate_parameters":chosen,"driver":driver})
+        self.assertTrue(final["finalized"]); self.assertEqual(final["driver"], driver)
 
     def test_new_game_screen_exposes_initial_ranges_and_manual_bounded_setup(self):
         with urlopen(self.base + "/new-game") as response:
