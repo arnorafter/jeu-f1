@@ -18,6 +18,7 @@ from f1_event_driven_race_engine_v101 import (
 from V298.live_race_weather_v298 import observe_live_weather_v298, prepare_live_weather_v298
 from V314.driver_chronometry_live_bridge_v314 import apply_driver_chronometry_to_grid_v314
 from V315.live_rain_config_v315 import prepare_live_rain_config_v315
+from V316.pilot_circuit_affinity_v316 import apply_circuit_affinity_to_grid_v316
 from V187.f1_starting_grid_v187 import build_starting_grid_v187
 from V258.live_grand_prix_interaction_v258 import (
     RaceSignalV258, answer_engineer_question_v258, select_next_flash_v258,
@@ -60,6 +61,7 @@ class _Session:
     tick_seconds: float
     weather_report: Mapping[str, Any]
     driver_chronometry: Mapping[str, Any] = field(default_factory=dict)
+    circuit_affinity: Mapping[str, Any] = field(default_factory=dict)
     status: str = "starting"
     current_lap: int = 0
     waiting: bool = False
@@ -195,6 +197,7 @@ def _build_live_state(session: _Session, lap: int, standings, ledger, pits, conf
         "weather": weather,
         "weather_physics_applied": rain_physics_active_this_lap,
         "driver_chronometry": dict(session.driver_chronometry),
+        "circuit_affinity": dict(session.circuit_affinity),
     }
 
 
@@ -224,6 +227,7 @@ def start_live_race_v261(payload: Mapping[str, Any], gp: str, player_driver: str
     if type(chrono_flag) is not bool:
         raise ValueError("driver_chronometry_enabled must be an explicit boolean")
     race_cars = tuple(prepared_grid.cars)
+    race_cars, affinity_report = apply_circuit_affinity_to_grid_v316(race_cars, gp)
     qualifying_order = payload.get("qualifying_order_car_ids")
     starting_grid_report = {"version": "V187", "applied": False,
                             "source": "NO_QUALIFYING_ORDER_SUPPLIED"}
@@ -269,6 +273,7 @@ def start_live_race_v261(payload: Mapping[str, Any], gp: str, player_driver: str
         session = _Session(sid, gp, player_driver, player_car.car_id,
                            plan.config.race_laps, float(tick_seconds), weather_report)
         session.driver_chronometry = chrono_report
+        session.circuit_affinity = affinity_report
         _SESSIONS[sid] = session
         _ACTIVE_SESSION = sid
 
@@ -325,6 +330,7 @@ def start_live_race_v261(payload: Mapping[str, Any], gp: str, player_driver: str
             "race_laps": plan.config.race_laps, "status": "starting",
             "vehicle_potential_applied": True, "vehicle_potential_source": "V92/V120",
             "driver_chronometry": chrono_report,
+            "circuit_affinity": affinity_report,
             "starting_grid": starting_grid_report,
             "live_rain_physics": rain_physics_report,
             "message": "Grand Prix lancé sur le moteur de course réel."}
