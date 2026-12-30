@@ -5170,3 +5170,13 @@ Les sept contrôles de cette branche sont maintenant verts : V86, V235, V236, V2
 - V295/V296 sur l'ancien HEAD a échoué uniquement sur la comparaison exacte du rapport V312 obsolète. Le workflow V295 inclut maintenant le test V310 et se déclenche sur les changements V310 ; une nouvelle validation est déclenchée par ce commit.
 - PR #175, #176, #177, #182 et #183 sont mergeables ; leurs validations principales sont vertes. La racine de la pile reste cependant PR #165 : branche 371 commits en avance et 10 en retard sur `main`, donc pas de livraison directe sur `main` sans traiter cette divergence. Aucun merge n'a été exécuté.
 - Aucun déploiement, paiement ou dépense. Q1/Q2 uniquement ; aucune Q3. Aucune règle sportive gelée ni calibration physique modifiée.
+
+
+### Résultats finaux CI sur HEAD e2f5de19 — 30 décembre 2026
+
+- V235, V236, V284, V290, V294, V295/V296 et V86 : **tous success**.
+- V86 : **668 tests réussis, 1 ignoré, 65 sous-tests réussis** ; job intégré, upload V310/V312, audit GPS V198 et artefact tous terminés avec succès.
+- V295/V296 : **154 tests réussis et 51 sous-tests réussis**.
+- V198 : 18 circuits, 48 événements candidats, 35 comparaisons position/GPS ; 23 accords inter-sources, 12 désaccords ; 12 événements sans centerline et 5 sans tour apparié ; **0 dépassement confirmé**. Audit strictement diagnostique, aucune promotion de passage.
+- V310 et V312 ont été reconstruits à partir des sources, puis les deux JSON dérivés ont été commités sur la branche PR #184. V295 teste maintenant aussi le contrat V310 et se déclenche sur les changements V310.
+- Les PR #182/#183/#184 sont mergeables. La PR #184 cible toujours la branche #183, pas `main`. La racine #165 reste divergée de `main` (+371/-10) ; aucune fusion vers `main` n'est annoncée.
