@@ -155,6 +155,86 @@ class V111WebServiceTests(unittest.TestCase):
                 self.assertIn('"'+gp+'"', html)
             self.assertIn("tyre_management", html)
 
+    def test_rain_season_route_rejects_non_object_payload_before_readiness_check(self):
+        request = Request(
+            self.base + "/api/new-game/run-rain-season",
+            data=json.dumps([]).encode(),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with self.assertRaises(HTTPError) as caught:
+            urlopen(request)
+        self.assertEqual(caught.exception.code, 400)
+        self.assertIn("JSON object payload", json.loads(caught.exception.read())["message"])
+        self.assertFalse(self.file.exists())
+
+    def test_rain_season_route_remains_blocked_until_v118_readiness_is_complete(self):
+        from unittest.mock import patch
+        payload = synthetic_complete_input()
+        payload.update({"rain_intensity": 0.6, "rain_override": True})
+        request = Request(
+            self.base + "/api/new-game/run-rain-season",
+            data=json.dumps(payload).encode(),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with patch(
+            "V302.readiness_overlay_v302.build_new_game_readiness_v302",
+            return_value={
+                "ready_for_simulation": False,
+                "missing_categories": [],
+                "partial_categories": ["base_pace", "incident_policy"],
+                "message": "Readiness gate intentionally closed in test",
+            },
+        ):
+            with self.assertRaises(HTTPError) as caught:
+                urlopen(request)
+        self.assertEqual(caught.exception.code, 423)
+        result = json.loads(caught.exception.read())
+        self.assertEqual(result["error"], "season_not_ready")
+        self.assertFalse(self.file.exists())
+
+    def test_rain_season_route_calls_v321_only_after_readiness_gate(self):
+        from types import SimpleNamespace
+        from unittest.mock import patch
+        payload = synthetic_complete_input()
+        payload.update({"rain_intensity": 0.42, "rain_override": None})
+        expected = SimpleNamespace(
+            published=SimpleNamespace(
+                season=SimpleNamespace(
+                    completed_grands_prix=18,
+                    championship=SimpleNamespace(drivers=[{}] * 18),
+                    grand_prix_order=tuple(payload["rounds"][i]["gp"] for i in range(18)),
+                ),
+                dashboard_path=self.file,
+                dashboard={"weather_integration": {"version": "V296"}},
+            ),
+            preparation={"opponent_ai": None, "tyre_strategy": None},
+            rain_intensity=0.42,
+            rain_override=None,
+        )
+        request = Request(
+            self.base + "/api/new-game/run-rain-season",
+            data=json.dumps(payload).encode(),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with patch(
+            "V302.readiness_overlay_v302.build_new_game_readiness_v302",
+            return_value={"ready_for_simulation": True, "missing_categories": [], "partial_categories": []},
+        ), patch(
+            "V321.rain_season_launch_v321.launch_rain_season_v321",
+            return_value=expected,
+        ) as launch:
+            with urlopen(request) as response:
+                result = json.load(response)
+        self.assertEqual(result["status"], "completed")
+        self.assertEqual(result["completed_grands_prix"], 18)
+        self.assertEqual(result["weather_integration"]["version"], "V296")
+        self.assertEqual(launch.call_args.kwargs["rain_intensity"], 0.42)
+        self.assertIsNone(launch.call_args.kwargs["rain_override"])
+        self.assertIsNone(launch.call_args.kwargs["plan_adjuster"])
+
     def test_free_practice_plan_includes_setup_race_integration_status(self):
         payload = {
             "schema_version": 1,
@@ -221,16 +301,16 @@ class V111WebServiceTests(unittest.TestCase):
         checks = {row["key"]: row for row in data["checks"]}
         self.assertEqual(checks["circuit_geometry"]["status"], "available")
         self.assertEqual(checks["base_pace"]["status"], "in_development")
-        self.assertEqual(checks["race_distance"]["status"], "in_development")
-        self.assertEqual(checks["fuel"]["status"], "in_development")
+        self.assertEqual(checks["race_distance"]["status"], "available")
+        self.assertEqual(checks["fuel"]["status"], "available")
         self.assertEqual(checks["settings"]["status"], "in_development")
         self.assertEqual(checks["tyre_strategy"]["status"], "in_development")
-        self.assertEqual(checks["weather_safety_car"]["status"], "in_development_randomized")
-        self.assertEqual(checks["incident_policy"]["status"], "in_development_randomized")
+        self.assertEqual(checks["weather_safety_car"]["status"], "in_development")
+        self.assertEqual(checks["incident_policy"]["status"], "missing")
         self.assertFalse(data["ready_for_simulation"])
         self.assertIn("base_pace", data["development_categories"])
-        self.assertIn("incident_policy", data["development_categories"])
-        self.assertEqual(data["missing_categories"], [])
+        self.assertNotIn("incident_policy", data["development_categories"])
+        self.assertEqual(data["missing_categories"], ["incident_policy"])
 
     def test_historical_race_reference_endpoint_returns_16_real_gp_profiles(self):
         with urlopen(self.base + "/api/new-game/race-reference") as response:
@@ -458,7 +538,7 @@ class V111WebServiceTests(unittest.TestCase):
         for payload in (None, [], "season"):
             with self.subTest(payload=payload):
                 request = Request(self.base + "/api/new-game/run-season", data=json.dumps(payload).encode(), headers={"Content-Type": "application/json"}, method="POST")
-                with patch("V118.f1_new_game_readiness_v118.build_new_game_readiness_v118") as readiness:
+                with patch("V302.readiness_overlay_v302.build_new_game_readiness_v302") as readiness:
                     with self.assertRaises(HTTPError) as caught:
                         urlopen(request)
                 self.assertEqual(caught.exception.code, 400)
@@ -469,7 +549,7 @@ class V111WebServiceTests(unittest.TestCase):
     def test_run_season_endpoint_executes_only_after_readiness_gate_opens(self):
         payload = synthetic_complete_input()
         ready = {"ready_for_simulation": True, "missing_categories": [], "partial_categories": [], "message": "ready"}
-        with patch("V118.f1_new_game_readiness_v118.build_new_game_readiness_v118", return_value=ready):
+        with patch("V302.readiness_overlay_v302.build_new_game_readiness_v302", return_value=ready):
             request = Request(self.base + "/api/new-game/run-season", data=json.dumps(payload).encode(), headers={"Content-Type": "application/json"}, method="POST")
             with urlopen(request) as response:
                 result = json.load(response)
@@ -485,7 +565,7 @@ class V111WebServiceTests(unittest.TestCase):
         self.file.write_text('{"previous_season":true}', encoding="utf-8")
         payload = synthetic_complete_input()
         ready = {"ready_for_simulation": True, "missing_categories": [], "partial_categories": [], "message": "ready"}
-        with patch("V118.f1_new_game_readiness_v118.build_new_game_readiness_v118", return_value=ready):
+        with patch("V302.readiness_overlay_v302.build_new_game_readiness_v302", return_value=ready):
             request = Request(self.base + "/api/new-game/run-season", data=json.dumps(payload).encode(), headers={"Content-Type": "application/json"}, method="POST")
             with self.assertRaises(HTTPError) as caught:
                 urlopen(request)
