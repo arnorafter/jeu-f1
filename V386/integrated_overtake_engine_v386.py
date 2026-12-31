@@ -139,13 +139,14 @@ def run_integrated_overtake_v386(
 
     tyre_results: dict[str, Any] = {}
     graining_losses: dict[str, float] = {}
+    effective_tyre_config = tyre_config or engines["V44"].TyreModelConfig()
     for car_id, item in tyre_inputs_by_car.items():
         required = {"tyre_set", "lap_input", "seed", "lap"}
         missing = required - set(item)
         if missing:
             raise ValueError(f"V386 tyre input for {car_id} missing: {sorted(missing)}")
         result = engines["V44"].advance_tyre_set(
-            item["tyre_set"], lap=item["lap_input"], seed=item["seed"], config=tyre_config
+            item["tyre_set"], lap=item["lap_input"], seed=item["seed"], config=effective_tyre_config
         )
         tyre_results[str(car_id)] = result
         # V52 already accounts for ordinary wear/thermal/cliff pace costs.
