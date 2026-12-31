@@ -11,7 +11,6 @@ from dataclasses import dataclass
 import math
 from typing import Sequence
 
-from f1_integrated_race_engine_v91 import RaceStandingV91
 from f1_safety_car_control_v87 import SCFrame, SafetyCarControllerV87, SCCar
 
 
@@ -25,7 +24,7 @@ class SafetyCarQueueProjectionV355:
 
 
 def project_safety_car_queue_v355(
-    standings: Sequence[RaceStandingV91],
+    standings: Sequence[object],
 ) -> SafetyCarQueueProjectionV355:
     """Project one complete V91 lap snapshot into the existing V87 queue order.
 
