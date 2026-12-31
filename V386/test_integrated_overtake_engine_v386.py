@@ -112,7 +112,7 @@ class V386LegacyArchiveTests(unittest.TestCase):
             maximum_side_by_side_gap_m=4.1,
             required_exit_lead_m=4.0,
             cars=cars,
-            race_config=v52.RaceCarAIConfigV52(race_laps=1, pit_lane_loss_s=20.0),
+            race_config=v52.RaceCarAIConfigV52(race_laps=5, pit_lane_loss_s=20.0),
             opportunity={
                 "lap": 1, "window_id": "V386-test",
                 "opportunity_strength": 1.0, "max_gap_s": 2.0,
