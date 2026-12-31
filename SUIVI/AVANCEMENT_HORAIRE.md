@@ -5966,3 +5966,9 @@ Aucun résultat vert/rouge n'est encore revendiqué pour ces exécutions. La val
 ## Point de contrôle CI — V349 — 31 décembre 2026
 
 - Workflow V349 : run [52958729876](https://github.com/arnorafter/jeu-f1/actions/runs/52958729876), état queued au dernier relevé. La suite doit confirmer V343/V344/V346/V347/V348/V349/V342 avant toute validation finale.
+
+
+## Point de contrôle de branche — 31 décembre 2026
+
+- Comparaison actualisée après les livraisons V348/V349 : branche de travail **132 commits en avance**, **0 en retard** sur main.
+- Le run V349 [52958729876](https://github.com/arnorafter/jeu-f1/actions/runs/52958729876) est en cours ; au dernier contrôle, installation des dépendances en cours. Les tests V349 et les contrôles précédents restent à attendre dans ce run.
