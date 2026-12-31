@@ -6190,3 +6190,21 @@ La prochaine priorité fonctionnelle retenue est la chaîne incidents / Safety C
 - Livrable attendu : six tests verts sur le dataset V141 et fusion après validation.
 - Non travaillé : aucun profil de vitesse nouveau, aucune calibration de voiture, aucun mouvement spatial SC, aucune règle d'incident/restart.
 - Rapport : [V357 — audit d'intégrité des géométries](EXECUTIONS/V357-AUDIT-INTEGRITE-GEOMETRIES-2026-12-31.md).
+
+
+## Relevé horaire — 31 décembre 2026, 15hxx UTC — V358/V359
+
+- **Cumul conservé : 82 % ; delta fonctionnel revendiqué : +0 point.** V359 corrige un statut de readiness devenu obsolète ; il ne livre pas une nouvelle mécanique de course et ne justifie aucun gain artificiel.
+- V358 est fusionnée dans main (merge commit `4aa5a020f5e96ec578c4a8c067f8431c518560de`). Workflow dédié post-fusion [run 52978150865](https://github.com/arnorafter/jeu-f1/actions/runs/52978150865) : success, 5/5 tests.
+- V359 ajoute un audit fail-closed de la calibration V318 et du pont V319. V118 classe désormais `driver_pace` comme disponible : 18 pilotes × 18 GP = 324 couples, calibration figée, parcours V103 et V261.
+- PR #205 ouverte vers main : https://github.com/arnorafter/jeu-f1/pull/205.
+- GitHub Actions V86 [run 52978404202](https://github.com/arnorafter/jeu-f1/actions/runs/52978404202) : en cours au relevé. Aucun test vert revendiqué pour V359 et aucune fusion.
+- `incident_policy` reste manquant ; le readiness global reste fermé. Géométrie, réglages, pneus humides et météo/Safety Car conservent leurs statuts partiels.
+- Aucun coefficient, profil, chrono, règle sportive, barème, calendrier ou historique modifié. Aucun déploiement manuel, achat, paiement ou changement de facturation.
+- Rapport : [V359 — réconciliation readiness pilote](EXECUTIONS/V359-2026-12-31.md).
+
+### Travail lancé dans cette exécution
+- Bloc : readiness et chronométrie pilote.
+- Livrable : V359, raccord du statut V118 à la preuve V318/V319, tests V359 et mise à jour CI.
+- Non travaillé : moteur physique Safety Car, génération d'incidents, pneus humides, réglages, géométrie physique et équilibrage sportif.
+- Suite : attendre la CI V86, examiner les logs si elle échoue, puis décider de la fusion uniquement après validation.
