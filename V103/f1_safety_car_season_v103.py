@@ -11,7 +11,8 @@ from typing import Any, Callable, Mapping, Sequence
 
 from f1_integrated_race_engine_v91 import RaceCarV91, RaceConfigV91
 from f1_integrated_race_v93 import IntegratedRaceV93
-from f1_vehicle_potential_v92 import VehiclePotentialV92, prepare_grid_v92\nfrom V319.frozen_driver_grid_bridge_v319 import apply_frozen_driver_chronometry_to_grid_v319
+from f1_vehicle_potential_v92 import VehiclePotentialV92, prepare_grid_v92
+from V319.frozen_driver_grid_bridge_v319 import apply_frozen_driver_chronometry_to_grid_v319
 from f1_tyre_strategy_v94 import DryStrategyValidationV94, validate_dry_strategy_v94
 from f1_race_classification_v95 import ClassifiedRaceV95, classify_race_v95
 from f1_season_championship_v96 import SeasonChampionshipV96, build_season_championship_v96
@@ -56,8 +57,11 @@ def simulate_classified_safety_car_race_v103(
         raise ValueError("V103 Grand Prix name must be non-empty")
     tyre_allocation = validate_dry_strategy_v94(cars, config)
     prepared = prepare_grid_v92(cars, gp)
+    driver_adjusted_cars, driver_chronometry_report = apply_frozen_driver_chronometry_to_grid_v319(
+        prepared.cars, gp
+    )
     live = run_planned_safety_car_race_v102(
-        prepared.cars, config, safety_car_plan
+        driver_adjusted_cars, config, safety_car_plan
     )
     integrated = IntegratedRaceV93(
         gp, live.race, prepared.potentials, tyre_allocation
