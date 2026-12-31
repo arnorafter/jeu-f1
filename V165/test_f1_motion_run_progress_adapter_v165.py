@@ -1,4 +1,5 @@
 from f1_motion_run_progress_adapter_v165 import *
+from V375.lateral_path_v375 import LateralControlPointV375, LateralPathProfileV375
 from f1_time_step_motion_engine_v161 import (
     CarDynamicsV161, TrackProfileV161, TrackSpeedPointV161, simulate_motion_v161,
 )
@@ -75,3 +76,55 @@ def test_empty_motion_run_is_rejected():
         assert "empty motion run" in str(exc)
     else:
         raise AssertionError("Empty run must be rejected")
+
+
+
+def test_signed_lateral_profiles_are_recorded_in_v158_v157_ticks():
+    run = simulate_motion_v161(track(), cars(), duration_s=.2, dt_s=.1)
+    profiles = {
+        cid: LateralPathProfileV375.from_controls(
+            [LateralControlPointV375(0.0, 1.25 if i % 2 == 0 else -1.25)],
+            1000.0,
+        )
+        for i, cid in enumerate(CAR_IDS)
+    }
+    result = record_motion_run_v165(
+        "Test GP", CAR_IDS, run, lateral_profiles_by_car=profiles
+    )
+    by_car = {cid: [t.lateral_offset_m for t in result.stream.ticks if t.car_id == cid]
+              for cid in CAR_IDS}
+    for i, cid in enumerate(CAR_IDS):
+        expected = 1.25 if i % 2 == 0 else -1.25
+        assert all(value == expected for value in by_car[cid])
+
+
+def test_lateral_profiles_must_cover_all_18_cars():
+    run = simulate_motion_v161(track(), cars(), duration_s=.2, dt_s=.1)
+    one = LateralPathProfileV375.from_controls(
+        [LateralControlPointV375(0.0, 0.0)], 1000.0
+    )
+    try:
+        record_motion_run_v165(
+            "Test GP", CAR_IDS, run,
+            lateral_profiles_by_car={cid: one for cid in CAR_IDS[:-1]},
+        )
+    except ValueError as exc:
+        assert "exactly the 18" in str(exc)
+    else:
+        raise AssertionError("Incomplete lateral profile mapping must be rejected")
+
+
+def test_lateral_profile_length_must_match_motion_run():
+    run = simulate_motion_v161(track(), cars(), duration_s=.2, dt_s=.1)
+    wrong = LateralPathProfileV375.from_controls(
+        [LateralControlPointV375(0.0, 0.0)], 900.0
+    )
+    try:
+        record_motion_run_v165(
+            "Test GP", CAR_IDS, run,
+            lateral_profiles_by_car={cid: wrong for cid in CAR_IDS},
+        )
+    except ValueError as exc:
+        assert "length must match" in str(exc)
+    else:
+        raise AssertionError("Mismatched lateral profile length must be rejected")
