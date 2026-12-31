@@ -13,7 +13,7 @@ V354 consolide les exigences approuvées et les capacités techniques déjà liv
 - V127 : contexte du tour précédent (classement, télémétrie physique, arrêts) transmis à une source d'incidents et une politique SC ; contrôle de synchronisation du drapeau SC avec les 18 lignes physiques.
 - V87 : machine à états de contrôle de Safety Car (déploiement, file, rentrée, relance) en module isolé.
 - V91/V101 : drapeau SC au niveau tour ; effets physiques déjà raccordés, mais pas de compression physique complète du peloton.
-- V124 : 7 fenêtres SC physiques explicites sur 5 GP dans 16 sessions 2024 disponibles. Données de référence uniquement.
+- V124 : 7 fenêtres SC physiques explicites sur 5 GP dans 16 sessions 2024 disponibles. Hockenheim et Nürburgring n'ont pas de session correspondante dans cette collecte OpenF1. Données de référence uniquement.
 - V125 : scénarios aléatoires synthétiques réservés à la QA, jamais à la production.
 
 ## Bloquants de production
