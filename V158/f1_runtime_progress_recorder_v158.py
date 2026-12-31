@@ -20,6 +20,8 @@ class RuntimeCarStateV158:
     throttle_pct: float
     brake_pct: float
     lateral_error_m: float = 0.0
+    # Signed offset from the centreline: +right, -left; None means unavailable.
+    lateral_offset_m: float | None = None
 
 
 @dataclass(frozen=True)
@@ -59,6 +61,7 @@ class RaceProgressRecorderV158:
             tick = CarProgressTickV157(
                 row.car_id, row.lap, snapshot.timestamp_s, row.distance_m,
                 row.speed_kmh, row.throttle_pct, row.brake_pct, row.lateral_error_m,
+                row.lateral_offset_m,
             )
             tick.validate(self.circuit_length_m)
             prior = self._last.get(row.car_id)
