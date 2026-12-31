@@ -1,0 +1,19 @@
+name: V366 Imola OSM source provenance audit
+on:
+  pull_request:
+    paths: ["V366/**", ".github/workflows/v366-imola-osm-source-audit.yml"]
+  push:
+    paths: ["V366/**", ".github/workflows/v366-imola-osm-source-audit.yml"]
+  workflow_dispatch:
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run V366 unit tests
+        env:
+          PYTHONPATH: V366
+        run: python -m unittest discover -s V366 -p 'test_*.py' -v
