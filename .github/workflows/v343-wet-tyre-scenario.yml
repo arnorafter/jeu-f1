@@ -4,7 +4,7 @@ on:
     paths:
       - "V343/**"
       - "V344/**"
-      - "V345/**"
+      - "V346/**"
       - ".github/workflows/v343-wet-tyre-scenario.yml"
   pull_request:
     paths:
@@ -46,10 +46,10 @@ jobs:
         env:
           PYTHONPATH: runtime:V344:V343:V255:V132:V114:V292
         run: python -m unittest V344.test_wet_weather_research_v344 -v
-      - name: Run V345 controlled wet-weather scenario matrix tests
+      - name: Run V346 controlled wet-weather scenario matrix tests
         env:
-          PYTHONPATH: runtime:V345:V344:V343:V255:V132:V114:V292
-        run: python -m unittest V345.test_wet_weather_scenario_matrix_v345 -v
+          PYTHONPATH: runtime:V346:V344:V343:V255:V132:V114:V292
+        run: python -m unittest V346.test_wet_weather_scenario_matrix_v346 -v
       - name: Run corrected V342 championship identity regression
         env:
           PYTHONPATH: runtime:V342:V341:V332:V114:V91
