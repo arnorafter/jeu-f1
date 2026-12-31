@@ -14,6 +14,7 @@ on:
       - "V161/**"
       - "V158/**"
       - "V157/**"
+      - "V375/**"
       - ".github/workflows/v165-motion-to-progress-stream.yml"
 jobs:
   test:
