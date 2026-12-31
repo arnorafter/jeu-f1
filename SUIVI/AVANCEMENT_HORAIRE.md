@@ -6176,3 +6176,17 @@ La prochaine priorité fonctionnelle retenue est la chaîne incidents / Safety C
 - Bloc Safety Car / données piste : fusion V356 après validation CI ; audit documentaire des sources V141/V115/V160/V161/V162 et de leurs limites.
 - Suite : vérifier la couverture et l'intégrité des 12 géométries V141, sans les confondre avec les 18 profils simplifiés V115 ni les traiter comme télémétrie SC.
 - Non travaillé : aucun modèle physique Safety Car, aucune compression, aucune politique d'incident, aucune procédure de relance ou coefficient non validé.
+
+
+## V357 — audit d'intégrité des géométries V141 — 31 décembre 2026, 13h56 UTC
+
+- PR #201 / V356 fusionnée dans `main` : `2aea7a729f71b262fd3a0be5db503a6663654e24`. Les quatre workflows du commit final sont verts.
+- Audit des sources V115/V141/V160/V161/V162 : les 12 lignes centrales V141 sont des données de géométrie source ; les 18 profils V115 sont des données simplifiées distinctes ; V162 produit des enveloppes modélisées seulement avec des hypothèses explicites ; V160/V161 attendent des entrées dynamiques calibrées.
+- V357 ajouté sur `feature/v357-track-geometry-integrity-audit` : validation structurelle du dataset V141, coordonnées finies, identifiants uniques, compteurs et segments non nuls ; longueur de polyligne exposée uniquement comme diagnostic. Six tests sur le dataset réel.
+- PR #202 en attente de CI. Aucun modèle de mouvement ou Safety Car, aucun coefficient, aucune règle, aucune donnée historique modifiés. Aucune dépense.
+
+### Travail lancé dans cette exécution
+- Bloc géométrie / préparation du raccord physique : audit des sources existantes et création V357.
+- Livrable attendu : six tests verts sur le dataset V141 et fusion après validation.
+- Non travaillé : aucun profil de vitesse nouveau, aucune calibration de voiture, aucun mouvement spatial SC, aucune règle d'incident/restart.
+- Rapport : [V357 — audit d'intégrité des géométries](EXECUTIONS/V357-AUDIT-INTEGRITE-GEOMETRIES-2026-12-31.md).
