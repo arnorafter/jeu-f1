@@ -5634,3 +5634,10 @@ Aucune pondération globale n'est requise ni appliquée dans les contributions e
 - **CI post-correctif :** runs V86 en attente/en cours au dernier relevé ; aucun résultat vert revendiqué. Aucun test local, faute de worktree disponible.
 - **Règles et paramètres préservés :** politique V287, validation V284/V94, allocations pneus, chronométrie V318, affinités et coefficients inchangés. Aucun Q3.
 - Détail : [SUIVI/EXECUTIONS/V336-2026-12-31.md](https://github.com/arnorafter/jeu-f1/blob/feature/v332-full-season-integrated-simulation/SUIVI/EXECUTIONS/V336-2026-12-31.md).
+
+
+### Complément V336 — contrôle CI — 31 décembre 2026, 10h03 Europe/Paris
+
+- V318 a réussi sur le commit V332 code/test `c442d1d6ca22d56cfc3ad4bfcba4749062930063`, run [52936000248](https://github.com/arnorafter/jeu-f1/actions/runs/52936000248).
+- V86 sur ce commit reste en attente / en cours ; les runs sur la tête documentaire courante sont en file d'attente. La correction du défaut V332 n'est donc pas encore certifiée par la régression globale.
+- PR #194 reste ouverte ; tête observée `6bc3c7038c47989cd8b382e649d1627889a3757b`. Aucun merge.
