@@ -17,3 +17,9 @@ V165 ferme donc la chaîne producteur V161 → V158 → V157. Le flux peut ensui
 
 ## Tests
 5 tests couvrent la conversion synchronisée, les 18 voitures, le franchissement réel de ligne, le rejet d'une frame incomplète, le refus de provenance usurpée et le rejet d'un run vide.
+
+
+## Complément V375 — offset latéral signé
+`record_motion_run_v165` accepte désormais le paramètre optionnel `lateral_profiles_by_car`. Lorsqu'il est fourni, il doit contenir exactement les 18 voitures et chaque profil doit avoir la même longueur de tour que le mouvement V161. L'offset signé évalué à la distance courante est copié dans `RuntimeCarStateV158.lateral_offset_m`, puis conservé dans les ticks V157.
+
+Sans profils, le champ reste `None` : aucune position latérale n'est inventée. Le solveur longitudinal V161 reste inchangé. Les offsets doivent être fournis par une source de trajectoire validée ; ce pont ne choisit pas les trajectoires et ne certifie pas encore le sens de circulation des lignes centrales.
