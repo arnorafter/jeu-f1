@@ -34,7 +34,7 @@ jobs:
           python-version: "3.12"
       - name: Run source-backed V376 scenarios
         env:
-          PYTHONPATH: V376:V375:V374:V362:V360:V357
+          PYTHONPATH: V376:V375:V374:V92:V362:V360:V357
         run: python -m unittest discover -s V376 -p 'test_*.py' -v
       - name: Compile V376
         run: python -m py_compile V376/*.py
