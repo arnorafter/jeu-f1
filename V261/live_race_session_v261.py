@@ -816,7 +816,7 @@ def start_live_race_v261(payload: Mapping[str, Any], gp: str, player_driver: str
                         "action": "DECIDED_AT_FINISH", "outcome": "RACING_INCIDENT",
                         "deadline_lap": pending["deadline_lap"],
                         "reason": "Aucune faute causale établie avant l'arrivée.",
-                        "penalties": {},
+                        "penalties": {}, "appeal_allowed": False,
                     }
                     session.steward_history.append(decision_record)
                     session.pending_investigations.pop(investigation_id, None)
