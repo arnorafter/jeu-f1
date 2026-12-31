@@ -16,3 +16,14 @@ C'est un test de cohérence géométrie → côté intérieur/extérieur → dé
 
 ## Exécution
 `PYTHONPATH=V376:V375:V374:V362:V360:V357 python -m unittest discover -s V376 -p 'test_*.py' -v`
+
+## Complément — preuve d'engagement issue de télémétrie synchronisée
+
+Le module `runtime_engagement_evidence_v376.py` produit désormais l'entrée d'engagement V374 à partir de deux flux de télémétrie synchronisés :
+- les deux voitures doivent avoir un franchissement interpolable du point de corde ;
+- une observation horodatée commune doit exister avant les deux franchissements ;
+- les deux offsets latéraux signés doivent être disponibles ;
+- l'écart longitudinal mesuré est comparé à un seuil `max_longitudinal_gap_m` fourni explicitement par l'appelant ;
+- l'évidence mesurée est transmise à la fonction de décision V374 inchangée.
+
+En cas d'absence de synchronisation, de position latérale ou de franchissement fiable, le module renvoie `None`. Il ne remplace jamais une donnée manquante par zéro. Le seuil d'engagement n'est pas fixé ici : il reste à valider dans les règles du jeu. Les tests utilisent des données synthétiques de contrat, et ne constituent pas une télémétrie de course réelle.
