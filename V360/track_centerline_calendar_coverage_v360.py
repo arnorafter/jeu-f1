@@ -18,7 +18,7 @@ SOURCE_TO_OFFICIAL_GP_V360 = {
     "Espagne": "Espagne",
     "Brésil": "Brazil",
     "Canada": "Canada",
-    "Chine": "China",
+    "Chine": "Chine",
     "Japon": "Japon",
     "Mexique": "Mexico",
     "Zandvoort": "Zandvoort",
