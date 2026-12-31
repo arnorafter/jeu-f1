@@ -11,16 +11,23 @@ V375 fournit le référentiel géométrique nécessaire à V374. Il projette une
 
 Le sens du virage est estimé par le changement d'orientation de la tangente locale, avec un seuil explicite pour distinguer les portions droites. Le résultat peut être LEFT, RIGHT ou STRAIGHT.
 
-## Source V141 auditée
-Le catalogue V141/tumftm_track_centerlines_v141.json contient 12 tracés externes attribués à TUMFTM / OpenStreetMap. Ils restent des lignes centrales de référence, pas des limites de piste et pas les 18 circuits officiels du jeu. V375 ne les renomme pas et ne prétend pas combler les six autres circuits.
+## Couverture géométrique des 18 GP
+Le dépôt dispose déjà de 12 lignes centrales dans V141 et de six ajouts dans V361. V375 les assemble via la correspondance explicite V360 et réutilise la fermeture de calendrier V362 : les 18 GP ont donc une ligne centrale source. Le test V375 charge les deux fichiers réels et vérifie le total 12 + 6 = 18.
 
-Le chargement vérifie le fournisseur déclaré, le nombre de tracés et le nombre de points. La fonction d'audit compare les noms exacts uniquement : les alias doivent être validés explicitement.
+- Les 12 tracés V141 proviennent du catalogue TUMFTM / OpenStreetMap.
+- Les six ajouts V361 sont Hockenheim, Nürburgring, Bahreïn, Silverstone, Belgique et Imola.
+- Cinq des six ajouts V361 disposent d'un profil de largeur gauche/droite par point.
+- Imola ne dispose pas de largeur validée : le champ reste absent.
+- Les 12 tracés V141 ne disposent pas de profil de largeur dans ces données.
 
-## Limites de cette première livraison
-- Pas de largeur de piste ni de bordure déduite d'une ligne centrale.
-- Pas de trajectoire latérale dynamique des voitures encore : V375 fournit le référentiel et les opérations de projection.
-- Pas d'engagement longitudinal avant le point de corde : cette preuve reste à fournir par le producteur de mouvement/runtime.
-- Les tracés externes doivent être contrôlés quant au sens de circulation, à la fermeture et à l'alignement avec les layouts réellement joués avant activation en course.
+Cette couverture ne transforme pas les 18 sources en relevés topographiques certifiés. Les alias et identités de circuits sont ceux du crosswalk V360/V362, pas des rapprochements devinés par V375.
+
+## Limites avant activation en course
+- Les largeurs ne sont disponibles que sur cinq circuits V361 ; elles ne doivent pas être extrapolées aux autres.
+- Les points sont fournis dans l'ordre de la source. Le sens de circulation de chaque layout doit être vérifié contre le sens réellement utilisé dans le jeu avant de considérer le signe gauche/droite comme certifié.
+- V375 fournit le référentiel et les opérations de projection ; il ne crée pas encore de trajectoire latérale dynamique dans V161.
+- L'engagement longitudinal avant le point de corde reste à fournir par le producteur de mouvement/runtime.
+- La ligne centrale ne doit pas être utilisée comme limite de piste.
 
 ## Tests
-PYTHONPATH=V375 python -m unittest discover -s V375 -p 'test_*.py' -v
+PYTHONPATH=V375:V362:V360:V357 python -m unittest discover -s V375 -p 'test_*.py' -v
