@@ -10,6 +10,7 @@ from V319.frozen_driver_grid_bridge_v319 import apply_frozen_driver_chronometry_
 class Car:
     profile: object
     base_lap_time_s: float
+    circuit_affinity_delta_s_per_lap: float = 0.0
 
 class TestFrozenDriverGridBridgeV319(unittest.TestCase):
     def setUp(self):
