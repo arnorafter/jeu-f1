@@ -7,6 +7,9 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from math import isfinite
+from typing import Mapping
+
+from V375.lateral_path_v375 import LateralPathProfileV375
 
 from V158.f1_runtime_progress_recorder_v158 import (
     RaceProgressRecorderV158, RuntimeCarStateV158, RuntimeSnapshotV158,
@@ -29,6 +32,8 @@ def record_motion_run_v165(
     circuit: str,
     car_ids: tuple[str, ...],
     run: MotionRunV161,
+    *,
+    lateral_profiles_by_car: Mapping[str, LateralPathProfileV375] | None = None,
 ) -> MotionProgressResultV165:
     """Convert each common-clock V161 frame to one complete V158 snapshot.
 
@@ -46,6 +51,13 @@ def record_motion_run_v165(
         raise ValueError("V165 cannot record an empty motion run")
     if len(car_ids) != 18 or len(set(car_ids)) != 18:
         raise ValueError("V165 requires exactly 18 unique car IDs")
+
+    if lateral_profiles_by_car is not None:
+        if set(lateral_profiles_by_car) != set(car_ids) or len(lateral_profiles_by_car) != 18:
+            raise ValueError("V165 lateral profiles must cover exactly the 18 known cars")
+        for profile in lateral_profiles_by_car.values():
+            if abs(profile.circuit_length_m - run.circuit_length_m) > 1e-5:
+                raise ValueError("V165 lateral profile length must match the motion run")
 
     recorder = RaceProgressRecorderV158(
         circuit, run.circuit_length_m, car_ids, provenance=run.provenance
@@ -79,6 +91,10 @@ def record_motion_run_v165(
                 throttle_pct=float(motion.throttle_pct),
                 brake_pct=float(motion.brake_pct),
                 lateral_error_m=float(motion.lateral_error_m),
+                lateral_offset_m=(
+                    lateral_profiles_by_car[car_id].offset_at(distance)
+                    if lateral_profiles_by_car is not None else None
+                ),
             ))
         recorder.record_snapshot(RuntimeSnapshotV158(frame.timestamp_s, tuple(rows)))
         previous_distance = {
