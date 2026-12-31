@@ -29,6 +29,7 @@ from f1_integrated_physics_v41 import simulate_integrated_lap
 from V91.f1_integrated_race_engine_v91 import calculate_circuit_affinity_third_gains_v91
 from V373.incident_policy_v373 import (
     SAFETY_CAR_MINIMUM_GAP_S_V373,
+    STANDING_GRID_RESTART_GAP_S_V373,
     safety_car_compression_adjustment_v373,
 )
 
@@ -375,6 +376,28 @@ def simulate_incident_enabled_race_v373(
             continue
 
         restart_procedure = str(race_control.get("restart_procedure", ""))
+        if restart_procedure == "STANDING_GRID_START":
+            grid_cars = sorted(
+                (car for car in cars if not states[car.car_id].retired and not states[car.car_id].disqualified),
+                key=lambda car: (states[car.car_id].elapsed_s, car.car_id),
+            )
+            if grid_cars:
+                grid_leader_time = min(states[car.car_id].elapsed_s for car in grid_cars)
+                for grid_position, car in enumerate(grid_cars):
+                    state = states[car.car_id]
+                    new_grid_time = grid_leader_time + grid_position * STANDING_GRID_RESTART_GAP_S_V373
+                    state.elapsed_s = new_grid_time
+                    if state.lap_completion_times:
+                        state.lap_completion_times[-1] = new_grid_time
+                        if state.finish_snapshots:
+                            snapshot = state.finish_snapshots[-1]
+                            state.finish_snapshots[-1] = _LapFinishSnapshot(
+                                elapsed_s=new_grid_time,
+                                last_lap_s=snapshot.last_lap_s,
+                                tyre=snapshot.tyre, engine=snapshot.engine,
+                                fuel_kg=snapshot.fuel_kg, stops=snapshot.stops,
+                                last_mode=snapshot.last_mode,
+                            )
         if (
             previous_safety_car_active
             and not safety_car_active
