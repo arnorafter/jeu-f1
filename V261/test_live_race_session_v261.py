@@ -65,6 +65,7 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
 
         def capture_engine(cars, config, *, event_context_source=None, lap_control_source=None, incident_effect_source=None):
             captured["safety_car"] = event_context_source(1, (), (), ())
+            captured["effects"] = incident_effect_source(1, (), (), ())
             captured["cars"] = tuple(car.car_id for car in cars)
             return SimpleNamespace(final_standings=[])
 
@@ -87,7 +88,8 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
         self.assertTrue(session.current_race_control["safety_car_active"])
         self.assertEqual(session.incident_history[0]["event_id"], "V373-TEST-SPIN")
         self.assertEqual(session.penalty_states[car_id].pending_time_penalty_s, 0.0)
-        self.assertEqual(session.race_time_adjustments[car_id], 20.0)
+        self.assertEqual(captured["effects"][car_id]["time_loss_s"], 10.0)
+        self.assertEqual(session.race_time_adjustments[car_id], 10.0)
         self.assertTrue(any(row["kind"] == "INCIDENT" for row in session.pending_flash_events))
         self.assertTrue(any(row["kind"] == "PENALTY" for row in session.pending_flash_events))
         self.assertEqual(state["status"], "completed")
