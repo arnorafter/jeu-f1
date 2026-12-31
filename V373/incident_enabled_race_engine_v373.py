@@ -346,6 +346,9 @@ def simulate_incident_enabled_race_v373(
                 if type(damage_laps) is not int or damage_laps < 0:
                     raise ValueError("V373 damage duration must be a non-negative integer")
                 state = states[car_id]
+                if effect.get("repair_damage") is True:
+                    state.damage_penalty_s_per_lap = 0.0
+                    state.damage_laps_remaining = 0
                 state.pending_incident_time_loss_s += float(time_loss)
                 if float(damage) >= state.damage_penalty_s_per_lap:
                     state.damage_penalty_s_per_lap = float(damage)
