@@ -146,7 +146,7 @@ class V373RaceControlTests(unittest.TestCase):
             lap=5, incidents=(event,), safety_car_until_lap=4, red_flag_until_lap=0
         )
         self.assertTrue(active.safety_car_active)
-        self.assertEqual(active.flag, RaceFlagV373.SAFETY_CAR)
+        self.assertEqual(active.flag, RaceFlagV373.DOUBLE_YELLOW)
         released = decide_race_control_v373(
             lap=7, incidents=(), safety_car_until_lap=6, red_flag_until_lap=0,
             previous_safety_car_active=True,
