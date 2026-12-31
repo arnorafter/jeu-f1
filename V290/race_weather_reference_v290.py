@@ -21,7 +21,7 @@ _EVENT_NAMES = {
 _OPENF1_LOCATIONS = {
     "Abu Dhabi": ("United Arab Emirates", "Yas Marina"),
     "Mexico": ("Mexico", "Mexico City"),
-    "Canada": ("Canada", "Montreal"),
+    "Canada": ("Canada", "Montréal"),
     "Brazil": ("Brazil", "São Paulo"),
     "Australia": ("Australia", "Melbourne"),
     "Silverstone": ("United Kingdom", "Silverstone"),
