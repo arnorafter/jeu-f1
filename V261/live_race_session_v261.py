@@ -417,7 +417,7 @@ def start_live_race_v261(payload: Mapping[str, Any], gp: str, player_driver: str
                     "action": "DECIDED", "outcome": "RACING_INCIDENT",
                     "deadline_lap": pending["deadline_lap"],
                     "reason": "Aucune faute causale établie après examen des éléments disponibles.",
-                    "penalties": {},
+                    "penalties": {}, "appeal_allowed": False,
                 }
                 session.steward_history.append(decision_record)
                 session.pending_flash_events.append({
@@ -498,6 +498,7 @@ def start_live_race_v261(payload: Mapping[str, Any], gp: str, player_driver: str
                         "action": "DECIDED_IMMEDIATELY", "outcome": outcome,
                         "deadline_lap": lap, "reason": event.reason,
                         "penalties": {key: value.value for key, value in event.penalty_by_car.items()},
+                        "appeal_allowed": False,
                     })
                     steward_message = f"DIRECTION DE COURSE — {outcome.replace('_', ' ')} — {event.reason}"
                     flash_kind = "STEWARDS"
@@ -516,7 +517,7 @@ def start_live_race_v261(payload: Mapping[str, Any], gp: str, player_driver: str
                         "lap": lap, "drivers": list(event.driver_names),
                         "action": "UNDER_INVESTIGATION", "outcome": "PENDING",
                         "deadline_lap": deadline_lap, "reason": event.reason,
-                        "penalties": {},
+                        "penalties": {}, "appeal_allowed": False,
                     })
                     steward_message = (
                         f"INCIDENT UNDER INVESTIGATION — décision au plus tard au tour {deadline_lap}."
