@@ -6237,3 +6237,11 @@ La prochaine priorité fonctionnelle retenue est la chaîne incidents / Safety C
 - Bloc géométries : fusion V361 puis audit de fermeture de la couverture 18/18 (V362), avec tests et workflow dédiés.
 - Livrable attendu : rapport prouvant la présence de 18 lignes centrales sources, sans assimiler présence de données à certification topographique.
 - Non travaillé : recalibration V115, largeurs absentes d'Imola, télémétrie course, vitesse Safety Car, chronos et règles sportives.
+
+
+### Complément V362 — correction du cas Imola
+
+- Première CI V362 [run 52985287329](https://github.com/arnorafter/jeu-f1/actions/runs/52985287329) : 4 tests verts, 3 erreurs sur la géométrie Imola. Le journal a révélé que la ligne GeoJSON est explicitement fermée (premier point répété en dernier) ; l'audit ajoutait à tort un segment de fermeture supplémentaire de longueur nulle.
+- Correctif V362 : détection des lignes déjà fermées ; le segment de fermeture n'est ajouté que si la source ne l'est pas. La précision des coordonnées projetées Imola a également été portée à six décimales pour conserver les détails métriques.
+- Correctifs publiés : fb80c5eab2017d02272e1ff1d7fb59b81b6cda89 (gestion d'une ligne déjà fermée) et 2264c91843ab056f5b91acd74c6ecbe4474f2245 (précision Imola). Les nouveaux workflows sont en attente/en cours ; aucun succès n'est revendiqué à ce stade.
+- La PR #208 reste ouverte et non fusionnée. Cumul global maintenu à 87 %.
