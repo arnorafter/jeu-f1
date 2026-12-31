@@ -29,7 +29,7 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
         for marker in ("driverChronoDelta", "driverAffinityGain", "driverNetDelta",
                        "impact.chrono_delta_s_per_lap", "impact.affinity_gain_s_per_lap",
                        "raceControlPanel", "raceControlFlag", "incidentHistory",
-                       "penaltyRows", "penaltyHistory", "stewardHistory", 'role="alert"', "Direction de course"):
+                       "penaltyRows", "penaltyHistory", "stewardHistory", "raceControlHistory", 'role="alert"', "Direction de course"):
             self.assertIn(marker, html)
 
     def wait_for_finish(self, session_id):
