@@ -5996,3 +5996,12 @@ Aucun résultat vert/rouge n'est encore revendiqué pour ces exécutions. La val
 - Sur 35 snapshots encadrés par GPS commun : 23 soutiennent le classement, 11 montrent le même ordre GPS contradictoire avant et après, 1 traverse un changement d'ordre (Espagne 55/44).
 - Conclusion : 11 contradictions persistantes entre sources, 1 cas temporellement ambigu. Aucune source fautive ne peut être désignée sans référence indépendante ; zéro dépassement confirmé.
 - Diagnostic V198/V199 clôturé. Aucun changement de classement, de règle sportive ou de moteur n'est appliqué. Rapport mis à jour dans `SUIVI/EXECUTIONS/V198-VERIFICATION-12-DESACCORDS-2026-12-31.md`.
+
+
+## Relevé horaire — 31 décembre 2026 — V350 intensité de pluie
+
+- V198/V199 clôturé au niveau diagnostic après analyse des 35 brackets GPS : 23 accords, 11 contradictions GPS persistantes, 1 bracket traversant un changement d'ordre. Zéro dépassement confirmé ; aucun correctif moteur/classement justifié.
+- V349 météo est vert : run [52958729876](https://github.com/arnorafter/jeu-f1/actions/runs/52958729876), **45 tests réussis** sur V343/V344/V346/V347/V348/V349/V342.
+- Nouvelle avancée météo V350 : sensibilité à l'intensité de pluie 0,80× / 1,00× / 1,10×, quatre profils × 18 GP aux distances V272. Les températures V292, le calendrier des tours pluvieux, le vent, l'eau initiale et le drainage sont tenus constants ; le profil sans pluie sert de contrôle.
+- Tests et publication de l'artefact intégrés au workflow météo. CI [52959724525](https://github.com/arnorafter/jeu-f1/actions/runs/52959724525) déclenchée ; état initial queued. Aucun résultat V350 n'est revendiqué avant achèvement.
+- Rapport d'exécution : [V350 — intensité de pluie](EXECUTIONS/V350-INTENSITE-PLUIE-2026-12-31.md).
