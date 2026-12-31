@@ -808,6 +808,18 @@ def start_live_race_v261(payload: Mapping[str, Any], gp: str, player_driver: str
                             "seconds": None,
                             "reason": "Drive-through / Stop & Go non purgé avant l'arrivée.",
                         })
+                for investigation_id, pending in list(session.pending_investigations.items()):
+                    decision_record = {
+                        "event_id": f"{investigation_id}-FINAL-AT-FINISH",
+                        "lap": session.race_laps, "drivers": list(pending["drivers"]),
+                        "action": "DECIDED_AT_FINISH", "outcome": "RACING_INCIDENT",
+                        "deadline_lap": pending["deadline_lap"],
+                        "reason": "Aucune faute causale établie avant l'arrivée.",
+                        "penalties": {},
+                    }
+                    session.steward_history.append(decision_record)
+                    session.pending_investigations.pop(investigation_id, None)
+
                 session.final_classification = _adjust_live_standings_v373(
                     session, [_standing(row) for row in result.final_standings],
                     finished=True,
