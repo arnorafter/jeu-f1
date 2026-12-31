@@ -33,7 +33,7 @@ jobs:
       - name: Rebuild cross-source geometry comparison
         env:
           PYTHONPATH: V367:V368
-        run: python V368/imola_cross_source_geometry_v368.py --output /tmp/imola_cross_source_audit_v368.json
+        run: python V368/imola_cross_source_geometry_v368.py --osm-audit /tmp/imola_relation_audit_v367.json --output /tmp/imola_cross_source_audit_v368.json
       - name: Classify detached Variante Bassa component
         env:
           PYTHONPATH: V369
