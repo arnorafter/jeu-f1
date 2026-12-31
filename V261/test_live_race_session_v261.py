@@ -18,6 +18,14 @@ from V261.live_race_session_v261 import (
 
 
 class LiveGrandPrixSessionV261Tests(unittest.TestCase):
+    def test_live_race_screen_exposes_driver_and_circuit_time_impact(self):
+        screen = (live_session.__file__.replace("live_race_session_v261.py", "race.html"))
+        from pathlib import Path
+        html = Path(screen).read_text(encoding="utf-8")
+        for marker in ("driverChronoDelta", "driverAffinityGain", "driverNetDelta",
+                       "impact.chrono_delta_s_per_lap", "impact.affinity_gain_s_per_lap"):
+            self.assertIn(marker, html)
+
     def wait_for_finish(self, session_id):
         deadline = time.time() + 8
         state = get_live_race_v261(session_id)
