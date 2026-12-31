@@ -6205,3 +6205,22 @@ La prochaine priorité fonctionnelle retenue est la chaîne incidents / Safety C
 - Bloc géométrie / mouvement : contrat explicite de résolution des sources et conversion vers `TrackProfileV161`.
 - Livrable attendu : validation de la couverture V223 18/18, de la source V141 12/12, du rejet de V115 comme profil vitesse et de l'absence de fallback implicite.
 - Non travaillé : aucune calibration physique de production, aucune modification V160/V161/V227, aucune règle de course ou de Safety Car.
+
+
+## Relevé technique V359 — audit des références de vitesse — 31 décembre 2026, 13h20 Europe/Paris
+
+**Cumul global conservé : 87 % · Delta global : +0 pt.** Cette livraison ferme une lacune d'audit et de traçabilité, mais ne livre pas encore des profils de vitesse empiriques calibrés ; aucun point de progression globale n'est ajouté artificiellement.
+
+### Travail réellement livré
+- Audit V359 des quatre références V130 : 139,15 / 220 / 279,8 / 319,4 km/h. Leur provenance déclarée est la moyenne des vitesses de segments GPS estimées en V0 pour l'Australie et Zandvoort ; les points GPS bruts, effectifs, affectations de portions et calcul d'agrégation ne sont pas présents dans le JSON de référence.
+- Inventaire par circuit des distances et nombres de portions par catégorie, plages de rayons et avertissements de qualité géométrique V132.
+- Portes de validation avant production documentées : données GPS traçables, calcul reproductible, profils par circuit confrontés à des mesures, modèle rayon/vitesse et transitions validés, qualité géométrique traitée.
+- Aucun chiffre V130, aucune géométrie V132, ancre, coefficient, chrono ou règle sportive modifié.
+
+### Validation CI
+- V359 run [52971971698](https://github.com/arnorafter/jeu-f1/actions/runs/52971971698) : **success**, 6 tests réussis.
+- V358 run [52971971742](https://github.com/arnorafter/jeu-f1/actions/runs/52971971742) : **success**, suite V358 et audit V359 exécutés avec succès.
+- PR #203 reste ouverte, non fusionnée ; aucune promotion en production ni calibration n'est déclarée.
+
+### Chantier poursuivi / restant
+Le prochain travail doit traiter les pièces justificatives manquantes à la source des références GPS V0, si elles existent dans les fichiers du dépôt ou les artefacts accessibles. Sans échantillons, effectifs et méthode d'agrégation, ne pas recalculer les quatre valeurs et ne pas inventer de nouvelles vitesses. La modélisation rayon/vitesse reste suspendue à une validation physique indépendante.
