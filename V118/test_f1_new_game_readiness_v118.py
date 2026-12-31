@@ -1,6 +1,7 @@
 import unittest
 from unittest.mock import patch
 
+from V114.f1_new_game_setup_v114 import OFFICIAL_GPS
 from V118.f1_new_game_readiness_v118 import (
     SETUP_PARAMETERS_V118, build_new_game_readiness_v118,
 )
