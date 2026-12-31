@@ -65,6 +65,9 @@ class V118NewGameReadinessTests(unittest.TestCase):
         for field, value in (("race_distance_km", float("nan")),
                              ("circuit_length_km", True),
                              ("source_url", "http://example.test/gp"),
+                             ("source_url", "https://"),
+                             ("source_url", "https:///gp"),
+                             ("source_url", "https://user:pass@example.test/gp"),
                              ("race_laps", True)):
             rows = [dict(valid, gp=gp) for gp in OFFICIAL_GPS]
             rows[0][field] = value
