@@ -143,6 +143,63 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
             for row in session.race_control_history
         ))
 
+    def test_late_safety_car_extends_once_to_three_green_laps_and_compresses_the_field(self):
+        payload = synthetic_complete_input()
+        driver = load_driver_profiles_v116()[0].driver
+        from V117.f1_season_plan_builder_v117 import build_season_plans_v117
+        plan = next(
+            row for row in build_season_plans_v117(dict(payload))
+            if row.gp == "Abu Dhabi"
+        )
+        scheduled_laps = plan.config.race_laps
+
+        def forced_spin(*, lap, seed, cars, adjacent_gaps_s=(), thresholds=None):
+            if lap != scheduled_laps:
+                return ()
+            car = cars[0]
+            return (IncidentEventV373(
+                incident_id="V373-TEST-LATE-SPIN",
+                lap=lap,
+                kind=IncidentKindV373.SPIN,
+                severity=IncidentSeverityV373.SERIOUS,
+                car_ids=(car.car_id,),
+                driver_names=(car.driver,),
+                time_loss_by_car_s={car.car_id: 10.0},
+                responsible_car_ids=(car.car_id,),
+                penalty_by_car={car.car_id: PenaltyKindV373.TIME_10_SECONDS},
+                retirement_car_ids=(),
+                flag=RaceFlagV373.SAFETY_CAR,
+                safety_car_clearance_laps=2,
+                red_flag_required=False,
+                reason="Tête-à-queue tardif de test",
+            ),)
+
+        from V373 import incident_enabled_race_engine_v373 as incident_engine
+        with patch(
+            "V261.live_race_session_v261.generate_incidents_v373",
+            side_effect=forced_spin,
+        ), patch.object(
+            incident_engine,
+            "safety_car_compression_adjustment_v373",
+            wraps=incident_engine.safety_car_compression_adjustment_v373,
+        ) as compression:
+            started = start_live_race_v261(
+                payload, "Abu Dhabi", driver, tick_seconds=0.1
+            )
+            state = self.wait_for_finish(started["session_id"])
+
+        session = live_session._SESSIONS[started["session_id"]]
+        self.assertEqual(state["status"], "completed")
+        self.assertTrue(session.finish_extension_used)
+        self.assertEqual(state["race_laps"], scheduled_laps + 5)
+        self.assertFalse(state["snapshot"]["race_control"]["safety_car_active"])
+        self.assertEqual(state["snapshot"]["race_control"]["flag"], "GREEN")
+        self.assertTrue(any(
+            row["restart_procedure"] == "BEHIND_SAFETY_CAR"
+            for row in session.race_control_history
+        ))
+        self.assertGreaterEqual(compression.call_count, 17)
+
     def test_runs_real_18_car_race_and_applies_player_commands(self):
         payload = synthetic_complete_input()
         driver = load_driver_profiles_v116()[0].driver
