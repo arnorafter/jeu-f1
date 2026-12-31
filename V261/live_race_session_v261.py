@@ -95,7 +95,9 @@ _SESSIONS_LOCK = RLock()
 _ACTIVE_SESSION: str | None = None
 
 
-def _adjust_live_standings_v373(session: _Session, rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+def _adjust_live_standings_v373(
+    session: _Session, rows: list[dict[str, Any]], *, finished: bool = False
+) -> list[dict[str, Any]]:
     """Apply stewarding time adjustments and official DNF/DSQ status to the live order."""
     adjusted = []
     for source in rows:
@@ -109,7 +111,7 @@ def _adjust_live_standings_v373(session: _Session, rows: list[dict[str, Any]]) -
             row["status"] = "RETIRED"
             row["retirement_reason"] = session.retired_cars[car_id]
         else:
-            row["status"] = row.get("status", "RUNNING")
+            row["status"] = "FINISHED" if finished else row.get("status", "RUNNING")
         adjusted.append(row)
     adjusted.sort(key=lambda row: (
         2 if row["status"] == "DISQUALIFIED" else
@@ -553,7 +555,8 @@ def start_live_race_v261(payload: Mapping[str, Any], gp: str, player_driver: str
                     if penalty_state.pending_drive_through or penalty_state.pending_stop_go:
                         session.disqualified_cars.add(car_id)
                 session.final_classification = _adjust_live_standings_v373(
-                    session, [_standing(row) for row in result.final_standings]
+                    session, [_standing(row) for row in result.final_standings],
+                    finished=True,
                 )
                 session.status = "completed"
                 session.snapshot["lap"] = session.race_laps
