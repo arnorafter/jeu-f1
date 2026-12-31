@@ -34,3 +34,12 @@ Les caps adjacents sont relativement proches du cap du grand segment. Le résult
 ## Tests
 
 Cinq tests unitaires couvrent la mesure du contexte, le choix du segment maximal, les coordonnées invalides, les segments nuls et l'absence de contexte adjacent.
+
+
+## Complément de localisation — segment 54
+
+Le calcul de chaînage sur la ligne V361 (coordonnées métriques EPSG:32632) situe le segment 54 entre **2 923,66 m et 3 350,94 m** depuis le point initial, soit de **59,58 % à 68,29 %** de la polyligne (4 907,09 m). Ses extrémités sources WGS84 sont [11.711708, 44.340724] et [11.717065, 44.340749].
+
+La comparaison de cette position et de l'ordre du tracé avec la carte officielle FIA conduit à l'identification la plus probable : **la longue portion d'accélération qui mène vers la Variante Alta, après la zone Acque Minerali**. Ce n'est pas le Tamburello, situé dans la toute première partie du tour après la ligne de départ. Le segment de 427 m semble donc représenter une ligne droite d'approche vers Variante Alta, et non le long gauche historique de Tamburello.
+
+Cette localisation reste une correspondance cartographique à l'échelle du circuit : la carte FIA consultée n'est pas une couche SIG géoréférencée avec points de virage numériques. La forme exacte au milieu du segment n'est donc pas certifiée. **Aucune correction de coordonnées ni interpolation n'est autorisée sur cette seule base.** Références de comparaison : carte FIA 2024 (4,909 km, 19 virages) et carte/description technique officielle de l'Autodromo (liaison Acque Minerali–Variante Alta).
