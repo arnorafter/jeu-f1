@@ -258,6 +258,34 @@ def _event(
     )
 
 
+def collision_penalties_v373(
+    *, responsible_car_ids: tuple[str, ...],
+    retirement_car_ids: tuple[str, ...],
+    red_flag_required: bool = False,
+) -> Mapping[str, PenaltyKindV373]:
+    """Escalate one level when a responsible driver causes an opponent's retirement."""
+    if not isinstance(responsible_car_ids, tuple) or not isinstance(retirement_car_ids, tuple):
+        raise TypeError("collision responsibility and retirement IDs must be tuples")
+    if type(red_flag_required) is not bool:
+        raise TypeError("red_flag_required must be bool")
+    if any(not isinstance(item, str) or not item for item in responsible_car_ids + retirement_car_ids):
+        raise ValueError("collision car IDs must be non-empty strings")
+    if len(set(responsible_car_ids)) != len(responsible_car_ids):
+        raise ValueError("responsible car IDs must be unique")
+    if len(set(retirement_car_ids)) != len(retirement_car_ids):
+        raise ValueError("retirement car IDs must be unique")
+    penalties: dict[str, PenaltyKindV373] = {}
+    for car_id in responsible_car_ids:
+        opponent_retired = any(other_id != car_id for other_id in retirement_car_ids)
+        if red_flag_required or opponent_retired:
+            penalties[car_id] = PenaltyKindV373.STOP_GO_10_SECONDS
+        elif len(responsible_car_ids) == 1:
+            penalties[car_id] = PenaltyKindV373.DRIVE_THROUGH
+        else:
+            penalties[car_id] = PenaltyKindV373.TIME_10_SECONDS
+    return penalties
+
+
 def generate_incidents_v373(
     *,
     lap: int,
@@ -373,11 +401,11 @@ def generate_incidents_v373(
             red_flag = True
         elif rng.random() < thresholds.collision_retirement_probability:
             retirements = (car_a if rng.random() < 0.5 else car_b,)
-        if red_flag:
-            penalties = {
-                car_id: PenaltyKindV373.STOP_GO_10_SECONDS
-                for car_id in responsible
-            }
+        penalties = collision_penalties_v373(
+            responsible_car_ids=responsible,
+            retirement_car_ids=retirements,
+            red_flag_required=red_flag,
+        )
         events.append(_event(
             lap=lap, kind=IncidentKindV373.COLLISION,
             severity=IncidentSeverityV373.VERY_SEVERE if red_flag else IncidentSeverityV373.SEVERE,
