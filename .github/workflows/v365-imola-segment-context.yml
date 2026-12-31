@@ -1,0 +1,37 @@
+name: V365 Imola long-segment context audit
+on:
+  pull_request:
+    paths: ["V365/**", "V361/expanded_missing_circuit_centerlines_v361.json", ".github/workflows/v365-imola-segment-context.yml"]
+  push:
+    paths: ["V365/**", "V361/expanded_missing_circuit_centerlines_v361.json", ".github/workflows/v365-imola-segment-context.yml"]
+  workflow_dispatch:
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run V365 unit tests
+        env:
+          PYTHONPATH: V365
+        run: python -m unittest discover -s V365 -p 'test_*.py' -v
+      - name: Audit the Imola source segment
+        env:
+          PYTHONPATH: V365
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from imola_segment_context_v365 import audit_longest_segment_context_v365
+          data = json.loads(Path("V361/expanded_missing_circuit_centerlines_v361.json").read_text())
+          imola = next(track for track in data["tracks"] if track["official_gp"] == "Imola")
+          result = audit_longest_segment_context_v365(imola)
+          print(result)
+          assert result["segment_index"] == 54, result
+          assert result["segment_length_m"] == 427.28, result
+          assert result["entry_heading_delta_deg"] == 7.96, result
+          assert result["exit_heading_delta_deg"] == 23.35, result
+          assert result["interpretation"] == "ENDPOINT_ALIGNMENT_ONLY_NOT_STRAIGHT_CERTIFICATION", result
+          PY

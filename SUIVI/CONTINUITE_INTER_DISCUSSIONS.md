@@ -2304,3 +2304,20 @@ GitHub Actions a créé les runs push V86 #52875887189 et V295/V296 #52875886930
 - Aucun changement des règles sportives, de V115, des chronos, des coefficients, de la physique, des pneus ou du Safety Car. Avancement global maintenu à 87 %. Aucun paiement, facturation ou moyen de paiement.
 
 - CI V364 première exécution run 52987343308 : cinq tests sur six verts ; le test nearest-rank a échoué parce que le fixture était une ligne ouverte et que le segment de fermeture (100 m) était correctement ajouté. Fixture corrigé pour refléter explicitement cette règle ; correctif commit `e4b44a20eeeeb2f6c8da9d83e67d2d0a699b5aee`. Nouvelle CI run 52987444517 en attente au relevé ; ne pas annoncer V364 verte avant son résultat.
+
+
+## Continuité — 31 décembre 2026, 16h08 Europe/Paris — V364/V365
+- V364 fusionnée dans `main` via PR #210 ; merge commit `29b179056f5f6449127f2cef2d371e224b54766b`. Quatre workflows associés au commit de correction V364 sont terminés en succès : V364, V318, V294 et V295/V296.
+- La question utilisateur sur le segment de 427,28 m est traitée : un segment aussi long n'est pas un défaut si c'est une ligne droite. V365 mesure le contexte adjacent : index 54, segment précédent 12,63 m, segment étudié 427,28 m, segment suivant 5,98 m ; écarts de cap entrée/sortie 7,96° / 23,35°. C'est compatible avec une ligne droite ou faiblement courbe, mais ne certifie pas l'intérieur du segment.
+- Contrôle de provenance : le GeoJSON Imola de often-called-pk/all-f1-tracks-gps et bacinger/f1-circuits a exactement le même SHA blob GitHub `90aebe557a9f37960c612ea341beb143ee30198d`, donc pas de corroboration indépendante. Le catalogue README TUMFTM ne liste pas Imola. La carte FIA fournit la longueur et le tracé visuel, pas des coordonnées détaillées.
+- V365 sur `feature/v365-imola-long-segment-context-audit` : module, cinq tests, workflow CI et rapport ajoutés. La validation CI doit être contrôlée avant fusion.
+- Prochaine priorité : rechercher une source Imola indépendante plus dense ou une source géospatiale précise ; ne pas modifier les coordonnées V361, ne pas interpoler de points, ne pas inférer de largeur. Conserver le statut de réserve pour les usages géométriques fins jusqu'à preuve indépendante.
+- Aucun changement des règles sportives, coefficients, chronos, V115, physique, pneus ou Safety Car. Avancement global maintenu à 87 %. Aucune dépense ni facturation.
+
+
+## Complément de continuité — 31 décembre 2026 — localisation Imola V365
+
+- La question de localisation du segment de 427,28 m est maintenant traitée par chaînage : index 54, début à 2 923,66 m (59,58 %), fin à 3 350,94 m (68,29 %), extrémités GPS [11.711708, 44.340724] et [11.717065, 44.340749].
+- Comparaison avec la carte FIA 2024 : il se situe très probablement sur la longue portion après Acque Minerali qui mène vers Variante Alta. Il ne s'agit pas du Tamburello, juste après la ligne de départ.
+- L'identification reste cartographique et indicative : aucune carte consultée n'est une couche SIG géoréférencée de points de virage. Ne pas conclure que la courbure intérieure est nulle. Ne pas modifier V361, interpoler ou inventer des points/largeurs sans source indépendante.
+- PR #211 / V365 reste ouverte jusqu'à vérification de toutes les CI requises. Avancement global maintenu à 87 %. Aucun changement des paramètres sportifs, V115, chronos, coefficients, physique, pneus ou Safety Car ; aucune dépense ou activation de facturation.
