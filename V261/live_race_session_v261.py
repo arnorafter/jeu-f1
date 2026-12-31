@@ -12,8 +12,9 @@ from typing import Any, Mapping
 from uuid import uuid4
 
 from V92.f1_vehicle_potential_v92 import prepare_grid_v92
-from f1_event_driven_race_engine_v101 import (
-    ENGINE_MODES, SLICK_COMPOUNDS, simulate_event_driven_race_v101,
+from f1_event_driven_race_engine_v101 import ENGINE_MODES, SLICK_COMPOUNDS
+from V373.incident_enabled_race_engine_v373 import (
+    simulate_incident_enabled_race_v373 as simulate_event_driven_race_v101,
 )
 from V298.live_race_weather_v298 import observe_live_weather_v298, prepare_live_weather_v298
 from V315.live_rain_config_v315 import prepare_live_rain_config_v315
@@ -39,6 +40,8 @@ def _standing(row: Any) -> dict[str, Any]:
         "compound": row.compound, "fuel_remaining_kg": row.fuel_remaining_kg,
         "pit_stops": row.pit_stops, "engine_health": row.engine_health,
         "last_driving_mode": row.last_driving_mode,
+        "status": getattr(row, "status", "RUNNING"),
+        "retirement_reason": getattr(row, "retirement_reason", None),
     }
 
 
@@ -422,6 +425,9 @@ def start_live_race_v261(payload: Mapping[str, Any], gp: str, player_driver: str
                 "reason": event.reason, "flag": event.flag.value,
                 "retired": list(event.retirement_car_ids),
                 "responsible_car_ids": list(event.responsible_car_ids),
+                "time_loss_by_car_s": dict(event.time_loss_by_car_s),
+                "damage_penalty_s_per_lap_by_car": dict(event.damage_penalty_s_per_lap_by_car or {}),
+                "damage_laps_by_car": dict(event.damage_laps_by_car or {}),
             }
             session.incident_history.append(event_payload)
             session.pending_flash_events.append({
@@ -429,8 +435,6 @@ def start_live_race_v261(payload: Mapping[str, Any], gp: str, player_driver: str
                 "message": f"{', '.join(event.driver_names)} — {event.reason}",
                 "requires_decision": False, "facts": event_payload,
             })
-            for car_id, loss in event.time_loss_by_car_s.items():
-                session.race_time_adjustments[car_id] = session.race_time_adjustments.get(car_id, 0.0) + float(loss)
             for car_id, penalty in event.penalty_by_car.items():
                 state = session.penalty_states.get(car_id, PenaltyStateV373())
                 session.penalty_states[car_id] = apply_penalty_v373(state, penalty)
@@ -507,6 +511,45 @@ def start_live_race_v261(payload: Mapping[str, Any], gp: str, player_driver: str
 
         return decision.safety_car_active or decision.red_flag_active
 
+    def incident_effect_source(lap, previous_standings, previous_ledger, previous_pits):
+        """Pass the already-decided current-lap incident effects into the physical engine."""
+        effects: dict[str, dict[str, Any]] = {}
+        for event in session.incident_history:
+            if event["lap"] != lap:
+                continue
+            for car_id, loss in event.get("time_loss_by_car_s", {}).items():
+                row = effects.setdefault(car_id, {
+                    "time_loss_s": 0.0, "damage_penalty_s_per_lap": 0.0,
+                    "damage_laps": 0, "retired": False, "disqualified": False,
+                    "reason": event["reason"],
+                })
+                row["time_loss_s"] += float(loss)
+            for car_id, damage in event.get("damage_penalty_s_per_lap_by_car", {}).items():
+                row = effects.setdefault(car_id, {
+                    "time_loss_s": 0.0, "damage_penalty_s_per_lap": 0.0,
+                    "damage_laps": 0, "retired": False, "disqualified": False,
+                    "reason": event["reason"],
+                })
+                if float(damage) >= row["damage_penalty_s_per_lap"]:
+                    row["damage_penalty_s_per_lap"] = float(damage)
+                    row["damage_laps"] = int(event.get("damage_laps_by_car", {}).get(car_id, 0))
+            for car_id in event.get("retired", []):
+                row = effects.setdefault(car_id, {
+                    "time_loss_s": 0.0, "damage_penalty_s_per_lap": 0.0,
+                    "damage_laps": 0, "retired": False, "disqualified": False,
+                    "reason": event["reason"],
+                })
+                row["retired"] = True
+                row["reason"] = event["reason"]
+        for car_id in session.disqualified_cars:
+            row = effects.setdefault(car_id, {
+                "time_loss_s": 0.0, "damage_penalty_s_per_lap": 0.0,
+                "damage_laps": 0, "retired": False, "disqualified": False,
+                "reason": "Pénalité non purgée dans le délai réglementaire.",
+            })
+            row["disqualified"] = True
+        return effects
+
     def lap_control(lap, previous_standings, previous_ledger, previous_pits):
         with session.lock:
             session.current_lap = lap
@@ -538,6 +581,7 @@ def start_live_race_v261(payload: Mapping[str, Any], gp: str, player_driver: str
                 race_cars, race_config,
                 event_context_source=event_context_source,
                 lap_control_source=lap_control,
+                incident_effect_source=incident_effect_source,
             )
             with session.lock:
                 # Time penalties not served at a pit stop are added to the final time.
