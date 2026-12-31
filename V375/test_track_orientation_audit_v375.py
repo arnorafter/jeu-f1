@@ -10,6 +10,7 @@ from V375.track_orientation_audit_v375 import (
     audit_orientation_v375,
     race_ordered_points_and_widths_v375,
     signed_polygon_area_v375,
+    load_orientation_records_v375,
 )
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -23,14 +24,29 @@ class TrackOrientationAuditTestsV375(unittest.TestCase):
             ROOT / "V361" / "expanded_missing_circuit_centerlines_v361.json",
         )
 
-    def test_all_18_sources_have_winding_diagnostic_but_no_assumed_race_direction(self):
-        self.assertEqual(len(self.tracks), 18)
+    def test_all_18_sources_match_evidence_backed_race_direction(self):
+        records = load_orientation_records_v375(
+            ROOT / "V375" / "track_orientation_status_v375.json"
+        )
+        self.assertEqual(set(records), set(self.tracks))
         for gp, track in self.tracks.items():
-            audit = audit_orientation_v375(track.geometry)
+            record = records[gp]
+            audit = audit_orientation_v375(track.geometry, record)
             self.assertIn(audit.source_winding, {"CLOCKWISE", "COUNTERCLOCKWISE"}, gp)
-            self.assertEqual(audit.source_order_status, UNVERIFIED, gp)
-            self.assertFalse(audit.race_direction_trusted, gp)
-            self.assertIsNone(audit.evidence)
+            self.assertEqual(audit.source_order_status,
+                             SOURCE_ORDER_IS_RACE_DIRECTION, gp)
+            self.assertTrue(audit.race_direction_trusted, gp)
+            points, widths = race_ordered_points_and_widths_v375(
+                track.geometry, record, track.track_widths_lr_m
+            )
+            self.assertEqual(points, track.geometry.points_xy_m, gp)
+            self.assertEqual(widths, track.track_widths_lr_m, gp)
+
+    def test_no_registry_means_direction_remains_unverified(self):
+        track = self.tracks["Hockenheim"]
+        audit = audit_orientation_v375(track.geometry)
+        self.assertEqual(audit.source_order_status, UNVERIFIED)
+        self.assertFalse(audit.race_direction_trusted)
 
     def test_signed_area_reports_source_point_order_only(self):
         ccw = ((0.0, 0.0), (1.0, 0.0), (1.0, 1.0), (0.0, 1.0))
