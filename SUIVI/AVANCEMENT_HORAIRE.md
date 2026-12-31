@@ -6328,3 +6328,15 @@ La prochaine priorité fonctionnelle retenue est la chaîne incidents / Safety C
 - Décision inchangée : conserver V361, aucune interpolation ni déplacement de point. V368 ajoute tests, workflow live et artefact de comparaison.
 - CI V367/V368 de la tête mise à jour à vérifier avant fusion. Avancement global maintenu à 87 %.
 - Aucune règle sportive, coefficient, chrono, largeur, physique ou donnée V115 modifiée. Aucune dépense.
+
+
+## Relevé horaire — 31 décembre 2026 — V369 classification Variante Bassa
+
+- PR #215 : V369 — qualifier la composante Variante Bassa d'Imola ; branche `feature/v369-imola-variante-bassa-classification`.
+- Commit testé : `5695601d53e9317d532600a53721ef50508bf202`.
+- GitHub Actions [run 53004834792](https://github.com/arnorafter/jeu-f1/actions/runs/53004834792) : **success**. Les tests de fixture, l'extraction Overpass live, la classification et l'upload de l'artefact sont tous réussis.
+- Trois ways OSM séparés de la boucle principale : 176764793 (114,26 m), 1025616646 (34,11 m), 1025616647 (20,50 m), total 168,87 m.
+- Artefact `v369-imola-variante-bassa-audit`, ID 18346955674 ; SHA-256 `7fcdfb5147e2a56e22c89e4c8fabae706d570ebf9a3fe76b8de9a3d1fafdffe6`.
+- Décision : conserver comme géométrie alternative, sans insertion dans V361 ni dans le tour GP courant. La datation historique précise reste à établir par superposition géoréférencée de plans datés.
+- Avancement global maintenu à **87 %** : cette qualification et son garde-fou ne justifient pas de recalculer le cumul de pilotage.
+- Aucun paramètre sportif, chrono, largeur, coefficient ou élément de physique modifié. Aucune dépense ni activation de facturation.
