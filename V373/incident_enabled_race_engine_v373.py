@@ -595,8 +595,6 @@ def simulate_incident_enabled_race_v373(
             # a time until the incident zone is clear, without granting another
             # three-lap extension.
             target_laps += 1
-        lap += 1
-
         # Freeze the classification at the leader's end-of-lap race clock.
         # A car only receives credit for lap crossings whose cumulative time
         # is at or before that clock; slower cars can therefore be genuinely lapped.
@@ -631,7 +629,7 @@ def simulate_incident_enabled_race_v373(
             cars,
             key=lambda c: (-progress_laps_by_id[c.car_id], states[c.car_id].elapsed_s, c.car_id),
         )
-        leader = states[order_after[0].car_id].elapsed_s
+        leader = leader_clock
         for pos, car in enumerate(order_after, 1):
             st = states[car.car_id]
             rubber = max(0.0, min(100.0, 100.0 * (1.0 - st.tyre.wear)))
@@ -645,6 +643,7 @@ def simulate_incident_enabled_race_v373(
                 "DISQUALIFIED" if st.disqualified else "RETIRED" if st.retired else "RUNNING",
                 st.retirement_reason,
             ))
+        lap += 1
 
     if config.require_two_slick_compounds:
         missing = [by_id[cid].profile.driver for cid, used in compounds_used.items()
