@@ -6018,3 +6018,11 @@ Aucun résultat vert/rouge n'est encore revendiqué pour ces exécutions. La val
 
 ## Prochaine étape météo
 Confronter les profils synthétiques à des observations météo historiques de course réellement disponibles et sourcées, puis déterminer quelles valeurs peuvent être calibrées. Les références historiques manquantes ne doivent pas être remplacées par des valeurs inventées.
+
+
+## Collecte météo historique V290 — 31 décembre 2026
+
+- Artefact du run [52349918564](https://github.com/arnorafter/jeu-f1/actions/runs/52349918564) analysé : 15/18 GP avaient une météo Race OpenF1 exploitable ; trois échecs : Canada (404 du filtre lieu), Hockenheim et Nürburgring (FastF1 DataNotLoadedError).
+- Correction du mapping canadien « Montréal » et test unitaire ajouté ; provenance du collecteur clarifiée OpenF1/FastF1.
+- Collecte des 18 GP réactivée dans le workflow, avec artefact conservé même si une session manque. Run [52960284377](https://github.com/arnorafter/jeu-f1/actions/runs/52960284377) en cours à l'installation des dépendances ; couverture après correctif non encore confirmée.
+- Rapport d'exécution : [V290 — collecte historique](EXECUTIONS/V290-COLLECTE-HISTORIQUE-2026-12-31.md).
