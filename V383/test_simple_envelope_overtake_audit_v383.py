@@ -17,8 +17,7 @@ class SimpleEnvelopeOvertakeAuditV383Tests(unittest.TestCase):
         for index, cid in enumerate(ids):
             if cid == "C00":
                 distances = (0.0, 5.0, 16.0, 24.0 if not fail_pass else 14.0)
-                lateral = (0.0, 0.0 if conflict else 3.0,
-                           0.0 if conflict else 3.0, 0.0)
+                lateral = (0.0 if conflict else 5.0,) * 4
             elif cid == "C01":
                 distances = (4.0, 9.0, 14.0, 22.0)
                 lateral = (0.0, 0.0, 0.0, 0.0)
@@ -35,10 +34,10 @@ class SimpleEnvelopeOvertakeAuditV383Tests(unittest.TestCase):
     def make_inputs(self, conflict=False, fail_pass=False):
         run = self.make_run(conflict, fail_pass)
         phases = (
-            OvertakePhaseWindowV381("approach", 0.0, 1.0),
-            OvertakePhaseWindowV381("side_by_side", 1.0, 2.0),
-            OvertakePhaseWindowV381("exit", 2.0, 3.0),
-            OvertakePhaseWindowV381("return", 3.0, 4.0),
+            OvertakePhaseWindowV381("approach", 0.0, 0.75),
+            OvertakePhaseWindowV381("side_by_side", 0.75, 1.5),
+            OvertakePhaseWindowV381("exit", 1.5, 2.25),
+            OvertakePhaseWindowV381("return", 2.25, 3.0),
         )
         plan = OvertakeTargetRunV381(run, "C00", "C01", phases)
         tracked = ContinuousLateralRunV380(run, {}, 0.0)
