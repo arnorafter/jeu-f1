@@ -6110,3 +6110,17 @@ La prochaine priorité fonctionnelle retenue est la chaîne incidents / Safety C
 - Infrastructure : correction successive de la résolution d'import Render, avec PR #195/#196 fusionnées et PR #198 en validation.
 - Course : V354, contrat machine-readable de readiness incidents/Safety Car, README et 5 tests.
 - Non travaillé : aucun nouveau paramètre de course ou règle d'incident ; aucune mécanique de production non validée.
+
+
+## Synchronisation après PR #198 et #197 — 31 décembre 2026, 12h42 UTC
+
+- PR #198 fusionnée dans `main` (merge commit `cc4c99eebf820caee12ac13a46532a61e25f2bfd`). Les régressions V86, V295/V296, V322, V235, V284, V318 et V236 sont toutes vertes. Le correctif ajoute les chemins des dossiers versionnés à deux et trois chiffres ; aucune règle sportive ne change.
+- PR #197 fusionnée dans `main` (merge commit `bf49e0b36ffe3b4f77636b8e0ea47ace647c1edb`). Le workflow V354 readiness gate est vert sur le commit de PR : aucune politique d'incident n'est activée tant que les paramètres manquants ne sont pas validés.
+- Render a démarré le déploiement du commit #198 : build réussi, phase de mise à jour encore en cours au relevé (12h42 UTC). Le service n'est pas encore déclaré opérationnel ; attendre la fin du déploiement et vérifier le health endpoint.
+- Aucun achat, changement de plan ou dépense supplémentaire. Aucun coefficient, chronométrage, résultat historique ou règle de course modifié.
+
+## Travail lancé dans cette exécution
+- Infrastructure : validation de six suites CI et fusion du correctif Render #198 ; suivi du redéploiement réel.
+- Règles incidents / Safety Car : validation CI et fusion de V354 (#197), qui formalise les blocages avant toute production.
+- Suite : terminer la validation Render, puis auditer les contrats V126/V127/V87/V91 pour préparer le raccord physique sans créer de probabilités, durées ou conséquences arbitraires.
+- Non travaillé : aucun nouveau réglage, aucune modification du moteur de pneus/pluie, aucune règle d'incident ou de Safety Car non validée.
