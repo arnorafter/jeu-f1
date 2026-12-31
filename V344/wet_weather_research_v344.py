@@ -165,13 +165,14 @@ def simulate_wet_weather_scenario_v344(
     if type(race_laps) is not int or race_laps < 1:
         raise WetWeatherResearchErrorV344("race_laps must be a positive integer")
     expected = set(range(1, race_laps + 1))
-    if set(rain_intensity_by_lap) != expected:
+    if set(rain_intensity_by_lap) != expected or any(type(key) is not int for key in rain_intensity_by_lap):
         raise WetWeatherResearchErrorV344("rain intensity must be supplied for every race lap")
-    wind = wind_drying_by_lap or {lap: 0.0 for lap in expected}
-    if not isinstance(wind, Mapping) or set(wind) != expected:
+    wind = {lap: 0.0 for lap in expected} if wind_drying_by_lap is None else wind_drying_by_lap
+    if not isinstance(wind, Mapping) or set(wind) != expected or any(type(key) is not int for key in wind):
         raise WetWeatherResearchErrorV344("wind drying must be supplied for every lap")
-    if not 0 <= initial_water <= 1 or not 0 <= circuit_drainage <= 1:
-        raise WetWeatherResearchErrorV344("initial water and drainage must be within 0..1")
+    for label, value in (("initial_water", initial_water), ("circuit_drainage", circuit_drainage)):
+        if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) or not 0 <= value <= 1:
+            raise WetWeatherResearchErrorV344(f"{label} must be finite and within 0..1")
 
     timeline = generate_race_weather_v292(gp, race_laps, seed, rain_override=True)
     state = TrackWaterStateV344(float(initial_water))
