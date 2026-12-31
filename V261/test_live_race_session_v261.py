@@ -44,8 +44,6 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
     def test_incident_and_penalty_callback_is_connected_to_live_race_control(self):
         payload = synthetic_complete_input()
         driver = load_driver_profiles_v116()[0].driver
-        from V117.f1_season_plan_builder_v117 import build_season_plans_v117
-        plans = build_season_plans_v117(dict(payload))
         car_id = "CAR-01"
         event = IncidentEventV373(
             incident_id="V373-TEST-SPIN",
