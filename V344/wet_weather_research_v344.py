@@ -233,7 +233,60 @@ def simulate_wet_weather_scenario_v344(
     }
 
 
+def build_official_season_wet_scenarios_v344(
+    *,
+    seed: int | str,
+    race_laps_by_gp: Mapping[str, int],
+    rain_intensity_by_gp: Mapping[str, float],
+    circuit_drainage_by_gp: Mapping[str, float] | None = None,
+) -> dict[str, Any]:
+    """Build deterministic wet-weather research scenarios for all 18 official GPs."""
+    from V114.f1_new_game_setup_v114 import OFFICIAL_GPS
+
+    if set(race_laps_by_gp) != set(OFFICIAL_GPS):
+        raise WetWeatherResearchErrorV344("race_laps_by_gp must contain exactly the 18 official GPs")
+    if set(rain_intensity_by_gp) != set(OFFICIAL_GPS):
+        raise WetWeatherResearchErrorV344("rain_intensity_by_gp must contain exactly the 18 official GPs")
+    drainage = circuit_drainage_by_gp or {gp: 0.5 for gp in OFFICIAL_GPS}
+    if set(drainage) != set(OFFICIAL_GPS):
+        raise WetWeatherResearchErrorV344("circuit_drainage_by_gp must contain exactly the 18 official GPs")
+
+    reports = {}
+    for gp in OFFICIAL_GPS:
+        laps = race_laps_by_gp[gp]
+        timeline = generate_race_weather_v292(gp, laps, seed, rain_override=True)
+        intensity = rain_intensity_by_gp[gp]
+        schedule = {
+            row["lap"]: (intensity if row["rainfall"] == "RAIN" else 0.0)
+            for row in timeline["timeline"]
+        }
+        reports[gp] = simulate_wet_weather_scenario_v344(
+            gp,
+            seed=seed,
+            race_laps=laps,
+            rain_intensity_by_lap=schedule,
+            circuit_drainage=drainage[gp],
+        )
+    return {
+        "version": VERSION,
+        "official_gp_order": list(OFFICIAL_GPS),
+        "completed_gp_count": len(reports),
+        "scenarios_by_gp": reports,
+        "source_model_status": V46_STATUS,
+        "research_coefficients_promoted_to_game_rules": False,
+        "production_race_engine_modified": False,
+    }
+
+
+
+
 __all__ = [
+    "VERSION", "COMPOUNDS", "V46_RESEARCH_PARAMETERS", "V46_SOURCE", "V46_STATUS",
+    "WetWeatherResearchErrorV344", "WeatherLapV344", "TrackWaterStateV344",
+    "assess_compounds_v344", "simulate_wet_weather_scenario_v344",
+    "build_official_season_wet_scenarios_v344",
+]
+
     "VERSION", "COMPOUNDS", "V46_RESEARCH_PARAMETERS", "V46_SOURCE", "V46_STATUS",
     "WetWeatherResearchErrorV344", "WeatherLapV344", "TrackWaterStateV344",
     "assess_compounds_v344", "simulate_wet_weather_scenario_v344",
