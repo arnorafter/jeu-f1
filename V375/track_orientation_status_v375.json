@@ -1,9 +1,9 @@
 {
   "version": "V375",
-  "purpose": "Source point-order winding diagnostics only; not proof of race direction.",
+  "purpose": "Verified source point order against F1DB race-direction metadata and independent signed polygon winding.",
   "official_gp_count": 18,
-  "verified_race_directions": 0,
-  "unverified_race_directions": 18,
+  "verified_race_directions": 18,
+  "unverified_race_directions": 0,
   "tracks": [
     {
       "official_gp": "Abu Dhabi",
@@ -12,9 +12,14 @@
       "point_count": 1110,
       "signed_area_m2": 439713.8,
       "source_winding": "COUNTERCLOCKWISE",
-      "race_direction_status": "UNVERIFIED",
+      "race_direction_status": "VERIFIED_F1DB",
       "evidence": null,
-      "left_right_safe_to_use": false
+      "left_right_safe_to_use": false,
+      "race_direction": "ANTI_CLOCKWISE",
+      "source_order_status": "SOURCE_ORDER_IS_RACE_DIRECTION",
+      "source_winding_matches_direction": true,
+      "evidence_url": "https://tracinginsights.com/stats/circuits/yas-marina",
+      "evidence_note": "F1DB direction field for current/most recently used layout; source point-order winding independently computed from V141/V361 coordinates."
     },
     {
       "official_gp": "Mexico",
@@ -23,9 +28,14 @@
       "point_count": 860,
       "signed_area_m2": -538192.32,
       "source_winding": "CLOCKWISE",
-      "race_direction_status": "UNVERIFIED",
+      "race_direction_status": "VERIFIED_F1DB",
       "evidence": null,
-      "left_right_safe_to_use": false
+      "left_right_safe_to_use": false,
+      "race_direction": "CLOCKWISE",
+      "source_order_status": "SOURCE_ORDER_IS_RACE_DIRECTION",
+      "source_winding_matches_direction": true,
+      "evidence_url": "https://tracinginsights.com/stats/circuits/mexico-city",
+      "evidence_note": "F1DB direction field for current/most recently used layout; source point-order winding independently computed from V141/V361 coordinates."
     },
     {
       "official_gp": "Canada",
@@ -34,9 +44,14 @@
       "point_count": 872,
       "signed_area_m2": -557922.59,
       "source_winding": "CLOCKWISE",
-      "race_direction_status": "UNVERIFIED",
+      "race_direction_status": "VERIFIED_F1DB",
       "evidence": null,
-      "left_right_safe_to_use": false
+      "left_right_safe_to_use": false,
+      "race_direction": "CLOCKWISE",
+      "source_order_status": "SOURCE_ORDER_IS_RACE_DIRECTION",
+      "source_winding_matches_direction": true,
+      "evidence_url": "https://tracinginsights.com/stats/circuits/montreal",
+      "evidence_note": "F1DB direction field for current/most recently used layout; source point-order winding independently computed from V141/V361 coordinates."
     },
     {
       "official_gp": "Brazil",
@@ -45,9 +60,14 @@
       "point_count": 862,
       "signed_area_m2": 394577.93,
       "source_winding": "COUNTERCLOCKWISE",
-      "race_direction_status": "UNVERIFIED",
+      "race_direction_status": "VERIFIED_F1DB",
       "evidence": null,
-      "left_right_safe_to_use": false
+      "left_right_safe_to_use": false,
+      "race_direction": "ANTI_CLOCKWISE",
+      "source_order_status": "SOURCE_ORDER_IS_RACE_DIRECTION",
+      "source_winding_matches_direction": true,
+      "evidence_url": "https://tracinginsights.com/stats/circuits/interlagos",
+      "evidence_note": "F1DB direction field for current/most recently used layout; source point-order winding independently computed from V141/V361 coordinates."
     },
     {
       "official_gp": "Australia",
@@ -56,9 +76,14 @@
       "point_count": 1060,
       "signed_area_m2": -1034543.38,
       "source_winding": "CLOCKWISE",
-      "race_direction_status": "UNVERIFIED",
+      "race_direction_status": "VERIFIED_F1DB",
       "evidence": null,
-      "left_right_safe_to_use": false
+      "left_right_safe_to_use": false,
+      "race_direction": "CLOCKWISE",
+      "source_order_status": "SOURCE_ORDER_IS_RACE_DIRECTION",
+      "source_winding_matches_direction": true,
+      "evidence_url": "https://tracinginsights.com/stats/circuits/melbourne",
+      "evidence_note": "F1DB direction field for current/most recently used layout; source point-order winding independently computed from V141/V361 coordinates."
     },
     {
       "official_gp": "Silverstone",
@@ -67,9 +92,14 @@
       "point_count": 1178,
       "signed_area_m2": -820797.32,
       "source_winding": "CLOCKWISE",
-      "race_direction_status": "UNVERIFIED",
+      "race_direction_status": "VERIFIED_F1DB",
       "evidence": null,
-      "left_right_safe_to_use": false
+      "left_right_safe_to_use": false,
+      "race_direction": "CLOCKWISE",
+      "source_order_status": "SOURCE_ORDER_IS_RACE_DIRECTION",
+      "source_winding_matches_direction": true,
+      "evidence_url": "https://tracinginsights.com/stats/circuits/silverstone",
+      "evidence_note": "F1DB direction field for current/most recently used layout; source point-order winding independently computed from V141/V361 coordinates."
     },
     {
       "official_gp": "Monza",
@@ -78,9 +108,14 @@
       "point_count": 1159,
       "signed_area_m2": -968781.33,
       "source_winding": "CLOCKWISE",
-      "race_direction_status": "UNVERIFIED",
+      "race_direction_status": "VERIFIED_F1DB",
       "evidence": null,
-      "left_right_safe_to_use": false
+      "left_right_safe_to_use": false,
+      "race_direction": "CLOCKWISE",
+      "source_order_status": "SOURCE_ORDER_IS_RACE_DIRECTION",
+      "source_winding_matches_direction": true,
+      "evidence_url": "https://tracinginsights.com/stats/circuits/monza",
+      "evidence_note": "F1DB direction field for current/most recently used layout; source point-order winding independently computed from V141/V361 coordinates."
     },
     {
       "official_gp": "Imola",
@@ -89,9 +124,14 @@
       "point_count": 84,
       "signed_area_m2": 725414.65,
       "source_winding": "COUNTERCLOCKWISE",
-      "race_direction_status": "UNVERIFIED",
+      "race_direction_status": "VERIFIED_F1DB",
       "evidence": null,
-      "left_right_safe_to_use": false
+      "left_right_safe_to_use": false,
+      "race_direction": "ANTI_CLOCKWISE",
+      "source_order_status": "SOURCE_ORDER_IS_RACE_DIRECTION",
+      "source_winding_matches_direction": true,
+      "evidence_url": "https://tracinginsights.com/stats/circuits/imola",
+      "evidence_note": "F1DB direction field for current/most recently used layout; source point-order winding independently computed from V141/V361 coordinates."
     },
     {
       "official_gp": "Espagne",
@@ -100,9 +140,14 @@
       "point_count": 931,
       "signed_area_m2": -347865.19,
       "source_winding": "CLOCKWISE",
-      "race_direction_status": "UNVERIFIED",
+      "race_direction_status": "VERIFIED_F1DB",
       "evidence": null,
-      "left_right_safe_to_use": false
+      "left_right_safe_to_use": false,
+      "race_direction": "CLOCKWISE",
+      "source_order_status": "SOURCE_ORDER_IS_RACE_DIRECTION",
+      "source_winding_matches_direction": true,
+      "evidence_url": "https://tracinginsights.com/stats/circuits/catalunya",
+      "evidence_note": "F1DB direction field for current/most recently used layout; source point-order winding independently computed from V141/V361 coordinates."
     },
     {
       "official_gp": "Autriche",
@@ -111,9 +156,14 @@
       "point_count": 864,
       "signed_area_m2": -421091.21,
       "source_winding": "CLOCKWISE",
-      "race_direction_status": "UNVERIFIED",
+      "race_direction_status": "VERIFIED_F1DB",
       "evidence": null,
-      "left_right_safe_to_use": false
+      "left_right_safe_to_use": false,
+      "race_direction": "CLOCKWISE",
+      "source_order_status": "SOURCE_ORDER_IS_RACE_DIRECTION",
+      "source_winding_matches_direction": true,
+      "evidence_url": "https://tracinginsights.com/stats/circuits/spielberg",
+      "evidence_note": "F1DB direction field for current/most recently used layout; source point-order winding independently computed from V141/V361 coordinates."
     },
     {
       "official_gp": "Hockenheim",
@@ -122,9 +172,14 @@
       "point_count": 914,
       "signed_area_m2": -466107.59,
       "source_winding": "CLOCKWISE",
-      "race_direction_status": "UNVERIFIED",
+      "race_direction_status": "VERIFIED_F1DB",
       "evidence": null,
-      "left_right_safe_to_use": false
+      "left_right_safe_to_use": false,
+      "race_direction": "CLOCKWISE",
+      "source_order_status": "SOURCE_ORDER_IS_RACE_DIRECTION",
+      "source_winding_matches_direction": true,
+      "evidence_url": "https://tracinginsights.com/stats/circuits/hockenheimring",
+      "evidence_note": "F1DB direction field for current/most recently used layout; source point-order winding independently computed from V141/V361 coordinates."
     },
     {
       "official_gp": "Nürburgring",
@@ -133,9 +188,14 @@
       "point_count": 1029,
       "signed_area_m2": -349250.46,
       "source_winding": "CLOCKWISE",
-      "race_direction_status": "UNVERIFIED",
+      "race_direction_status": "VERIFIED_F1DB",
       "evidence": null,
-      "left_right_safe_to_use": false
+      "left_right_safe_to_use": false,
+      "race_direction": "CLOCKWISE",
+      "source_order_status": "SOURCE_ORDER_IS_RACE_DIRECTION",
+      "source_winding_matches_direction": true,
+      "evidence_url": "https://tracinginsights.com/stats/circuits/nurburgring",
+      "evidence_note": "F1DB direction field for current/most recently used layout; source point-order winding independently computed from V141/V361 coordinates."
     },
     {
       "official_gp": "Zandvoort",
@@ -144,9 +204,14 @@
       "point_count": 864,
       "signed_area_m2": -225462.86,
       "source_winding": "CLOCKWISE",
-      "race_direction_status": "UNVERIFIED",
+      "race_direction_status": "VERIFIED_F1DB",
       "evidence": null,
-      "left_right_safe_to_use": false
+      "left_right_safe_to_use": false,
+      "race_direction": "CLOCKWISE",
+      "source_order_status": "SOURCE_ORDER_IS_RACE_DIRECTION",
+      "source_winding_matches_direction": true,
+      "evidence_url": "https://tracinginsights.com/stats/circuits/zandvoort",
+      "evidence_note": "F1DB direction field for current/most recently used layout; source point-order winding independently computed from V141/V361 coordinates."
     },
     {
       "official_gp": "Japon",
@@ -155,9 +220,14 @@
       "point_count": 1161,
       "signed_area_m2": -123089.83,
       "source_winding": "CLOCKWISE",
-      "race_direction_status": "UNVERIFIED",
+      "race_direction_status": "VERIFIED_F1DB",
       "evidence": null,
-      "left_right_safe_to_use": false
+      "left_right_safe_to_use": false,
+      "race_direction": "CLOCKWISE",
+      "source_order_status": "SOURCE_ORDER_IS_RACE_DIRECTION",
+      "source_winding_matches_direction": true,
+      "evidence_url": "https://tracinginsights.com/stats/circuits/suzuka",
+      "evidence_note": "F1DB direction field for current/most recently used layout; source point-order winding independently computed from V141/V361 coordinates."
     },
     {
       "official_gp": "Belgique",
@@ -166,9 +236,14 @@
       "point_count": 1401,
       "signed_area_m2": -923548.56,
       "source_winding": "CLOCKWISE",
-      "race_direction_status": "UNVERIFIED",
+      "race_direction_status": "VERIFIED_F1DB",
       "evidence": null,
-      "left_right_safe_to_use": false
+      "left_right_safe_to_use": false,
+      "race_direction": "CLOCKWISE",
+      "source_order_status": "SOURCE_ORDER_IS_RACE_DIRECTION",
+      "source_winding_matches_direction": true,
+      "evidence_url": "https://tracinginsights.com/stats/circuits/spa-francorchamps",
+      "evidence_note": "F1DB direction field for current/most recently used layout; source point-order winding independently computed from V141/V361 coordinates."
     },
     {
       "official_gp": "Bahreïn",
@@ -177,9 +252,14 @@
       "point_count": 1082,
       "signed_area_m2": -489802.7,
       "source_winding": "CLOCKWISE",
-      "race_direction_status": "UNVERIFIED",
+      "race_direction_status": "VERIFIED_F1DB",
       "evidence": null,
-      "left_right_safe_to_use": false
+      "left_right_safe_to_use": false,
+      "race_direction": "CLOCKWISE",
+      "source_order_status": "SOURCE_ORDER_IS_RACE_DIRECTION",
+      "source_winding_matches_direction": true,
+      "evidence_url": "https://tracinginsights.com/f1db/circuits",
+      "evidence_note": "F1DB direction field for current/most recently used layout; source point-order winding independently computed from V141/V361 coordinates."
     },
     {
       "official_gp": "États-Unis",
@@ -188,9 +268,14 @@
       "point_count": 1102,
       "signed_area_m2": 465096.74,
       "source_winding": "COUNTERCLOCKWISE",
-      "race_direction_status": "UNVERIFIED",
+      "race_direction_status": "VERIFIED_F1DB",
       "evidence": null,
-      "left_right_safe_to_use": false
+      "left_right_safe_to_use": false,
+      "race_direction": "ANTI_CLOCKWISE",
+      "source_order_status": "SOURCE_ORDER_IS_RACE_DIRECTION",
+      "source_winding_matches_direction": true,
+      "evidence_url": "https://tracinginsights.com/stats/circuits/austin",
+      "evidence_note": "F1DB direction field for current/most recently used layout; source point-order winding independently computed from V141/V361 coordinates."
     },
     {
       "official_gp": "Chine",
@@ -199,10 +284,15 @@
       "point_count": 1090,
       "signed_area_m2": -379902.59,
       "source_winding": "CLOCKWISE",
-      "race_direction_status": "UNVERIFIED",
+      "race_direction_status": "VERIFIED_F1DB",
       "evidence": null,
-      "left_right_safe_to_use": false
+      "left_right_safe_to_use": false,
+      "race_direction": "CLOCKWISE",
+      "source_order_status": "SOURCE_ORDER_IS_RACE_DIRECTION",
+      "source_winding_matches_direction": true,
+      "evidence_url": "https://tracinginsights.com/stats/circuits/shanghai",
+      "evidence_note": "F1DB direction field for current/most recently used layout; source point-order winding independently computed from V141/V361 coordinates."
     }
   ],
-  "policy": "Do not use source left/right or turn direction in sporting decisions until an evidence-backed orientation record is supplied."
+  "policy": "All 18 source point orders match the independently recorded race direction. Preserve source order; do not reverse. For any future replacement layout, repeat the audit."
 }
