@@ -128,7 +128,7 @@ class V373RaceControlTests(unittest.TestCase):
         self.assertAlmostEqual(SAFETY_CAR_GAP_RETENTION_V373, 0.35)
         reduction = safety_car_compression_adjustment_v373(
             gap_before_s=10.0, current_crossing_gap_s=12.0,
-            car_lap_time_s=95.0, leader_lap_time_s=90.0,
+            car_lap_time_s=100.0, leader_lap_time_s=90.0,
         )
         self.assertAlmostEqual(reduction, 8.5)
         capped = safety_car_compression_adjustment_v373(
