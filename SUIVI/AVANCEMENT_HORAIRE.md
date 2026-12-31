@@ -6292,3 +6292,15 @@ La prochaine priorité fonctionnelle retenue est la chaîne incidents / Safety C
 ### Travail lancé dans cette exécution
 - Fermeture V365 après validation des quatre workflows, documentation de la localisation du segment et fusion de PR #211.
 - Suite prioritaire : rechercher une source géospatiale indépendante et plus dense pour Imola ; à défaut, conserver la géométrie V361 comme diagnostic non certifié. Aucun resampling ni correction sans données traçables.
+
+
+## Relevé horaire — 31 décembre 2026 — V366 audit des sources OSM Imola
+
+- Branche de référence vérifiée avant travail : main, commit 7743b896060739e9b52e06ad72f7c2657bff764c.
+- V366 identifie une erreur de provenance : le way OSM 59374219 cité comme source cartographique par RaceTrack Atlas est en réalité « Tribuna A » (building=grandstand, leisure=bleachers), et non une géométrie de piste. Le way 196368195 est la pit lane (rôle pit_lane dans la relation du circuit).
+- La relation OSM 9291096 est bien identifiée comme circuit, version 6, avec 37 membres ; leur extraction ordonnée reste à faire avant d'en tirer une géométrie de centreline.
+- Ajout additif : module d'audit, cinq tests unitaires, workflow GitHub Actions, README et relevé d'exécution dans SUIVI/EXECUTIONS/V366-2026-12-31.md.
+- V361 et les versions antérieures sont conservées. Aucune coordonnée, largeur, chrono, coefficient, physique, règle sportive ou donnée V115 modifiée.
+- Avancement global maintenu à 87 % : V366 est une correction de provenance et un garde-fou, pas une géométrie indépendante validée.
+- CI/PR à vérifier ; aucun succès n'est annoncé avant le résultat réel.
+- Aucune dépense, activation de facturation ou ajout de moyen de paiement.
