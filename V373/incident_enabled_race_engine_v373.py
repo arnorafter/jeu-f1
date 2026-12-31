@@ -31,6 +31,7 @@ from V373.incident_policy_v373 import (
     SAFETY_CAR_MINIMUM_GAP_S_V373,
     STANDING_GRID_RESTART_GAP_S_V373,
     safety_car_compression_adjustment_v373,
+    safety_car_order_adjustments_v373,
 )
 
 SLICK_COMPOUNDS = ("Soft", "Medium", "Hard")
@@ -578,31 +579,38 @@ def simulate_incident_enabled_race_v373(
                 ))
 
         if safety_car_active:
-            # Preserve the on-track order under Safety Car. Pit-lane time may
+            # Preserve on-track order under Safety Car. Pit-lane time may
             # still change positions after the line; on-track passes are blocked.
-            previous_crossing = None
-            for car in order_before:
+            sc_order = [
+                car for car in order_before
+                if not states[car.car_id].retired
+                and not states[car.car_id].disqualified
+                and states[car.car_id].lap_completion_times
+            ]
+            sc_crossings = {
+                car.car_id: states[car.car_id].lap_completion_times[-1]
+                for car in sc_order
+            }
+            sc_adjustments = safety_car_order_adjustments_v373(
+                car_order=tuple(car.car_id for car in sc_order),
+                crossing_times_s=sc_crossings,
+            )
+            for car in sc_order:
                 state = states[car.car_id]
-                if state.retired or state.disqualified or not state.lap_completion_times:
+                adjustment = sc_adjustments[car.car_id]
+                if adjustment <= 0:
                     continue
-                crossing = state.lap_completion_times[-1]
-                if previous_crossing is not None:
-                    minimum_crossing = previous_crossing + SAFETY_CAR_MINIMUM_GAP_S_V373
-                    if crossing < minimum_crossing:
-                        adjustment = minimum_crossing - crossing
-                        state.last_lap_s += adjustment
-                        state.elapsed_s += adjustment
-                        state.lap_completion_times[-1] += adjustment
-                        snapshot = state.finish_snapshots[-1]
-                        state.finish_snapshots[-1] = _LapFinishSnapshot(
-                            elapsed_s=snapshot.elapsed_s + adjustment,
-                            last_lap_s=snapshot.last_lap_s + adjustment,
-                            tyre=snapshot.tyre, engine=snapshot.engine,
-                            fuel_kg=snapshot.fuel_kg, stops=snapshot.stops,
-                            last_mode=snapshot.last_mode,
-                        )
-                        crossing = minimum_crossing
-                previous_crossing = crossing
+                state.last_lap_s += adjustment
+                state.elapsed_s += adjustment
+                state.lap_completion_times[-1] += adjustment
+                snapshot = state.finish_snapshots[-1]
+                state.finish_snapshots[-1] = _LapFinishSnapshot(
+                    elapsed_s=snapshot.elapsed_s + adjustment,
+                    last_lap_s=snapshot.last_lap_s + adjustment,
+                    tyre=snapshot.tyre, engine=snapshot.engine,
+                    fuel_kg=snapshot.fuel_kg, stops=snapshot.stops,
+                    last_mode=snapshot.last_mode,
+                )
 
             compression_cars = [
                 car for car in cars
