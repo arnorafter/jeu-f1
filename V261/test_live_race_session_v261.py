@@ -92,6 +92,8 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
         self.assertEqual(session.race_time_adjustments[car_id], 10.0)
         self.assertTrue(any(row["kind"] == "INCIDENT" for row in session.pending_flash_events))
         self.assertTrue(any(row["kind"] == "PENALTY" for row in session.pending_flash_events))
+        self.assertTrue(any(row["action"] == "ISSUED" for row in session.penalty_history))
+        self.assertTrue(any(row["action"] == "ADDED_TO_FINAL_TIME" for row in session.penalty_history))
         self.assertEqual(state["status"], "completed")
 
     def test_red_flag_pauses_a_lap_restarts_on_grid_and_retires_involved_cars(self):
