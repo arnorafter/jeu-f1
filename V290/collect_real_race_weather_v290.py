@@ -24,7 +24,7 @@ for gp in OFFICIAL_GPS:
 ok = sum(row["status"] == "ok" for row in records)
 report = {
     "generated_at_utc": datetime.now(timezone.utc).isoformat(),
-    "source": "FastF1 race session weather_data",
+    "source": "OpenF1/FastF1 historical race-session weather",
     "session": "R",
     "expected_gp_count": len(OFFICIAL_GPS),
     "successful_gp_count": ok,

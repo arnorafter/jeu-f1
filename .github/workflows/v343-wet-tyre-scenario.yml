@@ -1,0 +1,90 @@
+name: V343 wet-tyre scenario analysis
+on:
+  push:
+    paths:
+      - "V343/**"
+      - "V344/**"
+      - "V346/**"
+      - "V347/**"
+      - "V348/**"
+      - "V349/**"
+      - "V350/**"
+      - ".github/workflows/v343-wet-tyre-scenario.yml"
+  pull_request:
+    paths:
+      - "V343/**"
+      - "V344/**"
+      - "V346/**"
+      - "V347/**"
+      - "V348/**"
+      - "V349/**"
+      - "V350/**"
+      - ".github/workflows/v343-wet-tyre-scenario.yml"
+  workflow_dispatch:
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install runtime dependencies
+        run: python -m pip install numpy scipy pandas fastf1
+      - name: Restore historical runtime modules
+        run: |
+          mkdir -p runtime
+          python - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+          archive = Path("F1_Race_Physics_V57_research_package.zip")
+          with ZipFile(archive) as source:
+              damaged = source.testzip()
+              if damaged:
+                  raise SystemExit(f"Corrupt source archive member: {damaged}")
+              for name in source.namelist():
+                  target = Path("runtime") / Path(name).name
+                  if target.name.startswith("f1_") or target.name == "V53_official_driver_roster.csv":
+                      target.write_bytes(source.read(name))
+          PY
+      - name: Run V343 tests
+        env:
+          PYTHONPATH: runtime:V343:V255:V132:V114:V292
+        run: python -m unittest V343.test_wet_tyre_scenario_v343 -v
+      - name: Run V344 wet-weather research tests
+        env:
+          PYTHONPATH: runtime:V344:V343:V255:V132:V114:V292
+        run: python -m unittest V344.test_wet_weather_research_v344 -v
+      - name: Run V346 controlled wet-weather scenario matrix tests
+        env:
+          PYTHONPATH: runtime:V346:V344:V343:V255:V132:V114:V292
+        run: python -m unittest V346.test_wet_weather_scenario_matrix_v346 -v
+      - name: Run V347 wet-weather matrix audit tests
+        env:
+          PYTHONPATH: runtime:V347:V346:V344:V343:V255:V132:V114:V292
+        run: python -m unittest V347.test_wet_weather_matrix_audit_v347 -v
+      - name: Run V348 official-distance wet-weather matrix tests
+        env:
+          PYTHONPATH: runtime:V348:V347:V346:V344:V343:V272:V116:V115:V255:V132:V114:V292:V91
+        run: python -m unittest V348.test_official_distance_wet_weather_matrix_v348 -v
+      - name: Run V349 drainage sensitivity tests
+        env:
+          PYTHONPATH: runtime:V349:V348:V347:V346:V344:V343:V272:V116:V115:V255:V132:V114:V292:V91
+        run: python -m unittest V349.test_drainage_sensitivity_v349 -v
+      - name: Run V350 rain-intensity sensitivity tests
+        env:
+          PYTHONPATH: runtime:V350:V349:V348:V347:V346:V344:V343:V272:V116:V115:V255:V132:V114:V292:V91
+        run: python -m unittest V350.test_rain_intensity_sensitivity_v350 -v
+      - name: Generate V350 rain-intensity sensitivity artifact
+        env:
+          PYTHONPATH: runtime:V350:V349:V348:V347:V346:V344:V343:V272:V116:V115:V255:V132:V114:V292:V91
+        run: python -m V350.rain_intensity_sensitivity_v350 --output V350/rain_intensity_sensitivity_v350.json
+      - name: Upload V350 rain-intensity sensitivity
+        uses: actions/upload-artifact@v4
+        with:
+          name: v350-rain-intensity-sensitivity
+          path: V350/rain_intensity_sensitivity_v350.json
+      - name: Run corrected V342 championship identity regression
+        env:
+          PYTHONPATH: runtime:V342:V341:V332:V114:V91
+        run: python -m unittest V342.test_audit_championship_identity_v342 -v

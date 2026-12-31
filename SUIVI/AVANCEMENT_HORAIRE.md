@@ -1,30 +1,30 @@
 # Jeu F1 — tableau de bord
 
-Dernier relevé technique : **30 décembre 2026 — V302 readiness / API / CI**  
-Branche : `main`.
+Dernier relevé technique : **31 décembre 2026 — V340 correctif carburant runtime V332**  
+Branche de travail : `feature/v332-full-season-integrated-simulation`.
 
-**État technique au 30/12/2026 :** tâche 55 est documentée comme terminée sur main dans le registre maître ; le chantier readiness V302 reste verrouillé sur le rythme individuel pilote non calibré et l'absence de politique de production incidents/Safety Car. Le chiffre de 76 % ci-dessous est un ancien relevé de pilotage du 26/12, pas un recalcul actuel. Le dernier niveau global communiqué par l'utilisateur est **81 %** ; il est conservé comme référence de pilotage, sans prétendre qu'un nouveau calcul pondéré a été effectué.
+**État technique au 30/12/2026 :** tâche 55 est documentée comme terminée sur main dans le registre maître ; le chantier readiness V302 reste verrouillé sur le rythme individuel pilote non calibré et l'absence de politique de production incidents/Safety Car. Le chiffre de 76 % ci-dessous est un ancien relevé de pilotage du 26/12, pas un recalcul actuel. Le niveau de pilotage validé avant la livraison V332 était de **82 %** ; la simulation complète des 18 GP, désormais exécutée et archivée, porte le cumul de pilotage à **87 %**.
 
 ## Avancement global
 
-**81 % — référence de pilotage conservée** · delta de cette exécution : **+0 point**. Le 76 % historique ne doit plus être présenté comme le cumul courant : il provenait d'un ancien relevé du 26/12 et n'a pas été recalculé avec le tableau maître.
+**87 % — cumul de pilotage** · delta de cette livraison majeure : **+5 points**. Le 76 % historique ne doit plus être présenté comme le cumul courant : il provenait d'un ancien relevé du 26/12 et n'a pas été recalculé avec le tableau maître.
 
-`🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩░░░░░░`  
+`🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩░░░`  
 Vert = réalisé (#00D65A) · Bleu = en cours (#008CFF) · Jaune = à faire (#FFE600) · Orange = difficulté (#FF7900) · Rose = critique (#FF35A8).
 
-Le 76 % mentionné dans les anciens relevés ci-dessous est historique et ne constitue pas le cumul courant. La référence de pilotage reste 81 % ; aucun gain supplémentaire n'est revendiqué sans clôture métier prouvée.
+Le 76 % mentionné dans les anciens relevés ci-dessous est historique et ne constitue pas le cumul courant. La référence de pilotage actuelle est 87 % ; le jalon V332 est prouvé par un run CI réussi et un artefact complet.
 
 ## Dernière livraison technique
 
-- **V144 — pilote GPS dense sur l'Australie (Albert Park)** : six tours secs de qualification 2024, six pilotes distincts, **150 positions GPS réelles par tour** (échantillonnées parmi 290 à 307 positions originales), soit le double de la densité V143.
-- Alignement sur le centerline TUMFTM : RMSE **10,96 m** ; erreur moyenne de projection des échantillons par tour : **5,71 à 5,84 m**. Chaque tour couvre **88 portions** avec temps attribué.
-- Ventilation moyenne exploratoire : ligne droite **40,866 s**, virages rapides **17,324 s**, moyens **10,236 s**, lents **7,835 s**. Total = durée officielle moyenne des six tours (76,261 s), après réconciliation individuelle.
-- GitHub Actions [run 50750138693](https://github.com/arnorafter/jeu-f1/actions/runs/50750138693) : **275 tests réussis en 24,94 s**. Les trois tests V144 vérifient les six tours, la densité GPS, l'alignement, la couverture et la conservation des temps.
-- PR [#4](https://github.com/arnorafter/jeu-f1/pull/4) fusionnée ; code, données et workflow présents sur `main`.
+- **V332 — première simulation complète de saison all-AI** : 18 GP terminés, 18 pilotes, six équipes.
+- GitHub Actions [run 52948828726](https://github.com/arnorafter/jeu-f1/actions/runs/52948828726) : régression intégrée, exécution V332 et publication de l'artefact réussies.
+- Artefact `v332-full-season-ai-baseline` : 324 fiches de réglages finalisées, 2 592 valeurs, 324 décisions pneus, 540 arrêts aux stands.
+- **V341 — audit de cohérence** : garde de validation ajoutée au workflow pour contrôler les 18 classements, les points et les cumuls championnat. Validation post-V341 encore attendue.
+- Constat d'équilibrage : McLaren 7 victoires, Ferrari 5, Red Bull 5, Williams 1, Benetton 0, Mercedes 0. Aucun coefficient ou rating gelé n'a été changé.
 
 ## Chantier en cours
 
-V144 reste une mesure de recherche. Prochaine étape sur l'Australie : croiser les échantillons `car_data` (freinage et accélérateur) avec les portions, vérifier les expositions par catégorie, puis seulement après validation passer au circuit suivant. Aucun coefficient de production, vitesse provisoire V132, réglage, règle sportive ou simulation n'a été modifié.
+V341 — validation du nouveau contrôle d'intégrité par CI, puis analyse de l'équilibre sportif du baseline. L'objectif de deux à trois victoires par équipe n'est pas atteint par cette première simulation. Toute modification des notes ou coefficients validés reste suspendue à une autorisation explicite.
 
 ## Historique horaire
 
@@ -5623,3 +5623,460 @@ Aucune pondération globale n'est requise ni appliquée dans les contributions e
 - Commits confirmés : code 72b0e710bcb925fb1c021f95351357ec57fcea4f ; tests d5b1b53558c578b996220079dd56ae51137ad2e1. Les workflows de confirmation doivent encore s'exécuter sur ces nouveaux commits ; aucun test local n'a été exécuté faute de worktree.
 - Aucun référentiel V272, nombre de tours, longueur, distance, chrono, coefficient, réglage, stratégie, matrice d'affinités ou règle sportive modifié. Q1/Q2 uniquement ; aucun Q3. Aucun merge, déploiement, paiement, activation de facturation ou moyen de paiement ajouté.
 - Prochaine action : vérifier les workflows V86/V295/V296/V294 sur la tête V333 et examiner leurs logs avant toute nouvelle modification.
+
+
+## Relevé horaire — V336 — 31 décembre 2026, 10h00 Europe/Paris
+
+- **Cumul global conservé : 81 %** ; **delta : +0 point**. La correction débloque la préparation de V332 mais la simulation complète des 18 GP et sa validation CI ne sont pas encore confirmées.
+- **Défaut identifié par preuve CI :** le run V86 `52930900581` a échoué sur les deux tests V332 (708 réussis, 2 échoués, 1 ignoré, 87 sous-tests réussis). Le payload V332 passait une liste d'arrêts vide à V117 ; la validation V94 rejetait alors la stratégie avant l'injection ultérieure de V287.
+- **Correction publiée :** le payload V332 reçoit désormais les composés de départ et les arrêts décidés par V287 pour les 18 pilotes de chaque GP avant la validation V117/V94. Test de couverture ajouté ; l'assertion accepte le nombre d'arrêts V287 variable (un ou deux par pilote).
+- **Commits :** code `29c0c954605ea12ccae9b6665109c819ce863c18`, test `b16361823900ce21099d8c43cf135914c4cf6656`, ajustement test `c442d1d6ca22d56cfc3ad4bfcba4749062930063`.
+- **CI post-correctif :** runs V86 en attente/en cours au dernier relevé ; aucun résultat vert revendiqué. Aucun test local, faute de worktree disponible.
+- **Règles et paramètres préservés :** politique V287, validation V284/V94, allocations pneus, chronométrie V318, affinités et coefficients inchangés. Aucun Q3.
+- Détail : [SUIVI/EXECUTIONS/V336-2026-12-31.md](https://github.com/arnorafter/jeu-f1/blob/feature/v332-full-season-integrated-simulation/SUIVI/EXECUTIONS/V336-2026-12-31.md).
+
+
+### Complément V336 — contrôle CI — 31 décembre 2026, 10h03 Europe/Paris
+
+- V318 a réussi sur le commit V332 code/test `c442d1d6ca22d56cfc3ad4bfcba4749062930063`, run [52936000248](https://github.com/arnorafter/jeu-f1/actions/runs/52936000248).
+- V86 sur ce commit reste en attente / en cours ; les runs sur la tête documentaire courante sont en file d'attente. La correction du défaut V332 n'est donc pas encore certifiée par la régression globale.
+- PR #194 reste ouverte ; tête observée `6bc3c7038c47989cd8b382e649d1627889a3757b`. Aucun merge.
+
+
+## Relevé horaire — 31 décembre 2026, 11h00 (Europe/Paris)
+
+**Référence globale conservée : 81 %** · **Delta : +0 point**. La simulation V332 n'est pas encore validée.
+
+### Travail lancé dans cette exécution — V332, démarrage de la simulation complète
+- Lecture du README, du tableau horaire, de l'état central chronométrique, de la note V332 et du code/test V332.
+- Contrôle GitHub : `main` à `485b9244548257fa1895f7b34a8a70824c30e102`; branche V332 en avance de 12 commits et sans retard par rapport à main au moment de la comparaison.
+- Analyse du run V86 `52935991967` : 711 tests passés, 1 ignoré et 87 sous-tests ; l'étape de lancement saison échoue immédiatement avec `ModuleNotFoundError: No module named 'f1_integrated_race_engine_v91'`.
+- Correction ciblée publiée dans `V332/full_season_ai_simulation_v332.py` : import explicite `V91.f1_integrated_race_engine_v91`, cohérent avec l'arborescence réelle du dépôt et le PYTHONPATH du workflow.
+- Commit confirmé : [08851a35](https://github.com/arnorafter/jeu-f1/commit/08851a35b903d591d1cf6ec9cc822fe4827bcd3c).
+
+### Validation et limite
+- Le run antérieur prouve que les 711 tests de régression précédant l'orchestration saisonnière passent ; il ne valide pas V332.
+- Aucun test local n'a été exécuté : aucun worktree local n'est exposé.
+- Aucun run GitHub Actions n'est encore retourné pour le nouveau commit `08851a35` lors du contrôle (push et pull_request interrogés). Le correctif n'est donc pas déclaré validé et les 18 GP ne sont pas déclarés exécutés.
+
+### Prochaine tâche
+Vérifier l'exécution CI sur `08851a35`. Si l'import est résolu, traiter la prochaine erreur réelle du lancement, puis obtenir l'artefact `v332-full-season-ai-baseline` avec 18 GP terminés avant toute déclaration de simulation complète.
+
+Aucune règle sportive, donnée pilote, note, coefficient, chrono, matrice d'affinité, stratégie V287 ou calendrier n'a été modifié. Q1/Q2 uniquement ; aucun Q3. Aucun merge, déploiement, paiement, activation de facturation ou moyen de paiement ajouté.
+
+
+## Relevé horaire — V338 — 31 décembre 2026, 11h02 Europe/Paris
+
+- **Cumul global conservé : 81 %** ; **delta : +0 point**. La simulation complète des 18 GP reste à valider.
+- Le run V86 push #52944288018 a exécuté avec succès la régression préalable : **711 tests réussis, 1 ignoré et 87 sous-tests réussis**. L'étape V332 échouait ensuite avec `ModuleNotFoundError: No module named 'f1_driver_ai_v51'`.
+- Analyse : le workflow restaure le module historique dans `runtime/`, mais l'étape de lancement V332 n'héritait pas du `PYTHONPATH` déclaré sur l'étape précédente.
+- Correctif CI publié : réutilisation exacte du `PYTHONPATH` de la régression intégrée dans l'étape de simulation V332. Commit [ce40b3ac](https://github.com/arnorafter/jeu-f1/commit/ce40b3aca694ea4f5335fb9a06c802aeed85922d).
+- Validation en attente : aucun nouveau run associé au commit correctif n'était encore retourné au dernier contrôle. Aucun test local exécuté, aucun artefact saison complète disponible ; les 18 GP ne sont pas déclarés terminés.
+- Règles, coefficients, données pilotes, chronos, affinités, réglages, stratégies et calendrier inchangés. Q1/Q2 uniquement ; aucun Q3. Aucun merge, déploiement, paiement, activation de facturation ou moyen de paiement ajouté.
+- Détail : [SUIVI/EXECUTIONS/V338-2026-12-31.md](https://github.com/arnorafter/jeu-f1/blob/feature/v332-full-season-integrated-simulation/SUIVI/EXECUTIONS/V338-2026-12-31.md).
+
+
+## Correction de continuité — référence générale 82 % — 31 décembre 2026
+
+- À la demande de l'utilisateur, la référence d'avancement général est maintenue à **82 %**, niveau précédemment validé.
+- L'affichage à 81 % dans le présent tableau provenait d'une reprise erronée d'un relevé ancien ; il est corrigé ici. Ne pas recalculer à la baisse sur la seule base de ce relevé.
+- Le delta de la présente exécution reste **+0 point** : la correction porte sur la continuité du chiffre de référence, pas sur une nouvelle livraison métier.
+- La validation de la simulation complète V332 reste indépendante et en attente de CI.
+
+
+## Relevé horaire — 31 décembre 2026, V340
+
+**Avancement général : 82 %** · **Delta : +0 point** (correction technique publiée, validation complète encore attendue).
+
+### Travail lancé dans cette exécution
+- **Bloc travaillé :** intégration saison complète V332.
+- **Diagnostic :** la CI V86 a confirmé 712 tests réussis, 1 ignoré et 87 sous-tests réussis, puis la simulation a échoué sur un manque de carburant au tour 50.
+- **Correctif publié :** garde carburant V340, calculée sur les modes moteur effectivement programmés dans V101/V40 et deux tours de réserve ; la cible V282 est conservée comme minimum.
+- **Test ajouté :** contrôle de la couverture de carburant pour toutes les voitures et tous les tours planifiés.
+- **Rapport :** [V340 — diagnostic et correction carburant](https://github.com/arnorafter/jeu-f1/blob/feature/v332-full-season-integrated-simulation/SUIVI/EXECUTIONS/V340-2026-12-31.md).
+
+### Validation
+- V294 : réussi.
+- V318/V319 : réussi.
+- V295/V296 : réussi, artefacts V300 et V301 publiés.
+- V86 : régression générale réussie (712 tests), mais l'exécution V332 a échoué avant V340 sur le carburant.
+- Le correctif V340 est publié ; son workflow post-correctif doit encore confirmer la simulation et produire l'artefact des 18 GP.
+
+### Blocs non travaillés
+Aucun travail sur l'interface, le développement économique, les incidents/Safety Car dynamiques ou les autres blocs. Aucun paramètre sportif gelé n'a été modifié.
+
+
+
+## Relevé horaire — 31 décembre 2026, V341
+
+**Avancement général : 87 %** · **Delta : +5 points** (livraison majeure : simulation complète de saison V332, 18 GP terminés et artefact vérifié).
+
+### Travail lancé dans cette exécution
+- **Bloc travaillé :** simulation intégrée de saison / fiabilité des résultats.
+- Vérification de l'artefact V332 #18323402187 : 18 GP, 18 pilotes, six équipes, 324 départs pilotes et 540 arrêts aux stands.
+- Contrôle des cumuls : 468 points pilotes et 468 points constructeurs ; les tableaux de championnat se réconcilient avec les résultats GP.
+- Ajout du module V341 d'audit JSON et de quatre tests unitaires ; ajout d'une étape de contrôle dans le workflow V86.
+- Rapport : [V341 — audit et équilibre sportif](https://github.com/arnorafter/jeu-f1/blob/feature/v332-full-season-integrated-simulation/SUIVI/EXECUTIONS/V341-2026-12-31.md).
+
+### Travail restant / limites
+- Le run V332 est réussi sur le commit précédent. Le nouveau contrôle V341 attend encore un run CI postérieur à son ajout.
+- L'équilibre des victoires est insuffisant : McLaren 7, Ferrari 5, Red Bull 5, Williams 1, Benetton 0, Mercedes 0.
+- Aucun réglage sportif gelé, rating pilote, coefficient, chrono ou règle n'a été modifié.
+- **Blocs non travaillés :** interface joueur, budget/développement, politique dynamique Safety Car/incidents et scénarios pluie/intermédiaires.
+
+
+
+## Relevé horaire — 31 décembre 2026, V342 (12h02)
+
+**Avancement général conservé : 87 %** · **Delta : +0 point** (verrou qualité additif livré ; validation CI post-commit en attente).
+
+### Travail lancé dans cette réponse
+- **Bloc travaillé :** intégrité de la simulation complète et des tableaux de championnat.
+- Ajout de V342 pour exiger l'unicité et l'exhaustivité des identités pilotes/écuries dans les deux championnats, en comparaison avec les 18 classifications GP.
+- Ajout de trois tests ciblés et raccordement des tests/audit au workflow V86.
+- Rapport : [V342 — verrou d'identité des classements](SUIVI/EXECUTIONS/V342-2026-12-31.md).
+
+### Validation / limites
+- V341 a été confirmé par le run V86 #52951087216 (succès).
+- La tête V342 59c84fe354c552bc39016e09f7a00cffcf51c4a1 n'a pas encore de run CI retourné au contrôle ; les tests V342 ne sont donc pas déclarés réussis.
+- Avancement maintenu à 87 % ; pas de hausse avant une nouvelle livraison fonctionnelle majeure validée.
+- **Blocs non travaillés :** interface joueur, budget/développement, politique dynamique Safety Car/incidents et scénarios pluie/intermédiaires.
+- Aucun paramètre sportif gelé modifié ; aucune fusion, aucun déploiement, aucune dépense.
+
+
+# V343 — scénarios pluie et fenêtres de composés
+
+Date : 31 décembre 2026, 12h22 Europe/Paris.
+
+## Vérification préalable du dépôt
+- Dépôt réel : `arnorafter/jeu-f1`.
+- Branche de travail de la PR #194 : `feature/v332-full-season-integrated-simulation`.
+- PR #194 : ouverte, non fusionnée ; son périmètre reste la simulation complète baseline sèche V332.
+- La branche contient bien les livraisons V341 et V342 ; le journal V342 indiquait explicitement que sa propre validation CI restait à confirmer. Les runs de régression observés sur la tête antérieure incluaient V86, V294 et V295/V296 en succès, mais ils ne suffisent pas à certifier V342 ni les nouveaux fichiers V343.
+- Les documents V294/V295 confirment que la pluie active existante ne modélise encore que les slicks via V40. V94 conserve l'inventaire validé : 6 trains slicks dont 2 réservés aux essais, 3 trains intermédiaires et 3 trains pluie par pilote. V255 définit les fenêtres approuvées et les bandes de transition, mais n'émet pas de choix final faute de validation thermique.
+
+## Livraison additive V343
+- Nouveau module `V343/wet_tyre_scenario_v343.py` : classification tour par tour des candidats slick/intermédiaire/pluie à partir de `track_wetness`, en réutilisant exactement les fenêtres V255.
+- La précipitation `RAIN/NONE` reste distincte de l'eau retenue sur la piste ; une piste peut rester mouillée après l'arrêt de la pluie.
+- Les bandes ambiguës (20–30 et 60–70, intervalles ouverts) sont conservées comme choix multiples à égalité ; les changements de fenêtre candidate sont relevés sans inventer de tour d'arrêt.
+- Tests ajoutés : fenêtres sèches/intermédiaires/pluie, ambiguïtés, piste qui sèche après la pluie, absence de prétention physique/stratégique, entrées invalides et discordance GP.
+- Workflow GitHub Actions dédié créé : `.github/workflows/v343-wet-tyre-scenario.yml`.
+
+## Limites techniques non masquées
+V343 est une couche d'analyse de scénarios, pas encore l'intégration physique des pneus intermédiaires/pluie. Aucun coefficient d'adhérence, plage thermique, usure, aquaplaning, delta chrono ou tour d'arrêt n'est inventé. La physique V40, le moteur V91, les inventaires V94, les fenêtres V255 et les modules V292/V294/V295 restent inchangés.
+
+## Commits
+- Module : `6d90dd6e584fc0fb0b55768f87a9f6d172b55c0f`
+- Tests : `4a57ad5e43856f6ebdb74b6f679797d97ba7f274`
+- Documentation : `59c66ad5c18e81f8a1a941d770f3d840e3f4571b`
+- Workflow CI : `2e02d8488f775068f68d6cf2bb7fec2b7efd6711`
+
+## Validation
+Les fichiers sont publiés sur la branche de travail. Le workflow V343 doit encore confirmer l'exécution des tests sur GitHub Actions ; aucun test local n'est revendiqué et aucun succès CI post-V343 n'est revendiqué à cette heure.
+
+## Prochaine priorité
+Après validation CI V343 : construire le contrat de composés intermédiaires/pluie et les scénarios de changement de pneus, mais uniquement après identification de paramètres physiques traçables et validation explicite des plages thermiques et coefficients. Ensuite intégrer et tester les courses complètes sous conditions mixtes. Les incidents et la Safety Car restent reportés à la fin de ce chantier météo/pneus.
+
+Aucun paramètre sportif gelé, résultat historique, classement, coefficient, calendrier, réglage, chrono, budget ou inventaire n'a été modifié. Aucun merge, déploiement, coût ou changement de facturation.
+
+
+## Complément de validation et correction V342 — 31 décembre 2026, 12h25 Europe/Paris
+
+- Workflow V343 #1, run GitHub Actions `52955747513` : **success**. Les six tests V343 passent ; les étapes d'installation et de restauration des modules runtime sont vertes.
+- Le contrôle complet V86 #2221 (run `52952912004`) a échoué après 717 tests réussis, 1 ignoré et 87 sous-tests réussis : un test V342 attendait l'erreur d'identité, mais l'audit V341 échouait d'abord sur l'incohérence de points créée par le fixture du test.
+- Correctif V342 publié : les doublons et identités de championnat sont maintenant contrôlés avant l'audit V341 des totaux. Commit correctif : `539d43d4877a7e5c569d01599689504be0663040`. La version de fichier relue sur la branche porte le blob `823468abfa5e98b29f97aa833e661fb0140f4fcb`.
+- Le workflow V86 a été ajusté pour inclure V342 dans les déclencheurs push ; un workflow isolé V342 a aussi été ajouté. La CI V343 a été enrichie pour exécuter le test V342 corrigé lors de la prochaine exécution.
+- À cet instant, aucun nouveau run CI n'a été retourné pour le correctif V342 ni pour la mise à jour de la couverture combinée. **V342 reste donc non validé** malgré le correctif publié. Ne pas présenter la suite complète comme verte.
+- V343 reste une analyse de scénarios de fenêtres de pneus ; la physique réelle des intermédiaires/pluie, la température, l'usure, l'aquaplaning et les temps au tour restent à développer avec paramètres sourcés. Aucun paramètre gelé ni résultat historique modifié.
+
+
+# V344 — passerelle de recherche des pneus intermédiaires et pluie
+
+Date : 31 décembre 2026, 12h35 Europe/Paris.
+
+## Vérification de continuité
+- Dépôt : `arnorafter/jeu-f1`.
+- Branche : `feature/v332-full-season-integrated-simulation`, toujours liée à la PR #194 ouverte et non fusionnée.
+- V343 a obtenu un run GitHub Actions vert (#52955747513) : ses six tests sont réussis. Ce run précède V344 et ne valide donc pas V344.
+- La correction V342 a été relue sur la branche : les contrôles d'identité s'exécutent désormais avant l'audit des points V341. Le test V342 corrigé n'a pas encore de nouveau run CI confirmé.
+- L'archive historique `F1_Race_Physics_V57_research_package.zip` a été inspectée. Elle contient `F1_V52_work/f1_wet_weather_tyre_v46.py`, qui déclare explicitement tous ses coefficients comme exploratoires et non validés.
+
+## Livraison V344
+- Nouveau module `V344/wet_weather_research_v344.py`.
+- Reprise à l'identique, en mode recherche, des équations du prototype V46 : accumulation/séchage de l'eau, influence de la température et du drainage, classement Soft/Medium/Hard/Intermediate/Wet.
+- Les paramètres V46 sont exposés avec leur provenance, sans promotion au statut de règles de jeu.
+- Simulation tour par tour : intensité de pluie explicite, séchage du vent explicite ; aucune conversion arbitraire de la vitesse du vent en séchage.
+- Comparaison séparée des rangs V46 et des fenêtres approuvées V255 (sec 0–20, intermédiaire 30–60, pluie 70–100). Aucune équivalence entre les deux échelles n'est présumée.
+- Détection des changements de composé candidat et prise en compte du fait que la piste peut rester mouillée après l'arrêt de la pluie.
+- Matrice de scénarios des 18 GP officiels ajoutée. Les tests emploient 12 tours par GP comme validation logicielle, pas comme distances de course officielles.
+- Validation renforcée des plannings pluie, vent et drainage incomplets ou invalides.
+
+## Tests ajoutés
+- Préférence slick en sec et pneu pluie en forte eau selon le prototype V46.
+- Fenêtre intermédiaire au niveau d'eau moyen.
+- Accumulation de pluie et séchage.
+- Rejet des intensités invalides et incohérences RAIN/NONE.
+- Déterminisme des scénarios.
+- Distinction précipitation / eau retenue.
+- Matrice complète des 18 GP et rejet d'un calendrier incomplet.
+- Rejet des entrées explicites incomplètes pour vent et drainage.
+
+## CI
+Le workflow dédié `.github/workflows/v343-wet-tyre-scenario.yml` a été étendu pour lancer V343, V344 et la régression V342 corrigée. Aucun run post-V344 n'est encore retourné par GitHub Actions à l'heure de cette note. Les tests V344 ne sont donc pas déclarés réussis tant que le run n'a pas été observé.
+
+## Garde-fous et limites
+- Aucun coefficient V46 n'est figé comme règle.
+- Aucun temps au tour, delta de performance, température optimale spécifique aux composés, usure ou fenêtre d'arrêt n'est calculé comme vérité de production.
+- Aucun code V40/V91/V101 de production n'est modifié.
+- Aucun paramètre sportif gelé, note pilote, chrono, classement, inventaire de pneus, calendrier, réglage, budget ou résultat historique n'est modifié.
+- Incidents et Safety Car restent reportés.
+
+## Prochaine étape
+Comparer systématiquement les sorties V46 et les fenêtres V255 sur les scénarios représentatifs (sec vers pluie, pluie persistante, forte pluie, piste qui sèche), identifier les divergences, puis définir les essais de calibration nécessaires avant de proposer des coefficients de production. Ensuite seulement, développer les stratégies de changement de pneus et l'intégration course.
+
+
+## Compléments V344 — validation finale de la branche, 31 décembre 2026
+
+- La suite V344 compte maintenant **14 tests** couvrant aussi la matrice des 18 GP, les calendriers incomplets, les entrées vent/drainage incomplètes et les valeurs numériques extrêmes.
+- Le workflow dédié a été corrigé : V344 est inclus dans les filtres `push` et `pull_request`, le test V342 corrigé n'est exécuté qu'une seule fois et avec le chemin runtime requis.
+- Commits de durcissement récents : module V344 `4e941f7230c7dc404aea4614dc2a9d07e63c0994`, tests V344 `0e2b6ec71aa7b8ec756c24349eeaf633201155e0`, workflow `6e4fac07161aa6a17c0ce13cd419c1974d4f3f14`.
+- Comparaison GitHub : branche de travail en avance de 69 commits sur `main`, 0 commit en retard. PR #194 toujours ouverte.
+- Aucun run CI postérieur aux dernières modifications V344 n'a été retourné par GitHub Actions. Le run V343 #52955747513 reste vert pour les six tests V343 seulement. Les 14 tests V344 et la correction V342 restent à confirmer par un nouveau run.
+- Le modèle V46 réutilisé reste strictement exploratoire. La matrice des 18 GP est un scénario de recherche de 12 tours par GP dans les tests, pas une simulation de course aux distances officielles. Aucun résultat de performance n'est promu en règle de jeu.
+
+
+## Diagnostic croisé V344 ajouté — 31 décembre 2026
+
+- Ajout d'un indicateur tour par tour comparant la famille recommandée par le prototype V46 aux fenêtres candidates V255, plus un pourcentage d'alignement par scénario.
+- Cet indicateur est explicitement un diagnostic de divergence entre deux couches de modèle, pas un score de précision ni une validation physique.
+- Test dédié ajouté ; la suite V344 compte désormais **15 tests**.
+- Commits : moteur diagnostic `8287b3b6ccff4428e9e1235c66ce80f066fdda91`, test `3eb2f3f211155e557ea6cc2a6068358035a56cb9`, documentation `cde1ebbebb2539510b45d423d9349283b5d2ddc5`.
+- Aucun run CI postérieur à ces changements n'est encore disponible ; validation en attente.
+
+
+## Déclenchement CI sur la dernière tête — 31 décembre 2026
+
+Après la dernière mise à jour V344, GitHub Actions a bien créé les exécutions suivantes ; elles sont toutes encore en file d'attente au dernier contrôle :
+- V343 / V344 wet-tyre scenarios : run `52956578742` (queued).
+- V342 championship identity audit : run `52956578784` (queued).
+- V86 dependency regression : run `52956578798` (queued).
+- V294 rain physics regression : run `52956578688` (queued).
+- V295/V296 full-season rain integration : run `52956578698` (queued).
+Aucun résultat vert/rouge n'est encore revendiqué pour ces exécutions. La validation attend leur achèvement.
+
+
+## Relevé de continuation — 31 décembre 2026
+
+**Chantier : météo, pluie et composés intermédiaires/pluie (V343–V344).**
+
+- Vérification des cinq exécutions GitHub Actions précédentes : V343/V344, V342, V86, V294 et V295/V296 étaient encore en file d'attente ; aucun résultat vert ou rouge n'est revendiqué.
+- Audit du module V344 : détection d'un fragment `__all__` dupliqué et isolé en fin de fichier, incompatible avec une exécution Python valide.
+- Correctif publié : suppression du fragment parasite, conservation de l'export `__all__` complet. Commit : [8f5fcb4](https://github.com/arnorafter/jeu-f1/commit/8f5fcb420c766fc9c0028a2fef379516184d6d5d).
+- Aucun coefficient V46 n'est validé ou promu ; les fenêtres V255, les règles de pneus, les résultats historiques et les modules de production restent inchangés.
+- Les incidents et la Safety Car ne sont pas commencés dans ce cycle, conformément à l'ordre demandé.
+
+**Validation à obtenir :** exécution des tests V344 et des régressions dépendantes sur le commit correctif. Tant que les jobs ne sont pas terminés, la correction est publiée mais non certifiée par CI.
+
+
+## Relevé de continuation — 31 décembre 2026 — V344 calendrier de pluie
+
+- CI du correctif syntaxique V344 : V343 passe (6 tests), mais V344 échoue sur 3 tests. Cause identifiée dans les logs : les scénarios de test fournissaient une intensité de pluie explicite, mais le module rejetait celle-ci lorsqu'elle ne correspondait pas au drapeau pluie aléatoire produit par V292. Le générateur V292 est bien déterministe, mais son calendrier ne doit pas écraser un scénario explicite fourni par l'appelant.
+- Correction fonctionnelle : le calendrier d'intensité fourni est désormais la source de vérité pour `rainfall` ; le drapeau de pluie généré par V292 est conservé séparément sous `v292_generated_rainfall` à titre de diagnostic. Les températures V292 restent utilisées. Aucun coefficient météo, seuil V255, règle de pneus ou moteur de production n'est modifié.
+- Tests : remplacement du test de conflit erroné par un test de priorité du scénario explicite. Commit module [40e33fe](https://github.com/arnorafter/jeu-f1/commit/40e33feff312adc4f09ff7ae9290064c941e5523), tests [9666d8a](https://github.com/arnorafter/jeu-f1/commit/9666d8aa18f5ed170bcfe5377ffef71da6f6e3b9), documentation [7c27b76](https://github.com/arnorafter/jeu-f1/commit/7c27b764d1f504cda49e5726a9cc9c4f70c687ad).
+- Validation du correctif : trois exécutions workflow ont été déclenchées par les trois commits ; la dernière (run 52957259451) était encore en file d'attente au moment du relevé. Aucun résultat de réussite n'est revendiqué.
+- Contrôles précédents : V342 identité, V86 régression complète, V294 physique pluie et V295/V296 saison pluie sont terminés avec succès. Les runs V343/V344 antérieurs échouent uniquement à l'étape V344 après 6 tests V343 réussis.
+
+**Prochaine tâche :** vérifier la CI V344 sur le dernier commit, puis bâtir une comparaison structurée des profils de pluie (averse brève, pluie persistante, forte pluie, séchage) sans transformer les coefficients V46 exploratoires en règles validées.
+
+
+## Relevé de continuation — 31 décembre 2026 — matrice météo V346
+
+- Confirmation CI V344 : workflow run [52957259451](https://github.com/arnorafter/jeu-f1/actions/runs/52957259451) terminé avec succès : 6 tests V343, 15 tests V344 et 3 tests V342, soit 24 tests réussis.
+- Extension ajoutée : quatre profils contrôlés (averse brève, pluie persistante, forte pluie, piste en séchage) sur les 18 GP, soit 72 cas déterministes de recherche.
+- Contrôle de versionnage : le dépôt possède déjà un relevé V345 consacré à l'équilibre entre écuries. Pour éviter tout doublon de numéro, la nouvelle matrice météo a été renommée V346. Les fichiers provisoires V345 de cette matrice ont été retirés ; le V345 historique n'a pas été modifié.
+- V346 : module, cinq tests et documentation publiés ; le workflow de pluie inclut maintenant V346. Le run le plus récent sur la définition V346 est [52957639707](https://github.com/arnorafter/jeu-f1/actions/runs/52957639707), encore en file d'attente au dernier contrôle. Des runs déclenchés sur des commits antérieurs à ce renommage testent encore la version provisoire V345 et ne certifient pas V346.
+- Aucun coefficient V46, seuil V255, paramètre gelé, résultat historique ou moteur de production modifié. Aucun travail sur incidents/Safety Car.
+
+**Validation à terminer :** obtenir un résultat vert du workflow V343/V344/V346/V342 sur le commit contenant le renommage, puis vérifier les autres régressions déclenchées par le push. Aucun statut de réussite ne sera attribué à V346 avant la fin de ce run.
+
+
+## Complément de validation — 31 décembre 2026 — V346
+
+- Workflow [52957864634](https://github.com/arnorafter/jeu-f1/actions/runs/52957864634) terminé avec succès sur le commit qui contient le sixième test V346.
+- Détail confirmé dans les logs : V343 6/6, V344 15/15, V346 6/6 (dont accumulation de pluie et séchage de piste), V342 3/3. **30 tests réussis** dans ce workflow.
+- Contrôles adjacents : V294 run [52957864560](https://github.com/arnorafter/jeu-f1/actions/runs/52957864560) réussi ; V318 run [52957864599](https://github.com/arnorafter/jeu-f1/actions/runs/52957864599) réussi ; V342 run [52957864612](https://github.com/arnorafter/jeu-f1/actions/runs/52957864612) réussi.
+- À la dernière vérification, les régressions V86 [52957864677](https://github.com/arnorafter/jeu-f1/actions/runs/52957864677) et V295/V296 [52957864567](https://github.com/arnorafter/jeu-f1/actions/runs/52957864567) étaient encore en cours. Leur succès n'est donc pas revendiqué ici.
+- La PR #194 reste ouverte et non fusionnée. Comparaison de branche : 104 commits en avance, 0 en retard au relevé précédent. Aucun merge n'a été effectué.
+
+
+## Relevé de continuation — 31 décembre 2026 — validation V86 et audit météo V347
+
+- **V86 régression complète : succès confirmé.** Run [52957864677](https://github.com/arnorafter/jeu-f1/actions/runs/52957864677), job `regression`, conclusion `success`. Toutes les étapes ont terminé : régression moteur/Safety Car/V92-V93, audit identité V342, simulation V332 des 18 GP, réconciliation des classements et points, audit V342, publication de l'artefact V332, régénération des diagnostics V310/V312 et audit GPS V198.
+- Résultat V332 extrait des logs : 18 GP, 18 pilotes uniques, 6 équipes, 324 départs pilotes, 468 points distribués, 540 arrêts aux stands ; identité du championnat validée. Les victoires sont réparties entre six pilotes (Prost 4, Räikkönen 2, Hamilton 5, Norris 5, Hill 1, Schumacher 1) et quatre équipes dans ce baseline (Ferrari 5, McLaren 7, Red Bull 5, Williams 1). Aucun rééquilibrage automatique n'est entrepris : les paramètres sportifs restent gelés.
+- Audit GPS V198 : 48 événements candidats, 35 comparaisons position-GPS point par point, 23 accords et 12 désaccords inter-sources, 0 dépassement confirmé. Ce résultat est conservé comme diagnostic et non présenté comme preuve de dépassements validés.
+- Régression saison pluie V295/V296 : run [52957864567](https://github.com/arnorafter/jeu-f1/actions/runs/52957864567) terminé avec succès, y compris les tests complets V295/V296.
+- **Nouvelle avancée météo V347 :** ajout d'un audit structuré des 72 cas V346. Il expose par GP/profil les tours de pluie, pic et eau finale retenue, transitions exploratoires de gommes et alignement diagnostique V46/V255 ; il agrège les résultats par profil sans qualifier l'alignement de score de précision.
+- V347 ajoute cinq tests et est intégré au workflow météo. Run CI déclenché : [52958374819](https://github.com/arnorafter/jeu-f1/actions/runs/52958374819), encore en cours au moment de ce relevé. **V347 n'est pas encore déclaré validé** avant le résultat final.
+- Garde-fous inchangés : V46 reste exploratoire ; aucun coefficient n'est promu ; fenêtres V255 et règles pneus gelées ; aucun delta chrono, usure, arrêt, choix stratégique ou effet de performance de production calculé ; moteur de production inchangé. Incidents et Safety Car restent hors périmètre de ce chantier météo.
+
+
+## Complément de validation — 31 décembre 2026 — V347 météo
+
+- Run [52958374819](https://github.com/arnorafter/jeu-f1/actions/runs/52958374819) terminé avec succès ; job météo complet vert.
+- Détail CI : V343 **6/6**, V344 **15/15**, V346 **6/6**, V347 **5/5**, V342 **3/3** — **35 tests réussis**.
+- V347 confirme l'audit structurel des 72 cas, la complétude des 18 GP et quatre profils, les bornes des métriques, l'absence de pluie dans le scénario de séchage et le maintien des garde-fous de recherche.
+- Le chantier météo dispose maintenant d'une matrice de scénarios et d'un audit descriptif reproductible. Les sorties d'alignement V46/V255 restent des diagnostics, pas une mesure de précision.
+- Comparaison GitHub relevée après livraison : branche en avance de **113 commits**, **0 en retard** sur main. PR #194 toujours ouverte et non fusionnée.
+- Prochaine priorité : améliorer le réalisme des calendriers de scénarios (distances réelles des GP plutôt que les 12 tours de test), puis étudier les sensibilités et divergences par profil sans promouvoir les coefficients exploratoires. Les règles pneus et paramètres gelés restent inchangés.
+
+
+## Relevé de continuation — 31 décembre 2026 — météo V348 aux distances officielles
+
+- Après validation V347 (35/35 tests météo + identité), constat confirmé : les 72 scénarios V346 utilisaient 12 tours par GP dans la matrice de test. Ce format court valide la logique, mais ne permet pas de comparer les profils sur des durées de course réalistes.
+- Nouvelle version V348 : les quatre profils météo sont désormais exécutés avec les nombres de tours officiels de référence propres à chaque GP, issus de V272. Le résultat conserve aussi les distances de course et années de référence V272.
+- Couverture : 18 GP × quatre profils = 72 scénarios, avec une durée propre à chaque circuit (au lieu de 12 tours uniformes).
+- Ajout des tests de concordance exacte des tours V272, couverture des 72 cas, acceptation par l'audit V347, déterminisme et garde-fous de recherche.
+- Fichiers V348 : module, cinq tests et README ; workflow météo étendu à V348.
+- CI V348 : déclenchement attendu sur le commit du workflow ; résultat à confirmer avant de déclarer la version validée.
+- Garde-fous inchangés : V46 reste exploratoire, V255 inchangé, pas de chronos/usure/stratégie de production, pas de changement moteur.
+
+
+## Point de contrôle CI — V348 — 31 décembre 2026
+
+- Le workflow météo V348 a été créé : run [52958560845](https://github.com/arnorafter/jeu-f1/actions/runs/52958560845), état observé : en cours à l'étape d'installation des dépendances. Les étapes V343/V344/V346/V347/V348/V342 ne sont pas encore toutes terminées ; aucun succès V348 n'est revendiqué.
+- Comparaison de branche actualisée après les livraisons : **121 commits en avance sur main, 0 en retard**. PR #194 reste ouverte et non fusionnée.
+
+
+## Complément de validation — 31 décembre 2026 — V348
+
+- Workflow [52958560845](https://github.com/arnorafter/jeu-f1/actions/runs/52958560845) terminé avec succès.
+- Détail : V343 6/6, V344 15/15, V346 6/6, V347 5/5, V348 5/5, V342 3/3 — **40 tests réussis**.
+- V348 utilise bien les nombres de tours officiels V272 pour les 18 GP et les quatre profils météo, et son résultat est accepté par l'audit V347.
+- La matrice passe donc de 12 tours uniformes de test à des distances de course propres à chaque GP. Les coefficients météo et les fenêtres pneus ne changent pas.
+
+## Relevé de continuation — 31 décembre 2026 — V349 sensibilité drainage
+
+- V349 étudie l'effet de trois valeurs de drainage de test (0,25 / 0,50 / 0,75) sur les classements exploratoires V46, sur les distances officielles V272.
+- 144 comparaisons sont construites : 18 GP × quatre profils × deux niveaux comparés à la référence 0,50.
+- Mesures : variation de l'eau effective, tours où le meilleur composé change, tours où l'ordre complet des cinq composés change. Le code contrôle aussi que l'état d'eau retenue par tour reste identique entre niveaux de drainage.
+- Ces valeurs sont des hypothèses de sensibilité, pas des mesures de circuits ou coefficients validés. Aucun paramètre de production, fenêtre V255, règle pneu, chronométrie ou usure n'est modifié.
+- V349 : module, cinq tests, README et étape CI ajoutés. Run CI en attente de confirmation ; aucun statut vert n'est revendiqué à ce stade.
+
+
+## Point de contrôle CI — V349 — 31 décembre 2026
+
+- Workflow V349 : run [52958729876](https://github.com/arnorafter/jeu-f1/actions/runs/52958729876), état queued au dernier relevé. La suite doit confirmer V343/V344/V346/V347/V348/V349/V342 avant toute validation finale.
+
+
+## Point de contrôle de branche — 31 décembre 2026
+
+- Comparaison actualisée après les livraisons V348/V349 : branche de travail **132 commits en avance**, **0 en retard** sur main.
+- Le run V349 [52958729876](https://github.com/arnorafter/jeu-f1/actions/runs/52958729876) est en cours ; au dernier contrôle, installation des dépendances en cours. Les tests V349 et les contrôles précédents restent à attendre dans ce run.
+
+
+## Vérification détaillée — V198 — 31 décembre 2026
+
+- Analyse de l'artefact V198 et récupération des données sources V190/V192. Les 12 désaccords sont 12 comparaisons réparties sur 12 événements ; tous ont un snapshot de classement à l'horodatage exact de l'événement.
+- Les échantillons GPS des deux pilotes ont le même horodatage dans chaque comparaison : aucun décalage entre les deux flux GPS. Le décalage du GPS par rapport au classement varie de 24 à 161 ms, car V198 sélectionne le point enregistré le plus proche sans interpolation.
+- Quatre cas prioritaires ont un écart longitudinal GPS supérieur à la somme des distances de projection au tracé : Australie 44/14, Espagne 55/44, Pays-Bas 16/11, Mexique 14/30. Cette somme est un repère de prudence, pas une borne statistique formelle.
+- Abu Dhabi contient deux événements réciproques de la même paire, séparés de 47 ms ; ils sont traités comme un seul épisode potentiel.
+- **Verdict : cause des 12 contradictions non établie individuellement.** Aucun correctif moteur, classement ou règle sportive n'est appliqué. Un audit temporel avec interpolation entre échantillons GPS encadrants et contrôle de stabilité géométrique est nécessaire avant clôture.
+- Rapport détaillé : [V198 — vérification des 12 désaccords](EXECUTIONS/V198-VERIFICATION-12-DESACCORDS-2026-12-31.md) — commit [634e204](https://github.com/arnorafter/jeu-f1/commit/634e20464414e818c666c797f28d29f7389dee7d).
+
+## Validation météo — V349 — 31 décembre 2026
+
+- Workflow [52958729876](https://github.com/arnorafter/jeu-f1/actions/runs/52958729876) terminé avec succès : V343 6/6, V344 15/15, V346 6/6, V347 5/5, V348 5/5, V349 5/5, V342 3/3 — **45 tests réussis**.
+- V349 valide la matrice de sensibilité drainage bas/référence/haut sur 18 GP et quatre profils, aux distances de référence V272. Les entrées de drainage restent hypothétiques ; V46 reste exploratoire.
+- La chaîne de scénarios météo V343–V349 est maintenant verte sur ce workflow. Cela valide les calculs et les garde-fous de recherche, pas encore les coefficients météo comme règles de production.
+
+
+## Clôture diagnostic GPS — V198/V199 — 31 décembre 2026
+
+- V199 [run 51934553362](https://github.com/arnorafter/jeu-f1/actions/runs/51934553362) terminé avec succès ; artefact [17905844256](https://github.com/arnorafter/jeu-f1/actions/runs/51934553362/artifacts/17905844256).
+- Sur 35 snapshots encadrés par GPS commun : 23 soutiennent le classement, 11 montrent le même ordre GPS contradictoire avant et après, 1 traverse un changement d'ordre (Espagne 55/44).
+- Conclusion : 11 contradictions persistantes entre sources, 1 cas temporellement ambigu. Aucune source fautive ne peut être désignée sans référence indépendante ; zéro dépassement confirmé.
+- Diagnostic V198/V199 clôturé. Aucun changement de classement, de règle sportive ou de moteur n'est appliqué. Rapport mis à jour dans `SUIVI/EXECUTIONS/V198-VERIFICATION-12-DESACCORDS-2026-12-31.md`.
+
+
+## Relevé horaire — 31 décembre 2026 — V350 intensité de pluie
+
+- V198/V199 clôturé au niveau diagnostic après analyse des 35 brackets GPS : 23 accords, 11 contradictions GPS persistantes, 1 bracket traversant un changement d'ordre. Zéro dépassement confirmé ; aucun correctif moteur/classement justifié.
+- V349 météo est vert : run [52958729876](https://github.com/arnorafter/jeu-f1/actions/runs/52958729876), **45 tests réussis** sur V343/V344/V346/V347/V348/V349/V342.
+- Nouvelle avancée météo V350 : sensibilité à l'intensité de pluie 0,80× / 1,00× / 1,10×, quatre profils × 18 GP aux distances V272. Les températures V292, le calendrier des tours pluvieux, le vent, l'eau initiale et le drainage sont tenus constants ; le profil sans pluie sert de contrôle.
+- Tests et publication de l'artefact intégrés au workflow météo. CI [52959724525](https://github.com/arnorafter/jeu-f1/actions/runs/52959724525) déclenchée ; état initial queued. Aucun résultat V350 n'est revendiqué avant achèvement.
+- Rapport d'exécution : [V350 — intensité de pluie](EXECUTIONS/V350-INTENSITE-PLUIE-2026-12-31.md).
+
+
+## Complément de validation — V350 intensité de pluie — 31 décembre 2026
+
+- Workflow [52959724525](https://github.com/arnorafter/jeu-f1/actions/runs/52959724525) terminé avec succès ; chaîne complète V343/V344/V346/V347/V348/V349/V350/V342 : **50 tests réussis**.
+- Artefact [18328410065](https://github.com/arnorafter/jeu-f1/actions/runs/52959724525/artifacts/18328410065) : 144 comparaisons (18 GP × quatre profils × deux niveaux) et 4 392 tours par niveau.
+- Intensité 0,80× vs 1,00× : variation moyenne absolue de l'eau retenue 0,047694 ; 525 tours avec meilleur composé différent ; 1 249 avec ordre complet différent ; 490 avec fenêtres V255 différentes.
+- Intensité 1,10× vs 1,00× : variation 0,017913 ; 179 tours avec meilleur composé différent ; 712 avec ordre complet différent ; 155 avec fenêtres V255 différentes.
+- Contrôle piste en séchage : aucune différence de composé ou de fenêtre. Le modèle V46 exploratoire réagit bien à l'intensité ; ces perturbations synthétiques ne constituent pas une calibration réelle.
+- Rapport de résultats : [V350 — résultats](EXECUTIONS/V350-RESULTATS-2026-12-31.md). V255, règles de pneus, chronos, usure et moteur de production restent inchangés.
+
+## Prochaine étape météo
+Confronter les profils synthétiques à des observations météo historiques de course réellement disponibles et sourcées, puis déterminer quelles valeurs peuvent être calibrées. Les références historiques manquantes ne doivent pas être remplacées par des valeurs inventées.
+
+
+## Collecte météo historique V290 — 31 décembre 2026
+
+- Artefact du run [52349918564](https://github.com/arnorafter/jeu-f1/actions/runs/52349918564) analysé : 15/18 GP avaient une météo Race OpenF1 exploitable ; trois échecs : Canada (404 du filtre lieu), Hockenheim et Nürburgring (FastF1 DataNotLoadedError).
+- Correction du mapping canadien « Montréal » et test unitaire ajouté ; provenance du collecteur clarifiée OpenF1/FastF1.
+- Collecte des 18 GP réactivée dans le workflow, avec artefact conservé même si une session manque. Run [52960284377](https://github.com/arnorafter/jeu-f1/actions/runs/52960284377) en cours à l'installation des dépendances ; couverture après correctif non encore confirmée.
+- Rapport d'exécution : [V290 — collecte historique](EXECUTIONS/V290-COLLECTE-HISTORIQUE-2026-12-31.md).
+
+
+## Résultat collecte historique V290 — 31 décembre 2026
+
+- Run [52960442646](https://github.com/arnorafter/jeu-f1/actions/runs/52960442646) : tests V290 réussis, collecte terminée, artefact [18326833925](https://github.com/arnorafter/jeu-f1/actions/runs/52960442646/artifacts/18326833925).
+- Couverture réelle **16/18 GP**. Le mapping « Montréal » corrige le Canada ; le contrôle de débit évite le 429 sur la Chine.
+- Hockenheim 2019 et Nürburgring 2020 restent indisponibles via le repli FastF1 (DataNotLoadedError). Le workflow reste rouge pour signaler honnêtement la couverture incomplète ; l'artefact est préservé.
+- Aucun remplissage artificiel des deux sessions manquantes. La météo réelle peut servir à une analyse partielle 16/18, pas à une calibration finale complète.
+
+
+## Relevé horaire — 31 décembre 2026, 13h04 — V351
+
+- **Cumul global : 82 % conservé** ; delta revendiqué : **+0 point**. La correction concerne la CI de collecte historique, pas une fonctionnalité météo de production.
+- Branche de travail : `feature/v332-full-season-integrated-simulation`, PR #194 vers `main`.
+- V86 sur le commit V332 : run 52960894183, success.
+- V290 : les tests de contrat ont réussi (8/8), mais la collecte externe obligatoire a échoué à 16/18 (Hockenheim et Nürburgring : données FastF1 non chargées). Cette collecte avait été rendue obligatoire à tort, contrairement au contrat déjà présent sur `main`.
+- Correctif V351 publié : retrait de la collecte réseau obligatoire ; météo de jeu procédurale V292/V293 inchangée. Commit code : `fafdb31029ef2b9f38fd943420d86d94c3c219d2`. Journal : [V351](EXECUTIONS/V351-2026-12-31.md).
+- CI post-correctif encore à confirmer ; aucun succès post-correctif revendiqué. Aucun test local exécuté faute de worktree.
+- Aucun merge, déploiement, paiement, activation de facturation ou moyen de paiement ajouté.
+
+
+## Références météo allemandes — V351 — 31 décembre 2026
+
+- Qualification sourcée des deux sessions manquantes : Hockenheim 2019 = course humide et changeante avec assèchement final ; Nürburgring 2020 = course principalement nuageuse et fraîche (8 °C air / 17 °C piste selon Haas), mais week-end très humide et risque de pluie annoncé à 60 % le dimanche.
+- Distinction adoptée : prior climatique sec possible avec risque humide non nul pour les simulations génériques ; pour le rejeu historique, conserver les conditions réelles documentées de chaque édition. Les deux ne doivent pas être confondus.
+- Les sources climatiques ne justifient pas un soleil systématique : Hockenheim juillet autour de 32 % de jours humides ; Nürburgring environ 13 jours pluvieux en juillet. Ces taux mensuels ne sont pas des probabilités directes de pluie le jour de course.
+- Dossier sourcé : [V351 — météo allemande](../V351/german_weather_evidence_v351.md), commit [f603585](https://github.com/arnorafter/jeu-f1/commit/f6035853513ddbe127baa1cd3292a90384437fa8).
+- V290 reste à 16/18 pour les observations numériques. Les deux résumés historiques qualitatifs ne sont pas convertis en fausses séries de températures ni en valeurs V290.
+- Aucun coefficient, règle de pneus, fenêtre V255, chrono, usure ou moteur de production modifié.
+
+
+## Calibration climatologique allemande — V352 — 31 décembre 2026
+
+- Nouveau module versionné V352 : probabilités de pluie de session 32 % Hockenheim (juillet) / 27 % Nürburgring (proxy automne-octobre), donc 68 % / 73 % sec. Sources WeatherSpark et limites documentées.
+- Tirage pluie/sec déterministe par seed, puis génération de la météo de course via V292. V292 reste inchangé ; les probabilités restent en recherche et ne sont pas promues en production.
+- CI [52961728928](https://github.com/arnorafter/jeu-f1/actions/runs/52961728928) verte : V292 7/7, V352 5/5, **12 tests réussis**.
+- Rapport : [V352 — calibration allemande](EXECUTIONS/V352-CALIBRATION-ALLEMANDE-2026-12-31.md).
+- Non travaillé : aucun autre circuit ni réglage météo de production, aucun changement V46/V255, pneus, chronos, usure ou moteur.
+
+
+## Mise en application des probabilités allemandes dans V292 — 31 décembre 2026
+
+- V292 utilise maintenant Hockenheim 32 % humide / 68 % sec (juillet) et Nürburgring 27 % humide / 73 % sec (proxy saison automnale). Les 16 autres profils sont inchangés.
+- V352 conserve la provenance, la méthode, les incertitudes et le tirage reproductible par seed. La calibration est explicitement une approximation quotidienne vers session de course ; elle ne prétend pas mesurer la pluie à l'heure exacte du GP.
+- Premier contrôle après promotion : V292 **8/8 tests verts**, mais V352 a détecté une incohérence de nom de métadonnée (1 échec / 5 tests). Le garde-fou a été corrigé ; nouvelle CI PR [52962224413](https://github.com/arnorafter/jeu-f1/actions/runs/52962224413) en attente au moment de ce relevé. Ne pas annoncer la chaîne entièrement verte avant sa fin.
+- Rapport V352 : [calibration allemande](EXECUTIONS/V352-CALIBRATION-ALLEMANDE-2026-12-31.md). Aucun coefficient V46, fenêtre V255, règle de pneus, chrono, usure ou moteur course modifié.
+
+
+## Validation après application dans le moteur météo — V352/V292 — 31 décembre 2026
+
+- Régression météo [52962224413](https://github.com/arnorafter/jeu-f1/actions/runs/52962224413) verte : V292 **8/8 tests**, V352 **5/5 tests** (13 tests cumulés).
+- Régression intégration saison [52962224459](https://github.com/arnorafter/jeu-f1/actions/runs/52962224459) verte : **162 tests et 65 sous-tests réussis**, incluant V295/V296/V298 et les audits de pluie V300/V301.
+- Les deux probabilités calibrées sont donc reprises par le générateur V292 utilisé par les adapters de course/saison qui importent V292. Les deux probabilités sont déterministes par seed.
+- Régression complète V86 [52962224471](https://github.com/arnorafter/jeu-f1/actions/runs/52962224471) encore en cours ; ne pas annoncer sa validation avant la fin.

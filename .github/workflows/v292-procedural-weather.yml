@@ -1,7 +1,7 @@
-name: V292 procedural weather regression
+name: V292 procedural weather regression # includes sourced V352 German climate calibration and runtime guard test
 on:
   pull_request:
-    paths: ["V292/**", ".github/workflows/v292-procedural-weather.yml"]
+    paths: ["V292/**", "V352/**", ".github/workflows/v292-procedural-weather.yml"]
   push:
     paths: ["V292/**", ".github/workflows/v292-procedural-weather.yml"]
   workflow_dispatch:
@@ -39,3 +39,7 @@ jobs:
         env:
           PYTHONPATH: runtime:.
         run: python -m pytest -q V292/test_procedural_race_weather_v292.py
+      - name: Run V352 German climatological rain calibration tests
+        env:
+          PYTHONPATH: runtime:.
+        run: python -m pytest -q V352/test_german_weather_calibration_v352.py
