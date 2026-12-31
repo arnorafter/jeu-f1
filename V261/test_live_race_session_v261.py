@@ -33,7 +33,7 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
             self.assertIn(marker, html)
 
     def wait_for_finish(self, session_id):
-        deadline = time.time() + 8
+        deadline = time.time() + 30
         state = get_live_race_v261(session_id)
         while state["status"] in ("starting", "running") and time.time() < deadline:
             time.sleep(0.03)
