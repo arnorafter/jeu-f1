@@ -314,7 +314,7 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
         self.assertTrue(config.rain_by_lap)
         config.validate(cars)
 
-    def test_opt_in_driver_chronometry_reaches_the_real_engine_grid_exactly_once(self):
+    def test_frozen_driver_chronometry_reaches_the_real_engine_grid_exactly_once(self):
         payload = synthetic_complete_input()
         payload["driver_chronometry_enabled"] = True
         driver = load_driver_profiles_v116()[0].driver
@@ -338,17 +338,14 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
 
         self.assertEqual(len(received), 18)
         self.assertTrue(started["driver_chronometry"]["applied"])
-        expected = {
-            (row["driver"], row["game_gp"]): row["gp_cumulative_delta_s"]
-            for row in build_pilot_circuit_matrix_v311()["pilot_circuit_chrono_matrix"]
-        }
+        from V318.driver_chronometry_frozen_v318 import calculate_driver_gp_delta_v318
         self.assertEqual(len(prepared_cars), 18)
         base_by_driver = {car.profile.driver: car.base_lap_time_s for car in prepared_cars}
         for car in received:
-            delta = expected[(car.profile.driver, "Hockenheim")]
+            calc = calculate_driver_gp_delta_v318(car.profile.driver, "Hockenheim")
             affinity_code = load_affinity_matrix_v316()[car.profile.driver]["Hockenheim"]
             self.assertAlmostEqual(
-                car.base_lap_time_s, base_by_driver[car.profile.driver] + delta, places=12
+                car.base_lap_time_s, base_by_driver[car.profile.driver] + calc["chrono_delta_s_per_lap"], places=12
             )
             self.assertAlmostEqual(
                 car.circuit_affinity_delta_s_per_lap, BARÈME[affinity_code], places=12,
@@ -379,9 +376,10 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
     def test_legacy_driver_chronometry_flag_does_not_disable_frozen_calibration(self):
         driver = load_driver_profiles_v116()[0].driver
         payload = synthetic_complete_input()
-        payload["driver_chronometry_enabled"] = "yes"
-        with self.assertRaisesRegex(ValueError, "explicit boolean"):
-            start_live_race_v261(payload, "Abu Dhabi", driver, tick_seconds=0.1)
+        payload["driver_chronometry_enabled"] = False
+        started = start_live_race_v261(payload, "Abu Dhabi", driver, tick_seconds=0.1)
+        self.assertTrue(started["driver_chronometry"]["applied"])
+        self.wait_for_finish(started["session_id"])
 
     def test_live_launch_rejects_v94_invalid_tyre_strategy_before_creating_session(self):
         driver = load_driver_profiles_v116()[0].driver
