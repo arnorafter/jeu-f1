@@ -1,0 +1,28 @@
+name: V380 continuous lateral motion
+on:
+  push:
+    paths:
+      - "V380/**"
+      - "V379/**"
+      - "V378/**"
+      - "V377/**"
+      - ".github/workflows/v380-continuous-lateral-motion.yml"
+  pull_request:
+    paths:
+      - "V380/**"
+      - "V379/**"
+      - "V378/**"
+      - "V377/**"
+      - ".github/workflows/v380-continuous-lateral-motion.yml"
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Unit tests
+        run: PYTHONPATH=. python -m unittest V380.test_continuous_lateral_motion_v380 -v
+      - name: Compile
+        run: python -m compileall -q V380
