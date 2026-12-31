@@ -379,6 +379,8 @@ def generate_incidents_v373(
             retirements=retirements, flag=RaceFlagV373.RED if red_flag else RaceFlagV373.SAFETY_CAR,
             clearance_laps=thresholds.collision_clearance_laps, red_flag=red_flag,
             suffix=f"{car_a}-{car_b}",
+            damage_penalty={car_a: 0.75, car_b: 0.75},
+            damage_laps={car_a: 4, car_b: 4},
         ))
         break
 
