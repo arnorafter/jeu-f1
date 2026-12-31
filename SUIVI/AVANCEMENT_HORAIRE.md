@@ -3,16 +3,16 @@
 Dernier relevé technique : **30 décembre 2026 — V302 readiness / API / CI**  
 Branche : `main`.
 
-**État technique au 30/12/2026 :** tâche 55 est documentée comme terminée sur main dans le registre maître ; le chantier readiness V302 reste verrouillé sur le rythme individuel pilote non calibré et l'absence de politique de production incidents/Safety Car. Le chiffre de 76 % ci-dessous est un ancien relevé de pilotage du 26/12, pas un recalcul actuel. Le dernier niveau global communiqué par l'utilisateur est **81 %** ; il est conservé comme référence de pilotage, sans prétendre qu'un nouveau calcul pondéré a été effectué.
+**État technique au 30/12/2026 :** tâche 55 est documentée comme terminée sur main dans le registre maître ; le chantier readiness V302 reste verrouillé sur le rythme individuel pilote non calibré et l'absence de politique de production incidents/Safety Car. Le chiffre de 76 % ci-dessous est un ancien relevé de pilotage du 26/12, pas un recalcul actuel. Le dernier niveau global validé avec l'utilisateur est **82 %** ; il est conservé comme référence de pilotage, sans prétendre qu'un nouveau calcul pondéré a été effectué.
 
 ## Avancement global
 
-**81 % — référence de pilotage conservée** · delta de cette exécution : **+0 point**. Le 76 % historique ne doit plus être présenté comme le cumul courant : il provenait d'un ancien relevé du 26/12 et n'a pas été recalculé avec le tableau maître.
+**82 % — référence de pilotage conservée** · delta de cette exécution : **+0 point**. Le 76 % historique ne doit plus être présenté comme le cumul courant : il provenait d'un ancien relevé du 26/12 et n'a pas été recalculé avec le tableau maître.
 
 `🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩░░░░░░`  
 Vert = réalisé (#00D65A) · Bleu = en cours (#008CFF) · Jaune = à faire (#FFE600) · Orange = difficulté (#FF7900) · Rose = critique (#FF35A8).
 
-Le 76 % mentionné dans les anciens relevés ci-dessous est historique et ne constitue pas le cumul courant. La référence de pilotage reste 81 % ; aucun gain supplémentaire n'est revendiqué sans clôture métier prouvée.
+Le 76 % mentionné dans les anciens relevés ci-dessous est historique et ne constitue pas le cumul courant. La référence de pilotage reste 82 % ; aucun gain supplémentaire n'est revendiqué sans clôture métier prouvée.
 
 ## Dernière livraison technique
 
@@ -5674,3 +5674,11 @@ Aucune règle sportive, donnée pilote, note, coefficient, chrono, matrice d'aff
 - Validation en attente : aucun nouveau run associé au commit correctif n'était encore retourné au dernier contrôle. Aucun test local exécuté, aucun artefact saison complète disponible ; les 18 GP ne sont pas déclarés terminés.
 - Règles, coefficients, données pilotes, chronos, affinités, réglages, stratégies et calendrier inchangés. Q1/Q2 uniquement ; aucun Q3. Aucun merge, déploiement, paiement, activation de facturation ou moyen de paiement ajouté.
 - Détail : [SUIVI/EXECUTIONS/V338-2026-12-31.md](https://github.com/arnorafter/jeu-f1/blob/feature/v332-full-season-integrated-simulation/SUIVI/EXECUTIONS/V338-2026-12-31.md).
+
+
+## Correction de continuité — référence générale 82 % — 31 décembre 2026
+
+- À la demande de l'utilisateur, la référence d'avancement général est maintenue à **82 %**, niveau précédemment validé.
+- L'affichage à 81 % dans le présent tableau provenait d'une reprise erronée d'un relevé ancien ; il est corrigé ici. Ne pas recalculer à la baisse sur la seule base de ce relevé.
+- Le delta de la présente exécution reste **+0 point** : la correction porte sur la continuité du chiffre de référence, pas sur une nouvelle livraison métier.
+- La validation de la simulation complète V332 reste indépendante et en attente de CI.
