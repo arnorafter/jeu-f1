@@ -413,7 +413,8 @@ def start_live_race_v261(payload: Mapping[str, Any], gp: str, player_driver: str
             engine_risk = float(prior.engine_risk_index) if prior is not None else 0.0
             engine_risk = max(0.0, min(1.0, engine_risk))
             rain = float(race_config.rain_by_lap.get(lap, race_config.weather.rain_intensity))
-            traffic = float(race_config.traffic_intensity_by_car_lap.get((car.car_id, lap), 0.0))
+            traffic_by_car_lap = getattr(race_config, "traffic_intensity_by_car_lap", {})
+            traffic = float(traffic_by_car_lap.get((car.car_id, lap), 0.0))
             contexts.append(CarIncidentContextV373(
                 car.car_id, car.profile.driver, lap,
                 max(0.0, min(1.0, wear)), engine_risk,
