@@ -5887,3 +5887,14 @@ Aucun résultat vert/rouge n'est encore revendiqué pour ces exécutions. La val
 - Contrôles précédents : V342 identité, V86 régression complète, V294 physique pluie et V295/V296 saison pluie sont terminés avec succès. Les runs V343/V344 antérieurs échouent uniquement à l'étape V344 après 6 tests V343 réussis.
 
 **Prochaine tâche :** vérifier la CI V344 sur le dernier commit, puis bâtir une comparaison structurée des profils de pluie (averse brève, pluie persistante, forte pluie, séchage) sans transformer les coefficients V46 exploratoires en règles validées.
+
+
+## Relevé de continuation — 31 décembre 2026 — matrice météo V346
+
+- Confirmation CI V344 : workflow run [52957259451](https://github.com/arnorafter/jeu-f1/actions/runs/52957259451) terminé avec succès : 6 tests V343, 15 tests V344 et 3 tests V342, soit 24 tests réussis.
+- Extension ajoutée : quatre profils contrôlés (averse brève, pluie persistante, forte pluie, piste en séchage) sur les 18 GP, soit 72 cas déterministes de recherche.
+- Contrôle de versionnage : le dépôt possède déjà un relevé V345 consacré à l'équilibre entre écuries. Pour éviter tout doublon de numéro, la nouvelle matrice météo a été renommée V346. Les fichiers provisoires V345 de cette matrice ont été retirés ; le V345 historique n'a pas été modifié.
+- V346 : module, cinq tests et documentation publiés ; le workflow de pluie inclut maintenant V346. Le run le plus récent sur la définition V346 est [52957639707](https://github.com/arnorafter/jeu-f1/actions/runs/52957639707), encore en file d'attente au dernier contrôle. Des runs déclenchés sur des commits antérieurs à ce renommage testent encore la version provisoire V345 et ne certifient pas V346.
+- Aucun coefficient V46, seuil V255, paramètre gelé, résultat historique ou moteur de production modifié. Aucun travail sur incidents/Safety Car.
+
+**Validation à terminer :** obtenir un résultat vert du workflow V343/V344/V346/V342 sur le commit contenant le renommage, puis vérifier les autres régressions déclenchées par le push. Aucun statut de réussite ne sera attribué à V346 avant la fin de ce run.
