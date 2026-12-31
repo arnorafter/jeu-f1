@@ -2258,3 +2258,24 @@ V198 confirme 48 candidats, 35 comparaisons point par point (23 accords, 12 dés
 - La PR #187 demeure ouverte en brouillon et non fusionnée. Aucune fusion vers main ni retargeting de la pile. La tête de main observée dans le suivi est `925799f8b631d02aad2c64978b6ee7054daabe3b`; le connecteur ne fournit pas ici un état de worktree local.
 - Aucun nouveau défaut moteur n'est démontré par ces résultats. Aucun changement de règle, de matrice d'affinité, de coefficients ou de données historiques n'est justifié dans cette exécution ; ne pas créer un changement artificiel. Prochaine priorité : contrôler la cohérence de la pile de PR et traiter les blocages réels du readiness V118 / contrat V117 uniquement avec des sources approuvées. Q1 et Q2 seulement, jamais Q3.
 - Aucune exécution locale Python revendiquée. Aucun déploiement, paiement, activation de facturation ou moyen de paiement ajouté.
+
+
+## Continuité V329 — contrat V272 contrôlé à la frontière V118 — 31 décembre 2026
+
+La PR #188 ajoute des contrôles défensifs au readiness V118 autour des références V272 : ordre exact des 18 GP, nombre de tours entier dans 3..200, distance et longueur finies et positives (les booléens sont refusés), URL de provenance HTTPS. Les données V272 elles-mêmes ne sont pas modifiées. Tests négatifs ajoutés pour ordre inversé et valeurs invalides. Branche `feature/v329-v118-race-distance-contract-guard`, empilée sur la tête V324 `d7f42601b4e947da22515868fde75446ba4f7bce`. Commits code `e22a0fab78b302c7cad503a7462107af13fd4b35`, tests `5137fbf59f14179f2e9760b91b20c305cb25416b`. PR #188 ouverte en brouillon ; CI pas encore disponible au dernier contrôle, aucun test local revendiqué. Ne pas fusionner avant validation CI et réconciliation de la pile. Aucune règle sportive ni donnée historique modifiée ; Q1/Q2 uniquement, aucun Q3.
+
+
+### Complément CI V329 — 31 décembre 2026, 02h08
+
+GitHub Actions a créé les runs push V86 #52875887189 et V295/V296 #52875886930 sur le commit de code V329 `5137fbf59f14179f2e9760b91b20c305cb25416b`. Les deux étaient encore en cours au dernier contrôle ; les jobs PR V295/V296 #52875930738 et V294 #52875930739 étaient en file d'attente. Ne pas annoncer la validation tant que les conclusions et l'étape pytest V118 du V86 ne sont pas vertes.
+
+
+## Exécution V333 — validation du port des URL de provenance V272 — 31 décembre 2026, 06h59 Europe/Paris
+
+- Contrôle initial : dépôt arnorafter/jeu-f1, branche de référence main à 925799f8b631d02aad2c64978b6ee7054daabe3b ; PR #188 ouverte en brouillon, branche feature/v329-v118-race-distance-contract-guard à f0f76b91e205bffd022a68e69b3f80838f978aa5, base V324 à d7f42601b4e947da22515868fde75446ba4f7bce. PR #187 reste ouverte en brouillon, tête V324. Worktree local non exposé par le connecteur.
+- CI vérifiée sur f0f76b91 : V86 run 52905700599 success, V295/V296 run 52905700634 success et V294 run 52905700630 success. Étapes de tests intégrés et tests pluie toutes terminées avec succès. Ces runs valident le HEAD antérieur, pas le correctif V333.
+- Défaut limite constaté dans V118 : urlsplit().hostname accepte une URL dont le port est syntaxiquement invalide (ex. :bad) ou hors plage (99999), car le champ .port n'était jamais lu.
+- Correctif ciblé publié dans V118/f1_new_game_readiness_v118.py : lecture contrôlée de parsed_source_url.port ; un ValueError entraîne le rejet fail-closed. Tests négatifs ajoutés dans V118/test_f1_new_game_readiness_v118.py pour :bad et 99999.
+- Commits confirmés : code 72b0e710bcb925fb1c021f95351357ec57fcea4f ; tests d5b1b53558c578b996220079dd56ae51137ad2e1. Les workflows de confirmation doivent encore s'exécuter sur ces nouveaux commits ; aucun test local n'a été exécuté faute de worktree.
+- Aucun référentiel V272, nombre de tours, longueur, distance, chrono, coefficient, réglage, stratégie, matrice d'affinités ou règle sportive modifié. Q1/Q2 uniquement ; aucun Q3. Aucun merge, déploiement, paiement, activation de facturation ou moyen de paiement ajouté.
+- Prochaine action : vérifier les workflows V86/V295/V296/V294 sur la tête V333 et examiner leurs logs avant toute nouvelle modification.

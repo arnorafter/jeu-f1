@@ -1,0 +1,16 @@
+name: V318 frozen driver chronometry
+on:
+  push:
+    branches: [main, feature/v318-frozen-driver-chronometry]
+  pull_request:
+    branches: [main, feature/v329-v118-race-distance-contract-guard]
+jobs:
+  frozen-chronometry-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run V318 calibration and V319 grid bridge tests
+        run: python -m unittest V318.test_driver_chronometry_frozen_v318 V319.test_frozen_driver_grid_bridge_v319 -v
