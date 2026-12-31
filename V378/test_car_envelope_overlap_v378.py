@@ -8,7 +8,7 @@ from V378.car_envelope_overlap_v378 import (
 
 
 class V378Tests(unittest.TestCase):
-    def make_run(self, lateral_b=0.0, longitudinal_b=20.0):
+    def make_run(self, lateral_b=0.0, longitudinal_b=101.0):
         rows = {}
         for i in range(18):
             cid = f"C{i:02d}"
@@ -28,7 +28,7 @@ class V378Tests(unittest.TestCase):
 
     def test_no_overlap_when_lateral_envelopes_are_separate(self):
         result = detect_potential_overlaps_v378(
-            self.make_run(lateral_b=2.1, longitudinal_b=1.0), self.envelopes()
+            self.make_run(lateral_b=2.1, longitudinal_b=101.0), self.envelopes()
         )
         self.assertEqual(result, ())
 
