@@ -56,6 +56,15 @@ class WetWeatherResearchErrorV344(ValueError):
     """Invalid exploratory weather scenario."""
 
 
+def _valid_finite_range(value: Any, low: float, high: float) -> bool:
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return False
+    try:
+        return math.isfinite(value) and low <= value <= high
+    except (OverflowError, TypeError, ValueError):
+        return False
+
+
 @dataclass(frozen=True)
 class WeatherLapV344:
     rain_intensity: float
@@ -71,10 +80,8 @@ class WeatherLapV344:
             ("track_temp_c", self.track_temp_c, -10.0, 70.0),
             ("air_temp_c", self.air_temp_c, -10.0, 55.0),
         ):
-            if isinstance(value, bool) or not isinstance(value, (int, float)):
-                raise WetWeatherResearchErrorV344(f"{label} must be numeric")
-            if not math.isfinite(value) or not low <= value <= high:
-                raise WetWeatherResearchErrorV344(f"{label} must be within {low}..{high}")
+            if not _valid_finite_range(value, low, high):
+                raise WetWeatherResearchErrorV344(f"{label} must be finite and within {low}..{high}")
 
 
 @dataclass
@@ -104,9 +111,7 @@ def assess_compounds_v344(
         ("circuit_drainage", circuit_drainage, 0.0, 1.0),
         ("track_temp_c", track_temp_c, -10.0, 70.0),
     ):
-        if isinstance(value, bool) or not isinstance(value, (int, float)):
-            raise WetWeatherResearchErrorV344(f"{label} must be numeric")
-        if not math.isfinite(value) or not low <= value <= high:
+        if not _valid_finite_range(value, low, high):
             raise WetWeatherResearchErrorV344(f"{label} outside supported range {low}..{high}")
     water = max(0.0, min(1.0, wetness * (1.15 - 0.55 * circuit_drainage)))
     temp_penalty = abs(track_temp_c - 28.0) * 0.012
@@ -171,7 +176,7 @@ def simulate_wet_weather_scenario_v344(
     if not isinstance(wind, Mapping) or set(wind) != expected or any(type(key) is not int for key in wind):
         raise WetWeatherResearchErrorV344("wind drying must be supplied for every lap")
     for label, value in (("initial_water", initial_water), ("circuit_drainage", circuit_drainage)):
-        if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) or not 0 <= value <= 1:
+        if not _valid_finite_range(value, 0.0, 1.0):
             raise WetWeatherResearchErrorV344(f"{label} must be finite and within 0..1")
 
     timeline = generate_race_weather_v292(gp, race_laps, seed, rain_override=True)
@@ -182,7 +187,7 @@ def simulate_wet_weather_scenario_v344(
     for row in timeline["timeline"]:
         lap = row["lap"]
         rain = rain_intensity_by_lap[lap]
-        if isinstance(rain, bool) or not isinstance(rain, (int, float)) or not math.isfinite(rain) or not 0 <= rain <= 1:
+        if not _valid_finite_range(rain, 0.0, 1.0):
             raise WetWeatherResearchErrorV344(f"lap {lap}: rain intensity must be finite and within 0..1")
         if (row["rainfall"] == "NONE" and rain != 0) or (row["rainfall"] == "RAIN" and rain <= 0):
             raise WetWeatherResearchErrorV344(f"lap {lap}: explicit rain intensity conflicts with V292 rainfall flag")
