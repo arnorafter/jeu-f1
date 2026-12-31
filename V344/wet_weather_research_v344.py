@@ -184,6 +184,7 @@ def simulate_wet_weather_scenario_v344(
     laps = []
     transitions = []
     previous_rank = None
+    aligned_laps = 0
     for row in timeline["timeline"]:
         lap = row["lap"]
         rain = rain_intensity_by_lap[lap]
@@ -200,6 +201,10 @@ def simulate_wet_weather_scenario_v344(
         water = state.advance(conditions)
         ranked = assess_compounds_v344(water, conditions.track_temp_c, circuit_drainage=circuit_drainage)
         best = ranked[0]["compound"]
+        research_family = "DRY" if best in ("Soft", "Medium", "Hard") else best.upper()
+        approved_candidates = _approved_window_candidates(water * 100)
+        aligned = research_family in approved_candidates
+        aligned_laps += int(aligned)
         if previous_rank is not None and best != previous_rank:
             transitions.append({"after_lap": lap - 1, "from": previous_rank, "to": best})
         laps.append({
@@ -209,7 +214,9 @@ def simulate_wet_weather_scenario_v344(
             "track_temp_c": conditions.track_temp_c,
             "research_water_state": round(water, 4),
             "research_water_pct": round(water * 100, 2),
-            "approved_v255_window_candidates": list(_approved_window_candidates(water * 100)),
+            "approved_v255_window_candidates": list(approved_candidates),
+            "research_best_family": research_family,
+            "cross_model_window_alignment": "ALIGNED" if aligned else "DIVERGENT",
             "research_compound_ranking": list(ranked),
             "research_best_compound": best,
             "status": V46_STATUS,
@@ -230,6 +237,9 @@ def simulate_wet_weather_scenario_v344(
         "lap_count": len(laps),
         "laps": laps,
         "research_compound_transition_count": len(transitions),
+        "cross_model_aligned_lap_count": aligned_laps,
+        "cross_model_alignment_pct": round(100.0 * aligned_laps / len(laps), 2),
+        "cross_model_alignment_note": "Diagnostic only: V46 exploratory water and V255 approved windows are different model layers, not a validated accuracy score.",
         "research_compound_transitions": transitions,
         "approved_v255_windows_preserved": {name: list(bounds) for name, bounds in TYRE_WINDOWS.items()},
         "research_coefficients_promoted_to_game_rules": False,
