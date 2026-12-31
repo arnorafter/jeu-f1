@@ -1,0 +1,24 @@
+name: V378 Frenet overlap audit
+on:
+  push:
+    paths:
+      - "V378/**"
+      - "V377/**"
+      - ".github/workflows/v378-frenet-overlap-audit.yml"
+  pull_request:
+    paths:
+      - "V378/**"
+      - "V377/**"
+      - ".github/workflows/v378-frenet-overlap-audit.yml"
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Unit tests
+        run: PYTHONPATH=. python -m unittest V378.test_vehicle_envelope_overlap_v378 -v
+      - name: Compile
+        run: python -m compileall -q V378
