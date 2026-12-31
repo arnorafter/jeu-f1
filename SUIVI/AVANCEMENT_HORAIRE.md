@@ -5898,3 +5898,12 @@ Aucun résultat vert/rouge n'est encore revendiqué pour ces exécutions. La val
 - Aucun coefficient V46, seuil V255, paramètre gelé, résultat historique ou moteur de production modifié. Aucun travail sur incidents/Safety Car.
 
 **Validation à terminer :** obtenir un résultat vert du workflow V343/V344/V346/V342 sur le commit contenant le renommage, puis vérifier les autres régressions déclenchées par le push. Aucun statut de réussite ne sera attribué à V346 avant la fin de ce run.
+
+
+## Complément de validation — 31 décembre 2026 — V346
+
+- Workflow [52957864634](https://github.com/arnorafter/jeu-f1/actions/runs/52957864634) terminé avec succès sur le commit qui contient le sixième test V346.
+- Détail confirmé dans les logs : V343 6/6, V344 15/15, V346 6/6 (dont accumulation de pluie et séchage de piste), V342 3/3. **30 tests réussis** dans ce workflow.
+- Contrôles adjacents : V294 run [52957864560](https://github.com/arnorafter/jeu-f1/actions/runs/52957864560) réussi ; V318 run [52957864599](https://github.com/arnorafter/jeu-f1/actions/runs/52957864599) réussi ; V342 run [52957864612](https://github.com/arnorafter/jeu-f1/actions/runs/52957864612) réussi.
+- À la dernière vérification, les régressions V86 [52957864677](https://github.com/arnorafter/jeu-f1/actions/runs/52957864677) et V295/V296 [52957864567](https://github.com/arnorafter/jeu-f1/actions/runs/52957864567) étaient encore en cours. Leur succès n'est donc pas revendiqué ici.
+- La PR #194 reste ouverte et non fusionnée. Comparaison de branche : 104 commits en avance, 0 en retard au relevé précédent. Aucun merge n'a été effectué.
