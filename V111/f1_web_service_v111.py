@@ -20,6 +20,11 @@ if str(ROOT) not in sys.path:
 RUNTIME_ROOT = ROOT / "runtime"
 if RUNTIME_ROOT.is_dir() and str(RUNTIME_ROOT) not in sys.path:
     sys.path.insert(0, str(RUNTIME_ROOT))
+# V91 and V215 retain their versioned source directories. Add them explicitly
+# because V117/V91 import these historical modules by their top-level names.
+for VERSIONED_ROOT in (ROOT / "V91", ROOT / "V215"):
+    if VERSIONED_ROOT.is_dir() and str(VERSIONED_ROOT) not in sys.path:
+        sys.path.insert(0, str(VERSIONED_ROOT))
 from V114.f1_new_game_setup_v114 import OFFICIAL_TEAMS, load_official_roster_v114, validate_new_game_draft_v114
 from V115.f1_simplified_circuit_geometry_v115 import load_simplified_circuit_geometry_v115
 from V293.season_weather_binding_v293 import launch_season_v293
