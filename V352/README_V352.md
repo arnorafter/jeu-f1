@@ -35,4 +35,4 @@ Sources et définitions :
 
 ## Validation CI — 31 décembre 2026
 
-Workflow [52961728928](https://github.com/arnorafter/jeu-f1/actions/runs/52961728928) terminé avec succès : V292 **7/7 tests** et V352 **5/5 tests**, soit 12 tests verts. Le générateur V292 et l'overlay V352 sont reproductibles par seed ; le sec reste l'issue la plus probable. Seules les probabilités des deux profils allemands ont été modifiées. Cette validation confirme le code et les garde-fous, pas l'adoption en production des probabilités climatologiques.
+Workflow [52961728928](https://github.com/arnorafter/jeu-f1/actions/runs/52961728928) terminé avec succès : V292 **8/8 tests** et V352 **5/5 tests**, soit 13 tests verts. Le générateur V292 et l'overlay V352 sont reproductibles par seed ; le sec reste l'issue la plus probable. Seules les probabilités des deux profils allemands ont été modifiées. Cette validation confirme le code et les garde-fous, pas l'adoption en production des probabilités climatologiques.
