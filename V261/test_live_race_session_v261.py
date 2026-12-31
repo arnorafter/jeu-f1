@@ -96,6 +96,60 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
         self.assertTrue(any(row["action"] == "ADDED_TO_FINAL_TIME" for row in session.penalty_history))
         self.assertEqual(state["status"], "completed")
 
+    def test_uncertain_collision_is_investigated_one_lap_then_ruled_racing_incident(self):
+        payload = synthetic_complete_input()
+        driver = load_driver_profiles_v116()[0].driver
+        car_ids = ("CAR-01", "CAR-02")
+        event = IncidentEventV373(
+            incident_id="V373-TEST-INVESTIGATION",
+            lap=1,
+            kind=IncidentKindV373.COLLISION,
+            severity=IncidentSeverityV373.SEVERE,
+            car_ids=car_ids,
+            driver_names=("Driver A", "Driver B"),
+            time_loss_by_car_s={"CAR-01": 12.0, "CAR-02": 12.0},
+            responsible_car_ids=(),
+            penalty_by_car={},
+            retirement_car_ids=(),
+            flag=RaceFlagV373.SAFETY_CAR,
+            safety_car_clearance_laps=3,
+            red_flag_required=False,
+            reason="Contact sans faute immédiatement démontrable",
+        )
+        captured = {}
+
+        def forced_collision(*, lap, seed, cars, adjacent_gaps_s=(), thresholds=None):
+            return (event,) if lap == 1 else ()
+
+        def capture_engine(cars, config, *, event_context_source=None, lap_control_source=None, incident_effect_source=None):
+            event_context_source(1, (), (), ())
+            captured["lap1"] = incident_effect_source(1, (), (), ())
+            event_context_source(2, (), (), ())
+            captured["lap2"] = incident_effect_source(2, (), (), ())
+            return SimpleNamespace(final_standings=[])
+
+        with patch(
+            "V261.live_race_session_v261.generate_incidents_v373",
+            side_effect=forced_collision,
+        ), patch(
+            "V261.live_race_session_v261.simulate_event_driven_race_v101",
+            side_effect=capture_engine,
+        ):
+            started = start_live_race_v261(
+                payload, "Abu Dhabi", driver, tick_seconds=0.1
+            )
+            self.wait_for_finish(started["session_id"])
+
+        session = live_session._SESSIONS[started["session_id"]]
+        self.assertEqual(session.incident_history[0]["investigation_status"], "UNDER_INVESTIGATION")
+        self.assertEqual(session.incident_history[0]["decision_deadline_lap"], 2)
+        self.assertEqual(session.steward_history[0]["action"], "UNDER_INVESTIGATION")
+        self.assertEqual(session.steward_history[1]["action"], "DECIDED")
+        self.assertEqual(session.steward_history[1]["outcome"], "RACING_INCIDENT")
+        self.assertFalse(session.pending_investigations)
+        self.assertTrue(any("INCIDENT UNDER INVESTIGATION" in row["message"] for row in session.pending_flash_events))
+        self.assertTrue(any("INCIDENT DE COURSE" in row["message"] for row in session.pending_flash_events))
+
     def test_persistent_incident_damage_is_repaired_only_after_a_pit_stop(self):
         payload = synthetic_complete_input()
         driver = load_driver_profiles_v116()[0].driver
