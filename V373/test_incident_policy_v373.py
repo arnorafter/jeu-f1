@@ -1,0 +1,187 @@
+import unittest
+
+from incident_policy_v373 import (
+    CarIncidentContextV373,
+    IncidentKindV373,
+    IncidentSeverityV373,
+    IncidentThresholdsV373,
+    PenaltyKindV373,
+    PenaltyStateV373,
+    RaceFlagV373,
+    RestartProcedureV373,
+    apply_penalty_v373,
+    advance_penalty_v373,
+    decide_race_control_v373,
+    generate_incidents_v373,
+    time_penalty_due_at_pit_v373,
+)
+
+
+def contexts(lap=1, *, wear=0.2, engine=0.1, crew=70, rain=0.0, traffic=0.0):
+    return tuple(
+        CarIncidentContextV373(
+            car_id=f"CAR-{i:02d}", driver=f"Driver {i}", lap=lap,
+            tyre_wear=wear, engine_risk=engine, crew_skill=crew,
+            pace_variation_s=0.2, rain_intensity=rain,
+            traffic_intensity=traffic,
+        )
+        for i in range(1, 19)
+    )
+
+
+class V373ThresholdTests(unittest.TestCase):
+    def test_default_thresholds_are_numeric_and_validated(self):
+        values = IncidentThresholdsV373()
+        values.validate()
+        self.assertAlmostEqual(values.close_battle_gap_s, 0.65)
+        self.assertAlmostEqual(values.worn_tyre_threshold, 0.75)
+        self.assertAlmostEqual(values.critical_tyre_threshold, 0.88)
+        self.assertEqual(values.spin_clearance_laps, 2)
+        self.assertEqual(values.collision_clearance_laps, 3)
+
+    def test_seeded_incident_generation_is_repeatable(self):
+        inputs = contexts()
+        first = generate_incidents_v373(lap=8, seed=2027, cars=inputs)
+        second = generate_incidents_v373(lap=8, seed=2027, cars=inputs)
+        self.assertEqual(first, second)
+
+    def test_incident_generation_changes_with_seed(self):
+        inputs = contexts()
+        first = generate_incidents_v373(lap=8, seed=2027, cars=inputs)
+        second = generate_incidents_v373(lap=8, seed=2028, cars=inputs)
+        self.assertNotEqual(
+            [x.incident_id for x in first],
+            [x.incident_id for x in second],
+        )
+
+    def test_one_driver_error_has_warning_and_time_loss(self):
+        t = IncidentThresholdsV373(
+            driver_error_rate=1.0, off_track_rate=0.0, spin_rate=0.0,
+            mechanical_failure_rate=0.0,
+        )
+        events = generate_incidents_v373(lap=1, seed=1, cars=contexts(), thresholds=t)
+        self.assertEqual(len(events), 18)
+        self.assertTrue(all(x.kind is IncidentKindV373.DRIVER_ERROR for x in events))
+        self.assertTrue(all(x.penalty_by_car and next(iter(x.penalty_by_car.values())) is PenaltyKindV373.WARNING for x in events))
+        self.assertTrue(all(1.5 <= next(iter(x.time_loss_by_car_s.values())) <= 3.5 for x in events))
+
+    def test_spin_uses_safety_car_and_two_lap_clearance(self):
+        t = IncidentThresholdsV373(
+            driver_error_rate=0.0, off_track_rate=0.0, spin_rate=1.0,
+            mechanical_failure_rate=0.0, spin_retirement_probability=0.0,
+        )
+        events = generate_incidents_v373(lap=2, seed=4, cars=contexts(), thresholds=t)
+        self.assertTrue(all(x.kind is IncidentKindV373.SPIN for x in events))
+        self.assertTrue(all(x.flag is RaceFlagV373.SAFETY_CAR for x in events))
+        self.assertTrue(all(x.safety_car_clearance_laps == 2 for x in events))
+
+    def test_collision_only_occurs_inside_numeric_gap_window(self):
+        t = IncidentThresholdsV373(
+            driver_error_rate=0.0, off_track_rate=0.0, spin_rate=0.0,
+            mechanical_failure_rate=0.0, close_battle_collision_rate=1.0,
+        )
+        no_close = generate_incidents_v373(
+            lap=3, seed=4, cars=contexts(),
+            adjacent_gaps_s=(("CAR-01", "CAR-02", 0.651),), thresholds=t,
+        )
+        close = generate_incidents_v373(
+            lap=3, seed=4, cars=contexts(),
+            adjacent_gaps_s=(("CAR-01", "CAR-02", 0.65),), thresholds=t,
+        )
+        self.assertEqual(no_close, ())
+        self.assertEqual(len(close), 1)
+        self.assertEqual(close[0].kind, IncidentKindV373.COLLISION)
+        self.assertEqual(set(close[0].car_ids), {"CAR-01", "CAR-02"})
+
+    def test_risk_context_is_bounded_and_validation_rejects_bad_inputs(self):
+        bad = CarIncidentContextV373(
+            "CAR-X", "Driver X", 1, 1.2, 0.0, 70, 0.0, 0.0, 0.0
+        )
+        with self.assertRaisesRegex(ValueError, "tyre_wear"):
+            bad.validate()
+
+
+class V373RaceControlTests(unittest.TestCase):
+    def test_safety_car_releases_after_incident_clearance_lap(self):
+        from incident_policy_v373 import IncidentEventV373
+        event = IncidentEventV373(
+            "SC-1", 5, IncidentKindV373.SPIN, IncidentSeverityV373.SERIOUS,
+            ("CAR-01",), ("Driver 1",), {"CAR-01": 10.0}, ("CAR-01",),
+            {"CAR-01": PenaltyKindV373.TIME_10_SECONDS}, (),
+            RaceFlagV373.SAFETY_CAR, 2, False, "Spin",
+        )
+        active = decide_race_control_v373(
+            lap=5, incidents=(event,), safety_car_until_lap=4, red_flag_until_lap=0
+        )
+        self.assertTrue(active.safety_car_active)
+        self.assertEqual(active.flag, RaceFlagV373.SAFETY_CAR)
+        released = decide_race_control_v373(
+            lap=7, incidents=(), safety_car_until_lap=6, red_flag_until_lap=0
+        )
+        self.assertFalse(released.safety_car_active)
+        self.assertEqual(released.flag, RaceFlagV373.GREEN)
+
+    def test_red_flag_uses_standing_grid_restart_and_overrides_safety_car(self):
+        decision = decide_race_control_v373(
+            lap=10, incidents=(), safety_car_until_lap=15, red_flag_until_lap=10
+        )
+        self.assertTrue(decision.red_flag_active)
+        self.assertFalse(decision.safety_car_active)
+        self.assertEqual(decision.flag, RaceFlagV373.RED)
+        self.assertEqual(decision.restart_procedure, RestartProcedureV373.STANDING_GRID_START)
+
+    def test_local_yellow_does_not_deploy_safety_car(self):
+        from incident_policy_v373 import IncidentEventV373
+        event = IncidentEventV373(
+            "Y-1", 2, IncidentKindV373.OFF_TRACK, IncidentSeverityV373.MODERATE,
+            ("CAR-01",), ("Driver 1",), {"CAR-01": 5.0}, ("CAR-01",),
+            {"CAR-01": PenaltyKindV373.TIME_5_SECONDS}, (),
+            RaceFlagV373.LOCAL_YELLOW, 0, False, "Off track",
+        )
+        decision = decide_race_control_v373(
+            lap=2, incidents=(event,), safety_car_until_lap=0, red_flag_until_lap=0
+        )
+        self.assertEqual(decision.flag, RaceFlagV373.LOCAL_YELLOW)
+        self.assertFalse(decision.safety_car_active)
+
+
+class V373PenaltyTests(unittest.TestCase):
+    def test_every_third_warning_adds_five_seconds_without_reset(self):
+        state = PenaltyStateV373()
+        for _ in range(2):
+            state = apply_penalty_v373(state, PenaltyKindV373.WARNING)
+        self.assertEqual(state.pending_time_penalty_s, 0)
+        state = apply_penalty_v373(state, PenaltyKindV373.WARNING)
+        self.assertEqual(state.warning_count, 3)
+        self.assertEqual(state.pending_time_penalty_s, 5)
+        for _ in range(3):
+            state = apply_penalty_v373(state, PenaltyKindV373.WARNING)
+        self.assertEqual(state.warning_count, 6)
+        self.assertEqual(state.pending_time_penalty_s, 10)
+
+    def test_time_penalties_accumulate_and_are_due_at_next_pit(self):
+        state = apply_penalty_v373(PenaltyStateV373(), PenaltyKindV373.TIME_5_SECONDS)
+        state = apply_penalty_v373(state, PenaltyKindV373.TIME_10_SECONDS)
+        self.assertEqual(time_penalty_due_at_pit_v373(state), 15)
+
+    def test_drive_through_deadline_counts_only_green_laps(self):
+        state = apply_penalty_v373(PenaltyStateV373(), PenaltyKindV373.DRIVE_THROUGH)
+        state = advance_penalty_v373(state, green_lap=False)
+        self.assertEqual(state.remaining_green_laps, 3)
+        state = advance_penalty_v373(state, green_lap=True)
+        self.assertEqual(state.remaining_green_laps, 2)
+        state = advance_penalty_v373(state, green_lap=True)
+        self.assertEqual(state.remaining_green_laps, 1)
+        state = advance_penalty_v373(state, green_lap=True)
+        self.assertTrue(state.disqualified)
+
+    def test_pit_service_clears_drive_through_or_stop_go(self):
+        state = apply_penalty_v373(PenaltyStateV373(), PenaltyKindV373.STOP_GO_10_SECONDS)
+        state = advance_penalty_v373(state, green_lap=False, pit_stop_served=True)
+        self.assertFalse(state.pending_stop_go)
+        self.assertEqual(state.remaining_green_laps, 0)
+        self.assertFalse(state.disqualified)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
