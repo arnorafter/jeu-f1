@@ -2354,3 +2354,8 @@ GitHub Actions a créé les runs push V86 #52875887189 et V295/V296 #52875886930
 - GitHub Actions push run [53052086820](https://github.com/arnorafter/jeu-f1/actions/runs/53052086820) : success ; 6 tests V386, tests de régression V385 et compilation V377/V380–V386 réussis. Vérifier séparément le run PR du commit final.
 - Limite : V386 reste un pont de recherche non intégré à V103/V261/V318/V319. Les fenêtres et gains de dépassement restent fournis de l'extérieur. La validation des positions latérales physiques réelles en virage reste le verrou prioritaire ; ne pas passer aux incidents/pénalités/Safety Car tant que ce verrou n'est pas résolu.
 - Aucun coefficient ou règlement sportif modifié, aucun déploiement, aucune dépense ni activation de facturation.
+
+
+### Confirmation finale V386.1 — CI PR
+
+Le run PR [53052125585](https://github.com/arnorafter/jeu-f1/actions/runs/53052125585) est terminé avec succès. Il couvre le code V386 du commit `a1df6f64b981341e08428dca0bd91394239f719d`, la régression V385 et la compilation. Les commits postérieurs dans la PR sont documentaires (README, rapport d'exécution, continuité et tableau de bord). PR #235 toujours ouverte en brouillon et non fusionnée.
