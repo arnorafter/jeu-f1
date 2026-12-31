@@ -303,7 +303,3 @@ __all__ = [
     "build_official_season_wet_scenarios_v344",
 ]
 
-    "VERSION", "COMPOUNDS", "V46_RESEARCH_PARAMETERS", "V46_SOURCE", "V46_STATUS",
-    "WetWeatherResearchErrorV344", "WeatherLapV344", "TrackWaterStateV344",
-    "assess_compounds_v344", "simulate_wet_weather_scenario_v344",
-]
