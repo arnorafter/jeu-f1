@@ -6080,3 +6080,16 @@ Confronter les profils synthétiques à des observations météo historiques de 
 - Régression intégration saison [52962224459](https://github.com/arnorafter/jeu-f1/actions/runs/52962224459) verte : **162 tests et 65 sous-tests réussis**, incluant V295/V296/V298 et les audits de pluie V300/V301.
 - Les deux probabilités calibrées sont donc reprises par le générateur V292 utilisé par les adapters de course/saison qui importent V292. Les deux probabilités sont déterministes par seed.
 - Régression complète V86 [52962224471](https://github.com/arnorafter/jeu-f1/actions/runs/52962224471) encore en cours ; ne pas annoncer sa validation avant la fin.
+
+
+## Fusion V352 et contrôle de synchronisation — 31 décembre 2026, 12h20 UTC
+
+- PR #194 fusionnée dans `main` par merge commit `ee34874a5cf11cef16848028d0d0df98c29a1a1e`. La tête de `main` correspond au commit de fusion. Les validations pré-fusion V86, météo V292/V352 et intégration saison sont vertes.
+- Workflows déclenchés sur le commit de fusion : V292/V352 vert ; V318/V342 verts ; V86, V290 et V295/V296 encore en cours au relevé.
+- Auto-déploiement Render déclenché sur `main`. Build réussi, mais le premier démarrage s'est terminé en échec car V111 ne trouvait pas les modules historiques importés par nom depuis `V91/` et `V215/`. Une instance de retry a ensuite démarré et répondu aux checks `/api/health`, mais l'état de déploiement est resté failed : ne pas considérer Render validé.
+- Correctif isolé ouvert en PR #195 : ajout explicite de `V91/` et `V215/` au `sys.path` avant les imports applicatifs. Aucun changement de règle, moteur, coefficient ou donnée sportive. PR #195 attend la régression V86 avant fusion.
+- Déploiement Render : plan Free, aucun achat ni changement de facturation effectué.
+
+## Suite fonctionnelle après météo
+
+La prochaine priorité fonctionnelle retenue est la chaîne incidents / Safety Car, en commençant par l'audit des règles déjà approuvées pour les erreurs graduées, sorties, tête-à-queue et abandons. V126/V127 fournissent déjà les interfaces d'observation et de contexte physique, mais pas de générateur de production ni de politique validée. V217–V220 ne font que stocker/valider des incidents externes. Ne créer aucune probabilité, gravité, pénalité ou durée non retrouvée dans les règles sources. Après validation de la source, intégrer le producteur d'incidents puis la politique Safety Car dans la boucle physique, sans VSC.
