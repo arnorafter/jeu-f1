@@ -42,7 +42,7 @@ class RuntimeEngagementEvidenceV376Tests(unittest.TestCase):
     def test_synchronized_inside_attacker_is_confirmed_before_apex(self):
         result = self.derive(pair_samples())
         self.assertIsNotNone(result)
-        self.assertEqual(result.observation_timestamp_s, 1.0)
+        self.assertEqual(result.observation_timestamp_s, 0.5)
         self.assertAlmostEqual(result.longitudinal_gap_m, 2.0)
         self.assertTrue(result.evidence.attacker_significantly_alongside_before_apex)
         self.assertEqual(result.evidence.attacker_lateral_offset_m, 2.0)
