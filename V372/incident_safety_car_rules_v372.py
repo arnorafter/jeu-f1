@@ -35,6 +35,8 @@ class NeutralizationDecisionV372:
     safety_car_required: bool
     race_stopped: bool
     restart_procedure: Optional[RestartProcedure]
+    speed_reduction_required: bool
+    overtaking_prohibited_in_affected_sector: bool
     reason: str
 
 
@@ -53,21 +55,21 @@ def decide_neutralization_v372(
 
     if hazard is TrackHazardClass.CLEAR:
         return NeutralizationDecisionV372(
-            TrackFlag.GREEN, False, False, None, "No active track hazard."
+            TrackFlag.GREEN, False, False, None, False, False, "No active track hazard."
         )
     if hazard is TrackHazardClass.LOCAL_LIMITED:
         return NeutralizationDecisionV372(
-            TrackFlag.LOCAL_YELLOW, False, False, None,
+            TrackFlag.LOCAL_YELLOW, False, False, None, True, True,
             "Localized limited danger; no Safety Car."
         )
     if hazard is TrackHazardClass.HIGH_DANGER:
         return NeutralizationDecisionV372(
             TrackFlag.DOUBLE_YELLOW, True, False,
-            RestartProcedure.BEHIND_SAFETY_CAR,
+            RestartProcedure.BEHIND_SAFETY_CAR, True, True,
             "High danger: double yellow and automatic Safety Car."
         )
     return NeutralizationDecisionV372(
-        TrackFlag.RED, False, True, RestartProcedure.STANDING_GRID_START,
+        TrackFlag.RED, False, True, RestartProcedure.STANDING_GRID_START, True, True,
         "Race must stop for safety or rescue intervention."
     )
 
@@ -239,11 +241,16 @@ def penalty_deadline_laps_to_decrement_v372(
 
 
 def accumulated_time_penalty_seconds_v372(penalties: tuple[PenaltyDecisionV372, ...]) -> int:
+    """Sum only 5/10-second time penalties, not a pit-served Stop & Go."""
     if not isinstance(penalties, tuple):
         raise TypeError("penalties must be a tuple")
     if any(not isinstance(item, PenaltyDecisionV372) for item in penalties):
         raise TypeError("all penalties must be PenaltyDecisionV372")
-    return sum(item.time_seconds for item in penalties)
+    return sum(
+        item.time_seconds
+        for item in penalties
+        if item.kind in {PenaltyKind.TIME_5_SECONDS, PenaltyKind.TIME_10_SECONDS}
+    )
 
 
 class RuleBreach(str, Enum):
@@ -350,10 +357,52 @@ def off_track_overtake_penalty_due_v372(state: OffTrackOvertakeStateV372, *, cur
     return current_lap > state.decision_notified_lap + 2
 
 
-def investigation_deadline_laps_v372(*, obvious_from_evidence: bool) -> int:
-    if not isinstance(obvious_from_evidence, bool):
-        raise TypeError("obvious_from_evidence must be bool")
-    return 0 if obvious_from_evidence else 2
+class InvestigationComplexity(str, Enum):
+    OBVIOUS = "OBVIOUS"
+    STANDARD = "STANDARD"
+    COMPLEX = "COMPLEX"
+
+
+def investigation_deadline_laps_v372(*, complexity: InvestigationComplexity) -> int:
+    """Immediate when obvious, normally one lap, two laps maximum if complex."""
+    if not isinstance(complexity, InvestigationComplexity):
+        raise TypeError("complexity must be InvestigationComplexity")
+    return {
+        InvestigationComplexity.OBVIOUS: 0,
+        InvestigationComplexity.STANDARD: 1,
+        InvestigationComplexity.COMPLEX: 2,
+    }[complexity]
+
+
+def defensive_move_is_illegal_v372(
+    *, defensive_direction_changes: int, unsafe_return_to_racing_line: bool
+) -> bool:
+    """One defensive move is allowed; a safe return to line is not a second defence."""
+    if isinstance(defensive_direction_changes, bool) or not isinstance(defensive_direction_changes, int) or defensive_direction_changes < 0:
+        raise ValueError("defensive_direction_changes must be a non-negative integer")
+    if not isinstance(unsafe_return_to_racing_line, bool):
+        raise TypeError("unsafe_return_to_racing_line must be bool")
+    return defensive_direction_changes > 1 or unsafe_return_to_racing_line
+
+
+@dataclass(frozen=True)
+class CornerSpaceDecisionV372:
+    space_must_be_left: bool
+    position_must_be_conceded: bool
+    both_cars_may_continue_side_by_side: bool
+
+
+def corner_space_duty_v372(
+    *, inside_attacker_significantly_engaged_before_apex: bool
+) -> CornerSpaceDecisionV372:
+    if not isinstance(inside_attacker_significantly_engaged_before_apex, bool):
+        raise TypeError("engagement evidence must be bool")
+    engaged = inside_attacker_significantly_engaged_before_apex
+    return CornerSpaceDecisionV372(
+        space_must_be_left=engaged,
+        position_must_be_conceded=False,
+        both_cars_may_continue_side_by_side=engaged,
+    )
 
 
 def collision_investigation_banner_v372() -> str:
@@ -374,6 +423,8 @@ __all__ = [
     "warning_penalty_due_v372", "time_penalty_disposition_v372",
     "penalty_deadline_laps_to_decrement_v372",
     "accumulated_time_penalty_seconds_v372", "RuleBreach",
+    "InvestigationComplexity", "defensive_move_is_illegal_v372",
+    "CornerSpaceDecisionV372", "corner_space_duty_v372",
     "CollisionOutcome", "DriverIncidentEvidenceV372", "CollisionDecisionV372",
     "adjudicate_collision_v372", "OffTrackOvertakeStateV372",
     "off_track_overtake_penalty_due_v372", "investigation_deadline_laps_v372",
