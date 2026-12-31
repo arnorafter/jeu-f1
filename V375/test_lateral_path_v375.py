@@ -41,7 +41,8 @@ class LateralPathTestsV375(unittest.TestCase):
         ], self.track.circuit_length_m)
         self.assertAlmostEqual(profile.offset_at(20.0), 0.0)
         # Across the finish line, interpolation runs from the last point to first.
-        expected = 0.0
+        length = self.track.circuit_length_m
+        expected = 2.0 + ((length - 30.0) / (length - 20.0)) * -4.0
         self.assertAlmostEqual(profile.offset_at(0.0), expected, delta=1e-8)
 
     def test_profile_position_uses_runtime_offset(self):
