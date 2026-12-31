@@ -67,3 +67,38 @@ V310 est une matrice actuelle issue de V174 (11 circuits), V309 (5) et V308 (2),
 - Avant intégration, il faut faire passer les 324 résultats dans les tests de course, contrôler les temps par circuit et vérifier notamment le cas Alonso, puis comparer la matrice de référence historique si elle est récupérée.
 
 **Bilan : les quatre sujets ont été audités ensemble ; un candidat d'équilibrage concret est obtenu. La calibration de production reste volontairement inchangée jusqu'à validation des tests d'intégration.**
+
+
+## 7. Contrôle final demandé — distribution des résultats
+
+Le dernier recalcul utilise les coefficients affichés ci-dessus, avec un ajustement d'arrondi de +0,000000001 sur FP pour que leur somme soit exactement 0,009000000. La matrice V316 reste inchangée. Sur 18 GP, les comptes de positions sont cohérents : 54 podiums (3 × 18), 54 arrivées dans les trois dernières places (3 × 18) et 72 arrivées entre P9 et P12 (4 × 18).
+
+| Pilote | Podiums (P1-P3) | Top 3 dernières places (P16-P18) | Dont P18 | Ventre mou (P9-P12) |
+|---|---:|---:|---:|---:|
+| Michael Schumacher | 4 | 2 | 0 | 2 |
+| Alain Prost | 4 | 1 | 0 | 4 |
+| Charles Leclerc | 3 | 3 | 1 | 5 |
+| Ayrton Senna | 2 | 4 | 2 | 4 |
+| Lewis Hamilton | 1 | 6 | 2 | 1 |
+| Kimi Räikkönen | 4 | 2 | 0 | 5 |
+| George Russell | 2 | 3 | 3 | 5 |
+| Kimi Antonelli | 1 | 5 | 3 | 3 |
+| Mika Häkkinen | 5 | 1 | 1 | 3 |
+| Sebastian Vettel | 4 | 3 | 0 | 2 |
+| Nelson Piquet | 3 | 2 | 0 | 4 |
+| Jenson Button | 4 | 2 | 0 | 5 |
+| Nigel Mansell | 3 | 3 | 1 | 6 |
+| Damon Hill | 3 | 3 | 0 | 5 |
+| Juan Pablo Montoya | 4 | 3 | 0 | 8 |
+| Max Verstappen | 2 | 4 | 1 | 3 |
+| Fernando Alonso | 2 | 5 | 4 | 2 |
+| Lando Norris | 3 | 2 | 0 | 5 |
+| **Total** | **54** | **54** | **18** | **72** |
+
+### Diagnostic Alonso
+
+Ses cinq résultats dans les trois dernières places sont : Canada P18, Monza P18, Japon P18, Belgique P16, Chine P18. Ils correspondent exactement à ses cinq affinités défavorables les plus marquées dans la matrice V316 : code +2 au Canada, Monza et Japon (détesté, pénalité de 0,30 s/tour), code +1 en Belgique et Chine (peu apprécié, pénalité de 0,15 s/tour).
+
+Ses notes chronométriques contribuent également à cette sensibilité : FP 75 (neutre), FM 78 (point fort), VR 72, VL 74, AP 70 et AM 74. Il est donc en dessous de la neutralité sur quatre traits, dont AP. Avec le proxy AP, ces circuits appliquent respectivement 9, 3, 4,5, 12 et 10 opportunités de sortie de virage lent par tour. La combinaison des malus d'affinité et du score AP de 70 explique les cinq résultats bas ; il ne s'agit pas d'un bug de classement ou d'une erreur de comptage.
+
+**Décision de contrôle :** ne pas retoucher les notes d'Alonso ni ses affinités validées pour masquer ce résultat. Ses quatre P18 sont un signal à surveiller, mais il garde deux podiums sur la saison. La distribution générale est nettement plus variée ; le candidat peut être soumis aux tests d'intégration avant gel, sans modification silencieuse des données historiques.
