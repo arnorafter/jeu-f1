@@ -431,11 +431,17 @@ def decide_race_control_v373(
             "Safety Car : zone d'incident en cours de sécurisation.", ids,
         )
     if previous_safety_car_active:
+        local_yellow = any(item.flag is RaceFlagV373.LOCAL_YELLOW for item in incidents)
+        restart_flag = RaceFlagV373.LOCAL_YELLOW if local_yellow else RaceFlagV373.GREEN
+        restart_reason = (
+            "Reprise après Safety Car derrière la voiture de sécurité ; jaune local maintenu."
+            if local_yellow else
+            "Reprise après Safety Car : départ lancé derrière la voiture de sécurité."
+        )
         return RaceControlDecisionV373(
-            lap, RaceFlagV373.GREEN, False, False,
+            lap, restart_flag, False, False,
             RestartProcedureV373.BEHIND_SAFETY_CAR,
-            "Reprise après Safety Car : départ lancé derrière la voiture de sécurité.",
-            ids,
+            restart_reason, ids,
         )
     if any(item.flag is RaceFlagV373.LOCAL_YELLOW for item in incidents):
         return RaceControlDecisionV373(
