@@ -42,12 +42,16 @@ class WetWeatherResearchV344Tests(unittest.TestCase):
         with self.assertRaises(WetWeatherResearchErrorV344):
             assess_compounds_v344(-0.1, 20)
 
-    def test_scenario_rejects_rainfall_intensity_conflict(self):
-        with self.assertRaisesRegex(WetWeatherResearchErrorV344, "conflicts"):
-            simulate_wet_weather_scenario_v344(
-                "Belgique", seed=1, race_laps=4,
-                rain_intensity_by_lap={1: 0, 2: 0, 3: 0, 4: 0},
-            )
+    def test_explicit_rain_schedule_is_authoritative_over_generated_rain(self):
+        result = simulate_wet_weather_scenario_v344(
+            "Belgique", seed=1, race_laps=4,
+            rain_intensity_by_lap={1: 0, 2: 0.6, 3: 0.6, 4: 0},
+        )
+        self.assertEqual(
+            [row["rainfall"] for row in result["laps"]],
+            ["NONE", "RAIN", "RAIN", "NONE"],
+        )
+        self.assertIn("v292_generated_rainfall", result["laps"][1])
 
     def test_scenario_is_deterministic_and_keeps_research_status(self):
         rain = {1: 0.0, 2: 0.6, 3: 0.6, 4: 0.0, 5: 0.0}
