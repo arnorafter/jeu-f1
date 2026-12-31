@@ -26,7 +26,7 @@ class V380Tests(unittest.TestCase):
         return ({cid: speed for cid in ids}, {cid: accel for cid in ids})
 
     def test_acceleration_and_speed_are_bounded(self):
-        source, desired = make_run()
+        source, desired = make_run(count=6)
         speeds, accels = self.inputs()
         result = track_lateral_solution_v380(
             source, desired, max_lateral_speed_mps_by_car=speeds,
