@@ -71,7 +71,7 @@ V310 est une matrice actuelle issue de V174 (11 circuits), V309 (5) et V308 (2),
 
 ## 7. Contrôle final demandé — distribution des résultats
 
-Le dernier recalcul utilise les coefficients affichés ci-dessus, avec un ajustement d'arrondi de +0,000000001 sur FP pour que leur somme soit exactement 0,009000000. La matrice V316 reste inchangée. Sur 18 GP, les comptes de positions sont cohérents : 54 podiums (3 × 18), 54 arrivées dans les trois dernières places (3 × 18) et 72 arrivées entre P9 et P12 (4 × 18).
+Le dernier recalcul utilise les coefficients affichés ci-dessus ; leur somme est exactement 0,009000000. La matrice V316 reste inchangée. Sur 18 GP, les comptes de positions sont cohérents : 54 podiums (3 × 18), 54 arrivées dans les trois dernières places (3 × 18) et 72 arrivées entre P9 et P12 (4 × 18).
 
 | Pilote | Podiums (P1-P3) | Top 3 dernières places (P16-P18) | Dont P18 | Ventre mou (P9-P12) |
 |---|---:|---:|---:|---:|
