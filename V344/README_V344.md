@@ -26,3 +26,7 @@ V344 fournit aussi une matrice de scénarios pour les 18 GP officiels. Chaque GP
 
 ## Garde-fous
 Aucun paramètre sportif gelé, résultat historique, réglage, chrono, classement, inventaire de pneus ou code de production V40/V91 n'est modifié.
+
+
+## Extension V345
+La matrice contrôlée V345 complète cette passerelle avec quatre profils (averse brève, pluie persistante, forte pluie, piste en séchage) sur les 18 GP, soit 72 cas déterministes de recherche. Sa suite de tests est rattachée au même workflow CI.
