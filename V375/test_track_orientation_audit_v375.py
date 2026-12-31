@@ -36,6 +36,8 @@ class TrackOrientationAuditTestsV375(unittest.TestCase):
             self.assertEqual(audit.source_order_status,
                              SOURCE_ORDER_IS_RACE_DIRECTION, gp)
             self.assertTrue(audit.race_direction_trusted, gp)
+            expected_winding = "CLOCKWISE" if gp not in {"Abu Dhabi", "Brazil", "Imola", "États-Unis"} else "COUNTERCLOCKWISE"
+            self.assertEqual(audit.source_winding, expected_winding, gp)
             points, widths = race_ordered_points_and_widths_v375(
                 track.geometry, record, track.track_widths_lr_m
             )
