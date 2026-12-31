@@ -27,3 +27,9 @@ Le module `runtime_engagement_evidence_v376.py` produit désormais l'entrée d'e
 - l'évidence mesurée est transmise à la fonction de décision V374 inchangée.
 
 En cas d'absence de synchronisation, de position latérale ou de franchissement fiable, le module renvoie `None`. Il ne remplace jamais une donnée manquante par zéro. Le seuil d'engagement n'est pas fixé ici : il reste à valider dans les règles du jeu. Les tests utilisent des données synthétiques de contrat, et ne constituent pas une télémétrie de course réelle.
+
+### Vérification de bout en bout V161 → V165 → V157 → V92 → V374
+
+Un test supplémentaire construit un run synchronisé à 18 voitures, injecte les profils latéraux signés via V165, convertit le flux V157 en échantillons V92, puis fait produire à V376 l'évidence longitudinale avant le point de corde. Le test vérifie que cette évidence atteint la règle V374 sans modifier cette dernière.
+
+Ce test valide le raccordement des contrats sur un run de simulation fourni. Il ne prouve pas encore que V161 calcule lui-même les trajectoires latérales : celles-ci restent des profils explicites fournis au pont V165.
