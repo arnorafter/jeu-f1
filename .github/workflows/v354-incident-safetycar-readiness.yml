@@ -1,0 +1,23 @@
+name: V354 incident and Safety Car readiness gate
+
+on:
+  pull_request:
+    paths:
+      - "V354/**"
+      - ".github/workflows/v354-incident-safetycar-readiness.yml"
+  push:
+    paths:
+      - "V354/**"
+      - ".github/workflows/v354-incident-safetycar-readiness.yml"
+  workflow_dispatch:
+
+jobs:
+  readiness:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run V354 readiness tests
+        run: PYTHONPATH=V354 python -m unittest discover -s V354 -p "test_*.py" -v
