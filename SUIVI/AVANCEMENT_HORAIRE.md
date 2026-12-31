@@ -6034,3 +6034,14 @@ Confronter les profils synthétiques à des observations météo historiques de 
 - Couverture réelle **16/18 GP**. Le mapping « Montréal » corrige le Canada ; le contrôle de débit évite le 429 sur la Chine.
 - Hockenheim 2019 et Nürburgring 2020 restent indisponibles via le repli FastF1 (DataNotLoadedError). Le workflow reste rouge pour signaler honnêtement la couverture incomplète ; l'artefact est préservé.
 - Aucun remplissage artificiel des deux sessions manquantes. La météo réelle peut servir à une analyse partielle 16/18, pas à une calibration finale complète.
+
+
+## Relevé horaire — 31 décembre 2026, 13h04 — V351
+
+- **Cumul global : 82 % conservé** ; delta revendiqué : **+0 point**. La correction concerne la CI de collecte historique, pas une fonctionnalité météo de production.
+- Branche de travail : `feature/v332-full-season-integrated-simulation`, PR #194 vers `main`.
+- V86 sur le commit V332 : run 52960894183, success.
+- V290 : les tests de contrat ont réussi (8/8), mais la collecte externe obligatoire a échoué à 16/18 (Hockenheim et Nürburgring : données FastF1 non chargées). Cette collecte avait été rendue obligatoire à tort, contrairement au contrat déjà présent sur `main`.
+- Correctif V351 publié : retrait de la collecte réseau obligatoire ; météo de jeu procédurale V292/V293 inchangée. Commit code : `fafdb31029ef2b9f38fd943420d86d94c3c219d2`. Journal : [V351](EXECUTIONS/V351-2026-12-31.md).
+- CI post-correctif encore à confirmer ; aucun succès post-correctif revendiqué. Aucun test local exécuté faute de worktree.
+- Aucun merge, déploiement, paiement, activation de facturation ou moyen de paiement ajouté.
