@@ -1,0 +1,30 @@
+name: V380 continuous lateral rate limit
+on:
+  push:
+    paths:
+      - "V380/**"
+      - "V379/**"
+      - "V378/**"
+      - "V377/**"
+      - ".github/workflows/v380-continuous-lateral-rate-limit.yml"
+  pull_request:
+    paths:
+      - "V380/**"
+      - "V379/**"
+      - "V378/**"
+      - "V377/**"
+      - ".github/workflows/v380-continuous-lateral-rate-limit.yml"
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: V380 unit tests
+        run: PYTHONPATH=. python -m unittest V380.test_continuous_lateral_rate_limit_v380 -v
+      - name: Regression V379 and V378
+        run: PYTHONPATH=. python -m unittest V379.test_lateral_overlap_resolution_v379 V378.test_vehicle_envelope_overlap_v378 -v
+      - name: Compile
+        run: python -m compileall -q V377 V378 V379 V380
