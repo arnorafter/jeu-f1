@@ -96,6 +96,58 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
         self.assertTrue(any(row["action"] == "ADDED_TO_FINAL_TIME" for row in session.penalty_history))
         self.assertEqual(state["status"], "completed")
 
+    def test_persistent_incident_damage_is_repaired_only_after_a_pit_stop(self):
+        payload = synthetic_complete_input()
+        driver = load_driver_profiles_v116()[0].driver
+        car_id = "CAR-01"
+        event = IncidentEventV373(
+            incident_id="V373-TEST-MECHANICAL-DAMAGE",
+            lap=1,
+            kind=IncidentKindV373.MECHANICAL_FAILURE,
+            severity=IncidentSeverityV373.SERIOUS,
+            car_ids=(car_id,),
+            driver_names=("Test Driver",),
+            time_loss_by_car_s={car_id: 15.0},
+            responsible_car_ids=(),
+            penalty_by_car={},
+            retirement_car_ids=(),
+            flag=RaceFlagV373.LOCAL_YELLOW,
+            safety_car_clearance_laps=0,
+            red_flag_required=False,
+            reason="Défaillance réparable de test",
+            damage_penalty_s_per_lap_by_car={car_id: 0.8},
+            damage_laps_by_car={car_id: 4},
+        )
+        captured = {}
+
+        def forced_mechanical(*, lap, seed, cars, adjacent_gaps_s=(), thresholds=None):
+            return (event,) if lap == 1 else ()
+
+        def capture_engine(cars, config, *, event_context_source=None, lap_control_source=None, incident_effect_source=None):
+            event_context_source(1, (), (), ())
+            captured["damage"] = incident_effect_source(1, (), (), ())
+            pit_event = SimpleNamespace(car_id=car_id)
+            event_context_source(2, (), (), (pit_event,))
+            captured["repair"] = incident_effect_source(2, (), (), (pit_event,))
+            return SimpleNamespace(final_standings=[])
+
+        with patch(
+            "V261.live_race_session_v261.generate_incidents_v373",
+            side_effect=forced_mechanical,
+        ), patch(
+            "V261.live_race_session_v261.simulate_event_driven_race_v101",
+            side_effect=capture_engine,
+        ):
+            started = start_live_race_v261(
+                payload, "Abu Dhabi", driver, tick_seconds=0.1
+            )
+            self.wait_for_finish(started["session_id"])
+
+        self.assertEqual(captured["damage"][car_id]["damage_penalty_s_per_lap"], 0.8)
+        self.assertTrue(captured["repair"][car_id]["repair_damage"])
+        session = live_session._SESSIONS[started["session_id"]]
+        self.assertNotIn(car_id, session.damage_repair_pending)
+
     def test_red_flag_pauses_a_lap_restarts_on_grid_and_retires_involved_cars(self):
         payload = synthetic_complete_input()
         driver = load_driver_profiles_v116()[0].driver
