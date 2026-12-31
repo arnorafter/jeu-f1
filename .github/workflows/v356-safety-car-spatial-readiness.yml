@@ -1,0 +1,26 @@
+name: V356 Safety Car spatial readiness audit
+
+on:
+  pull_request:
+    paths:
+      - "V356/**"
+      - "V91/f1_integrated_race_engine_v91.py"
+      - ".github/workflows/v356-safety-car-spatial-readiness.yml"
+  push:
+    paths:
+      - "V356/**"
+      - "V91/f1_integrated_race_engine_v91.py"
+      - ".github/workflows/v356-safety-car-spatial-readiness.yml"
+
+jobs:
+  spatial-readiness:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Audit V91 spatial data availability
+        env:
+          PYTHONPATH: V91
+        run: python -m unittest discover -s V356 -v

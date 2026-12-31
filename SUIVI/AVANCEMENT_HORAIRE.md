@@ -6146,3 +6146,18 @@ La prochaine priorité fonctionnelle retenue est la chaîne incidents / Safety C
 - Bloc Safety Car : adaptation contrôlée des 18 lignes V91 vers V87 ; validation des entrées et ordre stable ; tests et workflow dédiés.
 - Livrable attendu : PR #200 avec projection et garde-fous vérifiables.
 - Non travaillé : modèle de vitesse SC, compression spatiale, règles de relance et politique d'incidents, toujours bloqués par les paramètres non validés de V354.
+
+
+## Synchronisation V355 / lancement V356 — 31 décembre 2026
+
+- PR #200 V355 fusionnée dans `main` : `042ec590e68c5ff0f7769acb53e82c59df673774`.
+- Tous les contrôles du commit final V355 sont verts : projection Safety Car, chronométrie gelée V318, physique pluie V294 et intégration saison V295/V296.
+- Audit des interfaces réelles : `RaceStandingV91` contient `progress_laps` et `elapsed_s`, mais aucune position spatiale en mètres, aucun horodatage de position, aucune position/vitesse Safety Car, ni géométrie circuit dans le contrat examiné.
+- V356 livré sur branche `feature/v356-spatial-safety-car-readiness` : audit fail-closed et 5 tests pour garder le raccord spatial bloqué tant que les vraies données manquent. PR #201 en cours de préparation.
+- Aucun changement des paramètres sportifs, coefficients, chronos, résultats, pneus ou règles ; aucune VSC. Aucun achat ni changement de facturation.
+
+### Travail lancé dans cette exécution
+- Bloc Safety Car : clôture et fusion V355 après validation complète CI ; inspection des contrats V91/V101/V272 ; création de l'audit V356 et de ses tests.
+- Livrable attendu : validation CI de V356 et PR #201.
+- Non travaillé : aucun modèle de vitesse SC, aucune compression spatiale, aucune règle de rattrapage ou relance, aucun producteur d'incidents. Ces comportements restent bloqués par l'absence de données et de paramètres approuvés.
+- Rapport : [V356 — audit spatial Safety Car](EXECUTIONS/V356-AUDIT-SPATIAL-SAFETY-CAR-2026-12-31.md).
