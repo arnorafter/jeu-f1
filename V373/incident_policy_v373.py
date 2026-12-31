@@ -374,7 +374,8 @@ def generate_incidents_v373(
         elif rng.random() < thresholds.collision_retirement_probability:
             retirements = (car_a,)
         events.append(_event(
-            lap=lap, kind=IncidentKindV373.COLLISION, severity=IncidentSeverityV373.SEVERE,
+            lap=lap, kind=IncidentKindV373.COLLISION,
+            severity=IncidentSeverityV373.VERY_SEVERE if red_flag else IncidentSeverityV373.SEVERE,
             contexts=(a, b), time_loss=loss, responsible=responsible, penalties=penalties,
             retirements=retirements, flag=RaceFlagV373.RED if red_flag else RaceFlagV373.SAFETY_CAR,
             clearance_laps=thresholds.collision_clearance_laps, red_flag=red_flag,
