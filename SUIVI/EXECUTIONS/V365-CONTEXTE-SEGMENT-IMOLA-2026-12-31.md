@@ -32,3 +32,12 @@ Aucune coordonnée V361, largeur, donnée V115, chrono, coefficient, règle spor
 
 ## Validation
 La CI V365 est déclenchée par la PR ; résultat à vérifier avant toute fusion. Aucun test vert n'est revendiqué à ce stade.
+
+
+## Complément de localisation — 31 décembre 2026
+
+- Chaînage calculé depuis le point initial V361 : début du segment 54 à 2 923,66 m (59,58 %), fin à 3 350,94 m (68,29 %), sur 4 907,09 m.
+- Extrémités GPS de la source : [11.711708, 44.340724] → [11.717065, 44.340749].
+- Le rapprochement avec la carte FIA et l'ordre du tracé situe le segment très probablement sur la longue portion d'accélération après Acque Minerali, en direction de Variante Alta. Il ne correspond pas à Tamburello.
+- Limite : identification cartographique probable, pas une superposition SIG géoréférencée de points de virage. La rectitude interne n'est pas certifiée ; aucune coordonnée n'est modifiée et aucun point n'est interpolé.
+- Source de référence : carte FIA Imola 2024 (4,909 km, 19 virages) et document technique de l'Autodromo d'Imola décrivant la montée d'Acque Minerali vers Variante Alta.
