@@ -5833,3 +5833,13 @@ Le workflow dédié `.github/workflows/v343-wet-tyre-scenario.yml` a été éten
 
 ## Prochaine étape
 Comparer systématiquement les sorties V46 et les fenêtres V255 sur les scénarios représentatifs (sec vers pluie, pluie persistante, forte pluie, piste qui sèche), identifier les divergences, puis définir les essais de calibration nécessaires avant de proposer des coefficients de production. Ensuite seulement, développer les stratégies de changement de pneus et l'intégration course.
+
+
+## Compléments V344 — validation finale de la branche, 31 décembre 2026
+
+- La suite V344 compte maintenant **14 tests** couvrant aussi la matrice des 18 GP, les calendriers incomplets, les entrées vent/drainage incomplètes et les valeurs numériques extrêmes.
+- Le workflow dédié a été corrigé : V344 est inclus dans les filtres `push` et `pull_request`, le test V342 corrigé n'est exécuté qu'une seule fois et avec le chemin runtime requis.
+- Commits de durcissement récents : module V344 `4e941f7230c7dc404aea4614dc2a9d07e63c0994`, tests V344 `0e2b6ec71aa7b8ec756c24349eeaf633201155e0`, workflow `6e4fac07161aa6a17c0ce13cd419c1974d4f3f14`.
+- Comparaison GitHub : branche de travail en avance de 69 commits sur `main`, 0 commit en retard. PR #194 toujours ouverte.
+- Aucun run CI postérieur aux dernières modifications V344 n'a été retourné par GitHub Actions. Le run V343 #52955747513 reste vert pour les six tests V343 seulement. Les 14 tests V344 et la correction V342 restent à confirmer par un nouveau run.
+- Le modèle V46 réutilisé reste strictement exploratoire. La matrice des 18 GP est un scénario de recherche de 12 tours par GP dans les tests, pas une simulation de course aux distances officielles. Aucun résultat de performance n'est promu en règle de jeu.
