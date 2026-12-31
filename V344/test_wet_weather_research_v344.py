@@ -6,6 +6,7 @@ from V344.wet_weather_research_v344 import (
     WeatherLapV344,
     assess_compounds_v344,
     simulate_wet_weather_scenario_v344,
+    build_official_season_wet_scenarios_v344,
 )
 
 
@@ -75,6 +76,30 @@ class WetWeatherResearchV344Tests(unittest.TestCase):
             simulate_wet_weather_scenario_v344(
                 "Belgique", seed=1, race_laps=3,
                 rain_intensity_by_lap={1: 0.5, 2: 0.5},
+            )
+
+
+    def test_builds_deterministic_matrix_for_all_18_official_gps(self):
+        from V114.f1_new_game_setup_v114 import OFFICIAL_GPS
+        result = build_official_season_wet_scenarios_v344(
+            seed=3442026,
+            race_laps_by_gp={gp: 12 for gp in OFFICIAL_GPS},
+            rain_intensity_by_gp={gp: 0.6 for gp in OFFICIAL_GPS},
+        )
+        self.assertEqual(result["completed_gp_count"], 18)
+        self.assertEqual(tuple(result["official_gp_order"]), OFFICIAL_GPS)
+        self.assertEqual(set(result["scenarios_by_gp"]), set(OFFICIAL_GPS))
+        self.assertTrue(all(row["lap_count"] == 12 for row in result["scenarios_by_gp"].values()))
+        self.assertFalse(result["research_coefficients_promoted_to_game_rules"])
+        self.assertFalse(result["production_race_engine_modified"])
+
+    def test_official_season_matrix_rejects_missing_grand_prix(self):
+        from V114.f1_new_game_setup_v114 import OFFICIAL_GPS
+        laps = {gp: 12 for gp in OFFICIAL_GPS[:-1]}
+        rain = {gp: 0.6 for gp in OFFICIAL_GPS}
+        with self.assertRaisesRegex(WetWeatherResearchErrorV344, "exactly the 18"):
+            build_official_season_wet_scenarios_v344(
+                seed=1, race_laps_by_gp=laps, rain_intensity_by_gp=rain
             )
 
 
