@@ -6304,3 +6304,16 @@ La prochaine priorité fonctionnelle retenue est la chaîne incidents / Safety C
 - Avancement global maintenu à 87 % : V366 est une correction de provenance et un garde-fou, pas une géométrie indépendante validée.
 - CI/PR à vérifier ; aucun succès n'est annoncé avant le résultat réel.
 - Aucune dépense, activation de facturation ou ajout de moyen de paiement.
+
+
+## Relevé horaire — 31 décembre 2026 — V367 extraction OSM et comparaison Imola
+
+- V366 / PR #212 fusionnée dans main : commit fc3c943046125d5d02707e9fd56f2ab1cb90d95f ; les quatre workflows de la PR ont terminé success.
+- Extraction Overpass live de la relation OSM 9291096 réussie : run 53001786917, artefact v367-imola-osm-relation-audit. La relation comporte 37 membres : 1 nœud start et 36 ways.
+- 32 ways highway=raceway forment la boucle principale fermée, une seule composante, 232 positions géométriques. Trois ways Variante Bassa constituent une composante séparée non raccordée à la boucle principale ; le way Pit Lane 196368195 (rôle pit_lane) est exclu.
+- Longueur de la boucle principale OSM, assemblée par les jonctions de nœuds et projetée en UTM 32N : 4 913,46 m. La source officielle FIA donne 4 909 m ; écart OSM +4,46 m (+0,091 %). V361 mesure 4 907,09 m ; écart V361 −1,91 m (−0,039 %).
+- Contrôle croisé du segment V361 de 427,28 m : OSM contient au même emplacement une corde de 402,66 m entre les nœuds 58725903 et 2077556183. Les extrémités OSM sont à 3,21 m et 0,57 m des extrémités V361 ; variations de cap aux raccords OSM : 0,59° et 4,82°. Cela confirme fortement une longue portion droite/faiblement courbe, sans prouver mathématiquement l'absence de courbure au milieu.
+- Décision : ne pas interpoler ni corriger V361. Garder la géométrie telle quelle ; V368 poursuivra la comparaison formelle et le contrôle de l'assemblage/direction sur les données sources.
+- Correctif de requête V367 conservant version/timestamp via out meta ; la PR #214 repart de main après fusion V366. CI de cette nouvelle tête à vérifier.
+- Aucun changement V361/V365/V115, règles, chronos, largeurs, coefficients ou physique. Avancement global maintenu à 87 % jusqu'à validation géométrique formelle.
+- Aucune dépense ni facturation.
