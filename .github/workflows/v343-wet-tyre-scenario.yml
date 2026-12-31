@@ -8,6 +8,7 @@ on:
   pull_request:
     paths:
       - "V343/**"
+      - "V344/**"
       - ".github/workflows/v343-wet-tyre-scenario.yml"
   workflow_dispatch:
 jobs:
@@ -47,6 +48,4 @@ jobs:
       - name: Run corrected V342 championship identity regression
         env:
           PYTHONPATH: runtime:V342:V341:V332:V114:V91
-        run: python -m unittest V342.test_audit_championship_identity_v342 -v
-      - name: Run corrected V342 championship identity regression
         run: python -m unittest V342.test_audit_championship_identity_v342 -v
