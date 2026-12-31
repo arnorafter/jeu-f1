@@ -49,3 +49,11 @@ Le run [52349918564](https://github.com/arnorafter/jeu-f1/actions/runs/523499185
 Correction appliquée : le lieu canadien est maintenant « Montréal », conformément à l'usage officiel du nom du site. Le test V290 vérifie ce mapping. La collecte est relancée par les changements V290 ; la nouvelle couverture ne sera annoncée qu'après examen de l'artefact.
 
 Les deux références allemandes restent non résolues : OpenF1 ne couvre que les saisons 2023 et ultérieures, tandis que le repli FastF1 n'a pas chargé les données 2019/2020 dans le run observé. Aucune température ne sera inventée pour compléter les 18 GP.
+
+
+## Résultat après correction et limitation de débit — 31 décembre 2026
+
+- Run [52960442646](https://github.com/arnorafter/jeu-f1/actions/runs/52960442646) : les tests V290 passent ; collecte réelle terminée et artefact publié [18326833925](https://github.com/arnorafter/jeu-f1/actions/runs/52960442646/artifacts/18326833925).
+- **16/18 GP collectés**. Le correctif « Montréal » a rétabli le Canada (2026 : air 12,8 °C, piste 17,9 °C, 160 échantillons). La limitation de débit a aussi permis de collecter la Chine après le 429 observé au run précédent.
+- Les deux seuls échecs restants sont Hockenheim 2019 et Nürburgring 2020, tous deux DataNotLoadedError sur le repli FastF1. Aucune valeur n'a été substituée.
+- Le workflow reste rouge volontairement puisque la complétude 18/18 n'est pas atteinte ; l'artefact est conservé. La collecte réelle n'est pas déclarée complète.
