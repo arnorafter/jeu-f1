@@ -4,7 +4,7 @@ from types import SimpleNamespace
 from unittest.mock import patch, Mock
 import pandas as pd
 from V290.race_weather_reference_v290 import (
-    _EVENT_NAMES, build_race_weather_reference_v290,
+    _EVENT_NAMES, _OPENF1_LOCATIONS, build_race_weather_reference_v290,
     load_race_weather_v290, load_openf1_weather_v290, validate_weather_samples_v290,
 )
 
@@ -13,6 +13,9 @@ class RaceWeatherV290Tests(unittest.TestCase):
         self.assertEqual(len(_EVENT_NAMES), 18)
         self.assertEqual(_EVENT_NAMES["Hockenheim"], "German Grand Prix")
         self.assertEqual(_EVENT_NAMES["Nürburgring"], "Eifel Grand Prix")
+
+    def test_canada_openf1_location_uses_official_accented_city_name(self):
+        self.assertEqual(_OPENF1_LOCATIONS["Canada"], ("Canada", "Montréal"))
 
     def test_median_of_paired_actual_race_samples(self):
         result = validate_weather_samples_v290([
