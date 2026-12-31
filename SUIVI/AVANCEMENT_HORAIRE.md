@@ -5961,3 +5961,8 @@ Aucun résultat vert/rouge n'est encore revendiqué pour ces exécutions. La val
 - Mesures : variation de l'eau effective, tours où le meilleur composé change, tours où l'ordre complet des cinq composés change. Le code contrôle aussi que l'état d'eau retenue par tour reste identique entre niveaux de drainage.
 - Ces valeurs sont des hypothèses de sensibilité, pas des mesures de circuits ou coefficients validés. Aucun paramètre de production, fenêtre V255, règle pneu, chronométrie ou usure n'est modifié.
 - V349 : module, cinq tests, README et étape CI ajoutés. Run CI en attente de confirmation ; aucun statut vert n'est revendiqué à ce stade.
+
+
+## Point de contrôle CI — V349 — 31 décembre 2026
+
+- Workflow V349 : run [52958729876](https://github.com/arnorafter/jeu-f1/actions/runs/52958729876), état queued au dernier relevé. La suite doit confirmer V343/V344/V346/V347/V348/V349/V342 avant toute validation finale.
