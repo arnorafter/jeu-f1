@@ -6395,3 +6395,15 @@ La prochaine priorité fonctionnelle retenue est la chaîne incidents / Safety C
 - CI de bout en bout V373 + V261 + V111 ajoutée. Dernier run observé [53026749623](https://github.com/arnorafter/jeu-f1/actions/runs/53026749623) : queued au moment de la vérification ; aucune réussite finale revendiquée.
 - Limite restante explicitée : pas de télémétrie latérale intra-tour dans la boucle live, donc aucun verdict de faute d'espace intérieur/extérieur fondé sur le seul écart 0,65 s. Le raccord V157/V164 reste séparé.
 - Aucun déploiement, aucune dépense, aucune activation de facturation, aucun moyen de paiement.
+
+
+## Relevé append-only — V385 — 31 décembre 2026, 22h56 Europe/Paris
+
+- V385 ajoute un exécuteur de bout en bout pour les quatre scénarios V384 : intérieur, extérieur, duel côte à côte prolongé et tentative avortée.
+- Chaîne exercée : V384 → V381 → V380 → V383, avec contrôle longitudinal V382.
+- Résultats des fixtures QA : intérieur et extérieur satisfont les critères longitudinaux ; le duel prolongé ne valide pas l'avance de sortie ; la tentative avortée échoue aux critères d'écart côte à côte et d'avance. Les quatre scénarios concordent avec leur attente QA.
+- Les tests vérifient également le retour latéral à l'offset initial, les 18 flux et les 153 paires par horodatage.
+- CI GitHub Actions run 53044760863 : success sur le commit code/workflow 277d658179793e78279fe3b79a0e391d815c1572. Tests V385, régressions V384 à V380 et compilation terminés avec succès.
+- PR #234 ouverte en brouillon vers la branche V384 ; aucune fusion.
+- Les paramètres des fixtures sont synthétiques et explicitement fournis. Aucun coefficient, barème, règle sportive, dimension de voiture ou calibration validée n'a été modifié.
+- Limite : les enveloppes circulaires V383 et le contrôleur latéral 1D V380 ne valident pas encore la position latérale physique réelle en virage. La priorité reste l'amélioration de la représentation géométrique et de l'espace disponible avant tout chantier incidents/pénalités. Cumul global inchangé ; aucun gain de pourcentage revendiqué.
