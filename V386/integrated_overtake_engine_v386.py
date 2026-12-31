@@ -146,7 +146,7 @@ def run_integrated_overtake_v386(
         if missing:
             raise ValueError(f"V386 tyre input for {car_id} missing: {sorted(missing)}")
         result = engines["V44"].advance_tyre_set(
-            item["tyre_set"], item["lap_input"], item["seed"], tyre_config
+            item["tyre_set"], lap=item["lap_input"], seed=item["seed"], config=tyre_config
         )
         tyre_results[str(car_id)] = result
         # V52 already accounts for ordinary wear/thermal/cliff pace costs.
