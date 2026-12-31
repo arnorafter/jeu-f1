@@ -23,7 +23,7 @@ Sources et définitions :
 
 ## Garde-fous
 
-- V292 reste inchangé.
+- V292 applique désormais les deux probabilités calibrées dans ses profils climatiques ; le module V352 conserve les sources, la méthode et les limites. Aucun autre profil V292 n'est modifié.
 - Aucun chiffre n'est injecté dans V290 comme observation historique.
 - Aucun coefficient V46, fenêtre V255, règle de pneus, chrono, usure ou moteur de production n'est modifié.
 - V352 est une calibration de recherche, non une règle de production approuvée.
