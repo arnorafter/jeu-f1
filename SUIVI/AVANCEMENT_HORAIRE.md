@@ -5918,3 +5918,13 @@ Aucun résultat vert/rouge n'est encore revendiqué pour ces exécutions. La val
 - **Nouvelle avancée météo V347 :** ajout d'un audit structuré des 72 cas V346. Il expose par GP/profil les tours de pluie, pic et eau finale retenue, transitions exploratoires de gommes et alignement diagnostique V46/V255 ; il agrège les résultats par profil sans qualifier l'alignement de score de précision.
 - V347 ajoute cinq tests et est intégré au workflow météo. Run CI déclenché : [52958374819](https://github.com/arnorafter/jeu-f1/actions/runs/52958374819), encore en cours au moment de ce relevé. **V347 n'est pas encore déclaré validé** avant le résultat final.
 - Garde-fous inchangés : V46 reste exploratoire ; aucun coefficient n'est promu ; fenêtres V255 et règles pneus gelées ; aucun delta chrono, usure, arrêt, choix stratégique ou effet de performance de production calculé ; moteur de production inchangé. Incidents et Safety Car restent hors périmètre de ce chantier météo.
+
+
+## Complément de validation — 31 décembre 2026 — V347 météo
+
+- Run [52958374819](https://github.com/arnorafter/jeu-f1/actions/runs/52958374819) terminé avec succès ; job météo complet vert.
+- Détail CI : V343 **6/6**, V344 **15/15**, V346 **6/6**, V347 **5/5**, V342 **3/3** — **35 tests réussis**.
+- V347 confirme l'audit structurel des 72 cas, la complétude des 18 GP et quatre profils, les bornes des métriques, l'absence de pluie dans le scénario de séchage et le maintien des garde-fous de recherche.
+- Le chantier météo dispose maintenant d'une matrice de scénarios et d'un audit descriptif reproductible. Les sorties d'alignement V46/V255 restent des diagnostics, pas une mesure de précision.
+- Comparaison GitHub relevée après livraison : branche en avance de **113 commits**, **0 en retard** sur main. PR #194 toujours ouverte et non fusionnée.
+- Prochaine priorité : améliorer le réalisme des calendriers de scénarios (distances réelles des GP plutôt que les 12 tours de test), puis étudier les sensibilités et divergences par profil sans promouvoir les coefficients exploratoires. Les règles pneus et paramètres gelés restent inchangés.
