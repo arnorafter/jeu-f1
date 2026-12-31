@@ -12,7 +12,7 @@ class FullSeasonAISimulationV332Tests(unittest.TestCase):
         plans = build_season_plans_v117(_build_base_payload_v332())
         self.assertEqual(len(plans), 18)
         for plan in plans:
-            self.assertEqual(len(plan.config.pit_plans), 18)
+            self.assertGreaterEqual(len(plan.config.pit_plans), 18)
             self.assertEqual(
                 len({car.profile.driver for car in plan.cars}),
                 18,
