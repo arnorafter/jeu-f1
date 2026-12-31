@@ -6292,3 +6292,14 @@ La prochaine priorité fonctionnelle retenue est la chaîne incidents / Safety C
 ### Travail lancé dans cette exécution
 - Fermeture V365 après validation des quatre workflows, documentation de la localisation du segment et fusion de PR #211.
 - Suite prioritaire : rechercher une source géospatiale indépendante et plus dense pour Imola ; à défaut, conserver la géométrie V361 comme diagnostic non certifié. Aucun resampling ni correction sans données traçables.
+
+
+## Relevé horaire — 31 décembre 2026 — V367 extraction de la relation OSM Imola
+
+- Branche de référence vérifiée : main, commit 7743b896060739e9b52e06ad72f7c2657bff764c.
+- V367 ajoute un extracteur Overpass reproductible pour la relation OSM 9291096 et tous ses éléments géométriques dépendants.
+- Le rapport conserve les membres dans leur ordre, leurs rôles, les tags, les identifiants de ways, l'ordre des nœuds et les coordonnées source WGS84. Les membres highway=raceway de rôle pit_lane sont séparés des candidats piste ; la topologie des extrémités est auditée.
+- Cinq tests de fixture, un workflow CI avec extraction live et un artefact JSON de preuve sont ajoutés.
+- L'extraction réelle dépend de l'exécution GitHub Actions : aucun membre ou tracé réel n'est présumé avant lecture de l'artefact.
+- Aucune géométrie V361/V365, règle, coefficient, chrono, largeur ou physique modifiée. Avancement maintenu à 87 % jusqu'à validation indépendante des données.
+- Aucune dépense, facturation ou moyen de paiement.
