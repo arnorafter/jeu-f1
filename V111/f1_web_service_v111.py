@@ -147,8 +147,10 @@ class F1Handler(SimpleHTTPRequestHandler):
                 )
                 parts = path.strip("/").split("/")
                 if path == "/api/race/session":
+                    from V274.v117_existing_driver_defaults_v274 import apply_v91_existing_driver_defaults_v274
+                    race_payload = apply_v91_existing_driver_defaults_v274(payload.get("payload"))
                     result = start_live_race_v261(
-                        payload.get("payload"), payload.get("gp"),
+                        race_payload, payload.get("gp"),
                         payload.get("player_driver"),
                         tick_seconds=payload.get("tick_seconds", 4.0),
                     )
@@ -196,8 +198,10 @@ class F1Handler(SimpleHTTPRequestHandler):
                         payload.get("player_team"),
                         payload.get("opponent_ai_difficulty", "adaptive"),
                     )
+                from V274.v117_existing_driver_defaults_v274 import apply_v91_existing_driver_defaults_v274
+                normalized_payload = apply_v91_existing_driver_defaults_v274(payload)
                 plans, preparation = prepare_season_plans_v119(
-                    payload, opponent_tyre_strategy_provider=tyre_provider
+                    normalized_payload, opponent_tyre_strategy_provider=tyre_provider
                 )
                 result = {
                     "status": "validated_not_started",
@@ -277,8 +281,10 @@ class F1Handler(SimpleHTTPRequestHandler):
                     payload.get("player_tyre_strategies_by_gp"),
                 )
             elif path == "/api/new-game/validate-dynamic-season-inputs":
+                from V274.v117_existing_driver_defaults_v274 import apply_v91_existing_driver_defaults_v274
+                normalized_payload = apply_v91_existing_driver_defaults_v274(payload)
                 from V128.f1_dynamic_season_bridge_v128 import prepare_dynamic_season_inputs_v128
-                prepared = prepare_dynamic_season_inputs_v128(payload)
+                prepared = prepare_dynamic_season_inputs_v128(normalized_payload)
                 result = {
                     "status": "validated_dynamic_policy_binding_required",
                     "ready_for_policy_binding": True,
