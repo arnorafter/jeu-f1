@@ -5863,3 +5863,16 @@ Après la dernière mise à jour V344, GitHub Actions a bien créé les exécuti
 - V294 rain physics regression : run `52956578688` (queued).
 - V295/V296 full-season rain integration : run `52956578698` (queued).
 Aucun résultat vert/rouge n'est encore revendiqué pour ces exécutions. La validation attend leur achèvement.
+
+
+## Relevé de continuation — 31 décembre 2026
+
+**Chantier : météo, pluie et composés intermédiaires/pluie (V343–V344).**
+
+- Vérification des cinq exécutions GitHub Actions précédentes : V343/V344, V342, V86, V294 et V295/V296 étaient encore en file d'attente ; aucun résultat vert ou rouge n'est revendiqué.
+- Audit du module V344 : détection d'un fragment `__all__` dupliqué et isolé en fin de fichier, incompatible avec une exécution Python valide.
+- Correctif publié : suppression du fragment parasite, conservation de l'export `__all__` complet. Commit : [8f5fcb4](https://github.com/arnorafter/jeu-f1/commit/8f5fcb420c766fc9c0028a2fef379516184d6d5d).
+- Aucun coefficient V46 n'est validé ou promu ; les fenêtres V255, les règles de pneus, les résultats historiques et les modules de production restent inchangés.
+- Les incidents et la Safety Car ne sont pas commencés dans ce cycle, conformément à l'ordre demandé.
+
+**Validation à obtenir :** exécution des tests V344 et des régressions dépendantes sur le commit correctif. Tant que les jobs ne sont pas terminés, la correction est publiée mais non certifiée par CI.
