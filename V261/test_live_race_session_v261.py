@@ -63,7 +63,7 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
         )
         captured = {}
 
-        def capture_engine(cars, config, *, event_context_source=None, lap_control_source=None):
+        def capture_engine(cars, config, *, event_context_source=None, lap_control_source=None, incident_effect_source=None):
             captured["safety_car"] = event_context_source(1, (), (), ())
             captured["cars"] = tuple(car.car_id for car in cars)
             return SimpleNamespace(final_standings=[])
@@ -125,7 +125,7 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
         payload["qualifying_order_car_ids"] = list(expected)
         captured = []
 
-        def capture_engine(cars, config, *, event_context_source=None, lap_control_source=None):
+        def capture_engine(cars, config, *, event_context_source=None, lap_control_source=None, incident_effect_source=None):
             captured.append(tuple(car.car_id for car in cars))
             return SimpleNamespace(final_standings=[])
 
@@ -186,7 +186,7 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
             result = prepare_grid_v92(cars, gp)
             prepared.extend(result.cars)
             return result
-        def capture_engine(cars, config, *, event_context_source=None, lap_control_source=None):
+        def capture_engine(cars, config, *, event_context_source=None, lap_control_source=None, incident_effect_source=None):
             received.extend(cars)
             return SimpleNamespace(final_standings=[])
         with patch("V261.live_race_session_v261.prepare_grid_v92", side_effect=capture_grid), \
@@ -227,7 +227,7 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
         def prepare_v257(received):
             calls.append(received)
             return plans, {"version": "V257", "all_18_drivers_have_approved_race_setup_penalty": True}
-        def capture_engine(cars, config, *, event_context_source=None, lap_control_source=None):
+        def capture_engine(cars, config, *, event_context_source=None, lap_control_source=None, incident_effect_source=None):
             return SimpleNamespace(final_standings=[])
         with patch("V257.opponent_ai_season_binding_v257.prepare_opponent_ai_season_v257", side_effect=prepare_v257), \
              patch("V261.live_race_session_v261.simulate_event_driven_race_v101", side_effect=capture_engine):
@@ -357,7 +357,7 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
         )
         captured = []
 
-        def capture_engine(cars, config, *, event_context_source=None, lap_control_source=None):
+        def capture_engine(cars, config, *, event_context_source=None, lap_control_source=None, incident_effect_source=None):
             config.validate(cars)
             captured.append((tuple(cars), config))
             if lap_control_source is not None:
@@ -393,7 +393,7 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
             prepared_cars.extend(prepared.cars)
             return prepared
 
-        def capture_engine(cars, config, *, event_context_source=None, lap_control_source=None):
+        def capture_engine(cars, config, *, event_context_source=None, lap_control_source=None, incident_effect_source=None):
             received.extend(cars)
             return SimpleNamespace(final_standings=[])
 
