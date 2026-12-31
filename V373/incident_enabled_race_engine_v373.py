@@ -27,6 +27,7 @@ from f1_engine_reliability_v41 import (
 )
 from f1_integrated_physics_v41 import simulate_integrated_lap
 from V91.f1_integrated_race_engine_v91 import calculate_circuit_affinity_third_gains_v91
+from V373.incident_policy_v373 import safety_car_compression_adjustment_v373
 
 SLICK_COMPOUNDS = ("Soft", "Medium", "Hard")
 ENGINE_MODES = ("Economy", "Normal", "Performance")
@@ -544,6 +545,48 @@ def simulate_incident_enabled_race_v373(
                     st.stops, old_compound, plan.compound, pit.tyre_change_s,
                     config.pit_lane_loss_s, round(total_loss, 3),
                 ))
+
+        if safety_car_active:
+            compression_cars = [
+                car for car in cars
+                if not states[car.car_id].retired
+                and not states[car.car_id].disqualified
+                and states[car.car_id].lap_completion_times
+            ]
+            if compression_cars:
+                leader_car = min(
+                    compression_cars,
+                    key=lambda car: states[car.car_id].lap_completion_times[-1],
+                )
+                leader_state = states[leader_car.car_id]
+                leader_crossing = leader_state.lap_completion_times[-1]
+                leader_lap_time = leader_state.last_lap_s
+                for car in compression_cars:
+                    if car.car_id == leader_car.car_id:
+                        continue
+                    state = states[car.car_id]
+                    crossing_gap = max(
+                        0.0, state.lap_completion_times[-1] - leader_crossing
+                    )
+                    reduction = safety_car_compression_adjustment_v373(
+                        gap_before_s=gap_before_by_id.get(car.car_id, crossing_gap),
+                        current_crossing_gap_s=crossing_gap,
+                        car_lap_time_s=state.last_lap_s,
+                        leader_lap_time_s=leader_lap_time,
+                    )
+                    if reduction <= 0:
+                        continue
+                    state.last_lap_s = max(leader_lap_time, state.last_lap_s - reduction)
+                    state.elapsed_s -= reduction
+                    state.lap_completion_times[-1] -= reduction
+                    snapshot = state.finish_snapshots[-1]
+                    state.finish_snapshots[-1] = _LapFinishSnapshot(
+                        elapsed_s=snapshot.elapsed_s - reduction,
+                        last_lap_s=max(leader_lap_time, snapshot.last_lap_s - reduction),
+                        tyre=snapshot.tyre, engine=snapshot.engine,
+                        fuel_kg=snapshot.fuel_kg, stops=snapshot.stops,
+                        last_mode=snapshot.last_mode,
+                    )
 
         previous_safety_car_active = safety_car_active
         if lap == target_laps and safety_car_active:
