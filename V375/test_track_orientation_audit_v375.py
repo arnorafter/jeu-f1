@@ -69,7 +69,7 @@ class TrackOrientationAuditTestsV375(unittest.TestCase):
             track.geometry,
             OrientationRecordV375(
                 SOURCE_ORDER_IS_RACE_DIRECTION,
-                "FIA circuit map checked against the source start/finish and lap direction",
+                "Independent direction source and matching source winding",
             ),
             track.track_widths_lr_m,
         )
