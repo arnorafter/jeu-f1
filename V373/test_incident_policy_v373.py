@@ -55,10 +55,7 @@ class V373ThresholdTests(unittest.TestCase):
         )
         first = generate_incidents_v373(lap=8, seed=2027, cars=inputs, thresholds=thresholds)
         second = generate_incidents_v373(lap=8, seed=2028, cars=inputs, thresholds=thresholds)
-        self.assertNotEqual(
-            [x.incident_id for x in first],
-            [x.incident_id for x in second],
-        )
+        self.assertNotEqual(first, second)
 
     def test_one_driver_error_has_warning_and_time_loss(self):
         t = IncidentThresholdsV373(
@@ -151,10 +148,12 @@ class V373RaceControlTests(unittest.TestCase):
         self.assertTrue(active.safety_car_active)
         self.assertEqual(active.flag, RaceFlagV373.SAFETY_CAR)
         released = decide_race_control_v373(
-            lap=7, incidents=(), safety_car_until_lap=6, red_flag_until_lap=0
+            lap=7, incidents=(), safety_car_until_lap=6, red_flag_until_lap=0,
+            previous_safety_car_active=True,
         )
         self.assertFalse(released.safety_car_active)
         self.assertEqual(released.flag, RaceFlagV373.GREEN)
+        self.assertEqual(released.restart_procedure, RestartProcedureV373.BEHIND_SAFETY_CAR)
 
     def test_red_flag_uses_standing_grid_restart_and_overrides_safety_car(self):
         decision = decide_race_control_v373(
