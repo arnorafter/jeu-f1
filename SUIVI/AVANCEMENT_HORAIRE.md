@@ -6259,3 +6259,5 @@ La prochaine priorité fonctionnelle retenue est la chaîne incidents / Safety C
 - Cette cohérence de longueur globale ne résout pas la faible densité locale : maximum 427,28 m. Le P95 nearest-rank correct est 241,52 m ; la première note V363 indiquait 213,71 m avec une autre convention d'index. Correction explicitement documentée en V364, sans réécriture de l'historique.
 - Ajout du module V364, six tests, rapport et workflow CI. Aucun tracé, largeur, chrono, coefficient, physique ou règle sportive modifié.
 - Avancement global maintenu à **87 %**.
+
+- CI V364 première exécution run 52987343308 : cinq tests sur six verts ; le test nearest-rank a échoué parce que le fixture était une ligne ouverte et que le segment de fermeture (100 m) était correctement ajouté. Fixture corrigé pour refléter explicitement cette règle ; correctif commit `e4b44a20eeeeb2f6c8da9d83e67d2d0a699b5aee`. Nouvelle CI run 52987444517 en attente au relevé ; ne pas annoncer V364 verte avant son résultat.
