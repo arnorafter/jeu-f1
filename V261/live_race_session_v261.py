@@ -533,14 +533,7 @@ def start_live_race_v261(payload: Mapping[str, Any], gp: str, player_driver: str
                     session.race_time_adjustments.get(car_id, 0.0) + state.pending_time_penalty_s
                 )
                 state = replace(state, pending_time_penalty_s=0.0)
-            if (state.pending_drive_through or state.pending_stop_go) and car_id in pit_car_ids:
-                service_loss = (
-                    (20.0 if state.pending_drive_through else 0.0)
-                    + (10.0 if state.pending_stop_go else 0.0)
-                )
-                session.race_time_adjustments[car_id] = session.race_time_adjustments.get(car_id, 0.0) + service_loss
-                state = advance_penalty_v373(state, green_lap=False, pit_stop_served=True)
-            elif (state.pending_drive_through or state.pending_stop_go) and green_lap and state.remaining_green_laps <= 1:
+            if (state.pending_drive_through or state.pending_stop_go) and green_lap and state.remaining_green_laps <= 1:
                 # The AI executes the required drive-through / stop-go on the
                 # third green lap at the latest, even if no tyre stop is planned.
                 service_loss = (
@@ -548,6 +541,12 @@ def start_live_race_v261(payload: Mapping[str, Any], gp: str, player_driver: str
                     + (10.0 if state.pending_stop_go else 0.0)
                 )
                 session.pending_penalty_service_by_lap.setdefault(lap, {})[car_id] = service_loss
+                session.pending_flash_events.append({
+                    "event_id": f"PENALTY-SERVED-{lap}-{car_id}", "kind": "PENALTY",
+                    "message": f"Pénalité purgée — {driver_names.get(car_id, car_id)} : passage en voie des stands.",
+                    "requires_decision": False,
+                    "facts": {"car_id": car_id, "service_loss_s": service_loss},
+                })
                 state = advance_penalty_v373(state, green_lap=False, pit_stop_served=True)
             else:
                 state = advance_penalty_v373(state, green_lap=green_lap)
