@@ -5972,3 +5972,19 @@ Aucun résultat vert/rouge n'est encore revendiqué pour ces exécutions. La val
 
 - Comparaison actualisée après les livraisons V348/V349 : branche de travail **132 commits en avance**, **0 en retard** sur main.
 - Le run V349 [52958729876](https://github.com/arnorafter/jeu-f1/actions/runs/52958729876) est en cours ; au dernier contrôle, installation des dépendances en cours. Les tests V349 et les contrôles précédents restent à attendre dans ce run.
+
+
+## Vérification détaillée — V198 — 31 décembre 2026
+
+- Analyse de l'artefact V198 et récupération des données sources V190/V192. Les 12 désaccords sont 12 comparaisons réparties sur 12 événements ; tous ont un snapshot de classement à l'horodatage exact de l'événement.
+- Les échantillons GPS des deux pilotes ont le même horodatage dans chaque comparaison : aucun décalage entre les deux flux GPS. Le décalage du GPS par rapport au classement varie de 24 à 161 ms, car V198 sélectionne le point enregistré le plus proche sans interpolation.
+- Quatre cas prioritaires ont un écart longitudinal GPS supérieur à la somme des distances de projection au tracé : Australie 44/14, Espagne 55/44, Pays-Bas 16/11, Mexique 14/30. Cette somme est un repère de prudence, pas une borne statistique formelle.
+- Abu Dhabi contient deux événements réciproques de la même paire, séparés de 47 ms ; ils sont traités comme un seul épisode potentiel.
+- **Verdict : cause des 12 contradictions non établie individuellement.** Aucun correctif moteur, classement ou règle sportive n'est appliqué. Un audit temporel avec interpolation entre échantillons GPS encadrants et contrôle de stabilité géométrique est nécessaire avant clôture.
+- Rapport détaillé : [V198 — vérification des 12 désaccords](EXECUTIONS/V198-VERIFICATION-12-DESACCORDS-2026-12-31.md) — commit [634e204](https://github.com/arnorafter/jeu-f1/commit/634e20464414e818c666c797f28d29f7389dee7d).
+
+## Validation météo — V349 — 31 décembre 2026
+
+- Workflow [52958729876](https://github.com/arnorafter/jeu-f1/actions/runs/52958729876) terminé avec succès : V343 6/6, V344 15/15, V346 6/6, V347 5/5, V348 5/5, V349 5/5, V342 3/3 — **45 tests réussis**.
+- V349 valide la matrice de sensibilité drainage bas/référence/haut sur 18 GP et quatre profils, aux distances de référence V272. Les entrées de drainage restent hypothétiques ; V46 reste exploratoire.
+- La chaîne de scénarios météo V343–V349 est maintenant verte sur ce workflow. Cela valide les calculs et les garde-fous de recherche, pas encore les coefficients météo comme règles de production.
