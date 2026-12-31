@@ -6363,3 +6363,14 @@ La prochaine priorité fonctionnelle retenue est la chaîne incidents / Safety C
 - Variante Bassa : trois ways OSM détachés, 168,87 m ; la photographie d'archive de l'été 1973 et le point géoréférencé confirment le site historique. L'appariement exact de la géométrie complète n'est pas certifié. La Nuova Variante Bassa de 2009 reste distincte. La variante historique reste hors de la boucle GP active.
 - **Audit géométrique Imola clos avec limites explicites.** Aucune modification V361, règle sportive, chronométrie, largeur, coefficient ou physique. Avancement global maintenu à 87 %, sans delta artificiel. Aucune dépense ni activation de facturation.
 - Relevé détaillé : `SUIVI/EXECUTIONS/V370-2026-12-31.md`.
+
+
+## Relevé horaire — 31 décembre 2026 — V371 contrat d'espace en virage
+
+- Base de référence : `main` à `9b76083d44c821dcfd2dfcd0484b6ebe25be3a47` ; travail isolé sur `feature/v371-corner-space-contract`.
+- Contrat ciblé ajouté à partir de la décision utilisateur : lorsqu'un attaquant intérieur est déjà significativement engagé avant le point de corde, le pilote extérieur doit laisser un espace de course utilisable ; cette obligation ne vaut pas cession de position et les deux pilotes peuvent continuer côte à côte.
+- V371 ne calcule pas encore le seuil géométrique de « significativement engagé » et ne décide pas de la responsabilité d'un contact. Ces points restent explicitement hors du contrat pour éviter d'inventer une règle non validée.
+- Module `V371/corner_space_contract_v371.py`, cinq tests `V371/test_corner_space_contract_v371.py`, workflow `.github/workflows/v371-corner-space-contract.yml` et relevé détaillé ajoutés.
+- Validation locale non revendiquée, le connecteur ne fournissant pas de worktree. Attendre la CI GitHub Actions avant toute fusion ; ne pas fusionner automatiquement.
+- Aucun barème de pénalités, seuil numérique, règle de Safety Car, chrono, coefficient, physique, pneu ou donnée historique modifié. Avancement global maintenu à 87 %.
+- Aucune dépense, activation de facturation ou ajout de moyen de paiement.
