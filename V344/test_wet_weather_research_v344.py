@@ -123,5 +123,17 @@ class WetWeatherResearchV344Tests(unittest.TestCase):
             )
 
 
+    def test_extremely_large_numeric_inputs_are_rejected_cleanly(self):
+        with self.assertRaises(WetWeatherResearchErrorV344):
+            WeatherLapV344(10 ** 10000, 20).validate()
+        with self.assertRaises(WetWeatherResearchErrorV344):
+            assess_compounds_v344(10 ** 10000, 20)
+        with self.assertRaises(WetWeatherResearchErrorV344):
+            simulate_wet_weather_scenario_v344(
+                "Belgique", seed=1, race_laps=1,
+                rain_intensity_by_lap={1: 10 ** 10000},
+            )
+
+
 if __name__ == "__main__":
     unittest.main()
