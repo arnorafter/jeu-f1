@@ -25,7 +25,10 @@ def classify_variante_bassa_v369(audit: dict[str, Any]) -> dict[str, Any]:
     detached = [c for c in components if EXPECTED_WAYS.issubset(set(map(int, c["way_ids"])))]
     if len(detached) != 1:
         raise ValueError("The three Variante Bassa ways do not form exactly one connected component")
-    main = max(components, key=lambda c: c["way_count"])
+    other_components = [c for c in components if c is not detached[0]]
+    if not other_components:
+        raise ValueError("No separate main GP loop component exists")
+    main = max(other_components, key=lambda c: c["way_count"])
     if set(map(int, detached[0]["way_ids"])) & set(map(int, main["way_ids"])):
         raise ValueError("Variante Bassa component overlaps the main GP loop")
     rows = []
