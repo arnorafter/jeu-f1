@@ -5623,3 +5623,14 @@ Aucune pondération globale n'est requise ni appliquée dans les contributions e
 - Commits confirmés : code 72b0e710bcb925fb1c021f95351357ec57fcea4f ; tests d5b1b53558c578b996220079dd56ae51137ad2e1. Les workflows de confirmation doivent encore s'exécuter sur ces nouveaux commits ; aucun test local n'a été exécuté faute de worktree.
 - Aucun référentiel V272, nombre de tours, longueur, distance, chrono, coefficient, réglage, stratégie, matrice d'affinités ou règle sportive modifié. Q1/Q2 uniquement ; aucun Q3. Aucun merge, déploiement, paiement, activation de facturation ou moyen de paiement ajouté.
 - Prochaine action : vérifier les workflows V86/V295/V296/V294 sur la tête V333 et examiner leurs logs avant toute nouvelle modification.
+
+
+## Relevé horaire — V336 — 31 décembre 2026, 10h00 Europe/Paris
+
+- **Cumul global conservé : 81 %** ; **delta : +0 point**. La correction débloque la préparation de V332 mais la simulation complète des 18 GP et sa validation CI ne sont pas encore confirmées.
+- **Défaut identifié par preuve CI :** le run V86 `52930900581` a échoué sur les deux tests V332 (708 réussis, 2 échoués, 1 ignoré, 87 sous-tests réussis). Le payload V332 passait une liste d'arrêts vide à V117 ; la validation V94 rejetait alors la stratégie avant l'injection ultérieure de V287.
+- **Correction publiée :** le payload V332 reçoit désormais les composés de départ et les arrêts décidés par V287 pour les 18 pilotes de chaque GP avant la validation V117/V94. Test de couverture ajouté ; l'assertion accepte le nombre d'arrêts V287 variable (un ou deux par pilote).
+- **Commits :** code `29c0c954605ea12ccae9b6665109c819ce863c18`, test `b16361823900ce21099d8c43cf135914c4cf6656`, ajustement test `c442d1d6ca22d56cfc3ad4bfcba4749062930063`.
+- **CI post-correctif :** runs V86 en attente/en cours au dernier relevé ; aucun résultat vert revendiqué. Aucun test local, faute de worktree disponible.
+- **Règles et paramètres préservés :** politique V287, validation V284/V94, allocations pneus, chronométrie V318, affinités et coefficients inchangés. Aucun Q3.
+- Détail : [SUIVI/EXECUTIONS/V336-2026-12-31.md](https://github.com/arnorafter/jeu-f1/blob/feature/v332-full-season-integrated-simulation/SUIVI/EXECUTIONS/V336-2026-12-31.md).
