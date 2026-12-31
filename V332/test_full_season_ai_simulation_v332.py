@@ -1,10 +1,32 @@
 import unittest
 
 from V114.f1_new_game_setup_v114 import OFFICIAL_GPS
-from V332.full_season_ai_simulation_v332 import prepare_full_season_ai_plans_v332
+from V117.f1_season_plan_builder_v117 import build_season_plans_v117
+from V332.full_season_ai_simulation_v332 import (
+    _build_base_payload_v332, prepare_full_season_ai_plans_v332,
+)
 
 
 class FullSeasonAISimulationV332Tests(unittest.TestCase):
+    def test_base_payload_supplies_v287_strategy_before_v117_validation(self):
+        plans = build_season_plans_v117(_build_base_payload_v332())
+        self.assertEqual(len(plans), 18)
+        for plan in plans:
+            self.assertEqual(len(plan.config.pit_plans), 18)
+            self.assertEqual(
+                len({car.profile.driver for car in plan.cars}),
+                18,
+            )
+            self.assertTrue(all(
+                any(stop.car_id == car.car_id for stop in plan.config.pit_plans)
+                and any(
+                    stop.car_id == car.car_id
+                    and stop.compound != car.starting_compound
+                    for stop in plan.config.pit_plans
+                )
+                for car in plan.cars
+            ))
+
     def test_prepares_all_18_rounds_with_324_setup_and_tyre_decisions(self):
         plans, report = prepare_full_season_ai_plans_v332()
         self.assertEqual(len(plans), 18)
