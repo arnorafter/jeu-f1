@@ -60,7 +60,7 @@ class V103SafetyCarSeasonTests(unittest.TestCase):
             cars, gp_plan("Abu Dhabi", cars, True).config,
             "Abu Dhabi", SafetyCarPlanV98(2, 3, True, 4, 5),
         )
-        self.assertEqual(len(result.classified.classification), 18)
+        self.assertEqual(len(result.classified.classification), 18)\n        self.assertEqual(result.driver_chronometry_report["calibration_version"], "V318")\n        self.assertEqual(result.driver_chronometry_report["driver_count"], 18)
         self.assertEqual(tuple(x.points for x in result.classified.classification[:6]),
                          (10.0, 6.0, 4.0, 3.0, 2.0, 1.0))
         self.assertEqual([x.lap for x in result.transitions], [2, 3, 4, 5])
