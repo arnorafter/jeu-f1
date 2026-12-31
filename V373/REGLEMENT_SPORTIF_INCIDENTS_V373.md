@@ -45,7 +45,7 @@ Les intensités météo, trafic, usure et risque moteur sont bornés dans [0 ; 1
 | Collision | 10 à 25 s | +0,75 s/tour pendant 4 tours | 12 % ; carambolage rare : 1,5 % des collisions, deux abandons |
 | Défaillance mécanique | 12 à 30 s | +0,80 s/tour pendant 4 tours | 18 % × facteur de risque |
 
-Les effets sont appliqués dans la boucle physique V373 : perte de temps sur le tour courant, dommage sur les tours suivants, retrait effectif des voitures abandonnées et disqualifiées des tours suivants, classement final DNF/DSQ. Les voitures retirées ne continuent pas à participer à la simulation.
+Les effets sont appliqués dans la boucle physique V373 : perte de temps sur le tour courant, dommage sur les tours suivants, retrait effectif des voitures abandonnées et disqualifiées des tours suivants, classement final DNF/DSQ. Les voitures retirées ne continuent pas à participer à la simulation. Les dommages persistants peuvent être réparés au prochain passage aux stands ; aucune réparation n'est effectuée en piste. Sans passage aux stands, le dommage dure pendant le nombre de tours indiqué.
 
 ## 3. Détection des luttes et responsabilité
 
