@@ -1,9 +1,9 @@
 name: V318 frozen driver chronometry
 on:
   push:
-    branches: [feature/v318-frozen-driver-chronometry]
+    branches: [main, feature/v318-frozen-driver-chronometry]
   pull_request:
-    branches: [feature/v329-v118-race-distance-contract-guard]
+    branches: [main, feature/v329-v118-race-distance-contract-guard]
 jobs:
   frozen-chronometry-tests:
     runs-on: ubuntu-latest
