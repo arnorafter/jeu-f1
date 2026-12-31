@@ -359,7 +359,7 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
             )
         self.assertEqual(state["status"], "completed")
 
-    def test_driver_chronometry_is_explicit_opt_in_and_visible_in_race_snapshot(self):
+    def test_frozen_driver_chronometry_is_always_on_and_visible_in_race_snapshot(self):
         driver = load_driver_profiles_v116()[0].driver
         payload = synthetic_complete_input()
         default_start = start_live_race_v261(payload, "Abu Dhabi", driver, tick_seconds=0.1)
