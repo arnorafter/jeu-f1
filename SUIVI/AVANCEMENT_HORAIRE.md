@@ -6340,3 +6340,13 @@ La prochaine priorité fonctionnelle retenue est la chaîne incidents / Safety C
 - Décision : conserver comme géométrie alternative, sans insertion dans V361 ni dans le tour GP courant. La datation historique précise reste à établir par superposition géoréférencée de plans datés.
 - Avancement global maintenu à **87 %** : cette qualification et son garde-fou ne justifient pas de recalculer le cumul de pilotage.
 - Aucun paramètre sportif, chrono, largeur, coefficient ou élément de physique modifié. Aucune dépense ni activation de facturation.
+
+
+## Relevé horaire — 31 décembre 2026 — V370 clôture géométrique Imola
+
+- V369 a été fusionnée dans `main` via PR #215 après vérification des jobs V369, V294, V318 et V295/V296 : tous les quatre sont `success` sur le commit testé `4a51a607428dd603feaec71033d38955eb50b8d8`. Commit de fusion : `fad1fe89f2085e04f4efd2feba87bbf659c6e528`.
+- V370 ajoute une consolidation additive : le segment V361 de 427,28 m est localisé après Acque Minerali vers Variante Alta ; la boucle OSM donne une corde correspondante de 402,663 m, extrémités à 3,21 m et 0,57 m, écarts de cap 0,594° et 4,816°. Conclusion : ligne droite ou courbe douce fortement soutenue, courbure intérieure non certifiée ; aucune interpolation.
+- Nouvelle preuve historique : fiche de la photo d'archive de l'été 1973 décrivant la Variante Bassa comme la dernière chicane avant la ligne départ-arrivée, en cours d'achèvement ; source citée : Autosprint, 3–10 septembre 1973. Le point géoréférencé de la catégorie Wikimedia tombe dans l'emprise de la composante OSM de 168,87 m. Cela confirme le site historique, sans certifier un appariement exact point par point.
+- La Nuova Variante Bassa de 2009 reste une intervention distincte. Les trois ways OSM sont conservés hors de la boucle GP active.
+- Branche V370 : `feature/v370-imola-geometry-closure`. Tests et CI en cours au moment de ce relevé initial ; voir `SUIVI/EXECUTIONS/V370-2026-12-31.md` pour l'append-only de validation.
+- Avancement global maintenu à **87 %**, sans delta artificiel. V361, règles, chronos, largeurs, coefficients et physique inchangés. Aucune dépense.
