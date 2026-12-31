@@ -1,6 +1,7 @@
 import unittest
 from unittest.mock import patch
 
+from V114.f1_new_game_setup_v114 import OFFICIAL_GPS
 from V118.f1_new_game_readiness_v118 import (
     SETUP_PARAMETERS_V118, build_new_game_readiness_v118,
 )
@@ -31,11 +32,54 @@ class V118NewGameReadinessTests(unittest.TestCase):
     def test_missing_and_partial_inputs_are_explicit(self):
         report = build_new_game_readiness_v118()
         self.assertEqual(set(report["missing_categories"]),
-                         {"base_pace", "race_distance", "fuel", "incident_policy"})
+                         {"driver_pace", "incident_policy"})
+        checks = {item["key"]: item for item in report["checks"]}
+        self.assertEqual(checks["base_pace"]["status"], "available")
+        self.assertEqual(checks["driver_pace"]["status"], "missing")
+        self.assertEqual(report["base_chrono_count"], 18)
         self.assertIn("circuit_geometry", report["partial_categories"])
         self.assertIn("settings", report["partial_categories"])
         self.assertIn("tyre_strategy", report["partial_categories"])
         self.assertIn("weather_safety_car", report["partial_categories"])
+
+    def test_race_distance_and_tactical_fuel_are_now_integrated(self):
+        report = build_new_game_readiness_v118()
+        checks = {item["key"]: item for item in report["checks"]}
+        self.assertEqual(checks["race_distance"]["status"], "available")
+        self.assertIn("V272", checks["race_distance"]["source"])
+        self.assertEqual(checks["fuel"]["status"], "available")
+        self.assertIn("V282", checks["fuel"]["source"])
+        self.assertFalse(report["ready_for_simulation"])
+
+    def test_rejects_reordered_or_malformed_v272_race_distance_references(self):
+        valid = {
+            "gp": "Abu Dhabi", "race_laps": 58, "race_distance_km": 306.183,
+            "circuit_length_km": 5.281, "source_url": "https://example.test/gp",
+        }
+        reordered = [dict(valid, gp=gp) for gp in reversed(OFFICIAL_GPS)]
+        with patch("V118.f1_new_game_readiness_v118.get_official_race_distance_v272",
+                   side_effect=reordered):
+            with self.assertRaisesRegex(ValueError, "official Grand Prix order"):
+                build_new_game_readiness_v118()
+
+        for field, value in (("race_distance_km", float("nan")),
+                             ("circuit_length_km", True),
+                             ("source_url", "http://example.test/gp"),
+                             ("source_url", "https://"),
+                             ("source_url", "https:///gp"),
+                             ("source_url", "https://example.test:bad/gp"),
+                             ("source_url", "https://example.test:99999/gp"),
+                             ("source_url", "https://[::1/gp"),
+                             ("source_url", "https://user:pass@example.test/gp"),
+                             ("race_laps", True)):
+            rows = [dict(valid, gp=gp) for gp in OFFICIAL_GPS]
+            rows[0][field] = value
+            with self.subTest(field=field, value=value), patch(
+                "V118.f1_new_game_readiness_v118.get_official_race_distance_v272",
+                side_effect=rows,
+            ):
+                with self.assertRaisesRegex(ValueError, "V272 race-distance reference"):
+                    build_new_game_readiness_v118()
 
     def test_never_returns_synthetic_defaults_for_engine_inputs(self):
         serialized = str(build_new_game_readiness_v118())

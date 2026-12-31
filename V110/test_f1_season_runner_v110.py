@@ -22,6 +22,23 @@ class V110ApplicationSeasonFlowTests(unittest.TestCase):
         self.assertEqual(len(payload["rounds"][0]["classification"]), 18)
         self.assertEqual(payload["safety_car_summary"]["rounds_with_safety_car"], 1)
 
+    def test_publishes_season_after_observed_result_adjuster_runs_between_rounds(self):
+        cars = official_cars()
+        rounds = (gp_plan("Abu Dhabi", cars, True), gp_plan("Monza", cars, False))
+        observations = []
+
+        def adjust(plan, completed):
+            observations.append((plan.gp, len(completed)))
+            return plan
+
+        with tempfile.TemporaryDirectory() as folder:
+            target = Path(folder) / "season.json"
+            result = run_and_publish_season_v110(
+                rounds, target, plan_adjuster=adjust
+            )
+        self.assertEqual(observations, [("Abu Dhabi", 0), ("Monza", 1)])
+        self.assertEqual(result.season.championship.completed_grands_prix, 2)
+
     def test_invalid_season_does_not_publish_or_replace_dashboard(self):
         cars = official_cars()
         rounds = (gp_plan("Monza", cars, False), gp_plan("Monza", cars, False))

@@ -11,7 +11,7 @@ V264 expose les champs exacts attendus par le générateur de saison V117, pilot
 
 ## Politique
 
-Aucune valeur de démonstration ou valeur neutre non approuvée n'est injectée. La graine technique est automatiquement assignable. Pour chaque pilote, les champs crew_skill (70) et pace_variation_s (0,0 s) réutilisent également les valeurs par défaut déjà présentes dans V91 ; V274 ne les applique que si les champs sont absents. Les chronos, carburants, pneus de départ, distances, météo, pertes de voie des stands et stratégies restent soumis à leurs sources ou décisions validées.
+Aucune valeur de démonstration ou valeur neutre non approuvée n'est injectée. La graine technique est la seule entrée de manche déclarée automatiquement assignable. Les chronos, carburants, pneus de départ, compétences de stand, variations de rythme, distances, météo, pertes de voie des stands et stratégies restent soumis à leurs sources ou décisions validées.
 
 ## API et interface
 
@@ -39,3 +39,72 @@ Le référentiel V115 fournit une longueur géométrique pour chacun des 18 circ
 ### Valeurs géométriques affichées — intégration V115
 
 Le manifeste joint maintenant à chaque GP la longueur du tour provenant du profil V115 validé. L'écran Nouvelle partie affiche cette valeur en km et précise qu'elle ne constitue pas une distance de course. Les autres champs restent sans valeur lorsqu'aucune source approuvée ne les fournit. Le raccordement ne modifie pas le payload V117 et ne débloque pas la simulation.
+
+## V274 — Safety Car facultative en l'absence de déploiement
+
+Le contrat V117 accepte explicitement `safety_car: null` lorsqu'aucun incident ne déclenche la Safety Car. V264 ne doit donc pas compter ces 18 valeurs nulles possibles comme des données obligatoires manquantes. Le manifeste les classe désormais `optional_no_deployment`, sans fournir d'horaire ni d'incident fictif. Lorsqu'un déploiement existe, les tours restent soumis à une politique dynamique validée. Le total passe de 198 à 180 occurrences réellement non résolues. Cette correction ne rend pas la saison prête à simuler.
+
+
+## V275 — réutilisation des valeurs par défaut déjà définies par V91
+
+Les 18 niveaux d'équipe des stands et les 18 variations de rythme ne sont plus comptés comme données manquantes lorsque l'entrée ne les fournit pas : V91 définit déjà `crew_skill=70` et `pace_variation_s=0.0` dans le dataclass `RaceCarV91`. V117 réutilise ces valeurs existantes uniquement en cas d'omission ; une valeur explicitement fournie garde la priorité. Le manifeste les classe `engine_default`, avec provenance et valeur visibles. Réduction supplémentaire de 36 occurrences : 144 restent non résolues. Les autres paramètres bloquants restent inchangés.
+
+
+## Raccordement V272 — nombres de tours sourcés pour les 18 circuits
+
+Le champ `race_laps` est désormais alimenté par V272 : nombre de tours de la dernière édition réelle de F1 disputée sur chaque tracé, avec année, distance officielle publiée et URL de source conservées dans le manifeste. Hockenheim (2019, 67 tours) et Nürburgring (2020, 60 tours) restent distincts. V117 reprend ce nombre uniquement lorsque `race_laps` est absent ; une valeur explicitement fournie continue d'être validée. La longueur géométrique V115 n'est jamais utilisée pour inventer un nombre de tours. Le manifeste passe de 144 à 126 occurrences non résolues. Le carburant reste bloquant : il n'est pas calculé dans cette livraison.
+
+
+## V282 — calcul carburant de course par pilote
+
+V119 calcule maintenant les charges initiales manquantes avant de lancer V110. Le calcul utilise les tours sourcés V272, la consommation V40 en mode Performance, la note `tactics` du profil V51 et la réserve validée de deux tours. La formule est appliquée au chargement initial et, dans V91, au carburant effectivement brûlé à chaque tour par chaque voiture. Une charge fournie explicitement est préservée ; le marqueur de construction de 0,1 kg n'existe que dans une copie mémoire privée et est remplacé avant simulation.
+
+Le manifeste classe ces champs `launcher_calculation` et le total passe de 126 à 108 occurrences non résolues. Les autres blocages ne sont pas levés.
+
+
+## Addendum V275 — chrono neutre par Grand Prix
+
+Le chrono neutre `base_lap_time_s` est désormais un champ de manche, disponible pour chacun des 18 GP via V132/V275. Il ne s'agit pas d'un chrono individuel pilote : V92 applique ensuite le gain moteur/châssis V120 une seule fois. Les attributs pilotes restent gérés par le moteur existant ; aucun coefficient note→secondes n'est ajouté. Le manifeste ne compte plus ce champ parmi les occurrences non résolues : **90 restantes**.
+
+
+## Inventaire pneus du week-end — raccordement V94
+
+Le manifeste expose pour chacun des 18 pilotes l'inventaire validé V94 : 6 trains slicks, dont 2 réservés aux essais (4 au maximum en course), 3 intermédiaires et 3 pluie. Cette donnée décrit le stock disponible, pas une stratégie d'arrêt. V91 reste limité à la physique slick sèche ; les stocks intermédiaires/pluie ne sont pas déclarés utilisables en course tant que leur physique n'est pas intégrée. Le total des champs bloquants V264 reste inchangé.
+
+
+## V285 — saisie et validation des stratégies pneus du joueur
+
+L'écran V113 permet maintenant de saisir, pour les 18 GP et les trois pilotes de l'écurie dirigée, le composé slick de départ et les arrêts explicites (tour + composé). Le brouillon local conserve les fiches incomplètes ; seules les 54 fiches complètes sont transmises à `POST /api/new-game/validate-tyre-strategies`.
+
+V285 contrôle les 54 stratégies à partir du roster V114 et des tours de course sourcés V272, en réutilisant les règles sportives V284/V94 : deux composés slicks au minimum, quatre trains slicks maximum en course, tours d'arrêt uniques et avant le dernier tour. La vérification ne lance aucune simulation.
+
+Le statut du champ `pit_plans` reste bloquant dans le manifeste : les 15 pilotes des cinq écuries IA n'ont pas encore de fournisseur de stratégie de course, et les entrées météo / perte de voie des stands restent séparément non résolues. Le total de 90 occurrences non résolues est donc conservé sans fausse réduction.
+
+
+## V287/V286 — résolution des stratégies pneus dans le manifeste — 28 décembre 2026
+
+Les deux catégories précédemment comptées comme manquantes sont maintenant raccordées au parcours de lancement :
+- **18 occurrences `starting_compound`** : les 3 pilotes de l'écurie joueur saisissent explicitement leurs choix pour chacun des 18 GP (54 décisions, V285) ; les 15 pilotes adverses reçoivent une décision déterministe V287, fondée sur les attributs publics V53, les tours sourcés V272 et une graine technique (270 décisions).
+- **18 occurrences `pit_plans`** : V286 lie les 324 décisions aux 18 plans de course, crée les objets PitPlanV91 et revalide le stock et les règles avec V284/V94.
+
+Le statut n'est pas présenté comme une valeur fixe disponible : le lancement exige toujours les 54 choix explicites du joueur. Les 36 occurrences sont reclassées comme entrées conditionnelles alimentées par le joueur et le fournisseur IA ; elles ne sont plus des dépendances de données absentes.
+
+Le manifeste V264 passe donc de **90 à 54 occurrences réellement non résolues**. Les 54 restantes correspondent exactement à 18 températures d'air, 18 températures de piste et 18 pertes de temps dans la voie des stands. Aucune température météo, aucun coefficient de perte pit lane et aucune valeur physique ne sont inventés. Le compteur ne sera réduit davantage qu'après raccordement d'une source météo de course et d'une calibration pit lane approuvée.
+
+Tests ajoutés pour vérifier les deux statuts de stratégie, les 36 occurrences résolues et le maintien des 54 blocages externes. La simulation reste non démarrée dans le manifeste.
+
+
+## V317 — raccordement des températures au générateur météo V292/V293
+
+Les 36 températures d'air et de piste (18 GP × 2 champs) ne sont plus classées comme données sans source : V292 produit une timeline météo de jeu déterministe par circuit et graine V273, et V293 remplit les champs manquants du contrat V117 à partir du premier tour. Les températures explicitement fournies restent prioritaires. Le mode de V293 est sec uniquement et ne prétend pas intégrer la physique pluie ; le parcours pluvieux reste séparé dans V295/V296 avec intensité explicite. Le compteur V264 passe donc de 54 à **18 occurrences non résolues**, toutes correspondant au temps perdu dans la voie des stands. Aucune valeur pit lane n'est ajoutée.
+
+Test : `test_air_and_track_temperatures_are_generated_by_v292_v293_not_fabricated_constants`.
+
+
+## V320 — calibration des 18 pertes de voie des stands
+
+V320 fournit une valeur de jeu propre à chacun des 18 GP. Les valeurs sont exprimées en secondes et excluent la composante d'immobilisation pour changement des pneus, car V91 ajoute déjà `tyre_change_s` séparément dans le total d'arrêt. La base utilise les références publiques de pit loss par circuit ; Hockenheim 2019 et Nürburgring 2020 utilisent les temps de transit de leurs GP de référence. Une référence nominale de 2,5 s d'immobilisation est retirée des temps totaux publiés afin d'éviter le double comptage avec le changement de pneus calculé par l'équipe. Les sources et la méthode sont conservées dans chaque fiche V320.
+
+V117 utilise automatiquement la valeur V320 lorsque `pit_lane_loss_s` est absent du payload. Une valeur explicitement fournie reste prioritaire. Le manifeste V264 classe désormais les 18 champs en `launcher_calculation` : **0 occurrence non résolue pour ce contrat d'entrée**. Cela ne signifie pas que toutes les autres conditions de préparation de saison sont satisfaites.
+
+Tests : `python -m pytest -q V320/test_pit_lane_loss_calibration_v320.py V264/test_f1_v117_input_manifest_v264.py`.

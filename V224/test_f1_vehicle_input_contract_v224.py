@@ -51,6 +51,22 @@ class VehicleInputContractV224Tests(unittest.TestCase):
             self.assertEqual(car["motion_readiness"],
                              "NOT_READY_MISSING_PHYSICAL_CALIBRATION")
 
+    def test_missing_v161_motion_data_does_not_block_v91_lap_based_season(self):
+        self.assertEqual(
+            self.contract["lap_based_season_status"],
+            "READY_V91_V92_V103_STATIC_PATH",
+        )
+        self.assertFalse(self.contract["time_step_motion_required_for_lap_based_season"])
+        for car in self.cars:
+            self.assertEqual(
+                car["lap_based_season_eligibility"],
+                "STATIC_V120_REFERENCE_READY",
+            )
+            self.assertEqual(
+                car["motion_readiness"],
+                "NOT_READY_MISSING_PHYSICAL_CALIBRATION",
+            )
+
     def test_provenance_and_governance_are_explicit(self):
         self.assertEqual(self.contract["provenance"], PROVENANCE)
         self.assertEqual(self.contract["team_count"], 6)

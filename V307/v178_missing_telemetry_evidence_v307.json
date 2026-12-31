@@ -1,0 +1,53 @@
+{
+  "version": "V307",
+  "upstream_source": "V178/seven_circuit_event_validation_v178.json",
+  "upstream_sha": "b6dbc3ecef39e4413497e9008e19267c5a6899c5",
+  "missing_game_gps": {
+    "Mexico": {
+      "source_group": "Mexico, China, Zandvoort, Australia",
+      "status": "raw_car_data_missing",
+      "reason": "The available archive does not contain qualifying car_data for these circuits; no values are imputed."
+    },
+    "Brazil": {
+      "source_group": "Brazil",
+      "status": "excluded_session_mismatch",
+      "reason": "Raw car_data/location available in the archive are from the sprint session, not qualifying."
+    },
+    "Australia": {
+      "source_group": "Mexico, China, Zandvoort, Australia",
+      "status": "raw_car_data_missing",
+      "reason": "The available archive does not contain qualifying car_data for these circuits; no values are imputed."
+    },
+    "Hockenheim": {
+      "source_group": "Hockenheim, Nürburgring",
+      "status": "no_continuous_telemetry",
+      "reason": "No qualifying GPS/car_data stream available in the current source set."
+    },
+    "Nürburgring": {
+      "source_group": "Hockenheim, Nürburgring",
+      "status": "no_continuous_telemetry",
+      "reason": "No qualifying GPS/car_data stream available in the current source set."
+    },
+    "Zandvoort": {
+      "source_group": "Mexico, China, Zandvoort, Australia",
+      "status": "raw_car_data_missing",
+      "reason": "The available archive does not contain qualifying car_data for these circuits; no values are imputed."
+    },
+    "Chine": {
+      "source_group": "Mexico, China, Zandvoort, Australia",
+      "status": "raw_car_data_missing",
+      "reason": "The available archive does not contain qualifying car_data for these circuits; no values are imputed."
+    }
+  },
+  "non_missing_v174_but_excluded_from_v178_validation": [
+    {"circuit":"Abu Dhabi","status":"excluded_alignment","alignment_rmse_m":81.959},
+    {"circuit":"Imola","status":"excluded_alignment","alignment_rmse_m":88.67},
+    {"circuit":"Spain/Barcelona","status":"excluded_alignment","alignment_rmse_m":10.972},
+    {"circuit":"Austin-labelled archive folder","status":"excluded_wrong_meeting","reason":"Session metadata identifies Miami, not COTA."}
+  ],
+  "validated_v178_circuits": ["Bahrain","Silverstone","Spa","Canada","Japan","Monza","Austria"],
+  "validated_v178_laps": 42,
+  "game_driver_scores_used": false,
+  "imputation_applied": false,
+  "seconds_calculated": false
+}

@@ -11,9 +11,15 @@ from threading import Event, RLock, Thread
 from typing import Any, Mapping
 from uuid import uuid4
 
+from V92.f1_vehicle_potential_v92 import prepare_grid_v92
 from f1_event_driven_race_engine_v101 import (
     ENGINE_MODES, SLICK_COMPOUNDS, simulate_event_driven_race_v101,
 )
+from V298.live_race_weather_v298 import observe_live_weather_v298, prepare_live_weather_v298
+from V314.driver_chronometry_live_bridge_v314 import apply_driver_chronometry_to_grid_v314
+from V315.live_rain_config_v315 import prepare_live_rain_config_v315
+from V316.pilot_circuit_affinity_v316 import apply_circuit_affinity_to_grid_v316
+from V187.f1_starting_grid_v187 import build_starting_grid_v187
 from V258.live_grand_prix_interaction_v258 import (
     RaceSignalV258, answer_engineer_question_v258, select_next_flash_v258,
 )
@@ -53,6 +59,9 @@ class _Session:
     player_car_id: str
     race_laps: int
     tick_seconds: float
+    weather_report: Mapping[str, Any]
+    driver_chronometry: Mapping[str, Any] = field(default_factory=dict)
+    circuit_affinity: Mapping[str, Any] = field(default_factory=dict)
     status: str = "starting"
     current_lap: int = 0
     waiting: bool = False
@@ -75,14 +84,37 @@ _ACTIVE_SESSION: str | None = None
 
 def _build_live_state(session: _Session, lap: int, standings, ledger, pits, config) -> dict[str, Any]:
     rows = sorted(standings, key=lambda row: row.position)
+    rain_physics = session.weather_report.get("live_rain_physics", {})
+    rain_physics_active_this_lap = (
+        bool(rain_physics.get("physics_applied"))
+        and lap in rain_physics.get("rain_laps", ())
+    )
     own = next((row for row in rows if row.car_id == session.player_car_id), None)
     if own is None:
-        return {"lap": max(0, lap - 1), "standings": [], "engineer_state": {},
-                "next_flash": None, "waiting_for_player": False}
+        weather = observe_live_weather_v298(session.weather_report, lap)
+        weather = {**weather,
+                   "physics_applied": rain_physics_active_this_lap,
+                   "wet_tyre_physics_enabled": bool(session.weather_report.get("wet_race_enabled"))}
+        return {
+            "lap": max(0, lap - 1), "standings": [], "engineer_state": {
+                "weather_now": dict(weather), "track_condition": weather["condition"],
+                "rain_observed": weather["rainfall"],
+            },
+            "weather": weather,
+            "weather_physics_applied": rain_physics_active_this_lap,
+            "wet_race_enabled": bool(session.weather_report.get("wet_race_enabled")),
+            "future_information_used": False,
+            "hidden_optima_accessed": False, "next_flash": None,
+            "waiting_for_player": False,
+        }
     player_ledger = next((row for row in ledger if row.car_id == session.player_car_id and row.lap == lap - 1), None)
     pit_ids = {event.car_id for event in pits}
     signals: list[RaceSignalV258] = []
     sc_now = any(row.safety_car for row in ledger)
+    weather = observe_live_weather_v298(session.weather_report, lap)
+    weather = {**weather,
+               "physics_applied": rain_physics_active_this_lap,
+               "wet_tyre_physics_enabled": bool(session.weather_report.get("wet_race_enabled"))}
     if sc_now != session.previous_sc_active:
         status = "déployée" if sc_now else "rentrée"
         signals.append(RaceSignalV258(
@@ -121,6 +153,9 @@ def _build_live_state(session: _Session, lap: int, standings, ledger, pits, conf
     } for row in rows if row.car_id != session.player_car_id]
     state: dict[str, Any] = {
         "rivals": rivals,
+        "weather_now": dict(weather),
+        "track_condition": weather["condition"],
+        "rain_observed": weather["rainfall"],
         "positions": {row.driver: row.position for row in rows},
         "gaps": {row.driver: round(row.elapsed_s-own.elapsed_s, 3)
                  for row in rows if row.car_id != session.player_car_id},
@@ -158,7 +193,11 @@ def _build_live_state(session: _Session, lap: int, standings, ledger, pits, conf
             "facts": dict(flash.facts),
         },
         "future_information_used": False, "hidden_optima_accessed": False,
-        "wet_race_enabled": False,
+        "wet_race_enabled": bool(session.weather_report.get("wet_race_enabled")),
+        "weather": weather,
+        "weather_physics_applied": rain_physics_active_this_lap,
+        "driver_chronometry": dict(session.driver_chronometry),
+        "circuit_affinity": dict(session.circuit_affinity),
     }
 
 
@@ -174,18 +213,58 @@ def start_live_race_v261(payload: Mapping[str, Any], gp: str, player_driver: str
         raise ValueError("Choose the player's driver")
     if isinstance(tick_seconds, bool) or not isinstance(tick_seconds, (int, float)) or not 0.1 <= tick_seconds <= 15:
         raise ValueError("Race pacing must be between 0.1 and 15 seconds per lap")
-    if payload.get("opponent_ai_enabled") is True:
+    opponent_ai_summary = None
+    if payload.get("opponent_ai_enabled") is True or "player_setups_by_gp" in payload:
         from V257.opponent_ai_season_binding_v257 import prepare_opponent_ai_season_v257
-        plans, _ = prepare_opponent_ai_season_v257(dict(payload))
+        plans, opponent_ai_summary = prepare_opponent_ai_season_v257(dict(payload))
     else:
         from V117.f1_season_plan_builder_v117 import build_season_plans_v117
         plans = build_season_plans_v117(dict(payload))
     plan = next((item for item in plans if item.gp == gp), None)
     if plan is None:
         raise ValueError("The selected Grand Prix is not in the official calendar")
-    player_car = next((car for car in plan.cars if car.profile.driver == player_driver), None)
+    prepared_grid = prepare_grid_v92(plan.cars, gp)
+    chrono_flag = payload.get("driver_chronometry_enabled", False)
+    if type(chrono_flag) is not bool:
+        raise ValueError("driver_chronometry_enabled must be an explicit boolean")
+    race_cars = tuple(prepared_grid.cars)
+    race_cars, affinity_report = apply_circuit_affinity_to_grid_v316(race_cars, gp)
+    qualifying_order = payload.get("qualifying_order_car_ids")
+    starting_grid_report = {"version": "V187", "applied": False,
+                            "source": "NO_QUALIFYING_ORDER_SUPPLIED"}
+    if qualifying_order is not None:
+        if not isinstance(qualifying_order, (list, tuple)):
+            raise ValueError("qualifying_order_car_ids must be an ordered list of 18 car IDs")
+        expected_car_ids = tuple(car.car_id for car in race_cars)
+        grid = build_starting_grid_v187(qualifying_order, expected_car_ids)
+        cars_by_id = {car.car_id: car for car in race_cars}
+        race_cars = tuple(cars_by_id[slot.car_id] for slot in grid.slots)
+        starting_grid_report = {
+            "version": "V187", "applied": True,
+            "source": "QUALIFYING_CLASSIFICATION",
+            "slots": [{"position": slot.position, "car_id": slot.car_id}
+                      for slot in grid.slots],
+        }
+    chrono_report = {"version": "V314", "applied": False,
+                     "reason": "explicit opt-in not requested",
+                     "diagnostic_exposure_only": True}
+    if chrono_flag:
+        race_cars, chrono_report = apply_driver_chronometry_to_grid_v314(race_cars, gp)
+        chrono_report = {**chrono_report, "applied": True}
+    player_car = next((car for car in race_cars if car.profile.driver == player_driver), None)
     if player_car is None:
         raise ValueError("The selected player driver is not in this race")
+    weather_report = prepare_live_weather_v298(gp, plan.config.race_laps, plan.config.seed)
+    race_config, rain_physics_report = prepare_live_rain_config_v315(
+        plan.config, weather_report,
+        rain_intensity=payload.get("live_rain_intensity"),
+    )
+    weather_report = {
+        **weather_report,
+        "physics_applied": rain_physics_report["physics_applied"],
+        "wet_race_enabled": rain_physics_report["wet_race_enabled"],
+        "live_rain_physics": rain_physics_report,
+    }
     with _SESSIONS_LOCK:
         if _ACTIVE_SESSION is not None:
             active = _SESSIONS.get(_ACTIVE_SESSION)
@@ -193,7 +272,9 @@ def start_live_race_v261(payload: Mapping[str, Any], gp: str, player_driver: str
                 raise RuntimeError("A Grand Prix is already in progress on this server")
         sid = uuid4().hex
         session = _Session(sid, gp, player_driver, player_car.car_id,
-                           plan.config.race_laps, float(tick_seconds))
+                           plan.config.race_laps, float(tick_seconds), weather_report)
+        session.driver_chronometry = chrono_report
+        session.circuit_affinity = affinity_report
         _SESSIONS[sid] = session
         _ACTIVE_SESSION = sid
 
@@ -203,7 +284,7 @@ def start_live_race_v261(payload: Mapping[str, Any], gp: str, player_driver: str
             session.waiting = True
             session.status = "running"
             session.snapshot = _build_live_state(
-                session, lap, previous_standings, previous_ledger, previous_pits, plan.config
+                session, lap, previous_standings, previous_ledger, previous_pits, race_config
             )
             session.snapshot["current_lap"] = lap
             session.snapshot["waiting_for_player"] = True
@@ -224,7 +305,7 @@ def start_live_race_v261(payload: Mapping[str, Any], gp: str, player_driver: str
 
     def run():
         try:
-            result = simulate_event_driven_race_v101(plan.cars, plan.config,
+            result = simulate_event_driven_race_v101(race_cars, race_config,
                                                       lap_control_source=lap_control)
             with session.lock:
                 session.final_classification = [_standing(row) for row in result.final_standings]
@@ -248,6 +329,12 @@ def start_live_race_v261(payload: Mapping[str, Any], gp: str, player_driver: str
     session.thread.start()
     return {"session_id": sid, "gp": gp, "player_driver": player_driver,
             "race_laps": plan.config.race_laps, "status": "starting",
+            "vehicle_potential_applied": True, "vehicle_potential_source": "V92/V120",
+            "driver_chronometry": chrono_report,
+            "circuit_affinity": affinity_report,
+            "opponent_ai": opponent_ai_summary,
+            "starting_grid": starting_grid_report,
+            "live_rain_physics": rain_physics_report,
             "message": "Grand Prix lancé sur le moteur de course réel."}
 
 

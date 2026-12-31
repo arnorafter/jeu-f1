@@ -6,8 +6,8 @@ only which already-validated race engine executes each round.
 """
 from __future__ import annotations
 
-from dataclasses import dataclass
-from typing import Any, Mapping, Sequence
+from dataclasses import dataclass, replace
+from typing import Any, Callable, Mapping, Sequence
 
 from f1_integrated_race_engine_v91 import RaceCarV91, RaceConfigV91
 from f1_integrated_race_v93 import IntegratedRaceV93
@@ -74,8 +74,10 @@ def simulate_classified_safety_car_race_v103(
 
 def run_safety_car_season_v103(
     rounds: Sequence[GrandPrixPlanV103],
+    *,
+    plan_adjuster: Callable[[GrandPrixPlanV103, tuple[ClassifiedRaceV95, ...]], GrandPrixPlanV103] | None = None,
 ) -> SeasonResultV103:
-    """Run each supplied round through V103 and aggregate official V96 titles."""
+    """Run each supplied round; optional adjuster sees only completed prior classifications."""
     plans = tuple(rounds)
     if not plans:
         raise ValueError("V103 requires at least one Grand Prix plan")
@@ -98,13 +100,35 @@ def run_safety_car_season_v103(
         if roster_signature(plan.cars) != reference:
             raise ValueError(f"V103 {plan.gp}: driver/team roster differs from the season roster")
 
-    results = tuple(
-        simulate_classified_safety_car_race_v103(
-            plan.cars, plan.config, plan.gp, plan.safety_car_plan,
-            plan.historical_reference,
+    results = []
+    completed: list[ClassifiedRaceV95] = []
+    for plan in plans:
+        active_plan = plan
+        if plan_adjuster is not None:
+            active_plan = plan_adjuster(plan, tuple(completed))
+            if not isinstance(active_plan, GrandPrixPlanV103):
+                raise ValueError("V103 plan adjuster must return a GrandPrixPlanV103")
+            if active_plan.gp != plan.gp:
+                raise ValueError("V103 plan adjuster cannot change the Grand Prix identity")
+            if roster_signature(active_plan.cars) != reference:
+                raise ValueError("V103 plan adjuster cannot change the official driver/team roster")
+            if (
+                replace(active_plan.config, pit_plans=plan.config.pit_plans) != plan.config
+                or tuple(
+                    replace(new_car, starting_compound=old_car.starting_compound)
+                    for new_car, old_car in zip(active_plan.cars, plan.cars)
+                ) != plan.cars
+                or active_plan.safety_car_plan != plan.safety_car_plan
+                or active_plan.historical_reference != plan.historical_reference
+            ):
+                raise ValueError("V103 plan adjuster may change only starting slicks and pit plans")
+        item = simulate_classified_safety_car_race_v103(
+            active_plan.cars, active_plan.config, active_plan.gp,
+            active_plan.safety_car_plan, active_plan.historical_reference,
         )
-        for plan in plans
-    )
+        results.append(item)
+        completed.append(item.classified)
+    results = tuple(results)
     classified = tuple(item.classified for item in results)
     championship = build_season_championship_v96(
         tuple((plan.gp, race) for plan, race in zip(plans, classified))

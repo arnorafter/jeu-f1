@@ -1,18 +1,18 @@
 # Jeu F1 — tableau de bord
 
-Dernier relevé vérifié : **26 décembre 2026 — V216 à V218 intégrées**  
+Dernier relevé technique : **30 décembre 2026 — V302 readiness / API / CI**  
 Branche : `main`.
 
-**État au 26/12/2026 :** tâche 55 terminée ; tâche 54 toujours partielle mais renforcée par V187/V207–V212/V214–V218. V216 relie la formation physique V91, les états V215, le contrôle V212/V214, le départ V210 et le classement V211/V95. V217 conserve les incidents explicitement observés sans inventer leur fréquence ni leurs conséquences ; V218 les rattache à la course complète sans modifier les pénalités ni le classement. Limites restantes : pas de couplage causal V91/V161 à chaque pas de temps, ni de politique validée pour les incidents de départ. La tâche 56 existante reste gelée jusqu'à la clôture de la tâche 54. Cumul : **76 %** · delta de cet audit : **+0 pt**.
+**État technique au 30/12/2026 :** tâche 55 est documentée comme terminée sur main dans le registre maître ; le chantier readiness V302 reste verrouillé sur le rythme individuel pilote non calibré et l'absence de politique de production incidents/Safety Car. Le chiffre de 76 % ci-dessous est un ancien relevé de pilotage du 26/12, pas un recalcul actuel. Le dernier niveau global communiqué par l'utilisateur est **81 %** ; il est conservé comme référence de pilotage, sans prétendre qu'un nouveau calcul pondéré a été effectué.
 
 ## Avancement global
 
-**76 % réalisés** — delta du cycle actuel : **+0 point** (aucune clôture de tâche complète revendiquée).
+**81 % — référence de pilotage conservée** · delta de cette exécution : **+0 point**. Le 76 % historique ne doit plus être présenté comme le cumul courant : il provenait d'un ancien relevé du 26/12 et n'a pas été recalculé avec le tableau maître.
 
 `🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩░░░░░░`  
 Vert = réalisé (#00D65A) · Bleu = en cours (#008CFF) · Jaune = à faire (#FFE600) · Orange = difficulté (#FF7900) · Rose = critique (#FF35A8).
 
-La progression passe à 76 % après la clôture vérifiée de la tâche 55. Les pourcentages détaillés par bloc restent non chiffrés faute de registre pondéré exhaustif ; aucun autre gain n'est revendiqué.
+Le 76 % mentionné dans les anciens relevés ci-dessous est historique et ne constitue pas le cumul courant. La référence de pilotage reste 81 % ; aucun gain supplémentaire n'est revendiqué sans clôture métier prouvée.
 
 ## Dernière livraison technique
 
@@ -3697,111 +3697,1929 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Progression globale inchangée à **76 %**, delta **+0 pt** : une capacité technique de graine manquante est intégrée, mais les autres entrées V117 bloquent toujours le lancement réel.
 
 
-## Reprise technique — 28 décembre 2026 — 11h02 Europe/Paris
+## Relevé — 28 décembre 2026 — V119 raccord automatique des réglages joueur
 
-- Dépôt réel vérifié : `arnorafter/jeu-f1`, visibilité publique, droits GitHub de lecture/écriture confirmés. Branche de référence : `main`. Tête distante : `b4e3e0d61b21e15f3ce459d62f4f9628f7d4b431` (« Actualiser la continuité après fusion V273 », 28/12/2026 10:17 environ UTC).
-- La tête de `main` contient déjà les répertoires V117, V224, V225, V227 et V273. V117 est donc présent dans le dépôt et son point d'entrée HTTP `POST /api/new-game/validate-engine-inputs` est déjà raccordé dans V111. V273 est également intégré à `main`.
-- État Git distant : aucun changement local n'est exposé par l'API GitHub ; il n'est donc pas possible de certifier un éventuel worktree local. Aucun changement non committé n'est supposé.
-- Audit ciblé : V224 laisse `motion_dynamics=None` et déclare trois entrées physiques manquantes ; V225 consomme la grille officielle V224 mais ne transporte pas la référence véhicule statique dans `RaceCarV91` ; V227 impose sept champs de dynamique explicitement fournis et un opt-in pour le profil de vitesse provisoire V223. Les README V224/V227 présentent encore l'acquisition de valeurs physiques externes comme préalable.
-- Contrôle de gouvernance : ces prérequis sont en conflit avec la décision utilisateur de ne pas conditionner le jeu à l'obtention de mesures physiques externes et de s'appuyer sur les caractéristiques, coefficients et règles déjà validés. Cependant, le présent arbre ne fournit pas encore une table de correspondance approuvée entre ces paramètres gelés et les sept champs de V161. En inventer une modifierait la calibration et violerait la gouvernance.
-- Tests : aucun test n'a été exécuté dans cette session ; le connecteur GitHub permet de lire/écrire le dépôt mais ne fournit pas d'environnement Python local ni d'action de lancement de workflow. Le commit de tête ne rapporte aucun statut CI associé. Aucun résultat de test n'est revendiqué.
-- Livraison de ce cycle : audit et mise à jour append-only du suivi uniquement. Pas de modification moteur, pas de fusion, pas de déploiement. Prochaine tâche prioritaire : établir depuis les versions et tableaux déjà validés la correspondance exacte des sept champs V161 (ou réduire le contrat V227 aux seules données déjà définies), puis coder cette intégration additive avec tests V224/V225/V227 et régression V86. Ne pas demander de données physiques externes et ne pas modifier les règles gelées.
-- Aucun Q3 introduit ; les qualifications restent Q1/Q2. Aucun changement aux 18 circuits, aux 18 pilotes, aux notes, coefficients ou règles sportives.
+- Depuis la tête main `b4e3e0d61b21e15f3ce459d62f4f9628f7d4b431`, création de la branche `fix/v119-auto-bind-player-setups`.
+- Correction : V119 sélectionne désormais le chemin V257 lorsque le payload contient `player_setups_by_gp`, même si l'ancien booléen `opponent_ai_enabled` est absent. Cela évite de laisser les choix du joueur inutilisés. La validation stricte V257 reste inchangée.
+- Test de régression ajouté avec les 18 GP, les trois pilotes de l'écurie du joueur et les huit réglages explicites ; vérifie les cinq écuries adverses et leurs quinze pilotes.
+- Commits : code `3141936d488a2cbb9235db1e90ecd9f24c5ab5ee`, test `1f7ddb7617cbf395a8fab073ee399674b3d9c2b5`. CI V86 déclenchée par la PR à confirmer ; aucun succès n'est revendiqué à ce stade.
+- Avancement global non modifié : correction d'un raccordement backend, sans validation du formulaire complet ni de la saison complète.
 
 
-## Livraison V274 — réutilisation des valeurs par défaut V91 — 28 décembre 2026 — 11h18 Europe/Paris
+## Reprise V119 — 28 décembre 2026 — contrôle fail-closed
 
-- Branche de travail : `feature/v274-v117-existing-driver-defaults`, créée depuis `main` après vérification de la tête distante `20e4bea032460cbec406626485384d8cc1ffd01d`. Branche de référence inchangée : `main`.
-- Modification additive V274 : nouvel adaptateur HTTP qui remplit uniquement les champs absents `crew_skill=70` et `pace_variation_s=0.0`, valeurs par défaut déjà portées par `RaceCarV91` et confirmées dans V225. Les valeurs explicites, même invalides, sont préservées pour validation par V117. L'entrée originale n'est pas mutée.
-- Raccordements réalisés dans V111 : validation des entrées V117, création de session live V261 et lancement V119 passent par l'adaptateur. Aucune valeur de chrono, carburant, météo, nombre de tours, pneu, stratégie ou Safety Car n'est ajoutée.
-- Manifeste V264 : les deux champs passent de `missing_approved_source` à `auto_assignable`, avec la provenance et la valeur affichées. Réduction calculée : 36 occurrences de blocage en moins (18 pilotes × 2 champs), de 198 à 162 ; les 18 graines V273 restent auto-assignables, total 54.
-- Tests ajoutés : 4 tests V274 (défauts, non-mutation, conservation des valeurs explicites, payloads malformés) et assertions V264 mises à jour. Workflow V225 étendu aux suites V274 et V264, avec filtres PR et push.
-- À ce stade, tests non encore exécutés : ils doivent être confirmés par GitHub Actions sur la PR. Aucun résultat CI n'est anticipé ou revendiqué. Aucun déploiement Render, aucune dépense et aucune modification de facturation.
-- Les 18 GP, les 18 pilotes, les coefficients, les règles sportives et les versions historiques sont conservés. Qualifications Q1/Q2 uniquement ; aucun Q3.
+- Relecture effectuée de la continuité, du suivi horaire, de V118, V117, V119 et V257 sur `fix/v119-auto-bind-player-setups`. `main` reste à `b4e3e0d61b21e15f3ce459d62f4f9628f7d4b431` ; comparaison Git : branche V119 en avance de 5 commits, 0 en retard.
+- Audit du formulaire V113 : il ne transmet pas encore `player_setups_by_gp`. Le raccord V119/V257 est donc backend seulement ; le parcours utilisateur complet n'est pas livré. Les plans V117 restent fournis explicitement et les données de test synthétiques ne sont pas des valeurs de production.
+- Ajout ciblé d'un test fail-closed : si la clé `player_setups_by_gp` est présente mais incomplète (`{}`), V119 doit appeler V257, lever `OpponentSeasonBindingError` et ne publier aucun fichier de saison.
+- Commit test : `3846b5f39c218e920a98a07126339293c1b36607`. Test ajouté à `V119/test_f1_season_launcher_v119.py`. Le workflow V86 inclut déjà V119 dans ses filtres et sa commande pytest ; l'exécution CI de ce nouveau commit reste à confirmer.
+- PR #165 reste ouverte en brouillon vers `main`. Aucun merge, déploiement ou lancement réel revendiqué. Règles, notes, coefficients, chronos, 18 GP et qualification Q1/Q2 inchangés ; aucune Q3. Aucun coût engagé.
 
 
-## Correction V274 — assertion historique alignée et contrôle HTTP ajouté — 28 décembre 2026
+## Relevé automatisé — 28 décembre 2026 — garde de payload V119
 
-- Le premier run V86 sur le commit intermédiaire `5a8cd62d8776607ac661739593096ce36a7d777b` a détecté une assertion V111 qui attendait encore 198 occurrences non résolues après la réduction réelle à 162. Le défaut était dans le test de manifeste, pas dans le calcul V264.
-- Correction du test V111 : attente 162 ; ajout d'un test HTTP de bout en bout qui retire les deux champs déjà couverts des 18 pilotes et vérifie que V111/V274 transmet les valeurs V91 existantes à V117 sans démarrer la simulation.
-- Raccordement complémentaire de V274 à la route `/api/new-game/validate-dynamic-season-inputs`, qui appelle elle aussi le constructeur V117 via V128.
-- Les suites ciblées V225/V227/V223/V160, V274 (4 tests) et V264 (5 tests) ont réussi sur le commit `2f7b454cd8fddd93f583913c95b92a38df9e845b` (workflow 52274846753). Les workflows V235/V236 ont également réussi. Le V86 du commit final est en cours ; ne pas fusionner avant sa conclusion.
-
-
-## Relevé horaire — 28 décembre 2026, 11h55 Europe/Paris — V274, préservation des valeurs explicites
-
-- Référence `main` vérifiée à `20e4bea032460cbec406626485384d8cc1ffd01d`. Branche de travail `feature/v274-v117-existing-driver-defaults` comparée directement à `main` : 16 commits en avance, 0 en retard après le présent ajout. Aucun changement local n'est exposé par l'API distante ; l'état d'un éventuel worktree local ne peut pas être certifié.
-- Contrôle du commit précédent `80ba160ea762e3c696b50173dedddcfc31bf2f39` : workflows PR V86, V225, V235 et V236 terminés `success`. Cela valide les suites correspondantes sur ce SHA, pas le nouveau test ajouté ci-dessous.
-- Modification de test publiée : V274 vérifie maintenant que les valeurs explicites fausses mais présentes (`0`, `0.0`, `None`, `False`) ne sont jamais remplacées par les valeurs par défaut V91. Le test vérifie aussi que le résultat est une copie distincte du payload. Commit : `9705fd69cb561305d59b941fed823539f5624bf5`.
-- Les tests ciblés V274 et la régression V86 doivent encore s'exécuter sur ce nouveau SHA ; aucune réussite n'est revendiquée pour ce commit à ce relevé. Aucun test local n'est revendiqué via le connecteur GitHub.
-- V274 conserve les deux valeurs déjà définies par V91 uniquement lorsqu'elles sont absentes : `crew_skill=70` et `pace_variation_s=0.0`. Le manifeste V264 reste à 162 occurrences réellement non résolues ; les autres entrées demeurent bloquantes. Aucune valeur de course non approuvée n'est créée.
-- Aucun changement des règles sportives, notes, coefficients, chronos, pneus, roster ou calendrier. 18 GP conservés, dont Hockenheim et Nürburgring ; qualifications Q1/Q2 uniquement, aucune Q3. PR #172 reste ouverte ; aucun merge, déploiement, paiement ou activation de facturation.
+- Contrôle initial du dépôt : `main` pointe sur `b4e3e0d61b21e15f3ce459d62f4f9628f7d4b431` ; la branche `fix/v119-auto-bind-player-setups` est issue de cette tête, en avance de 9 commits et sans retard avant ce relevé. PR #165 reste ouverte en brouillon.
+- Audit V118/V117/V264 : le lancement complet demeure verrouillé tant que les entrées obligatoires sans source approuvée ne sont pas fournies. Aucune valeur par défaut ni donnée sportive n'est ajoutée.
+- V119 : garde de frontière ajoutée. Les payloads de premier niveau qui ne sont pas des objets JSON sont rejetés par `ValueError` avant inspection de la destination ou lancement du constructeur. Les destinations existantes restent protégées par le contrôle antérieur.
+- Test ajouté pour `None`, liste et chaîne ; chaque cas vérifie qu'aucun fichier de saison n'est créé. Documentation V119 complétée.
+- Commits : code `54639b3ee379daaab3c020fe62b31a72a85a8d3d`, tests `fb41654c04b78c204a71528cb0f155a34a89fada`, documentation `7bc60d5cb52ef5da910dc25d7d5e544a42cb0d8f`.
+- Les workflows GitHub Actions déclenchés par la PR doivent encore valider la tête après ces commits ; aucun résultat vert n'est revendiqué à ce stade. Le connecteur GitHub permet les écritures distantes mais pas l'exécution locale des tests dans ce contexte.
+- Aucun paramètre, coefficient, chrono, classement, calendrier, règle de pneus ou qualification n'est modifié. Aucun merge, déploiement, achat ou activation de facturation.
+- Avancement global : inchangé ; correction de robustesse, pas clôture du parcours Nouvelle partie ni du lancement de championnat.
 
 
-## Relevé horaire — 28 décembre 2026, 12h55 Europe/Paris — validation CI V274
+## V119 — interface de saisie des huit réglages joueur — 28 décembre 2026
 
-- Vérification distante : dépôt public, permissions push/admin disponibles, branche de référence `main` à `20e4bea032460cbec406626485384d8cc1ffd01d`. Branche V274 : 18 commits en avance, 0 en retard. Le connecteur ne donne pas accès à un worktree local ; aucun état local propre/sale n'est affirmé.
-- Le commit de test `9705fd69cb561305d59b941fed823539f5624bf5` a maintenant ses quatre workflows PR terminés avec succès : V86 run 52280343134, V225 run 52280343122, V235 run 52280343155, V236 run 52280343123. Cela valide notamment le test de conservation des valeurs explicites falsey (0, 0.0, None, False) sur ce SHA.
-- La tête documentaire de la branche est `ad52e8525c4b214954ff63799390bd942e57ae00`. Aucun run associé à cette tête n'est retourné par la recherche par SHA ; les quatre succès ci-dessus restent attachés au commit de code `9705fd6`, pas au commit documentaire ultérieur.
-- La PR #172 reste ouverte et non fusionnée. Aucune fusion ni publication de production n'est effectuée.
-- Prochaine priorité technique : auditer les contrats V224/V225/V227 et retrouver, dans les règles et versions déjà validées, une correspondance existante vers V161. L'audit de continuité indique que V227 exige sept champs par pilote et que la table de conversion approuvée n'a pas encore été identifiée. Aucun adaptateur de données physiques ne sera inventé. La réduction du manifeste V264 ne doit se faire que champ par champ avec une provenance explicite.
-- Aucun paramètre sportif, coefficient, chronologie, grille, circuit ou règle de qualification n'est modifié. Q1/Q2 uniquement ; aucun Q3. Aucun déploiement, paiement ou changement de facturation.
-
-
-## Relevé de reprise — 28 décembre 2026, 14h20 (Europe/Paris)
-
-- Dépôt contrôlé : `arnorafter/jeu-f1`, branche de référence `main` ; intégration précédente V274 conservée.
-- Reprise PR #165 / branche `fix/v119-auto-bind-player-setups`. Sa tête initiale contrôlée était `c715b22d62ad35d2a9bae7fe63d92251c0a51553`. Comparaison avec main : branche divergée, 109 commits en avance et 4 en retard ; aucune fusion tentée.
-- Régression GitHub Actions V284 run 52301962937 en échec. Analyse du log : trois modules de tests ne se collectent pas car V91 importe `f1_physics_state_snapshot_v215`, mais le workflow V284 n'expose pas le dossier V215 dans PYTHONPATH.
-- Correction ciblée publiée sur la branche PR : ajout de `V215/**` aux filtres de déclenchement et ajout de `V215` au PYTHONPATH. Commit : `3b2898a60f831627314d917dec42a0a7207f1d89`.
-- Après correction, le workflow associé n'est pas encore apparu dans les runs consultables (push et pull_request : aucun run retourné). Correction publiée, mais test de confirmation non revendiqué.
-- État PR #165 après correction : toujours brouillon, non fusionnable ; branche divergée de main de 111 commits en avance et 4 en retard. Aucun merge effectué.
-- Aucun paramètre sportif, chrono, calendrier, pneus ou qualification modifié. Q1/Q2 uniquement ; aucun Q3. Aucune dépense, facturation ou déploiement.
-- Prochaine action : obtenir un run V284 sur le nouveau commit et vérifier qu'une éventuelle erreur suivante est traitée avant toute intégration. Réconcilier la branche V119 avec main dans une branche propre avant toute proposition de merge.
+- Reprise depuis le dépôt public réel `arnorafter/jeu-f1`. Référence `main` contrôlée au SHA `b4e3e0d61b21e15f3ce459d62f4f9628f7d4b431`. La branche historique `feature/v276-race-fuel-season-launcher` est divergente (268 commits en avance, 29 en retard) et n'a pas été fusionnée.
+- Poursuite sur la branche PR #165 `fix/v119-auto-bind-player-setups`, issue de la tête main sans retard. Le raccord backend V119→V257 y est déjà présent et son contrat strict exige 18 GP × 3 pilotes humains × 8 entiers explicites entre 0 et 100.
+- Modification UI V113 commitée : `a733a95d11059d90fec5569f9efd413c12e3cca7`. Le formulaire propose un éditeur compact par GP et pilote, avec les huit champs numériques, tous vides initialement. Les pilotes sont chargés du roster officiel serveur et les clés GP utilisent les identifiants V114 exacts.
+- Les valeurs partielles sont conservées dans `player_setup_draft`. Le brouillon inclut aussi `player_setups_by_gp`, limité aux fiches complètes. Le compteur affiche le nombre de fiches complètes sur 54 ; aucune donnée par défaut n'est inventée.
+- Test HTTP V111 étendu pour vérifier le panneau, les deux sélecteurs, le compteur, les huit paramètres et les identifiants officiels des circuits. Commits de test successifs : `94edd2080d14bee108041a074ac6d9afa559fe5a`, puis correction de l'assertion dynamique à enregistrer.
+- La sauvegarde ne lance pas de simulation. Le lancement réel reste fail-closed tant que le payload V117 complet et les 54 fiches de réglages ne sont pas valides. Aucun coefficient, optimum, note, chrono, pneu, calendrier ou règle Q1/Q2 n'est modifié ; aucune Q3.
+- Tests locaux non exécutés via le connecteur GitHub. Attendre la conclusion GitHub Actions V86 après les commits de code et de test ; aucun succès n'est revendiqué à ce stade. Aucun merge, déploiement, paiement ou changement de facturation.
+- Progression globale non augmentée : la saisie explicite est désormais présente, mais le parcours Nouvelle partie → payload V117/V119 → saison jouable n'est pas encore validé de bout en bout.
 
 
-## Relevé de reprise — 28 décembre 2026, 14h35 (Europe/Paris) — V284 déclenchement CI
+### Complément de validation UI — 28 décembre 2026
 
-- Analyse du run V284 #52302106848 sur le commit `3b2898a60f831627314d917dec42a0a7207f1d89` : les tests ne passent pas la collecte. Les imports manquants signalés sont `f1_safety_car_control_v87` et `f1_integrated_race_v93`. Le log de ce run expose un ancien PYTHONPATH réduit ; la version actuelle du workflow sur la branche contient désormais les dossiers V87 et V93.
-- Correction complémentaire publiée sur `fix/v119-auto-bind-player-setups` : ajout de `V215/**` au filtre de déclenchement `push`, afin que la modification du chemin de dépendance déclenche aussi la CI en push (il était présent dans le filtre pull_request mais absent du filtre push). Commit : `98c02246fdd2d996cebe93cec8b44d1737df403a`.
-- Aucun run push n'est encore retourné pour ce commit au moment du contrôle ; le test de confirmation reste en attente. Aucun succès V284 n'est revendiqué.
-- La PR #165 reste en brouillon et divergée de main ; aucune fusion n'est tentée. Aucun paramètre sportif, calendrier, circuit, chrono, pneu ou règle de qualification n'a été modifié. Q1/Q2 uniquement ; aucun Q3. Aucune dépense, facturation ou activation de paiement.
-- Étape suivante : obtenir le run CI sur la dernière tête, corriger la prochaine dépendance uniquement à partir du log réel, puis réconcilier la PR sans intégrer ses 117 commits divergents à l'aveugle.
+- Assertion du test V111 ajustée pour reconnaître les identifiants générés dynamiquement des huit champs. Commit : `7521e261a464f9d631a5c9875cf328cadfe3af35`.
+- Contrôle ergonomique complémentaire : l'action « Effacer le brouillon » réinitialise également l'éditeur et les sélecteurs pilote, sans recréer un brouillon vide. Commit : `87bac557e3d503297fc43af7ce2478a478eb9fa5`.
+- GitHub Actions déclenché sur la tête courante : V86 run `52244179289`, V235 run `52244179240`, V236 run `52244179220`. Tous trois sont en cours au relevé ; aucun succès n'est revendiqué.
 
 
-## Validation CI — 28 décembre 2026, 14h38 — V284
+### Complément de contrat V257 — identité équipe — 28 décembre 2026
 
-- La correction de déclenchement CI publiée sur la branche `fix/v119-auto-bind-player-setups` a déclenché le run GitHub Actions V284 #9 : `52305354181`, commit testé `98c02246fdd2d996cebe93cec8b44d1737df403a`.
-- Résultat vérifié : job `tyre-strategy` terminé `success`. L'étape `Validate per-GP tyre decisions and legacy V117 regressions` est elle-même `success` ; la restauration des modules historiques et l'installation des dépendances ont également réussi.
-- Cette réussite valide les trois fichiers de tests ciblés lancés par le workflow : V284 stratégie pneus par GP, V117 constructeur de plan de saison et V94 stratégie pneus. Elle ne constitue pas une validation complète du jeu ni une autorisation de fusion.
-- PR #165 reste en brouillon et non fusionnable. Comparaison avec main après les derniers commits : branche divergée, 118 commits en avance et 6 en retard. Aucun merge effectué ; une réconciliation contrôlée reste nécessaire.
-- Aucun paramètre sportif, coefficient, calendrier, circuit, chrono, pneu ou règle de qualification n'a été changé dans cette intervention. 18 GP préservés, dont Hockenheim et Nürburgring ; Q1/Q2 uniquement, aucun Q3. Aucune dépense, facturation, activation de paiement ou déploiement.
+- Vérification du chemin serveur `/api/new-game/run-season` : V119/V257 attend explicitement `player_team`, tandis que le formulaire historique conservait le champ d'affichage `team`. Le brouillon transmet maintenant les deux noms, avec `player_team: team`, sans changer le schéma historique du champ `team`.
+- Test HTTP V111 complété pour exiger cette transmission. Commits : UI `86a2814d8a8ca5c685859de7fa8d4be19e432131`, test `779e03136f4e39b403aadd668a4659d07fae8dca`.
+- La route `run-season` reste protégée par le readiness V118 et ne démarre pas la simulation tant que les entrées obligatoires V117 manquent. Aucune saison n'a été lancée.
 
 
-## Reprise développement UI pneus — 28 décembre 2026, 14h45 Europe/Paris
+### Garde de cohérence après changement d'écurie — 28 décembre 2026
 
-- Contrôle PR #165 : tête initiale observée `105ab97fd66365d0c1da9c72c1a4710c61cff682`, PR toujours en brouillon. La comparaison à main indique une divergence (126 commits en avance, 7 en retard au dernier relevé) ; aucune fusion n'est tentée.
-- CI V284 run #11 (`52305787393`) : 31 tests de stratégie pneus et régressions V117/V94 réussissent. La sélection complémentaire de tests HTTP échoue sur une assertion de contrat UI : le test compte trois déclarations explicites `const key="f1-manager-new-game-draft-v1"`, alors que le script du nouvel éditeur pneus déclarait la même clé dans une déclaration groupée `const compounds=..., key=...`. Le comportement de stockage partagé était présent, mais la forme attendue par le test n'était pas uniforme.
-- Correction de code publiée dans `V113/new_game.html` : déclaration de la clé de brouillon commune en premier dans le troisième script, sans changement de logique fonctionnelle. Commit : `98d4174934e37befaf990ee875442cdf22b4f142`.
-- Correction de déclenchement CI publiée : les filtres `push` couvrent désormais aussi `V111/**`, `V113/**` et `V285/**`, comme les tests HTTP ciblés. Commit : `680387a3696a8ac35156084d48bca776f6789f0f`.
-- Run de confirmation V284 #12 (`52305944423`) associé à la tête `680387a3696a8ac35156084d48bca776f6789f0f` : en cours au moment de ce relevé ; aucun succès n'est revendiqué.
-- Aucune règle sportive, note, pondération, coefficient, chrono, pneu ou calendrier n'a été modifié. 18 GP préservés dont Hockenheim et Nürburgring ; Q1/Q2 uniquement, aucun Q3. Aucune dépense, facturation ou déploiement.
+- Un changement d'écurie recalcule maintenant immédiatement `player_setups_by_gp` pour les trois pilotes nouvellement sélectionnés, tout en conservant les saisies partielles de l'écurie précédente dans le brouillon. Cela évite d'associer silencieusement les réglages d'une ancienne équipe au nouveau champ `player_team`.
+- Test HTTP V111 : présence de l'écouteur de changement d'écurie qui reconstruit l'affichage et resauvegarde le payload. Commits UI `c67fd42f3a397c7950d44e13bb72d7c651124375`, test `2a0ae6a9faba86ddc607af7056e867ec7f4cb26a`.
+- Régression V86 déclenchée sur le nouveau commit de test ; attendre son résultat avant validation finale.
 
 
-## Rectification de contrat UI et CI — 28 décembre 2026, 14h52 Europe/Paris
+### Vérification exacte du contrat du panneau de réglages — 28 décembre 2026
 
-- La première correction de forme du script V113 a été annulée après lecture du test actualisé : le contrat courant accepte au moins deux occurrences explicites de la clé de brouillon commune. La déclaration d'origine `const compounds=[...], key=...` est donc conservée ; aucune modification fonctionnelle du stockage n'est nécessaire.
-- La PR #165 a reçu des commits concurrents pendant l'intervention ; sa tête observée est devenue `b8e035d21bf448447439670987dfefdb96c386cd`. Le test V111 correspondant exige désormais `html.count(... ) >= 2`, cohérent avec les deux scripts de formulaire et l'éditeur de réglages, tandis que le script pneus partage la même clé dans sa déclaration groupée.
-- Le run V284 #15 (`52306061371`) et le run V86 #1422 (`52306061404`) ont été déclenchés sur la tête courante `b8e035d21bf448447439670987dfefdb96c386cd`. Au moment du relevé, V284 est encore en cours d'exécution ; aucun résultat final n'est revendiqué.
-- La divergence de la PR avec main est passée à 132 commits en avance et 8 en retard au dernier contrôle. Aucun merge ni déploiement n'est tenté.
-- Aucun paramètre sportif ou de simulation n'a été changé. Calendrier 18 GP et qualifications Q1/Q2 préservés, aucune Q3. Aucune dépense ni facturation.
+- V86 run 1327 (commit antérieur `2a0ae6a9faba86ddc607af7056e867ec7f4cb26a`) est terminé avec succès. Ce succès ne couvre pas les tests ajoutés après ce SHA.
+- Contrôle statique comparatif effectué depuis les fichiers GitHub : le tableau de GP du nouvel éditeur correspond exactement aux 18 valeurs `OFFICIAL_GPS` V114 ; les huit paramètres correspondent exactement à `PARAMETER_ORDER` V257 ; les deux scripts utilisent la même clé locale ; `player_team` et la sérialisation des fiches complètes sont présents.
+- Nouveau test HTTP V111 ajouté pour verrouiller ces invariants. Correctifs de portée/regex successifs : commits `7250b9a6712bb0c8788cf286a00625b662f24627`, `f73317adec4d4a4f7acce156dc79f6443569bd1b`, `c7d602b34ba9e8d6b4ffcbd30c6b5af667f911a6`, `1f067c68bab9e1b05d44f8e8772d11c8ba7bb47e`.
+- Aucun run Actions associé aux derniers commits de test n'a été retourné par GitHub au dernier contrôle. Le nouveau test n'est donc pas déclaré exécuté ni réussi. Contrôle statique JS/contrat effectué séparément, sans le présenter comme test d'intégration.
+- PR #165 actualisée avec le périmètre, les résultats et la limite CI. Branche 34 commits en avance sur main, aucun retard au dernier compare avant les deux derniers commits ; PR toujours brouillon, aucun merge ni déploiement.
+- V117/V118 conservent les blocages des entrées course non renseignées (198 instances manifestes). La saisie des réglages ne prétend pas débloquer artificiellement une saison.
 
-## Reprise développement V287 — 28 décembre 2026, 14h56 Europe/Paris
 
-- Vérification du dépôt réel : `main` est la référence ; son dernier commit observé est `a54e2ea8a0ba4c24ec037c5478fa0b5a884fbbfa`. PR #165 reste ouverte, en brouillon et non fusionnable.
-- La tête de PR a évolué pendant cette exécution. Après relecture de V111, V119, V284, V286, V287 et V264, le fournisseur V287 est déjà raccordé dans le serveur V111 pour `validate-engine-inputs` et `run-season`. Il applique une politique sèche déterministe de base, explicitement signalée comme non calibrée par télémétrie ; elle ne lit pas d'optimum caché et n'invente ni météo ni usure.
-- Vérification CI des commits précédents sur la tête `b8e035d21bf448447439670987dfefdb96c386cd` : V284 run [52306061371](https://github.com/arnorafter/jeu-f1/actions/runs/52306061371) **success**, avec 31 tests de stratégie/régression et 4 tests HTTP/UI réussis ; V86 run [52306061404](https://github.com/arnorafter/jeu-f1/actions/runs/52306061404) **success**, régression intégrée, audit GPS V198 et artefact publiés. Ces runs ne couvrent pas les commits ultérieurs de la tête PR.
-- Travail de code ciblé : ajout dans `V111/test_f1_web_service_v111.py` d'un test HTTP de bout en bout qui soumet les 54 stratégies explicites du joueur avec ses 54 réglages, appelle le vrai endpoint `validate-engine-inputs` et vérifie le fournisseur V287 pour les cinq équipes rivales : 90 appels de politique, 270 décisions adverses et 324 décisions totales, sans démarrer la simulation. Test publié sur la branche PR #165, commit `a6c213352b5067d556fe472afd9d995f6aaf3ffa`.
-- Le nom du test a été aligné sur le filtre `-k` du workflow V284 pour qu'il soit sélectionné par la CI dédiée. Aucune exécution GitHub Actions n'est encore retournée pour ce nouveau commit ; le test ajouté n'est donc pas déclaré réussi.
-- Point de cohérence documentaire restant : V264 et V119 README décrivent encore l'absence du fournisseur de production alors que V111 importe V287. Le manifeste conserve 90 champs non résolus ; ce compteur n'a pas été diminué, car les sources météo, perte pit lane et stratégies joueur complètes restent conditionnelles. À clarifier dans une livraison séparée après validation CI, sans réduire artificiellement le compteur.
-- Comparaison à main : PR #165 divergée, 164 commits en avance et 9 en retard au dernier compare ; aucune fusion, aucun rebase et aucun déploiement. Aucun paramètre sportif, coefficient, pondération, note, chrono ou calendrier modifié. Les 18 GP, Hockenheim et Nürburgring, ainsi que Q1/Q2 sans Q3 sont préservés. Aucune dépense, facturation ou activation de paiement.
+### Découplage V224/V161 et contrôle des 18 circuits — 28 décembre 2026
+
+- Vérification du chemin réel V119 → V103 → V92 → V91 : la course standard applique le potentiel statique V120 et fonctionne par tours. V161 est un solveur séparé de mouvement longitudinal intra-tour qui exige un profil de limites de vitesse et trois paramètres physiques par voiture ; il ne fait pas partie du chemin de saison V91/V92/V103.
+- V224 expose maintenant séparément `lap_based_season_status=READY_V91_V92_V103_STATIC_PATH` et `time_step_motion_required_for_lap_based_season=false`, tout en conservant `motion_readiness=NOT_READY_MISSING_PHYSICAL_CALIBRATION` pour V161. Aucun chiffre physique n'a été inventé et aucune dépendance V161 n'a été supprimée de son propre contrat. Commit code `8ba2e4d4040af13f6c82cff263fc5aec8508d0ec`, test `0596f693338b6c004bcd23eb8c9344296a6beda9`, documentation `e207b2e1fdba6ae7a1d5719cfe7483d97bf6a68f`.
+- V229 confirme des réglages de départ et enveloppes de vitesse provisoires de conception pour les 18 GP, sans prétention de télémétrie par voiture. V292 est absent de la branche de travail, de main et de la branche historique V276 après inspection des arbres Git ; aucun code V292 n'a été supposé.
+- V130/V132 contiennent et testent bien les 18 ancres : 16 références 2024 + Hockenheim Q2 2018 + Nürburgring Q2 2020. Addenda de clarification ajoutés aux deux README ; commits `08698dd3487bb641d9668ac0d6d0da9813e28026`, `fc83e1145414953bb9082861347dad4994008b5c`.
+- Les noms trompeurs des tests V130/V132 annonçant 96 cellules ont été corrigés en 108 (18 GP × 6 équipes), sans changer les assertions déjà exactes : commits `fc75cc07175375b6b3ae2235e588fbc46f9a2189` et `1912596c81b9fecabfd9eb11298f36aa3bd3b5ba`.
+- Aucun nouveau workflow GitHub Actions n'a été retourné pour ces derniers commits. Les nouveaux tests V224/V111 et les renommages restent à exécuter sur un runner ; V86 run 1327 ne couvre pas ces modifications. PR #165 mise à jour et toujours en brouillon. Aucun merge, déploiement, facturation ou dépense.
+
+
+### Résultats PR sur la tête courante — 28 décembre 2026
+
+- Sur la tête PR #165 `c36d088c69d7933c6826d1e267a31590dc54c1f6`, GitHub Actions V235 run `52245543389` est terminé `success` (test des recommandations de réglage et de l'écran) et V236 run `52245543278` est terminé `success` (planification essais libres et écran).
+- V225 run `52245543354` a terminé l'installation des dépendances et est encore en cours sur l'étape `Validate official grid bridge` au dernier relevé. Aucun résultat final annoncé.
+- Aucun nouveau run V86 n'est associé au dernier SHA via push ou pull_request au relevé ; le run V86 1327 reste le succès de régression complète antérieur au dernier groupe de modifications.
+- V224, V130 et V132 tests ont été ajoutés/corrigés mais restent à confirmer par un runner sur la tête courante. Aucun succès de test local n'est revendiqué.
+
+
+### Clôture V225 — 28 décembre 2026
+
+- V225 run `52245543354` est terminé `success`. Étapes validées : restauration des dépendances historiques, installation et `Validate official grid bridge`.
+- V235 run `52245543389` et V236 run `52245543278` sont également terminés `success` sur la tête PR contrôlée `c36d088c69d7933c6826d1e267a31590dc54c1f6`.
+- V86 complet n'a pas été relancé sur les derniers changements. Les nouveaux tests V224/V111 et les renommages V130/V132 restent non vérifiés par un run dédié sur le dernier SHA. Ne pas généraliser les trois workflows réussis à l'ensemble des tests.
+
+
+## Vérification automatisée — 28 décembre 2026 — 09h04 Europe/Paris
+
+- Dépôt réel `arnorafter/jeu-f1`, branche de référence `main` au SHA `b4e3e0d61b21e15f3ce459d62f4f9628f7d4b431` ; branche de travail PR #165 `fix/v119-auto-bind-player-setups` au SHA `f71a5da4beac6ed954e25b421337022d92405f8e` avant ce relevé.
+- Comparaison Git directe : branche de travail en avance de 51 commits, en retard de 0 sur `main`. PR #165 ouverte, brouillon, déclarée mergeable ; aucun merge effectué.
+- Huit checks GitHub Actions sur la tête contrôlée : V86 régression, V224 contrat véhicule, V223 adaptateur 18 circuits, V234 mouvement multi-circuit, V225 pont grille/course, V227 session physique, V235 recommandations de réglage et V236 essais libres — tous terminés `success`.
+- Le périmètre V119/V113 contrôlé inclut la saisie explicite des huit réglages par GP et pilote, la conservation des brouillons partiels, la sérialisation des seules fiches complètes, le transfert de `player_team`, l'activation du raccord V257 et les gardes fail-closed. Les 18 GP et les deux ancres allemandes sont conservés.
+- Le succès CI ne vaut pas validation d'un championnat complet : le manifeste V117 comporte encore des entrées obligatoires non résolues. Tâche 54 toujours partielle ; ne pas inventer les entrées absentes et ne pas modifier les règles, notes, chronos ou coefficients gelés.
+- Aucun test local n'est revendiqué ; aucune dépense, facturation, paiement, fusion ou mise en production n'a été effectuée. Les résultats CI et la comparaison ont été consignés dans le commentaire de la PR #165.
+
+
+## V117 — raccordement direct du générateur de graines V273 — 28 décembre 2026 — 09h22 Europe/Paris
+
+- Contrôle du dépôt réel `arnorafter/jeu-f1` : `main` reste sur `b4e3e0d61b21e15f3ce459d62f4f9628f7d4b431`. Reprise sur la branche PR #165 `fix/v119-auto-bind-player-setups`, sans retard sur `main` ; PR toujours ouverte en brouillon.
+- Audit : V264 et son endpoint `GET /api/new-game/input-manifest` sont déjà intégrés à `main`. V273 et `POST /api/new-game/seeds` sont également intégrés. En revanche, le constructeur V117 exigeait encore une graine explicite pour chacun des 18 GP : le générateur annoncé comme source de ces graines n'était pas appelé par V117.
+- Modification V117 : ajout du raccord direct à `generate_season_seeds_v273`. Si `season_name` est fourni, les graines manquantes sont générées de façon déterministe pour les GP officiels. Les graines explicitement fournies dans `rounds[].seed` sont conservées exactement. Si une graine manque sans nom de saison, le constructeur échoue avec une instruction explicite ; aucun autre champ n'est rempli.
+- Tests V117 ajoutés : génération reproductible des 18 graines manquantes, conservation d'une graine explicite au milieu des 18 manches, refus d'une graine absente sans `season_name`. L'assertion cible le champ réel `GrandPrixPlanV103.config.seed`.
+- Commits publiés sur la branche : code `a14a23cf2b59f3836f534069737a0c36f6a3e035`, tests `8ad490541ac1b0643b581947099c404d20dfa03a` puis correction d'accès au champ `64e454e2a55040f09ccf09eb60c38f19a7cf7f87`, documentation V117 `126d3be68d8581a483373ed627a5c02311b6886c`.
+- GitHub Actions déclenchés sur la tête documentaire `126d3be68d8581a483373ed627a5c02311b6886c` : V86 run `52256233699` queued, V224 run `52256233673` queued, V223 run `52256233714` queued, V225 run `52256233722` queued, V234 run `52256233725` queued, V235 run `52256233729` queued, V236 run `52256233756` queued, V227 run `52256233701` in progress. Push V86 run `52256226580` in progress. Aucun succès de ces runs n'est revendiqué à ce relevé.
+- Aucun test local n'a été exécuté via le connecteur GitHub. Aucun merge, déploiement, lancement de saison ou dépense n'est revendiqué. Règles sportives, coefficients, chronos, pneus, calendrier 18 GP et qualifications Q1/Q2 inchangés ; aucune Q3.
+- Le raccord V273 ne réduit que les 18 entrées techniques de graine ; les autres entrées V117 non résolues restent bloquantes. Progression globale non augmentée avant validation CI et intégration des autres sources approuvées.
+
+
+
+## V119 — test de bout en bout des graines V273 — 28 décembre 2026
+
+- Reprise et contrôle du dépôt réel : `main` à `b4e3e0d61b21e15f3ce459d62f4f9628f7d4b431`; PR #165 sur `fix/v119-auto-bind-player-setups`, tête antérieure `b275d13f6f4f822fda3d880ee9bf14207e3430cf`, branche en avance de 59 commits et sans retard sur main. PR ouverte, brouillon, mergeable.
+- Vérification des huit workflows déclenchés sur la tête précédente `b275d13` : V86, V223, V224, V225, V227, V234, V235 et V236 sont tous terminés `success`. Cette validation couvre la livraison V117/V273 précédente, pas le nouveau test V119 ci-dessous.
+- Tâche réalisée : ajout du test d'intégration `test_launches_all_18_rounds_with_v273_generated_seeds` dans `V119/test_f1_season_launcher_v119.py`. Il supprime les 18 graines du payload, fournit `season_name`, appelle le vrai `launch_season_v119` puis vérifie la publication des 18 GP et des classements de 18 pilotes. Le test utilise le vrai chemin V119 → V117 → V273 → V103/V110 ; aucun mock de simulation.
+- Documentation V119 complétée dans `V119/README_V119.md` pour préciser la génération des graines, la préservation des graines explicites et le maintien des autres contrôles fail-closed.
+- Commits publiés : test `353d901805581433ebd83e2f2cb3e8052b49c8e1`, documentation `b16a9a0b6077c8a64ba4457f6e0e6dc2bd901a9a`.
+- Workflow V86 inclut explicitement le test V119, V117 et V273, avec les chemins d'import correspondants. CI sur la nouvelle tête à vérifier ; aucun résultat vert du nouveau test n'est revendiqué à ce relevé.
+- Aucun test local n'a été exécuté via le connecteur GitHub. Pas de modification des règles, coefficients, pneus, chronos, roster, circuits ou qualifications. Aucune Q3, aucun merge, aucun déploiement, aucune dépense.
+- Les autres champs V117 non alimentés restent bloquants ; le test valide uniquement le raccord des graines, pas l'état prêt à simuler d'une saison réelle.
+
+
+## Vérification automatisée — 28 décembre 2026 — garde API V111
+
+- Contrôle initial du dépôt réel : `main` = `b4e3e0d61b21e15f3ce459d62f4f9628f7d4b431` ; branche PR #165 `fix/v119-auto-bind-player-setups` = `fd02703c7cc7f4840b77447aaab1297b6f75b7bb`, 63 commits d'avance et 0 en retard selon l'état relevé ; PR ouverte, brouillon, mergeable.
+- Les huit workflows de la tête initiale `fd02703` sont terminés `success` : V86, V223, V224, V225, V227, V234, V235 et V236. Cela valide les changements présents avant cette exécution, pas la modification ci-dessous.
+- Chantier réalisé : `POST /api/new-game/run-season` rejette maintenant un JSON de premier niveau qui n'est pas un objet avant de calculer la readiness globale. Les valeurs `null`, tableau et chaîne produisent HTTP 400 `invalid_new_game_input` ; elles ne déclenchent ni contrôle de disponibilité ni publication de saison.
+- Test HTTP V111 ajouté : vérifie les trois formes malformées, le statut 400, l'absence d'appel au calcul de readiness et l'absence de fichier de saison. Documentation V111 mise à jour.
+- Commits confirmés : code `1fca31ec4936b9b414b7f45719178559f1a0e7ec`, test `974a913d89ad9dfff917aa530c14b65d6359ff5a`, documentation à suivre dans la séquence de commits.
+- Tests locaux non exécutés via le connecteur GitHub. Attendre les workflows GitHub Actions déclenchés sur la nouvelle tête avant de déclarer ce test réussi. Aucun paramètre, coefficient, chrono, pneu, calendrier ou règle de qualification modifié ; aucune Q3. Aucun merge, déploiement, paiement ou activation de facturation.
+- Avancement global inchangé : garde de robustesse API, sans résolution des champs de simulation V117 encore non alimentés.
+
+
+## Relevé horaire — 28 décembre 2026, 10h30 (Europe/Paris) — clarification V224/V225/V227
+
+- État initial contrôlé : `main` = `b4e3e0d61b21e15f3ce459d62f4f9628f7d4b431`; PR #165 ouverte en brouillon, branche `fix/v119-auto-bind-player-setups` à `4167ded8bed237bf3d115fb8110b41b62c6a8835` (68 commits en avance, 0 en retard).
+- V117/V273 : le générateur de graines déterministes est déjà raccordé au constructeur V117 ; les graines explicites sont conservées et les graines absentes sont dérivées du nom de saison. V86 push et PR sont verts sur les commits de cette livraison.
+- Vérification des workflows sur la tête documentaire V117 `126d3be68d8581a483373ed627a5c02311b6886c`: V86, V224, V225, V227, V223, V234, V235 et V236 terminés `success`.
+- Modification ciblée : V227 précise désormais dans son rapport que `production_ready=false` concerne uniquement la session physique optionnelle V161. Le même rapport expose explicitement le chemin saison standard `V117 → V225 → V91/V92/V103`, disponible sans données cinématiques V161.
+- Test V227 renforcé pour verrouiller cette séparation ; test V225 ajouté pour démontrer que la grille officielle V91 reste constructible lorsque le statut de mouvement V161 est `NOT_READY`.
+- Aucun paramètre physique, coefficient, chrono, note, règle sportive, pneu ou calendrier n'est inventé ou modifié. Les données physiques manquantes restent un verrou du seul chemin V161. 18 GP, Hockenheim et Nürburgring conservés ; qualifications Q1/Q2 uniquement, aucune Q3.
+- Tests ciblés des nouveaux changements à confirmer par GitHub Actions après publication. Aucun test local revendiqué via le connecteur. Aucun merge, déploiement, paiement ou activation de facturation.
+
+
+## Relevé horaire — 28 décembre 2026, 10h35 (Europe/Paris) — intégration complète V119/V117/V273/V257
+
+- État initial vérifié : dépôt `arnorafter/jeu-f1`, branche de travail `fix/v119-auto-bind-player-setups` à `ef9d77f5560616679198d631105b6422a6eb9254`. `main` est à `20e4bea032460cbec406626485384d8cc1ffd01d` ; la comparaison PR est en avance de 69 commits et en retard de 2. Les deux commits supplémentaires de `main` n'ont pas été réécrits ni fusionnés dans ce cycle.
+- Le workflow V86 sur `ef9d77f5560616679198d631105b6422a6eb9254` est terminé avec succès (run 52266976475). V224, V225, V227 et V234 sont également verts sur le commit précédent.
+- Modification de code : ajout dans V119 d'un test d'intégration qui omet les 18 graines, laisse V273 les générer depuis `season_name`, fournit les 54 fiches de réglages explicites de l'équipe humaine, laisse V257 construire les choix des cinq équipes rivales, puis lance réellement V119/V110/V103 et vérifie les 18 classements complets.
+- Le test utilise des valeurs de réglage synthétiques explicites uniquement dans sa fixture de test. Aucune valeur n'est ajoutée au moteur ou aux valeurs par défaut de production.
+- V86 inclut déjà `V119/test_f1_season_launcher_v119.py` et les chemins V273/V257 dans son PYTHONPATH : le nouveau test sera donc couvert par le workflow de régression existant.
+- Aucun test local n'est revendiqué via le connecteur. La CI du nouveau commit doit confirmer le résultat.
+- Aucun paramètre sportif, coefficient, chrono, pneu, nombre de tours, calendrier ou qualification modifié ; 18 GP conservés, Q1/Q2 uniquement, aucune Q3. Aucun merge, déploiement, paiement ou facturation.
+- Avancement global inchangé : ce test ferme un trou de couverture d'intégration, mais ne résout pas les sources approuvées encore absentes du manifeste V264 (198 instances).
+
+
+## Relevé horaire — 28 décembre 2026, 10h45 (Europe/Paris) — réduction du manifeste V264 (V274)
+
+- État initial vérifié : branche `fix/v119-auto-bind-player-setups` à `8c58ab228b8a59ad0f8b70dca9c06ea6aba88710`, `main` à `20e4bea032460cbec406626485384d8cc1ffd01d`. Le workflow V86 run `52274611146` sur la tête initiale est terminé `success`.
+- Analyse de contrat : V117 accepte explicitement `safety_car=None` pour une manche sans déploiement. Le manifeste V264 classait pourtant ce champ comme bloquant sur les 18 GP. Ces 18 occurrences n'étaient donc pas des entrées obligatoires manquantes.
+- Correction V274 : le champ devient `optional_no_deployment`, exclu du décompte des entrées non résolues. Une Safety Car effectivement déclenchée reste soumise à une politique dynamique ; aucun incident, tour de déploiement ou horaire fixe n'est inventé.
+- Nouveau total vérifiable : 180 occurrences non résolues au lieu de 198, soit 18 de moins. Tests V264 renforcés pour vérifier le statut facultatif et le nouveau total.
+- Les autres 180 occurrences restent bloquantes : 90 champs pilote (chrono de base, carburant course, pneu de départ, compétence des stands, variation de rythme) et 90 champs GP (nombre de tours, températures, perte voie des stands, stratégie d'arrêts/compounds). Aucun statut n'est abaissé sans source approuvée.
+- Aucun changement des règles sportives, des coefficients, du calendrier de 18 GP, des notes, des chronos de production ou des qualifications Q1/Q2 ; aucune Q3. Pas de merge, pas de déploiement, aucune dépense.
+- Les tests locaux ne sont pas exécutés via le connecteur. La CI du commit V274 doit confirmer la correction avant validation finale.
+
+- Complément CI V274 : le workflow V86 ne surveillait pas encore le dossier V264 et n'exécutait pas son test. Le workflow est maintenant étendu à `V264/**` et lance `V264/test_f1_v117_input_manifest_v264.py`, afin que la correction du compteur soit effectivement contrôlée sur la PR.
+
+
+## Relevé horaire — 28 décembre 2026, 11h59 (Europe/Paris) — V275, réduction à 144
+
+- CI V86 run `52275278631` : 521 tests réussis, 1 échoué, 1 ignoré. L'unique échec était une assertion API V111 restée à 198 après la baisse à 180 ; correction publiée dans `728a0bc19a97792007445d64af4cad47eaf77196`.
+- Audit V91 : `RaceCarV91` définit déjà `crew_skill=70` et `pace_variation_s=0.0` comme valeurs par défaut. V117 reprend désormais ces valeurs exactes uniquement si les champs sont omis ; les entrées explicites restent prioritaires et validées.
+- V264 classe ces deux champs `engine_default`, expose les valeurs et leur provenance, et les exclut des non-résolus. Tests ajoutés à V117/V264/V111 ; le workflow exécute déjà le test V264.
+- Total : 144 occurrences non résolues (54 pilote : chrono, carburant, composé de départ ; 90 GP : nombre de tours, températures, perte voie des stands, plans d'arrêts/compounds). Réduction de 36 supplémentaires, 54 au total depuis 198.
+- Les chronos V130/V129, les médianes météo et distances V123, et les expériences V152/V153 ne sont pas des sources de production approuvées ; aucune donnée historique ou expérimentale n'est promue en paramètre de course.
+- Aucun changement des règles sportives, coefficients, roster, calendrier 18 GP ou Q1/Q2 ; aucune Q3. Pas de merge, pas de déploiement, aucune dépense. CI du nouveau commit en attente.
+
+
+## Relevé horaire — 28 décembre 2026, 12h00 Europe/Paris — V272, 18 nombres de tours sourcés
+
+- Base vérifiée : branche `fix/v119-auto-bind-player-setups` à `a1d32692f534848836f32de2ab64c1054a8602a1`; CI V86 run `52281395617` terminée `success` (régression complète et audit V198 inclus).
+- Référentiel V272 repris de la branche de travail documentée : nombres de tours publiés pour la dernière édition réelle de F1 disputée sur chacun des 18 tracés, avec distance officielle, année et URL conservées. Hockenheim : 2019 / 67 tours ; Nürburgring : 2020 / 60 tours.
+- V117 reprend le nombre de tours V272 seulement si `race_laps` est absent du payload. Une valeur explicitement fournie, y compris invalide, n'est pas remplacée et reste soumise à la validation existante. V264 expose les valeurs et leur provenance ; la longueur géométrique V115 n'est pas utilisée pour calculer les tours.
+- Tests V117/V264/V272/V111 et workflow V86 étendus. Nouveau compteur attendu : 126 occurrences non résolues (18 de moins), à confirmer par la CI du nouveau commit.
+- Le carburant reste bloquant : aucun calcul automatique n'est encore raccordé ici. Les règles de réserve de deux tours et la correction de consommation liée à la note tactique devront être respectées lors de l'intégration carburant. Météo, composé de départ, perte voie des stands et plans d'arrêts restent non résolus.
+- Aucune règle sportive, coefficient, calendrier, chrono de production ou donnée physique par voiture n'est modifié. Q1/Q2 uniquement ; aucune Q3. Pas de merge, pas de déploiement, aucune dépense.
+
+
+### Correctif CI V272 — 28 décembre 2026
+
+- V86 run `52282243851` : 523 tests réussis, 8 échoués, 1 ignoré. Les 8 échecs ont une cause unique : le manifeste V264 appelait `get_official_race_distance_v272` sans importer cette fonction ; la route V111 a été interrompue par la même exception.
+- Correctif : import explicite de la fonction V272 dans V264. Le workflow V86 surveille désormais également les changements du dossier V272 sur push. Le calcul des 18 valeurs et le contrat V117 ne sont pas modifiés.
+- Nouveau run CI requis ; aucun succès n'est revendiqué pour le commit de correction.
+
+
+### Alignement du test Safety Car après V272 — 28 décembre 2026
+
+- V86 run `52282587206` : 530 tests réussis, 1 échoué, 1 ignoré. L'unique échec était une assertion restée à 144 dans le test Safety Car V264 ; le manifeste calcule désormais correctement 126 après l'ajout des 18 nombres de tours V272.
+- Correction du seul attendu obsolète (144 → 126). Aucune logique de production modifiée. Nouveau run CI requis.
+- Documentation : intitulé corrigé pour identifier le raccordement comme V272, sans réutiliser le numéro V276 déjà affecté à un autre chantier dans une branche parallèle.
+
+
+### Déclenchement CI sur V264 — 28 décembre 2026
+
+- Le correctif d'assertion V264 (144 → 126) ne déclenchait pas le workflow sur push, car le filtre `push.paths` ne contenait pas `V264/**`. Le filtre est maintenant ajouté explicitement ; le workflow continue aussi à surveiller `V272/**`.
+- Le commit précédent corrige uniquement le test. Le prochain run doit valider V117/V264/V272 et la régression complète ; aucune réussite n'est revendiquée avant sa conclusion.
+
+
+## Relevé de reprise — 28 décembre 2026 — CI V264/V272 et cadrage carburant
+
+- Vérification réelle au départ : branche `fix/v119-auto-bind-player-setups` à `e116dfb6488ad60a980b865bb56dd4bb141eef52` ; `main` à `20e4bea032460cbec406626485384d8cc1ffd01d`. PR #165 toujours ouverte, en brouillon, non fusionnée.
+- GitHub Actions V86 run [52283002077](https://github.com/arnorafter/jeu-f1/actions/runs/52283002077) terminé `success` sur le commit `e116dfb6488ad60a980b865bb56dd4bb141eef52`. Le filtre de déclenchement sur `V264/**` / `V272/**` et la régression du manifeste sont maintenant validés sur cette tête.
+- V264 reste à **126 occurrences non résolues** : 54 champs pilote (chrono de base, carburant initial, composé de départ) et 72 champs GP (températures air/piste, perte voie des stands, plans d'arrêts/compounds). Aucun champ carburant n'est retiré du compte.
+- Audit carburant : les versions V279/V280 existent sur la branche parallèle `feature/v276-race-fuel-season-launcher`, pas sur la branche de cette PR. V279 calcule `(tours + 2) × consommation théorique Performance` et V280 remplace un placeholder de construction avant simulation ; ces versions ne sont donc pas encore intégrées au lancement de la branche courante.
+- Point de sécurité identifié avant intégration : la règle tactique validée (1 % de variation de consommation par point d'écart à 75) doit agir à la fois sur le calcul de charge initiale et sur le carburant effectivement brûlé à chaque tour. V91 calcule actuellement l'usure carburant via le `PhysicsConfig` commun ; le raccordement par voiture et la source exacte de la note tactique doivent être confirmés dans les dépendances runtime avant modification. Ne pas intégrer V279 tel quel comme si cette règle était déjà appliquée.
+- Aucun test local n'est revendiqué via le connecteur. La CI V86 est verte, mais elle ne valide pas encore un raccord carburant tactique, qui n'est pas livré.
+- Avancement global inchangé : **aucun point ajouté**. Prochaine étape : établir le champ tactique autoritaire et le point d'injection par voiture dans V91, puis implémenter une version additive testée avant de résoudre les 18 carburants V264.
+- 18 GP conservés, dont Hockenheim et Nürburgring ; qualifications Q1/Q2 uniquement, aucune Q3. Aucun merge, rebase, déploiement, paiement ou activation de facturation.
+
+
+## Relevé de travail — 28 décembre 2026 — V282 audit de la note tactique source
+
+- Tête vérifiée avant modification : `2678ba19e709d658208e9897cc2c22e95dfbabac`; branche `fix/v119-auto-bind-player-setups`; `main` reste distincte. PR #165 reste ouverte et en brouillon.
+- Ajout V282 : audit des champs du dataclass `DriverProfileV51` réellement chargé depuis l'archive runtime épinglée, pour les 18 profils officiels V53. L'audit affiche uniquement le schéma, les candidats de champ tactique et les notes associées ; il ne modifie aucune note.
+- Ajout d'un test dédié et raccordement du test au workflow V86 afin d'obtenir la preuve CI du nom exact du champ tactique avant le changement du moteur V91.
+- Aucun multiplicateur carburant n'est encore injecté dans V91 ; aucune entrée V264 n'est retirée. Cette étape évite de coder contre un nom de champ supposé.
+- Aucun paramètre sportif modifié, aucun Q3, aucune fusion, aucun déploiement, aucun paiement ni activation de facturation.
+
+
+
+### V282 — formalisation testée de la règle tactique carburant
+
+- La règle validée est désormais codée dans un helper pur : multiplicateur = `1 + (75 - note_tactique) / 100`. Valeurs vérifiées : 60 → 1,15 ; 75 → 1,00 ; 100 → 0,75.
+- Contrôles de rejet ajoutés pour notes hors plage, booléens, nombres non entiers et consommations de base non positives/non finies.
+- Ce helper ne modifie aucun `PhysicsConfig` et n'est pas encore raccordé à V91/V117 ; le carburant reste non résolu dans V264 jusqu'à l'intégration complète de la charge initiale et du burn réel.
+- CI V86 de l'audit du schéma V51 (commit `952dac01651b535022aaf7ff22a6fc592131607e`) est toujours en cours au moment de ce relevé ; aucun résultat n'est anticipé.
+
+
+## Relevé de livraison — 28 décembre 2026 — V282 carburant tactique intégré et validé
+
+- État réel avant mise à jour documentaire : branche `fix/v119-auto-bind-player-setups` à `fb9b5d90597a6d86b7c9c43439cfc4c43106a561`; PR #165 toujours ouverte et en brouillon, non fusionnée. `main` reste distincte.
+- Audit V51 confirmé par CI : le champ exact est `DriverProfileV51.tactics`, présent dans les 18 profils officiels ; valeurs observées de 64 à 97, aucune note modifiée.
+- V91 applique le facteur `1 + (75 - tactics) / 100` au carburant réel de chaque voiture en transmettant une copie de PhysicsConfig ne changeant que `fuel_burn_kg_per_km`. Le calcul de marge de tours utilise la même configuration par voiture.
+- V282 calcule le carburant initial manquant par pilote et GP avec le burn V40 en Performance, les tours V272 et deux tours de réserve. Les charges explicitement fournies restent inchangées.
+- V119 expose `prepare_season_plans_v119`, qui construit les plans et remplace les marqueurs de construction avant simulation. V111 utilise cette préparation pour l'endpoint de validation ; le test vérifie que le payload sans carburant est validé sans démarrer de course. Le scénario V273/V257 avec cinq équipes rivales teste aussi les 18 charges manquantes.
+- V264 : 108 occurrences non résolues (contre 126 avant le calcul V282). Les 18 carburants sont classés `launcher_calculation`. V118 : distance V272 et carburant V282 disponibles ; readiness global reste fermé par le chrono de base et la politique d'incidents/Safety Car dynamique.
+- CI V86 run [52288045999](https://github.com/arnorafter/jeu-f1/actions/runs/52288045999) sur le commit `32a2e2b157439ac73bc72d3a14fbd6c40e75732c` : **539 passed, 1 skipped, 17 subtests passed**, audit V198 success.
+- CI sur la tête `fb9b5d90597a6d86b7c9c43439cfc4c43106a561` : V86 run [52288543836](https://github.com/arnorafter/jeu-f1/actions/runs/52288543836) success ; V236 run [52288543831](https://github.com/arnorafter/jeu-f1/actions/runs/52288543831) success ; V235 run [52288543812](https://github.com/arnorafter/jeu-f1/actions/runs/52288543812) success. Le V86 sur cette tête confirme également 539 tests réussis, 1 ignoré et 17 sous-tests réussis, plus V198.
+- Aucun paramètre sportif gelé, chrono de base, météo, composé de départ ou plan d'arrêt inventé. 18 GP, Hockenheim et Nürburgring conservés ; Q1/Q2 uniquement, aucune Q3. Pas de merge, rebase, déploiement, paiement ou facturation.
+- Avancement global non recalculé : aucune modification artificielle de pourcentage. Le bloc carburant est réellement raccordé et testé ; les 108 autres occurrences restent à traiter avec sources/règles approuvées.
+
+
+## V275 — raccordement des chronos neutres des 18 GP — 28 décembre 2026
+
+- Branche de travail vérifiée : `fix/v119-auto-bind-player-setups`. Intégration du module V275 depuis la branche séparée #171, sans merge ni rebase de cette PR.
+- V275 lit les 18 chronos neutres V132 dans l'ordre officiel et les valide avant de construire les plans. V117 n'utilise plus le champ `base_lap_time_s` pilote ; il affecte le chrono propre à chaque circuit à chacune des 18 voitures du GP.
+- Le chrono V132 reste neutre. V92 applique ensuite le potentiel moteur/châssis V120 une seule fois. La course interactive V261 passe désormais elle aussi par V92 avant V101, ce qui supprime le contournement de la correction voiture dans ce parcours.
+- Test V275 : couverture des 18 GP, des 18 voitures, de la séparation Hockenheim/Nürburgring, du caractère neutre puis du gain V120 une seule fois, et rejet des grilles/chronos invalides.
+- V117 : test de liaison des 18 chronos et de la couche V92/V120 ; V261 : test d'une course live Hockenheim confirmant le chrono neutre et le gain voiture.
+- V264 déplace le champ chrono du niveau pilote au niveau GP, le classe disponible par V132 et passe de 108 à 90 occurrences non résolues. V118 conserve un blocage de rythme pilote : aucune conversion note pilote→secondes n'est inventée.
+- Qualifications : les références allemandes restent Q2 (Hockenheim 2018, Nürburgring 2020). Aucun Q3, aucun coefficient de performance pilote créé.
+- Aucun test n'est revendiqué avant la fin du workflow V86 sur le commit d'intégration. Pas de merge, rebase, déploiement, paiement ou facturation.
+
+
+### Validation CI V275 — 28 décembre 2026
+
+- Workflow V86 run [52291172075](https://github.com/arnorafter/jeu-f1/actions/runs/52291172075), commit testé `36a6ebc175d8f25babb92f6b2171018c3b41f134) : **546 tests réussis, 1 ignoré, 17 sous-tests réussis** ; étapes de téléchargement et audit GPS V198 également réussies.
+- L'échec précédent sur le commit `d5a16d533bc34f44e4cfeeb8e0ef07acc2f5b022` était un attendu de test V264 resté à 108 après passage réel à 90 ; correction dans `36a6ebc175d8f25babb92f6b2171018c3b41f134`.
+- Tête de branche actuelle au moment du relevé : `4c8018925d1b4b679bd590ffd49d9b1def7ef47d`. Elle ne change que les documentations après le commit testé ; code et tests V275 sont identiques.
+- PR #165 reste ouverte et en brouillon. PR #171 source non fusionnée. Aucun déploiement, rebase, merge ou frais.
+
+
+## V283 — comparaison isolée des 18 réponses pilote — 28 décembre 2026
+
+- Extension reproductible de V153 : 18 simulations distinctes, une par pilote cible, avec la cible en première position de grille et les 17 autres voitures décalées de +10 s par tour. Toutes les autres entrées restent identiques : Australie, voiture de référence V153, 40 kg, Medium puis Hard au tour 5, équipe 70, variation 0 s, graine 20261221.
+- 180 tours pilotes isolés sont mesurés ; les chronos par tour, modes de conduite, usure, delta physique, état moteur et positions sont conservés. Le résultat est comparé au même pilote dans la grille complète V153 pour documenter l'effet des interactions.
+- Cette mesure reste exploratoire et ne crée aucun coefficient note→secondes. Les résultats V40/V41 ne sont pas promus en calibration de production ; aucun coefficient V4, note ou règle sportive n'est modifié.
+- CI V86 [run 52292088865](https://github.com/arnorafter/jeu-f1/actions/runs/52292088865), commit testé `2812415838bb5d17eab901e6ac82197abeb66821` : **549 tests réussis, 1 ignoré, 17 sous-tests réussis** ; audit GPS V198 success.
+- V118 garde le rythme individuel comme catégorie manquante. Prochaine étape de ce sous-chantier : vérifier les sources traçables des quatre notes FP/FM/AP/AM et la reproduction V178, sans forcer une calibration.
+
+
+## Livraison V94 — inventaire complet des pneus par pilote — 28 décembre 2026
+
+- Le contrat de validation V94 expose désormais, pour chacun des 18 pilotes, l'inventaire du week-end : 6 trains slicks (dont 2 réservés aux essais, soit 4 au maximum en course), 3 trains intermédiaires et 3 trains pluie.
+- La validation dry conserve l'obligation d'utiliser au moins deux composés slicks et ne consomme pas artificiellement les trains pluie/intermédiaires.
+- Tests V94 étendus pour vérifier les stocks intermédiaires/pluie sur les 18 allocations et les limites slick existantes.
+- Limite explicite : V91 reste fail-closed sur la pluie ; ce changement ne simule ni l'usure ni la performance des pneus intermédiaires/pluie et ne crée aucun plan d'arrêt.
+- Aucun paramètre sportif gelé modifié. Pas de merge, rebase, déploiement, paiement ou facturation.
+
+
+## Raccordement V264 — inventaire pneus visible dans la nouvelle partie — 28 décembre 2026
+
+- V264 importe maintenant les constantes d'inventaire V94 et expose le stock de pneus pour chacun des 18 pilotes dans le manifeste de nouvelle partie/API.
+- Les champs affichent explicitement 6 slicks, 2 réservés aux essais, 4 disponibles en course, 3 intermédiaires et 3 pluie.
+- Le stock humide est clairement distingué de la disponibilité physique : V91 reste sec uniquement. Aucun plan d'arrêt ni aucune performance pluie n'est généré.
+- Test dédié ajouté sur les 18 profils ; le nombre de blocages de course reste inchangé à 90.
+
+
+## Relevé horaire — 28 décembre 2026, 14h14 (Europe/Paris)
+
+**Chantier livré : V284 — raccordement des stratégies pneus par Grand Prix.** La tête de branche est `7b29d856cbeb99fd3b807eb87e3e8c9e10c419be` sur `fix/v119-auto-bind-player-setups`, PR [#165](https://github.com/arnorafter/jeu-f1/pull/165), toujours ouverte et en brouillon. Aucun merge ni déploiement.
+
+### Travail réellement réalisé
+- V117 accepte désormais un composé de départ distinct pour chaque pilote et chaque GP via `starting_compounds`. Les anciens payloads qui n'utilisent pas ce champ gardent leur comportement antérieur.
+- V284 raccorde les choix explicites des trois pilotes du joueur pour chacun des 18 GP.
+- V284 appelle une politique IA séparée pour chacune des cinq écuries adverses et chacune des 18 manches, soit 90 appels de politique et 270 décisions adverses attendues.
+- Les 18 pilotes sont couverts à chaque manche : 324 décisions de stratégie sur la saison.
+- Chaque décision contient le composé de départ et les arrêts explicites (tour + composé). Validation stricte : composés autorisés, tours entiers avant le dernier tour, pas de doublon, maximum quatre trains slicks en course après les deux réservés aux essais, et au moins deux types slicks par pilote.
+- Les arrêts sont convertis en `pit_plans` V117 ; la validation sportive existante V94 reste l'arbitre final.
+
+### Garde-fous et limites restantes
+- Aucun composé de départ ni tour d'arrêt n'est fabriqué : les trois choix du joueur sont requis et le fournisseur de décisions IA est obligatoire.
+- Le fournisseur IA ne reçoit aucun optimum caché ; il reçoit seulement GP, écurie, ses trois pilotes, tours sourcés V272 et graine technique.
+- V284 ne fabrique pas la météo, la dégradation, la perte de temps de voie des stands, ni une physique pluie/intermédiaire.
+- Le manifeste V264 reste donc à **90 champs bloquants** : les choix de stratégie sont maintenant raccordables, mais la météo, la perte de voie des stands et le fournisseur IA de stratégie doivent encore être intégrés au lanceur et à l'interface. Aucun faux déblocage n'est compté.
+
+### Preuves de tests
+- Workflow dédié [V284 — run 52302475872](https://github.com/arnorafter/jeu-f1/actions/runs/52302475872) : **24 tests réussis**, incluant les tests V284, la régression V117 et V94.
+- Régression historique V86 sur le changement V117 : [run 52301730329](https://github.com/arnorafter/jeu-f1/actions/runs/52301730329), succès.
+- La CI V284 a nécessité l'alignement de son PYTHONPATH sur l'environnement complet déjà validé du workflow V86 ; les échecs initiaux étaient des dépendances de test absentes, pas des régressions fonctionnelles. Le workflow dédié final est maintenant vert.
+
+### Commits de la livraison
+- `e56735b` — V117, composé de départ par GP.
+- `92aaa2b` — module V284.
+- `f06429a` — tests V284.
+- `8a19f41` — workflow CI dédié.
+- `c715b22` — documentation V284.
+- `3c49a97`, `0ea34fa`, `6090e57`, `0697443`, `1d4b2ce`, `7b29d85` — corrections progressives de l'environnement CI, terminées par une exécution verte.
+
+**Prochaine tâche :** fournir la véritable politique de décision pneus des cinq IA à partir des informations de course autorisées, puis raccorder la saisie des choix joueur à l'écran Nouvelle partie et transmettre les stratégies au lanceur V119. Les données météo et la perte de temps de voie des stands restent des entrées séparées à sourcer ; ne pas les remplacer par des valeurs fixes.
+
+
+## Relevé horaire — 28 décembre 2026, 14h36 (Europe/Paris)
+
+**Livraison fonctionnelle : V285 — saisie et validation des stratégies pneus du joueur.** Branche `fix/v119-auto-bind-player-setups`, PR [#165](https://github.com/arnorafter/jeu-f1/pull/165), toujours ouverte et en brouillon. Aucun merge ni déploiement.
+
+### Travail réellement livré
+- V113 comporte un nouvel éditeur de stratégie de course pour les 18 GP et les trois pilotes de l'écurie choisie.
+- Chaque fiche demande explicitement le composé de départ, le nombre d'arrêts (1 à 3), puis le tour et le composé de chaque arrêt. Aucun tour ni composé n'est prérempli.
+- Les brouillons incomplets sont conservés dans le stockage local ; seules les fiches complètes alimentent `player_tyre_strategies_by_gp` et le payload de configuration sauvegardé.
+- Nouvelle API `POST /api/new-game/validate-tyre-strategies` ; V285 valide exactement 54 décisions, à partir du roster officiel V114 et des distances par GP V272.
+- V285 réutilise le validateur public V284/V94 : au moins deux composés slicks, au maximum quatre trains slicks en course après les deux réservés aux essais, tours d'arrêt entiers, uniques et strictement avant le dernier tour.
+- La validation répond `validated_not_started` ; elle ne démarre aucune simulation.
+- V264 documente désormais que les trois pilotes du joueur peuvent saisir et faire vérifier leurs stratégies, tandis que les quinze pilotes adverses attendent encore le fournisseur IA. Le compteur reste à **90 occurrences bloquantes**.
+
+### Preuves CI
+- Workflow dédié [V284/V285 — run 52306061371](https://github.com/arnorafter/jeu-f1/actions/runs/52306061371), commit testé `b8e035d21bf448447439670987dfefdb96c386cd` : **31 tests réussis** (V284/V285/V117/V94) et **4 tests API/UI réussis** (V111).
+- Le workflow a été étendu à V264 et son test de manifeste ; exécution finale [run 52306247397](https://github.com/arnorafter/jeu-f1/actions/runs/52306247397) en attente au moment du relevé. Ne pas attribuer le succès V284/V285 à cette modification documentaire V264 tant que ce run n'est pas terminé.
+- Les premiers runs dédiés ont échoué sur un test de comptage trop strict des clés de brouillon dans le HTML ; l'assertion est maintenant résiliente et le contrôle explicite du nouveau module pneus est conservé.
+
+### Limites non résolues — ne pas masquer
+- Les choix joueur sont saisis, validables et sauvegardés, mais **V119 ne consomme pas encore `player_tyre_strategies_by_gp`**.
+- Aucune politique IA de stratégie d'arrêt n'est encore produite pour les cinq écuries adverses. V284 reste un adaptateur qui exige un fournisseur explicite ; V254 concerne les réglages/essais libres, pas les arrêts pneus.
+- La météo, la dégradation pneus, la perte de temps de voie des stands et la physique intermédiaire/pluie restent séparément non raccordées. Aucun composé ni tour d'arrêt n'est généré automatiquement.
+- Aucun champ V264 n'est reclassé disponible et aucun des 90 blocages n'est artificiellement retiré.
+
+### Prochaine tâche
+Créer la politique IA de course uniquement lorsque ses entrées autorisées et sa règle de décision sont clairement définies ; raccorder ensuite le payload V285 au lanceur V119. Traiter séparément les sources météo et voie des stands. Aucun changement de règle sportive, coefficient, pondération, note ou calibration gelée.
+
+
+### Complément de validation CI — 28 décembre 2026, 14h37 (Europe/Paris)
+
+Le workflow dédié [V284/V285 — run 52306247397](https://github.com/arnorafter/jeu-f1/actions/runs/52306247397) est terminé avec succès sur le commit testé `fe24a4556193f208ad12e984dea793636099e855` :
+- **40 tests réussis** : V284, V285, V117, V94 et manifeste V264.
+- **4 tests API/UI réussis** : endpoint V285, rejets de saisies incomplètes, affichage de l'éditeur et contrat historique de l'éditeur de réglages.
+- Le manifeste V264 conserve bien **90 occurrences non résolues** après la mise à jour descriptive.
+- Le run confirme les changements code et manifeste ; les commits documentaires ultérieurs du tableau de bord/continuité ne modifient pas les fichiers exécutés.
+
+
+## V286 — raccordement des stratégies pneus aux plans préparés V257/V119 — 28 décembre 2026, 14h42
+
+- V286 applique les 18 décisions explicites de chaque GP aux plans V103 déjà préparés par V257. Il préserve les pénalités de réglages V253, la météo, la perte voie des stands, les graines et les autres champs de configuration.
+- Les 54 décisions joueur et 270 décisions adverses sont validées par V284 ; le fournisseur IA est appelé 90 fois (cinq écuries × 18 GP). Les arrêts sont convertis en objets PitPlanV91, puis l'allocation est revalidée par V94.
+- V119 accepte désormais un paramètre d'injection `opponent_tyre_strategy_provider`. Si le payload comprend `player_tyre_strategies_by_gp`, V119 exige le parcours V257 et un fournisseur IA explicite, puis appelle V286.
+- V117 exige un plan slick sec valide pour construire ses plans. V119 n'autorise leur remplacement par les décisions joueur/IA qu'après réception des deux entrées complètes ; V286 refuse toujours par défaut le remplacement non autorisé.
+- Tests V286 : composition de 324 décisions, 90 appels IA, conservation des pénalités de réglages, changement des composés par GP, rejet des décisions manquantes et rejet du remplacement non autorisé.
+- CI dédiée [V284/V285/V286 — run 52307267514](https://github.com/arnorafter/jeu-f1/actions/runs/52307267514), commit testé `e5f047e7987b5bcc5b9f772e8aeb8b47b6f7218f) : **47 tests réussis** (stratégies, V119, V117, V94, V264) et **4 tests API/UI réussis**.
+- **Limite de production :** aucun fournisseur IA pneus n'est encore installé dans le serveur V111. La voie d'injection Python V119 est testée, mais un lancement HTTP avec stratégies pneus reste bloqué explicitement tant que la véritable politique IA n'est pas branchée. V254 reste uniquement l'IA des essais/réglages, pas une politique d'arrêts.
+- V264 conserve **90 occurrences non résolues**. Météo, dégradation, perte voie des stands et physique intermédiaire/pluie restent non raccordées. Aucun tour d'arrêt ni composé IA n'est inventé.
+- Aucun pourcentage global ou par bloc recalculé. Aucun changement de règle sportive, coefficient, pondération, note, calibration ou circuit. Aucun merge ni déploiement.
+
+
+### Complément de régression complète — 28 décembre 2026, 14h44
+
+- GitHub Actions V86 [run 52307267513](https://github.com/arnorafter/jeu-f1/actions/runs/52307267513), commit testé `e5f047e7987b5bcc5b9f772e8aeb8b47b6f7218f) : **553 tests réussis, 1 ignoré et 17 sous-tests réussis**.
+- Le job intégré moteur/Safety Car/V92/V93 a réussi ; les téléchargements des sources V190/V192, l'audit GPS ponctuel V198 et l'upload de son artefact ont également réussi.
+- Cette régression complète confirme que le raccord V119/V286 ne casse pas le socle historique. Elle ne constitue pas une preuve de politique IA pneus en production : le fournisseur V111 reste à brancher.
+
+
+## Reprise V287 — couverture unitaire de la politique IA pneus — 28 décembre 2026, 15h04 Europe/Paris
+
+- Vérification du dépôt : dépôt public `arnorafter/jeu-f1`, référence `main`. La PR #165 reste ouverte, en brouillon et non fusionnable ; sa tête de travail observée après cette intervention est `7b27c4bf4552a642ff6f36a52e263a267e3da7a0`. Aucun rebase, merge ou déploiement.
+- Confirmation du raccordement V111 sur la branche de travail : `POST /api/new-game/validate-engine-inputs` injecte `build_opponent_tyre_strategies_v287` dans V119. Le contrôle porte sur les 18 GP et les 324 choix (54 joueur + 270 IA), sans démarrer la simulation.
+- Les workflows déjà terminés sur le commit `a6c213352b5067d556fe472afd9d995f6aaf3ffa` sont verts : V284 run [52309944824](https://github.com/arnorafter/jeu-f1/actions/runs/52309944824) et V86 run [52309944835](https://github.com/arnorafter/jeu-f1/actions/runs/52309944835). Les jobs et toutes leurs étapes sont en succès. Ils valident le test HTTP V111 ajouté sur ce commit, mais ne valident pas encore le nouveau test unitaire V287.
+- Travail additionnel publié : ajout de `V287/README_V287.md`, qui décrit les entrées autorisées, les heuristiques provisoires, les limites physiques et le raccordement. Commit `7b27c4bf4552a642ff6f36a52e263a267e3da7a0`.
+- Renforcement CI publié dans `.github/workflows/v284-tyre-strategy-binding.yml` : ajout de `V287/**` aux filtres push/PR et exécution de `V287/test_opponent_tyre_strategy_policy_v287.py` avant les tests V284/V285/V286/V117/V94/V264. Commit `4dcf83f08344d4aae746f3ead328a785cfe38b46`.
+- Le test V287 existant couvre les cinq équipes sur les 18 GP, la validation des arrêts par V284, la reproductibilité à graine identique, la variation entre graines, les entrées invalides et les limites déclarées. Le workflow modifié et le README sont bien présents sur la branche. Aucun run GitHub Actions n'a été retourné pour les commits `4dcf83f` et `7b27c4b` au moment de ce relevé : le nouveau test unitaire n'est donc pas déclaré exécuté ni réussi.
+- Limite de production conservée : V287 est une heuristique sèche de comportement IA, pas un modèle d'usure/calibration. Elle n'utilise ni météo, ni dégradation, ni optimum caché, ni perte pit lane. Le manifeste V264 reste à 90 occurrences non résolues ; aucune donnée manquante n'est déclarée disponible par effet de documentation.
+- Aucun coefficient, note, pondération, paramètre physique, règle sportive, chrono, pneu ou calendrier modifié. Les 18 GP dont Hockenheim et Nürburgring restent conservés ; qualifications Q1/Q2 uniquement, aucun Q3. Aucune dépense, facturation ou activation de paiement.
+- Prochaine action : obtenir une exécution CI du workflow mis à jour sur la tête PR, corriger uniquement à partir d'un échec réel, puis clarifier le statut de la validation HTTP V287 versus le lancement effectif de saison V119.
+
+
+## Réduction vérifiée du manifeste V264 — raccord stratégies pneus V285/V286/V287 — 28 décembre 2026
+
+- Relecture du manifeste, de ses tests et du lanceur sur la branche PR #165 avant modification. Le compteur de 90 était composé de 18 champs `starting_compound`, 18 champs `pit_plans`, 18 températures d'air, 18 températures de piste et 18 pertes de voie des stands.
+- Confirmation du parcours réellement présent dans le code : V111 injecte `build_opponent_tyre_strategies_v287` dans V119 pour `validate-engine-inputs` et `run-season` ; V119 appelle V286 lorsque les stratégies joueur sont fournies ; V286 construit les `PitPlanV91` pour les 18 pilotes et les valide par V284/V94. V285 valide les 54 choix explicites joueur et V287 produit les 270 décisions adverses.
+- Modification additive de V264 : `starting_compound` est maintenant classé `player_input_and_ai_policy` et `pit_plans` `launcher_strategy_binding`, avec les sources et la condition de saisie joueur documentées. Ces deux statuts sont comptés séparément comme résolus par raccordement conditionnel, pas comme valeurs par défaut.
+- Le compteur est calculé depuis les statuts du manifeste et passe de **90 à 54** ; le champ additionnel `resolved_strategy_field_instances` expose les **36** occurrences raccordées. Les 54 restantes sont exactement 18 températures d'air + 18 températures de piste + 18 pertes pit lane.
+- Tests V264 modifiés : attente du compteur 54, vérification des 36 occurrences stratégie et assertions des deux statuts/source V285/V286/V287/V284/V94. Fichier de test ajouté à la suite déjà déclenchée par le chemin V264 du workflow V86.
+- README V264 complété par un addendum daté ; les anciens relevés historiques ne sont pas réécrits.
+- Commits : manifeste `87fe6dd9c792afbc20f5def9cdc984c8803f3b9a`, tests `8fefad70967fee577c5a99b14f03019144b50512`, documentation `f0c5d271323f0c67d14f454c5b34815e1899dfe4`.
+- Aucun test local n'est revendiqué : l'environnement d'exécution n'est pas exposé par le connecteur GitHub. Les exécutions Actions pour les nouveaux commits doivent être contrôlées avant de déclarer les tests verts.
+- Les 54 champs météo/pit lane restent bloquants faute de source météo course et de calibration pit lane approuvées. Aucun chiffre n'est inventé, aucun modèle physique modifié. Les règles pneus, stocks, coefficients, 18 GP (Hockenheim et Nürburgring inclus) et Q1/Q2 sans Q3 sont conservés. Aucun merge, rebase, déploiement, paiement ou facturation.
+- Prochaine action : vérifier les workflows V86 et V284 sur la tête PR après ces changements, corriger tout échec réel, puis travailler sur une source dynamique météo et une calibration pit lane sourcée, séparément.
+
+
+### Complément de régression V111 — compteur V264 mis à jour — 28 décembre 2026
+
+- L'audit des tests a révélé une assertion HTTP historique dans `V111/test_f1_web_service_v111.py` qui attendait encore 90. Elle a été alignée sur le manifeste : 54 occurrences non résolues et 36 occurrences de stratégie raccordées, avec assertions explicites des deux statuts.
+- README V111 complété pour décrire le statut exact de l'endpoint de manifeste et distinguer validation préalable et lancement soumis à readiness globale.
+- Commits additionnels : test HTTP `ed10cdd740a2893473edc975b4e10386323bf680`, documentation `b615db80ac0fa3046de58eba409949b26ed45aa0`.
+- Les tests V264 et V111 n'ont pas encore été exécutés dans cette session. Le workflow V86 est configuré pour les chemins V264/V111 ; le workflow V284 inclut les tests V287 et V264. Résultats à confirmer par GitHub Actions avant déclaration de succès.
+
+
+## V287 — première politique pneus IA et CI complète verte — 28 décembre 2026, 14h15
+
+- Vérification du dépôt et de la branche publiée : travail poursuivi sur `fix/v119-auto-bind-player-setups`, PR #165 toujours en brouillon. Aucun merge ni déploiement.
+- V287 fournit une politique déterministe et reproductible pour les cinq écuries adverses. V111 l'injecte dans V119 pour les parcours `validate-engine-inputs` et `run-season`. V119 transmet ensuite les décisions à V286 ; V286 construit les plans d'arrêts pour les 18 pilotes et les fait valider par V284/V94.
+- Le test V287 a été corrigé pour exercer exactement les cinq adversaires de l'équipe du joueur, pas les six écuries à la fois.
+- V264 : correction d'une assertion historique qui attendait encore 90 champs non résolus ; le manifeste courant en compte **54**, avec **36 occurrences de stratégie raccordées conditionnellement**. Les 54 restantes sont 18 températures d'air, 18 températures de piste et 18 pertes de temps voie des stands.
+- V111 : l'endpoint de validation indique maintenant explicitement `engine_plans_ready=true` et `strategy_binding_complete=true`, mais `ready_for_simulation=false`. Valider les plans et les 324 choix pneus ne contourne donc pas le verrou global de disponibilité du championnat.
+- CI V284/V285/V286/V287/V119/V264/V111 [run 52312159237](https://github.com/arnorafter/jeu-f1/actions/runs/52312159237), commit testé `ad5f9cd8e75228c21c72b835ef8fe39e0776c15b` : **53 tests stratégie/régression réussis + 5 tests API/UI réussis**.
+- Régression complète V86 [run 52312159229](https://github.com/arnorafter/jeu-f1/actions/runs/52312159229), même commit : **555 tests réussis, 1 ignoré et 17 sous-tests réussis** ; audit GPS V198 et upload de l'artefact réussis.
+- La politique V287 constitue une première baseline déterministe ; ses seuils et fractions de relais restent des heuristiques IA à calibrer, pas des règles sportives gelées. Aucun coefficient ou règle de course validée n'a été modifié. Pas de pourcentage global recalculé.
+- Prochain chantier : rendre la baseline IA plus intelligente et configurable par niveau de difficulté sans fuite d'information cachée, puis traiter séparément les 54 dépendances externes. La météo V239 concerne les réglages/pratique et ne fournit pas une météo de course ; V272 ne fournit que les distances. Ne pas détourner ces sources ni inventer températures ou pertes pit lane.
+
+
+## V288 — difficulté adaptative IA raccordée à V111/V119 — 28 décembre 2026, 15h43
+
+- Vérification du dépôt réel : branche `fix/v119-auto-bind-player-setups`, PR #165 toujours ouverte en brouillon. Aucun merge, rebase ni déploiement.
+- Création additive de V288 ; V287 reste inchangé comme baseline de stratégie. V288 ajoute les modes `easy`, `normal`, `hard`, `adaptive`.
+- En mode adaptatif, le niveau est déterminé exclusivement par la moyenne de sept attributs publics V53 des trois pilotes de l'équipe du joueur (gestion pneus, tactique, risque, sec, dépassement, défense, qualification) : moins de 75 = easy ; 75 à moins de 85 = normal ; 85 ou plus = hard.
+- Le niveau agit seulement sur le tour choisi pour les arrêts : easy avance la fenêtre de 2,5 % de la distance officielle ; hard la retarde de 2,5 % ; normal conserve la décision V287. Composés, nombre d'arrêts, inventaires et règles V284/V94 ne changent pas.
+- V111 injecte le fournisseur V288 dans la validation `/api/new-game/validate-engine-inputs` et dans le parcours V119 de lancement. Le payload accepte `opponent_ai_difficulty`; l'absence signifie `adaptive`. La réponse restitue le niveau demandé et résolu.
+- Aucun réglage joueur, résultat de course, optimum caché, météo ou usure n'est lu par V288. Il s'agit d'une adaptation initiale au niveau public de l'équipe, pas encore d'une adaptation en cours de saison aux résultats de course.
+- Première CI V288 [run 52318379952](https://github.com/arnorafter/jeu-f1/actions/runs/52318379952) : **58 tests stratégie/régression + 5 tests API/UI réussis** sur le commit `6ecbee129890cca8d05605825a3bab68307b4211`. Une assertion supplémentaire a ensuite été ajoutée pour vérifier que easy/hard modifient réellement le tour d'arrêt sans modifier les composés ni le nombre d'arrêts ; sa CI est en attente.
+- Régression V86 [run 52318356315](https://github.com/arnorafter/jeu-f1/actions/runs/52318356315) encore en cours au moment de ce relevé. Ne pas annoncer de résultat avant son achèvement.
+- Aucune règle sportive, aucun coefficient physique, aucune pondération, note, calibration, circuit, stock ou format de qualification modifié. Q1/Q2 uniquement ; aucun Q3. Les 54 champs météo/pit lane restent non résolus et le lancement complet reste verrouillé.
+- Prochain chantier : poursuivre la difficulté IA sans fuite d'information et établir une adaptation en cours de saison fondée uniquement sur des résultats effectivement observés ; ne pas la simuler avant que le flux de résultats soit disponible.
+
+
+### Complément V288 — sélecteur joueur et correction de compatibilité — 28 décembre 2026
+
+- V113 expose maintenant un sélecteur visible : adaptatif (par défaut), facile, normal ou difficile. Le choix est restauré depuis le brouillon local et transmis dans `opponent_ai_difficulty`.
+- Correction de compatibilité V111 : V288 n'est construit que lorsqu'un payload contient explicitement `player_tyre_strategies_by_gp`. Les anciens parcours de prévalidation et de lancement qui n'ont pas encore de stratégie pneus continuent sans exiger artificiellement `player_team` ni une difficulté.
+- Le rapport de difficulté est ajouté à la réponse uniquement lorsqu'une politique V288 a réellement été exécutée.
+- Sur le commit `148b4e407db58acdd500d213215426ad92564828`, CI V284 [run 52319029941](https://github.com/arnorafter/jeu-f1/actions/runs/52319029941) : **58 tests stratégie/régression + 5 tests API/UI réussis**, incluant le sélecteur V113 et le contrôle que facile/difficile changent effectivement les tours d'arrêt.
+- CI V86 [run 52319029781](https://github.com/arnorafter/jeu-f1/actions/runs/52319029781) encore en cours à l'heure de cet ajout ; la tentative antérieure sur df07 a échoué à cause du raccord V288 inconditionnel, corrigé ensuite dans 148b4e. Attendre la nouvelle régression avant validation finale.
+
+
+### Vérification finale V288 — toutes les CI requises vertes — 28 décembre 2026, 15h51
+
+- V284/V288 [run 52319029941](https://github.com/arnorafter/jeu-f1/actions/runs/52319029941), commit testé `148b4e407db58acdd500d213215426ad92564828` : **58 tests stratégie/régression + 5 tests API/UI réussis**.
+- V86 [run 52319029781](https://github.com/arnorafter/jeu-f1/actions/runs/52319029781), même commit : **555 tests réussis, 1 ignoré, 17 sous-tests réussis** ; audit GPS V198 terminé et artefact publié.
+- La première régression V86 df07 avait exposé le raccord V288 inconditionnel ; la correction conditionnelle de V111 est incluse dans le commit testé 148b4e et la régression complète passe désormais.
+- La livraison V288 et son sélecteur V113 sont donc testés par les deux workflows. Les commits de documentation postérieurs ne changent pas le code.
+- PR #165 reste ouverte en brouillon et signalée en conflit par GitHub ; ne pas fusionner ni rebaser automatiquement. Aucun déploiement.
+
+
+## V289 — boucle d'adaptation IA entre les Grands Prix — 28 décembre 2026, 15h20
+
+- Vérification du dépôt réel : branche `fix/v119-auto-bind-player-setups`, PR #165 ouverte en brouillon, conflit GitHub toujours présent. Aucun merge, rebase ni déploiement.
+- Création additive de V289 : le classement constructeur est recalculé exclusivement depuis les points V95 des courses déjà achevées. Les ex aequo conservent le même rang ; chaque équipe doit avoir trois pilotes classés par GP.
+- Avant chaque GP suivant, V289 régénère les stratégies pneus des quinze pilotes IA avec le fournisseur V288, puis applique une réaction tactique limitée au tour d'arrêt : rang constructeur 1–2 = un tour plus tôt ; rang 5–6 = un tour plus tard ; autres rangs = décision V288 conservée.
+- La stratégie des trois pilotes du joueur est conservée à l'identique. Composés, nombre d'arrêts, inventaires, météo, pertes aux stands, circuits, points, coefficients physiques et règles de course ne sont pas modifiés. V94 revalide les stratégies avant simulation.
+- V103 accepte désormais un ajusteur séquentiel qui ne reçoit que les classements des GP précédents. Il refuse les modifications du circuit, de la météo, du moteur, du Safety Car, du roster ou des paramètres physiques ; seuls les composés de départ et les plans d'arrêt peuvent être modifiés.
+- Raccordement effectué dans V110 puis V119. V111 crée l'ajusteur V289 au lancement si le joueur a fourni ses stratégies pneus ; le rapport de chaque GP est renvoyé après simulation. Le premier GP n'a aucun résultat antérieur et conserve donc la stratégie V288 sans adaptation.
+- Tests ciblés V284/V288/V289 et API/UI : [run 52324539534](https://github.com/arnorafter/jeu-f1/actions/runs/52324539534), commit testé `b86e529d9c716c8ba9b3b6aa7c2e0005b7aacbd4` : **62 tests stratégie/régression + 5 tests API/UI réussis**.
+- Régression générale V86 sur le commit précédent `c3ae630199676e14e6c0770d38011f9f300692f8` : [run 52324317645](https://github.com/arnorafter/jeu-f1/actions/runs/52324317645), **561 tests réussis, 1 ignoré, 17 sous-tests réussis**, audit GPS V198 et artefact publiés. La nouvelle exécution complète intégrant le dernier test V289 et le test V110 est encore en cours : [run 52324539463](https://github.com/arnorafter/jeu-f1/actions/runs/52324539463).
+- Le lancement de saison demeure conditionné par la porte globale V118 : les 54 champs météo/pit lane précédemment recensés restent non résolus. V289 est raccordé au moteur mais ne permet pas de contourner ce verrou.
+- Aucun pourcentage global recalculé ; aucune règle sportive gelée modifiée. Aucun paiement, merge ou déploiement.
+
+
+## Relevé de développement — V290 météo historique — 28 décembre 2026, 16h24 Europe/Paris
+
+- Branche additive : feature/v290-historical-race-weather ; PR #173 ouverte en brouillon vers fix/v119-auto-bind-player-setups. Aucun merge ni rebase.
+- V290 ajoute un fournisseur FastF1 pour charger uniquement les sessions de course (R) de l'année de référence V272 et calculer les médianes AirTemp/TrackTemp à partir de paires observées. Les résultats incluent la provenance, l'année, la méthode et le nombre de relevés.
+- Les 18 GP disposent d'un mapping FastF1 explicite ; Hockenheim 2019 utilise German Grand Prix et Nürburgring 2020 utilise Eifel Grand Prix.
+- Tests unitaires ajoutés : 5 cas couvrant calendrier, médianes, données absentes/invalides, session Eifel 2020 et couverture des 18 GP.
+- Commits code/tests/doc/CI : 603b0670e4785dd245455214fb1c640ef2cbac41 ; 0787053bb0fe6f1ae5e982c034e5ff32075ffbfd ; 9baa04402f6d05b3917586589ab3e40c1cdfbaa6 ; d79f0743c2b4dae2770ec8eba8baae1dbd0b3be4. Raccord CI V86 : d24c6a625bfa232b1bddbaf6e0ec6c6daa9d2018 puis f78e980dee0f8f7a89f35f8414ae2ce88308afec.
+- Premier workflow V290 run 52325061826 : échec à la collecte, car V272 importe f1_race_physics_v40 depuis l'archive historique. Correctif ajouté pour restaurer les modules runtime depuis l'archive versionnée. Run V290 de correction 52325269492 en cours au moment de ce relevé ; V86 PR run 52325215933 également en cours. Ne pas annoncer de réussite avant leur conclusion.
+- Aucun des 36 champs météo n'est encore déclaré résolu : V290 construit et teste le fournisseur, mais la disponibilité et l'extraction réelle des 18 sessions restent à confirmer. Les 18 pertes pit lane restent non résolues. Le verrou V118 reste en place.
+- Aucune valeur météo n'est inventée, aucune donnée d'essais/qualification n'est utilisée, aucune règle sportive ou physique n'est modifiée. Q1/Q2 uniquement ; aucun Q3. Pas de dépense, facturation, merge, rebase ni déploiement.
+
+
+### Correctif V290-A — test de session simulée — 28 décembre 2026, 16h31 Europe/Paris
+
+- Le run V290 52325269492 a échoué avec 4 tests réussis et 1 échec : le faux objet FastF1 du test d'intégration ne définissait pas la méthode load(), appelée correctement par le fournisseur. Ce n'était pas un échec du calcul météo.
+- Le test a été corrigé pour simuler load(**kwargs) ; commit `b49ecf739cba07f78f8e3bf9aff428a330ad81b4`.
+- Nouveau run V290 52325477397 : workflow lancé, installation des dépendances en cours ; étape pytest pas encore démarrée au dernier contrôle. V86 de régression également lancé.
+- Aucun test n'est encore déclaré vert. Le décompte V264 reste à 54 : le fournisseur météo est codé, mais les 18 sessions n'ont pas encore été extraites et intégrées ; les 18 valeurs pit lane restent non résolues.
+
+
+### Validation V290 — 28 décembre 2026, 16h35 Europe/Paris
+
+- Correctif mock publié au commit b49ecf739cba07f78f8e3bf9aff428a330ad81b4.
+- GitHub Actions V290 [run 52325477397](https://github.com/arnorafter/jeu-f1/actions/runs/52325477397) : conclusion success, **5 tests réussis en 0,99 s**, sur le commit b49ecf7.
+- Le workflow restaure désormais les modules runtime historiques nécessaires à V272 ; le test de session Eifel 2020 vérifie l'appel FastF1 et les médianes retournées.
+- La régression complète V86 [run 52325477246](https://github.com/arnorafter/jeu-f1/actions/runs/52325477246) est encore en cours ; ne pas la déclarer verte avant sa conclusion.
+- Cette preuve valide le code et ses tests unitaires mockés, pas encore l'extraction réseau des 18 sessions. Les 36 champs météo restent comptés non résolus jusqu'à extraction, vérification des données et intégration à V264/V118. Les 18 champs pit lane restent non résolus.
+
+
+## V290-B — extraction réseau réelle des 18 courses — 28 décembre 2026
+
+- Vérification GitHub : la régression globale V86 [run 52325477246](https://github.com/arnorafter/jeu-f1/actions/runs/52325477246) est terminée avec conclusion **success**. La CI V290 précédente [run 52325477397](https://github.com/arnorafter/jeu-f1/actions/runs/52325477397) a également validé 5 tests unitaires.
+- Nouveau script V290/collect_real_race_weather_v290.py : tente individuellement les 18 sessions de course FastF1, conserve chaque succès et chaque erreur, et produit un rapport JSON horodaté. Aucun chiffre n'est inventé et une session indisponible n'est pas silencieusement omise.
+- Workflow V290 étendu : après les tests, exécute la collecte réseau réelle et téléverse le rapport comme artefact GitHub Actions, même si une session échoue. Cela permet d'identifier précisément les sessions et champs manquants.
+- Commits de cette étape : script 9dc9686900eb8a6b47450270151d10ae6ff0e300 ; workflow b0be92d6bb50188e6e63805441d878497d0d658a.
+- Résultat de collecte en attente de l'exécution CI déclenchée par ces commits. Le compteur V264 demeure à 54 : aucune des 36 valeurs météo n'est comptée résolue avant lecture du rapport, vérification des 18 courses et intégration V264/V118. Les 18 durées pit lane restent distinctes.
+- Aucune règle sportive/physique modifiée ; 18 GP conservés, Q1/Q2 uniquement, aucun Q3. PR #173 reste en brouillon. Aucun merge, rebase, déploiement, activation de facturation ou dépense.
+
+
+## V291 — définition stricte de la perte pit lane — 28 décembre 2026
+
+- Lecture du contrat V91 : chaque arrêt ajoute pit_lane_loss_s + tyre_change_s. Le champ manquant est donc une perte distincte du temps de changement de pneus.
+- Vérification des sources : OpenF1 distingue lane_duration (temps passé dans la voie) et stop_duration (immobilisation, disponible seulement à partir du GP des États-Unis 2024). FastF1 expose PitInTime/PitOutTime mais indique que ces horodatages sont reconstruits et ne garantissent pas la précision à la milliseconde. Les rapports FIA et Paddockwise donnent des durées de passage/arrêt ou des cumuls, pas directement une perte nette équivalente à celle ajoutée par V91.
+- Création V291/README_V291.md, commit 23620dfc3f67aa6207eb99a0b0327eaf4a48da4e : contrat, provenance, distinction des mesures et règle de non-confusion documentés. Les valeurs brutes ne seront pas copiées directement dans pit_lane_loss_s ; cela risquerait de compter deux fois le service pneus.
+- Le workflow d'extraction météo réel [run 52325994524](https://github.com/arnorafter/jeu-f1/actions/runs/52325994524) est encore en cours au relevé : tests V290 verts, extraction des sessions en cours, artefact pas encore disponible.
+- Les 18 pit_lane_loss_s restent bloquantes ; les 36 températures météo ne sont pas déclarées résolues avant l'artefact complet et l'intégration. Aucune valeur inventée, aucune règle sportive ou physique modifiée.
+
+
+## V290-C — résultat réel 0/18 et garde-fou CI — 28 décembre 2026
+
+- Inspection de l'artefact GitHub #18062787195 du run 52325994524 : rapport JSON complet, mais **0 succès / 18 échecs**. Chaque GP échoue avec FastF1 `DataNotLoadedError` après le chargement de session. Les 18 GP sont présents dans le rapport ; aucune valeur n'a été créée.
+- Vérification publique : l'issue FastF1 #978 décrit des HTTP 401 du flux livetiming et un miroir incomplet depuis octobre 2026. OpenF1 donne l'accès météo historique gratuit depuis 2023 seulement ; il ne couvre donc pas les références 2019 et 2020 des deux circuits allemands.
+- Modification concrète : V290/collect_real_race_weather_v290.py sort maintenant en erreur si une seule des 18 sessions manque, tout en laissant téléverser le rapport grâce au step always. Commit 0299ad580234a2c67a17cf45065ebe84ff6a3e8f.
+- V86 sur le commit précédent [run 52325967543](https://github.com/arnorafter/jeu-f1/actions/runs/52325967543) : **success**. Nouveau run du garde-fou à contrôler après le commit.
+- V264 demeure à 54 : 36 valeurs météo non intégrées + 18 pertes pit lane. Ne pas remplacer les températures de piste par une température de sol ou des normales météo : ce ne serait pas la même mesure. Aucun changement de règle, aucune Q3, aucun merge/rebase/déploiement ni dépense.
+
+## V290-C — diagnostic de l'échec réel et correction du client FastF1 — 28 décembre 2026
+
+- Lecture de l'artefact du run [52332227472](https://github.com/arnorafter/jeu-f1/actions/runs/52332227472) : 0/18 GP chargés, tous en DataNotLoadedError. Lecture des logs complets : FastF1 3.10.0 échoue à charger tous les endpoints F1 et affiche « Failed to authenticate with Formula 1 account » puis « Failed to load weather data ». Ce n'était pas un problème de mapping des 18 GP ni du calcul des médianes ; le client FastF1 3.10.0 dépendait d'un flux d'authentification F1 sans identifiants disponibles dans le runner.
+- Correction appliquée : épinglage de FastF1 3.8.3 (client antérieur au changement d'authentification observé) avec pandas <3 dans le workflow, et chargement météo uniquement (laps=False, telemetry=False, messages=False) pour éviter les endpoints non nécessaires.
+- Commits correctifs : workflow d7092b808b4062be4063428dd357cbc2ca1f5cbc ; adaptateur d6fa648fe298dc1fc7f34da55877c86d8b5279de.
+- Nouveaux runs à vérifier : [V290 52333095558](https://github.com/arnorafter/jeu-f1/actions/runs/52333095558) et [V86 52333095454](https://github.com/arnorafter/jeu-f1/actions/runs/52333095454), en attente au moment de cette note.
+- Aucun chiffre météo n'est validé tant que le rapport n'affiche pas des observations de course réelles. V264 reste à 54. Règles sportives inchangées ; aucune dépense ni fusion.
+
+
+## V292 — météo procédurale déterministe des 18 GP — 28 décembre 2026
+
+- Décision validée par l'utilisateur : la météo nécessaire au gameplay peut être générée par le jeu ; les archives météo historiques ne doivent pas bloquer le moteur.
+- Livraison additive V292 : 18 profils climatiques de gameplay, Hockenheim et Nürburgring distincts ; température air/piste, humidité, vent, humidité de piste 0–100 et évolution par tour.
+- Génération déterministe à graine stable, scénario sec/pluie, fenêtre de pluie et décroissance progressive de l'humidité de piste. Sortie explicitement marquée comme générée, jamais comme observation historique.
+- V290 et V291 conservées sans écrasement ; aucune règle sportive, coefficient, fenêtre pneumatique V255, ni donnée historique modifiée.
+- Tests ajoutés : couverture exacte des 18 GP, reproductibilité, variation par graine, scénarios sec/pluie, bornes physiques et validation des entrées. Workflow CI V292 dédié créé ; résultat CI à contrôler après déclenchement.
+- Commits V292 : moteur c5f1521805d778613536d40334a0f611b0b0b8cc ; tests 413040e41c66af7f4091f849b21b7e45d391d6b1 ; documentation f6ab8f8e5b5f5fcff8f162efc89b47cf9ebe7792 ; workflow 297ca3b5dee6d398b1d83b0ffd56e7fa1093b56c.
+- Branche additive : feature/v292-procedural-weather, créée depuis le HEAD vérifié 62feac34ba6ed027dbb413bf29ed9fa424154de9 de feature/v290-historical-race-weather. PR V290 #173 reste distincte ; aucun merge/rebase/déploiement, aucune dépense.
+- Limite de cette livraison : météo générée disponible par API Python, mais pas encore raccordée au générateur de plans V117/V119 ni aux pneus en course. Aucun effet chronométrique ou usure de gomme revendiqué.
+
+
+## V292 — résultat de régression CI — 28 décembre 2026
+
+- Workflow GitHub Actions V292 [run 52333844119](https://github.com/arnorafter/jeu-f1/actions/runs/52333844119) terminé **success**.
+- Log pytest confirmé : **7 tests réussis en 0,06 s** ; couverture exacte des 18 profils, déterminisme, différenciation des graines, scénario sec, scénario pluvieux, bornes de sortie et validation des entrées.
+- Le test est exécuté sur Python 3.12 avec les modules historiques requis restaurés depuis l'archive déjà versionnée. Aucune dépendance réseau ou météo externe dans le générateur.
+- PR #174 reste en brouillon et non fusionnée. Le run déclenché par l'événement pull_request est séparé et son état doit être suivi ; aucun résultat n'est anticipé.
+
+
+## V293 — raccord météo procédurale aux plans de saison — 28 décembre 2026, 17h39 Europe/Paris
+
+- Branche additive : feature/v293-season-weather-binding, basée sur feature/v292-procedural-weather. HEAD validé après CI : 13df803025731f2644aa8a9e5020da1195e89950. PR brouillon #175 vers feature/v292-procedural-weather : https://github.com/arnorafter/jeu-f1/pull/175. PR #174 V292 reste distincte ; aucune fusion.
+- Nouveau module V293/season_weather_binding_v293.py : build_season_plans_v293(payload) appelle le constructeur V117 réel après avoir complété les températures manquantes à l'aide de V292.
+- Les températures explicitement fournies restent inchangées. Les graines explicitement fournies restent prioritaires ; les graines manquantes utilisent le générateur validé V273 et season_name. Le payload utilisateur n'est jamais muté.
+- Pour chaque GP où au moins une température manque, V293 produit une timeline sèche V292 déterministe et ne remplit que le ou les champs manquants à partir du premier tour. Le rapport retourné conserve la timeline complète, la provenance, la graine et les champs remplis. Hockenheim et Nürburgring gardent leurs profils propres.
+- Tests V293 : 7 tests couvrant construction des 18 plans, météo manquante, conservation exacte des entrées explicites, remplissage partiel, reproductibilité V273/V292, non-mutation du payload et rejet d'un calendrier désaligné.
+- CI finale GitHub Actions : push [run 52338845121](https://github.com/arnorafter/jeu-f1/actions/runs/52338845121) et pull_request [run 52338854696](https://github.com/arnorafter/jeu-f1/actions/runs/52338854696), tous deux success sur HEAD 13df803025731f2644aa8a9e5020da1195e89950. Log pytest : **7 passed in 0.34s**.
+- Les premiers runs CI ont révélé des chemins d'import incomplets ; le workflow V293 a été corrigé pour reprendre le PYTHONPATH déjà validé par la régression V86. Les runs ultérieurs sur b870062 et 13df803 sont verts. Les anciens échecs restent dans l'historique Actions et ne sont pas effacés.
+- Limite physique vérifiée dans V91 : intensité de pluie non nulle explicitement rejetée. V293 est donc volontairement sec et ne transmet au moteur que la température de référence statique du premier tour. La timeline est conservée pour le futur raccordement, mais aucun effet tour par tour sur chronos, usure ou stratégie pneus n'est revendiqué. Fenêtres V255 inchangées (sec 0–20, intermédiaire 30–60, pluie 70–100).
+- Aucun fichier V91/V117/V119 historique modifié ; aucune règle sportive, aucun coefficient, aucune donnée de référence historique ou paramètre de qualification modifié. Aucun Q3 introduit. Aucun paiement, activation de facturation, fusion ou déploiement.
+
+
+### V293-A — robustesse des champs météo absents — 28 décembre 2026, 17h40 Europe/Paris
+
+- Correctif V293 : une température absente ou explicitement à null est maintenant traitée comme manquante. Les valeurs numériques explicites restent prioritaires et inchangées.
+- Test de régression supplémentaire : les deux températures à null sont automatiquement générées et consignées dans filled_fields.
+- CI sur le HEAD de code/test 1622b11f0b7030eb3980dd75446cbb9af4f667ba : push [run 52339060583](https://github.com/arnorafter/jeu-f1/actions/runs/52339060583) et pull_request [run 52339072939](https://github.com/arnorafter/jeu-f1/actions/runs/52339072939), tous deux success. **8 tests réussis en 0,56 s**.
+- Aucune extension du périmètre physique : météo générée sèche uniquement, V91 statique, pluie non raccordée aux chronos/usure. PR #175 reste en brouillon et non fusionnée.
+
+
+### V293-B — lancement de saison raccordé à V119 — 28 décembre 2026, 17h42 Europe/Paris
+
+- Ajout de launch_season_v293(payload, destination, ...) : le payload météo complété passe au véritable lanceur V119, qui conserve l'exécution des 18 GP, l'IA rivale, le calcul du carburant, les stratégies pneus et l'export. Le rapport météo V293 est ensuite ajouté au tableau de saison produit.
+- Test de bout en bout ajouté : lance une saison synthétique complète de 18 GP sans températures explicites, vérifie le statut completed, les 18 résultats et la persistance du rapport météo procédurale dans l'export.
+- Régression finale GitHub Actions : push [run 52339348208](https://github.com/arnorafter/jeu-f1/actions/runs/52339348208) et pull_request [run 52339388315](https://github.com/arnorafter/jeu-f1/actions/runs/52339388315), success. **9 tests réussis** (0,94 s et 0,63 s respectivement).
+- V293 est maintenant raccordé au parcours de lancement de saison V119 pour les entrées météo sèches manquantes. La pluie reste désactivée tant que V91 rejette l'intensité non nulle ; aucune incidence chronométrique, usure ou décision de pneus liée à la pluie n'est annoncée.
+
+
+## V294 — activation contrôlée de la pluie dans le moteur de course — 28 décembre 2026, 17h56 Europe/Paris
+
+- Diagnostic V40 effectué via le runtime historique réellement restauré depuis F1_Race_Physics_V57_research_package.zip et inspecté dans GitHub Actions. V40 implémente déjà les effets pluie sur les slicks : wet_slick_loss_s = slick_wet_grip_penalty_s_at_full_rain × rain_intensity ; usure slick multipliée par (1 - 0.20 × rain_intensity) ; cible thermique diminuée de 8°C × rain_intensity ; consommation carburant diminuée de 4 % × rain_intensity.
+- Création additive V294/rain_enabled_race_v294.py : nouvel adaptateur RainEnabledRaceConfigV294. Il valide explicitement rain_by_lap (tours et intensités 0..1), puis exécute toutes les validations V91 restantes via une configuration sèche miroir avant d'appeler sans modification simulate_integrated_race_v91. V91 reste fail-closed sur ses appels directs.
+- V294 transmet réellement l'intensité tour par tour au pilote et au moteur V40 pour les 18 voitures. La simulation conserve les slicks Soft/Medium/Hard ; aucun pneu intermédiaire/pluie n'a été inventé.
+- Pont météo V292 ajouté : rain_schedule_from_timeline_v294 lit les tours RAIN/NONE et exige une intensité de scénario explicite. simulate_procedural_weather_race_v294 transmet un scénario V292 à la simulation complète. Aucun mapping arbitraire wetness → rain_intensity n'est fait.
+- Coefficients sportifs V40 réutilisés tels quels, sans modification : 1,20 s de perte d'adhérence slick à pluie 1.0, usure slick réduite de 20 % à pluie 1.0, refroidissement de 8°C par unité de pluie, carburant réduit de 4 % par unité de pluie.
+- Fenêtres V255 inchangées (sec 0–20, intermédiaire 30–60, pluie 70–100). V255 demeure une grille d'analyse humide ; pas de décision pneus intermédiaires/pluie finale, car V40 n'implémente pas ces composés.
+- Tests V294 : physique isolée comparant sec/pluie et contrôlant les coefficients, simulation de 18 voitures sur 4 tours avec pluie, injection V292→V294→V40, reproductibilité, validation de plages, maintien du blocage direct V91 et rejet de pluie en tour de formation.
+- GitHub Actions push run [52341915525](https://github.com/arnorafter/jeu-f1/actions/runs/52341915525) success : **9 tests réussis, 6 sous-cas validés**. Les premiers runs ont détecté une mauvaise appellation de champ du résultat V40 ; corrigée à partir du vrai objet runtime, et le run final est vert.
+- Limite restante : pneus intermédiaires/pluie, sélection automatique et stratégie de changement de composé non intégrés ; V292 ne calibre pas encore l'intensité de précipitation, qui reste un paramètre explicite du scénario. Aucun coefficient nouveau, aucune règle sportive modifiée, aucune fusion ni dépense.
+
+
+### V294-A — pont météo V292 vers physique de course — 28 décembre 2026, 17h57 Europe/Paris
+
+- Extension testée : rain_schedule_from_timeline_v294 transforme uniquement les tours RAIN/NONE de la timeline V292 en entrées rain_by_lap, avec une intensité de scénario explicitement fournie. Le niveau d'humidité de piste n'est jamais utilisé comme intensité de pluie.
+- simulate_procedural_weather_race_v294 connecte maintenant la météo V292 à la simulation physique complète V91/V40 des 18 voitures.
+- CI push finale [run 52341915525](https://github.com/arnorafter/jeu-f1/actions/runs/52341915525) : success, 9 tests et 6 sous-cas.
+- CI pull_request V294 [run 52342074655](https://github.com/arnorafter/jeu-f1/actions/runs/52342074655) : success. CI de non-régression V293 [run 52342074539](https://github.com/arnorafter/jeu-f1/actions/runs/52342074539) : success, 9 tests réussis en 0,71 s.
+- PR #176 brouillon, non fusionnée. PR #175 V293 non fusionnée. Les fichiers V40/V91/V255 et leurs coefficients/règles n'ont pas été modifiés.
+
+
+## V295 — pluie procédurale sur les 18 Grands Prix — 28 décembre 2026, 18h1x Europe/Paris
+
+- Création additive de V295/season_rain_integration_v295.py : orchestration des 18 plans officiels V103, météo déterministe V292 par GP, pluie tour par tour via l'adaptateur V294, classification inchangée V95 et cumul championnat V96.
+- Les seeds, plans de course, arrêts, composés slicks, températures statiques fournies, pilotes, équipes et plans Safety Car sont conservés. Les profils Hockenheim et Nürburgring sont générés séparément par V292.
+- Pour chaque GP pluvieux, l'intensité doit être fournie explicitement dans rain_intensity_by_gp. Aucun calcul arbitraire depuis track_wetness n'est ajouté. Un scénario sec n'exige aucune intensité.
+- Ajout de cinq tests couvrant championnat 18 GP sous pluie forcée, traces physiques par tour humide, reproductibilité, rejet des intensités manquantes/superflues et verrouillage du calendrier.
+- Limite : V295 produit le résultat structuré du championnat et le rapport météo, mais ne remplace pas encore le dashboard/export du runner V110 appelé par le parcours UI V119. Les températures tour par tour V292 sont consignées mais non injectées dans V40 ; seule la pluie tour par tour est active.
+- Validation GitHub Actions : déclenchée sur la branche V295 ; résultats à consigner après consultation des jobs. PR à créer en brouillon après validation. Aucun changement de règle sportive, aucun Q3, aucune fusion, dépense ou activation de facturation.
+
+
+### V295-A — correction runtime et validation finale — 28 décembre 2026, 18h12 Europe/Paris
+
+- La première CI V295 a révélé une erreur d'import de type Safety Car. Le type a été importé depuis son module de définition V102, puis la suite a été relancée sur le commit final 41e846300f1dc53e1db5f02d9288f5cdcbe1b76e.
+- GitHub Actions push V295 [run 52344450448](https://github.com/arnorafter/jeu-f1/actions/runs/52344450448) : success, **5 tests réussis en 1,14 s**.
+- GitHub Actions pull_request V295 [run 52344463311](https://github.com/arnorafter/jeu-f1/actions/runs/52344463311) : success. Non-régression V294 [run 52344463315](https://github.com/arnorafter/jeu-f1/actions/runs/52344463315) : success.
+- Le test de saison exécute bien les 18 GP avec pluie forcée, vérifie les tours pluvieux dans les 18 journaux physiques, les 18 classifications, le championnat de 18 pilotes et 6 équipes, puis la reproductibilité.
+- PR #177 ouverte en brouillon, non fusionnée : https://github.com/arnorafter/jeu-f1/pull/177. PR #176 reste distincte et non fusionnée. Aucune fusion n'a été effectuée.
+- Correction de suivi : l'entrée V295 initiale comportait un horaire provisoire « 18h1x » et indiquait que la PR restait à créer ; le présent addendum établit l'heure de clôture et l'état réels.
+
+
+## V296 — publication du championnat pluvieux dans le dashboard V104 — 28 décembre 2026, 18h16 Europe/Paris
+
+- Ajout de V296/rain_season_dashboard_v296.py : projection du résultat V295 vers le schéma JSON historique V104, sans modifier les champs existants de classement, de championnat ou de Safety Car.
+- Le dashboard ajoute weather_by_gp et weather_integration : provenance V292/V294/V295, seeds, timelines, pluie par tour et caractère déterministe.
+- Publication atomique dans un nouveau fichier JSON ; un tableau de saison existant n'est jamais écrasé.
+- Le test de bout en bout contrôle 18 GP, 18 classements de 18 voitures, championnat de 18 pilotes et 6 équipes, métadonnées météo et refus d'écrasement.
+- Correction V296 : le test ne suppose plus un ordre de clés dans un objet JSON ; l'ordre officiel du calendrier reste contrôlé dans grand_prix_order. Le sérialiseur conserve aussi les clés d'insertion.
+- CI sur le HEAD 0d8fb7073963df6aeb53624a5a0da297de84e318 : pull_request V295/V296 [run 52345195890](https://github.com/arnorafter/jeu-f1/actions/runs/52345195890), success, **6 tests réussis en 1,42 s** ; non-régression V294 [run 52345195844](https://github.com/arnorafter/jeu-f1/actions/runs/52345195844), success.
+- PR #177 reste en brouillon, non fusionnée. V296 fournit un dashboard compatible V104 mais ne détourne pas automatiquement le parcours UI V119 : ce dernier raccord reste à réaliser. Aucun Q3, aucune règle sportive ou coefficient modifié, aucune fusion, dépense ou activation de facturation.
+
+
+## Complément de validation — V298 / 28 décembre 2026
+
+Régression générale V86 terminée : **570 tests réussis, 1 ignoré et 17 sous-tests réussis en 68,35 s** ([run 52351245433](https://github.com/arnorafter/jeu-f1/actions/runs/52351245433)). La suite ciblée V295/V296/V297/V298 + V261/V290/V111 est verte : **80 tests et 10 sous-tests réussis en 39,88 s** ([run 52351245350](https://github.com/arnorafter/jeu-f1/actions/runs/52351245350)). V294, V284, V235 et V236 sont également verts. La collecte historique externe V290 reste en échec sur les appels réseau de sessions historiques ; elle n'est pas utilisée par le moteur de jeu, qui génère sa météo via V292. Le cumul de référence reste 76 % (+0 pt) : le raccord live météo est livré, mais la tâche 54 et les blocages readiness ne sont pas clos. Détail : SUIVI/ADDENDA_HORAIRE_V298.md.
+
+
+## Relevé horaire — 28 décembre 2026 — V299 pont physique pluie live
+
+**Cumul conservé : 76 % · delta global : +0 pt.** V299 démontre que V101 peut utiliser la configuration gardée V294 sans modifier sa boucle : validation polymorphique V294, lecture de rain_by_lap par V101 et transmission de l'intensité explicite à V40 à chaque tour. Le pont est testé sur 18 voitures et garde les callbacks de contrôle/commandes par tour.
+
+- Module : V299/live_rain_bridge_v299.py ; tests : V299/test_live_rain_bridge_v299.py.
+- CI ciblée [run 52352085184](https://github.com/arnorafter/jeu-f1/actions/runs/52352085184) : **84 tests et 10 sous-tests réussis en 39,60 s**.
+- Régression générale V86 incluant désormais V299 : [run 52352351593](https://github.com/arnorafter/jeu-f1/actions/runs/52352351593), en attente au moment du relevé.
+- Aucune conversion track_wetness → rain_intensity ni intensité par défaut. V261 n'active pas automatiquement la pluie tant qu'une politique d'intensité n'est pas approuvée. Slicks uniquement, paramètres V40 inchangés.
+- PR #177 reste en brouillon, non fusionnée. Aucun déploiement ou dépense.
+- Détail : SUIVI/ADDENDA_HORAIRE_V299.md.
+
+
+## Complément horaire — V299 et régression V86 — 28 décembre 2026, 19h23 Europe/Paris
+
+- V299 — pont entre la météo V292/V294 et la boucle physique V101 — est maintenant validé à deux niveaux : CI ciblée [run 52352085184](https://github.com/arnorafter/jeu-f1/actions/runs/52352085184), **84 tests + 10 sous-tests**, puis régression générale V86 [run 52352351593](https://github.com/arnorafter/jeu-f1/actions/runs/52352351593), **574 tests réussis, 1 ignoré et 17 sous-tests réussis en 69,24 s**.
+- Commit testé par la régression complète : `05a7eba8d61813a8d6af6b4882beb3efa03fe139`. Le job intégré et ses étapes de récupération/audit GPS sont tous en succès.
+- Audit GPS V198 : 48 événements candidats, 35 comparaisons positionnelles (23 accords, 12 désaccords), 12 sans centerline V141, 5 sans tour correspondant ; **aucun dépassement confirmé**. Ces événements restent non confirmés et ne sont pas utilisés pour fabriquer des dépassements.
+- Avancement global maintenu à **76 %**, delta **+0 pt** : V299 et sa régression sont validés, mais la calibration d'intensité pluie et les blocages de readiness de lancement ne sont pas clôturés. Pas de pourcentage de bloc inventé.
+- Prochaine action technique : préparer un banc de sensibilité reproductible sur des intensités explicitement fournies, isolé des paramètres de production, puis documenter les effets mesurés sans choisir ni figer une calibration à la place de l'utilisateur. Ne pas convertir `track_wetness` en `rain_intensity` sans validation.
+- Aucun coefficient ou règle sportive gelée modifié, aucun Q3, aucun merge/rebase/déploiement, aucun paiement ni facturation.
+
+
+## Relevé horaire — V300 banc de sensibilité pluie — 28 décembre 2026, 19h23 Europe/Paris
+
+- Création additive V300 : banc reproductible qui compare plusieurs intensités V40 explicitement données par l'appelant sur une même timeline V292 et la boucle live V101/V299.
+- Le rapport ventile les mesures physiques et de course entre tours pluvieux et secs : delta d'usure, consommation carburant, delta physique pneus, temps au tour, gomme restante, carburant restant, temps final et couverture.
+- Statut strict : `EXPLORATORY_NOT_APPROVED`. Les valeurs 0,25 / 0,50 / 0,75 ne sont que les scénarios du test automatisé ; aucune n'est approuvée, proposée comme défaut ou injectée en production.
+- Garde-fous : 18 voitures obligatoires, timeline contiguë, intensités finies/uniques/dans [0,1], aucune conversion humidité de piste → intensité, aucune modification V40/V41/V261.
+- CI ciblée [run 52357674686](https://github.com/arnorafter/jeu-f1/actions/runs/52357674686) : en cours au moment du relevé. Régression générale V86 [run 52357683730](https://github.com/arnorafter/jeu-f1/actions/runs/52357683730) : en attente. Résultats à confirmer.
+- Avancement global conservé à **76 %**, delta **+0 pt** jusqu'à validation des tests et fermeture des blocages de lancement. Aucun Q3, aucun merge/rebase/déploiement, aucune dépense ni facturation.
+
+
+### Complément de validation V300 — 28 décembre 2026
+
+- CI ciblée [run 52357674686](https://github.com/arnorafter/jeu-f1/actions/runs/52357674686) : **87 tests réussis et 15 sous-tests réussis**.
+- Les trois scénarios explicites sont bien évalués sur la grille de 18 pilotes et les quatre tours ; les mesures de journal physique et de classement sont complètes. Les tests de rejet des entrées invalides passent.
+- Régression générale V86 [run 52357683730](https://github.com/arnorafter/jeu-f1/actions/runs/52357683730) encore en cours ; son résultat reste à confirmer.
+
+
+### Complément V300 — régression générale V86 — 28 décembre 2026
+
+- Régression générale [run 52357683730](https://github.com/arnorafter/jeu-f1/actions/runs/52357683730) : **577 tests réussis, 1 ignoré et 22 sous-tests réussis**. V300 est désormais couvert dans la suite générale, avec V299/V298 et le socle historique.
+- CI ciblée [run 52357674686](https://github.com/arnorafter/jeu-f1/actions/runs/52357674686) : **87 tests + 15 sous-tests réussis**.
+- Le runner de rapport JSON et son upload d'artefact sont ajoutés au workflow ciblé ; nouvelle exécution [run 52358099278](https://github.com/arnorafter/jeu-f1/actions/runs/52358099278) en cours pour vérifier ce livrable reproductible.
+- Avancement global maintenu à **76 % (+0 pt)** ; le banc d'expérience n'approuve aucune calibration de pluie et ne l'active pas en production.
+
+
+### Correctif runner V300 — 28 décembre 2026
+
+- Le premier runner JSON a échoué avant simulation sur une dépendance d'import manquante : le module de snapshot V215 n'était pas exposé dans son PYTHONPATH. Aucun défaut V299/V300 ou physique n'a été constaté dans cet échec.
+- Correction minimale : V215 ajouté au PYTHONPATH du runner ; nouveau run ciblé [52358298487](https://github.com/arnorafter/jeu-f1/actions/runs/52358298487) en attente.
+- La régression générale V86 [run 52358099375](https://github.com/arnorafter/jeu-f1/actions/runs/52358099375) est toujours en cours. Ne pas anticiper son résultat.
+
+
+### Deuxième validation V86 et précision de périmètre V300 — 28 décembre 2026
+
+- Régression générale V86 [run 52358099375](https://github.com/arnorafter/jeu-f1/actions/runs/52358099375) : **577 tests réussis, 1 ignoré et 22 sous-tests réussis**.
+- Précision de périmètre ajoutée au rapport V300 : seuls les marqueurs RAIN/NONE de V292 sont utilisés pour les tours concernés. Températures et vent de la timeline ne sont pas appliqués au moteur physique ; les températures statiques de la configuration V91 restent en vigueur et sont inscrites dans le rapport.
+- Tests mis à jour et nouveau run V300/V86 [52358474578](https://github.com/arnorafter/jeu-f1/actions/runs/52358474578) / [52358474727](https://github.com/arnorafter/jeu-f1/actions/runs/52358474727) en attente.
+
+
+### Résultats numériques exploratoires V300 — 28 décembre 2026
+
+- Le runner [run 52358298487](https://github.com/arnorafter/jeu-f1/actions/runs/52358298487) a généré l'artefact JSON [v300-rain-sensitivity-report](https://github.com/arnorafter/jeu-f1/actions/runs/52358298487/artifacts/18077660320).
+- Protocole : 18 voitures, 4 tours, un seul tour pluvieux (tour 2), températures/vent de base fixes, 18 arrêts identiques au tour 2.
+- Intensité 0,25 : temps moyen 92,2732 s/tour ; temps final moyen 390,9471 s ; delta physique pneus moyen du tour humide 1,3361 s.
+- Intensité 0,50 : 92,3524 s/tour ; 391,2642 s ; delta pneus 1,6531 s.
+- Intensité 0,75 : 92,4317 s/tour ; 391,5812 s ; delta pneus 1,9701 s.
+- Sur ce seul tour humide, usure et consommation diminuent légèrement lorsque l'entrée augmente, conformément aux effets existants de V40. Cela ne constitue pas une calibration : scénario court, une seule manche pluvieuse, température/vent fixes. Aucun mapping ou paramètre de production approuvé.
+
+
+## Relevé horaire — V301 comparaison appariée de pluie — 28 décembre 2026
+
+- Ajout de V301 : comparaison de scénarios de pluie avec contrôle explicite d'intensité 0.0. Les deltas des indicateurs V300 sont ventilés par tours RAIN, tours NONE et course entière.
+- Le contrôle 0.0 conserve les marqueurs météo V292 RAIN/NONE : **ce n'est pas une course sèche**. Il sert uniquement de référence de comparaison pour isoler l'effet des intensités physiques V40 fournies explicitement.
+- Aucun contrôle n'est injecté automatiquement ; le module refuse une liste qui n'inclut pas explicitement 0.0.
+- Statut toujours `EXPLORATORY_NOT_APPROVED` ; aucun mapping track_wetness → rain_intensity, aucun composé humide, aucun changement V40/V41 ou activation V261.
+- Runner JSON et artefact CI ajoutés. CI ciblée [run 52363537862](https://github.com/arnorafter/jeu-f1/actions/runs/52363537862) et régression générale [run 52363540649](https://github.com/arnorafter/jeu-f1/actions/runs/52363540649) en attente.
+- Avancement global maintenu à **76 % (+0 pt)** jusqu'à validation des tests et fermeture d'une tâche de readiness. Aucun Q3, aucun merge/rebase/déploiement, aucune dépense ni facturation.
+
+
+### Validation V301 et artefacts de comparaison — 28 décembre 2026
+
+- CI ciblée [run 52363537862](https://github.com/arnorafter/jeu-f1/actions/runs/52363537862) : **89 tests réussis, 15 sous-tests réussis**.
+- Rapport V300 : [artefact JSON](https://github.com/arnorafter/jeu-f1/actions/runs/52363537862/artifacts/18078458196).
+- Rapport V301 : [artefact JSON apparié](https://github.com/arnorafter/jeu-f1/actions/runs/52363537862/artifacts/18078691861), avec contrôle explicite 0.0 et deltas pour 0.25 / 0.50 / 0.75. Ce contrôle conserve les marqueurs RAIN/NONE : ce n'est pas une course sèche.
+- Régression générale V86 [run 52363540649](https://github.com/arnorafter/jeu-f1/actions/runs/52363540649) toujours en cours ; ne pas la déclarer verte avant la fin.
+
+
+### Régression générale V86 V301 — 28 décembre 2026
+
+- Régression générale [run 52363540649](https://github.com/arnorafter/jeu-f1/actions/runs/52363540649) : **579 tests réussis, 1 ignoré et 22 sous-tests réussis** en 65,27 s.
+- Cette suite couvre désormais les tests V299, V300 et V301 en plus du moteur intégré, Safety Car, météo, V261 et des dépendances historiques.
+- CI ciblée [run 52363537862](https://github.com/arnorafter/jeu-f1/actions/runs/52363537862) : 89 tests + 15 sous-tests réussis ; rapports V300 et V301 téléversés comme artefacts.
+- Avancement global maintenu à **76 % (+0 pt)** ; aucun bloc majeur de readiness n'est clôturé par ce banc d'expérience.
+
+
+## Réconciliation des branches V295/V301 — 30 décembre 2026
+
+- Synchronisation de `feature/v301-v119-rain-launch` avec la tête V295 `3ad8a08a` via un commit de fusion à deux parents `4a160145`. GitHub confirme maintenant PR #182 `mergeable=true`, `mergeable_state=unstable` (CI en cours).
+- Collision de version détectée et corrigée : V301 existait déjà sur la branche V295 pour la comparaison appariée de pluie. Cette version est conservée intégralement dans `V301/`. Le raccord de lancement pluvieux issu de l'ancienne branche V301 est renuméroté V321 dans `V321/`.
+- V111 appelle désormais `V321.launch_rain_season_v321` ; tests HTTP et documentation mis à jour. V302 conserve le readiness overlay et mentionne V321.
+- Workflow fusionné : exécute toujours le rapport et les tests V301 appariés, et ajoute les tests V302 et V321. La collecte météo historique reste facultative.
+- Contrôles déclenchés sur le nouveau HEAD `4a160145` : V86, V235, V236, V284, V290 et V295/V296 ; résultats encore en cours au moment de ce relevé.
+- Aucun merge de PR, déploiement, paiement ou dépense. Q1/Q2 uniquement ; aucune Q3. Aucune règle sportive, donnée gelée ou calibration modifiée.
+
+
+## V321 — lancement pluvieux depuis les entrées de nouvelle partie V119 — 28 décembre 2026, 19h38 Europe/Paris
+
+- Vérification du dépôt et des branches de continuité : V297 était déjà affectée au dashboard météo et V300 aux scénarios de sensibilité de pluie. Le nouveau raccord de lancement est donc numéroté V321 ; les versions existantes V297/V300 et leurs rapports restent intacts.
+- Ajout de V321/rain_season_launch_v321.py : prépare les 18 plans avec prepare_season_plans_v119, puis exécute V295 et publie le dashboard V104 via V296.
+- Contrôle météo : rain_intensity doit être explicitement fourni entre 0 et 1 ; il s'applique uniquement aux GP dont la timeline V292 déterministe comporte de la pluie. Aucun mapping depuis track_wetness.
+- V111 expose POST /api/new-game/run-rain-season, mais seulement après le readiness gate V118. Le payload doit être un objet JSON. Le lancement standard reste inchangé.
+- V295 accepte maintenant le plan_adjuster V103/V289 et reproduit ses limites : seuls starting slicks et pit plans peuvent changer ; l'ajusteur ne reçoit que les classements des GP précédemment terminés. Les paramètres et températures statiques ne sont pas altérés.
+- Tests ajoutés : 4 tests V321 (pluie forcée sur 18 GP, sec forcé, intensité invalide, anti-écrasement), 3 tests HTTP V111 (payload invalide, HTTP 423 avec verrou fermé, délégation V321 après ouverture simulée) et un test V295 pour la chronologie de l'ajusteur.
+- Limite de production confirmée dans V118 : base_pace et incident_policy restent manquants ; settings, tyre_strategy et weather_safety_car restent partiels. Le serveur doit donc refuser le lancement réel par HTTP 423. Aucune fixture synthétique n'est assimilée à une configuration de production ; aucun bouton de lancement n'est ajouté à l'écran.
+- Les validations CI finales du HEAD seront consignées après consultation des jobs. Aucune fusion, règle sportive, coefficient, Q3, donnée météo historique ou dépense.
+
+
+### Validation finale V321 — 28 décembre 2026, 19h41 Europe/Paris
+
+- GitHub Actions push V295/V296/V321 [run 52359971403](https://github.com/arnorafter/jeu-f1/actions/runs/52359971403) : **success, 95 tests réussis et 20 sous-tests réussis en 43,04 s**. Le rapport de sensibilité V300 a aussi été généré et téléversé dans le même workflow.
+- GitHub Actions pull_request V295/V296/V321 [run 52360017208](https://github.com/arnorafter/jeu-f1/actions/runs/52360017208) : **success, 95 tests réussis et 20 sous-tests réussis en 42,24 s**.
+- Régression pluie V294 pull_request [run 52360017141](https://github.com/arnorafter/jeu-f1/actions/runs/52360017141) : success. V284 stratégies pneus et V235/V236 ont également réussi sur ce HEAD.
+- PR #182 ouverte en brouillon, non fusionnée et fusionnable selon GitHub : https://github.com/arnorafter/jeu-f1/pull/182. Elle est basée sur le HEAD actuel de la branche V295. PR #181, issue de la première tentative de numérotation V300, a été fermée sans fusion après découverte de la collision de versions.
+- Le run de régression générale V86 du même commit était encore en cours au moment de ce relevé ; aucune conclusion n'est anticipée. Le readiness gate V118 reste fermé, donc le nouveau endpoint refuse toujours le lancement réel tant que les catégories manquantes/partielles ne sont pas closes.
+
+
+### Régression générale V86 clôturée — 28 décembre 2026, 19h42 Europe/Paris
+
+- Sur le même HEAD 7116bd75de37ec3961acdd76e3ad84332ec8e092, GitHub Actions V86 [run 52360292398](https://github.com/arnorafter/jeu-f1/actions/runs/52360292398) : **success, 580 tests réussis, 1 ignoré et 22 sous-tests réussis en 63,55 s**.
+- Le contrôle intégré moteur/Safety Car/V92/V93 a réussi ; les téléchargements de contexte V190/V192 et l'audit GPS V198 ont également réussi.
+- Les validations V295/V296/V321 (95 tests, 20 sous-tests), V294, V284, V235 et V236 sont toutes vertes sur ce HEAD.
+- Aucun blocage CI restant identifié. La seule barrière fonctionnelle au lancement d'une saison réelle est le readiness gate V118 décrit plus haut.
+
+
+### Confirmation sur le HEAD final V321 — 28 décembre 2026, 19h44 Europe/Paris
+
+- HEAD vérifié : 3aec4a072e5f92f41865ec6f250b4d21ae636116.
+- GitHub Actions V86 [run 52360706065](https://github.com/arnorafter/jeu-f1/actions/runs/52360706065) : **success, 580 tests réussis, 1 ignoré et 22 sous-tests réussis en 62,17 s**.
+- GitHub Actions V295/V296/V321 [run 52360705901](https://github.com/arnorafter/jeu-f1/actions/runs/52360705901) : **success, 95 tests et 20 sous-tests réussis en 43,04 s**.
+- GitHub Actions V294 [run 52360706018](https://github.com/arnorafter/jeu-f1/actions/runs/52360706018) : success. Tous les contrôles du HEAD sont verts ; aucun blocage CI restant.
+
+
+## V302 — correction du readiness des chronos de base — 28 décembre 2026
+
+- Audit réel : V132 calcule déjà les 18 chronos neutres à partir des ancres V130, et V275 les raccorde à chaque plan V117. L'ancien audit V118 les classait pourtant encore dans le blocage `base_pace`.
+- Correctif additif : V302 vérifie la couverture exacte des 18 GP dans l'ordre officiel. V118 classe maintenant `base_pace` comme `available` et isole la conversion des caractéristiques pilote en secondes sous `driver_pace`, toujours `missing`.
+- Les chronos neutres restent séparés du gain moteur/châssis V120. Aucun coefficient pilote, chrono ou valeur par défaut n'est inventé ; aucune règle sportive n'est modifiée.
+- Tests ajoutés : V302 vérifie les 18 entrées et le maintien du blocage pilote ; V118 vérifie la nouvelle classification et conserve le verrouillage global.
+- Limites restantes : `driver_pace` et `incident_policy` manquants ; géométrie, réglages, stratégie pneus et météo/Safety Car encore partiels. Aucun lancement de championnat réel n'est activé.
+- Travail de cette exécution : chantier readiness V302, séparation factuelle du chrono circuit et du rythme pilote ; livrables V302 + mise à jour V118/tests/documentation.
+- Blocs non travaillés : calibration pilote-vers-secondes, politique d'incidents/Safety Car, complétion réglages/pneus/météo, interface de lancement.
+- Validation CI : en attente du run sur le HEAD de la branche V302 ; aucun résultat de test distant n'est anticipé.
+- Aucune fusion, aucun déploiement, aucune dépense ni activation de facturation.
+
+
+### Correctif API V111 et validation V302 — 28 décembre 2026
+
+- Le premier run ciblé a mis en évidence une compatibilité manquante dans V111 : l'API readiness reclassait encore `base_pace` en développement et ne connaissait pas `driver_pace`. Résultat initial : 102 tests réussis, 1 échec, 20 sous-tests.
+- Correctif V111 : les 18 chronos neutres passent en statut `available` avec leurs sources V130/V132/V275 ; `driver_pace` est exposé comme composant en développement faute de calibration approuvée. Le message API ne prétend plus que seuls 16 circuits disposent d'un chrono.
+- Tests API V111 adaptés au contrat séparé. Le garde-fou reste strict : `ready_for_simulation=false`, pas de lancement réel.
+- Validation finale sur le commit `63397b7e3fa77edabcdfea9e651af3860cfec80d` :
+  - V295/V296/V321 + V302/V118/V111 : **103 tests réussis, 20 sous-tests réussis** — [run 52364434216](https://github.com/arnorafter/jeu-f1/actions/runs/52364434216).
+  - Régression générale V86 : **580 tests réussis, 1 ignoré, 22 sous-tests réussis** — [run 52364434076](https://github.com/arnorafter/jeu-f1/actions/runs/52364434076).
+  - V284 stratégies pneus : success — [run 52364434156](https://github.com/arnorafter/jeu-f1/actions/runs/52364434156).
+- V302 est livré sur PR #183, brouillon et non fusionnée : https://github.com/arnorafter/jeu-f1/pull/183. V321 reste sur PR #182, non fusionnée. Aucune fusion n'a été effectuée.
+- État fonctionnel : readiness encore fermé à cause de `driver_pace`, `incident_policy` et des entrées partielles (géométrie, réglages, stratégie pneus, météo/Safety Car). Aucun coefficient pilote n'a été inventé ; aucune règle sportive, aucun Q3, aucune dépense ni activation de facturation.
+- Travail de cette réponse : bloc préparation nouvelle saison — audit des chronos neutres, correction API, tests et CI. Blocs non travaillés : calibration pilote-vers-secondes, incidents/Safety Car, complétion réglages/pneus/météo, interface de lancement.
+
+
+### V302-A — cohérence du diagnostic chronos / rythme pilote — 28 décembre 2026
+
+- Reprise sur la branche additive `feature/v302-readiness-chrono-audit`, HEAD avant correction `da40d1f317ecf16d0b03232f5ad9ab95596ba9a2`. La branche de référence documentaire `main` n'a pas été modifiée.
+- Audit du rapport V118/V302 : V118 distingue déjà les chronos neutres (`base_pace`, 18 circuits) du rythme individuel (`driver_pace`, non calibré), mais l'overlay V302 écrasait à tort `base_pace` en « en développement » et laissait `driver_pace` classé « manquant ». Cela contredisait le README et le message de synthèse.
+- Correctif V302 : `base_pace` est désormais `available` avec sources V130/V132/V275 ; `driver_pace` est `in_development` avec profils V51/V116 mais sans conversion secondes approuvée. `incident_policy` reste la seule catégorie `missing`; le verrou de lancement reste fermé.
+- Test de régression renforcé : vérifie séparément les statuts des chronos neutres, du rythme pilote, de la politique incidents/Safety Car, et le maintien de `ready_for_simulation=false`.
+- README V302 corrigé pour refléter exactement ces statuts.
+- Commits : overlay `d164aeced58271297038b74620cb146fd1327fef` ; test `33624087efaf9763a95b6ac5864fa7b1529468e2` ; documentation `5da299c8710072793a62ea07666c7d8e2fd46884`.
+- Validation antérieure du parent : run [52364855844](https://github.com/arnorafter/jeu-f1/actions/runs/52364855844), succès, 103 tests et 20 sous-tests ; cette preuve ne couvre pas les trois commits ci-dessus. Nouvelle CI attendue après le commit documentaire.
+- Travail de cette exécution : chantier readiness V302, cohérence des catégories et test anti-régression. Blocs non travaillés : calibration pilote-vers-secondes, politique de production incidents/Safety Car, raccord complet réglages/pneus/météo, interface de lancement.
+- Progression globale inchangée : aucun point ajouté. Aucun changement de règle sportive, coefficient, calendrier, pneu ou qualification ; Q1/Q2 uniquement, aucune Q3. Aucune fusion, aucun déploiement, aucune dépense ou activation de facturation.
+
+
+### V303 — verrou de traçabilité des caractéristiques chronométriques pilote — 28 décembre 2026
+
+- Relecture du dossier central de chronométrie 18 pilotes, du contrat V171, du roster V114/V116 et des expériences V150/V152/V153/V154/V283.
+- Constat décisif : les 12 attributs généraux du profil V51/V116 ne sont pas les six caractéristiques directes au chrono définies par V171 (FP, FM, VR, VL, AP, AM). Le contrat V171 confirme que ces six notes ne sont ni présentes dans le roster général ni jointes aux 18 pilotes du jeu. Il interdit de les reconstruire depuis les 12 attributs ou depuis les pilotes télémétriques 2024.
+- Les expériences V150–V154 et V283 mesurent des réponses de décision ou des effets de simulation exploratoires ; elles ne valident aucune conversion note→secondes. V283 isole partiellement les interactions de trafic mais précise explicitement que son delta n'est pas un coefficient causal.
+- Livraison additive V303 : audit qui rapproche les 18 identités V114/V171, distingue les 12 attributs des six notes directes, conserve la couverture de preuve documentaire (13 circuits continus, 3 agrégés, 2 sans télémétrie) et interdit toute conversion en secondes tant que les notes directes ne sont pas sourcées.
+- Le diagnostic de préparation V303 classe désormais driver_pace comme manquant, et non simplement en développement. Le lancement reste verrouillé ; incident_policy reste également manquant. Les catégories partielles/en développement ne sont pas promues artificiellement.
+- Tests ajoutés : 4 tests V303 couvrant les deux référentiels de caractéristiques, l'identité des 18 pilotes, la couverture télémétrique, l'exclusion de Qualifications et le maintien du verrou.
+- CI ciblée V295/V296 mise à jour pour inclure V303 ; CI de régression générale V86 mise à jour pour déclencher et exécuter le test V303.
+- Commits V303 : audit `01d741673ac8eceb52340f1d69d29fcd80f4a974`, tests `f6c32eb0cf3f8e9421500c0fa4ceb369c799a65a`, README `98d8faec6637e1bb01af82998347a9320096de93`, CI V295 `ef703776f0d50581ef0355aa19590a51487bda42`, CI V86 `2c28e11d8ed909a78a511089b8178e6a37cda469`.
+- Validation distante : en attente du résultat des workflows déclenchés sur le HEAD final ; aucun succès n'est annoncé avant leur clôture.
+- Travail de cette exécution : chantier préparation / chronométrie pilote, audit de source et garde-fou de readiness. Blocs non travaillés : récupération des notes FP/FM/AP/VR/VL/AM sources, reproduction télémétrique V178, calibration pilote-vers-secondes, politique de production incidents/Safety Car.
+- Aucun score, coefficient V4, chrono, règle sportive, calendrier ou paramètre de course modifié. Qualifications reste hors périmètre ; aucune Q3. Aucune fusion, aucun déploiement, aucune dépense ni activation de facturation.
+
+
+### V303-B — examen du classeur V4 historique — 28 décembre 2026
+
+- Recherche dans la Library : le classeur `Bloc1_socle_chronometrique_pilotes_V4.xlsx` a été retrouvé et lu. Sa feuille Lisez-moi le qualifie explicitement de « travail de calibration, non validé ».
+- Le classeur contient 17 profils raccordés ; Damon Hill est explicitement laissé sans notes. Sa formule exploratoire utilise trois attributs généraux (virages rapides, virages lents, pilotage sec) et teste plusieurs coefficients 0,0001 à 0,0030 s/point/tour, sans en valider aucun.
+- Conclusion : ce classeur ne fournit pas les six scores directs FP/FM/VR/VL/AP/AM pour les 18 pilotes et ne peut pas être promu en source approuvée. Il est conservé comme référence exploratoire, sans importer ses valeurs ni ses coefficients dans le moteur.
+- V303 renforcé : l'audit expose maintenant la provenance V4 et exige son statut non validé ; un test empêche qu'il soit traité comme source des six caractéristiques directes. README complété.
+- Commits : code `35af55e04fff87ec5f73f9a2d31602f58d90bfd9`, test `2a3e3717ec95389fd36b617beb10d530db5a924f`, README `b9c97450da34971d21202fad44e5251da7bb6c9f`.
+- CI précédente V303/V295 et V86 lancée avant cette dernière précision ; nouvelle CI attendue sur les commits de correction. Aucun résultat n'est anticipé.
+- Aucun score, coefficient V4, note pilote ou règle sportive n'est modifié. La qualification reste hors périmètre, Q1/Q2 uniquement dans le jeu, aucune Q3.
+
+
+### V303-C — contrôle du roster V19 et des classements contextuels — 28 décembre 2026
+
+- Recherche complémentaire Library : le CSV roster actuel et le classeur de référence V19 ont été retrouvés. V19 contient les 18 pilotes du jeu, 12 attributs chacun et un total de 900 points par pilote ; les classements contextuels (rapide/lignes droites, équilibré, technique lent/rapide, pluie, qualification sèche) sont explicitement qualifiés d'exploratoires.
+- Ces données confirment l'identité et les profils généraux déjà raccordés dans V114/V116, mais elles ne créent pas les six scores directs FP/FM/VR/VL/AP/AM définis par V171. Les classements contextuels ne sont pas des mesures directes et ne sont pas utilisés comme substituts.
+- V303 expose désormais la source exacte du roster général et teste explicitement que les classements contextuels ne sont pas promus en données chronométriques directes.
+- Commits : code `1e7201560e18a831ade9f53870cf790565f1207e`, test `2172146c39fafb71d1030ce9d6cbd5f576c480bb`, README `538b5713e078d49928e6cc87b67a5a622aaafc50`.
+- Validation CI : run ciblé précédent [52379034116](https://github.com/arnorafter/jeu-f1/actions/runs/52379034116) a passé 107 tests et 20 sous-tests sur la version V303 précédente ; cette extension de traçabilité attend sa propre CI.
+- Aucun chiffre, coefficient ou classement contextuel n'est importé dans le calcul chrono. Aucune règle sportive, aucun coefficient gelé et aucune caractéristique Qualifications modifiés.
+
+
+### V304 — notes pilote récupérées et base V2 sélectionnée — 28 décembre 2026
+
+- Décision utilisateur : poursuivre sur V2 comme base de travail chronométrique ; V1 n'est pas reprise. V2 reste une calibration de travail et n'est pas présentée comme définitivement gelée.
+- Récupération des 18 lignes de notes directes FP/FM/VR/VL/AP/AM et R dans l'échange du 21 décembre ; rapprochement exact des 18 identités avec le roster V114/V171. Chaque pilote totalise 525 points, soit 9 450 points pour le roster complet.
+- V304 ajoute le jeu de données source et les six coefficients V2 : FP 0,001125 ; FM 0,000954 ; VR 0,000050 ; VL 0,002721 ; AP 0,002414 ; AM 0,001736 seconde/point/événement. Somme : 0,009.
+- Note neutre 75 ; delta négatif = gain, delta positif = perte. R (Réflexes) est explicitement exclu du calcul chrono et conservé comme caractéristique distincte.
+- V304 fournit un calcul isolé et traçable, avec contributions par trait, validation des identités, totaux et multiplicateur d'événements. Les effets moteur/châssis V120 restent séparés.
+- Tests V304 ajoutés aux workflows ciblé V295/V296 et régression V86. Résultats CI déclenchés par cette livraison à vérifier ; aucun statut vert n'est anticipé.
+- Étape suivante : exécuter une matrice reproductible 18 pilotes × 18 circuits pour mesurer la distribution V2, les écarts entre pilotes et la cohérence de l'équilibre saisonnier avant raccordement à la boucle de course. Ne pas injecter silencieusement le coefficient dans V101/V132/V261 avant cette validation de distribution.
+- Travail de cette exécution : récupération des notes, formalisation V2 et tests du calcul pilote. Blocs non travaillés : intégration production chrono pilote, politique incidents/Safety Car, finalisation des autres entrées de course.
+- Aucun changement des règles sportives, coefficients voiture, pneus, calendrier, réglages ou qualifications. Q1/Q2 uniquement ; aucune Q3. Aucune fusion, aucun déploiement, aucune dépense ni activation de facturation.
+
+
+### V305 — audit de couverture de la matrice V2 18 × 18 — 28 décembre 2026
+
+- Reprise des sources techniques historiques V174 (expositions télémétriques) et V178 (validation qualité sur 7 circuits). Le contrôle V305 rapproche les 11 circuits V174 du calendrier officiel V114 sans fabriquer les lignes absentes.
+- Couverture réelle V174 : 11/18 circuits. Les 7 circuits sans ligne d'exposition restent explicitement manquants : Mexique, Brésil, Australie, Hockenheim, Nürburgring, Zandvoort et Chine.
+- Les pilotes télémétriques 2024 restent des instruments de mesure ; aucune donnée pilote 2024 n'est utilisée pour les 18 profils du jeu.
+- V174 signale une couverture télémétrique médiane de 84,59 %, Bahreïn météo non vérifiée et Spa mixte/non filtrable. Le détecteur AP actif mesure 13,5 événements contre 75,25 opportunités de sortie de virage lent sur les 11 circuits (capture ≈17,9 %), insuffisant pour une exposition stable.
+- V178 couvre 7 circuits / 42 tours mais garde les définitions d'accélération comme candidates et la normalisation diagnostic uniquement. Cette validation ne comble pas les 7 lignes manquantes V174 et ne prouve pas une conversion en secondes.
+- V305 ajoute un audit reproductible de correspondance, couverture, météo et blocage AP. Aucun delta en secondes n'est calculé ; aucun coefficient V2 n'est modifié ; aucune donnée manquante n'est imputée.
+- Conclusion : reproduction des moyennes historiques et du spread 0,199 s/GP toujours bloquée par la couverture 11/18, le détecteur AP et l'absence de preuve de la relation événements/volumes → secondes. V2 reste la base de travail sélectionnée ; V1 n'est pas réintroduite.
+- Tests V305 intégrés aux workflows ciblé V295/V296 et régression V86. CI déclenchée par le HEAD final ; attendre les résultats avant de déclarer vert.
+- Travail de cette exécution : cartographie des expositions réelles, audit des manques et garde-fous de non-imputation. Blocs non travaillés : intégration production chrono pilote, incidents/Safety Car, finalisation des entrées pit lane.
+- Aucun changement des règles sportives, des paramètres voiture, des pneus, du calendrier, des réglages ou des qualifications. Q1/Q2 uniquement ; aucune Q3. Aucune fusion, aucun déploiement, aucune dépense ni activation de facturation.
+
+
+### V305-A — correction du test neutre et CI ciblée validée — 28 décembre 2026
+
+- Le premier passage CI a révélé une assertion de test erronée : George Russell n'a pas six notes toutes égales à 75 (VR=78), donc son delta total n'est pas nul. Le test V304 est corrigé pour vérifier la neutralité trait par trait uniquement lorsque la note du trait vaut 75. Aucune note pilote ni aucun coefficient n'a été changé.
+- CI V295/V296 sur le commit `4226a7210c4ea1fadc8b32440030b66836671091` : **success** (run 52386638104). La suite a exécuté les tests V302, V303, V304 et V305 ainsi que les tests V118/V295–V321/V261/V290/V111.
+- Régression V86 : run 52386681162 sur HEAD `841cf69d153234426a9ada2b9a015d95e2c5311a` toujours en cours au relevé ; le run antérieur 52386638236 sur le commit précédent est également en cours. Aucun succès global annoncé.
+- La PR #183 reste ouverte en brouillon, non fusionnée. Aucun déploiement, aucune dépense ni activation de facturation.
+
+
+### V306 — récupération du support géométrique complet des 18 GP — 28 décembre 2026, 22h37 Europe/Paris
+
+- Source Library retrouvée et matérialisée : `Calcul_geometrie_portions_18_circuits_v1.xlsx`. Son SHA-256 calculé (`91e1d41b22943d239a314f926a954841c601616e7dce7cc2e75670fe4d0d969e`) correspond exactement au hash de géométrie déclaré par V178. Les feuilles `Synthèse 18 circuits` et `Portions successives` contiennent les 18 GP du calendrier officiel.
+- Extraction reproductible archivée dans `V306/geometry_support_v306.json` : 18/18 circuits, 1 455 portions géométriques, longueurs et portions par catégorie, drapeaux géométriques de freinage/traction. Écart absolu maximal de longueur : 0,393 %.
+- Distinction conservée : ce fichier est une géométrie classifiée, pas une télémétrie de comportement. Les zones de freinage estimées (160 m avant un rayon inférieur à 100 m) et les drapeaux traction ne sont pas des événements mesurés par tour. Ils ne peuvent pas être substitués aux expositions V174 ni aux définitions candidates V178.
+- V306 ajoute un crosswalk fail-closed avec le calendrier V114 et contrôle que la géométrie ne ferme pas artificiellement le manque de télémétrie : V174 reste à 11/18, avec les sept circuits absents inchangés. Aucun nombre d'événements, delta en secondes ou coefficient n'est inféré.
+- Tests V306 ajoutés : couverture exacte 18 GP, tolérance géométrique, maintien du statut télémétrie 11/18, refus des doublons et des circuits inconnus. Le workflow V86 inclut V306 dans ses filtres, son PYTHONPATH et sa suite de tests.
+- Commit workflow V86 : `89532a6d0611261305480c83464ff96665920ca8`. Run GitHub Actions `52391573209` : **queued** au relevé ; aucun test V306 ni succès de régression globale n'est encore revendiqué. CI ciblée V295/V296 sur le commit précédent `cc38e8d` : success (run `52386905208`).
+- État : V2 demeure la base de travail sélectionnée ; V1 n'est pas réintroduite. La reproduction des moyennes historiques et du spread 0,199 s/GP reste bloquée par les sept expositions télémétriques absentes, la définition AP et la conversion exposition → secondes non retrouvée. Aucun raccordement de V2 au moteur de course.
+- Travail de cette exécution : récupération, empreinte et extraction de la source géométrique 18 GP ; audit V306, tests et CI. Blocs non travaillés : intégration production chrono pilote, incidents/Safety Car, finalisation des entrées pit lane.
+- PR #183 maintenue ouverte en brouillon, non fusionnée. Aucun rebase, déploiement, changement de règle sportive, coefficient, calendrier, pneu ou réglage. Qualifications Q1/Q2 uniquement, aucune Q3. Aucune dépense ni activation de facturation.
+
+
+### V307 — provenance des sept expositions télémétriques manquantes — 28 décembre 2026, 23h10 Europe/Paris
+
+- Lecture directe du registre V178 (`V178/seven_circuit_event_validation_v178.json`, SHA `b6dbc3ecef39e4413497e9008e19267c5a6899c5`) : les sept circuits absents V174 sont maintenant expliqués par la source primaire, pas seulement listés.
+- Mexique, Chine, Zandvoort et Australie : aucun car_data de qualifications dans l'archive disponible. Brésil : les flux car_data/location disponibles proviennent du sprint, pas des qualifications. Hockenheim et Nürburgring : aucun flux GPS/car_data continu de qualifications dans le jeu de sources actuel.
+- V178 valide sept autres circuits (Bahreïn, Silverstone, Spa, Canada, Japon, Monza, Autriche) sur 42 tours. Ils font déjà partie des 11 circuits V174 ; V178 ne rajoute donc aucune couverture au calendrier de jeu. Abu Dhabi et Imola sont exclus de la validation V178 pour mauvais alignement, Espagne/Barcelone dépasse la porte de 10 m, et le dossier étiqueté Austin identifie Miami. Ces exclusions ne doivent pas être confondues avec les sept circuits absents de V174.
+- V307 ajoute un crosswalk fail-closed : il relit le JSON V178 dans le dépôt, compare statuts et motifs à l'empreinte épinglée, et vérifie que les sept noms correspondent exactement aux absences V305. Trois tests couvrent les raisons, le non-chevauchement de couverture et le rejet d'un motif falsifié.
+- Correction V306 après CI : la validation numérique acceptait mal les écarts de longueur négatifs. Le champ `length_deviation_pct` est maintenant signé ; les longueurs physiques et comptes restent non négatifs et les valeurs non finies sont rejetées. Tests renforcés sur les écarts négatifs/positifs, les longueurs négatives et NaN.
+- Le run V86 précédent `52391573209` a révélé 595 tests réussis et 2 échecs V306 sur cette seule règle de signe. La correction est dans `3eaa65c` et ses tests dans `4955f70`. Le run V86 `52395841317` sur `4955f70` était encore en cours au relevé ; le run V86 suivant `52396007683`, déclenché après ajout de V307 au workflow, était queued. Aucun succès de régression n'est revendiqué à ce stade.
+- Workflow V86 inclut V307 dans les filtres, PYTHONPATH et tests. V2 reste sélectionnée, non gelée définitivement. Pas de reconstitution de la matrice 18×18, pas de calcul de secondes, pas d'intégration production.
+- Travail de cette exécution : correction V306, ajout du registre de provenance V307 et des tests/CI. Non travaillés : intégration production chrono pilote, incidents/Safety Car, finalisation des entrées pit lane.
+- PR #183 toujours ouverte en brouillon, aucun merge/rebase/déploiement. Règles inchangées ; qualifications Q1/Q2 uniquement ; aucune Q3. Aucune dépense ni activation de facturation.
+
+
+## Relevé chronométrique V308–V311 — 28 décembre 2026
+
+- **V308/V309 :** les sept GP absents de l'ancien lot V174 sont maintenant couverts par des sources distinctes : Hockenheim 2019 et Nürburgring 2020 (V308), Mexique, Brésil, Australie, Zandvoort et Chine (V309). V308 sélectionne 38 tours / 19 pilotes à Hockenheim et 40 tours / 20 pilotes au Nürburgring ; les contrôles météo, de coordonnées, de couverture et de non-chevauchement sont conservés. V309 retient 40 tours / 20 pilotes au Mexique, 34 tours secs / 19 pilotes au Brésil, 38 / 19 en Australie, 38 / 19 à Zandvoort et 40 / 20 en Chine. Les 197 tours humides brésiliens sont exclus.
+- **V310 :** matrice télémétrique 18 circuits × 6 caractéristiques (FP/FM/VR/VL/AP/AM), sources 11 V174 + 5 V309 + 2 V308. Reconstruction automatique et tests dans le workflow V86. CI [run 52399043243](https://github.com/arnorafter/jeu-f1/actions/runs/52399043243) : **616 tests réussis, 1 ignoré, 51 sous-tests réussis**.
+- **V311 :** matrice diagnostic 18 pilotes × 18 GP = **324 lignes**, calculée avec les notes V304 et les expositions par tour V310. Consignes appliquées : événements à 100 %, aucune affinité pilote-circuit, aucun bonus de compensation, gain négatif/perte positive, cumul direct des 18 GP par pilote, objectif d'écart meilleur-pire pilote ; aucune contrainte de somme des coefficients dans ce calcul.
+- Résultat du candidat V2 actuel avec la formule explicite V311 : Jenson Button **−4,322210 s**, Kimi Antonelli **+3,330188 s**, écart cumulé **7,652398 s**. Ce n'est pas le résultat historique annoncé de 0,199 s/GP et ce n'est pas une calibration finale.
+- Le classeur original nommé « Optimisation_coefficients_v2_18_pilotes_18_circuits.xlsx » n'a pas été retrouvé dans la Library ni dans l'arborescence GitHub. Les éléments historiques retrouvés indiquent que son optimisation portait sur des moyennes saisonnières et une somme de coefficients de 0,009 ; cette méthode ne correspond pas à la consigne utilisateur du 21/12 : minimiser l'écart des cumuls individuels sur 18 GP, sans moyenne ni contrainte de somme. Le résultat 0,199 n'est donc pas certifié. Les paramètres V3 proposés par l'assistant (VL=0,001, autres coefficients réduits) n'étaient pas une validation utilisateur et ne sont pas repris.
+- **Travail de ce cycle :** récupération et consolidation des 7 sources télémétriques, construction de V310 et matrice pilote-GP V311. La CI V311 doit encore être confirmée sur le commit courant. Aucun coefficient V2 n'est modifié, aucune intégration production, aucun merge ni déploiement.
+
+
+### Vérification CI V311 — 28 décembre 2026, 22h36
+
+- La suite V86 sur le commit 99db397960a0f3dfbbb70631a7faa001ae96b3a4 a terminé avec succès : **621 tests réussis, 1 ignoré, 51 sous-tests réussis**, run [52400285428](https://github.com/arnorafter/jeu-f1/actions/runs/52400285428).
+- Le module V311 a été ajusté pour ne pas imposer la somme des coefficients comme contrainte d'optimisation ; seuls les six coefficients FP/FM/VR/VL/AP/AM sont requis. Les coefficients V2 actuels restent inchangés.
+- La mise à jour documentaire suivante est le commit de tête af46bec354de7f8f692881a27e5938043a03dc16. PR #183 toujours ouverte en brouillon, aucun merge ni déploiement.
+
+
+## V321 — lancement pluvieux depuis les entrées de nouvelle partie V119 — 28 décembre 2026, 19h38 Europe/Paris
+
+- Vérification du dépôt et des branches de continuité : V297 était déjà affectée au dashboard météo et V300 aux scénarios de sensibilité de pluie. Le nouveau raccord de lancement est donc numéroté V321 ; les versions existantes V297/V300 et leurs rapports restent intacts.
+- Ajout de V321/rain_season_launch_v321.py : prépare les 18 plans avec prepare_season_plans_v119, puis exécute V295 et publie le dashboard V104 via V296.
+- Contrôle météo : rain_intensity doit être explicitement fourni entre 0 et 1 ; il s'applique uniquement aux GP dont la timeline V292 déterministe comporte de la pluie. Aucun mapping depuis track_wetness.
+- V111 expose POST /api/new-game/run-rain-season, mais seulement après le readiness gate V118. Le payload doit être un objet JSON. Le lancement standard reste inchangé.
+- V295 accepte maintenant le plan_adjuster V103/V289 et reproduit ses limites : seuls starting slicks et pit plans peuvent changer ; l'ajusteur ne reçoit que les classements des GP précédemment terminés. Les paramètres et températures statiques ne sont pas altérés.
+- Tests ajoutés : 4 tests V321 (pluie forcée sur 18 GP, sec forcé, intensité invalide, anti-écrasement), 3 tests HTTP V111 (payload invalide, HTTP 423 avec verrou fermé, délégation V321 après ouverture simulée) et un test V295 pour la chronologie de l'ajusteur.
+- Limite de production confirmée dans V118 : base_pace et incident_policy restent manquants ; settings, tyre_strategy et weather_safety_car restent partiels. Le serveur doit donc refuser le lancement réel par HTTP 423. Aucune fixture synthétique n'est assimilée à une configuration de production ; aucun bouton de lancement n'est ajouté à l'écran.
+- Les validations CI finales du HEAD seront consignées après consultation des jobs. Aucune fusion, règle sportive, coefficient, Q3, donnée météo historique ou dépense.
+
+
+### Validation finale V321 — 28 décembre 2026, 19h41 Europe/Paris
+
+- GitHub Actions push V295/V296/V321 [run 52359971403](https://github.com/arnorafter/jeu-f1/actions/runs/52359971403) : **success, 95 tests réussis et 20 sous-tests réussis en 43,04 s**. Le rapport de sensibilité V300 a aussi été généré et téléversé dans le même workflow.
+- GitHub Actions pull_request V295/V296/V321 [run 52360017208](https://github.com/arnorafter/jeu-f1/actions/runs/52360017208) : **success, 95 tests réussis et 20 sous-tests réussis en 42,24 s**.
+- Régression pluie V294 pull_request [run 52360017141](https://github.com/arnorafter/jeu-f1/actions/runs/52360017141) : success. V284 stratégies pneus et V235/V236 ont également réussi sur ce HEAD.
+- PR #182 ouverte en brouillon, non fusionnée et fusionnable selon GitHub : https://github.com/arnorafter/jeu-f1/pull/182. Elle est basée sur le HEAD actuel de la branche V295. PR #181, issue de la première tentative de numérotation V300, a été fermée sans fusion après découverte de la collision de versions.
+- Le run de régression générale V86 du même commit était encore en cours au moment de ce relevé ; aucune conclusion n'est anticipée. Le readiness gate V118 reste fermé, donc le nouveau endpoint refuse toujours le lancement réel tant que les catégories manquantes/partielles ne sont pas closes.
+
+
+### Régression générale V86 clôturée — 28 décembre 2026, 19h42 Europe/Paris
+
+- Sur le même HEAD 7116bd75de37ec3961acdd76e3ad84332ec8e092, GitHub Actions V86 [run 52360292398](https://github.com/arnorafter/jeu-f1/actions/runs/52360292398) : **success, 580 tests réussis, 1 ignoré et 22 sous-tests réussis en 63,55 s**.
+- Le contrôle intégré moteur/Safety Car/V92/V93 a réussi ; les téléchargements de contexte V190/V192 et l'audit GPS V198 ont également réussi.
+- Les validations V295/V296/V321 (95 tests, 20 sous-tests), V294, V284, V235 et V236 sont toutes vertes sur ce HEAD.
+- Aucun blocage CI restant identifié. La seule barrière fonctionnelle au lancement d'une saison réelle est le readiness gate V118 décrit plus haut.
+
+
+### Confirmation sur le HEAD final V321 — 28 décembre 2026, 19h44 Europe/Paris
+
+- HEAD vérifié : 3aec4a072e5f92f41865ec6f250b4d21ae636116.
+- GitHub Actions V86 [run 52360706065](https://github.com/arnorafter/jeu-f1/actions/runs/52360706065) : **success, 580 tests réussis, 1 ignoré et 22 sous-tests réussis en 62,17 s**.
+- GitHub Actions V295/V296/V321 [run 52360705901](https://github.com/arnorafter/jeu-f1/actions/runs/52360705901) : **success, 95 tests et 20 sous-tests réussis en 43,04 s**.
+- GitHub Actions V294 [run 52360706018](https://github.com/arnorafter/jeu-f1/actions/runs/52360706018) : success. Tous les contrôles du HEAD sont verts ; aucun blocage CI restant.
+
+
+## V302 — correction du readiness des chronos de base — 28 décembre 2026
+
+- Audit réel : V132 calcule déjà les 18 chronos neutres à partir des ancres V130, et V275 les raccorde à chaque plan V117. L'ancien audit V118 les classait pourtant encore dans le blocage `base_pace`.
+- Correctif additif : V302 vérifie la couverture exacte des 18 GP dans l'ordre officiel. V118 classe maintenant `base_pace` comme `available` et isole la conversion des caractéristiques pilote en secondes sous `driver_pace`, toujours `missing`.
+- Les chronos neutres restent séparés du gain moteur/châssis V120. Aucun coefficient pilote, chrono ou valeur par défaut n'est inventé ; aucune règle sportive n'est modifiée.
+- Tests ajoutés : V302 vérifie les 18 entrées et le maintien du blocage pilote ; V118 vérifie la nouvelle classification et conserve le verrouillage global.
+- Limites restantes : `driver_pace` et `incident_policy` manquants ; géométrie, réglages, stratégie pneus et météo/Safety Car encore partiels. Aucun lancement de championnat réel n'est activé.
+- Travail de cette exécution : chantier readiness V302, séparation factuelle du chrono circuit et du rythme pilote ; livrables V302 + mise à jour V118/tests/documentation.
+- Blocs non travaillés : calibration pilote-vers-secondes, politique d'incidents/Safety Car, complétion réglages/pneus/météo, interface de lancement.
+- Validation CI : en attente du run sur le HEAD de la branche V302 ; aucun résultat de test distant n'est anticipé.
+- Aucune fusion, aucun déploiement, aucune dépense ni activation de facturation.
+
+
+### Correctif API V111 et validation V302 — 28 décembre 2026
+
+- Le premier run ciblé a mis en évidence une compatibilité manquante dans V111 : l'API readiness reclassait encore `base_pace` en développement et ne connaissait pas `driver_pace`. Résultat initial : 102 tests réussis, 1 échec, 20 sous-tests.
+- Correctif V111 : les 18 chronos neutres passent en statut `available` avec leurs sources V130/V132/V275 ; `driver_pace` est exposé comme composant en développement faute de calibration approuvée. Le message API ne prétend plus que seuls 16 circuits disposent d'un chrono.
+- Tests API V111 adaptés au contrat séparé. Le garde-fou reste strict : `ready_for_simulation=false`, pas de lancement réel.
+- Validation finale sur le commit `63397b7e3fa77edabcdfea9e651af3860cfec80d` :
+  - V295/V296/V321 + V302/V118/V111 : **103 tests réussis, 20 sous-tests réussis** — [run 52364434216](https://github.com/arnorafter/jeu-f1/actions/runs/52364434216).
+  - Régression générale V86 : **580 tests réussis, 1 ignoré, 22 sous-tests réussis** — [run 52364434076](https://github.com/arnorafter/jeu-f1/actions/runs/52364434076).
+  - V284 stratégies pneus : success — [run 52364434156](https://github.com/arnorafter/jeu-f1/actions/runs/52364434156).
+- V302 est livré sur PR #183, brouillon et non fusionnée : https://github.com/arnorafter/jeu-f1/pull/183. V321 reste sur PR #182, non fusionnée. Aucune fusion n'a été effectuée.
+- État fonctionnel : readiness encore fermé à cause de `driver_pace`, `incident_policy` et des entrées partielles (géométrie, réglages, stratégie pneus, météo/Safety Car). Aucun coefficient pilote n'a été inventé ; aucune règle sportive, aucun Q3, aucune dépense ni activation de facturation.
+- Travail de cette réponse : bloc préparation nouvelle saison — audit des chronos neutres, correction API, tests et CI. Blocs non travaillés : calibration pilote-vers-secondes, incidents/Safety Car, complétion réglages/pneus/météo, interface de lancement.
+
+
+### V302-A — cohérence du diagnostic chronos / rythme pilote — 28 décembre 2026
+
+- Reprise sur la branche additive `feature/v302-readiness-chrono-audit`, HEAD avant correction `da40d1f317ecf16d0b03232f5ad9ab95596ba9a2`. La branche de référence documentaire `main` n'a pas été modifiée.
+- Audit du rapport V118/V302 : V118 distingue déjà les chronos neutres (`base_pace`, 18 circuits) du rythme individuel (`driver_pace`, non calibré), mais l'overlay V302 écrasait à tort `base_pace` en « en développement » et laissait `driver_pace` classé « manquant ». Cela contredisait le README et le message de synthèse.
+- Correctif V302 : `base_pace` est désormais `available` avec sources V130/V132/V275 ; `driver_pace` est `in_development` avec profils V51/V116 mais sans conversion secondes approuvée. `incident_policy` reste la seule catégorie `missing`; le verrou de lancement reste fermé.
+- Test de régression renforcé : vérifie séparément les statuts des chronos neutres, du rythme pilote, de la politique incidents/Safety Car, et le maintien de `ready_for_simulation=false`.
+- README V302 corrigé pour refléter exactement ces statuts.
+- Commits : overlay `d164aeced58271297038b74620cb146fd1327fef` ; test `33624087efaf9763a95b6ac5864fa7b1529468e2` ; documentation `5da299c8710072793a62ea07666c7d8e2fd46884`.
+- Validation antérieure du parent : run [52364855844](https://github.com/arnorafter/jeu-f1/actions/runs/52364855844), succès, 103 tests et 20 sous-tests ; cette preuve ne couvre pas les trois commits ci-dessus. Nouvelle CI attendue après le commit documentaire.
+- Travail de cette exécution : chantier readiness V302, cohérence des catégories et test anti-régression. Blocs non travaillés : calibration pilote-vers-secondes, politique de production incidents/Safety Car, raccord complet réglages/pneus/météo, interface de lancement.
+- Progression globale inchangée : aucun point ajouté. Aucun changement de règle sportive, coefficient, calendrier, pneu ou qualification ; Q1/Q2 uniquement, aucune Q3. Aucune fusion, aucun déploiement, aucune dépense ou activation de facturation.
+
+
+### V303 — verrou de traçabilité des caractéristiques chronométriques pilote — 28 décembre 2026
+
+- Relecture du dossier central de chronométrie 18 pilotes, du contrat V171, du roster V114/V116 et des expériences V150/V152/V153/V154/V283.
+- Constat décisif : les 12 attributs généraux du profil V51/V116 ne sont pas les six caractéristiques directes au chrono définies par V171 (FP, FM, VR, VL, AP, AM). Le contrat V171 confirme que ces six notes ne sont ni présentes dans le roster général ni jointes aux 18 pilotes du jeu. Il interdit de les reconstruire depuis les 12 attributs ou depuis les pilotes télémétriques 2024.
+- Les expériences V150–V154 et V283 mesurent des réponses de décision ou des effets de simulation exploratoires ; elles ne valident aucune conversion note→secondes. V283 isole partiellement les interactions de trafic mais précise explicitement que son delta n'est pas un coefficient causal.
+- Livraison additive V303 : audit qui rapproche les 18 identités V114/V171, distingue les 12 attributs des six notes directes, conserve la couverture de preuve documentaire (13 circuits continus, 3 agrégés, 2 sans télémétrie) et interdit toute conversion en secondes tant que les notes directes ne sont pas sourcées.
+- Le diagnostic de préparation V303 classe désormais driver_pace comme manquant, et non simplement en développement. Le lancement reste verrouillé ; incident_policy reste également manquant. Les catégories partielles/en développement ne sont pas promues artificiellement.
+- Tests ajoutés : 4 tests V303 couvrant les deux référentiels de caractéristiques, l'identité des 18 pilotes, la couverture télémétrique, l'exclusion de Qualifications et le maintien du verrou.
+- CI ciblée V295/V296 mise à jour pour inclure V303 ; CI de régression générale V86 mise à jour pour déclencher et exécuter le test V303.
+- Commits V303 : audit `01d741673ac8eceb52340f1d69d29fcd80f4a974`, tests `f6c32eb0cf3f8e9421500c0fa4ceb369c799a65a`, README `98d8faec6637e1bb01af82998347a9320096de93`, CI V295 `ef703776f0d50581ef0355aa19590a51487bda42`, CI V86 `2c28e11d8ed909a78a511089b8178e6a37cda469`.
+- Validation distante : en attente du résultat des workflows déclenchés sur le HEAD final ; aucun succès n'est annoncé avant leur clôture.
+- Travail de cette exécution : chantier préparation / chronométrie pilote, audit de source et garde-fou de readiness. Blocs non travaillés : récupération des notes FP/FM/AP/VR/VL/AM sources, reproduction télémétrique V178, calibration pilote-vers-secondes, politique de production incidents/Safety Car.
+- Aucun score, coefficient V4, chrono, règle sportive, calendrier ou paramètre de course modifié. Qualifications reste hors périmètre ; aucune Q3. Aucune fusion, aucun déploiement, aucune dépense ni activation de facturation.
+
+
+### V303-B — examen du classeur V4 historique — 28 décembre 2026
+
+- Recherche dans la Library : le classeur `Bloc1_socle_chronometrique_pilotes_V4.xlsx` a été retrouvé et lu. Sa feuille Lisez-moi le qualifie explicitement de « travail de calibration, non validé ».
+- Le classeur contient 17 profils raccordés ; Damon Hill est explicitement laissé sans notes. Sa formule exploratoire utilise trois attributs généraux (virages rapides, virages lents, pilotage sec) et teste plusieurs coefficients 0,0001 à 0,0030 s/point/tour, sans en valider aucun.
+- Conclusion : ce classeur ne fournit pas les six scores directs FP/FM/VR/VL/AP/AM pour les 18 pilotes et ne peut pas être promu en source approuvée. Il est conservé comme référence exploratoire, sans importer ses valeurs ni ses coefficients dans le moteur.
+- V303 renforcé : l'audit expose maintenant la provenance V4 et exige son statut non validé ; un test empêche qu'il soit traité comme source des six caractéristiques directes. README complété.
+- Commits : code `35af55e04fff87ec5f73f9a2d31602f58d90bfd9`, test `2a3e3717ec95389fd36b617beb10d530db5a924f`, README `b9c97450da34971d21202fad44e5251da7bb6c9f`.
+- CI précédente V303/V295 et V86 lancée avant cette dernière précision ; nouvelle CI attendue sur les commits de correction. Aucun résultat n'est anticipé.
+- Aucun score, coefficient V4, note pilote ou règle sportive n'est modifié. La qualification reste hors périmètre, Q1/Q2 uniquement dans le jeu, aucune Q3.
+
+
+### V303-C — contrôle du roster V19 et des classements contextuels — 28 décembre 2026
+
+- Recherche complémentaire Library : le CSV roster actuel et le classeur de référence V19 ont été retrouvés. V19 contient les 18 pilotes du jeu, 12 attributs chacun et un total de 900 points par pilote ; les classements contextuels (rapide/lignes droites, équilibré, technique lent/rapide, pluie, qualification sèche) sont explicitement qualifiés d'exploratoires.
+- Ces données confirment l'identité et les profils généraux déjà raccordés dans V114/V116, mais elles ne créent pas les six scores directs FP/FM/VR/VL/AP/AM définis par V171. Les classements contextuels ne sont pas des mesures directes et ne sont pas utilisés comme substituts.
+- V303 expose désormais la source exacte du roster général et teste explicitement que les classements contextuels ne sont pas promus en données chronométriques directes.
+- Commits : code `1e7201560e18a831ade9f53870cf790565f1207e`, test `2172146c39fafb71d1030ce9d6cbd5f576c480bb`, README `538b5713e078d49928e6cc87b67a5a622aaafc50`.
+- Validation CI : run ciblé précédent [52379034116](https://github.com/arnorafter/jeu-f1/actions/runs/52379034116) a passé 107 tests et 20 sous-tests sur la version V303 précédente ; cette extension de traçabilité attend sa propre CI.
+- Aucun chiffre, coefficient ou classement contextuel n'est importé dans le calcul chrono. Aucune règle sportive, aucun coefficient gelé et aucune caractéristique Qualifications modifiés.
+
+
+### V304 — notes pilote récupérées et base V2 sélectionnée — 28 décembre 2026
+
+- Décision utilisateur : poursuivre sur V2 comme base de travail chronométrique ; V1 n'est pas reprise. V2 reste une calibration de travail et n'est pas présentée comme définitivement gelée.
+- Récupération des 18 lignes de notes directes FP/FM/VR/VL/AP/AM et R dans l'échange du 21 décembre ; rapprochement exact des 18 identités avec le roster V114/V171. Chaque pilote totalise 525 points, soit 9 450 points pour le roster complet.
+- V304 ajoute le jeu de données source et les six coefficients V2 : FP 0,001125 ; FM 0,000954 ; VR 0,000050 ; VL 0,002721 ; AP 0,002414 ; AM 0,001736 seconde/point/événement. Somme : 0,009.
+- Note neutre 75 ; delta négatif = gain, delta positif = perte. R (Réflexes) est explicitement exclu du calcul chrono et conservé comme caractéristique distincte.
+- V304 fournit un calcul isolé et traçable, avec contributions par trait, validation des identités, totaux et multiplicateur d'événements. Les effets moteur/châssis V120 restent séparés.
+- Tests V304 ajoutés aux workflows ciblé V295/V296 et régression V86. Résultats CI déclenchés par cette livraison à vérifier ; aucun statut vert n'est anticipé.
+- Étape suivante : exécuter une matrice reproductible 18 pilotes × 18 circuits pour mesurer la distribution V2, les écarts entre pilotes et la cohérence de l'équilibre saisonnier avant raccordement à la boucle de course. Ne pas injecter silencieusement le coefficient dans V101/V132/V261 avant cette validation de distribution.
+- Travail de cette exécution : récupération des notes, formalisation V2 et tests du calcul pilote. Blocs non travaillés : intégration production chrono pilote, politique incidents/Safety Car, finalisation des autres entrées de course.
+- Aucun changement des règles sportives, coefficients voiture, pneus, calendrier, réglages ou qualifications. Q1/Q2 uniquement ; aucune Q3. Aucune fusion, aucun déploiement, aucune dépense ni activation de facturation.
+
+
+### V305 — audit de couverture de la matrice V2 18 × 18 — 28 décembre 2026
+
+- Reprise des sources techniques historiques V174 (expositions télémétriques) et V178 (validation qualité sur 7 circuits). Le contrôle V305 rapproche les 11 circuits V174 du calendrier officiel V114 sans fabriquer les lignes absentes.
+- Couverture réelle V174 : 11/18 circuits. Les 7 circuits sans ligne d'exposition restent explicitement manquants : Mexique, Brésil, Australie, Hockenheim, Nürburgring, Zandvoort et Chine.
+- Les pilotes télémétriques 2024 restent des instruments de mesure ; aucune donnée pilote 2024 n'est utilisée pour les 18 profils du jeu.
+- V174 signale une couverture télémétrique médiane de 84,59 %, Bahreïn météo non vérifiée et Spa mixte/non filtrable. Le détecteur AP actif mesure 13,5 événements contre 75,25 opportunités de sortie de virage lent sur les 11 circuits (capture ≈17,9 %), insuffisant pour une exposition stable.
+- V178 couvre 7 circuits / 42 tours mais garde les définitions d'accélération comme candidates et la normalisation diagnostic uniquement. Cette validation ne comble pas les 7 lignes manquantes V174 et ne prouve pas une conversion en secondes.
+- V305 ajoute un audit reproductible de correspondance, couverture, météo et blocage AP. Aucun delta en secondes n'est calculé ; aucun coefficient V2 n'est modifié ; aucune donnée manquante n'est imputée.
+- Conclusion : reproduction des moyennes historiques et du spread 0,199 s/GP toujours bloquée par la couverture 11/18, le détecteur AP et l'absence de preuve de la relation événements/volumes → secondes. V2 reste la base de travail sélectionnée ; V1 n'est pas réintroduite.
+- Tests V305 intégrés aux workflows ciblé V295/V296 et régression V86. CI déclenchée par le HEAD final ; attendre les résultats avant de déclarer vert.
+- Travail de cette exécution : cartographie des expositions réelles, audit des manques et garde-fous de non-imputation. Blocs non travaillés : intégration production chrono pilote, incidents/Safety Car, finalisation des entrées pit lane.
+- Aucun changement des règles sportives, des paramètres voiture, des pneus, du calendrier, des réglages ou des qualifications. Q1/Q2 uniquement ; aucune Q3. Aucune fusion, aucun déploiement, aucune dépense ni activation de facturation.
+
+
+### V305-A — correction du test neutre et CI ciblée validée — 28 décembre 2026
+
+- Le premier passage CI a révélé une assertion de test erronée : George Russell n'a pas six notes toutes égales à 75 (VR=78), donc son delta total n'est pas nul. Le test V304 est corrigé pour vérifier la neutralité trait par trait uniquement lorsque la note du trait vaut 75. Aucune note pilote ni aucun coefficient n'a été changé.
+- CI V295/V296 sur le commit `4226a7210c4ea1fadc8b32440030b66836671091` : **success** (run 52386638104). La suite a exécuté les tests V302, V303, V304 et V305 ainsi que les tests V118/V295–V321/V261/V290/V111.
+- Régression V86 : run 52386681162 sur HEAD `841cf69d153234426a9ada2b9a015d95e2c5311a` toujours en cours au relevé ; le run antérieur 52386638236 sur le commit précédent est également en cours. Aucun succès global annoncé.
+- La PR #183 reste ouverte en brouillon, non fusionnée. Aucun déploiement, aucune dépense ni activation de facturation.
+
+
+### V306 — récupération du support géométrique complet des 18 GP — 28 décembre 2026, 22h37 Europe/Paris
+
+- Source Library retrouvée et matérialisée : `Calcul_geometrie_portions_18_circuits_v1.xlsx`. Son SHA-256 calculé (`91e1d41b22943d239a314f926a954841c601616e7dce7cc2e75670fe4d0d969e`) correspond exactement au hash de géométrie déclaré par V178. Les feuilles `Synthèse 18 circuits` et `Portions successives` contiennent les 18 GP du calendrier officiel.
+- Extraction reproductible archivée dans `V306/geometry_support_v306.json` : 18/18 circuits, 1 455 portions géométriques, longueurs et portions par catégorie, drapeaux géométriques de freinage/traction. Écart absolu maximal de longueur : 0,393 %.
+- Distinction conservée : ce fichier est une géométrie classifiée, pas une télémétrie de comportement. Les zones de freinage estimées (160 m avant un rayon inférieur à 100 m) et les drapeaux traction ne sont pas des événements mesurés par tour. Ils ne peuvent pas être substitués aux expositions V174 ni aux définitions candidates V178.
+- V306 ajoute un crosswalk fail-closed avec le calendrier V114 et contrôle que la géométrie ne ferme pas artificiellement le manque de télémétrie : V174 reste à 11/18, avec les sept circuits absents inchangés. Aucun nombre d'événements, delta en secondes ou coefficient n'est inféré.
+- Tests V306 ajoutés : couverture exacte 18 GP, tolérance géométrique, maintien du statut télémétrie 11/18, refus des doublons et des circuits inconnus. Le workflow V86 inclut V306 dans ses filtres, son PYTHONPATH et sa suite de tests.
+- Commit workflow V86 : `89532a6d0611261305480c83464ff96665920ca8`. Run GitHub Actions `52391573209` : **queued** au relevé ; aucun test V306 ni succès de régression globale n'est encore revendiqué. CI ciblée V295/V296 sur le commit précédent `cc38e8d` : success (run `52386905208`).
+- État : V2 demeure la base de travail sélectionnée ; V1 n'est pas réintroduite. La reproduction des moyennes historiques et du spread 0,199 s/GP reste bloquée par les sept expositions télémétriques absentes, la définition AP et la conversion exposition → secondes non retrouvée. Aucun raccordement de V2 au moteur de course.
+- Travail de cette exécution : récupération, empreinte et extraction de la source géométrique 18 GP ; audit V306, tests et CI. Blocs non travaillés : intégration production chrono pilote, incidents/Safety Car, finalisation des entrées pit lane.
+- PR #183 maintenue ouverte en brouillon, non fusionnée. Aucun rebase, déploiement, changement de règle sportive, coefficient, calendrier, pneu ou réglage. Qualifications Q1/Q2 uniquement, aucune Q3. Aucune dépense ni activation de facturation.
+
+
+### V307 — provenance des sept expositions télémétriques manquantes — 28 décembre 2026, 23h10 Europe/Paris
+
+- Lecture directe du registre V178 (`V178/seven_circuit_event_validation_v178.json`, SHA `b6dbc3ecef39e4413497e9008e19267c5a6899c5`) : les sept circuits absents V174 sont maintenant expliqués par la source primaire, pas seulement listés.
+- Mexique, Chine, Zandvoort et Australie : aucun car_data de qualifications dans l'archive disponible. Brésil : les flux car_data/location disponibles proviennent du sprint, pas des qualifications. Hockenheim et Nürburgring : aucun flux GPS/car_data continu de qualifications dans le jeu de sources actuel.
+- V178 valide sept autres circuits (Bahreïn, Silverstone, Spa, Canada, Japon, Monza, Autriche) sur 42 tours. Ils font déjà partie des 11 circuits V174 ; V178 ne rajoute donc aucune couverture au calendrier de jeu. Abu Dhabi et Imola sont exclus de la validation V178 pour mauvais alignement, Espagne/Barcelone dépasse la porte de 10 m, et le dossier étiqueté Austin identifie Miami. Ces exclusions ne doivent pas être confondues avec les sept circuits absents de V174.
+- V307 ajoute un crosswalk fail-closed : il relit le JSON V178 dans le dépôt, compare statuts et motifs à l'empreinte épinglée, et vérifie que les sept noms correspondent exactement aux absences V305. Trois tests couvrent les raisons, le non-chevauchement de couverture et le rejet d'un motif falsifié.
+- Correction V306 après CI : la validation numérique acceptait mal les écarts de longueur négatifs. Le champ `length_deviation_pct` est maintenant signé ; les longueurs physiques et comptes restent non négatifs et les valeurs non finies sont rejetées. Tests renforcés sur les écarts négatifs/positifs, les longueurs négatives et NaN.
+- Le run V86 précédent `52391573209` a révélé 595 tests réussis et 2 échecs V306 sur cette seule règle de signe. La correction est dans `3eaa65c` et ses tests dans `4955f70`. Le run V86 `52395841317` sur `4955f70` était encore en cours au relevé ; le run V86 suivant `52396007683`, déclenché après ajout de V307 au workflow, était queued. Aucun succès de régression n'est revendiqué à ce stade.
+- Workflow V86 inclut V307 dans les filtres, PYTHONPATH et tests. V2 reste sélectionnée, non gelée définitivement. Pas de reconstitution de la matrice 18×18, pas de calcul de secondes, pas d'intégration production.
+- Travail de cette exécution : correction V306, ajout du registre de provenance V307 et des tests/CI. Non travaillés : intégration production chrono pilote, incidents/Safety Car, finalisation des entrées pit lane.
+- PR #183 toujours ouverte en brouillon, aucun merge/rebase/déploiement. Règles inchangées ; qualifications Q1/Q2 uniquement ; aucune Q3. Aucune dépense ni activation de facturation.
+
+
+## Relevé chronométrique V308–V311 — 28 décembre 2026
+
+- **V308/V309 :** les sept GP absents de l'ancien lot V174 sont maintenant couverts par des sources distinctes : Hockenheim 2019 et Nürburgring 2020 (V308), Mexique, Brésil, Australie, Zandvoort et Chine (V309). V308 sélectionne 38 tours / 19 pilotes à Hockenheim et 40 tours / 20 pilotes au Nürburgring ; les contrôles météo, de coordonnées, de couverture et de non-chevauchement sont conservés. V309 retient 40 tours / 20 pilotes au Mexique, 34 tours secs / 19 pilotes au Brésil, 38 / 19 en Australie, 38 / 19 à Zandvoort et 40 / 20 en Chine. Les 197 tours humides brésiliens sont exclus.
+- **V310 :** matrice télémétrique 18 circuits × 6 caractéristiques (FP/FM/VR/VL/AP/AM), sources 11 V174 + 5 V309 + 2 V308. Reconstruction automatique et tests dans le workflow V86. CI [run 52399043243](https://github.com/arnorafter/jeu-f1/actions/runs/52399043243) : **616 tests réussis, 1 ignoré, 51 sous-tests réussis**.
+- **V311 :** matrice diagnostic 18 pilotes × 18 GP = **324 lignes**, calculée avec les notes V304 et les expositions par tour V310. Consignes appliquées : événements à 100 %, aucune affinité pilote-circuit, aucun bonus de compensation, gain négatif/perte positive, cumul direct des 18 GP par pilote, objectif d'écart meilleur-pire pilote ; aucune contrainte de somme des coefficients dans ce calcul.
+- Résultat du candidat V2 actuel avec la formule explicite V311 : Jenson Button **−4,322210 s**, Kimi Antonelli **+3,330188 s**, écart cumulé **7,652398 s**. Ce n'est pas le résultat historique annoncé de 0,199 s/GP et ce n'est pas une calibration finale.
+- Le classeur original nommé « Optimisation_coefficients_v2_18_pilotes_18_circuits.xlsx » n'a pas été retrouvé dans la Library ni dans l'arborescence GitHub. Les éléments historiques retrouvés indiquent que son optimisation portait sur des moyennes saisonnières et une somme de coefficients de 0,009 ; cette méthode ne correspond pas à la consigne utilisateur du 21/12 : minimiser l'écart des cumuls individuels sur 18 GP, sans moyenne ni contrainte de somme. Le résultat 0,199 n'est donc pas certifié. Les paramètres V3 proposés par l'assistant (VL=0,001, autres coefficients réduits) n'étaient pas une validation utilisateur et ne sont pas repris.
+- **Travail de ce cycle :** récupération et consolidation des 7 sources télémétriques, construction de V310 et matrice pilote-GP V311. La CI V311 doit encore être confirmée sur le commit courant. Aucun coefficient V2 n'est modifié, aucune intégration production, aucun merge ni déploiement.
+
+
+### Vérification CI V311 — 28 décembre 2026, 22h36
+
+- La suite V86 sur le commit 99db397960a0f3dfbbb70631a7faa001ae96b3a4 a terminé avec succès : **621 tests réussis, 1 ignoré, 51 sous-tests réussis**, run [52400285428](https://github.com/arnorafter/jeu-f1/actions/runs/52400285428).
+- Le module V311 a été ajusté pour ne pas imposer la somme des coefficients comme contrainte d'optimisation ; seuls les six coefficients FP/FM/VR/VL/AP/AM sont requis. Les coefficients V2 actuels restent inchangés.
+- La mise à jour documentaire suivante est le commit de tête af46bec354de7f8f692881a27e5938043a03dc16. PR #183 toujours ouverte en brouillon, aucun merge ni déploiement.
+
+
+### V312 — décomposition des contributions pilote × GP — 29 décembre 2026, 23h06 Europe/Paris
+
+- Ajout d'un audit reproductible des 324 lignes V311 : contributions cumulées par pilote, par trait FP/FM/VR/VL/AP/AM et par Grand Prix.
+- Contrôles : couverture exacte 18 × 18, unicité des paires pilote-GP, réconciliation des sommes, cohérence du spread avec V311.
+- Les plages individuelles par trait sont explicitement marquées non additives afin de ne pas confondre leurs pilotes extrêmes avec le spread global.
+- Résultat source conservé : Jenson Button reste le meilleur cumul, Kimi Antonelli le moins favorable ; spread V311 inchangé à 7,65239775 s. Aucun coefficient V2, note, exposition ou règle n'est modifié.
+- V312 est un diagnostic d'explication, pas une calibration ni une intégration production. Le benchmark historique 0,199 s/GP reste non reproduit.
+- Workflow V86 étendu à V312 ; résultat CI à attendre avant validation. Branche de travail dédiée : `feature/v312-pilot-contribution-audit`, issue de `feature/v302-readiness-chrono-audit`. Aucun merge, rebase, déploiement, dépense ou activation de facturation.
+
+
+### V312 — contrôle de cohérence du test et déclenchement CI — 29 décembre 2026, 23h08
+
+- Relecture du test V312 : le total de toutes les contributions pilotes n'a pas à être nul, car les profils validés n'imposent pas une moyenne neutre séparément sur chacun des six traits. Le test a été corrigé pour vérifier la réconciliation indépendante entre sommes par trait et sommes par pilote, sans ajouter de contrainte sportive.
+- Commit correctif : `290d4f9c5a9efebd783fa4aa15b9cf3646155e84`.
+- GitHub Actions V86 run `52624342979` déclenché sur push : **queued** au dernier contrôle. Aucun succès CI n'est revendiqué avant conclusion.
+
+
+### V312 — état intermédiaire de la CI — 29 décembre 2026, 23h09
+
+V86 run 52624342979 (push du commit V312 `290d4f9c5a9efebd783fa4aa15b9cf3646155e84`) est passé de queued à **in_progress**. Checkout et restauration du runtime historique sont réussis ; installation des dépendances en cours ; les tests de régression et l'audit GPS V198 n'ont pas encore commencé. Aucun résultat de test n'est annoncé avant la fin du workflow.
+
+
+### V312 — diagnostic CI V86 #1723 et correction de reproductibilité — 29 décembre 2026
+
+La CI V86 run 52624342979 a terminé en échec : **625 passed, 1 failed, 1 skipped, 51 subtests passed**. L'unique échec était `test_exact_matrix_coverage_and_source_rebuild` : le workflow reconstruisait V310 avant les tests, mais les JSON V311/V312 versionnés n'étaient pas reconstruits ensuite ; le rapport V312 archivé comparé au recalcul frais devenait donc obsolète. Ce n'est pas une divergence des paramètres pilotes ou coefficients, mais un défaut d'ordre de génération des artefacts.
+
+Correction appliquée au workflow : après reconstruction V310, exécuter dans l'ordre `V311/pilot_circuit_chrono_matrix_v311.py` puis `V312/pilot_contribution_audit_v312.py`, avant la suite pytest ; ajouter l'upload de l'ensemble des matrices V310-V312 pour inspection. Commit workflow `505c7f469e6ad6d71cf29b11d0352803dede80e7`. Run V86 #1724 `52626497164` déclenché, statut queued au relevé. Attendre son résultat et vérifier les artefacts avant validation.
+
+Aucune note, coefficient, exposition source, donnée gelée ou règle sportive n'a été modifiée. V312 reste diagnostic uniquement ; aucune intégration production, fusion ou déploiement.
+
+
+### V312 — second diagnostic CI : chemin d'import de génération — 29 décembre 2026
+
+Le run V86 #1724 `52626497164` s'est arrêté avant pytest : les scripts V311/V312 appelés par chemin de fichier n'avaient pas la racine du dépôt dans `sys.path`, donc `ModuleNotFoundError: No module named 'V114'`. La génération V310 avait réussi. Correction du workflow : préfixer les deux commandes de génération par `PYTHONPATH=.:$PYTHONPATH`, sans modifier le code des modules ni les paramètres. Commit `872ce6c4938e3ebbd58111cb8895b58ada61ab4a`. Run V86 #1725 `52626661114` déclenché, statut queued au relevé.
+
+
+
+### V313 — test bout-en-bout du verrou pneus au départ du GP interactif — 29 décembre 2026
+
+Ajout dans `V261/test_live_race_session_v261.py` d'un test qui tente de démarrer le GP interactif avec deux stratégies invalides : un seul composé slick et cinq trains slick affectés à la course. Les deux appels doivent être refusés par V94 via le constructeur V117 avant création de la session live ; le test vérifie que le registre des sessions reste inchangé. Cela vérifie le raccordement réel V94 → V117 → V261, au-delà du test unitaire V94/V93.
+
+Commit test `ea63f6836860a90b3d0403d02d896b2c0a957089`. V86 run #1726 `52626803660` lancé sur ce commit ; run #1725 `52626661114` teste la correction de génération V310→V311→V312 et est en cours au relevé. Aucun résultat vert n'est encore revendiqué.
+
+
+
+### V86 #1725 — validation V312 et reconstruction des artefacts — 29 décembre 2026
+
+Run `52626661114` sur commit `872ce6c4938e3ebbd58111cb8895b58ada61ab4a` terminé **success** : **626 passed, 1 skipped, 51 subtests passed**. Les tests intégrés ont réussi, les téléchargements des références V190/V192 ont réussi, l'audit GPS V198 a réussi et les deux artefacts ont été publiés. Artefact `v312-regenerated-chronometric-matrices` (ID `18190136006`, SHA-256 `808b12448efa919092c4b41669b76baa320977d39242c564435af763841e2421`) contient les JSON reconstruits V310, V311 et V312. V312 est maintenant reproductible à partir de la reconstruction V310 dans la CI.
+
+V86 run #1726 `52626803660` inclut en plus le test V313 de rejet des stratégies pneus invalides avant création de session live ; il est encore en cours au relevé.
+
+
+
+### V313 — état intermédiaire de validation du garde-pneus live — 29 décembre 2026
+
+Dans V86 run #1726 `52626803660`, l'étape complète de régression intégrée (incluant le nouveau test V261 du refus avant création de session) est **completed / success**. Les téléchargements V190 et V192 sont également réussis ; l'audit GPS V198 est encore en cours au relevé, donc le workflow complet n'est pas encore déclaré vert. Le run V86 #1725 reste entièrement vert : 626 passed, 1 skipped, 51 subtests passed.
+
+
+### V314 — raccordement opt-in du chrono pilote au GP interactif — 29 décembre 2026
+
+- Création du pont V314/driver_chronometry_live_bridge_v314.py : joint les 18 pilotes et le GP choisi à la matrice candidate V311 ; ajoute exactement une fois le delta candidat en secondes par tour au base_lap_time_s de la voiture préparée V92, avant le moteur V101.
+- Raccord dans V261 : désactivé par défaut ; activation uniquement si le payload contient driver_chronometry_enabled: true. Le rapport de lancement et le snapshot de course exposent la provenance et les 18 deltas appliqués.
+- V314 n'altère ni les notes V304, ni les coefficients V2, ni les effets voiture/châssis V92/V120, ni les règles sportives. Le pont est expérimental, car V310 reste une exposition diagnostique et le spread historique 0,199 s/GP n'est pas reproduit.
+- Garde-fou ajouté après inspection des 18 sources V310 : refus du calcul pour Belgique (mixed_weather_not_filterable) et Bahreïn (weather_unverified). Les circuits vérifiés secs, y compris les deux sources V308 à tours secs sélectionnés, restent admissibles à l'essai opt-in.
+- Tests V314 : 18 correspondances pilote-GP, delta par tour appliqué une fois, différenciation par circuit, grilles invalides, GP inconnu, provenance météo et refus des deux circuits non vérifiés. Test V261 vérifie le défaut OFF et l'exposition du rapport 18 pilotes dans le snapshot.
+- PR brouillon #184 créée vers feature/v302-readiness-chrono-audit, sans fusion. La CI V86 run #1727 52633175793 a échoué à la collecte car elle a démarré sur le premier commit V261 avant que le dossier V314 ne soit présent dans ce commit (ModuleNotFoundError: V314). Le workflow de la tête inclut maintenant V314 dans PYTHONPATH, dans les tests et dans les chemins push ; une validation CI sur la tête actuelle n'est pas encore confirmée.
+
+
+### V314 — correction après CI #1738 / V295 #217 — 29 décembre 2026
+
+La première CI sur la PR #184 a révélé deux raccordements manquants :
+- V86 run #1738 `52633784397` : erreur d'import, le pont V314 appelait un nom de fonction V310 inexistant (`build_complete_18_gp_exposure_matrix_v310`). Correction : import de la fonction réelle `build_exposure_matrix_v310()` et lecture de sa clé réelle `circuits`.
+- V295/V296 run #217 `52633784476` : la suite réutilise le test live V261, qui importe maintenant V314 ; son PYTHONPATH ne contenait pas V314, puis devait aussi contenir les dépendances V310/V311 utilisées par le pont. Workflow corrigé avec `V314:V312:V311:V310:V305:V304` en tête du PYTHONPATH.
+
+Les deux causes sont corrigées sur la tête de branche. Aucun run de validation post-correction n'est encore disponible ; ne pas annoncer V314 validé. V294 rain physics workflow indépendant reste vert. PR #184 reste en brouillon, sans fusion.
+
+
+### V314 — preuve d'injection jusqu'au moteur V101 — 30 décembre 2026
+
+- Vérification des journaux de la CI V86 #1742 : 635 tests réussis, 1 ignoré, 55 sous-tests réussis ; le journal confirme l'exécution explicite de V314/test_driver_chronometry_live_bridge_v314.py et V261/test_live_race_session_v261.py.
+- Ajout dans V261/test_live_race_session_v261.py d'un test d'intégration ciblé : capture des 18 voitures effectivement transmises à simulate_event_driven_race_v101, puis comparaison de leur base_lap_time_s avec la grille V92 préparée plus exactement un delta V311 pour le GP Hockenheim. Cela ferme le trou entre le test unitaire du pont et le simple affichage du rapport de lancement.
+- Commit du test : a049abc823a23b894d568223d5b83432bd745501. Trois workflows relancés automatiquement : V86 #1744 (52635470259), V295/V296 #225 (52635470218), V294 #81 (52635470148). Au moment de cette note, les trois exécutions sont en cours ; ne pas annoncer le nouveau test validé avant leur conclusion.
+- PR #184 reste en brouillon, aucun merge ni déploiement.
+
+
+### V314 — correction du test d'injection V101 — 30 décembre 2026
+
+- V294 #81 est vert.
+- V295/V296 #225 a échoué sur le test nouvellement ajouté : le fixture synthetic_complete_input() fournit drivers/rounds, pas une clé cars. L'échec est strictement dans le test d'intégration, pas dans le code live V261 ni dans le pont V314 (120 tests passés dans cette suite, 1 test échoué, 26 sous-tests passés).
+- Correction : le test capture désormais la grille V92 réellement préparée via un wrapper autour de prepare_grid_v92, puis compare les 18 voitures reçues par le moteur simulé V101 à cette grille + exactement un delta V311. Il ne lit plus de clé fixture inexistante.
+- Commit correctif : a45f4b7caf9cc2c5e281ac0a526896d2db82506b. Nouvelle CI déclenchée/attendue ; V86 #1744 et V295/V296 #225 du commit précédent étaient encore en cours / en échec au moment de la correction. Ne pas annoncer la validation du test avant les nouvelles conclusions.
+- Aucun paramètre sportif gelé modifié ; aucune fusion ni aucun déploiement.
+
+
+### V315 — raccordement météo pluvieuse au GP live — 30 décembre 2026
+
+- Constat confirmé dans V261/V298 : le GP interactif exposait les observations V292 mais déclarait explicitement `weather_physics_applied=False` et `wet_race_enabled=False`. La météo en direct n'agissait donc pas sur les pneus.
+- Ajout V315 : adaptateur V292 → V294 → V101. Il ne convertit jamais le taux d'humidité ou le track_wetness en intensité de pluie. Pour les tours marqués RAIN par V292, la physique slick sous la pluie V40 est activée uniquement si le payload fournit explicitement `live_rain_intensity` (nombre fini 0..1). Sans cette donnée, la course reste jouable et la météo reste informative ; le rapport annonce clairement l'absence de physique pluie.
+- V315 crée une configuration compatible avec le moteur V101 et remplace uniquement le `rain_by_lap` déjà lu par V101 ; les validations V101 originales sont exécutées sur une configuration témoin sèche, puis le calendrier de pluie est contrôlé séparément. Aucun coefficient V40/V41, règle de pneus, note pilote ou paramètre voiture n'est modifié.
+- V261 transmet désormais cette configuration au moteur réel et expose le statut de la physique pluie au lancement et dans les snapshots. Le snapshot marque `weather_physics_applied` uniquement sur un tour RAIN effectivement soumis à V40.
+- Tests ajoutés : validation des intensités invalides (y compris grands entiers), absence d'intensité, week-end sec, génération déterministe de pluie, et simulation réelle V101 vérifiant les avertissements physiques V40 sur les 18 voitures des tours pluvieux ; test live V261 vérifiant la configuration réellement transmise et le snapshot du tour humide.
+- CI V86 #1761 (run `52638109902`) en cours sur le commit `48b35a99c7add9cb941a0c4731023c820b524c2f`. Le workflow inclut maintenant `V315` dans PYTHONPATH et exécute son test. Ne pas annoncer la validation tant que ce run n'est pas terminé.
+- Limite volontaire : aucun niveau d'intensité n'est inventé. Un GP pluvieux doit recevoir `live_rain_intensity` explicitement dans le payload pour activer V40 ; sinon il reste en mode météo observée, avec état signalé honnêtement.
+- PR #184 reste en brouillon, aucun merge ni déploiement.
+
+
+### V315 — validation complémentaire et écran de lancement — 30 décembre 2026
+
+- V86 run #1761 (`52638109902`) : succès, **641 tests réussis, 1 ignoré, 60 sous-tests réussis** en 69,55 s. Les journaux confirment l'exécution de V315/test_live_rain_config_v315.py et V261/test_live_race_session_v261.py. La simulation V101 réelle vérifie les entrées pluie V40 dans le ledger des 18 voitures.
+- V295/V296 run #249 (`52638397991`) : succès, **122 tests réussis, 26 sous-tests réussis** en 45,54 s ; inclut la suite V261.
+- Écran V261/race.html : champ numérique facultatif 0..1, sans valeur par défaut, transmis sous `live_rain_intensity` dans le payload de lancement. Validation côté navigateur ; si le champ reste vide, la météo reste informative et V315 ne prétend pas appliquer la physique pluie. Le statut météo du snapshot affiche la physique appliquée seulement sur les tours effectivement pluvieux.
+- Le workflow V86 #1766 (`52638397923`) lancé après la mise à jour de l'écran reste en cours au moment de ce relevé ; le run #1761 valide déjà l'intégralité des changements Python V315/V261. Attendre #1766 pour la dernière vérification de la tête contenant aussi l'écran HTML.
+- Le formulaire Nouvelle partie V113 ne génère toujours pas le payload V117 complet : V264 documente encore les températures de course à relier dynamiquement et le temps de voie des stands par circuit sans source approuvée. Aucun chiffre n'a été inventé pour contourner ce verrou.
+
+
+### V315 — clôture CI de la tête contenant l'écran de course — 30 décembre 2026
+
+- V86 run #1766 (`52638397923`) terminé avec succès sur le commit UI `f8acb4981d9e191a482585ac2168133cc3021f0d` : **641 tests réussis, 1 ignoré, 60 sous-tests réussis** en 73,49 s. Les journaux confirment les tests V315 et V261.
+- V295/V296 run #249 (`52638397991`) : **122 tests réussis, 26 sous-tests réussis** en 45,54 s.
+- V315 est donc validé par les deux régressions sur le code Python et par V86 sur la tête incluant l'écran HTML de lancement.
+- PR #184 reste ouverte en brouillon vers feature/v302-readiness-chrono-audit. Aucun merge ni déploiement. La validation technique V315 est acquise, mais le jeu complet n'est pas encore livré.
+- Prochain chantier de production : connecter la qualification Q1/Q2 à la grille de départ et à la course live, sans créer de Q3 ni modifier les données sportives gelées ; puis achever le générateur de payload V117 en résolvant les champs encore sans source approuvée identifiés par V264.
+
+
+### V316 — raccord classement de qualification → grille du GP live — 30 décembre 2026
+
+- Constat : V187 savait déjà construire une grille de 18 voitures à partir d'un ordre de qualification validé, mais V261 ne consommait jamais ce résultat ; il transmettait simplement l'ordre de la grille préparée par V92.
+- V316 connecte maintenant le champ facultatif `qualifying_order_car_ids` du payload de saison à V187. La liste est validée (18 identifiants uniques, roster exact, positions 1–18) puis les 18 RaceCar sont réordonnées avant leur transmission au moteur V101. Aucun reclassement, pénalité ou ordre fictif n'est inventé.
+- La réponse de lancement expose `starting_grid` avec source, statut et les 18 places. Sans classement fourni, le comportement historique reste inchangé et le rapport annonce explicitement `NO_QUALIFYING_ORDER_SUPPLIED`.
+- Tests ajoutés : ordre inversé transmis inchangé à l'appel réel du moteur live ; rejet d'une liste dupliquée avant création de session. Le test unitaire V187 est ajouté à la CI V86 et son chemin PYTHONPATH.
+- Limite : V316 raccorde le classement déjà produit par une future/aval qualification, mais ne fabrique pas encore les séances Q1/Q2. Aucun Q3 n'est introduit. La génération du payload complet V117 depuis Nouvelle partie reste non terminée.
+- CI V86 relancée par le commit `e7df736cb75662478fd967ad32c13bad6ff8a6c7` ; validation en attente. Aucun paramètre gelé (pilotes, écuries, voitures, circuits, coefficients, règles) modifié ; aucun merge ni déploiement.
+
+
+### V316 — clôture CI et audit de récupération des règles Q1/Q2 — 30 décembre 2026
+
+- Vérification GitHub : PR #184 toujours ouverte, brouillon, non fusionnée ; tête confirmée `51f83c065af674bfe13162a3fe90015c0184a7dd`.
+- CI de cette tête : V86 dependency regression run `52639266673` terminé avec succès ; V294 rain physics run `52639266714` terminé avec succès ; V295/V296 season integration run `52639266678` terminé avec succès. Les trois jobs de régression sont au statut `completed/success`.
+- Le workflow V86 a également régénéré et publié les artefacts V310–V312 et V198. Cela confirme la bonne exécution de la chaîne de régression sur cette tête, mais ne constitue pas encore la validation fonctionnelle des séances Q1/Q2 qui n'existent pas dans V316.
+- Audit des sources de règles : V187 définit uniquement le transfert d'un classement déjà établi vers 18 places ; V140 et V180 portent sur l'inventaire de télémétrie de qualifications réelles, pas sur les règles du jeu ; la spécification disponible `SPECIFICATIONS/REGLAGES_ESSAIS_LIBRES_REFERENCE.md` ne couvre que EL1–EL3 et les réglages. Aucun document de la branche consultée ne définit le format de progression Q1→Q2 (effectifs retenus/éliminés, éventuelle réinitialisation des chronos, ou durée).
+- Décision de sûreté : ne pas inventer ces règles et ne pas coder un classement Q1/Q2 qui pourrait contredire les décisions antérieures. L'interdiction de Q3 est maintenue. Les résultats qualif explicites restent le seul contrat accepté par V316.
+- Prochain travail possible sans altérer les règles : poursuivre le raccord des sources déjà approuvées au lanceur V117 et réduire les champs bloquants V264 ; pour les règles exactes Q1/Q2, il faut retrouver la spécification historique d'origine dans les archives du projet ou les échanges antérieurs avant d'implémenter la progression.
+- Aucun paramètre sportif gelé modifié ; aucun merge, aucun déploiement, aucune dépense.
+
+
+### V317 — raccord météo procédurale au lancement standard — 30 décembre 2026
+
+- V264 a été corrigé : les 36 températures air/piste ne sont plus considérées comme des champs sans source. Le générateur V292 crée une météo de jeu déterministe par GP/graine ; V293 remplit les champs manquants de V117 à partir du premier tour et conserve les entrées explicites.
+- V111 `POST /api/new-game/run-season`, après validation du verrou V118, utilise désormais `launch_season_v293` au lieu d'appeler directement V119. Le tableau publié inclut le rapport V293/V292 et les 18 timelines météo. Le parcours pluie V321 reste inchangé.
+- Garde-fou explicite : V293 est sec uniquement et ne prétend pas intégrer la physique pluie. Le mode pluie reste séparé, avec les intensités explicites V321/V295/V296. Aucun chiffre météo externe ni paramètre sportif gelé n'a été ajouté.
+- V264 compte maintenant **18 occurrences non résolues** (les pertes pit lane par GP), contre 54 auparavant. Les 36 températures sont classées `launcher_weather_binding`. Le temps de voie des stands reste non résolu : pas de valeur inventée.
+- Tests adaptés : le test du manifeste vérifie le nouveau compteur et le statut météo ; le test HTTP du lancement vérifie le rapport V293/V292 sur les 18 GP.
+- Workflow V86 : PYTHONPATH inclut V292/V293 et les chemins pull_request/push couvrent les deux modules. CI sur la nouvelle tête en attente ; aucun succès annoncé avant la fin.
+- PR #184 reste en brouillon ; aucun merge, aucun déploiement, aucune dépense.
+
+
+### V317 — raccord météo procédurale au lancement standard — 30 décembre 2026
+
+- V264 : les 36 températures air/piste (18 GP × 2) sont désormais classées `launcher_weather_binding`, alimentées par la timeline déterministe V292/V293 et les graines V273. Les valeurs explicitement fournies restent prioritaires. Le manifeste ne compte plus que **18 occurrences non résolues** : les pertes pit lane par GP.
+- V111 : après ouverture du verrou V118, `POST /api/new-game/run-season` appelle désormais `launch_season_v293` (qui délègue à V119), puis renvoie et persiste le rapport météo V293/V292 sur les 18 GP. Les tests HTTP suppriment volontairement les températures synthétiques pour vérifier la génération effective des 18 timelines.
+- Garde-fou : V293 demeure sec uniquement ; le chemin pluvieux V321/V295/V296 est distinct et exige une intensité explicite. Aucun effet de pluie n'est revendiqué par le lancement standard.
+- CI déclenchée sur la tête `76e23608844212675eefd94d334e146208c40bb3` : V86 run `52640585128`, V295/V296 `52640585152`, V284 `52640585179`, V235 `52640585138`, V236 `52640585168`, V290 `52640585158`. Tous sont encore en file d'attente au dernier contrôle ; aucune validation n'est annoncée.
+- Commits de production : V264 manifeste `73349a5e`, test V264 `b571db81`, V111 `cd1670bf`, test HTTP `7d5b8fd0`, workflow `76e23608`. Suivis/PR mis à jour sur la même branche.
+- PR #184 reste en brouillon. Aucun merge, aucun déploiement, aucune dépense. Les données sportives gelées restent inchangées.
+
+
+### V318 — correction de la régression V317 et clarification météo — 30 décembre 2026
+
+- Décision utilisateur rappelée et appliquée : la météo historique réelle n'est pas une dépendance du jeu. V292/V293 génèrent la météo de jeu de manière procédurale, déterministe et traçable ; aucune collecte ni archive météo réelle ne doit bloquer la préparation ou le lancement d'une saison.
+- CI V317 inspectée : V86 échouait sur deux appels HTTP interrompus par un `NameError` ; la cause était l'absence d'import de `launch_season_v293` dans V111. V295/V296 échouait sur la même cause. Un ancien test du manifeste attendait encore 54 occurrences alors que le total corrigé est 18.
+- Correction : import explicite de `launch_season_v293` dans V111 ; attente de 18 occurrences dans le test HTTP du manifeste ; README V111 corrigé pour indiquer que seules les 18 pertes pit lane restent non résolues et qu'aucune météo historique n'est requise.
+- Les 18 champs pit lane restent distincts du temps d'immobilisation au stand ; aucune valeur n'est inventée. Les règles Q1/Q2 et le gel des données sportives ne sont pas modifiés.
+- Validation : commits correctifs poussés sur `feature/v312-pilot-contribution-audit`. CI à relancer/contrôler sur la nouvelle tête avant toute clôture. PR #184 reste brouillon, aucun merge, aucun déploiement, aucune dépense.
+
+
+### V319 — météo historique explicitement hors dépendances et réparation CI V317 — 30 décembre 2026
+
+- Décision utilisateur confirmée : aucune donnée météo historique réelle n'est nécessaire au jeu. La météo de course est une météo de jeu générée procéduralement, déterministe et traçable via V292/V293 et les graines V273. Aucune collecte OpenF1 ou archive météo ne doit retarder le développement ou le lancement.
+- Audit CI V317 : V86 et V295/V296 avaient échoué sur un import manquant de `launch_season_v293` dans V111 (NameError au POST de lancement) et sur un test HTTP obsolète qui attendait 54 champs non résolus au lieu de 18.
+- Correctifs poussés : import explicite V293 dans V111 ; test du manifeste aligné sur 18 ; README V111 clarifié : les températures air/piste sont générées et non bloquantes, seules les 18 pertes pit lane restent non résolues dans V264.
+- Commits : V111 import `6a3778850739fafdd725f1515dce5259ef6bc96e` ; test HTTP `64f2cf97f5bf0f6afe763e9479547d6d227ae455` ; README `8c7a80de0e8c870b6ebc6004a28bf4941f68e516`.
+- CI des commits correctifs : déclenchement à contrôler sur la nouvelle tête. Aucune réussite n'est revendiquée avant les runs.
+- Le verrou V118 reste en place pour les champs réellement nécessaires. La pit lane reste distincte du temps de changement de pneus ; aucun chiffre n'est inventé. Aucune règle Q1/Q2, donnée sportive gelée ou paramètre de voiture n'est modifié. PR #184 reste brouillon, aucun merge, aucun déploiement, aucune dépense.
+
+
+### V320 — 18 calibrations pit lane raccordées — 30 décembre 2026
+
+- V320 ajoute 18 valeurs circuit par circuit, en secondes, avec provenance, valeur de référence et méthode de calcul documentées pour chaque GP.
+- Sémantique moteur vérifiée : V91 calcule `total_loss = config.pit_lane_loss_s + pit.tyre_change_s`. Les valeurs V320 excluent donc une immobilisation nominale de 2,5 s pour éviter de compter deux fois le changement de pneus ; le vrai `tyre_change_s` continue de dépendre du modèle d'arrêt/équipe.
+- V117 prend automatiquement la calibration du GP lorsque le payload ne fournit pas `pit_lane_loss_s`. Une valeur explicitement fournie reste prioritaire.
+- V264 expose les 18 valeurs, les sources et le périmètre, et reclasse les 18 champs en `launcher_calculation`. Le nombre d'occurrences non résolues passe de 18 à 0 pour ce manifeste.
+- Tests V320 couvrent la présence exacte des 18 GP, la positivité, les sources et l'exclusion du temps d'immobilisation. Test V264 adapté pour vérifier les 18 valeurs.
+- Aucun paramètre sportif gelé, aucun circuit, aucun pilote, aucun barème et aucune règle Q1/Q2 ne sont modifiés. PR #184 reste brouillon ; aucun merge, déploiement ou achat.
+- CI V86 à surveiller après le push complet ; aucun succès n'est annoncé avant son résultat.
+
+
+### V320 — correction des attentes V111 après résolution pit lane — 30 décembre 2026
+
+- CI sur la tête V320 `3d293d05` : V86 échouait avec 655 tests réussis, 1 ignoré et 60 sous-tests réussis ; V295/V296 échouait avec 123 tests réussis et 26 sous-tests réussis. Les deux échecs avaient la même cause : le test HTTP historique V111 attendait encore 18 champs non résolus alors que V320 les avait ramenés à 0.
+- Correction du test `V111/test_f1_web_service_v111.py` : attente de 0 occurrence non résolue et vérification des 18 occurrences `launcher_calculation` pour la pit lane.
+- README V111 actualisé : les 18 pertes pit lane sont calculées par V320 ; le manifeste à 0 non résolu ne signifie pas que le verrou global V118 est ouvert ni que le jeu est prêt à démarrer.
+- Aucun code moteur sportif, donnée gelée, règle Q1/Q2 ou paramètre de course modifié. Commit test `08d10df5`, documentation `70e0c88d`. Nouvelle CI à contrôler avant clôture. PR #184 reste brouillon, aucun merge, aucun déploiement, aucune dépense.
+
+
+### V320 — test d'intégration V117 des 18 pertes pit lane — 30 décembre 2026
+
+- Ajout d'un test d'intégration dans `V117/test_f1_season_plan_builder_v117.py` : suppression volontaire du champ `pit_lane_loss_s` des 18 entrées, construction des 18 plans complets et comparaison de chaque valeur injectée à la calibration V320 correspondante.
+- Le même test vérifie qu'une valeur explicitement fournie dans le payload (33,3 s sur un GP témoin) reste prioritaire sur la calibration par défaut.
+- Commit `09d1e5bf9172cb12fbab402238451de2773fa3b7`. Validation CI sur cette nouvelle tête en attente ; aucun succès annoncé avant la fin.
+
+
+### V236 — réparation du PYTHONPATH après raccord V293/V117 — 30 décembre 2026
+
+- CI V236 run `52715305096` échouait avant les tests métier : import transitif `V111 → V293 → V117 → V91`, avec `ModuleNotFoundError: f1_driver_ai_v51`. Le workflow V236 ne déclarait plus les dépendances devenues nécessaires depuis le raccord météo V293 et la calibration V320.
+- Correction du workflow `.github/workflows/v236-free-practice-planner.yml` : ajout explicite de V51, V117, V119, V123, V272, V273, V275, V292, V293 et V320 au PYTHONPATH. Aucun changement de logique des essais libres ni des réglages.
+- Commit `9202e28e25ff5afa419255082bb5a2087c00be74`. CI de validation à contrôler sur la nouvelle tête.
+
+
+### V236 — seconde correction CI : restauration de l'archive runtime — 30 décembre 2026
+
+- Le run V236 `52715462165` a confirmé que le premier correctif PYTHONPATH ne suffisait pas : le module `f1_driver_ai_v51.py` est stocké dans l'archive historique `F1_Race_Physics_V57_research_package.zip`, et non dans un dossier V51 versionné.
+- Le workflow V236 restaure maintenant, comme V86, les sept modules/fichiers runtime requis depuis l'archive, vérifie l'intégrité ZIP et ajoute `runtime` au PYTHONPATH. Le PYTHONPATH inclut aussi les dépendances V111/V293/V117/V320.
+- Commit `65a02e0ac24b006d03dde12a346aa33a2cf4644d`. Nouvelle CI à vérifier ; la première correction seule est considérée insuffisante et ne doit pas être déclarée validée.
+
+
+### V236 — troisième correction CI : dépendances V91 manquantes — 30 décembre 2026
+
+- Le run V236 `52715595216` a confirmé la restauration de l'archive runtime, puis a échoué sur un nouvel import transitif : `f1_physics_state_snapshot_v215` et le fournisseur tactique V282 utilisés par V91.
+- Ajout de V215 et V282 au PYTHONPATH du workflow V236. La restauration runtime est conservée. Commit `a87db7b9ab933195dd3b2ab5608c2a34d707f7ec`.
+- Cette correction reste en attente de CI ; poursuivre l'inspection si un autre import transitif apparaît, sans masquer les erreurs.
+
+
+### CI — correction des dépendances et neutralisation de la météo historique externe — 30 décembre 2026
+
+- Sur la tête `74a623cd`, V236 révélait l'import transitif V98 manquant ; V235 ne restaurait pas l'archive runtime historique ; V290 bloquait la CI sur des requêtes météo externes non garanties (OpenF1 404 pour Canada 2026 et sessions FastF1 non chargées pour Hockenheim/Nürburgring) ; V295/V86 retrouvaient un test de manifeste qui attendait 18 calculs lanceur au lieu de 36 (18 carburants + 18 pertes pit lane).
+- Corrections poussées : test V111 attend 36 calculs lanceur ; V236 ajoute V98 ; V235 restaure les modules runtime de l'archive et déclare ses dépendances ; V290 conserve les tests unitaires mais retire la collecte réseau obligatoire. La collecte météo historique reste facultative et ne bloque pas la météo procédurale V292/V293.
+- Commits : `6cd8ea25` (assertion), `b67da21c` (V98), `9cb8cbcd` (workflow V235), `4f163a7b` (workflow V290). Validations CI sur les nouvelles têtes à contrôler.
+- Aucune règle sportive, donnée gelée, Q1/Q2, ni calcul de course modifié. Pas de Q3, pas de fusion, pas de déploiement, aucune dépense.
+
+
+### Vérification CI complémentaire — V290 validé, dépendance V235 complétée — 30 décembre 2026
+
+- Workflow V290 run `52716748899` sur commit `4f163a7b` : succès après retrait de la collecte météo historique externe obligatoire. Cela confirme que la CI vérifie les contrats sans dépendre de l'API OpenF1/FastF1 ni retarder la météo procédurale.
+- V235 run `52716763057` a ensuite identifié un import transitif V98 manquant ; V98 a été ajouté à son PYTHONPATH dans le commit `a1c5b79e`. Nouvelle exécution à contrôler.
+- V236 et V295/V296 sont encore en cours sur les têtes récentes ; aucune validation globale annoncée.
+
+
+### V235/V236 — chaîne d'import sécurité voiture poursuivie — 30 décembre 2026
+
+- Après l'ajout de V98, les runs V235 `52716915106` et V236 `52716915092` ont révélé l'import suivant dans la chaîne historique : `f1_safety_car_control_v87`.
+- V87 a été ajouté aux PYTHONPATH des deux workflows (commits `a6553ed1` pour V236 et `2d71d534` pour V235). Les exécutions suivantes doivent confirmer si d'autres imports manquent.
+- Les tests V294/V284 ont été verts sur une tête récente ; V290 a déjà validé la suppression de la collecte externe obligatoire. V235/V236/V86/V295 restent sous surveillance.
+
+
+### V235/V236 — dépendance V89 ajoutée — 30 décembre 2026
+
+- Les exécutions après V87 ont exposé le module suivant manquant : `f1_safety_car_v86_bridge_v89`.
+- Ajout de V89 aux chemins Python des workflows V235 et V236 : commits `6382fbd5` (V236) et `9c2d5552` (V235). Nouvelle CI non encore terminée.
+- V290 et V294/V284 ont des exécutions récentes réussies. Les workflows de tests V235/V236 continuent de révéler des dépendances transitives de l'ancien moteur ; continuer à les résoudre jusqu'à exécution réelle des tests, sans prétendre que le moteur est validé.
+
+
+## Relevé horaire — 30 décembre 2026, 10h53 Europe/Paris
+
+**Avancement global conservé : 76 %** · **Delta : +0 point**. Les corrections de provenance V320 et la validation CI sont terminées, mais elles ne clôturent pas les blocages fonctionnels de préparation de saison.
+
+### Livraison et vérifications de cette exécution
+- V320 : correction de l'URL officielle du pit-stop summary Nürburgring 2020 vers l'événement Eifel (le slug Tuscan était erroné), commit source `6cce6687e3063da4c6dfd5e5d20bcd6eb3775e01`.
+- Test de non-régression de provenance ajouté, commit `a180a387369ee0be83f448bca60bc207114fa1c8`.
+- V117 consomme les 18 pertes pit lane V320 lorsqu'une valeur n'est pas fournie ; les valeurs explicites restent prioritaires. V264 rapporte 0 champ non résolu pour le seul contrat V117. Le verrou global V118 reste fermé.
+- V86 sur la tête `a180a387` : **658 tests réussis, 1 ignoré, 60 sous-tests réussis** ; GitHub Actions run [52724837375](https://github.com/arnorafter/jeu-f1/actions/runs/52724837375).
+- V235 run [52724837316](https://github.com/arnorafter/jeu-f1/actions/runs/52724837316), V236 [52724837499](https://github.com/arnorafter/jeu-f1/actions/runs/52724837499), V284 [52724837252](https://github.com/arnorafter/jeu-f1/actions/runs/52724837252), V294 [52724837202](https://github.com/arnorafter/jeu-f1/actions/runs/52724837202), V290 [52724837234](https://github.com/arnorafter/jeu-f1/actions/runs/52724837234) et V295/V296 [52724837329](https://github.com/arnorafter/jeu-f1/actions/runs/52724837329) : **tous success**.
+- Audit GPS V198 relancé et archivé par V86 : 48 événements candidats sur 18 circuits ; 35 comparaisons point par point, 23 accords et 12 désaccords ; 12 événements sans centerline et 5 sans tour apparié ; **0 dépassement confirmé**. Politique diagnostique conservée : aucun passage n'est promu sur la base de cet audit.
+
+### État fonctionnel non clôturé
+- V118 reste `ready_for_simulation=false` : conversion pilote-vers-secondes et politique d'incidents/Safety Car de production manquantes ; géométrie, réglages, stratégie pneus et météo/Safety Car encore partielles.
+- Q1/Q2 ne sont pas encore générées : le nombre de pilotes retenus/éliminés, les durées et le traitement des chronos ne sont pas définis dans les spécifications présentes. Aucun format ni Q3 ne sera inventé.
+- V113 ne construit pas encore le payload V117 complet.
+- PR #184 reste ouverte, en brouillon et non fusionnée. Comparaison avec sa base réelle `feature/v302-readiness-chrono-audit` : 158 commits en avance, 0 en retard. Aucun déploiement, paiement ou dépense.
+
+### Prochaine action
+Examiner les 12 désaccords GPS (et les 12 cas sans centerline / 5 sans appariement) comme diagnostics de qualité des sources, sans modifier la physique ni les règles. Ensuite poursuivre uniquement les raccordements fonctionnels disposant de règles validées.
+
+### Dépendances de fusion — contrôle complémentaire du 30 décembre 2026
+
+La PR #184 est une PR empilée, pas une livraison directement basée sur `main` :
+- #184 cible `feature/v302-readiness-chrono-audit` (tête de #183).
+- #183 cible `feature/v321-v119-rain-launch` (tête de #182).
+- #182 cible `feature/v295-season-rain-integration` (tête de #177).
+- #177 cible `feature/v294-rain-slick-physics` (tête de #176).
+- #176 cible `feature/v293-season-weather-binding` (tête de #175).
+- #175 est elle-même ouverte en brouillon sur `feature/v292-procedural-weather`.
+
+Les PR #175, #176, #177, #182 et #183 sont ouvertes en brouillon. #182 et #183 sont actuellement non fusionnables. Une fusion isolée de #184 n'atteindrait pas `main`. Aucun rebase, retargeting ou merge de PR parente n'a été tenté. Il faut traiter la pile dans l'ordre et revalider chaque tête.
+
+### Correctif amont V290 — 30 décembre 2026, 10h58 Europe/Paris
+
+- Sur la branche parente `feature/v295-season-rain-integration` (PR #177), le workflow V290 rendait encore obligatoire une collecte de météo historique réelle. Conformément à la décision utilisateur, cette collecte réseau a été retirée du chemin CI ; les tests du contrat V290 restent obligatoires et la météo du jeu demeure procédurale V292/V293.
+- Commit `3ad8a08a5bd077123461810d3f3d9a182b322bc3`.
+- Sur cette tête, V290 run [52725764354](https://github.com/arnorafter/jeu-f1/actions/runs/52725764354), V235 [52725764216](https://github.com/arnorafter/jeu-f1/actions/runs/52725764216), V236 [52725764283](https://github.com/arnorafter/jeu-f1/actions/runs/52725764283), V284 [52725764388](https://github.com/arnorafter/jeu-f1/actions/runs/52725764388), V294 [52725764396](https://github.com/arnorafter/jeu-f1/actions/runs/52725764396) et V295/V296 [52725764260](https://github.com/arnorafter/jeu-f1/actions/runs/52725764260) : **success**.
+- V86 run [52725764219](https://github.com/arnorafter/jeu-f1/actions/runs/52725764219) est encore en cours ; ne pas annoncer la validation complète de la PR #177 avant sa fin.
+- La pile reste désynchronisée : comparaison #182/base #177 = 27 commits en avance et 14 en retard ; #183/base #182 = 123 en avance et 8 en retard ; #184/base #183 = 162 en avance et 0 en retard. Aucun rebase, retargeting ou merge tenté.
+- Aucun historique météo réel n'est requis pour le jeu ; aucune règle sportive, donnée gelée ou calibration de course n'a été modifiée.
+
+### Clôture CI de la branche parente #177 — 30 décembre 2026, 10h59 Europe/Paris
+
+Le dernier workflow en attente sur `feature/v295-season-rain-integration` est terminé : V86 run [52725764219](https://github.com/arnorafter/jeu-f1/actions/runs/52725764219) **success**, avec **579 tests réussis, 1 ignoré et 22 sous-tests réussis**. Le rapport GPS V198 reconfirme 48 événements candidats, 35 comparaisons, 23 accords, 12 désaccords, 12 événements sans centerline, 5 sans tour apparié et 0 dépassement confirmé.
+
+Les sept contrôles de cette branche sont maintenant verts : V86, V235, V236, V284, V290, V294 et V295/V296. PR #177 reste en brouillon car elle dépend de #176 ; aucune fusion n'a été effectuée. La météo historique réelle reste facultative ; aucune donnée météo historique n'est requise pour le jeu.
+
+## Réconciliation finale V301/V321, readiness V302 et audit V312 — 30 décembre 2026
+
+- #182, #183 et #184 ont été synchronisées avec leurs bases respectives ; GitHub les signale mergeables. La chaîne conserve V301 pour la comparaison appariée de pluie et V321 pour le lancement de saison.
+- V302 : la géométrie des 18 circuits est maintenant classée disponible avec réserves explicites ; les simplifications neutres V40 restent mentionnées. Le test V302, V86 et V295/V296 de la tête #183 `f96dde31` sont tous success.
+- V312 : le rapport de contributions était désynchronisé du rebuild de la matrice V310. Le workflow V86 régénère désormais V310 puis V312, exécute la suite intégrée et publie les deux fichiers diagnostiques ; le commit généré a été poussé sur la branche PR #184 (HEAD `9f8817ac`). La suite V86 a passé son bloc de tests ; l'audit GPS V198 poursuit son exécution.
+- V295/V296 sur l'ancien HEAD a échoué uniquement sur la comparaison exacte du rapport V312 obsolète. Le workflow V295 inclut maintenant le test V310 et se déclenche sur les changements V310 ; une nouvelle validation est déclenchée par ce commit.
+- PR #175, #176, #177, #182 et #183 sont mergeables ; leurs validations principales sont vertes. La racine de la pile reste cependant PR #165 : branche 371 commits en avance et 10 en retard sur `main`, donc pas de livraison directe sur `main` sans traiter cette divergence. Aucun merge n'a été exécuté.
+- Aucun déploiement, paiement ou dépense. Q1/Q2 uniquement ; aucune Q3. Aucune règle sportive gelée ni calibration physique modifiée.
+
+
+### Résultats finaux CI sur HEAD e2f5de19 — 30 décembre 2026
+
+- V235, V236, V284, V290, V294, V295/V296 et V86 : **tous success**.
+- V86 : **668 tests réussis, 1 ignoré, 65 sous-tests réussis** ; job intégré, upload V310/V312, audit GPS V198 et artefact tous terminés avec succès.
+- V295/V296 : **154 tests réussis et 51 sous-tests réussis**.
+- V198 : 18 circuits, 48 événements candidats, 35 comparaisons position/GPS ; 23 accords inter-sources, 12 désaccords ; 12 événements sans centerline et 5 sans tour apparié ; **0 dépassement confirmé**. Audit strictement diagnostique, aucune promotion de passage.
+- V310 et V312 ont été reconstruits à partir des sources, puis les deux JSON dérivés ont été commités sur la branche PR #184. V295 teste maintenant aussi le contrat V310 et se déclenche sur les changements V310.
+- Les PR #182/#183/#184 sont mergeables. La PR #184 cible toujours la branche #183, pas `main`. La racine #165 reste divergée de `main` (+371/-10) ; aucune fusion vers `main` n'est annoncée.
+
+
+## Fusion effective de PR #184 — 30 décembre 2026
+
+- PR #184 est maintenant **merged** dans sa branche cible `feature/v302-readiness-chrono-audit` (PR #183), merge commit `e929c982bb46a75ee8c8960953bcc9215217bb5d`.
+- Le code intégré comprend V312/V314/V315/V320, le lanceur pluvieux V321, le maintien de V301 pour la comparaison appariée, le correctif V302 et les rapports V310/V312 synchronisés.
+- Validation avant fusion sur HEAD #184 `62b6780c` : V86, V235, V236, V284, V290, V294 et V295/V296 tous success ; V86 668 tests réussis, 1 ignoré, 65 sous-tests ; V295/V296 154 tests, 51 sous-tests.
+- L'audit V198 a terminé : 48 candidats, 35 comparaisons, 23 accords, 12 désaccords, 0 dépassement confirmé.
+- PR #183 est maintenant actualisée par le merge et ses workflows de régression sont relancés. Elle cible la branche #182 ; aucun merge vers `main` n'a été réalisé. La racine #165 reste divergée de `main` (+371/-10).
+- Aucun déploiement, paiement ou dépense. Règles sportives gelées préservées ; Q1/Q2 uniquement, aucune Q3.
+
+
+## Exécution du 30 décembre 2026 — audit V302 et régressions
+
+- Branche de travail : `feature/v302-readiness-chrono-audit`, PR #183 vers `feature/v301-v119-rain-launch`. PR #183 est ouverte et GitHub la signale mergeable; aucun merge effectué.
+- Sur le commit `e1dca098`, les workflows ciblés V86, V235, V236, V284, V290, V294 et V295/V296 ont tous terminé avec succès.
+- Audit de couverture : le nouveau test `V302/test_readiness_pace_audit_v302.py` n'était pas inclus dans la commande de la régression V86. Ajout effectué dans `.github/workflows/v86-dependency-regression.yml`.
+- Nouvelle exécution V86 déclenchée sur `f6820aba` (run 52742921160). Au dernier contrôle : installation des dépendances en cours; la suite intégrée n'a pas encore démarré. Ne pas annoncer V86 finalisé sur ce nouveau commit avant le résultat.
+- La suite V86 contient également V312, V303/V304/V305, V306/V307/V308/V309/V310/V311 et les ponts V314/V315/V320. V312 reste diagnostic uniquement : aucun coefficient ni réglage sportif modifié.
+- V301 est conservé pour la comparaison appariée; le lanceur pluvieux reste V321. Q1/Q2 uniquement; aucune Q3.
+- Aucun merge, déploiement, paiement ou dépense. Les validations restent sur les branches de travail.
+
+
+## Exécution complémentaire — 30 décembre 2026, 13h20 (Europe/Paris)
+
+- V86 du commit `f6820aba34ab9893e9cb335e2cfbaaa7c0864e28` terminé **success**. Étapes intégrées réussies : restauration des modules historiques, installation du runner, régression moteur/Safety Car/V92/V93, génération des diagnostics V310/V312, récupération des sources GPS V190/V192 et audit V198. L'étape de commit des diagnostics a été ignorée car aucun changement n'était à enregistrer.
+- Contrôle V302 : l'audit vérifie 18 chronos neutres dans l'ordre officiel et distingue correctement rythme de base et rythme individuel non calibré. Renforcement réel des tests : cas de liste incomplète, ordre incorrect, booléen, texte, zéro et valeur négative.
+- Nouveau commit de tests : `0539cbe35f616794b125b62289411acab91134ae`. Les workflows ciblés V86, V235, V236, V284, V290, V294 et V295/V296 ont été relancés sur ce commit ; résultats encore en attente à l'heure du relevé. Ne pas considérer le test renforcé comme validé avant la fin du run V86.
+- PR #183 reste ouverte ; aucune fusion vers sa branche cible ni vers `main`. Aucun déploiement, paiement ou dépense.
+- Règles gelées conservées : qualifications Q1/Q2 uniquement ; aucune Q3 ; aucun coefficient sportif ajouté.
+
+| Date/heure | Cumul | Delta | Chantier / preuve |
+|---|---:|---:|---|
+| 30/12/2026 13h20 | 76 % | +0 pt | Renforcement des tests V302 ; commit 0539cbe ; CI complète relancée, résultats en attente |
+
+
+## Exécution complémentaire — 30 décembre 2026, 13h27 (Europe/Paris)
+
+- V86 du commit `0539cbe35f616794b125b62289411acab91134ae` terminé **success** ; les six autres workflows ciblés V235/V236/V284/V290/V294/V295-V296 ont également terminé **success** sur ce commit.
+- Audit d'intégration API : découverte d'un défaut réel dans `GET /api/new-game/readiness`. Le serveur V111 reconstruisait une ancienne table de statut après avoir appelé V118 : elle marquait à tort les distances et le carburant comme en développement et décrivait les incidents/Safety Car comme aléatoires, alors qu'aucune politique de production n'est approuvée. Le nouvel overlay V302 n'était donc pas exposé par l'API publique.
+- Correction : l'endpoint appelle désormais directement `build_new_game_readiness_v302()`. Le test HTTP vérifie la version V302, les 18 chronos neutres et distances/carburant disponibles, le rythme pilote non calibré, la politique incident manquante, l'absence de statut aléatoire et le maintien du verrou de simulation. README V111 actualisé.
+- Commits : `6b9ecbf` (endpoint), `a3cccfe` (test HTTP), `8f1b458` (documentation). CI complète relancée sur les nouveaux commits ; résultats du commit final `a3cccfe` en attente à ce relevé.
+- Le verrou reste fermé : aucune simulation lancée, aucune politique incident/Safety Car inventée. Aucun coefficient ou règle sportive modifié ; Q1/Q2 uniquement, aucune Q3.
+- PR #183 ouverte ; aucune fusion, aucun déploiement, aucun paiement ni dépense.
+
+| Date/heure | Cumul | Delta | Chantier / preuve |
+|---|---:|---:|---|
+| 30/12/2026 13h27 | 76 % | +0 pt | API publique raccordée à V302 ; test HTTP et doc ; CI finale en cours |
+
+
+## Exécution complémentaire — 30 décembre 2026, contrôle du verrou de lancement V302
+
+- Vérification rétrospective : les sept workflows ciblés V86, V235, V236, V284, V290, V294 et V295/V296 ont tous terminé **success** sur le commit `a3cccfe39127da721f974d13c81efc928f4c8aac`. La correction de l'endpoint de lecture readiness est donc couverte par cette série.
+- Défaut supplémentaire identifié dans `V111/f1_web_service_v111.py` : les routes POST `/api/new-game/run-season` et `/api/new-game/run-rain-season` utilisaient encore V118 comme garde, alors que GET readiness exposait V302. Risque d'écart entre le statut affiché et le contrôle de lancement.
+- Correction : les deux routes de lancement utilisent maintenant `build_new_game_readiness_v302()`. Les tests HTTP associés ont été migrés vers ce même builder : refus à 423 tant que V302 est incomplet, vérification que le fichier de saison n'est pas créé, contrôle du payload avant le gate, et scénarios d'exécution uniquement lorsque le gate est explicitement ouvert.
+- Commits : `b8032bb053c56117a3e54f9e34f3d553a81a4095` (alignement du code), puis `659a1792af50bb5a55015e5b21b21ae687a3583f` (tests HTTP).
+- La CI de cette nouvelle correction est en attente ; le seul run observé à ce stade est V295/V296 sur le commit code `b8032bb`, encore queued. Aucun résultat de validation n'est revendiqué pour `659a179`.
+- Aucun lancement de simulation, aucune politique incident/Safety Car inventée, aucune règle sportive ou calibration modifiée. Q1/Q2 uniquement ; aucune Q3. Aucun merge, déploiement, paiement ou dépense.
+- Avancement maintenu à 76 % (+0 pt) : correction d'intégration utile, mais le bloc readiness n'est pas déclaré fermé avant validation CI complète.
+
+| Date/heure | Cumul | Delta | Chantier / preuve |
+|---|---:|---:|---|
+| 30/12/2026 — contrôle complémentaire | 76 % | +0 pt | Garde des deux routes de lancement alignée sur V302 ; tests HTTP adaptés ; CI en attente |
+
+
+## Exécution complémentaire — 30 décembre 2026 — contrôle des invariants readiness V302
+
+- État réel au démarrage : branche `feature/v302-readiness-chrono-audit`, HEAD précédent `34c371e448700b34c5ecbfd735a57f51845efff7`. Les sept workflows ciblés étaient tous terminés avec succès sur ce SHA ; PR #183 ouverte, non fusionnée.
+- Audit du code : V118 construit 11 catégories à partir des sources validées ; V302 remplace explicitement les états de géométrie, chronos neutres, rythme pilote, distances, carburant, réglages, stratégie pneus, météo/Safety Car et politique incident. Les listes `missing_categories`, `partial_categories` et `development_categories` sont recalculées depuis les statuts finaux.
+- Vérification des dépendances : V272 fournit les 18 distances ; V282/V119/V91 raccordent le carburant ; V130/V132/V275 fournissent les 18 chronos neutres ; V284–V295 couvrent la stratégie slick et la réponse pluie partielle ; V292/V293/V321 raccordent la météo de saison. Le rythme individuel pilote n'a pas de calibration approuvée ; aucune politique de production incidents/Safety Car n'est raccordée.
+- Aucun défaut de logique actuellement démontré dans le calcul des listes. Point de fragilité préventivement couvert : les tests précédents ne vérifiaient pas que chaque catégorie issue de V118 était représentée exactement une fois, ni que les index de statuts correspondaient aux checks finaux.
+- Test de contrat ajouté dans `V302/test_readiness_overlay_v302.py` : couverture exacte des 11 catégories, unicité, vocabulaire de statuts, cohérence des trois index, maintien de `ready_for_simulation=false`, `simulation_started=false` et de la politique fail-closed. Commit `8951e61975a636be3620513f7934b72211f5220a`.
+- CI sur le nouveau commit à contrôler ; aucun succès n'est revendiqué avant la fin des workflows.
+- Readiness toujours fermé : aucun lancement ni simulation ; aucune règle sportive, coefficient, calibration ou politique d'incidents inventée. Q1/Q2 uniquement ; aucune Q3. Aucun merge, déploiement, paiement ou dépense.
+- Avancement général maintenu à **76 % (+0 pt)** : renforcement de robustesse et de non-régression, sans clôture d'un bloc fonctionnel.
+
+| Date | Cumul | Delta | Chantier / preuve |
+|---|---:|---:|---|
+| 30/12/2026 — audit V302 | 76 % | +0 pt | Invariants de couverture des catégories readiness ajoutés ; commit `8951e619` ; CI en attente |
+
+
+## Rectification de l'indicateur global — 30 décembre 2026
+
+- Rectification : les **76 %** repris dans les derniers relevés étaient un ancien chiffre du tableau de bord daté du 26/12/2026. Ils n'ont pas été recalculés à partir du tableau maître actuel et ne justifiaient donc pas une baisse du niveau global.
+- Le dernier niveau de référence communiqué par l'utilisateur est **81 %**. Il est rétabli comme référence de pilotage ; aucun recalcul arithmétique n'est revendiqué ici.
+- Rappel de méthode du classeur maître : Fait = 100 %, En cours = 50 %, Non commencé = 0 %. Cet indicateur mesure la définition/validation des tâches, pas la quantité de code écrite ni le nombre de tests CI.
+- Les travaux d'audit API, readiness et tests V302 améliorent la fiabilité technique, mais ne ferment pas à eux seuls une tâche métier du tableau maître. Ils ne doivent donc ni diminuer le cumul historique ni créer artificiellement des points.
+- Pour dépasser 81 %, il faut clôturer une ou plusieurs tâches identifiées du tableau maître, avec critères de sortie satisfaits et preuve vérifiable ; puis recalculer le même indicateur à partir des statuts réels, en conservant son dénominateur.
+- À ne plus faire : mélanger le statut de préparation à la simulation (V302), l'avancement logiciel et l'indicateur global de pilotage dans un seul pourcentage.
+
+| Date | Cumul de référence | Delta | Rectification |
+|---|---:|---:|---|
+| 30/12/2026 | 81 % | +0 pt | 76 % reclassé comme ancien relevé du 26/12 ; référence utilisateur 81 % rétablie sans recalcul fictif |
+
+
+## Relevé de reprise — 30 décembre 2026, 14hxx (Europe/Paris)
+
+- HEAD vérifié avant cette mise à jour : `d1e75b7772999ced9cf5f461eb0548d4d8458dc8`, branche `feature/v302-readiness-chrono-audit`, PR #183 toujours ouverte et non fusionnée.
+- Les sept workflows de validation sur ce HEAD sont terminés en succès : V86, V235, V236, V284, V290, V294 et V295/V296. Cela valide le commit précédent, pas les modifications documentaires de ce relevé.
+- Synchronisation de la tâche 54 avec les livraisons réellement présentes sur cette branche : V210 (séquence et faux départ), V214 (pont V161/V212), V216 (orchestration V91 → départ → course), V217/V218 (registre des incidents observés). Le statut reste **partiel** : les modèles V91 et V161/V212 ne sont pas causalement couplés à chaque pas de temps ; les incidents ne reçoivent aucun effet sportif faute de politique validée.
+- Correction du référentiel : les descriptions précédentes qui affirmaient qu'aucun tour de formation physique ni aucune règle de réaction n'existaient étaient devenues obsolètes après V216. Les preuves et la limite résiduelle sont maintenant distinguées.
+- **Avancement global : 81 % conservés · delta +0 pt.** Cette mise à jour corrige le suivi logiciel, mais ne clôt pas une tâche métier du classeur.
+- Aucun changement de règle sportive, aucun Q3, aucune simulation déclenchée, aucune fusion, aucun déploiement et aucune dépense.
+
+
+### Complément de livraison — 30 décembre 2026, 14hxx
+
+- V216 : correction de la documentation pour distinguer les états physiques V91 transférés à la course du format de snapshot V215, qui n'est pas appelé par l'orchestrateur.
+- V216 : nouveau test de régression qui intercepte les deux appels moteur et vérifie, pour chacune des 18 voitures, que l'état V91 exact de fin de formation est celui transmis au départ de la course (état complet, carburant, composé et moteur).
+- Le test est intégré au fichier de tests V216 déjà inclus dans la suite V295/V296. Le workflow V86 sur le nouveau HEAD est en file d'attente ; aucun résultat n'est revendiqué avant son achèvement.
+- Tâche 54 toujours partielle en raison de l'absence de couplage causal V91 ↔ V161/V212 à chaque pas de temps et de politique d'effets incidents validée.
+- Avancement global conservé à **81 % · +0 pt** : amélioration de preuve logicielle, pas clôture de tâche métier. Aucune simulation lancée, aucune règle modifiée, aucune fusion, aucun déploiement, aucune dépense.
+
+
+## Simplification validée — tour de formation V216 — 30 décembre 2026
+
+- Décision utilisateur : conserver deux calculs séparés. V161/V212 gèrent le mouvement et les trajectoires ; V91 fait évoluer pneus, carburant et moteur une seule fois sur le tour.
+- Correction V216 : l'écart de durée V91/V212 reste enregistré pour diagnostic, mais l'égalité artificielle à 1 microseconde ne bloque plus le départ. La longueur de circuit et la couverture exacte des 18 voitures restent contrôlées.
+- Le transfert exact de l'état physique final V91 (état complet, carburant, composé, moteur) vers les entrées de course est conservé.
+- Test de régression ajouté : un écart de durée entre les deux modèles n'empêche plus le départ et l'état physique V91 reste la base de reprise.
+- Aucun coefficient, aucune règle sportive et aucune physique nouvelle introduits. Aucune simulation utilisateur lancée ; test automatisé uniquement. PR #183 laissée ouverte, aucune fusion, aucun déploiement, aucune dépense.
+- Avancement global : **81 % · +0 pt**. La tâche 54 reste à vérifier sur l'ensemble de ses critères ; cette simplification retire un verrou technique non nécessaire mais ne clôt pas à elle seule les éléments incidents et classement encore à démontrer.
+
+
+## Confirmation du calcul physique par tour en course — 30 décembre 2026
+
+- Demande utilisateur : appliquer la même simplicité en course ; calcul des pneus et du carburant une fois par tour.
+- Audit V91 : la boucle parcourt chaque tour et chaque voiture, appelle une seule fois `simulate_integrated_lap`, puis met à jour carburant, pneus et moteur. Le registre `physics_ledger` conserve une ligne par voiture/tour.
+- Audit V101 : le parcours événementiel suit également un appel physique par voiture et par tour. L'arrêt aux stands intervient après le calcul du tour et change le composé ; il ne relance pas la physique de ce tour.
+- Ajout d'une régression V216 : 18 voitures × 4 tours = 72 lignes physiques exactement, aucun doublon de couple voiture/tour ; le composé enregistré sur le tour d'arrêt est celui d'avant le changement de pneus.
+- Aucun coefficient ni règle sportive modifié. Avancement global maintenu à **81 % · +0 pt** ; validation CI à venir. Aucun merge, déploiement, simulation utilisateur ou dépense.
+
+
+## Correction du test V216 après retour CI — 30 décembre 2026
+
+- La CI V86 sur le commit `10fc307cc204e2fb6e7f6dd7177f4cb101907489` a révélé une erreur dans l'assertion du test, pas dans le moteur physique : le test utilisait `old_compound`, alors que l'événement V91 expose `compound_before`.
+- Correction limitée au nom du champ dans `V216/test_f1_formation_race_orchestration_v216.py`. Aucun changement du moteur, de la fréquence de calcul, des pneus, du carburant ou des règles.
+- Commit correctif : `64feb5b485f474e739886d3135b7328f131e6d1b`. La CI de ce nouveau HEAD doit encore confirmer le correctif ; aucun succès n'est présumé.
+- Avancement global : **81 % · +0 pt**. PR #183 reste ouverte/non fusionnée. Aucun déploiement, aucune simulation utilisateur et aucune dépense.
+
+
+## Correction du statut de raccord des réglages — 30 décembre 2026
+
+- Vérification du chemin réel : l'interface V113 conserve les huit valeurs explicites des trois pilotes de l'équipe pour les 18 GP (54 fiches). V119 délègue à V257 lorsque `player_setups_by_gp` est fourni ; V257 complète les 15 pilotes adverses via V254, puis appelle V253 pour calculer et attacher les malus RACE aux 18 voitures avant le moteur V103/V91.
+- La calibration moteur V251 est présente et contient 216 enregistrements approuvés ; les snapshots V248/V249/V250 sont lus par V244. Aucun optimum n'est exposé à l'interface ni aux IA.
+- Défaut réel corrigé dans V246 : son statut déclarait encore `V253_AVAILABLE_NOT_BOUND_TO_V119` et affirmait que le malus n'était jamais appliqué, ce qui contredisait le raccord effectif V119 → V257 → V253. Le statut indique maintenant la capacité réellement raccordée et ne déclare le malus appliqué que lorsque la réponse V119 confirme la préparation des 18 pilotes.
+- Tests V246 renforcés pour distinguer une réponse d'essais libres (raccord disponible, mais non appliqué à cette réponse) d'une validation V119 ayant effectivement préparé les réglages des 18 pilotes.
+- Commits : `4b092a00d85f4ea7682f575c9246c3f5a35aba02` (correction), `f76492a3a29d5b902ac1133d6d743355021fa664` (tests).
+- La tâche réglages reste en développement dans V302 : les essais libres produisent des indications, mais leur résultat n'est pas automatiquement transformé en valeurs choisies dans les 54 fiches. Cette limite est distincte du raccord de calcul des malus en course, désormais confirmé dans le chemin V119.
+- Validation CI des commits de correction à contrôler ; aucun succès n'est présumé. Avancement global conservé à **81 % · +0 pt** : correction d'un statut logiciel erroné, sans clôture de la tâche métier complète.
+- Aucun changement de règle sportive, aucun coefficient ajouté, aucune simulation lancée, aucune fusion, aucun déploiement, aucun paiement ni dépense. Q1/Q2 uniquement ; aucune Q3.
+
+| Date | Cumul de référence | Delta | Chantier / preuve |
+|---|---:|---:|---|
+| 30/12/2026 — correction V246 | 81 % | +0 pt | Statut V253/V257/V119 corrigé ; commits `4b092a00`, `f76492a3` ; CI à confirmer |
+
+
+### Précision documentaire — raccord V253/V257/V119 — 30 décembre 2026
+
+- Le README V253 a été corrigé : il indiquait encore que le contrat HTTP/UI devait être raccordé, alors que V113 fournit les 54 fiches explicites et que V119 délègue à V257, lequel appelle V253.
+- La documentation distingue maintenant la saisie manuelle des réglages, les indications d'essais libres V236 (non injectées automatiquement dans les champs) et l'application effective des malus RACE après validation des 18 pilotes.
+- Commit documentaire : `ddcaf09f279527687cd5334de8afeda974c4de9b`.
+- Les workflows déclenchés par le commit de code `e609d0257c30de10203505f9ae179a898649ebc7` : V235 et V294 terminés avec succès ; V86, V236, V284, V290 et V295/V296 encore en cours au dernier contrôle. Le commit documentaire ultérieur n'a pas modifié le code.
+
+
+## Relevé de progression — 30 décembre 2026, 19h00 (Europe/Paris)
+
+**Avancement global de pilotage : 82 %** · **référence précédente : 81 %** · **delta reconnu : +1 point**.
+
+Cette progression reconnaît la livraison fonctionnelle du parcours de réglages :
+- 54 fiches pilote/GP prises en charge (3 pilotes × 18 GP).
+- 432 valeurs humaines contrôlées (8 paramètres par fiche).
+- Huit plages d'ingénieur finalisées par fiche ; les valeurs restent saisies manuellement par le joueur et doivent appartenir aux plages.
+- Raccord V113 → V119 → V257 → V253 : le malus RACE est calculé et appliqué aux chronos de course des 18 pilotes après validation des choix.
+- Les tests V253/V257/V119 et le workflow V322 ont réussi sur le HEAD précédent `75d177d991e6b49f3c2eb4d7dbc01f12ee008087`. Le nouveau correctif d'interface ci-dessous a ses workflows en cours ; ne pas le déclarer validé avant leur conclusion.
+
+### Travail lancé dans cette exécution — clarification de l'interface
+Le texte de V113 présentait encore les réglages comme non intégrés aux performances, alors que le chemin V253 les applique déjà en course. Quatre passages ont été corrigés pour distinguer :
+- les chronos de référence par portions (qui ne comprennent pas le malus RACE) ;
+- le potentiel voiture moteur/châssis ;
+- le malus RACE réellement appliqué par V253 ;
+- la contribution chronométrique individuelle du pilote, qui reste à intégrer.
+
+Commit : `73a9d3a684fdc154d69a6f69ea9a1f26ffb142d4`.
+PR : [#185](https://github.com/arnorafter/jeu-f1/pull/185), toujours ouverte en brouillon, non fusionnée et non déployée.
+Workflows déclenchés sur ce commit : V322 run [52818535927](https://github.com/arnorafter/jeu-f1/actions/runs/52818535927) et V235 run [52818536019](https://github.com/arnorafter/jeu-f1/actions/runs/52818536019), en cours au moment de ce relevé.
+
+### Prochaine tâche
+Compléter la contribution chronométrique individuelle du pilote au calcul de performance, sans toucher aux pondérations validées (voiture 10 %, réglages 45 %, pilote 45 %), puis construire un test de bout en bout comparant des choix de réglages distincts sur une même voiture/GP et démontrant que seul le malus validé modifie le chrono. Le test des valeurs réelles sera effectué directement dans les courses par le joueur.
+
+Aucune règle sportive, aucun coefficient gelé, aucune qualification Q1/Q2, aucun calendrier ni aucune donnée historique n'ont été modifiés. Q3 reste exclue. Aucune fusion, aucun déploiement, aucune dépense.
+
+
+### Correctif de cohérence API/UI — 30 décembre 2026, 19hxx
+
+- Le run V235 `52818536019` a échoué sur un test d'écran qui exigeait l'ancien message « ne sont pas encore appliqués ». Le code de course V253 était déjà raccordé ; c'était le test et la formulation historique qui étaient obsolètes.
+- Correction du texte de l'écran V113, de la valeur `usage_policy` de l'API V111 et de l'assertion du test V235. Le contrat précise désormais que les recommandations initiales restent provisoires, tandis que les valeurs de course choisies par le joueur sont appliquées via V253.
+- Commits : `73a9d3a684fdc154d69a6f69ea9a1f26ffb142d4` (écran), `5af8d03fac297e244b00219fe90acb8c623660d1` (API), `752b2945783371808b5fa2b514970391fe65b71f` (test).
+- Le correctif du test est poussé sur la branche PR #185 ; les nouveaux contrôles V235/V322 doivent encore être observés sur le HEAD final avant validation.
+- Avancement de pilotage maintenu à **82 %**. Le delta +1 pt de la livraison des 54 fiches est conservé ; le correctif de cohérence ne crée pas un point supplémentaire.
+- Prochaine tâche : contribution chronométrique individuelle du pilote, en conservant les pondérations validées voiture 10 % / réglages 45 % / pilote 45 %. Ne jamais introduire Q3 ; qualifications Q1/Q2 uniquement.
+
+## Travail demandé — points 1 et 2 : chronométrie pilote puis combinaison des trois contributions — 30 décembre 2026
+
+### Point 1 — état technique établi
+- Le calcul candidat existe déjà en V304 : 18 profils, six traits chronométriques FP/FM/VR/VL/AP/AM, note neutre 75, coefficients V2 totalisant 0,009 s par point/événement. Les réflexes R sont exclus du chrono.
+- V311 construit une matrice diagnostique de 18 pilotes × 18 GP (324 lignes) depuis les expositions V310 ; V312 décompose ces contributions ; V314 peut appliquer une contribution par tour à une grille de 18 voitures en mode opt-in.
+- Ce chemin n'est pas encore autorisé en production : V304 qualifie ses coefficients de baseline de travail non définitivement gelée ; V310 qualifie les expositions de diagnostiques ; V314 exige explicitement un opt-in ; surtout V303/V171 signalent qu'aucune source approuvée des six notes directes n'est jointe au roster. Il existe donc une contradiction de provenance entre le jeu de notes V304 et le verrou de source V303. Je ne transforme pas silencieusement le candidat V2 en calibration approuvée.
+- Aucun score pilote, coefficient ni pondération n'a été changé.
+
+### Travail concret livré
+- Le workflow .github/workflows/v322-engineer-setup-ranges.yml déclenche maintenant aussi les tests V304, V311, V312 et V314, avec les chemins et dépendances Python nécessaires.
+- Commit : ff48b82fb11820e3c86dcfc1032e580157fbb337.
+- Exécutions sur ce commit au moment du relevé : V322 run 52820925108 et V236 run 52820925459 en cours ; V235 run 52820925211 et V86 run 52820924922 en attente. Aucun succès final n'est revendiqué à ce stade.
+
+### Point 2 — combinaison 10 % / 45 % / 45 %
+- Les trois poids validés restent voiture 10 %, réglages 45 %, pilote 45 %.
+- Je n'ai pas ajouté de formule de pondération : les modules existants exposent des secondes par tour et des malus de réglage, mais le dépôt ne fournit pas encore de contrat de normalisation/combinaison approuvé qui permette d'appliquer ces trois pourcentages sans changer implicitement l'échelle des contributions. Un test de bout en bout fondé sur une formule inventée donnerait une fausse validation.
+- Le test V253 prouve déjà l'effet du malus de réglage sur le vrai chemin de course V103/V91 ; V314 teste isolément l'effet candidat pilote sur une grille. Il reste à écrire le test combiné après résolution du verrou de provenance pilote et récupération de la formule exacte des poids.
+
+### Statut / suite
+- Point 1 : calcul candidat et pont diagnostique existants ; validation de provenance et activation en production bloquées.
+- Point 2 : tests isolés disponibles ; test combiné pondéré bloqué par l'absence de contrat de normalisation vérifiable.
+- Progression globale : maintenue à 82 % ; aucun point supplémentaire attribué pour une activation de production qui n'a pas eu lieu.
+- Aucun changement des règles Q1/Q2, aucune Q3, aucun coefficient gelé, aucune fusion ni aucun déploiement.
+
+### Résultats CI complémentaires — 30 décembre 2026, 20hxx
+- Le job V322 du commit ff48b82 a terminé avec succès : les tests V304/V311/V312/V314 ajoutés au workflow ont exécuté **22 tests réussis, 0 échec**. Cela valide le calcul V2 candidat, la matrice 18×18, sa décomposition et le pont opt-in sur une grille de 18 voitures — pas son autorisation de production.
+- V235 run 52820925211 : success ; V236 run 52820925459 : success.
+- V86 run 52820924922 était encore en cours lors du contrôle. Ces exécutions portent sur le commit ff48b82 ; le HEAD a ensuite avancé avec le seul ajout de suivi 924ea931aae630b74f881e97a4dc4af5b8f6110b.
+- Aucun point supplémentaire : le résultat positif confirme le sous-système candidat, mais ne résout ni le statut de provenance V303, ni la validation de calibration V2, ni la formule combinée des poids.
+
+## Recherche de provenance pilote et formule des poids — 30 décembre 2026, 20hxx
+
+### Contrôle du dépôt et CI
+- Branche contrôlée : `feature/v322-engineer-setup-ranges`, HEAD `ccbe0e4e8cf1b5d38e416a1fec0c9a3bf118a689`. PR #185 ouverte, non fusionnée, non déployée ; base déclarée par GitHub : `feature/v302-readiness-chrono-audit`.
+- La régression générale V86 run [52820924922](https://github.com/arnorafter/jeu-f1/actions/runs/52820924922) est maintenant terminée avec succès sur le HEAD de PR associé `ccbe0e4e8cf1b5d38e416a1fec0c9a3bf118a689` (le workflow a été déclenché depuis le commit de code `ff48b82fb11820e3c86dcfc1032e580157fbb337`).
+
+### Résultat de la recherche des notes directes
+- V304/README_V304 indique explicitement que les 18 séries de notes FP/FM/VR/VL/AP/AM/R ont été récupérées dans un échange de travail du 21/12/2026, puis rapprochées du roster V114/V171 ; chaque pilote totalise 525 points.
+- Cette mention identifie une origine conversationnelle, mais aucun document source approuvé, tableau signé ou export de référence contenant les six notes directes n'est présent dans le dépôt contrôlé. V171/source_contract_v171.json déclare toujours `six_direct_scores_joined=false`, et V303 retourne `missing_approved_source`.
+- Le classeur V19/roster ne contient que 12 caractéristiques générales ; V303 interdit explicitement de les convertir ou de les substituer aux six notes directes. Le classeur V4 retrouvé dans la Library est marqué « travail de calibration, non validé », ne contient que 17 profils complets et laisse Damon Hill sans notes ; il n'est donc pas une source de remplacement.
+- Conclusion : la provenance de saisie des notes V304 est mieux documentée qu'une absence totale de piste, mais la preuve primaire et l'approbation des six notes restent absentes. Le verrou V303 doit rester actif ; aucune activation de production ni modification des notes.
+
+### Résultat de la recherche de la formule 10/45/45
+- Les archives de calibration plus anciennes ne donnent pas la formule actuelle : le classeur du 14/12/2026 `Bloc1_calibration_chronometrique_v1.xlsx` décrit `0,10 × C + 0,45 × R + 0,30 × P + 0,15 × A`, avec affinité A distincte ; il est explicitement provisoire et sa conversion en secondes est ouverte.
+- Les scénarios du 12/12/2026 testent trois piliers à poids égaux et des coefficients de conversion exploratoires ; ils ne constituent pas la formule approuvée 10/45/45.
+- Aucun artefact inspecté ne documente la normalisation actuelle qui convertirait les contributions voiture, réglages et pilote dans une même échelle avant application des poids 10/45/45. Les poids validés sont conservés comme règle de pondération ; le contrat de normalisation et la conversion finale en secondes restent à retrouver.
+
+### Décision technique et prochaine étape
+- Ne pas réactiver le vieux modèle 10/45/30/15, ne pas réutiliser les scénarios à tiers égaux et ne pas créer une conversion score→secondes ad hoc.
+- Pour lever les verrous, il faut retrouver ou fournir la source primaire validée des six notes directes des 18 pilotes et le document/formule définissant la normalisation des trois contributions avant pondération. En attendant, V304/V311/V312/V314 restent diagnostiques/opt-in et le test combiné de production n'est pas certifiable.
+- Avancement global maintenu à **82 % · +0 pt**. Aucun coefficient, score, règle Q1/Q2, donnée pilote, fusion ou déploiement n'a été modifié.
+
+
+## Correction de décision — chronométrie pilote et suppression des pondérations globales — 30 décembre 2026
+
+**Décision explicite de l'utilisateur, qui remplace les formulations contradictoires antérieures de ce journal :**
+
+- La note neutre **75** est définitivement validée.
+- Le coefficient total des six traits FP/FM/VR/VL/AP/AM est définitivement validé à **0,009 seconde par point et par événement**. Les six coefficients détaillés V304 totalisent exactement 0,009. Une note au-dessus de 75 produit un gain ; une note sous 75 produit une perte.
+- Il ne faut plus qualifier ces paramètres de « baseline de travail non gelée », ni demander de les recalibrer ou de les faire approuver à nouveau.
+- Les contributions de la voiture, des réglages, du pilote et de l'affinité circuit sont calculées individuellement en secondes. Elles sont combinées directement ; aucune multiplication globale par 10/45/45, 10/45/30/15 ou autre pondération analogue ne doit subsister dans le calcul opérationnel.
+- Les anciennes pondérations globales sont retirées complètement du modèle opérationnel. Les anciennes notes de suivi qui les présentaient comme validées sont historiques et annulées par cette décision ; elles ne constituent plus une règle.
+- Cette décision ne transforme pas les expositions physiques V310 en données validées : leur statut de preuve reste distinct. Elle ne modifie pas les notes individuelles des pilotes, les coefficients détaillés V304, les règles sportives ou les paramètres voiture.
+
+### Travail lancé dans cette exécution
+- V304/README_V304.md : statut et documentation corrigés pour refléter la validation définitive de 75 et de 0,009.
+- V304/driver_chronometric_v2_v304.py : statut machine explicite user_validated_fixed ; coefficients et notes numériques inchangés.
+- V304/test_driver_chronometric_v2_v304.py : test ajusté pour verrouiller ce statut.
+- Aucun poids global n'est appliqué par le calculateur V304 ; les contributions par trait restent exprimées en secondes.
+- À contrôler ensuite : exécuter les tests V304 et rechercher dans la branche toutes les références opérationnelles restantes aux anciennes pondérations, puis corriger sans toucher aux valeurs déjà validées.
+- Avancement global maintenu à **82 %** jusqu'à validation des raccordements de bout en bout. PR #185 reste ouverte en brouillon, non fusionnée et non déployée.
+
+
+## Étape suivante — audit du raccordement des quatre contributions chronométriques — 30 décembre 2026
+
+Contrôle réalisé sur le HEAD de la PR #185 après la décision utilisateur définitive sur V304 et la suppression des pondérations globales.
+
+### Architecture effectivement observée
+- **Voiture (moteur + châssis)** : V261 appelle V92/V120 au lancement. V92 soustrait une fois le gain voiture V120 du temps de base. Le test V261 existant compare les temps ajustés aux références V120.
+- **Pilote** : V261 appelle V314 après V92 uniquement si `driver_chronometry_enabled=true`. V314 ajoute une fois le delta V311 au temps de base. Il reste désactivé par défaut parce que les expositions V310 sont diagnostiques. Cela ne remet pas en cause la validation utilisateur de V304 : note neutre 75 et somme des coefficients 0,009 s/point/événement sont fixes.
+- **Réglages** : V253 sait calculer et ajouter le malus RACE par pilote au plan V103/V91. Le test V253 prouve l'effet sur les chronos réels. En revanche, le chemin de lancement interactif V261 inspecté n'appelle pas V253 et ne lit pas de fiche de huit réglages sélectionnés pour le GP : ce raccordement manque dans la course interactive.
+- **Affinité circuit** : aucune contribution d'affinité n'est appliquée dans V311/V314 ni dans la séquence V261/V92/V314 contrôlée. V311 déclare explicitement `driver_affinity_applied=false`.
+
+### Conclusion de l'audit
+Les quatre effets ne sont donc pas encore réunis dans le moteur live. La voiture est active ; le pilote est calculé mais opt-in sur expositions diagnostiques ; le malus de réglages est actif dans le chemin V103/V91 préparé par V253 mais absent du lancement interactif V261 ; l'affinité circuit n'est pas raccordée dans ce chemin.
+
+Aucune pondération globale n'est requise ni appliquée dans les contributions en secondes. Aucun score, coefficient, réglage validé, règle sportive, ni donnée pilote n'a été modifié.
+
+### Travail lancé dans cette exécution
+- Vérification du dépôt et de la PR #185 : toujours ouverte en brouillon, non fusionnée et non déployée.
+- Lecture des fichiers de continuité, V304, V310–V314, V92, V120, V253, V261, V91 et V103.
+- Ajout du présent constat au README V261 et au journal append-only.
+- Prochaine tâche technique : tracer le contrat de données des huit valeurs réellement sélectionnées par le joueur dans le payload V261 et le raccord de l'affinité circuit existant (si présent dans une autre version/module) avant de modifier le lancement live. Ne pas inventer de structure d'entrée et ne pas activer les expositions diagnostiques.
+- Avancement global maintenu à **82 %** : audit établit les raccordements manquants mais ne constitue pas encore leur livraison.
+- Aucune fusion, aucun déploiement, aucune dépense.
+
+
+## Livraison V316 — intégration des affinités pilote-circuit — 30 décembre 2026
+
+- Branche de travail : `feature/v302-readiness-chrono-audit`.
+- Matrice source V18 extraite et normalisée : 18 pilotes × 18 GP = 324 associations uniques ; par pilote, 3 très favorables, 3 favorables, 6 neutres, 3 peu appréciées et 3 très défavorables.
+- Alias calendrier explicites : Mexique→Mexico, Brésil→Brazil, Australie→Australia ; le libellé historique « Défavorable » est normalisé en « Peu apprécié ».
+- Nouveau module V316 et données compactes versionnées : barème direct −0,30 / −0,15 / 0 / +0,15 / +0,30 s par tour selon la catégorie.
+- V261 applique V316 automatiquement après V92/V120, avant la grille de départ et V101 ; le rapport des 18 contributions est inclus dans la réponse de lancement et le snapshot.
+- Test d'intégration ajouté pour comparer les 18 chronos transmis à V101 aux chronos V92 plus le seul delta d'affinité. Les tests V316 couvrent les 324 couples et la non-mutation de la grille source.
+- Chronométrie V314 laissée séparée et opt-in ; aucun coefficient pilote V304, aucune règle Q1/Q2, aucun réglage ni pondération globale modifié.
+- Avancement global maintenu à **82 %** jusqu'à exécution effective des tests sur le dépôt et CI.
+- Aucun merge, aucun déploiement, aucune dépense.
+
+
+## Raccord du parcours réglages V257 au lancement live — 30 décembre 2026
+
+- Le contrat V257/V253 a été relu : les 54 fiches du joueur (3 pilotes × 18 GP), 432 valeurs choisies manuellement et plages ingénieur finalisées sont obligatoires ; V257 ajoute les choix des 15 adversaires et V253 applique les malus RACE.
+- Correction V261 : la présence de `player_setups_by_gp` déclenche désormais V257 même si le commutateur `opponent_ai_enabled` est absent ou faux. Le parcours V117 direct reste inchangé lorsqu'aucune fiche de réglage n'est fournie.
+- Le lancement expose le résumé V257 ; un test vérifie que le payload réglages emprunte bien cette route sans dépendre du commutateur IA.
+- Aucun réglage humain n'est généré ou rempli automatiquement. Aucun optimum caché n'est exposé.
+- Avancement global maintenu à **82 %** jusqu'à réussite des régressions sur le HEAD final.
+
+
+## Correction affinité V316 — répartition sur la distance — 30 décembre 2026
+
+- Les ±0,30 s / ±0,15 s ne sont plus ajoutés directement à `base_lap_time_s`.
+- V316 calcule un taux signé en secondes par mètre à partir de la longueur de chaque circuit fournie par V115.
+- Exemple : sur 3 000 m, 0,30 s/tour = 0,0001 s/m = 0,10 s/km ; sur 6 000 m = 0,00005 s/m = 0,05 s/km. Taux × distance retrouve le barème de référence.
+- V91 accumule le taux sur chaque tour, vérifie la cohérence de la distance avec V115 (tolérance 2 m) et exclut le tour de formation. Le temps de base reste inchangé.
+- Limite : V91 calcule par événements de tour, pas par segment/mètre intermédiaire ; l'accumulation est exacte sur la distance complète.
+- Avancement global maintenu à **82 %** jusqu'à réussite des tests et CI sur le HEAD final.
+
+
+## Exécution V326 — correction définitive du calcul des affinités circuit — 30 décembre 2026
+
+- Audit réel de la branche feature/v324-affinity-matrix-input-guard : V316 contenait encore une conversion en taux temporel fondé sur la distance, V91 stockait ce taux et la longueur du tour, et les tests V316/V91 validaient explicitement cette méthode. La documentation V316 la décrivait également comme méthode active.
+- Correction du moteur V316 : suppression du chargement des longueurs de circuits, des fonctions de conversion et des champs/reportings liés à la distance. V316 transmet désormais directement le gain/malus validé par tour.
+- Correction du moteur V91 : contrat voiture remplacé par un seul champ de gain par tour ; validation de ce gain ; calcul de trois contributions égales via calculate_circuit_affinity_third_gains_v91. Le total des trois contributions est retranché du temps du tour (gain positif = temps gagné ; malus négatif = temps ajouté). Les tours de formation sont exclus.
+- Tests remplacés : les cinq niveaux (+0,30 ; +0,15 ; 0 ; −0,15 ; −0,30) sont testés en trois tiers identiques, avec vérification de la somme, de l'exclusion du tour de formation et du rejet des valeurs non finies. Les tests ne valident plus de conversion liée à la distance.
+- Documentation V316 et V91 alignée sur la règle unique. Le workflow V322 exécute les tests d'affinité V316 et V91 et se déclenche aussi sur les modifications du moteur V91.
+- Historique : les anciennes versions de fichiers sont conservées dans l'historique Git ; elles ne sont plus les sources actives. Les règles actives et les tests courants ne conservent aucune formule alternative.
+- Modifications poussées sur la branche de travail dédiée, sans fusion vers main ni déploiement. Aucun paiement, aucune facturation et aucun moyen de paiement modifié.
+- Validation CI : en attente du résultat GitHub Actions déclenché par ces changements. Aucun succès de test n'est revendiqué à ce stade.
+
+
+### V326 — correction de la dépendance V101 révélée par la CI
+
+- La première exécution GitHub Actions V322 (run 52853426799) a échoué avant les tests métier : V101 importait encore calculate_circuit_affinity_sector_deltas_v91 et utilisait les anciens champs de taux/longueur.
+- Correction V101 : suppression de la validation de géométrie liée à la distance, lecture directe du gain par tour, répartition en trois tiers égaux via la fonction V91, puis retranchement du gain positif au temps de tour.
+- README V101 aligné sur la règle unique. Le test V101 est désormais inclus dans l'étape de tests d'affinité du workflow V322.
+- La première CI est considérée en échec et non validante. Une nouvelle exécution est attendue après ce correctif ; aucun succès n'est revendiqué.
+
+
+### V326 — correction du chemin de test V101
+
+- La deuxième CI V322 a confirmé que les tests V322 principaux réussissaient après la correction de l'import V101. L'étape de régression affinité a échoué ensuite.
+- Vérification du workflow : le test d'intégration V101 était lancé sans le dossier V101 dans PYTHONPATH. Ajout du chemin manquant ; aucune logique métier modifiée.
+- Nouvelle CI déclenchée par le correctif. Le test complet des affinités et le test d'intégration V101 restent à confirmer.
+
+
+### V326 — séparation des suites de régression pour isoler l'échec CI
+
+- La CI V322 principale reste verte, mais l'étape combinée des tests d'affinité échoue. Les commandes ont été séparées en étapes V316, V91, V101 et tests paramétrés V91 afin d'identifier exactement la suite défaillante et éviter qu'une première erreur masque les suivantes.
+- Aucun changement des règles ni des données. Nouvelle exécution requise avant validation.
+
+
+### V326 — correction de précision des assertions de test
+
+- La CI a confirmé que les tests V322 principaux réussissent, puis échouent sur la suite V316. Le calcul du tiers utilise une division flottante (0,30 / 3), dont la représentation binaire ne doit pas être comparée par égalité exacte.
+- Les assertions V316 et V91 comparent désormais chaque tiers avec une tolérance numérique, tout en vérifiant que la somme des trois tiers restitue le gain/malus du tour.
+- Aucun changement de règle ni de calcul moteur : seule la précision des assertions de test est corrigée. Nouvelle CI attendue.
+
+
+### V326 — correction du format réel de la matrice V18
+
+- Les logs CI ont identifié la cause des erreurs V316 : le fichier JSON validé contient, pour chaque pilote, un tableau ordonné de 18 codes (indexé par la liste officielle des GP), et non un dictionnaire indexé par nom de circuit.
+- Le validateur V316 accepte désormais ce format versionné et le normalise en dictionnaire interne par GP. Les matrices explicitement injectées sous forme de dictionnaires restent strictement contrôlées ; les tableaux doivent contenir exactement 18 codes valides.
+- Aucune association ni aucun code du fichier JSON n'a été modifié. Nouvelle CI attendue.
+
+
+### V326 — suppression de la dépendance pytest non installée
+
+- Les trois suites unittest passent : V316 (10 tests), V91 (3 tests) et V101 (3 tests).
+- La dernière étape CI échouait uniquement parce que pytest n'est pas installé dans ce workflow. Cette étape paramétrée était redondante : les mêmes cinq barèmes, la somme des trois tiers, le tour de formation et les valeurs invalides sont déjà couverts par les tests unittest V91/V316.
+- Suppression du test pytest redondant et de son étape CI ; le workflow reste sans installation de dépendance supplémentaire.
+- Nouvelle CI attendue pour valider l'ensemble du workflow.
+
+
+### V326 — validation finale des régressions — 30 décembre 2026
+
+- GitHub Actions V322 run 52854105337 : **success** sur le commit testé cb97c5a32877f06225ad9ca377a4c4ad372c585c.
+- Étapes toutes vertes : suite V322 engineer/API ; 10 tests V316 (matrice 324 associations et garde-fous) ; 3 tests unitaires V91 (cinq niveaux, somme des trois tiers, tour de formation et valeurs invalides) ; 3 tests d'intégration V101 ; vérification syntaxique JavaScript de l'écran.
+- Les anciens champs et fonctions de calcul par distance ont été retirés des moteurs actifs V316, V91 et V101. La matrice V18 conserve exactement ses 324 associations ; son format tableau indexé par l'ordre officiel des 18 GP est normalisé sans modifier les données.
+- Les tests actuels ne contiennent plus de conversion liée à une longueur de circuit. Les noms de fichiers de test historiques ambigus ont été supprimés/remplacés par des noms centrés sur les tiers.
+- PR #187 mise à jour ; elle reste ouverte en brouillon, sans fusion vers main. Le commit testé est le commit de code ; les commits ultérieurs ne changent que le suivi documentaire.
+- Aucun déploiement, aucune dépense, aucune activation de facturation et aucun moyen de paiement ajouté.
+
+
+## Exécution V327 — alignement des régressions live sur les affinités en trois tiers — 30 décembre 2026, 23h56 Europe/Paris
+
+- Contrôle du dépôt réel : branche de référence `main` ; tête de `main` au dernier contrôle `925799f8b631d02aad2c64978b6ee7054daabe3b`. Branche de travail PR #187 : `feature/v324-affinity-matrix-input-guard`, tête avant cette livraison `ece18bb63a179cc59c5daedb9dc2c16219b462cb`. PR #187 reste ouverte, en brouillon, non fusionnée ; base `feature/v302-readiness-chrono-audit`.
+- Audit des runs déclenchés sur la tête précédente : V322 run 52854105337 **success** sur le commit code `cb97c5a32877f06225ad9ca377a4c4ad372c585c`. En revanche, V86 run 52854225376 échouait avant les tests car son manifeste appelait deux anciens fichiers V91 supprimés. V295/V296 run 52854225388 échouait dans deux assertions V261 encore écrites selon l'ancien contrat secondes/mètre.
+- Correction ciblée de `V261/test_live_race_session_v261.py` : les tests live vérifient désormais `circuit_affinity_delta_s_per_lap`, le rapport `three_equal_lap_thirds` et la restitution des trois contributions. Suppression des assertions obsolètes sur `applied_once_as_distance_rate`, longueur de tour et secondes par mètre. Les tests de chronométrie pilote vérifient également le champ par tour.
+- Correction de `.github/workflows/v86-dependency-regression.yml` : remplacement des deux chemins de tests V91 supprimés par la suite active `V91/test_circuit_affinity_thirds_v91.py`. La suite V316 reste incluse.
+- Commits confirmés : `0c9318fd975bca0a468fcb9b4a332a11a04a0ea8` (tests V261), puis `cdc751308eb391bfce3d198a692132da69c5344a` (workflow V86).
+- Limite : les tests locaux ne peuvent pas être exécutés faute de worktree Python local dans cette session. Les workflows GitHub Actions déclenchés par ces deux commits doivent encore confirmer les corrections. Aucun résultat de test post-correctif n'est revendiqué.
+- Prochaine action : vérifier les exécutions V86 et V295/V296 sur la nouvelle tête ; corriger uniquement les éventuelles régressions réellement démontrées par leurs logs. Ne pas modifier les 324 associations, le barème, les règles Q1/Q2 ni introduire Q3.
+- Aucun merge, déploiement, paiement, activation de facturation ou ajout de moyen de paiement.
+
+
+## Exécution V328 — confirmation CI des corrections V327 — 31 décembre 2026, 00h58 Europe/Paris
+
+- Vérification GitHub Actions sur les commits de correction publiés : V86 run 52857525422 (**success**) et V295/V296 run 52857525519 (**success**) sur le commit `cdc751308eb391bfce3d198a692132da69c5344a`. Les autres workflows associés à ce commit retournés par GitHub sont également terminés avec conclusion success : V322, V225, V227, V125, V126, V127 et V294, ainsi que V211.
+- Contrôle comparatif : le commit de tests antérieur `0c9318fd975bca0a468fcb9b4a332a11a04a0ea8` avait V86 en échec (run 52857516646) ; le correctif de workflow publié ensuite est bien couvert par le V86 vert 52857525422. V295/V296 est vert sur ce même commit de correction.
+- La PR #187 demeure ouverte en brouillon et non fusionnée. Aucune fusion vers main ni retargeting de la pile. La tête de main observée dans le suivi est `925799f8b631d02aad2c64978b6ee7054daabe3b`; le connecteur ne fournit pas ici un état de worktree local.
+- Aucun nouveau défaut moteur n'est démontré par ces résultats. Aucun changement de règle, de matrice d'affinité, de coefficients ou de données historiques n'est justifié dans cette exécution ; ne pas créer un changement artificiel. Prochaine priorité : contrôler la cohérence de la pile de PR et traiter les blocages réels du readiness V118 / contrat V117 uniquement avec des sources approuvées. Q1 et Q2 seulement, jamais Q3.
+- Aucune exécution locale Python revendiquée. Aucun déploiement, paiement, activation de facturation ou moyen de paiement ajouté.
+
+
+## Exécution V329 — garde-fous du contrat de distances V272 — 31 décembre 2026, 02h05 Europe/Paris
+
+- Reprise depuis les fichiers de continuité et le tableau horaire sur la branche V324 ; PR #187 vérifiée ouverte en brouillon, tête `d7f42601b4e947da22515868fde75446ba4f7bce`. Les workflows associés à cette tête sont tous terminés avec succès, dont V86 run 52857567627 et V295/V296 run 52857567573. La référence `main` reste distincte de cette pile ; aucun worktree local n'est exposé par le connecteur.
+- Audit V118/V272 : le readiness récupérait les 18 distances par nom de GP, mais ne contrôlait pas explicitement le nom retourné, les bornes complètes, la finitude des distances ni la provenance HTTPS au niveau de son propre contrat. V272 est déjà strict, mais V118 dépend maintenant d'un garde-fou local explicite contre une dérive d'adaptateur ou une source substituée.
+- Livraison additive V329 sur la branche `feature/v329-v118-race-distance-contract-guard`, PR #188 empilée sur V324 : validation de l'ordre exact des 18 GP, nombre de tours 3..200, longueur et distance finies/positives, rejet des booléens et URL HTTPS obligatoire. Tests négatifs ajoutés pour ordre inversé, NaN, booléen, URL HTTP et tours booléens.
+- Commits : code `e22a0fab78b302c7cad503a7462107af13fd4b35`, tests `5137fbf59f14179f2e9760b91b20c305cb25416b`. Comparaison GitHub : 2 commits en avance, 0 en retard par rapport à V324 ; deux fichiers modifiés, 41 ajouts et 2 suppressions.
+- CI V329 : aucun run PR retourné au premier contrôle après ouverture ; aucun test local Python exécuté, faute de worktree d'exécution. La validation reste en attente de GitHub Actions. Aucun résultat de test n'est revendiqué.
+- Aucun nombre de tours, distance, longueur, chrono, coefficient, règle de pneus, matrice d'affinités, association pilote-circuit, ni règle Q1/Q2 n'a été changé. Aucun Q3. Aucun merge, déploiement, paiement ou activation de facturation.
+
+
+### V329 — déclenchement CI constaté — 31 décembre 2026, 02h08 Europe/Paris
+
+- Après l'ouverture de la PR #188 et la publication des relevés, GitHub Actions a créé les runs push V86 #52875887189 et V295/V296 #52875886930 sur le commit de code V329 ; les deux sont encore `in_progress`. Le job V86 a terminé checkout, setup Python et restauration runtime ; l'installation des dépendances est en cours. V295/V296 a terminé l'installation, la génération du rapport V300 et son upload est en cours.
+- Les runs PR #52875930738 (V295/V296) et #52875930739 (V294) sont également en file d'attente. Aucun succès final n'est revendiqué à ce stade. Le test V118 est inclus dans la commande de régression V86.
+- La tête de branche est maintenant le commit documentaire `ef1727ef725a332aa7d262dd68f967294be130ae`; les runs push ciblent le commit de code `5137fbf59f14179f2e9760b91b20c305cb25416b`. La PR #188 reste brouillon, ouverte et non fusionnée.
+
+
+## Exécution V333 — validation du port des URL de provenance V272 — 31 décembre 2026, 06h59 Europe/Paris
+
+- Contrôle initial : dépôt arnorafter/jeu-f1, branche de référence main à 925799f8b631d02aad2c64978b6ee7054daabe3b ; PR #188 ouverte en brouillon, branche feature/v329-v118-race-distance-contract-guard à f0f76b91e205bffd022a68e69b3f80838f978aa5, base V324 à d7f42601b4e947da22515868fde75446ba4f7bce. PR #187 reste ouverte en brouillon, tête V324. Worktree local non exposé par le connecteur.
+- CI vérifiée sur f0f76b91 : V86 run 52905700599 success, V295/V296 run 52905700634 success et V294 run 52905700630 success. Étapes de tests intégrés et tests pluie toutes terminées avec succès. Ces runs valident le HEAD antérieur, pas le correctif V333.
+- Défaut limite constaté dans V118 : urlsplit().hostname accepte une URL dont le port est syntaxiquement invalide (ex. :bad) ou hors plage (99999), car le champ .port n'était jamais lu.
+- Correctif ciblé publié dans V118/f1_new_game_readiness_v118.py : lecture contrôlée de parsed_source_url.port ; un ValueError entraîne le rejet fail-closed. Tests négatifs ajoutés dans V118/test_f1_new_game_readiness_v118.py pour :bad et 99999.
+- Commits confirmés : code 72b0e710bcb925fb1c021f95351357ec57fcea4f ; tests d5b1b53558c578b996220079dd56ae51137ad2e1. Les workflows de confirmation doivent encore s'exécuter sur ces nouveaux commits ; aucun test local n'a été exécuté faute de worktree.
+- Aucun référentiel V272, nombre de tours, longueur, distance, chrono, coefficient, réglage, stratégie, matrice d'affinités ou règle sportive modifié. Q1/Q2 uniquement ; aucun Q3. Aucun merge, déploiement, paiement, activation de facturation ou moyen de paiement ajouté.
+- Prochaine action : vérifier les workflows V86/V295/V296/V294 sur la tête V333 et examiner leurs logs avant toute nouvelle modification.

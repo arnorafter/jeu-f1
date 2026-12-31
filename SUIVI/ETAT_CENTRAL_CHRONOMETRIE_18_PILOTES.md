@@ -316,3 +316,100 @@ Conclusion : le moteur historique exact n'est pas récupérable dans les branche
 - Le lissage V174 seul ne résout pas les zéros sortie V178 Canada/Japon. Les fenêtres 250/120 m et l'affectation exacte restent à intégrer/valider.
 - Rapport : `V186/V186_V174_MEDIAN5_ACCELERATION_PROBE_13.md`; script : `V186/v174_median5_acceleration_probe_v186.py`.
 - Aucun seuil/coefficient/score pilote modifié ; aucune caractéristique Qualifications commencée.
+
+
+## Addendum V275 — raccordement des chronos neutres aux plans de course (28 décembre 2026)
+
+- Sur la branche de travail PR #165 `fix/v119-auto-bind-player-setups`, V275 lit les 18 chronos neutres V132 et V117 les affecte par circuit aux 18 voitures de chaque manche. Cette intégration n'est pas encore dans `main` : PR #165 reste ouverte et en brouillon.
+- V92 demeure la seule couche appliquant le potentiel moteur/châssis V120, une fois après le chrono neutre. V261 applique également V92 avant le moteur V101 en course interactive.
+- Les ancres sont 16 références qualification 2024, Hockenheim Q2 2018 et Nürburgring Q2 2020. Les deux GP allemands sont au même niveau d'intégration fonctionnelle, mais leurs années historiques sont conservées. Aucune Q3 n'est utilisée.
+- Limite inchangée : les vitesses de ventilation par catégorie V132 sont provisoires et la calibration physique des temps de portions reste à valider. Le chrono total est ancré ; la répartition des temps de portions ne doit pas être présentée comme une mesure télémétrique.
+- Le chrono neutre de circuit n'est pas un chrono individuel pilote. Le chantier des six caractéristiques directes au chrono (FP, FM, VR, VL, AP, AM) et de la formule V4 reste soumis à la collecte traçable des données manquantes ; aucun coefficient note→secondes n'est ajouté.
+- Le manifeste V264 passe à 90 occurrences non résolues sur cette branche. Le rythme individuel reste explicitement non prêt dans V118.
+
+
+## Addendum V283 — séparation expérimentale du trafic et de la réponse pilote (28 décembre 2026)
+
+- V283 prolonge V153/V154 avec 18 simulations distinctes, une par pilote officiel, la cible en tête et les 17 voitures témoins décalées de +10 s par tour. Les paramètres de course sont identiques et la graine est fixe.
+- Le résultat V283 conserve les chronos tour par tour, décisions de conduite, usure pneus, delta physique et santé moteur, puis compare le temps isolé au temps V153 en grille complète.
+- La différence isolé/grille mesure une sensibilité aux interactions de course. Elle ne constitue pas un effet causal individuel ni une conversion note→secondes. Les physiques V40/V41 restent exploratoires.
+- CI V86 run 52292088865 : 549 tests réussis, 1 ignoré, 17 sous-tests réussis ; audit V198 réussi.
+- Aucun volume V178, note FP/FM/AP/AM ou coefficient V4 n'est modifié/promu. La catégorie rythme individuel reste manquante ; toute calibration reste bloquée jusqu'à des notes sourcées et une reproduction télémétrique conforme.
+
+
+## V303 — audit de traçabilité des six caractéristiques pilote — 28 décembre 2026
+
+- Le contrat V171 et le roster V114/V116 ont été rapprochés sur les 18 identités du jeu.
+- Les 12 attributs généraux V51/V116 ne sont pas substituables aux six caractéristiques directes au chrono FP/FM/VR/VL/AP/AM.
+- Le contrat source V171 indique explicitement que les six notes directes ne sont ni présentes dans le fichier roster actuel ni jointes aux 18 pilotes du jeu. Les pilotes de télémétrie 2024 sont des instruments de mesure, pas les pilotes du jeu ; aucun rapprochement ou transfert de notes n'est autorisé.
+- La couverture documentaire reste 13 circuits avec télémétrie continue, 3 avec données agrégées uniquement et 2 sans télémétrie. Cela ne permet pas de fabriquer les six scores manquants.
+- Les expériences V150/V152/V153/V154/V283 restent exploratoires et ne produisent pas de coefficient causal note→secondes.
+- V303 ajoute un audit automatique et un diagnostic de préparation fail-closed : driver_pace est explicitement manquant ; aucune formule n'est calculée ; Qualifications reste hors périmètre.
+- Aucun score FP/FM/AP/VR/VL/AM, coefficient V4 ou règle sportive n'est modifié. Les notes générales restent intactes.
+- Les tests V303 sont intégrés aux workflows ciblé V295/V296 et général V86. Résultats CI à attendre sur le HEAD courant avant de considérer la livraison validée.
+
+
+### V303-B — examen du classeur V4 dans la Library — 28 décembre 2026
+
+- Le classeur `Bloc1_socle_chronometrique_pilotes_V4.xlsx` a été retrouvé dans la Library et inspecté. Sa feuille d'introduction le désigne explicitement comme travail de calibration non validé.
+- Il reprend 17 profils et laisse Damon Hill sans notes. Son essai chronométrique utilise trois attributs généraux (virages rapides, virages lents, pilotage sec) et des coefficients testés de 0,0001 à 0,0030 s/point/tour ; aucun coefficient n'est approuvé.
+- Il ne remplace donc pas la source manquante des six caractéristiques directes FP/FM/VR/VL/AP/AM pour les 18 pilotes. Aucune valeur ni aucun coefficient n'en est importé.
+- V303 enregistre cette provenance et teste explicitement l'interdiction de promouvoir le classeur V4 en source approuvée.
+
+
+### V303-C — contrôle du roster V19 — 28 décembre 2026
+
+- Le CSV roster actuel et le classeur de référence V19 retrouvés dans la Library contiennent 18 pilotes, 12 attributs par pilote et un total de 900 points par pilote.
+- Les classements contextuels V19 sont explicitement exploratoires. Ils ne constituent pas les six caractéristiques directes au chrono FP/FM/VR/VL/AP/AM du contrat V171.
+- Les profils généraux restent utilisés pour leur périmètre prévu, sans dériver les six notes directes ni importer de coefficient note→secondes.
+- V303 vérifie désormais la source du roster général et interdit explicitement la promotion des classements contextuels en scores directs.
+
+
+## V304 — récupération des notes directes et sélection V2 (28/12/2026)
+
+Le relevé historique des notes du 21/12/2026 a été récupéré : les 18 pilotes officiels ont chacun les six caractéristiques directes FP/FM/VR/VL/AP/AM et la note R (Réflexes). Chaque ligne totalise 525 points. Le total des 18 pilotes est de 9 450 points. Les identités sont contrôlées contre le roster officiel V114/V171.
+
+L'utilisateur a explicitement choisi V2 comme base de travail. Coefficients en secondes par point et par événement : FP 0,001125 ; FM 0,000954 ; VR 0,000050 ; VL 0,002721 ; AP 0,002414 ; AM 0,001736 ; somme 0,009. Note neutre 75 ; delta négatif = gain, positif = perte. R est exclu du calcul chrono.
+
+Le module V304 conserve les notes, les coefficients, les contributions détaillées par trait et un calcul isolé testé. Le statut V2 demeure « base de travail sélectionnée », pas « calibration finale gelée ». Aucun branchement dans le moteur de course n'est encore effectué : la prochaine livraison doit mesurer la distribution des écarts sur 18 pilotes × 18 circuits et contrôler l'équilibre de saison avant raccordement contrôlé. V120 moteur/châssis reste séparé.
+
+V303 reste l'audit historique de la situation avant récupération. V304 le supersède sur l'état des notes et coefficients ; il ne rend pas les pilotes 2024 substituables et ne modifie pas les règles sportives ni les caractéristiques de qualification.
+
+
+## V305 — audit de couverture des expositions V2
+
+V305 confronte le calendrier officiel de 18 GP aux lignes d'exposition du diagnostic V174. La couverture est de 11/18 ; Mexique, Brésil, Australie, Hockenheim, Nürburgring, Zandvoort et Chine ne disposent pas de ligne V174. Aucune interpolation n'est permise. Les données V174 proviennent des pilotes de télémétrie 2024, uniquement comme instruments de mesure.
+
+La couverture médiane V174 est 84,59 %. Bahreïn est météo non vérifiée et Spa mixte/non filtrable. Le détecteur AP ne capture que 13,5 événements pour 75,25 opportunités de sortie de virage lent sur les 11 circuits (≈17,9 %). V178 valide la qualité sur sept circuits / 42 tours mais conserve les définitions d'accélération comme candidates et la normalisation comme diagnostic.
+
+Conséquence : V2 demeure la base de coefficients sélectionnée, mais la matrice historique 18 × 18 et son spread annoncé de 0,199 s/GP ne sont pas encore reproductibles à partir des sources présentes. V305 audite les preuves sans calculer de secondes, sans imputer les circuits manquants et sans modifier V2. Le prochain chantier doit résoudre les sept expositions absentes, stabiliser AP et retrouver la conversion historique entre exposition et secondes avant le raccordement au moteur.
+
+
+## V306 — couverture géométrique 18 GP récupérée, exposition télémétrique toujours partielle
+
+Le classeur source `Calcul_geometrie_portions_18_circuits_v1.xlsx` a été retrouvé dans la Library. SHA-256 vérifié : `91e1d41b22943d239a314f926a954841c601616e7dce7cc2e75670fe4d0d969e`, identique au hash de géométrie V178. V306 archive 18 lignes de circuit et 1 455 portions ; écart absolu maximal de longueur 0,393 %.
+
+Cette source complète la géométrie, pas la télémétrie. Les zones freinage/traction sont des estimations structurelles, sans vitesse, freinage ou accélération mesurés ; elles ne sont pas converties en événements FP/FM/VR/VL/AP/AM. V174 reste 11/18 avec les mêmes sept circuits absents. Aucune valeur n'est imputée et aucune seconde n'est calculée.
+
+Le workflow V86 inclut le test V306 ; run `52391573209` queued au relevé. V2 demeure la base sélectionnée, sans intégration au moteur ni validation finale du benchmark 0,199 s/GP.
+
+
+## V307 — raisons primaires des sept expositions absentes
+
+Le JSON V178 est désormais lu comme source primaire. Les sept absences V174 sont qualifiées : 4 GP sans car_data de qualifications (Mexique, Chine, Zandvoort, Australie), 1 GP avec données de sprint seulement (Brésil), 2 GP sans flux GPS/car_data continu de qualifications (Hockenheim, Nürburgring). V178 valide 7 autres GP sur 42 tours, déjà compris dans V174 : aucune couverture supplémentaire. Les exclusions d'alignement V178 sur Abu Dhabi, Imola et Espagne/Barcelone ne signifient pas que ces GP sont absents de V174 ; le dossier Austin identifie Miami.
+
+V307 automatise ce crosswalk et vérifie les motifs contre le fichier V178 réel. V306 corrigé : écart de longueur signé accepté, mesures physiques négatives et valeurs non finies refusées. La première CI V306 a eu 595 succès et 2 échecs dus à ce validateur ; V86 run 52395841317 (correction) encore en cours au relevé, V86 run 52396007683 (V307) queued. Pas de validation finale du benchmark V2 0,199 s/GP.
+
+
+## V308–V311 — couverture complète des expositions et matrice pilote-GP
+
+V308/V309 récupèrent les sept expositions qui manquaient au périmètre initial V174 : Hockenheim 2019 (38 tours, 19 pilotes), Nürburgring 2020 (40, 20), Mexique (40, 20), Brésil (34 tours secs, 19 ; 197 tours humides exclus), Australie (38, 19), Zandvoort (38, 19) et Chine (40, 20). V310 rassemble les 18 circuits × 6 caractéristiques à partir de V174 (11), V309 (5) et V308 (2). Régression V86 du commit V310 : run 52399043243, 616 tests réussis, 1 ignoré, 51 sous-tests réussis.
+
+V311 construit les 324 lignes pilote × GP avec les notes V304 et les événements par tour V310. La formule candidate est delta = (75 − note) × coefficient V2 × événements par tour. Événements appliqués à 100 %, sans affinité pilote-circuit, sans compensation ; gain négatif/perte positive ; somme directe des 18 GP par pilote. L'objectif utilisateur est l'écart entre le cumul du meilleur et celui du pire pilote ; pas de moyenne, pas de dispersion par circuit et pas de contrainte de somme des coefficients.
+
+Base V2 diagnostique : Jenson Button −4,322210 s ; Kimi Antonelli +3,330188 s ; spread cumulé 7,652398 s. Le benchmark historique 0,199 s/GP n'est pas reproduit. Le classeur Optimisation_coefficients_v2_18_pilotes_18_circuits.xlsx n'a pas été retrouvé dans la Library ou le dépôt ; l'historique indique une optimisation des moyennes saisonnières avec somme de coefficients 0,009, méthode rejetée par la consigne utilisateur ultérieure. Les coefficients V2 sont conservés comme base de travail uniquement, non comme résultat final certifié. Aucune intégration production.
+
+
+### Correction de statut V311 — CI confirmée le 28 décembre 2026
+
+V86 run 52400285428 sur le commit 99db397960a0f3dfbbb70631a7faa001ae96b3a4 : succès, 621 passed, 1 skipped, 51 subtests passed. V311 ne vérifie plus une somme cible des coefficients ; il exige seulement les six traits. Les coefficients V2 courants ne sont pas modifiés. Tête documentaire actuelle : af46bec354de7f8f692881a27e5938043a03dc16. PR #183 ouverte en brouillon, non fusionnée.

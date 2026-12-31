@@ -9,7 +9,7 @@
 header{padding:18px clamp(14px,4vw,36px);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .brand{display:flex;gap:12px;align-items:center}.mark{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#e10600,#710000);display:grid;place-items:center;font-weight:900}.eyebrow{font-size:11px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}h1{font-size:20px;margin:2px 0}main{max-width:1450px;margin:auto;padding:20px clamp(12px,3vw,34px) 40px}
 button,input,select{font:inherit;color:inherit}button,.file{border:1px solid var(--line);background:var(--panel2);padding:10px 13px;border-radius:10px;cursor:pointer}button.primary,.file{background:var(--red);border-color:var(--red);font-weight:750}.file input{max-width:220px}
-.setup{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px}.setupgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:end}.field{display:grid;gap:6px}.field label{font-size:12px;color:var(--muted)}select{background:#0d141e;border:1px solid var(--line);border-radius:9px;padding:10px;width:100%}.hint{color:var(--muted);font-size:12px;margin:12px 0 0}
+.setup{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px}.setupgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;align-items:end}.field{display:grid;gap:6px}.field label{font-size:12px;color:var(--muted)}select{background:#0d141e;border:1px solid var(--line);border-radius:9px;padding:10px;width:100%}.hint{color:var(--muted);font-size:12px;margin:12px 0 0}
 .grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(290px,.8fr);gap:14px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;overflow:hidden;min-width:0}.head{padding:14px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px}.head h2,.head h3{margin:0;font-size:16px}.body{padding:15px 16px}.metrics{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin-bottom:14px}.metric{background:var(--panel2);padding:12px;border-radius:11px}.metric small{display:block;color:var(--muted);font-size:11px}.metric strong{display:block;font-size:23px;margin-top:3px;font-variant-numeric:tabular-nums}
 .tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);font-size:13px}th{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}tr:last-child td{border-bottom:0}.me{background:#25354a}.pos{color:var(--muted);width:35px}.gap{text-align:right;font-variant-numeric:tabular-nums}
 .flash{background:#332a14;border:1px solid #80651f;padding:14px;border-radius:12px;margin-bottom:12px}.flash strong{display:block;color:var(--yellow);font-size:12px;text-transform:uppercase}.flash p{margin:5px 0 0}.quiet{color:var(--muted);font-size:13px}
@@ -25,9 +25,10 @@ button,input,select{font:inherit;color:inherit}button,.file{border:1px solid var
   <div class="field"><label>Importer le fichier de configuration JSON complet</label><input id="payloadFile" type="file" accept=".json,application/json"></div>
   <div class="field"><label>Grand Prix</label><select id="gp" disabled><option>Importe d'abord ta configuration</option></select></div>
   <div class="field"><label>Ton pilote</label><select id="driver" disabled><option>Importe d'abord ta configuration</option></select></div>
+  <div class="field"><label for="rainIntensity">Intensité pluie V40 (0 à 1, facultative)</label><input id="rainIntensity" type="number" min="0" max="1" step="0.05" placeholder="Non renseignée" style="background:#0d141e;border:1px solid var(--line);border-radius:9px;padding:10px;width:100%"></div>
   <button class="primary" id="start" disabled>Lancer le Grand Prix</button>
  </div>
- <p class="hint">Le fichier doit contenir les données de course V117 complètes : 18 pilotes, 18 GP et paramètres de course explicites. Attention : le formulaire actuel « Nouvelle partie » ne génère pas encore ce fichier complet ; son raccordement est une étape de développement restante. Aucune valeur manquante n'est inventée. Une seule course peut être active sur le serveur à la fois.</p>
+ <p class="hint">Le fichier doit contenir les données de course V117 complètes : 18 pilotes, 18 GP et paramètres de course explicites. L'intensité est une valeur physique explicite (0 à 1), jamais déduite de l'humidité de piste. Si elle reste vide, la météo est affichée mais la physique pluie reste désactivée. Le formulaire « Nouvelle partie » ne génère pas encore ce fichier complet ; son raccordement reste à terminer. Une seule course peut être active sur le serveur à la fois.</p>
 </section>
 <section id="race" class="hidden">
  <div id="flash" class="flash hidden"><strong id="flashType">Événement</strong><p id="flashMessage"></p></div>
@@ -38,6 +39,18 @@ button,input,select{font:inherit;color:inherit}button,.file{border:1px solid var
   <div class="metric"><small>Écart au leader</small><strong id="gap">—</strong></div>
   <div class="metric"><small>Température pneu</small><strong id="tyreTemp">—</strong></div>
  </div>
+ <section class="panel" style="margin-bottom:14px">
+  <div class="head"><h2>Météo de course</h2><span class="quiet" id="weatherPhysicsNotice">Météo générée V292 · physique pluie non activée</span></div>
+  <div class="metrics">
+   <div class="metric"><small>Conditions</small><strong id="weatherCondition">—</strong></div>
+   <div class="metric"><small>Précipitations</small><strong id="weatherRain">—</strong></div>
+   <div class="metric"><small>Piste</small><strong id="weatherTrack">—</strong></div>
+   <div class="metric"><small>Air</small><strong id="weatherAir">—</strong></div>
+   <div class="metric"><small>Humidité</small><strong id="weatherHumidity">—</strong></div>
+   <div class="metric"><small>Vent</small><strong id="weatherWind">—</strong></div>
+  </div>
+  <p class="hint" style="padding:0 16px 12px">Conditions procédurales déterministes, calculées pour ce Grand Prix. L'état de piste affiché n'active pas les pneus pluie : la course reste en modèle slick uniquement tant que le raccord physique V101/V294 n'est pas validé.</p>
+ </section>
  <div class="grid">
   <section class="panel"><div class="head"><h2>Classement de la course</h2><span class="quiet" id="updated">En attente des premières données</span></div><div class="body tablewrap"><table><thead><tr><th>Pos.</th><th>Pilote</th><th>Écurie</th><th>Écart</th><th>Dernier tour</th><th>Pneu</th><th>Usure restante</th></tr></thead><tbody id="rows"><tr><td colspan="7" class="quiet">La course va démarrer…</td></tr></tbody></table></div></section>
   <aside style="display:grid;gap:14px;align-content:start">
@@ -83,7 +96,16 @@ $("start").addEventListener("click",async()=>{
  if(!payload)return;
  $("start").disabled=true;$("message").textContent="Préparation et validation du Grand Prix…";
  try{
-  const result=await api("/api/race/session",{payload,gp:$("gp").value,player_driver:$("driver").value});
+  const launchPayload={...payload};
+  const rawIntensity=$("rainIntensity").value.trim();
+  if(rawIntensity!==""){
+   const intensity=Number(rawIntensity);
+   if(!Number.isFinite(intensity)||intensity<0||intensity>1)throw Error("L'intensité de pluie doit être comprise entre 0 et 1.");
+   launchPayload.live_rain_intensity=intensity;
+  }else{
+   delete launchPayload.live_rain_intensity;
+  }
+  const result=await api("/api/race/session",{payload:launchPayload,gp:$("gp").value,player_driver:$("driver").value});
   sessionId=result.session_id;$("setup").classList.add("hidden");$("race").classList.remove("hidden");$("gpName").textContent=result.gp;
   $("status").textContent="Course en préparation";await refresh();timer=setInterval(refresh,700);
  }catch(err){$("message").textContent=err.message;$("start").disabled=false;}
@@ -96,6 +118,14 @@ async function refresh(){
   $("lap").textContent=(p.lap??0)+" / "+s.race_laps;
   $("gpName").textContent=s.gp;
   if(p.player){$("position").textContent="P"+p.player.position;$("gap").textContent=p.player.gap_to_leader_s===0?"Leader":"+"+Number(p.player.gap_to_leader_s).toFixed(3)+" s";}
+  const weather=p.weather||{};
+  $("weatherCondition").textContent=weather.condition||"—";
+  $("weatherRain").textContent=weather.rainfall==="RAIN"?"Pluie":"Aucune";
+  $("weatherTrack").textContent=weather.track_temp_c==null?"—":Number(weather.track_temp_c).toFixed(1)+" °C · "+(weather.track_wetness??"—")+" %";
+  $("weatherAir").textContent=weather.air_temp_c==null?"—":Number(weather.air_temp_c).toFixed(1)+" °C";
+  $("weatherHumidity").textContent=weather.humidity_pct==null?"—":Number(weather.humidity_pct).toFixed(1)+" %";
+  $("weatherWind").textContent=weather.wind_kph==null?"—":Number(weather.wind_kph).toFixed(1)+" km/h";
+  $("weatherPhysicsNotice").textContent=weather.physics_applied?"Physique météo appliquée":"Météo V292 · physique pluie non activée";
   const tyreTemp=p.player_physics?.tyre_temperature_after_c;$("tyreTemp").textContent=tyreTemp==null?"—":Number(tyreTemp).toFixed(1)+" °C";
   $("rows").innerHTML=rows.length?rows.map(r=>'<tr class="'+(r.car_id===p.player?.car_id?'me':'')+'"><td class="pos">'+safe(r.position)+'</td><td><strong>'+safe(r.driver)+'</strong></td><td>'+safe(r.team)+'</td><td class="gap">'+(r.position===1?'Leader':'+'+Number(r.gap_to_leader_s).toFixed(3)+' s')+'</td><td>'+Number(r.last_lap_s).toFixed(3)+' s</td><td>'+safe(r.compound)+'</td><td>'+Number(r.rubber_remaining_percent).toFixed(1)+' %</td></tr>').join(""):'<tr><td colspan="7" class="quiet">La première boucle démarre…</td></tr>';
   $("updated").textContent=p.waiting_for_player?"Fenêtre de commande ouverte":"Actualisation automatique";$("resumeRace").disabled=!p.waiting_for_player||s.status!=="running";

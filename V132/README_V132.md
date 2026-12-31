@@ -18,7 +18,12 @@ V132 ajoute l'import du classeur source `Geometrie_portions_F1_v2_audit_et_segme
 - Les catégories géométriques utilisent des seuils de rayon provisoires et ne sont pas des vitesses mesurées.
 
 ## Couverture
-16 circuits disposent d'une ancre qualification 2024. Hockenheim et Nürburgring sont chargés géométriquement, mais n'ont pas de chrono de qualification 2024 dans le référentiel : aucune ancre n'est fabriquée.
+Les 18 circuits disposent d'une ancre : 16 références de qualification 2024, Hockenheim Q2 2018 et Nürburgring Q2 2020. Les deux circuits allemands sont inclus dans la matrice des 18 chronos sans être présentés comme des résultats 2024.
 
 ## Tests
 `python -m pytest -q V132/test_f1_detailed_portion_chrono_v132.py`
+
+
+## Addendum calendrier allemand — 28 décembre 2026
+
+La version de code actuelle V132 appelle V130, dont le référentiel contient désormais les 18 ancres : les 16 circuits avec références 2024, Hockenheim (Q2 2018) et Nürburgring (Q2 2020). Les deux circuits allemands sont inclus dans la matrice des 18 chronos ; leurs années historiques et leur statut distinct des références 2024 sont conservés. Les vitesses de ventilation restent provisoires et aucune Q3 n'est utilisée.

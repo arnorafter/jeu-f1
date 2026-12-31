@@ -20,3 +20,8 @@ Cette version permet une décision externe à chaque frontière de tour. Elle ne
 `python -m pytest -q V101/test_f1_event_driven_race_engine_v101.py`
 
 Le test couvre : intervention au cours de la boucle, accès au snapshot du tour précédent, cohérence du registre physique pour 18 voitures, équivalence V91 en mode statique et rejet d'un retour non booléen.
+
+
+## Affinités pilote/circuit — règle unique
+
+V101 consomme directement le gain/malus par tour transmis par V316 et V91. Ce gain est réparti en trois tiers identiques, sans mesure de distance ni conversion. Un gain positif est retranché au temps de tour ; un malus négatif l'augmente. Les tours de formation sont exclus.

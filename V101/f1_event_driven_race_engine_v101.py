@@ -26,6 +26,7 @@ from f1_engine_reliability_v41 import (
     EngineState, EngineLapConditions, EngineWearConfig,
 )
 from f1_integrated_physics_v41 import simulate_integrated_lap
+from V91.f1_integrated_race_engine_v91 import calculate_circuit_affinity_third_gains_v91
 
 SLICK_COMPOUNDS = ("Soft", "Medium", "Hard")
 ENGINE_MODES = ("Economy", "Normal", "Performance")
@@ -393,7 +394,14 @@ def simulate_event_driven_race_v101(
             rng = Random(f"{config.seed}:{car.car_id}:{lap}")
             noise = rng.uniform(-car.pace_variation_s, car.pace_variation_s)
             setup_penalty = 0.0 if getattr(config, "formation_lap", False) else (car.setup_penalty_seconds_per_lap or 0.0)
-            st.last_lap_s = max(1.0, car.base_lap_time_s + phys.total_physics_delta_s + noise + setup_penalty)
+            affinity_third_gains = calculate_circuit_affinity_third_gains_v91(
+                float(getattr(car, "circuit_affinity_delta_s_per_lap", 0.0)),
+                formation_lap=getattr(config, "formation_lap", False),
+            )
+            # The three equal thirds sum to the lap gain; positive gain saves time.
+            # Tyre, fuel and engine physics remain a single integrated lap call.
+            affinity_lap_gain = sum(affinity_third_gains)
+            st.last_lap_s = max(1.0, car.base_lap_time_s + phys.total_physics_delta_s + noise + setup_penalty - affinity_lap_gain)
             st.elapsed_s += st.last_lap_s
             st.lap_completion_times.append(st.elapsed_s)
             st.last_mode = decision.driving_mode

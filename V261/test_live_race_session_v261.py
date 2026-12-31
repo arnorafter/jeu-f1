@@ -1,7 +1,14 @@
 import time
 import unittest
+from types import SimpleNamespace
+from unittest.mock import patch
 
 from V116.f1_simplified_engine_inputs_v116 import load_driver_profiles_v116
+from V311.pilot_circuit_chrono_matrix_v311 import build_pilot_circuit_matrix_v311
+from V316.pilot_circuit_affinity_v316 import BARÈME, load_affinity_matrix_v316
+from V120.f1_car_potential_generator_v120 import calculate_team_gp_car_potential_v120
+from V132.f1_detailed_portion_chrono_v132 import calculate_detailed_circuit_base_chrono_v132
+from V92.f1_vehicle_potential_v92 import prepare_grid_v92
 from V117.fixtures_v117 import synthetic_complete_input
 from V261 import live_race_session_v261 as live_session
 from V261.live_race_session_v261 import (
@@ -41,6 +48,127 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
         self.assertEqual(state["snapshot"]["lap"], state["race_laps"])
         self.assertFalse(state["snapshot"]["future_information_used"])
         self.assertFalse(state["snapshot"]["hidden_optima_accessed"])
+
+    def test_validated_qualifying_order_is_passed_to_real_live_engine_unchanged(self):
+        payload = synthetic_complete_input()
+        driver = load_driver_profiles_v116()[0].driver
+        from V117.f1_season_plan_builder_v117 import build_season_plans_v117
+        plans = build_season_plans_v117(dict(payload))
+        abu_dhabi_plan = next(plan for plan in plans if plan.gp == "Abu Dhabi")
+        prepared = prepare_grid_v92(abu_dhabi_plan.cars, "Abu Dhabi")
+        expected = tuple(car.car_id for car in reversed(prepared.cars))
+        payload["qualifying_order_car_ids"] = list(expected)
+        captured = []
+
+        def capture_engine(cars, config, *, lap_control_source=None):
+            captured.append(tuple(car.car_id for car in cars))
+            return SimpleNamespace(final_standings=[])
+
+        with patch("V261.live_race_session_v261.simulate_event_driven_race_v101",
+                   side_effect=capture_engine):
+            started = start_live_race_v261(
+                payload, "Abu Dhabi", driver, tick_seconds=0.1
+            )
+            state = self.wait_for_finish(started["session_id"])
+        self.assertEqual(captured, [expected])
+        self.assertTrue(started["starting_grid"]["applied"])
+        self.assertEqual(
+            [slot["car_id"] for slot in started["starting_grid"]["slots"]],
+            list(expected),
+        )
+        self.assertEqual(
+            [slot["position"] for slot in started["starting_grid"]["slots"]],
+            list(range(1, 19)),
+        )
+
+    def test_invalid_qualifying_order_is_rejected_before_session_creation(self):
+        payload = synthetic_complete_input()
+        payload["qualifying_order_car_ids"] = ["DUPLICATE"] * 18
+        driver = load_driver_profiles_v116()[0].driver
+        with self.assertRaises(ValueError):
+            start_live_race_v261(payload, "Abu Dhabi", driver, tick_seconds=0.1)
+
+    def test_live_race_applies_circuit_chrono_and_frozen_vehicle_gain_once(self):
+        payload = synthetic_complete_input()
+        driver = load_driver_profiles_v116()[0].driver
+        captured = []
+        def capture_grid(cars, gp):
+            prepared = prepare_grid_v92(cars, gp)
+            captured.append((gp, prepared.cars))
+            return prepared
+        with patch("V261.live_race_session_v261.prepare_grid_v92", side_effect=capture_grid):
+            started = start_live_race_v261(payload, "Hockenheim", driver, tick_seconds=0.1)
+            self.assertTrue(started["vehicle_potential_applied"])
+            self.assertEqual(started["vehicle_potential_source"], "V92/V120")
+            self.wait_for_finish(started["session_id"])
+        self.assertEqual(len(captured), 1)
+        gp, prepared_cars = captured[0]
+        self.assertEqual(gp, "Hockenheim")
+        neutral = calculate_detailed_circuit_base_chrono_v132(gp)["base_chrono_s"]
+        self.assertEqual(len(prepared_cars), 18)
+        for car in prepared_cars:
+            gain = calculate_team_gp_car_potential_v120(car.profile.team, gp)["car_gain_s_per_lap"]
+            affinity_code = load_affinity_matrix_v316()[car.profile.driver][gp]
+            self.assertAlmostEqual(car.base_lap_time_s, neutral - gain, places=9)
+
+
+    def test_circuit_affinity_is_applied_automatically_once_before_v101(self):
+        payload = synthetic_complete_input()
+        driver = load_driver_profiles_v116()[0].driver
+        received = []
+        prepared = []
+        def capture_grid(cars, gp):
+            result = prepare_grid_v92(cars, gp)
+            prepared.extend(result.cars)
+            return result
+        def capture_engine(cars, config, *, lap_control_source=None):
+            received.extend(cars)
+            return SimpleNamespace(final_standings=[])
+        with patch("V261.live_race_session_v261.prepare_grid_v92", side_effect=capture_grid), \
+             patch("V261.live_race_session_v261.simulate_event_driven_race_v101", side_effect=capture_engine):
+            started = start_live_race_v261(payload, "Mexico", driver, tick_seconds=0.1)
+            finished = self.wait_for_finish(started["session_id"])
+        matrix = load_affinity_matrix_v316()
+        report = started["circuit_affinity"]
+        self.assertTrue(report["applied"])
+        self.assertEqual(report["application"], "three_equal_lap_thirds")
+        self.assertTrue(report["per_lap_effect"])
+        self.assertNotIn("circuit_lap_length_m", report)
+        self.assertNotIn("applied_once_as_distance_rate", report)
+        self.assertEqual(len(prepared), 18)
+        self.assertEqual(len(received), 18)
+        base = {car.profile.driver: car.base_lap_time_s for car in prepared}
+        report_by_driver = {row["driver"]: row for row in report["drivers"]}
+        self.assertEqual(set(report_by_driver), set(matrix))
+        for car in received:
+            delta = BARÈME[matrix[car.profile.driver]["Mexico"]]
+            self.assertAlmostEqual(car.base_lap_time_s, base[car.profile.driver], places=12)
+            self.assertAlmostEqual(car.circuit_affinity_delta_s_per_lap, delta, places=12)
+            self.assertAlmostEqual(report_by_driver[car.profile.driver]["affinity_gain_s_per_lap"], delta, places=12)
+            self.assertAlmostEqual(report_by_driver[car.profile.driver]["gain_per_third_s"] * 3, delta, places=12)
+        self.assertEqual(report["driver_count"], 18)
+        self.assertEqual(len(report["drivers"]), 18)
+
+
+    def test_player_setup_payload_routes_live_race_through_v257_even_without_ai_toggle(self):
+        payload = synthetic_complete_input()
+        payload["player_setups_by_gp"] = {"marker": "human setup choices present"}
+        driver = load_driver_profiles_v116()[0].driver
+        from V117.f1_season_plan_builder_v117 import build_season_plans_v117
+        plans = build_season_plans_v117(dict(synthetic_complete_input()))
+        calls = []
+        def prepare_v257(received):
+            calls.append(received)
+            return plans, {"version": "V257", "all_18_drivers_have_approved_race_setup_penalty": True}
+        def capture_engine(cars, config, *, lap_control_source=None):
+            return SimpleNamespace(final_standings=[])
+        with patch("V257.opponent_ai_season_binding_v257.prepare_opponent_ai_season_v257", side_effect=prepare_v257), \
+             patch("V261.live_race_session_v261.simulate_event_driven_race_v101", side_effect=capture_engine):
+            started = start_live_race_v261(payload, "Abu Dhabi", driver, tick_seconds=0.1)
+            self.wait_for_finish(started["session_id"])
+        self.assertEqual(len(calls), 1)
+        self.assertEqual(calls[0]["player_setups_by_gp"], payload["player_setups_by_gp"])
+        self.assertTrue(started["opponent_ai"]["all_18_drivers_have_approved_race_setup_penalty"])
 
     def test_live_physics_snapshot_uses_latest_completed_lap(self):
         payload = synthetic_complete_input()
@@ -122,6 +250,166 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
         self.assertFalse(answer["forecast_invented"])
         self.assertFalse(answer["hidden_optima_accessed"])
         self.wait_for_finish(sid)
+
+    def test_live_race_publishes_current_v292_weather_without_claiming_wet_physics(self):
+        payload = synthetic_complete_input()
+        driver = load_driver_profiles_v116()[0].driver
+        started = start_live_race_v261(payload, "Abu Dhabi", driver, tick_seconds=0.5)
+        sid = started["session_id"]
+        deadline = time.time() + 5
+        state = get_live_race_v261(sid)
+        while not state["waiting_for_player"] and state["status"] == "running" and time.time() < deadline:
+            time.sleep(0.01)
+            state = get_live_race_v261(sid)
+        try:
+            self.assertTrue(state["waiting_for_player"], state["error"])
+            weather = state["snapshot"]["weather"]
+            self.assertEqual(weather["source_version"], "V292")
+            self.assertEqual(weather["gp"], "Abu Dhabi")
+            self.assertEqual(weather["lap"], state["current_lap"])
+            self.assertIn(weather["condition"], ("DRY", "TRANSITION", "INTERMEDIATE", "WET"))
+            self.assertIn(weather["rainfall"], ("RAIN", "NONE"))
+            self.assertFalse(weather["historical_observation"])
+            self.assertFalse(weather["physics_applied"])
+            self.assertFalse(state["snapshot"]["wet_race_enabled"])
+            answer = ask_race_engineer_v261(sid, "WEATHER")
+            self.assertTrue(answer["available"])
+            self.assertEqual(answer["facts"]["weather_now"]["lap"], state["current_lap"])
+            self.assertEqual(answer["facts"]["rain_observed"], weather["rainfall"])
+            self.assertFalse(answer["forecast_invented"])
+        finally:
+            self.wait_for_finish(sid)
+
+    def test_live_rain_physics_requires_explicit_intensity_and_reaches_v101(self):
+        from V292.procedural_race_weather_v292 import generate_race_weather_v292
+        payload = synthetic_complete_input()
+        payload["rounds"][0]["seed"] = 294315
+        payload["live_rain_intensity"] = 0.6
+        rainy_report = generate_race_weather_v292(
+            "Abu Dhabi", 5, 294315, rain_override=True
+        )
+        captured = []
+
+        def capture_engine(cars, config, *, lap_control_source=None):
+            config.validate(cars)
+            captured.append((tuple(cars), config))
+            if lap_control_source is not None:
+                lap_control_source(next(iter(config.rain_by_lap)), (), (), ())
+            return SimpleNamespace(final_standings=[])
+
+        with patch("V261.live_race_session_v261.prepare_live_weather_v298",
+                   return_value=rainy_report):
+            with patch("V261.live_race_session_v261.simulate_event_driven_race_v101",
+                       side_effect=capture_engine):
+                driver = load_driver_profiles_v116()[0].driver
+                started = start_live_race_v261(payload, "Abu Dhabi", driver, tick_seconds=0.1)
+                state = self.wait_for_finish(started["session_id"])
+
+        self.assertEqual(len(captured), 1)
+        cars, config = captured[0]
+        self.assertEqual(len(cars), 18)
+        self.assertTrue(started["live_rain_physics"]["physics_applied"])
+        self.assertTrue(state["snapshot"]["weather_physics_applied"])
+        self.assertTrue(state["snapshot"]["wet_race_enabled"])
+        self.assertTrue(config.rain_by_lap)
+        config.validate(cars)
+
+    def test_opt_in_driver_chronometry_reaches_the_real_engine_grid_exactly_once(self):
+        payload = synthetic_complete_input()
+        payload["driver_chronometry_enabled"] = True
+        driver = load_driver_profiles_v116()[0].driver
+        received = []
+        prepared_cars = []
+
+        def capture_grid(cars, gp):
+            prepared = prepare_grid_v92(cars, gp)
+            prepared_cars.extend(prepared.cars)
+            return prepared
+
+        def capture_engine(cars, config, *, lap_control_source=None):
+            received.extend(cars)
+            return SimpleNamespace(final_standings=[])
+
+        with patch("V261.live_race_session_v261.prepare_grid_v92", side_effect=capture_grid), \
+             patch("V261.live_race_session_v261.simulate_event_driven_race_v101",
+                   side_effect=capture_engine):
+            started = start_live_race_v261(payload, "Hockenheim", driver, tick_seconds=0.1)
+            state = self.wait_for_finish(started["session_id"])
+
+        self.assertEqual(len(received), 18)
+        self.assertTrue(started["driver_chronometry"]["applied"])
+        expected = {
+            (row["driver"], row["game_gp"]): row["gp_cumulative_delta_s"]
+            for row in build_pilot_circuit_matrix_v311()["pilot_circuit_chrono_matrix"]
+        }
+        self.assertEqual(len(prepared_cars), 18)
+        base_by_driver = {car.profile.driver: car.base_lap_time_s for car in prepared_cars}
+        for car in received:
+            delta = expected[(car.profile.driver, "Hockenheim")]
+            affinity_code = load_affinity_matrix_v316()[car.profile.driver]["Hockenheim"]
+            self.assertAlmostEqual(
+                car.base_lap_time_s, base_by_driver[car.profile.driver] + delta, places=12
+            )
+            self.assertAlmostEqual(
+                car.circuit_affinity_delta_s_per_lap, BARÈME[affinity_code], places=12,
+            )
+            self.assertAlmostEqual(
+                car.circuit_affinity_delta_s_per_lap / 3.0 * 3.0,
+                BARÈME[affinity_code], places=12,
+            )
+        self.assertEqual(state["status"], "completed")
+
+    def test_driver_chronometry_is_explicit_opt_in_and_visible_in_race_snapshot(self):
+        driver = load_driver_profiles_v116()[0].driver
+        payload = synthetic_complete_input()
+        default_start = start_live_race_v261(payload, "Abu Dhabi", driver, tick_seconds=0.1)
+        self.assertFalse(default_start["driver_chronometry"]["applied"])
+        self.wait_for_finish(default_start["session_id"])
+        enabled_payload = synthetic_complete_input()
+        enabled_payload["driver_chronometry_enabled"] = True
+        started = start_live_race_v261(enabled_payload, "Abu Dhabi", driver, tick_seconds=0.1)
+        self.assertTrue(started["driver_chronometry"]["applied"])
+        self.assertEqual(started["driver_chronometry"]["version"], "V314")
+        self.assertTrue(started["driver_chronometry"]["diagnostic_exposure_only"])
+        finished = self.wait_for_finish(started["session_id"])
+        self.assertTrue(finished["snapshot"]["driver_chronometry"]["applied"])
+        self.assertEqual(finished["snapshot"]["driver_chronometry"]["version"], "V314")
+        self.assertEqual(len(finished["snapshot"]["driver_chronometry"]["drivers"]), 18)
+
+    def test_driver_chronometry_flag_must_be_boolean(self):
+        driver = load_driver_profiles_v116()[0].driver
+        payload = synthetic_complete_input()
+        payload["driver_chronometry_enabled"] = "yes"
+        with self.assertRaisesRegex(ValueError, "explicit boolean"):
+            start_live_race_v261(payload, "Abu Dhabi", driver, tick_seconds=0.1)
+
+    def test_live_launch_rejects_v94_invalid_tyre_strategy_before_creating_session(self):
+        driver = load_driver_profiles_v116()[0].driver
+
+        invalid_cases = (
+            ("single compound", lambda payload: [
+                plan.update({"compound": "Medium"})
+                for plan in payload["rounds"][0]["pit_plans"]
+            ], "at least two slick compounds"),
+            ("more than four race sets", lambda payload: payload["rounds"][0].update({
+                "pit_plans": [
+                    plan for plan in payload["rounds"][0]["pit_plans"]
+                    if plan["driver"] != driver
+                ] + [
+                    {"driver": driver, "lap": lap, "compound": compound}
+                    for lap, compound in ((1, "Soft"), (2, "Hard"), (3, "Soft"), (4, "Hard"))
+                ]
+            }), "maximum is 4"),
+        )
+
+        for label, mutate, message in invalid_cases:
+            with self.subTest(strategy=label):
+                payload = synthetic_complete_input()
+                mutate(payload)
+                sessions_before = set(live_session._SESSIONS)
+                with self.assertRaisesRegex(ValueError, message):
+                    start_live_race_v261(payload, "Abu Dhabi", driver, tick_seconds=0.1)
+                self.assertEqual(set(live_session._SESSIONS), sessions_before)
 
     def test_rejects_unknown_session_and_invalid_command(self):
         with self.assertRaises(KeyError):

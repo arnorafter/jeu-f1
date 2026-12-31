@@ -16,6 +16,8 @@ SLICK_COMPOUNDS_V94 = ("Soft", "Medium", "Hard")
 WEEKEND_SLICK_SETS_V94 = 6
 PRACTICE_SLICK_SETS_V94 = 2
 RACE_SLICK_SETS_PER_DRIVER_V94 = WEEKEND_SLICK_SETS_V94 - PRACTICE_SLICK_SETS_V94
+WEEKEND_INTERMEDIATE_SETS_PER_DRIVER_V94 = 3
+WEEKEND_WET_SETS_PER_DRIVER_V94 = 3
 
 
 @dataclass(frozen=True)
@@ -24,6 +26,8 @@ class DriverTyreAllocationV94:
     driver: str
     race_sets: int
     compounds: tuple[str, ...]
+    intermediate_sets_available: int
+    wet_sets_available: int
 
 
 @dataclass(frozen=True)
@@ -73,7 +77,8 @@ def validate_dry_strategy_v94(
                 f"V94 {car.profile.driver} must use at least two slick compounds"
             )
         allocations.append(
-            DriverTyreAllocationV94(car.car_id, car.profile.driver, race_sets, compounds)
+            DriverTyreAllocationV94(car.car_id, car.profile.driver, race_sets, compounds,
+                WEEKEND_INTERMEDIATE_SETS_PER_DRIVER_V94, WEEKEND_WET_SETS_PER_DRIVER_V94)
         )
 
     return DryStrategyValidationV94(tuple(allocations))
@@ -86,4 +91,6 @@ __all__ = [
     "WEEKEND_SLICK_SETS_V94",
     "PRACTICE_SLICK_SETS_V94",
     "RACE_SLICK_SETS_PER_DRIVER_V94",
+    "WEEKEND_INTERMEDIATE_SETS_PER_DRIVER_V94",
+    "WEEKEND_WET_SETS_PER_DRIVER_V94",
 ]
