@@ -1,10 +1,10 @@
 """V386 integration contract tests."""
 from dataclasses import dataclass
 import unittest
-import inspect
 
 from V386.integrated_overtake_engine_v386 import (
     _adjust_standings_for_graining, load_validated_engines_v386,
+    run_integrated_overtake_v386,
 )
 
 
@@ -25,18 +25,6 @@ class V386LegacyArchiveTests(unittest.TestCase):
         lap = self.engines["V44"].TyreLapInput(slip_angle=0.25, attack=0.8, traffic=0.4)
         tyre_result = self.engines["V44"].advance_tyre_set(tyre, lap=lap, seed=7)
         self.assertGreaterEqual(tyre_result.graining_loss_s, 0.0)
-        print("V44 advance:", inspect.signature(self.engines["V44"].advance_tyre_set))
-        print("V44 config:", inspect.signature(self.engines["V44"].TyreModelConfig))
-        print("V44 input:", inspect.signature(self.engines["V44"].TyreLapInput))
-        print("V44 set:", inspect.signature(self.engines["V44"].TyreSet))
-        print("V55 opportunity:", inspect.signature(self.engines["V55"].DuelOpportunityV55))
-        print("V55 run:", inspect.signature(self.engines["V55"].simulate_race_with_duels_v55))
-        print("V52 config:", inspect.signature(self.engines["V52"].RaceCarAIConfigV52))
-        print("V52 car:", inspect.signature(self.engines["V52"].RaceCarAIV52))
-        print("V55 result:", inspect.signature(self.engines["V55"].RaceResultV55))
-        print("V52 standing:", inspect.signature(self.engines["V52"].RaceStandingV52))
-        print("V51 profile:", inspect.signature(self.engines["V51"].DriverProfileV51))
-        print("V51 situation:", inspect.signature(self.engines["V51"].RaceSituationV51))
 
     def test_v55_is_the_existing_v52_v54_race_adapter(self):
         self.assertTrue(hasattr(self.engines["V55"], "DuelOpportunityV55"))
@@ -63,6 +51,80 @@ class V386LegacyArchiveTests(unittest.TestCase):
         self.assertAlmostEqual(result[1].elapsed_s, 100.4)
         self.assertEqual([r.position for r in result], [1, 2])
         self.assertAlmostEqual(result[1].gap_to_leader_s, 0.2)
+
+    def test_full_physical_duel_v52_v54_and_v44_composition(self):
+        v51, v52 = self.engines["V51"], self.engines["V52"]
+        profiles = [
+            v51.DriverProfileV51(
+                driver=f"Driver {i}", team=f"Team {i}",
+                setup=75, overtaking=75, defense=75, qualifying=75,
+                risk=75, tyre_management=75, fast_corner=75, slow_corner=75,
+                tactics=75, pressure=75, dry=75, wet=75,
+            )
+            for i in range(18)
+        ]
+        cars = []
+        for i, profile in enumerate(profiles):
+            base = 90.0 if i == 1 else 90.1 if i == 0 else 91.0 + i
+            cars.append(v52.RaceCarAIV52(
+                car_id=f"C{i:02d}", profile=profile,
+                base_lap_time_s=base, crew_skill=75,
+            ))
+
+        times = (0.0, 2.0, 4.0, 6.0, 8.0)
+        attacker = (92.0, 106.0, 120.0, 136.0, 150.0)
+        defender = (100.0, 110.0, 120.0, 130.0, 140.0)
+        samples = {}
+        for i in range(18):
+            cid = f"C{i:02d}"
+            distances = attacker if i == 0 else defender if i == 1 else tuple(
+                300.0 + i * 50.0 + t * 5.0 for t in times
+            )
+            samples[cid] = tuple(
+                __import__("V377.lateral_motion_v377", fromlist=["LateralMotionSampleV377"])
+                .LateralMotionSampleV377(t, d, 180.0, 0.0)
+                for t, d in zip(times, distances)
+            )
+        source = __import__("V377.lateral_motion_v377", fromlist=["LateralMotionRunV377"])
+        source_run = source.LateralMotionRunV377(5000.0, samples)
+
+        tyre = self.engines["V44"]
+        tyre_inputs = {
+            cid: {
+                "tyre_set": tyre.TyreSet(f"T-{cid}", "Soft"),
+                "lap_input": tyre.TyreLapInput(
+                    track_temp_c=40.0, tyre_temp_c=115.0,
+                    slip_angle=0.5, lockup=0.4, attack=0.9, traffic=0.8,
+                ),
+                "seed": 77,
+                "lap": 1,
+            }
+            for cid in ("C00", "C01")
+        }
+        result = run_integrated_overtake_v386(
+            source_run,
+            scenario_id="inside_pass",
+            attacker_id="C00", defender_id="C01",
+            max_lateral_speed_mps_by_car={f"C{i:02d}": 3.0 for i in range(18)},
+            max_lateral_accel_mps2_by_car={f"C{i:02d}": 5.0 for i in range(18)},
+            envelope_radius_m=0.75,
+            initial_attacker_deficit_m=8.0,
+            maximum_side_by_side_gap_m=4.1,
+            required_exit_lead_m=4.0,
+            cars=cars,
+            race_config=v52.RaceCarAIConfigV52(race_laps=1, pit_lane_loss_s=20.0),
+            opportunity={
+                "lap": 1, "window_id": "V386-test",
+                "opportunity_strength": 1.0, "max_gap_s": 2.0,
+                "relative_gap_gain_s": 0.2,
+            },
+            tyre_inputs_by_car=tyre_inputs,
+        )
+        self.assertTrue(result.physical_run.accepted)
+        self.assertTrue(result.duel_opportunity_enabled)
+        self.assertEqual(len(result.race_result.final_standings), 18)
+        self.assertEqual(len(result.graining_adjusted_standings), 18)
+        self.assertEqual(set(result.graining_loss_s_by_car), {"C00", "C01"})
 
 
 if __name__ == "__main__":
