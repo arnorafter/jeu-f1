@@ -3,6 +3,8 @@ import unittest
 
 from V377.lateral_motion_v377 import LateralMotionRunV377, LateralMotionSampleV377
 from V380.continuous_lateral_motion_v380 import track_lateral_solution_v380
+from V379.lateral_overlap_resolution_v379 import resolve_lateral_overlaps_v379
+from V378.vehicle_envelope_overlap_v378 import audit_vehicle_envelope_overlaps_v378
 
 
 def make_run(desired_offset=1.0, count=21, dt=0.1):
@@ -75,6 +77,41 @@ class V380Tests(unittest.TestCase):
                 source, desired, max_lateral_speed_mps_by_car=speeds,
                 max_lateral_accel_mps2_by_car=accels,
             )
+
+
+    def test_v379_solution_followed_and_reaudited_by_v378(self):
+        ids = {f"C{i:02d}" for i in range(18)}
+        source_rows = {}
+        for i in range(18):
+            cid = f"C{i:02d}"
+            distance = 100.0 if i < 2 else 300.0 + i * 100.0
+            source_rows[cid] = tuple(
+                LateralMotionSampleV377(k * 0.1, distance, 120.0, 0.0 if i < 2 else 10.0 + i)
+                for k in range(101)
+            )
+        source = LateralMotionRunV377(10000.0, source_rows)
+        lengths = {cid: 4.0 for cid in ids}
+        widths = {cid: 2.0 for cid in ids}
+        budgets = {cid: 1.0 for cid in ids}
+        resolution = resolve_lateral_overlaps_v379(
+            source, vehicle_length_m_by_car=lengths, vehicle_width_m_by_car=widths,
+            max_lateral_adjustment_m_by_car=budgets,
+        )
+        speeds = {cid: 3.0 for cid in ids}
+        accels = {cid: 2.0 for cid in ids}
+        followed = track_lateral_solution_v380(
+            source, resolution.run, max_lateral_speed_mps_by_car=speeds,
+            max_lateral_accel_mps2_by_car=accels,
+        )
+        final_rows = {
+            cid: (rows[-1],) for cid, rows in followed.run.samples_by_car.items()
+        }
+        final_run = LateralMotionRunV377(10000.0, final_rows)
+        audit = audit_vehicle_envelope_overlaps_v378(
+            final_run, vehicle_length_m_by_car=lengths, vehicle_width_m_by_car=widths
+        )
+        self.assertEqual(audit.overlaps, ())
+        self.assertLess(followed.max_tracking_error_m, 0.01)
 
 
 if __name__ == "__main__":
