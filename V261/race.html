@@ -177,10 +177,6 @@ async function refresh(){
   $("incidentHistory").innerHTML=incidents.length?incidents.slice().reverse().map(e=>'<div class="race-control-item"><strong>Tour '+safe(e.lap)+' · '+safe(e.kind)+' · '+safe(e.severity)+'</strong><span>'+safe((e.drivers||[]).join(" / "))+'</span><br><small>'+safe(e.reason)+'</small></div>').join(""):'<div class="quiet">Aucun incident.</div>';
   const stewardHistory=p.steward_history||[];
   $("stewardHistory").innerHTML=stewardHistory.length?stewardHistory.slice().reverse().map(e=>'<div class="race-control-item"><strong>Tour '+safe(e.lap)+' · '+safe(e.action)+' · '+safe(e.outcome)+'</strong><span>'+(e.deadline_lap?'Échéance tour '+safe(e.deadline_lap):'')+'</span><br><small>'+safe(e.reason)+'</small></div>').join(""):'<div class="quiet">Aucune enquête.</div>';
-  const pendingInvestigations=p.pending_investigations||[];
-  if(pendingInvestigations.length){
-    $("stewardHistory").innerHTML=pendingInvestigations.map(e=>'<div class="race-control-item"><strong>INCIDENT UNDER INVESTIGATION · Tour '+safe(e.lap)+'</strong><span>Décision au plus tard au tour '+safe(e.deadline_lap)+'</span><br><small>'+safe(e.reason)+'</small></div>').join("")+$("stewardHistory").innerHTML;
-  }
   const penalties=p.penalties||[];
   $("raceControlPenaltyCount").textContent=penalties.length;
   $("penaltyRows").innerHTML=penalties.length?penalties.map(e=>'<div class="race-control-item"><strong>'+safe(e.driver)+'</strong><span>'+safe(e.warnings)+' avertissement(s) · '+safe(e.pending_time_penalty_s)+' s en attente</span><br><small>'+(e.drive_through_pending?'Drive-through à purger · ':'')+(e.stop_go_pending?'Stop & Go à purger · ':'')+(e.green_laps_remaining?safe(e.green_laps_remaining)+' tour(s) vert(s) restant(s)':'')+(e.disqualified?' · DISQUALIFIÉ':'')+'</small></div>').join(""):'<div class="quiet">Aucune pénalité.</div>';
