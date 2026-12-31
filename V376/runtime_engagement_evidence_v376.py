@@ -11,7 +11,8 @@ from math import isfinite
 from typing import Iterable
 
 from simple_inside_outside_v374 import (
-    DuelSideEvidenceV374, TurnDirectionV374,
+    DuelSideEvidenceV374, DuelSideDecisionV374, TurnDirectionV374,
+    classify_duel_sides_v374,
 )
 from f1_intralap_window_detector_v92 import TelemetrySampleV92
 
