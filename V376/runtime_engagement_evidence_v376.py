@@ -139,4 +139,17 @@ def derive_pre_apex_engagement_v376(
     )
 
 
-__all__ = ["RuntimeEngagementV376", "derive_pre_apex_engagement_v376"]
+def classify_runtime_engagement_v376(
+    samples: Iterable[TelemetrySampleV92], **kwargs,
+) -> tuple[RuntimeEngagementV376, DuelSideDecisionV374] | None:
+    """Feed measured pre-apex evidence into the frozen V374 decision rule."""
+    engagement = derive_pre_apex_engagement_v376(samples, **kwargs)
+    if engagement is None:
+        return None
+    return engagement, classify_duel_sides_v374(engagement.evidence)
+
+
+__all__ = [
+    "RuntimeEngagementV376", "derive_pre_apex_engagement_v376",
+    "classify_runtime_engagement_v376",
+]
