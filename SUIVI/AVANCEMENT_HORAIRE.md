@@ -6093,3 +6093,20 @@ Confronter les profils synthétiques à des observations météo historiques de 
 ## Suite fonctionnelle après météo
 
 La prochaine priorité fonctionnelle retenue est la chaîne incidents / Safety Car, en commençant par l'audit des règles déjà approuvées pour les erreurs graduées, sorties, tête-à-queue et abandons. V126/V127 fournissent déjà les interfaces d'observation et de contexte physique, mais pas de générateur de production ni de politique validée. V217–V220 ne font que stocker/valider des incidents externes. Ne créer aucune probabilité, gravité, pénalité ou durée non retrouvée dans les règles sources. Après validation de la source, intégrer le producteur d'incidents puis la politique Safety Car dans la boucle physique, sans VSC.
+
+
+## Exécution V354 — 31 décembre 2026, 12h35 UTC
+
+- PR #194 fusionnée : V352 et simulation complète V332 dans `main`.
+- PR #195 fusionnée après régression V86 réussie. Le déploiement Render a révélé un import top-level V98 manquant.
+- PR #196 fusionnée après régression V86 réussie. Le test Render a ensuite montré que le motif de découverte ne couvrait pas les dossiers à deux chiffres (V91/V98) ; le service ne démarre donc pas encore.
+- PR #198 corrige le chargement des dossiers V## et V###. La première régression a validé le chargement applicatif mais échoué sur le test qui exigeait à tort les dossiers V40/V41 (ces modules sont extraits dans runtime depuis l'archive). PR #199 a corrigé cette assertion et a été fusionnée dans la branche de #198. Nouvelle régression V86 en cours ; ne pas fusionner #198 avant son succès.
+- PR #197 / V354 : readiness gate incidents/Safety Car créé, 5 tests unitaires exécutés localement avec succès. PR en attente d'intégration après stabilisation Render.
+- V354 distingue le périmètre qualitatif approuvé (tâches 59/60), les interfaces existantes V87/V126/V127, les observations historiques V124 et les scénarios QA V125.
+- Aucun modèle de production d'incidents activé : fréquences, gravités/conséquences, déclenchement SC, durée/rentrée et relance physique restent non spécifiés. Aucun seuil ni coefficient inventé ; VSC reste exclue.
+- Aucun changement des règles sportives, coefficients, roster, résultats ou données historiques. Aucune dépense Render.
+
+## Travail lancé dans cette exécution
+- Infrastructure : correction successive de la résolution d'import Render, avec PR #195/#196 fusionnées et PR #198 en validation.
+- Course : V354, contrat machine-readable de readiness incidents/Safety Car, README et 5 tests.
+- Non travaillé : aucun nouveau paramètre de course ou règle d'incident ; aucune mécanique de production non validée.
