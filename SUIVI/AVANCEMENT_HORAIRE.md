@@ -6005,3 +6005,16 @@ Aucun résultat vert/rouge n'est encore revendiqué pour ces exécutions. La val
 - Nouvelle avancée météo V350 : sensibilité à l'intensité de pluie 0,80× / 1,00× / 1,10×, quatre profils × 18 GP aux distances V272. Les températures V292, le calendrier des tours pluvieux, le vent, l'eau initiale et le drainage sont tenus constants ; le profil sans pluie sert de contrôle.
 - Tests et publication de l'artefact intégrés au workflow météo. CI [52959724525](https://github.com/arnorafter/jeu-f1/actions/runs/52959724525) déclenchée ; état initial queued. Aucun résultat V350 n'est revendiqué avant achèvement.
 - Rapport d'exécution : [V350 — intensité de pluie](EXECUTIONS/V350-INTENSITE-PLUIE-2026-12-31.md).
+
+
+## Complément de validation — V350 intensité de pluie — 31 décembre 2026
+
+- Workflow [52959724525](https://github.com/arnorafter/jeu-f1/actions/runs/52959724525) terminé avec succès ; chaîne complète V343/V344/V346/V347/V348/V349/V350/V342 : **50 tests réussis**.
+- Artefact [18328410065](https://github.com/arnorafter/jeu-f1/actions/runs/52959724525/artifacts/18328410065) : 144 comparaisons (18 GP × quatre profils × deux niveaux) et 4 392 tours par niveau.
+- Intensité 0,80× vs 1,00× : variation moyenne absolue de l'eau retenue 0,047694 ; 525 tours avec meilleur composé différent ; 1 249 avec ordre complet différent ; 490 avec fenêtres V255 différentes.
+- Intensité 1,10× vs 1,00× : variation 0,017913 ; 179 tours avec meilleur composé différent ; 712 avec ordre complet différent ; 155 avec fenêtres V255 différentes.
+- Contrôle piste en séchage : aucune différence de composé ou de fenêtre. Le modèle V46 exploratoire réagit bien à l'intensité ; ces perturbations synthétiques ne constituent pas une calibration réelle.
+- Rapport de résultats : [V350 — résultats](EXECUTIONS/V350-RESULTATS-2026-12-31.md). V255, règles de pneus, chronos, usure et moteur de production restent inchangés.
+
+## Prochaine étape météo
+Confronter les profils synthétiques à des observations météo historiques de course réellement disponibles et sourcées, puis déterminer quelles valeurs peuvent être calibrées. Les références historiques manquantes ne doivent pas être remplacées par des valeurs inventées.
