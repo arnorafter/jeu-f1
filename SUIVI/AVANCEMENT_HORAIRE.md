@@ -6124,3 +6124,11 @@ La prochaine priorité fonctionnelle retenue est la chaîne incidents / Safety C
 - Règles incidents / Safety Car : validation CI et fusion de V354 (#197), qui formalise les blocages avant toute production.
 - Suite : terminer la validation Render, puis auditer les contrats V126/V127/V87/V91 pour préparer le raccord physique sans créer de probabilités, durées ou conséquences arbitraires.
 - Non travaillé : aucun nouveau réglage, aucune modification du moteur de pneus/pluie, aucune règle d'incident ou de Safety Car non validée.
+
+
+## Validation finale Render — 31 décembre 2026, 12h43 UTC
+
+- Déploiement du correctif #198 : `dep-dcr4r2rncjis73e47ne0` terminé en `live`; déploiement V354 #197 puis synchronisation documentaire main également terminés avec succès (`dep-dcr4r84aluas738viai0`, puis `dep-dcr4rdq6phbs73bklt90`).
+- Logs Render : démarrage `python V111/f1_web_service_v111.py`, message `F1 Manager V111 listening on 0.0.0.0:10000`, message `Your service is live`, réponses répétées aux checks `GET /api/health` et chargement de `/index.html`. Service non suspendu, plan Free.
+- Conclusion : déploiement et contrôles de santé Render confirmés par les événements et logs du fournisseur. URL : https://jeu-f1-manager-j9um.onrender.com
+- Le prochain travail fonctionnel reste l'intégration physique SC. L'audit des contrats confirme que V126/V127 exigent une source d'incidents et une politique SC fournies par appelant ; V98 est post-simulation ; V102 pilote un drapeau SC lap-by-lap mais ne réalise ni compression physique du peloton ni relance physique. Aucun comportement de jeu n'est donc activé sans validation des règles manquantes.
