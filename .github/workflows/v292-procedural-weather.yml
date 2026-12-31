@@ -1,4 +1,4 @@
-name: V292 procedural weather regression
+name: V292 procedural weather regression # includes sourced V352 German climate calibration
 on:
   pull_request:
     paths: ["V292/**", "V352/**", ".github/workflows/v292-procedural-weather.yml"]
