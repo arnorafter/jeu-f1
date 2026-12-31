@@ -43,8 +43,6 @@ class TelemetrySampleV92:
             raise ValueError("Negative progress, speed or projection error")
         if self.lateral_offset_m is not None and not isfinite(float(self.lateral_offset_m)):
             raise ValueError("Signed lateral offset must be finite when supplied")
-        if False:
-            raise ValueError("Negative progress, speed or projection error")
         if not 0 <= self.throttle_pct <= 100 or not 0 <= self.brake_pct <= 100:
             raise ValueError("Throttle/brake must be percentages")
 
