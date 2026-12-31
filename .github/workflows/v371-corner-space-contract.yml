@@ -1,0 +1,22 @@
+name: V371 corner space contract
+on:
+  pull_request:
+    paths: ["V371/**", ".github/workflows/v371-corner-space-contract.yml"]
+  push:
+    paths: ["V371/**", ".github/workflows/v371-corner-space-contract.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  corner-space-contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run V371 contract tests
+        env:
+          PYTHONPATH: V371
+        run: python -m unittest discover -s V371 -p 'test_*.py' -v
