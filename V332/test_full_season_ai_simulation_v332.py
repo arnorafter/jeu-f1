@@ -3,7 +3,8 @@ import unittest
 from V114.f1_new_game_setup_v114 import OFFICIAL_GPS
 from V117.f1_season_plan_builder_v117 import build_season_plans_v117
 from V332.full_season_ai_simulation_v332 import (
-    _build_base_payload_v332, prepare_full_season_ai_plans_v332,
+    _build_base_payload_v332, _top_up_runtime_fuel_v332,
+    prepare_full_season_ai_plans_v332,
 )
 
 
@@ -52,6 +53,29 @@ class FullSeasonAISimulationV332Tests(unittest.TestCase):
         self.assertTrue(all(
             len({car.profile.team for car in plan.cars}) == 6 for plan in plans
         ))
+
+    def test_runtime_fuel_guard_covers_every_scheduled_engine_mode(self):
+        plans, _ = prepare_full_season_ai_plans_v332()
+        guarded, report = _top_up_runtime_fuel_v332(plans)
+        self.assertEqual(len(guarded), 18)
+        self.assertTrue(report["tactical_v282_target_preserved_as_minimum"])
+        for plan in guarded:
+            for car in plan.cars:
+                burns = []
+                for lap in range(1, plan.config.race_laps + 1):
+                    from f1_race_physics_v40 import ENGINE_MODES
+                    mode = plan.config.engine_mode_by_car_lap.get((car.car_id, lap), "Normal")
+                    burns.append(
+                        plan.config.physics_config.fuel_burn_kg_per_km
+                        * plan.config.circuit.lap_distance_km
+                        * plan.config.circuit.engine_load_index
+                        * ENGINE_MODES[mode]
+                        * plan.config.weather.wind_factor
+                    )
+                self.assertGreaterEqual(
+                    car.initial_fuel_kg,
+                    sum(burns) + 2 * max(burns) - 1e-5,
+                )
 
     def test_all_ai_setup_and_tyre_policies_are_declared(self):
         _, report = prepare_full_season_ai_plans_v332()
