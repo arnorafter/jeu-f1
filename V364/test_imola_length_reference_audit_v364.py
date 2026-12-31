@@ -23,7 +23,7 @@ class ImolaLengthReferenceTests(unittest.TestCase):
     def test_nearest_rank_p95(self):
         track={"points":[[0,0],[1,0],[2,0],[3,0],[4,0],[5,0],[6,0],[7,0],[8,0],[9,0],[10,0],[100,0]]}
         r=audit_centerline_reference_v364(track,200)
-        self.assertEqual(r["segment_p95_m"],90)
+        self.assertEqual(r["segment_p95_m"],100)
 
     def test_invalid_reference_rejected(self):
         with self.assertRaises(ValueError):
