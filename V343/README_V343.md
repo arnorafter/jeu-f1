@@ -20,3 +20,6 @@ Il s'agit d'une première couche d'analyse de scénarios, pas encore de la physi
 ## Garde-fous
 
 Aucune modification de V40, V91, V94, V255, V292, V294, V295 ou des règles d'inventaire. Aucun coefficient sportif ou résultat antérieur modifié.
+
+
+La CI dédiée V343 exécute également la régression unitaire V342 corrigée afin de confirmer le garde-fou d'identité du championnat avant la suite des travaux météo.
