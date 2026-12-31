@@ -1,4 +1,5 @@
 import unittest
+from dataclasses import replace
 
 from incident_policy_v373 import (
     CarIncidentContextV373,
@@ -133,6 +134,22 @@ class V373RaceControlTests(unittest.TestCase):
             car_lap_time_s=91.0, leader_lap_time_s=90.0,
         )
         self.assertAlmostEqual(capped, 1.0)
+
+    def test_weather_alone_never_creates_a_red_flag(self):
+        wet_contexts = tuple(replace(row, rain_intensity=1.0) for row in contexts(5))
+        t = IncidentThresholdsV373(
+            driver_error_rate=0.0, off_track_rate=0.0, spin_rate=0.0,
+            mechanical_failure_rate=0.0, close_battle_collision_rate=0.0,
+        )
+        events = generate_incidents_v373(
+            lap=5, seed=99, cars=wet_contexts, thresholds=t,
+        )
+        self.assertFalse(any(event.red_flag_required for event in events))
+        control = decide_race_control_v373(
+            lap=5, incidents=events, safety_car_until_lap=0, red_flag_until_lap=0,
+        )
+        self.assertFalse(control.red_flag_active)
+        self.assertEqual(control.flag, RaceFlagV373.GREEN)
 
     def test_safety_car_releases_after_incident_clearance_lap(self):
         from incident_policy_v373 import IncidentEventV373
