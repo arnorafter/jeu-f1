@@ -7,7 +7,7 @@ V344 réactive en mode recherche le prototype V46 retrouvé dans l'archive histo
 - Classement exploratoire des cinq composés : Soft, Medium, Hard, Intermediate et Wet.
 - Sensibilité exploratoire à la température et au drainage.
 - Scénarios tour par tour avec intensité de pluie explicitement fournie et séchage du vent explicitement fourni.
-- Comparaison côte à côte entre la recommandation issue du prototype V46 et les fenêtres d'humidité V255 déjà approuvées.
+- Comparaison côte à côte entre la recommandation issue du prototype V46 et les fenêtres d'humidité V255 déjà approuvées, avec un taux d'alignement indicatif par tour. Ce taux est un diagnostic de divergence entre deux couches, pas une mesure de précision physique.
 - Détection des changements de composé candidat.
 
 ## Statut essentiel
