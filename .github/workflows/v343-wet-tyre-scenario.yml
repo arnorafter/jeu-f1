@@ -45,6 +45,8 @@ jobs:
           PYTHONPATH: runtime:V344:V343:V255:V132:V114:V292
         run: python -m unittest V344.test_wet_weather_research_v344 -v
       - name: Run corrected V342 championship identity regression
+        env:
+          PYTHONPATH: runtime:V342:V341:V332:V114:V91
         run: python -m unittest V342.test_audit_championship_identity_v342 -v
       - name: Run corrected V342 championship identity regression
         run: python -m unittest V342.test_audit_championship_identity_v342 -v
