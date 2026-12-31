@@ -4,11 +4,17 @@ on:
     paths:
       - 'V375/**'
       - 'V141/tumftm_track_centerlines_v141.json'
+      - 'V361/expanded_missing_circuit_centerlines_v361.json'
+      - 'V360/**'
+      - 'V362/**'
       - '.github/workflows/v375-track-geometry.yml'
   pull_request:
     paths:
       - 'V375/**'
       - 'V141/tumftm_track_centerlines_v141.json'
+      - 'V361/expanded_missing_circuit_centerlines_v361.json'
+      - 'V360/**'
+      - 'V362/**'
       - '.github/workflows/v375-track-geometry.yml'
 jobs:
   test:
@@ -19,6 +25,6 @@ jobs:
         with:
           python-version: '3.12'
       - name: Unit tests
-        run: PYTHONPATH=V375 python -m unittest discover -s V375 -p 'test_*.py' -v
+        run: PYTHONPATH=V375:V362:V360:V357 python -m unittest discover -s V375 -p 'test_*.py' -v
       - name: Compile
-        run: python -m py_compile V375/track_geometry_v375.py
+        run: python -m py_compile V375/*.py
