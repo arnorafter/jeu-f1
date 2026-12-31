@@ -34,3 +34,13 @@ reçoit les écarts et chronos déjà calculés, sans double comptage.
 
 Les coefficients historiques V52/V54/V44 sont conservés tels quels et reconnus
 comme validés par le propriétaire du projet ; aucune nouvelle calibration n'est faite.
+
+
+## Correction V386.1 — propagation temporelle du graining
+
+Le chrono cumulé d'un classement après le tour où le graining est apparu doit conserver cette perte sur tous les tours suivants. La correction distingue donc :
+- `elapsed_s` : perte cumulée ajoutée au tour de l'événement et à chaque tour ultérieur ;
+- `last_lap_s` : perte ajoutée uniquement au tour où le graining est constaté ;
+- les tours antérieurs à l'événement : inchangés.
+
+Le test de régression couvre trois tours et vérifie que la perte n'est ni oubliée aux tours suivants ni répétée dans le temps au tour. La chaîne physique V385 et le raccord V52/V54/V44 restent inchangés sur le plan des coefficients.
