@@ -29,7 +29,7 @@ def apply_frozen_driver_chronometry_to_grid_v319(cars:Sequence[Any],gp:str):
             raise ValueError(f"V319 invalid base lap time for {driver}")
         calc=calculate_driver_gp_delta_v318(driver,gp)
         chrono_delta=calc["chrono_delta_s_per_lap"]
-        affinity_gain=calc["affinity_delta_s_per_lap"]
+        affinity_gain=-calc["affinity_delta_s_per_lap"]
         output.append(replace(
             car, base_lap_time_s=float(base)+chrono_delta,
             circuit_affinity_delta_s_per_lap=affinity_gain,
