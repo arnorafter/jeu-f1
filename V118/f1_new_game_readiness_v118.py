@@ -6,6 +6,7 @@ available and what still needs an approved source before V117 can be fed.
 """
 from __future__ import annotations
 
+import math
 from typing import Any
 
 from V114.f1_new_game_setup_v114 import OFFICIAL_GPS, OFFICIAL_TEAMS, load_official_roster_v114
@@ -46,8 +47,22 @@ def build_new_game_readiness_v118() -> dict[str, Any]:
     race_distances = tuple(get_official_race_distance_v272(gp) for gp in OFFICIAL_GPS)
     if len(geometry) != 18 or len(circuits) != 18 or len(race_distances) != 18:
         raise ValueError("V118 requires 18 geometry, engine circuit and sourced race-distance profiles")
-    if any(type(item.get("race_laps")) is not int or item["race_laps"] < 3 for item in race_distances):
-        raise ValueError("V118 V272 race-distance reference is incomplete")
+    if tuple(item.get("gp") for item in race_distances) != OFFICIAL_GPS:
+        raise ValueError("V118 V272 race-distance references must match official Grand Prix order")
+    for item in race_distances:
+        gp = item["gp"]
+        laps = item.get("race_laps")
+        distance = item.get("race_distance_km")
+        circuit_length = item.get("circuit_length_km")
+        source_url = item.get("source_url")
+        if type(laps) is not int or not 3 <= laps <= 200:
+            raise ValueError(f"V118 V272 race-distance reference has invalid race_laps for {gp}")
+        if any(isinstance(value, bool) or not isinstance(value, (int, float))
+               or not math.isfinite(value) or value <= 0
+               for value in (distance, circuit_length)):
+            raise ValueError(f"V118 V272 race-distance reference has invalid distances for {gp}")
+        if not isinstance(source_url, str) or not source_url.startswith("https://"):
+            raise ValueError(f"V118 V272 race-distance reference has no approved source URL for {gp}")
     if tuple(item["gp"] for item in geometry) != OFFICIAL_GPS:
         raise ValueError("V118 circuit geometry order differs from the validated calendar")
     if len(car_potential) != 108:
