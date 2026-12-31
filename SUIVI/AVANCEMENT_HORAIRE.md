@@ -6223,3 +6223,25 @@ La prochaine priorité fonctionnelle retenue est la chaîne incidents / Safety C
 - Bloc géométries : fusion V360 ; acquisition, normalisation et audit de six jeux de coordonnées sources ; conservation des limites de licence et de provenance ; tests V361 et workflow dédié.
 - Livrable attendu : PR #207 avec six tracés contrôlés et CI verte.
 - Non travaillé : calibration topographique, largeur Imola, raccord télémétrie course, vitesses Safety Car, dynamique véhicule, chronométrie et règles sportives.
+
+
+## Relevé horaire — 31 décembre 2026 — V361/V362
+
+- V361 / PR #207 fusionnée après réussite des quatre contrôles CI. Commit de fusion : `2bb90269e41a7e950c1026f6e95b559e658f93b8`.
+- Régression V86 post-fusion de V360 : succès (run 52984094316).
+- V362 ajoute un contrôle croisé des 12 géométries V141 et des six ajouts V361 contre le calendrier V114 de 18 GP. Le contrôle vérifie couverture univoque, provenance, coordonnées finies, comptes et disponibilité explicite des largeurs.
+- Aucun profil V115, chrono, coefficient, règle, modèle Safety Car ou paramètre de physique modifié.
+- Avancement global maintenu à 87 % en attendant validation du nouveau contrôle de fermeture.
+
+### Travail lancé dans cette exécution
+- Bloc géométries : fusion V361 puis audit de fermeture de la couverture 18/18 (V362), avec tests et workflow dédiés.
+- Livrable attendu : rapport prouvant la présence de 18 lignes centrales sources, sans assimiler présence de données à certification topographique.
+- Non travaillé : recalibration V115, largeurs absentes d'Imola, télémétrie course, vitesse Safety Car, chronos et règles sportives.
+
+
+### Complément V362 — correction du cas Imola
+
+- Première CI V362 [run 52985287329](https://github.com/arnorafter/jeu-f1/actions/runs/52985287329) : 4 tests verts, 3 erreurs sur la géométrie Imola. Le journal a révélé que la ligne GeoJSON est explicitement fermée (premier point répété en dernier) ; l'audit ajoutait à tort un segment de fermeture supplémentaire de longueur nulle.
+- Correctif V362 : détection des lignes déjà fermées ; le segment de fermeture n'est ajouté que si la source ne l'est pas. La précision des coordonnées projetées Imola a également été portée à six décimales pour conserver les détails métriques.
+- Correctifs publiés : fb80c5eab2017d02272e1ff1d7fb59b81b6cda89 (gestion d'une ligne déjà fermée) et 2264c91843ab056f5b91acd74c6ecbe4474f2245 (précision Imola). Les nouveaux workflows sont en attente/en cours ; aucun succès n'est revendiqué à ce stade.
+- La PR #208 reste ouverte et non fusionnée. Cumul global maintenu à 87 %.
