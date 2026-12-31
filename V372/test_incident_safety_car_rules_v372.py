@@ -2,7 +2,9 @@ import unittest
 
 from incident_safety_car_rules_v372 import (
     CollisionOutcome,
+    CornerSpaceDecisionV372,
     DriverIncidentEvidenceV372,
+    InvestigationComplexity,
     OffTrackOvertakeStateV372,
     PenaltyKind,
     PenaltySeverity,
@@ -15,6 +17,8 @@ from incident_safety_car_rules_v372 import (
     can_overtake_under_safety_car_v372,
     decide_neutralization_v372,
     decision_is_final_v372,
+    defensive_move_is_illegal_v372,
+    corner_space_duty_v372,
     investigation_deadline_laps_v372,
     off_track_overtake_penalty_due_v372,
     penalty_deadline_laps_to_decrement_v372,
@@ -37,11 +41,15 @@ class V372NeutralizationTests(unittest.TestCase):
         result = decide_neutralization_v372(TrackHazardClass.LOCAL_LIMITED)
         self.assertEqual(result.flag, TrackFlag.LOCAL_YELLOW)
         self.assertFalse(result.safety_car_required)
+        self.assertTrue(result.speed_reduction_required)
+        self.assertTrue(result.overtaking_prohibited_in_affected_sector)
 
     def test_high_danger_is_double_yellow_and_safety_car(self):
         result = decide_neutralization_v372(TrackHazardClass.HIGH_DANGER)
         self.assertEqual(result.flag, TrackFlag.DOUBLE_YELLOW)
         self.assertTrue(result.safety_car_required)
+        self.assertTrue(result.speed_reduction_required)
+        self.assertTrue(result.overtaking_prohibited_in_affected_sector)
         self.assertEqual(result.restart_procedure, RestartProcedure.BEHIND_SAFETY_CAR)
 
     def test_red_flag_requires_full_stop_and_standing_restart(self):
@@ -153,6 +161,13 @@ class V372PenaltyTests(unittest.TestCase):
         )
         self.assertEqual(accumulated_time_penalty_seconds_v372(penalties), 15)
 
+    def test_stop_go_is_not_added_to_final_time_penalty_total(self):
+        penalties = (
+            penalty_for_severity_v372(PenaltySeverity.MODERATE),
+            penalty_for_severity_v372(PenaltySeverity.VERY_SEVERE),
+        )
+        self.assertEqual(accumulated_time_penalty_seconds_v372(penalties), 5)
+
 
 class V372StewardingTests(unittest.TestCase):
     def test_single_responsible_driver_is_identified(self):
@@ -217,9 +232,29 @@ class V372StewardingTests(unittest.TestCase):
             OffTrackOvertakeStateV372(10, 13), current_lap=13
         ))
 
-    def test_investigation_is_immediate_if_obvious_otherwise_two_laps_max(self):
-        self.assertEqual(investigation_deadline_laps_v372(obvious_from_evidence=True), 0)
-        self.assertEqual(investigation_deadline_laps_v372(obvious_from_evidence=False), 2)
+    def test_investigation_deadline_is_zero_one_or_two_laps(self):
+        self.assertEqual(investigation_deadline_laps_v372(complexity=InvestigationComplexity.OBVIOUS), 0)
+        self.assertEqual(investigation_deadline_laps_v372(complexity=InvestigationComplexity.STANDARD), 1)
+        self.assertEqual(investigation_deadline_laps_v372(complexity=InvestigationComplexity.COMPLEX), 2)
+
+    def test_one_defensive_move_and_safe_return_are_allowed(self):
+        self.assertFalse(defensive_move_is_illegal_v372(
+            defensive_direction_changes=1, unsafe_return_to_racing_line=False
+        ))
+        self.assertTrue(defensive_move_is_illegal_v372(
+            defensive_direction_changes=2, unsafe_return_to_racing_line=False
+        ))
+        self.assertTrue(defensive_move_is_illegal_v372(
+            defensive_direction_changes=1, unsafe_return_to_racing_line=True
+        ))
+
+    def test_inside_attacker_gets_space_but_not_automatic_position(self):
+        result = corner_space_duty_v372(
+            inside_attacker_significantly_engaged_before_apex=True
+        )
+        self.assertTrue(result.space_must_be_left)
+        self.assertFalse(result.position_must_be_conceded)
+        self.assertTrue(result.both_cars_may_continue_side_by_side)
 
 
 if __name__ == "__main__":
