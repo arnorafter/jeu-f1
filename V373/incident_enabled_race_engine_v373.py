@@ -292,7 +292,11 @@ def simulate_incident_enabled_race_v373(
     standings: list[RaceStandingV91] = []
     compounds_used: Dict[str, set[str]] = {c.car_id: {c.starting_compound} for c in cars}
 
-    for lap in range(1, config.race_laps + 1):
+    target_laps = config.race_laps
+    lap = 1
+    previous_safety_car_active = False
+    extension_used = False
+    while lap <= target_laps:
         # The event source is called once at the start of each lap, using only
         # completed standings from prior laps. It supplies an already-decided
         # race-control state; this engine does not infer incidents or invent rules.
@@ -320,6 +324,12 @@ def simulate_incident_enabled_race_v373(
             )
             if not isinstance(supplied_effects, Mapping):
                 raise ValueError("V373 incident effect source must return a mapping")
+            supplied_effects = dict(supplied_effects)
+            race_control = supplied_effects.pop("__race_control__", {})
+            if not isinstance(race_control, Mapping):
+                raise ValueError("V373 race-control state must be a mapping")
+            safety_car_active = bool(race_control.get("safety_car_active", safety_car_active))
+            red_flag_active = bool(race_control.get("red_flag_active", False))
             for car_id, effect in supplied_effects.items():
                 if car_id not in states or not isinstance(effect, Mapping):
                     raise ValueError("V373 incident effect references an unknown car or invalid effect")
@@ -348,6 +358,23 @@ def simulate_incident_enabled_race_v373(
                     state.disqualified = True
                     state.retirement_reason = str(effect.get("reason") or "Disqualification")
                     state.retirement_lap = lap
+
+        # A red flag suspends the race lap entirely. The same lap is evaluated
+        # again after the race-control source publishes the standing-grid restart.
+        if red_flag_active:
+            previous_safety_car_active = False
+            continue
+
+        restart_procedure = str(race_control.get("restart_procedure", ""))
+        if (
+            previous_safety_car_active
+            and not safety_car_active
+            and restart_procedure == "BEHIND_SAFETY_CAR"
+            and not extension_used
+            and target_laps - lap < 3
+        ):
+            target_laps = lap + 3
+            extension_used = True
 
         dynamic_pit_compounds: Dict[str, str] = {}
         dynamic_engine_modes: Dict[str, str] = {}
@@ -516,6 +543,15 @@ def simulate_incident_enabled_race_v373(
                     config.pit_lane_loss_s, round(total_loss, 3),
                 ))
 
+        previous_safety_car_active = safety_car_active
+        if lap == target_laps and safety_car_active:
+            # Never classify a chequered-flag finish under Safety Car. Once the
+            # one-time three-green-lap extension has been used, hold one lap at
+            # a time until the incident zone is clear, without granting another
+            # three-lap extension.
+            target_laps += 1
+        lap += 1
+
         # Freeze the classification at the leader's end-of-lap race clock.
         # A car only receives credit for lap crossings whose cumulative time
         # is at or before that clock; slower cars can therefore be genuinely lapped.
@@ -663,12 +699,13 @@ def simulate_incident_enabled_race_v373(
     final = tuple(final_rows)
     # The last lap snapshot exposed to consumers is the official finish order,
     # not the provisional interpolation at the leader's finish instant.
-    lap_standings = tuple(row for row in standings if row.lap != config.race_laps) + final
+    lap_standings = tuple(row for row in standings if row.lap != target_laps) + final
     return RaceResultV91(
         final, lap_standings, tuple(decisions), tuple(ledger), tuple(pit_events),
-        "V91 integrated physical race prototype: 18 driver profiles; V40 tyre/fuel/temperature and V41 engine health advance per car on the same lap. "
-        "No failure probability, wet/intermediate physics, geometric passing, or full Safety Car field compression is claimed. "
-        "All V40/V41 calibration seeds remain exploratory; frozen sporting rules and coefficients are unchanged.",
+        "V373 incident-enabled V91 physical race engine: incident time losses, multi-lap damage, retirements and disqualifications are applied inside the lap loop. "
+        "Safety Car laps are physically neutralized; a late restart grants one three-green-lap extension; the finish is held until no Safety Car is active. "
+        "Red flags pause the race lap and resume that same lap with a standing-grid restart. "
+        "The existing V40/V41 tyre, fuel and engine models remain unchanged.",
     )
 
 
