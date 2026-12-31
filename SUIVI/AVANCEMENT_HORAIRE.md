@@ -6375,3 +6375,10 @@ La prochaine priorité fonctionnelle retenue est la chaîne incidents / Safety C
 - Seuils physiques et télémétriques non validés non inventés. Le cas d'une nouvelle Safety Car à l'intérieur de l'unique prolongation reste bloquant, car « pas d'arrivée sous Safety Car » et « pas de deuxième prolongation » doivent être conciliés.
 - V354 et l'historique antérieur conservés. Aucun déploiement, aucune dépense, aucune activation de facturation, aucun moyen de paiement.
 - Détail : `SUIVI/EXECUTIONS/V372-2026-12-31.md`.
+
+
+### Complément de validation V372 — 31 décembre 2026
+
+- Après la première CI V372 réussie (38 tests), le moteur a été durci : enquêtes immédiates / 1 tour / 2 tours, espace en virage sans cession de position, détection du zigzag et du retour dangereux, calcul du cumul excluant le Stop & Go, et abandon si aucune réparation n'est possible.
+- La suite V372 comporte désormais 42 tests. La CI existante run [53023531004](https://github.com/arnorafter/jeu-f1/actions/runs/53023531004) valide la révision précédente à 38 tests ; aucun run confirmé n'est disponible pour la tête la plus récente. La revalidation des 42 tests reste en attente.
+- PR #219 conservée en brouillon et non fusionnée. Le readiness V354 reste bloqué.
