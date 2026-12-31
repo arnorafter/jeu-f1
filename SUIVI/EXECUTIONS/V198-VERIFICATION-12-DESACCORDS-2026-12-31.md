@@ -44,3 +44,15 @@ Aucune correction de classement, aucun changement de règle sportive et aucune m
 - Paramètres sportifs, ratings pilotes, chronos, classements historiques, coefficients et moteur de production inchangés.
 - PR #194 conservée ouverte et non fusionnée.
 - Aucun coût ou service payant activé.
+
+
+## Vérification temporelle complémentaire V199 — résultat final
+
+Le workflow V199 [51934553362](https://github.com/arnorafter/jeu-f1/actions/runs/51934553362) a terminé avec succès et publié l'artefact [17905844256](https://github.com/arnorafter/jeu-f1/actions/runs/51934553362/artifacts/17905844256). Les 35 snapshots ont un encadrement GPS commun complet :
+- 23 brackets GPS soutiennent l'ordre du classement ;
+- 11 brackets montrent le même ordre GPS contradictoire avant et après le snapshot de classement ;
+- 1 bracket traverse un changement d'ordre entre les deux échantillons GPS : Espagne, 55/44.
+
+Les 12 désaccords V198 sont donc clarifiés comme suit : 11 contradictions persistantes entre sources, non expliquées par un simple échantillon GPS isolé ou par un croisement temporel dans le bracket ; 1 cas temporellement ambigu. Les 11 cas persistants ne permettent toujours pas d'identifier à eux seuls la source fautive (position feed, alignement/projection GPS ou définition des événements candidats). Aucun dépassement n'est confirmé. **Enquête V198/V199 clôturée au niveau diagnostic ; aucune correction du moteur ou des classements n'est justifiée.**
+
+La météo peut reprendre. Les paramètres gelés restent inchangés.
