@@ -45,3 +45,17 @@ Le module `lateral_path_v375.py` transforme une distance curviligne et un offset
 La chaîne n'est pas encore branchée au solveur V161 ni au flux V165/V158/V157/V92. Le sens de circulation des lignes sources doit toujours être certifié avant usage de la latéralité en règles de course.
 
 Tests V375 : 19 tests unitaires passent sur GitHub Actions ; compilation Python réussie.
+
+
+## Audit du sens de circulation — 18 circuits
+Le contrôle géométrique V375 calcule désormais le sens d'enroulement (horaire/antihoraire) des points sources pour les 18 tracés. Ce résultat décrit uniquement l'ordre des coordonnées dans le fichier : il ne prouve pas le sens de course officiel.
+
+Constat sur les sources examinées : ni le catalogue V141 ni le paquet V361 ne déclarent explicitement si l'ordre des points suit le sens de course ou lui est opposé. Le dépôt TUMFTM documente la possibilité de retourner un tracé importé (`flip_imp_track`) pour inverser son sens ; cela confirme qu'on ne peut pas déduire le sens de course du seul ordre de points. La source Imola a elle aussi besoin d'une comparaison indépendante à son tracé de course.
+
+En conséquence :
+- les 18 circuits reçoivent un diagnostic de winding, mais restent `UNVERIFIED` pour le sens de course ;
+- V375 bloque l'utilisation d'une orientation de course tant qu'un enregistrement explicite et une preuve ne sont pas fournis ;
+- si l'ordre source est opposé au sens de course, le module inverse les points et échange correctement les largeurs gauche/droite ;
+- aucun sens horaire/antihoraire n'est inventé à partir du winding.
+
+Référence technique sur le workflow TUMFTM et l'option d'inversion : https://github.com/TUMFTM/laptime-simulation (documentation et `flip_imp_track` dans `main_opt_raceline.py`).
