@@ -5663,3 +5663,14 @@ Aucune pondération globale n'est requise ni appliquée dans les contributions e
 Vérifier l'exécution CI sur `08851a35`. Si l'import est résolu, traiter la prochaine erreur réelle du lancement, puis obtenir l'artefact `v332-full-season-ai-baseline` avec 18 GP terminés avant toute déclaration de simulation complète.
 
 Aucune règle sportive, donnée pilote, note, coefficient, chrono, matrice d'affinité, stratégie V287 ou calendrier n'a été modifié. Q1/Q2 uniquement ; aucun Q3. Aucun merge, déploiement, paiement, activation de facturation ou moyen de paiement ajouté.
+
+
+## Relevé horaire — V338 — 31 décembre 2026, 11h02 Europe/Paris
+
+- **Cumul global conservé : 81 %** ; **delta : +0 point**. La simulation complète des 18 GP reste à valider.
+- Le run V86 push #52944288018 a exécuté avec succès la régression préalable : **711 tests réussis, 1 ignoré et 87 sous-tests réussis**. L'étape V332 échouait ensuite avec `ModuleNotFoundError: No module named 'f1_driver_ai_v51'`.
+- Analyse : le workflow restaure le module historique dans `runtime/`, mais l'étape de lancement V332 n'héritait pas du `PYTHONPATH` déclaré sur l'étape précédente.
+- Correctif CI publié : réutilisation exacte du `PYTHONPATH` de la régression intégrée dans l'étape de simulation V332. Commit [ce40b3ac](https://github.com/arnorafter/jeu-f1/commit/ce40b3aca694ea4f5335fb9a06c802aeed85922d).
+- Validation en attente : aucun nouveau run associé au commit correctif n'était encore retourné au dernier contrôle. Aucun test local exécuté, aucun artefact saison complète disponible ; les 18 GP ne sont pas déclarés terminés.
+- Règles, coefficients, données pilotes, chronos, affinités, réglages, stratégies et calendrier inchangés. Q1/Q2 uniquement ; aucun Q3. Aucun merge, déploiement, paiement, activation de facturation ou moyen de paiement ajouté.
+- Détail : [SUIVI/EXECUTIONS/V338-2026-12-31.md](https://github.com/arnorafter/jeu-f1/blob/feature/v332-full-season-integrated-simulation/SUIVI/EXECUTIONS/V338-2026-12-31.md).
