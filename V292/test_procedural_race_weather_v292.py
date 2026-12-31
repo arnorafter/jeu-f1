@@ -7,6 +7,10 @@ class ProceduralWeatherV292Tests(unittest.TestCase):
         self.assertEqual(set(OFFICIAL_GPS),set(CLIMATE_PROFILES))
         self.assertEqual(len(OFFICIAL_GPS),18)
         self.assertNotEqual(climate_profile_v292("Hockenheim"),climate_profile_v292("Nürburgring"))
+    def test_german_rain_session_probabilities_match_v352_climatology(self):
+        self.assertEqual(climate_profile_v292("Hockenheim")["rain_session_chance_pct"], 32)
+        self.assertEqual(climate_profile_v292("Nürburgring")["rain_session_chance_pct"], 27)
+
     def test_fixed_seed_reproduces_timeline(self):
         a=generate_race_weather_v292("Silverstone",52,20261228)
         self.assertEqual(a,generate_race_weather_v292("Silverstone",52,20261228))
