@@ -128,7 +128,9 @@ def load_orientation_records_v375(path: str | Path) -> dict[str, OrientationReco
             raise ValueError(f"V375 {gp}: race direction is missing or invalid")
         if row.get("race_direction_status") != "VERIFIED_F1DB":
             raise ValueError(f"V375 {gp}: race direction is not verified")
-        if row.get("source_winding_matches_direction") is not True:
+        expected_winding = "CLOCKWISE" if direction == "CLOCKWISE" else "COUNTERCLOCKWISE"
+        if (row.get("source_winding_matches_direction") is not True
+                or row.get("source_winding") != expected_winding):
             raise ValueError(f"V375 {gp}: source winding does not match race direction")
         if not isinstance(evidence_url, str) or not evidence_url.startswith("https://"):
             raise ValueError(f"V375 {gp}: evidence URL is required")
