@@ -39,7 +39,7 @@ Date de décision utilisateur : 31/12/2026. Statut : **VALIDÉE ET FIGÉE**.
 Formule par trait : `(75 - note) × coefficient × exposition par tour`. Les six contributions sont additionnées, puis le delta d'affinité V316 est ajouté. Delta négatif = gain de temps ; positif = perte.
 
 ## Écart saisonnier
-La référence de calibration gelée est **0,2176 s/GP** (3,917220 s sur 18 GP), arrondie à quatre décimales. Le chiffre historique V2 de 0,199 s/GP n'est pas reproduit par les données V310/V316 disponibles ; il reste un repère historique, pas la valeur active. Le calcul exact V318 est généré par `build_frozen_18x18_matrix_v318()`.
+La référence de calibration gelée est **0,218160491 s/GP** (3,926888837 s sur 18 GP), soit **0,2182 s/GP** arrondi à quatre décimales. Le recalcul V318 après intégration des nouveaux profils Hamilton/Antonelli donne Lewis Hamilton comme meilleur cumul (-2,556964 s) et Fernando Alonso comme cumul le plus élevé (+1,369925 s). Le chiffre historique V2 de 0,199 s/GP n'est pas reproduit par les données V310/V316 disponibles ; il reste un repère historique, pas la valeur active. Le calcul exact V318 est généré par `build_frozen_18x18_matrix_v318()`.
 
 Les rangs V317 (victoires, podiums, P16-P18) sont des résultats analytiques comparatifs, pas une validation complète du moteur de course.
 
