@@ -32,10 +32,15 @@ class V118NewGameReadinessTests(unittest.TestCase):
     def test_missing_and_partial_inputs_are_explicit(self):
         report = build_new_game_readiness_v118()
         self.assertEqual(set(report["missing_categories"]),
-                         {"driver_pace", "incident_policy"})
+                         {"incident_policy"})
         checks = {item["key"]: item for item in report["checks"]}
         self.assertEqual(checks["base_pace"]["status"], "available")
-        self.assertEqual(checks["driver_pace"]["status"], "missing")
+        self.assertEqual(checks["driver_pace"]["status"], "available")
+        self.assertIn("V318", checks["driver_pace"]["source"])
+        self.assertIn("V319", checks["driver_pace"]["source"])
+        self.assertEqual(report["driver_pace_calibration_version"], "V318")
+        self.assertEqual(report["driver_pace_bridge_version"], "V319")
+        self.assertEqual(report["driver_pace_driver_gp_rows"], 324)
         self.assertEqual(report["base_chrono_count"], 18)
         self.assertIn("circuit_geometry", report["partial_categories"])
         self.assertIn("settings", report["partial_categories"])
