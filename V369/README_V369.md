@@ -23,3 +23,19 @@ L'outil consomme l'audit relationnel V367, vérifie la présence des trois IDs d
 
 ## Tests
 `PYTHONPATH=V369 python -m unittest discover -s V369 -p 'test_*.py' -v`
+
+## Résultat live confirmé — 31/12/2026
+
+Workflow GitHub Actions [53004834792](https://github.com/arnorafter/jeu-f1/actions/runs/53004834792) : success. Les quatre tests de fixture, l'extraction Overpass live, la classification et la publication de l'artefact ont réussi.
+
+Relation OSM 9291096, version 6 :
+- way 176764793 : 114,26 m, 3 nœuds ;
+- way 1025616646 : 34,11 m, 8 nœuds ;
+- way 1025616647 : 20,50 m, 7 nœuds ;
+- total des trois ways : **168,87 m** ;
+- composante de 3 ways, séparée de la boucle GP principale ;
+- emprise WGS84 : longitude 11.7163452 à 11.7181493 ; latitude 44.3437867 à 44.3440525.
+
+Artefact : `v369-imola-variante-bassa-audit`, ID 18346955674, SHA-256 `7fcdfb5147e2a56e22c89e4c8fabae706d570ebf9a3fe76b8de9a3d1fafdffe6`.
+
+Cette extraction confirme une composante cartographiée comme Variante Bassa, mais ne permet pas de l'attribuer à une année/configuration précise. La géométrie reste hors de la boucle GP actuelle. Aucun changement de V361.
