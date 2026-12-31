@@ -248,7 +248,7 @@ def build_official_season_wet_scenarios_v344(
         raise WetWeatherResearchErrorV344("race_laps_by_gp must contain exactly the 18 official GPs")
     if set(rain_intensity_by_gp) != set(OFFICIAL_GPS):
         raise WetWeatherResearchErrorV344("rain_intensity_by_gp must contain exactly the 18 official GPs")
-    drainage = circuit_drainage_by_gp or {gp: 0.5 for gp in OFFICIAL_GPS}
+    drainage = {gp: 0.5 for gp in OFFICIAL_GPS} if circuit_drainage_by_gp is None else circuit_drainage_by_gp
     if set(drainage) != set(OFFICIAL_GPS):
         raise WetWeatherResearchErrorV344("circuit_drainage_by_gp must contain exactly the 18 official GPs")
 
