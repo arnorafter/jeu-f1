@@ -538,6 +538,20 @@ def start_live_race_v261(payload: Mapping[str, Any], gp: str, player_driver: str
                 lap_control_source=lap_control,
             )
             with session.lock:
+                # Time penalties not served at a pit stop are added to the final time.
+                # Any drive-through / stop-go still outstanding at the chequered flag
+                # is a disqualification, even if its three-lap deadline had not elapsed.
+                for car_id, penalty_state in list(session.penalty_states.items()):
+                    if penalty_state.pending_time_penalty_s > 0:
+                        session.race_time_adjustments[car_id] = (
+                            session.race_time_adjustments.get(car_id, 0.0)
+                            + penalty_state.pending_time_penalty_s
+                        )
+                        session.penalty_states[car_id] = replace(
+                            penalty_state, pending_time_penalty_s=0.0
+                        )
+                    if penalty_state.pending_drive_through or penalty_state.pending_stop_go:
+                        session.disqualified_cars.add(car_id)
                 session.final_classification = _adjust_live_standings_v373(
                     session, [_standing(row) for row in result.final_standings]
                 )
