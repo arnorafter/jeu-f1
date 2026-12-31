@@ -5928,3 +5928,14 @@ Aucun résultat vert/rouge n'est encore revendiqué pour ces exécutions. La val
 - Le chantier météo dispose maintenant d'une matrice de scénarios et d'un audit descriptif reproductible. Les sorties d'alignement V46/V255 restent des diagnostics, pas une mesure de précision.
 - Comparaison GitHub relevée après livraison : branche en avance de **113 commits**, **0 en retard** sur main. PR #194 toujours ouverte et non fusionnée.
 - Prochaine priorité : améliorer le réalisme des calendriers de scénarios (distances réelles des GP plutôt que les 12 tours de test), puis étudier les sensibilités et divergences par profil sans promouvoir les coefficients exploratoires. Les règles pneus et paramètres gelés restent inchangés.
+
+
+## Relevé de continuation — 31 décembre 2026 — météo V348 aux distances officielles
+
+- Après validation V347 (35/35 tests météo + identité), constat confirmé : les 72 scénarios V346 utilisaient 12 tours par GP dans la matrice de test. Ce format court valide la logique, mais ne permet pas de comparer les profils sur des durées de course réalistes.
+- Nouvelle version V348 : les quatre profils météo sont désormais exécutés avec les nombres de tours officiels de référence propres à chaque GP, issus de V272. Le résultat conserve aussi les distances de course et années de référence V272.
+- Couverture : 18 GP × quatre profils = 72 scénarios, avec une durée propre à chaque circuit (au lieu de 12 tours uniformes).
+- Ajout des tests de concordance exacte des tours V272, couverture des 72 cas, acceptation par l'audit V347, déterminisme et garde-fous de recherche.
+- Fichiers V348 : module, cinq tests et README ; workflow météo étendu à V348.
+- CI V348 : déclenchement attendu sur le commit du workflow ; résultat à confirmer avant de déclarer la version validée.
+- Garde-fous inchangés : V46 reste exploratoire, V255 inchangé, pas de chronos/usure/stratégie de production, pas de changement moteur.
