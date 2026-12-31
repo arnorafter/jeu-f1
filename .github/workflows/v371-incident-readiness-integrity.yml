@@ -1,0 +1,26 @@
+name: V371 incident readiness integrity
+on:
+  pull_request:
+    paths: ["V354/**", "V371/**", ".github/workflows/v371-incident-readiness-integrity.yml"]
+  push:
+    paths: ["V354/**", "V371/**", ".github/workflows/v371-incident-readiness-integrity.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  readiness-integrity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run V354 baseline tests
+        env:
+          PYTHONPATH: V354
+        run: python -m unittest discover -s V354 -p 'test_*.py' -v
+      - name: Run V371 integrity tests
+        env:
+          PYTHONPATH: V354:V371
+        run: python -m unittest discover -s V371 -p 'test_*.py' -v
