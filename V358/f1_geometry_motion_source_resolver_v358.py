@@ -43,6 +43,19 @@ V141_TO_OFFICIAL_V358 = {
     "Monza": "Monza",
 }
 
+PLANNED_CIRCUIT_CONFIGURATIONS_V358 = (
+    {
+        "name": "Monaco classique",
+        "status": "PLANNED_NOT_IN_OFFICIAL_CALENDAR",
+        "counts_toward_current_official_calendar": False,
+    },
+    {
+        "name": "Monaco redessiné",
+        "status": "PLANNED_NOT_IN_OFFICIAL_CALENDAR",
+        "counts_toward_current_official_calendar": False,
+    },
+)
+
 
 @dataclass(frozen=True)
 class MotionTrackProfileV358:
@@ -159,6 +172,12 @@ def build_geometry_motion_source_inventory_v358() -> dict[str, Any]:
         "version": "V358",
         "official_calendar_count": len(OFFICIAL_GPS),
         "official_calendar": list(OFFICIAL_GPS),
+        "planned_future_configurations": {
+            "count": len(PLANNED_CIRCUIT_CONFIGURATIONS_V358),
+            "configurations": [dict(row) for row in PLANNED_CIRCUIT_CONFIGURATIONS_V358],
+            "eventual_configuration_count_if_both_are_integrated": len(OFFICIAL_GPS) + len(PLANNED_CIRCUIT_CONFIGURATIONS_V358),
+            "does_not_modify_current_official_calendar": True,
+        },
         "sources": {
             "V115": {
                 "count": v115["count"],
@@ -189,6 +208,7 @@ def build_geometry_motion_source_inventory_v358() -> dict[str, Any]:
 
 __all__ = [
     "MotionTrackProfileV358",
+    "PLANNED_CIRCUIT_CONFIGURATIONS_V358",
     "V141_TO_OFFICIAL_V358",
     "build_motion_track_profile_v358",
     "build_geometry_motion_source_inventory_v358",
