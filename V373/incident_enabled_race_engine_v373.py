@@ -262,18 +262,17 @@ def simulate_incident_enabled_race_v373(
     lap_control_source=None,
     incident_effect_source=None,
 ) -> RaceResultV91:
-    """Run 18 driver profiles with a per-lap, externally decided control state.
+    """Run an 18-car race with incident effects inside the physical lap loop.
 
-    Base lap times are caller-supplied reference laps. V40 physics deltas are
-    added once per lap. Driver AI selects tyre-management mode; engine modes,
-    traffic inputs, pit stops and Safety Car laps are explicit inputs. The
-    Safety Car flag affects the V40 physical model, but peloton compression,
-    restart ordering and passing geometry remain outside this release. The
-    optional event_context_source receives the previous lap's standings,
-    physics ledger and pit events; it is mutually exclusive with event_source.
-    The optional lap_control_source receives only completed prior-lap records
-    and may return current-lap player engine modes and a pit compound to fit
-    at the end of the current lap. It cannot change race-control state.
+    Base lap times and the V40/V41 physical model remain unchanged. The cars
+    sequence is the starting-grid order. event_context_source receives only
+    completed prior-lap records and decides the current race-control state;
+    incident_effect_source supplies current-lap time loss, damage, repair,
+    retirement, disqualification and the reserved __race_control__ state.
+    Safety Car laps compress gaps and prohibit on-track overtakes. A late
+    restart can extend the distance once; a red flag pauses the current lap
+    and resumes that same lap from a standing grid. lap_control_source only
+    receives completed prior-lap data and returns player commands.
     """
     if event_source is not None and event_context_source is not None:
         raise ValueError("V101 accepts either event_source or event_context_source, not both")
