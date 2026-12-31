@@ -6026,3 +6026,11 @@ Confronter les profils synthétiques à des observations météo historiques de 
 - Correction du mapping canadien « Montréal » et test unitaire ajouté ; provenance du collecteur clarifiée OpenF1/FastF1.
 - Collecte des 18 GP réactivée dans le workflow, avec artefact conservé même si une session manque. Run [52960284377](https://github.com/arnorafter/jeu-f1/actions/runs/52960284377) en cours à l'installation des dépendances ; couverture après correctif non encore confirmée.
 - Rapport d'exécution : [V290 — collecte historique](EXECUTIONS/V290-COLLECTE-HISTORIQUE-2026-12-31.md).
+
+
+## Résultat collecte historique V290 — 31 décembre 2026
+
+- Run [52960442646](https://github.com/arnorafter/jeu-f1/actions/runs/52960442646) : tests V290 réussis, collecte terminée, artefact [18326833925](https://github.com/arnorafter/jeu-f1/actions/runs/52960442646/artifacts/18326833925).
+- Couverture réelle **16/18 GP**. Le mapping « Montréal » corrige le Canada ; le contrôle de débit évite le 429 sur la Chine.
+- Hockenheim 2019 et Nürburgring 2020 restent indisponibles via le repli FastF1 (DataNotLoadedError). Le workflow reste rouge pour signaler honnêtement la couverture incomplète ; l'artefact est préservé.
+- Aucun remplissage artificiel des deux sessions manquantes. La météo réelle peut servir à une analyse partielle 16/18, pas à une calibration finale complète.
