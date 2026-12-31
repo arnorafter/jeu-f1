@@ -2,6 +2,7 @@ import unittest
 
 from V114.f1_new_game_setup_v114 import OFFICIAL_GPS
 from V358.f1_geometry_motion_source_resolver_v358 import (
+    PLANNED_CIRCUIT_CONFIGURATIONS_V358,
     V141_TO_OFFICIAL_V358,
     build_geometry_motion_source_inventory_v358,
     build_motion_track_profile_v358,
@@ -76,6 +77,25 @@ class GeometryMotionSourceResolverV358Tests(unittest.TestCase):
         self.assertEqual(inventory["sources"]["V223"]["count"], 18)
         self.assertTrue(inventory["no_silent_fallback"])
         self.assertTrue(inventory["no_production_calibration_claim"])
+
+    def test_two_monaco_configurations_are_planned_but_not_in_current_18(self):
+        self.assertEqual(len(OFFICIAL_GPS), 18)
+        self.assertIn("Hockenheim", OFFICIAL_GPS)
+        self.assertIn("Nürburgring", OFFICIAL_GPS)
+        self.assertEqual(
+            [row["name"] for row in PLANNED_CIRCUIT_CONFIGURATIONS_V358],
+            ["Monaco classique", "Monaco redessiné"],
+        )
+        self.assertTrue(
+            all(not row["counts_toward_current_official_calendar"]
+                for row in PLANNED_CIRCUIT_CONFIGURATIONS_V358)
+        )
+        inventory = build_geometry_motion_source_inventory_v358()
+        planned = inventory["planned_future_configurations"]
+        self.assertEqual(planned["count"], 2)
+        self.assertEqual(planned["eventual_configuration_count_if_both_are_integrated"], 20)
+        self.assertTrue(planned["does_not_modify_current_official_calendar"])
+        self.assertEqual(inventory["official_calendar_count"], 18)
 
 
 if __name__ == "__main__":
