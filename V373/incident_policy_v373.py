@@ -391,6 +391,7 @@ def decide_race_control_v373(
     incidents: Sequence[IncidentEventV373],
     safety_car_until_lap: int,
     red_flag_until_lap: int,
+    previous_safety_car_active: bool = False,
 ) -> RaceControlDecisionV373:
     if type(lap) is not int or lap < 1:
         raise ValueError("V373 race-control lap must be positive")
@@ -398,6 +399,8 @@ def decide_race_control_v373(
         raise ValueError("V373 Safety Car release lap must be non-negative")
     if type(red_flag_until_lap) is not int or red_flag_until_lap < 0:
         raise ValueError("V373 red-flag release lap must be non-negative")
+    if type(previous_safety_car_active) is not bool:
+        raise TypeError("V373 previous Safety Car state must be bool")
     if any(not isinstance(item, IncidentEventV373) or item.lap != lap for item in incidents):
         raise ValueError("V373 race-control incidents must belong to the current lap")
     ids = tuple(item.incident_id for item in incidents)
@@ -418,6 +421,13 @@ def decide_race_control_v373(
             lap, RaceFlagV373.SAFETY_CAR, True, False,
             RestartProcedureV373.BEHIND_SAFETY_CAR,
             "Safety Car : zone d'incident en cours de sécurisation.", ids,
+        )
+    if previous_safety_car_active:
+        return RaceControlDecisionV373(
+            lap, RaceFlagV373.GREEN, False, False,
+            RestartProcedureV373.BEHIND_SAFETY_CAR,
+            "Reprise après Safety Car : départ lancé derrière la voiture de sécurité.",
+            ids,
         )
     if any(item.flag is RaceFlagV373.LOCAL_YELLOW for item in incidents):
         return RaceControlDecisionV373(
