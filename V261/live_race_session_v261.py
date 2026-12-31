@@ -77,6 +77,8 @@ class _Session:
     previous_standings: tuple[Any, ...] = ()
     previous_sc_active: bool = False
     incident_history: list[dict[str, Any]] = field(default_factory=list)
+    steward_history: list[dict[str, Any]] = field(default_factory=list)
+    pending_investigations: dict[str, dict[str, Any]] = field(default_factory=dict)
     penalty_history: list[dict[str, Any]] = field(default_factory=list)
     race_control_history: list[dict[str, Any]] = field(default_factory=list)
     pending_flash_events: list[dict[str, Any]] = field(default_factory=list)
@@ -284,6 +286,8 @@ def _build_live_state(session: _Session, lap: int, standings, ledger, pits, conf
             "red_flag_active": False, "reason": "Piste dégagée.",
         },
         "incident_history": list(session.incident_history),
+        "steward_history": list(session.steward_history),
+        "pending_investigations": list(session.pending_investigations.values()),
         "penalty_history": list(session.penalty_history),
         "race_control_history": list(session.race_control_history),
         "penalties": _penalty_rows_v373(session, driver_by_car),
@@ -402,6 +406,27 @@ def start_live_race_v261(payload: Mapping[str, Any], gp: str, player_driver: str
             })
             return False
 
+        # Resolve investigations only from completed evidence; obvious fault is
+        # decided immediately, ordinary uncertainty gets one lap, and a red-flag
+        # pile-up gets two laps at most.
+        for investigation_id, pending in list(session.pending_investigations.items()):
+            if lap >= int(pending["deadline_lap"]):
+                decision_record = {
+                    "event_id": f"{investigation_id}-FINAL-DECISION",
+                    "lap": lap, "drivers": list(pending["drivers"]),
+                    "action": "DECIDED", "outcome": "RACING_INCIDENT",
+                    "deadline_lap": pending["deadline_lap"],
+                    "reason": "Aucune faute causale établie après examen des éléments disponibles.",
+                    "penalties": {},
+                }
+                session.steward_history.append(decision_record)
+                session.pending_flash_events.append({
+                    "event_id": decision_record["event_id"], "kind": "STEWARDS",
+                    "message": "DIRECTION DE COURSE — INCIDENT DE COURSE — aucune pénalité.",
+                    "requires_decision": False, "facts": decision_record,
+                })
+                session.pending_investigations.pop(investigation_id, None)
+
         ledger_by_car = {row.car_id: row for row in previous_ledger}
         contexts = []
         for car in race_cars:
@@ -459,12 +484,56 @@ def start_live_race_v261(payload: Mapping[str, Any], gp: str, player_driver: str
                 "damage_penalty_s_per_lap_by_car": dict(event.damage_penalty_s_per_lap_by_car or {}),
                 "damage_laps_by_car": dict(event.damage_laps_by_car or {}),
             }
+            if event.kind is IncidentKindV373.COLLISION:
+                if event.responsible_car_ids:
+                    outcome = (
+                        "SHARED_RESPONSIBILITY" if len(event.responsible_car_ids) > 1
+                        else f"{event.responsible_car_ids[0]}_RESPONSIBLE"
+                    )
+                    event_payload["investigation_status"] = "DECIDED_IMMEDIATELY"
+                    event_payload["decision"] = outcome
+                    session.steward_history.append({
+                        "event_id": f"{event.incident_id}-DECISION",
+                        "lap": lap, "drivers": list(event.driver_names),
+                        "action": "DECIDED_IMMEDIATELY", "outcome": outcome,
+                        "deadline_lap": lap, "reason": event.reason,
+                        "penalties": {key: value.value for key, value in event.penalty_by_car.items()},
+                    })
+                    steward_message = f"DIRECTION DE COURSE — {outcome.replace('_', ' ')} — {event.reason}"
+                    flash_kind = "STEWARDS"
+                else:
+                    investigation_laps = 2 if event.red_flag_required else 1
+                    deadline_lap = lap + investigation_laps
+                    event_payload["investigation_status"] = "UNDER_INVESTIGATION"
+                    event_payload["decision_deadline_lap"] = deadline_lap
+                    session.pending_investigations[event.incident_id] = {
+                        "event_id": event.incident_id, "lap": lap,
+                        "drivers": list(event.driver_names),
+                        "deadline_lap": deadline_lap, "reason": event.reason,
+                    }
+                    session.steward_history.append({
+                        "event_id": f"{event.incident_id}-INVESTIGATION",
+                        "lap": lap, "drivers": list(event.driver_names),
+                        "action": "UNDER_INVESTIGATION", "outcome": "PENDING",
+                        "deadline_lap": deadline_lap, "reason": event.reason,
+                        "penalties": {},
+                    })
+                    steward_message = (
+                        f"INCIDENT UNDER INVESTIGATION — décision au plus tard au tour {deadline_lap}."
+                    )
+                    flash_kind = "INCIDENT"
+                session.pending_flash_events.append({
+                    "event_id": f"{event.incident_id}-STEWARD",
+                    "kind": flash_kind, "message": steward_message,
+                    "requires_decision": False, "facts": event_payload,
+                })
+            else:
+                session.pending_flash_events.append({
+                    "event_id": event.incident_id, "kind": "INCIDENT",
+                    "message": f"{', '.join(event.driver_names)} — {event.reason}",
+                    "requires_decision": False, "facts": event_payload,
+                })
             session.incident_history.append(event_payload)
-            session.pending_flash_events.append({
-                "event_id": event.incident_id, "kind": "INCIDENT",
-                "message": f"{', '.join(event.driver_names)} — {event.reason}",
-                "requires_decision": False, "facts": event_payload,
-            })
             for car_id, penalty in event.penalty_by_car.items():
                 state = session.penalty_states.get(car_id, PenaltyStateV373())
                 updated_state = apply_penalty_v373(state, penalty)
@@ -755,6 +824,8 @@ def start_live_race_v261(payload: Mapping[str, Any], gp: str, player_driver: str
                 session.snapshot["next_flash"] = None
                 session.snapshot["race_control"] = dict(session.current_race_control)
                 session.snapshot["incident_history"] = list(session.incident_history)
+                session.snapshot["steward_history"] = list(session.steward_history)
+                session.snapshot["pending_investigations"] = list(session.pending_investigations.values())
                 session.snapshot["penalty_history"] = list(session.penalty_history)
                 session.snapshot["race_control_history"] = list(session.race_control_history)
                 session.snapshot["penalties"] = _penalty_rows_v373(
