@@ -47,15 +47,19 @@ La chaîne n'est pas encore branchée au solveur V161 ni au flux V165/V158/V157/
 Tests V375 : 19 tests unitaires passent sur GitHub Actions ; compilation Python réussie.
 
 
-## Audit du sens de circulation — 18 circuits
-Le contrôle géométrique V375 calcule désormais le sens d'enroulement (horaire/antihoraire) des points sources pour les 18 tracés. Ce résultat décrit uniquement l'ordre des coordonnées dans le fichier : il ne prouve pas le sens de course officiel.
+## Audit du sens de circulation — 18 circuits vérifiés
+Le registre `track_orientation_status_v375.json` contient maintenant les 18 directions officielles et leur preuve. La source F1DB, publiée dans le navigateur de données TracingInsights, documente le champ `direction` pour le layout courant ou le plus récemment utilisé. Les directions ont été croisées avec l'enroulement signé recalculé indépendamment sur les points des géométries V141/V361.
 
-Constat sur les sources examinées : ni le catalogue V141 ni le paquet V361 ne déclarent explicitement si l'ordre des points suit le sens de course ou lui est opposé. Le dépôt TUMFTM documente la possibilité de retourner un tracé importé (`flip_imp_track`) pour inverser son sens ; cela confirme qu'on ne peut pas déduire le sens de course du seul ordre de points. La source Imola a elle aussi besoin d'une comparaison indépendante à son tracé de course.
+Résultat :
+- **14 circuits horaires** : Mexico, Canada, Australie, Silverstone, Monza, Espagne, Autriche, Hockenheim, Nürburgring, Zandvoort, Japon, Belgique, Bahreïn et Chine.
+- **4 circuits antihoraires** : Abu Dhabi, Brésil, Imola et États-Unis (COTA).
+- **18/18 concordances** : l'enroulement source correspond au sens de course déclaré ; aucun tracé ne doit être inversé.
+- Le module d'orientation charge le registre et n'autorise l'ordre de course que si le statut est vérifié et si une URL de preuve est présente.
+- Si une future version de géométrie présente un ordre opposé au sens de course, le module sait inverser les points et échanger les largeurs gauche/droite.
 
-En conséquence :
-- les 18 circuits reçoivent un diagnostic de winding, mais restent `UNVERIFIED` pour le sens de course ;
-- V375 bloque l'utilisation d'une orientation de course tant qu'un enregistrement explicite et une preuve ne sont pas fournis ;
-- si l'ordre source est opposé au sens de course, le module inverse les points et échange correctement les largeurs gauche/droite ;
-- aucun sens horaire/antihoraire n'est inventé à partir du winding.
+Cette validation confirme le sens global et l'ordre des points. Elle ne certifie pas la précision topographique des lignes centrales ni les limites de piste. Pour chaque changement futur de layout ou de source, l'audit doit être refait.
 
-Référence technique sur le workflow TUMFTM et l'option d'inversion : https://github.com/TUMFTM/laptime-simulation (documentation et `flip_imp_track` dans `main_opt_raceline.py`).
+Sources de référence :
+- F1DB / TracingInsights — table des circuits, champ `direction` et définition « current or most recently used layout » : https://tracinginsights.com/f1db/circuits
+- Fiches détaillées des circuits : https://tracinginsights.com/stats/circuits/
+- TUMFTM documente la possibilité de retourner un tracé importé (`flip_imp_track`) ; c'est pourquoi l'ordre des coordonnées a été comparé explicitement à la direction F1DB au lieu d'être supposé : https://github.com/TUMFTM/laptime-simulation
