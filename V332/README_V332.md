@@ -25,3 +25,8 @@ La politique V287 est une heuristique IA déclarée provisoire, pas une calibrat
 python -m V332.full_season_ai_simulation_v332 --output V332/season_simulation_v332.json
 python -m unittest V332.test_full_season_ai_simulation_v332 -v
 ```
+
+
+## Exécution CI — environnement runtime
+
+Le workflow V86 transmet au lanceur de saison le même `PYTHONPATH` que celui utilisé par la régression intégrée, y compris le dossier `runtime/` restauré depuis l'archive historique. Cette configuration est nécessaire pour résoudre les imports directs des modules historiques appelés par V91. La réussite de la simulation complète reste conditionnée au run GitHub Actions et à l'artefact de saison vérifié.
