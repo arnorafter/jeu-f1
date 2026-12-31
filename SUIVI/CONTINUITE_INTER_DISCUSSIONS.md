@@ -2308,3 +2308,11 @@ GitHub Actions a créé les runs push V86 #52875887189 et V295/V296 #52875886930
 - Le workflow V358 inclut désormais l'audit V359 dans les validations push/PR et surveille aussi les changements de workflow.
 - Le suivi horaire est append-only et conserve le cumul global à 87 %, delta +0 point : l'audit améliore la traçabilité, mais ne fournit pas encore une calibration physique empirique.
 - PR #203 reste ouverte, non fusionnée. Les runs de régression V294/V295-V296 déclenchés sur la tête PR sont indépendants du résultat V358/V359 et doivent être suivis séparément.
+
+
+### Revalidation sur la tête actualisée de la PR #203 — 31 décembre 2026, 13h22 Europe/Paris
+
+- V359 run **52972056368 : success** ; le test d'audit complet a terminé sans erreur sur la tête `126a57652b6f8e9088eb1af0337e31e529e4ce20`.
+- V358 run **52972056442 : success** ; les tests du contrat V358 et l'audit V359 sont tous deux terminés avec succès.
+- V318 run **52972056411 : success** sur la même tête. Les workflows V294 et V295/V296 déclenchés par la PR sont encore en cours/queue au dernier contrôle et ne sont pas déclarés validés ici.
+- PR #203 toujours ouverte, mergeable, non fusionnée.
