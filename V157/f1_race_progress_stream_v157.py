@@ -19,10 +19,14 @@ class CarProgressTickV157:
     throttle_pct: float
     brake_pct: float
     lateral_error_m: float = 0.0
+    # Signed offset from the centreline: +right, -left; None means unavailable.
+    lateral_offset_m: float | None = None
 
     def validate(self, circuit_length_m: float) -> None:
         values=(self.timestamp_s,self.distance_m,self.speed_kmh,self.throttle_pct,
                 self.brake_pct,self.lateral_error_m)
+        if self.lateral_offset_m is not None and not isfinite(float(self.lateral_offset_m)):
+            raise ValueError("V157 signed lateral offset must be finite when supplied")
         if not self.car_id.strip() or self.lap < 1 or not all(isfinite(float(v)) for v in values):
             raise ValueError("Invalid V157 tick identity or numeric value")
         if self.timestamp_s < 0 or not 0 <= self.distance_m <= circuit_length_m:
@@ -68,7 +72,7 @@ def to_v92_samples_v157(stream: ProgressStreamV157) -> list[TelemetrySampleV92]:
     """Adapt explicit runtime ticks; never infer or interpolate missing motion."""
     stream.validate()
     return [TelemetrySampleV92(t.car_id,t.lap,t.timestamp_s,t.distance_m,t.speed_kmh,
-                               t.throttle_pct,t.brake_pct,t.lateral_error_m)
+                               t.throttle_pct,t.brake_pct,t.lateral_error_m,t.lateral_offset_m)
             for t in sorted(stream.ticks,key=lambda x:(x.timestamp_s,x.car_id))]
 
 __all__=["CarProgressTickV157","ProgressStreamV157","to_v92_samples_v157"]
