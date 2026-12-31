@@ -73,13 +73,13 @@ def _extract_standings(result: Any) -> tuple[Any, ...]:
 
 def _adjust_standings_for_graining(
     standings: Sequence[Any], losses: Mapping[str, float], *,
-    event_lap: int, only_event_lap: bool = False,
+    event_lap: int, from_event_lap: bool = False,
 ) -> tuple[Any, ...]:
     """Apply V44 graining at the event lap and rebuild positions per lap."""
     adjusted = []
     for row in standings:
         row_lap = int(getattr(row, "lap", event_lap))
-        applies = not only_event_lap or row_lap == event_lap
+        applies = not from_event_lap or row_lap >= event_lap
         loss = float(losses.get(str(row.car_id), 0.0)) if applies else 0.0
         changes = {"elapsed_s": float(row.elapsed_s) + loss}
         if row_lap == event_lap and hasattr(row, "last_lap_s"):
@@ -202,7 +202,7 @@ def run_integrated_overtake_v386(
     )
     lap_standings = _adjust_standings_for_graining(
         race_result.lap_standings, graining_losses, event_lap=event_lap,
-        only_event_lap=True,
+        from_event_lap=True,
     )
     race_result = replace(
         race_result, final_standings=final_standings,
