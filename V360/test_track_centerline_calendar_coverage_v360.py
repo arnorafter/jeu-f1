@@ -2,9 +2,8 @@ import json
 import unittest
 from pathlib import Path
 
-from track_centerline_calendar_coverage_v360 import (
-    audit_centerline_calendar_coverage_v360,
-)
+import track_centerline_calendar_coverage_v360 as coverage_v360
+from track_centerline_calendar_coverage_v360 import audit_centerline_calendar_coverage_v360
 
 ROOT = Path(__file__).resolve().parents[1]
 OFFICIAL_GPS = (
@@ -69,13 +68,16 @@ class TrackCenterlineCalendarCoverageTestsV360(unittest.TestCase):
             "track_count": 2,
             "tracks": [
                 {"circuit": "Abu Dhabi"},
-                {"circuit": "États-Unis (COTA)"},
+                {"circuit": "Second Abu Dhabi"},
             ],
         }
-        with self.assertRaises(ValueError):
-            audit_centerline_calendar_coverage_v360(
-                dataset, ("Abu Dhabi", "États-Unis")
-            )
+        with unittest.mock.patch.dict(
+            coverage_v360.SOURCE_TO_OFFICIAL_GP_V360,
+            {"Second Abu Dhabi": "Abu Dhabi"},
+        ):
+            with self.assertRaises(ValueError):
+                audit_centerline_calendar_coverage_v360(dataset, ("Abu Dhabi",))
+
 
 
 if __name__ == "__main__":
