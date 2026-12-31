@@ -135,5 +135,19 @@ class WetWeatherResearchV344Tests(unittest.TestCase):
             )
 
 
+    def test_scenario_reports_cross_model_window_alignment_as_diagnostic(self):
+        result = simulate_wet_weather_scenario_v344(
+            "Belgique", seed=2027, race_laps=5,
+            rain_intensity_by_lap={1: 0.0, 2: 0.8, 3: 0.8, 4: 0.0, 5: 0.0},
+        )
+        self.assertGreaterEqual(result["cross_model_alignment_pct"], 0)
+        self.assertLessEqual(result["cross_model_alignment_pct"], 100)
+        self.assertEqual(
+            result["cross_model_aligned_lap_count"],
+            sum(row["cross_model_window_alignment"] == "ALIGNED" for row in result["laps"]),
+        )
+        self.assertIn("Diagnostic only", result["cross_model_alignment_note"])
+
+
 if __name__ == "__main__":
     unittest.main()
