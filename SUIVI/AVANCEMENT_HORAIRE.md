@@ -6190,3 +6190,37 @@ La prochaine priorité fonctionnelle retenue est la chaîne incidents / Safety C
 - Livrable attendu : six tests verts sur le dataset V141 et fusion après validation.
 - Non travaillé : aucun profil de vitesse nouveau, aucune calibration de voiture, aucun mouvement spatial SC, aucune règle d'incident/restart.
 - Rapport : [V357 — audit d'intégrité des géométries](EXECUTIONS/V357-AUDIT-INTEGRITE-GEOMETRIES-2026-12-31.md).
+
+
+## V358 — contrat explicite géométrie → moteur de mouvement — 31 décembre 2026
+
+- PR #202 / V357 fusionnée dans `main` : `3ed34e0148cdd6db68f7713c5ab08210c644dc39`. Les quatre workflows du commit de PR `14edd5be0d6373932d29cb05296ebfbeff6ffbc9` sont verts, dont les six tests V357.
+- Correction de périmètre : V141 contient 12 centerlines externes, pas les 18 circuits du calendrier. V115 contient 18 profils simplifiés. V132/V223 couvrent les 18 circuits officiels et 1 350 portions ordonnées ; V223 les adapte à V161 avec les vitesses de catégorie V130 explicitement provisoires.
+- V358 ajoute un résolveur de sources explicite : V223 pour les 18 circuits ; V141 → V162 pour les 12 centerlines uniquement, avec hypothèses latérales/vitesse fournies explicitement. V115 est inventorié mais refusé comme profil de vitesse local.
+- Aucun repli silencieux entre sources. Hockenheim et Nürburgring restent présents dans les 18 entrées actuelles de V114/V130/V132/V223, avec leurs ancres historiques distinctes ; le calendrier n'est pas modifié.
+- V358 livré sur `feature/v358-explicit-geometry-motion-source-contract` : module, six tests, README et workflow dédié. CI à confirmer après ouverture de PR.
+- Aucun coefficient, chronométrage, paramètre physique de production, règle, score, roster ou résultat historique modifié. Les paramètres V162 cités dans les tests sont des hypothèses QA uniquement. Aucune dépense.
+
+### Travail lancé dans cette exécution
+- Bloc géométrie / mouvement : contrat explicite de résolution des sources et conversion vers `TrackProfileV161`.
+- Livrable attendu : validation de la couverture V223 18/18, de la source V141 12/12, du rejet de V115 comme profil vitesse et de l'absence de fallback implicite.
+- Non travaillé : aucune calibration physique de production, aucune modification V160/V161/V227, aucune règle de course ou de Safety Car.
+
+
+## Relevé technique V359 — audit des références de vitesse — 31 décembre 2026, 13h20 Europe/Paris
+
+**Cumul global conservé : 87 % · Delta global : +0 pt.** Cette livraison ferme une lacune d'audit et de traçabilité, mais ne livre pas encore des profils de vitesse empiriques calibrés ; aucun point de progression globale n'est ajouté artificiellement.
+
+### Travail réellement livré
+- Audit V359 des quatre références V130 : 139,15 / 220 / 279,8 / 319,4 km/h. Leur provenance déclarée est la moyenne des vitesses de segments GPS estimées en V0 pour l'Australie et Zandvoort ; les points GPS bruts, effectifs, affectations de portions et calcul d'agrégation ne sont pas présents dans le JSON de référence.
+- Inventaire par circuit des distances et nombres de portions par catégorie, plages de rayons et avertissements de qualité géométrique V132.
+- Portes de validation avant production documentées : données GPS traçables, calcul reproductible, profils par circuit confrontés à des mesures, modèle rayon/vitesse et transitions validés, qualité géométrique traitée.
+- Aucun chiffre V130, aucune géométrie V132, ancre, coefficient, chrono ou règle sportive modifié.
+
+### Validation CI
+- V359 run [52971971698](https://github.com/arnorafter/jeu-f1/actions/runs/52971971698) : **success**, 6 tests réussis.
+- V358 run [52971971742](https://github.com/arnorafter/jeu-f1/actions/runs/52971971742) : **success**, suite V358 et audit V359 exécutés avec succès.
+- PR #203 reste ouverte, non fusionnée ; aucune promotion en production ni calibration n'est déclarée.
+
+### Chantier poursuivi / restant
+Le prochain travail doit traiter les pièces justificatives manquantes à la source des références GPS V0, si elles existent dans les fichiers du dépôt ou les artefacts accessibles. Sans échantillons, effectifs et méthode d'agrégation, ne pas recalculer les quatre valeurs et ne pas inventer de nouvelles vitesses. La modélisation rayon/vitesse reste suspendue à une validation physique indépendante.

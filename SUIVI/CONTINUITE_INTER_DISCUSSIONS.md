@@ -2279,3 +2279,40 @@ GitHub Actions a créé les runs push V86 #52875887189 et V295/V296 #52875886930
 - Commits confirmés : code 72b0e710bcb925fb1c021f95351357ec57fcea4f ; tests d5b1b53558c578b996220079dd56ae51137ad2e1. Les workflows de confirmation doivent encore s'exécuter sur ces nouveaux commits ; aucun test local n'a été exécuté faute de worktree.
 - Aucun référentiel V272, nombre de tours, longueur, distance, chrono, coefficient, réglage, stratégie, matrice d'affinités ou règle sportive modifié. Q1/Q2 uniquement ; aucun Q3. Aucun merge, déploiement, paiement, activation de facturation ou moyen de paiement ajouté.
 - Prochaine action : vérifier les workflows V86/V295/V296/V294 sur la tête V333 et examiner leurs logs avant toute nouvelle modification.
+
+
+## Raccord géométrie → mouvement V358 — 31 décembre 2026
+
+- PR #202 / V357 est fusionnée dans `main` (merge commit `3ed34e0148cdd6db68f7713c5ab08210c644dc39`) après succès des quatre workflows associés.
+- Clarification de périmètre : V141 est un sous-ensemble de 12 centerlines externes ; ce n'est pas le calendrier complet. V115 garde 18 profils simplifiés. V132/V223 fournissent la géométrie ordonnée et les profils de mouvement provisoires pour les 18 GP officiels.
+- V358 ajoute une frontière de source explicite : choix obligatoire entre V223 (18 circuits, vitesses de catégorie V130 provisoires) et V141 → V162 (12 centerlines, uniquement avec hypothèses de modélisation explicites). V115 ne peut pas être utilisé comme profil local de vitesse. Aucun fallback automatique.
+- Dans l'état du dépôt V114/V130/V132/V223, Hockenheim et Nürburgring figurent déjà dans les 18 entrées officielles avec leurs ancres historiques Q2 2018/Q2 2020 ; les autres 16 ancres sont issues de 2024. V358 ne change pas cette liste.
+- Branche V358 : `feature/v358-explicit-geometry-motion-source-contract`. CI et revue à confirmer. Les tests utilisent des hypothèses QA, non des paramètres physiques validés.
+- Aucun changement des coefficients, chronos, règles sportives, caractéristiques validées ou historique. Le pipeline V227/V161/V160/V92 reste un chemin exploratoire optionnel, pas une activation en production.
+
+
+## Audit des références de vitesse V359 — 31 décembre 2026
+
+- V130 référence quatre vitesses globales : lente 139,15 km/h, moyenne 220 km/h, rapide 279,8 km/h et ligne droite 319,4 km/h. Le JSON indique qu'elles proviennent de la moyenne des vitesses de segments GPS estimées en V0 pour l'Australie et Zandvoort ; il ne contient pas les points GPS bruts, les effectifs d'échantillons, les affectations de portions ni le calcul d'agrégation reproductible.
+- Les quatre valeurs sont réutilisées sur les 18 circuits. Elles restent donc des références de distribution provisoires, et non des profils empiriques propres à chaque circuit.
+- V132 conserve les longueurs et rayons estimés de 1 350 portions. V223 affecte les vitesses de catégorie aux portions sans exploiter les rayons ; V161 interpole linéairement entre points successifs. Il manque une validation indépendante des transitions, freinages et profils de vitesse.
+- V359 ajoute un audit reproductible des distances/nombres de portions par catégorie, des plages de rayons et des avertissements de qualité pour les 18 circuits. Il formalise les pièces nécessaires avant production : provenance et échantillons GPS traçables, calcul de référence reproductible, profils par circuit comparés à des mesures, modèle rayon/vitesse et transitions validés, résolution des avertissements géométriques.
+- Aucune valeur V130, géométrie V132, ancre de qualification, coefficient, règle sportive ou donnée gelée n'est modifiée. V359 reste strictement diagnostic et marque explicitement les profils non prêts pour la production.
+- Fichiers : `V359/f1_speed_reference_readiness_audit_v359.py`, tests et README V359 ; workflow `.github/workflows/v359-speed-reference-readiness-audit.yml`. Commit du workflow : `63448a045ebd4eaa67ed74d308fad0d5a59a4027`. Validation CI de V359 encore à confirmer au dernier contrôle.
+
+
+### Complément de validation V359 — 31 décembre 2026, 13h20 Europe/Paris
+
+- V359 run 52971971698 : **success**, 6 tests réussis, dont conservation exacte des quatre vitesses V130, vérification de leur provenance globale provisoire, signalement des éléments GPS absents et inventaire géométrique par circuit.
+- V358 run 52971971742 : **success** ; 7 tests V358 et 6 tests V359 exécutés dans le même workflow.
+- Le workflow V358 inclut désormais l'audit V359 dans les validations push/PR et surveille aussi les changements de workflow.
+- Le suivi horaire est append-only et conserve le cumul global à 87 %, delta +0 point : l'audit améliore la traçabilité, mais ne fournit pas encore une calibration physique empirique.
+- PR #203 reste ouverte, non fusionnée. Les runs de régression V294/V295-V296 déclenchés sur la tête PR sont indépendants du résultat V358/V359 et doivent être suivis séparément.
+
+
+### Revalidation sur la tête actualisée de la PR #203 — 31 décembre 2026, 13h22 Europe/Paris
+
+- V359 run **52972056368 : success** ; le test d'audit complet a terminé sans erreur sur la tête `126a57652b6f8e9088eb1af0337e31e529e4ce20`.
+- V358 run **52972056442 : success** ; les tests du contrat V358 et l'audit V359 sont tous deux terminés avec succès.
+- V318 run **52972056411 : success** sur la même tête. Les workflows V294 et V295/V296 déclenchés par la PR sont encore en cours/queue au dernier contrôle et ne sont pas déclarés validés ici.
+- PR #203 toujours ouverte, mergeable, non fusionnée.
