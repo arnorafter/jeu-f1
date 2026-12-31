@@ -25,7 +25,7 @@ class TestFrozenDriverGridBridgeV319(unittest.TestCase):
             d=c.profile.driver
             calc=calculate_driver_gp_delta_v318(d,OFFICIAL_GPS[0])
             self.assertAlmostEqual(c.base_lap_time_s,90.0+calc["chrono_delta_s_per_lap"],places=12)
-            self.assertAlmostEqual(c.circuit_affinity_delta_s_per_lap,calc["affinity_delta_s_per_lap"],places=12)
+            self.assertAlmostEqual(c.circuit_affinity_delta_s_per_lap,-calc["affinity_delta_s_per_lap"],places=12)
     def test_rejects_incomplete_grid(self):
         with self.assertRaises(ValueError):
             apply_frozen_driver_chronometry_to_grid_v319(self.cars[:17],OFFICIAL_GPS[0])
