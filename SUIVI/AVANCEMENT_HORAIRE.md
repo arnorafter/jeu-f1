@@ -5724,3 +5724,21 @@ Aucun travail sur l'interface, le développement économique, les incidents/Safe
 - Aucun réglage sportif gelé, rating pilote, coefficient, chrono ou règle n'a été modifié.
 - **Blocs non travaillés :** interface joueur, budget/développement, politique dynamique Safety Car/incidents et scénarios pluie/intermédiaires.
 
+
+
+## Relevé horaire — 31 décembre 2026, V342 (12h02)
+
+**Avancement général conservé : 87 %** · **Delta : +0 point** (verrou qualité additif livré ; validation CI post-commit en attente).
+
+### Travail lancé dans cette réponse
+- **Bloc travaillé :** intégrité de la simulation complète et des tableaux de championnat.
+- Ajout de V342 pour exiger l'unicité et l'exhaustivité des identités pilotes/écuries dans les deux championnats, en comparaison avec les 18 classifications GP.
+- Ajout de trois tests ciblés et raccordement des tests/audit au workflow V86.
+- Rapport : [V342 — verrou d'identité des classements](SUIVI/EXECUTIONS/V342-2026-12-31.md).
+
+### Validation / limites
+- V341 a été confirmé par le run V86 #52951087216 (succès).
+- La tête V342 59c84fe354c552bc39016e09f7a00cffcf51c4a1 n'a pas encore de run CI retourné au contrôle ; les tests V342 ne sont donc pas déclarés réussis.
+- Avancement maintenu à 87 % ; pas de hausse avant une nouvelle livraison fonctionnelle majeure validée.
+- **Blocs non travaillés :** interface joueur, budget/développement, politique dynamique Safety Car/incidents et scénarios pluie/intermédiaires.
+- Aucun paramètre sportif gelé modifié ; aucune fusion, aucun déploiement, aucune dépense.
