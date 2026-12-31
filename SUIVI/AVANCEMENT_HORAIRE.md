@@ -6045,3 +6045,13 @@ Confronter les profils synthétiques à des observations météo historiques de 
 - Correctif V351 publié : retrait de la collecte réseau obligatoire ; météo de jeu procédurale V292/V293 inchangée. Commit code : `fafdb31029ef2b9f38fd943420d86d94c3c219d2`. Journal : [V351](EXECUTIONS/V351-2026-12-31.md).
 - CI post-correctif encore à confirmer ; aucun succès post-correctif revendiqué. Aucun test local exécuté faute de worktree.
 - Aucun merge, déploiement, paiement, activation de facturation ou moyen de paiement ajouté.
+
+
+## Références météo allemandes — V351 — 31 décembre 2026
+
+- Qualification sourcée des deux sessions manquantes : Hockenheim 2019 = course humide et changeante avec assèchement final ; Nürburgring 2020 = course principalement nuageuse et fraîche (8 °C air / 17 °C piste selon Haas), mais week-end très humide et risque de pluie annoncé à 60 % le dimanche.
+- Distinction adoptée : prior climatique sec possible avec risque humide non nul pour les simulations génériques ; pour le rejeu historique, conserver les conditions réelles documentées de chaque édition. Les deux ne doivent pas être confondus.
+- Les sources climatiques ne justifient pas un soleil systématique : Hockenheim juillet autour de 32 % de jours humides ; Nürburgring environ 13 jours pluvieux en juillet. Ces taux mensuels ne sont pas des probabilités directes de pluie le jour de course.
+- Dossier sourcé : [V351 — météo allemande](../V351/german_weather_evidence_v351.md), commit [f603585](https://github.com/arnorafter/jeu-f1/commit/f6035853513ddbe127baa1cd3292a90384437fa8).
+- V290 reste à 16/18 pour les observations numériques. Les deux résumés historiques qualitatifs ne sont pas convertis en fausses séries de températures ni en valeurs V290.
+- Aucun coefficient, règle de pneus, fenêtre V255, chrono, usure ou moteur de production modifié.
