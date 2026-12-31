@@ -15,6 +15,10 @@ from V261.live_race_session_v261 import (
     ask_race_engineer_v261, get_live_race_v261,
     queue_player_command_v261, start_live_race_v261,
 )
+from V373.incident_policy_v373 import (
+    IncidentEventV373, IncidentKindV373, IncidentSeverityV373,
+    PenaltyKindV373, RaceFlagV373,
+)
 
 
 class LiveGrandPrixSessionV261Tests(unittest.TestCase):
@@ -23,7 +27,9 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
         from pathlib import Path
         html = Path(screen).read_text(encoding="utf-8")
         for marker in ("driverChronoDelta", "driverAffinityGain", "driverNetDelta",
-                       "impact.chrono_delta_s_per_lap", "impact.affinity_gain_s_per_lap"):
+                       "impact.chrono_delta_s_per_lap", "impact.affinity_gain_s_per_lap",
+                       "raceControlPanel", "raceControlFlag", "incidentHistory",
+                       "penaltyRows", 'role="alert"', "DIRECTION DE COURSE"):
             self.assertIn(marker, html)
 
     def wait_for_finish(self, session_id):
@@ -34,6 +40,59 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
             state = get_live_race_v261(session_id)
         self.assertEqual(state["status"], "completed", state["error"])
         return state
+
+    def test_incident_and_penalty_callback_is_connected_to_live_race_control(self):
+        payload = synthetic_complete_input()
+        driver = load_driver_profiles_v116()[0].driver
+        from V117.f1_season_plan_builder_v117 import build_season_plans_v117
+        plans = build_season_plans_v117(dict(payload))
+        car_id = "CAR-01"
+        event = IncidentEventV373(
+            incident_id="V373-TEST-SPIN",
+            lap=1,
+            kind=IncidentKindV373.SPIN,
+            severity=IncidentSeverityV373.SERIOUS,
+            car_ids=(car_id,),
+            driver_names=("Test Driver",),
+            time_loss_by_car_s={car_id: 10.0},
+            responsible_car_ids=(car_id,),
+            penalty_by_car={car_id: PenaltyKindV373.TIME_10_SECONDS},
+            retirement_car_ids=(),
+            flag=RaceFlagV373.SAFETY_CAR,
+            safety_car_clearance_laps=2,
+            red_flag_required=False,
+            reason="Test spin",
+        )
+        captured = {}
+
+        def capture_engine(cars, config, *, event_context_source=None, lap_control_source=None):
+            captured["safety_car"] = event_context_source(1, (), (), ())
+            captured["cars"] = tuple(car.car_id for car in cars)
+            return SimpleNamespace(final_standings=[])
+
+        with patch(
+            "V261.live_race_session_v261.generate_incidents_v373",
+            return_value=(event,),
+        ), patch(
+            "V261.live_race_session_v261.simulate_event_driven_race_v101",
+            side_effect=capture_engine,
+        ):
+            started = start_live_race_v261(
+                payload, "Abu Dhabi", driver, tick_seconds=0.1
+            )
+            state = self.wait_for_finish(started["session_id"])
+
+        session = live_session._SESSIONS[started["session_id"]]
+        self.assertTrue(captured["safety_car"])
+        self.assertEqual(len(captured["cars"]), 18)
+        self.assertEqual(session.current_race_control["flag"], RaceFlagV373.SAFETY_CAR.value)
+        self.assertTrue(session.current_race_control["safety_car_active"])
+        self.assertEqual(session.incident_history[0]["event_id"], "V373-TEST-SPIN")
+        self.assertEqual(session.penalty_states[car_id].pending_time_penalty_s, 0.0)
+        self.assertEqual(session.race_time_adjustments[car_id], 20.0)
+        self.assertTrue(any(row["kind"] == "INCIDENT" for row in session.pending_flash_events))
+        self.assertTrue(any(row["kind"] == "PENALTY" for row in session.pending_flash_events))
+        self.assertEqual(state["status"], "completed")
 
     def test_runs_real_18_car_race_and_applies_player_commands(self):
         payload = synthetic_complete_input()
