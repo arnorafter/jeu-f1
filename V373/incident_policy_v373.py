@@ -421,7 +421,7 @@ def decide_race_control_v373(
         )
     if sc_now:
         return RaceControlDecisionV373(
-            lap, RaceFlagV373.SAFETY_CAR, True, False,
+            lap, RaceFlagV373.DOUBLE_YELLOW, True, False,
             RestartProcedureV373.BEHIND_SAFETY_CAR,
             "Safety Car : zone d'incident en cours de sécurisation.", ids,
         )
