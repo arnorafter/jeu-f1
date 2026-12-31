@@ -5,12 +5,15 @@ from typing import Any
 from V114.f1_new_game_setup_v114 import OFFICIAL_GPS
 
 VERSION = "V292"
-# air centre C, seasonal spread C, humidity %, rain chance %, wind km/h, solar track uplift C
+# air centre C, seasonal spread C, humidity %, rain-session chance %, wind km/h, solar track uplift C
+# German rain priors calibrated in V352 from monthly/seasonal wet-day climatology:
+# Hockenheim July 32% (WeatherSpark); Nürburgring autumn 27% (WeatherSpark).
+# These are climatological proxies for a race session, not historical race observations.
 CLIMATE_PROFILES = {
 "Abu Dhabi":(27,5,48,3,14,17),"Mexico":(21,5,48,18,10,13),"Canada":(19,7,58,24,13,12),
 "Brazil":(25,5,72,35,11,11),"Australia":(23,6,55,20,16,15),"Silverstone":(17,6,72,38,18,9),
 "Monza":(23,6,58,18,10,15),"Imola":(22,6,62,22,9,14),"Espagne":(25,6,52,12,10,18),
-"Autriche":(19,6,68,30,12,11),"Hockenheim":(21,7,66,28,12,12),"Nürburgring":(16,7,74,36,15,8),
+"Autriche":(19,6,68,30,12,11),"Hockenheim":(21,7,66,32,12,12),"Nürburgring":(16,7,74,27,15,8),
 "Zandvoort":(18,5,76,32,22,9),"Japon":(22,7,68,30,14,12),"Belgique":(16,7,78,40,17,8),
 "Bahreïn":(28,6,42,2,16,19),"États-Unis":(24,7,55,20,13,15),"Chine":(20,6,66,24,14,11),
 }
