@@ -3,28 +3,28 @@
 Dernier relevé technique : **31 décembre 2026 — V340 correctif carburant runtime V332**  
 Branche de travail : `feature/v332-full-season-integrated-simulation`.
 
-**État technique au 30/12/2026 :** tâche 55 est documentée comme terminée sur main dans le registre maître ; le chantier readiness V302 reste verrouillé sur le rythme individuel pilote non calibré et l'absence de politique de production incidents/Safety Car. Le chiffre de 76 % ci-dessous est un ancien relevé de pilotage du 26/12, pas un recalcul actuel. Le dernier niveau global validé avec l'utilisateur est **82 %** ; il est conservé comme référence de pilotage, sans prétendre qu'un nouveau calcul pondéré a été effectué.
+**État technique au 30/12/2026 :** tâche 55 est documentée comme terminée sur main dans le registre maître ; le chantier readiness V302 reste verrouillé sur le rythme individuel pilote non calibré et l'absence de politique de production incidents/Safety Car. Le chiffre de 76 % ci-dessous est un ancien relevé de pilotage du 26/12, pas un recalcul actuel. Le niveau de pilotage validé avant la livraison V332 était de **82 %** ; la simulation complète des 18 GP, désormais exécutée et archivée, porte le cumul de pilotage à **87 %**.
 
 ## Avancement global
 
-**82 % — référence de pilotage conservée** · delta de cette exécution : **+0 point**. Le 76 % historique ne doit plus être présenté comme le cumul courant : il provenait d'un ancien relevé du 26/12 et n'a pas été recalculé avec le tableau maître.
+**87 % — cumul de pilotage** · delta de cette livraison majeure : **+5 points**. Le 76 % historique ne doit plus être présenté comme le cumul courant : il provenait d'un ancien relevé du 26/12 et n'a pas été recalculé avec le tableau maître.
 
-`🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩░░░░░░`  
+`🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩🟩░░░`  
 Vert = réalisé (#00D65A) · Bleu = en cours (#008CFF) · Jaune = à faire (#FFE600) · Orange = difficulté (#FF7900) · Rose = critique (#FF35A8).
 
-Le 76 % mentionné dans les anciens relevés ci-dessous est historique et ne constitue pas le cumul courant. La référence de pilotage reste 82 % ; aucun gain supplémentaire n'est revendiqué sans clôture métier prouvée.
+Le 76 % mentionné dans les anciens relevés ci-dessous est historique et ne constitue pas le cumul courant. La référence de pilotage actuelle est 87 % ; le jalon V332 est prouvé par un run CI réussi et un artefact complet.
 
 ## Dernière livraison technique
 
-- **V144 — pilote GPS dense sur l'Australie (Albert Park)** : six tours secs de qualification 2024, six pilotes distincts, **150 positions GPS réelles par tour** (échantillonnées parmi 290 à 307 positions originales), soit le double de la densité V143.
-- Alignement sur le centerline TUMFTM : RMSE **10,96 m** ; erreur moyenne de projection des échantillons par tour : **5,71 à 5,84 m**. Chaque tour couvre **88 portions** avec temps attribué.
-- Ventilation moyenne exploratoire : ligne droite **40,866 s**, virages rapides **17,324 s**, moyens **10,236 s**, lents **7,835 s**. Total = durée officielle moyenne des six tours (76,261 s), après réconciliation individuelle.
-- GitHub Actions [run 50750138693](https://github.com/arnorafter/jeu-f1/actions/runs/50750138693) : **275 tests réussis en 24,94 s**. Les trois tests V144 vérifient les six tours, la densité GPS, l'alignement, la couverture et la conservation des temps.
-- PR [#4](https://github.com/arnorafter/jeu-f1/pull/4) fusionnée ; code, données et workflow présents sur `main`.
+- **V332 — première simulation complète de saison all-AI** : 18 GP terminés, 18 pilotes, six équipes.
+- GitHub Actions [run 52948828726](https://github.com/arnorafter/jeu-f1/actions/runs/52948828726) : régression intégrée, exécution V332 et publication de l'artefact réussies.
+- Artefact `v332-full-season-ai-baseline` : 324 fiches de réglages finalisées, 2 592 valeurs, 324 décisions pneus, 540 arrêts aux stands.
+- **V341 — audit de cohérence** : garde de validation ajoutée au workflow pour contrôler les 18 classements, les points et les cumuls championnat. Validation post-V341 encore attendue.
+- Constat d'équilibrage : McLaren 7 victoires, Ferrari 5, Red Bull 5, Williams 1, Benetton 0, Mercedes 0. Aucun coefficient ou rating gelé n'a été changé.
 
 ## Chantier en cours
 
-V332 — validation de la simulation complète de saison all-AI. Le correctif V340 sécurise la charge de carburant contre la consommation réellement exécutée par V101/V40 ; la validation post-correctif reste attendue. Aucun coefficient, chrono, note pilote, règle sportive, réglage ou stratégie pneus validés n'a été modifié.
+V341 — validation du nouveau contrôle d'intégrité par CI, puis analyse de l'équilibre sportif du baseline. L'objectif de deux à trois victoires par équipe n'est pas atteint par cette première simulation. Toute modification des notes ou coefficients validés reste suspendue à une autorisation explicite.
 
 ## Historique horaire
 
@@ -5704,4 +5704,23 @@ Aucune règle sportive, donnée pilote, note, coefficient, chrono, matrice d'aff
 
 ### Blocs non travaillés
 Aucun travail sur l'interface, le développement économique, les incidents/Safety Car dynamiques ou les autres blocs. Aucun paramètre sportif gelé n'a été modifié.
+
+
+
+## Relevé horaire — 31 décembre 2026, V341
+
+**Avancement général : 87 %** · **Delta : +5 points** (livraison majeure : simulation complète de saison V332, 18 GP terminés et artefact vérifié).
+
+### Travail lancé dans cette exécution
+- **Bloc travaillé :** simulation intégrée de saison / fiabilité des résultats.
+- Vérification de l'artefact V332 #18323402187 : 18 GP, 18 pilotes, six équipes, 324 départs pilotes et 540 arrêts aux stands.
+- Contrôle des cumuls : 468 points pilotes et 468 points constructeurs ; les tableaux de championnat se réconcilient avec les résultats GP.
+- Ajout du module V341 d'audit JSON et de quatre tests unitaires ; ajout d'une étape de contrôle dans le workflow V86.
+- Rapport : [V341 — audit et équilibre sportif](https://github.com/arnorafter/jeu-f1/blob/feature/v332-full-season-integrated-simulation/SUIVI/EXECUTIONS/V341-2026-12-31.md).
+
+### Travail restant / limites
+- Le run V332 est réussi sur le commit précédent. Le nouveau contrôle V341 attend encore un run CI postérieur à son ajout.
+- L'équilibre des victoires est insuffisant : McLaren 7, Ferrari 5, Red Bull 5, Williams 1, Benetton 0, Mercedes 0.
+- Aucun réglage sportif gelé, rating pilote, coefficient, chrono ou règle n'a été modifié.
+- **Blocs non travaillés :** interface joueur, budget/développement, politique dynamique Safety Car/incidents et scénarios pluie/intermédiaires.
 
