@@ -103,5 +103,14 @@ class WetWeatherResearchV344Tests(unittest.TestCase):
             )
 
 
+    def test_explicit_incomplete_wind_schedule_is_rejected(self):
+        with self.assertRaisesRegex(WetWeatherResearchErrorV344, "wind drying"):
+            simulate_wet_weather_scenario_v344(
+                "Belgique", seed=1, race_laps=2,
+                rain_intensity_by_lap={1: 0.0, 2: 0.0},
+                wind_drying_by_lap={},
+            )
+
+
 if __name__ == "__main__":
     unittest.main()
