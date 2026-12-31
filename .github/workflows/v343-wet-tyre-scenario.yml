@@ -18,6 +18,7 @@ on:
       - "V347/**"
       - "V348/**"
       - "V349/**"
+      - "V350/**"
       - ".github/workflows/v343-wet-tyre-scenario.yml"
   workflow_dispatch:
 jobs:
