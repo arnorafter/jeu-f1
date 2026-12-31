@@ -7,7 +7,9 @@ record says whether source point order matches or opposes race direction.
 from __future__ import annotations
 
 from dataclasses import dataclass
+import json
 from math import isfinite
+from pathlib import Path
 from typing import Sequence
 
 from track_geometry_v375 import TrackGeometryV375
@@ -106,9 +108,41 @@ def race_ordered_points_and_widths_v375(
     return points, widths
 
 
+def load_orientation_records_v375(path: str | Path) -> dict[str, OrientationRecordV375]:
+    """Load the evidence-backed 18-GP orientation registry."""
+    payload = json.loads(Path(path).read_text(encoding="utf-8"))
+    rows = payload.get("tracks")
+    if payload.get("version") != "V375" or payload.get("official_gp_count") != 18:
+        raise ValueError("V375 orientation registry schema/calendar mismatch")
+    if not isinstance(rows, list) or len(rows) != 18:
+        raise ValueError("V375 orientation registry must contain exactly 18 circuits")
+    result = {}
+    for row in rows:
+        gp = row.get("official_gp")
+        direction = row.get("race_direction")
+        status = row.get("source_order_status")
+        evidence_url = row.get("evidence_url")
+        if not isinstance(gp, str) or not gp.strip() or gp in result:
+            raise ValueError("V375 orientation registry has an invalid or duplicate GP")
+        if direction not in {"CLOCKWISE", "ANTI_CLOCKWISE"}:
+            raise ValueError(f"V375 {gp}: race direction is missing or invalid")
+        if row.get("race_direction_status") != "VERIFIED_F1DB":
+            raise ValueError(f"V375 {gp}: race direction is not verified")
+        if row.get("source_winding_matches_direction") is not True:
+            raise ValueError(f"V375 {gp}: source winding does not match race direction")
+        if not isinstance(evidence_url, str) or not evidence_url.startswith("https://"):
+            raise ValueError(f"V375 {gp}: evidence URL is required")
+        record = OrientationRecordV375(status, f"F1DB:{direction}; {evidence_url}")
+        record.validate()
+        result[gp] = record
+    if payload.get("verified_race_directions") != 18 or payload.get("unverified_race_directions") != 0:
+        raise ValueError("V375 orientation registry summary counters are inconsistent")
+    return result
+
+
 __all__ = [
     "SOURCE_ORDER_IS_RACE_DIRECTION", "SOURCE_ORDER_OPPOSES_RACE_DIRECTION",
     "UNVERIFIED", "OrientationRecordV375", "OrientationAuditV375",
     "signed_polygon_area_v375", "audit_orientation_v375",
-    "race_ordered_points_and_widths_v375",
+    "race_ordered_points_and_widths_v375", "load_orientation_records_v375",
 ]
