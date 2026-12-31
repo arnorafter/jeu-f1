@@ -583,12 +583,12 @@ def start_live_race_v261(payload: Mapping[str, Any], gp: str, player_driver: str
                     "lap": lap, "car_id": car_id,
                     "driver": driver_names.get(car_id, car_id),
                     "kind": "DRIVE_THROUGH" if state.pending_drive_through else "STOP_GO_10_SECONDS",
-                    "action": "SERVED_ON_TRACK", "seconds": service_loss,
+                    "action": "SERVED_AS_TIME_LOSS", "seconds": service_loss,
                     "reason": "Pénalité purgée dans le délai réglementaire.",
                 })
                 session.pending_flash_events.append({
                     "event_id": f"PENALTY-SERVED-{lap}-{car_id}", "kind": "PENALTY",
-                    "message": f"Pénalité purgée — {driver_names.get(car_id, car_id)} : passage en voie des stands.",
+                    "message": f"Pénalité purgée — {driver_names.get(car_id, car_id)} : passage de pénalité simulé.",
                     "requires_decision": False,
                     "facts": {"car_id": car_id, "service_loss_s": service_loss},
                 })
