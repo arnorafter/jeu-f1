@@ -32,3 +32,10 @@ Workflow [52961728928](https://github.com/arnorafter/jeu-f1/actions/runs/5296172
 Après validation de l'approche, les probabilités ont été appliquées aux deux entrées allemandes de `V292/CLIMATE_PROFILES` : Hockenheim 28→32 % et Nürburgring 36→27 %. Les 16 autres profils n'ont pas changé. V292 est ainsi le générateur utilisé par les adapters saison et course qui importent ce module.
 
 La première CI post-application a confirmé V292 8/8, puis révélé une seule incohérence de nom de métadonnée dans V352 (1 échec / 5). Le nom a été harmonisé. La nouvelle CI PR [52962224413](https://github.com/arnorafter/jeu-f1/actions/runs/52962224413) était encore en attente au moment de la mise à jour ; la validation finale n'est pas revendiquée.
+
+
+## Validation d'intégration après application aux profils V292
+
+- V292/V352 : workflow [52962224413](https://github.com/arnorafter/jeu-f1/actions/runs/52962224413) vert — V292 8/8, V352 5/5, soit 13 tests réussis.
+- Intégration saison : workflow [52962224459](https://github.com/arnorafter/jeu-f1/actions/runs/52962224459) vert — 162 tests et 65 sous-tests réussis, incluant V295/V296/V298, V300/V301.
+- Régression V86 [52962224471](https://github.com/arnorafter/jeu-f1/actions/runs/52962224471) encore en cours à l'heure du relevé.
