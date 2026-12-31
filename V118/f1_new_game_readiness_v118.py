@@ -7,6 +7,7 @@ available and what still needs an approved source before V117 can be fed.
 from __future__ import annotations
 
 import math
+from urllib.parse import urlsplit
 from typing import Any
 
 from V114.f1_new_game_setup_v114 import OFFICIAL_GPS, OFFICIAL_TEAMS, load_official_roster_v114
@@ -61,8 +62,11 @@ def build_new_game_readiness_v118() -> dict[str, Any]:
                or not math.isfinite(value) or value <= 0
                for value in (distance, circuit_length)):
             raise ValueError(f"V118 V272 race-distance reference has invalid distances for {gp}")
-        if not isinstance(source_url, str) or not source_url.startswith("https://"):
-            raise ValueError(f"V118 V272 race-distance reference has no approved source URL for {gp}")
+        parsed_source_url = urlsplit(source_url) if isinstance(source_url, str) else None
+        if (parsed_source_url is None or parsed_source_url.scheme != "https"
+                or not parsed_source_url.hostname or parsed_source_url.username
+                or parsed_source_url.password):
+            raise ValueError(f"V118 V272 race-distance reference has no valid approved HTTPS source URL for {gp}")
     if tuple(item["gp"] for item in geometry) != OFFICIAL_GPS:
         raise ValueError("V118 circuit geometry order differs from the validated calendar")
     if len(car_potential) != 108:
