@@ -12,7 +12,7 @@ button,input,select{font:inherit;color:inherit}button,.file{border:1px solid var
 .setup{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px}.setupgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;align-items:end}.field{display:grid;gap:6px}.field label{font-size:12px;color:var(--muted)}select{background:#0d141e;border:1px solid var(--line);border-radius:9px;padding:10px;width:100%}.hint{color:var(--muted);font-size:12px;margin:12px 0 0}
 .grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(290px,.8fr);gap:14px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;overflow:hidden;min-width:0}.head{padding:14px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px}.head h2,.head h3{margin:0;font-size:16px}.body{padding:15px 16px}.metrics{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin-bottom:14px}.metric{background:var(--panel2);padding:12px;border-radius:11px}.metric small{display:block;color:var(--muted);font-size:11px}.metric strong{display:block;font-size:23px;margin-top:3px;font-variant-numeric:tabular-nums}
 .tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);font-size:13px}th{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}tr:last-child td{border-bottom:0}.me{background:#25354a}.pos{color:var(--muted);width:35px}.gap{text-align:right;font-variant-numeric:tabular-nums}
-.flash{background:#332a14;border:1px solid #80651f;padding:14px;border-radius:12px;margin-bottom:12px}.flash strong{display:block;color:var(--yellow);font-size:12px;text-transform:uppercase}.flash p{margin:5px 0 0}.quiet{color:var(--muted);font-size:13px}
+.flash{background:#332a14;border:1px solid #80651f;padding:14px;border-radius:12px;margin-bottom:12px}.flash strong{display:block;color:var(--yellow);font-size:12px;text-transform:uppercase}.flash p{margin:5px 0 0}.flash--red{background:#3a1014;border-color:#c92a35}.flash--red strong{color:#ff737d}.flash--safety_car,.flash--double_yellow{background:#332a14;border-color:#b78a20}.flash--local_yellow{background:#302814;border-color:#80651f}.flash--incident{background:#292131;border-color:#7654a6}.flash--penalty{background:#301b1b;border-color:#a84b4b}.race-flag{font-weight:800;letter-spacing:.06em}.race-flag--red{color:#ff737d;border-color:#c92a35}.race-flag--safety_car,.race-flag--double_yellow,.race-flag--local_yellow{color:var(--yellow);border-color:#b78a20}.race-flag--green{color:var(--green)}.race-control-columns{display:grid;grid-template-columns:1fr 1fr;gap:12px}.race-control-list{display:grid;gap:7px;max-height:230px;overflow:auto}.race-control-item{background:#0e1621;border:1px solid var(--line);border-radius:9px;padding:9px;font-size:12px}.race-control-item strong{display:block;margin-bottom:3px}.race-control-item small{color:var(--muted)}.status-retired{color:#ffb36b;font-weight:800}.status-disqualified{color:#ff737d;font-weight:800}.status-finished{color:var(--green)}.quiet{color:var(--muted);font-size:13px}
 .controls{display:grid;grid-template-columns:1fr 1fr;gap:10px}.controls button{width:100%}.radio{display:grid;gap:6px;margin-bottom:12px}.radio label{font-size:12px;color:var(--muted)}.engineer{display:flex;flex-wrap:wrap;gap:7px}.engineer button{padding:8px 10px;font-size:12px}.answer{background:#0e1621;border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:10px;white-space:pre-wrap;font-size:12px;max-height:230px;overflow:auto}
 .notice{border:1px dashed #42566c;border-radius:11px;padding:12px;color:var(--muted);font-size:12px;margin-top:13px}.status{border:1px solid var(--line);border-radius:99px;padding:6px 10px;color:var(--muted);font-size:12px}.hidden{display:none!important}.error{color:#ff8585}.success{color:var(--green)}
 @media(max-width:900px){.grid{grid-template-columns:1fr}.setupgrid{grid-template-columns:1fr 1fr}}@media(max-width:520px){.metrics{grid-template-columns:1fr 1fr}.setupgrid{grid-template-columns:1fr}.head{align-items:flex-start}}
@@ -31,7 +31,23 @@ button,input,select{font:inherit;color:inherit}button,.file{border:1px solid var
  <p class="hint">Le fichier doit contenir les données de course V117 complètes : 18 pilotes, 18 GP et paramètres de course explicites. L'intensité est une valeur physique explicite (0 à 1), jamais déduite de l'humidité de piste. Si elle reste vide, la météo est affichée mais la physique pluie reste désactivée. Le formulaire « Nouvelle partie » ne génère pas encore ce fichier complet ; son raccordement reste à terminer. Une seule course peut être active sur le serveur à la fois.</p>
 </section>
 <section id="race" class="hidden">
- <div id="flash" class="flash hidden"><strong id="flashType">Événement</strong><p id="flashMessage"></p></div>
+ <div id="flash" class="flash hidden" role="alert" aria-live="assertive"><strong id="flashType">Événement</strong><p id="flashMessage"></p></div>
+ <section class="panel" style="margin-bottom:14px" id="raceControlPanel">
+  <div class="head"><h2>Direction de course</h2><span class="status race-flag race-flag--green" id="raceControlFlag">VERT</span></div>
+  <div class="body">
+   <div class="metrics" style="margin-bottom:10px">
+    <div class="metric"><small>Safety Car</small><strong id="raceControlSafetyCar" style="font-size:16px">Inactive</strong></div>
+    <div class="metric"><small>Drapeau rouge</small><strong id="raceControlRedFlag" style="font-size:16px">Non</strong></div>
+    <div class="metric"><small>Incidents</small><strong id="raceControlIncidentCount">0</strong></div>
+    <div class="metric"><small>Pénalités en cours</small><strong id="raceControlPenaltyCount">0</strong></div>
+   </div>
+   <p class="hint" id="raceControlReason">Aucune neutralisation active.</p>
+   <div class="race-control-columns">
+    <div><strong>Incidents enregistrés</strong><div class="race-control-list" id="incidentHistory"><div class="quiet">Aucun incident.</div></div></div>
+    <div><strong>Pénalités et avertissements</strong><div class="race-control-list" id="penaltyRows"><div class="quiet">Aucune pénalité.</div></div></div>
+   </div>
+  </div>
+ </section>
  <div class="metrics">
   <div class="metric"><small>Tour</small><strong id="lap">—</strong></div>
   <div class="metric"><small>Grand Prix</small><strong id="gpName" style="font-size:16px">—</strong></div>
@@ -61,7 +77,7 @@ button,input,select{font:inherit;color:inherit}button,.file{border:1px solid var
   <p class="hint" style="padding:0 16px 12px">Delta négatif = temps gagné ; delta positif = temps perdu. L'affinité est appliquée par le moteur V91 en trois tiers égaux. Les réflexes restent exclus du calcul chronométrique.</p>
  </section>
  <div class="grid">
-  <section class="panel"><div class="head"><h2>Classement de la course</h2><span class="quiet" id="updated">En attente des premières données</span></div><div class="body tablewrap"><table><thead><tr><th>Pos.</th><th>Pilote</th><th>Écurie</th><th>Écart</th><th>Dernier tour</th><th>Pneu</th><th>Usure restante</th></tr></thead><tbody id="rows"><tr><td colspan="7" class="quiet">La course va démarrer…</td></tr></tbody></table></div></section>
+  <section class="panel"><div class="head"><h2>Classement de la course</h2><span class="quiet" id="updated">En attente des premières données</span></div><div class="body tablewrap"><table><thead><tr><th>Pos.</th><th>Pilote</th><th>Écurie</th><th>Écart</th><th>Dernier tour</th><th>Pneu</th><th>Usure restante</th><th>État</th></tr></thead><tbody id="rows"><tr><td colspan="7" class="quiet">La course va démarrer…</td></tr></tbody></table></div></section>
   <aside style="display:grid;gap:14px;align-content:start">
    <section class="panel"><div class="head"><h3>Commandes de course</h3><span class="quiet">Application au prochain tour</span></div><div class="body">
     <div class="radio"><label for="engine">Mode moteur</label><select id="engine"><option value="Economy">Économie</option><option value="Normal" selected>Normal</option><option value="Performance">Performance</option></select></div>
@@ -145,9 +161,31 @@ async function refresh(){
   $("weatherWind").textContent=weather.wind_kph==null?"—":Number(weather.wind_kph).toFixed(1)+" km/h";
   $("weatherPhysicsNotice").textContent=weather.physics_applied?"Physique météo appliquée":"Météo V292 · physique pluie non activée";
   const tyreTemp=p.player_physics?.tyre_temperature_after_c;$("tyreTemp").textContent=tyreTemp==null?"—":Number(tyreTemp).toFixed(1)+" °C";
-  $("rows").innerHTML=rows.length?rows.map(r=>'<tr class="'+(r.car_id===p.player?.car_id?'me':'')+'"><td class="pos">'+safe(r.position)+'</td><td><strong>'+safe(r.driver)+'</strong></td><td>'+safe(r.team)+'</td><td class="gap">'+(r.position===1?'Leader':'+'+Number(r.gap_to_leader_s).toFixed(3)+' s')+'</td><td>'+Number(r.last_lap_s).toFixed(3)+' s</td><td>'+safe(r.compound)+'</td><td>'+Number(r.rubber_remaining_percent).toFixed(1)+' %</td></tr>').join(""):'<tr><td colspan="7" class="quiet">La première boucle démarre…</td></tr>';
+  $("rows").innerHTML=rows.length?rows.map(r=>'<tr class="'+(r.car_id===p.player?.car_id?'me':'')+'"><td class="pos">'+safe(r.position)+'</td><td><strong>'+safe(r.driver)+'</strong></td><td>'+safe(r.team)+'</td><td class="gap">'+(r.position===1?'Leader':'+'+Number(r.gap_to_leader_s).toFixed(3)+' s')+'</td><td>'+Number(r.last_lap_s).toFixed(3)+' s</td><td>'+safe(r.compound)+'</td><td>'+Number(r.rubber_remaining_percent).toFixed(1)+' %</td><td class="status-'+safe(String(r.status||'running').toLowerCase())+'">'+safe(r.status||'RUNNING')+'</td></tr>').join(""):'<tr><td colspan="8" class="quiet">La première boucle démarre…</td></tr>';
   $("updated").textContent=p.waiting_for_player?"Fenêtre de commande ouverte":"Actualisation automatique";$("resumeRace").disabled=!p.waiting_for_player||s.status!=="running";
-  if(p.next_flash&&p.next_flash.event_id!==lastFlash){lastFlash=p.next_flash.event_id;$("flash").classList.remove("hidden");$("flashType").textContent=p.next_flash.kind;$("flashMessage").textContent=p.next_flash.message;}
+  const rc=p.race_control||{};
+  const flag=String(rc.flag||"GREEN").toUpperCase();
+  const flagLabels={GREEN:"VERT",LOCAL_YELLOW:"JAUNE LOCAL",DOUBLE_YELLOW:"DOUBLE JAUNE",SAFETY_CAR:"SAFETY CAR",RED:"DRAPEAU ROUGE"};
+  $("raceControlFlag").textContent=flagLabels[flag]||flag;
+  $("raceControlFlag").className="status race-flag race-flag--"+flag.toLowerCase();
+  $("raceControlSafetyCar").textContent=rc.safety_car_active?"DÉPLOYÉE":"Inactive";
+  $("raceControlRedFlag").textContent=rc.red_flag_active?"ACTIF":"Non";
+  $("raceControlReason").textContent=rc.reason||"Aucune neutralisation active.";
+  const incidents=p.incident_history||[];
+  $("raceControlIncidentCount").textContent=incidents.length;
+  $("incidentHistory").innerHTML=incidents.length?incidents.slice().reverse().map(e=>'<div class="race-control-item"><strong>Tour '+safe(e.lap)+' · '+safe(e.kind)+' · '+safe(e.severity)+'</strong><span>'+safe((e.drivers||[]).join(" / "))+'</span><br><small>'+safe(e.reason)+'</small></div>').join(""):'<div class="quiet">Aucun incident.</div>';
+  const penalties=p.penalties||[];
+  $("raceControlPenaltyCount").textContent=penalties.length;
+  $("penaltyRows").innerHTML=penalties.length?penalties.map(e=>'<div class="race-control-item"><strong>'+safe(e.driver)+'</strong><span>'+safe(e.warnings)+' avertissement(s) · '+safe(e.pending_time_penalty_s)+' s en attente</span><br><small>'+(e.drive_through_pending?'Drive-through à purger · ':'')+(e.stop_go_pending?'Stop & Go à purger · ':'')+(e.green_laps_remaining?safe(e.green_laps_remaining)+' tour(s) vert(s) restant(s)':'')+(e.disqualified?' · DISQUALIFIÉ':'')+'</small></div>').join(""):'<div class="quiet">Aucune pénalité.</div>';
+  if(p.next_flash&&p.next_flash.event_id!==lastFlash){
+   lastFlash=p.next_flash.event_id;
+   const kind=String(p.next_flash.kind||"EVENT").toLowerCase();
+   $("flash").className="flash flash--"+kind;
+   $("flash").classList.remove("hidden");
+   $("flashType").textContent=String(p.next_flash.kind||"ÉVÉNEMENT").replaceAll("_"," ");
+   $("flashMessage").textContent=p.next_flash.message||"";
+   setTimeout(()=>{$("flash").classList.add("hidden");},6500);
+  }
   if(s.status==="completed"||s.status==="error"){clearInterval(timer);$("status").textContent=s.status==="completed"?"Course terminée":"Erreur de course";if(s.error)$("message").textContent=s.error;}
  }catch(err){$("message").textContent=err.message;}
 }
