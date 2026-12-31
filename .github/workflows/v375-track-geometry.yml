@@ -1,0 +1,24 @@
+name: V375 track geometry
+on:
+  push:
+    paths:
+      - 'V375/**'
+      - 'V141/tumftm_track_centerlines_v141.json'
+      - '.github/workflows/v375-track-geometry.yml'
+  pull_request:
+    paths:
+      - 'V375/**'
+      - 'V141/tumftm_track_centerlines_v141.json'
+      - '.github/workflows/v375-track-geometry.yml'
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Unit tests
+        run: PYTHONPATH=V375 python -m unittest discover -s V375 -p 'test_*.py' -v
+      - name: Compile
+        run: python -m py_compile V375/track_geometry_v375.py
