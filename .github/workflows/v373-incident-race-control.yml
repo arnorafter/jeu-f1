@@ -6,15 +6,9 @@ on:
       - "V261/**"
       - "V111/**"
       - ".github/workflows/v373-incident-race-control.yml"
-  push:
-    paths:
-      - "V373/**"
-      - "V261/**"
-      - "V111/**"
-      - ".github/workflows/v373-incident-race-control.yml"
   workflow_dispatch:
 concurrency:
-  group: v373-race-control-${{ github.ref }}
+  group: v373-race-control
   cancel-in-progress: true
 permissions:
   contents: read
