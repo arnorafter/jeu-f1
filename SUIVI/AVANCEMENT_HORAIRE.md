@@ -6270,3 +6270,11 @@ La prochaine priorité fonctionnelle retenue est la chaîne incidents / Safety C
 - Les dépôts often-called-pk et bacinger contiennent exactement le même GeoJSON Imola (SHA blob `90aebe557a9f37960c612ea341beb143ee30198d`). Le catalogue TUMFTM ne liste pas Imola : aucune seconde source indépendante plus dense trouvée à ce stade.
 - Branche V365 : `feature/v365-imola-long-segment-context-audit`. Module, cinq tests, workflow CI, rapport ajoutés. CI en attente de vérification ; aucune réussite annoncée.
 - Géométrie V361, V115, largeurs, chronos, coefficients, physique et règles inchangés. Avancement global maintenu à 87 %. Aucune dépense ni activation de facturation.
+
+
+## Complément horaire — 31 décembre 2026 — localisation du segment Imola
+
+- Travail complémentaire V365 : chaînage du segment 54 calculé depuis les coordonnées V361 : 2 923,66–3 350,94 m, soit 59,58–68,29 % du tour ; extrémités GPS [11.711708, 44.340724] → [11.717065, 44.340749].
+- Rapprochement avec la carte FIA : localisation la plus probable sur la portion d'accélération après Acque Minerali, en direction de Variante Alta. Le segment n'est donc pas le Tamburello après la ligne de départ.
+- Limite maintenue : carte FIA non géoréférencée comme couche SIG ; identification cartographique probable, non certification de la courbure au milieu du segment. Aucune coordonnée ni règle modifiée ; aucune interpolation.
+- Avancement global maintenu à 87 %. PR #211 reste à valider selon CI avant fusion. Aucun coût ni facturation.
