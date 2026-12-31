@@ -5939,3 +5939,9 @@ Aucun résultat vert/rouge n'est encore revendiqué pour ces exécutions. La val
 - Fichiers V348 : module, cinq tests et README ; workflow météo étendu à V348.
 - CI V348 : déclenchement attendu sur le commit du workflow ; résultat à confirmer avant de déclarer la version validée.
 - Garde-fous inchangés : V46 reste exploratoire, V255 inchangé, pas de chronos/usure/stratégie de production, pas de changement moteur.
+
+
+## Point de contrôle CI — V348 — 31 décembre 2026
+
+- Le workflow météo V348 a été créé : run [52958560845](https://github.com/arnorafter/jeu-f1/actions/runs/52958560845), état observé : en cours à l'étape d'installation des dépendances. Les étapes V343/V344/V346/V347/V348/V342 ne sont pas encore toutes terminées ; aucun succès V348 n'est revendiqué.
+- Comparaison de branche actualisée après les livraisons : **121 commits en avance sur main, 0 en retard**. PR #194 reste ouverte et non fusionnée.
