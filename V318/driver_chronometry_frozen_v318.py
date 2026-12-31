@@ -13,7 +13,7 @@ EXPOSURE_PATH = ROOT / "V310" / "18_circuit_exposure_matrix_v310.json"
 AFFINITY_PATH = ROOT / "V316" / "pilot_circuit_affinity_v316.json"
 COEFFICIENTS_V318 = {"FP":0.002183002,"FM":0.001785753,"VR":0.000183587,"VL":0.000320431,"AP":0.002147212,"AM":0.002380015}
 AP_EXPOSURE_FIELD = "slow_corner_exit_opportunities_per_lap"
-AFFINITY_SECONDS_PER_CODE = 0.15
+AFFINITY_SECONDS_PER_CODE = -0.15
 FROZEN_SEASON_SPREAD_REFERENCE_S_PER_GP = 0.2181604909166667
 DRIVER_SCORES_V318 = copy.deepcopy(DRIVER_SCORES_V2)
 DRIVER_SCORES_V318["Lewis Hamilton"] = {"FP":78,"FM":78,"VR":78,"VL":70,"AP":71,"AM":83,"R":67}
@@ -44,7 +44,7 @@ def audit_frozen_calibration_v318():
             "neutral_score":NEUTRAL_SCORE,"coefficients":dict(COEFFICIENTS_V318),
             "coefficient_sum":sum(COEFFICIENTS_V318.values()),"driver_points_each":525,
             "driver_points_total":9450,"ap_proxy":AP_EXPOSURE_FIELD,
-            "affinity_rule":"lap_time_delta_s = 0.15 * V316 affinity code",
+            "affinity_rule":"V316 canonical gain: lap_time_gain_s = -0.15 * affinity code",
             "affinity_rows":sum(len(v) for v in affinity["drivers"].values()),
             "spread_reference_s_per_gp":FROZEN_SEASON_SPREAD_REFERENCE_S_PER_GP,
             "historical_0_199_s_per_gp_reproduced":False,"production_calibration_frozen":True}
