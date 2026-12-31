@@ -47,8 +47,12 @@ class V373ThresholdTests(unittest.TestCase):
 
     def test_incident_generation_changes_with_seed(self):
         inputs = contexts()
-        first = generate_incidents_v373(lap=8, seed=2027, cars=inputs)
-        second = generate_incidents_v373(lap=8, seed=2028, cars=inputs)
+        thresholds = IncidentThresholdsV373(
+            driver_error_rate=0.50, off_track_rate=0.0, spin_rate=0.0,
+            mechanical_failure_rate=0.0,
+        )
+        first = generate_incidents_v373(lap=8, seed=2027, cars=inputs, thresholds=thresholds)
+        second = generate_incidents_v373(lap=8, seed=2028, cars=inputs, thresholds=thresholds)
         self.assertNotEqual(
             [x.incident_id for x in first],
             [x.incident_id for x in second],
