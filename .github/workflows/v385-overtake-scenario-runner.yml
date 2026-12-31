@@ -1,0 +1,43 @@
+name: V385 Overtake Scenario Runner
+
+on:
+  push:
+    paths:
+      - "V385/**"
+      - "V384/**"
+      - "V383/**"
+      - "V382/**"
+      - "V381/**"
+      - "V380/**"
+      - "V377/**"
+      - ".github/workflows/v385-overtake-scenario-runner.yml"
+  pull_request:
+    paths:
+      - "V385/**"
+      - "V384/**"
+      - "V383/**"
+      - "V382/**"
+      - "V381/**"
+      - "V380/**"
+      - "V377/**"
+      - ".github/workflows/v385-overtake-scenario-runner.yml"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run V385 end-to-end tests
+        run: python -m unittest V385.test_overtake_scenario_runner_v385 -v
+      - name: Run upstream scenario and geometry tests
+        run: |
+          python -m unittest V384.test_overtake_scenario_library_v384 -v
+          python -m unittest V383.test_simple_envelope_overtake_audit_v383 -v
+          python -m unittest V382.test_overtake_longitudinal_verification_v382 -v
+          python -m unittest V381.test_overtake_phase_coordinator_v381 -v
+          python -m unittest V380.test_continuous_lateral_motion_v380 -v
+      - name: Compile overtake pipeline
+        run: python -m compileall -q V377 V380 V381 V382 V383 V384 V385
