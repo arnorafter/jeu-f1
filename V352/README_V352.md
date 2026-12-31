@@ -1,6 +1,6 @@
 # V352 — calibration climatologique des probabilités de pluie allemandes
 
-V352 ajoute un overlay versionné sur V292, sans modifier le baseline gelé. Il transforme des statistiques de jours humides en prior de probabilité de pluie pour une session de course, uniquement pour Hockenheim et Nürburgring.
+V352 documente et teste la calibration des deux profils allemands dans V292. Les probabilités de pluie des autres 16 circuits restent inchangées.
 
 ## Calibration
 
@@ -26,7 +26,7 @@ Sources et définitions :
 - V292 applique désormais les deux probabilités calibrées dans ses profils climatiques ; le module V352 conserve les sources, la méthode et les limites. Aucun autre profil V292 n'est modifié.
 - Aucun chiffre n'est injecté dans V290 comme observation historique.
 - Aucun coefficient V46, fenêtre V255, règle de pneus, chrono, usure ou moteur de production n'est modifié.
-- V352 est une calibration de recherche, non une règle de production approuvée.
+- Les valeurs calibrées sont utilisées par le générateur V292 pour Hockenheim et Nürburgring. Leur source et leur incertitude restent documentées ; toute calibration plus précise nécessitera des données horaires locales.
 
 ## Exécution
 
@@ -35,4 +35,4 @@ Sources et définitions :
 
 ## Validation CI — 31 décembre 2026
 
-Workflow [52961728928](https://github.com/arnorafter/jeu-f1/actions/runs/52961728928) terminé avec succès : V292 **7/7 tests** et V352 **5/5 tests**, soit 12 tests verts. Le générateur versionné V352 est reproductible par seed ; il maintient le sec comme issue la plus probable et garde V292 inchangé. Cette validation confirme le code et les garde-fous, pas l'adoption en production des probabilités climatologiques.
+Workflow [52961728928](https://github.com/arnorafter/jeu-f1/actions/runs/52961728928) terminé avec succès : V292 **7/7 tests** et V352 **5/5 tests**, soit 12 tests verts. Le générateur V292 et l'overlay V352 sont reproductibles par seed ; le sec reste l'issue la plus probable. Seules les probabilités des deux profils allemands ont été modifiées. Cette validation confirme le code et les garde-fous, pas l'adoption en production des probabilités climatologiques.
