@@ -72,16 +72,15 @@ def _extract_standings(result: Any) -> tuple[Any, ...]:
 
 
 def _adjust_standings_for_graining(
-    standings: Sequence[Any], losses: Mapping[str, float]
+    standings: Sequence[Any], losses: Mapping[str, float], *, event_lap: int
 ) -> tuple[Any, ...]:
     """Add V44 graining only; V52 already accounts for its own tyre losses."""
     adjusted = []
     for row in standings:
         loss = float(losses.get(str(row.car_id), 0.0))
-        changes = {
-            "elapsed_s": float(row.elapsed_s) + loss,
-            "last_lap_s": float(row.last_lap_s) + loss,
-        }
+        changes = {"elapsed_s": float(row.elapsed_s) + loss}
+        if int(getattr(row, "lap", event_lap)) == event_lap:
+            changes["last_lap_s"] = float(row.last_lap_s) + loss
         allowed = {f.name for f in fields(row)} if is_dataclass(row) else set()
         changes = {k: v for k, v in changes.items() if k in allowed}
         adjusted.append(replace(row, **changes) if changes else row)
@@ -141,7 +140,7 @@ def run_integrated_overtake_v386(
     tyre_results: dict[str, Any] = {}
     graining_losses: dict[str, float] = {}
     for car_id, item in tyre_inputs_by_car.items():
-        required = {"tyre_set", "lap_input", "seed"}
+        required = {"tyre_set", "lap_input", "seed", "lap"}
         missing = required - set(item)
         if missing:
             raise ValueError(f"V386 tyre input for {car_id} missing: {sorted(missing)}")
@@ -173,11 +172,25 @@ def run_integrated_overtake_v386(
         race_result = v55.simulate_race_with_duels_v55(
             cars, race_config, opportunities, tuning=duel_tuning
         )
-    standings = _extract_standings(race_result)
-    adjusted = _adjust_standings_for_graining(standings, graining_losses)
+    event_laps = {int(item["lap"]) for item in tyre_inputs_by_car.values()}
+    if len(event_laps) != 1:
+        raise ValueError("V386 requires one shared tyre event lap for all supplied cars")
+    event_lap = next(iter(event_laps))
+    if not hasattr(race_result, "final_standings") or not hasattr(race_result, "lap_standings"):
+        raise TypeError("V386 expected the original V55 RaceResultV55 contract")
+    final_standings = _adjust_standings_for_graining(
+        race_result.final_standings, graining_losses, event_lap=event_lap
+    )
+    lap_standings = _adjust_standings_for_graining(
+        race_result.lap_standings, graining_losses, event_lap=event_lap
+    )
+    race_result = replace(
+        race_result, final_standings=final_standings,
+        lap_standings=lap_standings,
+    )
     return IntegratedRaceRunV386(
         physical, race_result, tyre_results, graining_losses,
-        adjusted, enabled,
+        final_standings, enabled,
     )
 
 
