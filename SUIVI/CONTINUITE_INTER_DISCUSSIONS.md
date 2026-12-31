@@ -2299,3 +2299,12 @@ GitHub Actions a créé les runs push V86 #52875887189 et V295/V296 #52875886930
 - V359 ajoute un audit reproductible des distances/nombres de portions par catégorie, des plages de rayons et des avertissements de qualité pour les 18 circuits. Il formalise les pièces nécessaires avant production : provenance et échantillons GPS traçables, calcul de référence reproductible, profils par circuit comparés à des mesures, modèle rayon/vitesse et transitions validés, résolution des avertissements géométriques.
 - Aucune valeur V130, géométrie V132, ancre de qualification, coefficient, règle sportive ou donnée gelée n'est modifiée. V359 reste strictement diagnostic et marque explicitement les profils non prêts pour la production.
 - Fichiers : `V359/f1_speed_reference_readiness_audit_v359.py`, tests et README V359 ; workflow `.github/workflows/v359-speed-reference-readiness-audit.yml`. Commit du workflow : `63448a045ebd4eaa67ed74d308fad0d5a59a4027`. Validation CI de V359 encore à confirmer au dernier contrôle.
+
+
+### Complément de validation V359 — 31 décembre 2026, 13h20 Europe/Paris
+
+- V359 run 52971971698 : **success**, 6 tests réussis, dont conservation exacte des quatre vitesses V130, vérification de leur provenance globale provisoire, signalement des éléments GPS absents et inventaire géométrique par circuit.
+- V358 run 52971971742 : **success** ; 7 tests V358 et 6 tests V359 exécutés dans le même workflow.
+- Le workflow V358 inclut désormais l'audit V359 dans les validations push/PR et surveille aussi les changements de workflow.
+- Le suivi horaire est append-only et conserve le cumul global à 87 %, delta +0 point : l'audit améliore la traçabilité, mais ne fournit pas encore une calibration physique empirique.
+- PR #203 reste ouverte, non fusionnée. Les runs de régression V294/V295-V296 déclenchés sur la tête PR sont indépendants du résultat V358/V359 et doivent être suivis séparément.
