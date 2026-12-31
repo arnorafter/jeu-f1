@@ -31,3 +31,8 @@ Sources et définitions :
 ## Exécution
 
 `PYTHONPATH=runtime:. python -m pytest -q V352/test_german_weather_calibration_v352.py`
+
+
+## Validation CI — 31 décembre 2026
+
+Workflow [52961728928](https://github.com/arnorafter/jeu-f1/actions/runs/52961728928) terminé avec succès : V292 **7/7 tests** et V352 **5/5 tests**, soit 12 tests verts. Le générateur versionné V352 est reproductible par seed ; il maintient le sec comme issue la plus probable et garde V292 inchangé. Cette validation confirme le code et les garde-fous, pas l'adoption en production des probabilités climatologiques.
