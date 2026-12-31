@@ -1,10 +1,10 @@
-"""V101 — additive event-driven fork of the validated V91 physical race engine.
+"""V373 — incident-aware additive fork of the validated V91 physical race engine.
 
-This layer is deliberately an adapter: it does not change frozen sporting rules,
-coefficients, roster data, or any V39–V60 module. It advances tyre/fuel physics
-and ICE/Turbo/MGU-K/ECU health for every car on the same lap, while consuming
-externally supplied pit plans and Safety Car laps. It does not invent wet-tyre
-physics, passing windows, SC field compression, or failure probabilities.
+The V91 tyre/fuel/temperature and V41 engine models are preserved. This fork
+adds deterministic incident effects, persistent damage, real retirements and
+disqualifications, Safety Car gap compression, dynamic late-race extension,
+and red-flag lap suspension with a standing-grid restart. It does not claim
+wet-tyre physics or lateral intra-lap passing telemetry.
 """
 from __future__ import annotations
 
