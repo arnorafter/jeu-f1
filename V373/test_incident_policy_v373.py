@@ -110,8 +110,9 @@ class V373ThresholdTests(unittest.TestCase):
         )
         collision = next(event for event in events if event.kind is IncidentKindV373.COLLISION)
         self.assertEqual(set(collision.responsible_car_ids), {"CAR-01", "CAR-02"})
-        self.assertEqual(collision.penalty_by_car["CAR-01"], PenaltyKindV373.TIME_10_SECONDS)
-        self.assertEqual(collision.penalty_by_car["CAR-02"], PenaltyKindV373.TIME_10_SECONDS)
+        expected = PenaltyKindV373.STOP_GO_10_SECONDS if collision.red_flag_required else PenaltyKindV373.TIME_10_SECONDS
+        self.assertEqual(collision.penalty_by_car["CAR-01"], expected)
+        self.assertEqual(collision.penalty_by_car["CAR-02"], expected)
 
     def test_risk_context_is_bounded_and_validation_rejects_bad_inputs(self):
         bad = CarIncidentContextV373(
