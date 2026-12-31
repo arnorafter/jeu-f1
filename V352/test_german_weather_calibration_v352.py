@@ -36,7 +36,7 @@ class GermanWeatherCalibrationV352Tests(unittest.TestCase):
             self.assertEqual(result["rain_scenario_probability"]["wet_pct"], prior["wet_day_probability_pct"])
             self.assertEqual(result["rain_scenario_probability"]["dry_pct"], prior["dry_day_probability_pct"])
             self.assertTrue(result["research_only"])
-            self.assertFalse(result["V292_baseline_modified"])
+            self.assertFalse(result["V292_profile_mutated_at_runtime"])
             self.assertFalse(result["production_race_engine_modified"])
             self.assertFalse(result["historical_observation"])
 
