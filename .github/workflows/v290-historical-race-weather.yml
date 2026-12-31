@@ -39,4 +39,14 @@ jobs:
         env:
           PYTHONPATH: runtime:.
         run: python -m pytest -q V290/test_race_weather_reference_v290.py
-      # Historical weather collection is optional; the game uses procedural V292/V293 weather.
+      - name: Collect actual weather for all 18 race sessions
+        env:
+          PYTHONPATH: runtime:.
+        run: python V290/collect_real_race_weather_v290.py
+      - name: Upload auditable weather collection
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: v290-real-race-weather-collection
+          path: artifacts/v290_race_weather_collection.json
+          if-no-files-found: error
