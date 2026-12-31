@@ -2,7 +2,7 @@ import unittest
 from pathlib import Path
 
 from full_calendar_track_catalogue_v375 import load_full_calendar_tracks_v375
-from simple_inside_outside_v374 import TrackSideV374
+from simple_inside_outside_v374 import TrackSideV374, TurnDirectionV374
 from track_orientation_audit_v375 import load_orientation_records_v375
 from track_geometry_v375 import TrackGeometryV375
 from overtake_scenario_harness_v376 import (
@@ -51,8 +51,8 @@ class OvertakeScenarioHarnessV376Tests(unittest.TestCase):
                     self.tracks[circuit].geometry, samples=2400
                 )
                 self.assertEqual(set(found), {
-                    __import__("simple_inside_outside_v374").TurnDirectionV374.LEFT,
-                    __import__("simple_inside_outside_v374").TurnDirectionV374.RIGHT,
+                    TurnDirectionV374.LEFT,
+                    TurnDirectionV374.RIGHT,
                 })
 
     def test_inside_attacker_gets_space_but_not_automatic_position(self):
