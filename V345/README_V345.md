@@ -12,3 +12,7 @@ V345 réutilise le modèle exploratoire V344. Les coefficients V46 ne sont pas p
 
 ## Tests
 `python -m unittest V345.test_wet_weather_scenario_matrix_v345 -v`
+
+
+## Intégration continue
+La suite V345 est exécutée par le workflow GitHub Actions `V343 wet-tyre scenario analysis`, en même temps que V343, V344 et la régression V342. Un résultat n'est considéré validé qu'après succès du job complet.
