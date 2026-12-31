@@ -512,6 +512,7 @@ def advance_penalty_v373(
 
 SAFETY_CAR_GAP_RETENTION_V373 = 0.35
 SAFETY_CAR_MINIMUM_GAP_S_V373 = 0.25
+STANDING_GRID_RESTART_GAP_S_V373 = 0.25
 
 
 def safety_car_compression_adjustment_v373(
@@ -545,6 +546,6 @@ __all__ = [
     "RaceControlDecisionV373", "PenaltyStateV373", "generate_incidents_v373",
     "decide_race_control_v373", "apply_penalty_v373", "advance_penalty_v373",
     "time_penalty_due_at_pit_v373", "SAFETY_CAR_GAP_RETENTION_V373",
-    "SAFETY_CAR_MINIMUM_GAP_S_V373",
+    "SAFETY_CAR_MINIMUM_GAP_S_V373", "STANDING_GRID_RESTART_GAP_S_V373",
     "safety_car_compression_adjustment_v373",
 ]
