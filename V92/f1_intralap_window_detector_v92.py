@@ -33,12 +33,16 @@ class TelemetrySampleV92:
     throttle_pct: float
     brake_pct: float
     lateral_error_m: float = 0.0
+    # Signed offset from the centreline: +right, -left; None means unavailable.
+    lateral_offset_m: float | None = None
     def validate(self):
         vals=(self.timestamp_s,self.distance_m,self.speed_kmh,self.throttle_pct,self.brake_pct,self.lateral_error_m)
         if not self.car_id or self.lap < 1 or not all(isfinite(float(v)) for v in vals):
             raise ValueError("Invalid telemetry identity, lap or numeric sample")
         if self.distance_m < 0 or self.speed_kmh < 0 or self.lateral_error_m < 0:
             raise ValueError("Negative progress, speed or projection error")
+        if self.lateral_offset_m is not None and not isfinite(float(self.lateral_offset_m)):
+            raise ValueError("Signed lateral offset must be finite when supplied")
         if not 0 <= self.throttle_pct <= 100 or not 0 <= self.brake_pct <= 100:
             raise ValueError("Throttle/brake must be percentages")
 
