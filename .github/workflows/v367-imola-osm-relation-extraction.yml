@@ -1,0 +1,31 @@
+name: V367 Imola OSM relation extraction
+on:
+  pull_request:
+    paths: ["V367/**", ".github/workflows/v367-imola-osm-relation-extraction.yml"]
+  push:
+    paths: ["V367/**", ".github/workflows/v367-imola-osm-relation-extraction.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run V367 fixture tests
+        env:
+          PYTHONPATH: V367
+        run: python -m unittest discover -s V367 -p 'test_*.py' -v
+      - name: Fetch and audit live OSM relation
+        run: python V367/imola_relation_extract_v367.py --output V367/imola_relation_audit_v367.json
+      - name: Upload source-preserving audit
+        uses: actions/upload-artifact@v4
+        with:
+          name: v367-imola-osm-relation-audit
+          path: V367/imola_relation_audit_v367.json
+          if-no-files-found: error
+          retention-days: 30
