@@ -75,7 +75,7 @@ Les effets sont appliqués dans la boucle physique V373 : perte de temps sur le 
 - Sous Safety Car, les écarts sont réellement comprimés : **35 % de l'écart antérieur est conservé par tour de neutralisation**, avec un intervalle chronométrique minimal de **0,25 s** entre voitures en piste. Aucun dépassement sur piste n'est possible sous Safety Car ; un changement de position résultant d'un passage aux stands reste possible.
 - Retrait de la Safety Car dès que la fenêtre de dégagement est terminée ; aucune durée minimale supplémentaire.
 - Reprise en piste derrière la Safety Car.
-- Le drapeau rouge suspend le tour de course : ce tour n'est pas consommé. Les voitures concernées abandonnent, puis le même tour reprend par départ arrêté sur la grille.
+- Le drapeau rouge suspend le tour de course : ce tour n'est pas consommé. Les voitures concernées abandonnent, puis le même tour reprend par départ arrêté sur la grille, dans l'ordre de course, avec un intervalle simulé de 0,25 s entre voitures.
 - La pluie seule ne produit jamais de drapeau rouge.
 
 ## 5. Distance de course et fin sous Safety Car
