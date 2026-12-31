@@ -40,25 +40,18 @@ def classify_variante_bassa_v369(audit: dict[str, Any]) -> dict[str, Any]:
         total_length += length
         all_coords.extend(coords)
         rows.append({
-            "way_id": wid,
-            "name": way.get("name"),
-            "role": way.get("role"),
-            "node_count": len(way.get("node_ids", [])),
-            "length_m": round(length, 2),
-            "start_lon_lat": coords[0],
-            "end_lon_lat": coords[-1],
+            "way_id": wid, "name": way.get("name"), "role": way.get("role"),
+            "node_count": len(way.get("node_ids", [])), "length_m": round(length, 2),
+            "start_lon_lat": coords[0], "end_lon_lat": coords[-1],
         })
-    names = {row["name"] for row in rows}
-    if not any(name and "variante bassa" in name.lower() for name in names):
-        raise ValueError("Detached component is not explicitly named Variante Bassa")
+    if any(not row["name"] or "variante bassa" not in row["name"].lower() for row in rows):
+        raise ValueError("Every detached way must be explicitly named Variante Bassa")
     return {
-        "version": "V369",
-        "relation_id": audit["relation_id"],
+        "version": "V369", "relation_id": audit["relation_id"],
         "relation_version": audit.get("relation_version"),
         "classification": "DETACHED_VARIANTE_BASSA_ALTERNATIVE_GEOMETRY_NOT_CURRENT_GP_LOOP",
         "confidence": "HIGH_FOR_SEPARATION_AND_LABEL; DATE_OR_EXACT_HISTORICAL_CONFIGURATION_UNRESOLVED",
-        "ways": rows,
-        "component_way_count": detached[0]["way_count"],
+        "ways": rows, "component_way_count": detached[0]["way_count"],
         "component_endpoint_degrees": detached[0]["endpoint_degrees"],
         "total_length_m": round(total_length, 2),
         "bbox_lon_lat": {
