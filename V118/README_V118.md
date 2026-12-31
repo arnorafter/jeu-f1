@@ -72,3 +72,17 @@ Le readiness global reste volontairement fermé : les chronos de base et la poli
 ## Correctif readiness V302 — chronos neutres et rythme pilote séparés
 
 V302 vérifie les 18 chronos neutres V132/V275 dans l’ordre officiel. V118 les classe désormais `available` et isole la conversion des caractéristiques pilote en secondes dans une catégorie `driver_pace` distincte, toujours `missing` faute de calibration approuvée. Le readiness global reste fermé ; aucun coefficient pilote ni chrono n’est inventé.
+
+
+## Mise à jour V359 — chronométrie pilote disponible
+
+La catégorie driver_pace est désormais classée available : la calibration
+V318 est approuvée et figée sur 18 pilotes × 18 GP (324 couples), et le pont
+V319 applique ces effets aux parcours de saison V103 et de course live V261.
+Les réflexes restent exclus du calcul chronométrique. Aucun profil, coefficient,
+association ou résultat V318/V319 n'est modifié.
+
+Le readiness global reste false : la politique de génération d'incidents et de
+décision Safety Car dynamique reste manquante, et plusieurs autres catégories
+demeurent partielles. Cette correction réconcilie le statut du tableau avec le
+code déjà livré ; elle ne prétend pas rendre la saison prête à être lancée.
