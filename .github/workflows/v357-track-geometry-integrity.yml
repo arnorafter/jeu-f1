@@ -1,0 +1,26 @@
+name: V357 track geometry source integrity
+
+on:
+  pull_request:
+    paths:
+      - "V357/**"
+      - "V141/tumftm_track_centerlines_v141.json"
+      - ".github/workflows/v357-track-geometry-integrity.yml"
+  push:
+    paths:
+      - "V357/**"
+      - "V141/tumftm_track_centerlines_v141.json"
+      - ".github/workflows/v357-track-geometry-integrity.yml"
+
+jobs:
+  geometry-integrity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Audit real V141 centerline source
+        env:
+          PYTHONPATH: V357
+        run: python -m unittest discover -s V357 -v
