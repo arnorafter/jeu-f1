@@ -79,7 +79,7 @@ def generate_german_race_weather_v352(
     result["data_origin"] = "procedural_weather_with_sourced_climatological_rain_prior"
     result["historical_observation"] = False
     result["research_only"] = True
-    result["V292_baseline_modified"] = False
+    result["V292_profile_mutated_at_runtime"] = False
     result["production_race_engine_modified"] = False
     return result
 
