@@ -17,6 +17,10 @@ Les fenêtres V255 restent inchangées : sec 0–20, intermédiaire 30–60, plu
 
 Aucun delta chrono n'est utilisé pour décider une stratégie. Aucun arrêt au stand n'est généré. La température optimale propre à chaque composé n'est pas encore définie dans le modèle V46 et n'est donc pas inventée ici.
 
+## Matrice saisonnière
+
+V344 fournit aussi une matrice de scénarios pour les 18 GP officiels. Chaque GP reçoit une graine déterministe, une intensité de pluie explicite et un drainage de circuit explicite (0,5 par défaut, valeur héritée du prototype V46 et toujours exploratoire). La matrice de tests utilise 12 tours par GP comme scénario de validation logiciel ; elle ne prétend pas simuler les distances officielles ni une saison de course complète.
+
 ## Exécution
 `python -m unittest V344.test_wet_weather_research_v344 -v`
 
