@@ -26,6 +26,7 @@ class ClassifiedSafetyCarRaceV103:
     transitions: tuple
     note: str
     historical_reference: Mapping[str, Any] | None = None
+    driver_chronometry_report: Mapping[str, Any] | None = None
 
 
 @dataclass(frozen=True)
@@ -72,7 +73,7 @@ def simulate_classified_safety_car_race_v103(
          "V103: V92 vehicle potential + V318/V319 frozen driver chronometry + V94 tyre validation + V102 live Safety Car "
         "+ unchanged V95 classification and points. Historical telemetry is "
         "attached as reference metadata only; it does not alter physics or rules.",
-        historical_reference,
+        historical_reference, driver_chronometry_report,
     )
 
 
