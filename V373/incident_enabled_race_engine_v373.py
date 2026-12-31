@@ -286,9 +286,12 @@ def simulate_incident_enabled_race_v373(
     config.validate(cars)
     by_id = {c.car_id: c for c in cars}
     states = {
-        c.car_id: _CarState(c, TyreState(c.starting_compound),
-                            deepcopy(c.initial_engine_state), c.initial_fuel_kg)
-        for c in cars
+        car.car_id: _CarState(
+            car, TyreState(car.starting_compound),
+            deepcopy(car.initial_engine_state), car.initial_fuel_kg,
+            elapsed_s=index * STANDING_GRID_RESTART_GAP_S_V373,
+        )
+        for index, car in enumerate(cars)
     }
     pit_by_key = {(p.car_id, p.lap): p for p in config.pit_plans}
     decisions: list[DriverDecisionLogV91] = []
