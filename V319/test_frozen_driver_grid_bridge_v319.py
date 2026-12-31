@@ -3,7 +3,7 @@ from dataclasses import dataclass
 from types import SimpleNamespace
 from V114.f1_new_game_setup_v114 import OFFICIAL_GPS
 from V304.driver_chronometric_v2_v304 import DRIVER_SCORES_V2
-from V318.driver_chronometry_frozen_v318 import DRIVER_SCORES_V318
+from V318.driver_chronometry_frozen_v318 import calculate_driver_gp_delta_v318
 from V319.frozen_driver_grid_bridge_v319 import apply_frozen_driver_chronometry_to_grid_v319
 
 @dataclass(frozen=True)
@@ -21,7 +21,9 @@ class TestFrozenDriverGridBridgeV319(unittest.TestCase):
         self.assertTrue(report["applied_once_to_base_lap_time"])
         self.assertTrue(report["affinity_included"])
         for c in cars:
-            self.assertNotEqual(c.base_lap_time_s,90.0)
+            d=c.profile.driver
+            expected=90.0+calculate_driver_gp_delta_v318(d,OFFICIAL_GPS[0])["total_driver_delta_s_per_lap"]
+            self.assertAlmostEqual(c.base_lap_time_s,expected,places=12)
     def test_rejects_incomplete_grid(self):
         with self.assertRaises(ValueError):
             apply_frozen_driver_chronometry_to_grid_v319(self.cars[:17],OFFICIAL_GPS[0])
