@@ -97,3 +97,28 @@ Sans fiches humaines, le parcours V117 direct reste inchangé. Le mode IA explic
 ## Correction V316 — répartition sur la distance
 
 Le delta de référence (±0,30 s ou ±0,15 s par tour) est converti en taux secondes/mètre en le divisant par la longueur du tour fournie par V115. V316 transmet ce taux aux voitures sans changer leur `base_lap_time_s`. V91 cumule le taux sur la distance du circuit à chaque tour et vérifie la cohérence de longueur (tolérance 2 m). Le cumul final du tour retrouve exactement le delta de référence. Les tours de formation sont exclus. L'effet est séparé de V314 et ne modifie aucun autre coefficient.
+
+
+## V373 — incidents, abandons, pénalités et direction de course live
+
+La session V261 utilise désormais le moteur physique versionné `V373/incident_enabled_race_engine_v373.py`, dérivé de la boucle V101 sans modifier le fichier historique V101.
+
+- Génération d'incidents déterministe à seed identique à partir de l'usure, du risque moteur, de la pluie, du trafic, de la variabilité de rythme et de la compétence équipe.
+- Perte de temps immédiate, dommages persistants sur plusieurs tours, abandon physique effectif et classement DNF/DSQ.
+- Drapeau local, double jaune, Safety Car, drapeau rouge avec pause du tour et reprise sur grille.
+- Compression des écarts sous Safety Car (35 % de l'écart précédent conservé par tour).
+- Prolongation unique de trois tours verts si la reprise Safety Car intervient à moins de trois tours de la distance prévue ; aucune arrivée sous Safety Car.
+- Avertissements, pénalités de temps, Drive-through, Stop & Go, échéance de trois tours verts et disqualification.
+- Historique permanent des incidents, sanctions, services et décisions.
+- La page `/race` expose le panneau Direction de course, les bandeaux temporaires, l'historique des incidents et des sanctions, et les statuts FINISHED / RETIRED / DISQUALIFIED.
+
+Les seuils sont gelés et documentés dans `V373/REGLEMENT_SPORTIF_INCIDENTS_V373.md`. Il s'agit de paramètres de calibration du jeu, pas de fréquences statistiques prétendument réelles.
+
+**Limite instrumentale restante :** la boucle live expose des temps au tour, pas une télémétrie latérale intra-tour. Un écart maximal de 0,65 s sert uniquement à repérer une lutte rapprochée ; il ne suffit pas à prouver un dépassement intérieur ou une faute d'espace. Aucune sanction de collision n'est donc attribuée sur ce seul écart. Le raccord de la règle d'espace en virage / zigzag au flux V157/V164 et à des fenêtres géométriques validées reste distinct de la direction de course incidents ci-dessus.
+
+### Tests et CI V373
+
+- `V373/test_incident_policy_v373.py` : taux, modificateurs, reproductibilité, neutralisations, compression et pénalités.
+- `V261/test_live_race_session_v261.py` : intégration de session, DNF, drapeau rouge, reprise sur grille, extension Safety Car et compression réelle.
+- `V111/test_f1_web_service_v111.py` : page HTTP et panneau client.
+- Workflow : `.github/workflows/v373-incident-race-control.yml`.

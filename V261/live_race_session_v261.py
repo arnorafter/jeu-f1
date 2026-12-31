@@ -6,20 +6,26 @@ automatically. No sample standings or hidden setup/weather data are fabricated.
 """
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from threading import Event, RLock, Thread
 from typing import Any, Mapping
 from uuid import uuid4
 
 from V92.f1_vehicle_potential_v92 import prepare_grid_v92
-from f1_event_driven_race_engine_v101 import (
-    ENGINE_MODES, SLICK_COMPOUNDS, simulate_event_driven_race_v101,
+from f1_event_driven_race_engine_v101 import ENGINE_MODES, SLICK_COMPOUNDS
+from V373.incident_enabled_race_engine_v373 import (
+    simulate_incident_enabled_race_v373 as simulate_event_driven_race_v101,
 )
 from V298.live_race_weather_v298 import observe_live_weather_v298, prepare_live_weather_v298
 from V315.live_rain_config_v315 import prepare_live_rain_config_v315
 from V187.f1_starting_grid_v187 import build_starting_grid_v187
 from V258.live_grand_prix_interaction_v258 import (
     RaceSignalV258, answer_engineer_question_v258, select_next_flash_v258,
+)
+from V373.incident_policy_v373 import (
+    CarIncidentContextV373, IncidentKindV373, PenaltyKindV373, PenaltyStateV373,
+    RaceFlagV373, apply_penalty_v373, advance_penalty_v373,
+    decide_race_control_v373, generate_incidents_v373,
 )
 
 
@@ -34,6 +40,8 @@ def _standing(row: Any) -> dict[str, Any]:
         "compound": row.compound, "fuel_remaining_kg": row.fuel_remaining_kg,
         "pit_stops": row.pit_stops, "engine_health": row.engine_health,
         "last_driving_mode": row.last_driving_mode,
+        "status": getattr(row, "status", "RUNNING"),
+        "retirement_reason": getattr(row, "retirement_reason", None),
     }
 
 
@@ -68,6 +76,25 @@ class _Session:
     shown_event_ids: set[str] = field(default_factory=set)
     previous_standings: tuple[Any, ...] = ()
     previous_sc_active: bool = False
+    incident_history: list[dict[str, Any]] = field(default_factory=list)
+    steward_history: list[dict[str, Any]] = field(default_factory=list)
+    pending_investigations: dict[str, dict[str, Any]] = field(default_factory=dict)
+    penalty_history: list[dict[str, Any]] = field(default_factory=list)
+    race_control_history: list[dict[str, Any]] = field(default_factory=list)
+    pending_flash_events: list[dict[str, Any]] = field(default_factory=list)
+    penalty_states: dict[str, PenaltyStateV373] = field(default_factory=dict)
+    race_time_adjustments: dict[str, float] = field(default_factory=dict)
+    retired_cars: dict[str, str] = field(default_factory=dict)
+    damage_repair_pending: set[str] = field(default_factory=set)
+    disqualified_cars: set[str] = field(default_factory=set)
+    safety_car_until_lap: int = 0
+    red_flag_until_lap: int = 0
+    red_flag_restart_laps: set[int] = field(default_factory=set)
+    red_flag_restart_consumed: set[int] = field(default_factory=set)
+    applied_incident_effect_laps: set[int] = field(default_factory=set)
+    pending_penalty_service_by_lap: dict[int, dict[str, float]] = field(default_factory=dict)
+    finish_extension_used: bool = False
+    current_race_control: dict[str, Any] = field(default_factory=dict)
     error: str | None = None
     final_classification: list[dict[str, Any]] = field(default_factory=list)
     lock: RLock = field(default_factory=RLock)
@@ -80,8 +107,59 @@ _SESSIONS_LOCK = RLock()
 _ACTIVE_SESSION: str | None = None
 
 
+def _adjust_live_standings_v373(
+    session: _Session, rows: list[dict[str, Any]], *, finished: bool = False
+) -> list[dict[str, Any]]:
+    """Apply stewarding time adjustments and official DNF/DSQ status to the live order."""
+    adjusted = []
+    for source in rows:
+        row = dict(source)
+        car_id = row["car_id"]
+        row["race_time_adjustment_s"] = round(session.race_time_adjustments.get(car_id, 0.0), 3)
+        row["elapsed_s"] = round(float(row["elapsed_s"]) + row["race_time_adjustment_s"], 3)
+        if car_id in session.disqualified_cars:
+            row["status"] = "DISQUALIFIED"
+        elif car_id in session.retired_cars:
+            row["status"] = "RETIRED"
+            row["retirement_reason"] = session.retired_cars[car_id]
+        else:
+            row["status"] = "FINISHED" if finished else row.get("status", "RUNNING")
+        adjusted.append(row)
+    adjusted.sort(key=lambda row: (
+        2 if row["status"] == "DISQUALIFIED" else
+        1 if row["status"] == "RETIRED" else 0,
+        -int(row.get("completed_laps", 0)),
+        float(row["elapsed_s"]),
+        row["car_id"],
+    ))
+    active_times = [row["elapsed_s"] for row in adjusted if row["status"] not in ("RETIRED", "DISQUALIFIED")]
+    leader_time = min(active_times) if active_times else 0.0
+    for position, row in enumerate(adjusted, 1):
+        row["position"] = position
+        row["gap_to_leader_s"] = round(max(0.0, row["elapsed_s"] - leader_time), 3)
+    return adjusted
+
+
+def _penalty_rows_v373(session: _Session, driver_by_car: Mapping[str, str]) -> list[dict[str, Any]]:
+    rows = []
+    for car_id, state in sorted(session.penalty_states.items()):
+        if state.warning_count or state.pending_time_penalty_s or state.pending_drive_through or state.pending_stop_go or state.disqualified:
+            rows.append({
+                "car_id": car_id,
+                "driver": driver_by_car.get(car_id, car_id),
+                "warnings": state.warning_count,
+                "pending_time_penalty_s": round(state.pending_time_penalty_s, 3),
+                "drive_through_pending": state.pending_drive_through,
+                "stop_go_pending": state.pending_stop_go,
+                "green_laps_remaining": state.remaining_green_laps,
+                "disqualified": state.disqualified or car_id in session.disqualified_cars,
+            })
+    return rows
+
+
 def _build_live_state(session: _Session, lap: int, standings, ledger, pits, config) -> dict[str, Any]:
     rows = sorted(standings, key=lambda row: row.position)
+    driver_by_car = {row.car_id: row.profile.driver for row in getattr(session, "race_cars", ())}
     rain_physics = session.weather_report.get("live_rain_physics", {})
     rain_physics_active_this_lap = (
         bool(rain_physics.get("physics_applied"))
@@ -141,6 +219,13 @@ def _build_live_state(session: _Session, lap: int, standings, ledger, pits, conf
     flash = select_next_flash_v258(signals, max(1, lap-1), session.shown_event_ids)
     if flash is not None:
         session.shown_event_ids.add(flash.event_id)
+    race_flash = next(
+        (item for item in session.pending_flash_events
+         if item["event_id"] not in session.shown_event_ids),
+        None,
+    )
+    if race_flash is not None:
+        session.shown_event_ids.add(race_flash["event_id"])
     rivals = [{
         "driver": row.driver, "team": row.team, "position": row.position,
         "gap_to_leader_s": row.gap_to_leader_s,
@@ -181,15 +266,31 @@ def _build_live_state(session: _Session, lap: int, standings, ledger, pits, conf
     session.previous_standings = tuple(rows)
     return {
         "lap": lap-1, "race_laps": session.race_laps,
-        "standings": [_standing(row) for row in rows],
-        "player": _standing(own),
+        "standings": _adjust_live_standings_v373(session, [_standing(row) for row in rows]),
+        "player": next(
+            row for row in _adjust_live_standings_v373(session, [_standing(item) for item in rows])
+            if row["car_id"] == session.player_car_id
+        ),
         "player_physics": _ledger(player_ledger) if player_ledger else None,
         "engineer_state": state,
-        "next_flash": None if flash is None else {
-            "event_id": flash.event_id, "kind": flash.kind,
-            "message": flash.message, "requires_decision": flash.requires_decision,
-            "facts": dict(flash.facts),
+        "next_flash": (
+            dict(race_flash) if race_flash is not None else
+            (None if flash is None else {
+                "event_id": flash.event_id, "kind": flash.kind,
+                "message": flash.message, "requires_decision": flash.requires_decision,
+                "facts": dict(flash.facts),
+            })
+        ),
+        "race_control": dict(session.current_race_control) if session.current_race_control else {
+            "flag": RaceFlagV373.GREEN.value, "safety_car_active": False,
+            "red_flag_active": False, "reason": "Piste dégagée.",
         },
+        "incident_history": list(session.incident_history),
+        "steward_history": list(session.steward_history),
+        "pending_investigations": list(session.pending_investigations.values()),
+        "penalty_history": list(session.penalty_history),
+        "race_control_history": list(session.race_control_history),
+        "penalties": _penalty_rows_v373(session, driver_by_car),
         "future_information_used": False, "hidden_optima_accessed": False,
         "wet_race_enabled": bool(session.weather_report.get("wet_race_enabled")),
         "weather": weather,
@@ -278,13 +379,375 @@ def start_live_race_v261(payload: Mapping[str, Any], gp: str, player_driver: str
         session = _Session(sid, gp, player_driver, player_car.car_id,
                            plan.config.race_laps, float(tick_seconds), weather_report)
         session.driver_chronometry = chrono_report
+        session.race_cars = tuple(race_cars)
+        session.penalty_states = {car.car_id: PenaltyStateV373() for car in race_cars}
+        session.race_time_adjustments = {car.car_id: 0.0 for car in race_cars}
         session.circuit_affinity = affinity_report
         _SESSIONS[sid] = session
         _ACTIVE_SESSION = sid
 
+    def event_context_source(lap, previous_standings, previous_ledger, previous_pits):
+        """Generate current-lap incidents from completed data and decide race control."""
+        if lap in session.red_flag_restart_laps and lap not in session.red_flag_restart_consumed:
+            session.red_flag_restart_consumed.add(lap)
+            session.current_race_control = {
+                "lap": lap, "flag": RaceFlagV373.GREEN.value,
+                "safety_car_active": False, "red_flag_active": False,
+                "restart_procedure": "STANDING_GRID_START",
+                "reason": "Reprise après drapeau rouge : départ arrêté sur la grille.",
+                "incident_ids": [],
+            }
+            session.race_control_history.append(dict(session.current_race_control))
+            session.pending_flash_events.append({
+                "event_id": f"RED-FLAG-RESTART-{lap}", "kind": "RED",
+                "message": "Reprise après drapeau rouge : départ arrêté sur la grille.",
+                "requires_decision": False,
+                "facts": dict(session.current_race_control),
+            })
+            return False
+
+        # Resolve investigations only from completed evidence; obvious fault is
+        # decided immediately, ordinary uncertainty gets one lap, and a red-flag
+        # pile-up gets two laps at most.
+        for investigation_id, pending in list(session.pending_investigations.items()):
+            if lap >= int(pending["deadline_lap"]):
+                decision_record = {
+                    "event_id": f"{investigation_id}-FINAL-DECISION",
+                    "lap": lap, "drivers": list(pending["drivers"]),
+                    "action": "DECIDED", "outcome": "RACING_INCIDENT",
+                    "deadline_lap": pending["deadline_lap"],
+                    "reason": "Aucune faute causale établie après examen des éléments disponibles.",
+                    "penalties": {}, "appeal_allowed": False,
+                }
+                session.steward_history.append(decision_record)
+                session.pending_flash_events.append({
+                    "event_id": decision_record["event_id"], "kind": "STEWARDS",
+                    "message": "DIRECTION DE COURSE — INCIDENT DE COURSE — aucune pénalité.",
+                    "requires_decision": False, "facts": decision_record,
+                })
+                session.pending_investigations.pop(investigation_id, None)
+
+        ledger_by_car = {row.car_id: row for row in previous_ledger}
+        contexts = []
+        for car in race_cars:
+            if car.car_id in session.retired_cars or car.car_id in session.disqualified_cars:
+                # Keep the 18-car contract intact while making retired cars inert.
+                contexts.append(CarIncidentContextV373(
+                    car.car_id, car.profile.driver, lap, 0.0, 0.0,
+                    car.crew_skill, car.pace_variation_s, 0.0, 0.0,
+                ))
+                continue
+            prior = ledger_by_car.get(car.car_id)
+            wear = float(prior.tyre_wear_after) if prior is not None else 0.0
+            engine_risk = float(prior.engine_risk_index) if prior is not None else 0.0
+            engine_risk = max(0.0, min(1.0, engine_risk))
+            rain_by_lap = getattr(race_config, "rain_by_lap", None) or {}
+            rain_default = getattr(race_config.weather, "rain_intensity", 0.0)
+            rain = float(rain_by_lap.get(lap, rain_default))
+            traffic_by_car_lap = getattr(race_config, "traffic_intensity_by_car_lap", None) or {}
+            traffic = float(traffic_by_car_lap.get((car.car_id, lap), 0.0))
+            contexts.append(CarIncidentContextV373(
+                car.car_id, car.profile.driver, lap,
+                max(0.0, min(1.0, wear)), engine_risk,
+                car.crew_skill, car.pace_variation_s,
+                max(0.0, min(1.0, rain)), max(0.0, min(1.0, traffic)),
+            ))
+
+        ordered = sorted(previous_standings, key=lambda row: (row.elapsed_s, row.car_id))
+        adjacent_gaps = tuple(
+            (a.car_id, b.car_id, max(0.0, float(b.elapsed_s - a.elapsed_s)))
+            for a, b in zip(ordered, ordered[1:])
+            if a.car_id not in session.retired_cars and b.car_id not in session.retired_cars
+            and a.car_id not in session.disqualified_cars and b.car_id not in session.disqualified_cars
+        )
+        incidents = generate_incidents_v373(
+            lap=lap, seed=race_config.seed, cars=tuple(contexts),
+            adjacent_gaps_s=adjacent_gaps,
+        )
+        incidents = tuple(
+            event for event in incidents
+            if not any(car_id in session.retired_cars or car_id in session.disqualified_cars
+                       for car_id in event.car_ids)
+        )
+
+        new_penalties: set[str] = set()
+        driver_names = {car.car_id: car.profile.driver for car in race_cars}
+        for event in incidents:
+            event_payload = {
+                "event_id": event.incident_id, "lap": event.lap,
+                "kind": event.kind.value, "severity": event.severity.value,
+                "car_ids": list(event.car_ids), "drivers": list(event.driver_names),
+                "reason": event.reason, "flag": event.flag.value,
+                "retired": list(event.retirement_car_ids),
+                "responsible_car_ids": list(event.responsible_car_ids),
+                "time_loss_by_car_s": dict(event.time_loss_by_car_s),
+                "damage_penalty_s_per_lap_by_car": dict(event.damage_penalty_s_per_lap_by_car or {}),
+                "damage_laps_by_car": dict(event.damage_laps_by_car or {}),
+            }
+            if event.kind is IncidentKindV373.COLLISION:
+                if event.responsible_car_ids:
+                    outcome = (
+                        "SHARED_RESPONSIBILITY" if len(event.responsible_car_ids) > 1
+                        else f"{event.responsible_car_ids[0]}_RESPONSIBLE"
+                    )
+                    event_payload["investigation_status"] = "DECIDED_IMMEDIATELY"
+                    event_payload["decision"] = outcome
+                    session.steward_history.append({
+                        "event_id": f"{event.incident_id}-DECISION",
+                        "lap": lap, "drivers": list(event.driver_names),
+                        "action": "DECIDED_IMMEDIATELY", "outcome": outcome,
+                        "deadline_lap": lap, "reason": event.reason,
+                        "penalties": {key: value.value for key, value in event.penalty_by_car.items()},
+                        "appeal_allowed": False,
+                    })
+                    steward_message = f"DIRECTION DE COURSE — {outcome.replace('_', ' ')} — {event.reason}"
+                    flash_kind = "STEWARDS"
+                else:
+                    investigation_laps = 2 if event.red_flag_required else 1
+                    deadline_lap = lap + investigation_laps
+                    event_payload["investigation_status"] = "UNDER_INVESTIGATION"
+                    event_payload["decision_deadline_lap"] = deadline_lap
+                    session.pending_investigations[event.incident_id] = {
+                        "event_id": event.incident_id, "lap": lap,
+                        "drivers": list(event.driver_names),
+                        "deadline_lap": deadline_lap, "reason": event.reason,
+                    }
+                    session.steward_history.append({
+                        "event_id": f"{event.incident_id}-INVESTIGATION",
+                        "lap": lap, "drivers": list(event.driver_names),
+                        "action": "UNDER_INVESTIGATION", "outcome": "PENDING",
+                        "deadline_lap": deadline_lap, "reason": event.reason,
+                        "penalties": {}, "appeal_allowed": False,
+                    })
+                    steward_message = (
+                        f"INCIDENT UNDER INVESTIGATION — décision au plus tard au tour {deadline_lap}."
+                    )
+                    flash_kind = "INCIDENT"
+                session.pending_flash_events.append({
+                    "event_id": f"{event.incident_id}-STEWARD",
+                    "kind": flash_kind, "message": steward_message,
+                    "requires_decision": False, "facts": event_payload,
+                })
+            else:
+                session.pending_flash_events.append({
+                    "event_id": event.incident_id, "kind": "INCIDENT",
+                    "message": f"{', '.join(event.driver_names)} — {event.reason}",
+                    "requires_decision": False, "facts": event_payload,
+                })
+            session.incident_history.append(event_payload)
+            for car_id, penalty in event.penalty_by_car.items():
+                state = session.penalty_states.get(car_id, PenaltyStateV373())
+                updated_state = apply_penalty_v373(state, penalty)
+                session.penalty_states[car_id] = updated_state
+                new_penalties.add(car_id)
+                session.penalty_history.append({
+                    "event_id": f"{event.incident_id}-PENALTY-{car_id}",
+                    "lap": lap, "car_id": car_id,
+                    "driver": driver_names.get(car_id, car_id),
+                    "kind": penalty.value, "action": "ISSUED",
+                    "seconds": None, "reason": event.reason,
+                })
+                if penalty is PenaltyKindV373.WARNING:
+                    warning_text = f"Avertissement {updated_state.warning_count} — {driver_names.get(car_id, car_id)} : {event.reason}."
+                    if updated_state.warning_count % 3 == 0:
+                        session.penalty_history.append({
+                            "event_id": f"{event.incident_id}-THREE-WARNINGS-{car_id}",
+                            "lap": lap, "car_id": car_id,
+                            "driver": driver_names.get(car_id, car_id),
+                            "kind": PenaltyKindV373.TIME_5_SECONDS.value,
+                            "action": "ISSUED_AFTER_THREE_WARNINGS",
+                            "seconds": 5.0, "reason": "Trois avertissements cumulés.",
+                        })
+                        warning_text += " Trois avertissements : pénalité de 5 secondes."
+                else:
+                    warning_text = f"Pénalité — {driver_names.get(car_id, car_id)} : {penalty.value.replace('_', ' ').lower()}."
+                session.pending_flash_events.append({
+                    "event_id": f"{event.incident_id}-PENALTY-{car_id}",
+                    "kind": "PENALTY", "message": warning_text,
+                    "requires_decision": False,
+                    "facts": {"car_id": car_id, "penalty": penalty.value, "incident_id": event.incident_id},
+                })
+            for car_id in event.damage_penalty_s_per_lap_by_car or {}:
+                session.damage_repair_pending.add(car_id)
+            for car_id in event.retirement_car_ids:
+                session.retired_cars[car_id] = event.reason
+
+            if event.red_flag_required:
+                session.red_flag_restart_laps.add(lap)
+                session.red_flag_until_lap = max(session.red_flag_until_lap, lap)
+                session.safety_car_until_lap = min(session.safety_car_until_lap, lap - 1)
+            elif event.safety_car_clearance_laps:
+                session.safety_car_until_lap = max(
+                    session.safety_car_until_lap,
+                    lap + event.safety_car_clearance_laps - 1,
+                )
+
+        previous_safety_car_active = bool(
+            session.current_race_control.get("safety_car_active", False)
+        )
+        decision = decide_race_control_v373(
+            lap=lap, incidents=incidents,
+            safety_car_until_lap=session.safety_car_until_lap,
+            red_flag_until_lap=session.red_flag_until_lap,
+            previous_safety_car_active=previous_safety_car_active,
+        )
+        if (
+            previous_safety_car_active
+            and not decision.safety_car_active
+            and not decision.red_flag_active
+            and decision.restart_procedure.value == "BEHIND_SAFETY_CAR"
+            and not session.finish_extension_used
+            and session.race_laps - lap < 3
+        ):
+            session.race_laps = lap + 3
+            session.finish_extension_used = True
+        previous_flag = session.current_race_control.get("flag", RaceFlagV373.GREEN.value)
+        session.current_race_control = {
+            "lap": lap, "flag": decision.flag.value,
+            "safety_car_active": decision.safety_car_active,
+            "red_flag_active": decision.red_flag_active,
+            "restart_procedure": decision.restart_procedure.value,
+            "reason": decision.reason, "incident_ids": list(decision.incident_ids),
+        }
+        if previous_flag != decision.flag.value or incidents:
+            session.race_control_history.append(dict(session.current_race_control))
+        if previous_flag != decision.flag.value:
+            session.pending_flash_events.append({
+                "event_id": f"RACE-CONTROL-{lap}-{decision.flag.value}",
+                "kind": decision.flag.value,
+                "message": decision.reason,
+                "requires_decision": False,
+                "facts": dict(session.current_race_control),
+            })
+
+        # Penalty clocks run only on green laps. A drive-through or stop-go
+        # served at a pit stop in the preceding completed lap is cleared now.
+        pit_car_ids = {event.car_id for event in previous_pits}
+        green_lap = not decision.safety_car_active and not decision.red_flag_active
+        for car_id, state in list(session.penalty_states.items()):
+            if car_id in new_penalties or state.disqualified:
+                continue
+            if state.pending_time_penalty_s > 0 and car_id in pit_car_ids:
+                served_seconds = state.pending_time_penalty_s
+                session.race_time_adjustments[car_id] = (
+                    session.race_time_adjustments.get(car_id, 0.0) + served_seconds
+                )
+                session.penalty_history.append({
+                    "event_id": f"PENALTY-PIT-SERVICE-{lap}-{car_id}",
+                    "lap": lap, "car_id": car_id,
+                    "driver": driver_names.get(car_id, car_id),
+                    "kind": "TIME_PENALTY", "action": "SERVED_AT_PIT",
+                    "seconds": served_seconds, "reason": "Ajout au prochain passage aux stands.",
+                })
+                state = replace(state, pending_time_penalty_s=0.0)
+            if (state.pending_drive_through or state.pending_stop_go) and green_lap and state.remaining_green_laps <= 1:
+                # The AI executes the required drive-through / stop-go on the
+                # third green lap at the latest, even if no tyre stop is planned.
+                service_loss = (
+                    (20.0 if state.pending_drive_through else 0.0)
+                    + (10.0 if state.pending_stop_go else 0.0)
+                )
+                session.pending_penalty_service_by_lap.setdefault(lap, {})[car_id] = service_loss
+                session.penalty_history.append({
+                    "event_id": f"PENALTY-SERVED-{lap}-{car_id}",
+                    "lap": lap, "car_id": car_id,
+                    "driver": driver_names.get(car_id, car_id),
+                    "kind": "DRIVE_THROUGH" if state.pending_drive_through else "STOP_GO_10_SECONDS",
+                    "action": "SERVED_AS_TIME_LOSS", "seconds": service_loss,
+                    "reason": "Pénalité purgée dans le délai réglementaire.",
+                })
+                session.pending_flash_events.append({
+                    "event_id": f"PENALTY-SERVED-{lap}-{car_id}", "kind": "PENALTY",
+                    "message": f"Pénalité purgée — {driver_names.get(car_id, car_id)} : passage de pénalité simulé.",
+                    "requires_decision": False,
+                    "facts": {"car_id": car_id, "service_loss_s": service_loss},
+                })
+                state = advance_penalty_v373(state, green_lap=False, pit_stop_served=True)
+            else:
+                state = advance_penalty_v373(state, green_lap=green_lap)
+            session.penalty_states[car_id] = state
+            if state.disqualified:
+                session.disqualified_cars.add(car_id)
+                session.penalty_history.append({
+                    "event_id": f"DSQ-{lap}-{car_id}",
+                    "lap": lap, "car_id": car_id,
+                    "driver": driver_names.get(car_id, car_id),
+                    "kind": "DISQUALIFICATION", "action": "DISQUALIFIED",
+                    "seconds": None, "reason": "Pénalité de passage non purgée en trois tours verts.",
+                })
+                session.pending_flash_events.append({
+                    "event_id": f"DSQ-{lap}-{car_id}", "kind": "PENALTY",
+                    "message": f"Disqualification — {driver_names.get(car_id, car_id)} : pénalité non purgée dans les trois tours verts.",
+                    "requires_decision": False,
+                    "facts": {"car_id": car_id, "penalty": "DISQUALIFICATION"},
+                })
+
+        return decision.safety_car_active or decision.red_flag_active
+
+    def incident_effect_source(lap, previous_standings, previous_ledger, previous_pits):
+        """Pass the already-decided current-lap incident effects into the physical engine."""
+        effects: dict[str, dict[str, Any]] = {}
+        if lap not in session.applied_incident_effect_laps:
+            session.applied_incident_effect_laps.add(lap)
+            events_for_lap = [event for event in session.incident_history if event["lap"] == lap]
+        else:
+            events_for_lap = []
+        for event in events_for_lap:
+            for car_id, loss in event.get("time_loss_by_car_s", {}).items():
+                row = effects.setdefault(car_id, {
+                    "time_loss_s": 0.0, "damage_penalty_s_per_lap": 0.0,
+                    "damage_laps": 0, "retired": False, "disqualified": False,
+                    "reason": event["reason"],
+                })
+                row["time_loss_s"] += float(loss)
+            for car_id, damage in event.get("damage_penalty_s_per_lap_by_car", {}).items():
+                row = effects.setdefault(car_id, {
+                    "time_loss_s": 0.0, "damage_penalty_s_per_lap": 0.0,
+                    "damage_laps": 0, "retired": False, "disqualified": False,
+                    "reason": event["reason"],
+                })
+                if float(damage) >= row["damage_penalty_s_per_lap"]:
+                    row["damage_penalty_s_per_lap"] = float(damage)
+                    row["damage_laps"] = int(event.get("damage_laps_by_car", {}).get(car_id, 0))
+            for car_id in event.get("retired", []):
+                row = effects.setdefault(car_id, {
+                    "time_loss_s": 0.0, "damage_penalty_s_per_lap": 0.0,
+                    "damage_laps": 0, "retired": False, "disqualified": False,
+                    "reason": event["reason"],
+                })
+                row["retired"] = True
+                row["reason"] = event["reason"]
+        pit_car_ids_for_repair = {event.car_id for event in previous_pits}
+        for car_id in tuple(session.damage_repair_pending):
+            if car_id in pit_car_ids_for_repair and car_id not in session.retired_cars:
+                row = effects.setdefault(car_id, {
+                    "time_loss_s": 0.0, "damage_penalty_s_per_lap": 0.0,
+                    "damage_laps": 0, "retired": False, "disqualified": False,
+                    "reason": "Réparation effectuée aux stands.",
+                })
+                row["repair_damage"] = True
+                session.damage_repair_pending.discard(car_id)
+        for car_id, service_loss in session.pending_penalty_service_by_lap.get(lap, {}).items():
+            row = effects.setdefault(car_id, {
+                "time_loss_s": 0.0, "damage_penalty_s_per_lap": 0.0,
+                "damage_laps": 0, "retired": False, "disqualified": False,
+                "reason": "Pénalité de passage purgée.",
+            })
+            row["time_loss_s"] += float(service_loss)
+        for car_id in session.disqualified_cars:
+            row = effects.setdefault(car_id, {
+                "time_loss_s": 0.0, "damage_penalty_s_per_lap": 0.0,
+                "damage_laps": 0, "retired": False, "disqualified": False,
+                "reason": "Pénalité non purgée dans le délai réglementaire.",
+            })
+            row["disqualified"] = True
+        effects["__race_control__"] = dict(session.current_race_control)
+        return effects
+
     def lap_control(lap, previous_standings, previous_ledger, previous_pits):
         with session.lock:
             session.current_lap = lap
+            session.race_laps = max(session.race_laps, lap)
             session.waiting = True
             session.status = "running"
             session.snapshot = _build_live_state(
@@ -309,10 +772,59 @@ def start_live_race_v261(payload: Mapping[str, Any], gp: str, player_driver: str
 
     def run():
         try:
-            result = simulate_event_driven_race_v101(race_cars, race_config,
-                                                      lap_control_source=lap_control)
+            result = simulate_event_driven_race_v101(
+                race_cars, race_config,
+                event_context_source=event_context_source,
+                lap_control_source=lap_control,
+                incident_effect_source=incident_effect_source,
+            )
             with session.lock:
-                session.final_classification = [_standing(row) for row in result.final_standings]
+                # Time penalties not served at a pit stop are added to the final time.
+                # Any drive-through / stop-go still outstanding at the chequered flag
+                # is a disqualification, even if its three-lap deadline had not elapsed.
+                for car_id, penalty_state in list(session.penalty_states.items()):
+                    if penalty_state.pending_time_penalty_s > 0:
+                        session.race_time_adjustments[car_id] = (
+                            session.race_time_adjustments.get(car_id, 0.0)
+                            + penalty_state.pending_time_penalty_s
+                        )
+                        session.penalty_history.append({
+                            "event_id": f"PENALTY-FINAL-TIME-{car_id}",
+                            "lap": session.race_laps, "car_id": car_id,
+                            "driver": next((car.profile.driver for car in race_cars if car.car_id == car_id), car_id),
+                            "kind": "TIME_PENALTY", "action": "ADDED_TO_FINAL_TIME",
+                            "seconds": penalty_state.pending_time_penalty_s,
+                            "reason": "Pénalité non purgée aux stands avant l'arrivée.",
+                        })
+                        session.penalty_states[car_id] = replace(
+                            penalty_state, pending_time_penalty_s=0.0
+                        )
+                    if penalty_state.pending_drive_through or penalty_state.pending_stop_go:
+                        session.disqualified_cars.add(car_id)
+                        session.penalty_history.append({
+                            "event_id": f"PENALTY-FINAL-DSQ-{car_id}",
+                            "lap": session.race_laps, "car_id": car_id,
+                            "driver": next((car.profile.driver for car in race_cars if car.car_id == car_id), car_id),
+                            "kind": "DISQUALIFICATION", "action": "DISQUALIFIED_AT_FINISH",
+                            "seconds": None,
+                            "reason": "Drive-through / Stop & Go non purgé avant l'arrivée.",
+                        })
+                for investigation_id, pending in list(session.pending_investigations.items()):
+                    decision_record = {
+                        "event_id": f"{investigation_id}-FINAL-AT-FINISH",
+                        "lap": session.race_laps, "drivers": list(pending["drivers"]),
+                        "action": "DECIDED_AT_FINISH", "outcome": "RACING_INCIDENT",
+                        "deadline_lap": pending["deadline_lap"],
+                        "reason": "Aucune faute causale établie avant l'arrivée.",
+                        "penalties": {}, "appeal_allowed": False,
+                    }
+                    session.steward_history.append(decision_record)
+                    session.pending_investigations.pop(investigation_id, None)
+
+                session.final_classification = _adjust_live_standings_v373(
+                    session, [_standing(row) for row in result.final_standings],
+                    finished=True,
+                )
                 session.status = "completed"
                 session.snapshot["lap"] = session.race_laps
                 session.snapshot["current_lap"] = session.race_laps
@@ -323,6 +835,15 @@ def start_live_race_v261(payload: Mapping[str, Any], gp: str, player_driver: str
                 )
                 session.snapshot["waiting_for_player"] = False
                 session.snapshot["next_flash"] = None
+                session.snapshot["race_control"] = dict(session.current_race_control)
+                session.snapshot["incident_history"] = list(session.incident_history)
+                session.snapshot["steward_history"] = list(session.steward_history)
+                session.snapshot["pending_investigations"] = list(session.pending_investigations.values())
+                session.snapshot["penalty_history"] = list(session.penalty_history)
+                session.snapshot["race_control_history"] = list(session.race_control_history)
+                session.snapshot["penalties"] = _penalty_rows_v373(
+                    session, {car.car_id: car.profile.driver for car in race_cars}
+                )
         except Exception as error:
             with session.lock:
                 session.status = "error"

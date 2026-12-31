@@ -103,6 +103,14 @@ class V111WebServiceTests(unittest.TestCase):
             self.assertIn("Valider et continuer", html)
             self.assertIn('command({continue:true})', html)
             self.assertIn("STOP et RELEASE", html)
+            self.assertIn('id="raceControlPanel"', html)
+            self.assertIn('id="raceControlFlag"', html)
+            self.assertIn('id="incidentHistory"', html)
+            self.assertIn('id="penaltyRows"', html)
+            self.assertIn('id="penaltyHistory"', html)
+            self.assertIn('id="stewardHistory"', html)
+            self.assertIn('id="raceControlHistory"', html)
+            self.assertIn('role="alert"', html)
 
     def test_unknown_live_race_session_returns_404(self):
         with self.assertRaises(HTTPError) as caught:

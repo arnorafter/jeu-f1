@@ -15,6 +15,10 @@ from V261.live_race_session_v261 import (
     ask_race_engineer_v261, get_live_race_v261,
     queue_player_command_v261, start_live_race_v261,
 )
+from V373.incident_policy_v373 import (
+    IncidentEventV373, IncidentKindV373, IncidentSeverityV373,
+    PenaltyKindV373, RaceFlagV373,
+)
 
 
 class LiveGrandPrixSessionV261Tests(unittest.TestCase):
@@ -23,17 +27,295 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
         from pathlib import Path
         html = Path(screen).read_text(encoding="utf-8")
         for marker in ("driverChronoDelta", "driverAffinityGain", "driverNetDelta",
-                       "impact.chrono_delta_s_per_lap", "impact.affinity_gain_s_per_lap"):
+                       "impact.chrono_delta_s_per_lap", "impact.affinity_gain_s_per_lap",
+                       "raceControlPanel", "raceControlFlag", "incidentHistory",
+                       "penaltyRows", "penaltyHistory", "stewardHistory", "raceControlHistory", 'role="alert"', "Direction de course"):
             self.assertIn(marker, html)
 
     def wait_for_finish(self, session_id):
-        deadline = time.time() + 8
+        deadline = time.time() + 30
         state = get_live_race_v261(session_id)
         while state["status"] in ("starting", "running") and time.time() < deadline:
             time.sleep(0.03)
             state = get_live_race_v261(session_id)
         self.assertEqual(state["status"], "completed", state["error"])
         return state
+
+    def test_incident_and_penalty_callback_is_connected_to_live_race_control(self):
+        payload = synthetic_complete_input()
+        driver = load_driver_profiles_v116()[0].driver
+        car_id = "CAR-01"
+        event = IncidentEventV373(
+            incident_id="V373-TEST-SPIN",
+            lap=1,
+            kind=IncidentKindV373.SPIN,
+            severity=IncidentSeverityV373.SERIOUS,
+            car_ids=(car_id,),
+            driver_names=("Test Driver",),
+            time_loss_by_car_s={car_id: 10.0},
+            responsible_car_ids=(car_id,),
+            penalty_by_car={car_id: PenaltyKindV373.TIME_10_SECONDS},
+            retirement_car_ids=(),
+            flag=RaceFlagV373.SAFETY_CAR,
+            safety_car_clearance_laps=2,
+            red_flag_required=False,
+            reason="Test spin",
+        )
+        captured = {}
+
+        def capture_engine(cars, config, *, event_context_source=None, lap_control_source=None, incident_effect_source=None):
+            captured["safety_car"] = event_context_source(1, (), (), ())
+            captured["effects"] = incident_effect_source(1, (), (), ())
+            captured["cars"] = tuple(car.car_id for car in cars)
+            return SimpleNamespace(final_standings=[])
+
+        with patch(
+            "V261.live_race_session_v261.generate_incidents_v373",
+            return_value=(event,),
+        ), patch(
+            "V261.live_race_session_v261.simulate_event_driven_race_v101",
+            side_effect=capture_engine,
+        ):
+            started = start_live_race_v261(
+                payload, "Abu Dhabi", driver, tick_seconds=0.1
+            )
+            state = self.wait_for_finish(started["session_id"])
+
+        session = live_session._SESSIONS[started["session_id"]]
+        self.assertTrue(captured["safety_car"])
+        self.assertEqual(len(captured["cars"]), 18)
+        self.assertEqual(session.current_race_control["flag"], RaceFlagV373.DOUBLE_YELLOW.value)
+        self.assertTrue(session.current_race_control["safety_car_active"])
+        self.assertEqual(session.incident_history[0]["event_id"], "V373-TEST-SPIN")
+        self.assertEqual(session.penalty_states[car_id].pending_time_penalty_s, 0.0)
+        self.assertEqual(captured["effects"][car_id]["time_loss_s"], 10.0)
+        self.assertEqual(session.race_time_adjustments[car_id], 10.0)
+        self.assertTrue(any(row["kind"] == "INCIDENT" for row in session.pending_flash_events))
+        self.assertTrue(any(row["kind"] == "PENALTY" for row in session.pending_flash_events))
+        self.assertTrue(any(row["action"] == "ISSUED" for row in session.penalty_history))
+        self.assertTrue(any(row["action"] == "ADDED_TO_FINAL_TIME" for row in session.penalty_history))
+        self.assertEqual(state["status"], "completed")
+
+    def test_uncertain_collision_is_investigated_one_lap_then_ruled_racing_incident(self):
+        payload = synthetic_complete_input()
+        driver = load_driver_profiles_v116()[0].driver
+        car_ids = ("CAR-01", "CAR-02")
+        event = IncidentEventV373(
+            incident_id="V373-TEST-INVESTIGATION",
+            lap=1,
+            kind=IncidentKindV373.COLLISION,
+            severity=IncidentSeverityV373.SEVERE,
+            car_ids=car_ids,
+            driver_names=("Driver A", "Driver B"),
+            time_loss_by_car_s={"CAR-01": 12.0, "CAR-02": 12.0},
+            responsible_car_ids=(),
+            penalty_by_car={},
+            retirement_car_ids=(),
+            flag=RaceFlagV373.SAFETY_CAR,
+            safety_car_clearance_laps=3,
+            red_flag_required=False,
+            reason="Contact sans faute immédiatement démontrable",
+        )
+        captured = {}
+
+        def forced_collision(*, lap, seed, cars, adjacent_gaps_s=(), thresholds=None):
+            return (event,) if lap == 1 else ()
+
+        def capture_engine(cars, config, *, event_context_source=None, lap_control_source=None, incident_effect_source=None):
+            event_context_source(1, (), (), ())
+            captured["lap1"] = incident_effect_source(1, (), (), ())
+            event_context_source(2, (), (), ())
+            captured["lap2"] = incident_effect_source(2, (), (), ())
+            return SimpleNamespace(final_standings=[])
+
+        with patch(
+            "V261.live_race_session_v261.generate_incidents_v373",
+            side_effect=forced_collision,
+        ), patch(
+            "V261.live_race_session_v261.simulate_event_driven_race_v101",
+            side_effect=capture_engine,
+        ):
+            started = start_live_race_v261(
+                payload, "Abu Dhabi", driver, tick_seconds=0.1
+            )
+            self.wait_for_finish(started["session_id"])
+
+        session = live_session._SESSIONS[started["session_id"]]
+        self.assertEqual(session.incident_history[0]["investigation_status"], "UNDER_INVESTIGATION")
+        self.assertEqual(session.incident_history[0]["decision_deadline_lap"], 2)
+        self.assertEqual(session.steward_history[0]["action"], "UNDER_INVESTIGATION")
+        self.assertEqual(session.steward_history[1]["action"], "DECIDED")
+        self.assertEqual(session.steward_history[1]["outcome"], "RACING_INCIDENT")
+        self.assertFalse(session.pending_investigations)
+        self.assertTrue(any("INCIDENT UNDER INVESTIGATION" in row["message"] for row in session.pending_flash_events))
+        self.assertTrue(any("INCIDENT DE COURSE" in row["message"] for row in session.pending_flash_events))
+
+    def test_persistent_incident_damage_is_repaired_only_after_a_pit_stop(self):
+        payload = synthetic_complete_input()
+        driver = load_driver_profiles_v116()[0].driver
+        car_id = "CAR-01"
+        event = IncidentEventV373(
+            incident_id="V373-TEST-MECHANICAL-DAMAGE",
+            lap=1,
+            kind=IncidentKindV373.MECHANICAL_FAILURE,
+            severity=IncidentSeverityV373.SERIOUS,
+            car_ids=(car_id,),
+            driver_names=("Test Driver",),
+            time_loss_by_car_s={car_id: 15.0},
+            responsible_car_ids=(),
+            penalty_by_car={},
+            retirement_car_ids=(),
+            flag=RaceFlagV373.LOCAL_YELLOW,
+            safety_car_clearance_laps=0,
+            red_flag_required=False,
+            reason="Défaillance réparable de test",
+            damage_penalty_s_per_lap_by_car={car_id: 0.8},
+            damage_laps_by_car={car_id: 4},
+        )
+        captured = {}
+
+        def forced_mechanical(*, lap, seed, cars, adjacent_gaps_s=(), thresholds=None):
+            return (event,) if lap == 1 else ()
+
+        def capture_engine(cars, config, *, event_context_source=None, lap_control_source=None, incident_effect_source=None):
+            event_context_source(1, (), (), ())
+            captured["damage"] = incident_effect_source(1, (), (), ())
+            pit_event = SimpleNamespace(car_id=car_id)
+            event_context_source(2, (), (), (pit_event,))
+            captured["repair"] = incident_effect_source(2, (), (), (pit_event,))
+            return SimpleNamespace(final_standings=[])
+
+        with patch(
+            "V261.live_race_session_v261.generate_incidents_v373",
+            side_effect=forced_mechanical,
+        ), patch(
+            "V261.live_race_session_v261.simulate_event_driven_race_v101",
+            side_effect=capture_engine,
+        ):
+            started = start_live_race_v261(
+                payload, "Abu Dhabi", driver, tick_seconds=0.1
+            )
+            self.wait_for_finish(started["session_id"])
+
+        self.assertEqual(captured["damage"][car_id]["damage_penalty_s_per_lap"], 0.8)
+        self.assertTrue(captured["repair"][car_id]["repair_damage"])
+        session = live_session._SESSIONS[started["session_id"]]
+        self.assertNotIn(car_id, session.damage_repair_pending)
+
+    def test_red_flag_pauses_a_lap_restarts_on_grid_and_retires_involved_cars(self):
+        payload = synthetic_complete_input()
+        driver = load_driver_profiles_v116()[0].driver
+
+        def forced_pileup(*, lap, seed, cars, adjacent_gaps_s=(), thresholds=None):
+            if lap != 1:
+                return ()
+            a, b = cars[0], cars[1]
+            return (IncidentEventV373(
+                incident_id="V373-TEST-RED-FLAG",
+                lap=1,
+                kind=IncidentKindV373.COLLISION,
+                severity=IncidentSeverityV373.VERY_SEVERE,
+                car_ids=(a.car_id, b.car_id),
+                driver_names=(a.driver, b.driver),
+                time_loss_by_car_s={a.car_id: 18.0, b.car_id: 18.0},
+                responsible_car_ids=(),
+                penalty_by_car={},
+                retirement_car_ids=(a.car_id, b.car_id),
+                flag=RaceFlagV373.RED,
+                safety_car_clearance_laps=0,
+                red_flag_required=True,
+                reason="Carambolage majeur de test",
+            ),)
+
+        with patch(
+            "V261.live_race_session_v261.generate_incidents_v373",
+            side_effect=forced_pileup,
+        ):
+            started = start_live_race_v261(
+                payload, "Abu Dhabi", driver, tick_seconds=0.1
+            )
+            state = self.wait_for_finish(started["session_id"])
+
+        session = live_session._SESSIONS[started["session_id"]]
+        self.assertEqual(state["status"], "completed")
+        self.assertEqual(len(state["final_classification"]), 18)
+        retired = [row for row in state["final_classification"] if row["status"] == "RETIRED"]
+        finished = [row for row in state["final_classification"] if row["status"] == "FINISHED"]
+        self.assertEqual(len(retired), 2)
+        self.assertEqual(len(finished), 16)
+        self.assertEqual(session.red_flag_restart_consumed, {1})
+        self.assertTrue(any(row["flag"] == "RED" for row in session.race_control_history))
+        self.assertTrue(any(
+            row["restart_procedure"] == "STANDING_GRID_START"
+            and row["flag"] == "GREEN"
+            for row in session.race_control_history
+        ))
+        self.assertTrue(any(
+            row["action"] == "UNDER_INVESTIGATION" and row["deadline_lap"] == 3
+            for row in session.steward_history
+        ))
+        self.assertTrue(any(
+            row["action"] == "DECIDED" and row["outcome"] == "RACING_INCIDENT"
+            for row in session.steward_history
+        ))
+        self.assertFalse(session.pending_investigations)
+
+    def test_late_safety_car_extends_once_to_three_green_laps_and_compresses_the_field(self):
+        payload = synthetic_complete_input()
+        driver = load_driver_profiles_v116()[0].driver
+        from V117.f1_season_plan_builder_v117 import build_season_plans_v117
+        plan = next(
+            row for row in build_season_plans_v117(dict(payload))
+            if row.gp == "Abu Dhabi"
+        )
+        scheduled_laps = plan.config.race_laps
+
+        def forced_spin(*, lap, seed, cars, adjacent_gaps_s=(), thresholds=None):
+            if lap != scheduled_laps:
+                return ()
+            car = cars[0]
+            return (IncidentEventV373(
+                incident_id="V373-TEST-LATE-SPIN",
+                lap=lap,
+                kind=IncidentKindV373.SPIN,
+                severity=IncidentSeverityV373.SERIOUS,
+                car_ids=(car.car_id,),
+                driver_names=(car.driver,),
+                time_loss_by_car_s={car.car_id: 10.0},
+                responsible_car_ids=(car.car_id,),
+                penalty_by_car={car.car_id: PenaltyKindV373.TIME_10_SECONDS},
+                retirement_car_ids=(),
+                flag=RaceFlagV373.SAFETY_CAR,
+                safety_car_clearance_laps=2,
+                red_flag_required=False,
+                reason="Tête-à-queue tardif de test",
+            ),)
+
+        from V373 import incident_enabled_race_engine_v373 as incident_engine
+        with patch(
+            "V261.live_race_session_v261.generate_incidents_v373",
+            side_effect=forced_spin,
+        ), patch.object(
+            incident_engine,
+            "safety_car_compression_adjustment_v373",
+            wraps=incident_engine.safety_car_compression_adjustment_v373,
+        ) as compression:
+            started = start_live_race_v261(
+                payload, "Abu Dhabi", driver, tick_seconds=0.1
+            )
+            state = self.wait_for_finish(started["session_id"])
+
+        session = live_session._SESSIONS[started["session_id"]]
+        self.assertEqual(state["status"], "completed")
+        self.assertTrue(session.finish_extension_used)
+        self.assertEqual(state["race_laps"], scheduled_laps + 5)
+        self.assertFalse(state["snapshot"]["race_control"]["safety_car_active"])
+        self.assertEqual(state["snapshot"]["race_control"]["flag"], "GREEN")
+        self.assertTrue(any(
+            row["restart_procedure"] == "BEHIND_SAFETY_CAR"
+            for row in session.race_control_history
+        ))
+        self.assertGreaterEqual(compression.call_count, 17)
 
     def test_runs_real_18_car_race_and_applies_player_commands(self):
         payload = synthetic_complete_input()
@@ -68,7 +350,7 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
         payload["qualifying_order_car_ids"] = list(expected)
         captured = []
 
-        def capture_engine(cars, config, *, lap_control_source=None):
+        def capture_engine(cars, config, *, event_context_source=None, lap_control_source=None, incident_effect_source=None):
             captured.append(tuple(car.car_id for car in cars))
             return SimpleNamespace(final_standings=[])
 
@@ -129,7 +411,7 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
             result = prepare_grid_v92(cars, gp)
             prepared.extend(result.cars)
             return result
-        def capture_engine(cars, config, *, lap_control_source=None):
+        def capture_engine(cars, config, *, event_context_source=None, lap_control_source=None, incident_effect_source=None):
             received.extend(cars)
             return SimpleNamespace(final_standings=[])
         with patch("V261.live_race_session_v261.prepare_grid_v92", side_effect=capture_grid), \
@@ -170,7 +452,7 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
         def prepare_v257(received):
             calls.append(received)
             return plans, {"version": "V257", "all_18_drivers_have_approved_race_setup_penalty": True}
-        def capture_engine(cars, config, *, lap_control_source=None):
+        def capture_engine(cars, config, *, event_context_source=None, lap_control_source=None, incident_effect_source=None):
             return SimpleNamespace(final_standings=[])
         with patch("V257.opponent_ai_season_binding_v257.prepare_opponent_ai_season_v257", side_effect=prepare_v257), \
              patch("V261.live_race_session_v261.simulate_event_driven_race_v101", side_effect=capture_engine):
@@ -197,7 +479,10 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
             snapshot = state["snapshot"]
             physics = snapshot["player_physics"]
             self.assertEqual(physics["lap"], state["current_lap"] - 1)
-            self.assertTrue(physics["safety_car"])
+            self.assertEqual(
+                physics["safety_car"],
+                snapshot["race_control"]["safety_car_active"] or snapshot["race_control"]["red_flag_active"],
+            )
             # The classification intentionally publishes fuel rounded to 0.01 kg;
             # the physical ledger retains its higher-precision value.
             self.assertAlmostEqual(
@@ -300,7 +585,7 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
         )
         captured = []
 
-        def capture_engine(cars, config, *, lap_control_source=None):
+        def capture_engine(cars, config, *, event_context_source=None, lap_control_source=None, incident_effect_source=None):
             config.validate(cars)
             captured.append((tuple(cars), config))
             if lap_control_source is not None:
@@ -336,7 +621,7 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
             prepared_cars.extend(prepared.cars)
             return prepared
 
-        def capture_engine(cars, config, *, lap_control_source=None):
+        def capture_engine(cars, config, *, event_context_source=None, lap_control_source=None, incident_effect_source=None):
             received.extend(cars)
             return SimpleNamespace(final_standings=[])
 

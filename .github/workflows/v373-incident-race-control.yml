@@ -1,0 +1,58 @@
+name: V373 incidents, penalties and live race-control integration
+on:
+  pull_request:
+    paths:
+      - "V373/**"
+      - "V261/**"
+      - "V111/**"
+      - ".github/workflows/v373-incident-race-control.yml"
+  workflow_dispatch:
+concurrency:
+  group: v373-race-control
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  policy-and-live-race:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Restore historical runtime modules from committed source archive
+        run: |
+          mkdir -p runtime
+          python - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+          archive = Path("F1_Race_Physics_V57_research_package.zip")
+          required = {"f1_driver_ai_v51.py","f1_race_field_v50.py","f1_race_physics_v40.py","f1_engine_reliability_v41.py","f1_integrated_physics_v41.py","f1_official_driver_roster_v53.py","V53_official_driver_roster.csv"}
+          with ZipFile(archive) as source:
+              damaged = source.testzip()
+              if damaged: raise SystemExit(f"Corrupt source archive member: {damaged}")
+              members = {Path(name).name:name for name in source.namelist()}
+              missing = sorted(required-members.keys())
+              if missing: raise SystemExit(f"Missing historical runtime modules: {missing}")
+              for name in sorted(required):
+                  (Path("runtime")/name).write_bytes(source.read(members[name]))
+          PY
+          cp runtime/V53_official_driver_roster.csv V86/V53_official_driver_roster.csv
+          cp runtime/V53_official_driver_roster.csv V91/V53_official_driver_roster.csv
+      - name: Install integrated test dependencies
+        run: python -m pip install pytest numpy scipy pandas fastf1
+      - name: Compile incident policy and incident-enabled physical engine
+        run: python -m compileall -q V373 V261
+      - name: Run deterministic V373 incident, race-control and penalty tests
+        env:
+          PYTHONPATH: V373
+        run: python -m unittest discover -s V373 -p 'test_*.py' -v
+      - name: Run real 18-car live race and incident integration tests
+        env:
+          PYTHONPATH: runtime:V373:V261:V320:V319:V318:V316:V315:V314:V312:V293:V292:V187:V321:V302:V311:V310:V308:V309:V307:V306:V305:V304:V220:V219:V218:V217:V216:V215:V161:V208:V207:V86:V87:V88:V89:V90:V91:V92:V93:V94:V95:V96:V97:V98:V99:V100:V101:V102:V103:V104:V105:V106:V107:V108:V109:V110:V111:V112:V113:V114:V115:V116:V117:V119:V127:V128:V129:V130:V131:V132:V133:V134:V135:V136:V137:V138:V139:V140:V141:V142:V143:V144:V145:V146:V147:V148:V149:V150:V151:V152:V153:V154:V187:V198:V209:V210:V211:V212:V214:V238:V242:V244:V245:V246:V247:V248:V249:V250:V251:V252:V253:V254:V255:V257:V258:V260:V261:V298:V299:V300:V237:V239:V240:V273:V272:V275:V283:V303:V288:V289
+        run: python -m pytest -q -s V261/test_live_race_session_v261.py
+      - name: Run HTTP screen and API regression tests
+        env:
+          PYTHONPATH: runtime:V373:V261:V320:V319:V318:V316:V315:V314:V312:V293:V292:V187:V321:V302:V311:V310:V308:V309:V307:V306:V305:V304:V220:V219:V218:V217:V216:V215:V161:V208:V207:V86:V87:V88:V89:V90:V91:V92:V93:V94:V95:V96:V97:V98:V99:V100:V101:V102:V103:V104:V105:V106:V107:V108:V109:V110:V111:V112:V113:V114:V115:V116:V117:V119:V127:V128:V129:V130:V131:V132:V133:V134:V135:V136:V137:V138:V139:V140:V141:V142:V143:V144:V145:V146:V147:V148:V149:V150:V151:V152:V153:V154:V187:V198:V209:V210:V211:V212:V214:V238:V242:V244:V245:V246:V247:V248:V249:V250:V251:V252:V253:V254:V255:V257:V258:V260:V261:V298:V299:V300:V237:V239:V240:V273:V272:V275:V283:V303:V288:V289
+        run: python -m pytest -q -s V111/test_f1_web_service_v111.py
