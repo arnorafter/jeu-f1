@@ -6382,3 +6382,16 @@ La prochaine priorité fonctionnelle retenue est la chaîne incidents / Safety C
 - Après la première CI V372 réussie (38 tests), le moteur a été durci : enquêtes immédiates / 1 tour / 2 tours, espace en virage sans cession de position, détection du zigzag et du retour dangereux, calcul du cumul excluant le Stop & Go, et abandon si aucune réparation n'est possible.
 - La suite V372 comporte désormais 42 tests. La CI existante run [53023531004](https://github.com/arnorafter/jeu-f1/actions/runs/53023531004) valide la révision précédente à 38 tests ; aucun run confirmé n'est disponible pour la tête la plus récente. La revalidation des 42 tests reste en attente.
 - PR #219 conservée en brouillon et non fusionnée. Le readiness V354 reste bloqué.
+
+
+### V373 — intégration client incidents / pénalités / Safety Car — 31 décembre 2026
+
+- Branche additive : `feature/v372-approved-incident-safety-car-policy`. PR #219 ouverte en brouillon vers `main`, non fusionnée.
+- Création du moteur `V373/incident_enabled_race_engine_v373.py` et raccord à la session live V261 : pertes immédiates, dommages persistants, DNF/DSQ effectifs, drapeau rouge avec pause du tour et reprise sur grille.
+- Safety Car : double jaune visible, neutralisation, compression des écarts (35 % conservé par tour), extension unique de trois tours verts, interdiction d'arrivée sous Safety Car.
+- Sanctions : avertissements et cumul, 5/10 s, Drive-through 20 s, Stop & Go 10 s, service dans les trois tours verts, disqualification si non purgé.
+- UI : bandeaux temporaires, état des drapeaux et Safety Car, historique incidents, pénalités actives et historique permanent des sanctions.
+- Seuils et règles gelés dans `V373/REGLEMENT_SPORTIF_INCIDENTS_V373.md`. Détail : `SUIVI/EXECUTIONS/V373-2026-12-31.md`.
+- CI de bout en bout V373 + V261 + V111 ajoutée. Dernier run observé [53026749623](https://github.com/arnorafter/jeu-f1/actions/runs/53026749623) : queued au moment de la vérification ; aucune réussite finale revendiquée.
+- Limite restante explicitée : pas de télémétrie latérale intra-tour dans la boucle live, donc aucun verdict de faute d'espace intérieur/extérieur fondé sur le seul écart 0,65 s. Le raccord V157/V164 reste séparé.
+- Aucun déploiement, aucune dépense, aucune activation de facturation, aucun moyen de paiement.
