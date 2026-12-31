@@ -67,7 +67,8 @@ class V386LegacyArchiveTests(unittest.TestCase):
             for i in range(18)
         ]
         cars = []
-        for i, profile in enumerate(profiles):
+        for i in (1, 0, *range(2, 18)):
+            profile = profiles[i]
             base = 90.0 if i == 1 else 90.1 if i == 0 else 91.0 + i
             cars.append(v52.RaceCarAIV52(
                 car_id=f"C{i:02d}", profile=profile,
