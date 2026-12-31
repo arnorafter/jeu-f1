@@ -2279,3 +2279,13 @@ GitHub Actions a créé les runs push V86 #52875887189 et V295/V296 #52875886930
 - Commits confirmés : code 72b0e710bcb925fb1c021f95351357ec57fcea4f ; tests d5b1b53558c578b996220079dd56ae51137ad2e1. Les workflows de confirmation doivent encore s'exécuter sur ces nouveaux commits ; aucun test local n'a été exécuté faute de worktree.
 - Aucun référentiel V272, nombre de tours, longueur, distance, chrono, coefficient, réglage, stratégie, matrice d'affinités ou règle sportive modifié. Q1/Q2 uniquement ; aucun Q3. Aucun merge, déploiement, paiement, activation de facturation ou moyen de paiement ajouté.
 - Prochaine action : vérifier les workflows V86/V295/V296/V294 sur la tête V333 et examiner leurs logs avant toute nouvelle modification.
+
+
+## Raccord géométrie → mouvement V358 — 31 décembre 2026
+
+- PR #202 / V357 est fusionnée dans `main` (merge commit `3ed34e0148cdd6db68f7713c5ab08210c644dc39`) après succès des quatre workflows associés.
+- Clarification de périmètre : V141 est un sous-ensemble de 12 centerlines externes ; ce n'est pas le calendrier complet. V115 garde 18 profils simplifiés. V132/V223 fournissent la géométrie ordonnée et les profils de mouvement provisoires pour les 18 GP officiels.
+- V358 ajoute une frontière de source explicite : choix obligatoire entre V223 (18 circuits, vitesses de catégorie V130 provisoires) et V141 → V162 (12 centerlines, uniquement avec hypothèses de modélisation explicites). V115 ne peut pas être utilisé comme profil local de vitesse. Aucun fallback automatique.
+- Dans l'état du dépôt V114/V130/V132/V223, Hockenheim et Nürburgring figurent déjà dans les 18 entrées officielles avec leurs ancres historiques Q2 2018/Q2 2020 ; les autres 16 ancres sont issues de 2024. V358 ne change pas cette liste.
+- Branche V358 : `feature/v358-explicit-geometry-motion-source-contract`. CI et revue à confirmer. Les tests utilisent des hypothèses QA, non des paramètres physiques validés.
+- Aucun changement des coefficients, chronos, règles sportives, caractéristiques validées ou historique. Le pipeline V227/V161/V160/V92 reste un chemin exploratoire optionnel, pas une activation en production.
