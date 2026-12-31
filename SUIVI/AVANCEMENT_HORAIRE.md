@@ -5605,3 +5605,10 @@ Aucune pondération globale n'est requise ni appliquée dans les contributions e
 - Commits : code `e22a0fab78b302c7cad503a7462107af13fd4b35`, tests `5137fbf59f14179f2e9760b91b20c305cb25416b`. Comparaison GitHub : 2 commits en avance, 0 en retard par rapport à V324 ; deux fichiers modifiés, 41 ajouts et 2 suppressions.
 - CI V329 : aucun run PR retourné au premier contrôle après ouverture ; aucun test local Python exécuté, faute de worktree d'exécution. La validation reste en attente de GitHub Actions. Aucun résultat de test n'est revendiqué.
 - Aucun nombre de tours, distance, longueur, chrono, coefficient, règle de pneus, matrice d'affinités, association pilote-circuit, ni règle Q1/Q2 n'a été changé. Aucun Q3. Aucun merge, déploiement, paiement ou activation de facturation.
+
+
+### V329 — déclenchement CI constaté — 31 décembre 2026, 02h08 Europe/Paris
+
+- Après l'ouverture de la PR #188 et la publication des relevés, GitHub Actions a créé les runs push V86 #52875887189 et V295/V296 #52875886930 sur le commit de code V329 ; les deux sont encore `in_progress`. Le job V86 a terminé checkout, setup Python et restauration runtime ; l'installation des dépendances est en cours. V295/V296 a terminé l'installation, la génération du rapport V300 et son upload est en cours.
+- Les runs PR #52875930738 (V295/V296) et #52875930739 (V294) sont également en file d'attente. Aucun succès final n'est revendiqué à ce stade. Le test V118 est inclus dans la commande de régression V86.
+- La tête de branche est maintenant le commit documentaire `ef1727ef725a332aa7d262dd68f967294be130ae`; les runs push ciblent le commit de code `5137fbf59f14179f2e9760b91b20c305cb25416b`. La PR #188 reste brouillon, ouverte et non fusionnée.
