@@ -6064,3 +6064,11 @@ Confronter les profils synthétiques à des observations météo historiques de 
 - CI [52961728928](https://github.com/arnorafter/jeu-f1/actions/runs/52961728928) verte : V292 7/7, V352 5/5, **12 tests réussis**.
 - Rapport : [V352 — calibration allemande](EXECUTIONS/V352-CALIBRATION-ALLEMANDE-2026-12-31.md).
 - Non travaillé : aucun autre circuit ni réglage météo de production, aucun changement V46/V255, pneus, chronos, usure ou moteur.
+
+
+## Mise en application des probabilités allemandes dans V292 — 31 décembre 2026
+
+- V292 utilise maintenant Hockenheim 32 % humide / 68 % sec (juillet) et Nürburgring 27 % humide / 73 % sec (proxy saison automnale). Les 16 autres profils sont inchangés.
+- V352 conserve la provenance, la méthode, les incertitudes et le tirage reproductible par seed. La calibration est explicitement une approximation quotidienne vers session de course ; elle ne prétend pas mesurer la pluie à l'heure exacte du GP.
+- Premier contrôle après promotion : V292 **8/8 tests verts**, mais V352 a détecté une incohérence de nom de métadonnée (1 échec / 5 tests). Le garde-fou a été corrigé ; nouvelle CI PR [52962224413](https://github.com/arnorafter/jeu-f1/actions/runs/52962224413) en attente au moment de ce relevé. Ne pas annoncer la chaîne entièrement verte avant sa fin.
+- Rapport V352 : [calibration allemande](EXECUTIONS/V352-CALIBRATION-ALLEMANDE-2026-12-31.md). Aucun coefficient V46, fenêtre V255, règle de pneus, chrono, usure ou moteur course modifié.
