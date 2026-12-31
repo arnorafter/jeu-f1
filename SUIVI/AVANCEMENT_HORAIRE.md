@@ -1,7 +1,7 @@
 # Jeu F1 — tableau de bord
 
-Dernier relevé technique : **30 décembre 2026 — V302 readiness / API / CI**  
-Branche : `main`.
+Dernier relevé technique : **31 décembre 2026 — V340 correctif carburant runtime V332**  
+Branche de travail : `feature/v332-full-season-integrated-simulation`.
 
 **État technique au 30/12/2026 :** tâche 55 est documentée comme terminée sur main dans le registre maître ; le chantier readiness V302 reste verrouillé sur le rythme individuel pilote non calibré et l'absence de politique de production incidents/Safety Car. Le chiffre de 76 % ci-dessous est un ancien relevé de pilotage du 26/12, pas un recalcul actuel. Le dernier niveau global validé avec l'utilisateur est **82 %** ; il est conservé comme référence de pilotage, sans prétendre qu'un nouveau calcul pondéré a été effectué.
 
@@ -24,7 +24,7 @@ Le 76 % mentionné dans les anciens relevés ci-dessous est historique et ne con
 
 ## Chantier en cours
 
-V144 reste une mesure de recherche. Prochaine étape sur l'Australie : croiser les échantillons `car_data` (freinage et accélérateur) avec les portions, vérifier les expositions par catégorie, puis seulement après validation passer au circuit suivant. Aucun coefficient de production, vitesse provisoire V132, réglage, règle sportive ou simulation n'a été modifié.
+V332 — validation de la simulation complète de saison all-AI. Le correctif V340 sécurise la charge de carburant contre la consommation réellement exécutée par V101/V40 ; la validation post-correctif reste attendue. Aucun coefficient, chrono, note pilote, règle sportive, réglage ou stratégie pneus validés n'a été modifié.
 
 ## Historique horaire
 
@@ -5682,3 +5682,26 @@ Aucune règle sportive, donnée pilote, note, coefficient, chrono, matrice d'aff
 - L'affichage à 81 % dans le présent tableau provenait d'une reprise erronée d'un relevé ancien ; il est corrigé ici. Ne pas recalculer à la baisse sur la seule base de ce relevé.
 - Le delta de la présente exécution reste **+0 point** : la correction porte sur la continuité du chiffre de référence, pas sur une nouvelle livraison métier.
 - La validation de la simulation complète V332 reste indépendante et en attente de CI.
+
+
+## Relevé horaire — 31 décembre 2026, V340
+
+**Avancement général : 82 %** · **Delta : +0 point** (correction technique publiée, validation complète encore attendue).
+
+### Travail lancé dans cette exécution
+- **Bloc travaillé :** intégration saison complète V332.
+- **Diagnostic :** la CI V86 a confirmé 712 tests réussis, 1 ignoré et 87 sous-tests réussis, puis la simulation a échoué sur un manque de carburant au tour 50.
+- **Correctif publié :** garde carburant V340, calculée sur les modes moteur effectivement programmés dans V101/V40 et deux tours de réserve ; la cible V282 est conservée comme minimum.
+- **Test ajouté :** contrôle de la couverture de carburant pour toutes les voitures et tous les tours planifiés.
+- **Rapport :** [V340 — diagnostic et correction carburant](https://github.com/arnorafter/jeu-f1/blob/feature/v332-full-season-integrated-simulation/SUIVI/EXECUTIONS/V340-2026-12-31.md).
+
+### Validation
+- V294 : réussi.
+- V318/V319 : réussi.
+- V295/V296 : réussi, artefacts V300 et V301 publiés.
+- V86 : régression générale réussie (712 tests), mais l'exécution V332 a échoué avant V340 sur le carburant.
+- Le correctif V340 est publié ; son workflow post-correctif doit encore confirmer la simulation et produire l'artefact des 18 GP.
+
+### Blocs non travaillés
+Aucun travail sur l'interface, le développement économique, les incidents/Safety Car dynamiques ou les autres blocs. Aucun paramètre sportif gelé n'a été modifié.
+
