@@ -5641,3 +5641,25 @@ Aucune pondération globale n'est requise ni appliquée dans les contributions e
 - V318 a réussi sur le commit V332 code/test `c442d1d6ca22d56cfc3ad4bfcba4749062930063`, run [52936000248](https://github.com/arnorafter/jeu-f1/actions/runs/52936000248).
 - V86 sur ce commit reste en attente / en cours ; les runs sur la tête documentaire courante sont en file d'attente. La correction du défaut V332 n'est donc pas encore certifiée par la régression globale.
 - PR #194 reste ouverte ; tête observée `6bc3c7038c47989cd8b382e649d1627889a3757b`. Aucun merge.
+
+
+## Relevé horaire — 31 décembre 2026, 11h00 (Europe/Paris)
+
+**Référence globale conservée : 81 %** · **Delta : +0 point**. La simulation V332 n'est pas encore validée.
+
+### Travail lancé dans cette exécution — V332, démarrage de la simulation complète
+- Lecture du README, du tableau horaire, de l'état central chronométrique, de la note V332 et du code/test V332.
+- Contrôle GitHub : `main` à `485b9244548257fa1895f7b34a8a70824c30e102`; branche V332 en avance de 12 commits et sans retard par rapport à main au moment de la comparaison.
+- Analyse du run V86 `52935991967` : 711 tests passés, 1 ignoré et 87 sous-tests ; l'étape de lancement saison échoue immédiatement avec `ModuleNotFoundError: No module named 'f1_integrated_race_engine_v91'`.
+- Correction ciblée publiée dans `V332/full_season_ai_simulation_v332.py` : import explicite `V91.f1_integrated_race_engine_v91`, cohérent avec l'arborescence réelle du dépôt et le PYTHONPATH du workflow.
+- Commit confirmé : [08851a35](https://github.com/arnorafter/jeu-f1/commit/08851a35b903d591d1cf6ec9cc822fe4827bcd3c).
+
+### Validation et limite
+- Le run antérieur prouve que les 711 tests de régression précédant l'orchestration saisonnière passent ; il ne valide pas V332.
+- Aucun test local n'a été exécuté : aucun worktree local n'est exposé.
+- Aucun run GitHub Actions n'est encore retourné pour le nouveau commit `08851a35` lors du contrôle (push et pull_request interrogés). Le correctif n'est donc pas déclaré validé et les 18 GP ne sont pas déclarés exécutés.
+
+### Prochaine tâche
+Vérifier l'exécution CI sur `08851a35`. Si l'import est résolu, traiter la prochaine erreur réelle du lancement, puis obtenir l'artefact `v332-full-season-ai-baseline` avec 18 GP terminés avant toute déclaration de simulation complète.
+
+Aucune règle sportive, donnée pilote, note, coefficient, chrono, matrice d'affinité, stratégie V287 ou calendrier n'a été modifié. Q1/Q2 uniquement ; aucun Q3. Aucun merge, déploiement, paiement, activation de facturation ou moyen de paiement ajouté.
