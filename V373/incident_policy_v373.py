@@ -543,6 +543,30 @@ SAFETY_CAR_MINIMUM_GAP_S_V373 = 0.25
 STANDING_GRID_RESTART_GAP_S_V373 = 0.25
 
 
+def safety_car_order_adjustments_v373(
+    *, car_order: tuple[str, ...], crossing_times_s: Mapping[str, float],
+) -> Mapping[str, float]:
+    """Return per-car lap-time additions that preserve order and a 0.25 s gap."""
+    if not isinstance(car_order, tuple) or len(set(car_order)) != len(car_order):
+        raise ValueError("car_order must be a tuple of unique car IDs")
+    if not isinstance(crossing_times_s, Mapping):
+        raise TypeError("crossing_times_s must be a mapping")
+    adjustments: dict[str, float] = {}
+    previous_crossing: float | None = None
+    for car_id in car_order:
+        if car_id not in crossing_times_s:
+            raise ValueError(f"missing crossing time for {car_id}")
+        crossing = crossing_times_s[car_id]
+        if isinstance(crossing, bool) or not isinstance(crossing, (int, float)) or not isfinite(crossing):
+            raise ValueError("crossing times must be finite numbers")
+        addition = 0.0 if previous_crossing is None else max(
+            0.0, previous_crossing + SAFETY_CAR_MINIMUM_GAP_S_V373 - float(crossing)
+        )
+        adjustments[car_id] = addition
+        previous_crossing = float(crossing) + addition
+    return adjustments
+
+
 def safety_car_compression_adjustment_v373(
     *, gap_before_s: float, current_crossing_gap_s: float,
     car_lap_time_s: float, leader_lap_time_s: float,
@@ -575,5 +599,5 @@ __all__ = [
     "decide_race_control_v373", "apply_penalty_v373", "advance_penalty_v373",
     "time_penalty_due_at_pit_v373", "SAFETY_CAR_GAP_RETENTION_V373",
     "SAFETY_CAR_MINIMUM_GAP_S_V373", "STANDING_GRID_RESTART_GAP_S_V373",
-    "safety_car_compression_adjustment_v373",
+    "safety_car_compression_adjustment_v373", "safety_car_order_adjustments_v373",
 ]
