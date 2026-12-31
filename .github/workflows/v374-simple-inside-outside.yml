@@ -16,5 +16,5 @@ jobs:
           python-version: "3.12"
       - name: Run V374 tests
         env:
-          PYTHONPATH: V374
+          PYTHONPATH: V374:V158:V157:V92
         run: python -m unittest discover -s V374 -p 'test_*.py' -v
