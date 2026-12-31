@@ -37,6 +37,59 @@ from V272.official_race_distance_reference_v272 import get_official_race_distanc
 from V273.f1_season_seed_generator_v273 import generate_season_seeds_v273
 from V284.tyre_strategy_binding_v284 import validate_driver_tyre_strategy_v284
 from V94.f1_tyre_strategy_v94 import validate_dry_strategy_v94
+from f1_race_physics_v40 import ENGINE_MODES
+
+
+def _top_up_runtime_fuel_v332(
+    plans: tuple[GrandPrixPlanV103, ...],
+) -> tuple[tuple[GrandPrixPlanV103, ...], dict[str, Any]]:
+    """Cover the exact V101/V40 configured engine-mode burn plus two reserve laps.
+
+    V282 calculates tactical fuel targets, but V101 currently executes one shared
+    PhysicsConfig for all cars and does not apply the V282 per-driver multiplier
+    to physical burn. Keep V282's result as a lower bound and top up only where
+    needed to avoid starting a race with less fuel than the runtime will consume.
+    """
+    output = []
+    top_ups = 0
+    maximum_top_up_kg = 0.0
+    for plan in plans:
+        config = plan.config
+        cars = []
+        for car in plan.cars:
+            scheduled_burns = []
+            for lap in range(1, config.race_laps + 1):
+                mode = config.engine_mode_by_car_lap.get((car.car_id, lap), "Normal")
+                if mode not in ENGINE_MODES:
+                    raise RuntimeError(
+                        f"V332 {plan.gp}/{car.profile.driver}: unknown engine mode {mode}"
+                    )
+                scheduled_burns.append(
+                    config.physics_config.fuel_burn_kg_per_km
+                    * config.circuit.lap_distance_km
+                    * config.circuit.engine_load_index
+                    * ENGINE_MODES[mode]
+                    * config.weather.wind_factor
+                )
+            if not scheduled_burns or any(value <= 0 for value in scheduled_burns):
+                raise RuntimeError(
+                    f"V332 {plan.gp}/{car.profile.driver}: invalid runtime fuel schedule"
+                )
+            reserve_burn = max(scheduled_burns)
+            runtime_required = sum(scheduled_burns) + 2 * reserve_burn
+            safe_load = max(car.initial_fuel_kg, runtime_required)
+            delta = safe_load - car.initial_fuel_kg
+            if delta > 1e-9:
+                top_ups += 1
+                maximum_top_up_kg = max(maximum_top_up_kg, delta)
+            cars.append(replace(car, initial_fuel_kg=round(safe_load, 6)))
+        output.append(replace(plan, cars=tuple(cars)))
+    return tuple(output), {
+        "runtime_fuel_guard": "V101/V40 scheduled engine modes plus two reserve laps",
+        "cars_topped_up": top_ups,
+        "maximum_top_up_kg": round(maximum_top_up_kg, 6),
+        "tactical_v282_target_preserved_as_minimum": True,
+    }
 
 VERSION = "V332"
 SEASON_NAME = "F1-2027-INTEGRATION-BASELINE-V332"
@@ -257,6 +310,7 @@ def prepare_full_season_ai_plans_v332() -> tuple[tuple[GrandPrixPlanV103, ...], 
     fuel_plans = apply_tactical_fuel_to_plans_v282(
         setup_plans, missing_drivers=drivers,
     )
+    fuel_plans, runtime_fuel_report = _top_up_runtime_fuel_v332(fuel_plans)
     tyre_plans, tyre_report = _bind_all_team_dry_strategies_v332(fuel_plans)
     if len(tyre_plans) != 18 or tuple(plan.gp for plan in tyre_plans) != OFFICIAL_GPS:
         raise RuntimeError("V332 prepared season does not contain all 18 official GP")
@@ -281,9 +335,10 @@ def prepare_full_season_ai_plans_v332() -> tuple[tuple[GrandPrixPlanV103, ...], 
         "driver_chronometry_matrix_cells": len(build_frozen_18x18_matrix_v318()["rows"]),
         "setup": setup_report,
         "fuel": {
-            "version": "V282",
+            "version": "V282 + V332 runtime guard",
             "calculated_driver_count": len(drivers),
-            "rule": "V40 Performance burn × V51 tactics multiplier + two reserve laps",
+            "rule": "V282 tactical target, topped up to exact V101/V40 scheduled engine-mode burn plus two reserve laps",
+            **runtime_fuel_report,
         },
         "tyres": tyre_report,
         "race_distance_source": "V272",
