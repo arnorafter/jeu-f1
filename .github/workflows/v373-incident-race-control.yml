@@ -1,0 +1,26 @@
+name: V373 deterministic incidents and race-control policy
+on:
+  pull_request:
+    paths:
+      - "V373/**"
+      - ".github/workflows/v373-incident-race-control.yml"
+  push:
+    paths:
+      - "V373/**"
+      - ".github/workflows/v373-incident-race-control.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  policy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run deterministic V373 incident, race-control and penalty tests
+        env:
+          PYTHONPATH: V373
+        run: python -m unittest discover -s V373 -p 'test_*.py' -v
