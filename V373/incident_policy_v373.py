@@ -174,6 +174,8 @@ class IncidentEventV373:
     safety_car_clearance_laps: int
     red_flag_required: bool
     reason: str
+    damage_penalty_s_per_lap_by_car: Mapping[str, float] = None
+    damage_laps_by_car: Mapping[str, int] = None
 
 
 @dataclass(frozen=True)
@@ -230,6 +232,8 @@ def _event(
     clearance_laps: int,
     red_flag: bool,
     suffix: str,
+    damage_penalty: Mapping[str, float] | None = None,
+    damage_laps: Mapping[str, int] | None = None,
 ) -> IncidentEventV373:
     ids = tuple(context.car_id for context in contexts)
     return IncidentEventV373(
@@ -249,6 +253,8 @@ def _event(
             IncidentKindV373.COLLISION: "Contact entre deux voitures en lutte.",
             IncidentKindV373.MECHANICAL_FAILURE: "Défaillance mécanique détectée pendant le tour.",
         }[kind],
+        damage_penalty_s_per_lap_by_car=dict(damage_penalty or {}),
+        damage_laps_by_car=dict(damage_laps or {}),
     )
 
 
@@ -306,6 +312,8 @@ def generate_incidents_v373(
                 penalties={context.car_id: PenaltyKindV373.TIME_10_SECONDS}, retirements=retired,
                 flag=RaceFlagV373.SAFETY_CAR, clearance_laps=thresholds.spin_clearance_laps,
                 red_flag=False, suffix=context.car_id,
+                damage_penalty={context.car_id: 0.25},
+                damage_laps={context.car_id: 2},
             ))
         elif roll < minor + off_track + spin + mechanical:
             loss = rng.uniform(thresholds.mechanical_time_loss_min_s, thresholds.mechanical_time_loss_max_s)
@@ -316,6 +324,8 @@ def generate_incidents_v373(
                 flag=RaceFlagV373.SAFETY_CAR if retired else RaceFlagV373.LOCAL_YELLOW,
                 clearance_laps=thresholds.mechanical_clearance_laps if retired else 0,
                 red_flag=False, suffix=context.car_id,
+                damage_penalty={context.car_id: 0.80},
+                damage_laps={context.car_id: 4},
             ))
 
     # Collision is possible only between adjacent cars within the measured
@@ -356,9 +366,13 @@ def generate_incidents_v373(
             penalties = {}
         loss = rng.uniform(thresholds.collision_time_loss_min_s, thresholds.collision_time_loss_max_s)
         retirements = ()
-        if rng.random() < thresholds.collision_retirement_probability * max(risk_a, risk_b):
-            retirements = (car_a if risk_a >= risk_b else car_b,)
-        red_flag = len(retirements) == 1 and rng.random() < 0.01
+        red_flag = False
+        if rng.random() < 0.015:
+            # Very rare multi-car pile-up: red flag and standing-grid restart.
+            retirements = (car_a, car_b)
+            red_flag = True
+        elif rng.random() < thresholds.collision_retirement_probability:
+            retirements = (car_a,)
         events.append(_event(
             lap=lap, kind=IncidentKindV373.COLLISION, severity=IncidentSeverityV373.SEVERE,
             contexts=(a, b), time_loss=loss, responsible=responsible, penalties=penalties,
