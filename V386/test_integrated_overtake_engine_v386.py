@@ -21,6 +21,10 @@ class V386LegacyArchiveTests(unittest.TestCase):
         self.assertTrue(callable(self.engines["V54"].resolve_duel_v54))
         self.assertTrue(callable(self.engines["V55"].simulate_race_with_duels_v55))
         self.assertTrue(callable(self.engines["V44"].advance_tyre_set))
+        tyre = self.engines["V44"].TyreSet("T-test", "Soft")
+        lap = self.engines["V44"].TyreLapInput(slip_angle=0.25, attack=0.8, traffic=0.4)
+        tyre_result = self.engines["V44"].advance_tyre_set(tyre, lap=lap, seed=7)
+        self.assertGreaterEqual(tyre_result.graining_loss_s, 0.0)
         print("V44 advance:", inspect.signature(self.engines["V44"].advance_tyre_set))
         print("V44 config:", inspect.signature(self.engines["V44"].TyreModelConfig))
         print("V44 input:", inspect.signature(self.engines["V44"].TyreLapInput))
@@ -28,7 +32,11 @@ class V386LegacyArchiveTests(unittest.TestCase):
         print("V55 opportunity:", inspect.signature(self.engines["V55"].DuelOpportunityV55))
         print("V55 run:", inspect.signature(self.engines["V55"].simulate_race_with_duels_v55))
         print("V52 config:", inspect.signature(self.engines["V52"].RaceCarAIConfigV52))
-        print("V52 car:", inspect.signature(self.engines["V52"].RaceCarV52))
+        print("V52 car:", inspect.signature(self.engines["V52"].RaceCarAIV52))
+        print("V55 result:", inspect.signature(self.engines["V55"].RaceResultV55))
+        print("V52 standing:", inspect.signature(self.engines["V52"].RaceStandingV52))
+        print("V51 profile:", inspect.signature(self.engines["V51"].DriverProfileV51))
+        print("V51 situation:", inspect.signature(self.engines["V51"].RaceSituationV51))
 
     def test_v55_is_the_existing_v52_v54_race_adapter(self):
         self.assertTrue(hasattr(self.engines["V55"], "DuelOpportunityV55"))
