@@ -53,6 +53,10 @@ def _build_base_payload_v332() -> dict[str, Any]:
         "schema_version": 1, "season_name": SEASON_NAME, "seeds": {},
     })
     seed_by_gp = {row["gp"]: row["seed"] for row in seeds["seeds"]}
+    drivers_by_team = {
+        team: tuple(profile.driver for profile in profiles if profile.team == team)
+        for team in OFFICIAL_TEAMS
+    }
     rounds = []
     for gp in OFFICIAL_GPS:
         laps = get_official_race_distance_v272(gp)["race_laps"]
@@ -60,13 +64,36 @@ def _build_base_payload_v332() -> dict[str, Any]:
             gp, laps, seed_by_gp[gp], rain_override=False,
         )
         first = weather["timeline"][0]
+        # V117 validates V94 before V332 can reach its later strategy-binding
+        # stage. Supply the actual deterministic V287 decisions at this boundary
+        # rather than an empty pit plan that violates the frozen two-compound rule.
+        tyre_choices: dict[str, dict[str, Any]] = {}
+        for team in OFFICIAL_TEAMS:
+            team_choices = build_opponent_tyre_strategies_v287(
+                gp, team, drivers_by_team[team], laps,
+                TYRE_SEED + int(seed_by_gp[gp] % 1000003),
+            )
+            for driver, strategy in team_choices.items():
+                tyre_choices[driver] = validate_driver_tyre_strategy_v284(
+                    gp, driver, strategy, laps,
+                )
+        if len(tyre_choices) != 18:
+            raise RuntimeError(f"V332 {gp}: V287 did not decide for all 18 drivers")
         rounds.append({
             "gp": gp,
             "race_laps": laps,
             "air_temp_c": first["air_temp_c"],
             "track_temp_c": first["track_temp_c"],
             "pit_lane_loss_s": get_pit_lane_loss_v320(gp)["pit_lane_loss_s"],
-            "pit_plans": [],
+            "starting_compounds": {
+                driver: strategy["starting_compound"]
+                for driver, strategy in tyre_choices.items()
+            },
+            "pit_plans": [
+                {"driver": driver, "lap": stop["lap"], "compound": stop["compound"]}
+                for driver, strategy in tyre_choices.items()
+                for stop in strategy["pit_stops"]
+            ],
             "seed": seed_by_gp[gp],
         })
     return {
