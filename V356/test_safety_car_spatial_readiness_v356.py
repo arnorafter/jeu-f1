@@ -1,19 +1,25 @@
 import unittest
-from dataclasses import fields
 
-from V91.f1_integrated_race_engine_v91 import RaceStandingV91
 from safety_car_spatial_readiness_v356 import (
     REQUIRED_SPATIAL_SEMANTICS,
     audit_spatial_readiness_v356,
 )
 
 
+# Exact fields read from the frozen RaceStandingV91 dataclass source.
+V91_STANDING_FIELDS = {
+    "lap", "completed_laps", "progress_laps", "position", "car_id",
+    "driver", "team", "elapsed_s", "gap_to_leader_s", "last_lap_s",
+    "rubber_remaining_percent", "compound", "fuel_remaining_kg",
+    "pit_stops", "engine_health", "last_driving_mode",
+}
+
+
 class SpatialReadinessTestsV356(unittest.TestCase):
     def test_v91_standing_schema_is_audited(self):
-        names = {item.name for item in fields(RaceStandingV91)}
-        result = audit_spatial_readiness_v356(names)
+        result = audit_spatial_readiness_v356(V91_STANDING_FIELDS)
         self.assertFalse(result.ready)
-        self.assertEqual(result.available_fields, tuple(sorted(names)))
+        self.assertEqual(result.available_fields, tuple(sorted(V91_STANDING_FIELDS)))
         self.assertEqual(result.missing_semantics, REQUIRED_SPATIAL_SEMANTICS)
 
     def test_lap_progress_is_not_spatial_position(self):
