@@ -77,6 +77,7 @@ class _Session:
     previous_standings: tuple[Any, ...] = ()
     previous_sc_active: bool = False
     incident_history: list[dict[str, Any]] = field(default_factory=list)
+    penalty_history: list[dict[str, Any]] = field(default_factory=list)
     race_control_history: list[dict[str, Any]] = field(default_factory=list)
     pending_flash_events: list[dict[str, Any]] = field(default_factory=list)
     penalty_states: dict[str, PenaltyStateV373] = field(default_factory=dict)
@@ -282,6 +283,7 @@ def _build_live_state(session: _Session, lap: int, standings, ledger, pits, conf
             "red_flag_active": False, "reason": "Piste dégagée.",
         },
         "incident_history": list(session.incident_history[-12:]),
+        "penalty_history": list(session.penalty_history[-16:]),
         "race_control_history": list(session.race_control_history[-12:]),
         "penalties": _penalty_rows_v373(session, driver_by_car),
         "future_information_used": False, "hidden_optima_accessed": False,
@@ -461,12 +463,33 @@ def start_live_race_v261(payload: Mapping[str, Any], gp: str, player_driver: str
             })
             for car_id, penalty in event.penalty_by_car.items():
                 state = session.penalty_states.get(car_id, PenaltyStateV373())
-                session.penalty_states[car_id] = apply_penalty_v373(state, penalty)
+                updated_state = apply_penalty_v373(state, penalty)
+                session.penalty_states[car_id] = updated_state
                 new_penalties.add(car_id)
+                session.penalty_history.append({
+                    "event_id": f"{event.incident_id}-PENALTY-{car_id}",
+                    "lap": lap, "car_id": car_id,
+                    "driver": driver_names.get(car_id, car_id),
+                    "kind": penalty.value, "action": "ISSUED",
+                    "seconds": None, "reason": event.reason,
+                })
+                if penalty is PenaltyKindV373.WARNING:
+                    warning_text = f"Avertissement {updated_state.warning_count} — {driver_names.get(car_id, car_id)} : {event.reason}."
+                    if updated_state.warning_count % 3 == 0:
+                        session.penalty_history.append({
+                            "event_id": f"{event.incident_id}-THREE-WARNINGS-{car_id}",
+                            "lap": lap, "car_id": car_id,
+                            "driver": driver_names.get(car_id, car_id),
+                            "kind": PenaltyKindV373.TIME_5_SECONDS.value,
+                            "action": "ISSUED_AFTER_THREE_WARNINGS",
+                            "seconds": 5.0, "reason": "Trois avertissements cumulés.",
+                        })
+                        warning_text += " Trois avertissements : pénalité de 5 secondes."
+                else:
+                    warning_text = f"Pénalité — {driver_names.get(car_id, car_id)} : {penalty.value.replace('_', ' ').lower()}."
                 session.pending_flash_events.append({
                     "event_id": f"{event.incident_id}-PENALTY-{car_id}",
-                    "kind": "PENALTY",
-                    "message": f"Pénalité — {driver_names.get(car_id, car_id)} : {penalty.value.replace('_', ' ').lower()}.",
+                    "kind": "PENALTY", "message": warning_text,
                     "requires_decision": False,
                     "facts": {"car_id": car_id, "penalty": penalty.value, "incident_id": event.incident_id},
                 })
@@ -529,9 +552,17 @@ def start_live_race_v261(payload: Mapping[str, Any], gp: str, player_driver: str
             if car_id in new_penalties or state.disqualified:
                 continue
             if state.pending_time_penalty_s > 0 and car_id in pit_car_ids:
+                served_seconds = state.pending_time_penalty_s
                 session.race_time_adjustments[car_id] = (
-                    session.race_time_adjustments.get(car_id, 0.0) + state.pending_time_penalty_s
+                    session.race_time_adjustments.get(car_id, 0.0) + served_seconds
                 )
+                session.penalty_history.append({
+                    "event_id": f"PENALTY-PIT-SERVICE-{lap}-{car_id}",
+                    "lap": lap, "car_id": car_id,
+                    "driver": driver_names.get(car_id, car_id),
+                    "kind": "TIME_PENALTY", "action": "SERVED_AT_PIT",
+                    "seconds": served_seconds, "reason": "Ajout au prochain passage aux stands.",
+                })
                 state = replace(state, pending_time_penalty_s=0.0)
             if (state.pending_drive_through or state.pending_stop_go) and green_lap and state.remaining_green_laps <= 1:
                 # The AI executes the required drive-through / stop-go on the
@@ -541,6 +572,14 @@ def start_live_race_v261(payload: Mapping[str, Any], gp: str, player_driver: str
                     + (10.0 if state.pending_stop_go else 0.0)
                 )
                 session.pending_penalty_service_by_lap.setdefault(lap, {})[car_id] = service_loss
+                session.penalty_history.append({
+                    "event_id": f"PENALTY-SERVED-{lap}-{car_id}",
+                    "lap": lap, "car_id": car_id,
+                    "driver": driver_names.get(car_id, car_id),
+                    "kind": "DRIVE_THROUGH" if state.pending_drive_through else "STOP_GO_10_SECONDS",
+                    "action": "SERVED_ON_TRACK", "seconds": service_loss,
+                    "reason": "Pénalité purgée dans le délai réglementaire.",
+                })
                 session.pending_flash_events.append({
                     "event_id": f"PENALTY-SERVED-{lap}-{car_id}", "kind": "PENALTY",
                     "message": f"Pénalité purgée — {driver_names.get(car_id, car_id)} : passage en voie des stands.",
@@ -553,6 +592,13 @@ def start_live_race_v261(payload: Mapping[str, Any], gp: str, player_driver: str
             session.penalty_states[car_id] = state
             if state.disqualified:
                 session.disqualified_cars.add(car_id)
+                session.penalty_history.append({
+                    "event_id": f"DSQ-{lap}-{car_id}",
+                    "lap": lap, "car_id": car_id,
+                    "driver": driver_names.get(car_id, car_id),
+                    "kind": "DISQUALIFICATION", "action": "DISQUALIFIED",
+                    "seconds": None, "reason": "Pénalité de passage non purgée en trois tours verts.",
+                })
                 session.pending_flash_events.append({
                     "event_id": f"DSQ-{lap}-{car_id}", "kind": "PENALTY",
                     "message": f"Disqualification — {driver_names.get(car_id, car_id)} : pénalité non purgée dans les trois tours verts.",
@@ -656,11 +702,27 @@ def start_live_race_v261(payload: Mapping[str, Any], gp: str, player_driver: str
                             session.race_time_adjustments.get(car_id, 0.0)
                             + penalty_state.pending_time_penalty_s
                         )
+                        session.penalty_history.append({
+                            "event_id": f"PENALTY-FINAL-TIME-{car_id}",
+                            "lap": session.race_laps, "car_id": car_id,
+                            "driver": next((car.profile.driver for car in race_cars if car.car_id == car_id), car_id),
+                            "kind": "TIME_PENALTY", "action": "ADDED_TO_FINAL_TIME",
+                            "seconds": penalty_state.pending_time_penalty_s,
+                            "reason": "Pénalité non purgée aux stands avant l'arrivée.",
+                        })
                         session.penalty_states[car_id] = replace(
                             penalty_state, pending_time_penalty_s=0.0
                         )
                     if penalty_state.pending_drive_through or penalty_state.pending_stop_go:
                         session.disqualified_cars.add(car_id)
+                        session.penalty_history.append({
+                            "event_id": f"PENALTY-FINAL-DSQ-{car_id}",
+                            "lap": session.race_laps, "car_id": car_id,
+                            "driver": next((car.profile.driver for car in race_cars if car.car_id == car_id), car_id),
+                            "kind": "DISQUALIFICATION", "action": "DISQUALIFIED_AT_FINISH",
+                            "seconds": None,
+                            "reason": "Drive-through / Stop & Go non purgé avant l'arrivée.",
+                        })
                 session.final_classification = _adjust_live_standings_v373(
                     session, [_standing(row) for row in result.final_standings],
                     finished=True,
@@ -677,6 +739,7 @@ def start_live_race_v261(payload: Mapping[str, Any], gp: str, player_driver: str
                 session.snapshot["next_flash"] = None
                 session.snapshot["race_control"] = dict(session.current_race_control)
                 session.snapshot["incident_history"] = list(session.incident_history[-12:])
+                session.snapshot["penalty_history"] = list(session.penalty_history[-16:])
                 session.snapshot["race_control_history"] = list(session.race_control_history[-12:])
                 session.snapshot["penalties"] = _penalty_rows_v373(
                     session, {car.car_id: car.profile.driver for car in race_cars}
