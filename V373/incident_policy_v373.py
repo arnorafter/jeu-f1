@@ -332,13 +332,29 @@ def generate_incidents_v373(
             continue
         a, b = by_id[car_a], by_id[car_b]
         risk_a, risk_b = _risk_multiplier(a, thresholds), _risk_multiplier(b, thresholds)
-        if abs(risk_a - risk_b) < 0.10:
+        # A lap-time proximity event is not, by itself, proof of fault.
+        # Only a separately generated driver-error event on the same lap and
+        # involving this pair can establish causal responsibility.
+        causal_errors = {
+            car_id
+            for event in events
+            if event.kind is IncidentKindV373.DRIVER_ERROR
+            for car_id in event.car_ids
+        }
+        pair_errors = tuple(car_id for car_id in (car_a, car_b) if car_id in causal_errors)
+        if len(pair_errors) == 2:
             responsible = (car_a, car_b)
-            penalties = {car_a: PenaltyKindV373.TIME_10_SECONDS, car_b: PenaltyKindV373.TIME_10_SECONDS}
-        else:
-            guilty = car_a if risk_a > risk_b else car_b
+            penalties = {
+                car_a: PenaltyKindV373.TIME_10_SECONDS,
+                car_b: PenaltyKindV373.TIME_10_SECONDS,
+            }
+        elif len(pair_errors) == 1:
+            guilty = pair_errors[0]
             responsible = (guilty,)
             penalties = {guilty: PenaltyKindV373.DRIVE_THROUGH}
+        else:
+            responsible = ()
+            penalties = {}
         loss = rng.uniform(thresholds.collision_time_loss_min_s, thresholds.collision_time_loss_max_s)
         retirements = ()
         if rng.random() < thresholds.collision_retirement_probability * max(risk_a, risk_b):
