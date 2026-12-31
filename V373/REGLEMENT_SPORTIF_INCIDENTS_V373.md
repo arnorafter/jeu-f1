@@ -55,6 +55,8 @@ Les effets sont appliqués dans la boucle physique V373 : perte de temps sur le 
 - Une erreur de pilotage observée sur le même tour et impliquant un des deux pilotes peut établir la responsabilité.
 - Un pilote fautif : Drive-through.
 - Deux fautes causales : torts partagés, 10 secondes à chacun.
+- Si une faute provoque l'abandon de l'adversaire, la sanction du pilote responsable est aggravée d'un niveau jusqu'au Stop & Go de 10 secondes. En torts partagés, l'aggravation est évaluée séparément pour chaque pilote ; le pilote qui abandonne lui-même n'est pas aggravé pour son propre abandon.
+- Un carambolage déclenchant le rouge est classé très grave ; chaque pilote dont la faute causale est établie reçoit un Stop & Go de 10 secondes.
 - Le contact et les dommages restent enregistrés même lorsqu'aucune faute n'est établie.
 
 **Limite instrumentale explicite :** le moteur de course V261 expose actuellement des écarts au tour, pas une télémétrie latérale continue ni les positions exactes à l'apex. Le seuil 0,65 s est donc un proxy de lutte rapprochée, pas une mesure de chevauchement intérieur/extérieur. Le moteur n'attribue pas une faute de trajectoire ou de non-respect de l'espace sur la seule base de ce proxy. Les fonctions de règle V372 sur zigzag et espace en virage restent disponibles, mais leur déclenchement automatique exige le futur flux de télémétrie intra-tour V157/V164 et des fenêtres géométriques validées pour le circuit.
