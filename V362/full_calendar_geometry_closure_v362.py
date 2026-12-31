@@ -12,9 +12,11 @@ def _validate_track(track: dict[str,Any], label: str) -> dict[str,Any]:
     for p in pts:
         if not isinstance(p,(list,tuple)) or len(p)!=2 or any(isinstance(v,bool) or not isinstance(v,(int,float)) or not math.isfinite(v) for v in p): raise ValueError(f"{label}: invalid coordinate")
         coords.append((float(p[0]),float(p[1])))
-    segments=[math.hypot(coords[(i+1)%len(coords)][0]-x,coords[(i+1)%len(coords)][1]-y) for i,(x,y) in enumerate(coords)]
+    segments=[math.hypot(coords[i+1][0]-coords[i][0],coords[i+1][1]-coords[i][1]) for i in range(len(coords)-1)]
+    closed=math.hypot(coords[-1][0]-coords[0][0],coords[-1][1]-coords[0][1])<=1e-6
+    if not closed: segments.append(math.hypot(coords[0][0]-coords[-1][0],coords[0][1]-coords[-1][1]))
     if any(v<=1e-6 for v in segments): raise ValueError(f"{label}: zero-length segment")
-    return {"point_count":len(pts),"diagnostic_polyline_length_m":round(sum(segments),2)}
+    return {"point_count":len(pts),"diagnostic_polyline_length_m":round(sum(segments),2),"explicitly_closed":closed}
 
 def audit_full_calendar_geometry_v362(v141:dict[str,Any],v361:dict[str,Any],official_gps:Sequence[str]=OFFICIAL_GPS_V362)->dict[str,Any]:
     calendar=tuple(official_gps)
