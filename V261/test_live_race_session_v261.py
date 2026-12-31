@@ -362,7 +362,10 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
             snapshot = state["snapshot"]
             physics = snapshot["player_physics"]
             self.assertEqual(physics["lap"], state["current_lap"] - 1)
-            self.assertTrue(physics["safety_car"])
+            self.assertEqual(
+                physics["safety_car"],
+                snapshot["race_control"]["safety_car_active"] or snapshot["race_control"]["red_flag_active"],
+            )
             # The classification intentionally publishes fuel rounded to 0.01 kg;
             # the physical ledger retains its higher-precision value.
             self.assertAlmostEqual(
