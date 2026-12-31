@@ -54,6 +54,36 @@ class V386LegacyArchiveTests(unittest.TestCase):
         self.assertEqual([r.position for r in result], [1, 2])
         self.assertAlmostEqual(result[1].gap_to_leader_s, 0.2)
 
+    def test_graining_persists_in_cumulative_times_after_event_lap(self):
+        @dataclass(frozen=True)
+        class Standing:
+            car_id: str
+            elapsed_s: float
+            last_lap_s: float
+            position: int
+            gap_to_leader_s: float
+            lap: int
+
+        rows = (
+            Standing("A", 100.0, 100.0, 1, 0.0, 1),
+            Standing("B", 100.2, 100.2, 2, 0.2, 1),
+            Standing("A", 200.0, 100.0, 1, 0.0, 2),
+            Standing("B", 200.2, 100.0, 2, 0.2, 2),
+            Standing("A", 300.0, 100.0, 1, 0.0, 3),
+            Standing("B", 300.2, 100.0, 2, 0.2, 3),
+        )
+        result = _adjust_standings_for_graining(
+            rows, {"A": 0.4, "B": 0.0}, event_lap=1, from_event_lap=True
+        )
+        by_key = {(r.car_id, r.lap): r for r in result}
+        self.assertAlmostEqual(by_key[("A", 1)].elapsed_s, 100.4)
+        self.assertAlmostEqual(by_key[("A", 2)].elapsed_s, 200.4)
+        self.assertAlmostEqual(by_key[("A", 3)].elapsed_s, 300.4)
+        self.assertAlmostEqual(by_key[("A", 1)].last_lap_s, 100.4)
+        self.assertAlmostEqual(by_key[("A", 2)].last_lap_s, 100.0)
+        self.assertAlmostEqual(by_key[("A", 3)].last_lap_s, 100.0)
+        self.assertAlmostEqual(by_key[("B", 3)].elapsed_s, 300.2)
+
     def test_full_physical_duel_v52_v54_and_v44_composition(self):
         v51, v52 = self.engines["V51"], self.engines["V52"]
         teams = ("Ferrari", "McLaren", "Mercedes", "Benetton", "Williams", "Red Bull")
