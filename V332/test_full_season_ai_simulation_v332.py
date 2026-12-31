@@ -8,6 +8,13 @@ from V332.full_season_ai_simulation_v332 import (
 
 
 class FullSeasonAISimulationV332Tests(unittest.TestCase):
+    def test_historical_runtime_module_is_importable_in_ci_environment(self):
+        # The V86 workflow restores this module from the committed V57 archive
+        # and must expose runtime/ on PYTHONPATH for the separate V332 process.
+        import importlib.util
+
+        self.assertIsNotNone(importlib.util.find_spec("f1_driver_ai_v51"))
+
     def test_base_payload_supplies_v287_strategy_before_v117_validation(self):
         plans = build_season_plans_v117(_build_base_payload_v332())
         self.assertEqual(len(plans), 18)
