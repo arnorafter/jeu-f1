@@ -43,6 +43,27 @@ class WetScenarioMatrixV346Tests(unittest.TestCase):
         self.assertFalse(result["production_race_engine_modified"])
         self.assertFalse(result["approved_v255_windows_modified"])
 
+    def test_scenario_matrix_exhibits_rain_build_up_and_track_drying(self):
+        result = build_wet_weather_scenario_matrix_v346(
+            seed=3462026,
+            race_laps_by_gp={gp: 12 for gp in OFFICIAL_GPS},
+        )
+        cases = result["reports_by_gp"]["Belgique"]
+        shower = cases["brief_shower"]["laps"]
+        persistent = cases["persistent_rain"]["laps"]
+        heavy = cases["heavy_rain"]["laps"]
+        drying = cases["drying_track"]["laps"]
+        self.assertGreater(
+            max(row["research_water_state"] for row in persistent),
+            max(row["research_water_state"] for row in shower),
+        )
+        self.assertGreater(
+            max(row["research_water_state"] for row in heavy),
+            max(row["research_water_state"] for row in persistent),
+        )
+        self.assertGreater(drying[0]["research_water_state"], drying[-1]["research_water_state"])
+        self.assertTrue(all(row["rainfall"] == "NONE" for row in drying))
+
     def test_matrix_is_deterministic(self):
         args = dict(seed=3452026, race_laps_by_gp={gp: 8 for gp in OFFICIAL_GPS})
         first = build_wet_weather_scenario_matrix_v346(**args)
