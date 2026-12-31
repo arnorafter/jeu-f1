@@ -24,9 +24,10 @@ if RUNTIME_ROOT.is_dir() and str(RUNTIME_ROOT) not in sys.path:
 # adapters import them by their unqualified module names. Expose every
 # versioned source directory before importing the application graph so the
 # hosted service resolves the same modules as the repository test workflows.
-for VERSIONED_ROOT in sorted(ROOT.glob("V[0-9][0-9][0-9]")):
-    if VERSIONED_ROOT.is_dir() and str(VERSIONED_ROOT) not in sys.path:
-        sys.path.insert(0, str(VERSIONED_ROOT))
+for VERSIONED_PATTERN in ("V[0-9][0-9]", "V[0-9][0-9][0-9]"):
+    for VERSIONED_ROOT in sorted(ROOT.glob(VERSIONED_PATTERN)):
+        if VERSIONED_ROOT.is_dir() and str(VERSIONED_ROOT) not in sys.path:
+            sys.path.insert(0, str(VERSIONED_ROOT))
 from V114.f1_new_game_setup_v114 import OFFICIAL_TEAMS, load_official_roster_v114, validate_new_game_draft_v114
 from V115.f1_simplified_circuit_geometry_v115 import load_simplified_circuit_geometry_v115
 from V293.season_weather_binding_v293 import launch_season_v293
