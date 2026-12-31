@@ -5876,3 +5876,14 @@ Aucun résultat vert/rouge n'est encore revendiqué pour ces exécutions. La val
 - Les incidents et la Safety Car ne sont pas commencés dans ce cycle, conformément à l'ordre demandé.
 
 **Validation à obtenir :** exécution des tests V344 et des régressions dépendantes sur le commit correctif. Tant que les jobs ne sont pas terminés, la correction est publiée mais non certifiée par CI.
+
+
+## Relevé de continuation — 31 décembre 2026 — V344 calendrier de pluie
+
+- CI du correctif syntaxique V344 : V343 passe (6 tests), mais V344 échoue sur 3 tests. Cause identifiée dans les logs : les scénarios de test fournissaient une intensité de pluie explicite, mais le module rejetait celle-ci lorsqu'elle ne correspondait pas au drapeau pluie aléatoire produit par V292. Le générateur V292 est bien déterministe, mais son calendrier ne doit pas écraser un scénario explicite fourni par l'appelant.
+- Correction fonctionnelle : le calendrier d'intensité fourni est désormais la source de vérité pour `rainfall` ; le drapeau de pluie généré par V292 est conservé séparément sous `v292_generated_rainfall` à titre de diagnostic. Les températures V292 restent utilisées. Aucun coefficient météo, seuil V255, règle de pneus ou moteur de production n'est modifié.
+- Tests : remplacement du test de conflit erroné par un test de priorité du scénario explicite. Commit module [40e33fe](https://github.com/arnorafter/jeu-f1/commit/40e33feff312adc4f09ff7ae9290064c941e5523), tests [9666d8a](https://github.com/arnorafter/jeu-f1/commit/9666d8aa18f5ed170bcfe5377ffef71da6f6e3b9), documentation [7c27b76](https://github.com/arnorafter/jeu-f1/commit/7c27b764d1f504cda49e5726a9cc9c4f70c687ad).
+- Validation du correctif : trois exécutions workflow ont été déclenchées par les trois commits ; la dernière (run 52957259451) était encore en file d'attente au moment du relevé. Aucun résultat de réussite n'est revendiqué.
+- Contrôles précédents : V342 identité, V86 régression complète, V294 physique pluie et V295/V296 saison pluie sont terminés avec succès. Les runs V343/V344 antérieurs échouent uniquement à l'étape V344 après 6 tests V343 réussis.
+
+**Prochaine tâche :** vérifier la CI V344 sur le dernier commit, puis bâtir une comparaison structurée des profils de pluie (averse brève, pluie persistante, forte pluie, séchage) sans transformer les coefficients V46 exploratoires en règles validées.
