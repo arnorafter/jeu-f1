@@ -511,6 +511,7 @@ def advance_penalty_v373(
 
 
 SAFETY_CAR_GAP_RETENTION_V373 = 0.35
+SAFETY_CAR_MINIMUM_GAP_S_V373 = 0.25
 
 
 def safety_car_compression_adjustment_v373(
@@ -522,7 +523,10 @@ def safety_car_compression_adjustment_v373(
     if any(isinstance(value, bool) or not isinstance(value, (int, float))
            or not isfinite(value) or value < 0 for value in values):
         raise ValueError("V373 Safety Car compression inputs must be finite and non-negative")
-    target_gap = gap_before_s * SAFETY_CAR_GAP_RETENTION_V373
+    target_gap = max(
+        SAFETY_CAR_MINIMUM_GAP_S_V373,
+        gap_before_s * SAFETY_CAR_GAP_RETENTION_V373,
+    )
     gap_reduction = max(0.0, current_crossing_gap_s - target_gap)
     lap_time_headroom = max(0.0, car_lap_time_s - leader_lap_time_s)
     return min(gap_reduction, lap_time_headroom)
@@ -541,5 +545,6 @@ __all__ = [
     "RaceControlDecisionV373", "PenaltyStateV373", "generate_incidents_v373",
     "decide_race_control_v373", "apply_penalty_v373", "advance_penalty_v373",
     "time_penalty_due_at_pit_v373", "SAFETY_CAR_GAP_RETENTION_V373",
+    "SAFETY_CAR_MINIMUM_GAP_S_V373",
     "safety_car_compression_adjustment_v373",
 ]
