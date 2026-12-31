@@ -85,6 +85,9 @@ class _Session:
     disqualified_cars: set[str] = field(default_factory=set)
     safety_car_until_lap: int = 0
     red_flag_until_lap: int = 0
+    red_flag_restart_laps: set[int] = field(default_factory=set)
+    red_flag_restart_consumed: set[int] = field(default_factory=set)
+    applied_incident_effect_laps: set[int] = field(default_factory=set)
     current_race_control: dict[str, Any] = field(default_factory=dict)
     error: str | None = None
     final_classification: list[dict[str, Any]] = field(default_factory=list)
@@ -376,6 +379,24 @@ def start_live_race_v261(payload: Mapping[str, Any], gp: str, player_driver: str
 
     def event_context_source(lap, previous_standings, previous_ledger, previous_pits):
         """Generate current-lap incidents from completed data and decide race control."""
+        if lap in session.red_flag_restart_laps and lap not in session.red_flag_restart_consumed:
+            session.red_flag_restart_consumed.add(lap)
+            session.current_race_control = {
+                "lap": lap, "flag": RaceFlagV373.GREEN.value,
+                "safety_car_active": False, "red_flag_active": False,
+                "restart_procedure": "STANDING_GRID_START",
+                "reason": "Reprise après drapeau rouge : départ arrêté sur la grille.",
+                "incident_ids": [],
+            }
+            session.race_control_history.append(dict(session.current_race_control))
+            session.pending_flash_events.append({
+                "event_id": f"RED-FLAG-RESTART-{lap}", "kind": "RED",
+                "message": "Reprise après drapeau rouge : départ arrêté sur la grille.",
+                "requires_decision": False,
+                "facts": dict(session.current_race_control),
+            })
+            return False
+
         ledger_by_car = {row.car_id: row for row in previous_ledger}
         contexts = []
         for car in race_cars:
@@ -449,13 +470,15 @@ def start_live_race_v261(payload: Mapping[str, Any], gp: str, player_driver: str
             for car_id in event.retirement_car_ids:
                 session.retired_cars[car_id] = event.reason
 
-            if event.safety_car_clearance_laps:
+            if event.red_flag_required:
+                session.red_flag_restart_laps.add(lap)
+                session.red_flag_until_lap = max(session.red_flag_until_lap, lap)
+                session.safety_car_until_lap = min(session.safety_car_until_lap, lap - 1)
+            elif event.safety_car_clearance_laps:
                 session.safety_car_until_lap = max(
                     session.safety_car_until_lap,
                     lap + event.safety_car_clearance_laps - 1,
                 )
-            if event.red_flag_required:
-                session.red_flag_until_lap = max(session.red_flag_until_lap, lap)
 
         decision = decide_race_control_v373(
             lap=lap, incidents=incidents,
@@ -514,9 +537,12 @@ def start_live_race_v261(payload: Mapping[str, Any], gp: str, player_driver: str
     def incident_effect_source(lap, previous_standings, previous_ledger, previous_pits):
         """Pass the already-decided current-lap incident effects into the physical engine."""
         effects: dict[str, dict[str, Any]] = {}
-        for event in session.incident_history:
-            if event["lap"] != lap:
-                continue
+        if lap not in session.applied_incident_effect_laps:
+            session.applied_incident_effect_laps.add(lap)
+            events_for_lap = [event for event in session.incident_history if event["lap"] == lap]
+        else:
+            events_for_lap = []
+        for event in events_for_lap:
             for car_id, loss in event.get("time_loss_by_car_s", {}).items():
                 row = effects.setdefault(car_id, {
                     "time_loss_s": 0.0, "damage_penalty_s_per_lap": 0.0,
@@ -548,11 +574,13 @@ def start_live_race_v261(payload: Mapping[str, Any], gp: str, player_driver: str
                 "reason": "Pénalité non purgée dans le délai réglementaire.",
             })
             row["disqualified"] = True
+        effects["__race_control__"] = dict(session.current_race_control)
         return effects
 
     def lap_control(lap, previous_standings, previous_ledger, previous_pits):
         with session.lock:
             session.current_lap = lap
+            session.race_laps = max(session.race_laps, lap)
             session.waiting = True
             session.status = "running"
             session.snapshot = _build_live_state(
