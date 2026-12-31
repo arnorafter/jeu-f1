@@ -1,5 +1,7 @@
 """V386 integration contract tests."""
 from dataclasses import dataclass
+
+from V377.lateral_motion_v377 import LateralMotionRunV377, LateralMotionSampleV377
 import unittest
 
 from V386.integrated_overtake_engine_v386 import (
@@ -81,12 +83,10 @@ class V386LegacyArchiveTests(unittest.TestCase):
                 300.0 + i * 50.0 + t * 5.0 for t in times
             )
             samples[cid] = tuple(
-                __import__("V377.lateral_motion_v377", fromlist=["LateralMotionSampleV377"])
-                .LateralMotionSampleV377(t, d, 180.0, 0.0)
+                LateralMotionSampleV377(t, d, 180.0, 0.0)
                 for t, d in zip(times, distances)
             )
-        source = __import__("V377.lateral_motion_v377", fromlist=["LateralMotionRunV377"])
-        source_run = source.LateralMotionRunV377(5000.0, samples)
+        source_run = LateralMotionRunV377(5000.0, samples)
 
         tyre = self.engines["V44"]
         tyre_inputs = {
