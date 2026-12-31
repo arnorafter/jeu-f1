@@ -134,6 +134,7 @@ class V386LegacyArchiveTests(unittest.TestCase):
         self.assertEqual(result.race_result.final_standings, result.graining_adjusted_standings)
         self.assertEqual(len(result.race_result.duels), 1)
         self.assertEqual(set(result.graining_loss_s_by_car), {f"C{i:02d}" for i in range(18)})
+        self.assertGreater(sum(result.graining_loss_s_by_car.values()), 0.0)
 
 
 if __name__ == "__main__":
