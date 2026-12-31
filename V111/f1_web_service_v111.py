@@ -20,9 +20,11 @@ if str(ROOT) not in sys.path:
 RUNTIME_ROOT = ROOT / "runtime"
 if RUNTIME_ROOT.is_dir() and str(RUNTIME_ROOT) not in sys.path:
     sys.path.insert(0, str(RUNTIME_ROOT))
-# V91 and V215 retain their versioned source directories. Add them explicitly
-# because V117/V91 import these historical modules by their top-level names.
-for VERSIONED_ROOT in (ROOT / "V91", ROOT / "V215"):
+# Historical modules are stored in versioned directories but several
+# adapters import them by their unqualified module names. Expose every
+# versioned source directory before importing the application graph so the
+# hosted service resolves the same modules as the repository test workflows.
+for VERSIONED_ROOT in sorted(ROOT.glob("V[0-9][0-9][0-9]")):
     if VERSIONED_ROOT.is_dir() and str(VERSIONED_ROOT) not in sys.path:
         sys.path.insert(0, str(VERSIONED_ROOT))
 from V114.f1_new_game_setup_v114 import OFFICIAL_TEAMS, load_official_roster_v114, validate_new_game_draft_v114
