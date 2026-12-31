@@ -1,0 +1,23 @@
+name: V355 Safety Car queue projection
+
+on:
+  pull_request:
+    paths:
+      - "V355/**"
+      - ".github/workflows/v355-safety-car-queue.yml"
+  push:
+    paths:
+      - "V355/**"
+      - ".github/workflows/v355-safety-car-queue.yml"
+  workflow_dispatch:
+
+jobs:
+  projection:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run V355 projection tests
+        run: PYTHONPATH=V87 python -m unittest discover -s V355 -p "test_*.py" -v
