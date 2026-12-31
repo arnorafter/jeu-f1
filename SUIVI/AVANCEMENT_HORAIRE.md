@@ -6294,12 +6294,24 @@ La prochaine priorité fonctionnelle retenue est la chaîne incidents / Safety C
 - Suite prioritaire : rechercher une source géospatiale indépendante et plus dense pour Imola ; à défaut, conserver la géométrie V361 comme diagnostic non certifié. Aucun resampling ni correction sans données traçables.
 
 
-## Relevé horaire — 31 décembre 2026 — V367 extraction de la relation OSM Imola
+## Relevé horaire — 31 décembre 2026 — V366 audit des sources OSM Imola
 
-- Branche de référence vérifiée : main, commit 7743b896060739e9b52e06ad72f7c2657bff764c.
-- V367 ajoute un extracteur Overpass reproductible pour la relation OSM 9291096 et tous ses éléments géométriques dépendants.
-- Le rapport conserve les membres dans leur ordre, leurs rôles, les tags, les identifiants de ways, l'ordre des nœuds et les coordonnées source WGS84. Les membres highway=raceway de rôle pit_lane sont séparés des candidats piste ; la topologie des extrémités est auditée.
-- Cinq tests de fixture, un workflow CI avec extraction live et un artefact JSON de preuve sont ajoutés.
-- L'extraction réelle dépend de l'exécution GitHub Actions : aucun membre ou tracé réel n'est présumé avant lecture de l'artefact.
-- Aucune géométrie V361/V365, règle, coefficient, chrono, largeur ou physique modifiée. Avancement maintenu à 87 % jusqu'à validation indépendante des données.
-- Aucune dépense, facturation ou moyen de paiement.
+- Branche de référence vérifiée avant travail : main, commit 7743b896060739e9b52e06ad72f7c2657bff764c.
+- V366 identifie une erreur de provenance : le way OSM 59374219 cité comme source cartographique par RaceTrack Atlas est en réalité « Tribuna A » (building=grandstand, leisure=bleachers), et non une géométrie de piste. Le way 196368195 est la pit lane (rôle pit_lane dans la relation du circuit).
+- La relation OSM 9291096 est bien identifiée comme circuit, version 6, avec 37 membres ; leur extraction ordonnée reste à faire avant d'en tirer une géométrie de centreline.
+- Ajout additif : module d'audit, cinq tests unitaires, workflow GitHub Actions, README et relevé d'exécution dans SUIVI/EXECUTIONS/V366-2026-12-31.md.
+- V361 et les versions antérieures sont conservées. Aucune coordonnée, largeur, chrono, coefficient, physique, règle sportive ou donnée V115 modifiée.
+- Avancement global maintenu à 87 % : V366 est une correction de provenance et un garde-fou, pas une géométrie indépendante validée.
+- CI/PR à vérifier ; aucun succès n'est annoncé avant le résultat réel.
+- Aucune dépense, activation de facturation ou ajout de moyen de paiement.
+
+
+## Relevé horaire — 31 décembre 2026 — V367 extraction live et topologie Imola
+
+- V366 / PR #212 fusionnée dans main : commit fc3c943046125d5d02707e9fd56f2ab1cb90d95f ; quatre workflows de la PR ont terminé success.
+- V367 / PR #213 : extraction Overpass live réussie sur la relation OSM 9291096 (run 53001786917, artefact v367-imola-osm-relation-audit).
+- 37 membres : 1 nœud de départ, 36 ways. Parmi eux, 32 ways highway=raceway composent une boucle principale fermée, une seule composante avec degré 2 à chaque jonction, et 232 positions géométriques. Trois ways Variante Bassa constituent une composante séparée non raccordée à la boucle principale. La pit lane (196368195, rôle pit_lane) est exclue.
+- Longueur de la boucle principale après assemblage topologique et projection UTM 32N : 4 913,46 m. La comparaison de source indépendante avec V361 et la référence FIA est le prochain contrôle, sans substitution automatique.
+- Correctif de requête V367 : conserver les métadonnées version/timestamp via out meta ; nouveau run CI requis avant fusion finale.
+- V361, V365, V115, règles, chronos, largeurs, coefficients et physique restent inchangés. Avancement global maintenu à 87 % jusqu'à la comparaison géométrique indépendante.
+- Aucune dépense ni facturation.
