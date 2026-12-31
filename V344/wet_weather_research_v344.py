@@ -161,9 +161,11 @@ def simulate_wet_weather_scenario_v344(
 ) -> dict[str, Any]:
     """Run one explicit rain/drying scenario and compare research vs approved windows.
 
-    Rain intensity is supplied explicitly per lap. Wind drying is also explicit;
-    no conversion from V292 wind speed is invented. V292 supplies the temperatures
-    and RAIN/NONE timing only.
+    Rain intensity is supplied explicitly per lap and is authoritative for the
+    scenario's rainfall flag. V292 supplies reproducible temperatures and a
+    separate generated-rainfall diagnostic; it does not override the supplied
+    scenario schedule. Wind drying is explicit; no conversion from wind speed
+    is invented.
     """
     if not isinstance(rain_intensity_by_lap, Mapping):
         raise WetWeatherResearchErrorV344("rain_intensity_by_lap must be a mapping")
@@ -190,8 +192,6 @@ def simulate_wet_weather_scenario_v344(
         rain = rain_intensity_by_lap[lap]
         if not _valid_finite_range(rain, 0.0, 1.0):
             raise WetWeatherResearchErrorV344(f"lap {lap}: rain intensity must be finite and within 0..1")
-        if (row["rainfall"] == "NONE" and rain != 0) or (row["rainfall"] == "RAIN" and rain <= 0):
-            raise WetWeatherResearchErrorV344(f"lap {lap}: explicit rain intensity conflicts with V292 rainfall flag")
         conditions = WeatherLapV344(
             rain_intensity=float(rain),
             track_temp_c=float(row["track_temp_c"]),
@@ -209,7 +209,8 @@ def simulate_wet_weather_scenario_v344(
             transitions.append({"after_lap": lap - 1, "from": previous_rank, "to": best})
         laps.append({
             "lap": lap,
-            "rainfall": row["rainfall"],
+            "rainfall": "RAIN" if rain > 0 else "NONE",
+            "v292_generated_rainfall": row["rainfall"],
             "rain_intensity": float(rain),
             "track_temp_c": conditions.track_temp_c,
             "research_water_state": round(water, 4),
