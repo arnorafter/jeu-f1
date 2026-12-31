@@ -21,7 +21,7 @@ Abu Dhabi, Mexico, Canada, Brazil, Australia, Silverstone, Monza, Imola, Espagne
 - Écart moyen par GP : **0,182889 s/GP**.
 - Couverture : **18 pilotes × 10 GP = 180 lignes**.
 
-| Rang | Pilote | Delta cumulé (s) | Chronométrie V318 (s) | Affinité V316 (s) |
+| Rang | Pilote | Delta cumulé (s) | Chronométrie V318 (s) | Delta temps affinité V316 (s) |
 |---:|---|---:|---:|---:|
 | 1 | Michael Schumacher | −1,310277 | −1,310277 | 0,000000 |
 | 2 | Jenson Button | −1,150482 | −0,850482 | −0,300000 |
@@ -44,7 +44,7 @@ Abu Dhabi, Mexico, Canada, Brazil, Australia, Silverstone, Monza, Imola, Espagne
 
 ## Lecture
 
-Le classement des dix GP n'est pas le classement de saison complet : les affinités changent selon les circuits et la sélection est limitée aux dix premiers GP. Les contributions V318 et V316 restent séparées afin de vérifier qu'aucun effet d'affinité n'est compté deux fois.
+Le classement des dix GP n'est pas le classement de saison complet : les affinités changent selon les circuits et la sélection est limitée aux dix premiers GP. Les contributions V318 et V316 restent séparées. La colonne affinité est exprimée en delta de temps (gain positif V316 converti en delta négatif) afin de vérifier qu'aucun effet n'est compté deux fois.
 
 ## Validation
 
