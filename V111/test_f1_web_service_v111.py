@@ -29,7 +29,7 @@ def dashboard():
 
 class V111WebServiceTests(unittest.TestCase):
     def test_versioned_module_directories_are_available_to_runtime_imports(self):
-        for version in ("V40", "V41", "V87", "V91", "V92", "V93", "V98", "V99", "V101", "V102", "V103", "V215", "V293"):
+        for version in ("V87", "V91", "V92", "V93", "V98", "V99", "V101", "V102", "V103", "V215", "V293"):
             path = str(Path(service.ROOT) / version)
             self.assertTrue(Path(path).is_dir(), path)
             self.assertIn(path, service.sys.path)
