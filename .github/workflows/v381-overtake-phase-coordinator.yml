@@ -1,0 +1,26 @@
+name: V381 overtake phase coordinator
+on:
+  push:
+    paths:
+      - "V381/**"
+      - "V380/**"
+      - "V377/**"
+      - ".github/workflows/v381-overtake-phase-coordinator.yml"
+  pull_request:
+    paths:
+      - "V381/**"
+      - "V380/**"
+      - "V377/**"
+      - ".github/workflows/v381-overtake-phase-coordinator.yml"
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Unit tests
+        run: PYTHONPATH=. python -m unittest V381.test_overtake_phase_coordinator_v381 -v
+      - name: Compile
+        run: python -m compileall -q V381
