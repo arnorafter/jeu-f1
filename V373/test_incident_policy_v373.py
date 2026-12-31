@@ -14,6 +14,7 @@ from incident_policy_v373 import (
     advance_penalty_v373,
     decide_race_control_v373,
     generate_incidents_v373,
+    collision_penalties_v373,
     time_penalty_due_at_pit_v373,
     SAFETY_CAR_GAP_RETENTION_V373,
     SAFETY_CAR_MINIMUM_GAP_S_V373,
@@ -112,9 +113,12 @@ class V373ThresholdTests(unittest.TestCase):
         )
         collision = next(event for event in events if event.kind is IncidentKindV373.COLLISION)
         self.assertEqual(set(collision.responsible_car_ids), {"CAR-01", "CAR-02"})
-        expected = PenaltyKindV373.STOP_GO_10_SECONDS if collision.red_flag_required else PenaltyKindV373.TIME_10_SECONDS
-        self.assertEqual(collision.penalty_by_car["CAR-01"], expected)
-        self.assertEqual(collision.penalty_by_car["CAR-02"], expected)
+        expected = collision_penalties_v373(
+            responsible_car_ids=collision.responsible_car_ids,
+            retirement_car_ids=collision.retirement_car_ids,
+            red_flag_required=collision.red_flag_required,
+        )
+        self.assertEqual(collision.penalty_by_car, expected)
 
     def test_risk_context_is_bounded_and_validation_rejects_bad_inputs(self):
         bad = CarIncidentContextV373(
@@ -125,6 +129,37 @@ class V373ThresholdTests(unittest.TestCase):
 
 
 class V373RaceControlTests(unittest.TestCase):
+    def test_causing_an_opponents_retirement_escalates_to_stop_go(self):
+        self.assertEqual(
+            collision_penalties_v373(
+                responsible_car_ids=("A",), retirement_car_ids=("B",)
+            ),
+            {"A": PenaltyKindV373.STOP_GO_10_SECONDS},
+        )
+
+    def test_shared_fault_only_aggravates_the_driver_whose_opponent_retires(self):
+        self.assertEqual(
+            collision_penalties_v373(
+                responsible_car_ids=("A", "B"), retirement_car_ids=("B",)
+            ),
+            {
+                "A": PenaltyKindV373.STOP_GO_10_SECONDS,
+                "B": PenaltyKindV373.TIME_10_SECONDS,
+            },
+        )
+
+    def test_red_flag_collision_escalates_each_responsible_driver_to_stop_go(self):
+        self.assertEqual(
+            collision_penalties_v373(
+                responsible_car_ids=("A", "B"), retirement_car_ids=("A", "B"),
+                red_flag_required=True,
+            ),
+            {
+                "A": PenaltyKindV373.STOP_GO_10_SECONDS,
+                "B": PenaltyKindV373.STOP_GO_10_SECONDS,
+            },
+        )
+
     def test_safety_car_compresses_gaps_without_creating_an_overtake(self):
         self.assertAlmostEqual(SAFETY_CAR_GAP_RETENTION_V373, 0.35)
         self.assertAlmostEqual(SAFETY_CAR_MINIMUM_GAP_S_V373, 0.25)
