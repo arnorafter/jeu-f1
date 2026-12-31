@@ -18,8 +18,16 @@ def run_driver_ten_gp_comparison_v330(gps: Sequence[str] = DEFAULT_TEN_GPS):
         {**row, "baseline_driver_delta_s_per_lap": 0.0}
         for row in matrix["rows"] if row["gp"] in selected
     ]
-    if len(selected_rows) != 180:
-        raise RuntimeError("V330 comparison did not produce exactly 18 x 10 rows")
+    expected_drivers = {row["driver"] for row in matrix["season_totals"]}
+    expected_pairs = {(driver, gp) for driver in expected_drivers for gp in selected}
+    observed_pairs = {(row["driver"], row["gp"]) for row in selected_rows}
+    if (
+        len(expected_drivers) != 18
+        or len(selected_rows) != 180
+        or len(observed_pairs) != 180
+        or observed_pairs != expected_pairs
+    ):
+        raise RuntimeError("V330 comparison matrix must contain each of 18 drivers exactly once for each selected GP")
     totals = []
     for driver in matrix["season_totals"]:
         driver_rows = [row for row in selected_rows if row["driver"] == driver["driver"]]
