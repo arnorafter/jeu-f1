@@ -1,0 +1,28 @@
+name: V359 speed-reference readiness audit
+
+on:
+  pull_request:
+    paths:
+      - "V359/**"
+      - "V130/**"
+      - "V132/**"
+      - "V114/**"
+  push:
+    paths:
+      - "V359/**"
+      - "V130/**"
+      - "V132/**"
+      - "V114/**"
+
+jobs:
+  speed-reference-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate diagnostic speed-reference audit
+        env:
+          PYTHONPATH: .
+        run: python -m unittest V359.test_f1_speed_reference_readiness_audit_v359 -v
