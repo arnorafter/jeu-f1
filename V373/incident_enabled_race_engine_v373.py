@@ -440,7 +440,7 @@ def simulate_incident_enabled_race_v373(
                                else config.circuit.reference_track_temp_c) + 5.0
             cliff_active = st.tyre.wear >= config.physics_config.compounds[st.tyre.compound].cliff_start_wear
             situation = RaceSituationV51(
-                lap=lap, race_laps=config.race_laps,
+                lap=lap, race_laps=target_laps,
                 position=position_before[car.car_id], gap_ahead_s=ahead, gap_behind_s=behind,
                 rubber_remaining_percent=rubber_before, tyre_temperature_c=temp_before,
                 tyre_cliff_active=cliff_active, engineer_window_remaining_percent=35.0,
