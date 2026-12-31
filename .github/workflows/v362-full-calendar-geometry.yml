@@ -1,0 +1,19 @@
+name: V362 full calendar geometry closure
+on:
+  pull_request:
+    paths: ["V362/**", "V141/tumftm_track_centerlines_v141.json", "V361/**", "V360/track_centerline_calendar_coverage_v360.py", ".github/workflows/v362-full-calendar-geometry.yml"]
+  push:
+    paths: ["V362/**", "V141/tumftm_track_centerlines_v141.json", "V361/**", "V360/track_centerline_calendar_coverage_v360.py", ".github/workflows/v362-full-calendar-geometry.yml"]
+  workflow_dispatch:
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run 18-GP geometry closure tests
+        env:
+          PYTHONPATH: V360:V362
+        run: python -m unittest discover -s V362 -v
