@@ -6418,3 +6418,8 @@ La prochaine priorité fonctionnelle retenue est la chaîne incidents / Safety C
 - V386 demeure hors des chemins actifs V103/V261/V318/V319. Les opportunités et gains de duel restent des entrées externes. Le verrou de géométrie latérale physique en virage demeure prioritaire.
 - Aucun paramètre sportif modifié ; cumul global conservé à 87 %, delta +0 pt. Aucun déploiement, aucune dépense, aucune activation de facturation.
 
+
+
+### Confirmation CI PR V386.1 — 31 décembre 2026
+
+Le run GitHub Actions PR [53052125585](https://github.com/arnorafter/jeu-f1/actions/runs/53052125585) est confirmé `success`. Il a validé le code V386 du commit `a1df6f64b981341e08428dca0bd91394239f719d`, les tests V385 et la compilation. Les commits de suivi ajoutés après sont documentaires. PR #235 reste en brouillon, non fusionnée. Cumul global 87 %, delta +0 pt.
