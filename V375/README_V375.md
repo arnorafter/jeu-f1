@@ -31,3 +31,17 @@ Cette couverture ne transforme pas les 18 sources en relevés topographiques cer
 
 ## Tests
 PYTHONPATH=V375:V362:V360:V357 python -m unittest discover -s V375 -p 'test_*.py' -v
+
+
+## Génération de position latérale (complément V375)
+Le module `lateral_path_v375.py` transforme une distance curviligne et un offset signé en position XY. Il accepte également un profil de commandes latérales par points de contrôle, interpolé linéairement et avec raccord cyclique au passage de la ligne de départ/arrivée.
+
+- Les offsets sont des entrées explicites du runtime ; V375 ne choisit pas encore la trajectoire de course.
+- Le signe reste positif à droite et négatif à gauche, selon l'ordre des points source.
+- Le contrôle de largeur retourne `UNKNOWN_NO_SOURCE_WIDTHS` si la source ne fournit aucune largeur.
+- Lorsque des largeurs existent, le contrôle utilise le profil source aligné sur l'index de segment projeté. Ce contrôle reste un garde-fou géométrique, pas une homologation des limites de piste.
+- Les points de contrôle sont cycliques sur un tour ; une seule commande produit un offset constant.
+
+La chaîne n'est pas encore branchée au solveur V161 ni au flux V165/V158/V157/V92. Le sens de circulation des lignes sources doit toujours être certifié avant usage de la latéralité en règles de course.
+
+Tests V375 : 19 tests unitaires passent sur GitHub Actions ; compilation Python réussie.
