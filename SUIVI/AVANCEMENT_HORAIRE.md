@@ -6208,3 +6208,18 @@ La prochaine priorité fonctionnelle retenue est la chaîne incidents / Safety C
 - Livrable : V359, raccord du statut V118 à la preuve V318/V319, tests V359 et mise à jour CI.
 - Non travaillé : moteur physique Safety Car, génération d'incidents, pneus humides, réglages, géométrie physique et équilibrage sportif.
 - Suite : attendre la CI V86, examiner les logs si elle échoue, puis décider de la fusion uniquement après validation.
+
+
+## Relevé horaire — 31 décembre 2026 — V360/V361
+
+- V360 / PR #206 fusionnée dans `main` : commit `b7c8a94c361945a65cca29108c35dce3182374ae`. La CI PR V86 est verte ; le contrôle post-fusion est encore en cours au relevé.
+- V361 ajoute des données source pour les six circuits manquants : Silverstone (1 178 points), Imola (84), Hockenheim (914), Nürburgring (1 029), Belgique/Spa (1 401), Bahreïn/Sakhir (1 082).
+- Cinq tracés viennent de TUMFTM/racetrack-database, commit `e59595d1f3573b30d1ded6a08984935b957688e0`, licence LGPL-3.0 et attribution OpenStreetMap indiquée par la source. Imola vient de often-called-pk/all-f1-tracks-gps, commit `fec8e4b0ea38e180342e675081fdc8e0d8f29ee6`, licence MIT ; largeur non fournie et provenance amont non auditée.
+- Données additives uniquement : V141/V115, chronos, coefficients, physique et règles sportives inchangés. Aucun modèle Safety Car ou télémétrie de course n'est déduit.
+- PR #207 V361 en préparation de validation CI. Avancement global maintenu à 87 % ; pas de hausse avant validation de la livraison et de sa régression.
+- Aucune dépense, activation de facturation ou déploiement payant.
+
+### Travail lancé dans cette exécution
+- Bloc géométries : fusion V360 ; acquisition, normalisation et audit de six jeux de coordonnées sources ; conservation des limites de licence et de provenance ; tests V361 et workflow dédié.
+- Livrable attendu : PR #207 avec six tracés contrôlés et CI verte.
+- Non travaillé : calibration topographique, largeur Imola, raccord télémétrie course, vitesses Safety Car, dynamique véhicule, chronométrie et règles sportives.
