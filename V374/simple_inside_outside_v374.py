@@ -9,6 +9,7 @@ come from a valid runtime observation.
 from __future__ import annotations
 
 from dataclasses import dataclass
+from math import isfinite
 from enum import Enum
 
 
@@ -56,6 +57,8 @@ def classify_duel_sides_v374(evidence: DuelSideEvidenceV374) -> DuelSideDecision
     for value in (evidence.attacker_lateral_offset_m, evidence.defender_lateral_offset_m):
         if isinstance(value, bool) or not isinstance(value, (int, float)):
             raise TypeError("V374 lateral offsets must be numeric")
+        if not isfinite(float(value)):
+            raise ValueError("V374 lateral offsets must be finite")
     if not isinstance(evidence.attacker_significantly_alongside_before_apex, bool):
         raise TypeError("V374 engagement evidence must be boolean")
 
