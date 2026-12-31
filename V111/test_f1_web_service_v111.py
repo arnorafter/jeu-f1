@@ -28,6 +28,11 @@ def dashboard():
 
 
 class V111WebServiceTests(unittest.TestCase):
+    def test_versioned_module_directories_are_available_to_runtime_imports(self):
+        for version in ("V87", "V91", "V98", "V101", "V102", "V103", "V215"):
+            path = str(Path(service.ROOT) / version)
+            self.assertTrue(Path(path).is_dir(), path)
+            self.assertIn(path, service.sys.path)
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.file = Path(self.temp.name) / "season.json"
