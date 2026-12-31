@@ -1,0 +1,27 @@
+name: V372 final recheck — approved incident policy
+on:
+  push:
+    paths:
+      - ".github/workflows/v372-final-recheck.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  v372-final-recheck:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run V354 regression suite
+        env:
+          PYTHONPATH: V354
+        run: python -m unittest discover -s V354 -p 'test_*.py' -v
+      - name: Compile V372
+        run: python -m compileall -q V372
+      - name: Run V372 final tests
+        env:
+          PYTHONPATH: V372
+        run: python -m unittest discover -s V372 -p 'test_*.py' -v
