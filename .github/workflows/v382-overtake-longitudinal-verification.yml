@@ -1,0 +1,26 @@
+name: V382 overtake longitudinal verification
+on:
+  push:
+    paths:
+      - "V382/**"
+      - "V381/**"
+      - "V377/**"
+      - ".github/workflows/v382-overtake-longitudinal-verification.yml"
+  pull_request:
+    paths:
+      - "V382/**"
+      - "V381/**"
+      - "V377/**"
+      - ".github/workflows/v382-overtake-longitudinal-verification.yml"
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Unit tests
+        run: PYTHONPATH=. python -m unittest V382.test_overtake_longitudinal_verification_v382 -v
+      - name: Compile
+        run: python -m compileall -q V382
