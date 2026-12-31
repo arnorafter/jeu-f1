@@ -12,3 +12,8 @@ Workflow [52960284377](https://github.com/arnorafter/jeu-f1/actions/runs/5296028
 
 ## Périmètre non travaillé
 Aucun coefficient V46, fenêtre V255, règle de pneus, chrono, usure ou moteur de production modifié.
+
+
+## Complément — qualification historique V351
+
+Les conditions des deux GP allemands sont documentées qualitativement dans [V351/german_weather_evidence_v351.md](../../V351/german_weather_evidence_v351.md). Hockenheim 2019 : course humide et changeante avec assèchement final. Nürburgring 2020 : course principalement nuageuse et fraîche (8 °C air / 17 °C piste selon Haas), malgré un week-end humide et 60 % de risque de pluie annoncé le dimanche. Le prior climatique générique peut être sec avec un risque humide non nul, mais il ne remplace pas le climat observé des éditions historiques. Les deux records numériques V290 restent indisponibles ; aucun échantillon synthétique n'est fabriqué.
