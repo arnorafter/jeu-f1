@@ -51,12 +51,13 @@ class V386LegacyArchiveTests(unittest.TestCase):
             last_lap_s: float
             position: int
             gap_to_leader_s: float
+            lap: int = 1
 
         rows = (
             Standing("A", 100.0, 80.0, 1, 0.0),
             Standing("B", 100.2, 80.1, 2, 0.2),
         )
-        result = _adjust_standings_for_graining(rows, {"A": 0.4, "B": 0.0})
+        result = _adjust_standings_for_graining(rows, {"A": 0.4, "B": 0.0}, event_lap=1)
         self.assertEqual([r.car_id for r in result], ["B", "A"])
         self.assertAlmostEqual(result[0].elapsed_s, 100.2)
         self.assertAlmostEqual(result[1].elapsed_s, 100.4)
