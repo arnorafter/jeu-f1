@@ -3,7 +3,7 @@ on:
   pull_request:
     paths:
       - "V376/**"
-      - "V374/**"
+      - "V374/**"\n      - "V92/**"\n      - "V157/**"\n      - "V158/**"
       - "V375/**"
       - "V141/tumftm_track_centerlines_v141.json"
       - "V361/expanded_missing_circuit_centerlines_v361.json"
