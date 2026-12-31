@@ -152,10 +152,14 @@ def audit_cross_source_v368(
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--v361", type=Path, default=Path("V361/expanded_missing_circuit_centerlines_v361.json"))
+    parser.add_argument("--osm-audit", type=Path, help="Reuse a V367 extraction to avoid a second live Overpass request")
     parser.add_argument("--output", type=Path, default=Path("V368/imola_cross_source_audit_v368.json"))
     args = parser.parse_args()
-    osm_raw = fetch_relation_full()
-    osm_audit = audit_relation_v367(osm_raw)
+    if args.osm_audit:
+        osm_audit = json.loads(args.osm_audit.read_text())
+    else:
+        osm_raw = fetch_relation_full()
+        osm_audit = audit_relation_v367(osm_raw)
     v361_doc = json.loads(args.v361.read_text())
     result = audit_cross_source_v368(osm_audit, v361_doc)
     args.output.parent.mkdir(parents=True, exist_ok=True)
