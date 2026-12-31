@@ -6278,3 +6278,17 @@ La prochaine priorité fonctionnelle retenue est la chaîne incidents / Safety C
 - Rapprochement avec la carte FIA : localisation la plus probable sur la portion d'accélération après Acque Minerali, en direction de Variante Alta. Le segment n'est donc pas le Tamburello après la ligne de départ.
 - Limite maintenue : carte FIA non géoréférencée comme couche SIG ; identification cartographique probable, non certification de la courbure au milieu du segment. Aucune coordonnée ni règle modifiée ; aucune interpolation.
 - Avancement global maintenu à 87 %. PR #211 reste à valider selon CI avant fusion. Aucun coût ni facturation.
+
+
+## Relevé horaire — 31 décembre 2026 — V365 fusionnée
+
+- Contrôle initial : `main` était au commit `29b179056f5f6449127f2cef2d371e224b54766b` ; PR #211 / V365 ouverte sur la branche `feature/v365-imola-long-segment-context-audit`.
+- La PR #211 a été fusionnée après succès des quatre workflows sur la tête exacte `9b94bb6ba77a8bd29ad9f9ce9d57808ff19d601f` : V365 audit (run 52994900673), V318 chronométrie gelée (52994900689), V294 pluie (52994900671) et V295/V296 intégration saison/pluie (52994900745). Les étapes de tests/audit de ces quatre runs sont toutes success.
+- Commit de fusion confirmé : `6f2b02349e08a8c9d06b035a2bec83242ad34315` ; la branche `main` pointe maintenant sur ce commit.
+- V365 conserve son statut de diagnostic : le segment Imola index 54 mesure 427,28 m ; son chaînage est 2 923,66–3 350,94 m (59,58–68,29 %). La correspondance avec la portion après Acque Minerali vers Variante Alta est probable mais non certifiée par SIG ; aucune coordonnée n'a été modifiée.
+- Les contrôles post-fusion déclenchés sur le commit merge n'étaient pas visibles dans la liste des runs au relevé ; ne pas revendiquer une validation post-merge supplémentaire. Les quatre checks de la tête PR sont, eux, verts.
+- Avancement global maintenu à 87 %. Aucune règle sportive, donnée V115, chrono, coefficient, physique, pneus ou Safety Car modifié. Aucune dépense, facturation ou moyen de paiement.
+
+### Travail lancé dans cette exécution
+- Fermeture V365 après validation des quatre workflows, documentation de la localisation du segment et fusion de PR #211.
+- Suite prioritaire : rechercher une source géospatiale indépendante et plus dense pour Imola ; à défaut, conserver la géométrie V361 comme diagnostic non certifié. Aucun resampling ni correction sans données traçables.
