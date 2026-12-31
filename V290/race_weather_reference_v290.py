@@ -1,6 +1,7 @@
 """V290 — sourced historical race-weather extraction through OpenF1/FastF1."""
 from __future__ import annotations
 import math
+import time
 from statistics import median
 from typing import Any
 from V114.f1_new_game_setup_v114 import OFFICIAL_GPS
@@ -75,6 +76,32 @@ def validate_weather_samples_v290(
         "source_scope": "race_session_observations_not_practice_or_qualifying",
     }
 
+_OPENF1_LAST_REQUEST_MONOTONIC: float | None = None
+
+
+def _openf1_get_v290(requests: Any, url: str, *, params: dict[str, Any], timeout: int = 30) -> Any:
+    """Throttle public API calls and retry transient HTTP 429 responses."""
+    global _OPENF1_LAST_REQUEST_MONOTONIC
+    for attempt in range(3):
+        if _OPENF1_LAST_REQUEST_MONOTONIC is not None:
+            delay = 2.1 - (time.monotonic() - _OPENF1_LAST_REQUEST_MONOTONIC)
+            if delay > 0:
+                time.sleep(delay)
+        response = requests.get(url, params=params, timeout=timeout)
+        _OPENF1_LAST_REQUEST_MONOTONIC = time.monotonic()
+        if getattr(response, "status_code", None) == 429 and attempt < 2:
+            headers = getattr(response, "headers", {}) or {}
+            try:
+                retry_after = max(2.1, float(headers.get("Retry-After", 0)))
+            except (TypeError, ValueError):
+                retry_after = 2.1 * (attempt + 1)
+            time.sleep(retry_after)
+            continue
+        response.raise_for_status()
+        return response
+    raise RuntimeError(f"V290 OpenF1 request exhausted retries: {url}")
+
+
 def load_openf1_weather_v290(gp: str) -> dict[str, Any]:
     """Load public OpenF1 Race weather for supported 2023+ reference editions."""
     year = get_official_race_distance_v272(gp)["reference_year"]
@@ -87,8 +114,8 @@ def load_openf1_weather_v290(gp: str) -> dict[str, Any]:
     except ImportError as exc:
         raise RuntimeError("V290 OpenF1 provider requires requests") from exc
     country, location = _OPENF1_LOCATIONS[gp]
-    response = requests.get(
-        OPENF1_SESSIONS_URL,
+    response = _openf1_get_v290(
+        requests, OPENF1_SESSIONS_URL,
         params={"year": year, "session_name": "Race", "country_name": country, "location": location},
         timeout=30,
     )
@@ -99,8 +126,8 @@ def load_openf1_weather_v290(gp: str) -> dict[str, Any]:
     session_key = sessions[0].get("session_key")
     if not isinstance(session_key, int):
         raise ValueError(f"V290 OpenF1 returned no valid session_key for {gp} {year}")
-    weather_response = requests.get(
-        OPENF1_WEATHER_URL, params={"session_key": session_key}, timeout=30
+    weather_response = _openf1_get_v290(
+        requests, OPENF1_WEATHER_URL, params={"session_key": session_key}, timeout=30
     )
     weather_response.raise_for_status()
     rows = weather_response.json()
