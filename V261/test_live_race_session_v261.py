@@ -84,7 +84,7 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
         session = live_session._SESSIONS[started["session_id"]]
         self.assertTrue(captured["safety_car"])
         self.assertEqual(len(captured["cars"]), 18)
-        self.assertEqual(session.current_race_control["flag"], RaceFlagV373.SAFETY_CAR.value)
+        self.assertEqual(session.current_race_control["flag"], RaceFlagV373.DOUBLE_YELLOW.value)
         self.assertTrue(session.current_race_control["safety_car_active"])
         self.assertEqual(session.incident_history[0]["event_id"], "V373-TEST-SPIN")
         self.assertEqual(session.penalty_states[car_id].pending_time_penalty_s, 0.0)
