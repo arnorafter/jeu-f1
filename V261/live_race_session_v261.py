@@ -283,9 +283,9 @@ def _build_live_state(session: _Session, lap: int, standings, ledger, pits, conf
             "flag": RaceFlagV373.GREEN.value, "safety_car_active": False,
             "red_flag_active": False, "reason": "Piste dégagée.",
         },
-        "incident_history": list(session.incident_history[-12:]),
-        "penalty_history": list(session.penalty_history[-16:]),
-        "race_control_history": list(session.race_control_history[-12:]),
+        "incident_history": list(session.incident_history),
+        "penalty_history": list(session.penalty_history),
+        "race_control_history": list(session.race_control_history),
         "penalties": _penalty_rows_v373(session, driver_by_car),
         "future_information_used": False, "hidden_optima_accessed": False,
         "wet_race_enabled": bool(session.weather_report.get("wet_race_enabled")),
@@ -754,9 +754,9 @@ def start_live_race_v261(payload: Mapping[str, Any], gp: str, player_driver: str
                 session.snapshot["waiting_for_player"] = False
                 session.snapshot["next_flash"] = None
                 session.snapshot["race_control"] = dict(session.current_race_control)
-                session.snapshot["incident_history"] = list(session.incident_history[-12:])
-                session.snapshot["penalty_history"] = list(session.penalty_history[-16:])
-                session.snapshot["race_control_history"] = list(session.race_control_history[-12:])
+                session.snapshot["incident_history"] = list(session.incident_history)
+                session.snapshot["penalty_history"] = list(session.penalty_history)
+                session.snapshot["race_control_history"] = list(session.race_control_history)
                 session.snapshot["penalties"] = _penalty_rows_v373(
                     session, {car.car_id: car.profile.driver for car in race_cars}
                 )
