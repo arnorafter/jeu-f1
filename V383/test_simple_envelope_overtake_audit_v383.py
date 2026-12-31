@@ -16,7 +16,7 @@ class SimpleEnvelopeOvertakeAuditV383Tests(unittest.TestCase):
         rows = {}
         for index, cid in enumerate(ids):
             if cid == "C00":
-                distances = (0.0, 5.0, 16.0, 24.0 if not fail_pass else 14.0)
+                distances = (0.0, 5.0, 16.0, 24.0 if not fail_pass else 18.0)
                 lateral = (0.0 if conflict else 5.0,) * 4
             elif cid == "C01":
                 distances = (4.0, 9.0, 14.0, 22.0)
