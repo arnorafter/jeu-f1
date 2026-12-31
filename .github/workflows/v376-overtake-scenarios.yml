@@ -1,0 +1,42 @@
+name: V376 overtaking scenario harness
+on:
+  pull_request:
+    paths:
+      - "V376/**"
+      - "V374/**"
+      - "V92/**"
+      - "V157/**"
+      - "V158/**"
+      - "V161/**"
+      - "V165/**"
+      - "V375/**"
+      - "V141/tumftm_track_centerlines_v141.json"
+      - "V361/expanded_missing_circuit_centerlines_v361.json"
+      - "V360/**"
+      - "V362/**"
+      - ".github/workflows/v376-overtake-scenarios.yml"
+  push:
+    paths:
+      - "V376/**"
+      - "V374/**"
+      - "V375/**"
+      - "V141/tumftm_track_centerlines_v141.json"
+      - "V361/expanded_missing_circuit_centerlines_v361.json"
+      - "V360/**"
+      - "V362/**"
+      - ".github/workflows/v376-overtake-scenarios.yml"
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run source-backed V376 scenarios
+        env:
+          PYTHONPATH: V376:V375:V374:V92:V165:V161:V158:V157:V362:V360:V357
+        run: python -m unittest discover -s V376 -p 'test_*.py' -v
+      - name: Compile V376
+        run: python -m py_compile V376/*.py
