@@ -2331,3 +2331,14 @@ GitHub Actions a créé les runs push V86 #52875887189 et V295/V296 #52875886930
 - V365 : segment Imola 54, 427,28 m ; chaînage 2 923,66–3 350,94 m (59,58–68,29 %), extrémités [11.711708,44.340724] → [11.717065,44.340749]. Identification cartographique probable : portion après Acque Minerali vers Variante Alta ; non certifiée par superposition SIG. Aucun point ou largeur inventé, aucune coordonnée V361 modifiée.
 - Suite prioritaire : rechercher une source indépendante exploitable, de préférence des coordonnées géospatiales vérifiables et suffisamment denses. Si aucune source fiable n'est disponible, garder V361 en statut de revue et ne pas extrapoler.
 - Avancement global inchangé à 87 %. Règles d'affinité, V115, chronos, coefficients, physique, pneus, Safety Car et règles sportives inchangés. Aucun paiement, activation de facturation ou moyen de paiement.
+
+
+## Continuité V385 — 31 décembre 2026, 22h56 Europe/Paris
+
+- Référence du dépôt vérifiée : main à cf90bb089abe0effa76bb0ecacbba9eeeda72c59 ; branche de référence main. Le connecteur GitHub permet de vérifier les refs distantes, mais ne fournit pas de worktree local à inspecter.
+- La pile de dépassement V376–V384 reste en PRs brouillon non fusionnées. V384 est à eb9521219176c881eeef4c3376c323eade7d274d, basée sur V383.
+- V385 ajoute un orchestrateur qui exécute les quatre scénarios V384 via V381 → V380 → V383 et collecte le contrôle longitudinal V382. Les résultats QA correspondent aux attentes : intérieur/extérieur réussis ; duel côte à côte non terminé ; tentative avortée non réussie. Retour latéral final à l'offset initial vérifié pour les deux participants.
+- CI run 53044760863 : success ; tests V385 et régressions V384, V383, V382, V381, V380 terminés ; compilation réussie. Commit code/workflow testé : 277d658179793e78279fe3b79a0e391d815c1572. Le relevé détaillé est dans SUIVI/EXECUTIONS/V385-EXECUTION-SCENARIOS-DEPASSEMENT-2026-12-31.md.
+- PR #234 : https://github.com/arnorafter/jeu-f1/pull/234, brouillon ouvert, base feature/v384-overtake-scenario-library, HEAD e3466a08a413e77f281926927c3b84ca0cfe0a1c. Ne pas fusionner sans autorisation explicite.
+- Limite critique inchangée : V380 reste un contrôleur latéral 1D et V383 une approximation par enveloppes circulaires. Ces tests synthétiques ne démontrent pas la position latérale réelle, l'occupation des espaces en virage, la forme/rotation des voitures ni les limites de piste. Ne pas commencer les incidents/pénalités/Safety Car tant que ce verrou de position latérale n'est pas résolu et validé.
+- Aucun seuil sportif, coefficient, dimension, règle FIA, paramètre gelé ou résultat antérieur n'a été modifié. Aucun pourcentage global ajouté. Aucun merge, déploiement, paiement ou activation de facturation.
