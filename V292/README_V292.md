@@ -20,3 +20,17 @@ Cette version génère une météo de course exploitable et testable ; elle n'ap
 
 ## Tests
 python -m pytest -q V292/test_procedural_race_weather_v292.py
+
+
+## Calibration climatologique allemande V352 — 31 décembre 2026
+
+Les probabilités de pluie des deux profils allemands ont été ajustées sur les statistiques climatiques du mois/saison de référence :
+- Hockenheim, juillet : 32 % humide / 68 % sec, à partir de la probabilité WeatherSpark d'un jour humide (seuil 0,04 pouce).
+- Nürburgring, automne comme proxy d'octobre : 27 % humide / 73 % sec, même définition WeatherSpark. La valeur est saisonnière et non spécifique au seul mois d'octobre.
+
+Les 16 autres profils restent inchangés. Le sec reste donc l'issue la plus probable pour ces deux sites, avec une possibilité humide significative. Il s'agit d'un prior quotidien utilisé comme approximation de probabilité de session, pas d'une observation historique ou d'une prévision horaire. Hockenheim 2019 et Nürburgring 2020 conservent leurs classifications historiques propres dans V351.
+
+Sources :
+- https://weatherspark.com/m/60964/7/Average-Weather-in-July-in-Hockenheim-Baden-W%C3%BCrttemberg-Germany
+- https://weatherspark.com/s/54422/2/Average-Fall-Weather-in-N%C3%BCrburg-Rheinland-Pfalz-Germany
+- Dossier complet : [V352](../V352/README_V352.md)
