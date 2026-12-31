@@ -2,6 +2,12 @@ import unittest
 
 from f1_intralap_window_detector_v92 import TelemetrySampleV92
 from simple_inside_outside_v374 import TurnDirectionV374
+from V161.f1_time_step_motion_engine_v161 import (
+    MotionFrameV161, MotionRunV161, MotionStateV161,
+)
+from V165.f1_motion_run_progress_adapter_v165 import record_motion_run_v165
+from V157.f1_race_progress_stream_v157 import to_v92_samples_v157
+from V375.lateral_path_v375 import LateralControlPointV375, LateralPathProfileV375
 from runtime_engagement_evidence_v376 import (
     derive_pre_apex_engagement_v376, classify_runtime_engagement_v376,
 )
@@ -85,6 +91,52 @@ class RuntimeEngagementEvidenceV376Tests(unittest.TestCase):
         self.assertTrue(engagement.evidence.attacker_significantly_alongside_before_apex)
         self.assertTrue(decision.outside_driver_must_leave_space)
         self.assertFalse(decision.outside_driver_must_concede_position)
+
+    def test_v161_v165_v157_stream_can_supply_measured_engagement(self):
+        car_ids = tuple(f"CAR-{index:02d}" for index in range(18))
+        frames = []
+        distances = {
+            "CAR-00": (80.0, 95.0, 110.0),
+            "CAR-01": (78.0, 93.0, 108.0),
+        }
+        for frame_index, timestamp in enumerate((0.0, 0.5, 1.0)):
+            vehicles = {}
+            for car_index, car_id in enumerate(car_ids):
+                distance = (
+                    distances[car_id][frame_index]
+                    if car_id in distances else 300.0 + car_index * 100.0 + frame_index * 10.0
+                )
+                vehicles[car_id] = MotionStateV161(
+                    car_id, distance, 180.0, 70.0, 0.0, 0.2
+                )
+            frames.append(MotionFrameV161(timestamp, vehicles))
+        run = MotionRunV161(tuple(frames), 5000.0, 0.5)
+        profiles = {
+            car_id: LateralPathProfileV375.from_controls(
+                [LateralControlPointV375(0.0, 2.0 if car_id == "CAR-00" else
+                                         -2.0 if car_id == "CAR-01" else 0.0)],
+                5000.0,
+            )
+            for car_id in car_ids
+        }
+        result = record_motion_run_v165(
+            "Imola", car_ids, run, lateral_profiles_by_car=profiles
+        )
+        samples = to_v92_samples_v157(result.stream)
+        decision = classify_runtime_engagement_v376(
+            samples,
+            attacker_car_id="CAR-00",
+            defender_car_id="CAR-01",
+            circuit_length_m=5000.0,
+            apex_distance_m=100.0,
+            turn_direction=TurnDirectionV374.RIGHT,
+            max_longitudinal_gap_m=3.0,
+        )
+        self.assertIsNotNone(decision)
+        evidence, ruling = decision
+        self.assertAlmostEqual(evidence.longitudinal_gap_m, 2.0)
+        self.assertTrue(ruling.outside_driver_must_leave_space)
+        self.assertFalse(ruling.outside_driver_must_concede_position)
 
     def test_threshold_is_mandatory_and_not_guessed(self):
         with self.assertRaises(TypeError):
