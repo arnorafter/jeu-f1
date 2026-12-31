@@ -331,7 +331,6 @@ def generate_incidents_v373(
         if rng.random() >= thresholds.close_battle_collision_rate:
             continue
         a, b = by_id[car_a], by_id[car_b]
-        risk_a, risk_b = _risk_multiplier(a, thresholds), _risk_multiplier(b, thresholds)
         # A lap-time proximity event is not, by itself, proof of fault.
         # Only a separately generated driver-error event on the same lap and
         # involving this pair can establish causal responsibility.
