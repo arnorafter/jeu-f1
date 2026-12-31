@@ -5843,3 +5843,12 @@ Comparer systématiquement les sorties V46 et les fenêtres V255 sur les scénar
 - Comparaison GitHub : branche de travail en avance de 69 commits sur `main`, 0 commit en retard. PR #194 toujours ouverte.
 - Aucun run CI postérieur aux dernières modifications V344 n'a été retourné par GitHub Actions. Le run V343 #52955747513 reste vert pour les six tests V343 seulement. Les 14 tests V344 et la correction V342 restent à confirmer par un nouveau run.
 - Le modèle V46 réutilisé reste strictement exploratoire. La matrice des 18 GP est un scénario de recherche de 12 tours par GP dans les tests, pas une simulation de course aux distances officielles. Aucun résultat de performance n'est promu en règle de jeu.
+
+
+## Diagnostic croisé V344 ajouté — 31 décembre 2026
+
+- Ajout d'un indicateur tour par tour comparant la famille recommandée par le prototype V46 aux fenêtres candidates V255, plus un pourcentage d'alignement par scénario.
+- Cet indicateur est explicitement un diagnostic de divergence entre deux couches de modèle, pas un score de précision ni une validation physique.
+- Test dédié ajouté ; la suite V344 compte désormais **15 tests**.
+- Commits : moteur diagnostic `8287b3b6ccff4428e9e1235c66ce80f066fdda91`, test `3eb2f3f211155e557ea6cc2a6068358035a56cb9`, documentation `cde1ebbebb2539510b45d423d9349283b5d2ddc5`.
+- Aucun run CI postérieur à ces changements n'est encore disponible ; validation en attente.
