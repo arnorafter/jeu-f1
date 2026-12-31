@@ -23,7 +23,7 @@ from V258.live_grand_prix_interaction_v258 import (
     RaceSignalV258, answer_engineer_question_v258, select_next_flash_v258,
 )
 from V373.incident_policy_v373 import (
-    CarIncidentContextV373, PenaltyKindV373, PenaltyStateV373,
+    CarIncidentContextV373, IncidentKindV373, PenaltyKindV373, PenaltyStateV373,
     RaceFlagV373, apply_penalty_v373, advance_penalty_v373,
     decide_race_control_v373, generate_incidents_v373,
 )
