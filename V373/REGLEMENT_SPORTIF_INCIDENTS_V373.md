@@ -105,7 +105,16 @@ Les effets sont appliqués dans la boucle physique V373 : perte de temps sur le 
 - Une pénalité de passage encore non purgée à l'arrivée entraîne la disqualification.
 - Les pénalités se cumulent.
 
-## 7. Historique et affichage client
+## 7. Enquêtes et décisions des commissaires
+
+- Faits causaux établis (un ou deux responsables identifiés) : décision immédiate.
+- Collision sans faute immédiatement démontrable : enquête d'un tour.
+- Carambolage déclenchant un drapeau rouge sans faute immédiatement démontrable : enquête complexe de deux tours maximum.
+- À l'échéance, la décision par défaut est « incident de course » sans pénalité si aucune faute causale supplémentaire n'est établie.
+- Toute enquête affiche immédiatement « INCIDENT UNDER INVESTIGATION », puis un bandeau de décision avec les pilotes, le résultat, le motif et les sanctions éventuelles.
+- Les décisions sont définitives et sans appel. Une enquête encore ouverte à l'arrivée est clôturée comme incident de course sans pénalité si aucune faute n'a été démontrée.
+
+## 8. Historique et affichage client
 
 La page de course V261 affiche maintenant :
 - un bandeau temporaire de direction de course pour incident, pénalité, Safety Car, jaune local, double jaune et drapeau rouge ;
@@ -117,7 +126,7 @@ La page de course V261 affiche maintenant :
 
 Les bandeaux disparaissent après 6,5 secondes ; les historiques restent visibles dans la page et dans l'état de session.
 
-## 8. Intégration technique
+## 9. Intégration technique
 
 - `V373/incident_policy_v373.py` : taux, modificateurs, classification, drapeaux, sanctions et compression Safety Car.
 - `V373/incident_enabled_race_engine_v373.py` : boucle physique, dommages, abandon, disqualification, drapeau rouge, reprise et distance de course dynamique.
@@ -125,7 +134,7 @@ Les bandeaux disparaissent après 6,5 secondes ; les historiques restent visible
 - `V261/race.html` : panneau de direction de course, bandeaux et historiques.
 - Les versions historiques V101, V261 et V354 restent intactes sur `main`; les intégrations V373 sont additives dans la branche de livraison.
 
-## 9. Conditions de clôture
+## 10. Conditions de clôture
 
 La clôture de production exige le succès de la CI V373 sur :
 1. tests numériques déterministes ;
