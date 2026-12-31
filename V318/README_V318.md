@@ -10,7 +10,7 @@ Date de décision utilisateur : 31/12/2026. Statut : **VALIDÉE ET FIGÉE**.
 - R (réflexes) est inclus dans les 525 points mais exclu du calcul chronométrique.
 - Seuls Hamilton et Antonelli changent ; les 16 autres profils sont identiques à V304.
 - AP utilise le proxy V310 `slow_corner_exit_opportunities_per_lap`. AM reste distinct.
-- Affinités V316 : code -2/-1/0/+1/+2 ajoute -0,30/-0,15/0/+0,15/+0,30 s au temps par tour.
+- Affinités V316 : code -2/-1/0/+1/+2 correspond à un gain de +0,30/+0,15/0/−0,15/−0,30 s par tour. V318 exprime le **delta de temps** (convention opposée au gain) : `delta_temps = +0,15 × code`. Le pont V319 convertit ce delta en gain V316 avant de le transmettre au moteur V91. V318 et ses résultats figés restent inchangés.
 - Aucun ancien coefficient de pondération globale n'est appliqué aux deltas en secondes.
 
 ## Profils définitifs

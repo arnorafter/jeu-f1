@@ -44,7 +44,7 @@ def audit_frozen_calibration_v318():
             "neutral_score":NEUTRAL_SCORE,"coefficients":dict(COEFFICIENTS_V318),
             "coefficient_sum":sum(COEFFICIENTS_V318.values()),"driver_points_each":525,
             "driver_points_total":9450,"ap_proxy":AP_EXPOSURE_FIELD,
-            "affinity_rule":"lap_time_delta_s = 0.15 * V316 affinity code",
+            "affinity_rule":"V318 time delta = +0.15 * V316 affinity code; V316 gain = -time delta",
             "affinity_rows":sum(len(v) for v in affinity["drivers"].values()),
             "spread_reference_s_per_gp":FROZEN_SEASON_SPREAD_REFERENCE_S_PER_GP,
             "historical_0_199_s_per_gp_reproduced":False,"production_calibration_frozen":True}

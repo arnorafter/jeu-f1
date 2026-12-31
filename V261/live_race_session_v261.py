@@ -16,9 +16,7 @@ from f1_event_driven_race_engine_v101 import (
     ENGINE_MODES, SLICK_COMPOUNDS, simulate_event_driven_race_v101,
 )
 from V298.live_race_weather_v298 import observe_live_weather_v298, prepare_live_weather_v298
-from V314.driver_chronometry_live_bridge_v314 import apply_driver_chronometry_to_grid_v314
 from V315.live_rain_config_v315 import prepare_live_rain_config_v315
-from V316.pilot_circuit_affinity_v316 import apply_circuit_affinity_to_grid_v316
 from V187.f1_starting_grid_v187 import build_starting_grid_v187
 from V258.live_grand_prix_interaction_v258 import (
     RaceSignalV258, answer_engineer_question_v258, select_next_flash_v258,
@@ -224,11 +222,22 @@ def start_live_race_v261(payload: Mapping[str, Any], gp: str, player_driver: str
     if plan is None:
         raise ValueError("The selected Grand Prix is not in the official calendar")
     prepared_grid = prepare_grid_v92(plan.cars, gp)
-    chrono_flag = payload.get("driver_chronometry_enabled", False)
-    if type(chrono_flag) is not bool:
-        raise ValueError("driver_chronometry_enabled must be an explicit boolean")
-    race_cars = tuple(prepared_grid.cars)
-    race_cars, affinity_report = apply_circuit_affinity_to_grid_v316(race_cars, gp)
+    from V319.frozen_driver_grid_bridge_v319 import apply_frozen_driver_chronometry_to_grid_v319
+    race_cars, driver_chronometry_report = apply_frozen_driver_chronometry_to_grid_v319(
+        prepared_grid.cars, gp
+    )
+    affinity_report = {
+        "version": "V316", "applied": True,
+        "application": "three_equal_lap_thirds", "per_lap_effect": True,
+        "driver_count": 18,
+        "source": "V319 bridge using frozen V318 chronometry and V316 affinity",
+        "drivers": [
+            {"driver": row["driver"], "gp": gp,
+             "affinity_gain_s_per_lap": row["affinity_gain_s_per_lap"],
+             "gain_per_third_s": row["affinity_gain_s_per_lap"] / 3.0}
+            for row in driver_chronometry_report["drivers"]
+        ],
+    }
     qualifying_order = payload.get("qualifying_order_car_ids")
     starting_grid_report = {"version": "V187", "applied": False,
                             "source": "NO_QUALIFYING_ORDER_SUPPLIED"}
@@ -245,12 +254,7 @@ def start_live_race_v261(payload: Mapping[str, Any], gp: str, player_driver: str
             "slots": [{"position": slot.position, "car_id": slot.car_id}
                       for slot in grid.slots],
         }
-    chrono_report = {"version": "V314", "applied": False,
-                     "reason": "explicit opt-in not requested",
-                     "diagnostic_exposure_only": True}
-    if chrono_flag:
-        race_cars, chrono_report = apply_driver_chronometry_to_grid_v314(race_cars, gp)
-        chrono_report = {**chrono_report, "applied": True}
+    chrono_report = {**driver_chronometry_report, "applied": True}
     player_car = next((car for car in race_cars if car.profile.driver == player_driver), None)
     if player_car is None:
         raise ValueError("The selected player driver is not in this race")
