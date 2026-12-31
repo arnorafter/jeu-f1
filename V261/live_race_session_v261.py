@@ -83,6 +83,7 @@ class _Session:
     penalty_states: dict[str, PenaltyStateV373] = field(default_factory=dict)
     race_time_adjustments: dict[str, float] = field(default_factory=dict)
     retired_cars: dict[str, str] = field(default_factory=dict)
+    damage_repair_pending: set[str] = field(default_factory=set)
     disqualified_cars: set[str] = field(default_factory=set)
     safety_car_until_lap: int = 0
     red_flag_until_lap: int = 0
@@ -494,6 +495,8 @@ def start_live_race_v261(payload: Mapping[str, Any], gp: str, player_driver: str
                     "requires_decision": False,
                     "facts": {"car_id": car_id, "penalty": penalty.value, "incident_id": event.incident_id},
                 })
+            for car_id in event.damage_penalty_s_per_lap_by_car or {}:
+                session.damage_repair_pending.add(car_id)
             for car_id in event.retirement_car_ids:
                 session.retired_cars[car_id] = event.reason
 
@@ -642,6 +645,16 @@ def start_live_race_v261(payload: Mapping[str, Any], gp: str, player_driver: str
                 })
                 row["retired"] = True
                 row["reason"] = event["reason"]
+        pit_car_ids_for_repair = {event.car_id for event in previous_pits}
+        for car_id in tuple(session.damage_repair_pending):
+            if car_id in pit_car_ids_for_repair and car_id not in session.retired_cars:
+                row = effects.setdefault(car_id, {
+                    "time_loss_s": 0.0, "damage_penalty_s_per_lap": 0.0,
+                    "damage_laps": 0, "retired": False, "disqualified": False,
+                    "reason": "Réparation effectuée aux stands.",
+                })
+                row["repair_damage"] = True
+                session.damage_repair_pending.discard(car_id)
         for car_id, service_loss in session.pending_penalty_service_by_lap.get(lap, {}).items():
             row = effects.setdefault(car_id, {
                 "time_loss_s": 0.0, "damage_penalty_s_per_lap": 0.0,
