@@ -363,20 +363,20 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
         driver = load_driver_profiles_v116()[0].driver
         payload = synthetic_complete_input()
         default_start = start_live_race_v261(payload, "Abu Dhabi", driver, tick_seconds=0.1)
-        self.assertFalse(default_start["driver_chronometry"]["applied"])
+        self.assertTrue(default_start["driver_chronometry"]["applied"])
         self.wait_for_finish(default_start["session_id"])
         enabled_payload = synthetic_complete_input()
         enabled_payload["driver_chronometry_enabled"] = True
         started = start_live_race_v261(enabled_payload, "Abu Dhabi", driver, tick_seconds=0.1)
         self.assertTrue(started["driver_chronometry"]["applied"])
-        self.assertEqual(started["driver_chronometry"]["version"], "V314")
-        self.assertTrue(started["driver_chronometry"]["diagnostic_exposure_only"])
+        self.assertEqual(started["driver_chronometry"]["version"], "V319")
+        self.assertTrue(started["driver_chronometry"]["chronometry_applied_once_to_base_lap_time"])
         finished = self.wait_for_finish(started["session_id"])
         self.assertTrue(finished["snapshot"]["driver_chronometry"]["applied"])
-        self.assertEqual(finished["snapshot"]["driver_chronometry"]["version"], "V314")
+        self.assertEqual(finished["snapshot"]["driver_chronometry"]["version"], "V319")
         self.assertEqual(len(finished["snapshot"]["driver_chronometry"]["drivers"]), 18)
 
-    def test_driver_chronometry_flag_must_be_boolean(self):
+    def test_legacy_driver_chronometry_flag_does_not_disable_frozen_calibration(self):
         driver = load_driver_profiles_v116()[0].driver
         payload = synthetic_complete_input()
         payload["driver_chronometry_enabled"] = "yes"
