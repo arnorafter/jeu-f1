@@ -10,7 +10,7 @@ Pour chaque grille officielle de 18 voitures, le pont applique les effets une se
 - l'affinité V316 est portée par `circuit_affinity_delta_s_per_lap` et reste appliquée par le moteur V91 selon la règle validée des trois tiers égaux ;
 - R (réflexes) reste exclu du calcul chronométrique.
 
-Le signe de l'affinité suit strictement le barème V316 : code -2 = gain +0,30 s/tour ; code +2 = malus -0,30 s/tour. Un gain positif est retranché au temps réalisé. Le correctif aligne le calcul V318 sur cette convention sans modifier les notes, les coefficients, les 324 associations ni la répartition des affinités.
+V318 exprime l'affinité comme un delta de temps ; V316 exprime le même effet comme un gain. V319 convertit explicitement `gain_V316 = -delta_temps_V318` avant de renseigner le champ du moteur. Ainsi, code -2 = gain +0,30 s/tour et code +2 = malus −0,30 s/tour. Les notes, coefficients, 324 associations et la répartition des affinités ne changent pas.
 
 La préparation V92 moteur/châssis reste appliquée avant V319. La grille de qualification, les pneus, la météo, la Safety Car et les points restent gérés par leurs modules existants.
 
