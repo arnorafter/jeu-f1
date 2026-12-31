@@ -94,6 +94,55 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
         self.assertTrue(any(row["kind"] == "PENALTY" for row in session.pending_flash_events))
         self.assertEqual(state["status"], "completed")
 
+    def test_red_flag_pauses_a_lap_restarts_on_grid_and_retires_involved_cars(self):
+        payload = synthetic_complete_input()
+        driver = load_driver_profiles_v116()[0].driver
+
+        def forced_pileup(*, lap, seed, cars, adjacent_gaps_s=(), thresholds=None):
+            if lap != 1:
+                return ()
+            a, b = cars[0], cars[1]
+            return (IncidentEventV373(
+                incident_id="V373-TEST-RED-FLAG",
+                lap=1,
+                kind=IncidentKindV373.COLLISION,
+                severity=IncidentSeverityV373.VERY_SEVERE,
+                car_ids=(a.car_id, b.car_id),
+                driver_names=(a.driver, b.driver),
+                time_loss_by_car_s={a.car_id: 18.0, b.car_id: 18.0},
+                responsible_car_ids=(),
+                penalty_by_car={},
+                retirement_car_ids=(a.car_id, b.car_id),
+                flag=RaceFlagV373.RED,
+                safety_car_clearance_laps=0,
+                red_flag_required=True,
+                reason="Carambolage majeur de test",
+            ),)
+
+        with patch(
+            "V261.live_race_session_v261.generate_incidents_v373",
+            side_effect=forced_pileup,
+        ):
+            started = start_live_race_v261(
+                payload, "Abu Dhabi", driver, tick_seconds=0.1
+            )
+            state = self.wait_for_finish(started["session_id"])
+
+        session = live_session._SESSIONS[started["session_id"]]
+        self.assertEqual(state["status"], "completed")
+        self.assertEqual(len(state["final_classification"]), 18)
+        retired = [row for row in state["final_classification"] if row["status"] == "RETIRED"]
+        finished = [row for row in state["final_classification"] if row["status"] == "FINISHED"]
+        self.assertEqual(len(retired), 2)
+        self.assertEqual(len(finished), 16)
+        self.assertEqual(session.red_flag_restart_consumed, {1})
+        self.assertTrue(any(row["flag"] == "RED" for row in session.race_control_history))
+        self.assertTrue(any(
+            row["restart_procedure"] == "STANDING_GRID_START"
+            and row["flag"] == "GREEN"
+            for row in session.race_control_history
+        ))
+
     def test_runs_real_18_car_race_and_applies_player_commands(self):
         payload = synthetic_complete_input()
         driver = load_driver_profiles_v116()[0].driver
