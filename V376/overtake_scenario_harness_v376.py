@@ -46,6 +46,26 @@ def find_corner_sample_v376(
     raise ValueError(f"V376 found no classifiable corner on {geometry.circuit}")
 
 
+def find_corner_samples_by_direction_v376(
+    geometry: TrackGeometryV375, *, samples: int = 1200,
+    lookahead_m: float = 12.0,
+) -> dict[TurnDirectionV374, float]:
+    """Find one real centreline sample for each available turn direction."""
+    if samples < 20:
+        raise ValueError("V376 corner search requires at least 20 samples")
+    found: dict[TurnDirectionV374, float] = {}
+    for index in range(samples):
+        distance = geometry.circuit_length_m * index / samples
+        direction = geometry.turn_direction_at(distance, lookahead_m=lookahead_m)
+        if direction == TurnDirectionV375.LEFT:
+            found.setdefault(TurnDirectionV374.LEFT, distance)
+        elif direction == TurnDirectionV375.RIGHT:
+            found.setdefault(TurnDirectionV374.RIGHT, distance)
+        if len(found) == 2:
+            break
+    return found
+
+
 def run_inside_overtake_scenario_v376(
     track: FullCalendarTrackV376, *, engagement_confirmed: bool = True,
     lateral_separation_m: float = 2.0,
@@ -93,6 +113,7 @@ def run_selected_overtake_scenarios_v376(
 
 __all__ = [
     "OvertakeScenarioV376", "find_corner_sample_v376",
+    "find_corner_samples_by_direction_v376",
     "run_inside_overtake_scenario_v376",
     "run_selected_overtake_scenarios_v376",
 ]
