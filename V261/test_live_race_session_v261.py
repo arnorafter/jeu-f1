@@ -142,7 +142,9 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
         self.assertEqual(set(report_by_driver), set(matrix))
         for car in received:
             delta = BARÈME[matrix[car.profile.driver]["Mexico"]]
-            self.assertAlmostEqual(car.base_lap_time_s, base[car.profile.driver], places=12)
+            from V318.driver_chronometry_frozen_v318 import calculate_driver_gp_delta_v318
+            expected_chrono = calculate_driver_gp_delta_v318(car.profile.driver, "Mexico")["chrono_delta_s_per_lap"]
+            self.assertAlmostEqual(car.base_lap_time_s, base[car.profile.driver] + expected_chrono, places=12)
             self.assertAlmostEqual(car.circuit_affinity_delta_s_per_lap, delta, places=12)
             self.assertAlmostEqual(report_by_driver[car.profile.driver]["affinity_gain_s_per_lap"], delta, places=12)
             self.assertAlmostEqual(report_by_driver[car.profile.driver]["gain_per_third_s"] * 3, delta, places=12)
