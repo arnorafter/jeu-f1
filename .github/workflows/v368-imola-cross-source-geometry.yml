@@ -1,0 +1,35 @@
+name: V368 Imola cross-source geometry audit
+on:
+  pull_request:
+    paths: ["V368/**", "V367/**", "V361/expanded_missing_circuit_centerlines_v361.json", ".github/workflows/v368-imola-cross-source-geometry.yml"]
+  push:
+    paths: ["V368/**", "V367/**", "V361/expanded_missing_circuit_centerlines_v361.json", ".github/workflows/v368-imola-cross-source-geometry.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install projection dependency
+        run: python -m pip install pyproj
+      - name: Run cross-source fixture tests
+        env:
+          PYTHONPATH: V367:V368
+        run: python -m unittest discover -s V368 -p 'test_*.py' -v
+      - name: Fetch live OSM and compare against V361
+        env:
+          PYTHONPATH: V367:V368
+        run: python V368/imola_cross_source_geometry_v368.py --output V368/imola_cross_source_audit_v368.json
+      - name: Upload cross-source comparison
+        uses: actions/upload-artifact@v4
+        with:
+          name: v368-imola-cross-source-geometry
+          path: V368/imola_cross_source_audit_v368.json
+          if-no-files-found: error
+          retention-days: 30
