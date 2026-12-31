@@ -12,8 +12,8 @@ def pair_samples(attacker_offset=2.0, defender_offset=-2.0,
     rows = []
     for timestamp, attacker_distance, defender_d in (
         (0.0, 80.0, 78.0),
-        (1.0, 95.0, defender_distance),
-        (2.0, 110.0, 108.0),
+        (0.5, 95.0, defender_distance),
+        (1.0, 110.0, 108.0),
     ):
         rows.append(TelemetrySampleV92(
             "ATTACKER", 1, timestamp, attacker_distance, 180.0,
