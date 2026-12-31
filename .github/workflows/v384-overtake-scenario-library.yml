@@ -1,0 +1,28 @@
+name: V384 Overtake Scenario Library
+
+on:
+  push:
+    paths:
+      - "V384/**"
+      - "V381/**"
+      - "V377/**"
+      - ".github/workflows/v384-overtake-scenario-library.yml"
+  pull_request:
+    paths:
+      - "V384/**"
+      - "V381/**"
+      - "V377/**"
+      - ".github/workflows/v384-overtake-scenario-library.yml"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run V384 unit tests
+        run: python -m unittest V384.test_overtake_scenario_library_v384 -v
+      - name: Compile V384
+        run: python -m compileall -q V384
