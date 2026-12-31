@@ -8,7 +8,7 @@
 - Aucune valeur météo n'est inventée ou utilisée comme substitution.
 
 ## Validation en attente
-Workflow [52960284377](https://github.com/arnorafter/jeu-f1/actions/runs/52960284377) déclenché. État observé : installation des dépendances en cours. Les tests et le nouveau décompte de couverture restent à confirmer.
+Workflow [52960284377](https://github.com/arnorafter/jeu-f1/actions/runs/52960284377) déclenché. Résultat du run [52960442646](https://github.com/arnorafter/jeu-f1/actions/runs/52960442646) : tests V290 réussis, collecte réelle 16/18, artefact [18326833925](https://github.com/arnorafter/jeu-f1/actions/runs/52960442646/artifacts/18326833925). Canada corrigé et Chine collectée après limitation de débit. Seuls Hockenheim 2019 et Nürburgring 2020 restent en échec FastF1 DataNotLoadedError.
 
 ## Périmètre non travaillé
 Aucun coefficient V46, fenêtre V255, règle de pneus, chrono, usure ou moteur de production modifié.
