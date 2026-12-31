@@ -1,5 +1,6 @@
 import json
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 import track_centerline_calendar_coverage_v360 as coverage_v360
@@ -71,7 +72,7 @@ class TrackCenterlineCalendarCoverageTestsV360(unittest.TestCase):
                 {"circuit": "Second Abu Dhabi"},
             ],
         }
-        with unittest.mock.patch.dict(
+        with patch.dict(
             coverage_v360.SOURCE_TO_OFFICIAL_GP_V360,
             {"Second Abu Dhabi": "Abu Dhabi"},
         ):
