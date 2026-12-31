@@ -2321,3 +2321,13 @@ GitHub Actions a créé les runs push V86 #52875887189 et V295/V296 #52875886930
 - Comparaison avec la carte FIA 2024 : il se situe très probablement sur la longue portion après Acque Minerali qui mène vers Variante Alta. Il ne s'agit pas du Tamburello, juste après la ligne de départ.
 - L'identification reste cartographique et indicative : aucune carte consultée n'est une couche SIG géoréférencée de points de virage. Ne pas conclure que la courbure intérieure est nulle. Ne pas modifier V361, interpoler ou inventer des points/largeurs sans source indépendante.
 - PR #211 / V365 reste ouverte jusqu'à vérification de toutes les CI requises. Avancement global maintenu à 87 %. Aucun changement des paramètres sportifs, V115, chronos, coefficients, physique, pneus ou Safety Car ; aucune dépense ou activation de facturation.
+
+
+## Continuité — 31 décembre 2026, 17h04 Europe/Paris — fusion V365
+
+- Vérification initiale : `main` à `29b179056f5f6449127f2cef2d371e224b54766b` ; PR #211 ouverte, HEAD `9b94bb6ba77a8bd29ad9f9ce9d57808ff19d601f`.
+- CI PR #211 vérifiée sur cette tête exacte : V365 run 52994900673 success (tests unitaires et audit), V318 run 52994900689 success, V294 run 52994900671 success, V295/V296 run 52994900745 success. Tous les jobs et étapes de test rapportés sont terminés success.
+- PR #211 fusionnée. Commit de merge : `6f2b02349e08a8c9d06b035a2bec83242ad34315` ; ref `main` vérifiée sur ce SHA. Aucun check post-merge n'était encore exposé par la requête de runs push ; ne pas confondre cette absence avec une validation post-merge.
+- V365 : segment Imola 54, 427,28 m ; chaînage 2 923,66–3 350,94 m (59,58–68,29 %), extrémités [11.711708,44.340724] → [11.717065,44.340749]. Identification cartographique probable : portion après Acque Minerali vers Variante Alta ; non certifiée par superposition SIG. Aucun point ou largeur inventé, aucune coordonnée V361 modifiée.
+- Suite prioritaire : rechercher une source indépendante exploitable, de préférence des coordonnées géospatiales vérifiables et suffisamment denses. Si aucune source fiable n'est disponible, garder V361 en statut de revue et ne pas extrapoler.
+- Avancement global inchangé à 87 %. Règles d'affinité, V115, chronos, coefficients, physique, pneus, Safety Car et règles sportives inchangés. Aucun paiement, activation de facturation ou moyen de paiement.
