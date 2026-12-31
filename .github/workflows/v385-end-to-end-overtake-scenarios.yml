@@ -1,0 +1,36 @@
+name: V385 End-to-End Overtake Scenarios
+
+on:
+  push:
+    paths:
+      - "V385/**"
+      - "V384/**"
+      - "V383/**"
+      - "V382/**"
+      - "V381/**"
+      - "V380/**"
+      - "V377/**"
+      - ".github/workflows/v385-end-to-end-overtake-scenarios.yml"
+  pull_request:
+    paths:
+      - "V385/**"
+      - "V384/**"
+      - "V383/**"
+      - "V382/**"
+      - "V381/**"
+      - "V380/**"
+      - "V377/**"
+      - ".github/workflows/v385-end-to-end-overtake-scenarios.yml"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run V385 end-to-end scenario tests
+        run: python -m unittest V385.test_end_to_end_overtake_scenarios_v385 -v
+      - name: Compile V385
+        run: python -m compileall -q V385
