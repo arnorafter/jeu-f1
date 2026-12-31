@@ -27,3 +27,19 @@ Le workflow GitHub Actions récupère la relation en direct, exécute les tests 
 ## Règles de non-régression
 
 Aucune modification de V361, V365, V115, chronos, largeurs, coefficients, physique, pneus ou règles sportives. Aucun resampling ni déplacement de point. L'audit ne peut produire qu'un candidat à examiner, pas une nouvelle géométrie validée automatiquement.
+
+
+## Résultat de l'extraction live — 31/12/2026
+
+GitHub Actions run 53001786917 a réussi : tests de fixture, extraction Overpass et artefact JSON publiés. Artefact : `v367-imola-osm-relation-audit`.
+
+Inventaire réel de la relation 9291096 :
+- 37 membres : 1 nœud de départ et 36 ways.
+- 32 ways highway=raceway constituent la boucle principale ; leurs extrémités forment une seule composante fermée avec degré 2 à chaque jonction.
+- 3 ways nommés Variante Bassa constituent une seconde composante distincte, non raccordée à la boucle principale dans la relation actuelle. Ils ne sont pas inclus dans le tour principal.
+- 1 way Pit Lane (196368195), explicitement en rôle pit_lane, est isolé et exclu du tour.
+- La boucle principale contient 232 positions et mesure environ 4 913,46 m en projection UTM 32N.
+
+Le relevé initial Overpass utilisait `out body` et ne conservait pas version/timestamp de la relation. Le correctif passe à `out meta` pour archiver aussi les métadonnées ; un nouveau run CI doit confirmer ce correctif.
+
+La géométrie demeure un candidat OSM à comparer au tracé V361 et à la carte FIA ; ce résultat n'autorise aucune substitution automatique.
