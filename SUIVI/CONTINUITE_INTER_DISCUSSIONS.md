@@ -2279,3 +2279,16 @@ GitHub Actions a créé les runs push V86 #52875887189 et V295/V296 #52875886930
 - Commits confirmés : code 72b0e710bcb925fb1c021f95351357ec57fcea4f ; tests d5b1b53558c578b996220079dd56ae51137ad2e1. Les workflows de confirmation doivent encore s'exécuter sur ces nouveaux commits ; aucun test local n'a été exécuté faute de worktree.
 - Aucun référentiel V272, nombre de tours, longueur, distance, chrono, coefficient, réglage, stratégie, matrice d'affinités ou règle sportive modifié. Q1/Q2 uniquement ; aucun Q3. Aucun merge, déploiement, paiement, activation de facturation ou moyen de paiement ajouté.
 - Prochaine action : vérifier les workflows V86/V295/V296/V294 sur la tête V333 et examiner leurs logs avant toute nouvelle modification.
+
+
+## Exécution V358/V359 — 31 décembre 2026, 15hxx UTC
+
+- PR #204 / V358 fusionnée dans main, merge commit `4aa5a020f5e96ec578c4a8c067f8431c518560de`. Le workflow post-fusion V358 run 52978150865 est terminé success ; job schema-guard et cinq tests verts.
+- Contrôle de continuité : V318 est approuvée et figée ; V319 applique la chronométrie pilote au parcours saison V103 et au parcours live V261. V118 affichait encore `driver_pace=missing`, ce qui était devenu obsolète.
+- V359 ajoute un audit fail-closed de la preuve V318/V319 et corrige V118 : `driver_pace=available`, 18 pilotes × 18 GP = 324 couples. R reste exclu.
+- PR #205 : https://github.com/arnorafter/jeu-f1/pull/205, ouverte vers main, non fusionnée au relevé.
+- Run V86 52978404202 sur le commit code/tests/workflow 77303906c922585c171be4f7d9a37b92f172e6d0 encore en cours ; aucun résultat n'est revendiqué. Aucun test local n'a été exécuté dans un worktree.
+- Le readiness global reste false : `incident_policy` demeure manquant et les catégories partielles restent inchangées. Aucun défaut de règle sportive ni calibration ne doit être inventé pour lever ce blocage.
+- Prochaine action : vérifier le run 52978404202 et les tests V118/V359, corriger seulement une régression démontrée, puis examiner PR #205 avant fusion.
+- Aucun profil, coefficient, association V316, résultat V318, chrono, règle sportive, calendrier ou historique modifié. Aucun déploiement manuel, achat, paiement ou activation de facturation.
+- Rapport d'exécution : [V359](EXECUTIONS/V359-2026-12-31.md).
