@@ -20,6 +20,7 @@ from incident_policy_v373 import (
     SAFETY_CAR_MINIMUM_GAP_S_V373,
     STANDING_GRID_RESTART_GAP_S_V373,
     safety_car_compression_adjustment_v373,
+    safety_car_order_adjustments_v373,
 )
 
 
@@ -159,6 +160,24 @@ class V373RaceControlTests(unittest.TestCase):
                 "B": PenaltyKindV373.STOP_GO_10_SECONDS,
             },
         )
+
+    def test_safety_car_order_enforcement_prevents_on_track_overtakes(self):
+        additions = safety_car_order_adjustments_v373(
+            car_order=("A", "B", "C"),
+            crossing_times_s={"A": 100.0, "B": 99.9, "C": 100.3},
+        )
+        self.assertAlmostEqual(additions["A"], 0.0)
+        self.assertAlmostEqual(additions["B"], 0.35)
+        self.assertAlmostEqual(additions["C"], 0.2)
+        adjusted = {
+            "A": 100.0 + additions["A"],
+            "B": 99.9 + additions["B"],
+            "C": 100.3 + additions["C"],
+        }
+        self.assertLess(adjusted["A"], adjusted["B"])
+        self.assertLess(adjusted["B"], adjusted["C"])
+        self.assertAlmostEqual(adjusted["B"] - adjusted["A"], 0.25)
+        self.assertAlmostEqual(adjusted["C"] - adjusted["B"], 0.25)
 
     def test_safety_car_compresses_gaps_without_creating_an_overtake(self):
         self.assertAlmostEqual(SAFETY_CAR_GAP_RETENTION_V373, 0.35)
