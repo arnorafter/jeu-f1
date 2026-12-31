@@ -47,6 +47,7 @@ button,input,select{font:inherit;color:inherit}button,.file{border:1px solid var
     <div><strong>Pénalités et avertissements en cours</strong><div class="race-control-list" id="penaltyRows"><div class="quiet">Aucune pénalité.</div></div><strong style="display:block;margin-top:12px">Historique des sanctions</strong><div class="race-control-list" id="penaltyHistory"><div class="quiet">Aucune sanction enregistrée.</div></div></div>
    </div>
    <div style="margin-top:12px"><strong>Enquêtes et décisions des commissaires</strong><div class="race-control-list" id="stewardHistory"><div class="quiet">Aucune enquête.</div></div></div>
+   <div style="margin-top:12px"><strong>Historique des drapeaux et neutralisations</strong><div class="race-control-list" id="raceControlHistory"><div class="quiet">Aucune neutralisation enregistrée.</div></div></div>
   </div>
  </section>
  <div class="metrics">
@@ -175,6 +176,8 @@ async function refresh(){
   const incidents=p.incident_history||[];
   $("raceControlIncidentCount").textContent=incidents.length;
   $("incidentHistory").innerHTML=incidents.length?incidents.slice().reverse().map(e=>'<div class="race-control-item"><strong>Tour '+safe(e.lap)+' · '+safe(e.kind)+' · '+safe(e.severity)+'</strong><span>'+safe((e.drivers||[]).join(" / "))+'</span><br><small>'+safe(e.reason)+'</small></div>').join(""):'<div class="quiet">Aucun incident.</div>';
+  const controlHistory=p.race_control_history||[];
+  $("raceControlHistory").innerHTML=controlHistory.length?controlHistory.slice().reverse().map(e=>'<div class="race-control-item"><strong>Tour '+safe(e.lap)+' · '+safe(e.flag)+'</strong><span>'+(e.safety_car_active?'Safety Car déployée':'Safety Car inactive')+(e.red_flag_active?' · Drapeau rouge':'')+'</span><br><small>'+safe(e.reason)+'</small></div>').join(""):'<div class="quiet">Aucune neutralisation enregistrée.</div>';
   const stewardHistory=p.steward_history||[];
   $("stewardHistory").innerHTML=stewardHistory.length?stewardHistory.slice().reverse().map(e=>{const drivers=(e.drivers||[]).join(" / ");const penalties=Object.entries(e.penalties||{}).map(([id,kind])=>id+": "+kind).join(" · ");const finalLabel=e.action==="UNDER_INVESTIGATION"?"Enquête en cours":"Décision définitive sans appel";return '<div class="race-control-item"><strong>Tour '+safe(e.lap)+' · '+safe(e.action)+' · '+safe(e.outcome)+'</strong><span>'+safe(drivers)+(e.deadline_lap?' · Échéance tour '+safe(e.deadline_lap):'')+'</span><br><small>'+safe(e.reason)+(penalties?' · Sanctions : '+safe(penalties):'')+' · '+finalLabel+'</small></div>';}).join(""):'<div class="quiet">Aucune enquête.</div>';
   const penalties=p.penalties||[];
