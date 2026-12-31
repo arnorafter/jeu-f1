@@ -1,0 +1,42 @@
+name: V386 Integrated Overtake and Tyre Engines
+
+on:
+  push:
+    paths:
+      - "V386/**"
+      - "V385/**"
+      - "V384/**"
+      - "V383/**"
+      - "V382/**"
+      - "V381/**"
+      - "V380/**"
+      - "V377/**"
+      - "F1_Race_Physics_V57_research_package.zip"
+      - ".github/workflows/v386-integrated-overtake-tyre-engines.yml"
+  pull_request:
+    paths:
+      - "V386/**"
+      - "V385/**"
+      - "V384/**"
+      - "V383/**"
+      - "V382/**"
+      - "V381/**"
+      - "V380/**"
+      - "V377/**"
+      - "F1_Race_Physics_V57_research_package.zip"
+      - ".github/workflows/v386-integrated-overtake-tyre-engines.yml"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Load and verify archived approved engines
+        run: python -m unittest V386.test_integrated_overtake_engine_v386 -v
+      - name: Run physical overtake regression
+        run: python -m unittest V385.test_overtake_scenario_runner_v385 -v
+      - name: Compile integrated pipeline
+        run: python -m compileall -q V377 V380 V381 V382 V383 V384 V385 V386

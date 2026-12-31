@@ -6407,3 +6407,19 @@ La prochaine priorité fonctionnelle retenue est la chaîne incidents / Safety C
 - PR #234 ouverte en brouillon vers la branche V384 ; aucune fusion.
 - Les paramètres des fixtures sont synthétiques et explicitement fournis. Aucun coefficient, barème, règle sportive, dimension de voiture ou calibration validée n'a été modifié.
 - Limite : les enveloppes circulaires V383 et le contrôleur latéral 1D V380 ne valident pas encore la position latérale physique réelle en virage. La priorité reste l'amélioration de la représentation géométrique et de l'espace disponible avant tout chantier incidents/pénalités. Cumul global inchangé ; aucun gain de pourcentage revendiqué.
+
+
+## Relevé append-only — V386.1 — 31 décembre 2026, 23hxx Europe/Paris
+
+- Correction ciblée : propagation cumulative de la perte de graining V44 dans les temps cumulés des tours suivants ; le temps au tour n'est modifié que sur le tour de l'événement.
+- Test de régression ajouté sur trois tours : persistance du cumul, aucun ajout aux tours antérieurs, aucune répétition dans le temps au tour après l'événement.
+- GitHub Actions push run [53052086820](https://github.com/arnorafter/jeu-f1/actions/runs/53052086820) : success ; 6 tests V386, régression V385 et compilation réussis.
+- Branche `feature/v386-integrated-overtake-tyre-engines`, PR #235 ouverte en brouillon et non fusionnée. Le commit de test est `a1df6f64b981341e08428dca0bd91394239f719d`. Documentation et rapport append-only ajoutés ensuite ; le run PR sur le commit final doit être confirmé.
+- V386 demeure hors des chemins actifs V103/V261/V318/V319. Les opportunités et gains de duel restent des entrées externes. Le verrou de géométrie latérale physique en virage demeure prioritaire.
+- Aucun paramètre sportif modifié ; cumul global conservé à 87 %, delta +0 pt. Aucun déploiement, aucune dépense, aucune activation de facturation.
+
+
+
+### Confirmation CI PR V386.1 — 31 décembre 2026
+
+Le run GitHub Actions PR [53052125585](https://github.com/arnorafter/jeu-f1/actions/runs/53052125585) est confirmé `success`. Il a validé le code V386 du commit `a1df6f64b981341e08428dca0bd91394239f719d`, les tests V385 et la compilation. Les commits de suivi ajoutés après sont documentaires. PR #235 reste en brouillon, non fusionnée. Cumul global 87 %, delta +0 pt.
