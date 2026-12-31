@@ -6055,3 +6055,12 @@ Confronter les profils synthétiques à des observations météo historiques de 
 - Dossier sourcé : [V351 — météo allemande](../V351/german_weather_evidence_v351.md), commit [f603585](https://github.com/arnorafter/jeu-f1/commit/f6035853513ddbe127baa1cd3292a90384437fa8).
 - V290 reste à 16/18 pour les observations numériques. Les deux résumés historiques qualitatifs ne sont pas convertis en fausses séries de températures ni en valeurs V290.
 - Aucun coefficient, règle de pneus, fenêtre V255, chrono, usure ou moteur de production modifié.
+
+
+## Calibration climatologique allemande — V352 — 31 décembre 2026
+
+- Nouveau module versionné V352 : probabilités de pluie de session 32 % Hockenheim (juillet) / 27 % Nürburgring (proxy automne-octobre), donc 68 % / 73 % sec. Sources WeatherSpark et limites documentées.
+- Tirage pluie/sec déterministe par seed, puis génération de la météo de course via V292. V292 reste inchangé ; les probabilités restent en recherche et ne sont pas promues en production.
+- CI [52961728928](https://github.com/arnorafter/jeu-f1/actions/runs/52961728928) verte : V292 7/7, V352 5/5, **12 tests réussis**.
+- Rapport : [V352 — calibration allemande](EXECUTIONS/V352-CALIBRATION-ALLEMANDE-2026-12-31.md).
+- Non travaillé : aucun autre circuit ni réglage météo de production, aucun changement V46/V255, pneus, chronos, usure ou moteur.
