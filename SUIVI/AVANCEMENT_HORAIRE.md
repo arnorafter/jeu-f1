@@ -5988,3 +5988,11 @@ Aucun résultat vert/rouge n'est encore revendiqué pour ces exécutions. La val
 - Workflow [52958729876](https://github.com/arnorafter/jeu-f1/actions/runs/52958729876) terminé avec succès : V343 6/6, V344 15/15, V346 6/6, V347 5/5, V348 5/5, V349 5/5, V342 3/3 — **45 tests réussis**.
 - V349 valide la matrice de sensibilité drainage bas/référence/haut sur 18 GP et quatre profils, aux distances de référence V272. Les entrées de drainage restent hypothétiques ; V46 reste exploratoire.
 - La chaîne de scénarios météo V343–V349 est maintenant verte sur ce workflow. Cela valide les calculs et les garde-fous de recherche, pas encore les coefficients météo comme règles de production.
+
+
+## Clôture diagnostic GPS — V198/V199 — 31 décembre 2026
+
+- V199 [run 51934553362](https://github.com/arnorafter/jeu-f1/actions/runs/51934553362) terminé avec succès ; artefact [17905844256](https://github.com/arnorafter/jeu-f1/actions/runs/51934553362/artifacts/17905844256).
+- Sur 35 snapshots encadrés par GPS commun : 23 soutiennent le classement, 11 montrent le même ordre GPS contradictoire avant et après, 1 traverse un changement d'ordre (Espagne 55/44).
+- Conclusion : 11 contradictions persistantes entre sources, 1 cas temporellement ambigu. Aucune source fautive ne peut être désignée sans référence indépendante ; zéro dépassement confirmé.
+- Diagnostic V198/V199 clôturé. Aucun changement de classement, de règle sportive ou de moteur n'est appliqué. Rapport mis à jour dans `SUIVI/EXECUTIONS/V198-VERIFICATION-12-DESACCORDS-2026-12-31.md`.
