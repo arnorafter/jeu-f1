@@ -75,7 +75,7 @@ En cas de torts partagés, chaque pilote reçoit une évaluation et une sanction
 
 - 3 avertissements pour conduite dangereuse déclenchent une pénalité de 5 secondes. Aucun mécanisme de remise à zéro après cette pénalité n'est inventé.
 - Les pénalités se cumulent.
-- Les pénalités de 5 ou 10 secondes sont purgées au prochain passage aux stands si cela est possible ; sinon elles sont ajoutées au temps final.
+- Les pénalités de 5 ou 10 secondes sont purgées au prochain passage aux stands si cela est possible ; sinon elles sont ajoutées au temps final. Le Stop & Go est une obligation de passage aux stands, pas une pénalité à ajouter au cumul des secondes finales.
 - Drive-through et Stop & Go doivent être effectués dans les 3 tours verts suivant la notification.
 - Safety Car et drapeau rouge suspendent ce délai ; il reprend à la reprise de la course.
 - Le non-respect du délai entraîne la disqualification.
@@ -91,15 +91,15 @@ En cas de torts partagés, chaque pilote reçoit une évaluation et une sanction
 ## 8. Enquêtes, notifications et historique
 
 - Toute collision affiche immédiatement « INCIDENT UNDER INVESTIGATION ».
-- Décision immédiate si les faits sont évidents ; sinon enquête d'un tour, deux tours maximum.
+- Décision immédiate si les faits sont évidents ; enquête standard d'un tour, deux tours maximum si elle est complexe.
 - La décision officielle affiche les voitures concernées, les responsabilités, le motif et la pénalité.
 - Chaque avertissement est signalé immédiatement avec le pilote, le motif et le nombre d'avertissements déjà reçus.
-- Les bandeaux sont temporaires ; toutes les décisions restent dans l'historique permanent de la Direction de course.
+- Les bandeaux sont temporaires ; les décisions doivent rester dans l'historique permanent de la Direction de course. V372 fournit un enregistrement append-only en mémoire et le formateur des bandeaux ; le raccord à la persistance/UI réelle du jeu reste à intégrer.
 - Les décisions sont définitives et sans appel.
 
 ## 9. Traduction logicielle et limites
 
-Le module `incident_safety_car_rules_v372.py` implémente les tables de décision, le barème, le cumul, le délai de retour de position, le délai d'enquête et la planification de relance. Les seuils de télémétrie non validés sont représentés par des entrées déjà qualifiées, et non par des nombres arbitraires.
+Les modules `incident_safety_car_rules_v372.py` et `incident_operations_v372.py` implémentent les tables de décision, le barème, le cumul des seules pénalités de temps, le délai de retour de position, les délais d'enquête (0/1/2 tours), les règles de trajectoire, l'espace en virage, les opérations de panne et les formats de notification. Les seuils de télémétrie non validés sont représentés par des entrées déjà qualifiées, et non par des nombres arbitraires. Le rendu effectif des bandeaux et la persistance durable de l'historique dans l'interface/stockage du jeu ne sont pas encore raccordés.
 
 Non définis par les décisions actuelles : catalogue exhaustif et probabilités de chaque type d'incident, seuil numérique de l'engagement à l'intérieur, seuils physiques de gravité/débris, seuils d'évitabilité, montant précis d'aggravation après abandon, remise à zéro des avertissements après pénalité, et procédure du cas limite de Safety Car pendant la prolongation unique. Ces points restent des portes de validation avant activation complète en production.
 
