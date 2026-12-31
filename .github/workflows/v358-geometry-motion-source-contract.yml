@@ -1,0 +1,34 @@
+name: V358 explicit geometry-to-motion source contract
+
+on:
+  pull_request:
+    paths:
+      - "V358/**"
+      - "V115/circuit_geometry_v115.json"
+      - "V141/tumftm_track_centerlines_v141.json"
+      - "V132/**"
+      - "V130/**"
+      - "V223/**"
+      - "V161/**"
+  push:
+    paths:
+      - "V358/**"
+      - "V115/circuit_geometry_v115.json"
+      - "V141/tumftm_track_centerlines_v141.json"
+      - "V132/**"
+      - "V130/**"
+      - "V223/**"
+      - "V161/**"
+
+jobs:
+  source-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate explicit geometry-to-motion source contract
+        env:
+          PYTHONPATH: .
+        run: python -m unittest V358.test_f1_geometry_motion_source_resolver_v358 -v
