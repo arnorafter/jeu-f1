@@ -4,6 +4,7 @@ on:
   pull_request:
     paths:
       - "V358/**"
+      - "V359/**"
       - "V115/circuit_geometry_v115.json"
       - "V141/tumftm_track_centerlines_v141.json"
       - "V132/**"
@@ -32,3 +33,7 @@ jobs:
         env:
           PYTHONPATH: .
         run: python -m unittest V358.test_f1_geometry_motion_source_resolver_v358 -v
+      - name: Validate diagnostic speed-reference readiness audit
+        env:
+          PYTHONPATH: .
+        run: python -m unittest V359.test_f1_speed_reference_readiness_audit_v359 -v
