@@ -430,6 +430,7 @@ def start_live_race_v261(payload: Mapping[str, Any], gp: str, player_driver: str
             (a.car_id, b.car_id, max(0.0, float(b.elapsed_s - a.elapsed_s)))
             for a, b in zip(ordered, ordered[1:])
             if a.car_id not in session.retired_cars and b.car_id not in session.retired_cars
+            and a.car_id not in session.disqualified_cars and b.car_id not in session.disqualified_cars
         )
         incidents = generate_incidents_v373(
             lap=lap, seed=race_config.seed, cars=tuple(contexts),
