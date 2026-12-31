@@ -2263,3 +2263,8 @@ V198 confirme 48 candidats, 35 comparaisons point par point (23 accords, 12 dés
 ## Continuité V329 — contrat V272 contrôlé à la frontière V118 — 31 décembre 2026
 
 La PR #188 ajoute des contrôles défensifs au readiness V118 autour des références V272 : ordre exact des 18 GP, nombre de tours entier dans 3..200, distance et longueur finies et positives (les booléens sont refusés), URL de provenance HTTPS. Les données V272 elles-mêmes ne sont pas modifiées. Tests négatifs ajoutés pour ordre inversé et valeurs invalides. Branche `feature/v329-v118-race-distance-contract-guard`, empilée sur la tête V324 `d7f42601b4e947da22515868fde75446ba4f7bce`. Commits code `e22a0fab78b302c7cad503a7462107af13fd4b35`, tests `5137fbf59f14179f2e9760b91b20c305cb25416b`. PR #188 ouverte en brouillon ; CI pas encore disponible au dernier contrôle, aucun test local revendiqué. Ne pas fusionner avant validation CI et réconciliation de la pile. Aucune règle sportive ni donnée historique modifiée ; Q1/Q2 uniquement, aucun Q3.
+
+
+### Complément CI V329 — 31 décembre 2026, 02h08
+
+GitHub Actions a créé les runs push V86 #52875887189 et V295/V296 #52875886930 sur le commit de code V329 `5137fbf59f14179f2e9760b91b20c305cb25416b`. Les deux étaient encore en cours au dernier contrôle ; les jobs PR V295/V296 #52875930738 et V294 #52875930739 étaient en file d'attente. Ne pas annoncer la validation tant que les conclusions et l'étape pytest V118 du V86 ne sont pas vertes.
