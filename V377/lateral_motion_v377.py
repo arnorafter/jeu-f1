@@ -86,7 +86,7 @@ def evolve_lateral_motion_v377(
             raise ValueError("V377 target timeline must start no later than motion")
 
         samples = []
-        current_offset = targets[0].lateral_offset_m
+        current_offset = _target_at_v377(targets, run.frames[0].timestamp_s)
         previous_time = run.frames[0].timestamp_s
         for index, frame in enumerate(run.frames):
             if index:
