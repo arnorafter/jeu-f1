@@ -2342,3 +2342,15 @@ GitHub Actions a créé les runs push V86 #52875887189 et V295/V296 #52875886930
 - PR #234 : https://github.com/arnorafter/jeu-f1/pull/234, brouillon ouvert, base feature/v384-overtake-scenario-library, HEAD e3466a08a413e77f281926927c3b84ca0cfe0a1c. Ne pas fusionner sans autorisation explicite.
 - Limite critique inchangée : V380 reste un contrôleur latéral 1D et V383 une approximation par enveloppes circulaires. Ces tests synthétiques ne démontrent pas la position latérale réelle, l'occupation des espaces en virage, la forme/rotation des voitures ni les limites de piste. Ne pas commencer les incidents/pénalités/Safety Car tant que ce verrou de position latérale n'est pas résolu et validé.
 - Aucun seuil sportif, coefficient, dimension, règle FIA, paramètre gelé ou résultat antérieur n'a été modifié. Aucun pourcentage global ajouté. Aucun merge, déploiement, paiement ou activation de facturation.
+
+
+## V386.1 — correction du graining cumulatif (31 décembre 2026)
+
+- Branche `feature/v386-integrated-overtake-tyre-engines`, PR #235 ouverte en brouillon, non fusionnée.
+- V386 raccorde les scénarios physiques V385 au contrôle de duel V55 (moteurs V52/V54 d'origine) et à l'état pneu V44 depuis l'archive V57, sans réécrire les modules historiques.
+- Correction V386.1 : la perte de graining reste incluse dans `elapsed_s` à chaque tour suivant le tour de l'événement ; `last_lap_s` n'est augmenté que sur le tour où elle apparaît. Les tours antérieurs restent inchangés.
+- Test ajouté sur trois tours pour vérifier la propagation cumulative et l'absence de répétition sur le temps au tour ultérieur.
+- Commit moteur `ec2845153c6791e3b552eab397a54745ea3ce092`, test `a1df6f64b981341e08428dca0bd91394239f719d`, documentation `5c5071e6fbb25fbdbc64349b72c2aa75ded2cbee`, rapport append-only `9394109fe56f5b21c99e0fffa82c291ae78ecfc9`.
+- GitHub Actions push run [53052086820](https://github.com/arnorafter/jeu-f1/actions/runs/53052086820) : success ; 6 tests V386, tests de régression V385 et compilation V377/V380–V386 réussis. Vérifier séparément le run PR du commit final.
+- Limite : V386 reste un pont de recherche non intégré à V103/V261/V318/V319. Les fenêtres et gains de dépassement restent fournis de l'extérieur. La validation des positions latérales physiques réelles en virage reste le verrou prioritaire ; ne pas passer aux incidents/pénalités/Safety Car tant que ce verrou n'est pas résolu.
+- Aucun coefficient ou règlement sportif modifié, aucun déploiement, aucune dépense ni activation de facturation.
