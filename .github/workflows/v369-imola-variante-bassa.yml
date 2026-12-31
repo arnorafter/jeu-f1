@@ -1,0 +1,36 @@
+name: V369 Imola Variante Bassa classification
+on:
+  pull_request:
+    paths: ["V369/**", "V367/**", ".github/workflows/v369-imola-variante-bassa.yml"]
+  push:
+    paths: ["V369/**", "V367/**", ".github/workflows/v369-imola-variante-bassa.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  classify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run V369 fixture tests
+        env:
+          PYTHONPATH: V369
+        run: python -m unittest discover -s V369 -p 'test_*.py' -v
+      - name: Extract current OSM relation
+        env:
+          PYTHONPATH: V367
+        run: python V367/imola_relation_extract_v367.py --output /tmp/imola_relation_audit_v367.json
+      - name: Classify detached Variante Bassa component
+        env:
+          PYTHONPATH: V369
+        run: python V369/imola_variante_bassa_classification_v369.py --input /tmp/imola_relation_audit_v367.json --output V369/imola_variante_bassa_v369.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v369-imola-variante-bassa-audit
+          path: V369/imola_variante_bassa_v369.json
+          if-no-files-found: error
+          retention-days: 30
