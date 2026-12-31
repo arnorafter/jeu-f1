@@ -8,6 +8,7 @@ on:
       - "V161/**"
       - "V158/**"
       - "V157/**"
+      - "V375/**"
       - "V86/**"
       - "F1_Race_Physics_V57_research_package.zip"
       - ".github/workflows/v167-v86-time-step.yml"
@@ -19,6 +20,7 @@ on:
       - "V161/**"
       - "V158/**"
       - "V157/**"
+      - "V375/**"
       - "V86/**"
       - "F1_Race_Physics_V57_research_package.zip"
       - ".github/workflows/v167-v86-time-step.yml"
@@ -51,5 +53,5 @@ jobs:
       - run: python -m pip install pytest
       - name: Test V167 time-step runtime
         env:
-          PYTHONPATH: runtime:V86:V161:V165:V158:V157:V92:V166:V167
+          PYTHONPATH: V375:runtime:V86:V161:V165:V158:V157:V92:V166:V167
         run: python -m pytest -q V167/test_f1_v86_time_step_runtime_v167.py
