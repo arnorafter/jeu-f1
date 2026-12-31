@@ -6072,3 +6072,11 @@ Confronter les profils synthétiques à des observations météo historiques de 
 - V352 conserve la provenance, la méthode, les incertitudes et le tirage reproductible par seed. La calibration est explicitement une approximation quotidienne vers session de course ; elle ne prétend pas mesurer la pluie à l'heure exacte du GP.
 - Premier contrôle après promotion : V292 **8/8 tests verts**, mais V352 a détecté une incohérence de nom de métadonnée (1 échec / 5 tests). Le garde-fou a été corrigé ; nouvelle CI PR [52962224413](https://github.com/arnorafter/jeu-f1/actions/runs/52962224413) en attente au moment de ce relevé. Ne pas annoncer la chaîne entièrement verte avant sa fin.
 - Rapport V352 : [calibration allemande](EXECUTIONS/V352-CALIBRATION-ALLEMANDE-2026-12-31.md). Aucun coefficient V46, fenêtre V255, règle de pneus, chrono, usure ou moteur course modifié.
+
+
+## Validation après application dans le moteur météo — V352/V292 — 31 décembre 2026
+
+- Régression météo [52962224413](https://github.com/arnorafter/jeu-f1/actions/runs/52962224413) verte : V292 **8/8 tests**, V352 **5/5 tests** (13 tests cumulés).
+- Régression intégration saison [52962224459](https://github.com/arnorafter/jeu-f1/actions/runs/52962224459) verte : **162 tests et 65 sous-tests réussis**, incluant V295/V296/V298 et les audits de pluie V300/V301.
+- Les deux probabilités calibrées sont donc reprises par le générateur V292 utilisé par les adapters de course/saison qui importent V292. Les deux probabilités sont déterministes par seed.
+- Régression complète V86 [52962224471](https://github.com/arnorafter/jeu-f1/actions/runs/52962224471) encore en cours ; ne pas annoncer sa validation avant la fin.
