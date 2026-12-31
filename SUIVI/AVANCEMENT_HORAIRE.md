@@ -6317,3 +6317,14 @@ La prochaine priorité fonctionnelle retenue est la chaîne incidents / Safety C
 - Correctif de requête V367 conservant version/timestamp via out meta ; la PR #214 repart de main après fusion V366. CI de cette nouvelle tête à vérifier.
 - Aucun changement V361/V365/V115, règles, chronos, largeurs, coefficients ou physique. Avancement global maintenu à 87 % jusqu'à validation géométrique formelle.
 - Aucune dépense ni facturation.
+
+
+## Relevé horaire — 31 décembre 2026 — V368 comparaison croisée OSM/V361
+
+- V368 ajoute un contrôle formel de la boucle OSM dirigée depuis le nœud start : suivi des 32 ways oneway=yes, vérification de la fermeture et de l'utilisation de chaque way, calcul des longueurs UTM 32N et rapprochement avec V361/FIA.
+- Analyse préparatoire de l'artefact V367 : OSM 4 913,461 m ; V361 4 907,09 m ; référence FIA 4 909 m. Écarts respectifs +0,091 % et −0,039 %.
+- Le segment OSM maximal est 402,663 m entre les nœuds 58725903 et 2077556183 ; les extrémités V361 correspondantes sont à 3,21 m et 0,57 m des nœuds OSM. Les changements de cap aux raccords sont 0,594° et 4,816°.
+- Localisation : liaison après Acque Minerali vers Gresini / l'approche de Variante Alta, et non le Tamburello. Interprétation prudente : forte corroboration d'une longue portion droite ou faiblement courbe ; aucune preuve de la courbure au milieu du segment.
+- Décision inchangée : conserver V361, aucune interpolation ni déplacement de point. V368 ajoute tests, workflow live et artefact de comparaison.
+- CI V367/V368 de la tête mise à jour à vérifier avant fusion. Avancement global maintenu à 87 %.
+- Aucune règle sportive, coefficient, chrono, largeur, physique ou donnée V115 modifiée. Aucune dépense.
