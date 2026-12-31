@@ -22,7 +22,7 @@ OVERPASS_ENDPOINTS = (
 )
 
 def fetch_relation_full(relation_id: int = RELATION_ID, timeout: int = 90) -> dict[str, Any]:
-    query = f"[out:json][timeout:60];relation({relation_id});out body;>;out body;"
+    query = f"[out:json][timeout:60];relation({relation_id});out meta;>;out body;"
     payload = urllib.parse.urlencode({"data": query}).encode()
     errors = []
     for endpoint in OVERPASS_ENDPOINTS:
