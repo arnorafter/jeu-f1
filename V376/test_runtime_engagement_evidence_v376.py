@@ -2,7 +2,9 @@ import unittest
 
 from f1_intralap_window_detector_v92 import TelemetrySampleV92
 from simple_inside_outside_v374 import TurnDirectionV374
-from runtime_engagement_evidence_v376 import (\n    derive_pre_apex_engagement_v376, classify_runtime_engagement_v376,\n)
+from runtime_engagement_evidence_v376 import (
+    derive_pre_apex_engagement_v376, classify_runtime_engagement_v376,
+)
 
 
 def pair_samples(attacker_offset=2.0, defender_offset=-2.0,
