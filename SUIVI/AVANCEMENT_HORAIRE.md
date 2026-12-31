@@ -6161,3 +6161,18 @@ La prochaine priorité fonctionnelle retenue est la chaîne incidents / Safety C
 - Livrable attendu : validation CI de V356 et PR #201.
 - Non travaillé : aucun modèle de vitesse SC, aucune compression spatiale, aucune règle de rattrapage ou relance, aucun producteur d'incidents. Ces comportements restent bloqués par l'absence de données et de paramètres approuvés.
 - Rapport : [V356 — audit spatial Safety Car](EXECUTIONS/V356-AUDIT-SPATIAL-SAFETY-CAR-2026-12-31.md).
+
+
+## Synchronisation V356 — 31 décembre 2026, 13h56 UTC
+
+- PR #201 V356 fusionnée dans `main` : merge commit `2aea7a729f71b262fd3a0be5db503a6663654e24`.
+- Les quatre workflows du commit final `53e32acbbeae1429118aa4b9cb94c5465687af45` sont verts : audit spatial V356, chronométrie gelée V318, physique pluie V294 et intégration saison V295/V296.
+- Le premier test V356 avait échoué uniquement parce qu'il importait le moteur V91 complet sans restaurer ses modules historiques. Le test a été corrigé pour auditer les champs documentés du dataclass V91 sans dépendance d'exécution ; la CI finale confirme le succès.
+- Inspection complémentaire des sources : V141 contient 12 lignes centrales TUMFTM en coordonnées métriques ; V115 contient 18 profils simplifiés de longueur et de catégories ; V162 peut dériver des enveloppes de vitesse modélisées à partir de V141, mais seulement avec des hypothèses explicites (accélération latérale et vitesse maximale). V160/V161 attendent un solveur et des paramètres dynamiques fournis ; V91 n'a toujours pas de positions spatiales de course.
+- Aucune géométrie, vitesse SC, accélération, friction ou règle de course n'est créée ou validée par cette inspection. Les profils V162 restent modélisés, non empiriques.
+- Aucun changement des paramètres sportifs, coefficients, chronos, résultats, pneus ou règles ; aucune VSC. Aucune dépense ni facturation.
+
+### Travail lancé dans cette exécution
+- Bloc Safety Car / données piste : fusion V356 après validation CI ; audit documentaire des sources V141/V115/V160/V161/V162 et de leurs limites.
+- Suite : vérifier la couverture et l'intégrité des 12 géométries V141, sans les confondre avec les 18 profils simplifiés V115 ni les traiter comme télémétrie SC.
+- Non travaillé : aucun modèle physique Safety Car, aucune compression, aucune politique d'incident, aucune procédure de relance ou coefficient non validé.
