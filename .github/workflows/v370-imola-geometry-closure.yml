@@ -1,0 +1,51 @@
+name: V370 Imola geometry closure
+on:
+  pull_request:
+    paths: ["V367/**", "V368/**", "V369/**", "V370/**", ".github/workflows/v370-imola-geometry-closure.yml"]
+  push:
+    paths: ["V367/**", "V368/**", "V369/**", "V370/**", ".github/workflows/v370-imola-geometry-closure.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  imola-closure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install projection dependency
+        run: python -m pip install pyproj
+      - name: Run V367-V370 regression tests
+        env:
+          PYTHONPATH: V367:V368:V369:V370
+        run: |
+          python -m unittest discover -s V367 -p 'test_*.py' -v
+          python -m unittest discover -s V368 -p 'test_*.py' -v
+          python -m unittest discover -s V369 -p 'test_*.py' -v
+          python -m unittest discover -s V370 -p 'test_*.py' -v
+      - name: Extract current OSM relation
+        env:
+          PYTHONPATH: V367
+        run: python V367/imola_relation_extract_v367.py --output /tmp/imola_relation_audit_v367.json
+      - name: Rebuild cross-source geometry comparison
+        env:
+          PYTHONPATH: V367:V368
+        run: python V368/imola_cross_source_geometry_v368.py --osm-audit /tmp/imola_relation_audit_v367.json --output /tmp/imola_cross_source_audit_v368.json
+      - name: Classify detached Variante Bassa component
+        env:
+          PYTHONPATH: V369
+        run: python V369/imola_variante_bassa_classification_v369.py --input /tmp/imola_relation_audit_v367.json --output /tmp/imola_variante_bassa_v369.json
+      - name: Close Imola geometry evidence
+        env:
+          PYTHONPATH: V370
+        run: |
+          python V370/imola_geometry_closure_v370.py --cross-source /tmp/imola_cross_source_audit_v368.json --variante-bassa /tmp/imola_variante_bassa_v369.json --output V370/imola_geometry_closure_v370.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v370-imola-geometry-closure
+          path: V370/imola_geometry_closure_v370.json
+          if-no-files-found: error
+          retention-days: 30
