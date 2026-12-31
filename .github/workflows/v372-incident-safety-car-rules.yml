@@ -1,0 +1,32 @@
+name: V372 approved incident and Safety Car rules
+on:
+  pull_request:
+    paths:
+      - "V372/**"
+      - ".github/workflows/v372-incident-safety-car-rules.yml"
+  push:
+    paths:
+      - "V372/**"
+      - ".github/workflows/v372-incident-safety-car-rules.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  incident-safety-car-rules:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run existing V354 readiness tests
+        env:
+          PYTHONPATH: V354
+        run: python -m unittest discover -s V354 -p 'test_*.py' -v
+      - name: Compile V372 modules
+        run: python -m compileall -q V372
+      - name: Run V372 incident, Safety Car and stewarding tests
+        env:
+          PYTHONPATH: V372
+        run: python -m unittest discover -s V372 -p 'test_*.py' -v
