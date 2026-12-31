@@ -126,6 +126,11 @@ def run_integrated_overtake_v386(
     lap_input and seed.
     """
     engines = load_validated_engines_v386()
+    car_ids = [str(car.car_id) for car in cars]
+    if len(car_ids) != 18 or len(set(car_ids)) != 18:
+        raise ValueError("V386 requires exactly 18 cars with unique identifiers")
+    if set(tyre_inputs_by_car) != set(car_ids):
+        raise ValueError("V386 requires one V44 tyre input for each of the 18 cars")
     physical = run_overtake_scenario_v385(
         source_run, scenario_id=scenario_id,
         attacker_id=attacker_id, defender_id=defender_id,
