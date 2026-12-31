@@ -14,6 +14,8 @@ from incident_policy_v373 import (
     decide_race_control_v373,
     generate_incidents_v373,
     time_penalty_due_at_pit_v373,
+    SAFETY_CAR_GAP_RETENTION_V373,
+    safety_car_compression_adjustment_v373,
 )
 
 
@@ -122,6 +124,19 @@ class V373ThresholdTests(unittest.TestCase):
 
 
 class V373RaceControlTests(unittest.TestCase):
+    def test_safety_car_compresses_gaps_without_creating_an_overtake(self):
+        self.assertAlmostEqual(SAFETY_CAR_GAP_RETENTION_V373, 0.35)
+        reduction = safety_car_compression_adjustment_v373(
+            gap_before_s=10.0, current_crossing_gap_s=12.0,
+            car_lap_time_s=95.0, leader_lap_time_s=90.0,
+        )
+        self.assertAlmostEqual(reduction, 8.5)
+        capped = safety_car_compression_adjustment_v373(
+            gap_before_s=0.1, current_crossing_gap_s=2.0,
+            car_lap_time_s=91.0, leader_lap_time_s=90.0,
+        )
+        self.assertAlmostEqual(capped, 1.0)
+
     def test_safety_car_releases_after_incident_clearance_lap(self):
         from incident_policy_v373 import IncidentEventV373
         event = IncidentEventV373(
