@@ -56,9 +56,10 @@ class V386LegacyArchiveTests(unittest.TestCase):
 
     def test_full_physical_duel_v52_v54_and_v44_composition(self):
         v51, v52 = self.engines["V51"], self.engines["V52"]
+        teams = ("Ferrari", "McLaren", "Mercedes", "Benetton", "Williams", "Red Bull")
         profiles = [
             v51.DriverProfileV51(
-                driver=f"Driver {i}", team=f"Team {i}",
+                driver=f"Driver {i}", team=teams[i // 3],
                 setup=75, overtaking=75, defense=75, qualifying=75,
                 risk=75, tyre_management=75, fast_corner=75, slow_corner=75,
                 tactics=75, pressure=75, dry=75, wet=75,
