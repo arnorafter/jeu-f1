@@ -14,7 +14,6 @@ from V341.audit_full_season_artifact_v341 import (
 
 def audit_championship_identity_v342(payload: dict[str, Any]) -> dict[str, Any]:
     """Require championship tables to contain each race identity exactly once."""
-    baseline = audit_full_season_artifact_v341(payload)
     race_drivers = {
         row["driver"]
         for round_data in payload["rounds"]
@@ -39,6 +38,7 @@ def audit_championship_identity_v342(payload: dict[str, Any]) -> dict[str, Any]:
     if set(team_names) != race_teams:
         raise SeasonArtifactAuditErrorV341("Team championship identities must exactly match race classifications")
 
+    baseline = audit_full_season_artifact_v341(payload)
     return {**baseline, "championship_identity_check": "passed"}
 
 
