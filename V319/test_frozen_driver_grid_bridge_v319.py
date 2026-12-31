@@ -19,12 +19,13 @@ class TestFrozenDriverGridBridgeV319(unittest.TestCase):
         cars,report=apply_frozen_driver_chronometry_to_grid_v319(self.cars,OFFICIAL_GPS[0])
         self.assertEqual(len(cars),18)
         self.assertEqual(report["calibration_version"],"V318")
-        self.assertTrue(report["applied_once_to_base_lap_time"])
-        self.assertTrue(report["affinity_included"])
+        self.assertTrue(report["chronometry_applied_once_to_base_lap_time"])
+        self.assertTrue(report["affinity_applied_once_by_v91_three_equal_lap_thirds"])
         for c in cars:
             d=c.profile.driver
-            expected=90.0+calculate_driver_gp_delta_v318(d,OFFICIAL_GPS[0])["total_driver_delta_s_per_lap"]
-            self.assertAlmostEqual(c.base_lap_time_s,expected,places=12)
+            calc=calculate_driver_gp_delta_v318(d,OFFICIAL_GPS[0])
+            self.assertAlmostEqual(c.base_lap_time_s,90.0+calc["chrono_delta_s_per_lap"],places=12)
+            self.assertAlmostEqual(c.circuit_affinity_delta_s_per_lap,calc["affinity_delta_s_per_lap"],places=12)
     def test_rejects_incomplete_grid(self):
         with self.assertRaises(ValueError):
             apply_frozen_driver_chronometry_to_grid_v319(self.cars[:17],OFFICIAL_GPS[0])
