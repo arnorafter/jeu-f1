@@ -320,7 +320,8 @@ def adjudicate_collision_v372(
         driver_a_penalty=penalty_for_severity_v372(driver_a.penalty_severity) if a_fault else None,
         driver_b_penalty=penalty_for_severity_v372(driver_b.penalty_severity) if b_fault else None,
         retirement_aggravation_review_required=(
-            driver_a.caused_opponent_retirement or driver_b.caused_opponent_retirement
+            (a_fault and driver_a.caused_opponent_retirement)
+            or (b_fault and driver_b.caused_opponent_retirement)
         ),
         appeal_allowed=False,
     )
@@ -340,6 +341,10 @@ def off_track_overtake_penalty_due_v372(state: OffTrackOvertakeStateV372, *, cur
     if state.position_returned_lap is not None:
         if isinstance(state.position_returned_lap, bool) or not isinstance(state.position_returned_lap, int):
             raise ValueError("position_returned_lap must be an integer or None")
+        if state.position_returned_lap < state.decision_notified_lap:
+            raise ValueError("position_returned_lap cannot precede the decision")
+        if state.position_returned_lap > current_lap:
+            raise ValueError("position_returned_lap cannot be in the future")
         if state.position_returned_lap <= state.decision_notified_lap + 2:
             return False
     return current_lap > state.decision_notified_lap + 2
