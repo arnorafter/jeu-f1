@@ -1,0 +1,32 @@
+name: V383 Simple Envelope Overtake Audit
+
+on:
+  push:
+    paths:
+      - "V383/**"
+      - "V377/**"
+      - "V380/**"
+      - "V381/**"
+      - "V382/**"
+      - ".github/workflows/v383-simple-envelope-overtake-audit.yml"
+  pull_request:
+    paths:
+      - "V383/**"
+      - "V377/**"
+      - "V380/**"
+      - "V381/**"
+      - "V382/**"
+      - ".github/workflows/v383-simple-envelope-overtake-audit.yml"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run V383 unit tests
+        run: python -m unittest V383.test_simple_envelope_overtake_audit_v383 -v
+      - name: Compile V383
+        run: python -m compileall -q V383
