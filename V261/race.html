@@ -44,7 +44,7 @@ button,input,select{font:inherit;color:inherit}button,.file{border:1px solid var
    <p class="hint" id="raceControlReason">Aucune neutralisation active.</p>
    <div class="race-control-columns">
     <div><strong>Incidents enregistrés</strong><div class="race-control-list" id="incidentHistory"><div class="quiet">Aucun incident.</div></div></div>
-    <div><strong>Pénalités et avertissements</strong><div class="race-control-list" id="penaltyRows"><div class="quiet">Aucune pénalité.</div></div></div>
+    <div><strong>Pénalités et avertissements en cours</strong><div class="race-control-list" id="penaltyRows"><div class="quiet">Aucune pénalité.</div></div><strong style="display:block;margin-top:12px">Historique des sanctions</strong><div class="race-control-list" id="penaltyHistory"><div class="quiet">Aucune sanction enregistrée.</div></div></div>
    </div>
   </div>
  </section>
@@ -177,6 +177,8 @@ async function refresh(){
   const penalties=p.penalties||[];
   $("raceControlPenaltyCount").textContent=penalties.length;
   $("penaltyRows").innerHTML=penalties.length?penalties.map(e=>'<div class="race-control-item"><strong>'+safe(e.driver)+'</strong><span>'+safe(e.warnings)+' avertissement(s) · '+safe(e.pending_time_penalty_s)+' s en attente</span><br><small>'+(e.drive_through_pending?'Drive-through à purger · ':'')+(e.stop_go_pending?'Stop & Go à purger · ':'')+(e.green_laps_remaining?safe(e.green_laps_remaining)+' tour(s) vert(s) restant(s)':'')+(e.disqualified?' · DISQUALIFIÉ':'')+'</small></div>').join(""):'<div class="quiet">Aucune pénalité.</div>';
+  const penaltyHistory=p.penalty_history||[];
+  $("penaltyHistory").innerHTML=penaltyHistory.length?penaltyHistory.slice().reverse().map(e=>'<div class="race-control-item"><strong>Tour '+safe(e.lap)+' · '+safe(e.driver)+' · '+safe(e.action)+'</strong><span>'+safe(e.kind)+(e.seconds!==null&&e.seconds!==undefined?' · '+safe(e.seconds)+' s':'')+'</span><br><small>'+safe(e.reason)+'</small></div>').join(""):'<div class="quiet">Aucune sanction enregistrée.</div>';
   if(p.next_flash&&p.next_flash.event_id!==lastFlash){
    lastFlash=p.next_flash.event_id;
    const kind=String(p.next_flash.kind||"EVENT").toLowerCase();
