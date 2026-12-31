@@ -1,0 +1,17 @@
+name: V361 geometry expansion audit
+on:
+  pull_request:
+    paths: ["V361/**", ".github/workflows/v361-geometry-expansion.yml"]
+  push:
+    paths: ["V361/**", ".github/workflows/v361-geometry-expansion.yml"]
+  workflow_dispatch:
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run V361 source geometry audit tests
+        run: python -m unittest discover -s V361 -v
