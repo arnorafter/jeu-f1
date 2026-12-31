@@ -22,7 +22,8 @@ class TestFrozenDriverChronometryV318(unittest.TestCase):
         r=calculate_driver_gp_delta_v318("Lewis Hamilton","Monza")
         self.assertEqual(len(r["trait_contributions_s_per_lap"]),6)
         self.assertFalse(r["reflexes_used_in_chronometry"])
-        self.assertAlmostEqual(r["total_driver_delta_s_per_lap"],r["chrono_delta_s_per_lap"]+r["affinity_delta_s_per_lap"])\n        self.assertAlmostEqual(r["affinity_delta_s_per_lap"], -0.15 * r["affinity_code"], places=12)
+        self.assertAlmostEqual(r["total_driver_delta_s_per_lap"],r["chrono_delta_s_per_lap"]+r["affinity_delta_s_per_lap"])
+        self.assertAlmostEqual(r["affinity_delta_s_per_lap"], -0.15 * r["affinity_code"], places=12)
     def test_matrix_has_324_rows(self):
         r=build_frozen_18x18_matrix_v318()
         self.assertEqual(r["driver_gp_row_count"],324)
