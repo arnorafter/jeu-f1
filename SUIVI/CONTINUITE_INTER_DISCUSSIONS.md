@@ -2292,3 +2292,13 @@ GitHub Actions a créé les runs push V86 #52875887189 et V295/V296 #52875886930
 - Prochaine action : vérifier le run 52978404202 et les tests V118/V359, corriger seulement une régression démontrée, puis examiner PR #205 avant fusion.
 - Aucun profil, coefficient, association V316, résultat V318, chrono, règle sportive, calendrier ou historique modifié. Aucun déploiement manuel, achat, paiement ou activation de facturation.
 - Rapport d'exécution : [V359](EXECUTIONS/V359-2026-12-31.md).
+
+
+## Continuité — 31 décembre 2026, 16h05 Europe/Paris — V363/V364
+- Référence main avant V364 : V363 fusionnée, commit `b5dbbb21a5fa7a643ffb8d7c58219402b7dd3156`. La PR #209 est fermée et fusionnée ; les cinq contrôles de la tête PR V363 sont tous terminés success. Les contrôles post-fusion étaient encore en cours lors du relevé initial.
+- V363 confirme que les cinq tracés TUMFTM sont densément échantillonnés ; Imola reste un cas de revue (84 points, segment maximal 427,28 m).
+- V364 apporte une comparaison avec la référence FIA 2025 : longueur source projetée 4 907,09 m contre 4 909 m (−1,91 m / −0,039 %). Cela valide seulement la cohérence de longueur globale dans la tolérance de 0,1 %, pas la précision locale.
+- Rectification méthodologique append-only : le P95 Imola selon nearest-rank est 241,52 m ; 213,71 m dans la première note V363 résultait d'un index percentile arrondi vers le bas. Ne pas effacer l'ancienne note ; citer cette correction V364.
+- Branche active V364 : `feature/v364-imola-length-reference-audit`. Code, six tests, rapport, workflow CI et suivi horaire ajoutés. Validation de la PR à faire sur les nouveaux contrôles avant fusion.
+- Prochaine priorité : obtenir et qualifier une source Imola plus dense ou des données géométriques fiables permettant un resampling traçable ; ne pas inventer de points, de largeur ni remplacer V361 avant validation indépendante. Si aucune source exploitable n'est trouvée, conserver le statut REVIEW_REQUIRED.
+- Aucun changement des règles sportives, de V115, des chronos, des coefficients, de la physique, des pneus ou du Safety Car. Avancement global maintenu à 87 %. Aucun paiement, facturation ou moyen de paiement.
