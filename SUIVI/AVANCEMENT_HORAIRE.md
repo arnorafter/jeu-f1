@@ -6132,3 +6132,17 @@ La prochaine priorité fonctionnelle retenue est la chaîne incidents / Safety C
 - Logs Render : démarrage `python V111/f1_web_service_v111.py`, message `F1 Manager V111 listening on 0.0.0.0:10000`, message `Your service is live`, réponses répétées aux checks `GET /api/health` et chargement de `/index.html`. Service non suspendu, plan Free.
 - Conclusion : déploiement et contrôles de santé Render confirmés par les événements et logs du fournisseur. URL : https://jeu-f1-manager-j9um.onrender.com
 - Le prochain travail fonctionnel reste l'intégration physique SC. L'audit des contrats confirme que V126/V127 exigent une source d'incidents et une politique SC fournies par appelant ; V98 est post-simulation ; V102 pilote un drapeau SC lap-by-lap mais ne réalise ni compression physique du peloton ni relance physique. Aucun comportement de jeu n'est donc activé sans validation des règles manquantes.
+
+
+## V355 — projection contrôlée de la file Safety Car — 31 décembre 2026, 12h48 UTC
+
+- Livraison additive : `V355/safety_car_queue_projection_v355.py`. Elle reçoit un snapshot V91 complet à 18 voitures, valide le tour et les identifiants, transmet progression fractionnaire et temps écoulé au contrôleur V87 et restitue l'ordre de file logique.
+- Six tests unitaires V355 réussis dans GitHub Actions (6/6). Deux exécutions du workflow dédié ont terminé avec succès ; le test chronométrie gelée lancé en parallèle est également vert.
+- Limite volontaire : il s'agit d'une projection d'ordre de contrôle, pas d'une simulation physique. Aucune distance spatiale, vitesse Safety Car, compression, mouvement de rattrapage ou relance physique n'est calculé.
+- PR #200 ouverte : https://github.com/arnorafter/jeu-f1/pull/200. Fusion après validation de l'ensemble des contrôles.
+- Aucun coefficient, chronométrage, règlement, score, comportement de pneu ou résultat historique modifié ; aucune VSC.
+
+### Travail lancé dans cette exécution
+- Bloc Safety Car : adaptation contrôlée des 18 lignes V91 vers V87 ; validation des entrées et ordre stable ; tests et workflow dédiés.
+- Livrable attendu : PR #200 avec projection et garde-fous vérifiables.
+- Non travaillé : modèle de vitesse SC, compression spatiale, règles de relance et politique d'incidents, toujours bloqués par les paramètres non validés de V354.
