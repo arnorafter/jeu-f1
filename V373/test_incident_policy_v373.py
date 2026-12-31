@@ -40,7 +40,7 @@ class V373ThresholdTests(unittest.TestCase):
         self.assertEqual(values.collision_clearance_laps, 3)
 
     def test_seeded_incident_generation_is_repeatable(self):
-        inputs = contexts()
+        inputs = contexts(8)
         first = generate_incidents_v373(lap=8, seed=2027, cars=inputs)
         second = generate_incidents_v373(lap=8, seed=2027, cars=inputs)
         self.assertEqual(first, second)
@@ -63,7 +63,7 @@ class V373ThresholdTests(unittest.TestCase):
             driver_error_rate=1.0, off_track_rate=0.0, spin_rate=0.0,
             mechanical_failure_rate=0.0,
         )
-        events = generate_incidents_v373(lap=1, seed=1, cars=contexts(), thresholds=t)
+        events = generate_incidents_v373(lap=1, seed=1, cars=contexts(2), thresholds=t)
         self.assertEqual(len(events), 18)
         self.assertTrue(all(x.kind is IncidentKindV373.DRIVER_ERROR for x in events))
         self.assertTrue(all(x.penalty_by_car and next(iter(x.penalty_by_car.values())) is PenaltyKindV373.WARNING for x in events))
@@ -74,7 +74,7 @@ class V373ThresholdTests(unittest.TestCase):
             driver_error_rate=0.0, off_track_rate=0.0, spin_rate=1.0,
             mechanical_failure_rate=0.0, spin_retirement_probability=0.0,
         )
-        events = generate_incidents_v373(lap=2, seed=4, cars=contexts(), thresholds=t)
+        events = generate_incidents_v373(lap=2, seed=4, cars=contexts(2), thresholds=t)
         self.assertTrue(all(x.kind is IncidentKindV373.SPIN for x in events))
         self.assertTrue(all(x.flag is RaceFlagV373.SAFETY_CAR for x in events))
         self.assertTrue(all(x.safety_car_clearance_laps == 2 for x in events))
@@ -85,11 +85,11 @@ class V373ThresholdTests(unittest.TestCase):
             mechanical_failure_rate=0.0, close_battle_collision_rate=1.0,
         )
         no_close = generate_incidents_v373(
-            lap=3, seed=4, cars=contexts(),
+            lap=3, seed=4, cars=contexts(3),
             adjacent_gaps_s=(("CAR-01", "CAR-02", 0.651),), thresholds=t,
         )
         close = generate_incidents_v373(
-            lap=3, seed=4, cars=contexts(),
+            lap=3, seed=4, cars=contexts(3),
             adjacent_gaps_s=(("CAR-01", "CAR-02", 0.65),), thresholds=t,
         )
         self.assertEqual(no_close, ())
