@@ -5945,3 +5945,19 @@ Aucun résultat vert/rouge n'est encore revendiqué pour ces exécutions. La val
 
 - Le workflow météo V348 a été créé : run [52958560845](https://github.com/arnorafter/jeu-f1/actions/runs/52958560845), état observé : en cours à l'étape d'installation des dépendances. Les étapes V343/V344/V346/V347/V348/V342 ne sont pas encore toutes terminées ; aucun succès V348 n'est revendiqué.
 - Comparaison de branche actualisée après les livraisons : **121 commits en avance sur main, 0 en retard**. PR #194 reste ouverte et non fusionnée.
+
+
+## Complément de validation — 31 décembre 2026 — V348
+
+- Workflow [52958560845](https://github.com/arnorafter/jeu-f1/actions/runs/52958560845) terminé avec succès.
+- Détail : V343 6/6, V344 15/15, V346 6/6, V347 5/5, V348 5/5, V342 3/3 — **40 tests réussis**.
+- V348 utilise bien les nombres de tours officiels V272 pour les 18 GP et les quatre profils météo, et son résultat est accepté par l'audit V347.
+- La matrice passe donc de 12 tours uniformes de test à des distances de course propres à chaque GP. Les coefficients météo et les fenêtres pneus ne changent pas.
+
+## Relevé de continuation — 31 décembre 2026 — V349 sensibilité drainage
+
+- V349 étudie l'effet de trois valeurs de drainage de test (0,25 / 0,50 / 0,75) sur les classements exploratoires V46, sur les distances officielles V272.
+- 144 comparaisons sont construites : 18 GP × quatre profils × deux niveaux comparés à la référence 0,50.
+- Mesures : variation de l'eau effective, tours où le meilleur composé change, tours où l'ordre complet des cinq composés change. Le code contrôle aussi que l'état d'eau retenue par tour reste identique entre niveaux de drainage.
+- Ces valeurs sont des hypothèses de sensibilité, pas des mesures de circuits ou coefficients validés. Aucun paramètre de production, fenêtre V255, règle pneu, chronométrie ou usure n'est modifié.
+- V349 : module, cinq tests, README et étape CI ajoutés. Run CI en attente de confirmation ; aucun statut vert n'est revendiqué à ce stade.
