@@ -88,6 +88,7 @@ class _Session:
     red_flag_restart_laps: set[int] = field(default_factory=set)
     red_flag_restart_consumed: set[int] = field(default_factory=set)
     applied_incident_effect_laps: set[int] = field(default_factory=set)
+    finish_extension_used: bool = False
     current_race_control: dict[str, Any] = field(default_factory=dict)
     error: str | None = None
     final_classification: list[dict[str, Any]] = field(default_factory=list)
@@ -480,11 +481,25 @@ def start_live_race_v261(payload: Mapping[str, Any], gp: str, player_driver: str
                     lap + event.safety_car_clearance_laps - 1,
                 )
 
+        previous_safety_car_active = bool(
+            session.current_race_control.get("safety_car_active", False)
+        )
         decision = decide_race_control_v373(
             lap=lap, incidents=incidents,
             safety_car_until_lap=session.safety_car_until_lap,
             red_flag_until_lap=session.red_flag_until_lap,
+            previous_safety_car_active=previous_safety_car_active,
         )
+        if (
+            previous_safety_car_active
+            and not decision.safety_car_active
+            and not decision.red_flag_active
+            and decision.restart_procedure.value == "BEHIND_SAFETY_CAR"
+            and not session.finish_extension_used
+            and session.race_laps - lap < 3
+        ):
+            session.race_laps = lap + 3
+            session.finish_extension_used = True
         previous_flag = session.current_race_control.get("flag", RaceFlagV373.GREEN.value)
         session.current_race_control = {
             "lap": lap, "flag": decision.flag.value,
