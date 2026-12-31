@@ -31,6 +31,14 @@ class V372MechanicalTests(unittest.TestCase):
             MechanicalDisposition.RETIRE_IN_SAFE_LOCATION,
         )
 
+    def test_no_repair_possible_means_retirement_even_if_car_can_reach_pits(self):
+        self.assertEqual(
+            mechanical_failure_disposition_v372(
+                can_reach_pits_safely=True, repair_possible_at_pits=False
+            ),
+            MechanicalDisposition.RETIRE_IN_SAFE_LOCATION,
+        )
+
     def test_repairs_are_allowed_only_at_pits(self):
         self.assertTrue(repair_may_be_attempted_v372(at_pits=True, repair_possible=True))
         self.assertFalse(repair_may_be_attempted_v372(at_pits=False, repair_possible=True))
