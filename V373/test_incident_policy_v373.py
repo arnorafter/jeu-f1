@@ -96,6 +96,22 @@ class V373ThresholdTests(unittest.TestCase):
         self.assertEqual(len(close), 1)
         self.assertEqual(close[0].kind, IncidentKindV373.COLLISION)
         self.assertEqual(set(close[0].car_ids), {"CAR-01", "CAR-02"})
+        self.assertEqual(close[0].responsible_car_ids, ())
+        self.assertEqual(dict(close[0].penalty_by_car), {})
+
+    def test_collision_fault_requires_a_separately_observed_driver_error(self):
+        t = IncidentThresholdsV373(
+            driver_error_rate=1.0, off_track_rate=0.0, spin_rate=0.0,
+            mechanical_failure_rate=0.0, close_battle_collision_rate=1.0,
+        )
+        events = generate_incidents_v373(
+            lap=3, seed=4, cars=contexts(3),
+            adjacent_gaps_s=(("CAR-01", "CAR-02", 0.20),), thresholds=t,
+        )
+        collision = next(event for event in events if event.kind is IncidentKindV373.COLLISION)
+        self.assertEqual(set(collision.responsible_car_ids), {"CAR-01", "CAR-02"})
+        self.assertEqual(collision.penalty_by_car["CAR-01"], PenaltyKindV373.TIME_10_SECONDS)
+        self.assertEqual(collision.penalty_by_car["CAR-02"], PenaltyKindV373.TIME_10_SECONDS)
 
     def test_risk_context_is_bounded_and_validation_rejects_bad_inputs(self):
         bad = CarIncidentContextV373(
