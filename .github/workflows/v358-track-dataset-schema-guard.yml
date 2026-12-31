@@ -1,0 +1,28 @@
+name: V358 track dataset schema guard
+
+on:
+  pull_request:
+    paths:
+      - "V358/**"
+      - "V357/track_geometry_integrity_audit_v357.py"
+      - "V141/tumftm_track_centerlines_v141.json"
+      - ".github/workflows/v358-track-dataset-schema-guard.yml"
+  push:
+    paths:
+      - "V358/**"
+      - "V357/track_geometry_integrity_audit_v357.py"
+      - "V141/tumftm_track_centerlines_v141.json"
+      - ".github/workflows/v358-track-dataset-schema-guard.yml"
+
+jobs:
+  schema-guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate source dataset containers and geometry
+        env:
+          PYTHONPATH: V357:V358
+        run: python -m unittest discover -s V358 -v
