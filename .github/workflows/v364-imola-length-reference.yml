@@ -1,0 +1,35 @@
+name: V364 Imola official length reference audit
+on:
+  pull_request:
+    paths: ["V364/**", "V361/expanded_missing_circuit_centerlines_v361.json", ".github/workflows/v364-imola-length-reference.yml"]
+  push:
+    paths: ["V364/**", "V361/expanded_missing_circuit_centerlines_v361.json", ".github/workflows/v364-imola-length-reference.yml"]
+  workflow_dispatch:
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run V364 unit tests
+        env:
+          PYTHONPATH: V364
+        run: python -m unittest discover -s V364 -p 'test_*.py' -v
+      - name: Compare Imola source to FIA 2025 centerline length
+        env:
+          PYTHONPATH: V364
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from imola_length_reference_audit_v364 import audit_centerline_reference_v364
+          data=json.loads(Path("V361/expanded_missing_circuit_centerlines_v361.json").read_text())
+          imola=next(t for t in data["tracks"] if t["official_gp"]=="Imola")
+          result=audit_centerline_reference_v364(imola,4909)
+          print(result)
+          assert result["length_status"]=="WITHIN_REFERENCE_TOLERANCE", result
+          assert result["segment_max_m"] > 400, result
+          assert result["segment_p95_m"] > 200, result
+          PY

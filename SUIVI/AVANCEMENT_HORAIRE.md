@@ -6252,3 +6252,12 @@ La prochaine priorité fonctionnelle retenue est la chaîne incidents / Safety C
 - Ajout d'un module de contrôle générique, six tests et un rapport ; aucun tracé source ni paramètre de simulation n'est modifié.
 - Avancement global maintenu à **87 %** : diagnostic de qualité, pas correction ni livraison d'une géométrie validée.
 - Branche : `feature/v363-centerline-density-quality-audit`.
+
+## 31/12/2026 — V363 fusionnée et V364 contrôle de référence Imola
+- PR #209 / V363 fusionnée dans main : merge commit `b5dbbb21a5fa7a643ffb8d7c58219402b7dd3156`. Les cinq contrôles CI de la tête V363 ont terminé success ; les contrôles post-fusion étaient encore en cours au relevé.
+- V364 compare la longueur de la polyligne Imola (4 907,09 m) à la longueur de ligne centrale FIA 2025 (4 909 m) : écart −1,91 m, soit −0,039 %, dans le garde-fou de 0,1 %.
+- Cette cohérence de longueur globale ne résout pas la faible densité locale : maximum 427,28 m. Le P95 nearest-rank correct est 241,52 m ; la première note V363 indiquait 213,71 m avec une autre convention d'index. Correction explicitement documentée en V364, sans réécriture de l'historique.
+- Ajout du module V364, six tests, rapport et workflow CI. Aucun tracé, largeur, chrono, coefficient, physique ou règle sportive modifié.
+- Avancement global maintenu à **87 %**.
+
+- CI V364 première exécution run 52987343308 : cinq tests sur six verts ; le test nearest-rank a échoué parce que le fixture était une ligne ouverte et que le segment de fermeture (100 m) était correctement ajouté. Fixture corrigé pour refléter explicitement cette règle ; correctif commit `e4b44a20eeeeb2f6c8da9d83e67d2d0a699b5aee`. Nouvelle CI run 52987444517 en attente au relevé ; ne pas annoncer V364 verte avant son résultat.
