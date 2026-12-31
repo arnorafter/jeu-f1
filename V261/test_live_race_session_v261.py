@@ -250,6 +250,15 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
             and row["flag"] == "GREEN"
             for row in session.race_control_history
         ))
+        self.assertTrue(any(
+            row["action"] == "UNDER_INVESTIGATION" and row["deadline_lap"] == 3
+            for row in session.steward_history
+        ))
+        self.assertTrue(any(
+            row["action"] == "DECIDED" and row["outcome"] == "RACING_INCIDENT"
+            for row in session.steward_history
+        ))
+        self.assertFalse(session.pending_investigations)
 
     def test_late_safety_car_extends_once_to_three_green_laps_and_compresses_the_field(self):
         payload = synthetic_complete_input()
