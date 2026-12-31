@@ -13,6 +13,9 @@ on:
       - "V111/**"
       - ".github/workflows/v373-incident-race-control.yml"
   workflow_dispatch:
+concurrency:
+  group: v373-race-control-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
