@@ -128,3 +128,10 @@ L'écran V113 est raccordé au roster V53 officiel via [V114](V114/README_V114.m
 ## Potentiel statique moteur/châssis — V120
 
 [V120](V120/README_V120.md) embarque les 18 profils de sollicitations normalisées du classeur approuvé du 19/12/2026, recalcule les 108 cellules moteur/châssis/voiture et les compare aux références du classeur. L'API `GET /api/new-game/car-potential?team=Ferrari` renvoie les 18 gains/pertes de l'écurie. Le potentiel statique est désormais disponible, mais ne remplace pas le chrono de base et n'intègre pas encore le pilote ni les réglages. La régression V120 vérifie les 108 cellules.
+
+
+## Chronométrie pilote reliée au moteur — V330
+
+La calibration figée V318 et les affinités V316 sont maintenant raccordées aux parcours de course V103 et V261 par V319. Le delta chronométrique est appliqué une fois au temps de base ; le gain d'affinité est transmis au moteur V91, qui conserve l'application en trois tiers égaux. Voir [V330](V330/README_V330.md) et le [comparatif chronométrique sur dix GP](V330/COMPARAISON_CHRONOMETRIQUE_10_GP_V330.md).
+
+L'écran de Grand Prix en direct affiche le delta pilote, le gain d'affinité et l'impact net par tour. La validation finale de V330 dépend des workflows GitHub Actions V86 et V295/V296.
