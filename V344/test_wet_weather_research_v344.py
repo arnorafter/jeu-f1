@@ -112,5 +112,16 @@ class WetWeatherResearchV344Tests(unittest.TestCase):
             )
 
 
+    def test_explicit_incomplete_drainage_map_is_rejected(self):
+        from V114.f1_new_game_setup_v114 import OFFICIAL_GPS
+        with self.assertRaisesRegex(WetWeatherResearchErrorV344, "circuit_drainage"):
+            build_official_season_wet_scenarios_v344(
+                seed=1,
+                race_laps_by_gp={gp: 4 for gp in OFFICIAL_GPS},
+                rain_intensity_by_gp={gp: 0.5 for gp in OFFICIAL_GPS},
+                circuit_drainage_by_gp={},
+            )
+
+
 if __name__ == "__main__":
     unittest.main()
