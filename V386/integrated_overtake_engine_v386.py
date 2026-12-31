@@ -72,29 +72,42 @@ def _extract_standings(result: Any) -> tuple[Any, ...]:
 
 
 def _adjust_standings_for_graining(
-    standings: Sequence[Any], losses: Mapping[str, float], *, event_lap: int
+    standings: Sequence[Any], losses: Mapping[str, float], *,
+    event_lap: int, only_event_lap: bool = False,
 ) -> tuple[Any, ...]:
-    """Add V44 graining only; V52 already accounts for its own tyre losses."""
+    """Apply V44 graining at the event lap and rebuild positions per lap."""
     adjusted = []
     for row in standings:
-        loss = float(losses.get(str(row.car_id), 0.0))
+        row_lap = int(getattr(row, "lap", event_lap))
+        applies = not only_event_lap or row_lap == event_lap
+        loss = float(losses.get(str(row.car_id), 0.0)) if applies else 0.0
         changes = {"elapsed_s": float(row.elapsed_s) + loss}
-        if int(getattr(row, "lap", event_lap)) == event_lap:
+        if row_lap == event_lap and hasattr(row, "last_lap_s"):
             changes["last_lap_s"] = float(row.last_lap_s) + loss
         allowed = {f.name for f in fields(row)} if is_dataclass(row) else set()
         changes = {k: v for k, v in changes.items() if k in allowed}
         adjusted.append(replace(row, **changes) if changes else row)
-    adjusted.sort(key=lambda row: float(row.elapsed_s))
+
+    has_lap = bool(adjusted) and hasattr(adjusted[0], "lap")
+    groups: dict[Any, list[Any]] = {}
+    for row in adjusted:
+        groups.setdefault(getattr(row, "lap", None), []).append(row)
     result = []
-    leader = float(adjusted[0].elapsed_s) if adjusted else 0.0
-    for index, row in enumerate(adjusted, start=1):
-        changes = {}
-        names = {f.name for f in fields(row)} if is_dataclass(row) else set()
-        if "position" in names:
-            changes["position"] = index
-        if "gap_to_leader_s" in names:
-            changes["gap_to_leader_s"] = float(row.elapsed_s) - leader
-        result.append(replace(row, **changes) if changes else row)
+    for lap_rows in groups.values():
+        lap_rows.sort(key=lambda row: float(row.elapsed_s))
+        leader = float(lap_rows[0].elapsed_s)
+        for index, row in enumerate(lap_rows, start=1):
+            changes = {}
+            names = {f.name for f in fields(row)} if is_dataclass(row) else set()
+            if "position" in names:
+                changes["position"] = index
+            if "gap_to_leader_s" in names:
+                changes["gap_to_leader_s"] = float(row.elapsed_s) - leader
+            result.append(replace(row, **changes) if changes else row)
+    if has_lap:
+        result.sort(key=lambda row: (int(row.lap), int(row.position)))
+    else:
+        result.sort(key=lambda row: int(row.position))
     return tuple(result)
 
 
@@ -188,7 +201,8 @@ def run_integrated_overtake_v386(
         race_result.final_standings, graining_losses, event_lap=event_lap
     )
     lap_standings = _adjust_standings_for_graining(
-        race_result.lap_standings, graining_losses, event_lap=event_lap
+        race_result.lap_standings, graining_losses, event_lap=event_lap,
+        only_event_lap=True,
     )
     race_result = replace(
         race_result, final_standings=final_standings,
