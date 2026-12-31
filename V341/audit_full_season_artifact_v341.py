@@ -39,6 +39,7 @@ def audit_full_season_artifact_v341(payload: dict[str, Any]) -> dict[str, Any]:
     team_points: dict[str, float] = {}
     team_starts: dict[str, int] = {}
     winner_counts: dict[str, int] = {}
+    team_wins: dict[str, int] = {}
     pit_stop_total = 0
 
     for gp, round_data in zip(gp_order, rounds):
@@ -72,6 +73,7 @@ def audit_full_season_artifact_v341(payload: dict[str, Any]) -> dict[str, Any]:
             team_starts[team] = team_starts.get(team, 0) + 1
         winner = min(classification, key=lambda row: row["position"])
         winner_counts[winner["driver"]] = winner_counts.get(winner["driver"], 0) + 1
+        team_wins[winner["team"]] = team_wins.get(winner["team"], 0) + 1
         stops = round_data.get("pit_stops")
         _require(type(stops) is int and stops >= 0, f"{gp}: invalid pit-stop count")
         pit_stop_total += stops
@@ -122,6 +124,7 @@ def audit_full_season_artifact_v341(payload: dict[str, Any]) -> dict[str, Any]:
         "total_points": round(total_race_points, 6),
         "pit_stops": pit_stop_total,
         "race_wins_by_driver": winner_counts,
+        "race_wins_by_team": team_wins,
     }
 
 
