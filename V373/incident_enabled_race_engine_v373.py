@@ -315,6 +315,8 @@ def simulate_incident_enabled_race_v373(
             if not isinstance(safety_car_active, bool):
                 raise ValueError("V101 event source must return a boolean Safety Car state")
         incident_effects: Dict[str, Mapping[str, object]] = {}
+        race_control: Mapping[str, object] = {}
+        red_flag_active = False
         if incident_effect_source is not None:
             previous_snapshot = tuple(row for row in standings if row.lap == lap - 1)
             previous_ledger = tuple(row for row in ledger if row.lap == lap - 1)
