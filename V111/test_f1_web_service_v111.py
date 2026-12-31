@@ -108,6 +108,7 @@ class V111WebServiceTests(unittest.TestCase):
             self.assertIn('id="incidentHistory"', html)
             self.assertIn('id="penaltyRows"', html)
             self.assertIn('id="penaltyHistory"', html)
+            self.assertIn('id="stewardHistory"', html)
             self.assertIn('role="alert"', html)
 
     def test_unknown_live_race_session_returns_404(self):
