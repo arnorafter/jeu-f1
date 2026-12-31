@@ -69,6 +69,7 @@ class V118NewGameReadinessTests(unittest.TestCase):
                              ("source_url", "https:///gp"),
                              ("source_url", "https://example.test:bad/gp"),
                              ("source_url", "https://example.test:99999/gp"),
+                             ("source_url", "https://[::1/gp"),
                              ("source_url", "https://user:pass@example.test/gp"),
                              ("race_laps", True)):
             rows = [dict(valid, gp=gp) for gp in OFFICIAL_GPS]
