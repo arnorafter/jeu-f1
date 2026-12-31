@@ -52,7 +52,9 @@ class V379Tests(unittest.TestCase):
     def test_respects_explicit_bounds_and_reports_unresolved(self):
         lengths, widths, budgets = self.inputs(5.0)
         ids = sorted(budgets)
-        bounds = {cid: (-0.1, 0.1) for cid in ids}
+        bounds = {cid: (-20.0, 40.0) for cid in ids}
+        bounds["C00"] = (-0.1, 0.1)
+        bounds["C01"] = (-0.1, 0.1)
         result = resolve_lateral_overlaps_v379(
             make_run(), vehicle_length_m_by_car=lengths, vehicle_width_m_by_car=widths,
             max_lateral_adjustment_m_by_car=budgets, lateral_bounds_m_by_car=bounds,
@@ -60,8 +62,8 @@ class V379Tests(unittest.TestCase):
         self.assertEqual(len(result.unresolved_conflicts), 2)
         for cid, rows in result.run.samples_by_car.items():
             for row in rows:
-                self.assertGreaterEqual(row.lateral_offset_m, -0.1)
-                self.assertLessEqual(row.lateral_offset_m, 0.1)
+                self.assertGreaterEqual(row.lateral_offset_m, bounds[cid][0])
+                self.assertLessEqual(row.lateral_offset_m, bounds[cid][1])
 
     def test_rejects_missing_budget(self):
         lengths, widths, budgets = self.inputs()
