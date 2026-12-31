@@ -2,6 +2,9 @@
 from __future__ import annotations
 
 from typing import Any
+import argparse
+import json
+from pathlib import Path
 
 from V341.audit_full_season_artifact_v341 import (
     SeasonArtifactAuditErrorV341,
@@ -37,3 +40,15 @@ def audit_championship_identity_v342(payload: dict[str, Any]) -> dict[str, Any]:
         raise SeasonArtifactAuditErrorV341("Team championship identities must exactly match race classifications")
 
     return {**baseline, "championship_identity_check": "passed"}
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Audit championship identities in a V332 season artifact")
+    parser.add_argument("--input", required=True)
+    args = parser.parse_args()
+    payload = json.loads(Path(args.input).read_text(encoding="utf-8"))
+    print(json.dumps(audit_championship_identity_v342(payload), ensure_ascii=False, indent=2))
+
+
+if __name__ == "__main__":
+    main()
