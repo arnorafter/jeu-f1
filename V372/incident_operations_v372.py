@@ -19,7 +19,7 @@ def mechanical_failure_disposition_v372(
     """A failure may be repaired only in the pits; otherwise retire safely."""
     if not isinstance(can_reach_pits_safely, bool) or not isinstance(repair_possible_at_pits, bool):
         raise TypeError("mechanical assessment flags must be bool")
-    if can_reach_pits_safely:
+    if can_reach_pits_safely and repair_possible_at_pits:
         return MechanicalDisposition.CONTINUE_TO_PITS
     return MechanicalDisposition.RETIRE_IN_SAFE_LOCATION
 
