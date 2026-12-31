@@ -6245,3 +6245,10 @@ La prochaine priorité fonctionnelle retenue est la chaîne incidents / Safety C
 - Correctif V362 : détection des lignes déjà fermées ; le segment de fermeture n'est ajouté que si la source ne l'est pas. La précision des coordonnées projetées Imola a également été portée à six décimales pour conserver les détails métriques.
 - Correctifs publiés : fb80c5eab2017d02272e1ff1d7fb59b81b6cda89 (gestion d'une ligne déjà fermée) et 2264c91843ab056f5b91acd74c6ecbe4474f2245 (précision Imola). Les nouveaux workflows sont en attente/en cours ; aucun succès n'est revendiqué à ce stade.
 - La PR #208 reste ouverte et non fusionnée. Cumul global maintenu à 87 %.
+
+## 31/12/2026 — V363 audit de densité des géométries V361
+- V362 fusionnée sur main : PR #208, merge commit `869f8c37568851890a01596002c25c215ba96b56`. Les contrôles post-merge initiaux sont verts.
+- V363 : audit des espacements inter-points des six géométries ajoutées. Les cinq tracés TUMFTM ont une médiane proche de 5 m et un P95 proche de 5 m. Imola (84 points) présente une médiane de 23,85 m, un P95 de 213,71 m et un maximum de 427,28 m : revue qualité nécessaire avant usage géométrique détaillé.
+- Ajout d'un module de contrôle générique, six tests et un rapport ; aucun tracé source ni paramètre de simulation n'est modifié.
+- Avancement global maintenu à **87 %** : diagnostic de qualité, pas correction ni livraison d'une géométrie validée.
+- Branche : `feature/v363-centerline-density-quality-audit`.

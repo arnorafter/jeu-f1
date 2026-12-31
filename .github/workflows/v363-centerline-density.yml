@@ -1,0 +1,36 @@
+name: V363 centerline sampling density audit
+on:
+  pull_request:
+    paths: ["V363/**", "V361/expanded_missing_circuit_centerlines_v361.json", ".github/workflows/v363-centerline-density.yml"]
+  push:
+    paths: ["V363/**", "V361/expanded_missing_circuit_centerlines_v361.json", ".github/workflows/v363-centerline-density.yml"]
+  workflow_dispatch:
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run V363 sampling density tests
+        env:
+          PYTHONPATH: V363
+        run: python -m unittest discover -s V363 -p 'test_*.py' -v
+      - name: Audit the six V361 source geometries
+        env:
+          PYTHONPATH: V363
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from centerline_sampling_density_v363 import audit_sampling_density_v363
+          data=json.loads(Path("V361/expanded_missing_circuit_centerlines_v361.json").read_text())
+          results=audit_sampling_density_v363(data["tracks"])
+          for row in results:
+              print(row)
+          imola=next(row for row in results if row["official_gp"]=="Imola")
+          assert imola["sampling_status"]=="REVIEW_REQUIRED", imola
+          assert imola["segment_max_m"] > 400, imola
+          assert all(row["sampling_status"]=="DENSITY_OK" for row in results if row["official_gp"]!="Imola")
+          PY
