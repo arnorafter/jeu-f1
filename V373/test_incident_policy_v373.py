@@ -46,7 +46,7 @@ class V373ThresholdTests(unittest.TestCase):
         self.assertEqual(first, second)
 
     def test_incident_generation_changes_with_seed(self):
-        inputs = contexts()
+        inputs = contexts(8)
         thresholds = IncidentThresholdsV373(
             driver_error_rate=0.50, off_track_rate=0.0, spin_rate=0.0,
             mechanical_failure_rate=0.0,
@@ -63,7 +63,7 @@ class V373ThresholdTests(unittest.TestCase):
             driver_error_rate=1.0, off_track_rate=0.0, spin_rate=0.0,
             mechanical_failure_rate=0.0,
         )
-        events = generate_incidents_v373(lap=1, seed=1, cars=contexts(2), thresholds=t)
+        events = generate_incidents_v373(lap=1, seed=1, cars=contexts(1), thresholds=t)
         self.assertEqual(len(events), 18)
         self.assertTrue(all(x.kind is IncidentKindV373.DRIVER_ERROR for x in events))
         self.assertTrue(all(x.penalty_by_car and next(iter(x.penalty_by_car.values())) is PenaltyKindV373.WARNING for x in events))
