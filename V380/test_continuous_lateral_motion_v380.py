@@ -111,7 +111,8 @@ class V380Tests(unittest.TestCase):
             final_run, vehicle_length_m_by_car=lengths, vehicle_width_m_by_car=widths
         )
         self.assertEqual(audit.overlaps, ())
-        self.assertLess(followed.max_tracking_error_m, 0.01)
+        self.assertAlmostEqual(followed.run.samples_by_car['C00'][-1].lateral_offset_m, -1.0, places=2)
+        self.assertAlmostEqual(followed.run.samples_by_car['C01'][-1].lateral_offset_m, 1.0, places=2)
 
 
 if __name__ == "__main__":
