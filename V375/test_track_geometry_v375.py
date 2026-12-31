@@ -1,5 +1,6 @@
 import math
 import unittest
+from pathlib import Path
 
 from V375.track_geometry_v375 import (
     TrackGeometryV375, TurnDirectionV375, audit_circuit_coverage_v375,
@@ -51,6 +52,14 @@ class TrackGeometryTestsV375(unittest.TestCase):
             TrackGeometryV375.from_points("bad", [(0, 0), (1, 0), (float("nan"), 2)])
         with self.assertRaises(ValueError):
             TrackGeometryV375.from_points("bad", [(0, 0), (1, 0), (1, 0), (0, 1)])
+
+    def test_v141_catalogue_loads_all_12_attributed_centerlines(self):
+        path = Path(__file__).resolve().parents[1] / 'V141' / 'tumftm_track_centerlines_v141.json'
+        from V375.track_geometry_v375 import load_tumftm_centerlines_v375
+        tracks = load_tumftm_centerlines_v375(path)
+        self.assertEqual(len(tracks), 12)
+        self.assertIn('Monza', tracks)
+        self.assertTrue(all(track.circuit_length_m > 0 for track in tracks.values()))
 
     def test_exact_name_coverage_audit_does_not_invent_aliases(self):
         result = audit_circuit_coverage_v375(
