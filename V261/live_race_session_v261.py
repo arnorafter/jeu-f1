@@ -88,6 +88,7 @@ class _Session:
     red_flag_restart_laps: set[int] = field(default_factory=set)
     red_flag_restart_consumed: set[int] = field(default_factory=set)
     applied_incident_effect_laps: set[int] = field(default_factory=set)
+    pending_penalty_service_by_lap: dict[int, dict[str, float]] = field(default_factory=dict)
     finish_extension_used: bool = False
     current_race_control: dict[str, Any] = field(default_factory=dict)
     error: str | None = None
@@ -533,8 +534,20 @@ def start_live_race_v261(payload: Mapping[str, Any], gp: str, player_driver: str
                 )
                 state = replace(state, pending_time_penalty_s=0.0)
             if (state.pending_drive_through or state.pending_stop_go) and car_id in pit_car_ids:
-                service_loss = 20.0 if state.pending_drive_through else 10.0
+                service_loss = (
+                    (20.0 if state.pending_drive_through else 0.0)
+                    + (10.0 if state.pending_stop_go else 0.0)
+                )
                 session.race_time_adjustments[car_id] = session.race_time_adjustments.get(car_id, 0.0) + service_loss
+                state = advance_penalty_v373(state, green_lap=False, pit_stop_served=True)
+            elif (state.pending_drive_through or state.pending_stop_go) and green_lap and state.remaining_green_laps <= 1:
+                # The AI executes the required drive-through / stop-go on the
+                # third green lap at the latest, even if no tyre stop is planned.
+                service_loss = (
+                    (20.0 if state.pending_drive_through else 0.0)
+                    + (10.0 if state.pending_stop_go else 0.0)
+                )
+                session.pending_penalty_service_by_lap.setdefault(lap, {})[car_id] = service_loss
                 state = advance_penalty_v373(state, green_lap=False, pit_stop_served=True)
             else:
                 state = advance_penalty_v373(state, green_lap=green_lap)
@@ -583,6 +596,13 @@ def start_live_race_v261(payload: Mapping[str, Any], gp: str, player_driver: str
                 })
                 row["retired"] = True
                 row["reason"] = event["reason"]
+        for car_id, service_loss in session.pending_penalty_service_by_lap.get(lap, {}).items():
+            row = effects.setdefault(car_id, {
+                "time_loss_s": 0.0, "damage_penalty_s_per_lap": 0.0,
+                "damage_laps": 0, "retired": False, "disqualified": False,
+                "reason": "Pénalité de passage purgée.",
+            })
+            row["time_loss_s"] += float(service_loss)
         for car_id in session.disqualified_cars:
             row = effects.setdefault(car_id, {
                 "time_loss_s": 0.0, "damage_penalty_s_per_lap": 0.0,
