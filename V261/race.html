@@ -98,7 +98,7 @@ button,input,select{font:inherit;color:inherit}button,.file{border:1px solid var
 <script>
 (()=> {
 const $=id=>document.getElementById(id);
-let payload=null,sessionId=null,timer=null,lastFlash=null;
+let payload=null,sessionId=null,timer=null,lastFlash=null,flashHideTimer=null;
 const safe=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 async function api(url,body){
  const r=await fetch(url,{method:body===undefined?"GET":"POST",headers:body===undefined?{}:{"Content-Type":"application/json"},body:body===undefined?undefined:JSON.stringify(body),cache:"no-store"});
@@ -186,7 +186,8 @@ async function refresh(){
    $("flash").classList.remove("hidden");
    $("flashType").textContent=String(p.next_flash.kind||"ÉVÉNEMENT").replaceAll("_"," ");
    $("flashMessage").textContent=p.next_flash.message||"";
-   setTimeout(()=>{$("flash").classList.add("hidden");},6500);
+   if(flashHideTimer!==null)clearTimeout(flashHideTimer);
+   flashHideTimer=setTimeout(()=>{$("flash").classList.add("hidden");},6500);
   }
   if(s.status==="completed"||s.status==="error"){clearInterval(timer);$("status").textContent=s.status==="completed"?"Course terminée":"Erreur de course";if(s.error)$("message").textContent=s.error;}
  }catch(err){$("message").textContent=err.message;}
