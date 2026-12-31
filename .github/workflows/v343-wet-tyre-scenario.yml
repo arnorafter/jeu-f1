@@ -10,6 +10,7 @@ on:
     paths:
       - "V343/**"
       - "V344/**"
+      - "V346/**"
       - ".github/workflows/v343-wet-tyre-scenario.yml"
   workflow_dispatch:
 jobs:
