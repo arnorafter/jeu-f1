@@ -6,7 +6,8 @@ from simple_inside_outside_v374 import TrackSideV374
 from track_orientation_audit_v375 import load_orientation_records_v375
 from track_geometry_v375 import TrackGeometryV375
 from overtake_scenario_harness_v376 import (
-    find_corner_sample_v376, run_inside_overtake_scenario_v376,
+    find_corner_sample_v376, find_corner_samples_by_direction_v376,
+    run_inside_overtake_scenario_v376,
     run_selected_overtake_scenarios_v376,
 )
 
@@ -42,6 +43,17 @@ class OvertakeScenarioHarnessV376Tests(unittest.TestCase):
                 self.assertGreaterEqual(distance, 0.0)
                 self.assertLess(distance, self.tracks[circuit].geometry.circuit_length_m)
                 self.assertIn(direction.value, ("LEFT", "RIGHT"))
+
+    def test_both_left_and_right_corners_are_classified_when_present(self):
+        for circuit in ("Imola", "Hockenheim"):
+            with self.subTest(circuit=circuit):
+                found = find_corner_samples_by_direction_v376(
+                    self.tracks[circuit].geometry, samples=2400
+                )
+                self.assertEqual(set(found), {
+                    __import__("simple_inside_outside_v374").TurnDirectionV374.LEFT,
+                    __import__("simple_inside_outside_v374").TurnDirectionV374.RIGHT,
+                })
 
     def test_inside_attacker_gets_space_but_not_automatic_position(self):
         scenarios = run_selected_overtake_scenarios_v376(self.tracks)
