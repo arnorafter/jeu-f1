@@ -6350,3 +6350,16 @@ La prochaine priorité fonctionnelle retenue est la chaîne incidents / Safety C
 - La Nuova Variante Bassa de 2009 reste une intervention distincte. Les trois ways OSM sont conservés hors de la boucle GP active.
 - Branche V370 : `feature/v370-imola-geometry-closure`. Tests et CI en cours au moment de ce relevé initial ; voir `SUIVI/EXECUTIONS/V370-2026-12-31.md` pour l'append-only de validation.
 - Avancement global maintenu à **87 %**, sans delta artificiel. V361, règles, chronos, largeurs, coefficients et physique inchangés. Aucune dépense.
+
+
+## Validation finale — 31 décembre 2026 — V370 Imola
+
+- V369 fusionnée via PR #215 ; V370 fusionnée via PR #216. Dernier commit de livraison Imola : `4ae86e8843a4cb5ee5a7414e1d2275e8769de1ed`.
+- V370 GitHub Actions push run `53008997106` et PR run `53009004738` : **success**. Le run PR avait d'abord rencontré une indisponibilité Overpass (réseau/504) ; relance réussie. Le pipeline a ensuite réutilisé le même audit V367 pour éviter un second appel réseau inutile dans V368.
+- Tests unitaires V367/V368/V369/V370 : **17/17 réussis** (5 + 3 + 4 + 5). Étapes live OSM, comparaison géométrique, classification Variante Bassa, clôture et artefact toutes réussies.
+- CI PR complémentaire sur le même SHA : V294 physique pluie, V295/V296 intégration saison/pluie, V318 chronométrie gelée et compare : tous verts.
+- Artefact de clôture `v370-imola-geometry-closure`, ID `18348246690`.
+- Imola : ligne V361 4 907,091 m ; boucle OSM 4 913,461 m ; référence FIA 4 909 m. Le segment V361 de 427,282 m se situe après Acque Minerali vers Variante Alta ; corde OSM correspondante 402,663 m, extrémités proches et directions raccordées. Conclusion : longue portion droite ou légèrement courbe soutenue, courbure au milieu non certifiée. Ne pas interpoler.
+- Variante Bassa : trois ways OSM détachés, 168,87 m ; la photographie d'archive de l'été 1973 et le point géoréférencé confirment le site historique. L'appariement exact de la géométrie complète n'est pas certifié. La Nuova Variante Bassa de 2009 reste distincte. La variante historique reste hors de la boucle GP active.
+- **Audit géométrique Imola clos avec limites explicites.** Aucune modification V361, règle sportive, chronométrie, largeur, coefficient ou physique. Avancement global maintenu à 87 %, sans delta artificiel. Aucune dépense ni activation de facturation.
+- Relevé détaillé : `SUIVI/EXECUTIONS/V370-2026-12-31.md`.
