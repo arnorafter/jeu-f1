@@ -19,6 +19,7 @@ from V116.f1_simplified_engine_inputs_v116 import (
 from V120.f1_car_potential_generator_v120 import build_car_potential_matrix_v120
 from V272.official_race_distance_reference_v272 import get_official_race_distance_v272
 from V302.readiness_pace_audit_v302 import audit_neutral_base_chronos_v302
+from V359.driver_pace_readiness_audit_v359 import audit_driver_pace_readiness_v359
 
 SETUP_PARAMETERS_V118 = (
     "front_wing", "rear_wing", "ride_height", "engine_race_mode",
@@ -38,6 +39,7 @@ def build_new_game_readiness_v118() -> dict[str, Any]:
     circuits = build_all_simplified_circuit_profiles_v116()
     car_potential = build_car_potential_matrix_v120()
     base_chrono_audit = audit_neutral_base_chronos_v302()
+    driver_pace_audit = audit_driver_pace_readiness_v359()
 
     if len(roster) != 18 or len(drivers) != 18:
         raise ValueError("V118 official roster/profile count must be exactly 18")
@@ -90,9 +92,9 @@ def build_new_game_readiness_v118() -> dict[str, Any]:
         _item("base_pace", "Chronos neutres des 18 circuits", "available",
               "Ancres de qualification V130 + chronos détaillés V132 + raccord V275",
               "Les 18 chronos neutres sont vérifiés dans l'ordre officiel et raccordés aux plans V117. Ils restent distincts des gains voiture V120 et des effets pilote/réglages."),
-        _item("driver_pace", "Conversion des caractéristiques pilote en secondes", "missing",
-              "Aucune calibration pilote-vers-secondes approuvée",
-              "Les profils pilote V51/V116 existent, mais aucune conversion approuvée de leurs caractéristiques en secondes par tour n'est raccordée. Aucun coefficient pilote n'est inventé."),
+        _item("driver_pace", "Conversion des caractéristiques pilote en secondes", "available",
+              "Calibration approuvée et figée V318 + pont moteur V319",
+              "Les 18 profils pilote sont calibrés sur les 18 GP (324 couples) et raccordés aux parcours de saison V103 et live V261. R reste exclu du calcul chronométrique."),
         _item("race_distance", "Distance et nombre de tours", "available",
               "Référentiel V272 — dernière course réelle de F1 sur chacun des 18 tracés",
               "Les nombres de tours des 18 GP sont sourcés et intégrés dans V117 ; Hockenheim et Nürburgring restent deux références distinctes."),
@@ -120,12 +122,15 @@ def build_new_game_readiness_v118() -> dict[str, Any]:
         "driver_count": len(roster), "team_count": len(OFFICIAL_TEAMS),
         "grand_prix_count": len(geometry), "car_potential_cells_count": len(car_potential),
         "base_chrono_count": base_chrono_audit["base_chrono_count"],
+        "driver_pace_calibration_version": driver_pace_audit["calibration_version"],
+        "driver_pace_bridge_version": driver_pace_audit["bridge_version"],
+        "driver_pace_driver_gp_rows": driver_pace_audit["driver_gp_rows"],
         "setup_parameters": list(SETUP_PARAMETERS_V118),
         "checks": checks, "missing_categories": missing, "partial_categories": partial,
         "generation_policy": "fail_closed_no_unapproved_defaults",
         "message": ("Les 18 chronos neutres de circuit, les distances et le carburant sont disponibles. "
-                    "La génération complète reste verrouillée tant que la conversion pilote-vers-secondes, "
-                    "la politique d'incidents/Safety Car et les entrées partielles ne sont pas raccordées."),
+                    "La génération complète reste verrouillée tant que la politique d'incidents/Safety Car "
+                    "et les entrées partielles ne sont pas raccordées."),
     }
 
 
