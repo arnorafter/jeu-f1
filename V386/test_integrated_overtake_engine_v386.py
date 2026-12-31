@@ -91,18 +91,23 @@ class V386LegacyArchiveTests(unittest.TestCase):
         source_run = LateralMotionRunV377(5000.0, samples)
 
         tyre = self.engines["V44"]
-        tyre_inputs = {
-            cid: {
+        tyre_inputs = {}
+        for i in range(18):
+            cid = f"C{i:02d}"
+            is_duel_pair = cid in ("C00", "C01")
+            tyre_inputs[cid] = {
                 "tyre_set": tyre.TyreSet(f"T-{cid}", "Soft"),
                 "lap_input": tyre.TyreLapInput(
-                    track_temp_c=40.0, tyre_temp_c=115.0,
-                    slip_angle=0.5, lockup=0.4, attack=0.9, traffic=0.8,
+                    track_temp_c=40.0,
+                    tyre_temp_c=115.0 if is_duel_pair else 95.0,
+                    slip_angle=0.5 if is_duel_pair else 0.0,
+                    lockup=0.4 if is_duel_pair else 0.0,
+                    attack=0.9 if is_duel_pair else 0.0,
+                    traffic=0.8 if is_duel_pair else 0.0,
                 ),
-                "seed": 77,
+                "seed": 77 + i,
                 "lap": 1,
             }
-            for cid in ("C00", "C01")
-        }
         result = run_integrated_overtake_v386(
             source_run,
             scenario_id="inside_pass",
@@ -126,7 +131,9 @@ class V386LegacyArchiveTests(unittest.TestCase):
         self.assertTrue(result.duel_opportunity_enabled)
         self.assertEqual(len(result.race_result.final_standings), 18)
         self.assertEqual(len(result.graining_adjusted_standings), 18)
-        self.assertEqual(set(result.graining_loss_s_by_car), {"C00", "C01"})
+        self.assertEqual(result.race_result.final_standings, result.graining_adjusted_standings)
+        self.assertEqual(len(result.race_result.duels), 1)
+        self.assertEqual(set(result.graining_loss_s_by_car), {f"C{i:02d}" for i in range(18)})
 
 
 if __name__ == "__main__":
