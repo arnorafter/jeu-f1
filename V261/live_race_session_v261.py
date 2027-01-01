@@ -26,6 +26,8 @@ from V458.live_duel_audit_feed_v458 import normalize_duel_audits_v458
 from V459.live_physical_duel_runtime_v459 import generate_live_physical_duel_audits_v459
 from V460.simple_race_rules_v460 import summarize_race_rules_v460
 from V462.duel_result_signal_adapter_v462 import duel_results_to_signals_v462
+from V464.live_duel_telemetry_ingress_v464 import LiveDuelTelemetryIngressV464
+from V155.f1_geometric_duel_resolution_v155 import DriverDuelContextV155, PassingWindowGeometryV155
 from V373.incident_policy_v373 import (
     CarIncidentContextV373, IncidentKindV373, PenaltyKindV373, PenaltyStateV373,
     RaceFlagV373, apply_penalty_v373, advance_penalty_v373,
@@ -1006,6 +1008,45 @@ def publish_geometric_duel_results_v261(session_id: str, results) -> dict[str, A
     return {"session_id": session_id, "accepted": added, "source": "V155_V462_EXPLICIT_GEOMETRIC_DUEL"}
 
 
+def create_live_duel_telemetry_ingress_v261(
+    session_id: str,
+    *,
+    circuit_length_m: float,
+    windows: tuple[PassingWindowGeometryV155, ...],
+    driver_context: Mapping[str, DriverDuelContextV155],
+    provenance: str = "SIMULATION_GENERATED",
+) -> LiveDuelTelemetryIngressV464:
+    """Bind synchronized intra-lap telemetry directly to one active V261 session."""
+    with _SESSIONS_LOCK:
+        session = _SESSIONS.get(session_id)
+    if session is None:
+        raise KeyError("Unknown race session")
+    with session.lock:
+        if session.status not in ("starting", "running"):
+            raise ValueError("A duel telemetry ingress requires an active live race")
+        car_ids = tuple(car.car_id for car in getattr(session, "race_cars", ()))
+        if len(car_ids) != 18:
+            raise ValueError("The live race does not expose its complete 18-car grid")
+        ingress = LiveDuelTelemetryIngressV464(
+            session_id=session_id,
+            circuit=session.gp,
+            circuit_length_m=circuit_length_m,
+            car_ids=car_ids,
+            windows=windows,
+            driver_context=driver_context,
+            publish=publish_geometric_duel_results_v261,
+            provenance=provenance,
+        )
+        session.duel_telemetry_ingress = ingress
+        session.snapshot["duel_telemetry"] = {
+            "source": "V464_SYNCHRONIZED_INTRA_LAP_TELEMETRY",
+            "provenance": provenance,
+            "connected": True,
+            "duels_resolved": 0,
+        }
+        return ingress
+
+
 def get_live_race_v261(session_id: str) -> dict[str, Any]:
     with _SESSIONS_LOCK:
         session = _SESSIONS.get(session_id)
@@ -1072,4 +1113,5 @@ __all__ = [
     "start_live_race_v261", "get_live_race_v261",
     "queue_player_command_v261", "ask_race_engineer_v261",
     "publish_geometric_duel_results_v261",
+    "create_live_duel_telemetry_ingress_v261",
 ]
