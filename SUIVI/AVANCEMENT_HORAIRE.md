@@ -6517,3 +6517,11 @@ Le run GitHub Actions PR [53052125585](https://github.com/arnorafter/jeu-f1/acti
 - Commit code : `ba60b35dd3ea737c62c72e6f3e87bdc05fd7dc42`. Commit du rapport append-only : `280126bdd279ca6cd1e18a4edb575820acbe7ec1`.
 - Le workflow V403 sur le parent `b19cf43` est confirmé success. Aucun run Actions associé au nouveau commit V414 n'était encore retourné lors du relevé ; CI V414 en attente, aucun succès revendiqué.
 - Aucun paramètre sportif, dimension, géométrie, résultat antérieur, seuil ou règle modifié. Cumul global maintenu à 87 %, delta +0 point. Aucun merge, déploiement, paiement ou facturation.
+
+
+### Confirmation CI V414 — 1 janvier 2027
+
+- V405 push run [53122486913](https://github.com/arnorafter/jeu-f1/actions/runs/53122486913) : success ; le probe Nürburgring appelle V413 et confirme qu'un balayage libre ne transforme pas un candidat longitudinalement refusé en dépassement accepté.
+- V403 push run [53122486815](https://github.com/arnorafter/jeu-f1/actions/runs/53122486815) : success ; intégration V403, test V405, régressions V404/V402/V401/V393/V394/V395 et compilation réussis.
+- Commit code testé : `ba60b35dd3ea737c62c72e6f3e87bdc05fd7dc42`. Suivi V414 append-only : `280126bdd279ca6cd1e18a4edb575820acbe7ec1`, `1f2fa8b6f7d7127117713c357ccab9590d2aee3f`, `4aec362a768e234ddd0ebda7ad69f3186963cf2e`.
+- PR #243 toujours en brouillon, non fusionnée. Cumul global maintenu à 87 %, delta +0 point ; aucune règle sportive, dimension, géométrie ou résultat historique modifié. Aucun déploiement, paiement ou activation de facturation.
