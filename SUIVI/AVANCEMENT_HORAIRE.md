@@ -6826,3 +6826,13 @@ Le run GitHub Actions PR [53052125585](https://github.com/arnorafter/jeu-f1/acti
 - Le test ne force plus une attribution intérieur/extérieur quand V393 indique un virage non résolu ou un sens différent de la fenêtre sélectionnée.
 - Dernier commit de correction : `acc8bc1115f55146320970b1109903230f6d7b96`.
 - **CI finale non confirmée à ce relevé**. Les deux échecs précédents sont conservés et ne sont pas présentés comme des validations. Aucun avancement global n'est revendiqué.
+
+
+## Validation finale V446 — 1 janvier 2027
+
+- GitHub Actions V446 [run 53170463149](https://github.com/arnorafter/jeu-f1/actions/runs/53170463149), run n°7 : **success**.
+- Six probes de duels continus (intérieur et extérieur sur Abu Dhabi, Zandvoort et Imola) : success.
+- Régressions V415, tests de profils V440/V442 et compilation de l'ensemble du pipeline : success.
+- Les échecs précédents V446 (runs 53170187986 et 53170267324) sont conservés dans l'historique et documentés ; le run final porte sur le correctif V446 et tous les steps sont verts.
+- Le raccordement géométrie + certification continue des trois circuits est validé en QA. Les trajectoires restent synthétiques ; les corridors Abu Dhabi/Imola restent provisoires ; les largeurs de Zandvoort restent inconnues.
+- Aucun merge dans `main`, aucun déploiement, aucune activation du moteur en production. Pas de hausse du pourcentage global sur la seule base de ces probes QA.
