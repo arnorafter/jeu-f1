@@ -29,6 +29,8 @@ class IntegratedDuelProbeV449:
 def run_integrated_duel_probe_v449(
     circuit_name: str, pass_side: str, *, sample_step_s: float = 0.5,
     max_subdivisions: int = 4096,
+    wheelbase_m_by_car: dict[str, float] | None = None,
+    axle_track_width_m_by_car: dict[str, float] | None = None,
 ) -> IntegratedDuelProbeV449:
     """Run a continuous duel and enforce the four-wheel rule when edge data exists."""
     base = run_three_circuit_duel_probe_v446(
@@ -43,10 +45,17 @@ def run_integrated_duel_probe_v449(
             base, None, "NOT_ASSESSABLE_TRACK_WIDTHS_UNKNOWN", False
         )
 
+    duel_ids = {base.geometry_audit.attacker_id, base.geometry_audit.defender_id}
+    if wheelbase_m_by_car is None or axle_track_width_m_by_car is None:
+        return IntegratedDuelProbeV449(
+            base, None, "NOT_ASSESSABLE_VEHICLE_DIMENSIONS_UNKNOWN", False
+        )
+    if set(wheelbase_m_by_car) != duel_ids or set(axle_track_width_m_by_car) != duel_ids:
+        raise ValueError("V449 requires explicit dimensions for exactly the two duel cars")
     wheel_audit = audit_four_wheel_track_limits_v448(
         base.source_run, base.track_geometry, base.geometry_audit,
-        wheelbase_m_by_car={car_id: 2.8 for car_id in base.source_run.samples_by_car},
-        axle_track_width_m_by_car={car_id: 1.6 for car_id in base.source_run.samples_by_car},
+        wheelbase_m_by_car=wheelbase_m_by_car,
+        axle_track_width_m_by_car=axle_track_width_m_by_car,
     )
     status = "PASS" if wheel_audit.sampled_rule_passed else "FAIL_TWO_OR_MORE_WHEELS_OUT"
     return IntegratedDuelProbeV449(
