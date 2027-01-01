@@ -30,6 +30,7 @@ class TrackAwareOvertakeRunV395:
     scenario_run: OvertakeScenarioRunV385
     geometry_audit: DuelGeometryAuditV393
     swept_geometry_audit: SweptRectAuditV404
+    track_limits_clear: bool | None
     contact_free: bool
     candidate_accepted: bool
     provenance: str = "V395_V385_V394_V393_TRACK_AWARE_OVERTAKE_PIPELINE"
@@ -88,13 +89,25 @@ def run_track_aware_overtake_v395(
     )
     # Fail closed: sampled poses alone cannot certify a two-car duel.
     # Every interval must have a positive continuous-time clearance proof.
+    edge_checks = tuple(
+        value
+        for frame in geometry.frames
+        for value in (frame.attacker_within_track, frame.defender_within_track)
+    )
+    # None means the source geometry has no verified widths. Do not invent
+    # a boundary result; supplied boundaries, when present, must be respected.
+    track_limits_clear = (
+        None if any(value is None for value in edge_checks)
+        else all(value is True for value in edge_checks)
+    )
     contact_free = (
         geometry.overlap_count == 0
         and swept_geometry.unresolved_interval_count == 0
+        and track_limits_clear is not False
     )
     return TrackAwareOvertakeRunV395(
-        circuit, scenario, geometry, swept_geometry, contact_free,
-        scenario.accepted and contact_free,
+        circuit, scenario, geometry, swept_geometry, track_limits_clear,
+        contact_free, scenario.accepted and contact_free,
     )
 
 
