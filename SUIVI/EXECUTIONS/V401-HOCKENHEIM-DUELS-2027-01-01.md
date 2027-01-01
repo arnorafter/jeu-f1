@@ -48,7 +48,7 @@ Les tests V401 utilisent un flux V377 synthétique synchronisé à 18 voitures e
 - Nouveau scénario de validation : `inside_pass_clearance` et `outside_pass_clearance` dans `V384/overtake_scenario_library_v384.py`.
 - Tests : `V401/test_hockenheim_duel_geometry_v401.py`.
 - Workflow : `.github/workflows/v401-hockenheim-duel-geometry.yml`.
-- CI V401 run 53108969269 : success (tests intérieur/extérieur et régressions V393/V394/V395).
+- CI V401 run 53109155400 : success (tests intérieur/extérieur, détection du cas serré et régressions V393/V394/V395).
 - Régression V384/V385 run 53108964964 : success après mise à jour des tests du catalogue de scénarios.
 
 ## Limites — pas encore production-ready
