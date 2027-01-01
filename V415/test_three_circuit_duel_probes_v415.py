@@ -119,6 +119,54 @@ class V415ThreeCircuitDuelTests(unittest.TestCase):
                             for frame in refined_audit.frames),
                         "temporal refinement must not invent track-edge widths")
 
+    def test_multiple_sectors_per_circuit_keep_fail_closed_duel_geometry(self):
+        results = []
+        for name in SUPPORTED_CIRCUITS:
+            track = load_v406_duel_candidate_v415(name)
+            candidates = []
+            for station, signed in curvature_rows(track):
+                signs = tuple(_turn_sign_v393(track, station + offset)
+                              for offset in (6.0, 10.0, 20.0, 30.0, 36.0))
+                if signs[0] != 0 and all(value == signs[0] for value in signs):
+                    candidates.append((station, signed, signs[0]))
+            candidates.sort(key=lambda row: abs(row[1]), reverse=True)
+            selected = []
+            for candidate in candidates:
+                station = candidate[0]
+                if all(min(abs(station - prior[0]),
+                           track.circuit_length_m - abs(station - prior[0])) >= 350.0
+                       for prior in selected):
+                    selected.append(candidate)
+                if len(selected) == 2:
+                    break
+            self.assertEqual(len(selected), 2,
+                             f"{name} must supply two separated stable turn windows")
+            for sector_index, (station, signed, turn_sign) in enumerate(selected, start=1):
+                for pass_side in ("inside", "outside"):
+                    run = make_probe_run(track, station, turn_sign, pass_side,
+                                         sample_step_s=1.0)
+                    lengths = {cid: 4.5 for cid in IDS}
+                    widths = {cid: 2.0 for cid in IDS}
+                    audit = audit_track_frame_duel_v393(
+                        run, track, attacker_id="C00", defender_id="C01",
+                        vehicle_length_m_by_car=lengths, vehicle_width_m_by_car=widths)
+                    gate = audit_continuous_duel_acceptance_v413(
+                        audit, vehicle_length_m_by_car=lengths,
+                        vehicle_width_m_by_car=widths,
+                        sampled_candidate_accepted=(audit.overlap_count == 0),
+                        max_subdivisions=1024)
+                    swept = gate.swept_audit
+                    self.assertEqual(gate.accepted,
+                                     audit.overlap_count == 0 and swept.unresolved_interval_count == 0)
+                    self.assertTrue(all(frame.attacker_track_edge_margin_m is None
+                                        and frame.defender_track_edge_margin_m is None
+                                        for frame in audit.frames))
+                    results.append((name, sector_index, round(station, 1), pass_side,
+                                    audit.overlap_count, swept.certified_clear_interval_count,
+                                    swept.unresolved_interval_count, gate.accepted))
+        print({"V417_MULTI_SECTOR_SYNTHETIC_DUELS_NO_EDGE_CERTIFICATION": results})
+        self.assertEqual(len(results), 12)
+
     def test_inside_and_outside_duels_use_the_same_v393_v404_v413_calculation(self):
         results = []
         for name in SUPPORTED_CIRCUITS:
