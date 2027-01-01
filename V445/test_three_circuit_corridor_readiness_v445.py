@@ -24,13 +24,13 @@ class ThreeCircuitCorridorReadinessV445Tests(unittest.TestCase):
         profiles = (
             ("Abu Dhabi", abu.track_geometry, abu.quality_status, 6.0),
             ("Imola", imola.track_geometry, imola.quality_status, 4.5),
-            ("Zandvoort", zandvoort, zandvoort.quality_status, 5.0),
+            ("Zandvoort", zandvoort.geometry, zandvoort.quality_status, 5.0),
         )
-        for name, profile, expected_status, expected_half_width in profiles:
+        for name, loaded_geometry, quality_status, expected_half_width in profiles:
             with self.subTest(circuit=name):
-                geometry = getattr(profile, "geometry", profile)
+                geometry = getattr(loaded_geometry, "geometry", loaded_geometry)
                 self.assertGreater(len(geometry.points), 50)
-                self.assertEqual(profile.quality_status, expected_status)
+                self.assertIn("provisional", quality_status)
                 self.assertTrue(all(
                     point.width_left_m == expected_half_width
                     and point.width_right_m == expected_half_width
