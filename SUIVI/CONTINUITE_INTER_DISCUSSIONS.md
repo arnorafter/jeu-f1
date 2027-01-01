@@ -2860,3 +2860,17 @@ Le run PR [53052125585](https://github.com/arnorafter/jeu-f1/actions/runs/530521
 - V460 run 53210995846 : **success**, 28 tests + 2 sous-tests.
 - V465 run 53210930639 : **success**, 8 tests.
 - La seule validation globale restante est V86 run 53210995864, encore en cours. Les anciens échecs du commit avant optimisation restent conservés ; les nouveaux runs verts remplacent seulement leur statut de validation, pas leur historique.
+
+
+### Clôture V465 — détection live sur les 18 circuits validée (1 janvier 2027)
+
+- V465 run 53210930639 : **success**, 8 tests.
+- V460 run 53210995846 : **success**, 28 tests + 2 sous-tests.
+- V373 run 53210995816 : **success**, course réelle 18 voitures, incidents/race-control/pénalités et HTTP/API.
+- V86 run 53210995864 : **success**, dont V332 simulation complète des 18 GP avec toutes les équipes, V342 audit d'identité et V198 audit GPS.
+- V295/V296 run 53210995850 : **success**, pluie pleine saison et dashboard.
+- V465 est le détecteur de présence d'un duel, pas un calculateur de réussite. Le calculateur existant est inchangé ; aucun résultat de dépassement n'est inféré de la seule présence du duel.
+- La première version a exposé deux timeouts live ; l'optimisation de scans par fenêtre/tour les a corrigés. Les anciens runs restent conservés, et les runs verts ci-dessus sont les validations finales.
+- Aucune règle sportive, aucun coefficient, aucune dimension véhicule ou largeur de piste modifiés. Aucun merge dans `main`, aucun déploiement, aucune dépense/facturation.
+- Pourcentage global maintenu à 87 % ; la livraison V465 clôt ce bloc, pas l'ensemble du jeu.
+- Rapport : `SUIVI/EXECUTIONS/V465-DETECTION-DUELS-18-CIRCUITS-2027-01-01.md`.
