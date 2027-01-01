@@ -27,8 +27,11 @@ class V446ThreeCircuitContinuousDuelTests(unittest.TestCase):
                     ]
                     self.assertTrue(side_by_side)
                     expected_inside = "C00" if pass_side == "inside" else "C01"
+                    expected_turn = "left" if result.turn_sign > 0 else "right"
                     resolved_side_by_side = [
-                        frame for frame in side_by_side if frame.inside_car_id is not None
+                        frame for frame in side_by_side
+                        if frame.inside_car_id is not None
+                        and frame.turn_direction == expected_turn
                     ]
                     self.assertTrue(resolved_side_by_side,
                                     f"{circuit_name}/{pass_side}: no resolved inside/outside frame")
