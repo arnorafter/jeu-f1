@@ -275,6 +275,59 @@ class V405NurburgringTests(unittest.TestCase):
         self.assertEqual(len(diagnostics), 6)
 
 
+    def test_largest_width_steps_are_probed_at_duel_edge_margins(self):
+        points = self.loaded.geometry.points
+        right = self.loaded.width_right_m_by_point
+        left = self.loaded.width_left_m_by_point
+        ranked = sorted(
+            range(len(points)),
+            key=lambda i: max(
+                abs(right[(i + 1) % len(points)] - right[i]),
+                abs(left[(i + 1) % len(points)] - left[i]),
+            ),
+            reverse=True,
+        )[:8]
+        diagnostics = []
+        for index in ranked:
+            station = points[index].distance_m
+            source = make_isolated_nurburgring_source(
+                self.loaded.geometry.circuit_length_m, station
+            )
+            result = run_track_aware_overtake_v395(
+                source, circuit_name="Nürburgring",
+                scenario_id="inside_pass_wide_clearance",
+                attacker_id="C00", defender_id="C01",
+                max_lateral_speed_mps_by_car={cid: 3.0 for cid in IDS},
+                max_lateral_accel_mps2_by_car={cid: 5.0 for cid in IDS},
+                vehicle_length_m_by_car={cid: 4.5 for cid in IDS},
+                vehicle_width_m_by_car={cid: 2.0 for cid in IDS},
+                envelope_radius_m=0.75, initial_attacker_deficit_m=8.0,
+                maximum_side_by_side_gap_m=4.1, required_exit_lead_m=4.0,
+                allow_unvalidated_geometry=True,
+            )
+            attacker_margins = [
+                frame.attacker_track_edge_margin_m for frame in result.geometry_audit.frames
+                if frame.attacker_track_edge_margin_m is not None
+            ]
+            defender_margins = [
+                frame.defender_track_edge_margin_m for frame in result.geometry_audit.frames
+                if frame.defender_track_edge_margin_m is not None
+            ]
+            diagnostics.append({
+                "station_m": round(station, 3),
+                "right_width_step_m": round(abs(right[(index + 1) % len(right)] - right[index]), 3),
+                "left_width_step_m": round(abs(left[(index + 1) % len(left)] - left[index]), 3),
+                "minimum_attacker_edge_margin_m": round(min(attacker_margins), 4),
+                "minimum_defender_edge_margin_m": round(min(defender_margins), 4),
+                "sampled_track_clear": result.track_limits_sampled_clear,
+                "candidate_accepted": result.candidate_accepted,
+                "swept_unresolved_intervals": result.swept_geometry_audit.unresolved_interval_count,
+            })
+        print({"V405_NURBURGRING_WIDTH_STEP_DUEL_PROBES": diagnostics})
+        self.assertEqual(len(diagnostics), 8)
+        self.assertTrue(all(row["minimum_attacker_edge_margin_m"] is not None for row in diagnostics))
+        self.assertTrue(all(row["minimum_defender_edge_margin_m"] is not None for row in diagnostics))
+
     def test_tightest_station_wide_clearance_is_audited_not_assumed_safe(self):
         station = 4369.19
         source = make_isolated_nurburgring_source(self.loaded.geometry.circuit_length_m, station)
