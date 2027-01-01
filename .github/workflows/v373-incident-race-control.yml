@@ -1,5 +1,12 @@
 name: V373 incidents, penalties and live race-control integration
 on:
+  push:
+    branches: [feature/v453-live-session-wheel-audit-contract]
+    paths:
+      - "V373/**"
+      - "V261/**"
+      - "V111/**"
+      - ".github/workflows/v373-incident-race-control.yml"
   pull_request:
     paths:
       - "V373/**"
