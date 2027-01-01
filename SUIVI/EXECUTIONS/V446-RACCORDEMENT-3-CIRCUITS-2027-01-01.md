@@ -22,3 +22,12 @@ Chaque probe passe par V393 (repère piste, chevauchement, côté intérieur/ext
 - Contrôle spécifique que Zandvoort ne reçoit aucune marge de bord fabriquée.
 - Régression V415, profils V440/V442 et compilation du pipeline.
 - Résultat CI à inscrire après confirmation réelle.
+
+
+## Corrections issues des premières exécutions CI
+
+- Run 53170187986 : échec sur les cas Imola, où le choix du repère de virage n'était pas assez stable pour toutes les positions échantillonnées.
+- Run 53170267324 : le contrôle de stabilité trop large ne trouvait pas de fenêtre complète et certains échantillons de transition étaient classés comme si le côté intérieur était déterminé. La sélection de centreline a été alignée sur l'adaptateur V415 déjà testé ; les corridors provisoires V440/V442 sont conservés comme hypothèses uniformes, sans prétendre à des bords mesurés.
+- Le test V446 a été corrigé pour n'exiger une attribution intérieur/extérieur que lorsque V393 fournit explicitement un sens de virage résolu correspondant à la fenêtre sélectionnée. Les phases ambiguës ne sont pas forcées dans une catégorie.
+- Correctifs : commits `37c7a05a`, `d69264bf`, `7a5fb385`, `acc8bc11`.
+- **Statut CI après le dernier correctif : non confirmé**. Les deux runs précédents restent enregistrés comme échecs ; aucun succès final n'est revendiqué tant qu'un run sur le code corrigé n'a pas terminé.
