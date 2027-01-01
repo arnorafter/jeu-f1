@@ -145,6 +145,12 @@ class V405NurburgringTests(unittest.TestCase):
                 "required_clearance_m": round(row.required_clearance_m, 4),
             } for row in result.scenario_run.audit.envelope.overlaps[:12]],
             "candidate_accepted": result.candidate_accepted,
+            "minimum_sampled_edge_margin_m": {
+                "attacker": round(min(frame.attacker_track_edge_margin_m for frame in result.geometry_audit.frames
+                                      if frame.attacker_track_edge_margin_m is not None), 6),
+                "defender": round(min(frame.defender_track_edge_margin_m for frame in result.geometry_audit.frames
+                                      if frame.defender_track_edge_margin_m is not None), 6),
+            },
             "v413_gate_accepted": acceptance.accepted,
         }})
 
@@ -338,6 +344,12 @@ class V405NurburgringTests(unittest.TestCase):
             "right_width_range_m": (min(right), max(right)),
             "left_width_range_m": (min(left), max(left)),
             "quality_status_remains": self.loaded.quality_status,
+            "largest_adjacent_width_changes_m": sorted([
+                (round(abs(right[(i + 1) % len(right)] - right[i]), 4),
+                 round(abs(left[(i + 1) % len(left)] - left[i]), 4),
+                 round(station_steps[i], 3), i)
+                for i in range(len(points))
+            ], reverse=True)[:8],
         }})
 
 if __name__ == "__main__":
