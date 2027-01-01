@@ -65,6 +65,31 @@ class V446ThreeCircuitContinuousDuelTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             run_three_circuit_duel_probe_v446("Unknown GP", "inside")
 
+    def test_acceptance_is_invariant_to_probe_sampling_density(self):
+        """A finer time grid must not change the continuous gate decision."""
+        for circuit_name in CIRCUITS:
+            for pass_side in ("inside", "outside"):
+                with self.subTest(circuit=circuit_name, side=pass_side):
+                    coarse = run_three_circuit_duel_probe_v446(
+                        circuit_name, pass_side, sample_step_s=0.5
+                    )
+                    fine = run_three_circuit_duel_probe_v446(
+                        circuit_name, pass_side, sample_step_s=0.25
+                    )
+                    self.assertEqual(coarse.accepted, fine.accepted)
+                    self.assertTrue(coarse.accepted)
+                    self.assertTrue(fine.accepted)
+                    self.assertEqual(
+                        coarse.continuous_gate.swept_audit.unresolved_interval_count, 0
+                    )
+                    self.assertEqual(
+                        fine.continuous_gate.swept_audit.unresolved_interval_count, 0
+                    )
+
+    def test_invalid_probe_sampling_step_is_rejected(self):
+        with self.assertRaises(ValueError):
+            run_three_circuit_duel_probe_v446("Imola", "inside", sample_step_s=0.3)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
