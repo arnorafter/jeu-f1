@@ -8,11 +8,11 @@ edges or changing the sporting rules.
 from __future__ import annotations
 
 import math
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 from V377.lateral_motion_v377 import LateralMotionRunV377, LateralMotionSampleV377
 from V393.track_frame_duel_geometry_v393 import (
-    TrackGeometryV393, DuelGeometryAuditV393, _turn_sign_v393,
+    TrackCentrelinePointV393, TrackGeometryV393, DuelGeometryAuditV393, _turn_sign_v393,
     audit_track_frame_duel_v393,
 )
 from V413.continuous_duel_acceptance_v413 import (
@@ -25,7 +25,7 @@ from V442.abu_dhabi_gameplay_circuit_v442 import load_abu_dhabi_gameplay_circuit
 CIRCUITS = ("Abu Dhabi", "Zandvoort", "Imola")
 CAR_IDS = tuple(f"C{i:02d}" for i in range(18))
 KEY_TIMES = (0.0, 2.0, 4.0, 6.0, 8.0)
-STABILITY_OFFSETS_M = (-8.0, 0.0, 6.0, 10.0, 20.0, 30.0, 36.0, 40.0, 50.0)
+STABILITY_OFFSETS_M = (6.0, 10.0, 20.0, 30.0, 36.0)
 
 
 @dataclass(frozen=True)
@@ -44,17 +44,34 @@ class CircuitDuelProbeV446:
 
 
 def load_three_circuit_geometry_v446(circuit_name: str) -> tuple[TrackGeometryV393, str]:
-    """Load each circuit from its existing gameplay/research source, preserving caveats."""
+    """Load the common V415 centreline and retain only explicitly provisional width evidence.
+
+    V440/V442 gameplay profiles are loaded as the provenance for their provisional
+    uniform corridor assumptions. Their corridor is applied uniformly to the
+    corresponding V406 centreline candidate; it is not represented as surveyed
+    station-by-station width data.
+    """
+    base = load_v406_duel_candidate_v415(circuit_name)
     if circuit_name == "Abu Dhabi":
         profile = load_abu_dhabi_gameplay_circuit_v442()
-        return profile.track_geometry, profile.quality_status
-    if circuit_name == "Zandvoort":
-        geometry = load_v406_duel_candidate_v415("Zandvoort")
-        return geometry, "centreline_candidate_widths_unknown"
-    if circuit_name == "Imola":
+        half_width = 6.0
+        status = profile.quality_status
+    elif circuit_name == "Zandvoort":
+        half_width = None
+        status = "centreline_candidate_widths_unknown"
+    elif circuit_name == "Imola":
         profile = load_imola_gameplay_circuit_v440()
-        return profile.track_geometry.geometry, profile.quality_status
-    raise ValueError(f"V446 unsupported circuit: {circuit_name}")
+        half_width = 4.5
+        status = profile.quality_status
+    else:
+        raise ValueError(f"V446 unsupported circuit: {circuit_name}")
+    if half_width is None:
+        return base, status
+    points = tuple(
+        TrackCentrelinePointV393(p.distance_m, p.x_m, p.y_m, half_width, half_width)
+        for p in base.points
+    )
+    return TrackGeometryV393(base.circuit_length_m, points), status
 
 
 def _curvature_rows(track: TrackGeometryV393):
@@ -74,7 +91,7 @@ def _curvature_rows(track: TrackGeometryV393):
 
 
 def select_stable_turn_window_v446(track: TrackGeometryV393) -> tuple[float, int]:
-    """Select a strong turn whose sign stays stable across the entire probe window."""
+    """Select a strong, locally stable turn direction using V415 probe conventions."""
     candidates = []
     for station, signed_curvature in _curvature_rows(track):
         signs = tuple(_turn_sign_v393(track, station + offset)
