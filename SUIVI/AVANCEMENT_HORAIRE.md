@@ -6372,3 +6372,8 @@ La prochaine priorité fonctionnelle retenue est la chaîne incidents / Safety C
 - Aucun code moteur, paramètre sportif, coefficient, circuit ou résultat historique n'a été modifié.
 - Vérification : le fichier workflow relu après publication contient bien les changements. Aucun run GitHub Actions n'est encore retourné pour le commit de workflow ; tests V395 non exécutés/confirmés dans cette exécution. Validation CI en attente, aucun succès revendiqué.
 - Avancement global : inchangé ; aucun pourcentage supplémentaire revendiqué sans tests verts et sans registre exhaustif recalculable.
+
+
+### Complément de vérification — 2 janvier 2027, 00h05
+
+Le run GitHub Actions **V86 dependency regression #2740** a été créé pour le commit `816762b222a609ba838a949b1f8fd16c47d7e39f` (run `53213602153`). Son état est **in_progress** ; aucun résultat de tests n'est encore disponible. La validation reste donc en attente.
