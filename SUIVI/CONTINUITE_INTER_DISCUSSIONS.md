@@ -2659,3 +2659,11 @@ Le run PR [53052125585](https://github.com/arnorafter/jeu-f1/actions/runs/530521
 - Le tracé V361 ne contient aucun profil de largeur gauche/droite. Le résultat est strictement `LENGTH_SANITY_PASS_ONLY_TURN_LOCALIZATION_NOT_CERTIFIED` : aucun début/fin de virage, bord piste, espace latéral ou dépassement n'est certifié.
 - Ajout de `V422/imola_turn_localization_audit_v422.json` et tests fail-closed `V422/test_imola_turn_localization_audit_v422.py`.
 - Pas de changement moteur ni de règle sportive. Avancement global maintenu à 87 % ; PR #243 reste draft, aucun merge/déploiement.
+
+
+**V423 — correction du référentiel virages Imola pour la F1 actuelle (1 janvier 2027)**
+- La carte FIA du GP 2025 indique explicitement 19 virages numérotés et une longueur centreline de 4,909 km. Source : https://www.fia.com/system/files/decision-document/2025_imola_event_-_circuit_map_-_imola_2025_0.pdf#page=2.
+- Le tableau Autodromo 2021 V420 compte 21 virages : il est conservé comme métadonnée historique de cette présentation, mais ne doit pas être assimilé à la numérotation des 19 virages FIA F1 2025.
+- Correction appliquée aux métadonnées V420, à l'audit V422 et aux tests V406/V422. Aucune correspondance individuelle entre les 21 fiches 2021 et les 19 virages FIA n'est inventée.
+- La polyline V361 reste uniquement validée sur sa longueur globale ; les abscisses des 19 virages FIA et les profils de bords gauche/droite ne sont toujours pas localisés. Aucun espace latéral ni dépassement n'est certifié.
+- Aucun changement moteur ou règle sportive. Avancement global maintenu à 87 %, PR #243 draft, aucun merge/déploiement.
