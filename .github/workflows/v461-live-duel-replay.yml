@@ -1,0 +1,20 @@
+name: V461 live duel replay UI contract
+on:
+  push:
+    branches:
+      - feature/v453-live-session-wheel-audit-contract
+    paths:
+      - "V261/race.html"
+      - "V461/**"
+      - ".github/workflows/v461-live-duel-replay.yml"
+  workflow_dispatch:
+jobs:
+  replay-ui-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run replay contract tests
+        run: python -m pytest -q V461/test_live_overtake_replay_v461.py V461/test_live_duel_replay_states_v461.py
