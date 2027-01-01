@@ -6769,3 +6769,12 @@ Le run GitHub Actions PR [53052125585](https://github.com/arnorafter/jeu-f1/acti
 - V437 fournit 530 stations à 10 m sur la centreline V432, demi-largeur provisoire 6 m de chaque côté. C'est suffisant pour les tests de géométrie des duels ; ce n'est pas une mesure FIA des limites réelles.
 - Le run complet 53143627194 a échoué sur deux assertions étrangères à V437 : V436 testait encore l'ancien statut UNKNOWN après adoption du corridor provisoire ; V438 comparait des flottants WMS par égalité exacte. Les deux tests ont été corrigés (V436 attendu mis à jour ; V438 utilise une tolérance numérique). Nouveau run complet déclenché, en attente.
 - Avancement global maintenu à 87 % jusqu'à CI verte ; aucun changement moteur/règles, aucun merge/déploiement.
+
+
+**V440 — Abu Dhabi : couverture des 16 virages et du tour complet (1 janvier 2027)**
+- Ajout d'une matrice de 32 probes synthétiques : intérieur + extérieur sur chacun des 16 virages, à partir des marqueurs de localisation Track Atlas (indications de zone, pas apex FIA exacts).
+- Chaque probe utilise la centreline V432 et le corridor QA provisoire V437 (12 m nominal, 6 m de chaque côté), avec échantillonnage temporel de 0,5 s.
+- Critères : zéro overlap de rectangles, zéro intervalle V413 non résolu, côté intérieur stable V429, marges positives des deux voitures dans le corridor QA pendant le chevauchement.
+- Nouveau test : `V440/test_abu_dhabi_full_lap_duels_v440.py`. Rapport : `SUIVI/EXECUTIONS/V440-ABU-DHABI-VALIDATION-16-VIRAGES-2027-01-01.md`. Workflow V396 étendu pour lancer V440 et compileall.
+- Correction V436 : l'assertion de contrat utilisait les clés `wallLeft/wallRight` alors que le manifeste normalise les noms `wall_left/wall_right`. Assertion corrigée selon le schéma réel.
+- CI V440 à confirmer ; aucun résultat vert annoncé avant retour du workflow. Abu Dhabi ne sera marqué terminé qu'après réussite des 32 probes et de la suite CI complète. Aucun changement moteur/règles, aucun merge/déploiement.
