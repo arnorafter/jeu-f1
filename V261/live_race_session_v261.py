@@ -1046,5 +1046,5 @@ def ask_race_engineer_v261(session_id: str, topic: str) -> dict[str, Any]:
 __all__ = [
     "start_live_race_v261", "get_live_race_v261",
     "queue_player_command_v261", "ask_race_engineer_v261",
-    "publish_duel_trajectory_v261",
+    "publish_duel_trajectory_v261", "publish_motion_run_duel_v261",
 ]
