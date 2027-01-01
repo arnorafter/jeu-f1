@@ -4,6 +4,7 @@ import unittest
 from V377.lateral_motion_v377 import LateralMotionRunV377, LateralMotionSampleV377
 from V394.track_geometry_loader_v394 import load_track_geometry_v394
 from V395.track_aware_overtake_v395 import run_track_aware_overtake_v395
+from V402.swept_world_duel_v402 import audit_swept_world_duel_v402
 
 IDS = tuple(f"C{i:02d}" for i in range(18))
 TIMES = (0.0, 2.0, 4.0, 6.0, 8.0)
@@ -67,7 +68,26 @@ class V401HockenheimTests(unittest.TestCase):
         self.assertTrue(result.candidate_accepted)
         self.assertEqual(result.geometry_audit.overlap_count, 0)
         self.assertTrue(all(frame.attacker_within_track and frame.defender_within_track for frame in result.geometry_audit.frames))
+        swept = audit_swept_world_duel_v402(
+            result.geometry_audit,
+            vehicle_length_m_by_car={cid: 4.5 for cid in IDS},
+            vehicle_width_m_by_car={cid: 2.0 for cid in IDS},
+        )
+        self.assertEqual(len(swept.intervals), len(TIMES) - 1)
+        self.assertEqual(swept.certified_clear_interval_count + swept.unresolved_interval_count, len(TIMES) - 1)
+        self.assertGreater(swept.unresolved_interval_count, 0)
         print({
+            "swept_certified_clear_intervals": swept.certified_clear_interval_count,
+            "swept_unresolved_intervals": swept.unresolved_interval_count,
+            "swept_intervals": [{
+                "index": row.interval_index,
+                "start_s": row.start_time_s,
+                "end_s": row.end_time_s,
+                "minimum_relative_distance_m": round(row.minimum_relative_centre_distance_m, 3),
+                "radius_sum_m": round(row.conservative_radius_sum_m, 3),
+                "certified_clear": row.certified_clear,
+            } for row in swept.intervals],
+        })
             "contact_free": result.contact_free,
             "candidate_accepted": result.candidate_accepted,
             "overlap_count": result.geometry_audit.overlap_count,
