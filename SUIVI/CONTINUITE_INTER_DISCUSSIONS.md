@@ -2605,3 +2605,12 @@ Le run PR [53052125585](https://github.com/arnorafter/jeu-f1/actions/runs/530521
 - V415 CI run 53129211425 success ; V403 intégration/régression run 53129211378 success. Le rapport détaillé est SUIVI/EXECUTIONS/V415-DUELS-3-CIRCUITS-2027-01-01.md.
 - Verrou suivant : traiter le cas Zandvoort extérieur non résolu, obtenir des largeurs locales fiables pour les trois circuits et multiplier les secteurs testés. Aucun chapitre incidents/pénalités/Safety Car avant clôture de la latéralité.
 - Cumul global inchangé à 87 %, delta global +0 point.
+
+
+### V416 — 1 janvier 2027 — raffinement temporel Zandvoort extérieur
+
+- Le probe de référence à 2,0 s reste bloqué par V413 (3/4 libres, 1 unresolved).
+- Un test complémentaire subdivise les mêmes keyframes synthétiques à 0,5 s (17 poses sur 8 s), sans modifier le gate, les dimensions, les seuils ou le modèle de collision.
+- Le raffinement obtient 16/16 intervalles certifiés libres, 0 unresolved et passe V413. Le scénario grossier demeure refusé dans la matrice QA ; aucune fausse promotion du résultat grossier.
+- V415 CI run 53129775180 success (tests V415, régressions V413/V404, compilation). Le rapport V415 a été complété avec ce résultat.
+- Portée limitée : mouvement synthétique et modèle interpolé seulement ; aucun profil local de largeur ni preuve de trajectoire réelle. Pas de statut production et avancement global inchangé à 87 %.
