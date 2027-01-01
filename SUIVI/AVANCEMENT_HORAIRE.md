@@ -6434,3 +6434,12 @@ Le run GitHub Actions PR [53052125585](https://github.com/arnorafter/jeu-f1/acti
 - PR #236 ouverte en brouillon vers V386, non fusionnée. Rapport : SUIVI/EXECUTIONS/V387-2027-01-01.md.
 - Limite : audit Frenet plan, pas de courbure géoréférencée, télémétrie de lacet ni limites de piste ; aucun solveur de contact complet. La validation physique en virage reste à poursuivre.
 - Aucun changement des règles sportives, coefficients, dimensions de référence ou résultats antérieurs. Aucun déploiement, paiement ou activation de facturation.
+
+
+## Relevé append-only — V388 — 1 janvier 2027
+
+- Garde-fou V387 : rejet explicite d'une direction de déplacement dégénérée au lieu de supposer arbitrairement un cap droit.
+- Rejet des timestamps non finis.
+- Deux tests négatifs ajoutés ; workflow dédié exécute la suite V387, la régression V385 et la compilation V377–V387.
+- Rapport initial : SUIVI/EXECUTIONS/V388-2027-01-01.md. CI à confirmer après exécution.
+- Aucun changement des paramètres sportifs, dimensions, seuils SAT ou résultats historiques. Aucun déploiement ni dépense.
