@@ -2509,3 +2509,16 @@ Le run PR [53052125585](https://github.com/arnorafter/jeu-f1/actions/runs/530521
 - V396 distingue désormais `candidate_raw_telemetry_gate_passed` (6 nouveaux circuits), `candidate_alignment_rejected` (Espagne), `candidate_widths_missing` (Imola), `candidate_not_telemetry_audited` (Mexico, Brazil, Australia, Hockenheim, Nürburgring, Chine), les deux layouts rejetés et les deux pilotes acceptés.
 - Tests V396 étendus ; CI run 53102446486 completed/success : https://github.com/arnorafter/jeu-f1/actions/runs/53102446486 . Les runs 53102425992/53102419401 testaient une version de test obsolète (attente 13 candidats) ; le test corrigé du run 53102440130 et le workflow final 53102446486 sont verts.
 - Rapport V396 mis à jour. PR #243 reste brouillon, aucun merge/déploiement.
+
+
+### V397 — 1 janvier 2027 — alignement GPS en pleine résolution
+
+- Deux archives privées du Library et le classeur `Calcul_geometrie_portions_18_circuits_v1.xlsx` ont été matérialisés localement, sans être copiés dans GitHub. SHA-256 enregistrés dans `V397/telemetry_alignment_audit_v397.json`.
+- Reprise de la méthode V182 exacte (ICP rigide 2D, 8 orientations, 25 itérations, fit tronqué 85 %, métriques tous points), avec six tours secs de six pilotes distincts et météo vérifiée pour chaque circuit du groupe V182.
+- Huit circuits passent : Mexico RMSE max 4,369 m ; Canada 3,839 ; Brazil 3,876 ; Australia 6,481 ; Espagne 7,653 ; Autriche 4,344 ; Chine 5,034 ; Japon 2,316. Couverture min. entre 97,852 et 98,991 %, cohérence directionnelle >=99,714 %, écart longueur <0,4 %.
+- Deux rejets : Abu Dhabi RMSE 43,695 m ; Zandvoort 30,949 m (météo non vérifiée). Pas de promotion.
+- V178 : Bahreïn, Silverstone, Spa/Belgique, Canada, Japon, Monza, Autriche passés sur 42 tours synchronisés GPS/car_data. COTA et Monza restent pilotes acceptés V136. Union des validations V136/V178/V182 : 13/18 circuits.
+- Les cinq bloqués : Abu Dhabi, Zandvoort, Imola (84 points, 88,670 m RMSE V178, sans largeur), Hockenheim (118 points bacinger, sans largeur ni télémétrie qualifying 2024), Nürburgring (131 points bacinger, sans largeur ni télémétrie qualifying 2024). Hockenheim layout GP-Strecke 2002–2019 confirmé historiquement.
+- Ajout `V397/telemetry_alignment_audit_v397.json`, tests et workflow. Rapport : `SUIVI/EXECUTIONS/V397-ALIGNEMENT-GPS-18-CIRCUITS-2027-01-01.md`.
+- CI V397 run 53103582122 completed/success ; V396 run 53102542727 success. PR #243 toujours brouillon. Aucun merge/déploiement.
+- Limite : validation de centerline/alignement GPS uniquement, pas de certification FIA des limites, pas de branchement complet moteur actif ni validation continue entre échantillons. Aucun chapitre incidents/pénalités/Safety Car avant résolution latérale.
