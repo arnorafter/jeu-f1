@@ -2623,3 +2623,13 @@ Le run PR [53052125585](https://github.com/arnorafter/jeu-f1/actions/runs/530521
 - La recherche actuelle ne trouve pas deux fenêtres séparées admissibles sur Abu Dhabi ni Imola ; pas de géométrie ajoutée artificiellement. Les résultats restent synthétiques, sans largeur locale ni preuve de limites de piste.
 - V415 CI run 53129899793 success ; V403 régression run 53129899804 success, avec tests V403/V405/V415, V404/V402/V401/V393/V394/V395 et compilation.
 - Rapport mis à jour dans SUIVI/EXECUTIONS/V415-DUELS-3-CIRCUITS-2027-01-01.md. Aucun circuit promu production, cumul global inchangé à 87 %.
+
+
+### V418 — 1 janvier 2027 — audit des sources de largeur locales
+
+- TUMFTM `racetrack-database` contient des profils de largeur droite/gauche extraits d'images satellite pour Yas Marina (1110 points) et Zandvoort (864 points, classé DTM par la source). Le README indique que la qualité varie fortement selon les lieux.
+- Recalage exploratoire V406/TUM à 300 points : Yas RMS 24,08 m (échelle 0,96996), Zandvoort RMS 11,99 m (échelle 0,99424). Trop élevé pour transférer les largeurs. Ce premier filtre n'est pas un ICP complet ; aucune correspondance de station n'est acceptée.
+- Imola : source FIA WEC/ELMS trouvée avec largeur globale 9 m seulement, sans profil local. Interdiction de convertir cette largeur globale en profil constant.
+- Aucun CSV tiers importé, aucune largeur injectée, aucune marge de bord produite. V393 reste fail-closed avec marges inconnues.
+- Rapport V418 et JSON : `V418/AUDIT_PROFILS_LARGEUR_EXTERNES_V418.md`, `V418/external_track_width_source_audit_v418.json`. Licence TUM LGPL-3.0 et dérivation OSM/ODbL à examiner avant redistribution.
+- Aucune promotion production, aucun changement des règles sportives ou de la logique d'incident. PR #243 reste draft, avancement global 87 %.
