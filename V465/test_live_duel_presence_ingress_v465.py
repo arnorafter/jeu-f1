@@ -107,6 +107,35 @@ class LiveDuelPresenceIngressV465Tests(unittest.TestCase):
         self.assertEqual(second["duels_detected"], 0)
         self.assertEqual(len(published), 1)
 
+    def test_scans_only_after_window_entry_and_stops_after_field_passes(self):
+        ingress, published = self.make_ingress()
+        entry = ingress.window.entry_distance_m
+        below = {
+            car_id: entry - 100.0 + index * 0.1
+            for index, car_id in enumerate(CAR_IDS)
+        }
+        above = {
+            car_id: entry + 100.0 + index * 0.1
+            for index, car_id in enumerate(CAR_IDS)
+        }
+        ingress.record_rows_and_detect(1.0, [
+            {"car_id": car_id, "lap": 1, "distance_m": below[car_id], "speed_kmh": 180.0}
+            for car_id in CAR_IDS
+        ], race_laps=1)
+        self.assertEqual(ingress._last_scan_timestamp_s, -1.0)
+        first = ingress.record_rows_and_detect(1.5, [
+            {"car_id": car_id, "lap": 1, "distance_m": above[car_id], "speed_kmh": 180.0}
+            for car_id in CAR_IDS
+        ], race_laps=1)
+        self.assertIn(1, ingress._completed_laps)
+        self.assertGreaterEqual(first["duels_detected"], 0)
+        second = ingress.record_rows_and_detect(2.0, [
+            {"car_id": car_id, "lap": 1, "distance_m": above[car_id] + 10.0, "speed_kmh": 180.0}
+            for car_id in CAR_IDS
+        ], race_laps=1)
+        self.assertEqual(second["duels_detected"], 0)
+        self.assertEqual(len(published), 1)
+
     def test_rejects_circuit_without_existing_window(self):
         with self.assertRaisesRegex(ValueError, "exactly one existing eligible"):
             self.make_ingress("Circuit inconnu")
