@@ -1,6 +1,8 @@
 """V394 tests for real, pinned circuit geometry and fail-closed quality gates."""
 import unittest
 
+from V377.lateral_motion_v377 import LateralMotionRunV377, LateralMotionSampleV377
+from V393.track_frame_duel_geometry_v393 import audit_track_frame_duel_v393
 from V394.track_geometry_loader_v394 import (
     list_track_geometry_quality_v394, load_track_geometry_v394,
 )
@@ -26,6 +28,36 @@ class V394Tests(unittest.TestCase):
             load_track_geometry_v394("Abu Dhabi", allow_unvalidated=True)
         with self.assertRaises(ValueError):
             load_track_geometry_v394("Imola", allow_unvalidated=True)
+
+    def test_pilot_accepted_real_centreline_runs_through_duel_audit(self):
+        loaded = load_track_geometry_v394("Monza")
+        ids = tuple(f"C{i:02d}" for i in range(18))
+        samples = {}
+        for i, cid in enumerate(ids):
+            if cid == "C00":
+                stations = (1000.0, 1005.0, 1010.0)
+                offset = -0.5
+            elif cid == "C01":
+                stations = (1003.0, 1008.0, 1013.0)
+                offset = 0.5
+            else:
+                base = 2000.0 + i * 50.0
+                stations = (base, base + 5.0, base + 10.0)
+                offset = 0.0
+            samples[cid] = tuple(
+                LateralMotionSampleV377(t, s, 180.0, offset)
+                for t, s in zip((0.0, 0.5, 1.0), stations)
+            )
+        run = LateralMotionRunV377(loaded.geometry.circuit_length_m, samples)
+        lengths = {cid: 4.5 for cid in ids}
+        widths = {cid: 2.0 for cid in ids}
+        audit = audit_track_frame_duel_v393(
+            run, loaded.geometry, attacker_id="C00", defender_id="C01",
+            vehicle_length_m_by_car=lengths, vehicle_width_m_by_car=widths,
+        )
+        self.assertEqual(audit.checked_timestamps, 3)
+        self.assertEqual(audit.attacker_id, "C00")
+        self.assertEqual(audit.defender_id, "C01")
 
     def test_inventory_exposes_every_circuit_and_quality(self):
         rows = list_track_geometry_quality_v394()
