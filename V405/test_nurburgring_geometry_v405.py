@@ -176,6 +176,8 @@ class V405NurburgringTests(unittest.TestCase):
             results.append({
                 "station_m": round(station, 2),
                 "sampled_overlaps": result.geometry_audit.overlap_count,
+                "scenario_accepted": result.scenario_run.accepted,
+                "envelope_overlaps": len(result.scenario_run.audit.envelope.overlaps),
                 "candidate_accepted_after_swept_gate": result.candidate_accepted,
                 "track_limits_clear": result.track_limits_clear,
                 "all_sampled_poses_within_track": all(
@@ -196,6 +198,10 @@ class V405NurburgringTests(unittest.TestCase):
             })
         print({"V405_NURBURGRING_DUEL_PROBES_SYNTHETIC": results})
         self.assertEqual(len(results), 2)
+        # Both probes are isolated from unrelated synthetic traffic; the
+        # only rejection below is the continuous C00/C01 rectangle conflict.
+        self.assertTrue(all(result["scenario_accepted"] for result in results))
+        self.assertTrue(all(result["envelope_overlaps"] == 0 for result in results))
         # The first probe has an actual midpoint rectangle overlap hidden
         # between sampled poses; V395 must now reject it, not call it safe.
         self.assertTrue(results[0]["interval_diagnostics"][2]["midpoint_overlap_detected"])
