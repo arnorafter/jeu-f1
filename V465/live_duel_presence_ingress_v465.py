@@ -15,7 +15,9 @@ from f1_intralap_window_detector_v92 import (
     PassWindowV92, WindowCrossingV92, detect_window_crossings_v92,
     load_windows_v92,
 )
-from V157.f1_race_progress_stream_v157 import to_v92_samples_v157
+from V157.f1_race_progress_stream_v157 import (
+    CarProgressTickV157, ProgressStreamV157, to_v92_samples_v157,
+)
 from V158.f1_runtime_progress_recorder_v158 import (
     RaceProgressRecorderV158, RuntimeCarStateV158, RuntimeSnapshotV158,
 )
@@ -39,6 +41,9 @@ class LiveDuelPresenceIngressV465:
     recorder: RaceProgressRecorderV158 = field(init=False)
     _published: set[tuple[int, str, str, str]] = field(default_factory=set, init=False)
     _last_scan_timestamp_s: float = field(default=-1.0, init=False)
+    _ticks_by_lap: dict[int, list[CarProgressTickV157]] = field(default_factory=dict, init=False)
+    _latest_laps: tuple[int, ...] = field(default=(), init=False)
+    _snapshot_count: int = field(default=0, init=False)
 
     def __post_init__(self) -> None:
         if not self.session_id.strip() or not self.circuit.strip() or not callable(self.publish):
@@ -64,6 +69,14 @@ class LiveDuelPresenceIngressV465:
     def record_snapshot(self, snapshot: RuntimeSnapshotV158) -> None:
         """Record one globally timestamped runtime frame without synthesizing motion."""
         self.recorder.record_snapshot(snapshot)
+        for row in snapshot.cars:
+            self._ticks_by_lap.setdefault(row.lap, []).append(CarProgressTickV157(
+                row.car_id, row.lap, snapshot.timestamp_s, row.distance_m,
+                row.speed_kmh, row.throttle_pct, row.brake_pct,
+                row.lateral_error_m, row.lateral_offset_m,
+            ))
+        self._latest_laps = tuple(sorted({row.lap for row in snapshot.cars}))
+        self._snapshot_count += 1
 
     def record_rows_and_detect(
         self, timestamp_s: float, car_rows: Sequence[Mapping[str, Any]], *, race_laps: int
@@ -92,24 +105,22 @@ class LiveDuelPresenceIngressV465:
         """Detect close entry crossings; deliberately does not resolve pass success."""
         if type(race_laps) is not int or race_laps < 1:
             raise ValueError("V465 race_laps must be a positive integer")
-        stream = self.recorder.build_stream()
-        samples = to_v92_samples_v157(stream)
-        latest_timestamp = max(tick.timestamp_s for tick in stream.ticks)
-        active_laps = sorted({
-            tick.lap for tick in stream.ticks
-            if tick.timestamp_s == latest_timestamp and tick.lap <= race_laps
-        })
         crossings = []
-        # Scan only lap groups represented by the newest synchronized frame.
-        # This preserves V92's crossing logic without rescanning the full season
-        # history on every 0.5-second runtime tick.
-        for actual_lap in active_laps:
-            lap_samples = [
-                replace(sample, lap=1) for sample in samples
-                if sample.lap == actual_lap
-            ]
-            if len(lap_samples) < 2:
+        # Keep the V92 detector scoped to lap groups in the newest frame. The
+        # V158 recorder still validates the complete session stream, while this
+        # per-lap index avoids sorting and rescanning the full race every tick.
+        for actual_lap in self._latest_laps:
+            if actual_lap > race_laps:
                 continue
+            ticks = self._ticks_by_lap.get(actual_lap, ())
+            if len(ticks) < 2:
+                continue
+            stream = ProgressStreamV157(
+                self.circuit, self.circuit_length_m, self.car_ids,
+                tuple(ticks), self.provenance,
+            )
+            samples = to_v92_samples_v157(stream)
+            lap_samples = [replace(sample, lap=1) for sample in samples]
             local = detect_window_crossings_v92(
                 self.window_circuit, lap_samples, self.windows, race_laps=1,
             )
@@ -149,7 +160,7 @@ class LiveDuelPresenceIngressV465:
             "session_id": self.session_id,
             "circuit": self.circuit,
             "window_id": self.window.window_id,
-            "snapshots": len({tick.timestamp_s for tick in self.recorder._ticks}),
+            "snapshots": self._snapshot_count,
             "duels_detected": len(crossings),
             "duels_published": accepted,
             "outcomes_resolved": False,
