@@ -57,25 +57,10 @@ class V395Tests(unittest.TestCase):
         self.assertEqual(result.geometry_audit.defender_id, "C01")
         self.assertEqual(result.provenance, "V395_V385_V394_V393_TRACK_AWARE_OVERTAKE_PIPELINE")
 
-    def test_missing_track_widths_are_reported_unknown_not_clear(self):
+    def test_missing_imola_centreline_is_reported_unavailable(self):
         from V394.track_geometry_loader_v394 import load_track_geometry_v394
-        circuit = load_track_geometry_v394("Imola", allow_unvalidated=True)
-        result = run_track_aware_overtake_v395(
-            make_source(circuit.geometry.circuit_length_m),
-            circuit_name="Imola", scenario_id="inside_pass_clearance",
-            attacker_id="C00", defender_id="C01",
-            max_lateral_speed_mps_by_car={cid: 3.0 for cid in IDS},
-            max_lateral_accel_mps2_by_car={cid: 5.0 for cid in IDS},
-            vehicle_length_m_by_car={cid: 4.5 for cid in IDS},
-            vehicle_width_m_by_car={cid: 2.0 for cid in IDS},
-            envelope_radius_m=0.75,
-            initial_attacker_deficit_m=8.0,
-            maximum_side_by_side_gap_m=4.1,
-            required_exit_lead_m=4.0,
-            allow_unvalidated_geometry=True,
-        )
-        self.assertIsNone(result.track_limits_sampled_clear)
-        self.assertIsNone(result.track_limits_clear)
+        with self.assertRaisesRegex(ValueError, "No Imola centreline"):
+            load_track_geometry_v394("Imola", allow_unvalidated=True)
 
     def test_default_pipeline_refuses_unaudited_circuit(self):
         from V394.track_geometry_loader_v394 import load_track_geometry_v394
