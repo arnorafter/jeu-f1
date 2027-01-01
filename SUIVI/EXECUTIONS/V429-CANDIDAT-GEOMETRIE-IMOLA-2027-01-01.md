@@ -45,3 +45,12 @@ V429 identifie un candidat de référence utile, sans le promouvoir. Prochaine �
 ## Validation CI V430
 - [V396 Full Calendar Track Geometry — run 53137678022](https://github.com/arnorafter/jeu-f1/actions/runs/53137678022) — success.
 - Le run est rattaché au commit de tête contenant V430. Unittest V406/V422/V424/V429/V430/V396/V393/V394/V395, régressions V362/V375 et compileall jusqu'à V430 sont réussis.
+
+
+## V431 — provenance OSM et continuité topologique du tracé automobile
+- Source Atlas `imola-gp` : relation OSM 9291096, version 6, sens antihoraire, boucle fermée, longueur géométrique 4 904,5 m. Le fichier détaille 32 ways ordonnés et leurs nœuds de raccordement.
+- Contrôle local du chaînage : les 31 jonctions consécutives utilisent exactement le même nœud OSM ; la dernière way rejoint le nœud initial 4797338707. Aucune géométrie de raccord artificielle n'est nécessaire selon le manifeste source.
+- Exclusions maintenues : bypass moto (176764793, 1025616646, 1025616647) et pit lane (196368195). Le nœud 5106325593 est un marqueur de départ exclu en tant que segment, mais reste un nœud de jonction du parcours.
+- Important : V431 certifie la provenance et la topologie de la chaîne Atlas, pas sa correspondance géométrique complète avec V361. Aucun recalage global, station T1–T19 ni largeur locale n'est encore établi.
+- Artefacts : `V431/imola_osm_relation_provenance_v431.json` et test dédié ; workflow V396 étendu à V431. CI post-V431 à vérifier.
+- Avancement global maintenu à 87 % ; aucun changement moteur ou règle.
