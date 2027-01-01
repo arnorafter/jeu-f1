@@ -60,6 +60,8 @@ class DuelGeometryFrameV393:
     defender_track_edge_margin_m: float | None
     attacker_within_track: bool | None
     defender_within_track: bool | None
+    attacker_wheels_outside_track: int | None
+    defender_wheels_outside_track: int | None
     turn_direction: str
     inside_car_id: str | None
     outside_car_id: str | None
@@ -155,6 +157,38 @@ def _track_widths_at_v393(track: TrackGeometryV393, distance_m: float) -> tuple[
             ratio = (d - s0) / (s1 - s0)
             return (first.width_right_m + ratio * (second.width_right_m - first.width_right_m), first.width_left_m + ratio * (second.width_left_m - first.width_left_m))
     raise ValueError("V393 track-width interpolation failed")
+
+
+def _wheels_outside_track_v393(
+    track: TrackGeometryV393, station_m: float, lateral_offset_m: float,
+    heading: tuple[float, float], vehicle_length_m: float, vehicle_width_m: float,
+) -> int | None:
+    """Count wheel centres beyond the gameplay edges in the local track frame.
+
+    Wheel centres are represented at the four vehicle rectangle corners because
+    approved vehicle data supplies overall length/width, not wheelbase/track.
+    One wheel outside is tolerated; two are not.
+    """
+    widths = _track_widths_at_v393(track, station_m)
+    if widths is None:
+        return None
+    width_right, width_left = widths
+    tangent = _tangent_at_v393(track, station_m)
+    right_axis = (tangent[1], -tangent[0])
+    forward, lateral = _axes_v393(heading)
+    outside = 0
+    for longitudinal_sign in (-1.0, 1.0):
+        for lateral_sign in (-1.0, 1.0):
+            wheel_offset = (
+                longitudinal_sign * vehicle_length_m / 2.0
+                * (forward[0] * right_axis[0] + forward[1] * right_axis[1])
+                + lateral_sign * vehicle_width_m / 2.0
+                * (lateral[0] * right_axis[0] + lateral[1] * right_axis[1])
+            )
+            wheel_lateral = lateral_offset_m + wheel_offset
+            if wheel_lateral > width_right or wheel_lateral < -width_left:
+                outside += 1
+    return outside
 
 
 def _track_edge_margin_v393(track: TrackGeometryV393, station_m: float, lateral_offset_m: float, heading: tuple[float, float], vehicle_length_m: float, vehicle_width_m: float) -> float | None:
@@ -294,6 +328,8 @@ def audit_track_frame_duel_v393(
         station_b = run.samples_by_car[defender_id][i].distance_m
         edge_a = _track_edge_margin_v393(track, station_a, a.lateral_offset_m, ha, vehicle_length_m_by_car[attacker_id], vehicle_width_m_by_car[attacker_id])
         edge_b = _track_edge_margin_v393(track, station_b, b.lateral_offset_m, hb, vehicle_length_m_by_car[defender_id], vehicle_width_m_by_car[defender_id])
+        wheels_a = _wheels_outside_track_v393(track, station_a, a.lateral_offset_m, ha, vehicle_length_m_by_car[attacker_id], vehicle_width_m_by_car[attacker_id])
+        wheels_b = _wheels_outside_track_v393(track, station_b, b.lateral_offset_m, hb, vehicle_length_m_by_car[defender_id], vehicle_width_m_by_car[defender_id])
         turn_a = _turn_sign_v393(track, station_a)
         turn_b = _turn_sign_v393(track, station_b)
         # A pair spanning a bend transition has no single defensible inside side.
@@ -311,7 +347,7 @@ def audit_track_frame_duel_v393(
         frames.append(DuelGeometryFrameV393(
             timestamp, attacker_id, defender_id, hypot(*delta), max(margins),
             longitudinal_margin <= 0, lateral_margin <= 0, max(margins) <= 0,
-            edge_a, edge_b, None if edge_a is None else edge_a >= 0,
+            edge_a, edge_b, None if wheels_a is None else wheels_a < 2,
             None if edge_b is None else edge_b >= 0,
             turn_direction, inside_id, outside_id,
         ))
