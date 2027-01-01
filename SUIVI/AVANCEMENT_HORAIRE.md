@@ -6638,3 +6638,13 @@ Le run GitHub Actions PR [53052125585](https://github.com/arnorafter/jeu-f1/acti
 - Le workflow `.github/workflows/v396-full-calendar-track-geometry.yml` inclut désormais V422 et V424 dans les déclencheurs push et pull_request, dans la suite unittest et dans compileall.
 - Cela rend les nouveaux audits réellement exécutables par la CI lors des prochains commits/PR correspondants. Aucun résultat CI n'est revendiqué à ce stade : les recherches de runs sur les commits de workflow n'ont pas encore retourné de run.
 - La localisation absolue des 19 virages FIA et les profils de largeur restent non résolus ; aucun changement moteur, aucune promotion production. Avancement global 87 %, PR #243 draft.
+
+
+## Relevé append-only — V426 — 1 janvier 2027 — couverture compileall des audits Imola
+
+- Correction ciblée du workflow `.github/workflows/v396-full-calendar-track-geometry.yml` : ajout de `V422` et `V424` à la commande `compileall`. Les deux suites unittest étaient déjà exécutées, mais la compilation ne couvrait pas ces packages malgré la formulation V425.
+- Commit code : `bd6355cd8f319d85d5052ba840244defcae97c94`.
+- Rapport : `SUIVI/EXECUTIONS/V426-CI-COMPILE-IMOLA-2027-01-01.md`.
+- La CI déclenchée par le changement doit encore confirmer cette compilation étendue ; aucun résultat post-V426 n'est annoncé avant le retour du run.
+- Aucun changement moteur, aucune donnée de largeur créée, aucune station de virage Imola inventée, aucune promotion production. Abu Dhabi, Zandvoort et Imola restent soumis à leurs limites de données respectives.
+- PR #243 reste draft ; aucun merge/déploiement. Avancement global maintenu à 87 %.
