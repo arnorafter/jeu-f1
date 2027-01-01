@@ -154,7 +154,9 @@ def run_track_aware_overtake_v395(
     contact_free = (
         geometry.overlap_count == 0
         and swept_geometry.unresolved_interval_count == 0
-        and track_limits_sampled_clear is not False
+        # Unknown track edges are not a pass: a duel cannot be accepted when
+        # lateral room has not been demonstrated at every sampled pose.
+        and track_limits_sampled_clear is True
     )
     return TrackAwareOvertakeRunV395(
         circuit, scenario, geometry, swept_geometry, track_limits_sampled_clear,
