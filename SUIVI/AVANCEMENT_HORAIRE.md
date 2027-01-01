@@ -6728,3 +6728,10 @@ Le run GitHub Actions PR [53052125585](https://github.com/arnorafter/jeu-f1/acti
 - Longueurs WGS84 projetées localement : 4 904,629 m Atlas et 4 898,212 m V361, différence 6,417 m.
 - Les 19 marqueurs Track Atlas sont des candidats seulement : 8 virages nommés, 7/19 nom-match OSM, 12/19 positionnés par fraction de tour. Pas d'assimilation aux stations FIA sans rapprochement cartographique.
 - Snapshots, test reproductible et rapport V434 ; workflow V396 étendu. Aucune largeur locale ni certification latérale ; avancement global 87 %.
+
+
+**V435 — Imola, inventaire des obstacles et dégagements OSM (1 janvier 2027)**
+- Couche Track Atlas surroundings, source OSM API 0.6, snapshot 2026-10-05 : 1 886 features au total ; extraction limitée aux 150 objets `barrier` et 14 polygones `runoff` (164 géométries conservées avec IDs OSM).
+- Proximité au centreline GP : 10/150 barrières sous 10 m, 78/150 sous 20 m ; 12/14 zones sable sous 10 m, 14/14 sous 20 m. Plus proche barrière 6,840 m ; plus proche sable 6,718 m.
+- Ces objets ne sont PAS les bords de chaussée : obstacles en arrière de zones de dégagement possibles, couverture OSM incomplète, multipolygones non assemblés. Aucun kerb dans cette couche. Aucune largeur gauche/droite ou espace de dépassement déductible.
+- JSON filtré et test V435 ajoutés ; workflow V396 étendu. Avancement 87 %, aucun changement moteur/règles.
