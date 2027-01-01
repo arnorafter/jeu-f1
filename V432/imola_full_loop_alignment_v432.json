@@ -1,0 +1,277 @@
+{
+  "version": "V432",
+  "circuit": "Imola",
+  "purpose": "Full-loop independent WGS84 centerline shape comparison and preservation of candidate corner markers.",
+  "sources": {
+    "atlas": {
+      "repository": "tobi/track-atlas",
+      "commit": "2d396b7b67c3195f4bf2c663615e3b134e0d651a",
+      "path": "tracks/imola/raw/layers/gp.geojson",
+      "license": "OpenStreetMap-derived geometry, ODbL 1.0",
+      "layout": "gp"
+    },
+    "v361": {
+      "repository": "often-called-pk/all-f1-tracks-gps",
+      "commit": "fec8e4b0ea38e180342e675081fdc8e0d8f29ee6",
+      "path": "circuits/it-1953.geojson",
+      "license": "See upstream repository license",
+      "layout": "it-1953"
+    }
+  },
+  "method": {
+    "coordinate_system": "WGS84 lon/lat transformed to local equirectangular metres around 44.34N, 11.71E",
+    "metric": "Directed nearest-point-to-segment residuals in both directions; no translation, rotation, scaling or cyclic realignment fitted.",
+    "sampling": "All vertices from both polylines, excluding duplicate closing vertex; distance to nearest segment of the opposite polyline."
+  },
+  "metrics": {
+    "atlas_points": 325,
+    "v361_points": 84,
+    "atlas_length_m": 4904.629,
+    "v361_length_m": 4898.212,
+    "atlas_to_v361": {
+      "count": 324,
+      "mean_m": 1.893,
+      "rms_m": 2.289,
+      "p95_m": 4.077,
+      "max_m": 5.287,
+      "under_5m": 321,
+      "under_10m": 324
+    },
+    "v361_to_atlas": {
+      "count": 83,
+      "mean_m": 1.913,
+      "rms_m": 2.271,
+      "p95_m": 3.675,
+      "max_m": 5.014,
+      "under_5m": 82,
+      "under_10m": 83
+    },
+    "length_difference_m": 6.417
+  },
+  "corner_markers_source": {
+    "repository": "tobi/track-atlas",
+    "commit": "2d396b7b67c3195f4bf2c663615e3b134e0d651a",
+    "path": "tracks/imola/raw/track.json",
+    "layout": "gp",
+    "count": 19,
+    "known_limit": "README says 8 of 19 corners named; 7/19 OSM name-match and 12/19 placed by centerline lap-fraction. Treat labels/markers as candidate data, not official FIA T1-T19 stationing."
+  },
+  "corner_markers": [
+    {
+      "number": 1,
+      "label": "Variante Bassa",
+      "marker": 0.0163,
+      "direction": "right",
+      "location": [
+        11.716413,
+        44.344051
+      ],
+      "location_source": "centerline"
+    },
+    {
+      "number": 2,
+      "label": "Tamburello",
+      "marker": 0.1517,
+      "direction": "left",
+      "location": [
+        11.708192,
+        44.34408
+      ],
+      "location_source": "centerline"
+    },
+    {
+      "number": 3,
+      "label": "Tamburello",
+      "marker": 0.1656,
+      "direction": "right",
+      "location": [
+        11.707904,
+        44.343514
+      ],
+      "location_source": "centerline"
+    },
+    {
+      "number": 4,
+      "label": "Tamburello",
+      "marker": 0.1925,
+      "direction": "left",
+      "location": [
+        11.706458,
+        44.342946
+      ],
+      "location_source": "centerline"
+    },
+    {
+      "number": 5,
+      "label": "Villeneuve",
+      "marker": 0.2822,
+      "direction": "left",
+      "location": [
+        11.704382,
+        44.339289
+      ],
+      "location_source": "centerline"
+    },
+    {
+      "number": 6,
+      "label": "Villeneuve",
+      "marker": 0.3002,
+      "direction": "right",
+      "location": [
+        11.704567,
+        44.338518
+      ],
+      "location_source": "centerline"
+    },
+    {
+      "number": 7,
+      "label": "Tosa",
+      "marker": 0.3605,
+      "direction": "left",
+      "location": [
+        11.702102,
+        44.336662
+      ],
+      "location_source": "centerline"
+    },
+    {
+      "number": 8,
+      "label": "Turn 8",
+      "marker": 0.4429,
+      "direction": "right",
+      "location": [
+        11.707034,
+        44.336855
+      ],
+      "location_source": "centerline"
+    },
+    {
+      "number": 9,
+      "label": "Piratella",
+      "marker": 0.4869,
+      "direction": "left",
+      "location": [
+        11.709701,
+        44.336662
+      ],
+      "location_source": "centerline"
+    },
+    {
+      "number": 10,
+      "label": "Piratella",
+      "marker": 0.5212,
+      "direction": "left",
+      "location": [
+        11.710568,
+        44.338001
+      ],
+      "location_source": "centerline"
+    },
+    {
+      "number": 11,
+      "label": "Acque Minerali 1",
+      "marker": 0.5685,
+      "direction": "right",
+      "location": [
+        11.710065,
+        44.340048
+      ],
+      "location_source": "centerline"
+    },
+    {
+      "number": 12,
+      "label": "Acque Minerali 2",
+      "marker": 0.5922,
+      "direction": "right",
+      "location": [
+        11.710867,
+        44.340903
+      ],
+      "location_source": "centerline"
+    },
+    {
+      "number": 13,
+      "label": "Acque Minerali",
+      "marker": 0.606,
+      "direction": "left",
+      "location": [
+        11.711671,
+        44.340723
+      ],
+      "location_source": "centerline"
+    },
+    {
+      "number": 14,
+      "label": "Variante Alta",
+      "marker": 0.6909,
+      "direction": "right",
+      "location": [
+        11.716906,
+        44.340749
+      ],
+      "location_source": "centerline"
+    },
+    {
+      "number": 15,
+      "label": "Variante Alta",
+      "marker": 0.7047,
+      "direction": "left",
+      "location": [
+        11.717531,
+        44.340499
+      ],
+      "location_source": "centerline"
+    },
+    {
+      "number": 16,
+      "label": "Turn 16",
+      "marker": 0.8165,
+      "direction": "right",
+      "location": [
+        11.723129,
+        44.343261
+      ],
+      "location_source": "centerline"
+    },
+    {
+      "number": 17,
+      "label": "Rivazza 1",
+      "marker": 0.8548,
+      "direction": "left",
+      "location": [
+        11.725189,
+        44.344034
+      ],
+      "location_source": "centerline"
+    },
+    {
+      "number": 18,
+      "label": "Rivazza 2",
+      "marker": 0.8801,
+      "direction": "left",
+      "location": [
+        11.724548,
+        44.345017
+      ],
+      "location_source": "centerline"
+    },
+    {
+      "number": 19,
+      "label": "Turn 19",
+      "marker": 0.9535,
+      "direction": "right",
+      "location": [
+        11.720284,
+        44.344028
+      ],
+      "location_source": "centerline"
+    }
+  ],
+  "limits": [
+    "The two centerlines agree closely in WGS84 on the full lap, but this is not a surveyed FIA-grade measurement.",
+    "No global rigid/cyclic fit was applied; the comparison is geographic shape correspondence as supplied.",
+    "Corner markers are Track Atlas candidate metadata, not yet reconciled with FIA's numbered corner map. In particular, do not assume their turn numbering is identical to FIA T1-T19.",
+    "No left/right track-edge profile or station-wise width is supplied by these centerline files; no lateral room or duel certification follows.",
+    "The Atlas centerline is ODbL 1.0 derived from OSM; preserve attribution and share-alike obligations for derived data."
+  ]
+}
