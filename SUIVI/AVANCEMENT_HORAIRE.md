@@ -6451,3 +6451,13 @@ Le run GitHub Actions PR [53052125585](https://github.com/arnorafter/jeu-f1/acti
 - Deux nouveaux garde-fous validés : rejet du déplacement dégénéré et des timestamps non finis.
 - HEAD de branche documentaire f23835de3db907c6f92521ecbb58907587b63bd4 ; PR #237 en brouillon, non fusionnée. Pas de run PR distinct confirmé sur ce HEAD.
 - Aucun changement des paramètres sportifs ou historiques.
+
+
+## Relevé append-only — V389 — 1 janvier 2027
+
+- Garde d'observabilité ajoutée : V389 rejette les flux attaquant/défenseur ne contenant qu'une position, car aucun cap ne peut être estimé.
+- V387 et V388 restent inchangées ; aucun paramètre sportif ou dimension physique modifié.
+- CI push run 53072552582 sur le commit 838ae7fd772e8d172f7347a252f16e758a518b34 : success. V389 3 tests, V387 6 tests, V385 6 tests et compilation réussis.
+- PR #238 ouverte en brouillon vers V388, non fusionnée. Rapport : SUIVI/EXECUTIONS/V389-2027-01-01.md.
+- Limite : plan Frenet, pas de courbure géoréférencée, lacet télémétrique ni limites de piste. La prochaine priorité reste la crédibilité géométrique des duels à deux voitures en virage.
+- Aucun pourcentage global supplémentaire revendiqué ; aucun déploiement, paiement ou activation de facturation.
