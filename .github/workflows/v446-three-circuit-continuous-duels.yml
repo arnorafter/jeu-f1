@@ -1,0 +1,26 @@
+name: V446 Three Circuit Continuous Duels
+on:
+  push:
+    branches: [feature/v446-three-circuit-continuous-duels]
+    paths: ["V446/**", "V415/**", "V440/**", "V442/**", "V393/**", "V394/**", "V404/**", "V413/**", "V377/**", ".github/workflows/v446-three-circuit-continuous-duels.yml"]
+  pull_request:
+    paths: ["V446/**", "V415/**", "V440/**", "V442/**", "V393/**", "V394/**", "V404/**", "V413/**", "V377/**", ".github/workflows/v446-three-circuit-continuous-duels.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  three-circuit-continuous-duels:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run V446 three-circuit continuous duel integration
+        run: python -m unittest V446.test_three_circuit_continuous_duels_v446 -v
+      - name: Run V415 three-circuit geometry regressions
+        run: python -m unittest V415.test_three_circuit_duel_probes_v415 -v
+      - name: Run V440 and V442 gameplay profile regressions
+        run: python -m unittest V440.test_imola_gameplay_circuit_v440 V442.test_abu_dhabi_gameplay_circuit_v442 -v
+      - name: Compile the three-circuit duel pipeline
+        run: python -m compileall -q V377 V393 V394 V404 V413 V415 V440 V442 V446
