@@ -2633,3 +2633,11 @@ Le run PR [53052125585](https://github.com/arnorafter/jeu-f1/actions/runs/530521
 - Aucun CSV tiers importé, aucune largeur injectée, aucune marge de bord produite. V393 reste fail-closed avec marges inconnues.
 - Rapport V418 et JSON : `V418/AUDIT_PROFILS_LARGEUR_EXTERNES_V418.md`, `V418/external_track_width_source_audit_v418.json`. Licence TUM LGPL-3.0 et dérivation OSM/ODbL à examiner avant redistribution.
 - Aucune promotion production, aucun changement des règles sportives ou de la logique d'incident. PR #243 reste draft, avancement global 87 %.
+
+### V419 — 1 janvier 2027 — Imola : largeur 9 m non constante, source contradictoire
+
+- La fiche ELMS/FIA WEC publie une largeur globale de 9 m, mais Visitare Imola indique une plage de 10 à 15 m. Aucune des deux sources ne fournit de largeur gauche/droite à chaque station.
+- Décision obligatoire : ne pas traiter 9 m comme largeur réelle constante. Un scénario uniforme 9 m reste autorisé uniquement pour des tests synthétiques de sensibilité, avec l'étiquette ASSUMED_TEST_WIDTH_NOT_TRACK_PROFILE ; il ne valide jamais les limites de piste.
+- Source plage 10–15 m : https://visitareimola.it/eng/enzo-e-dino-ferrari-racetrack/racetrack/?print=print. Source fiche ELMS/FIA 9 m : https://press.fiawec.com/assets/fileuploads/64/2a/642a9e394534c.pdf#page=19.
+- Profil local géoréférencé gauche/droite de la configuration automobile exact toujours requis pour produire des marges. En attendant, V393 fail-closed et marges inconnues.
+- Addendum intégré à V418/AUDIT_PROFILS_LARGEUR_EXTERNES_V418.md et manifeste JSON associé. Aucun code moteur ou règle sportive modifié ; aucune promotion production ; avancement global 87 %.
