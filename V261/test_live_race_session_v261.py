@@ -199,6 +199,34 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
         self.assertEqual(observed[0]["duels_checked"], 1)
         self.assertEqual(observed[0]["results"][0]["status"], "PASS")
 
+    def test_invalid_physical_duel_inputs_do_not_fall_back_to_precomputed_audits(self):
+        payload = synthetic_complete_input()
+        driver = load_driver_profiles_v116()[0].driver
+        payload["physical_duel_inputs_by_lap"] = {1: None}
+        payload["duel_audits_by_lap"] = {1: ({
+            "attacker_id": "CAR-01", "defender_id": "CAR-02",
+            "status": "PASS", "accepted": True, "checked_timestamps": 4,
+            "wheel_audit": {"violation_count": 0, "sampled_rule_passed": True},
+        },)}
+
+        def capture_engine(cars, config, *, event_context_source=None,
+                           lap_control_source=None, incident_effect_source=None,
+                           progress_snapshot_sink=None):
+            event_context_source(1, (), (), ())
+            return SimpleNamespace(final_standings=[])
+
+        with patch(
+            "V261.live_race_session_v261.simulate_event_driven_race_v101",
+            side_effect=capture_engine,
+        ):
+            started = start_live_race_v261(
+                payload, "Monza", driver, tick_seconds=0.1
+            )
+            state = self.wait_for_finish(started["session_id"])
+
+        self.assertEqual(state["status"], "error")
+        self.assertIn("V459", state["error"])
+
     def test_uncertain_collision_is_investigated_one_lap_then_ruled_racing_incident(self):
         payload = synthetic_complete_input()
         driver = load_driver_profiles_v116()[0].driver
