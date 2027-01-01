@@ -2750,3 +2750,10 @@ Le run PR [53052125585](https://github.com/arnorafter/jeu-f1/actions/runs/530521
 - Fichiers : `V432/abu_dhabi_osm_centerline_v432.json`, `V432/test_abu_dhabi_osm_centerline_v432.py`. Workflow V396 : V432 est présent dans triggers, unittest et compileall.
 - CI [run 53138886725](https://github.com/arnorafter/jeu-f1/actions/runs/53138886725) — success : 52 tests, 15 tests de régression, compileall V432.
 - Rapport : `SUIVI/EXECUTIONS/V432-ABU-DHABI-OSM-CENTRELINE-DUELS-2027-01-01.md`. HEAD `6e22e14193eb70cf23dd8e23ef55c1111599f5b9`. PR #243 reste draft ; aucun merge/déploiement. Avancement 87 %, aucun changement moteur ou règles.
+
+
+### V432 — alignement complet des centrelines Imola
+- Comparaison intégrale WGS84 entre Track Atlas GP (325 points, commit `2d396b7b67c3195f4bf2c663615e3b134e0d651a`) et V361 (84 points, commit `fec8e4b0ea38e180342e675081fdc8e0d8f29ee6`), sans recalage : moyenne 1,893 m / 1,913 m dans les deux sens ; RMS 2,289 m / 2,271 m ; maxima 5,287 m / 5,014 m. 407/407 sommets sous 10 m.
+- Longueurs mesurées 4 904,629 m Atlas / 4 898,212 m V361, delta 6,417 m. Ne pas confondre avec la longueur officielle FIA 4 909 m.
+- 19 marqueurs Track Atlas disponibles mais candidats seulement : la source déclare 8/19 nommés, 7/19 OSM name-match, 12/19 placés par lap-fraction. Ne pas les déclarer stations FIA sans contrôle cartographique.
+- Snapshots, JSON métriques et unittest dans V432 ; workflow V396 étendu. Pas de bords/largeurs, pas de certification latérale/duel. Avancement 87 %.
