@@ -2821,3 +2821,13 @@ Le run PR [53052125585](https://github.com/arnorafter/jeu-f1/actions/runs/530521
 - Rapport : `SUIVI/EXECUTIONS/V441-CORRECTION-TEST-IMOLA-83-POINTS-2027-01-01.md`.
 - CI post-correction déclenchée ; résultats encore attendus au moment de la note. Abu Dhabi multi-fenêtres a un run réussi sur le commit précédent, mais V440 pleine boucle et la suite globale ne sont pas encore déclarés verts.
 - Avancement global maintenu à 87 % jusqu'à confirmation des workflows.
+
+
+### V442–V443 — profils de jeu Abu Dhabi et Imola
+- Le profil Abu Dhabi V442 est désormais chargeable : V223 mouvement + centreline OSM V432 + corridor QA provisoire V437 à 12 m, 6 m par côté. Métadonnées de jeu : 5 281 m FIA, 16 virages, antihoraire, 58 tours.
+- Le profil Imola V440 est chargeable : V223 mouvement + V394 géométrie provisoire 9 m, métadonnées FIA 4 909 m, 19 virages, antihoraire, 63 tours.
+- Le test Imola a été corrigé pour la cardinalité réelle de 83 points de V396.
+- Les duels Abu Dhabi pleine boucle V440 couvrent les 16 virages, intérieur/extérieur (32 probes), avec zéro overlap et zéro unresolved dans le run observé.
+- Les profils sont disponibles par loader Python ; aucune intégration d'un menu graphique de sélection n'est annoncée. Les largeurs provisoires servent à la QA/gameplay, pas aux limites officielles ou pénalités.
+- Rapport : `SUIVI/EXECUTIONS/V442-V443-PROFILS-JOUABLES-ABU-DHABI-IMOLA-2027-01-01.md`.
+- Attendre le workflow complet V396 (incluant V440/V442) avant de déclarer la validation terminée. Aucun merge/déploiement, règles sportives inchangées.
