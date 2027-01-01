@@ -5,6 +5,7 @@ import unittest
 from V377.lateral_motion_v377 import LateralMotionRunV377, LateralMotionSampleV377
 from V393.track_frame_duel_geometry_v393 import (
     TrackCentrelinePointV393, TrackGeometryV393, audit_track_frame_duel_v393,
+    _wheels_outside_track_v393,
 )
 
 IDS = tuple(f"C{i:02d}" for i in range(18))
@@ -95,6 +96,22 @@ class V393Tests(unittest.TestCase):
         self.assertEqual(frame.turn_direction, "right")
         self.assertEqual(frame.inside_car_id, "C00")
         self.assertEqual(frame.outside_car_id, "C01")
+
+    def test_one_wheel_outside_is_tolerated_but_two_are_not(self):
+        track = TrackGeometryV393(100.0, (
+            TrackCentrelinePointV393(0.0, 0.0, 0.0, 5.0, 5.0),
+            TrackCentrelinePointV393(50.0, 50.0, 0.0, 5.0, 5.0),
+        ))
+        heading = (math.cos(math.pi / 6), math.sin(math.pi / 6))
+        one_out = _wheels_outside_track_v393(
+            track, 10.0, 4.2, heading, 4.5, 2.0
+        )
+        two_or_more_out = _wheels_outside_track_v393(
+            track, 10.0, 4.8, heading, 4.5, 2.0
+        )
+        self.assertEqual(one_out, 1)
+        self.assertLess(one_out, 2)
+        self.assertGreaterEqual(two_or_more_out, 2)
 
     def test_rejects_missing_centreline_or_vehicle_data(self):
         track = circular_track()
