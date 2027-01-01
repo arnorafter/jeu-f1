@@ -6700,3 +6700,5 @@ Le run GitHub Actions PR [53052125585](https://github.com/arnorafter/jeu-f1/acti
 - C'est une correspondance locale uniquement : pas de recalage global, pas de test sur toute la boucle, pas de stations T1–T19 ni de largeurs locales. Aucun duel ou bord de piste certifié.
 - Ajout JSON/test V430 ; workflow V396 inclut V430 en unittest/compileall. V429 a été corrigé : seuls relation OSM 9291096 (v6) et pit lane way 196368195 sont maintenant attribués, les identifiants de membres erronés du brouillon supprimés.
 - CI après V430 encore en attente au relevé. Avancement global 87 %.
+
+- Validation finale V430 : [CI V396 run 53137678022](https://github.com/arnorafter/jeu-f1/actions/runs/53137678022) — success ; tests V406/V422/V424/V429/V430/V396/V393/V394/V395, régressions V362/V375 et compileall jusqu'à V430 tous verts.
