@@ -36,7 +36,7 @@ class LivePhysicalDuelRuntimeV459Tests(unittest.TestCase):
                 "wheelbase_m": 3.2, "axle_track_width_m": 1.6,
                 "evidence": evidence,
             }
-            for car_id in ids[:2]
+            for car_id in ids
         }
         return ids, {
             "circuit_length_m": 5790.201867,
