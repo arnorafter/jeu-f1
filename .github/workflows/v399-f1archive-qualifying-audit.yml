@@ -1,0 +1,17 @@
+name: V399 F1Archive Qualifying Audit Client
+on:
+  push:
+    paths: ["V399/**",".github/workflows/v399-f1archive-qualifying-audit.yml"]
+  pull_request:
+    paths: ["V399/**",".github/workflows/v399-f1archive-qualifying-audit.yml"]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install numpy scipy
+      - run: python -m unittest V399.test_f1archive_qualifying_audit_v399 -v
+      - run: python -m compileall -q V399
