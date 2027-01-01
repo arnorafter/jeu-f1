@@ -6548,3 +6548,13 @@ Le run GitHub Actions PR [53052125585](https://github.com/arnorafter/jeu-f1/acti
 - CI V415 run [53129211425](https://github.com/arnorafter/jeu-f1/actions/runs/53129211425) : success ; 2 tests V415, 6 régressions V413/V404 et compilation V393/V404/V413/V415 réussis.
 - Les trois profils de largeur locaux manquent toujours : les résultats sont des probes géométriques synthétiques, pas une validation des limites de piste ni une promotion production. Rapport : `SUIVI/EXECUTIONS/V415-DUELS-3-CIRCUITS-2027-01-01.md`.
 - Aucun paramètre sportif, dimension, règle ou résultat historique modifié ; aucun merge, déploiement, paiement ou activation de facturation. Cumul global maintenu à 87 %, delta +0 point.
+
+
+## Relevé append-only — V416 — 1 janvier 2027 — raffinement temporel Zandvoort extérieur
+
+- Le probe Zandvoort extérieur grossier à 2,0 s reste rejeté par V413 : 3/4 intervalles libres, 1 non résolu.
+- Ajout d'un test de raffinement à 0,5 s (17 poses sur 8 secondes) à partir des mêmes keyframes synthétiques. Aucun seuil, dimension de voiture, modèle V404 ou gate V413 n'a été relâché.
+- Résultat CI : le probe raffiné a zéro overlap aux poses, 16/16 intervalles certifiés libres, 0 unresolved ; V413 l'accepte. Le scénario grossier demeure explicitement refusé dans la matrice de référence.
+- V415 CI [run 53129775180](https://github.com/arnorafter/jeu-f1/actions/runs/53129775180) : success, tests V415 + régressions V413/V404 + compilation.
+- Le raffinement résout le verrou d'échantillonnage temporel de ce probe synthétique ; il ne valide pas les bords de piste ni la trajectoire réelle, car les largeurs locales et la télémétrie réelle ne sont pas disponibles.
+- Rapport complété : EXECUTIONS/V415-DUELS-3-CIRCUITS-2027-01-01.md. Le cumul global reste à 87 %, delta global +0 point : preuve de recherche renforcée, aucune promotion production.
