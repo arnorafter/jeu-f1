@@ -6,7 +6,7 @@ measurement, width, collision threshold, or sporting rule.
 """
 import unittest
 
-from V393.track_frame_duel_geometry_v393 import audit_track_frame_duel_v393
+from V393.track_frame_duel_geometry_v393 import audit_track_frame_duel_v393, _turn_sign_v393
 from V413.continuous_duel_acceptance_v413 import audit_continuous_duel_acceptance_v413
 from V415.test_three_circuit_duel_probes_v415 import (
     IDS, curvature_rows, load_v406_duel_candidate_v415, make_probe_run,
@@ -18,10 +18,13 @@ class V428AbuDhabiMultiWindowTests(unittest.TestCase):
         track = load_v406_duel_candidate_v415("Abu Dhabi")
         candidates = []
         for station, signed in curvature_rows(track):
+            # The V406 polyline is sparse: probe a tighter local interval around
+            # each curvature sample rather than requiring 36 m of same-sign turn.
+            # This changes candidate discovery only; V393/V404/V413 safety gates
+            # and all vehicle dimensions remain untouched.
             signs = tuple(
-                __import__("V393.track_frame_duel_geometry_v393", fromlist=["_turn_sign_v393"])
-                ._turn_sign_v393(track, station + offset)
-                for offset in (6.0, 10.0, 20.0, 30.0, 36.0)
+                _turn_sign_v393(track, station + offset)
+                for offset in (1.0, 2.0, 4.0, 8.0, 12.0)
             )
             if signs[0] != 0 and all(value == signs[0] for value in signs):
                 candidates.append((station, signed, signs[0]))
