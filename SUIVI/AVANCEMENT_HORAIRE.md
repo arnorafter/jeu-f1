@@ -6632,3 +6632,9 @@ Le run GitHub Actions PR [53052125585](https://github.com/arnorafter/jeu-f1/acti
 - Les abscisses absolues des virages restent nulles : la carte n'est pas géoréférencée sur la polyline V361. Aucun offset n'est converti arbitrairement en station de piste. Pas de profil local gauche/droite, donc aucune certification de marge latérale.
 - Aucun changement moteur ou règle sportive. Avancement global 87 %, PR #243 draft, aucun merge/déploiement.
 - Source FIA : https://www.fia.com/system/files/decision-document/2025_imola_event_-_circuit_map_-_imola_2025_0.pdf#page=2.
+
+
+**V425 — branchement CI des audits Imola (1 janvier 2027)**
+- Le workflow `.github/workflows/v396-full-calendar-track-geometry.yml` inclut désormais V422 et V424 dans les déclencheurs push et pull_request, dans la suite unittest et dans compileall.
+- Cela rend les nouveaux audits réellement exécutables par la CI lors des prochains commits/PR correspondants. Aucun résultat CI n'est revendiqué à ce stade : les recherches de runs sur les commits de workflow n'ont pas encore retourné de run.
+- La localisation absolue des 19 virages FIA et les profils de largeur restent non résolus ; aucun changement moteur, aucune promotion production. Avancement global 87 %, PR #243 draft.
