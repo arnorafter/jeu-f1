@@ -40,7 +40,7 @@ class V401HockenheimTests(unittest.TestCase):
         result = run_track_aware_overtake_v395(
             make_source(loaded.geometry.circuit_length_m),
             circuit_name="Hockenheim",
-            scenario_id="inside_pass",
+            scenario_id="inside_pass_clearance",
             attacker_id="C00", defender_id="C01",
             max_lateral_speed_mps_by_car={cid: 3.0 for cid in IDS},
             max_lateral_accel_mps2_by_car={cid: 5.0 for cid in IDS},
