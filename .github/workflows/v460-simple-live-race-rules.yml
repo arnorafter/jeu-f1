@@ -2,9 +2,9 @@ name: V460 Simple Live Race Rules
 on:
   push:
     branches: [feature/v453-live-session-wheel-audit-contract]
-    paths: ["V460/**", "V261/live_race_session_v261.py", ".github/workflows/v460-simple-live-race-rules.yml"]
+    paths: ["V460/**", "V261/**", "V373/**", "V462/**", ".github/workflows/v460-simple-live-race-rules.yml", "F1_Race_Physics_V57_research_package.zip"]
   pull_request:
-    paths: ["V460/**", "V261/live_race_session_v261.py", ".github/workflows/v460-simple-live-race-rules.yml"]
+    paths: ["V460/**", "V261/**", "V373/**", "V462/**", ".github/workflows/v460-simple-live-race-rules.yml", "F1_Race_Physics_V57_research_package.zip"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -16,9 +16,34 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Restore historical runtime modules from committed source archive
+        run: |
+          mkdir -p runtime
+          python - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+          archive = Path("F1_Race_Physics_V57_research_package.zip")
+          required = {
+              "f1_driver_ai_v51.py", "f1_race_field_v50.py",
+              "f1_race_physics_v40.py", "f1_engine_reliability_v41.py",
+              "f1_integrated_physics_v41.py",
+          }
+          with ZipFile(archive) as source:
+              damaged = source.testzip()
+              if damaged:
+                  raise SystemExit(f"Corrupt source archive member: {damaged}")
+              members = {Path(name).name: name for name in source.namelist()}
+              missing = sorted(required - members.keys())
+              if missing:
+                  raise SystemExit(f"Missing historical runtime modules: {missing}")
+              for name in sorted(required):
+                  (Path("runtime") / name).write_bytes(source.read(members[name]))
+          PY
       - name: Install pytest
         run: python -m pip install pytest
       - name: Run simple rule tests
         run: python -m unittest V460.test_simple_race_rules_v460 -v
       - name: Run live session regressions
-        run: PYTHONPATH="$(find "$GITHUB_WORKSPACE" -maxdepth 1 -type d -name 'V[0-9][0-9]*' -printf '%p:')$PYTHONPATH" python -m pytest V261/test_live_race_session_v261.py -q
+        env:
+          PYTHONPATH: runtime:V51:V40:V41:V50:V86:V87:V88:V89:V90:V91:V92:V93:V94:V95:V96:V97:V98:V99:V100:V101:V102:V103:V104:V105:V106:V107:V108:V109:V110:V111:V112:V113:V114:V115:V116:V117:V118:V119:V120:V121:V122:V123:V124:V125:V126:V127:V128:V129:V130:V131:V132:V133:V134:V135:V136:V137:V138:V139:V140:V141:V142:V143:V144:V145:V146:V147:V148:V149:V150:V151:V152:V153:V154:V155:V157:V158:V159:V160:V161:V162:V163:V164:V165:V166:V167:V168:V169:V170:V171:V172:V173:V174:V175:V176:V177:V178:V180:V181:V182:V186:V187:V189:V190:V191:V192:V193:V194:V195:V196:V197:V198:V199:V200:V201:V202:V203:V204:V205:V206:V207:V208:V209:V210:V211:V212:V214:V215:V216:V217:V218:V219:V220:V222:V223:V224:V225:V227:V228:V229:V230:V231:V232:V233:V234:V235:V236:V237:V238:V239:V240:V242:V244:V245:V246:V247:V248:V249:V250:V251:V252:V253:V254:V255:V257:V258:V259:V260:V261:V264:V272:V273:V274:V275:V282:V283:V284:V285:V286:V287:V288:V289:V290:V291:V292:V293:V294:V295:V296:V297:V298:V299:V300:V301:V302:V303:V304:V305:V306:V307:V308:V309:V310:V311:V312:V314:V315:V316:V318:V319:V320:V321:V322:V330:V331:V332:V341:V342:V343:V344:V346:V347:V348:V349:V350:V351:V352:V354:V355:V356:V357:V358:V359:V360:V361:V362:V363:V364:V365:V366:V367:V368:V369:V370:V372:V373:V374:V375:V376:V377:V378:V379:V380:V381:V382:V383:V384:V385:V386:V387:V388:V389:V390:V391:V392:V393:V394:V395:V396:V397:V398:V399:V401:V402:V403:V404:V405:V406:V413:V415:V418:V420:V422:V424:V428:V429:V430:V431:V432:V433:V434:V435:V436:V437:V438:V440:V442:V445:V446:V448:V449:V451:V454:V455:V458:V459:V460:V461:V462:V463:.
+        run: python -m pytest V261/test_live_race_session_v261.py -q
