@@ -15,7 +15,7 @@ class AbuDhabiGameplayCircuitV442Tests(unittest.TestCase):
         self.assertEqual(circuit.official_length_m, 5281.0)
         self.assertEqual(circuit.f1_corner_count, 16)
         self.assertEqual(circuit.default_laps, 58)
-        self.assertEqual(circuit.quality_status, "provisional_12m_uniform_corridor")
+        self.assertEqual(circuit.quality_status, "gameplay_locked_12m_uniform_corridor")
         self.assertAlmostEqual(circuit.motion_profile.track.length,
                                circuit.track_geometry.circuit_length_m, places=6)
         self.assertIn("uniformly rescaled", circuit.motion_profile.geometry_quality_note)
