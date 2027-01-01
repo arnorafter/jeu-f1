@@ -2,7 +2,12 @@ import unittest
 from types import SimpleNamespace
 
 from V261 import live_race_session_v261 as live
-from V161.f1_time_step_motion_engine_v161 import (\n    MotionFrameV161, MotionRunV161, MotionStateV161,\n)\nfrom V377.lateral_motion_v377 import (\n    LateralMotionRunV377, LateralMotionSampleV377, LateralTargetV377,\n)
+from V161.f1_time_step_motion_engine_v161 import (
+    MotionFrameV161, MotionRunV161, MotionStateV161,
+)
+from V377.lateral_motion_v377 import (
+    LateralMotionRunV377, LateralMotionSampleV377, LateralTargetV377,
+)
 
 
 class LiveDuelTrajectoryBridgeV261Tests(unittest.TestCase):
