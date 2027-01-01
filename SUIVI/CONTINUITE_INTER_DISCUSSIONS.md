@@ -2768,3 +2768,13 @@ Le run PR [53052125585](https://github.com/arnorafter/jeu-f1/actions/runs/530521
 - Source prioritaire trouvée : Regione Emilia-Romagna, campagne photogrammétrique 2022/23 sur Imola, orthophoto RGB/NIR WMS 20 cm, précision planimétrique attendue ±30 cm (1σ), DTM LiDAR 0,5 m, CC BY 4.0. Page officielle : https://geoportale.regione.emilia-romagna.it/approfondimenti/prodotti-lidar-e-ortofoto ; WMS RGB/NIR référencés dans le rapport V436.
 - Récupération WMS non réussie dans cette session : pas de raster, pas de limites asphaltées tracées. C'est un chemin d'acquisition identifié, pas une certification.
 - V435 CI run 53141559055 success : tests V434/V435, régressions et compileall passés. Projet 87 %.
+
+
+
+### V437 — correction de l'import du type d'incident dans la session live (1 janvier 2027)
+- Diagnostic reproductible depuis les logs GitHub Actions du run 53141685086 : cinq tests de session live échouaient avec `name 'IncidentKindV373' is not defined`, tandis que 163 tests et 65 sous-tests passaient.
+- Cause : `V261/live_race_session_v261.py` utilise `IncidentKindV373.COLLISION` dans le traitement des incidents mais ne l'importait pas depuis `V373.incident_policy_v373`.
+- Correction ciblée : ajout de `IncidentKindV373` à l'import existant, sans modifier les règles, taux, seuils, pénalités ou effets d'incident.
+- Commit correctif : `67bdb917206e7d42357d1eef4daeb774ca21f836`.
+- Validation déclenchée sur le commit : workflow V373 incident/live race, workflow V295/V296 pluie et régressions géométriques. Résultats encore en cours au moment de cette note ; aucune réussite finale n'est revendiquée.
+- Avancement global maintenu à 87 % jusqu'à confirmation des tests et d'un gain fonctionnel validé.
