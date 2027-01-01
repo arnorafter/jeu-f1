@@ -6470,3 +6470,13 @@ Le run GitHub Actions PR [53052125585](https://github.com/arnorafter/jeu-f1/acti
 - Le workflow push 53079736502 était queued lors du premier relevé ; aucun succès n'est revendiqué à ce stade. Rapport append-only : SUIVI/EXECUTIONS/V390-2027-01-01.md.
 - Limite : dépistage au point médian, non détection continue certifiée ; l'interpolation linéaire est une hypothèse. Aucun coefficient, dimension, règle sportive ni résultat antérieur modifié.
 - PR #239 ouverte en brouillon vers V389, non fusionnée. Cumul global maintenu à 87 %, delta +0 pt. Aucun déploiement, paiement ou activation de facturation.
+
+
+## Relevé append-only — 1 janvier 2027 — V391 balayage adaptatif des duels
+
+- Branche de référence `main` vérifiée au commit `cf90bb089abe0effa76bb0ecacbba9eeeda72c59`. Les travaux V387–V390 restent sur des branches PR non fusionnées ; ne pas les présenter comme présents dans main.
+- PR #240 / `feature/v391-adaptive-duel-sweep` créée en brouillon vers V390, HEAD documentaire `1a9de20a5130c47b9c1e9af3c3025d5826a3485b`.
+- V391 adapte le nombre de sous-intervalles au déplacement relatif attaquant/défenseur et à la moitié de la plus petite largeur explicite. Tous les 18 flux sont interpolés sur une grille temporelle commune ; V389/V387 effectuent toujours l'audit SAT.
+- CI GitHub Actions run `53091518045` : success sur le commit code/workflow `e877b2b060cbad99edecb972203525248945311d`. Quatre tests V391, régressions V390/V389/V387, V385 et compilation réussis.
+- Dépistage seulement : interpolation linéaire, pas de détection continue certifiée, yaw réel ni limites de piste. Aucun paramètre sportif, dimension de référence, chrono ou résultat historique modifié.
+- Cumul global maintenu à 87 %, delta +0 point. Aucune fusion, aucun déploiement, aucune dépense ni facturation.
