@@ -55,7 +55,7 @@ class V395Tests(unittest.TestCase):
         self.assertEqual(result.geometry_audit.checked_timestamps, len(TIMES))
         self.assertEqual(result.geometry_audit.attacker_id, "C00")
         self.assertEqual(result.geometry_audit.defender_id, "C01")
-        self.assertEqual(result.provenance, "V395_V385_V394_V393_TRACK_AWARE_OVERTAKE_PIPELINE")
+        self.assertEqual(result.provenance, "V395_V385_V446_V393_TRACK_AWARE_OVERTAKE_PIPELINE")
 
     def test_imola_runs_through_track_aware_pipeline_with_locked_corridor_by_default(self):
         from V446.three_circuit_duel_corridor_v446 import load_duel_circuit_corridor_v446
@@ -79,7 +79,7 @@ class V395Tests(unittest.TestCase):
         self.assertEqual(result.geometry_audit.attacker_id, "C00")
         self.assertEqual(result.geometry_audit.defender_id, "C01")
         self.assertIsNotNone(result.track_limits_sampled_clear)
-        self.assertEqual(result.provenance, "V395_V385_V394_V393_TRACK_AWARE_OVERTAKE_PIPELINE")
+        self.assertEqual(result.provenance, "V395_V385_V446_V393_TRACK_AWARE_OVERTAKE_PIPELINE")
 
     def test_all_three_locked_corridors_feed_the_two_car_geometry_pipeline(self):
         expected = {
