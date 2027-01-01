@@ -1,0 +1,42 @@
+{
+  "version": "V418",
+  "date": "2027-01-01",
+  "purpose": "External station-by-station track-width source audit; no widths imported into game.",
+  "sources": [
+    {
+      "circuit": "Abu Dhabi",
+      "repository": "TUMFTM/racetrack-database",
+      "file": "tracks/YasMarina.csv",
+      "points": 1110,
+      "width_basis": "Satellite-image processing per upstream README",
+      "alignment_scale": 0.969964,
+      "alignment_rms_m": 24.0797,
+      "status": "REJECTED_PENDING_ALIGNMENT_AND_LAYOUT_VERIFICATION"
+    },
+    {
+      "circuit": "Zandvoort",
+      "repository": "TUMFTM/racetrack-database",
+      "file": "tracks/Zandvoort.csv",
+      "upstream_layout_classification": "DTM",
+      "points": 864,
+      "width_basis": "Satellite-image processing per upstream README",
+      "alignment_scale": 0.994238,
+      "alignment_rms_m": 11.9903,
+      "status": "REJECTED_PENDING_ALIGNMENT_AND_F1_LAYOUT_VERIFICATION"
+    },
+    {
+      "circuit": "Imola",
+      "source": "FIA WEC/ELMS press material",
+      "global_width_m": 9,
+      "station_by_station_profile": false,
+      "status": "INSUFFICIENT_GLOBAL_WIDTH_ONLY"
+    }
+  ],
+  "license_notes": {
+    "upstream_repository_license": "LGPL-3.0",
+    "osm_derivation": "Upstream README states centre lines were fetched from OpenStreetMap; assess ODbL attribution/share-alike requirements before redistribution.",
+    "data_imported": false
+  },
+  "production_eligible": false,
+  "track_edge_margins_must_remain_unknown": true
+}
