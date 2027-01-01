@@ -81,6 +81,38 @@ class V395Tests(unittest.TestCase):
         self.assertIsNotNone(result.track_limits_sampled_clear)
         self.assertEqual(result.provenance, "V395_V385_V394_V393_TRACK_AWARE_OVERTAKE_PIPELINE")
 
+    def test_all_three_locked_corridors_feed_the_two_car_geometry_pipeline(self):
+        expected = {
+            "Abu Dhabi": "gameplay_locked_12m_uniform_corridor",
+            "Imola": "gameplay_locked_9m_uniform_corridor",
+            "Zandvoort": "gameplay_locked_10m_uniform_assumption",
+        }
+        from V446.three_circuit_duel_corridor_v446 import load_duel_circuit_corridor_v446
+        for circuit_name, expected_status in expected.items():
+            with self.subTest(circuit=circuit_name):
+                corridor = load_duel_circuit_corridor_v446(circuit_name)
+                result = run_track_aware_overtake_v395(
+                    make_source(corridor.geometry.circuit_length_m),
+                    circuit_name=circuit_name,
+                    scenario_id="inside_pass",
+                    attacker_id="C00", defender_id="C01",
+                    max_lateral_speed_mps_by_car={cid: 3.0 for cid in IDS},
+                    max_lateral_accel_mps2_by_car={cid: 5.0 for cid in IDS},
+                    vehicle_length_m_by_car={cid: 4.5 for cid in IDS},
+                    vehicle_width_m_by_car={cid: 2.0 for cid in IDS},
+                    envelope_radius_m=0.75,
+                    initial_attacker_deficit_m=8.0,
+                    maximum_side_by_side_gap_m=4.1,
+                    required_exit_lead_m=4.0,
+                )
+                self.assertEqual(result.circuit.quality_status, expected_status)
+                self.assertTrue(corridor.gameplay_corridor_locked)
+                self.assertFalse(corridor.production_track_limits_certified)
+                self.assertEqual(result.geometry_audit.checked_timestamps, len(TIMES))
+                self.assertEqual(result.geometry_audit.attacker_id, "C00")
+                self.assertEqual(result.geometry_audit.defender_id, "C01")
+                self.assertIsNotNone(result.track_limits_sampled_clear)
+
     def test_default_pipeline_refuses_unaudited_circuit(self):
         from V394.track_geometry_loader_v394 import load_track_geometry_v394
         circuit = load_track_geometry_v394("Canada", allow_unvalidated=True)
