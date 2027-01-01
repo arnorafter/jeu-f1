@@ -41,6 +41,12 @@ SCENARIOS_V384 = (
         True, "Tester un dépassement intérieur sans chevauchement de carrosseries.",
     ),
     OvertakeScenarioDefinitionV384(
+        "inside_pass_wide_clearance", "Dépassement intérieur avec marge élargie",
+        "Variante de diagnostic à marge latérale accrue pour vérifier un duel en virage serré.",
+        (0.0, -4.5, -4.5, -2.0, 0.0), (0.0, 0.0, 0.0, 0.0, 0.0),
+        True, "Mesurer si une marge latérale accrue supprime le contact intermédiaire.",
+    ),
+    OvertakeScenarioDefinitionV384(
         "outside_pass", "Dépassement par l'extérieur",
         "L'attaquant prend l'espace extérieur avant de dépasser et de revenir.",
         (0.0, 2.0, 2.0, 1.0, 0.0), (0.0, 0.0, 0.0, 0.0, 0.0),
