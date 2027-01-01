@@ -6848,3 +6848,11 @@ Le run GitHub Actions PR [53052125585](https://github.com/arnorafter/jeu-f1/acti
 - V460/V373/V86 d'intégration live : nouveaux runs 53210995846, 53210995816 et 53210995864 en attente/en cours. Les deux échecs live précédents (V460 53210578986, V373 53210579063) restent consignés ; aucun succès global n'est annoncé avant les nouveaux résultats.
 - Aucun changement des règles sportives ou du calculateur de réussite, aucun merge/déploiement. Avancement global maintenu à 87 % en attendant la validation de l'intégration live.
 - Rapport : `SUIVI/EXECUTIONS/V465-DETECTION-DUELS-18-CIRCUITS-2027-01-01.md`.
+
+
+## Complément V465/V460 — validation de la session live
+
+- V460 run 53210995846 : **success**, 28 tests et 2 sous-tests réussis en 21,31 s. Les deux délais live constatés sur le commit précédent ne se reproduisent plus après optimisation V465.
+- V465 run 53210930639 : **success**, 8 tests en 0,08 s.
+- V373 run 53210995816 et V86 run 53210995864 restent en cours ; ne pas clôturer la validation globale avant leurs résultats.
+- Avancement global maintenu à 87 % ; aucun merge/déploiement.
