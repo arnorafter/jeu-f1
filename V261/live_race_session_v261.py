@@ -27,6 +27,7 @@ from V459.live_physical_duel_runtime_v459 import generate_live_physical_duel_aud
 from V460.simple_race_rules_v460 import summarize_race_rules_v460
 from V462.duel_result_signal_adapter_v462 import duel_results_to_signals_v462
 from V464.live_duel_telemetry_ingress_v464 import LiveDuelTelemetryIngressV464
+from V465.live_duel_presence_ingress_v465 import LiveDuelPresenceIngressV465
 from V155.f1_geometric_duel_resolution_v155 import DriverDuelContextV155, PassingWindowGeometryV155
 from V373.incident_policy_v373 import (
     CarIncidentContextV373, IncidentKindV373, PenaltyKindV373, PenaltyStateV373,
@@ -89,6 +90,8 @@ class _Session:
     race_control_history: list[dict[str, Any]] = field(default_factory=list)
     pending_flash_events: list[dict[str, Any]] = field(default_factory=list)
     segmented_progress_snapshots: list[dict[str, Any]] = field(default_factory=list)
+    duel_presence_history: list[dict[str, Any]] = field(default_factory=list)
+    duel_presence_ingress: Any = None
     penalty_states: dict[str, PenaltyStateV373] = field(default_factory=dict)
     race_time_adjustments: dict[str, float] = field(default_factory=dict)
     retired_cars: dict[str, str] = field(default_factory=dict)
@@ -421,6 +424,14 @@ def start_live_race_v261(payload: Mapping[str, Any], gp: str, player_driver: str
         session.penalty_states = {car.car_id: PenaltyStateV373() for car in race_cars}
         session.race_time_adjustments = {car.car_id: 0.0 for car in race_cars}
         session.circuit_affinity = affinity_report
+        session.duel_presence_ingress = LiveDuelPresenceIngressV465(
+            session_id=sid,
+            circuit=gp,
+            circuit_length_m=float(plan.config.circuit.lap_distance_km) * 1000.0,
+            car_ids=tuple(car.car_id for car in race_cars),
+            publish=publish_duel_opportunities_v261,
+            provenance="SIMULATION_GENERATED",
+        )
         _SESSIONS[sid] = session
         _ACTIVE_SESSION = sid
 
@@ -865,6 +876,13 @@ def start_live_race_v261(payload: Mapping[str, Any], gp: str, player_driver: str
                         "lateral_position_available": False,
                         "duel_resolution_published": False,
                     }
+                presence_ingress = getattr(session, "duel_presence_ingress", None)
+            if presence_ingress is not None:
+                presence = presence_ingress.record_rows_and_detect(
+                    timestamp_s, car_rows, race_laps=session.race_laps,
+                )
+                with session.lock:
+                    session.snapshot["duel_presence"] = presence
 
             result = simulate_event_driven_race_v101(
                 race_cars, race_config,
@@ -1006,6 +1024,67 @@ def publish_geometric_duel_results_v261(session_id: str, results) -> dict[str, A
             added += 1
         session.wake.set()
     return {"session_id": session_id, "accepted": added, "source": "V155_V462_EXPLICIT_GEOMETRIC_DUEL"}
+
+
+def publish_duel_opportunities_v261(session_id: str, crossings) -> dict[str, Any]:
+    """Publish V92/V465 duel presence only; do not decide overtake success."""
+    with _SESSIONS_LOCK:
+        session = _SESSIONS.get(session_id)
+    if session is None:
+        raise ValueError("Unknown live race session")
+    added = 0
+    with session.lock:
+        if session.status not in ("starting", "running"):
+            raise ValueError("The live race is not accepting duel-presence events")
+        known_car_ids = {car.car_id for car in getattr(session, "race_cars", ())}
+        driver_by_car = {
+            car.car_id: car.profile.driver
+            for car in getattr(session, "race_cars", ())
+        }
+        existing = {item.get("event_id") for item in session.pending_flash_events}
+        existing.update(session.shown_event_ids)
+        for crossing in crossings:
+            if crossing.circuit != session.gp:
+                raise ValueError("V465 duel presence references a different circuit")
+            if crossing.attacker_car_id not in known_car_ids or crossing.defender_car_id not in known_car_ids:
+                raise ValueError("V465 duel presence references a car outside this 18-car session")
+            if crossing.lap < 1 or crossing.lap > session.race_laps:
+                raise ValueError("V465 duel presence is outside the live race distance")
+            event_id = (
+                f"DUEL-OPPORTUNITY-{crossing.lap}-{crossing.window_id}-"
+                f"{crossing.attacker_car_id}-{crossing.defender_car_id}"
+            )
+            if event_id in existing:
+                continue
+            attacker = driver_by_car.get(crossing.attacker_car_id, crossing.attacker_car_id)
+            defender = driver_by_car.get(crossing.defender_car_id, crossing.defender_car_id)
+            facts = {
+                "attacker_id": crossing.attacker_car_id,
+                "defender_id": crossing.defender_car_id,
+                "window_id": crossing.window_id,
+                "observed_gap_s": crossing.observed_gap_s,
+                "source": "V92_V465_LIVE_DUEL_PRESENCE",
+                "success_decided": False,
+            }
+            session.pending_flash_events.append({
+                "event_id": event_id,
+                "lap": crossing.lap,
+                "kind": "OVERTAKE_OPPORTUNITY",
+                "message": f"Duel détecté — {attacker attaque {defender}.",
+                "requires_decision": False,
+                "facts": facts,
+            })
+            session.duel_presence_history.append(dict(facts, lap=crossing.lap))
+            existing.add(event_id)
+            added += 1
+        if added:
+            session.wake.set()
+    return {
+        "session_id": session_id,
+        "accepted": added,
+        "source": "V92_18_WINDOWS_V465_DUEL_PRESENCE_ONLY",
+        "success_calculator_modified": False,
+    }
 
 
 def create_live_duel_telemetry_ingress_v261(
