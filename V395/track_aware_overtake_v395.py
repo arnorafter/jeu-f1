@@ -43,7 +43,7 @@ class TrackAwareOvertakeRunV395:
         """Backward-compatible alias; this result checks sampled poses only."""
         return self.track_limits_sampled_clear
     candidate_accepted: bool
-    provenance: str = "V395_V385_V394_V393_TRACK_AWARE_OVERTAKE_PIPELINE"
+    provenance: str = "V395_V385_V446_V393_TRACK_AWARE_OVERTAKE_PIPELINE"
 
 
 def run_track_aware_overtake_v395(
