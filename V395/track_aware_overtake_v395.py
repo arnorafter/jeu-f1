@@ -1,0 +1,86 @@
+"""V395 — connect authored two-car overtake scenarios to real track geometry.
+
+This wrapper composes V385 scenario execution, V394's fail-closed circuit
+geometry loader, and V393's world-plane oriented-rectangle duel audit. It does
+not add sporting responsibility, track-limit or penalty decisions.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass
+from typing import Mapping
+
+from V377.lateral_motion_v377 import LateralMotionRunV377
+from V385.overtake_scenario_runner_v385 import (
+    OvertakeScenarioRunV385, run_overtake_scenario_v385,
+)
+from V393.track_frame_duel_geometry_v393 import (
+    DuelGeometryAuditV393, audit_track_frame_duel_v393,
+)
+from V394.track_geometry_loader_v394 import (
+    LoadedTrackGeometryV394, load_track_geometry_v394,
+)
+
+
+@dataclass(frozen=True)
+class TrackAwareOvertakeRunV395:
+    circuit: LoadedTrackGeometryV394
+    scenario_run: OvertakeScenarioRunV385
+    geometry_audit: DuelGeometryAuditV393
+    contact_free: bool
+    candidate_accepted: bool
+    provenance: str = "V395_V385_V394_V393_TRACK_AWARE_OVERTAKE_PIPELINE"
+
+
+def run_track_aware_overtake_v395(
+    source_run: LateralMotionRunV377,
+    *,
+    circuit_name: str,
+    scenario_id: str,
+    attacker_id: str,
+    defender_id: str,
+    max_lateral_speed_mps_by_car: Mapping[str, float],
+    max_lateral_accel_mps2_by_car: Mapping[str, float],
+    vehicle_length_m_by_car: Mapping[str, float],
+    vehicle_width_m_by_car: Mapping[str, float],
+    envelope_radius_m: float,
+    initial_attacker_deficit_m: float,
+    maximum_side_by_side_gap_m: float,
+    required_exit_lead_m: float,
+    allow_unvalidated_geometry: bool = False,
+) -> TrackAwareOvertakeRunV395:
+    """Run one authored overtake through the V385 and real-track V393 audits."""
+    circuit = load_track_geometry_v394(
+        circuit_name, allow_unvalidated=allow_unvalidated_geometry
+    )
+    if abs(source_run.circuit_length_m - circuit.geometry.circuit_length_m) > 1e-6:
+        raise ValueError(
+            f"V395 source run length does not match loaded {circuit_name} centreline"
+        )
+    scenario = run_overtake_scenario_v385(
+        source_run,
+        scenario_id=scenario_id,
+        attacker_id=attacker_id,
+        defender_id=defender_id,
+        max_lateral_speed_mps_by_car=max_lateral_speed_mps_by_car,
+        max_lateral_accel_mps2_by_car=max_lateral_accel_mps2_by_car,
+        envelope_radius_m=envelope_radius_m,
+        initial_attacker_deficit_m=initial_attacker_deficit_m,
+        maximum_side_by_side_gap_m=maximum_side_by_side_gap_m,
+        required_exit_lead_m=required_exit_lead_m,
+    )
+    geometry = audit_track_frame_duel_v393(
+        scenario.tracked_run.run,
+        circuit.geometry,
+        attacker_id=attacker_id,
+        defender_id=defender_id,
+        vehicle_length_m_by_car=vehicle_length_m_by_car,
+        vehicle_width_m_by_car=vehicle_width_m_by_car,
+    )
+    contact_free = geometry.overlap_count == 0
+    return TrackAwareOvertakeRunV395(
+        circuit, scenario, geometry, contact_free,
+        scenario.accepted and contact_free,
+    )
+
+
+__all__ = ["TrackAwareOvertakeRunV395", "run_track_aware_overtake_v395"]
