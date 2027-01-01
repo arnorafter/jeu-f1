@@ -607,3 +607,12 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - Limite à traiter : le flux natif V373 ne fournit toujours pas `lateral_offset_m`. La passerelle est raccordée, mais la géométrie latérale live n'est pas encore active sur les snapshots natifs.
 - V466 run 53212917441 : échec initial de collecte dû au PYTHONPATH incomplet ; workflow corrigé, run 53212957540 en attente de résultat. Régressions V86/V373/V460 en cours sur le commit V261.
 - **Statut tâche 56 : toujours ouverte. Avancement global : 87 %, delta +0** jusqu'à validation CI et production native de la télémétrie latérale. Aucun merge/déploiement.
+
+
+### Complément de validation V466 — CI ciblée verte
+
+- V466 run 53212957540 : **success**, 9 tests passés (4 tests V466 + 5 régressions V464), 0,15 s.
+- Le run 53212917441 est conservé comme échec initial de collecte dû au PYTHONPATH ; le workflow corrigé est vert.
+- V460 run 53212992544 : success. V373 run 53212992399 et V86 run 53212992410 : en cours au moment du relevé.
+- Cette preuve valide le raccordement conditionnel et le refus propre des snapshots sans données latérales. Elle ne prouve pas encore que V373 produit les offsets latéraux : tâche 56 toujours ouverte, géométrie latérale live non clôturée.
+- Avancement global maintenu à 87 %, delta +0. Aucun merge ni déploiement.
