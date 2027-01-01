@@ -6525,3 +6525,17 @@ Le run GitHub Actions PR [53052125585](https://github.com/arnorafter/jeu-f1/acti
 - V403 push run [53122486815](https://github.com/arnorafter/jeu-f1/actions/runs/53122486815) : success ; intégration V403, test V405, régressions V404/V402/V401/V393/V394/V395 et compilation réussis.
 - Commit code testé : `ba60b35dd3ea737c62c72e6f3e87bdc05fd7dc42`. Suivi V414 append-only : `280126bdd279ca6cd1e18a4edb575820acbe7ec1`, `1f2fa8b6f7d7127117713c357ccab9590d2aee3f`, `4aec362a768e234ddd0ebda7ad69f3186963cf2e`.
 - PR #243 toujours en brouillon, non fusionnée. Cumul global maintenu à 87 %, delta +0 point ; aucune règle sportive, dimension, géométrie ou résultat historique modifié. Aucun déploiement, paiement ou activation de facturation.
+
+
+
+## Relevé append-only — V415 — 1 janvier 2027 — duels sur trois tracés récupérés
+
+- V406 est raccordé à V393 par le nouvel adaptateur V415 : conversion lon/lat en plan métrique local, reconstruction de la distance curviligne, largeurs explicitement absentes.
+- Six probes synthétiques intérieur/extérieur exécutés sur Abu Dhabi, Zandvoort et Imola, avec la même chaîne V393 → V404 → V413.
+- Résultats : Abu Dhabi intérieur/extérieur 4/4 intervalles certifiés libres ; Zandvoort intérieur 4/4 libres ; Zandvoort extérieur 3/4 libres et 1 non résolu, donc refusé par V413 ; Imola intérieur/extérieur 4/4 libres.
+- Zéro overlap échantillonné sur les six scénarios. Les cinq passages acceptés le sont uniquement pour le contrôle de contact continu, sous le modèle interpolé V404 et des mouvements synthétiques. Aucun n'est une preuve de limites de piste ou une validation de course réelle.
+- Les largeurs V406 restent des références globales, pas des profils station par station. Les marges de bord demeurent inconnues ; aucun circuit n'est promu production.
+- V415 CI [run 53129211425](https://github.com/arnorafter/jeu-f1/actions/runs/53129211425) : success. V403 intégration/régression [run 53129211378](https://github.com/arnorafter/jeu-f1/actions/runs/53129211378) : success, incluant V415, V405, V404/V402/V401/V393/V394/V395 et compilation.
+- Rapport : [V415 — duels intérieur/extérieur sur trois circuits](EXECUTIONS/V415-DUELS-3-CIRCUITS-2027-01-01.md).
+- Suite : raffiner l'intervalle Zandvoort extérieur non résolu, puis obtenir des profils de largeur locaux fiables pour les trois circuits et étendre les tests à plusieurs secteurs. Pas de raccordement production ni de travail incidents/pénalités/Safety Car.
+- Cumul global maintenu à **87 %**, delta fonctionnel global +0 point : validation de recherche supplémentaire, sans clôture de la latéralité générale.
