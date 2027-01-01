@@ -6728,3 +6728,13 @@ Le run GitHub Actions PR [53052125585](https://github.com/arnorafter/jeu-f1/acti
 - Longueurs WGS84 projetées localement : 4 904,629 m Atlas et 4 898,212 m V361, différence 6,417 m. Mesure conservée séparément.
 - Les 19 marqueurs Track Atlas sont conservés comme candidats seulement : source indique 8 virages nommés, 7/19 nom-match OSM et 12/19 positionnés par fraction de tour. Pas d'assimilation aux stations FIA sans rapprochement cartographique.
 - Snapshots sources et test reproductible ajoutés dans V432 ; workflow V396 étendu. Aucune largeur locale ni certification latérale ; avancement global 87 %.
+
+
+## Relevé horaire — 1 janvier 2027, V433 Abu Dhabi
+
+- **Avancement global : 87 % — delta fonctionnel global +0.** Audit de source et repérage de virages ; aucune intégration production.
+- Source candidate CHQ 2021 dans `notparthyt/crxlb-beta` : 1 054 samples, bords gauche/droite 528 points, largeur road p10/médiane/p90 12,92/14,06/15,25 m, 22 checkpoints. Mais permission explicitement « unverified; private local conversion only », tableau de virages 14 vs 16 FIA, et recalage fermé contre V432 RMS 187,72 m. Source quarantinée : aucune donnée ni largeur importée. Les champs wL/wR sont des distances à des murs, pas les bords routiers.
+- Piste alternative : LibreCorsa `yas_marina_gp`, crédit AdityaJainDXB, licence CC BY-SA 4.0 ; le code Blender documente des meshes Road/Kerb/Runoff/Wall distincts et calcule les largeurs depuis le mesh Road. Le GLB hébergé n'a pas été récupéré dans cet environnement ; aucune largeur n'est encore calculée.
+- Crosswalk des fenêtres V432 via les fractions de tour Lovely/Track Atlas : W1 à 2 730 m près de T7 (1,5 m du marqueur), W2 à 5 150 m près de T16 (25,5 m). Marqueurs approximatifs, pas des apex FIA au mètre près.
+- Rapport : `SUIVI/EXECUTIONS/V433-ABU-DHABI-SOURCE-TRIAGE-2027-01-01.md`. Tests V433 ajoutés et workflow V396 modifié ; CI post-V433 en attente au relevé.
+- Aucun profil de largeur fiable importé ; marges et limites de piste restent inconnues. PR #243 draft ; aucun merge/déploiement.
