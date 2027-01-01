@@ -158,6 +158,19 @@ def _penalty_rows_v373(session: _Session, driver_by_car: Mapping[str, str]) -> l
 
 
 def _build_live_state(session: _Session, lap: int, standings, ledger, pits, config) -> dict[str, Any]:
+    # The physical engine may hold the finish under Safety Car beyond the
+    # initial three-lap restart extension. Extend weather only as the live
+    # session actually reaches those laps, carrying forward the last known row.
+    timeline = session.weather_report.get("timeline")
+    if isinstance(timeline, list) and timeline and lap > len(timeline):
+        last_weather = dict(timeline[-1])
+        for extra_lap in range(len(timeline) + 1, lap + 1):
+            timeline.append({**last_weather, "lap": extra_lap})
+        session.weather_report["timeline_extension"] = {
+            "method": "HOLD_LAST_GENERATED_CONDITIONS",
+            "source_lap": last_weather.get("lap"),
+            "added_laps": len(timeline) - int(last_weather.get("lap", len(timeline))),
+        }
     rows = sorted(standings, key=lambda row: row.position)
     driver_by_car = {row.car_id: row.profile.driver for row in getattr(session, "race_cars", ())}
     rain_physics = session.weather_report.get("live_rain_physics", {})
