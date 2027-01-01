@@ -2563,3 +2563,5 @@ Le run PR [53052125585](https://github.com/arnorafter/jeu-f1/actions/runs/530521
 - CI V401 run 53108969269 success ; V384/V385 run 53108964964 success après mise à jour des tests des six scénarios.
 - Limites : simulation V377 synthétique, 18 voitures / cinq instants, pas trajectoire réelle en course ni swept continuous collision ; moteur actif non raccordé. Hockenheim reste candidat recherche et refusé par défaut dans V394. Ne pas déclarer latéralité résolue globalement.
 - Prochaine priorité : Hockenheim sur plusieurs segments et validation continue entre échantillons, puis appliquer le même pipeline au Nürburgring conditionnel.
+
+- Revalidation finale après ajout du contrôle négatif et statut V394 : V401 run 53109155400 completed/success (intérieur clair, extérieur clair, intérieur serré détecté comme collision ; régressions V393/V394/V395 vertes).
