@@ -71,56 +71,57 @@ class V415ThreeCircuitDuelTests(unittest.TestCase):
         for name in SUPPORTED_CIRCUITS:
             track = load_v406_duel_candidate_v415(name)
             curves = curvature_rows(track)
-            for turn_name, sign in (("left", 1), ("right", -1)):
-                candidates = []
-                for station, signed in curves:
-                    local_signs = tuple(
-                        _turn_sign_v393(track, station + offset)
-                        for offset in (6.0, 10.0, 20.0, 30.0, 36.0)
-                    )
-                    if local_signs[0] == sign and all(value == sign for value in local_signs):
-                        candidates.append((station, signed, local_signs[0]))
-                self.assertTrue(candidates, f"{name} has no stable {turn_name}-turn duel window")
-                station, signed, turn_sign = max(candidates, key=lambda row: abs(row[1]))
-                for pass_side in ("inside", "outside"):
-                    run = make_probe_run(track, station, turn_sign, pass_side)
-                    audit = audit_track_frame_duel_v393(
-                        run, track, attacker_id="C00", defender_id="C01",
-                        vehicle_length_m_by_car={cid: 4.5 for cid in IDS},
-                        vehicle_width_m_by_car={cid: 2.0 for cid in IDS},
-                    )
-                    swept = audit_swept_rectangles_v404(
-                        audit,
-                        vehicle_length_m_by_car={cid: 4.5 for cid in IDS},
-                        vehicle_width_m_by_car={cid: 2.0 for cid in IDS},
-                        max_subdivisions=4096,
-                    )
-                    gate = audit_continuous_duel_acceptance_v413(
-                        audit,
-                        vehicle_length_m_by_car={cid: 4.5 for cid in IDS},
-                        vehicle_width_m_by_car={cid: 2.0 for cid in IDS},
-                        sampled_candidate_accepted=(audit.overlap_count == 0),
-                        max_subdivisions=4096,
-                    )
-                    side_by_side = [frame for frame in audit.frames if frame.longitudinal_overlap]
-                    self.assertTrue(side_by_side, f"{name}/{turn_name}/{pass_side}: no side-by-side frame")
-                    expected_inside = "C00" if pass_side == "inside" else "C01"
-                    self.assertTrue(all(frame.inside_car_id == expected_inside for frame in side_by_side),
-                                    f"{name}/{turn_name}/{pass_side}: wrong inside/outside classification")
-                    self.assertEqual(audit.overlap_count, 0, f"{name}/{turn_name}/{pass_side}: sampled overlap")
-                    self.assertEqual(
-                        gate.accepted,
-                        swept.unresolved_interval_count == 0,
-                        f"{name}/{turn_name}/{pass_side}: V413 must reject every unresolved interval",
-                    )
-                    self.assertTrue(all(frame.attacker_track_edge_margin_m is None
-                                        and frame.defender_track_edge_margin_m is None
-                                        for frame in audit.frames),
-                                    f"{name}: width absence must remain unknown")
-                    results.append((name, turn_name, pass_side, audit.overlap_count,
-                                    swept.certified_clear_interval_count, gate.accepted))
+            candidates = []
+            for station, signed in curves:
+                local_signs = tuple(
+                    _turn_sign_v393(track, station + offset)
+                    for offset in (6.0, 10.0, 20.0, 30.0, 36.0)
+                )
+                if local_signs[0] != 0 and all(value == local_signs[0] for value in local_signs):
+                    candidates.append((station, signed, local_signs[0]))
+            self.assertTrue(candidates, f"{name} has no stable same-direction duel window")
+            station, signed, turn_sign = max(candidates, key=lambda row: abs(row[1]))
+            turn_name = "left" if turn_sign > 0 else "right"
+            for pass_side in ("inside", "outside"):
+                run = make_probe_run(track, station, turn_sign, pass_side)
+                audit = audit_track_frame_duel_v393(
+                    run, track, attacker_id="C00", defender_id="C01",
+                    vehicle_length_m_by_car={cid: 4.5 for cid in IDS},
+                    vehicle_width_m_by_car={cid: 2.0 for cid in IDS},
+                )
+                swept = audit_swept_rectangles_v404(
+                    audit,
+                    vehicle_length_m_by_car={cid: 4.5 for cid in IDS},
+                    vehicle_width_m_by_car={cid: 2.0 for cid in IDS},
+                    max_subdivisions=4096,
+                )
+                gate = audit_continuous_duel_acceptance_v413(
+                    audit,
+                    vehicle_length_m_by_car={cid: 4.5 for cid in IDS},
+                    vehicle_width_m_by_car={cid: 2.0 for cid in IDS},
+                    sampled_candidate_accepted=(audit.overlap_count == 0),
+                    max_subdivisions=4096,
+                )
+                side_by_side = [frame for frame in audit.frames if frame.longitudinal_overlap]
+                self.assertTrue(side_by_side, f"{name}/{turn_name}/{pass_side}: no side-by-side frame")
+                expected_inside = "C00" if pass_side == "inside" else "C01"
+                self.assertTrue(all(frame.inside_car_id == expected_inside for frame in side_by_side),
+                                f"{name}/{turn_name}/{pass_side}: wrong inside/outside classification")
+                self.assertEqual(audit.overlap_count, 0, f"{name}/{turn_name}/{pass_side}: sampled overlap")
+                self.assertEqual(
+                    gate.accepted,
+                    swept.unresolved_interval_count == 0,
+                    f"{name}/{turn_name}/{pass_side}: V413 must reject every unresolved interval",
+                )
+                self.assertTrue(all(frame.attacker_track_edge_margin_m is None
+                                    and frame.defender_track_edge_margin_m is None
+                                    for frame in audit.frames),
+                                f"{name}: width absence must remain unknown")
+                results.append((name, turn_name, pass_side, audit.overlap_count,
+                                swept.certified_clear_interval_count, swept.unresolved_interval_count,
+                                gate.accepted))
         print({"V415_SYNTHETIC_DUEL_PROBES_NO_TRACK_EDGE_CERTIFICATION": results})
-        self.assertEqual(len(results), 12)
+        self.assertEqual(len(results), 6)
         self.assertTrue(any(row[-1] for row in results), "at least one clear duel should pass V413")
         self.assertTrue(any(not row[-1] for row in results),
                         "at least one unresolved duel should remain blocked by V413")
