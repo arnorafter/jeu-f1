@@ -1,0 +1,133 @@
+"""V465 — live duel-presence detection for all 18 championship circuits.
+
+V465 consumes the existing V92 18-circuit passing-window catalogue and the
+synchronized V158 runtime stream. It reports only that two cars entered a
+duel window; it does not decide whether an overtake succeeds. The existing
+V54/V55 success calculator and all sporting coefficients remain untouched.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any, Callable, Mapping, Sequence
+
+from f1_intralap_window_detector_v92 import (
+    PassWindowV92, WindowCrossingV92, detect_window_crossings_v92,
+    load_windows_v92,
+)
+from V157.f1_race_progress_stream_v157 import to_v92_samples_v157
+from V158.f1_runtime_progress_recorder_v158 import (
+    RaceProgressRecorderV158, RuntimeCarStateV158, RuntimeSnapshotV158,
+)
+
+WINDOWS_PATH = Path(__file__).resolve().parents[1] / "V92" / "V92_pass_windows_18.csv"
+SCAN_INTERVAL_S = 0.5
+
+
+@dataclass
+class LiveDuelPresenceIngressV465:
+    session_id: str
+    circuit: str
+    circuit_length_m: float
+    car_ids: tuple[str, ...]
+    publish: Callable[[str, Sequence[WindowCrossingV92]], object]
+    provenance: str = "SIMULATION_GENERATED"
+    windows_path: Path = WINDOWS_PATH
+    windows: tuple[PassWindowV92, ...] = field(init=False)
+    recorder: RaceProgressRecorderV158 = field(init=False)
+    _published: set[tuple[int, str, str, str]] = field(default_factory=set, init=False)
+    _last_scan_timestamp_s: float = field(default=-1.0, init=False)
+
+    def __post_init__(self) -> None:
+        if not self.session_id.strip() or not self.circuit.strip() or not callable(self.publish):
+            raise ValueError("V465 requires a session, circuit and publish callback")
+        if len(self.car_ids) != 18 or len(set(self.car_ids)) != 18:
+            raise ValueError("V465 requires exactly 18 unique car IDs")
+        self.windows = tuple(load_windows_v92(self.windows_path))
+        eligible = tuple(w for w in self.windows if w.circuit == self.circuit and w.race_eligible)
+        if len(eligible) != 1:
+            raise ValueError(f"V465 requires exactly one existing eligible duel window for {self.circuit}")
+        if not eligible[0].calibration_status.strip():
+            raise ValueError(f"V465 duel window calibration status is missing for {self.circuit}")
+        self.recorder = RaceProgressRecorderV158(
+            self.circuit, self.circuit_length_m, self.car_ids,
+            provenance=self.provenance,
+        )
+
+    @property
+    def window(self) -> PassWindowV92:
+        return next(w for w in self.windows if w.circuit == self.circuit and w.race_eligible)
+
+    def record_snapshot(self, snapshot: RuntimeSnapshotV158) -> None:
+        """Record one globally timestamped runtime frame without synthesizing motion."""
+        self.recorder.record_snapshot(snapshot)
+
+    def record_rows_and_detect(
+        self, timestamp_s: float, car_rows: Sequence[Mapping[str, Any]], *, race_laps: int
+    ) -> dict[str, Any]:
+        """Record V373 runtime rows and detect duel presence at the V92 window."""
+        rows = []
+        for row in car_rows:
+            if not isinstance(row, Mapping):
+                raise ValueError("V465 runtime car rows must be mappings")
+            required = ("car_id", "lap", "distance_m", "speed_kmh")
+            if any(key not in row for key in required):
+                raise ValueError("V465 runtime car row is missing identity or progress")
+            rows.append(RuntimeCarStateV158(
+                str(row["car_id"]), int(row["lap"]), float(row["distance_m"]),
+                float(row["speed_kmh"]), float(row.get("throttle_pct", 0.0)),
+                float(row.get("brake_pct", 0.0)), float(row.get("lateral_error_m", 0.0)),
+                row.get("lateral_offset_m"),
+            ))
+        self.record_snapshot(RuntimeSnapshotV158(float(timestamp_s), tuple(rows)))
+        if float(timestamp_s) - self._last_scan_timestamp_s < SCAN_INTERVAL_S:
+            return self._summary((), 0)
+        self._last_scan_timestamp_s = float(timestamp_s)
+        return self.detect_and_publish(race_laps=race_laps)
+
+    def detect_and_publish(self, *, race_laps: int) -> dict[str, Any]:
+        """Detect close entry crossings; deliberately does not resolve pass success."""
+        stream = self.recorder.build_stream()
+        samples = to_v92_samples_v157(stream)
+        crossings = detect_window_crossings_v92(
+            self.circuit, samples, self.windows, race_laps=race_laps,
+        )
+        fresh = []
+        for crossing in crossings:
+            key = (
+                crossing.lap, crossing.window_id,
+                crossing.attacker_car_id, crossing.defender_car_id,
+            )
+            if key not in self._published:
+                fresh.append(crossing)
+        publish_result = self.publish(self.session_id, tuple(fresh)) if fresh else None
+        self._published.update(
+            (item.lap, item.window_id, item.attacker_car_id, item.defender_car_id)
+            for item in fresh
+        )
+        accepted = (
+            publish_result.get("accepted", len(fresh))
+            if isinstance(publish_result, Mapping) else len(fresh)
+        )
+        return self._summary(tuple(fresh), int(accepted), publish_result)
+
+    def _summary(
+        self, crossings: Sequence[WindowCrossingV92], accepted: int,
+        publish_result: object = None,
+    ) -> dict[str, Any]:
+        return {
+            "version": "V465",
+            "session_id": self.session_id,
+            "circuit": self.circuit,
+            "window_id": self.window.window_id,
+            "snapshots": len({tick.timestamp_s for tick in self.recorder._ticks}),
+            "duels_detected": len(crossings),
+            "duels_published": accepted,
+            "outcomes_resolved": False,
+            "success_calculator_modified": False,
+            "provenance": "V92_18_WINDOWS_V157_V158_RUNTIME",
+            "publish_result": publish_result,
+        }
+
+
+__all__ = ["LiveDuelPresenceIngressV465", "WINDOWS_PATH"]
