@@ -79,6 +79,58 @@ class LiveDuelTrajectoryBridgeV261Tests(unittest.TestCase):
         self.assertEqual(state["attacker_id"], "CAR-01")
         self.assertEqual(state["defender_id"], "CAR-02")
 
+
+    def test_live_provider_adapter_invokes_source_and_publishes_duel(self):
+        car_ids = tuple(f"CAR-{i:02d}" for i in range(1, 19))
+        frames = []
+        for tick, distance in ((0.0, 100.0), (0.1, 105.0), (0.2, 110.0)):
+            vehicles = {
+                car_id: MotionStateV161(
+                    car_id, distance + index * 0.2, 180.0, 80.0, 0.0, 0.0
+                )
+                for index, car_id in enumerate(car_ids)
+            }
+            frames.append(MotionFrameV161(tick, vehicles))
+        motion = MotionRunV161(tuple(frames), 5000.0, 0.1)
+        targets = {
+            car_id: (LateralTargetV377(0.0, -1.0), LateralTargetV377(0.2, 0.0))
+            for car_id in car_ids
+        }
+        limits = {car_id: 5.0 for car_id in car_ids}
+        calls = []
+
+        def provider(session_id, gp, lap, standings, ledger, pits, race_cars):
+            calls.append((session_id, gp, lap, len(race_cars)))
+            return {
+                "motion_run": motion,
+                "targets_by_car": targets,
+                "max_lateral_speed_mps_by_car": limits,
+                "attacker_id": "CAR-01",
+                "defender_id": "CAR-02",
+            }
+
+        self.session.duel_motion_source_status = {
+            "configured": True, "active": False, "source": "TEST", "last_error": None
+        }
+        result = live._publish_provider_duel_motion_v261(
+            self.session, provider, 2, (), (), (), self.session.race_cars
+        )
+        self.assertTrue(result["accepted"])
+        self.assertEqual(calls, [("trajectory-test", "Test GP", 2, 18)])
+        self.assertTrue(self.session.snapshot["duel_motion_source"]["active"])
+        self.assertEqual(self.session.snapshot["duel_trajectory"]["attacker_id"], "CAR-01")
+
+    def test_live_provider_adapter_records_missing_motion_without_fabrication(self):
+        self.session.duel_motion_source_status = {
+            "configured": True, "active": False, "source": "TEST", "last_error": None
+        }
+        result = live._publish_provider_duel_motion_v261(
+            self.session, lambda *args: None, 2, (), (), (), self.session.race_cars
+        )
+        self.assertIsNone(result)
+        self.assertFalse(self.session.snapshot["duel_motion_source"]["active"])
+        self.assertIsNone(self.session.snapshot["duel_motion_source"]["last_error"])
+
     def test_rejects_unsynchronized_pair(self):
         run = self.make_run()
         samples = dict(run.samples_by_car)
