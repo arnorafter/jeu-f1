@@ -1,0 +1,25 @@
+name: V428 Abu Dhabi Multi-Window Duel QA
+on:
+  push:
+    branches: [feature/v396-full-calendar-track-geometry]
+    paths: ["V428/**","V415/**","V406/**","V393/**","V404/**","V413/**",".github/workflows/v428-abu-dhabi-multiwindow.yml"]
+  pull_request:
+    branches: [feature/v393-track-frame-duel-geometry]
+    paths: ["V428/**","V415/**","V406/**","V393/**","V404/**","V413/**",".github/workflows/v428-abu-dhabi-multiwindow.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  abu-dhabi-multiwindow:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run Abu Dhabi two-window inside/outside probes
+        run: python -m unittest V428.test_abu_dhabi_multiwindow_v428 -v
+      - name: Run existing three-circuit duel regressions
+        run: python -m unittest V415.test_three_circuit_duel_probes_v415 V413.test_continuous_duel_acceptance_v413 V404.test_swept_rectangles_v404 -v
+      - name: Compile duel geometry modules
+        run: python -m compileall -q V393 V404 V413 V415 V428
