@@ -59,10 +59,11 @@ SESSIONS = (
 class F1ArchiveClient:
     """Small read-only API client with conservative retries and rate-limit pauses."""
 
-    def __init__(self, opener=None, sleep=time.sleep, timeout_s: float = 30.0):
+    def __init__(self, opener=None, sleep=time.sleep, timeout_s: float = 30.0, request_delay_s: float = 0.35):
         self._opener = opener or urllib.request.urlopen
         self._sleep = sleep
         self.timeout_s = timeout_s
+        self.request_delay_s = request_delay_s
 
     def get_json(self, path: str) -> Any:
         url = API_ROOT + path
@@ -75,6 +76,7 @@ class F1ArchiveClient:
                 with response:
                     payload = response.read()
                     status = getattr(response, "status", 200)
+                self._sleep(self.request_delay_s)
                 if status >= 400:
                     raise RuntimeError(f"F1Archive HTTP {status} for {path}")
                 return json.loads(payload.decode("utf-8"))
