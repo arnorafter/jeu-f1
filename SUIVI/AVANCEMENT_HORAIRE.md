@@ -6539,3 +6539,12 @@ Le run GitHub Actions PR [53052125585](https://github.com/arnorafter/jeu-f1/acti
 - Rapport : [V415 — duels intérieur/extérieur sur trois circuits](EXECUTIONS/V415-DUELS-3-CIRCUITS-2027-01-01.md).
 - Suite : raffiner l'intervalle Zandvoort extérieur non résolu, puis obtenir des profils de largeur locaux fiables pour les trois circuits et étendre les tests à plusieurs secteurs. Pas de raccordement production ni de travail incidents/pénalités/Safety Car.
 - Cumul global maintenu à **87 %**, delta fonctionnel global +0 point : validation de recherche supplémentaire, sans clôture de la latéralité générale.
+
+
+## Relevé append-only — V415 — 1 janvier 2027
+
+- V415 branche les centrelines candidates Abu Dhabi, Zandvoort et Imola au calcul commun V393/V404/V413 et exécute six probes synthétiques (intérieur/extérieur).
+- Résultats : Abu Dhabi 2/2 acceptés ; Imola 2/2 acceptés ; Zandvoort intérieur accepté, extérieur refusé avec 1 intervalle non résolu. Aucun refus n'a été contourné.
+- CI V415 run [53129211425](https://github.com/arnorafter/jeu-f1/actions/runs/53129211425) : success ; 2 tests V415, 6 régressions V413/V404 et compilation V393/V404/V413/V415 réussis.
+- Les trois profils de largeur locaux manquent toujours : les résultats sont des probes géométriques synthétiques, pas une validation des limites de piste ni une promotion production. Rapport : `SUIVI/EXECUTIONS/V415-DUELS-3-CIRCUITS-2027-01-01.md`.
+- Aucun paramètre sportif, dimension, règle ou résultat historique modifié ; aucun merge, déploiement, paiement ou activation de facturation. Cumul global maintenu à 87 %, delta +0 point.
