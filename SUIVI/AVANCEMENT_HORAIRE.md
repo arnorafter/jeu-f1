@@ -6752,3 +6752,12 @@ Le run GitHub Actions PR [53052125585](https://github.com/arnorafter/jeu-f1/acti
 - Important : profil QA approximatif, pas une mesure FIA des limites 2021+, ni une base pour pénalités réelles. Il débloque la validation technique des duels et pourra être remplacé par un relevé plus précis.
 - Artefacts : `V437/abu_dhabi_provisional_corridor_v437.json`, `V437/test_abu_dhabi_provisional_corridor_v437.py`, rapport `SUIVI/EXECUTIONS/V437-ABU-DHABI-CORRIDOR-PROVISOIRE-DUELS-2027-01-01.md`. Workflow V396 étendu. CI en cours, pas encore déclaré vert.
 - PR #243 toujours draft, aucun merge/déploiement. Avancement global maintenu à 87 % en attendant CI.
+
+
+### V439 — Imola raccordé au pipeline de duels avec corridor provisoire (1 janvier 2027)
+- Pour ne plus bloquer l'avancement sur l'acquisition raster indisponible, un mode QA/jeu explicitement provisoire est ajouté dans V394 : largeur uniforme 9,0 m (4,5 m de chaque côté), choisie comme enveloppe conservatrice parmi les valeurs publiques contradictoires (guide Autodromo 10–15 m ; fiches ELMS/WEC 9 m).
+- Le chargement Imola par défaut reste refusé ; seul `allow_unvalidated=True` permet le corridor `provisional_9m_uniform_corridor`. La note qualité précise que ce n'est pas un profil topographique station-wise ni une certification de limites FIA.
+- V395 peut désormais faire passer Imola dans le pipeline de dépassement 2D V393 + balayage continu rectangles V404 avec opt-in explicite. Tests V394/V395 étendus pour charger Imola et exécuter un scénario complet.
+- V396 conserve la centreline Imola sans largeur factice. Orthophoto non acquise ; pas de promotion production stricte.
+- Rapport : `SUIVI/EXECUTIONS/V439-INTEGRATION-PROVISOIRE-DUELS-IMOLA-2027-01-01.md`.
+- Avancement global maintenu à 87 % en attendant validation CI et branchement de cette option dans les scénarios actifs.
