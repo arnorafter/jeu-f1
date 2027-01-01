@@ -22,8 +22,6 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Restore historical root-level V101 import
-        run: ln -s V101/f1_event_driven_race_engine_v101.py f1_event_driven_race_engine_v101.py
       - name: Test live duel trajectory publication
         run: python -m unittest V261.test_duel_trajectory_bridge_v261 -v
       - name: Compile live race and motion bridge
