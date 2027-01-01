@@ -122,3 +122,12 @@ Les seuils sont gelés et documentés dans `V373/REGLEMENT_SPORTIF_INCIDENTS_V37
 - `V261/test_live_race_session_v261.py` : intégration de session, DNF, drapeau rouge, reprise sur grille, extension Safety Car et compression réelle.
 - `V111/test_f1_web_service_v111.py` : page HTTP et panneau client.
 - Workflow : `.github/workflows/v373-incident-race-control.yml`.
+
+
+## V453 — visibilité du contrôle quatre roues dans la session live
+
+La session V261 publie désormais dans chaque snapshot le statut `NOT_ASSESSABLE_NO_SPATIAL_TELEMETRY` tant que le moteur V101 ne fournit pas de poses intra-tour horodatées. L'écran /race affiche ce statut dans le panneau Direction de course, avec la raison instrumentale et le runtime attendu (V167/V451).
+
+Cette livraison ne prétend pas appliquer la règle des deux roues hors piste : V101 reste un moteur par tour et V161/V167 reste un flux de mouvement distinct, non couplé causalement au moteur live. Le statut restera bloquant jusqu'à la production de trajectoires latérales et de dimensions/géométrie explicites provenant du moteur de course effectivement utilisé.
+
+Tests : assertion de présence du statut dans le snapshot source et vérification des éléments d'affichage dans V261/race.html. CI live V373 déclenchée sur les pushes de la branche V453.
