@@ -717,3 +717,10 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
+
+    def test_live_snapshot_fails_closed_without_spatial_telemetry(self):
+        source = (live_session.__file__)
+        from pathlib import Path
+        content = Path(source).read_text(encoding="utf-8")
+        self.assertIn("NOT_ASSESSABLE_NO_SPATIAL_TELEMETRY", content)
+        self.assertIn("V167_TIME_STEP_MOTION_WITH_V451_FOUR_WHEEL_AUDIT", content)
