@@ -14,6 +14,11 @@ class ZandvoortProvisionalCorridorV444Tests(unittest.TestCase):
         result = load_zandvoort_provisional_corridor_v444()
         self.assertEqual(result.quality_status, QUALITY_STATUS)
         self.assertEqual(result.reference_year, 2015)
+        self.assertEqual(result.official_length_m, 4259.0)
+        self.assertEqual(result.corner_count, 14)
+        self.assertEqual(result.direction, "CLOCKWISE")
+        self.assertEqual(result.default_laps, 72)
+        self.assertLessEqual(result.source_length_difference_m, 5.0)
         self.assertFalse(result.production_track_limits_certified)
         self.assertGreater(len(result.geometry.points), 50)
         self.assertTrue(all(p.width_left_m == HALF_ASSUMED_WIDTH_M
