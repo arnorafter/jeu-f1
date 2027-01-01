@@ -28,6 +28,7 @@ from V460.simple_race_rules_v460 import summarize_race_rules_v460
 from V462.duel_result_signal_adapter_v462 import duel_results_to_signals_v462
 from V464.live_duel_telemetry_ingress_v464 import LiveDuelTelemetryIngressV464
 from V465.live_duel_presence_ingress_v465 import LiveDuelPresenceIngressV465
+from V466.explicit_lateral_handoff_v466 import forward_explicit_lateral_snapshot_v466
 from V155.f1_geometric_duel_resolution_v155 import DriverDuelContextV155, PassingWindowGeometryV155
 from V373.incident_policy_v373 import (
     CarIncidentContextV373, IncidentKindV373, PenaltyKindV373, PenaltyStateV373,
@@ -866,8 +867,12 @@ def start_live_race_v261(payload: Mapping[str, Any], gp: str, player_driver: str
     def run():
         try:
             def capture_segmented_progress(timestamp_s, car_rows):
-                # V373 supplies simulation-generated longitudinal segments.
-                # Preserve exact common timestamps; do not infer lateral position.
+                # V373 longitudinal progress is retained as-is. Lateral position
+                # is never inferred; V466 forwards only a complete explicit frame.
+                lateral_available = (
+                    len(car_rows) == 18
+                    and all(row.get("lateral_offset_m") is not None for row in car_rows)
+                )
                 with session.lock:
                     session.segmented_progress_snapshots.append({
                         "timestamp_s": float(timestamp_s),
@@ -879,7 +884,7 @@ def start_live_race_v261(payload: Mapping[str, Any], gp: str, player_driver: str
                         "latest_timestamp_s": float(timestamp_s),
                         "latest_active_car_count": len(car_rows),
                         "segment_interval_s": 0.5,
-                        "lateral_position_available": False,
+                        "lateral_position_available": lateral_available,
                         "duel_resolution_published": False,
                     }
                 presence_ingress = getattr(session, "duel_presence_ingress", None)
@@ -889,6 +894,14 @@ def start_live_race_v261(payload: Mapping[str, Any], gp: str, player_driver: str
                     )
                     with session.lock:
                         session.snapshot["duel_presence"] = presence
+                geometric_ingress = getattr(session, "duel_telemetry_ingress", None)
+                if geometric_ingress is not None:
+                    handoff = forward_explicit_lateral_snapshot_v466(
+                        geometric_ingress, timestamp_s, car_rows,
+                        race_laps=session.race_laps,
+                    )
+                    with session.lock:
+                        session.snapshot["duel_geometry_handoff"] = handoff
 
             result = simulate_event_driven_race_v101(
                 race_cars, race_config,
