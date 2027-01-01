@@ -1,0 +1,28 @@
+name: V261 Live Duel Trajectory Bridge
+
+on:
+  push:
+    paths:
+      - "V261/**"
+      - "V377/**"
+      - "V161/**"
+      - ".github/workflows/v261-duel-trajectory-bridge.yml"
+  pull_request:
+    paths:
+      - "V261/**"
+      - "V377/**"
+      - "V161/**"
+      - ".github/workflows/v261-duel-trajectory-bridge.yml"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Test live duel trajectory publication
+        run: python -m unittest V261.test_duel_trajectory_bridge_v261 -v
+      - name: Compile live race and motion bridge
+        run: python -m compileall -q V161 V377 V261
