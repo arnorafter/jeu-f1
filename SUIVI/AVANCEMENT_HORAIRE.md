@@ -6720,3 +6720,11 @@ Le run GitHub Actions PR [53052125585](https://github.com/arnorafter/jeu-f1/acti
 - CI V432 : [run 53138886725](https://github.com/arnorafter/jeu-f1/actions/runs/53138886725) — success ; 52 tests, 15 régressions et compileall incluant V432 réussis.
 - Largeurs locales toujours inconnues : zéro champ width dans les 38 éléments OSM inspectés, aucune géométrie des bords ni profil gauche/droite. Aucune largeur générale de 12 m injectée. Aucune marge de bord ou sortie de piste certifiée.
 - Rapport : `SUIVI/EXECUTIONS/V432-ABU-DHABI-OSM-CENTRELINE-DUELS-2027-01-01.md`. PR #243 reste draft ; aucun merge/déploiement, aucune modification moteur/règles. Abu Dhabi est validé pour deux fenêtres de classification intérieur/extérieur en test, mais pas intégralement certifié pour les limites de piste.
+
+
+**V432 — alignement complet des centrelines Imola (1 janvier 2027)**
+- Source Track Atlas `tobi/track-atlas` commit `2d396b7b67c3195f4bf2c663615e3b134e0d651a`, géométrie OSM GP 325 points ; V361 source `it-1953.geojson` commit `fec8e4b0ea38e180342e675081fdc8e0d8f29ee6`, 84 points.
+- Distances point-vers-segment, sans recalage : Atlas→V361 moyenne 1,893 m, RMS 2,289 m, P95 4,077 m, max 5,287 m ; V361→Atlas moyenne 1,913 m, RMS 2,271 m, P95 3,675 m, max 5,014 m. 407/407 sommets sous 10 m.
+- Longueurs WGS84 projetées localement : 4 904,629 m Atlas et 4 898,212 m V361, différence 6,417 m. Mesure conservée séparément.
+- Les 19 marqueurs Track Atlas sont conservés comme candidats seulement : source indique 8 virages nommés, 7/19 nom-match OSM et 12/19 positionnés par fraction de tour. Pas d'assimilation aux stations FIA sans rapprochement cartographique.
+- Snapshots sources et test reproductible ajoutés dans V432 ; workflow V396 étendu. Aucune largeur locale ni certification latérale ; avancement global 87 %.
