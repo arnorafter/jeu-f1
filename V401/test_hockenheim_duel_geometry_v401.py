@@ -1,0 +1,69 @@
+"""V401 — Hockenheim's GPS-passed candidate through the V393/V395 duel geometry."""
+import unittest
+
+from V377.lateral_motion_v377 import LateralMotionRunV377, LateralMotionSampleV377
+from V394.track_geometry_loader_v394 import load_track_geometry_v394
+from V395.track_aware_overtake_v395 import run_track_aware_overtake_v395
+
+IDS = tuple(f"C{i:02d}" for i in range(18))
+TIMES = (0.0, 2.0, 4.0, 6.0, 8.0)
+
+
+def make_source(length):
+    attacker = (92.0, 106.0, 120.0, 136.0, 150.0)
+    defender = (100.0, 110.0, 120.0, 130.0, 140.0)
+    rows = {}
+    for index, cid in enumerate(IDS):
+        if cid == "C00":
+            distances = attacker
+        elif cid == "C01":
+            distances = defender
+        else:
+            distances = tuple(300.0 + index * 50.0 + i * 5.0 for i in range(len(TIMES)))
+        rows[cid] = tuple(LateralMotionSampleV377(t, d, 180.0, 0.0)
+                          for t, d in zip(TIMES, distances))
+    return LateralMotionRunV377(length, rows)
+
+
+class V401HockenheimTests(unittest.TestCase):
+    def test_hockenheim_candidate_is_not_production_loadable_by_default(self):
+        with self.assertRaises(ValueError):
+            load_track_geometry_v394("Hockenheim")
+        loaded = load_track_geometry_v394("Hockenheim", allow_unvalidated=True)
+        self.assertEqual(loaded.quality_status, "candidate_geometry_passed_duel_validation_pending")
+        self.assertEqual(len(loaded.geometry.points), 914)
+        self.assertEqual(len(loaded.width_left_m_by_point), 914)
+        self.assertEqual(len(loaded.width_right_m_by_point), 914)
+
+    def test_hockenheim_candidate_runs_real_two_car_geometry_audit(self):
+        loaded = load_track_geometry_v394("Hockenheim", allow_unvalidated=True)
+        result = run_track_aware_overtake_v395(
+            make_source(loaded.geometry.circuit_length_m),
+            circuit_name="Hockenheim",
+            scenario_id="inside_pass",
+            attacker_id="C00", defender_id="C01",
+            max_lateral_speed_mps_by_car={cid: 3.0 for cid in IDS},
+            max_lateral_accel_mps2_by_car={cid: 5.0 for cid in IDS},
+            vehicle_length_m_by_car={cid: 4.5 for cid in IDS},
+            vehicle_width_m_by_car={cid: 2.0 for cid in IDS},
+            envelope_radius_m=0.75,
+            initial_attacker_deficit_m=8.0,
+            maximum_side_by_side_gap_m=4.1,
+            required_exit_lead_m=4.0,
+            allow_unvalidated_geometry=True,
+        )
+        self.assertEqual(result.circuit.quality_status,
+                         "candidate_geometry_passed_duel_validation_pending")
+        self.assertEqual(result.geometry_audit.checked_timestamps, len(TIMES))
+        self.assertEqual(result.geometry_audit.attacker_id, "C00")
+        self.assertEqual(result.geometry_audit.defender_id, "C01")
+        self.assertTrue(all(frame.attacker_within_track is not None
+                            and frame.defender_within_track is not None
+                            for frame in result.geometry_audit.frames))
+        self.assertTrue(all(frame.attacker_track_edge_margin_m is not None
+                            and frame.defender_track_edge_margin_m is not None
+                            for frame in result.geometry_audit.frames))
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
