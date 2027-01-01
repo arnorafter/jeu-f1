@@ -36,11 +36,11 @@ Le moteur live actuel est basé sur des tours chronométrés et n'expose pas les
 ## Progression intra-tour segmentée (nouveau)
 
 Le moteur peut maintenant recevoir un callback optionnel `progress_snapshot_sink`.
-Après la simulation, il émet une suite de snapshots horodatés à pas de 0,5 s,
+Pendant la course, il émet à chaque tour une suite de snapshots horodatés à pas de 0,5 s,
 avec les voitures présentes à cet instant et leur progression longitudinale
 normalisée sur leur tour. La provenance est **SIMULATION_GENERATED** : la
 vitesse est une moyenne de tour et les offsets latéraux ne sont pas mesurés.
-Ce flux permet de tester le transport synchronisé V158/V157/V155 sans déduire
+V261 collecte et expose ces snapshots dans la session live. Ce flux permet de tester le transport synchronisé V158/V157/V155 sans déduire
 un dépassement du classement ou d'un écart de chronométrage. Il ne constitue
 pas encore une télémétrie latérale de course ni un raccordement automatique
 V261→V464 : les fenêtres de dépassement homologuées par circuit restent à
