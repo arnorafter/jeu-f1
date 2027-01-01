@@ -36,23 +36,20 @@ def _positive(value: Any, label: str) -> float:
 
 
 def _approved_dimensions(
-    dimensions_by_car: Mapping[str, Any], duel_ids: set[str],
+    dimensions_by_car: Mapping[str, Any], all_ids: set[str], duel_ids: set[str],
 ) -> tuple[dict[str, float], dict[str, float], dict[str, float], dict[str, float]]:
-    if set(dimensions_by_car) != duel_ids:
-        raise ValueError("V459 requires reviewed dimensions for exactly the two duel cars")
+    if set(dimensions_by_car) != all_ids:
+        raise ValueError("V459 requires reviewed length and width dimensions for all 18 cars")
     lengths, widths, wheelbases, axle_widths = {}, {}, {}, {}
-    fields = {
-        "vehicle_length_m": lengths,
-        "vehicle_width_m": widths,
-        "wheelbase_m": wheelbases,
-        "axle_track_width_m": axle_widths,
-    }
-    for car_id in sorted(duel_ids):
+    for car_id in sorted(all_ids):
         row = _mapping(dimensions_by_car[car_id], f"dimensions for {car_id}")
         if row.get("approval_status") != "APPROVED_FOR_RUNTIME":
             raise ValueError(f"V459 dimensions for {car_id} are not approved for runtime")
         evidence = _mapping(row.get("evidence"), f"dimension evidence for {car_id}")
-        for field, output in fields.items():
+        required_fields = ("vehicle_length_m", "vehicle_width_m")
+        if car_id in duel_ids:
+            required_fields += ("wheelbase_m", "axle_track_width_m")
+        for field in required_fields:
             value = _positive(row.get(field), f"{car_id}.{field}")
             item = _mapping(evidence.get(field), f"{car_id}.{field} evidence")
             if not all(str(item.get(k, "")).strip() for k in (
@@ -63,7 +60,14 @@ def _approved_dimensions(
                 raise ValueError(f"V459 {car_id}.{field} evidence URL is invalid")
             if item.get("unit") != "m":
                 raise ValueError(f"V459 {car_id}.{field} evidence must use metres")
-            output[car_id] = value
+            if field == "vehicle_length_m":
+                lengths[car_id] = value
+            elif field == "vehicle_width_m":
+                widths[car_id] = value
+            elif field == "wheelbase_m":
+                wheelbases[car_id] = value
+            elif field == "axle_track_width_m":
+                axle_widths[car_id] = value
     return lengths, widths, wheelbases, axle_widths
 
 
@@ -154,7 +158,7 @@ def generate_live_physical_duel_audits_v459(
         seen.add(key)
         duel_ids = {attacker, defender}
         raw_dimensions = _mapping(data.get("vehicle_dimensions_by_car"), "approved vehicle dimensions")
-        lengths, widths, wheelbases, axle_widths = _approved_dimensions(raw_dimensions, duel_ids)
+        lengths, widths, wheelbases, axle_widths = _approved_dimensions(raw_dimensions, set(ids), duel_ids)
         result = audit_time_step_four_wheel_limits_v451(
             motion, geometry, targets, caps,
             attacker_id=attacker, defender_id=defender,
