@@ -18,3 +18,10 @@ La continuité V413 impose de ne jamais accepter un duel dont les intervalles ne
 Le test conserve les trajectoires synthétiques et le modèle V404 (centres linéaires, cap interpolé par arc court). Il ne constitue pas une validation de trajectoires réelles en course, ni une promotion du Nürburgring en production. La géométrie reste refusée par défaut par le chargeur de production.
 
 Aucun merge, aucun déploiement, aucune dépense, aucune activation de facturation.
+
+## Confirmation CI — 1 janvier 2027
+
+- V405 push run [53122486913](https://github.com/arnorafter/jeu-f1/actions/runs/53122486913) : success ; le probe Nürburgring intégrant désormais V413 passe.
+- V403 push run [53122486815](https://github.com/arnorafter/jeu-f1/actions/runs/53122486815) : success ; intégration V403, test V405, régressions V404/V402/V401/V393/V394/V395 et compilation réussis.
+- Le code testé est le commit `ba60b35dd3ea737c62c72e6f3e87bdc05fd7dc42`. Les commits suivants ajoutent uniquement le suivi V414.
+- La PR #243 est toujours ouverte en brouillon, non fusionnée.
