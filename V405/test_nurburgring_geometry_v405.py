@@ -211,5 +211,53 @@ class V405NurburgringTests(unittest.TestCase):
         self.assertTrue(all(row["track_limits_clear"] is True for row in results))
 
 
+    def test_six_additional_track_stations_keep_duel_gate_fail_closed(self):
+        # Extend the two extreme-curvature probes to six distributed stations.
+        # These remain synthetic motion tests; they check the geometry gate,
+        # not real driver telemetry or production track approval.
+        ordered = sorted(self.curves, key=lambda row: abs(row[1]))
+        stations = [ordered[int((len(ordered) - 1) * fraction)][0]
+                    for fraction in (0.05, 0.20, 0.40, 0.60, 0.80, 0.95)]
+        diagnostics = []
+        for station in stations:
+            source = make_isolated_nurburgring_source(
+                self.loaded.geometry.circuit_length_m, station
+            )
+            result = run_track_aware_overtake_v395(
+                source, circuit_name="Nürburgring",
+                scenario_id="inside_pass_clearance",
+                attacker_id="C00", defender_id="C01",
+                max_lateral_speed_mps_by_car={cid: 3.0 for cid in IDS},
+                max_lateral_accel_mps2_by_car={cid: 5.0 for cid in IDS},
+                vehicle_length_m_by_car={cid: 4.5 for cid in IDS},
+                vehicle_width_m_by_car={cid: 2.0 for cid in IDS},
+                envelope_radius_m=0.75, initial_attacker_deficit_m=8.0,
+                maximum_side_by_side_gap_m=4.1, required_exit_lead_m=4.0,
+                allow_unvalidated_geometry=True,
+            )
+            diagnostics.append({
+                "station_m": round(station, 2),
+                "curvature_per_m": round(next(k for s, k, _ in self.curves
+                                              if s == station), 6),
+                "scenario_accepted": result.scenario_run.accepted,
+                "envelope_overlaps": len(result.scenario_run.audit.envelope.overlaps),
+                "sampled_rectangles_overlap": result.geometry_audit.overlap_count,
+                "swept_clear_intervals": result.swept_geometry_audit.certified_clear_interval_count,
+                "swept_unresolved_intervals": result.swept_geometry_audit.unresolved_interval_count,
+                "track_limits_sampled_clear": result.track_limits_sampled_clear,
+                "candidate_accepted": result.candidate_accepted,
+            })
+            self.assertEqual(result.scenario_run.audit.envelope.overlaps, ())
+            self.assertEqual(
+                result.candidate_accepted,
+                result.scenario_run.accepted
+                and result.geometry_audit.overlap_count == 0
+                and result.swept_geometry_audit.unresolved_interval_count == 0
+                and result.track_limits_sampled_clear is not False,
+            )
+        print({"V405_NURBURGRING_SIX_STATION_SWEEP_SYNTHETIC": diagnostics})
+        self.assertEqual(len(diagnostics), 6)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
