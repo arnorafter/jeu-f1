@@ -77,22 +77,24 @@ class V393Tests(unittest.TestCase):
         self.assertTrue(audit.frames[1].lateral_overlap)
         self.assertTrue(audit.frames[1].rectangles_overlap)
 
-    def test_straight_segment_does_not_invent_inside_outside(self):
-        length = 100.0
-        points = tuple(TrackCentrelinePointV393(s, s, 0.0)
-                       for s in (0.0, 25.0, 50.0, 75.0))
-        # A closed track is required by the periodic model; this deliberately
-        # uses a non-degenerate return segment, while the tested station is straight.
-        points = points + (TrackCentrelinePointV393(90.0, 90.0, 0.0),)
-        track = TrackGeometryV393(length, points)
-        run = make_run(track, station_gap=3.0, station_start=10.0)
+    def test_right_corner_reverses_inside_outside_sign(self):
+        base = circular_track()
+        points = tuple(
+            TrackCentrelinePointV393(p.distance_m, p.x_m, -p.y_m)
+            for p in base.points
+        )
+        track = TrackGeometryV393(base.circuit_length_m, points)
+        run = make_run(track, attacker_offsets=(1.0,) * 3,
+                       defender_offsets=(-1.0,) * 3)
         lengths, widths = self.dimensions()
         audit = audit_track_frame_duel_v393(
             run, track, attacker_id="C00", defender_id="C01",
             vehicle_length_m_by_car=lengths, vehicle_width_m_by_car=widths,
         )
-        self.assertEqual(audit.frames[1].turn_direction, "straight_or_unresolved")
-        self.assertIsNone(audit.frames[1].inside_car_id)
+        frame = audit.frames[1]
+        self.assertEqual(frame.turn_direction, "right")
+        self.assertEqual(frame.inside_car_id, "C00")
+        self.assertEqual(frame.outside_car_id, "C01")
 
     def test_rejects_missing_centreline_or_vehicle_data(self):
         track = circular_track()
