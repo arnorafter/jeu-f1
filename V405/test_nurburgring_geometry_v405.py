@@ -93,7 +93,7 @@ class V405NurburgringTests(unittest.TestCase):
                 result.geometry_audit,
                 vehicle_length_m_by_car={cid: 4.5 for cid in IDS},
                 vehicle_width_m_by_car={cid: 2.0 for cid in IDS},
-                max_subdivisions=256,
+                max_subdivisions=1024,
             )
             results.append({
                 "station_m": round(station, 2),
