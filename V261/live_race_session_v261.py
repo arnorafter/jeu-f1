@@ -22,7 +22,10 @@ from V187.f1_starting_grid_v187 import build_starting_grid_v187
 from V258.live_grand_prix_interaction_v258 import (
     RaceSignalV258, answer_engineer_question_v258, select_next_flash_v258,
 )
-from V161.f1_time_step_motion_engine_v161 import MotionRunV161\nfrom V377.lateral_motion_v377 import (\n    LateralMotionRunV377, LateralTargetV377, evolve_lateral_motion_v377,\n)
+from V161.f1_time_step_motion_engine_v161 import MotionRunV161
+from V377.lateral_motion_v377 import (
+    LateralMotionRunV377, LateralTargetV377, evolve_lateral_motion_v377,
+)
 from V373.incident_policy_v373 import (
     CarIncidentContextV373, IncidentKindV373, PenaltyKindV373, PenaltyStateV373,
     RaceFlagV373, apply_penalty_v373, advance_penalty_v373,
