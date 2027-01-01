@@ -22,6 +22,10 @@ from V373.incident_policy_v373 import (
 )
 
 
+def ingress_ids():
+    return tuple(f"CAR-{i:02d}" for i in range(1, 19))
+
+
 class LiveGrandPrixSessionV261Tests(unittest.TestCase):
     def test_live_race_screen_exposes_driver_and_circuit_time_impact(self):
         screen = (live_session.__file__.replace("live_race_session_v261.py", "race.html"))
@@ -932,6 +936,60 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
                         for car in (f"CAR-{i:02d}" for i in range(1, 19))
                     },
                 )
+        finally:
+            live_session._SESSIONS.pop(sid, None)
+
+    def test_v464_resolves_and_publishes_a_two_car_pass_through_live_session(self):
+        from V155.f1_geometric_duel_resolution_v155 import (
+            DriverDuelContextV155, PassingWindowGeometryV155,
+        )
+        sid = "V464-LIVE-PASS-TEST"
+        session = live_session._Session(
+            sid, "Monza", "Driver 1", "CAR-01", 60, 0.1, {}
+        )
+        session.status = "running"
+        session.race_cars = tuple(
+            SimpleNamespace(car_id=f"CAR-{i:02d}") for i in range(1, 19)
+        )
+        live_session._SESSIONS[sid] = session
+        try:
+            ingress = live_session.create_live_duel_telemetry_ingress_v261(
+                sid, circuit_length_m=5000.0,
+                windows=(PassingWindowGeometryV155("MONZA-T1", 1000.0, 1060.0, 1.2),),
+                driver_context={
+                    car: DriverDuelContextV155(car, 80.0, 70.0)
+                    for car in ingress_ids()
+                },
+            )
+            for step in range(32):
+                timestamp = 8.0 + 0.25 * step
+                rows = []
+                for car in ingress.car_ids:
+                    if car == "CAR-01":
+                        distance = 900.0 + 30.0 * (timestamp - 8.0)
+                        speed = 108.0
+                    elif car == "CAR-02":
+                        attack_start = 8.0 + (1000.0 - 870.0) / 30.0
+                        if timestamp > attack_start:
+                            distance = 1000.0 + 70.0 * (timestamp - attack_start)
+                            speed = 252.0
+                        else:
+                            distance = 870.0 + 30.0 * (timestamp - 8.0)
+                            speed = 108.0
+                    else:
+                        distance = 100.0 + 5.0 * (timestamp - 8.0)
+                        speed = 18.0
+                    rows.append(RuntimeCarStateV158(
+                        car, 1, distance, speed, 80.0, 0.0, 0.5
+                    ))
+                result = live_session.process_live_duel_telemetry_v261(
+                    sid, RuntimeSnapshotV158(timestamp, tuple(rows)),
+                    resolve=(step == 31),
+                )
+            self.assertEqual(result["resolution"]["duels_resolved"], 1)
+            self.assertEqual(result["resolution"]["signals_validated"], 1)
+            self.assertEqual(result["resolution"]["publish_result"]["accepted"], 1)
+            self.assertEqual(session.pending_flash_events[0]["kind"], "OVERTAKE")
         finally:
             live_session._SESSIONS.pop(sid, None)
 
