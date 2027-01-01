@@ -31,3 +31,12 @@ Commit d'intégration V261 : `1013530ba3b26114b38532386430d90c4e69e467`
 ## Périmètre préservé
 
 Aucun paramètre sportif, calcul de réussite de dépassement, dimension de voiture, largeur de piste, règle de pneus, règle Safety Car ou pénalité n'a été modifié. Aucun merge dans `main`, aucun déploiement, aucune dépense ni activation de facturation. Aucun pourcentage global n'est augmenté sur la seule base des tests V465.
+
+
+## Complément d'intégration live — 1 janvier 2027
+
+- GitHub Actions V460 [run 53210995846](https://github.com/arnorafter/jeu-f1/actions/runs/53210995846) : **success**.
+- Tests V460 : **28 passed, 2 subtests passed in 21.31s**. Les deux tests de session live qui expiraient avant l'optimisation passent maintenant.
+- V373 live integration [run 53210995816](https://github.com/arnorafter/jeu-f1/actions/runs/53210995816) : encore en cours.
+- V86 full regression [run 53210995864](https://github.com/arnorafter/jeu-f1/actions/runs/53210995864) : encore en cours.
+- La validation V465 (8 tests) et V460 (28 tests + 2 sous-tests) est confirmée. La validation globale reste en attente des runs V373 et V86.
