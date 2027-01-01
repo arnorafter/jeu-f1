@@ -6806,3 +6806,14 @@ Le run GitHub Actions PR [53052125585](https://github.com/arnorafter/jeu-f1/acti
 - Tests unitaires V445, régression V413/V404 et compilation V377/V393/V394/V395/V404/V413/V445 : tous les steps sont terminés en success.
 - Le gate continu est maintenant requis par le nouveau point d'entrée V445 ; un résultat V395 seulement échantillonné ne suffit plus.
 - Validation limitée à la branche dédiée `feature/v445-continuous-track-duel-gate`. Aucun merge dans `main`, aucun déploiement. Avancement global non recalculé.
+
+
+## Relevé du 1 janvier 2027 — V446 raccordement continu des trois circuits
+
+- Branche dédiée : `feature/v446-three-circuit-continuous-duels`, créée depuis le commit validé V445 `db4341a59c269acde3f935bafe6e428e464ce25b`.
+- Nouveau module V446 : point d'entrée commun de duels continus pour Abu Dhabi (profil V442), Zandvoort (centreline V406/V415, largeurs inconnues) et Imola (profil V440).
+- Les probes passent par V393 pour la géométrie du duel et V413/V404 pour la certification continue. La matrice QA couvre intérieur et extérieur sur chaque circuit (6 cas).
+- Ajout des tests V446, du workflow CI dédié et du compte rendu `SUIVI/EXECUTIONS/V446-RACCORDEMENT-3-CIRCUITS-2027-01-01.md`.
+- Les profils de largeur Abu Dhabi/Imola restent provisoires ; aucune largeur locale n'est inventée pour Zandvoort. Les trajectoires restent des probes QA, pas des événements de course en production.
+- CI V446 run 53170187986 : déclenché, statut à confirmer. Aucun résultat n'est présumé.
+- Aucun merge dans `main`, aucun déploiement, aucune modification de règle sportive.
