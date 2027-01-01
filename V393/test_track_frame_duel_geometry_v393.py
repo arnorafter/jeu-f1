@@ -22,16 +22,17 @@ def circular_track(radius=100.0, count=64):
 
 
 def make_run(track, attacker_offsets=(-1.0, -1.0, -1.0),
-             defender_offsets=(1.0, 1.0, 1.0), station_gap=3.0):
+             defender_offsets=(1.0, 1.0, 1.0), station_gap=3.0,
+             station_start=100.0):
     data = {}
     times = (0.0, 0.5, 1.0)
     for index, cid in enumerate(IDS):
         if cid == "C00":
             offsets = attacker_offsets
-            stations = (100.0, 105.0, 110.0)
+            stations = (station_start, station_start + 5.0, station_start + 10.0)
         elif cid == "C01":
             offsets = defender_offsets
-            stations = tuple(s + station_gap for s in (100.0, 105.0, 110.0))
+            stations = tuple(s + station_gap for s in (station_start, station_start + 5.0, station_start + 10.0))
         else:
             offsets = (0.0, 0.0, 0.0)
             base = 400.0 + index * 8.0
@@ -84,7 +85,7 @@ class V393Tests(unittest.TestCase):
         # uses a non-degenerate return segment, while the tested station is straight.
         points = points + (TrackCentrelinePointV393(90.0, 90.0, 0.0),)
         track = TrackGeometryV393(length, points)
-        run = make_run(track, station_gap=3.0)
+        run = make_run(track, station_gap=3.0, station_start=10.0)
         lengths, widths = self.dimensions()
         audit = audit_track_frame_duel_v393(
             run, track, attacker_id="C00", defender_id="C01",
