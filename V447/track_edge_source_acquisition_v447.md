@@ -85,6 +85,45 @@ A circuit can be marked DEFINITIVE only when all checks pass:
 3. If CAD is not releasable, use georeferenced orthophoto/survey data under a clear licence and perform a documented digitization/validation process.
 4. Only then replace V437/V440/V444 assumptions and remove the V446 production gate for each circuit individually.
 
+
+## Update 2027-01-01 — verified nominal-width correction and direct operator contacts
+
+A further official Yas Marina source changes the earlier interpretation:
+- The Yas Marina Circuit venue overview explicitly states "CIRCUIT 11 Meters" for its then-published circuit configuration.
+- The same official overview's configuration panel lists FULL GRAND PRIX CIRCUIT as 5.55 km and WIDTH: 12M. This is a venue-hire overview, not the current 2026 F1 geometry; its 5.55 km length does not match the FIA 2026 5.281 km configuration.
+- The FIA 2026 Abu Dhabi media kit confirms the current F1 layout length 5.281 km and 16 turns.
+Conclusion: 12 m is an official published nominal width for a Grand Prix configuration, but the brochure is not demonstrably the current 2026 revision and supplies no station-local edge coordinates. Retain provisional classification; do not silently apply the brochure's 5.55 km drawing to the current 5.281 km route.
+
+Additional official source:
+https://author.myconnect.ae/-/media/yasconnect/project/ymc/venuehire/yas-marina-circuit-overview.pdf
+https://www.fia.com/sites/default/files/document.pdf
+
+## Direct acquisition channels confirmed
+
+These are published operator contacts, not inferred addresses:
+- Yas Marina Circuit: business enquiry +971 (0)2 497 9000; official contact form https://www.yasmarinacircuit.com/en/contact-us ; business enquiry page https://www.yasmarinacircuit.com/en/quote
+- Formula Imola S.p.A.: info@autodromoimola.it; +39 0542 655111; official general enquiry form https://www.autodromoimola.it/en/general-inquiry/
+- MASCOT Circuit Zandvoort: info@circuitzandvoort.nl; +31 (0)23 5 740 740; official contact form https://www.circuitzandvoort.nl/en/contact/
+
+No request has been submitted and no CAD file has been received. The project owner must authorize sending an external request and provide the sender identity if a message is to be sent on their behalf.
+
+## Exact request wording for the technical departments
+
+Subject: Request for current F1 circuit edge geometry (left/right track boundaries) for non-commercial simulation research
+
+Please could you confirm whether you can provide, or direct us to the department responsible for, the latest metric CAD/GIS drawing for the Formula One Grand Prix configuration of your circuit?
+
+The required data is specifically:
+- the surveyed left and right track-edge polylines (FIA layers F1_TRACK_LEFT / F1_TRACK_RIGHT, or equivalent);
+- the matching circuit centreline and, if available, 3D elevation/banking;
+- coordinate reference system, units, scale, revision date and layout validity date;
+- a definition of whether the polylines represent the legal track boundary (white line), asphalt edge, kerb edge, or another boundary;
+- permitted use / redistribution conditions for a non-commercial motorsport simulation.
+
+A georeferenced orthophoto or survey-grade GIS export is also useful if CAD cannot be shared. A marketing map or nominal track width alone would not meet the geometric requirement.
+
+We only need the current Grand Prix layout and can work with a simplified export if the full engineering drawing is confidential. If the file cannot be shared, a written confirmation of the correct data custodian or a controlled-access procedure would be appreciated.
+
 ## Explicit non-findings
 
 No public source located in this research pass provides downloadable, current, station-local left/right edge coordinates for all three circuits. Public FIA maps are useful for layout identity and race-control landmarks, not enough to compute definitive corridor widths. Do not claim definitive status until the actual edge files or a validated equivalent are acquired.
