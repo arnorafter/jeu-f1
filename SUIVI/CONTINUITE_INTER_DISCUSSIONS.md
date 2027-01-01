@@ -2459,7 +2459,19 @@ Le run PR [53052125585](https://github.com/arnorafter/jeu-f1/actions/runs/530521
 - Le cap est estimé dans le repère XY ; les rectangles orientés sont comparés par axes séparateurs. Le résultat distingue chevauchement longitudinal, latéral et intersection des rectangles.
 - Le côté intérieur/extérieur est calculé à partir du sens de courbure fourni par la ligne médiane, en respectant le contrat V377 : décalage positif = droite du sens de déplacement. Si les deux voitures ne partagent pas le même sens de courbure local, le côté reste non résolu.
 - Tests V393 : virage gauche, virage droit, chevauchement rectangulaire et rejet des données incomplètes. GitHub Actions run 53101425980 : success sur le HEAD final c6bc3a322fd093beed1d7698aa3b7feb1948c17a. Tests V393, régressions V392/V391/V390/V389/V387/V385 et compilation V377–V393 tous réussis.
-- Limite majeure : aucune ligne médiane XY vérifiée des circuits du jeu n'a été trouvée dans le dépôt. V393 est un module d'audit autonome, pas encore connecté au moteur de course ni à l'affichage. Aucun tracé ou dimension physique n'est inventé.
+- Limite : V393 est un module d'audit autonome, pas encore connecté au moteur de course ni à l'affichage. Le pack V394 fournit 17 centres de piste TUMFTM épinglés avec largeurs et statuts ; seuls Austin et Monza sont acceptés pour pilote selon V136, 14 sont non audités, Abu Dhabi est rejeté et Imola manque.
 - Priorité : intégrer des géométries réelles vérifiées par circuit et valider les duels à deux voitures en virage. Aucun chapitre incidents/pénalités/Safety Car avant validation de cette latéralité.
 - Rapport : `SUIVI/EXECUTIONS/V393-GEOMETRIE-REPERE-CIRCUIT-2027-01-01.md`.
 - Aucun paramètre sportif, chrono, règlement validé ou résultat historique modifié ; aucune fusion, aucun déploiement ni activation de facturation.
+
+
+## V394 — 1 janvier 2027 — données réelles de centreline et garde-fous qualité
+
+- Import d'un pack de 17 centreline XY et largeurs droite/gauche issus de TUMFTM/racetrack-database, commit source `e59595d1f3573b30d1ded6a08984935b957688e0`, avec attribution et notice LGPL-3.0.
+- Correspondance au calendrier : 17 circuits présents ; Imola absent. Abu Dhabi/Yas Marina reste rejeté selon V136 (+5,029 % de différence de longueur et RMSE 23,27 m).
+- Statuts conservés sans extrapolation : Austin et Monza `accepted_for_pilot` ; 14 circuits `not_audited` ; Abu Dhabi `rejected_geometry_mismatch` ; Imola `missing`.
+- Chargeur V394 fail-closed : chargement par défaut réservé aux deux circuits acceptés ; opt-in de recherche explicite pour les 14 non audités ; refus systématique des géométries rejetées ou manquantes.
+- Test d'intégration réel : centreline Monza chargé et utilisé dans V393 avec 18 flux synchronisés.
+- GitHub Actions run 53101635432 : success sur commit code/test cb07422842c424caea6039210d8b0f61e50c9ae9. Tests V393/V394, régressions V392/V391/V390/V389/V387/V385 et compilation V377–V394 réussis.
+- Le moteur de course n'est pas encore branché à ce chargeur. La validation générale des 18 circuits reste ouverte ; ne pas annoncer la latéralité comme totalement résolue.
+- Rapport : `SUIVI/EXECUTIONS/V393-GEOMETRIE-REPERE-CIRCUIT-2027-01-01.md`.
