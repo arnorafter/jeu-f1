@@ -6798,3 +6798,11 @@ Le run GitHub Actions PR [53052125585](https://github.com/arnorafter/jeu-f1/acti
 - Aucun paramètre sportif, largeur de piste, dimension véhicule, règle de priorité ou responsabilité n'est modifié. Les géométries provisoires gardent leur statut et les circuits non audités restent refusés par défaut.
 - CI V445 : en attente de confirmation après publication ; aucun succès n'est présumé.
 - Aucun changement de `main`, aucune fusion, aucun déploiement, aucune dépense ou activation de facturation.
+
+
+## Complément de validation — V445 — 1 janvier 2027
+
+- GitHub Actions V445 [run 53164419262](https://github.com/arnorafter/jeu-f1/actions/runs/53164419262) : **success**.
+- Tests unitaires V445, régression V413/V404 et compilation V377/V393/V394/V395/V404/V413/V445 : tous les steps sont terminés en success.
+- Le gate continu est maintenant requis par le nouveau point d'entrée V445 ; un résultat V395 seulement échantillonné ne suffit plus.
+- Validation limitée à la branche dédiée `feature/v445-continuous-track-duel-gate`. Aucun merge dans `main`, aucun déploiement. Avancement global non recalculé.
