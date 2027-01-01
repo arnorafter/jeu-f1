@@ -48,3 +48,12 @@ Aucun paramètre sportif, calcul de réussite de dépassement, dimension de voit
 - Tests V454 geometry adapter, V455 vehicle dimension intake, V458 timestamped duel feed, V373 incident/race-control/penalty tests, real 18-car live race integration and HTTP/API regression : all steps successful.
 - Le nouveau détecteur V465 est donc compatible avec le parcours live V261 et les tests d'incidents/race-control V373.
 - Seule la régression générale V86 [run 53210995864](https://github.com/arnorafter/jeu-f1/actions/runs/53210995864) reste en cours au moment de ce relevé.
+
+
+## Validation générale finale — 1 janvier 2027
+
+- GitHub Actions V86 [run 53210995864](https://github.com/arnorafter/jeu-f1/actions/runs/53210995864) : **success**. Régression moteur/Safety Car/V92/V93, audit d'identité V342, simulation complète V332 des 18 GP avec toutes les équipes, réconciliation du championnat et audit GPS V198 : tous les steps réussis.
+- GitHub Actions V295/V296 [run 53210995850](https://github.com/arnorafter/jeu-f1/actions/runs/53210995850) : **success**, intégration pluie pleine saison et publication du dashboard.
+- Chaîne de validation du raccordement V465 : V465 8 tests passés ; V460 28 tests + 2 sous-tests passés ; V373 course réelle à 18 voitures et API/HTTP passés ; V86 full regression et V295/V296 également verts.
+- Les échecs précédents du premier raccordement sont conservés dans l'historique ; les validations finales portent sur le code optimisé et le commit d'intégration V261.
+- Aucun merge dans `main`, aucun déploiement, aucune dépense ni activation de facturation. Avancement global maintenu à 87 % : cette livraison clôt la détection live de duel sur les 18 circuits, mais ne justifie pas à elle seule de déclarer l'ensemble du jeu terminé.
