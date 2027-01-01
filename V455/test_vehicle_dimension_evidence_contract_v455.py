@@ -1,8 +1,11 @@
 import unittest
 
 from V455.vehicle_dimension_evidence_contract_v455 import (
-    DIMENSION_FIELDS, DimensionEvidenceV455,
-    empty_vehicle_dimension_intake_v455, validate_vehicle_dimensions_v455,\n    build_official_vehicle_dimension_intake_v455,
+    DIMENSION_FIELDS,
+    DimensionEvidenceV455,
+    empty_vehicle_dimension_intake_v455,
+    validate_vehicle_dimensions_v455,
+    build_official_vehicle_dimension_intake_v455,
 )
 
 
@@ -51,9 +54,8 @@ class VehicleDimensionEvidenceContractTests(unittest.TestCase):
             validate_vehicle_dimensions_v455("CAR-01", {"wheelbase_m": 3.5}, {})
 
     def test_rejects_missing_or_wrong_scope_evidence(self):
-        evidence = self.evidence("OTHER-CAR")
         with self.assertRaisesRegex(ValueError, "identify this car"):
-            validate_vehicle_dimensions_v455("CAR-01", self.values(), evidence)
+            validate_vehicle_dimensions_v455("CAR-01", self.values(), self.evidence("OTHER-CAR"))
 
     def test_rejects_non_positive_or_non_finite_dimensions(self):
         values = self.values()
