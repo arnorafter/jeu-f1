@@ -58,8 +58,8 @@ class V395Tests(unittest.TestCase):
         self.assertEqual(result.provenance, "V395_V385_V394_V393_TRACK_AWARE_OVERTAKE_PIPELINE")
 
     def test_imola_runs_through_track_aware_pipeline_with_locked_corridor_by_default(self):
-        from V394.track_geometry_loader_v394 import load_track_geometry_v394
-        circuit = load_track_geometry_v394("Imola", allow_unvalidated=True)
+        from V446.three_circuit_duel_corridor_v446 import load_duel_circuit_corridor_v446
+        circuit = load_duel_circuit_corridor_v446("Imola")
         result = run_track_aware_overtake_v395(
             make_source(circuit.geometry.circuit_length_m),
             circuit_name="Imola",
@@ -111,6 +111,30 @@ class V395Tests(unittest.TestCase):
                 self.assertEqual(result.geometry_audit.checked_timestamps, len(TIMES))
                 self.assertEqual(result.geometry_audit.attacker_id, "C00")
                 self.assertEqual(result.geometry_audit.defender_id, "C01")
+                self.assertIsNotNone(result.track_limits_sampled_clear)
+
+
+    def test_all_three_locked_game_corridors_enter_pipeline_without_research_opt_in(self):
+        from V446.three_circuit_duel_corridor_v446 import SUPPORTED_CIRCUITS_V446, load_duel_circuit_corridor_v446
+        for name in SUPPORTED_CIRCUITS_V446:
+            with self.subTest(circuit=name):
+                corridor = load_duel_circuit_corridor_v446(name)
+                result = run_track_aware_overtake_v395(
+                    make_source(corridor.geometry.circuit_length_m),
+                    circuit_name=name,
+                    scenario_id="inside_pass",
+                    attacker_id="C00", defender_id="C01",
+                    max_lateral_speed_mps_by_car={cid: 3.0 for cid in IDS},
+                    max_lateral_accel_mps2_by_car={cid: 5.0 for cid in IDS},
+                    vehicle_length_m_by_car={cid: 4.5 for cid in IDS},
+                    vehicle_width_m_by_car={cid: 2.0 for cid in IDS},
+                    envelope_radius_m=0.75,
+                    initial_attacker_deficit_m=8.0,
+                    maximum_side_by_side_gap_m=4.1,
+                    required_exit_lead_m=4.0,
+                )
+                self.assertEqual(result.circuit.quality_status, corridor.quality_status)
+                self.assertEqual(result.geometry_audit.checked_timestamps, len(TIMES))
                 self.assertIsNotNone(result.track_limits_sampled_clear)
 
     def test_default_pipeline_refuses_unaudited_circuit(self):
