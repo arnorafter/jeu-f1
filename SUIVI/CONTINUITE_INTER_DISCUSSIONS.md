@@ -2430,3 +2430,13 @@ Le run PR [53052125585](https://github.com/arnorafter/jeu-f1/actions/runs/530521
 - Correction additive committée dans V390 par `f0f1b9ca39e065f12d18c33e54bc24f15b8623f1`.
 - Rapport append-only : `SUIVI/EXECUTIONS/V390-2027-01-01-CORRECTION.md`.
 - Revalidation CI du correctif requise ; ne pas annoncer V390 verte avant confirmation.
+
+
+## Relevé append-only — V391 — 1 janvier 2027
+
+- Nouvelle branche additive `feature/v391-adaptive-duel-sweep`, PR #240 ouverte en brouillon vers V390 ; aucune fusion.
+- V391 subdivise chaque intervalle selon le déplacement relatif du duel, avec un pas maximal algorithmique égal à la moitié de la plus petite largeur explicite fournie. Tous les 18 flux restent synchronisés ; l'audit SAT est délégué à V389/V387.
+- GitHub Actions run 53091518045 : success sur le commit code/workflow `e877b2b060cbad99edecb972203525248945311d`. Quatre tests V391, régressions V390/V389/V387, V385 et compilation V377–V391 réussis.
+- HEAD documentaire PR : `1a9de20a5130c47b9c1e9af3c3025d5826a3485b` ; le rapport de confirmation CI a été ajouté après le commit testé.
+- Limite : interpolation linéaire et échantillonnage adaptatif, non certification continue ; yaw télémétrique, courbure réelle et limites de piste absents. Aucun paramètre sportif, dimension de référence ou résultat antérieur modifié.
+- Avancement global maintenu à 87 %, delta +0 point. Aucune fusion, aucun déploiement, aucune dépense ni activation de facturation.
