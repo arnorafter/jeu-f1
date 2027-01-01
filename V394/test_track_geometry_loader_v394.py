@@ -23,14 +23,14 @@ class V394Tests(unittest.TestCase):
         loaded = load_track_geometry_v394("Canada", allow_unvalidated=True)
         self.assertEqual(loaded.quality_status, "not_audited")
 
-    def test_rejected_and_missing_layouts_remain_blocked(self):
+    def test_rejected_layouts_remain_blocked_but_locked_imola_is_available(self):
         with self.assertRaises(ValueError):
             load_track_geometry_v394("Abu Dhabi", allow_unvalidated=True)
-        with self.assertRaisesRegex(ValueError, "provisional Imola"):
-            load_track_geometry_v394("Imola")
+        imola = load_track_geometry_v394("Imola")
+        self.assertEqual(imola.quality_status, "gameplay_locked_9m_uniform_corridor")
 
     def test_imola_loads_with_locked_gameplay_corridor(self):
-        loaded = load_track_geometry_v394("Imola", allow_unvalidated=True)
+        loaded = load_track_geometry_v394("Imola")
         self.assertEqual(loaded.quality_status, "gameplay_locked_9m_uniform_corridor")
         # V396's pinned Imola candidate has 83 unique centreline stations.
         self.assertEqual(len(loaded.geometry.points), 83)
