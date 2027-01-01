@@ -175,7 +175,8 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
             return (audit,)
 
         def capture_engine(cars, config, *, event_context_source=None,
-                           lap_control_source=None, incident_effect_source=None):
+                           lap_control_source=None, incident_effect_source=None,
+                           progress_snapshot_sink=None):
             event_context_source(1, (), (), ())
             session = live_session._SESSIONS[live_session._ACTIVE_SESSION]
             observed.append(dict(session.current_wheel_audit))
