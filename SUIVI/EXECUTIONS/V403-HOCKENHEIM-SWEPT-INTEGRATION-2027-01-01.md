@@ -28,3 +28,11 @@ Aucun paramètre sportif, dimension de référence, chrono, règlement, résulta
 - La première CI V403 a révélé une assertion erronée dans le test unitaire V402 préexistant : le segment (8,8) → (12,8) est à une distance minimale de √128 m de l'origine, et non de 8 m. Le calcul du moteur était correct ; seule l'attente du test était fausse.
 - Assertion corrigée pour attendre √128 m. Aucun code de calcul V402, aucune géométrie, dimension ou règle sportive modifiés.
 - Commit correctif : 855f80476467db15b2d67d1b20ba6883c1b93f2f. Revalidation CI déclenchée ; résultat à confirmer.
+
+
+## Confirmation CI — 1 janvier 2027
+
+- GitHub Actions PR run [53110572430](https://github.com/arnorafter/jeu-f1/actions/runs/53110572430) : success. Le test d'intégration V403, la régression V402/V401/V393/V394/V395 et la compilation V393–V403 sont verts.
+- GitHub Actions V396 PR run [53110572383](https://github.com/arnorafter/jeu-f1/actions/runs/53110572383) : success ; V396, V393/V394/V395, V362/V375 et compilation réussis.
+- V401 push run [53110551047](https://github.com/arnorafter/jeu-f1/actions/runs/53110551047) : success.
+- Le test V402 corrigé est couvert dans le run V403 (étape de régression réussie). Le workflow V402 historique a produit des exécutions en échec avant la correction ; aucune réussite distincte de ce workflow n'est revendiquée.
