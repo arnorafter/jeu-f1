@@ -6735,3 +6735,11 @@ Le run GitHub Actions PR [53052125585](https://github.com/arnorafter/jeu-f1/acti
 - Proximité au centreline GP : 10/150 barrières sous 10 m, 78/150 sous 20 m ; 12/14 zones sable sous 10 m, 14/14 sous 20 m. Plus proche barrière 6,840 m ; plus proche sable 6,718 m.
 - Ces objets ne sont PAS les bords de chaussée : obstacles en arrière de zones de dégagement possibles, couverture OSM incomplète, multipolygones non assemblés. Aucun kerb dans cette couche. Aucune largeur gauche/droite ou espace de dépassement déductible.
 - JSON filtré et test V435 ajoutés ; workflow V396 étendu. Avancement 87 %, aucun changement moteur/règles.
+
+
+**V436 — source orthophoto régionale prioritaire identifiée pour Imola**
+- Région Emilia-Romagna : campagne photogrammétrique 2022/23 couvrant les centres urbains d'Imola/Faenza (vol Imola mars 2022), orthophoto RGB/NIR WMS à 20 cm au sol, précision planimétrique attendue ±30 cm (1σ), DTM LiDAR 0,5 m, licence CC BY 4.0.
+- Source officielle : https://geoportale.regione.emilia-romagna.it/approfondimenti/prodotti-lidar-e-ortofoto ; WMS RGB https://servizigis.regione.emilia-romagna.it/wms/rer2022_rgb ; NIR https://servizigis.regione.emilia-romagna.it/wms/rer2022_nir.
+- Les endpoints WMS n'ont pas pu être récupérés dans cette exécution ; aucun raster inspecté, aucun bord tracé. V436 consigne le meilleur chemin source identifié, pas une géométrie certifiée.
+- V435 CI : [run 53141559055](https://github.com/arnorafter/jeu-f1/actions/runs/53141559055) — success (tests V434/V435, régressions géométriques et compileall).
+- Avancement global 87 % ; moteur/règles inchangés.
