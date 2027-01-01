@@ -127,3 +127,10 @@ We only need the current Grand Prix layout and can work with a simplified export
 ## Explicit non-findings
 
 No public source located in this research pass provides downloadable, current, station-local left/right edge coordinates for all three circuits. Public FIA maps are useful for layout identity and race-control landmarks, not enough to compute definitive corridor widths. Do not claim definitive status until the actual edge files or a validated equivalent are acquired.
+
+
+## Décision de jeu — 2027-01-01 (additif, sans effacer l'historique)
+
+Les couloirs uniformes sont désormais **verrouillés comme paramètres définitifs de gameplay** : Abu Dhabi 12 m (6 m par côté), Imola 9 m (4,5 m par côté), Zandvoort 10 m (5 m par côté). Cette décision remplace leur caractère provisoire dans les règles internes de simulation ; elle ne transforme pas ces valeurs en relevés réels FIA. Le contrôle de certification de production V448 reste donc séparé et fermé tant que des polylignes métriques locales gauche/droite ne sont pas obtenues. Le 10 m de Zandvoort est explicitement une hypothèse de gameplay, et non une mesure actuelle du circuit.
+
+Le développement et les tests de duel doivent consommer ces hypothèses verrouillées sans attendre les plans CAD. Toute interface ou garde qui exige encore le mot-clé `provisional` pour autoriser les tests de gameplay doit être alignée sur le statut `gameplay_locked_*`, sans lever le contrôle de certification de production.
