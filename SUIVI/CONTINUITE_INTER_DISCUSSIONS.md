@@ -2411,3 +2411,14 @@ Le run PR [53052125585](https://github.com/arnorafter/jeu-f1/actions/runs/530521
 - Prochaine priorité : trajectoires géométriques réalistes de deux voitures en virage ; ne pas élargir le chantier aux duels à trois voitures ou aux incidents/pénalités/Safety Car.
 - Rapport : \`SUIVI/EXECUTIONS/V389-2027-01-01.md\`.
 - Aucun déploiement, paiement ou activation de facturation.
+
+
+## V390 — 1 janvier 2027 — dépistage temporel médian des duels
+
+- Branche additive : feature/v390-midpoint-duel-sweep ; PR #239 brouillon vers V389, non fusionnée.
+- V390 insère un échantillon médian linéaire dans chaque intervalle synchronisé des 18 voitures puis appelle V389/V387 pour l'audit SAT de la paire ciblée.
+- Test principal : collision au milieu malgré des extrémités d'intervalle dégagées. Autres tests : trajectoire parallèle, timestamps désynchronisés, une seule observation.
+- GitHub Actions push run 53079736502 était queued lors du relevé initial ; vérifier sa conclusion avant toute affirmation de réussite.
+- Limite : dépistage discret au point médian, pas de collision continue certifiée ; interpolation linéaire non validée comme dynamique véhicule. Aucun paramètre sportif ou dimension modifié.
+- Le chantier reste limité aux duels à deux voitures. La géométrie Frenet et l'absence de courbure/limites de piste certifiées demeurent des limites ouvertes.
+- Aucun merge, déploiement, dépense ou activation de facturation.
