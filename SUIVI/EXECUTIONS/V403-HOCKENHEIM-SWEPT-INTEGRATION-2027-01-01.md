@@ -1,0 +1,23 @@
+# V403 — intégration du balayage conservatif V402 à Hockenheim — 1 janvier 2027
+
+## Objectif
+Raccorder l'audit d'intervalle balayé déjà présent en V402 à la géométrie Hockenheim validée en recherche par V401, sans créer une seconde implémentation concurrente de V402.
+
+## Changement additif
+- Nouveau test d'intégration `V403/test_hockenheim_swept_integration_v403.py`.
+- Le scénario V395/V393 produit les poses XY réelles sur le centreline Hockenheim ; V402 analyse ensuite chaque intervalle entre les cinq poses.
+- Le cas intérieur avec marge doit rester sans chevauchement aux instants observés ; le cas intérieur trop serré doit rester rejeté.
+- Le test vérifie que les intervalles sont tous classés soit « certifiés dégagés » sous l'enveloppe circulaire conservative, soit « non résolus ». Un intervalle non résolu n'est jamais assimilé à une collision.
+- Workflow dédié : `.github/workflows/v403-hockenheim-swept-integration.yml`.
+
+## Correction de périmètre pendant le cycle
+Une première tentative a créé un raffinement temporel V402 distinct alors qu'un module V402 de balayage conservatif existait déjà sur la branche de base. Les trois fichiers redondants créés dans ce cycle ont été supprimés par des commits explicites ; aucun fichier historique n'a été remplacé. Le module canonique `V402/swept_world_duel_v402.py` est conservé et utilisé par V403.
+
+## Limites
+Le balayage V402 est conservatif sous hypothèse de centres interpolés linéairement et de cercles circonscrits aux rectangles. Il peut laisser des intervalles non résolus ; ce n'est pas un solveur de rectangles tournants ni une validation runtime du moteur actif. Hockenheim reste un candidat de recherche, non accepté en production.
+
+## Validation
+Workflow V403 déclenché sur la branche et la pull request ; résultat à confirmer. Aucun test local revendiqué.
+
+## Gouvernance
+Aucun paramètre sportif, dimension de référence, chrono, règlement, résultat historique ou statut de production modifié. Aucun merge, déploiement, paiement ou activation de facturation.
