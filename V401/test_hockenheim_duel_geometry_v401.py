@@ -63,6 +63,10 @@ class V401HockenheimTests(unittest.TestCase):
         self.assertTrue(all(frame.attacker_track_edge_margin_m is not None
                             and frame.defender_track_edge_margin_m is not None
                             for frame in result.geometry_audit.frames))
+        self.assertTrue(result.contact_free)
+        self.assertTrue(result.candidate_accepted)
+        self.assertEqual(result.geometry_audit.overlap_count, 0)
+        self.assertTrue(all(frame.attacker_within_track and frame.defender_within_track for frame in result.geometry_audit.frames))
         print({
             "contact_free": result.contact_free,
             "candidate_accepted": result.candidate_accepted,
@@ -83,6 +87,27 @@ class V401HockenheimTests(unittest.TestCase):
             } for frame in result.geometry_audit.frames],
         })
 
+
+    def test_hockenheim_outside_pass_keeps_attacker_on_outside(self):
+        loaded = load_track_geometry_v394("Hockenheim", allow_unvalidated=True)
+        result = run_track_aware_overtake_v395(
+            make_source(loaded.geometry.circuit_length_m),
+            circuit_name="Hockenheim", scenario_id="outside_pass_clearance",
+            attacker_id="C00", defender_id="C01",
+            max_lateral_speed_mps_by_car={cid: 3.0 for cid in IDS},
+            max_lateral_accel_mps2_by_car={cid: 5.0 for cid in IDS},
+            vehicle_length_m_by_car={cid: 4.5 for cid in IDS},
+            vehicle_width_m_by_car={cid: 2.0 for cid in IDS},
+            envelope_radius_m=0.75, initial_attacker_deficit_m=8.0,
+            maximum_side_by_side_gap_m=4.1, required_exit_lead_m=4.0,
+            allow_unvalidated_geometry=True,
+        )
+        self.assertTrue(result.contact_free)
+        self.assertEqual(result.geometry_audit.overlap_count, 0)
+        side_by_side = [frame for frame in result.geometry_audit.frames if frame.longitudinal_overlap]
+        self.assertTrue(side_by_side)
+        self.assertTrue(all(frame.inside_car_id == "C01" and frame.outside_car_id == "C00" for frame in side_by_side))
+        self.assertTrue(all(frame.attacker_within_track and frame.defender_within_track for frame in result.geometry_audit.frames))
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
