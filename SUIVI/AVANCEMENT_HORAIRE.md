@@ -6761,3 +6761,11 @@ Le run GitHub Actions PR [53052125585](https://github.com/arnorafter/jeu-f1/acti
 - V396 conserve la centreline Imola sans largeur factice. Orthophoto non acquise ; pas de promotion production stricte.
 - Rapport : `SUIVI/EXECUTIONS/V439-INTEGRATION-PROVISOIRE-DUELS-IMOLA-2027-01-01.md`.
 - Avancement global maintenu à 87 % en attendant validation CI et branchement de cette option dans les scénarios actifs.
+
+
+**V437 — Abu Dhabi : tests de duels débloqués par corridor provisoire (1 janvier 2027)**
+- Résultat des tests V437 dans le run CI 53143627194 : **3/3 tests V437 PASS**. Les quatre probes (2 fenêtres × intérieur/extérieur) passent V393, V413 et V429 ; aucune collision de rectangles, zéro intervalle balayé non résolu, côté intérieur stable.
+- Marges minimales calculées dans le corridor QA provisoire de 12 m : W1 intérieur 1,09 m ; W1 extérieur 1,19 m ; W2 intérieur 1,32 m ; W2 extérieur 1,31 m. Les deux voitures restent dans le corridor sur les frames de chevauchement.
+- V437 fournit 530 stations à 10 m sur la centreline V432, demi-largeur provisoire 6 m de chaque côté. C'est suffisant pour les tests de géométrie des duels ; ce n'est pas une mesure FIA des limites réelles.
+- Le run complet 53143627194 a échoué sur deux assertions étrangères à V437 : V436 testait encore l'ancien statut UNKNOWN après adoption du corridor provisoire ; V438 comparait des flottants WMS par égalité exacte. Les deux tests ont été corrigés (V436 attendu mis à jour ; V438 utilise une tolérance numérique). Nouveau run complet déclenché, en attente.
+- Avancement global maintenu à 87 % jusqu'à CI verte ; aucun changement moteur/règles, aucun merge/déploiement.
