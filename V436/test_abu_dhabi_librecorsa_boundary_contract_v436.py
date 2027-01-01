@@ -49,7 +49,8 @@ class V436AbuDhabiLibreCorsaBoundaryContractTests(unittest.TestCase):
         self.assertEqual(audit["source"]["track_id"], "yas_marina_gp")
         self.assertEqual(audit["source"]["credit"]["license"], "CC BY-SA 4.0")
         self.assertFalse(audit["current_status"]["live_payload_obtained"])
-        self.assertEqual(audit["current_status"]["local_left_right_width_profile"], "UNKNOWN")
+        self.assertEqual(audit["current_status"]["local_left_right_width_profile"],
+                         "APPROXIMATE_SYNTHETIC_PROFILE_TO_BE_USED_FOR_DUEL_QA_ONLY")
         self.assertIn("wallLeft", audit["schema"]["boundaries"])
         self.assertIn("wallRight", audit["schema"]["boundaries"])
 
