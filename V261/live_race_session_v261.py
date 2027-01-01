@@ -22,6 +22,7 @@ from V187.f1_starting_grid_v187 import build_starting_grid_v187
 from V258.live_grand_prix_interaction_v258 import (
     RaceSignalV258, answer_engineer_question_v258, select_next_flash_v258,
 )
+from V458.live_duel_audit_feed_v458 import normalize_duel_audits_v458
 from V373.incident_policy_v373 import (
     CarIncidentContextV373, IncidentKindV373, PenaltyKindV373, PenaltyStateV373,
     RaceFlagV373, apply_penalty_v373, advance_penalty_v373,
@@ -305,12 +306,13 @@ def _build_live_state(session: _Session, lap: int, standings, ledger, pits, conf
         "race_control_history": list(session.race_control_history),
         "penalties": _penalty_rows_v373(session, driver_by_car),
         "future_information_used": False, "hidden_optima_accessed": False,
-        "wheel_track_audit": {
-            "status": "NOT_ASSESSABLE_NO_SPATIAL_TELEMETRY",
-            "engine": "V101_LAP_EVENT_DRIVEN",
-            "required_runtime": "V167_TIME_STEP_MOTION_WITH_V451_FOUR_WHEEL_AUDIT",
-            "reason": "La session live V261 ne reçoit actuellement aucune pose physique horodatée des 18 voitures; aucun verdict de respect des limites de piste ne peut donc être rendu.",
-        },
+        "wheel_track_audit": dict(getattr(session, "current_wheel_audit", {
+            "status": "NO_ACTIVE_DUEL",
+            "duels_checked": 0,
+            "wheel_rule": "ONE_WHEEL_OUT_TOLERATED_TWO_OR_MORE_VIOLATION",
+            "results": [],
+            "source": "V451_V448_TIMESTAMPED_PHYSICAL_AUDIT",
+        })),
         "wet_race_enabled": bool(session.weather_report.get("wet_race_enabled")),
         "weather": weather,
         "weather_physics_applied": rain_physics_active_this_lap,
@@ -479,12 +481,23 @@ def start_live_race_v261(payload: Mapping[str, Any], gp: str, player_driver: str
             if a.car_id not in session.retired_cars and b.car_id not in session.retired_cars
             and a.car_id not in session.disqualified_cars and b.car_id not in session.disqualified_cars
         )
-        # The validated duel calculator may publish only the pairs that are
-        # actively side-by-side for this lap. Never infer a duel from lap-time gaps.
-        duel_pairs_by_lap = payload.get("validated_duel_pairs_by_lap", {}) or {}
-        if not isinstance(duel_pairs_by_lap, Mapping):
-            raise ValueError("validated_duel_pairs_by_lap must be a mapping")
-        duel_pairs = tuple(duel_pairs_by_lap.get(lap, ()))
+        # Consume only timestamped physical audit records for this lap.
+        # The live V101 engine does not synthesize spatial telemetry; upstream
+        # V451/V448 must provide the actual duel audit result.
+        duel_audits_by_lap = payload.get("duel_audits_by_lap", {}) or {}
+        if not isinstance(duel_audits_by_lap, Mapping):
+            raise ValueError("duel_audits_by_lap must be a mapping")
+        duel_audits = tuple(duel_audits_by_lap.get(lap, ()))
+        duel_pairs, wheel_audit_summary = normalize_duel_audits_v458(
+            duel_audits, known_car_ids=tuple(car.car_id for car in race_cars)
+        )
+        session.current_wheel_audit = {
+            "lap": lap, "status": "ASSESSED" if duel_audits else "NO_ACTIVE_DUEL",
+            "duels_checked": len(duel_audits),
+            "wheel_rule": "ONE_WHEEL_OUT_TOLERATED_TWO_OR_MORE_VIOLATION",
+            "results": list(wheel_audit_summary),
+            "source": "V451_V448_TIMESTAMPED_PHYSICAL_AUDIT",
+        }
         incidents = generate_incidents_v373(
             lap=lap, seed=race_config.seed, cars=tuple(contexts),
             adjacent_gaps_s=adjacent_gaps, duel_pairs=duel_pairs,
