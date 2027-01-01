@@ -2844,3 +2844,11 @@ Le run PR [53052125585](https://github.com/arnorafter/jeu-f1/actions/runs/530521
 - Intégration live : V460 run 53210995846, V373 run 53210995816 et V86 run 53210995864 sont en cours/attente. Les échecs antérieurs V460/V373 du commit précédent sont conservés ; ils ne sont pas considérés comme validés.
 - Aucun changement de paramètres sportifs, du calculateur de réussite, des dimensions véhicules, des corridors de piste, des pneus ou de la Safety Car. Aucun merge dans `main`, aucun déploiement.
 - Rapport : `SUIVI/EXECUTIONS/V465-DETECTION-DUELS-18-CIRCUITS-2027-01-01.md`.
+
+
+### Complément V465 — V460 session live validée
+
+- V460 run 53210995846 : **success**, 28 tests + 2 sous-tests passés en 21,31 s. Les deux expirations de tests live observées sur le premier raccordement ne se reproduisent plus après la limitation des scans V465 à la fenêtre active.
+- V465 run 53210930639 : **success**, 8 tests passés.
+- Les workflows V373 live integration (53210995816) et V86 full regression (53210995864) restent à confirmer. Les anciens échecs sont conservés dans l'historique, pas effacés.
+- Ne pas augmenter le pourcentage global avant le retour de V373 et V86.
