@@ -1,0 +1,24 @@
+name: V445 Continuous Track-Aware Duel Gate
+on:
+  push:
+    branches: [feature/v445-continuous-track-duel-gate]
+    paths: ["V445/**", "V395/**", "V413/**", "V404/**", "V393/**", "V394/**", "V377/**", ".github/workflows/v445-continuous-track-duel-gate.yml"]
+  pull_request:
+    paths: ["V445/**", "V395/**", "V413/**", "V404/**", "V393/**", "V394/**", "V377/**", ".github/workflows/v445-continuous-track-duel-gate.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  continuous-duel:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run V445 continuous track-aware duel tests
+        run: python -m unittest V445.test_continuous_track_aware_duel_v445 -v
+      - name: Run V413 continuous acceptance regression
+        run: python -m unittest V413.test_continuous_duel_acceptance_v413 V404.test_swept_rectangles_v404 -v
+      - name: Compile the duel pipeline
+        run: python -m compileall -q V377 V393 V394 V395 V404 V413 V445
