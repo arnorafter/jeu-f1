@@ -21,10 +21,10 @@ class OvertakeScenarioLibraryV384Tests(unittest.TestCase):
             )
         return LateralMotionRunV377(1000.0, rows)
 
-    def test_six_representative_scenarios_are_available(self):
+    def test_seven_representative_scenarios_are_available(self):
         self.assertEqual(
             {s.scenario_id for s in SCENARIOS_V384},
-            {"inside_pass", "outside_pass", "inside_pass_clearance", "outside_pass_clearance", "side_by_side", "aborted_attempt"},
+            {"inside_pass", "outside_pass", "inside_pass_clearance", "inside_pass_wide_clearance", "outside_pass_clearance", "side_by_side", "aborted_attempt"},
         )
 
     def test_every_scenario_builds_a_v381_compatible_plan(self):
