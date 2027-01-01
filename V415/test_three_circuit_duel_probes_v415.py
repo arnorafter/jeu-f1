@@ -86,9 +86,9 @@ class V415ThreeCircuitDuelTests(unittest.TestCase):
             signs = tuple(_turn_sign_v393(track, station + offset)
                           for offset in (6.0, 10.0, 20.0, 30.0, 36.0))
             if signs[0] != 0 and all(value == signs[0] for value in signs):
-                candidates.append((station, signs[0]))
+                candidates.append((station, signed, signs[0]))
         self.assertTrue(candidates, "Zandvoort requires a stable same-direction turn window")
-        station, turn_sign = max(candidates, key=lambda row: abs(row[1]))
+        station, _, turn_sign = max(candidates, key=lambda row: abs(row[1]))
         coarse = make_probe_run(track, station, turn_sign, "outside", sample_step_s=2.0)
         refined = make_probe_run(track, station, turn_sign, "outside", sample_step_s=0.5)
         dimensions_l = {cid: 4.5 for cid in IDS}
