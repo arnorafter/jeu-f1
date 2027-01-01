@@ -1,8 +1,8 @@
-"""V444 — Zandvoort provisional corridor for two-car duel QA only.
+"""V444 — Zandvoort locked 10 m gameplay-assumption corridor.
 
 The historical FIA 2015 register lists a 10 m nominal width. Because this
 predates the 2020/21 rebuild and is not station-local, it is deliberately
-represented as an explicit QA assumption (5 m per side), never as measured
+represented as an locked gameplay assumption (5 m per side), never as measured
 2021+ track edges or production track limits.
 """
 from __future__ import annotations
@@ -14,7 +14,7 @@ from V415.three_circuit_duel_adapter_v415 import load_v406_duel_candidate_v415
 
 TOTAL_ASSUMED_WIDTH_M = 10.0
 HALF_ASSUMED_WIDTH_M = TOTAL_ASSUMED_WIDTH_M / 2.0
-QUALITY_STATUS = "provisional_10m_historical_reference_corridor_qa_only"
+QUALITY_STATUS = "gameplay_locked_10m_uniform_assumption"
 REFERENCE_YEAR = 2015
 OFFICIAL_LENGTH_M = 4259.0
 OFFICIAL_CORNER_COUNT = 14
