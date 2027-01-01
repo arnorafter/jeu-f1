@@ -6710,3 +6710,13 @@ Le run GitHub Actions PR [53052125585](https://github.com/arnorafter/jeu-f1/acti
 - Portée limitée à la topologie/provenance OSM : pas encore de comparaison de forme complète avec V361, stations FIA, ni largeur locale. Tests V431 ajoutés au workflow V396. Avancement 87 %.
 
 - CI V431 : [run 53138569454](https://github.com/arnorafter/jeu-f1/actions/runs/53138569454) — success ; tous les tests V431 et régressions géométriques ciblées, plus compileall jusqu'à V431, réussis.
+
+
+## Relevé horaire — 1 janvier 2027, V432 Abu Dhabi
+
+- **Avancement global : 87 % — delta fonctionnel global +0.** V432 améliore la preuve de géométrie latérale, sans promotion production.
+- Nouvelle extraction du centreline GP actuel depuis la relation OSM 11378665 via Track Atlas : 351 points fermés, 5 296,915 m (+0,301 % vs FIA 5 281 m / 16 virages). V406 : 5 292,744 m (+0,222 %). Recalage cyclique 400 points : RMS 3,044 m, échelle 1,000317, même sens de parcours.
+- Deux fenêtres séparées (stations 2 730 m et 5 150 m, séparation 2 420 m) passent le contrôle de stabilité à 1 s. Quatre probes synthétiques intérieur/extérieur : 0 chevauchement, 0 intervalle V413 non résolu, gate V413 accepté et garde-fou V429 stable sur toutes les frames de chevauchement.
+- CI V432 : [run 53138886725](https://github.com/arnorafter/jeu-f1/actions/runs/53138886725) — success ; 52 tests, 15 régressions et compileall incluant V432 réussis.
+- Largeurs locales toujours inconnues : zéro champ width dans les 38 éléments OSM inspectés, aucune géométrie des bords ni profil gauche/droite. Aucune largeur générale de 12 m injectée. Aucune marge de bord ou sortie de piste certifiée.
+- Rapport : `SUIVI/EXECUTIONS/V432-ABU-DHABI-OSM-CENTRELINE-DUELS-2027-01-01.md`. PR #243 reste draft ; aucun merge/déploiement, aucune modification moteur/règles. Abu Dhabi est validé pour deux fenêtres de classification intérieur/extérieur en test, mais pas intégralement certifié pour les limites de piste.
