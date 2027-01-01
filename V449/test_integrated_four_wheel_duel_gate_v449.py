@@ -46,6 +46,13 @@ class V449IntegratedWheelGateTests(unittest.TestCase):
                 )
                 self.assertFalse(result.accepted)
 
+    def test_missing_vehicle_dimensions_are_not_fabricated_or_passed(self):
+        result = run_integrated_duel_probe_v449("Imola", "inside")
+        self.assertTrue(result.base_probe.accepted)
+        self.assertIsNone(result.wheel_audit)
+        self.assertEqual(result.wheel_rule_status, "NOT_ASSESSABLE_VEHICLE_DIMENSIONS_UNKNOWN")
+        self.assertFalse(result.accepted)
+
     def test_invalid_circuit_and_side_are_rejected(self):
         with self.assertRaises(ValueError):
             run_integrated_duel_probe_v449("Unknown GP", "inside")
