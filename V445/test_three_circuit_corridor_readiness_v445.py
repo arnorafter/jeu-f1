@@ -1,6 +1,6 @@
 """V445 — consolidated three-circuit duel corridor readiness audit.
 
-This test deliberately distinguishes playable provisional corridors from
+This test distinguishes locked gameplay corridors from
 production-certified track limits. It does not infer local widths or promote
 any of the three circuits to production certification.
 """
@@ -50,6 +50,10 @@ class ThreeCircuitCorridorReadinessV445Tests(unittest.TestCase):
         self.assertIn("gameplay_locked", abu.quality_status)
         self.assertIn("gameplay_locked", imola.quality_status)
         self.assertIn("gameplay_locked", zandvoort.quality_status)
+        for profile in (abu, imola, zandvoort):
+            self.assertTrue(profile.gameplay_corridor_locked)
+            self.assertTrue(profile.gameplay_usable)
+            self.assertFalse(profile.production_track_limits_certified)
         self.assertFalse(zandvoort.production_track_limits_certified)
         self.assertEqual(zandvoort.reference_year, 2015)
         self.assertEqual(zandvoort.total_assumed_width_m, 10.0)
