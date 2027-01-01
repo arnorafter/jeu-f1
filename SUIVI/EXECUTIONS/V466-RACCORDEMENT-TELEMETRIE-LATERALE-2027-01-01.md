@@ -27,3 +27,12 @@ Le producteur V373 utilisé par la course live fournit actuellement des segments
 ## Statut de progression
 
 Cette livraison ferme le contrat de transmission conditionnelle, pas le blocage de la géométrie latérale. Avancement global conservé à 87 % jusqu'à validation CI et alimentation réelle du champ latéral. Aucun merge dans main, aucun déploiement, aucune modification sportive.
+
+
+## Complément CI — validation ciblée réussie
+
+- V466 run [53212957540](https://github.com/arnorafter/jeu-f1/actions/runs/53212957540) : **success**, 9 tests passés en 0,15 s (4 nouveaux tests V466 + 5 tests V464).
+- Le run précédent [53212917441](https://github.com/arnorafter/jeu-f1/actions/runs/53212917441) reste archivé comme échec de collecte lié au PYTHONPATH incomplet ; le workflow corrigé est vert.
+- V460 run [53212992544](https://github.com/arnorafter/jeu-f1/actions/runs/53212992544) : success sur la mise à jour documentaire V261.
+- V373 run [53212992399](https://github.com/arnorafter/jeu-f1/actions/runs/53212992399) et V86 run [53212992410](https://github.com/arnorafter/jeu-f1/actions/runs/53212992410) : encore en cours au moment de ce complément.
+- Le succès ciblé valide le contrat de transfert et le fail-closed. Il ne valide pas la production native des offsets latéraux par V373 ; le blocage de la géométrie latérale live reste donc ouvert.
