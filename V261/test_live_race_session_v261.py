@@ -115,10 +115,9 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
 
         def capture_engine(cars, config, *, event_context_source=None, lap_control_source=None, incident_effect_source=None):
             event_context_source(1, (), (), ())
-            observed_wheel_audit.append(dict(live_session._SESSIONS[next(
-                key for key, value in live_session._SESSIONS.items()
-                if value.player_driver == driver.name
-            )].current_wheel_audit))
+            observed_wheel_audit.append(dict(
+                live_session._SESSIONS[live_session._ACTIVE_SESSION].current_wheel_audit
+            ))
             event_context_source(2, (), (), ())
             return SimpleNamespace(final_standings=[])
 
