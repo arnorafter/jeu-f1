@@ -9,10 +9,10 @@ from V404.swept_rectangles_v404 import audit_swept_rectangles_v404
 
 
 class V403HockenheimSweptIntegrationTests(unittest.TestCase):
-    def run_scenario(self, scenario_id):
+    def run_scenario(self, scenario_id, start_distance_m=92.0):
         loaded = load_track_geometry_v394("Hockenheim", allow_unvalidated=True)
         return run_track_aware_overtake_v395(
-            make_source(loaded.geometry.circuit_length_m),
+            make_source(loaded.geometry.circuit_length_m, start_distance_m),
             circuit_name="Hockenheim", scenario_id=scenario_id,
             attacker_id="C00", defender_id="C01",
             max_lateral_speed_mps_by_car={cid: 3.0 for cid in IDS},
@@ -65,6 +65,27 @@ class V403HockenheimSweptIntegrationTests(unittest.TestCase):
         self.assertEqual(swept.sampled_overlap_count, result.geometry_audit.overlap_count)
         self.assertTrue(all(row.subdivisions == 64 for row in swept.intervals))
         print({"V404_HOCKENHEIM": [{"interval": row.interval_index, "sat_gap_m": round(row.minimum_midpoint_sat_gap_m, 4), "motion_bound_m": round(row.motion_bound_m, 4), "certified_clear": row.certified_clear} for row in swept.intervals], "clear": swept.certified_clear_interval_count, "unresolved": swept.unresolved_interval_count})
+
+    def test_six_duel_profiles_across_four_hockenheim_sectors(self):
+        scenarios = ("inside_pass", "inside_pass_clearance", "outside_pass",
+                     "outside_pass_clearance", "side_by_side", "aborted_attempt")
+        sector_starts = (350.0, 1350.0, 2450.0, 3550.0)
+        checked = 0
+        for start in sector_starts:
+            for scenario_id in scenarios:
+                with self.subTest(sector_start_m=start, scenario=scenario_id):
+                    result = self.run_scenario(scenario_id, start)
+                    swept = self.swept_rectangles(result)
+                    self.assertEqual(len(swept.intervals), 4)
+                    self.assertEqual(
+                        swept.certified_clear_interval_count + swept.unresolved_interval_count, 4
+                    )
+                    self.assertEqual(swept.sampled_overlap_count,
+                                     result.geometry_audit.overlap_count)
+                    checked += 1
+        self.assertEqual(checked, 24)
+        print({"V404_HOCKENHEIM_MATRIX": {"scenarios": len(scenarios),
+              "sector_starts_m": sector_starts, "duel_runs": checked}})
 
     def test_unresolved_swept_intervals_are_not_reported_as_collisions(self):
         result = self.run_scenario("inside_pass_clearance")
