@@ -15,7 +15,7 @@ Les versions précédentes traitaient distance longitudinale et décalage latér
 - Virage à droite : inversion vérifiée.
 - Chevauchement de rectangles orientés vérifié dans le repère XY du circuit.
 - Rejet des données de géométrie ou dimensions manquantes.
-- CI V393 run 53101360805 : success sur le commit `bbc5872532fda9ab2f3761ce03ebc6942c5d8bec`. Le code a ensuite reçu un garde-fou additionnel sur les changements de sens de courbure ; la CI du HEAD final doit encore être confirmée.
+- CI V393 run 53101425980 : success sur le HEAD final `c6bc3a322fd093beed1d7698aa3b7feb1948c17a`. Tests V393, régressions V392/V391/V390/V389/V387/V385 et compilation V377–V393 tous réussis.
 
 ## Limites — pas de faux achèvement
 - Le dépôt ne contient pas encore de ligne médiane XY vérifiée pour les circuits du jeu. V393 exige donc ces données en entrée et ne fabrique pas de tracé.
