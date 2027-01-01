@@ -1,0 +1,33 @@
+# V465 — détection live de présence d'un duel sur les 18 circuits
+
+Date : 1 janvier 2027  
+Branche : `feature/v453-live-session-wheel-audit-contract`  
+Commit d'intégration V261 : `1013530ba3b26114b38532386430d90c4e69e467`
+
+## Travail réalisé
+
+- Réutilisation du catalogue V92 `V92/V92_pass_windows_18.csv` : une fenêtre active pour chacun des 18 GP.
+- Adaptation des noms officiels du calendrier vers les libellés V92 pour Australia/Australie et Brazil/Brésil.
+- Nouveau module V465 : snapshots runtime V158, flux V157 et détection de proximité V92.
+- Raccordement automatique à la session live V261 ; les événements sont dédupliqués par tour, fenêtre et paire.
+- Publication d'un flash `OVERTAKE_OPPORTUNITY` et exposition de l'historique récent dans l'état live.
+- Le signal indique uniquement qu'un duel est présent. Il ne décide pas du succès/échec du dépassement et ne modifie pas le calculateur de réussite existant.
+- Le flash informatif ne libère pas l'attente de décision du joueur.
+- Optimisation : aucun scan avant le franchissement de la fenêtre ; un tour est arrêté de rescanner lorsque toutes les voitures qui y sont entrées ont franchi la fenêtre. Les scans sont indexés par tour.
+
+## Tests confirmés
+
+- GitHub Actions V465 [run 53210930639](https://github.com/arnorafter/jeu-f1/actions/runs/53210930639) : **success**.
+- Pytest V465 : **8 passed in 0.08s**.
+- Les tests couvrent les 18 fenêtres, la détection d'une paire proche, l'absence de faux duel hors seuil, la déduplication, les alias du calendrier et l'arrêt des scans après passage du peloton.
+
+## Intégration live — en attente au moment de ce relevé
+
+- V460 live session [run 53210995846](https://github.com/arnorafter/jeu-f1/actions/runs/53210995846) : queued/in progress.
+- V373 live race integration [run 53210995816](https://github.com/arnorafter/jeu-f1/actions/runs/53210995816) : queued/in progress.
+- V86 full regression [run 53210995864](https://github.com/arnorafter/jeu-f1/actions/runs/53210995864) : in progress.
+- Les runs antérieurs sur le commit V261 précédent ont échoué sur deux délais de tests live (V460 run 53210578986 et V373 run 53210579063). Le scan V465 a ensuite été optimisé ; ces échecs restent conservés dans l'historique et ne sont pas déclarés verts. Les nouveaux runs ci-dessus doivent confirmer la correction.
+
+## Périmètre préservé
+
+Aucun paramètre sportif, calcul de réussite de dépassement, dimension de voiture, largeur de piste, règle de pneus, règle Safety Car ou pénalité n'a été modifié. Aucun merge dans `main`, aucun déploiement, aucune dépense ni activation de facturation. Aucun pourcentage global n'est augmenté sur la seule base des tests V465.
