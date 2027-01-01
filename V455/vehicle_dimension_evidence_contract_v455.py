@@ -101,5 +101,20 @@ def empty_vehicle_dimension_intake_v455(car_ids: list[str]) -> dict[str, Any]:
     }
 
 
+def build_official_vehicle_dimension_intake_v455() -> dict[str, Any]:
+    """Build the intake against the exact 18 official V228 car identifiers."""
+    from V228.f1_vehicle_physical_characteristics_register_v228 import (
+        build_vehicle_physical_register_v228,
+    )
+    register = build_vehicle_physical_register_v228()
+    car_ids = [str(car["car_id"]) for car in register["cars"]]
+    intake = empty_vehicle_dimension_intake_v455(car_ids)
+    intake["source_register"] = "V228"
+    intake["source_register_car_count"] = register["car_count"]
+    intake["source_register_status"] = register["physical_calibration_status"]
+    return intake
+
+
 __all__ = ["DIMENSION_FIELDS", "DimensionEvidenceV455",
-           "validate_vehicle_dimensions_v455", "empty_vehicle_dimension_intake_v455"]
+           "validate_vehicle_dimensions_v455", "empty_vehicle_dimension_intake_v455",
+           "build_official_vehicle_dimension_intake_v455"]
