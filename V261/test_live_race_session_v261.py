@@ -118,7 +118,7 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
         )
         captured = {}
 
-        def forced_collision(*, lap, seed, cars, adjacent_gaps_s=(), thresholds=None):
+        def forced_collision(*, lap, seed, cars, adjacent_gaps_s=(), duel_pairs=(), thresholds=None):
             return (event,) if lap == 1 else ()
 
         def capture_engine(cars, config, *, event_context_source=None, lap_control_source=None, incident_effect_source=None):
@@ -206,7 +206,7 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
         payload = synthetic_complete_input()
         driver = load_driver_profiles_v116()[0].driver
 
-        def forced_pileup(*, lap, seed, cars, adjacent_gaps_s=(), thresholds=None):
+        def forced_pileup(*, lap, seed, cars, adjacent_gaps_s=(), duel_pairs=(), thresholds=None):
             if lap != 1:
                 return ()
             a, b = cars[0], cars[1]
@@ -270,7 +270,7 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
         )
         scheduled_laps = plan.config.race_laps
 
-        def forced_spin(*, lap, seed, cars, adjacent_gaps_s=(), thresholds=None):
+        def forced_spin(*, lap, seed, cars, adjacent_gaps_s=(), duel_pairs=(), thresholds=None):
             if lap != scheduled_laps:
                 return ()
             car = cars[0]
