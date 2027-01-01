@@ -9,11 +9,11 @@ from V446.three_circuit_duel_corridor_v446 import (
 class ThreeCircuitDuelCorridorV446Tests(unittest.TestCase):
     def test_all_three_profiles_are_reachable_through_one_entry_point(self):
         expected = {
-            "Abu Dhabi": ("V442", "provisional_12m_uniform_corridor"),
-            "Imola": ("V440/V394", "provisional_9m_uniform_corridor"),
+            "Abu Dhabi": ("V442", "gameplay_locked_12m_uniform_corridor"),
+            "Imola": ("V440/V394", "gameplay_locked_9m_uniform_corridor"),
             "Zandvoort": (
                 "V444/V415/V406",
-                "provisional_10m_historical_reference_corridor_qa_only",
+                "gameplay_locked_10m_uniform_assumption",
             ),
         }
         self.assertEqual(SUPPORTED_CIRCUITS_V446, ("Abu Dhabi", "Imola", "Zandvoort"))
