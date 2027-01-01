@@ -6579,3 +6579,11 @@ Le run GitHub Actions PR [53052125585](https://github.com/arnorafter/jeu-f1/acti
 - Aucun profil importé, aucune marge de bord calculée, aucune modification V393 ; les marges restent inconnues. Note : `V418/AUDIT_PROFILS_LARGEUR_EXTERNES_V418.md` et manifeste JSON associé.
 - Licence : dépôt TUM LGPL-3.0 ; centrelines dérivées d'OSM. Examiner attribution ODbL et obligations avant redistribution de dérivés.
 - Aucun circuit promu production, PR #243 toujours draft, aucun merge/déploiement. Avancement global maintenu à 87 %, delta fonctionnel +0 point.
+
+## Relevé append-only — V419 — 1 janvier 2027 — contradiction des largeurs publiées pour Imola
+
+- Contrôle croisé : le guide presse ELMS/FIA WEC publie « Track width: 9 m » sans profil stationnaire ; Visitare Imola indique une plage de 10 à 15 m. Ces données ne peuvent pas être converties en largeur constante ni en profil gauche/droite.
+- Décision : 9 m conservé uniquement comme scénario synthétique uniforme de sensibilité QA, marqué ASSUMED_TEST_WIDTH_NOT_TRACK_PROFILE. Interdit de l'utiliser pour calculer des marges de bord ou certifier la piste.
+- Source Visitare Imola : https://visitareimola.it/eng/enzo-e-dino-ferrari-racetrack/racetrack/?print=print ; source ELMS/FIA : https://press.fiawec.com/assets/fileuploads/64/2a/642a9e394534c.pdf#page=19.
+- Rapport V418 complété par addendum V419 et manifeste JSON actualisé. Aucun profil importé, aucune modification de code moteur ou des règles sportives.
+- Imola reste bloqué pour la certification des limites ; V393 doit conserver les marges inconnues. PR #243 draft, aucun merge/déploiement. Avancement global maintenu à 87 %, delta +0 point.
