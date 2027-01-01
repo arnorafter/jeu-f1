@@ -143,13 +143,13 @@ def run_track_aware_overtake_v395(
     edge_checks = tuple(
         value
         for frame in geometry.frames
-        for value in (frame.attacker_within_track, frame.defender_within_track)
+        for value in (frame.attacker_wheels_outside_track, frame.defender_wheels_outside_track)
     )
     # This is deliberately named as a sampled check: it does not certify
     # the continuous path between timestamps. None means no verified widths.
     track_limits_sampled_clear = (
         None if any(value is None for value in edge_checks)
-        else all(value is True for value in edge_checks)
+        else all(value < 2 for value in edge_checks)
     )
     # Vehicle-to-vehicle contact and track-boundary legality are separate
     # outcomes. Unknown wheel geometry must not be mislabeled as a collision,
