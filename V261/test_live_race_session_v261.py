@@ -209,7 +209,7 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
         )
         captured = {}
 
-        def forced_mechanical(*, lap, seed, cars, adjacent_gaps_s=(), thresholds=None):
+        def forced_mechanical(*, lap, seed, cars, adjacent_gaps_s=(), duel_pairs=(), thresholds=None):
             return (event,) if lap == 1 else ()
 
         def capture_engine(cars, config, *, event_context_source=None, lap_control_source=None, incident_effect_source=None):
