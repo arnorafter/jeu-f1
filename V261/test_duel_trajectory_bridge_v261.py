@@ -1,5 +1,18 @@
+import sys
+import types
 import unittest
 from types import SimpleNamespace
+
+# The bridge tests exercise V261 -> V161 -> V377 only. Keep the unrelated
+# historical V101 race-engine dependency out of this focused import path.
+_engine = types.ModuleType("f1_event_driven_race_engine_v101")
+_engine.ENGINE_MODES = ("Economy", "Normal", "Performance")
+_engine.SLICK_COMPOUNDS = ("Soft", "Medium", "Hard")
+sys.modules.setdefault("f1_event_driven_race_engine_v101", _engine)
+
+_incident_engine = types.ModuleType("V373.incident_enabled_race_engine_v373")
+_incident_engine.simulate_incident_enabled_race_v373 = lambda *args, **kwargs: None
+sys.modules.setdefault("V373.incident_enabled_race_engine_v373", _incident_engine)
 
 from V261 import live_race_session_v261 as live
 from V161.f1_time_step_motion_engine_v161 import (
