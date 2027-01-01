@@ -54,3 +54,5 @@ V429 identifie un candidat de référence utile, sans le promouvoir. Prochaine �
 - Important : V431 certifie la provenance et la topologie de la chaîne Atlas, pas sa correspondance géométrique complète avec V361. Aucun recalage global, station T1–T19 ni largeur locale n'est encore établi.
 - Artefacts : `V431/imola_osm_relation_provenance_v431.json` et test dédié ; workflow V396 étendu à V431. CI post-V431 à vérifier.
 - Avancement global maintenu à 87 % ; aucun changement moteur ou règle.
+
+- Validation CI V431 : [V396 run 53138569454](https://github.com/arnorafter/jeu-f1/actions/runs/53138569454) — success ; tests V406/V422/V424/V429/V430/V431/V396/V393/V394/V395, régressions V362/V375 et compileall jusqu'à V431 réussis.
