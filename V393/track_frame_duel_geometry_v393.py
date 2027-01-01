@@ -161,12 +161,12 @@ def _track_widths_at_v393(track: TrackGeometryV393, distance_m: float) -> tuple[
 
 def _wheels_outside_track_v393(
     track: TrackGeometryV393, station_m: float, lateral_offset_m: float,
-    heading: tuple[float, float], vehicle_length_m: float, vehicle_width_m: float,
+    heading: tuple[float, float], wheelbase_m: float, wheel_track_m: float,
 ) -> int | None:
     """Count wheel centres beyond the gameplay edges in the local track frame.
 
-    Wheel centres are represented at the four vehicle rectangle corners because
-    approved vehicle data supplies overall length/width, not wheelbase/track.
+    Wheelbase and axle track are explicit inputs; overall body dimensions are
+    not silently substituted.
     One wheel outside is tolerated; two are not.
     """
     widths = _track_widths_at_v393(track, station_m)
@@ -180,9 +180,9 @@ def _wheels_outside_track_v393(
     for longitudinal_sign in (-1.0, 1.0):
         for lateral_sign in (-1.0, 1.0):
             wheel_offset = (
-                longitudinal_sign * vehicle_length_m / 2.0
+                longitudinal_sign * wheelbase_m / 2.0
                 * (forward[0] * right_axis[0] + forward[1] * right_axis[1])
-                + lateral_sign * vehicle_width_m / 2.0
+                + lateral_sign * wheel_track_m / 2.0
                 * (lateral[0] * right_axis[0] + lateral[1] * right_axis[1])
             )
             wheel_lateral = lateral_offset_m + wheel_offset
@@ -236,6 +236,8 @@ def audit_track_frame_duel_v393(
     defender_id: str,
     vehicle_length_m_by_car: Mapping[str, float],
     vehicle_width_m_by_car: Mapping[str, float],
+    wheelbase_m_by_car: Mapping[str, float] | None = None,
+    wheel_track_m_by_car: Mapping[str, float] | None = None,
 ) -> DuelGeometryAuditV393:
     """Audit one two-car duel in Cartesian coordinates derived from a track map."""
     if run.provenance != "SIMULATION_GENERATED_WITH_EXPLICIT_LATERAL_TARGETS":
@@ -268,8 +270,16 @@ def audit_track_frame_duel_v393(
     for p in points:
         if p.width_right_m is not None and (not isfinite(p.width_right_m) or not isfinite(p.width_left_m) or p.width_right_m <= 0 or p.width_left_m <= 0):
             raise ValueError("V393 track widths must be finite and positive")
+    if (wheelbase_m_by_car is None) != (wheel_track_m_by_car is None):
+        raise ValueError("V393 wheelbase and wheel-track maps must be supplied together")
+    if wheelbase_m_by_car is not None and (set(wheelbase_m_by_car) != ids or set(wheel_track_m_by_car) != ids):
+        raise ValueError("V393 requires wheelbase and wheel-track values for all 18 cars")
     for cid in ids:
         length, width = vehicle_length_m_by_car[cid], vehicle_width_m_by_car[cid]
+        if wheelbase_m_by_car is not None:
+            wb, wt = wheelbase_m_by_car[cid], wheel_track_m_by_car[cid]
+            if not isfinite(wb) or not isfinite(wt) or wb <= 0 or wt <= 0:
+                raise ValueError("V393 wheelbase and wheel-track values must be finite and positive")
         if not isfinite(length) or not isfinite(width) or length <= 0 or width <= 0:
             raise ValueError("V393 vehicle dimensions must be finite and positive")
 
@@ -328,8 +338,8 @@ def audit_track_frame_duel_v393(
         station_b = run.samples_by_car[defender_id][i].distance_m
         edge_a = _track_edge_margin_v393(track, station_a, a.lateral_offset_m, ha, vehicle_length_m_by_car[attacker_id], vehicle_width_m_by_car[attacker_id])
         edge_b = _track_edge_margin_v393(track, station_b, b.lateral_offset_m, hb, vehicle_length_m_by_car[defender_id], vehicle_width_m_by_car[defender_id])
-        wheels_a = _wheels_outside_track_v393(track, station_a, a.lateral_offset_m, ha, vehicle_length_m_by_car[attacker_id], vehicle_width_m_by_car[attacker_id])
-        wheels_b = _wheels_outside_track_v393(track, station_b, b.lateral_offset_m, hb, vehicle_length_m_by_car[defender_id], vehicle_width_m_by_car[defender_id])
+        wheels_a = None if wheelbase_m_by_car is None else _wheels_outside_track_v393(track, station_a, a.lateral_offset_m, ha, wheelbase_m_by_car[attacker_id], wheel_track_m_by_car[attacker_id])
+        wheels_b = None if wheelbase_m_by_car is None else _wheels_outside_track_v393(track, station_b, b.lateral_offset_m, hb, wheelbase_m_by_car[defender_id], wheel_track_m_by_car[defender_id])
         turn_a = _turn_sign_v393(track, station_a)
         turn_b = _turn_sign_v393(track, station_b)
         # A pair spanning a bend transition has no single defensible inside side.
