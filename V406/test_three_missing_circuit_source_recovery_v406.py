@@ -68,8 +68,21 @@ class V406ThreeMissingCircuitSourceTests(unittest.TestCase):
                 self.assertGreater(row["radius_m"], 0)
         self.assertTrue(payload["width_profile"]["station_by_station_left_right_widths_available"] is False)
         self.assertEqual(payload["geometry_status"],
-                         "OFFICIAL_TURN_METADATA_ONLY_NO_LOCAL_EDGE_PROFILE")
+                         "HISTORICAL_2021_TURN_METADATA_AND_2025_F1_19_CORNER_REFERENCE_NO_LOCAL_EDGE_PROFILE")
+        current = payload["current_f1_layout_reference"]
+        self.assertEqual(current["numbered_f1_corners"], 19)
+        self.assertEqual(current["applicability"], "CURRENT_F1_LAYOUT_REFERENCE")
+        self.assertIn("must not be treated as a one-to-one", current["note"])
 
+
+    def test_v423_distinguishes_historical_21_turn_table_from_current_19_corner_f1_map(self):
+        payload = json.loads((ROOT / "V420" / "imola_official_turn_metadata_v420.json").read_text(encoding="utf-8"))
+        current = payload["current_f1_layout_reference"]
+        self.assertEqual(current["source"], "FIA 2025 Imola Circuit Map")
+        self.assertEqual(current["numbered_f1_corners"], 19)
+        self.assertEqual(payload["turns_count"], 21)
+        self.assertNotEqual(current["numbered_f1_corners"], payload["turns_count"])
+        self.assertIn("HISTORICAL_2021", payload["geometry_status"])
 
     def test_v420_imola_turn_handedness_matches_official_autodromo_map(self):
         payload = json.loads((ROOT / "V420" / "imola_official_turn_metadata_v420.json").read_text(encoding="utf-8"))
