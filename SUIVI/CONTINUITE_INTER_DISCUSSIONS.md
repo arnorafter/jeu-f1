@@ -2812,3 +2812,12 @@ Le run PR [53052125585](https://github.com/arnorafter/jeu-f1/actions/runs/530521
 - Corridor 12 m toujours QA-only ; aucun usage pour les pénalités réelles ou la certification des limites. Rapport V440 et workflow CI mis à jour.
 - Correction du test V436 : clés normalisées `wall_left` et `wall_right`.
 - Attendre le CI complet avant de déclarer Abu Dhabi terminé. Pas de merge/déploiement.
+
+
+### V441 — correction de l'assertion de cardinalité Imola (1 janvier 2027)
+- Après correction V437 du champ `distance_m`, le chargement Imola fonctionne mais les workflows V393 et V403 ont échoué sur une assertion de test obsolète : le candidat V396 contient 83 stations, alors que le test V394 attendait 84.
+- Correction limitée au test : cardinalité attendue 83 et profils QA droite/gauche de 83 valeurs. Aucune modification des données géométriques V396, aucune station inventée, aucune règle de course ni seuil de duel changé.
+- Commit : `cc693c74968335cfca4fdb05eb9a09b8d33c7add`.
+- Rapport : `SUIVI/EXECUTIONS/V441-CORRECTION-TEST-IMOLA-83-POINTS-2027-01-01.md`.
+- CI post-correction déclenchée ; résultats encore attendus au moment de la note. Abu Dhabi multi-fenêtres a un run réussi sur le commit précédent, mais V440 pleine boucle et la suite globale ne sont pas encore déclarés verts.
+- Avancement global maintenu à 87 % jusqu'à confirmation des workflows.
