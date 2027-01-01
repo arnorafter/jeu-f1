@@ -23,4 +23,6 @@ jobs:
         with:
           python-version: "3.12"
       - run: python -m pip install pytest
+      - name: Configure legacy module paths
+        run: echo "PYTHONPATH=$GITHUB_WORKSPACE:$GITHUB_WORKSPACE/V92:$GITHUB_WORKSPACE/V157:$GITHUB_WORKSPACE/V158:$GITHUB_WORKSPACE/V155:$GITHUB_WORKSPACE/V462" >> $GITHUB_ENV
       - run: python -m pytest -q V466/test_explicit_lateral_handoff_v466.py V464/test_live_duel_telemetry_ingress_v464.py
