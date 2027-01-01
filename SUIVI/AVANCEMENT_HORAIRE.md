@@ -6836,3 +6836,15 @@ Le run GitHub Actions PR [53052125585](https://github.com/arnorafter/jeu-f1/acti
 - Les échecs précédents V446 (runs 53170187986 et 53170267324) sont conservés dans l'historique et documentés ; le run final porte sur le correctif V446 et tous les steps sont verts.
 - Le raccordement géométrie + certification continue des trois circuits est validé en QA. Les trajectoires restent synthétiques ; les corridors Abu Dhabi/Imola restent provisoires ; les largeurs de Zandvoort restent inconnues.
 - Aucun merge dans `main`, aucun déploiement, aucune activation du moteur en production. Pas de hausse du pourcentage global sur la seule base de ces probes QA.
+
+
+## Relevé du 1 janvier 2027 — V465 détection live des duels sur les 18 circuits
+
+- V465 réutilise les 18 fenêtres V92 et raccorde la détection de présence d'un duel à la session live V261 via les snapshots V373/V158 et le flux V157.
+- Chaque session de course initialise le détecteur selon le GP officiel ; les alias Australia/Australie et Brazil/Brésil sont traités explicitement.
+- Un duel détecté publie un flash `OVERTAKE_OPPORTUNITY` et apparaît dans l'état live. V465 ne décide pas de la réussite du dépassement et ne modifie pas le calculateur existant.
+- Optimisation des scans : attente du franchissement de la fenêtre et arrêt des scans d'un tour après passage des voitures concernées.
+- GitHub Actions V465 run 53210930639 : **success**, 8 tests passés en 0,08 s.
+- V460/V373/V86 d'intégration live : nouveaux runs 53210995846, 53210995816 et 53210995864 en attente/en cours. Les deux échecs live précédents (V460 53210578986, V373 53210579063) restent consignés ; aucun succès global n'est annoncé avant les nouveaux résultats.
+- Aucun changement des règles sportives ou du calculateur de réussite, aucun merge/déploiement. Avancement global maintenu à 87 % en attendant la validation de l'intégration live.
+- Rapport : `SUIVI/EXECUTIONS/V465-DETECTION-DUELS-18-CIRCUITS-2027-01-01.md`.
