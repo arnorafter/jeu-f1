@@ -5,6 +5,7 @@ from V377.lateral_motion_v377 import LateralMotionRunV377, LateralMotionSampleV3
 from V394.track_geometry_loader_v394 import load_track_geometry_v394
 from V395.track_aware_overtake_v395 import run_track_aware_overtake_v395
 from V402.swept_world_duel_v402 import audit_swept_world_duel_v402
+from V404.swept_rectangles_v404 import audit_swept_rectangles_v404
 
 IDS = tuple(f"C{i:02d}" for i in range(18))
 TIMES = (0.0, 2.0, 4.0, 6.0, 8.0)
@@ -69,6 +70,21 @@ class V401HockenheimTests(unittest.TestCase):
         self.assertEqual(swept.certified_clear_interval_count + swept.unresolved_interval_count,
                          len(TIMES) - 1)
         self.assertGreater(swept.unresolved_interval_count, 0)
+        # V395 acceptance must match its continuous V404 rectangle proof.
+        self.assertEqual(
+            result.candidate_accepted,
+            result.geometry_audit.overlap_count == 0
+            and result.swept_geometry_audit.unresolved_interval_count == 0,
+        )
+        self.assertEqual(
+            result.swept_geometry_audit,
+            audit_swept_rectangles_v404(
+                result.geometry_audit,
+                vehicle_length_m_by_car={cid: 4.5 for cid in IDS},
+                vehicle_width_m_by_car={cid: 2.0 for cid in IDS},
+                max_subdivisions=4096,
+            ),
+        )
         print({
             "sampled_overlaps": result.geometry_audit.overlap_count,
             "swept_certified_clear": swept.certified_clear_interval_count,
