@@ -25,6 +25,13 @@ class V404Tests(unittest.TestCase):
         self.assertGreater(result.intervals[0].minimum_midpoint_sat_gap_m,
                            result.intervals[0].motion_bound_m)
 
+    def test_exact_rectangle_tangency_is_reported_as_contact(self):
+        # Two 2m-wide cars with centres exactly 2m apart are touching.
+        result = make(((0,0),(10,0)), ((0,2.0),(10,2.0)))
+        self.assertEqual(result.unresolved_interval_count, 1)
+        self.assertTrue(result.intervals[0].midpoint_overlap_detected)
+        self.assertFalse(result.intervals[0].certified_clear)
+
     def test_crossing_between_samples_is_not_certified(self):
         result = make(((0,0),(10,0)), ((10,0),(0,0)))
         self.assertEqual(result.unresolved_interval_count, 1)
