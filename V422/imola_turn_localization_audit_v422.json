@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "version": "V422",
+  "circuit": "Imola",
+  "source": {
+    "path": "V361/expanded_missing_circuit_centerlines_v361.json",
+    "source_file": "it-1953.geojson",
+    "source_commit": "fec8e4b0ea38e180342e675081fdc8e0d8f29ee6"
+  },
+  "official_reference": {
+    "length_m": 4909,
+    "turn_count": 21,
+    "direction": "ANTI_CLOCKWISE",
+    "width_range_m": {
+      "min": 10,
+      "max": 15
+    },
+    "turn_handedness_source": "V420 official Autodromo 2023 map"
+  },
+  "measured_from_v361_polyline": {
+    "point_count": 84,
+    "closed": true,
+    "polyline_length_m": 4907.090535131726,
+    "length_delta_m": -1.909464868274,
+    "length_delta_percent": -0.03889722689496278,
+    "adjacent_triplet_turn_sign_runs": 17,
+    "sign_run_counts": [
+      1,
+      8,
+      3,
+      5,
+      4,
+      8,
+      4,
+      1,
+      1,
+      9,
+      7,
+      3,
+      3,
+      7,
+      4,
+      10,
+      4
+    ],
+    "average_points_per_official_turn": 4,
+    "widths_available": false
+  },
+  "conclusion": "LENGTH_SANITY_PASS_ONLY_TURN_LOCALIZATION_NOT_CERTIFIED",
+  "limits": [
+    "The 84-point polyline reproduces the official 4,909 m length within 0.04%, but this is only a global length check.",
+    "Its 82 adjacent-triplet direction samples collapse into 17 sign runs, not a defensible one-to-one mapping to the 21 official turns.",
+    "The source does not contain station-by-station left/right widths or edge coordinates.",
+    "Turn boundaries cannot be assigned from turn order, sparse curvature signs, or official turn lengths alone without a verified common stationing/reference.",
+    "No local track edges, available lateral room, overlap safety, or production duel certification may be inferred."
+  ],
+  "next_required_evidence": [
+    "A current car-layout centreline with reliable stationing and turn boundary positions, or an official georeferenced turn map.",
+    "Station-by-station left/right edge offsets or surveyed boundary polylines.",
+    "A documented coordinate and direction alignment between source geometry and official F1 layout."
+  ]
+}
