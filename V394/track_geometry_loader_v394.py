@@ -104,7 +104,7 @@ def load_track_geometry_v394(
             raise ValueError(f"V394 non-finite centreline data for {circuit_name}")
         if s <= previous_s or right <= 0 or left <= 0:
             raise ValueError(f"V394 invalid order or track width for {circuit_name}")
-        points.append(TrackCentrelinePointV393(s, x, y))
+        points.append(TrackCentrelinePointV393(s, x, y, right, left))
         widths_right.append(right)
         widths_left.append(left)
         previous_s = s
