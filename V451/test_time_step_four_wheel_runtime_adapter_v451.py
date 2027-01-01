@@ -26,8 +26,8 @@ def make_track(widths=True):
 
 def make_motion(track):
     speed_track = TrackProfileV161(track.circuit_length_m, [
-        TrackSpeedPointV161(0, 180), TrackSpeedPointV161(500, 180),
-        TrackSpeedPointV161(1000, 180),
+        TrackSpeedPointV161(0, 180), TrackSpeedPointV161(200, 180),
+        TrackSpeedPointV161(400, 180), TrackSpeedPointV161(600, 180),
     ])
     cars = [CarDynamicsV161(cid, 5, 8, 220, initial_speed_kmh=120,
                             initial_distance_m=100 + i * 12)
