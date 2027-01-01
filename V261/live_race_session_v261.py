@@ -606,6 +606,18 @@ def start_live_race_v261(payload: Mapping[str, Any], gp: str, player_driver: str
             and session.race_laps - lap < 3
         ):
             session.race_laps = lap + 3
+            # Carry forward the final generated weather conditions for the
+            # three restart laps; do not fabricate a new weather forecast.
+            timeline = session.weather_report.get("timeline")
+            if isinstance(timeline, list) and timeline:
+                last_weather = dict(timeline[-1])
+                for extra_lap in range(len(timeline) + 1, session.race_laps + 1):
+                    timeline.append({**last_weather, "lap": extra_lap})
+                session.weather_report["timeline_extension"] = {
+                    "method": "HOLD_LAST_GENERATED_CONDITIONS",
+                    "source_lap": last_weather.get("lap"),
+                    "added_laps": 3,
+                }
             session.finish_extension_used = True
         previous_flag = session.current_race_control.get("flag", RaceFlagV373.GREEN.value)
         session.current_race_control = {
