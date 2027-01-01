@@ -151,16 +151,20 @@ def run_track_aware_overtake_v395(
         None if any(value is None for value in edge_checks)
         else all(value is True for value in edge_checks)
     )
+    # Vehicle-to-vehicle contact and track-boundary legality are separate
+    # outcomes. Unknown wheel geometry must not be mislabeled as a collision,
+    # but it still blocks candidate acceptance below.
     contact_free = (
         geometry.overlap_count == 0
         and swept_geometry.unresolved_interval_count == 0
-        # Unknown track edges are not a pass: a duel cannot be accepted when
-        # lateral room has not been demonstrated at every sampled pose.
+    )
+    candidate_accepted = (
+        scenario.accepted and contact_free
         and track_limits_sampled_clear is True
     )
     return TrackAwareOvertakeRunV395(
         circuit, scenario, geometry, swept_geometry, track_limits_sampled_clear,
-        contact_free, scenario.accepted and contact_free,
+        contact_free, candidate_accepted,
     )
 
 
