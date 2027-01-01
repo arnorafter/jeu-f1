@@ -2795,3 +2795,11 @@ Le run PR [53052125585](https://github.com/arnorafter/jeu-f1/actions/runs/530521
 - V396 conserve la centreline Imola sans largeur factice. Orthophoto non acquise ; pas de promotion production stricte.
 - Rapport : `SUIVI/EXECUTIONS/V439-INTEGRATION-PROVISOIRE-DUELS-IMOLA-2027-01-01.md`.
 - Avancement global maintenu à 87 % en attendant validation CI et branchement de cette option dans les scénarios actifs.
+
+
+### V437 — Abu Dhabi : probes de duels validées sur corridor QA provisoire
+- Le run CI 53143627194 a exécuté V437 : 3/3 tests PASS. Quatre probes V393/V413/V429 : deux fenêtres stables, côté intérieur et extérieur ; rectangles sans contact, balayage continu accepté, identité inside/outside stable.
+- Marges minimales positives sur le corridor provisoire 12 m : 1,09 m / 1,19 m / 1,32 m / 1,31 m pour les quatre cas. La géométrie centreline est V432, 530 stations à 10 m ; 6 m de demi-largeur de chaque côté.
+- Cette approximation est autorisée par l'utilisateur pour poursuivre les tests ; elle ne vaut pas relevé FIA, ni décision officielle de track limits. Ne plus bloquer les tests de duels sur l'absence de frontières au centimètre.
+- Le run complet a échoué seulement sur V436 (assertion de statut devenue obsolète après V437) et V438 (égalité exacte de flottants). Les deux tests ont été corrigés. Le run complet suivant doit confirmer la chaîne et compileall.
+- Aucun changement moteur ou règles, aucun merge/déploiement. Avancement 87 % en attendant le run complet vert.
