@@ -63,8 +63,8 @@ def list_track_geometry_quality_v394() -> tuple[dict[str, str], ...]:
         if name == "Imola":
             result.append({
                 "circuit_name": name,
-                "quality_status": "provisional_9m_uniform_corridor",
-                "quality_note": "Explicit gameplay opt-in only; uniform 9 m provisional corridor, not surveyed or FIA-certified.",
+                "quality_status": "gameplay_locked_9m_uniform_corridor",
+                "quality_note": "Locked gameplay assumption: uniform 9 m total corridor (4.5 m per side), not surveyed or FIA-certified.",
                 "source_file": "V361/expanded_missing_circuit_centerlines_v361.json",
             })
         else:
@@ -98,7 +98,7 @@ def load_track_geometry_v394(
         return LoadedTrackGeometryV394(
             "Imola", geometry,
             tuple(4.5 for _ in points), tuple(4.5 for _ in points),
-            "provisional_9m_uniform_corridor",
+            "gameplay_locked_9m_uniform_corridor",
             "Gameplay/duel QA approximation only: uniform 9 m total corridor (4.5 m per side). "
             "Not a surveyed local width profile, not FIA track-limit certification; "
             "V361 centreline retained and V396 telemetry alignment remains rejected.",
