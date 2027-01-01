@@ -22,6 +22,7 @@ from V187.f1_starting_grid_v187 import build_starting_grid_v187
 from V258.live_grand_prix_interaction_v258 import (
     RaceSignalV258, answer_engineer_question_v258, select_next_flash_v258,
 )
+from V377.lateral_motion_v377 import LateralMotionRunV377
 from V373.incident_policy_v373 import (
     CarIncidentContextV373, IncidentKindV373, PenaltyKindV373, PenaltyStateV373,
     RaceFlagV373, apply_penalty_v373, advance_penalty_v373,
@@ -95,6 +96,7 @@ class _Session:
     pending_penalty_service_by_lap: dict[int, dict[str, float]] = field(default_factory=dict)
     finish_extension_used: bool = False
     current_race_control: dict[str, Any] = field(default_factory=dict)
+    duel_trajectory: dict[str, Any] = field(default_factory=dict)
     error: str | None = None
     final_classification: list[dict[str, Any]] = field(default_factory=list)
     lock: RLock = field(default_factory=RLock)
@@ -281,6 +283,7 @@ def _build_live_state(session: _Session, lap: int, standings, ledger, pits, conf
                 "facts": dict(flash.facts),
             })
         ),
+        "duel_trajectory": dict(session.duel_trajectory),
         "race_control": dict(session.current_race_control) if session.current_race_control else {
             "flag": RaceFlagV373.GREEN.value, "safety_car_active": False,
             "red_flag_active": False, "reason": "Piste dégagée.",
@@ -913,6 +916,85 @@ def queue_player_command_v261(session_id: str, command: Mapping[str, Any]) -> di
                 "commands": list(session.commands.get(target_lap, {}).keys())}
 
 
+
+def publish_duel_trajectory_v261(
+    session_id: str,
+    motion_run: LateralMotionRunV377,
+    attacker_id: str,
+    defender_id: str,
+    *,
+    lap: int,
+) -> dict[str, Any]:
+    """Publish a real V377 two-car trajectory into the live V261 snapshot.
+
+    The motion run must contain the 18-car synchronized V161/V377 sample set.
+    V261 stores only the selected duel pair; it never reconstructs lateral
+    positions from lap-time gaps or standings.
+    """
+    with _SESSIONS_LOCK:
+        session = _SESSIONS.get(session_id)
+    if session is None:
+        raise KeyError("Unknown race session")
+    if not isinstance(motion_run, LateralMotionRunV377):
+        raise TypeError("A V377 lateral motion run is required")
+    if attacker_id == defender_id:
+        raise ValueError("A duel requires two different cars")
+    known_ids = {car.car_id for car in getattr(session, "race_cars", ())}
+    if {attacker_id, defender_id} - known_ids:
+        raise ValueError("The duel references a car outside this live race")
+    if isinstance(lap, bool) or not isinstance(lap, int) or not 1 <= lap <= session.race_laps:
+        raise ValueError("Trajectory lap is outside the live race distance")
+    first = motion_run.samples_by_car.get(attacker_id)
+    second = motion_run.samples_by_car.get(defender_id)
+    if not first or not second or len(first) != len(second):
+        raise ValueError("Both duel cars need equally sized, non-empty trajectory samples")
+    samples = []
+    previous_time = -1.0
+    previous_distance = {attacker_id: -1.0, defender_id: -1.0}
+    for a, d in zip(first, second):
+        if abs(a.timestamp_s - d.timestamp_s) > 1e-6:
+            raise ValueError("Duel trajectory timestamps must be synchronized")
+        if a.timestamp_s <= previous_time:
+            raise ValueError("Duel trajectory timestamps must increase strictly")
+        if not all(isinstance(v, (int, float)) and not isinstance(v, bool)
+                   for v in (a.distance_m, a.speed_kmh, a.lateral_offset_m,
+                             d.distance_m, d.speed_kmh, d.lateral_offset_m)):
+            raise ValueError("Trajectory coordinates and speeds must be numeric")
+        if a.distance_m < previous_distance[attacker_id] or d.distance_m < previous_distance[defender_id]:
+            raise ValueError("Longitudinal distance must not move backwards")
+        if a.speed_kmh < 0 or d.speed_kmh < 0:
+            raise ValueError("Vehicle speed cannot be negative")
+        samples.append({
+            "timestamp_s": round(float(a.timestamp_s), 6),
+            "attacker": {"car_id": attacker_id, "distance_m": round(float(a.distance_m), 4),
+                         "speed_kmh": round(float(a.speed_kmh), 3),
+                         "lateral_offset_m": round(float(a.lateral_offset_m), 4)},
+            "defender": {"car_id": defender_id, "distance_m": round(float(d.distance_m), 4),
+                         "speed_kmh": round(float(d.speed_kmh), 3),
+                         "lateral_offset_m": round(float(d.lateral_offset_m), 4)},
+        })
+        previous_time = a.timestamp_s
+        previous_distance[attacker_id] = a.distance_m
+        previous_distance[defender_id] = d.distance_m
+    record = {
+        "source": "V377_LATERAL_MOTION_RUN",
+        "lap": lap, "circuit_length_m": float(motion_run.circuit_length_m),
+        "attacker_id": attacker_id, "defender_id": defender_id,
+        "sample_count": len(samples), "samples": samples,
+        "geometry_basis": "timestamp + longitudinal distance + lateral offset",
+        "gap_used_as_geometry": False,
+    }
+    with session.lock:
+        if session.status not in ("starting", "running"):
+            raise ValueError("The live race is not active")
+        session.duel_trajectory = record
+        session.snapshot["duel_trajectory"] = record
+    return {"accepted": True, "lap": lap, "sample_count": len(samples),
+            "attacker_id": attacker_id, "defender_id": defender_id,
+            "source": "V377_LATERAL_MOTION_RUN"}
+
+
+
 def ask_race_engineer_v261(session_id: str, topic: str) -> dict[str, Any]:
     with _SESSIONS_LOCK:
         session = _SESSIONS.get(session_id)
@@ -928,4 +1010,5 @@ def ask_race_engineer_v261(session_id: str, topic: str) -> dict[str, Any]:
 __all__ = [
     "start_live_race_v261", "get_live_race_v261",
     "queue_player_command_v261", "ask_race_engineer_v261",
+    "publish_duel_trajectory_v261",
 ]
