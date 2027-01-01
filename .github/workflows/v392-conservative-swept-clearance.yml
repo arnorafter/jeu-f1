@@ -1,0 +1,18 @@
+name: V392 Conservative Swept Clearance
+on:
+  push:
+    paths: ["V392/**","V391/**","V390/**","V389/**","V387/**","V377/**",".github/workflows/v392-conservative-swept-clearance.yml"]
+  pull_request:
+    paths: ["V392/**","V391/**","V390/**","V389/**","V387/**","V377/**",".github/workflows/v392-conservative-swept-clearance.yml"]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m unittest V392.test_conservative_swept_clearance_v392 -v
+      - run: python -m unittest V391.test_adaptive_duel_sweep_v391 V390.test_midpoint_swept_duel_v390 V389.test_observable_heading_guard_v389 V387.test_oriented_duel_envelopes_v387 -v
+      - run: python -m unittest V385.test_overtake_scenario_runner_v385 -v
+      - run: python -m compileall -q V377 V385 V387 V389 V390 V391 V392

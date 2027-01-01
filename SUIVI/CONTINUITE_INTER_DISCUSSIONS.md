@@ -2440,3 +2440,14 @@ Le run PR [53052125585](https://github.com/arnorafter/jeu-f1/actions/runs/530521
 - HEAD documentaire PR : `1a9de20a5130c47b9c1e9af3c3025d5826a3485b` ; le rapport de confirmation CI a été ajouté après le commit testé.
 - Limite : interpolation linéaire et échantillonnage adaptatif, non certification continue ; yaw télémétrique, courbure réelle et limites de piste absents. Aucun paramètre sportif, dimension de référence ou résultat antérieur modifié.
 - Avancement global maintenu à 87 %, delta +0 point. Aucune fusion, aucun déploiement, aucune dépense ni activation de facturation.
+
+
+## Confirmation et portée V392 — 1 janvier 2027
+
+- V392 est un filtre conservatif de dégagement d'intervalles, pas une fonctionnalité de gameplay ni un solveur de collision complet. Son intérêt est d'écarter certains intervalles certifiés dégagés et de laisser les autres « non résolus », sans les déclarer collisions.
+- GitHub Actions run 53097904644 : completed / success sur le HEAD V392 `61d7f4a4e7b1f2311b82ebac0624101e8e44ff7c` ; workflow V392 Conservative Swept Clearance.
+- Le workflow couvre les tests V392, les régressions V391/V390/V389/V387/V385 et la compilation V377–V392.
+- PR #241 reste ouverte en brouillon, non fusionnée. Rapport append-only : `SUIVI/EXECUTIONS/V392-CONFIRMATION-ET-PORTEE-2027-01-01.md`.
+- Limites : centres interpolés linéairement ; aucune géométrie réelle du virage, limite de piste fiable, décision de priorité intérieur/extérieur ou attribution de responsabilité. V392 ne lève donc pas le verrou de latéralité.
+- Priorité maintenue : rendre crédibles les duels à deux voitures et établir la latéralité physique en virage. Trois voitures ou plus restent secondaires. Ne pas commencer incidents/pénalités/Safety Car tant que ce verrou n'est pas levé.
+- Aucun paramètre sportif, résultat antérieur ou règle validée modifié ; aucune fusion, aucun déploiement, aucune dépense ni activation de facturation.
