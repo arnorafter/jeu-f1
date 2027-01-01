@@ -26,3 +26,12 @@ V395 raccordait un scénario de dépassement à la géométrie réelle du circui
 
 ## Statut
 Le commit et le résultat GitHub Actions seront inscrits après confirmation réelle. Aucun résultat de test n'est présumé.
+
+
+## Résultat CI confirmé
+
+- GitHub Actions : [run 53164419262](https://github.com/arnorafter/jeu-f1/actions/runs/53164419262), conclusion `success`.
+- Tests V445 : success.
+- Régression continue V413/V404 : success.
+- Compilation V377/V393/V394/V395/V404/V413/V445 : success.
+- Le job `continuous-duel` est terminé avec conclusion success. Aucun test n'est annoncé sur `main` : la validation porte sur la branche dédiée V445.
