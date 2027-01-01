@@ -6877,3 +6877,14 @@ Le run GitHub Actions PR [53052125585](https://github.com/arnorafter/jeu-f1/acti
 - Les premiers échecs de délais sur les tests live restent archivés ; les nouveaux runs verts valident le correctif optimisé.
 - Aucun merge dans `main`, aucun déploiement. Avancement global maintenu à 87 % ; pas de hausse artificielle pour une seule livraison fonctionnelle.
 - Rapport : `SUIVI/EXECUTIONS/V465-DETECTION-DUELS-18-CIRCUITS-2027-01-01.md`.
+
+
+## Relevé du 1 janvier 2027 — V466 raccordement latéral conditionnel
+
+- **Cumul global conservé : 87 % — delta +0 point.** V466 ajoute une passerelle explicite entre V261 et le résolveur géométrique V464/V155/V462, sans changer le calculateur de réussite.
+- La passerelle n'accepte que 18 voitures identifiées avec un offset latéral signé et fini par voiture. Une donnée absente bloque la résolution au lieu d'inventer une position.
+- V261 tente automatiquement le transfert quand un ingress géométrique est configuré et publie le statut du transfert.
+- **Limite qui reste ouverte :** les snapshots natifs V373 ne contiennent pas encore `lateral_offset_m`. Le branchement est prêt, mais le flux natif n'active pas encore la résolution latérale en course.
+- CI V466 : run initial 53212917441 en échec de collecte (PYTHONPATH incomplet), correctif appliqué ; run 53212957540 en attente. V86 53212909392, V373 53212909377 et V460 53212909345 en cours.
+- Aucun merge dans `main`, aucun déploiement, aucune modification de règle sportive ou de coefficient.
+- Rapport : `SUIVI/EXECUTIONS/V466-RACCORDEMENT-TELEMETRIE-LATERALE-2027-01-01.md`.
