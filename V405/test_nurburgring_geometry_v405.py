@@ -98,6 +98,7 @@ class V405NurburgringTests(unittest.TestCase):
             results.append({
                 "station_m": round(station, 2),
                 "sampled_overlaps": result.geometry_audit.overlap_count,
+                "candidate_accepted_after_swept_gate": result.candidate_accepted,
                 "all_sampled_poses_within_track": all(
                     f.attacker_within_track and f.defender_within_track
                     for f in result.geometry_audit.frames),
@@ -116,6 +117,12 @@ class V405NurburgringTests(unittest.TestCase):
             })
         print({"V405_NURBURGRING_DUEL_PROBES_SYNTHETIC": results})
         self.assertEqual(len(results), 2)
+        # The first probe has an actual midpoint rectangle overlap hidden
+        # between sampled poses; V395 must now reject it, not call it safe.
+        self.assertTrue(results[0]["interval_diagnostics"][2]["midpoint_overlap_detected"])
+        self.assertFalse(results[0]["candidate_accepted_after_swept_gate"])
+        # The second probe has positive clearance in all four intervals.
+        self.assertTrue(results[1]["candidate_accepted_after_swept_gate"])
 
 
 if __name__ == "__main__":
