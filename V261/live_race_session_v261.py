@@ -292,6 +292,12 @@ def _build_live_state(session: _Session, lap: int, standings, ledger, pits, conf
         "race_control_history": list(session.race_control_history),
         "penalties": _penalty_rows_v373(session, driver_by_car),
         "future_information_used": False, "hidden_optima_accessed": False,
+        "wheel_track_audit": {
+            "status": "NOT_ASSESSABLE_NO_SPATIAL_TELEMETRY",
+            "engine": "V101_LAP_EVENT_DRIVEN",
+            "required_runtime": "V167_TIME_STEP_MOTION_WITH_V451_FOUR_WHEEL_AUDIT",
+            "reason": "La session live V261 ne reçoit actuellement aucune pose physique horodatée des 18 voitures; aucun verdict de respect des limites de piste ne peut donc être rendu.",
+        },
         "wet_race_enabled": bool(session.weather_report.get("wet_race_enabled")),
         "weather": weather,
         "weather_physics_applied": rain_physics_active_this_lap,
