@@ -110,6 +110,7 @@ class V405NurburgringTests(unittest.TestCase):
                     "minimum_midpoint_sat_gap_m": round(row.minimum_midpoint_sat_gap_m, 6),
                     "motion_bound_m": round(row.motion_bound_m, 6),
                     "certified_clear": row.certified_clear,
+                    "midpoint_overlap_detected": row.midpoint_overlap_detected,
                     "subdivisions": row.subdivisions,
                 } for row in swept.intervals],
             })
