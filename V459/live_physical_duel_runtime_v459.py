@@ -146,6 +146,8 @@ def generate_live_physical_duel_audits_v459(
         raise ValueError("V459 active_duels must be an explicit sequence of two-car pairs")
     audits = []
     seen = set()
+    engaged_car_ids: set[str] = set()
+    normalized_pairs = []
     for pair in pairs:
         if not isinstance(pair, Sequence) or isinstance(pair, (str, bytes)) or len(pair) != 2:
             raise ValueError("V459 each active duel must identify exactly two cars")
@@ -157,8 +159,21 @@ def generate_live_physical_duel_audits_v459(
             raise ValueError("V459 duplicate active duel")
         seen.add(key)
         duel_ids = {attacker, defender}
+        if engaged_car_ids.intersection(duel_ids):
+            raise ValueError(
+                "V459 supports independent two-car duels only; a car cannot belong to "
+                "two simultaneous duels in the same audit window"
+            )
+        engaged_car_ids.update(duel_ids)
+        normalized_pairs.append((attacker, defender))
+
+    if normalized_pairs:
         raw_dimensions = _mapping(data.get("vehicle_dimensions_by_car"), "approved vehicle dimensions")
-        lengths, widths, wheelbases, axle_widths = _approved_dimensions(raw_dimensions, set(ids), duel_ids)
+        lengths, widths, wheelbases, axle_widths = _approved_dimensions(
+            raw_dimensions, set(ids), engaged_car_ids
+        )
+
+    for attacker, defender in normalized_pairs:
         result = audit_time_step_four_wheel_limits_v451(
             motion, geometry, targets, caps,
             attacker_id=attacker, defender_id=defender,
