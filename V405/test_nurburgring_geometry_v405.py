@@ -42,7 +42,7 @@ def make_isolated_nurburgring_source(circuit_length_m, station_m):
     rows = dict(base.samples_by_car)
     times = (0.0, 2.0, 4.0, 6.0, 8.0)
     for index, cid in enumerate(IDS[2:]):
-        start = (station_m + 900.0 + index * 110.0) % circuit_length_m
+        start = (station_m + 1500.0 + index * 110.0) % circuit_length_m
         rows[cid] = tuple(
             LateralMotionSampleV377(t, (start + sample_index * 5.0) % circuit_length_m,
                                     180.0, 0.0)
