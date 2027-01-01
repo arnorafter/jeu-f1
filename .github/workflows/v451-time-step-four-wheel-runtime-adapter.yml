@@ -1,0 +1,27 @@
+name: V451 Time-Step Four-Wheel Runtime Adapter
+
+on:
+  push:
+    branches: [feature/v451-time-step-four-wheel-runtime-adapter]
+    paths: ["V451/**", "V448/**", "V393/**", "V377/**", "V161/**", ".github/workflows/v451-time-step-four-wheel-runtime-adapter.yml"]
+  pull_request:
+    paths: ["V451/**", "V448/**", "V393/**", "V377/**", "V161/**", ".github/workflows/v451-time-step-four-wheel-runtime-adapter.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  runtime-wheel-adapter:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run V451 runtime wheel adapter tests
+        run: python -m unittest V451.test_time_step_four_wheel_runtime_adapter_v451 -v
+      - name: Run V448 wheel geometry regressions
+        run: python -m unittest V448.test_four_wheel_track_limits_v448 -v
+      - name: Compile wheel runtime chain
+        run: python -m compileall -q V161 V377 V393 V448 V451
