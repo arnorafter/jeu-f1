@@ -497,21 +497,20 @@ def start_live_race_v261(payload: Mapping[str, Any], gp: str, player_driver: str
             and a.car_id not in session.disqualified_cars and b.car_id not in session.disqualified_cars
         )
         # Consume only timestamped physical audit records for this lap.
-        # The live V101 engine does not synthesize spatial telemetry; upstream
-        # V451/V448 must provide the actual duel audit result.
+        # A supplied live physical input is authoritative; never silently
+        # downgrade a malformed physical input to a precomputed audit.
         physical_inputs_by_lap = payload.get("physical_duel_inputs_by_lap", {}) or {}
         if not isinstance(physical_inputs_by_lap, Mapping):
             raise ValueError("physical_duel_inputs_by_lap must be a mapping")
+        duel_audits_by_lap = payload.get("duel_audits_by_lap", {}) or {}
+        if not isinstance(duel_audits_by_lap, Mapping):
+            raise ValueError("duel_audits_by_lap must be a mapping")
         if lap in physical_inputs_by_lap:
             duel_audits = generate_live_physical_duel_audits_v459(
                 session.gp, physical_inputs_by_lap[lap],
                 known_car_ids=tuple(car.car_id for car in race_cars),
             )
         else:
-            # Backward-compatible intake for an already completed V451/V448 audit.
-            duel_audits_by_lap = payload.get("duel_audits_by_lap", {}) or {}
-            if not isinstance(duel_audits_by_lap, Mapping):
-                raise ValueError("duel_audits_by_lap must be a mapping")
             duel_audits = tuple(duel_audits_by_lap.get(lap, ()))
         duel_pairs, wheel_audit_summary = normalize_duel_audits_v458(
             duel_audits, known_car_ids=tuple(car.car_id for car in race_cars)
