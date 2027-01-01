@@ -262,6 +262,7 @@ def simulate_incident_enabled_race_v373(
     event_context_source=None,
     lap_control_source=None,
     incident_effect_source=None,
+    progress_snapshot_sink=None,
 ) -> RaceResultV91:
     """Run an 18-car race with incident effects inside the physical lap loop.
 
@@ -283,6 +284,8 @@ def simulate_incident_enabled_race_v373(
         raise TypeError("V101 event_context_source must be callable")
     if lap_control_source is not None and not callable(lap_control_source):
         raise TypeError("V101 lap_control_source must be callable")
+    if progress_snapshot_sink is not None and not callable(progress_snapshot_sink):
+        raise TypeError("V373 progress_snapshot_sink must be callable")
     config.validate(cars)
     by_id = {c.car_id: c for c in cars}
     states = {
@@ -813,6 +816,44 @@ def simulate_incident_enabled_race_v373(
         for position, row in enumerate(final_rows, 1)
     ]
     final = tuple(final_rows)
+    if progress_snapshot_sink is not None:
+        # Reconstruct a globally time-ordered, simulation-generated segment
+        # stream from the engine's recorded line crossings. This is explicitly
+        # a longitudinal race model, not measured lateral telemetry.
+        circuit_length_m = config.circuit.lap_distance_km * 1000.0
+        segment_step_s = 0.5
+        intervals = {}
+        for car in cars:
+            state = states[car.car_id]
+            previous = car_start = (cars.index(car) * STANDING_GRID_RESTART_GAP_S_V373)
+            for lap_index, finish_time in enumerate(state.lap_completion_times, 1):
+                if finish_time > previous:
+                    intervals.setdefault(car.car_id, []).append(
+                        (lap_index, previous, finish_time)
+                    )
+                previous = finish_time
+        if intervals:
+            first_time = min(start for rows in intervals.values() for _, start, _ in rows)
+            last_time = max(end for rows in intervals.values() for _, _, end in rows)
+            tick = math.ceil(first_time / segment_step_s) * segment_step_s
+            while tick <= last_time + 1e-9:
+                rows = []
+                for car in cars:
+                    for lap_index, start, end in intervals.get(car.car_id, ()):
+                        if start <= tick <= end:
+                            duration = max(end - start, 1e-9)
+                            fraction = max(0.0, min(1.0, (tick - start) / duration))
+                            rows.append({
+                                "car_id": car.car_id, "lap": lap_index,
+                                "distance_m": round(fraction * circuit_length_m, 3),
+                                "speed_kmh": round(circuit_length_m / duration * 3.6, 3),
+                                "throttle_pct": 100.0, "brake_pct": 0.0,
+                                "lateral_error_m": 0.0, "lateral_offset_m": None,
+                            })
+                            break
+                if rows:
+                    progress_snapshot_sink(round(tick, 3), tuple(rows))
+                tick += segment_step_s
     # The last lap snapshot exposed to consumers is the official finish order,
     # not the provisional interpolation at the leader's finish instant.
     lap_standings = tuple(row for row in standings if row.lap != target_laps) + final
