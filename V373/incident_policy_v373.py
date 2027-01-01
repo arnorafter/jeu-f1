@@ -292,9 +292,15 @@ def generate_incidents_v373(
     seed: int,
     cars: Sequence[CarIncidentContextV373],
     adjacent_gaps_s: Sequence[tuple[str, str, float]] = (),
+    duel_pairs: Sequence[tuple[str, str]] = (),
     thresholds: IncidentThresholdsV373 = DEFAULT_THRESHOLDS_V373,
 ) -> tuple[IncidentEventV373, ...]:
-    """Generate seeded, repeatable incidents from the current completed race state."""
+    """Generate seeded incidents; collisions require an explicit active duel pair.
+
+    adjacent_gaps_s is retained for compatibility and validation only. A lap-time
+    gap never creates a duel or collision. The caller must pass duel_pairs from
+    the validated overtaking/duel calculator when a two-car duel is active.
+    """
     thresholds.validate()
     if type(lap) is not int or lap < 1 or type(seed) is not int:
         raise ValueError("V373 requires a positive lap and integer seed")
@@ -356,22 +362,27 @@ def generate_incidents_v373(
                 damage_laps={context.car_id: 4},
             ))
 
-    # Collision is possible only between adjacent cars within the measured
-    # lap-time proximity window. One collision maximum per lap.
-    for car_a, car_b, gap in sorted(adjacent_gaps_s, key=lambda row: (row[2], row[0], row[1])):
-        if car_a not in by_id or car_b not in by_id or car_a == car_b:
-            raise ValueError("V373 collision pair references invalid car IDs")
-        if isinstance(gap, bool) or not isinstance(gap, (int, float)) or not isfinite(gap) or gap < 0:
-            raise ValueError("V373 adjacent gap must be finite and non-negative")
-        if gap > thresholds.close_battle_gap_s:
-            continue
+    # A collision can only be considered for a pair explicitly reported as
+    # an active duel by the validated overtaking calculator. Lap-time proximity
+    # alone is never evidence of a duel and cannot create an accident.
+    normalized_duels: list[tuple[str, str]] = []
+    for pair in duel_pairs:
+        if not isinstance(pair, (tuple, list)) or len(pair) != 2:
+            raise ValueError("V373 duel pair must contain exactly two car IDs")
+        car_a, car_b = pair
+        if not isinstance(car_a, str) or not isinstance(car_b, str) or not car_a or not car_b or car_a == car_b:
+            raise ValueError("V373 duel pair requires two distinct non-empty car IDs")
+        if car_a not in by_id or car_b not in by_id:
+            raise ValueError("V373 duel pair references an unknown car")
+        normalized_duels.append(tuple(sorted((car_a, car_b))))
+    if len(set(normalized_duels)) != len(normalized_duels):
+        raise ValueError("V373 duel pairs must be unique")
+
+    for car_a, car_b in sorted(normalized_duels):
         rng = Random(f"{seed}:V373:{lap}:COLLISION:{car_a}:{car_b}")
         if rng.random() >= thresholds.close_battle_collision_rate:
             continue
         a, b = by_id[car_a], by_id[car_b]
-        # A lap-time proximity event is not, by itself, proof of fault.
-        # Only a separately generated driver-error event on the same lap and
-        # involving this pair can establish causal responsibility.
         causal_errors = {
             car_id
             for event in events
@@ -396,7 +407,6 @@ def generate_incidents_v373(
         retirements = ()
         red_flag = False
         if rng.random() < 0.015:
-            # Very rare multi-car pile-up: red flag and standing-grid restart.
             retirements = (car_a, car_b)
             red_flag = True
         elif rng.random() < thresholds.collision_retirement_probability:
