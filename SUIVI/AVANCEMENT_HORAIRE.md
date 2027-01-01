@@ -6363,3 +6363,12 @@ La prochaine priorité fonctionnelle retenue est la chaîne incidents / Safety C
 - Variante Bassa : trois ways OSM détachés, 168,87 m ; la photographie d'archive de l'été 1973 et le point géoréférencé confirment le site historique. L'appariement exact de la géométrie complète n'est pas certifié. La Nuova Variante Bassa de 2009 reste distincte. La variante historique reste hors de la boucle GP active.
 - **Audit géométrique Imola clos avec limites explicites.** Aucune modification V361, règle sportive, chronométrie, largeur, coefficient ou physique. Avancement global maintenu à 87 %, sans delta artificiel. Aucune dépense ni activation de facturation.
 - Relevé détaillé : `SUIVI/EXECUTIONS/V370-2026-12-31.md`.
+
+
+## Relevé automatisé — 2 janvier 2027, 00h04 (Europe/Paris)
+
+- Référentiel vérifié : dépôt `arnorafter/jeu-f1`, branche par défaut `main`. Dernier commit de développement observé avant ce relevé : `52df43f245cc4a9c145adf5e09768af49240fc1e` (tests d'intégration V395, 1er janvier 2027).
+- Modification additive publiée : commit `816762b222a609ba838a949b1f8fd16c47d7e39f` — ajout des tests V395 au workflow de régression V86, extension des filtres push/pull_request à V395 et ajout des répertoires V377/V385/V393/V394/V395 au PYTHONPATH.
+- Aucun code moteur, paramètre sportif, coefficient, circuit ou résultat historique n'a été modifié.
+- Vérification : le fichier workflow relu après publication contient bien les changements. Aucun run GitHub Actions n'est encore retourné pour le commit de workflow ; tests V395 non exécutés/confirmés dans cette exécution. Validation CI en attente, aucun succès revendiqué.
+- Avancement global : inchangé ; aucun pourcentage supplémentaire revendiqué sans tests verts et sans registre exhaustif recalculable.
