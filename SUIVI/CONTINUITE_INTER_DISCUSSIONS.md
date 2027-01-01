@@ -2887,3 +2887,12 @@ Le run PR [53052125585](https://github.com/arnorafter/jeu-f1/actions/runs/530521
 - V86 run 53212909392, V373 run 53212909377 et V460 run 53212909345 déclenchés sur le raccordement V261 ; résultats à confirmer.
 - Avancement global conservé à 87 % ; le raccordement conditionnel ne clôt pas encore la géométrie latérale. Aucun merge dans main, aucun déploiement.
 - Rapport : `SUIVI/EXECUTIONS/V466-RACCORDEMENT-TELEMETRIE-LATERALE-2027-01-01.md`.
+
+
+### Complément de validation V466 — CI ciblée verte
+
+- V466 run 53212957540 : **success**, 9 tests passés (4 tests V466 + 5 régressions V464), 0,15 s.
+- Le run 53212917441 est conservé comme échec initial de collecte dû au PYTHONPATH ; le workflow corrigé est vert.
+- V460 run 53212992544 : success. V373 run 53212992399 et V86 run 53212992410 : en cours au moment du relevé.
+- Cette preuve valide le raccordement conditionnel et le refus propre des snapshots sans données latérales. Elle ne prouve pas encore que V373 produit les offsets latéraux : tâche 56 toujours ouverte, géométrie latérale live non clôturée.
+- Avancement global maintenu à 87 %, delta +0. Aucun merge ni déploiement.
