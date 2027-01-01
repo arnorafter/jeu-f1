@@ -44,6 +44,9 @@ class LiveDuelPresenceIngressV465:
     _ticks_by_lap: dict[int, list[CarProgressTickV157]] = field(default_factory=dict, init=False)
     _latest_laps: tuple[int, ...] = field(default=(), init=False)
     _snapshot_count: int = field(default=0, init=False)
+    _seen_by_lap: dict[int, set[str]] = field(default_factory=dict, init=False)
+    _passed_by_lap: dict[int, set[str]] = field(default_factory=dict, init=False)
+    _completed_laps: set[int] = field(default_factory=set, init=False)
 
     def __post_init__(self) -> None:
         if not self.session_id.strip() or not self.circuit.strip() or not callable(self.publish):
@@ -75,6 +78,21 @@ class LiveDuelPresenceIngressV465:
                 row.speed_kmh, row.throttle_pct, row.brake_pct,
                 row.lateral_error_m, row.lateral_offset_m,
             ))
+        active_ids = {row.car_id for row in snapshot.cars}
+        for seen in self._seen_by_lap.values():
+            seen.intersection_update(active_ids)
+        for passed in self._passed_by_lap.values():
+            passed.intersection_update(active_ids)
+        for row in snapshot.cars:
+            seen = self._seen_by_lap.setdefault(row.lap, set())
+            if row.car_id not in seen:
+                self._completed_laps.discard(row.lap)
+                seen.add(row.car_id)
+            if row.distance_m >= self.window.entry_distance_m:
+                self._passed_by_lap.setdefault(row.lap, set()).add(row.car_id)
+            for prior_lap, prior_seen in self._seen_by_lap.items():
+                if prior_lap < row.lap and row.car_id in prior_seen:
+                    self._passed_by_lap.setdefault(prior_lap, set()).add(row.car_id)
         self._latest_laps = tuple(sorted({row.lap for row in snapshot.cars}))
         self._snapshot_count += 1
 
@@ -96,6 +114,8 @@ class LiveDuelPresenceIngressV465:
                 row.get("lateral_offset_m"),
             ))
         self.record_snapshot(RuntimeSnapshotV158(float(timestamp_s), tuple(rows)))
+        if not any(row.distance_m >= self.window.entry_distance_m for row in rows):
+            return self._summary((), 0)
         if float(timestamp_s) - self._last_scan_timestamp_s < SCAN_INTERVAL_S:
             return self._summary((), 0)
         self._last_scan_timestamp_s = float(timestamp_s)
@@ -110,7 +130,7 @@ class LiveDuelPresenceIngressV465:
         # V158 recorder still validates the complete session stream, while this
         # per-lap index avoids sorting and rescanning the full race every tick.
         for actual_lap in self._latest_laps:
-            if actual_lap > race_laps:
+            if actual_lap > race_laps or actual_lap in self._completed_laps:
                 continue
             ticks = self._ticks_by_lap.get(actual_lap, ())
             if len(ticks) < 2:
@@ -132,6 +152,10 @@ class LiveDuelPresenceIngressV465:
                 )
                 for item in local
             )
+            seen = self._seen_by_lap.get(actual_lap, set())
+            passed = self._passed_by_lap.get(actual_lap, set())
+            if seen and seen.issubset(passed):
+                self._completed_laps.add(actual_lap)
         fresh = []
         for crossing in crossings:
             key = (
