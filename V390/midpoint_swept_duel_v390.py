@@ -61,7 +61,7 @@ def audit_midpoint_swept_duel_v390(
                 output.append(LateralMotionSampleV377(
                     (row.timestamp_s + nxt.timestamp_s) / 2.0,
                     (row.distance_m + nxt.distance_m) / 2.0,
-                    (row.speed_kph + nxt.speed_kph) / 2.0,
+                    (row.speed_kmh + nxt.speed_kmh) / 2.0,
                     (row.lateral_offset_m + nxt.lateral_offset_m) / 2.0,
                 ))
         augmented[car_id] = tuple(output)
