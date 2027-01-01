@@ -2739,3 +2739,14 @@ Le run PR [53052125585](https://github.com/arnorafter/jeu-f1/actions/runs/530521
 - Ceci ne valide que la chaîne topologique OSM, pas l'alignement global à V361, les stations T1–T19 ou les largeurs. V431 ajouté aux tests/compileall du workflow V396. Avancement 87 %.
 
 - CI V431 : [V396 run 53138569454](https://github.com/arnorafter/jeu-f1/actions/runs/53138569454) — success ; V431 chain tests, geometry regression suite and compileall through V431 passed.
+
+
+### V432 — Abu Dhabi : centreline OSM actuelle et deux fenêtres latérales — 1 janvier 2027
+- Nouvelle source : Race Track Atlas, relation OSM 11378665, snapshot OSM 2026-06-12, centreline Grand Prix actuel 2021+, 351 points fermés, sens antihoraire. Références FIA/Yas Marina : 5 281 m et 16 virages.
+- Longueur recalculée : 5 296,915 m (+15,915 m / +0,301 %). V406 : 5 292,744 m (+11,744 m / +0,222 %). Recalage circulaire 400 points : RMS 3,044 m, échelle 1,000317, même sens. Les deux extractions étant OSM-derived, ce résultat est une corroboration de forme et non deux levés indépendants.
+- V432 transforme la centreline en géométrie V393 et la rééchantillonne à 10 m sans ajouter de largeur. Deux fenêtres stables ont été retenues à 2 730 m et 5 150 m (séparées de 2 420 m). Quatre probes synthétiques (intérieur/extérieur sur chaque fenêtre, pas de 1 s sur 8 s) : 0 overlap, 0 intervalle balayé non résolu V413, gate V413 accepté, côté intérieur constant sous V429.
+- Les marqueurs de virage Atlas sont lap-fraction-derived (0/16 match par nom OSM) ; ils ne sont pas utilisés comme stations FIA exactes.
+- **Limite restante :** le centreline ne donne aucun bord de piste ; zéro champ `width` ou `width:*` dans les 38 éléments OSM contrôlés. Aucun profil gauche/droite station par station, aucune marge de bord et aucune limite de piste certifiée. La largeur générale 12 m n'est pas injectée.
+- Fichiers : `V432/abu_dhabi_osm_centerline_v432.json`, `V432/test_abu_dhabi_osm_centerline_v432.py`. Workflow V396 : V432 est présent dans triggers, unittest et compileall.
+- CI [run 53138886725](https://github.com/arnorafter/jeu-f1/actions/runs/53138886725) — success : 52 tests, 15 tests de régression, compileall V432.
+- Rapport : `SUIVI/EXECUTIONS/V432-ABU-DHABI-OSM-CENTRELINE-DUELS-2027-01-01.md`. HEAD `6e22e14193eb70cf23dd8e23ef55c1111599f5b9`. PR #243 reste draft ; aucun merge/déploiement. Avancement 87 %, aucun changement moteur ou règles.
