@@ -25,7 +25,7 @@ from V442.abu_dhabi_gameplay_circuit_v442 import load_abu_dhabi_gameplay_circuit
 CIRCUITS = ("Abu Dhabi", "Zandvoort", "Imola")
 CAR_IDS = tuple(f"C{i:02d}" for i in range(18))
 KEY_TIMES = (0.0, 2.0, 4.0, 6.0, 8.0)
-STABILITY_OFFSETS_M = (6.0, 10.0, 20.0, 30.0, 36.0)
+STABILITY_OFFSETS_M = (-8.0, 0.0, 6.0, 10.0, 20.0, 30.0, 36.0, 40.0, 50.0)
 
 
 @dataclass(frozen=True)
@@ -74,7 +74,7 @@ def _curvature_rows(track: TrackGeometryV393):
 
 
 def select_stable_turn_window_v446(track: TrackGeometryV393) -> tuple[float, int]:
-    """Select a strong, locally stable turn direction from the supplied centreline."""
+    """Select a strong turn whose sign stays stable across the entire probe window."""
     candidates = []
     for station, signed_curvature in _curvature_rows(track):
         signs = tuple(_turn_sign_v393(track, station + offset)
