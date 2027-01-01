@@ -49,7 +49,7 @@ class V403HockenheimSweptIntegrationTests(unittest.TestCase):
         self.assertEqual(swept.sampled_overlap_count, 1)
         self.assertGreaterEqual(swept.unresolved_interval_count, 1)
 
-    def swept_rectangles(self, result, subdivisions=64):
+    def swept_rectangles(self, result, subdivisions=256):
         return audit_swept_rectangles_v404(
             result.geometry_audit,
             vehicle_length_m_by_car={cid: 4.5 for cid in IDS},
@@ -63,7 +63,7 @@ class V403HockenheimSweptIntegrationTests(unittest.TestCase):
         self.assertEqual(len(swept.intervals), 4)
         self.assertEqual(swept.certified_clear_interval_count + swept.unresolved_interval_count, 4)
         self.assertEqual(swept.sampled_overlap_count, result.geometry_audit.overlap_count)
-        self.assertTrue(all(row.subdivisions == 64 for row in swept.intervals))
+        self.assertTrue(all(row.subdivisions == 256 for row in swept.intervals))
         print({"V404_HOCKENHEIM": [{"interval": row.interval_index, "sat_gap_m": round(row.minimum_midpoint_sat_gap_m, 4), "motion_bound_m": round(row.motion_bound_m, 4), "certified_clear": row.certified_clear} for row in swept.intervals], "clear": swept.certified_clear_interval_count, "unresolved": swept.unresolved_interval_count})
 
     def test_six_duel_profiles_across_four_hockenheim_sectors(self):
