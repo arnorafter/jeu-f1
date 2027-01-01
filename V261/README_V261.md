@@ -131,3 +131,16 @@ La session V261 publie désormais dans chaque snapshot le statut `NOT_ASSESSABLE
 Cette livraison ne prétend pas appliquer la règle des deux roues hors piste : V101 reste un moteur par tour et V161/V167 reste un flux de mouvement distinct, non couplé causalement au moteur live. Le statut restera bloquant jusqu'à la production de trajectoires latérales et de dimensions/géométrie explicites provenant du moteur de course effectivement utilisé.
 
 Tests : assertion de présence du statut dans le snapshot source et vérification des éléments d'affichage dans V261/race.html. CI live V373 déclenchée sur les pushes de la branche V453.
+
+
+## V465 — détection live d'un duel sur les 18 circuits
+
+La session V261 initialise automatiquement le détecteur V465 à partir du
+calendrier officiel de 18 GP. V465 réutilise les fenêtres V92 et les snapshots
+longitudinaux V373/V158 pour publier un flash `OVERTAKE_OPPORTUNITY` dès qu'une
+paire franchit la fenêtre dans l'écart temporel prévu.
+
+Le signal indique uniquement la présence d'un duel : il ne décide pas du
+succès/échec du dépassement et ne modifie aucun coefficient du calculateur
+existant. Les événements sont dédupliqués par tour/fenêtre/paire. Le flash
+informatif ne libère pas l'attente de décision du joueur.
