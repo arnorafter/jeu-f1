@@ -222,7 +222,11 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
             started = start_live_race_v261(
                 payload, "Monza", driver, tick_seconds=0.1
             )
-            state = self.wait_for_finish(started["session_id"])
+            deadline = time.time() + 10
+            state = get_live_race_v261(started["session_id"])
+            while state["status"] in ("starting", "running") and time.time() < deadline:
+                time.sleep(0.03)
+                state = get_live_race_v261(started["session_id"])
 
         self.assertEqual(state["status"], "error")
         self.assertIn("V459", state["error"])
