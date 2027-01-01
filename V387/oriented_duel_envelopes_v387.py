@@ -46,8 +46,8 @@ def _heading_v387(rows, index: int, circuit_length_m: float) -> tuple[float, flo
     dx = _shortest_delta_v387(last.distance_m - first.distance_m, circuit_length_m)
     dy = last.lateral_offset_m - first.lateral_offset_m
     magnitude = hypot(dx, dy)
-    if magnitude <= 1e-12:
-        return 1.0, 0.0
+    if not isfinite(magnitude) or magnitude <= 1e-12:
+        raise ValueError("V387 cannot infer vehicle heading from a degenerate position interval")
     return dx / magnitude, dy / magnitude
 
 
@@ -115,6 +115,8 @@ def audit_oriented_duel_envelopes_v387(
     if not reference:
         raise ValueError("V387 cannot audit empty streams")
     timestamps = tuple(row.timestamp_s for row in reference)
+    if any(not isfinite(t) for t in timestamps):
+        raise ValueError("V387 timestamps must be finite")
     for cid in ids:
         rows = run.samples_by_car[cid]
         if tuple(row.timestamp_s for row in rows) != timestamps:
