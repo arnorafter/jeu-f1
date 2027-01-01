@@ -9,6 +9,9 @@ from typing import Mapping, Sequence
 from f1_integrated_race_engine_v86 import RaceCarV86, RaceConfigV86, RaceResultV86
 from f1_time_step_motion_engine_v161 import MotionRunV161
 from f1_v86_motion_contract_v166 import V86MotionLinkedResultV166, simulate_v86_with_motion_v166
+from V451.time_step_four_wheel_runtime_adapter_v451 import (
+    RuntimeWheelAuditV451, audit_time_step_four_wheel_limits_v451,
+)
 
 @dataclass(frozen=True)
 class VehicleKinematicsV167:
@@ -37,6 +40,8 @@ class V86TimeStepResultV167:
     motion_clock_status: str
     physics_coupling_status: str
     provenance: str
+    wheel_track_audit: RuntimeWheelAuditV451 | None = None
+    wheel_track_audit_status: str = "NOT_CONFIGURED"
 
 def _validate_motion(run: MotionRunV161, expected_ids: set[str], expected_length: float) -> None:
     if run.provenance != "SIMULATION_GENERATED":
@@ -61,7 +66,10 @@ def _validate_motion(run: MotionRunV161, expected_ids: set[str], expected_length
                 raise ValueError("V167 speed and pedal states are outside valid ranges")
         previous = frame.timestamp_s
 
-def simulate_v86_time_step_v167(cars: Sequence[RaceCarV86], config: RaceConfigV86, motion_run: MotionRunV161) -> V86TimeStepResultV167:
+def simulate_v86_time_step_v167(
+    cars: Sequence[RaceCarV86], config: RaceConfigV86, motion_run: MotionRunV161,
+    *, wheel_audit_config: Mapping[str, object] | None = None,
+) -> V86TimeStepResultV167:
     """Run V86 and enrich its separately-clocked motion stream with kinematics.
 
     Acceleration is a finite difference of successive V161 speeds. Absolute
@@ -98,8 +106,24 @@ def simulate_v86_time_step_v167(cars: Sequence[RaceCarV86], config: RaceConfigV8
             previous_speed[cid] = state.speed_kmh
         frames.append(TimeStepFrameV167(t, vehicles))
         previous_time = t
+    wheel_audit = None
+    wheel_audit_status = "NOT_CONFIGURED"
+    if wheel_audit_config is not None:
+        required = {
+            "track", "targets_by_car", "max_lateral_speed_mps_by_car",
+            "attacker_id", "defender_id", "vehicle_length_m_by_car",
+            "vehicle_width_m_by_car", "wheelbase_m_by_car",
+            "axle_track_width_m_by_car",
+        }
+        if set(wheel_audit_config) != required:
+            raise ValueError("V167 wheel audit config must provide exactly the required geometry and vehicle inputs")
+        wheel_audit = audit_time_step_four_wheel_limits_v451(
+            motion_run, **wheel_audit_config,
+        )
+        wheel_audit_status = wheel_audit.status
     return V86TimeStepResultV167(linked.race_result, linked, tuple(frames), tuple(sorted(expected_ids)),
         length_m, motion_run.dt_s, "INDEPENDENT_PARAMETERIZED_MOTION_CLOCK",
-        "NO_CAUSAL_V86_FORCE_TYRE_OR_ENGINE_COUPLING", motion_run.provenance)
+        "NO_CAUSAL_V86_FORCE_TYRE_OR_ENGINE_COUPLING", motion_run.provenance,
+        wheel_audit, wheel_audit_status)
 
 __all__ = ["VehicleKinematicsV167", "TimeStepFrameV167", "V86TimeStepResultV167", "simulate_v86_time_step_v167"]
