@@ -2475,3 +2475,13 @@ Le run PR [53052125585](https://github.com/arnorafter/jeu-f1/actions/runs/530521
 - GitHub Actions run 53101635432 : success sur commit code/test cb07422842c424caea6039210d8b0f61e50c9ae9. Tests V393/V394, régressions V392/V391/V390/V389/V387/V385 et compilation V377–V394 réussis.
 - Le moteur de course n'est pas encore branché à ce chargeur. La validation générale des 18 circuits reste ouverte ; ne pas annoncer la latéralité comme totalement résolue.
 - Rapport : `SUIVI/EXECUTIONS/V393-GEOMETRIE-REPERE-CIRCUIT-2027-01-01.md`.
+
+
+## V395 — 1 janvier 2027 — scénario de dépassement raccordé à la géométrie réelle
+
+- V395 compose V385 (scénario de dépassement), V394 (chargement fail-closed du circuit) et V393 (géométrie XY des deux voitures).
+- Les largeurs droite/gauche TUMFTM sont maintenant attachées aux points du centreline. V393 calcule la marge de carrosserie orientée par rapport aux deux bords ; si les largeurs ne sont pas fournies, l'état de piste est inconnu, jamais présumé valide.
+- Test Monza : un décalage latéral artificiel de 20 m est détecté hors piste ; un scénario de dépassement V385 passe dans la chaîne V395 sur le centreline Monza réel.
+- CI GitHub Actions run 53101815145 : success sur commit 6004da8c704bda05b22f6a3b1540e8842f0d524f. Tests V393/V394/V395, régressions V392/V391/V390/V389/V387/V385 et compilation V377–V395 réussis.
+- Le verrou de latéralité n'est pas encore levé pour le jeu complet : seules Austin et Monza ont le statut pilote accepté ; 14 circuits restent non audités, Abu Dhabi rejeté et Imola absent. Le pipeline n'est pas encore branché au moteur de course actif et ne décide pas de la priorité ou de la faute.
+- Pas de chantier incidents/pénalités/Safety Car avant validation générale de la latéralité.
