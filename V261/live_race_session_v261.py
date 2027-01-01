@@ -100,6 +100,10 @@ class _Session:
     finish_extension_used: bool = False
     current_race_control: dict[str, Any] = field(default_factory=dict)
     duel_trajectory: dict[str, Any] = field(default_factory=dict)
+    duel_motion_source_status: dict[str, Any] = field(default_factory=lambda: {
+        "configured": False, "active": False,
+        "source": "NO_MOTION_PROVIDER", "last_error": None,
+    })
     error: str | None = None
     final_classification: list[dict[str, Any]] = field(default_factory=list)
     lock: RLock = field(default_factory=RLock)
@@ -287,6 +291,7 @@ def _build_live_state(session: _Session, lap: int, standings, ledger, pits, conf
             })
         ),
         "duel_trajectory": dict(session.duel_trajectory),
+        "duel_motion_source": dict(session.duel_motion_source_status),
         "race_control": dict(session.current_race_control) if session.current_race_control else {
             "flag": RaceFlagV373.GREEN.value, "safety_car_active": False,
             "red_flag_active": False, "reason": "Piste dégagée.",
