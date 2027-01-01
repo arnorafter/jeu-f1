@@ -8,7 +8,6 @@ import math
 import unittest
 from pathlib import Path
 
-from V115.circuit_geometry_v115 import audit_circuit_geometry_v115
 
 
 ROOT = Path(__file__).resolve().parents[1]
