@@ -2371,3 +2371,10 @@ Le run PR [53052125585](https://github.com/arnorafter/jeu-f1/actions/runs/530521
 - Priorité conservée : crédibilité et géométrie des duels à deux voitures. Les interactions à trois voitures ou plus restent secondaires. Ne pas commencer incidents/pénalités/Safety Car tant que la position latérale physique réelle en virage n'est pas établie.
 - Aucun coefficient ou règlement sportif modifié, aucun résultat antérieur remplacé, aucun déploiement, paiement ou activation de facturation.
 - Rapport : \`SUIVI/EXECUTIONS/V387-2027-01-01.md\`.
+
+
+### Confirmation CI V387 — 1 janvier 2027
+
+- Run push 53059409686 sur le commit code/test/documentation/CI \`0b009a207eae4cb4f522107e5eb511198b7490c0\` : conclusion \`success\`.
+- Les étapes V387 oriented duel geometry tests, régression V385 et compilation V377–V387 sont toutes confirmées \`success\`.
+- Les commits suivants ajoutent uniquement le relevé d'exécution et cette confirmation de continuité. PR #236 toujours en brouillon, sans fusion.
