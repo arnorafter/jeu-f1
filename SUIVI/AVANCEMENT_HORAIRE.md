@@ -6480,3 +6480,14 @@ Le run GitHub Actions PR [53052125585](https://github.com/arnorafter/jeu-f1/acti
 - CI GitHub Actions run `53091518045` : success sur le commit code/workflow `e877b2b060cbad99edecb972203525248945311d`. Quatre tests V391, régressions V390/V389/V387, V385 et compilation réussis.
 - Dépistage seulement : interpolation linéaire, pas de détection continue certifiée, yaw réel ni limites de piste. Aucun paramètre sportif, dimension de référence, chrono ou résultat historique modifié.
 - Cumul global maintenu à 87 %, delta +0 point. Aucune fusion, aucun déploiement, aucune dépense ni facturation.
+
+
+## Relevé append-only — V403 — 1 janvier 2027
+
+- Poursuite de la priorité géométrie des duels : intégration du balayage conservatif V402 à la géométrie réelle Hockenheim validée en recherche par V401.
+- Nouveau test d'intégration `V403/test_hockenheim_swept_integration_v403.py` : scénario intérieur avec marge, scénario intérieur trop serré, cohérence des intervalles certifiés dégagés / non résolus. Aucun intervalle non résolu n'est transformé en collision certaine.
+- Correction de l'assertion du test V402 : la distance du segment (8,8) → (12,8) à l'origine vaut √128 m, pas 8 m. Le calcul du moteur n'était pas en cause.
+- CI V403 PR run [53110572430](https://github.com/arnorafter/jeu-f1/actions/runs/53110572430) : success ; test V403, tests V402/V401/V393/V394/V395 et compilation V393–V403 réussis.
+- CI V396 PR run [53110572383](https://github.com/arnorafter/jeu-f1/actions/runs/53110572383) : success. CI V401 push run [53110551047](https://github.com/arnorafter/jeu-f1/actions/runs/53110551047) : success.
+- Hockenheim reste `candidate_duel_geometry_passed_pending_runtime_validation` ; le chargeur production continue de le refuser par défaut. Le modèle V402 est conservatif sous hypothèse de centres interpolés linéairement et cercles circonscrits ; les intervalles non résolus ne constituent pas une preuve de collision.
+- Aucun paramètre sportif, dimension de référence, chrono, règlement, résultat historique ni statut de production modifié. Aucun merge ou déploiement. Cumul de pilotage maintenu à 87 %, delta +0 point.
