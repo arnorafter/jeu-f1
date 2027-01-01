@@ -6491,3 +6491,12 @@ Le run GitHub Actions PR [53052125585](https://github.com/arnorafter/jeu-f1/acti
 - CI V396 PR run [53110572383](https://github.com/arnorafter/jeu-f1/actions/runs/53110572383) : success. CI V401 push run [53110551047](https://github.com/arnorafter/jeu-f1/actions/runs/53110551047) : success.
 - Hockenheim reste `candidate_duel_geometry_passed_pending_runtime_validation` ; le chargeur production continue de le refuser par défaut. Le modèle V402 est conservatif sous hypothèse de centres interpolés linéairement et cercles circonscrits ; les intervalles non résolus ne constituent pas une preuve de collision.
 - Aucun paramètre sportif, dimension de référence, chrono, règlement, résultat historique ni statut de production modifié. Aucun merge ou déploiement. Cumul de pilotage maintenu à 87 %, delta +0 point.
+
+
+## Relevé append-only — V413 — 1 janvier 2027
+
+- Ajout du gate V413 qui refuse l'acceptation d'un duel si le balayage des rectangles V404 comporte un intervalle non certifié libre, même lorsque l'audit discret V395 ne voit aucun overlap.
+- Test négatif sur Nürburgring à 899,44 m : chevauchement au point milieu confirmé, candidat bloqué. Test positif à 404,94 m : quatre intervalles certifiés libres, candidat accepté sous le modèle interpolé.
+- Nouveau workflow GitHub Actions dédié : tests V413 puis compilation des modules géométriques concernés. CI à confirmer.
+- Les scénarios restent synthétiques ; pas de validation production ni raccordement au moteur actif. Aucune modification des règles sportives ou résultats historiques.
+- Cumul global maintenu à 87 %, delta +0 point. PR #243 reste draft, non fusionnée. Aucun déploiement, paiement ou activation de facturation.
