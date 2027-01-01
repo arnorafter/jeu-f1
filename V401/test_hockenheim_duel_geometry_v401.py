@@ -10,9 +10,10 @@ IDS = tuple(f"C{i:02d}" for i in range(18))
 TIMES = (0.0, 2.0, 4.0, 6.0, 8.0)
 
 
-def make_source(length):
-    attacker = (92.0, 106.0, 120.0, 136.0, 150.0)
-    defender = (100.0, 110.0, 120.0, 130.0, 140.0)
+def make_source(length, start_distance_m=92.0):
+    shift = start_distance_m - 92.0
+    attacker = tuple(x + shift for x in (92.0, 106.0, 120.0, 136.0, 150.0))
+    defender = tuple(x + shift for x in (100.0, 110.0, 120.0, 130.0, 140.0))
     rows = {}
     for index, cid in enumerate(IDS):
         if cid == "C00":
