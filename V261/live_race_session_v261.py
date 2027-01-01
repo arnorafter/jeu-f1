@@ -297,6 +297,12 @@ def _build_live_state(session: _Session, lap: int, standings, ledger, pits, conf
                 "facts": dict(flash.facts),
             })
         ),
+        "duel_presence": {
+            "source": "V465_V92_18_CIRCUIT_WINDOWS",
+            "recent_events": [dict(item) for item in session.duel_presence_history[-10:]],
+            "last_detection": dict(session.snapshot.get("duel_presence", {})),
+            "success_decided": False,
+        },
         "race_control": dict(session.current_race_control) if session.current_race_control else {
             "flag": RaceFlagV373.GREEN.value, "safety_car_active": False,
             "red_flag_active": False, "reason": "Piste dégagée.",
