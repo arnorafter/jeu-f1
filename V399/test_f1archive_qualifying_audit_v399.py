@@ -65,10 +65,10 @@ class TestF1ArchiveQualifyingAuditV399(unittest.TestCase):
         self.assertEqual(captured["method"], "GET")
         self.assertIn("read-only", captured["agent"])
 
-    def test_all_three_historical_sessions_are_configured(self):
+    def test_four_blocked_circuit_sessions_are_configured(self):
         from V399.f1archive_qualifying_audit_v399 import SESSIONS
         self.assertEqual({s.circuit for s in SESSIONS},
-                         {"Zandvoort", "Hockenheim", "Nürburgring"})
+                         {"Abu Dhabi", "Zandvoort", "Hockenheim", "Nürburgring"})
 
 
 if __name__ == "__main__":
