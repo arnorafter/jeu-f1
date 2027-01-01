@@ -6648,3 +6648,11 @@ Le run GitHub Actions PR [53052125585](https://github.com/arnorafter/jeu-f1/acti
 - La CI déclenchée par le changement doit encore confirmer cette compilation étendue ; aucun résultat post-V426 n'est annoncé avant le retour du run.
 - Aucun changement moteur, aucune donnée de largeur créée, aucune station de virage Imola inventée, aucune promotion production. Abu Dhabi, Zandvoort et Imola restent soumis à leurs limites de données respectives.
 - PR #243 reste draft ; aucun merge/déploiement. Avancement global maintenu à 87 %.
+
+
+**V427 — correction effective compileall Imola (1 janvier 2027)**
+- Une nouvelle lecture du YAML a montré que la note V426 ne correspondait pas au workflow publié : la commande compileall s'arrêtait encore à V406.
+- Correction réellement publiée : ajout de V422 et V424 à compileall. Commit `04401b04ad8af8f2fa6652badabcda5ca1f7a1f0`.
+- Rapport : `SUIVI/EXECUTIONS/V427-CI-COMPILE-IMOLA-2027-01-01.md`.
+- Aucun run push ou pull_request n'était encore visible au relevé. La correction est publiée mais pas encore validée par CI.
+- Aucun changement moteur ou règle sportive, aucune certification géométrique supplémentaire. Avancement global maintenu à 87 %.
