@@ -1,0 +1,287 @@
+{
+  "schema_version": 1,
+  "version": "V431",
+  "circuit": "Imola",
+  "layout_id": "imola-gp",
+  "source": {
+    "url": "https://racetrackatlas.com/assets/circuits/geometry.json",
+    "venue_page": "https://racetrackatlas.com/en/tracks/autodromo-imola/",
+    "publisher": "OpenStreetMap contributors via RaceTrack Atlas",
+    "license": "ODbL 1.0",
+    "relation_id": 9291096,
+    "relation_version": 6,
+    "relation_timestamp": "2022-01-28T19:04:41Z",
+    "checked_on": "2026-11-09",
+    "geometry_length_m": 4904.5,
+    "official_length_m": 4909,
+    "traversal_direction": "counterclockwise",
+    "closed": true,
+    "join_method": "Exact shared OSM node IDs; no added connecting geometry. One traversal of each selected course way."
+  },
+  "ordered_way_chain": [
+    {
+      "way_id": 1025616649,
+      "version": 1,
+      "start_node_id": 4797338707,
+      "end_node_id": 58726064,
+      "reversed": false
+    },
+    {
+      "way_id": 1021771403,
+      "version": 3,
+      "start_node_id": 58726064,
+      "end_node_id": 5106325593,
+      "reversed": false
+    },
+    {
+      "way_id": 1025616645,
+      "version": 1,
+      "start_node_id": 5106325593,
+      "end_node_id": 2067102320,
+      "reversed": false
+    },
+    {
+      "way_id": 1025616644,
+      "version": 1,
+      "start_node_id": 2067102320,
+      "end_node_id": 4797338702,
+      "reversed": false
+    },
+    {
+      "way_id": 1025616638,
+      "version": 1,
+      "start_node_id": 4797338702,
+      "end_node_id": 9456255712,
+      "reversed": false
+    },
+    {
+      "way_id": 1025616639,
+      "version": 1,
+      "start_node_id": 9456255712,
+      "end_node_id": 9456255713,
+      "reversed": false
+    },
+    {
+      "way_id": 1021771405,
+      "version": 3,
+      "start_node_id": 9456255713,
+      "end_node_id": 58725738,
+      "reversed": false
+    },
+    {
+      "way_id": 1021771398,
+      "version": 2,
+      "start_node_id": 58725738,
+      "end_node_id": 58725744,
+      "reversed": false
+    },
+    {
+      "way_id": 1025616640,
+      "version": 1,
+      "start_node_id": 58725744,
+      "end_node_id": 9456255714,
+      "reversed": false
+    },
+    {
+      "way_id": 1021771397,
+      "version": 3,
+      "start_node_id": 9456255714,
+      "end_node_id": 2077498228,
+      "reversed": false
+    },
+    {
+      "way_id": 1021771396,
+      "version": 4,
+      "start_node_id": 2077498228,
+      "end_node_id": 4797365448,
+      "reversed": false
+    },
+    {
+      "way_id": 1021771395,
+      "version": 3,
+      "start_node_id": 4797365448,
+      "end_node_id": 981462857,
+      "reversed": false
+    },
+    {
+      "way_id": 1025616642,
+      "version": 1,
+      "start_node_id": 981462857,
+      "end_node_id": 2077498210,
+      "reversed": false
+    },
+    {
+      "way_id": 1021771394,
+      "version": 3,
+      "start_node_id": 2077498210,
+      "end_node_id": 2077498251,
+      "reversed": false
+    },
+    {
+      "way_id": 1025616643,
+      "version": 1,
+      "start_node_id": 2077498251,
+      "end_node_id": 58725794,
+      "reversed": false
+    },
+    {
+      "way_id": 1025616641,
+      "version": 1,
+      "start_node_id": 58725794,
+      "end_node_id": 4797338713,
+      "reversed": false
+    },
+    {
+      "way_id": 7920430,
+      "version": 29,
+      "start_node_id": 4797338713,
+      "end_node_id": 2077556206,
+      "reversed": false
+    },
+    {
+      "way_id": 1021771393,
+      "version": 2,
+      "start_node_id": 2077556206,
+      "end_node_id": 2077556129,
+      "reversed": false
+    },
+    {
+      "way_id": 1025616657,
+      "version": 1,
+      "start_node_id": 2077556129,
+      "end_node_id": 9456257419,
+      "reversed": false
+    },
+    {
+      "way_id": 1021771400,
+      "version": 3,
+      "start_node_id": 9456257419,
+      "end_node_id": 9456257418,
+      "reversed": false
+    },
+    {
+      "way_id": 1025616656,
+      "version": 1,
+      "start_node_id": 9456257418,
+      "end_node_id": 58725903,
+      "reversed": false
+    },
+    {
+      "way_id": 1021771399,
+      "version": 2,
+      "start_node_id": 58725903,
+      "end_node_id": 2077556183,
+      "reversed": false
+    },
+    {
+      "way_id": 1021771402,
+      "version": 5,
+      "start_node_id": 2077556183,
+      "end_node_id": 2077556155,
+      "reversed": false
+    },
+    {
+      "way_id": 1025616655,
+      "version": 3,
+      "start_node_id": 2077556155,
+      "end_node_id": 58725949,
+      "reversed": false
+    },
+    {
+      "way_id": 1025616653,
+      "version": 1,
+      "start_node_id": 58725949,
+      "end_node_id": 2077556137,
+      "reversed": false
+    },
+    {
+      "way_id": 1025616654,
+      "version": 1,
+      "start_node_id": 2077556137,
+      "end_node_id": 2077556134,
+      "reversed": false
+    },
+    {
+      "way_id": 1021771401,
+      "version": 3,
+      "start_node_id": 2077556134,
+      "end_node_id": 58725982,
+      "reversed": false
+    },
+    {
+      "way_id": 1025616652,
+      "version": 1,
+      "start_node_id": 58725982,
+      "end_node_id": 762086495,
+      "reversed": false
+    },
+    {
+      "way_id": 1025616651,
+      "version": 1,
+      "start_node_id": 762086495,
+      "end_node_id": 4797338709,
+      "reversed": false
+    },
+    {
+      "way_id": 1025616650,
+      "version": 1,
+      "start_node_id": 4797338709,
+      "end_node_id": 9456257417,
+      "reversed": false
+    },
+    {
+      "way_id": 1021771404,
+      "version": 3,
+      "start_node_id": 9456257417,
+      "end_node_id": 58726046,
+      "reversed": false
+    },
+    {
+      "way_id": 1025616648,
+      "version": 1,
+      "start_node_id": 58726046,
+      "end_node_id": 4797338707,
+      "reversed": false
+    }
+  ],
+  "excluded_members": [
+    {
+      "id": 5106325593,
+      "type": "node",
+      "role": "start",
+      "reason": "point marker, not course segment"
+    },
+    {
+      "id": 176764793,
+      "reason": "motorcycle Variante Bassa bypass"
+    },
+    {
+      "id": 1025616646,
+      "reason": "motorcycle Variante Bassa bypass"
+    },
+    {
+      "id": 1025616647,
+      "reason": "motorcycle Variante Bassa bypass"
+    },
+    {
+      "id": 196368195,
+      "reason": "pit lane, drawn separately"
+    }
+  ],
+  "validation": {
+    "ordered_way_count": 32,
+    "all_joins_exact_shared_node": true,
+    "closed_loop": true,
+    "excluded_bypass_and_pit_lane_preserved": true,
+    "full_shape_alignment_to_v361": "NOT_COMPUTED",
+    "fia_corner_stationing": "NOT_LOCALIZED",
+    "local_widths": "NOT_PROVIDED",
+    "production_duel_certification": false
+  },
+  "limits": [
+    "This validates the provenance and topological continuity of the Atlas ordered OSM way chain, not its geometric equivalence to V361.",
+    "The start node 5106325593 appears as an excluded point marker but is also a shared geometry node in the chain; the exclusion means marker-only membership, not removal from the course polyline.",
+    "No station-by-station left/right edge profile or width is present in this layout record.",
+    "The source geometry is ODbL 1.0; preserve attribution and share-alike obligations for derived database outputs."
+  ]
+}
