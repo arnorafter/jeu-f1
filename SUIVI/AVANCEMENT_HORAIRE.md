@@ -6500,3 +6500,10 @@ Le run GitHub Actions PR [53052125585](https://github.com/arnorafter/jeu-f1/acti
 - Nouveau workflow GitHub Actions dédié : tests V413 puis compilation des modules géométriques concernés. CI à confirmer.
 - Les scénarios restent synthétiques ; pas de validation production ni raccordement au moteur actif. Aucune modification des règles sportives ou résultats historiques.
 - Cumul global maintenu à 87 %, delta +0 point. PR #243 reste draft, non fusionnée. Aucun déploiement, paiement ou activation de facturation.
+
+
+### Confirmation CI V413 — 1 janvier 2027
+
+- GitHub Actions push run [53116014552](https://github.com/arnorafter/jeu-f1/actions/runs/53116014552) : `success`.
+- Job `continuous-duel-gate` : tests d'intégration V413 réussis et compilation `V393 V394 V395 V401 V404 V413` réussie.
+- Cette confirmation porte sur le commit code/workflow `32963aa3e577cf1172184624e8b4971954ff72bf`. Les deux commits de suivi append-only suivants ne modifient pas le code testé.
