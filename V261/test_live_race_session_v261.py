@@ -63,10 +63,17 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
         )
         captured = {}
 
-        def capture_engine(cars, config, *, event_context_source=None, lap_control_source=None, incident_effect_source=None):
+        def capture_engine(cars, config, *, event_context_source=None, lap_control_source=None, incident_effect_source=None, progress_snapshot_sink=None):
             captured["safety_car"] = event_context_source(1, (), (), ())
             captured["effects"] = incident_effect_source(1, (), (), ())
             captured["cars"] = tuple(car.car_id for car in cars)
+            captured["progress_sink_connected"] = callable(progress_snapshot_sink)
+            progress_snapshot_sink(0.5, tuple({
+                "car_id": car.car_id, "lap": 1, "distance_m": 25.0,
+                "speed_kmh": 180.0, "throttle_pct": 100.0,
+                "brake_pct": 0.0, "lateral_error_m": 0.0,
+                "lateral_offset_m": None,
+            } for car in cars))
             return SimpleNamespace(final_standings=[])
 
         with patch(
@@ -84,6 +91,11 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
         session = live_session._SESSIONS[started["session_id"]]
         self.assertTrue(captured["safety_car"])
         self.assertEqual(len(captured["cars"]), 18)
+        self.assertTrue(captured["progress_sink_connected"])
+        self.assertEqual(len(session.segmented_progress_snapshots), 1)
+        self.assertEqual(state["snapshot"]["segmented_progress"]["snapshot_count"], 1)
+        self.assertEqual(state["snapshot"]["segmented_progress"]["car_sample_count"], 18)
+        self.assertFalse(state["snapshot"]["segmented_progress"]["lateral_position_available"])
         self.assertEqual(session.current_race_control["flag"], RaceFlagV373.DOUBLE_YELLOW.value)
         self.assertTrue(session.current_race_control["safety_car_active"])
         self.assertEqual(session.incident_history[0]["event_id"], "V373-TEST-SPIN")
@@ -113,7 +125,7 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
 
         observed_wheel_audit = []
 
-        def capture_engine(cars, config, *, event_context_source=None, lap_control_source=None, incident_effect_source=None):
+        def capture_engine(cars, config, *, event_context_source=None, lap_control_source=None, incident_effect_source=None, progress_snapshot_sink=None):
             event_context_source(1, (), (), ())
             observed_wheel_audit.append(dict(
                 live_session._SESSIONS[live_session._ACTIVE_SESSION].current_wheel_audit
@@ -211,7 +223,7 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
         def forced_collision(*, lap, seed, cars, adjacent_gaps_s=(), duel_pairs=(), thresholds=None):
             return (event,) if lap == 1 else ()
 
-        def capture_engine(cars, config, *, event_context_source=None, lap_control_source=None, incident_effect_source=None):
+        def capture_engine(cars, config, *, event_context_source=None, lap_control_source=None, incident_effect_source=None, progress_snapshot_sink=None):
             event_context_source(1, (), (), ())
             captured["lap1"] = incident_effect_source(1, (), (), ())
             event_context_source(2, (), (), ())
@@ -267,7 +279,7 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
         def forced_mechanical(*, lap, seed, cars, adjacent_gaps_s=(), duel_pairs=(), thresholds=None):
             return (event,) if lap == 1 else ()
 
-        def capture_engine(cars, config, *, event_context_source=None, lap_control_source=None, incident_effect_source=None):
+        def capture_engine(cars, config, *, event_context_source=None, lap_control_source=None, incident_effect_source=None, progress_snapshot_sink=None):
             event_context_source(1, (), (), ())
             captured["damage"] = incident_effect_source(1, (), (), ())
             pit_event = SimpleNamespace(car_id=car_id)
@@ -442,7 +454,7 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
         payload["qualifying_order_car_ids"] = list(expected)
         captured = []
 
-        def capture_engine(cars, config, *, event_context_source=None, lap_control_source=None, incident_effect_source=None):
+        def capture_engine(cars, config, *, event_context_source=None, lap_control_source=None, incident_effect_source=None, progress_snapshot_sink=None):
             captured.append(tuple(car.car_id for car in cars))
             return SimpleNamespace(final_standings=[])
 
@@ -503,7 +515,7 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
             result = prepare_grid_v92(cars, gp)
             prepared.extend(result.cars)
             return result
-        def capture_engine(cars, config, *, event_context_source=None, lap_control_source=None, incident_effect_source=None):
+        def capture_engine(cars, config, *, event_context_source=None, lap_control_source=None, incident_effect_source=None, progress_snapshot_sink=None):
             received.extend(cars)
             return SimpleNamespace(final_standings=[])
         with patch("V261.live_race_session_v261.prepare_grid_v92", side_effect=capture_grid), \
@@ -544,7 +556,7 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
         def prepare_v257(received):
             calls.append(received)
             return plans, {"version": "V257", "all_18_drivers_have_approved_race_setup_penalty": True}
-        def capture_engine(cars, config, *, event_context_source=None, lap_control_source=None, incident_effect_source=None):
+        def capture_engine(cars, config, *, event_context_source=None, lap_control_source=None, incident_effect_source=None, progress_snapshot_sink=None):
             return SimpleNamespace(final_standings=[])
         with patch("V257.opponent_ai_season_binding_v257.prepare_opponent_ai_season_v257", side_effect=prepare_v257), \
              patch("V261.live_race_session_v261.simulate_event_driven_race_v101", side_effect=capture_engine):
@@ -677,7 +689,7 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
         )
         captured = []
 
-        def capture_engine(cars, config, *, event_context_source=None, lap_control_source=None, incident_effect_source=None):
+        def capture_engine(cars, config, *, event_context_source=None, lap_control_source=None, incident_effect_source=None, progress_snapshot_sink=None):
             config.validate(cars)
             captured.append((tuple(cars), config))
             if lap_control_source is not None:
@@ -713,7 +725,7 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
             prepared_cars.extend(prepared.cars)
             return prepared
 
-        def capture_engine(cars, config, *, event_context_source=None, lap_control_source=None, incident_effect_source=None):
+        def capture_engine(cars, config, *, event_context_source=None, lap_control_source=None, incident_effect_source=None, progress_snapshot_sink=None):
             received.extend(cars)
             return SimpleNamespace(final_standings=[])
 
