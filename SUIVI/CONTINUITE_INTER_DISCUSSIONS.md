@@ -2565,3 +2565,15 @@ Le run PR [53052125585](https://github.com/arnorafter/jeu-f1/actions/runs/530521
 - Prochaine priorité : Hockenheim sur plusieurs segments et validation continue entre échantillons, puis appliquer le même pipeline au Nürburgring conditionnel.
 
 - Revalidation finale après ajout du contrôle négatif et statut V394 : V401 run 53109155400 completed/success (intérieur clair, extérieur clair, intérieur serré détecté comme collision ; régressions V393/V394/V395 vertes).
+
+
+### V402/V403 — 1 janvier 2027 — balayage temporel conservateur Hockenheim
+
+- V402 `swept_world_duel_v402.py` consomme les poses XY de V393 et analyse chaque intervalle par segment de déplacement relatif des centres + cercles circonscrits aux véhicules. Intervalle certifié libre uniquement si distance minimale du segment > somme des rayons ; sinon unresolved, jamais assimilé automatiquement à une collision.
+- V401 tests Hockenheim réparés/nettoyés et intégration V402 ajoutée. V403 ajoute des tests d'intégration sur Hockenheim réel (centreline TUMFTM candidat), scénarios intérieur clair / intérieur trop serré, vérifie que les intervalles unresolved ne sont pas déclarés collisions.
+- Hockenheim inside_pass_clearance, 5 poses / 4 intervalles : aucun overlap échantillonné ; 0–2 s min centres 4,999 m vs rayon somme 4,924 m => certified clear ; 2–4 s 3,000 m => unresolved ; 4–6 s 2,916 m => unresolved ; 6–8 s 6,181 m => certified clear. Total 2 certified clear, 2 unresolved. Le scénario n'est donc pas certifié libre de collision sur toute la durée.
+- Cas négatif `inside_pass` conserve un overlap échantillonné et reste rejeté. Test un croisement entre deux poses sans overlap aux extrémités : unresolved, pas faux clear ni fausse collision.
+- CI V401 run 53110564766 success ; CI V403 run 53110565044 success. V403 vérifie tests V402/V401/V393/V394/V395 + compilation.
+- Rapport : `SUIVI/EXECUTIONS/V402-V403-BALAYAGE-TEMPOREL-HOCKENHEIM-2027-01-01.md`.
+- Limites : V402 suppose mouvement relatif linéaire entre poses ; cercles circonscrits très conservateurs ; pas de solveur exact de rectangles en rotation, pas de courbure/accélération bornée entre poses, pas de raccordement au moteur actif. Hockenheim reste candidat recherche et refusé par défaut dans V394. Ne pas déclarer la latéralité globalement résolue.
+- Suite : raffinement des intervalles unresolved avec sous-échantillons issus du mouvement intégré / solver continu, puis validation sur plusieurs secteurs Hockenheim. Aucun travail incidents/pénalités/Safety Car.
