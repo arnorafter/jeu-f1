@@ -47,5 +47,29 @@ class V406ThreeMissingCircuitSourceTests(unittest.TestCase):
                              "REFERENCE_ONLY_NOT_A_STATION_BY_STATION_PROFILE")
 
 
+    def test_v420_official_imola_turn_metadata_is_complete_but_not_a_width_profile(self):
+        source = ROOT / "V420" / "imola_official_turn_metadata_v420.json"
+        payload = json.loads(source.read_text(encoding="utf-8"))
+        self.assertEqual(payload["version"], "V420")
+        self.assertEqual(payload["circuit"], "Imola")
+        self.assertEqual(payload["direction"], "ANTI_CLOCKWISE")
+        self.assertEqual(payload["official_car_length_m"], 4909)
+        self.assertEqual(payload["published_track_width_range_m"], {"min": 10, "max": 15})
+        turns = payload["turns"]
+        self.assertEqual(len(turns), 21)
+        self.assertEqual([row["turn"] for row in turns],
+                         [f"T{i}" for i in range(1, 22)])
+        for row in turns:
+            self.assertGreater(row["height_m"], 0)
+            self.assertGreater(row["length_m"], 0)
+            if row["radius_published_as_variable"]:
+                self.assertIsNone(row["radius_m"])
+            else:
+                self.assertGreater(row["radius_m"], 0)
+        self.assertTrue(payload["width_profile"]["station_by_station_left_right_widths_available"] is False)
+        self.assertEqual(payload["geometry_status"],
+                         "OFFICIAL_TURN_METADATA_ONLY_NO_LOCAL_EDGE_PROFILE")
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
