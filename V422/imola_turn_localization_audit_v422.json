@@ -15,7 +15,13 @@
       "min": 10,
       "max": 15
     },
-    "turn_handedness_source": "V420 official Autodromo 2023 map"
+    "turn_handedness_source": "V420 official Autodromo 2023 map",
+    "current_f1_layout": {
+      "source": "FIA 2025 Imola Circuit Map",
+      "url": "https://www.fia.com/system/files/decision-document/2025_imola_event_-_circuit_map_-_imola_2025_0.pdf#page=2",
+      "numbered_corners": 19
+    },
+    "historical_autodromo_2021_turn_count": 21
   },
   "measured_from_v361_polyline": {
     "point_count": 84,
@@ -46,13 +52,14 @@
     "average_points_per_official_turn": 4,
     "widths_available": false
   },
-  "conclusion": "LENGTH_SANITY_PASS_ONLY_TURN_LOCALIZATION_NOT_CERTIFIED",
+  "conclusion": "LENGTH_SANITY_PASS_ONLY_CURRENT_F1_CORNER_LOCALIZATION_NOT_CERTIFIED",
   "limits": [
     "The 84-point polyline reproduces the official 4,909 m length within 0.04%, but this is only a global length check.",
     "Its 82 adjacent-triplet direction samples collapse into 17 sign runs, not a defensible one-to-one mapping to the 21 official turns.",
     "The source does not contain station-by-station left/right widths or edge coordinates.",
     "Turn boundaries cannot be assigned from turn order, sparse curvature signs, or official turn lengths alone without a verified common stationing/reference.",
-    "No local track edges, available lateral room, overlap safety, or production duel certification may be inferred."
+    "No local track edges, available lateral room, overlap safety, or production duel certification may be inferred.",
+    "The 2021 Autodromo 21-turn metadata is not the same numbering scheme as the FIA 2025 F1 map, which labels 19 corners; no one-to-one mapping is established."
   ],
   "next_required_evidence": [
     "A current car-layout centreline with reliable stationing and turn boundary positions, or an official georeferenced turn map.",
