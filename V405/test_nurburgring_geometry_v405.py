@@ -98,6 +98,11 @@ class V405NurburgringTests(unittest.TestCase):
             "swept_clear": result.swept_geometry_audit.certified_clear_interval_count,
             "swept_unresolved": result.swept_geometry_audit.unresolved_interval_count,
             "track_limits_sampled_clear": result.track_limits_sampled_clear,
+            "scenario_accepted": result.scenario_run.accepted,
+            "longitudinal_passed": result.scenario_run.audit.longitudinal.passed,
+            "side_by_side_gap_ok": result.scenario_run.audit.longitudinal.side_by_side_gap_ok,
+            "exit_lead_ok": result.scenario_run.audit.longitudinal.exit_lead_ok,
+            "envelope_clear": result.scenario_run.audit.envelope_clear,
             "candidate_accepted": result.candidate_accepted,
         }})
 
