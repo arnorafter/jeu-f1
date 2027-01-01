@@ -6674,3 +6674,10 @@ Le run GitHub Actions PR [53052125585](https://github.com/arnorafter/jeu-f1/acti
 - Longueur géométrie candidate 4 904,5 m vs FIA 4 909 m (-4,5 m / -0,0917 %). V361 reste 4 907,091 m (-1,909 m / -0,0389 %). Les deux passent seulement un contrôle global ; aucun recalage de forme n'est encore calculé.
 - Ajout audit JSON et tests fail-closed dans V428 ; workflow V396 inclut V428 en unittest/compileall. Rapport : `SUIVI/EXECUTIONS/V428-CANDIDAT-GEOMETRIE-IMOLA-2027-01-01.md`.
 - CI post-V428 encore en attente au relevé. Aucune station T1–T19 ni largeur locale n'est certifiée ; aucun changement moteur/règle. Avancement 87 %.
+
+
+**V429 — correction de numérotation et candidat géométrique Imola (1 janvier 2027)**
+- Le numéro V428 étant déjà attribué à l'audit Abu Dhabi multi-fenêtres, l'audit Imola a été déplacé dans son propre package V429. Les fichiers Imola ont été retirés du dossier V428 sans toucher au test Abu Dhabi existant.
+- V429 : `V429/imola_external_car_layout_candidate_v429.json` et test dédié ; workflow V396 corrigé pour appeler V429 en unittest/compileall.
+- Rapport corrigé : `SUIVI/EXECUTIONS/V429-CANDIDAT-GEOMETRIE-IMOLA-2027-01-01.md`.
+- Le workflow post-correction n'a pas encore retourné de run au relevé. La source candidate OSM est un référentiel automobile distinct ; recalage V361/V406, localisation des virages et profils de bords restent à faire. Avancement 87 %.
