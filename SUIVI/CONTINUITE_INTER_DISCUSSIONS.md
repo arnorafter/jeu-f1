@@ -2697,3 +2697,11 @@ Le run PR [53052125585](https://github.com/arnorafter/jeu-f1/actions/runs/530521
 - Commit : `04401b04ad8af8f2fa6652badabcda5ca1f7a1f0`. Rapport : `SUIVI/EXECUTIONS/V427-CI-COMPILE-IMOLA-2027-01-01.md`.
 - Aucun run post-correctif encore retourné au moment du relevé. Pas de validation CI annoncée.
 - Le blocage principal demeure : géoréférencement des 19 virages FIA et profils de bords locaux. Aucun changement de règles/moteur, avancement 87 %.
+
+
+### V428 — candidat géométrique externe Imola — 1 janvier 2027
+- RaceTrack Atlas geometry.json fournit un candidat `imola-gp` identifié comme configuration Grand Prix automobile ; le site précise que Variante Bassa moto est exclue et que la pit lane est séparée. Données dérivées OSM, licence ODbL 1.0.
+- Relation OSM 9291096 ; way course connu 1025616648 ; pit lane 196368195 ; membres bypass moto exclus : 176764793, 1025616646, 1025616647.
+- Longueur candidate 4 904,5 m (-4,5 m / -0,0917 % vs FIA 4 909 m). V361 est à 4 907,091 m (-1,909 m / -0,0389 %). Les deux passent la longueur globale ; cela ne tranche pas la fidélité géométrique. Recalage spatial non calculé.
+- Audit et tests fail-closed V428 ajoutés ; workflow V396 inclut V428. Rapport : `SUIVI/EXECUTIONS/V428-CANDIDAT-GEOMETRIE-IMOLA-2027-01-01.md`.
+- CI post-V428 non encore vérifiée. Aucune station de virage, largeur locale, marge latérale ou certification duel n'est ajoutée. Avancement 87 %.
