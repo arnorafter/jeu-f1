@@ -27,6 +27,7 @@ V361_PATH = ROOT / "V361" / "expanded_missing_circuit_centerlines_v361.json"
 V394_PATH = ROOT / "V393" / "track_data" / "tumftm_centerlines_v393.json"
 V115_PATH = ROOT / "V115" / "circuit_geometry_v115.json"
 V375_ORIENTATION_PATH = ROOT / "V375" / "track_orientation_status_v375.json"
+V178_TELEMETRY_PATH = ROOT / "V178" / "seven_circuit_event_validation_v178.json"
 
 OFFICIAL_GPS_V396 = (
     "Abu Dhabi", "Mexico", "Canada", "Brazil", "Australia", "Silverstone",
@@ -57,6 +58,8 @@ class TrackGeometryQualityV396:
     race_direction: str
     source_order_status: str
     telemetry_alignment_status: str
+    telemetry_alignment_rmse_m: float | None
+    mean_lap_coverage_pct: float | None
     geometry_status: str
     quality_note: str
 
@@ -96,6 +99,7 @@ def _load_all_v396() -> tuple[dict[str, TrackGeometryQualityV396],
     v394 = _read_json_v396(V394_PATH)
     v115 = _read_json_v396(V115_PATH)
     orientation = _read_json_v396(V375_ORIENTATION_PATH)
+    v178 = _read_json_v396(V178_TELEMETRY_PATH)
 
     if v141.get("track_count") != 12 or len(v141.get("tracks", [])) != 12:
         raise ValueError("V396 expected the pinned 12-record V141 source")
@@ -107,6 +111,8 @@ def _load_all_v396() -> tuple[dict[str, TrackGeometryQualityV396],
         raise ValueError("V396 V115 lap-length reference does not match the official 18-GP calendar")
     if orientation.get("version") != "V375" or orientation.get("official_gp_count") != 18:
         raise ValueError("V396 orientation registry is not the expected V375 18-GP registry")
+    if v178.get("version") != "V178" or len(v178.get("circuits", [])) != 7:
+        raise ValueError("V396 requires the pinned V178 seven-circuit raw GPS/car_data audit")
 
     source_points: dict[str, tuple[tuple[float, float], ...]] = {}
     source_version: dict[str, str] = {}
@@ -140,6 +146,29 @@ def _load_all_v396() -> tuple[dict[str, TrackGeometryQualityV396],
     orientation_by_gp = {row.get("official_gp"): row for row in orientation.get("tracks", [])}
     if set(orientation_by_gp) != set(OFFICIAL_GPS_V396):
         raise ValueError("V396 orientation registry does not cover all 18 circuits")
+
+    v178_name_to_gp = {
+        "Bahrain": "Bahreïn", "Silverstone": "Silverstone", "Spa": "Belgique",
+        "Canada": "Canada", "Japan": "Japon", "Monza": "Monza", "Austria": "Autriche",
+    }
+    telemetry_by_gp = {
+        v178_name_to_gp[row["circuit"]]: row for row in v178["circuits"]
+        if row.get("circuit") in v178_name_to_gp
+    }
+    if len(telemetry_by_gp) != 7:
+        raise ValueError("V396 V178 telemetry mapping must cover seven unique official GPs")
+    telemetry_exclusions: dict[str, dict[str, Any]] = {}
+    for exclusion in v178.get("exclusions", []):
+        name = exclusion.get("circuit")
+        if name in {"Abu Dhabi", "Imola", "Spain/Barcelona", "Brazil"}:
+            gp = {"Spain/Barcelona": "Espagne"}.get(name, name)
+            telemetry_exclusions[gp] = exclusion
+        elif name == "Mexico, China, Zandvoort, Australia":
+            for gp in ("Mexico", "Chine", "Zandvoort", "Australia"):
+                telemetry_exclusions[gp] = exclusion
+        elif name == "Hockenheim, Nürburgring":
+            for gp in ("Hockenheim", "Nürburgring"):
+                telemetry_exclusions[gp] = exclusion
 
     references = {row["gp"]: float(row["lap_length_m"]) for row in v115["circuits"]}
     quality: dict[str, TrackGeometryQualityV396] = {}
@@ -203,24 +232,56 @@ def _load_all_v396() -> tuple[dict[str, TrackGeometryQualityV396],
         if orientation_row.get("source_winding_matches_direction") is not True:
             raise ValueError(f"V396 {gp}: source winding and race direction disagree")
         direction = str(orientation_row["race_direction"])
+        telemetry_row = telemetry_by_gp.get(gp)
+        telemetry_exclusion = telemetry_exclusions.get(gp)
+        telemetry_rmse = (
+            float(telemetry_row["alignment_rmse_m"]) if telemetry_row is not None
+            else float(telemetry_exclusion["alignment_rmse_m"])
+            if telemetry_exclusion is not None and "alignment_rmse_m" in telemetry_exclusion
+            else None
+        )
+        mean_coverage = (
+            float(telemetry_row["mean_lap_coverage_pct"]) if telemetry_row is not None
+            else None
+        )
+        if gp in PILOT_ACCEPTED_V396:
+            telemetry_status = "v136_pilot_accepted"
+        elif telemetry_row is not None:
+            telemetry_status = "v178_synchronized_gps_car_data_passed"
+        elif telemetry_exclusion is not None:
+            raw_status = telemetry_exclusion.get("status")
+            telemetry_status = {
+                "excluded_alignment": "rejected_alignment",
+                "excluded_session_mismatch": "session_mismatch",
+                "raw_car_data_missing": "qualifying_car_data_missing_in_v178_source",
+                "no_continuous_telemetry": "no_continuous_telemetry",
+            }.get(raw_status, "not_audited")
+        else:
+            telemetry_status = "not_audited"
+
         if gp in PILOT_ACCEPTED_V396:
             status = "pilot_accepted"
-            note = "V136 telemetry alignment accepted; source widths and direction reconciled."
+            note = "V136 GPS/portion alignment accepted; source widths and direction reconciled."
         elif abs(delta_pct) > MAX_LENGTH_DELTA_PCT_V396:
             status = "rejected_length_mismatch"
             note = "Source layout differs from the frozen V115 lap-length reference by more than 1%; production use blocked."
         elif width_record is None:
             status = "candidate_widths_missing"
-            note = "Imola centreline exists in V361, but no trustworthy left/right track-width profile is supplied."
+            note = "Imola centreline exists in V361, but no trustworthy left/right track-width profile is supplied; V178 also rejected its telemetry alignment."
+        elif telemetry_row is not None:
+            status = "candidate_raw_telemetry_gate_passed"
+            note = "V178 synchronized GPS/car_data quality gate passed; V136 circuit-portion alignment and V393 duel validation are still required."
+        elif telemetry_status == "rejected_alignment":
+            status = "candidate_alignment_rejected"
+            note = "V178 GPS-to-geometry alignment failed its 10 m gate; do not use for duel geometry until the layout/source is corrected."
         else:
             status = "candidate_not_telemetry_audited"
-            note = "Centreline, widths and direction are source-backed; V136 GPS/telemetry alignment has not been run for this GP."
+            note = "Source centreline, widths and direction exist, but no accepted synchronized GPS/car_data alignment is available in V178."
         quality[gp] = TrackGeometryQualityV396(
             gp, source_version[gp], source_file[gp], len(raw_points),
             source_length, reference_length, delta_pct, width_record is not None,
             max_coordinate_error, direction, str(orientation_row["source_order_status"]),
-            "accepted" if gp in PILOT_ACCEPTED_V396 else "not_audited",
-            status, note,
+            telemetry_status, telemetry_rmse, mean_coverage, status, note,
         )
         geometries[gp] = TrackGeometryV393(circuit_length, tuple(track_points))
 
