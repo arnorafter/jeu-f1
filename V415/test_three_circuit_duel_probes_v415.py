@@ -124,6 +124,16 @@ class V415ThreeCircuitDuelTests(unittest.TestCase):
         self.assertEqual(len(results), 6)
         self.assertTrue(all(row[-1] == (row[-2] == 0) for row in results),
                         "V413 acceptance must match the continuous swept-clearance result")
+        # Freeze the observed QA matrix: five clear probes and the known
+        # Zandvoort outside probe unresolved. This prevents accidental gate
+        # relaxation or silent drift in the representative scenarios.
+        accepted = {(row[0], row[2]) for row in results if row[-1]}
+        rejected = {(row[0], row[2], row[-2]) for row in results if not row[-1]}
+        self.assertEqual(accepted, {
+            ("Abu Dhabi", "inside"), ("Abu Dhabi", "outside"),
+            ("Zandvoort", "inside"), ("Imola", "inside"), ("Imola", "outside"),
+        })
+        self.assertEqual(rejected, {("Zandvoort", "outside", 1)})
 
 
 if __name__ == "__main__":
