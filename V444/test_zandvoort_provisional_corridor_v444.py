@@ -3,7 +3,7 @@ import unittest
 
 from V393.track_frame_duel_geometry_v393 import audit_track_frame_duel_v393, _turn_sign_v393
 from V413.continuous_duel_acceptance_v413 import audit_continuous_duel_acceptance_v413
-from V415.three_circuit_duel_adapter_v415 import curvature_rows, make_probe_run, IDS
+from V415.test_three_circuit_duel_probes_v415 import curvature_rows, make_probe_run, IDS
 from V444.zandvoort_provisional_corridor_v444 import (
     HALF_ASSUMED_WIDTH_M, QUALITY_STATUS, load_zandvoort_provisional_corridor_v444,
 )
