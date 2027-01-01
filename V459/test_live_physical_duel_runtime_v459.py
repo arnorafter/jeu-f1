@@ -39,7 +39,7 @@ class LivePhysicalDuelRuntimeV459Tests(unittest.TestCase):
             for car_id in ids[:2]
         }
         return ids, {
-            "circuit_length_m": 5793.0,
+            "circuit_length_m": 5790.201867,
             "track_speed_profile": [[0.0, 300.0], [1000.0, 300.0], [3000.0, 300.0]],
             "car_dynamics_by_id": dynamics,
             "duration_s": 0.1, "dt_s": 0.05,
