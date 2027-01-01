@@ -40,3 +40,11 @@ Aucun paramètre sportif, calcul de réussite de dépassement, dimension de voit
 - V373 live integration [run 53210995816](https://github.com/arnorafter/jeu-f1/actions/runs/53210995816) : encore en cours.
 - V86 full regression [run 53210995864](https://github.com/arnorafter/jeu-f1/actions/runs/53210995864) : encore en cours.
 - La validation V465 (8 tests) et V460 (28 tests + 2 sous-tests) est confirmée. La validation globale reste en attente des runs V373 et V86.
+
+
+## Complément V373 — intégration réelle 18 voitures validée
+
+- GitHub Actions V373 [run 53210995816](https://github.com/arnorafter/jeu-f1/actions/runs/53210995816) : **success**.
+- Tests V454 geometry adapter, V455 vehicle dimension intake, V458 timestamped duel feed, V373 incident/race-control/penalty tests, real 18-car live race integration and HTTP/API regression : all steps successful.
+- Le nouveau détecteur V465 est donc compatible avec le parcours live V261 et les tests d'incidents/race-control V373.
+- Seule la régression générale V86 [run 53210995864](https://github.com/arnorafter/jeu-f1/actions/runs/53210995864) reste en cours au moment de ce relevé.
