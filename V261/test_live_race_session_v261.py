@@ -111,8 +111,14 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
             captured.append((lap, tuple(duel_pairs)))
             return ()
 
+        observed_wheel_audit = []
+
         def capture_engine(cars, config, *, event_context_source=None, lap_control_source=None, incident_effect_source=None):
             event_context_source(1, (), (), ())
+            observed_wheel_audit.append(dict(live_session._SESSIONS[next(
+                key for key, value in live_session._SESSIONS.items()
+                if value.player_driver == driver.name
+            )].current_wheel_audit))
             event_context_source(2, (), (), ())
             return SimpleNamespace(final_standings=[])
 
@@ -132,9 +138,10 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
             (1, (("CAR-01", "CAR-02"),)),
             (2, ()),
         ])
+        self.assertEqual(observed_wheel_audit[0]["results"][0]["status"], "PASS")
         self.assertEqual(
-            live_session._SESSIONS[started["session_id"]].current_wheel_audit["results"][0]["status"],
-            "PASS",
+            live_session._SESSIONS[started["session_id"]].current_wheel_audit["status"],
+            "NO_ACTIVE_DUEL",
         )
 
     def test_uncertain_collision_is_investigated_one_lap_then_ruled_racing_incident(self):
