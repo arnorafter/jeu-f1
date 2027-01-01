@@ -35,6 +35,12 @@ SCENARIOS_V384 = (
         True, "Tester une trajectoire d'attaque intérieure.",
     ),
     OvertakeScenarioDefinitionV384(
+        "inside_pass_clearance", "Dépassement intérieur avec marge",
+        "Variante de validation géométrique : l'attaquant conserve une marge latérale mesurable pendant le dépassement intérieur.",
+        (0.0, -3.0, -3.0, -1.5, 0.0), (0.0, 0.0, 0.0, 0.0, 0.0),
+        True, "Tester un dépassement intérieur sans chevauchement de carrosseries.",
+    ),
+    OvertakeScenarioDefinitionV384(
         "outside_pass", "Dépassement par l'extérieur",
         "L'attaquant prend l'espace extérieur avant de dépasser et de revenir.",
         (0.0, 2.0, 2.0, 1.0, 0.0), (0.0, 0.0, 0.0, 0.0, 0.0),
