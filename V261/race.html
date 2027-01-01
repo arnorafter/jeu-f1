@@ -93,7 +93,12 @@ button,input,select{font:inherit;color:inherit}button,.file{border:1px solid var
    </div></section>
   </aside>
  </div>
- <div class="notice">Cette première version fait tourner le véritable moteur physique sur 18 voitures et accepte tes commandes entre les tours. La course sèche est la seule activée. La séquence visuelle d'arrêt avec boutons STOP et RELEASE, les caméras embarquées/TV et les duels de dépassement en direct restent à raccorder : ils ne sont pas simulés ici.</div>
+ <section class="panel"><div class="head"><h3>Trajectoires de duel</h3><span class="quiet">Géométrie synchronisée · 2 voitures</span></div><div class="body">
+   <div id="duelSourceStatus" class="answer">Source de mouvement non raccordée à cette session.</div>
+   <div id="duelTrajectoryStatus" class="quiet">Aucune trajectoire de duel publiée.</div>
+   <div id="duelTrajectoryMeta" class="quiet"></div>
+  </div></section>
+  <div class="notice">Les trajectoires affichées ici ne sont acceptées que depuis un flux synchronisé V161→V377. Les écarts chronométriques et le classement ne sont jamais convertis en positions latérales. Sans fournisseur physique raccordé, aucun duel géométrique n'est inventé.</div>
 </section>
 <p id="message" class="quiet" aria-live="polite"></p>
 </main>
@@ -165,7 +170,18 @@ async function refresh(){
   const tyreTemp=p.player_physics?.tyre_temperature_after_c;$("tyreTemp").textContent=tyreTemp==null?"—":Number(tyreTemp).toFixed(1)+" °C";
   $("rows").innerHTML=rows.length?rows.map(r=>'<tr class="'+(r.car_id===p.player?.car_id?'me':'')+'"><td class="pos">'+safe(r.position)+'</td><td><strong>'+safe(r.driver)+'</strong></td><td>'+safe(r.team)+'</td><td class="gap">'+(r.position===1?'Leader':'+'+Number(r.gap_to_leader_s).toFixed(3)+' s')+'</td><td>'+Number(r.last_lap_s).toFixed(3)+' s</td><td>'+safe(r.compound)+'</td><td>'+Number(r.rubber_remaining_percent).toFixed(1)+' %</td><td class="status-'+safe(String(r.status||'running').toLowerCase())+'">'+safe(r.status||'RUNNING')+'</td></tr>').join(""):'<tr><td colspan="8" class="quiet">La première boucle démarre…</td></tr>';
   $("updated").textContent=p.waiting_for_player?"Fenêtre de commande ouverte":"Actualisation automatique";$("resumeRace").disabled=!p.waiting_for_player||s.status!=="running";
-  const rc=p.race_control||{};
+  const motionSource=p.duel_motion_source||{};
+   $("duelSourceStatus").textContent=motionSource.configured
+    ?(motionSource.last_error?"Fournisseur configuré · erreur : "+motionSource.last_error:motionSource.active?"Fournisseur actif · dernière publication validée":"Fournisseur configuré · en attente de données synchronisées")
+    :"Aucun fournisseur de mouvement raccordé à cette session.";
+   const duel=p.duel_trajectory||{};
+   $("duelTrajectoryStatus").textContent=duel.sample_count
+    ?"Dernier duel publié · tour "+duel.lap+" · "+duel.sample_count+" échantillons synchronisés"
+    :"Aucune trajectoire de duel publiée.";
+   $("duelTrajectoryMeta").textContent=duel.sample_count
+    ?duel.attacker_id+" (attaquant) / "+duel.defender_id+" (défenseur) · "+duel.geometry_basis+" · écart utilisé comme géométrie : non"
+    :"Les trajectoires seront affichées lorsqu'un fournisseur physique explicite sera raccordé.";
+   const rc=p.race_control||{};
   const flag=String(rc.flag||"GREEN").toUpperCase();
   const flagLabels={GREEN:"VERT",LOCAL_YELLOW:"JAUNE LOCAL",DOUBLE_YELLOW:"DOUBLE JAUNE",SAFETY_CAR:"SAFETY CAR",RED:"DRAPEAU ROUGE"};
   $("raceControlFlag").textContent=flagLabels[flag]||flag;
