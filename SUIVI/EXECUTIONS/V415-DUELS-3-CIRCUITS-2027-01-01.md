@@ -54,3 +54,13 @@ La CI V403 d'intégration et de régression, sur le même commit, est également
 - Cette résolution démontre que le blocage grossier venait d'une preuve temporelle trop peu fine sous le modèle interpolé, et non d'une permission accordée en assouplissant le gate. Elle ne constitue toujours pas une validation de limites de piste, de télémétrie réelle ou de production : les trajectoires sont synthétiques et les profils de largeur locaux manquent.
 - V415 CI run [53129775180](https://github.com/arnorafter/jeu-f1/actions/runs/53129775180) : success, y compris le nouveau test de raffinement, les régressions V413/V404 et la compilation.
 - Le scénario de référence grossier reste refusé dans la matrice initiale afin de garder visible la différence entre preuve grossière et preuve raffinée.
+
+
+## Complément V417 — fenêtres de virage séparées — 1 janvier 2027
+
+- Extension des probes à toutes les fenêtres de virage stables et séparées que les trois centrelines permettent d'identifier sans inventer de géométrie : Abu Dhabi 1 fenêtre, Zandvoort 2 fenêtres séparées (stations 884,0 m et 2325,5 m), Imola 1 fenêtre.
+- Huit scénarios intérieur/extérieur au total, avec timeline synthétique subdivisée à 1,0 s et 1024 sous-intervalles V404 par intervalle temporel.
+- Résultat des huit scénarios : zéro overlap échantillonné, 8/8 intervalles temporels certifiés libres par scénario, zéro unresolved, gate V413 accepté.
+- La source ne permet pas de trouver deux fenêtres suffisamment séparées et stables sur Abu Dhabi ni Imola avec le filtre actuel ; le test n'en invente pas. Les huit passes restent synthétiques, sans profils locaux de largeur ni preuve de limites de piste.
+- V415 CI [run 53129899793](https://github.com/arnorafter/jeu-f1/actions/runs/53129899793) : success. V403 intégration/régression [run 53129899804](https://github.com/arnorafter/jeu-f1/actions/runs/53129899804) : success, incluant V415/V405 et les suites géométriques V404/V402/V401/V393/V394/V395.
+- Ce complément renforce la couverture géométrique de recherche, sans promotion de circuit en production.
