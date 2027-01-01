@@ -6788,3 +6788,25 @@ Le run GitHub Actions PR [53052125585](https://github.com/arnorafter/jeu-f1/acti
 - Workflow V396 étendu à V442 pour unittest et compileall. Rapport : `SUIVI/EXECUTIONS/V442-V443-PROFILS-JOUABLES-ABU-DHABI-IMOLA-2027-01-01.md`.
 - Les profils sont chargeables par code pour QA/gameplay provisoire ; le branchement dans un menu graphique de sélection de GP n'est pas revendiqué. Corridors 12 m et 9 m non mesurés localement, jamais certifiés comme limites FIA.
 - CI déclenchée après ces ajouts ; attendre le run vert avant de clôturer la validation. Avancement global maintenu à 87 %, aucun changement moteur/règles, aucun merge/déploiement.
+
+
+## Relevé horaire — 1er janvier 2027, 20h02 (Europe/Paris)
+
+**Cumul global conservé : 87 %** · **Delta global : +0 point**. Aucun dénominateur de tâches n'a été recalculé ; les corrections de cohérence et les contrôles de duel ne justifient pas un pourcentage global supplémentaire.
+
+### Travail livré dans ce cycle
+- V446 expose désormais `gameplay_corridor_locked`, indicateur distinct de `production_track_limits_certified`. Les couloirs sont verrouillés pour la simulation, mais ne sont pas déclarés comme relevés FIA.
+- Les tests V446 vérifient explicitement cette séparation.
+- Les tests de readiness V445 ont été alignés sur les statuts `gameplay_locked_*` ; ils vérifient toujours les dimensions de chaque couloir et n'ouvrent pas la certification de production.
+- V447 reçoit un additif append-only qui acte les trois hypothèses de jeu : Abu Dhabi 12 m, Imola 9 m, Zandvoort 10 m. L'absence de relevés métriques officiels reste documentée séparément.
+
+### Commits publiés
+- [8bec11c](https://github.com/arnorafter/jeu-f1/commit/8bec11c3c626a5008115c4c2c4c7c919b253a719) — décision de jeu ajoutée à V447.
+- [7d30eb5](https://github.com/arnorafter/jeu-f1/commit/7d30eb5fb729b5640e1aa10c0f7b0248322b6fcb) — statut explicite et documentation V446.
+- Les changements V446/V445 précédents de ce même cycle sont conservés dans l'historique GitHub ; aucune version historique n'a été supprimée.
+
+### CI / suite
+Les workflows relancés sur la branche sont encore en file d'attente au dernier contrôle. Les runs antérieurs avaient révélé des assertions héritées qui attendaient le libellé `provisional_*` alors que les modules fournissent maintenant `gameplay_locked_*`. Les tests V445 ont été corrigés dans ce cycle ; les résultats des nouveaux runs restent à confirmer. Aucun succès global n'est revendiqué à ce stade.
+
+### Prochaine tâche prioritaire
+Brancher le contrat V446 dans les scénarios de duel à deux voitures et faire consommer les trois profils verrouillés par le pipeline V395 / V401 / V403, tout en conservant les gardes de géométrie certifiée séparées. Les scénarios doivent rester fondés sur des positions géométriques synchronisées, jamais sur les écarts de temps au tour.
