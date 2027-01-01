@@ -2778,3 +2778,11 @@ Le run PR [53052125585](https://github.com/arnorafter/jeu-f1/actions/runs/530521
 - Commit correctif : `67bdb917206e7d42357d1eef4daeb774ca21f836`.
 - Validation déclenchée sur le commit : workflow V373 incident/live race, workflow V295/V296 pluie et régressions géométriques. Résultats encore en cours au moment de cette note ; aucune réussite finale n'est revendiquée.
 - Avancement global maintenu à 87 % jusqu'à confirmation des tests et d'un gain fonctionnel validé.
+
+
+### V437 — Abu Dhabi : choix assumé d'un corridor provisoire pour poursuivre le jeu
+- À la demande de l'utilisateur, le niveau de précision est adapté à l'objectif immédiat : tests de duels fonctionnels, pas certification des limites FIA au centimètre.
+- Corridor de travail : 12 m nominal, 6 m de chaque côté de la centreline V432, 530 stations à 10 m. Le profil est explicitement étiqueté provisoire/QA-only ; il ne fonde aucune pénalité réelle ni décision officielle de sortie de piste.
+- V437 teste quatre probes : deux fenêtres de virage stables × intérieur/extérieur ; chaque probe doit passer V393 (rectangles sans contact), V413 (balayage continu), V429 (identité inside/outside stable) et produire des marges positives pour les deux voitures dans le corridor provisoire.
+- Fichiers : `V437/abu_dhabi_provisional_corridor_v437.json`, `V437/test_abu_dhabi_provisional_corridor_v437.py`, rapport `SUIVI/EXECUTIONS/V437-ABU-DHABI-CORRIDOR-PROVISOIRE-DUELS-2027-01-01.md` ; workflow V396 étendu.
+- CI V437 à confirmer. Si une assertion échoue, corriger la géométrie/probe sans relâcher les gardes V413/V429. Aucun merge/déploiement ; avancement global 87 % jusqu'à CI verte.
