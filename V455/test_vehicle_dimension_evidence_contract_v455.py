@@ -2,7 +2,7 @@ import unittest
 
 from V455.vehicle_dimension_evidence_contract_v455 import (
     DIMENSION_FIELDS, DimensionEvidenceV455,
-    empty_vehicle_dimension_intake_v455, validate_vehicle_dimensions_v455,
+    empty_vehicle_dimension_intake_v455, validate_vehicle_dimensions_v455,\n    build_official_vehicle_dimension_intake_v455,
 )
 
 
@@ -35,6 +35,16 @@ class VehicleDimensionEvidenceContractTests(unittest.TestCase):
         for car in result["cars"].values():
             self.assertTrue(all(v is None for v in car["dimensions_m"].values()))
             self.assertFalse(car["accepted_for_runtime"])
+
+    def test_official_intake_uses_the_18_v228_cars(self):
+        result = build_official_vehicle_dimension_intake_v455()
+        self.assertEqual(result["source_register"], "V228")
+        self.assertEqual(result["source_register_car_count"], 18)
+        self.assertEqual(len(result["cars"]), 18)
+        self.assertTrue(all(
+            all(value is None for value in car["dimensions_m"].values())
+            for car in result["cars"].values()
+        ))
 
     def test_requires_exactly_four_dimensions(self):
         with self.assertRaisesRegex(ValueError, "exactly the four"):
