@@ -2535,3 +2535,17 @@ Le run PR [53052125585](https://github.com/arnorafter/jeu-f1/actions/runs/530521
 - Les coordonnées GPS et la télémétrie F1Archive ne sont pas copiées dans GitHub : leur page About précise que disponibilité publique ne vaut pas droit de redistribution. Seules métriques, provenance et URLs sont conservées.
 - Nouveaux fichiers : `V398/missing_circuit_recovery_v398.json`, `V398/test_missing_circuit_recovery_v398.py`, workflow `.github/workflows/v398-missing-circuit-recovery.yml`. Rapport `SUIVI/EXECUTIONS/V398-RECUPERATION-5-CIRCUITS-2027-01-01.md`.
 - Aucun des cinq circuits n'est promu production ; aucune modification des règles/chronos/coefficients, aucun branchement moteur, aucun merge/deploy. Continuer la géométrie des duels uniquement.
+
+
+### V399/V400 — 1 janvier 2027 — audit GPS live et géométrie des cinq circuits
+
+- V399 ajoute un client F1Archive read-only avec retries/rate pacing, sélection de tours qualifying secs et ICP rigide 2D indépendant du module V182 (le PR merge-base ne contenait pas V182). Les positions brutes restent en mémoire uniquement ; seuls les agrégats sont sortis en artifact CI 7 jours.
+- V399 live audit run 53108385342 success : https://github.com/arnorafter/jeu-f1/actions/runs/53108385342 . Les tests V399 passent également sur le commit 2e11338.
+- Abu Dhabi 2024 qualifying : 6 tours secs ; interlap max RMSE 6,014 m, couverture 99,067 %, direction 99,843 %. GPS 5 231,371 m. TUMFTM 1 110 pts + widths : RMSE max 9,472 m, coverage 97,477 %, length 5 546,570 m ; delta -5,683 %, rejet.
+- Zandvoort 2024 qualifying : 6 tours secs ; interlap max RMSE 5,818 m, coverage 98,682 %, direction 100 %. GPS 4 211,104 m. TUMFTM 864 pts + widths : RMSE max 4,285 m, coverage 98,958 %, direction 99,814 %, length 4 316,484 m ; delta -2,441 %, rejet. Très bonne concordance spatiale locale mais longueur/layout non réconcilié.
+- Hockenheim 2019 qualifying : 6 tours sur 7 candidats ; interlap max RMSE 6,386 m, coverage 98,881 %, direction 100 %. GPS 4 565,444 m. TUMFTM 914 pts + widths : RMSE max 2,567 m, coverage min 99,015 %, direction 100 %, length 4 569,202 m ; delta -0,082 %, **pass geometry gate**. Pilote 16 tour 2 exclu explicitement (coverage 94,639 %), remplacé par pilote 55 tour 11.
+- Nürburgring 2020 qualifying : 6 tours secs ; interlap max RMSE 4,197 m, coverage 99,325 %, direction 100 %. GPS 5 085,390 m. TUMFTM 1 029 pts + widths : RMSE max 5,505 m, coverage 99,223 %, direction 100 %, length 5 144,105 m ; delta -1,141 %, conditionnel.
+- Imola 2024 local : 6 tours secs ; interlap max RMSE 7,081 m, coverage 98,294 %, direction 100 %, longueur 4 850,106 m vs V115 4 898,161 m (-0,981 %). Centreline dense possible mais aucune largeur gauche/droite vérifiée ; 84-pt candidate antérieure insuffisante.
+- Rapport V400 : `SUIVI/EXECUTIONS/V400-AUDIT-GPS-5-CIRCUITS-2027-01-01.md`.
+- Résultat : les cinq circuits ont maintenant une preuve GPS multi-tours. Hockenheim passe le gate centreline/longueur TUMFTM ; Nürburgring conditionnel ; Abu Dhabi et Zandvoort rejetés sur longueur/layout ; Imola bloque sur largeur absente. Aucun n'est encore production-ready tant que les duels et limites ne sont pas validés.
+- CI V399 run 53108385342 success ; aucun merge/deploy. PR #243 reste draft. Continuer l'intégration Hockenheim puis la réconciliation Nürburgring, sans ouvrir incidents/pénalités/Safety Car.
