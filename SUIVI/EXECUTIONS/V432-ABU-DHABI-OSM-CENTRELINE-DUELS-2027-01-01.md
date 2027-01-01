@@ -76,7 +76,7 @@ Dimensions de véhicules utilisées par ce test synthétique : 4,5 m × 2,0 m. C
 - 52 tests de la suite principale, 15 tests de régression, puis `compileall` incluant V432 : tous réussis.
 - Fichiers : `V432/abu_dhabi_osm_centerline_v432.json` et `V432/test_abu_dhabi_osm_centerline_v432.py`.
 - Workflow : `.github/workflows/v396-full-calendar-track-geometry.yml` inclut V432 dans les déclencheurs, les tests et compileall.
-- HEAD vérifié : `6e22e14193eb70cf23dd8e23ef55c1111599f5b9`.
+- HEAD du code V432 testé par la CI : `6e22e14193eb70cf23dd8e23ef55c1111599f5b9`. Les commits suivants ne modifient que le rapport et les fichiers de suivi : `28b2976a7343fb4943ebe858881af4777979e9c5`, `6dc868d4fc66cf6adac671ad97f34a016a7d3c68`, `4254edfcd2513a0fa2d656b67438f2370a1a456d`.
 - PR #243 reste draft, non fusionnée. Aucun déploiement.
 
 ## Décision
