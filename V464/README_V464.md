@@ -14,12 +14,12 @@ V462/V261.
 5. V462 valide le résultat et V261 peut le publier dans la session live.
 
 ## Limite importante
-V464 est un point d'entrée callable, pas une télémétrie que V101 produit déjà.
-Le moteur V101 actuel ne fournit que des états de fin de tour et ne contient
-pas de positions intra-tour synchronisées. Il faut donc un producteur externe
-réel ou un simulateur intra-tour explicitement identifié avant que les scènes
-de dépassement/défense s'activent automatiquement. Les tests utilisent des
-données synthétiques et ne prouvent pas l'intégration à une course réelle.
+V373 fournit maintenant des segments longitudinaux synthétiques à pas de 0,5 s,
+avec un watermark temporel global ; V261 les collecte et les expose dans la
+session live au fur et à mesure. Ces données peuvent alimenter V158/V157, mais
+V261 ne les transmet pas encore à V464 pour résoudre des duels : il manque les
+fenêtres de dépassement approuvées par circuit. Les tests synthétiques valident
+le contrat et le raccordement du flux, pas une télémétrie latérale réelle.
 
 Aucun dépassement, défense ou accrochage n'est déduit des écarts au classement.
 
