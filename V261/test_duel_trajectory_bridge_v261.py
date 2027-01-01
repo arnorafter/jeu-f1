@@ -17,6 +17,16 @@ _v101_package_engine = types.ModuleType("V101.f1_event_driven_race_engine_v101")
 _v101_package_engine.RaceConfigV91 = type("RaceConfigV91", (), {})
 sys.modules.setdefault("V101.f1_event_driven_race_engine_v101", _v101_package_engine)
 
+# Weather setup is outside the motion bridge's test boundary.
+_weather = types.ModuleType("V298.live_race_weather_v298")
+_weather.observe_live_weather_v298 = lambda *args, **kwargs: {}
+_weather.prepare_live_weather_v298 = lambda *args, **kwargs: {}
+sys.modules.setdefault("V298.live_race_weather_v298", _weather)
+
+_rain = types.ModuleType("V315.live_rain_config_v315")
+_rain.prepare_live_rain_config_v315 = lambda *args, **kwargs: (None, {})
+sys.modules.setdefault("V315.live_rain_config_v315", _rain)
+
 _incident_engine = types.ModuleType("V373.incident_enabled_race_engine_v373")
 _incident_engine.simulate_incident_enabled_race_v373 = lambda *args, **kwargs: None
 sys.modules.setdefault("V373.incident_enabled_race_engine_v373", _incident_engine)
