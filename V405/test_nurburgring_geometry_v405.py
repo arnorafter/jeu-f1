@@ -1,0 +1,112 @@
+"""V405 — Nürburgring geometry and two-car duel reconnaissance.
+
+Uses only the pinned V393 centreline and its supplied left/right widths.
+Duel trajectories are synthetic probes; results are not race telemetry.
+"""
+import math
+import unittest
+
+from V394.track_geometry_loader_v394 import load_track_geometry_v394
+from V401.test_hockenheim_duel_geometry_v401 import IDS, make_source
+from V395.track_aware_overtake_v395 import run_track_aware_overtake_v395
+from V404.swept_rectangles_v404 import audit_swept_rectangles_v404
+
+
+def curvature_rows(points):
+    rows = []
+    n = len(points)
+    for i, p in enumerate(points):
+        a, b, c = points[(i-1) % n], p, points[(i+1) % n]
+        ab = math.hypot(b.x_m-a.x_m, b.y_m-a.y_m)
+        bc = math.hypot(c.x_m-b.x_m, c.y_m-b.y_m)
+        ac = math.hypot(c.x_m-a.x_m, c.y_m-a.y_m)
+        cross = ((b.x_m-a.x_m)*(c.y_m-b.y_m)
+                 - (b.y_m-a.y_m)*(c.x_m-b.x_m))
+        denom = ab * bc * ac
+        if denom > 1e-9:
+            k = 2.0 * cross / denom
+            rows.append((p.distance_m, k, 1.0/abs(k) if abs(k)>1e-9 else math.inf))
+    return rows
+
+
+class V405NurburgringTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.loaded = load_track_geometry_v394("Nürburgring", allow_unvalidated=True)
+        cls.curves = curvature_rows(cls.loaded.geometry.points)
+
+    def test_pinned_geometry_and_width_profile_are_finite(self):
+        g = self.loaded.geometry
+        self.assertGreater(len(g.points), 500)
+        self.assertEqual(len(self.loaded.width_left_m_by_point), len(g.points))
+        self.assertEqual(len(self.loaded.width_right_m_by_point), len(g.points))
+        for values in (self.loaded.width_left_m_by_point,
+                       self.loaded.width_right_m_by_point):
+            self.assertTrue(all(math.isfinite(v) and v > 0 for v in values))
+        print({
+            "V405_NURBURGRING_GEOMETRY": {
+                "points": len(g.points),
+                "length_m": round(g.circuit_length_m, 3),
+                "left_width_min_max_m": (round(min(self.loaded.width_left_m_by_point), 3),
+                                         round(max(self.loaded.width_left_m_by_point), 3)),
+                "right_width_min_max_m": (round(min(self.loaded.width_right_m_by_point), 3),
+                                          round(max(self.loaded.width_right_m_by_point), 3)),
+                "quality_status": self.loaded.quality_status,
+            }
+        })
+
+    def test_signed_curvature_covers_both_turn_directions(self):
+        signed = [k for _, k, _ in self.curves if abs(k) > 1e-5]
+        self.assertTrue(signed)
+        self.assertTrue(any(k > 0 for k in signed))
+        self.assertTrue(any(k < 0 for k in signed))
+        left = max(self.curves, key=lambda row: row[1])
+        right = min(self.curves, key=lambda row: row[1])
+        print({"V405_NURBURGRING_CURVATURE": {
+            "samples": len(self.curves),
+            "positive_peak_s_m": round(left[0], 2),
+            "positive_peak_radius_m": round(left[2], 2),
+            "negative_peak_s_m": round(right[0], 2),
+            "negative_peak_radius_m": round(right[2], 2),
+        }})
+
+    def test_duel_probes_at_real_left_and_right_curve_stations(self):
+        # The track stations come from measured signed curvature; vehicle
+        # motion remains synthetic and is explicitly not race telemetry.
+        left = max(self.curves, key=lambda row: row[1])[0]
+        right = min(self.curves, key=lambda row: row[1])[0]
+        results = []
+        for label, station in (("positive_curvature", left), ("negative_curvature", right)):
+            source = make_source(self.loaded.geometry.circuit_length_m, station)
+            result = run_track_aware_overtake_v395(
+                source, circuit_name="Nürburgring", scenario_id="inside_pass_clearance",
+                attacker_id="C00", defender_id="C01",
+                max_lateral_speed_mps_by_car={cid: 3.0 for cid in IDS},
+                max_lateral_accel_mps2_by_car={cid: 5.0 for cid in IDS},
+                vehicle_length_m_by_car={cid: 4.5 for cid in IDS},
+                vehicle_width_m_by_car={cid: 2.0 for cid in IDS},
+                envelope_radius_m=0.75, initial_attacker_deficit_m=8.0,
+                maximum_side_by_side_gap_m=4.1, required_exit_lead_m=4.0,
+                allow_unvalidated_geometry=True,
+            )
+            swept = audit_swept_rectangles_v404(
+                result.geometry_audit,
+                vehicle_length_m_by_car={cid: 4.5 for cid in IDS},
+                vehicle_width_m_by_car={cid: 2.0 for cid in IDS},
+                max_subdivisions=256,
+            )
+            results.append({
+                "station_m": round(station, 2),
+                "sampled_overlaps": result.geometry_audit.overlap_count,
+                "all_sampled_poses_within_track": all(
+                    f.attacker_within_track and f.defender_within_track
+                    for f in result.geometry_audit.frames),
+                "swept_clear_intervals": swept.certified_clear_interval_count,
+                "swept_unresolved_intervals": swept.unresolved_interval_count,
+            })
+        print({"V405_NURBURGRING_DUEL_PROBES_SYNTHETIC": results})
+        self.assertEqual(len(results), 2)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
