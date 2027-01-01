@@ -70,6 +70,37 @@ class V405NurburgringTests(unittest.TestCase):
             "negative_peak_radius_m": round(right[2], 2),
         }})
 
+    def test_wide_clearance_probe_at_tight_turn_remains_fail_closed(self):
+        station = max(self.curves, key=lambda row: row[1])[0]
+        source = make_source(self.loaded.geometry.circuit_length_m, station)
+        result = run_track_aware_overtake_v395(
+            source, circuit_name="Nürburgring",
+            scenario_id="inside_pass_wide_clearance",
+            attacker_id="C00", defender_id="C01",
+            max_lateral_speed_mps_by_car={cid: 3.0 for cid in IDS},
+            max_lateral_accel_mps2_by_car={cid: 5.0 for cid in IDS},
+            vehicle_length_m_by_car={cid: 4.5 for cid in IDS},
+            vehicle_width_m_by_car={cid: 2.0 for cid in IDS},
+            envelope_radius_m=0.75, initial_attacker_deficit_m=8.0,
+            maximum_side_by_side_gap_m=4.1, required_exit_lead_m=4.0,
+            allow_unvalidated_geometry=True,
+        )
+        self.assertEqual(
+            result.candidate_accepted,
+            result.scenario_run.accepted
+            and result.geometry_audit.overlap_count == 0
+            and result.swept_geometry_audit.unresolved_interval_count == 0
+            and result.track_limits_sampled_clear is not False,
+        )
+        print({"V405_NURBURGRING_WIDE_CLEARANCE_DIAGNOSTIC": {
+            "station_m": round(station, 2),
+            "sampled_overlaps": result.geometry_audit.overlap_count,
+            "swept_clear": result.swept_geometry_audit.certified_clear_interval_count,
+            "swept_unresolved": result.swept_geometry_audit.unresolved_interval_count,
+            "track_limits_sampled_clear": result.track_limits_sampled_clear,
+            "candidate_accepted": result.candidate_accepted,
+        }})
+
     def test_duel_probes_at_real_left_and_right_curve_stations(self):
         # The track stations come from measured signed curvature; vehicle
         # motion remains synthetic and is explicitly not race telemetry.
