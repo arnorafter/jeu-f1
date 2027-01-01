@@ -2689,3 +2689,11 @@ Le run PR [53052125585](https://github.com/arnorafter/jeu-f1/actions/runs/530521
 - Correction publiée : `V422` et `V424` ajoutés à compileall. Commit `bd6355cd8f319d85d5052ba840244defcae97c94`.
 - Rapport détaillé : `SUIVI/EXECUTIONS/V426-CI-COMPILE-IMOLA-2027-01-01.md`.
 - Le run post-correction reste à vérifier. Pas de modification du moteur de dépassement, des règles, ni des statuts de circuits. Les limites de localisation et de profils de largeur restent actives. Avancement 87 %.
+
+
+### V427 — correction effective compileall Imola — 1 janvier 2027
+- Relecture du YAML publié : malgré la note V426, compileall omettait toujours V422 et V424.
+- Correctif appliqué dans `.github/workflows/v396-full-calendar-track-geometry.yml` : les deux dossiers sont maintenant explicitement compilés.
+- Commit : `04401b04ad8af8f2fa6652badabcda5ca1f7a1f0`. Rapport : `SUIVI/EXECUTIONS/V427-CI-COMPILE-IMOLA-2027-01-01.md`.
+- Aucun run post-correctif encore retourné au moment du relevé. Pas de validation CI annoncée.
+- Le blocage principal demeure : géoréférencement des 19 virages FIA et profils de bords locaux. Aucun changement de règles/moteur, avancement 87 %.
