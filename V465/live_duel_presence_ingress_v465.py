@@ -22,6 +22,7 @@ from V158.f1_runtime_progress_recorder_v158 import (
 
 WINDOWS_PATH = Path(__file__).resolve().parents[1] / "V92" / "V92_pass_windows_18.csv"
 SCAN_INTERVAL_S = 0.5
+CIRCUIT_ALIASES = {"Australia": "Australie", "Brazil": "Brésil"}
 
 
 @dataclass
@@ -34,6 +35,7 @@ class LiveDuelPresenceIngressV465:
     provenance: str = "SIMULATION_GENERATED"
     windows_path: Path = WINDOWS_PATH
     windows: tuple[PassWindowV92, ...] = field(init=False)
+    window_circuit: str = field(init=False)
     recorder: RaceProgressRecorderV158 = field(init=False)
     _published: set[tuple[int, str, str, str]] = field(default_factory=set, init=False)
     _last_scan_timestamp_s: float = field(default=-1.0, init=False)
@@ -44,7 +46,8 @@ class LiveDuelPresenceIngressV465:
         if len(self.car_ids) != 18 or len(set(self.car_ids)) != 18:
             raise ValueError("V465 requires exactly 18 unique car IDs")
         self.windows = tuple(load_windows_v92(self.windows_path))
-        eligible = tuple(w for w in self.windows if w.circuit == self.circuit and w.race_eligible)
+        self.window_circuit = CIRCUIT_ALIASES.get(self.circuit, self.circuit)
+        eligible = tuple(w for w in self.windows if w.circuit == self.window_circuit and w.race_eligible)
         if len(eligible) != 1:
             raise ValueError(f"V465 requires exactly one existing eligible duel window for {self.circuit}")
         if not eligible[0].calibration_status.strip():
@@ -56,7 +59,7 @@ class LiveDuelPresenceIngressV465:
 
     @property
     def window(self) -> PassWindowV92:
-        return next(w for w in self.windows if w.circuit == self.circuit and w.race_eligible)
+        return next(w for w in self.windows if w.circuit == self.window_circuit and w.race_eligible)
 
     def record_snapshot(self, snapshot: RuntimeSnapshotV158) -> None:
         """Record one globally timestamped runtime frame without synthesizing motion."""
@@ -108,11 +111,11 @@ class LiveDuelPresenceIngressV465:
             if len(lap_samples) < 2:
                 continue
             local = detect_window_crossings_v92(
-                self.circuit, lap_samples, self.windows, race_laps=1,
+                self.window_circuit, lap_samples, self.windows, race_laps=1,
             )
             crossings.extend(
                 WindowCrossingV92(
-                    actual_lap, item.circuit, item.window_id,
+                    actual_lap, self.circuit, item.window_id,
                     item.attacker_car_id, item.defender_car_id,
                     item.observed_gap_s, item.crossing_source,
                 )
