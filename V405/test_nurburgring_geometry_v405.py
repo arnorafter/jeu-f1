@@ -10,6 +10,7 @@ from V394.track_geometry_loader_v394 import load_track_geometry_v394
 from V401.test_hockenheim_duel_geometry_v401 import IDS, make_source
 from V395.track_aware_overtake_v395 import run_track_aware_overtake_v395
 from V404.swept_rectangles_v404 import audit_swept_rectangles_v404
+from V413.continuous_duel_acceptance_v413 import audit_continuous_duel_acceptance_v413
 
 
 def curvature_rows(points):
@@ -92,6 +93,16 @@ class V405NurburgringTests(unittest.TestCase):
             and result.swept_geometry_audit.unresolved_interval_count == 0
             and result.track_limits_sampled_clear is not False,
         )
+        acceptance = audit_continuous_duel_acceptance_v413(
+            result.geometry_audit,
+            vehicle_length_m_by_car={cid: 4.5 for cid in IDS},
+            vehicle_width_m_by_car={cid: 2.0 for cid in IDS},
+            sampled_candidate_accepted=result.candidate_accepted,
+            max_subdivisions=4096,
+        )
+        self.assertTrue(acceptance.sampled_contact_free)
+        self.assertTrue(acceptance.swept_fully_certified_clear)
+        self.assertFalse(acceptance.accepted)
         print({"V405_NURBURGRING_WIDE_CLEARANCE_DIAGNOSTIC": {
             "station_m": round(station, 2),
             "sampled_overlaps": result.geometry_audit.overlap_count,
@@ -104,6 +115,7 @@ class V405NurburgringTests(unittest.TestCase):
             "exit_lead_ok": result.scenario_run.audit.longitudinal.exit_lead_ok,
             "envelope_clear": result.scenario_run.audit.envelope_clear,
             "candidate_accepted": result.candidate_accepted,
+            "v413_gate_accepted": acceptance.accepted,
         }})
 
     def test_duel_probes_at_real_left_and_right_curve_stations(self):
