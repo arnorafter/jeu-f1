@@ -2874,3 +2874,16 @@ Le run PR [53052125585](https://github.com/arnorafter/jeu-f1/actions/runs/530521
 - Aucune règle sportive, aucun coefficient, aucune dimension véhicule ou largeur de piste modifiés. Aucun merge dans `main`, aucun déploiement, aucune dépense/facturation.
 - Pourcentage global maintenu à 87 % ; la livraison V465 clôt ce bloc, pas l'ensemble du jeu.
 - Rapport : `SUIVI/EXECUTIONS/V465-DETECTION-DUELS-18-CIRCUITS-2027-01-01.md`.
+
+
+### V466 — raccordement protégé de la télémétrie latérale (1 janvier 2027)
+
+- V466 relie les snapshots latéraux explicites de V261 au chemin géométrique V464 → V155 → V462, sans créer de nouveau calcul de réussite.
+- Garde-fous : 18 voitures exactes, IDs connus, offset latéral signé et fini pour chaque voiture, timestamp valide. Toute donnée absente bloque le transfert.
+- V261 tente désormais le transfert automatiquement lorsqu'un ingress V464 est configuré. Le résultat et la raison de non-transfert sont exposés dans `duel_geometry_handoff`.
+- Limite constatée : le producteur natif V373 fournit encore des segments longitudinaux sans `lateral_offset_m`. Le pont est prêt, mais le flux natif n'active pas encore la résolution latérale. Aucun côté intérieur/extérieur n'est inventé.
+- Aucun coefficient, barème, calculateur V155/V462, règle sportive, dimension ou largeur de piste modifié.
+- V466 CI run 53212917441 a échoué à la collecte en raison des chemins d'import historiques absents du workflow. PYTHONPATH corrigé dans le workflow ; run correctif 53212957540 à confirmer.
+- V86 run 53212909392, V373 run 53212909377 et V460 run 53212909345 déclenchés sur le raccordement V261 ; résultats à confirmer.
+- Avancement global conservé à 87 % ; le raccordement conditionnel ne clôt pas encore la géométrie latérale. Aucun merge dans main, aucun déploiement.
+- Rapport : `SUIVI/EXECUTIONS/V466-RACCORDEMENT-TELEMETRIE-LATERALE-2027-01-01.md`.
