@@ -1,0 +1,22 @@
+name: V465 Live Duel Presence — 18 Circuits
+on:
+  push:
+    branches: [feature/v453-live-session-wheel-audit-contract]
+    paths: ["V465/**", "V92/**", "V157/**", "V158/**", ".github/workflows/v465-live-duel-presence.yml"]
+  pull_request:
+    paths: ["V465/**", "V92/**", "V157/**", "V158/**", ".github/workflows/v465-live-duel-presence.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  live-duel-presence:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run 18-circuit duel presence tests
+        env:
+          PYTHONPATH: V92:V157:V158:V465
+        run: python -m pytest -q V465/test_live_duel_presence_ingress_v465.py
