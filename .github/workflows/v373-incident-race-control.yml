@@ -55,10 +55,10 @@ jobs:
         run: python -m unittest V454.test_track_geometry_source_adapter_v454 -v
       - name: Run V455 source-gated vehicle dimension intake tests
         run: python -m unittest V455.test_vehicle_dimension_evidence_contract_v455 -v
-      - name: Run V458 timestamped physical duel audit feed tests
-        run: python -m pytest -q V458/test_live_duel_audit_feed_v458.py
       - name: Install integrated test dependencies
         run: python -m pip install pytest numpy scipy pandas fastf1
+      - name: Run V458 timestamped physical duel audit feed tests
+        run: python -m pytest -q V458/test_live_duel_audit_feed_v458.py
       - name: Compile incident policy and incident-enabled physical engine
         run: python -m compileall -q V373 V261 V458
       - name: Run deterministic V373 incident, race-control and penalty tests
