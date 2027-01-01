@@ -42,6 +42,7 @@ button,input,select{font:inherit;color:inherit}button,.file{border:1px solid var
     <div class="metric"><small>Pénalités en cours</small><strong id="raceControlPenaltyCount">0</strong></div>
    </div>
    <p class="hint" id="raceControlReason">Aucune neutralisation active.</p>
+   <div class="metric" style="margin:10px 0"><small>Contrôle des limites de piste — 4 roues</small><strong id="wheelAuditStatus" style="font-size:14px">Non instrumenté</strong><p class="hint" id="wheelAuditReason">La télémétrie latérale intra-tour n’est pas encore fournie par le moteur live.</p></div>
    <div class="race-control-columns">
     <div><strong>Incidents enregistrés</strong><div class="race-control-list" id="incidentHistory"><div class="quiet">Aucun incident.</div></div></div>
     <div><strong>Pénalités et avertissements en cours</strong><div class="race-control-list" id="penaltyRows"><div class="quiet">Aucune pénalité.</div></div><strong style="display:block;margin-top:12px">Historique des sanctions</strong><div class="race-control-list" id="penaltyHistory"><div class="quiet">Aucune sanction enregistrée.</div></div></div>
@@ -165,6 +166,11 @@ async function refresh(){
   const tyreTemp=p.player_physics?.tyre_temperature_after_c;$("tyreTemp").textContent=tyreTemp==null?"—":Number(tyreTemp).toFixed(1)+" °C";
   $("rows").innerHTML=rows.length?rows.map(r=>'<tr class="'+(r.car_id===p.player?.car_id?'me':'')+'"><td class="pos">'+safe(r.position)+'</td><td><strong>'+safe(r.driver)+'</strong></td><td>'+safe(r.team)+'</td><td class="gap">'+(r.position===1?'Leader':'+'+Number(r.gap_to_leader_s).toFixed(3)+' s')+'</td><td>'+Number(r.last_lap_s).toFixed(3)+' s</td><td>'+safe(r.compound)+'</td><td>'+Number(r.rubber_remaining_percent).toFixed(1)+' %</td><td class="status-'+safe(String(r.status||'running').toLowerCase())+'">'+safe(r.status||'RUNNING')+'</td></tr>').join(""):'<tr><td colspan="8" class="quiet">La première boucle démarre…</td></tr>';
   $("updated").textContent=p.waiting_for_player?"Fenêtre de commande ouverte":"Actualisation automatique";$("resumeRace").disabled=!p.waiting_for_player||s.status!=="running";
+  const wheelAudit=p.wheel_track_audit||{};
+  const wheelStatus=String(wheelAudit.status||"NOT_CONFIGURED");
+  const wheelLabels={NOT_ASSESSABLE_NO_SPATIAL_TELEMETRY:"NON CONTRÔLABLE — télémétrie absente",NOT_CONFIGURED:"NON CONFIGURÉ"};
+  $("wheelAuditStatus").textContent=wheelLabels[wheelStatus]||wheelStatus;
+  $("wheelAuditReason").textContent=wheelAudit.reason||"Aucun verdict géométrique disponible.";
   const rc=p.race_control||{};
   const flag=String(rc.flag||"GREEN").toUpperCase();
   const flagLabels={GREEN:"VERT",LOCAL_YELLOW:"JAUNE LOCAL",DOUBLE_YELLOW:"DOUBLE JAUNE",SAFETY_CAR:"SAFETY CAR",RED:"DRAPEAU ROUGE"};
