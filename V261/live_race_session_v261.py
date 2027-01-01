@@ -877,12 +877,12 @@ def start_live_race_v261(payload: Mapping[str, Any], gp: str, player_driver: str
                         "duel_resolution_published": False,
                     }
                 presence_ingress = getattr(session, "duel_presence_ingress", None)
-            if presence_ingress is not None:
-                presence = presence_ingress.record_rows_and_detect(
-                    timestamp_s, car_rows, race_laps=session.race_laps,
-                )
-                with session.lock:
-                    session.snapshot["duel_presence"] = presence
+                if presence_ingress is not None:
+                    presence = presence_ingress.record_rows_and_detect(
+                        timestamp_s, car_rows, race_laps=session.race_laps,
+                    )
+                    with session.lock:
+                        session.snapshot["duel_presence"] = presence
 
             result = simulate_event_driven_race_v101(
                 race_cars, race_config,
