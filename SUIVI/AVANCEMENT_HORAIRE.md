@@ -6817,3 +6817,14 @@ Brancher le contrat V446 dans les scénarios de duel à deux voitures et faire c
 - V395 reçoit un test d'intégration dédié qui fait passer chacun des trois couloirs verrouillés (Abu Dhabi, Imola, Zandvoort) dans le pipeline de duel à deux voitures V385 → V393 → V404, via le point d'entrée V446.
 - Commit : [5261c56](https://github.com/arnorafter/jeu-f1/commit/5261c560d5c976452d416c44efb9826cb5a5f446).
 - Les workflows V393, V396, V385, V401 et V413 sont relancés mais encore en file d'attente au dernier contrôle ; les tests de ce complément ne sont donc pas encore déclarés réussis.
+
+
+### Relevé complémentaire V449 — 1er janvier 2027, 20h57
+
+- Analyse des échecs CI sur `25a4229` : V395 confondait absence de contact entre voitures et validation des limites de piste.
+- Correction additive : `contact_free` ne mesure désormais que les contacts/chevauchements voiture-à-voiture et les intervalles continus non résolus. L'acceptation du dépassement conserve un gate séparé et strict sur le comptage des roues.
+- V393 conserve la marge de carrosserie à titre de diagnostic ; le nombre de roues hors piste reste inconnu si empattement et voie ne sont pas fournis. Aucune dimension physique n'a été inventée.
+- Commits : `52cfeda`, `24fd20a`, `21ba721`, `e5cd3b9`, `e073d7a`, `987c473`.
+- Rapport détaillé : `SUIVI/EXECUTIONS/V449-SEPARATION-CONTACT-ROUES-ET-ACCEPTATION-DUEL-2027-01-01.md`.
+- CI des commits récents encore en file d'attente au dernier contrôle ; aucune validation verte revendiquée.
+- Avancement global maintenu à 87 %, delta 0 point. Le prochain verrou est l'intégration de dimensions de roues validées pour les 18 voitures, puis la preuve de franchissement entre échantillons.
