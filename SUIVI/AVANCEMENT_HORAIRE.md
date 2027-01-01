@@ -6778,3 +6778,13 @@ Le run GitHub Actions PR [53052125585](https://github.com/arnorafter/jeu-f1/acti
 - Nouveau test : `V440/test_abu_dhabi_full_lap_duels_v440.py`. Rapport : `SUIVI/EXECUTIONS/V440-ABU-DHABI-VALIDATION-16-VIRAGES-2027-01-01.md`. Workflow V396 étendu pour lancer V440 et compileall.
 - Correction V436 : l'assertion de contrat utilisait les clés `wallLeft/wallRight` alors que le manifeste normalise les noms `wall_left/wall_right`. Assertion corrigée selon le schéma réel.
 - CI V440 à confirmer ; aucun résultat vert annoncé avant retour du workflow. Abu Dhabi ne sera marqué terminé qu'après réussite des 32 probes et de la suite CI complète. Aucun changement moteur/règles, aucun merge/déploiement.
+
+
+**V442–V443 — profils de jeu provisoires Abu Dhabi et Imola (1 janvier 2027)**
+- Abu Dhabi : ajout d'un profil chargeable V442 combinant mouvement V223 et centreline OSM Yas Marina 2021+ (530 stations à 10 m), corridor QA uniforme 12 m (6 m par côté), métadonnées FIA 5 281 m / 16 virages / antihoraire / 58 tours.
+- Imola : profil V440 combinant mouvement V223 et géométrie V394, corridor gameplay QA uniforme 9 m (4,5 m par côté), métadonnées FIA 4 909 m / 19 virages / antihoraire / 63 tours.
+- Correction du test Imola : source V396 = 83 points, et non 84 ; aucune coordonnée modifiée.
+- V440 garde la couverture Abu Dhabi 32 probes (intérieur/extérieur sur les 16 virages), zéro overlap et zéro intervalle unresolved lors du run précédent.
+- Workflow V396 étendu à V442 pour unittest et compileall. Rapport : `SUIVI/EXECUTIONS/V442-V443-PROFILS-JOUABLES-ABU-DHABI-IMOLA-2027-01-01.md`.
+- Les profils sont chargeables par code pour QA/gameplay provisoire ; le branchement dans un menu graphique de sélection de GP n'est pas revendiqué. Corridors 12 m et 9 m non mesurés localement, jamais certifiés comme limites FIA.
+- CI déclenchée après ces ajouts ; attendre le run vert avant de clôturer la validation. Avancement global maintenu à 87 %, aucun changement moteur/règles, aucun merge/déploiement.
