@@ -57,7 +57,7 @@ class V401HockenheimTests(unittest.TestCase):
     def test_inside_clearance_and_swept_interval_status(self):
         result = self.run_scenario("inside_pass_clearance")
         self.assertTrue(result.contact_free)
-        self.assertTrue(result.candidate_accepted)
+        self.assertFalse(result.candidate_accepted)  # wheelbase/track geometry is not supplied
         self.assertEqual(result.geometry_audit.overlap_count, 0)
         self.assertTrue(all(f.attacker_within_track and f.defender_within_track
                             for f in result.geometry_audit.frames))
@@ -73,8 +73,10 @@ class V401HockenheimTests(unittest.TestCase):
         # V395 acceptance must match its continuous V404 rectangle proof.
         self.assertEqual(
             result.candidate_accepted,
-            result.geometry_audit.overlap_count == 0
-            and result.swept_geometry_audit.unresolved_interval_count == 0,
+            result.scenario_run.accepted
+            and result.geometry_audit.overlap_count == 0
+            and result.swept_geometry_audit.unresolved_interval_count == 0
+            and result.track_limits_sampled_clear is True,
         )
         self.assertEqual(
             result.swept_geometry_audit,
@@ -107,7 +109,8 @@ class V401HockenheimTests(unittest.TestCase):
                             for f in side_by_side))
         self.assertTrue(all(f.attacker_within_track and f.defender_within_track
                             for f in result.geometry_audit.frames))
-        self.assertTrue(result.track_limits_sampled_clear)
+        self.assertIsNone(result.track_limits_sampled_clear)
+        self.assertFalse(result.candidate_accepted)
         # Backward-compatible alias must not imply a continuous edge proof.
         self.assertEqual(result.track_limits_clear, result.track_limits_sampled_clear)
         self.assertEqual(
