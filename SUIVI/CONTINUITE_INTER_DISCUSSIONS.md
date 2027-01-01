@@ -2667,3 +2667,11 @@ Le run PR [53052125585](https://github.com/arnorafter/jeu-f1/actions/runs/530521
 - Correction appliquée aux métadonnées V420, à l'audit V422 et aux tests V406/V422. Aucune correspondance individuelle entre les 21 fiches 2021 et les 19 virages FIA n'est inventée.
 - La polyline V361 reste uniquement validée sur sa longueur globale ; les abscisses des 19 virages FIA et les profils de bords gauche/droite ne sont toujours pas localisés. Aucun espace latéral ni dépassement n'est certifié.
 - Aucun changement moteur ou règle sportive. Avancement global maintenu à 87 %, PR #243 draft, aucun merge/déploiement.
+
+
+**V424 — repères officiels de la carte FIA Imola 2025 (1 janvier 2027)**
+- Extraction des repères FIA de la carte 2025 : 19 virages, longueur 4 909 m, S1 à 115 m avant T7, S2 à 190 m avant T14, speed trap à 120 m avant T17, détection DRS à 385 m avant T17 et activation DRS à 40 m après T19 ; ligne départ/arrivée entre T19 et T1.
+- Ajout de `V424/imola_fia_2025_reference_anchors_v424.json` et de tests qui verrouillent les valeurs officielles.
+- Les abscisses absolues des virages restent nulles : la carte n'est pas géoréférencée sur la polyline V361. Aucun offset n'est converti arbitrairement en station de piste. Pas de profil local gauche/droite, donc aucune certification de marge latérale.
+- Aucun changement moteur ou règle sportive. Avancement global 87 %, PR #243 draft, aucun merge/déploiement.
+- Source FIA : https://www.fia.com/system/files/decision-document/2025_imola_event_-_circuit_map_-_imola_2025_0.pdf#page=2.
