@@ -6569,3 +6569,13 @@ Le run GitHub Actions PR [53052125585](https://github.com/arnorafter/jeu-f1/acti
 - V415 CI [run 53129899793](https://github.com/arnorafter/jeu-f1/actions/runs/53129899793) : success. V403 régression [run 53129899804](https://github.com/arnorafter/jeu-f1/actions/runs/53129899804) : success, tests V403/V405/V415, V404/V402/V401/V393/V394/V395 et compilation.
 - Rapport complété : EXECUTIONS/V415-DUELS-3-CIRCUITS-2027-01-01.md. Aucun profil de largeur locale ni validation de limites de piste ; aucun circuit promu production.
 - Avancement global maintenu à 87 %, delta global +0 point : validation de recherche plus étendue, pas de clôture de la latéralité générale.
+
+
+## Relevé append-only — V418 — 1 janvier 2027 — audit des profils de largeur externes
+
+- Source TUMFTM `racetrack-database` repérée : profils `w_tr_right_m` / `w_tr_left_m` extraits d'images satellite ; Yas Marina (1110 points) et Zandvoort (864 points) présents. Le dépôt classe Zandvoort comme tracé DTM. Le README avertit que la qualité varie fortement selon les lieux.
+- Premier recalage exploratoire contre V406 (300 points uniformément rééchantillonnés, meilleur décalage circulaire/sens/rotation/translation/échelle) : Yas Marina RMS 24,08 m, échelle 0,96996 ; Zandvoort RMS 11,99 m, échelle 0,99424. Résidus trop élevés pour transférer les largeurs ; ce n'est pas un ICP complet ni une preuve de différence de configuration.
+- Imola : les documents FIA WEC/ELMS ne donnent qu'une largeur globale de 9 m, pas un profil local gauche/droite. Cette valeur ne sera pas extrapolée en largeur constante.
+- Aucun profil importé, aucune marge de bord calculée, aucune modification V393 ; les marges restent inconnues. Note : `V418/AUDIT_PROFILS_LARGEUR_EXTERNES_V418.md` et manifeste JSON associé.
+- Licence : dépôt TUM LGPL-3.0 ; centrelines dérivées d'OSM. Examiner attribution ODbL et obligations avant redistribution de dérivés.
+- Aucun circuit promu production, PR #243 toujours draft, aucun merge/déploiement. Avancement global maintenu à 87 %, delta fonctionnel +0 point.
