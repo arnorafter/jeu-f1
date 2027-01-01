@@ -989,7 +989,7 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
             self.assertEqual(result["resolution"]["duels_resolved"], 1)
             self.assertEqual(result["resolution"]["signals_validated"], 1)
             self.assertEqual(result["resolution"]["publish_result"]["accepted"], 1)
-            self.assertEqual(session.pending_flash_events[0]["kind"], "OVERTAKE")
+            self.assertEqual(session.pending_flash_events[0]["kind"], "OVERTAKE_CONFIRMED")
         finally:
             live_session._SESSIONS.pop(sid, None)
 
