@@ -2852,3 +2852,11 @@ Le run PR [53052125585](https://github.com/arnorafter/jeu-f1/actions/runs/530521
 - V465 run 53210930639 : **success**, 8 tests passés.
 - Les workflows V373 live integration (53210995816) et V86 full regression (53210995864) restent à confirmer. Les anciens échecs sont conservés dans l'historique, pas effacés.
 - Ne pas augmenter le pourcentage global avant le retour de V373 et V86.
+
+
+### Complément V373 — course live réelle à 18 voitures validée
+
+- V373 run 53210995816 : **success**. Les étapes V454, V455, V458, V373 incidents/race-control/pénalités, test de course live réelle à 18 voitures et tests HTTP/API sont toutes réussies.
+- V460 run 53210995846 : **success**, 28 tests + 2 sous-tests.
+- V465 run 53210930639 : **success**, 8 tests.
+- La seule validation globale restante est V86 run 53210995864, encore en cours. Les anciens échecs du commit avant optimisation restent conservés ; les nouveaux runs verts remplacent seulement leur statut de validation, pas leur historique.
