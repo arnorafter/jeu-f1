@@ -35,6 +35,17 @@ class ZandvoortProvisionalCorridorV444:
     source_length_difference_m: float = 0.0
     production_track_limits_certified: bool = False
 
+    @property
+    def gameplay_corridor_locked(self) -> bool:
+        return self.quality_status.startswith("gameplay_locked_")
+
+    @property
+    def gameplay_usable(self) -> bool:
+        return bool(self.geometry.points) and all(
+            p.width_left_m is not None and p.width_right_m is not None
+            for p in self.geometry.points
+        )
+
 
 def load_zandvoort_provisional_corridor_v444() -> ZandvoortProvisionalCorridorV444:
     """Attach the historical 10 m reference as a visibly provisional QA corridor."""
