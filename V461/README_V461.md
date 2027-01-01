@@ -1,23 +1,20 @@
-# V461 — première séquence animée de dépassement
+# V461 — animation des événements de course live
 
-## Livré
+## Interface livrée
 
-La page de Grand Prix en direct affiche une séquence animée lorsqu'un événement `OVERTAKE_CONFIRMED` est émis par la session V261.
+La page V261 contient une zone de rediffusion animée réutilisant le même cadrage pour les événements :
+- dépassement confirmé : approche, attaque et passage ;
+- incident de course : mise en scène visuelle de l'incident signalé par V373 ;
+- défense réussie : état visuel prévu pour un événement de duel explicite `DUEL_DEFENDED`.
 
-- Cadrage et ordre d'animation constants : approche, attaque, passage, résultat.
-- Couleurs d'écurie appliquées aux deux voitures à partir de leur équipe présente dans le classement.
-- Noms des pilotes et tour affichés.
-- L'animation ne se déclenche qu'à partir d'un événement de dépassement confirmé ; elle ne fabrique pas un résultat de course.
+Les pilotes et équipes sont recherchés dans le classement courant ; les animations ne changent jamais le classement, les temps ou les décisions sportives.
 
-## Limites actuelles
+## Limite importante
 
-- Il s'agit d'une première animation 2D stylisée dans l'interface, pas encore d'une vidéo 3D photoréaliste ni d'une animation continue sur le circuit.
-- Le moteur live ne publie pas encore les tentatives repoussées / défenses réussies comme événements distincts. Elles ne sont donc pas inventées par l'interface.
-- Les accrochages restent pilotés par les événements d'incident réellement émis par le moteur ; ils n'ont pas encore leur propre séquence cinématique.
-- Les livrées sont représentées pour l'instant par la couleur principale de l'écurie, pas par les textures officielles complètes.
+Le moteur V261/V101 n'émet actuellement pas encore d'événement `DUEL_DEFENDED` : la fonction d'affichage est prête, mais elle ne sera déclenchée qu'après raccordement d'une vraie issue de duel. Les données V458/V459 disponibles certifient l'audit de roues et la géométrie échantillonnée, pas le succès ou l'échec d'une attaque. Elles ne doivent pas être détournées pour inventer une défense ou un dépassement raté.
 
-## Suite technique
+Les incidents V373 peuvent déclencher leur animation à partir des événements existants, mais la scène reste une représentation 2D stylisée et non une reconstruction physique image par image.
 
-1. Émettre des événements de duel (attaque engagée, défense réussie, dépassement réussi, contact) depuis le moteur de course.
-2. Relier les événements à la même séquence de caméra et à des animations spécifiques de résultat.
-3. Remplacer les silhouettes stylisées par des modèles de voitures et livrées détaillés, tout en conservant la chronologie déterministe.
+## Tests
+
+`python -m pytest -q V461/test_live_overtake_replay_v461.py V461/test_live_duel_replay_states_v461.py`
