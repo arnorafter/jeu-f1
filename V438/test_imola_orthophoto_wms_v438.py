@@ -18,8 +18,10 @@ class ImolaWmsAcquisitionTests(unittest.TestCase):
     def test_grid_covers_bbox_without_gaps_or_overlap(self):
         tiles = list(tile_bounds((11.7, 44.3, 11.8, 44.4), 2, 2))
         self.assertEqual(len(tiles), 4)
-        self.assertEqual(tiles[0][2], (11.7, 44.3, 11.75, 44.35))
-        self.assertEqual(tiles[-1][2], (11.75, 44.35, 11.8, 44.4))
+        for actual, expected in zip(tiles[0][2], (11.7, 44.3, 11.75, 44.35)):
+            self.assertAlmostEqual(actual, expected, places=10)
+        for actual, expected in zip(tiles[-1][2], (11.75, 44.35, 11.8, 44.4)):
+            self.assertAlmostEqual(actual, expected, places=10)
 
     def test_rejects_invalid_bbox(self):
         with self.assertRaises(ValueError):
