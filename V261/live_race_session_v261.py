@@ -222,16 +222,9 @@ def _build_live_state(session: _Session, lap: int, standings, ledger, pits, conf
                 {"driver": event.driver, "team": event.team,
                  "compound_fitted": event.compound_fitted},
             ))
-    old = {row.car_id: row for row in session.previous_standings}
-    for row in rows:
-        prior = old.get(row.car_id)
-        if prior is not None and row.car_id not in pit_ids and prior.completed_laps == row.completed_laps and row.position < prior.position:
-            signals.append(RaceSignalV258(
-                f"position-gain-{row.car_id}-lap-{lap-1}", lap-1,
-                "OVERTAKE_CONFIRMED", f"{row.driver} gagne une position en piste.",
-                75, False, {"driver": row.driver, "from_position": prior.position,
-                            "to_position": row.position, "lap": lap-1},
-            ))
+    # A position change alone is not proof of an on-track pass: it can result
+    # from lapping, retirements, penalties or timing classification. Confirmed
+    # duel signals must arrive from the explicit V155/V462 geometric pipeline.
     flash = select_next_flash_v258(signals, max(1, lap-1), session.shown_event_ids)
     if flash is not None:
         session.shown_event_ids.add(flash.event_id)
