@@ -1,4 +1,5 @@
 name: V446 Three Circuit Continuous Duels
+# Re-run after the V446 full-window classification regression fix.
 on:
   push:
     branches: [feature/v446-three-circuit-continuous-duels]
