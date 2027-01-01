@@ -29,9 +29,9 @@ class V394Tests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "provisional Imola"):
             load_track_geometry_v394("Imola")
 
-    def test_imola_loads_with_explicit_provisional_gameplay_corridor(self):
+    def test_imola_loads_with_locked_gameplay_corridor(self):
         loaded = load_track_geometry_v394("Imola", allow_unvalidated=True)
-        self.assertEqual(loaded.quality_status, "provisional_9m_uniform_corridor")
+        self.assertEqual(loaded.quality_status, "gameplay_locked_9m_uniform_corridor")
         # V396's pinned Imola candidate has 83 unique centreline stations.
         self.assertEqual(len(loaded.geometry.points), 83)
         self.assertEqual(loaded.width_right_m_by_point, (4.5,) * 83)
@@ -108,7 +108,7 @@ class V394Tests(unittest.TestCase):
         self.assertEqual(statuses["Monza"], "accepted_for_pilot")
         self.assertEqual(statuses["Hockenheim"], "candidate_duel_geometry_passed_pending_runtime_validation")
         self.assertEqual(statuses["Abu Dhabi"], "rejected_geometry_mismatch")
-        self.assertEqual(statuses["Imola"], "provisional_9m_uniform_corridor")
+        self.assertEqual(statuses["Imola"], "gameplay_locked_9m_uniform_corridor")
 
 
 if __name__ == "__main__":
