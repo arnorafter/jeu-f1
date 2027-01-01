@@ -71,6 +71,16 @@ class V401HockenheimTests(unittest.TestCase):
             "defender_within_track": [frame.defender_within_track for frame in result.geometry_audit.frames],
             "min_attacker_edge_margin_m": min(frame.attacker_track_edge_margin_m for frame in result.geometry_audit.frames),
             "min_defender_edge_margin_m": min(frame.defender_track_edge_margin_m for frame in result.geometry_audit.frames),
+            "frames": [{
+                "time_s": frame.timestamp_s,
+                "separation_margin_m": frame.separation_margin_m,
+                "longitudinal_overlap": frame.longitudinal_overlap,
+                "lateral_overlap": frame.lateral_overlap,
+                "rectangles_overlap": frame.rectangles_overlap,
+                "turn_direction": frame.turn_direction,
+                "inside_car_id": frame.inside_car_id,
+                "outside_car_id": frame.outside_car_id,
+            } for frame in result.geometry_audit.frames],
         })
 
 
