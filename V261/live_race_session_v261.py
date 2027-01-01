@@ -1066,14 +1066,20 @@ def publish_duel_opportunities_v261(session_id: str, crossings) -> dict[str, Any
                 "source": "V92_V465_LIVE_DUEL_PRESENCE",
                 "success_decided": False,
             }
-            session.pending_flash_events.append({
+            flash = {
                 "event_id": event_id,
                 "lap": crossing.lap,
                 "kind": "OVERTAKE_OPPORTUNITY",
                 "message": f"Duel détecté — {attacker} attaque {defender}.",
                 "requires_decision": False,
                 "facts": facts,
-            })
+            }
+            session.pending_flash_events.append(flash)
+            # Surface the first duel banner immediately without releasing the
+            # player's lap-control wait; later events remain queued in order.
+            if session.snapshot.get("next_flash") is None:
+                session.snapshot["next_flash"] = dict(flash)
+                session.shown_event_ids.add(event_id)
             session.duel_presence_history.append(dict(facts, lap=crossing.lap))
             existing.add(event_id)
             added += 1
