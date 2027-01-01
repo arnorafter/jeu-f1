@@ -54,8 +54,11 @@ class RaceProgressRecorderV158:
         if snapshot.timestamp_s <= self._last_timestamp:
             raise ValueError("V158 snapshot timestamps must increase globally")
         rows = snapshot.cars
-        if len(rows) != 18 or {row.car_id for row in rows} != set(self.car_ids):
-            raise ValueError("Every V158 snapshot must contain exactly the 18 known cars")
+        row_ids = [row.car_id for row in rows]
+        if not rows or len(rows) > 18 or len(set(row_ids)) != len(row_ids):
+            raise ValueError("V158 snapshot must contain 1–18 unique active cars")
+        if not set(row_ids).issubset(set(self.car_ids)):
+            raise ValueError("V158 snapshot contains an unknown car")
         staged: list[CarProgressTickV157] = []
         for row in rows:
             tick = CarProgressTickV157(
