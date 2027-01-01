@@ -233,6 +233,24 @@ def _position_points(samples: Any) -> np.ndarray:
     return arr
 
 
+def _load_tumftm_candidate(circuit: str) -> tuple[np.ndarray, float, int]:
+    data_path = Path(__file__).resolve().parents[1] / "V393" / "track_data" / "tumftm_centerlines_v393.json"
+    payload = json.loads(data_path.read_text(encoding="utf-8"))
+    row = payload.get("circuits", {}).get(circuit)
+    if not isinstance(row, dict):
+        raise ValueError(f"No pinned TUMFTM candidate geometry for {circuit}")
+    points = row.get("points")
+    if not isinstance(points, list) or len(points) < 100:
+        raise ValueError(f"Insufficient TUMFTM points for {circuit}")
+    # V393 rows: [distance_m, x_m, y_m, width_right_m, width_left_m].
+    centreline = np.asarray([[float(p[1]), float(p[2])] for p in points], dtype=float)
+    if not np.isfinite(centreline).all():
+        raise ValueError(f"Non-finite TUMFTM geometry for {circuit}")
+    if any(len(p) != 5 or float(p[3]) <= 0 or float(p[4]) <= 0 for p in points):
+        raise ValueError(f"Missing/invalid TUMFTM width profile for {circuit}")
+    return centreline, float(row["circuit_length_m"]), len(points)
+
+
 def audit_session(client: F1ArchiveClient, spec: SessionSpec) -> dict[str, Any]:
     base = _session_path(spec)
     session = client.get_json(base)
@@ -242,8 +260,10 @@ def audit_session(client: F1ArchiveClient, spec: SessionSpec) -> dict[str, Any]:
     laps = _rows(client.get_json(base + "/laps"))
     weather = _rows(client.get_json(base + "/weather"))
     selected = select_six_clean_laps(laps, weather)
+    candidate_centreline, candidate_length_m, candidate_point_count = _load_tumftm_candidate(spec.circuit)
 
     lap_metrics = []
+    candidate_metrics = []
     reference_points = None
     reference_lap = None
     for lap in selected:
@@ -259,12 +279,17 @@ def audit_session(client: F1ArchiveClient, spec: SessionSpec) -> dict[str, Any]:
                        "p95_distance_m": 0.0}
         else:
             metrics = rigid_icp_alignment(points, reference_points)
+        source_metrics = rigid_icp_alignment(points, candidate_centreline)
+        candidate_metrics.append(source_metrics)
         lap_metrics.append({
             "driver": driver,
             "lap": lap_no,
             "sample_count": len(points),
             "lap_time_ns": int(lap["lap_time_ns"]),
             **metrics,
+            "tumftm_alignment_rmse_m": source_metrics["alignment_rmse_m"],
+            "tumftm_centerline_coverage_pct": source_metrics["centerline_coverage_pct"],
+            "tumftm_direction_consistency_pct": source_metrics["direction_consistency_pct"],
         })
     assert reference_points is not None and reference_lap is not None
     controls = lap_metrics[1:]
@@ -273,6 +298,17 @@ def audit_session(client: F1ArchiveClient, spec: SessionSpec) -> dict[str, Any]:
     min_direction = min(x["direction_consistency_pct"] for x in controls)
     passed = (max_rmse < MAX_RMSE_M and min_coverage >= MIN_COVERAGE_PCT
               and min_direction >= MIN_DIRECTION_PCT)
+    candidate_max_rmse = max(x["alignment_rmse_m"] for x in candidate_metrics)
+    candidate_min_coverage = min(x["centerline_coverage_pct"] for x in candidate_metrics)
+    candidate_min_direction = min(x["direction_consistency_pct"] for x in candidate_metrics)
+    candidate_length_error = 100.0 * (path_length(reference_points) - candidate_length_m) / candidate_length_m
+    if (candidate_max_rmse >= MAX_RMSE_M or candidate_min_coverage < MIN_COVERAGE_PCT
+            or candidate_min_direction < MIN_DIRECTION_PCT or abs(candidate_length_error) > 2.0):
+        candidate_status = "reject"
+    elif abs(candidate_length_error) > 1.0:
+        candidate_status = "conditional_layout_check"
+    else:
+        candidate_status = "pass"
     session_key = session.get("key") or session.get("session_key") if isinstance(session, dict) else None
     return {
         "circuit": spec.circuit,
@@ -287,7 +323,19 @@ def audit_session(client: F1ArchiveClient, spec: SessionSpec) -> dict[str, Any]:
         "min_centerline_coverage_pct_excluding_reference": round(min_coverage, 3),
         "min_direction_consistency_pct_excluding_reference": round(min_direction, 3),
         "inter_lap_alignment_status": "pass" if passed else "reject",
-        "production_status": "research_only_width_and_layout_audit_required",
+        "tumftm_candidate": {
+            "source": "TUMFTM/racetrack-database",
+            "source_commit": "e59595d1f3573b30d1ded6a08984935b957688e0",
+            "point_count": candidate_point_count,
+            "track_width_profile_present": True,
+            "source_length_m": round(candidate_length_m, 3),
+            "gps_reference_length_delta_pct": round(candidate_length_error, 3),
+            "max_alignment_rmse_m": round(candidate_max_rmse, 3),
+            "min_centerline_coverage_pct": round(candidate_min_coverage, 3),
+            "min_direction_consistency_pct": round(candidate_min_direction, 3),
+            "geometry_status": candidate_status,
+        },
+        "production_status": "research_only_width_source_and_duel_validation_required",
         "raw_telemetry_written": False,
         "feed_availability": availability,
     }
@@ -330,6 +378,7 @@ def main() -> None:
         "reference_lap": row["reference_lap"],
         "reference_sample_count": row["reference_sample_count"],
         "reference_path_length_m": row["reference_path_length_m"],
+        "tumftm_candidate": row["tumftm_candidate"],
         "max_inter_lap_rmse_m_excluding_reference": row["max_inter_lap_rmse_m_excluding_reference"],
         "min_centerline_coverage_pct_excluding_reference": row["min_centerline_coverage_pct_excluding_reference"],
         "min_direction_consistency_pct_excluding_reference": row["min_direction_consistency_pct_excluding_reference"],
