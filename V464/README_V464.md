@@ -22,3 +22,5 @@ de dépassement/défense s'activent automatiquement. Les tests utilisent des
 données synthétiques et ne prouvent pas l'intégration à une course réelle.
 
 Aucun dépassement, défense ou accrochage n'est déduit des écarts au classement.
+
+Dernier correctif CI : installation explicite de pytest dans le workflow V464.
