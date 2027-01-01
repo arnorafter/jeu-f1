@@ -29,6 +29,7 @@ class V404Tests(unittest.TestCase):
         result = make(((0,0),(10,0)), ((10,0),(0,0)))
         self.assertEqual(result.unresolved_interval_count, 1)
         self.assertFalse(result.intervals[0].certified_clear)
+        self.assertTrue(result.intervals[0].midpoint_overlap_detected)
 
     def test_rotating_nearby_rectangles_remain_conservative(self):
         result = make(((0,0),(0,0)), ((0,3.0),(0,3.0)),
