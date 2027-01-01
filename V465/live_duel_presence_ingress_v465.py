@@ -7,7 +7,7 @@ V54/V55 success calculator and all sporting coefficients remain untouched.
 """
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 from typing import Any, Callable, Mapping, Sequence
 
@@ -87,11 +87,37 @@ class LiveDuelPresenceIngressV465:
 
     def detect_and_publish(self, *, race_laps: int) -> dict[str, Any]:
         """Detect close entry crossings; deliberately does not resolve pass success."""
+        if type(race_laps) is not int or race_laps < 1:
+            raise ValueError("V465 race_laps must be a positive integer")
         stream = self.recorder.build_stream()
         samples = to_v92_samples_v157(stream)
-        crossings = detect_window_crossings_v92(
-            self.circuit, samples, self.windows, race_laps=race_laps,
-        )
+        latest_timestamp = max(tick.timestamp_s for tick in stream.ticks)
+        active_laps = sorted({
+            tick.lap for tick in stream.ticks
+            if tick.timestamp_s == latest_timestamp and tick.lap <= race_laps
+        })
+        crossings = []
+        # Scan only lap groups represented by the newest synchronized frame.
+        # This preserves V92's crossing logic without rescanning the full season
+        # history on every 0.5-second runtime tick.
+        for actual_lap in active_laps:
+            lap_samples = [
+                replace(sample, lap=1) for sample in samples
+                if sample.lap == actual_lap
+            ]
+            if len(lap_samples) < 2:
+                continue
+            local = detect_window_crossings_v92(
+                self.circuit, lap_samples, self.windows, race_laps=1,
+            )
+            crossings.extend(
+                WindowCrossingV92(
+                    actual_lap, item.circuit, item.window_id,
+                    item.attacker_car_id, item.defender_car_id,
+                    item.observed_gap_s, item.crossing_source,
+                )
+                for item in local
+            )
         fresh = []
         for crossing in crossings:
             key = (
