@@ -34,5 +34,5 @@ jobs:
           PY
       - name: Run V464 ingress tests
         env:
-          PYTHONPATH: runtime:V155:V157:V158:V258:V462:V464
+          PYTHONPATH: runtime:V92:V155:V157:V158:V258:V462:V464
         run: python -m pytest -q V464/test_live_duel_telemetry_ingress_v464.py
