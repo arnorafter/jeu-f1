@@ -22,7 +22,7 @@ from V187.f1_starting_grid_v187 import build_starting_grid_v187
 from V258.live_grand_prix_interaction_v258 import (
     RaceSignalV258, answer_engineer_question_v258, select_next_flash_v258,
 )
-from V377.lateral_motion_v377 import LateralMotionRunV377
+from V161.f1_time_step_motion_engine_v161 import MotionRunV161\nfrom V377.lateral_motion_v377 import (\n    LateralMotionRunV377, LateralTargetV377, evolve_lateral_motion_v377,\n)
 from V373.incident_policy_v373 import (
     CarIncidentContextV373, IncidentKindV373, PenaltyKindV373, PenaltyStateV373,
     RaceFlagV373, apply_penalty_v373, advance_penalty_v373,
@@ -993,6 +993,50 @@ def publish_duel_trajectory_v261(
             "attacker_id": attacker_id, "defender_id": defender_id,
             "source": "V377_LATERAL_MOTION_RUN"}
 
+
+def publish_motion_run_duel_v261(
+    session_id: str,
+    motion_run: MotionRunV161,
+    targets_by_car: Mapping[str, tuple[LateralTargetV377, ...]],
+    max_lateral_speed_mps_by_car: Mapping[str, float],
+    attacker_id: str,
+    defender_id: str,
+    *,
+    lap: int,
+) -> dict[str, Any]:
+    """Run the explicit V161→V377→V261 bridge for one selected live duel pair.
+
+    V161 motion, all 18 lateral target timelines and lateral speed limits are
+    caller-supplied physical inputs. This function never fabricates them and
+    never detects an overtake from timing gaps.
+    """
+    if not isinstance(motion_run, MotionRunV161):
+        raise TypeError("A V161 synchronized motion run is required")
+    if motion_run.provenance != "SIMULATION_GENERATED":
+        raise ValueError("V261 accepts only explicit V161 simulation provenance")
+    with _SESSIONS_LOCK:
+        session = _SESSIONS.get(session_id)
+    if session is None:
+        raise KeyError("Unknown race session")
+    known_ids = {car.car_id for car in getattr(session, "race_cars", ())}
+    if len(known_ids) != 18 or set(motion_run.frames[0].vehicles) != known_ids:
+        raise ValueError("V161 motion must contain exactly the 18 cars in this live race")
+    if abs(motion_run.circuit_length_m - session_circuit_length_v261(session)) > 25.0:
+        raise ValueError("V161 circuit length does not match the live Grand Prix")
+    lateral_run = evolve_lateral_motion_v377(
+        motion_run, targets_by_car, max_lateral_speed_mps_by_car
+    )
+    return publish_duel_trajectory_v261(
+        session_id, lateral_run, attacker_id, defender_id, lap=lap
+    )
+
+
+def session_circuit_length_v261(session: _Session) -> float:
+    """Return the circuit length only when the live session carries it explicitly."""
+    value = getattr(session, "circuit_length_m", None)
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or value <= 0:
+        raise ValueError("Live session has no explicit circuit length for V161 validation")
+    return float(value)
 
 
 def ask_race_engineer_v261(session_id: str, topic: str) -> dict[str, Any]:
