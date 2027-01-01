@@ -6608,3 +6608,11 @@ Le run GitHub Actions PR [53052125585](https://github.com/arnorafter/jeu-f1/acti
 - Source : https://www.autodromoimola.it/downloads/sostenibilita/WEB_BilancioSociale2023%20.pdf#page=18.
 - CI du commit V421 en attente de remontée GitHub au moment de ce relevé ; ne pas annoncer de validation CI avant résultat.
 - Les abscisses curvilignes de début/fin des virages et les bords gauche/droite locaux restent inconnus. Aucun profil de largeur fabriqué ; aucune certification de limites de piste ; Imola non promu production. Avancement global maintenu à 87 %.
+
+
+**V422 — audit de localisation des virages Imola (1 janvier 2027)**
+- Polyline V361 actuelle : 84 points, fermée, longueur recalculée 4 907,091 m contre 4 909 m officiel (écart -1,91 m / -0,039 %). Le contrôle de longueur passe.
+- Les 82 signes de courbure des triplets adjacents se regroupent en 17 séquences de signe, ce qui ne permet pas une correspondance défendable un-à-un avec les 21 virages officiels. Moyenne brute : 4 points par virage, sans stationnement officiel commun.
+- Le tracé V361 ne contient aucun profil de largeur gauche/droite. Le résultat est strictement `LENGTH_SANITY_PASS_ONLY_TURN_LOCALIZATION_NOT_CERTIFIED` : aucun début/fin de virage, bord piste, espace latéral ou dépassement n'est certifié.
+- Ajout de `V422/imola_turn_localization_audit_v422.json` et tests fail-closed `V422/test_imola_turn_localization_audit_v422.py`.
+- Pas de changement moteur ni de règle sportive. Avancement global maintenu à 87 % ; PR #243 reste draft, aucun merge/déploiement.
