@@ -309,6 +309,8 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
         self.assertEqual(state["status"], "completed")
         self.assertTrue(session.finish_extension_used)
         self.assertEqual(state["race_laps"], scheduled_laps + 5)
+        self.assertEqual(session.weather_report["timeline_extension"]["method"], "HOLD_LAST_GENERATED_CONDITIONS")
+        self.assertGreaterEqual(len(session.weather_report["timeline"]), state["race_laps"])
         self.assertFalse(state["snapshot"]["race_control"]["safety_car_active"])
         self.assertEqual(state["snapshot"]["race_control"]["flag"], "GREEN")
         self.assertTrue(any(
