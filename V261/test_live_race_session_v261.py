@@ -96,6 +96,41 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
         self.assertTrue(any(row["action"] == "ADDED_TO_FINAL_TIME" for row in session.penalty_history))
         self.assertEqual(state["status"], "completed")
 
+    def test_live_session_forwards_only_explicit_duel_pairs_to_incident_policy(self):
+        payload = synthetic_complete_input()
+        driver = load_driver_profiles_v116()[0].driver
+        payload["validated_duel_pairs_by_lap"] = {
+            1: (("CAR-01", "CAR-02"),),
+            2: (),
+        }
+        captured = []
+
+        def capture_incidents(*, lap, seed, cars, adjacent_gaps_s=(), duel_pairs=(), thresholds=None):
+            captured.append((lap, tuple(duel_pairs)))
+            return ()
+
+        def capture_engine(cars, config, *, event_context_source=None, lap_control_source=None, incident_effect_source=None):
+            event_context_source(1, (), (), ())
+            event_context_source(2, (), (), ())
+            return SimpleNamespace(final_standings=[])
+
+        with patch(
+            "V261.live_race_session_v261.generate_incidents_v373",
+            side_effect=capture_incidents,
+        ), patch(
+            "V261.live_race_session_v261.simulate_event_driven_race_v101",
+            side_effect=capture_engine,
+        ):
+            started = start_live_race_v261(
+                payload, "Abu Dhabi", driver, tick_seconds=0.1
+            )
+            self.wait_for_finish(started["session_id"])
+
+        self.assertEqual(captured, [
+            (1, (("CAR-01", "CAR-02"),)),
+            (2, ()),
+        ])
+
     def test_uncertain_collision_is_investigated_one_lap_then_ruled_racing_incident(self):
         payload = synthetic_complete_input()
         driver = load_driver_profiles_v116()[0].driver
