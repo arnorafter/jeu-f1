@@ -1,0 +1,7312 @@
+{
+  "type": "FeatureCollection",
+  "schema": "imola.mapped.environmental.features.v435",
+  "source": {
+    "repository": "tobi/track-atlas",
+    "commit": "2d396b7b67c3195f4bf2c663615e3b134e0d651a",
+    "path": "tracks/imola/raw/context/surroundings.geojson",
+    "upstream_source": "OpenStreetMap API 0.6 map bbox",
+    "osm_snapshot": "2026-10-05T06:58:42Z",
+    "accessed": "2026-12-24",
+    "license": "ODbL 1.0",
+    "attribution": "© OpenStreetMap contributors"
+  },
+  "method": {
+    "distance": "minimum point-to-segment distance between mapped feature geometry and GP centerline",
+    "projection": "local equirectangular metres around 44.34N, 11.71E",
+    "warning": "Distance is proximity only. It does not establish that a mapped barrier or runoff polygon is a track edge or a continuous lateral boundary."
+  },
+  "summary": {
+    "features": 164,
+    "barriers": 150,
+    "runoff_polygons": 14,
+    "barriers_within_10m": 10,
+    "barriers_within_20m": 78,
+    "runoff_within_10m": 12,
+    "runoff_within_20m": 14,
+    "nearest_barrier_m": 6.84,
+    "nearest_runoff_m": 6.718
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 1022596380,
+        "subtype": "fence",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.716032,
+            44.344482
+          ],
+          [
+            11.716032,
+            44.344456
+          ],
+          [
+            11.715972,
+            44.344457
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 1022596381,
+        "subtype": "fence",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.716098,
+            44.344833
+          ],
+          [
+            11.716088,
+            44.344575
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 1023653991,
+        "subtype": "wall",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.723249,
+            44.34292
+          ],
+          [
+            11.724154,
+            44.343198
+          ],
+          [
+            11.724174,
+            44.343411
+          ],
+          [
+            11.724212,
+            44.343437
+          ],
+          [
+            11.724598,
+            44.343551
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 1023653992,
+        "subtype": "fence",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.709754,
+            44.340498
+          ],
+          [
+            11.709882,
+            44.340611
+          ],
+          [
+            11.710309,
+            44.341055
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 1023656343,
+        "subtype": "fence",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.723142,
+            44.343091
+          ],
+          [
+            11.723593,
+            44.343273
+          ],
+          [
+            11.724552,
+            44.343579
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 1023656345,
+        "subtype": "fence",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.721537,
+            44.34414
+          ],
+          [
+            11.721396,
+            44.344138
+          ],
+          [
+            11.72087,
+            44.343999
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 1023657719,
+        "subtype": "fence",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.708038,
+            44.33662
+          ],
+          [
+            11.7093,
+            44.336474
+          ],
+          [
+            11.709458,
+            44.336479
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 1023657721,
+        "subtype": "wall",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.703759,
+            44.335905
+          ],
+          [
+            11.70395,
+            44.335935
+          ],
+          [
+            11.704231,
+            44.336021
+          ],
+          [
+            11.704337,
+            44.336033
+          ],
+          [
+            11.704589,
+            44.336018
+          ],
+          [
+            11.705113,
+            44.335963
+          ],
+          [
+            11.705242,
+            44.335977
+          ],
+          [
+            11.705351,
+            44.336003
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 1023664835,
+        "subtype": "fence",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.708279,
+            44.343715
+          ],
+          [
+            11.708214,
+            44.343624
+          ],
+          [
+            11.708007,
+            44.343201
+          ],
+          [
+            11.707834,
+            44.343124
+          ],
+          [
+            11.707523,
+            44.343058
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 1023664838,
+        "subtype": "fence",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.708323,
+            44.343691
+          ],
+          [
+            11.708503,
+            44.343842
+          ],
+          [
+            11.708681,
+            44.343923
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 1023664839,
+        "subtype": "gate",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.708622,
+            44.343995
+          ],
+          [
+            11.708681,
+            44.343923
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 1023902676,
+        "subtype": "gate",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.713308,
+            44.344681
+          ],
+          [
+            11.713299,
+            44.344599
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 1023902677,
+        "subtype": "fence",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.713299,
+            44.344599
+          ],
+          [
+            11.713168,
+            44.344604
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 1023902678,
+        "subtype": "wall",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.711992,
+            44.344733
+          ],
+          [
+            11.712724,
+            44.344698
+          ],
+          [
+            11.712845,
+            44.344668
+          ],
+          [
+            11.712933,
+            44.344662
+          ],
+          [
+            11.713003,
+            44.344696
+          ],
+          [
+            11.713308,
+            44.344681
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 1028370049,
+        "subtype": "fence",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.710881,
+            44.341417
+          ],
+          [
+            11.712083,
+            44.341043
+          ],
+          [
+            11.71259,
+            44.340912
+          ],
+          [
+            11.712679,
+            44.340862
+          ],
+          [
+            11.712941,
+            44.340849
+          ],
+          [
+            11.713853,
+            44.340834
+          ],
+          [
+            11.715012,
+            44.340835
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 1028370051,
+        "subtype": "fence",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.709884,
+            44.339912
+          ],
+          [
+            11.709751,
+            44.340273
+          ],
+          [
+            11.709766,
+            44.340345
+          ],
+          [
+            11.709836,
+            44.340467
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 1056482814,
+        "subtype": "fence",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.704917,
+            44.339413
+          ],
+          [
+            11.704934,
+            44.339447
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 1056957160,
+        "subtype": "fence",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.709631,
+            44.336935
+          ],
+          [
+            11.709667,
+            44.336964
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 1060240596,
+        "subtype": "fence",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.703285,
+            44.337883
+          ],
+          [
+            11.703033,
+            44.337725
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 1062516676,
+        "subtype": "wall",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.709733,
+            44.340514
+          ],
+          [
+            11.710126,
+            44.340924
+          ],
+          [
+            11.710462,
+            44.341303
+          ],
+          [
+            11.710523,
+            44.341403
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 1066945586,
+        "subtype": "fence",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.703499,
+            44.336685
+          ],
+          [
+            11.703342,
+            44.336673
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 1068094942,
+        "subtype": "fence",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.706428,
+            44.343368
+          ],
+          [
+            11.706275,
+            44.343217
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 1155766251,
+        "subtype": "wall",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.723993,
+            44.345799
+          ],
+          [
+            11.723815,
+            44.346114
+          ],
+          [
+            11.724272,
+            44.346249
+          ],
+          [
+            11.724581,
+            44.345703
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 1155766252,
+        "subtype": "wall",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.72382,
+            44.345946
+          ],
+          [
+            11.724113,
+            44.345414
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 1155766253,
+        "subtype": "wall",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.724612,
+            44.345644
+          ],
+          [
+            11.724706,
+            44.345482
+          ],
+          [
+            11.724597,
+            44.345468
+          ],
+          [
+            11.724598,
+            44.345421
+          ],
+          [
+            11.724239,
+            44.345421
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 1206954238,
+        "subtype": "hedge",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.717276,
+            44.345713
+          ],
+          [
+            11.714448,
+            44.345776
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 1295806532,
+        "subtype": "fence",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.70956,
+            44.348516
+          ],
+          [
+            11.710532,
+            44.346517
+          ],
+          [
+            11.711542,
+            44.346516
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 1295806533,
+        "subtype": "fence",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.70956,
+            44.348516
+          ],
+          [
+            11.709785,
+            44.348728
+          ],
+          [
+            11.709862,
+            44.34873
+          ],
+          [
+            11.709891,
+            44.348709
+          ],
+          [
+            11.710108,
+            44.348659
+          ],
+          [
+            11.710539,
+            44.34862
+          ],
+          [
+            11.710975,
+            44.348659
+          ],
+          [
+            11.711061,
+            44.348656
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 138794104,
+        "subtype": "fence",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.703937,
+            44.342999
+          ],
+          [
+            11.704303,
+            44.342861
+          ],
+          [
+            11.704157,
+            44.342412
+          ],
+          [
+            11.702993,
+            44.341062
+          ],
+          [
+            11.701968,
+            44.340026
+          ],
+          [
+            11.701675,
+            44.340168
+          ],
+          [
+            11.703332,
+            44.342155
+          ],
+          [
+            11.703558,
+            44.342477
+          ],
+          [
+            11.703509,
+            44.342516
+          ],
+          [
+            11.703937,
+            44.342999
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 1462300893,
+        "subtype": "wall",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.714078,
+            44.344636
+          ],
+          [
+            11.714078,
+            44.344604
+          ],
+          [
+            11.714091,
+            44.344595
+          ],
+          [
+            11.714761,
+            44.344472
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 1462300900,
+        "subtype": "wall",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.713915,
+            44.344636
+          ],
+          [
+            11.713919,
+            44.344668
+          ],
+          [
+            11.714013,
+            44.344668
+          ],
+          [
+            11.714006,
+            44.344635
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 1462300902,
+        "subtype": "fence",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.703527,
+            44.33807
+          ],
+          [
+            11.703655,
+            44.338229
+          ],
+          [
+            11.703846,
+            44.338663
+          ],
+          [
+            11.703923,
+            44.339056
+          ],
+          [
+            11.704038,
+            44.339537
+          ],
+          [
+            11.704765,
+            44.340603
+          ],
+          [
+            11.705221,
+            44.341309
+          ],
+          [
+            11.705452,
+            44.341815
+          ],
+          [
+            11.705457,
+            44.341895
+          ],
+          [
+            11.705832,
+            44.342752
+          ],
+          [
+            11.706117,
+            44.343248
+          ],
+          [
+            11.706239,
+            44.3434
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 1462300903,
+        "subtype": "wall",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.701053,
+            44.336383
+          ],
+          [
+            11.701834,
+            44.337052
+          ],
+          [
+            11.702811,
+            44.337629
+          ],
+          [
+            11.702896,
+            44.337697
+          ],
+          [
+            11.703012,
+            44.337851
+          ],
+          [
+            11.703142,
+            44.337946
+          ],
+          [
+            11.703188,
+            44.337936
+          ],
+          [
+            11.703264,
+            44.337896
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 1462300905,
+        "subtype": "fence",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.703804,
+            44.337765
+          ],
+          [
+            11.703974,
+            44.337704
+          ],
+          [
+            11.704128,
+            44.33767
+          ],
+          [
+            11.704378,
+            44.337651
+          ],
+          [
+            11.704453,
+            44.337657
+          ],
+          [
+            11.704592,
+            44.337701
+          ],
+          [
+            11.704649,
+            44.33774
+          ],
+          [
+            11.704697,
+            44.337806
+          ],
+          [
+            11.704924,
+            44.338822
+          ],
+          [
+            11.704923,
+            44.338931
+          ],
+          [
+            11.704889,
+            44.339075
+          ],
+          [
+            11.704843,
+            44.339105
+          ],
+          [
+            11.704813,
+            44.339183
+          ],
+          [
+            11.704883,
+            44.339356
+          ],
+          [
+            11.704907,
+            44.339376
+          ],
+          [
+            11.704943,
+            44.339447
+          ],
+          [
+            11.704953,
+            44.339523
+          ],
+          [
+            11.70541,
+            44.340682
+          ],
+          [
+            11.70583,
+            44.341662
+          ],
+          [
+            11.706417,
+            44.342692
+          ],
+          [
+            11.706592,
+            44.342811
+          ],
+          [
+            11.706742,
+            44.342863
+          ],
+          [
+            11.707154,
+            44.342968
+          ],
+          [
+            11.707557,
+            44.343012
+          ],
+          [
+            11.707673,
+            44.343035
+          ],
+          [
+            11.707925,
+            44.343109
+          ],
+          [
+            11.708042,
+            44.343176
+          ],
+          [
+            11.708253,
+            44.343606
+          ],
+          [
+            11.708323,
+            44.343691
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 1462300907,
+        "subtype": "fence",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.708622,
+            44.343995
+          ],
+          [
+            11.709063,
+            44.344142
+          ],
+          [
+            11.709786,
+            44.344266
+          ],
+          [
+            11.710359,
+            44.344302
+          ],
+          [
+            11.710373,
+            44.344311
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 1462300908,
+        "subtype": "fence",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.710642,
+            44.344333
+          ],
+          [
+            11.710719,
+            44.344297
+          ],
+          [
+            11.711154,
+            44.344271
+          ],
+          [
+            11.711522,
+            44.344344
+          ],
+          [
+            11.712101,
+            44.344398
+          ],
+          [
+            11.712872,
+            44.344384
+          ],
+          [
+            11.713401,
+            44.344344
+          ],
+          [
+            11.713396,
+            44.34432
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 1462300909,
+        "subtype": "fence",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.705491,
+            44.341768
+          ],
+          [
+            11.705148,
+            44.34097
+          ],
+          [
+            11.704848,
+            44.340432
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 1462300910,
+        "subtype": "fence",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.705491,
+            44.341768
+          ],
+          [
+            11.705476,
+            44.341825
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 1462300911,
+        "subtype": "fence",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.706395,
+            44.343373
+          ],
+          [
+            11.706706,
+            44.343632
+          ],
+          [
+            11.707314,
+            44.344034
+          ],
+          [
+            11.708021,
+            44.344277
+          ],
+          [
+            11.70846,
+            44.344384
+          ],
+          [
+            11.708998,
+            44.344473
+          ],
+          [
+            11.71023,
+            44.34454
+          ],
+          [
+            11.710387,
+            44.344499
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 1462300912,
+        "subtype": "fence",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.710605,
+            44.344513
+          ],
+          [
+            11.710633,
+            44.344555
+          ],
+          [
+            11.710679,
+            44.344581
+          ],
+          [
+            11.710745,
+            44.344595
+          ],
+          [
+            11.711992,
+            44.344733
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 1462300913,
+        "subtype": "fence",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.710387,
+            44.344499
+          ],
+          [
+            11.710102,
+            44.34448
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 1462300914,
+        "subtype": "wall",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.710605,
+            44.344513
+          ],
+          [
+            11.710387,
+            44.344499
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 1462300915,
+        "subtype": "fence",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.710373,
+            44.344311
+          ],
+          [
+            11.709781,
+            44.344276
+          ],
+          [
+            11.709057,
+            44.344153
+          ],
+          [
+            11.708613,
+            44.344005
+          ],
+          [
+            11.708411,
+            44.343908
+          ],
+          [
+            11.708265,
+            44.343758
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 1462300916,
+        "subtype": "wall",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.710642,
+            44.344333
+          ],
+          [
+            11.710373,
+            44.344311
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 1462300917,
+        "subtype": "wall",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.703264,
+            44.337896
+          ],
+          [
+            11.703527,
+            44.33807
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 1462300918,
+        "subtype": "fence",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.703505,
+            44.337668
+          ],
+          [
+            11.702861,
+            44.337273
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 1462300919,
+        "subtype": "wall",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.703804,
+            44.337765
+          ],
+          [
+            11.703722,
+            44.337759
+          ],
+          [
+            11.703608,
+            44.337728
+          ],
+          [
+            11.703505,
+            44.337668
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 1462300920,
+        "subtype": "wall",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.700647,
+            44.336305
+          ],
+          [
+            11.700787,
+            44.336361
+          ],
+          [
+            11.701733,
+            44.337103
+          ],
+          [
+            11.70249,
+            44.337558
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 1462300921,
+        "subtype": "wall",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.701053,
+            44.336383
+          ],
+          [
+            11.70072,
+            44.33614
+          ],
+          [
+            11.700557,
+            44.336062
+          ],
+          [
+            11.700605,
+            44.33603
+          ],
+          [
+            11.700677,
+            44.336013
+          ],
+          [
+            11.701158,
+            44.336103
+          ],
+          [
+            11.701249,
+            44.336104
+          ],
+          [
+            11.701472,
+            44.33614
+          ],
+          [
+            11.701714,
+            44.336139
+          ],
+          [
+            11.701802,
+            44.336127
+          ],
+          [
+            11.701937,
+            44.336058
+          ],
+          [
+            11.70259,
+            44.335514
+          ],
+          [
+            11.702766,
+            44.335511
+          ],
+          [
+            11.703184,
+            44.335695
+          ],
+          [
+            11.703759,
+            44.335905
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 1462300922,
+        "subtype": "wall",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.705351,
+            44.336003
+          ],
+          [
+            11.706236,
+            44.336446
+          ],
+          [
+            11.707258,
+            44.336617
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 1462300923,
+        "subtype": "wall",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.707258,
+            44.336617
+          ],
+          [
+            11.707679,
+            44.33663
+          ],
+          [
+            11.707884,
+            44.336624
+          ],
+          [
+            11.709336,
+            44.336452
+          ],
+          [
+            11.709336,
+            44.336328
+          ],
+          [
+            11.709436,
+            44.336326
+          ],
+          [
+            11.70947,
+            44.336085
+          ],
+          [
+            11.709595,
+            44.336038
+          ],
+          [
+            11.709657,
+            44.336043
+          ],
+          [
+            11.7101,
+            44.336273
+          ],
+          [
+            11.711234,
+            44.336742
+          ],
+          [
+            11.711278,
+            44.336978
+          ],
+          [
+            11.71085,
+            44.33711
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 1462300924,
+        "subtype": "fence",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.71086,
+            44.338383
+          ],
+          [
+            11.71078,
+            44.338729
+          ],
+          [
+            11.71041,
+            44.339617
+          ],
+          [
+            11.710336,
+            44.339858
+          ],
+          [
+            11.71034,
+            44.340011
+          ],
+          [
+            11.710379,
+            44.340159
+          ],
+          [
+            11.710497,
+            44.340155
+          ],
+          [
+            11.710701,
+            44.340434
+          ],
+          [
+            11.710729,
+            44.340539
+          ],
+          [
+            11.7108,
+            44.340579
+          ],
+          [
+            11.711199,
+            44.340595
+          ],
+          [
+            11.711219,
+            44.340564
+          ],
+          [
+            11.712884,
+            44.340535
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 1462300925,
+        "subtype": "fence",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.71085,
+            44.33711
+          ],
+          [
+            11.710859,
+            44.337893
+          ],
+          [
+            11.710925,
+            44.33791
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 1462300926,
+        "subtype": "wall",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.710925,
+            44.33791
+          ],
+          [
+            11.710861,
+            44.338084
+          ],
+          [
+            11.71086,
+            44.338383
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 1462300927,
+        "subtype": "wall",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.712884,
+            44.340535
+          ],
+          [
+            11.713262,
+            44.340515
+          ],
+          [
+            11.713852,
+            44.340526
+          ],
+          [
+            11.714557,
+            44.340626
+          ],
+          [
+            11.714573,
+            44.340665
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 1462300928,
+        "subtype": "fence",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.717028,
+            44.340434
+          ],
+          [
+            11.717079,
+            44.340374
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 1462300929,
+        "subtype": "fence",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.720303,
+            44.344239
+          ],
+          [
+            11.719838,
+            44.344437
+          ],
+          [
+            11.719874,
+            44.3445
+          ],
+          [
+            11.719817,
+            44.344521
+          ],
+          [
+            11.719581,
+            44.344537
+          ],
+          [
+            11.719547,
+            44.344662
+          ],
+          [
+            11.72045,
+            44.344932
+          ],
+          [
+            11.720566,
+            44.344909
+          ],
+          [
+            11.720796,
+            44.344458
+          ],
+          [
+            11.720933,
+            44.344415
+          ],
+          [
+            11.721076,
+            44.344448
+          ],
+          [
+            11.721255,
+            44.344569
+          ],
+          [
+            11.722305,
+            44.344848
+          ],
+          [
+            11.722916,
+            44.345051
+          ],
+          [
+            11.722879,
+            44.345118
+          ],
+          [
+            11.723541,
+            44.345264
+          ],
+          [
+            11.723522,
+            44.345298
+          ],
+          [
+            11.724113,
+            44.345414
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 1462300930,
+        "subtype": "fence",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.719874,
+            44.3445
+          ],
+          [
+            11.720271,
+            44.344341
+          ],
+          [
+            11.720399,
+            44.344305
+          ],
+          [
+            11.720488,
+            44.344309
+          ],
+          [
+            11.720704,
+            44.344363
+          ],
+          [
+            11.720858,
+            44.344438
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 1462300932,
+        "subtype": "fence",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.723235,
+            44.345015
+          ],
+          [
+            11.722976,
+            44.344851
+          ],
+          [
+            11.72284,
+            44.344807
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 1462300941,
+        "subtype": "gate",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.719556,
+            44.344268
+          ],
+          [
+            11.719706,
+            44.344269
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 1462300942,
+        "subtype": "wall",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.719706,
+            44.344269
+          ],
+          [
+            11.720186,
+            44.344289
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 1462300943,
+        "subtype": "gate",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.72382,
+            44.345946
+          ],
+          [
+            11.723897,
+            44.345969
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 1462300944,
+        "subtype": "gate",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.724581,
+            44.345703
+          ],
+          [
+            11.724612,
+            44.345644
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 1462300945,
+        "subtype": "gate",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.724239,
+            44.345421
+          ],
+          [
+            11.724113,
+            44.345414
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 1462300946,
+        "subtype": "fence",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.723614,
+            44.34515
+          ],
+          [
+            11.723235,
+            44.345015
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 1462300947,
+        "subtype": "fence",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.723842,
+            44.345242
+          ],
+          [
+            11.723614,
+            44.34515
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 1462300948,
+        "subtype": "fence",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.723869,
+            44.345191
+          ],
+          [
+            11.723842,
+            44.345242
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 1462300949,
+        "subtype": "fence",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.723869,
+            44.345191
+          ],
+          [
+            11.723665,
+            44.345142
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 1462300950,
+        "subtype": "wall",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.724467,
+            44.345329
+          ],
+          [
+            11.724695,
+            44.345312
+          ],
+          [
+            11.724799,
+            44.345218
+          ],
+          [
+            11.724892,
+            44.345178
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 1462300951,
+        "subtype": "gate",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.724467,
+            44.345329
+          ],
+          [
+            11.724437,
+            44.345262
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 1462300952,
+        "subtype": "wall",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.723142,
+            44.343091
+          ],
+          [
+            11.723249,
+            44.34292
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 1462300955,
+        "subtype": "fence",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.724598,
+            44.345421
+          ],
+          [
+            11.724726,
+            44.345411
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 1462300958,
+        "subtype": "wall",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.713973,
+            44.3448
+          ],
+          [
+            11.714209,
+            44.344788
+          ],
+          [
+            11.714187,
+            44.344896
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 1462300960,
+        "subtype": "wall",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.716098,
+            44.344833
+          ],
+          [
+            11.716423,
+            44.344827
+          ],
+          [
+            11.717536,
+            44.344855
+          ],
+          [
+            11.718001,
+            44.34488
+          ],
+          [
+            11.7184,
+            44.344932
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 1462300961,
+        "subtype": "wall",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.718452,
+            44.344935
+          ],
+          [
+            11.718874,
+            44.345044
+          ],
+          [
+            11.71959,
+            44.345307
+          ],
+          [
+            11.719781,
+            44.345465
+          ],
+          [
+            11.719972,
+            44.345567
+          ],
+          [
+            11.720658,
+            44.345808
+          ],
+          [
+            11.721595,
+            44.34611
+          ],
+          [
+            11.721894,
+            44.346184
+          ],
+          [
+            11.724251,
+            44.346348
+          ],
+          [
+            11.724389,
+            44.346306
+          ],
+          [
+            11.724885,
+            44.345484
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 1462300962,
+        "subtype": "gate",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.724783,
+            44.345455
+          ],
+          [
+            11.724885,
+            44.345484
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 1462300966,
+        "subtype": "fence",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.723522,
+            44.345298
+          ],
+          [
+            11.723407,
+            44.34527
+          ],
+          [
+            11.72342,
+            44.34524
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 1462300970,
+        "subtype": "gate",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.722905,
+            44.344875
+          ],
+          [
+            11.722933,
+            44.344837
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 1462300972,
+        "subtype": "retaining_wall",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.720219,
+            44.343261
+          ],
+          [
+            11.720474,
+            44.343207
+          ],
+          [
+            11.720617,
+            44.343341
+          ],
+          [
+            11.720651,
+            44.343325
+          ],
+          [
+            11.720823,
+            44.343532
+          ],
+          [
+            11.720992,
+            44.343704
+          ],
+          [
+            11.720923,
+            44.343871
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 1462300973,
+        "subtype": "retaining_wall",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.721067,
+            44.343693
+          ],
+          [
+            11.721304,
+            44.344023
+          ],
+          [
+            11.721725,
+            44.344142
+          ],
+          [
+            11.722465,
+            44.344273
+          ],
+          [
+            11.722516,
+            44.344365
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 1462300974,
+        "subtype": "wall",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.720923,
+            44.343871
+          ],
+          [
+            11.720898,
+            44.343927
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 1462300975,
+        "subtype": "gate",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.72087,
+            44.343999
+          ],
+          [
+            11.720898,
+            44.343927
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 1462300976,
+        "subtype": "fence",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.723526,
+            44.344643
+          ],
+          [
+            11.724126,
+            44.344788
+          ],
+          [
+            11.724412,
+            44.344748
+          ],
+          [
+            11.724503,
+            44.344693
+          ],
+          [
+            11.724582,
+            44.344546
+          ],
+          [
+            11.724588,
+            44.344381
+          ],
+          [
+            11.724519,
+            44.344278
+          ],
+          [
+            11.72296,
+            44.343493
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 1462300977,
+        "subtype": "wall",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.720823,
+            44.343532
+          ],
+          [
+            11.721011,
+            44.343392
+          ],
+          [
+            11.721507,
+            44.343568
+          ],
+          [
+            11.721757,
+            44.343678
+          ],
+          [
+            11.722318,
+            44.343661
+          ],
+          [
+            11.722677,
+            44.343356
+          ],
+          [
+            11.722751,
+            44.343391
+          ],
+          [
+            11.722889,
+            44.343271
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 1462300978,
+        "subtype": "fence",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.718101,
+            44.343604
+          ],
+          [
+            11.718259,
+            44.343613
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 1462300980,
+        "subtype": "wall",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.718066,
+            44.343604
+          ],
+          [
+            11.718023,
+            44.343603
+          ],
+          [
+            11.715439,
+            44.344014
+          ],
+          [
+            11.715429,
+            44.343981
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 1462300982,
+        "subtype": "fence",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.712399,
+            44.340983
+          ],
+          [
+            11.713201,
+            44.34086
+          ],
+          [
+            11.713857,
+            44.340842
+          ],
+          [
+            11.716837,
+            44.340871
+          ],
+          [
+            11.717479,
+            44.340899
+          ],
+          [
+            11.717553,
+            44.340962
+          ],
+          [
+            11.717744,
+            44.340975
+          ],
+          [
+            11.717756,
+            44.340947
+          ],
+          [
+            11.717859,
+            44.34094
+          ],
+          [
+            11.718158,
+            44.340996
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 1462300984,
+        "subtype": "fence",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.720352,
+            44.341622
+          ],
+          [
+            11.720393,
+            44.341663
+          ],
+          [
+            11.720672,
+            44.341798
+          ],
+          [
+            11.721839,
+            44.342615
+          ],
+          [
+            11.722677,
+            44.343244
+          ],
+          [
+            11.722749,
+            44.343266
+          ],
+          [
+            11.722813,
+            44.343222
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 1462300985,
+        "subtype": "wall",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.718158,
+            44.340996
+          ],
+          [
+            11.71945,
+            44.341263
+          ],
+          [
+            11.719727,
+            44.341347
+          ],
+          [
+            11.720352,
+            44.341622
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 1517233159,
+        "subtype": "fence",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.700763,
+            44.349093
+          ],
+          [
+            11.701467,
+            44.348755
+          ],
+          [
+            11.701475,
+            44.348667
+          ],
+          [
+            11.70024,
+            44.347436
+          ],
+          [
+            11.70005,
+            44.347361
+          ],
+          [
+            11.699901,
+            44.347187
+          ],
+          [
+            11.699914,
+            44.347078
+          ],
+          [
+            11.699551,
+            44.346735
+          ],
+          [
+            11.698871,
+            44.346202
+          ],
+          [
+            11.696962,
+            44.347288
+          ],
+          [
+            11.697205,
+            44.347557
+          ],
+          [
+            11.696965,
+            44.347663
+          ],
+          [
+            11.698254,
+            44.349093
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 1550146511,
+        "subtype": "fence",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.716556,
+            44.346718
+          ],
+          [
+            11.716711,
+            44.346719
+          ],
+          [
+            11.716708,
+            44.346526
+          ],
+          [
+            11.71674,
+            44.346528
+          ],
+          [
+            11.716739,
+            44.346399
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 1550146512,
+        "subtype": "fence",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.718426,
+            44.346859
+          ],
+          [
+            11.718206,
+            44.346358
+          ],
+          [
+            11.71805,
+            44.346099
+          ],
+          [
+            11.717953,
+            44.346006
+          ],
+          [
+            11.717782,
+            44.345894
+          ],
+          [
+            11.717634,
+            44.345845
+          ],
+          [
+            11.717164,
+            44.345843
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 42010062,
+        "subtype": "fence",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.703505,
+            44.337668
+          ],
+          [
+            11.703655,
+            44.337565
+          ],
+          [
+            11.703966,
+            44.337469
+          ],
+          [
+            11.704262,
+            44.337464
+          ],
+          [
+            11.704625,
+            44.337525
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 487236315,
+        "subtype": "fence",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.706428,
+            44.343368
+          ],
+          [
+            11.706239,
+            44.3434
+          ],
+          [
+            11.705859,
+            44.342742
+          ],
+          [
+            11.70549,
+            44.341898
+          ],
+          [
+            11.705506,
+            44.341817
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 487236316,
+        "subtype": "fence",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.704808,
+            44.340456
+          ],
+          [
+            11.70425,
+            44.339587
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 487236317,
+        "subtype": "fence",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.704186,
+            44.339588
+          ],
+          [
+            11.704119,
+            44.339457
+          ],
+          [
+            11.703914,
+            44.338645
+          ],
+          [
+            11.703775,
+            44.338275
+          ],
+          [
+            11.7036,
+            44.338081
+          ],
+          [
+            11.703285,
+            44.337883
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 487236318,
+        "subtype": "fence",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.703188,
+            44.337936
+          ],
+          [
+            11.703047,
+            44.337843
+          ],
+          [
+            11.70289,
+            44.337655
+          ],
+          [
+            11.702771,
+            44.337561
+          ],
+          [
+            11.701963,
+            44.337092
+          ],
+          [
+            11.701868,
+            44.337004
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 487236319,
+        "subtype": "fence",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.701861,
+            44.33705
+          ],
+          [
+            11.701757,
+            44.336937
+          ],
+          [
+            11.701373,
+            44.336577
+          ],
+          [
+            11.701384,
+            44.336536
+          ],
+          [
+            11.701448,
+            44.336497
+          ],
+          [
+            11.701543,
+            44.336471
+          ],
+          [
+            11.701764,
+            44.336447
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 487236320,
+        "subtype": "fence",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.701737,
+            44.336408
+          ],
+          [
+            11.702479,
+            44.336343
+          ],
+          [
+            11.702855,
+            44.336361
+          ],
+          [
+            11.704289,
+            44.336497
+          ],
+          [
+            11.705402,
+            44.33662
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 487236321,
+        "subtype": "fence",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.705137,
+            44.336515
+          ],
+          [
+            11.705331,
+            44.336533
+          ],
+          [
+            11.705424,
+            44.336579
+          ],
+          [
+            11.705698,
+            44.336648
+          ],
+          [
+            11.706696,
+            44.336722
+          ],
+          [
+            11.707072,
+            44.33673
+          ],
+          [
+            11.70722,
+            44.336722
+          ],
+          [
+            11.708038,
+            44.33662
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 487236322,
+        "subtype": "fence",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.709469,
+            44.336408
+          ],
+          [
+            11.709836,
+            44.336387
+          ],
+          [
+            11.709926,
+            44.336395
+          ],
+          [
+            11.710023,
+            44.336425
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 487236323,
+        "subtype": "fence",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.710021,
+            44.336372
+          ],
+          [
+            11.71007,
+            44.336406
+          ],
+          [
+            11.710092,
+            44.336451
+          ],
+          [
+            11.710699,
+            44.336789
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 487236324,
+        "subtype": "fence",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.71075,
+            44.336792
+          ],
+          [
+            11.710743,
+            44.337125
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 487236325,
+        "subtype": "fence",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.710832,
+            44.337116
+          ],
+          [
+            11.710833,
+            44.337902
+          ],
+          [
+            11.710811,
+            44.337966
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 487236326,
+        "subtype": "fence",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.710866,
+            44.33798
+          ],
+          [
+            11.710828,
+            44.338083
+          ],
+          [
+            11.710823,
+            44.338375
+          ],
+          [
+            11.710739,
+            44.338722
+          ],
+          [
+            11.710375,
+            44.339603
+          ],
+          [
+            11.710296,
+            44.339854
+          ],
+          [
+            11.710302,
+            44.340009
+          ],
+          [
+            11.710344,
+            44.340169
+          ],
+          [
+            11.710519,
+            44.340356
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 487236327,
+        "subtype": "fence",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.710608,
+            44.340354
+          ],
+          [
+            11.710686,
+            44.340437
+          ],
+          [
+            11.710717,
+            44.340549
+          ],
+          [
+            11.710845,
+            44.340623
+          ],
+          [
+            11.710949,
+            44.340659
+          ],
+          [
+            11.711271,
+            44.340665
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 487236328,
+        "subtype": "fence",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.711275,
+            44.340609
+          ],
+          [
+            11.712957,
+            44.3406
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 487236329,
+        "subtype": "wall",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.712921,
+            44.340551
+          ],
+          [
+            11.713851,
+            44.340607
+          ],
+          [
+            11.714715,
+            44.340676
+          ],
+          [
+            11.716865,
+            44.340639
+          ],
+          [
+            11.717049,
+            44.34054
+          ],
+          [
+            11.717028,
+            44.340434
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 487236330,
+        "subtype": "wall",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.717079,
+            44.340374
+          ],
+          [
+            11.717121,
+            44.340351
+          ],
+          [
+            11.717047,
+            44.339991
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 487236331,
+        "subtype": "fence",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.717173,
+            44.340245
+          ],
+          [
+            11.718301,
+            44.340546
+          ],
+          [
+            11.719731,
+            44.340984
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 487236332,
+        "subtype": "wall",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.717047,
+            44.339991
+          ],
+          [
+            11.717158,
+            44.339954
+          ],
+          [
+            11.719824,
+            44.340955
+          ],
+          [
+            11.720134,
+            44.341091
+          ],
+          [
+            11.721193,
+            44.341786
+          ],
+          [
+            11.722231,
+            44.342551
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 487236333,
+        "subtype": "fence",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.722353,
+            44.342555
+          ],
+          [
+            11.723142,
+            44.343091
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 487236334,
+        "subtype": "wall",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.724598,
+            44.343551
+          ],
+          [
+            11.724755,
+            44.34362
+          ],
+          [
+            11.725503,
+            44.343816
+          ],
+          [
+            11.725834,
+            44.343923
+          ],
+          [
+            11.725977,
+            44.343983
+          ],
+          [
+            11.726055,
+            44.344035
+          ],
+          [
+            11.726132,
+            44.344125
+          ],
+          [
+            11.726111,
+            44.344261
+          ],
+          [
+            11.725727,
+            44.344605
+          ],
+          [
+            11.725495,
+            44.34483
+          ],
+          [
+            11.725297,
+            44.344969
+          ],
+          [
+            11.725136,
+            44.345114
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 487236335,
+        "subtype": "fence",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.725817,
+            44.343933
+          ],
+          [
+            11.725958,
+            44.344035
+          ],
+          [
+            11.725926,
+            44.3441
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 487236336,
+        "subtype": "fence",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.725503,
+            44.343816
+          ],
+          [
+            11.725796,
+            44.343944
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 487236337,
+        "subtype": "fence",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.726029,
+            44.344118
+          ],
+          [
+            11.725931,
+            44.344265
+          ],
+          [
+            11.725849,
+            44.344348
+          ],
+          [
+            11.725601,
+            44.344525
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 487236338,
+        "subtype": "fence",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.724794,
+            44.345176
+          ],
+          [
+            11.724554,
+            44.345251
+          ],
+          [
+            11.724437,
+            44.345262
+          ],
+          [
+            11.724084,
+            44.345229
+          ],
+          [
+            11.723869,
+            44.345191
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 487236339,
+        "subtype": "fence",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.722905,
+            44.344875
+          ],
+          [
+            11.722831,
+            44.34485
+          ],
+          [
+            11.722758,
+            44.344807
+          ],
+          [
+            11.72099,
+            44.344304
+          ],
+          [
+            11.720724,
+            44.344245
+          ],
+          [
+            11.720465,
+            44.344208
+          ],
+          [
+            11.720376,
+            44.344215
+          ],
+          [
+            11.720303,
+            44.344239
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 487236340,
+        "subtype": "fence",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.721242,
+            44.344302
+          ],
+          [
+            11.720719,
+            44.344173
+          ],
+          [
+            11.720462,
+            44.344138
+          ],
+          [
+            11.720259,
+            44.344124
+          ],
+          [
+            11.716417,
+            44.344155
+          ],
+          [
+            11.716137,
+            44.344175
+          ],
+          [
+            11.714108,
+            44.344498
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 487236341,
+        "subtype": "fence",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.714001,
+            44.344499
+          ],
+          [
+            11.716132,
+            44.344165
+          ],
+          [
+            11.716416,
+            44.344143
+          ],
+          [
+            11.720259,
+            44.344124
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 487236342,
+        "subtype": "fence",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.713708,
+            44.344573
+          ],
+          [
+            11.713299,
+            44.344599
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 487236344,
+        "subtype": "fence",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.710247,
+            44.344521
+          ],
+          [
+            11.7093,
+            44.344467
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 487236345,
+        "subtype": "fence",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.704917,
+            44.339413
+          ],
+          [
+            11.7049,
+            44.339382
+          ],
+          [
+            11.704845,
+            44.339345
+          ],
+          [
+            11.704782,
+            44.339188
+          ],
+          [
+            11.704846,
+            44.339036
+          ],
+          [
+            11.704845,
+            44.338912
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 487236346,
+        "subtype": "fence",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.704886,
+            44.338961
+          ],
+          [
+            11.704913,
+            44.338822
+          ],
+          [
+            11.704703,
+            44.337882
+          ],
+          [
+            11.704462,
+            44.337736
+          ],
+          [
+            11.704265,
+            44.33773
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 487236347,
+        "subtype": "fence",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.70436,
+            44.337687
+          ],
+          [
+            11.703804,
+            44.337765
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 487236348,
+        "subtype": "fence",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.703001,
+            44.337297
+          ],
+          [
+            11.702861,
+            44.337227
+          ],
+          [
+            11.702697,
+            44.337174
+          ],
+          [
+            11.702493,
+            44.337051
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 487236349,
+        "subtype": "fence",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.702571,
+            44.337055
+          ],
+          [
+            11.70239,
+            44.336987
+          ],
+          [
+            11.702325,
+            44.336949
+          ],
+          [
+            11.702253,
+            44.336853
+          ],
+          [
+            11.702248,
+            44.336805
+          ],
+          [
+            11.702276,
+            44.336724
+          ],
+          [
+            11.702329,
+            44.336665
+          ],
+          [
+            11.702376,
+            44.336637
+          ],
+          [
+            11.702458,
+            44.336602
+          ],
+          [
+            11.702543,
+            44.336594
+          ],
+          [
+            11.703342,
+            44.336673
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 487236350,
+        "subtype": "fence",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.703335,
+            44.336706
+          ],
+          [
+            11.703862,
+            44.336724
+          ],
+          [
+            11.70561,
+            44.336898
+          ],
+          [
+            11.70646,
+            44.336967
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 487236351,
+        "subtype": "fence",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.706427,
+            44.336986
+          ],
+          [
+            11.706719,
+            44.337003
+          ],
+          [
+            11.707006,
+            44.337004
+          ],
+          [
+            11.707262,
+            44.336995
+          ],
+          [
+            11.707693,
+            44.336958
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 487236352,
+        "subtype": "fence",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.707645,
+            44.336992
+          ],
+          [
+            11.708769,
+            44.336868
+          ],
+          [
+            11.709045,
+            44.336847
+          ],
+          [
+            11.709308,
+            44.336851
+          ],
+          [
+            11.709487,
+            44.336871
+          ],
+          [
+            11.709631,
+            44.336935
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 487236353,
+        "subtype": "fence",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.709596,
+            44.336957
+          ],
+          [
+            11.709645,
+            44.337
+          ],
+          [
+            11.70976,
+            44.337051
+          ],
+          [
+            11.709959,
+            44.33721
+          ],
+          [
+            11.7102,
+            44.337479
+          ],
+          [
+            11.71035,
+            44.337674
+          ],
+          [
+            11.710418,
+            44.337858
+          ],
+          [
+            11.710444,
+            44.338146
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 487236354,
+        "subtype": "fence",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.71037,
+            44.338137
+          ],
+          [
+            11.710418,
+            44.338188
+          ],
+          [
+            11.710361,
+            44.338453
+          ],
+          [
+            11.710045,
+            44.339491
+          ],
+          [
+            11.709884,
+            44.339912
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 487236356,
+        "subtype": "fence",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.710331,
+            44.341113
+          ],
+          [
+            11.710594,
+            44.341409
+          ],
+          [
+            11.710801,
+            44.341367
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 487236357,
+        "subtype": "fence",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.715012,
+            44.340835
+          ],
+          [
+            11.716839,
+            44.340847
+          ],
+          [
+            11.717515,
+            44.340874
+          ],
+          [
+            11.717702,
+            44.340893
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 487236358,
+        "subtype": "fence",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.717713,
+            44.340935
+          ],
+          [
+            11.717799,
+            44.340914
+          ],
+          [
+            11.717863,
+            44.340914
+          ],
+          [
+            11.718215,
+            44.340958
+          ],
+          [
+            11.719465,
+            44.341213
+          ],
+          [
+            11.719569,
+            44.341248
+          ],
+          [
+            11.720639,
+            44.341726
+          ],
+          [
+            11.722412,
+            44.342967
+          ],
+          [
+            11.72308,
+            44.343393
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 487236359,
+        "subtype": "fence",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.723029,
+            44.343479
+          ],
+          [
+            11.724663,
+            44.344286
+          ],
+          [
+            11.724703,
+            44.344311
+          ],
+          [
+            11.724734,
+            44.344364
+          ],
+          [
+            11.724738,
+            44.344429
+          ],
+          [
+            11.724708,
+            44.34447
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 487236360,
+        "subtype": "fence",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.724659,
+            44.344464
+          ],
+          [
+            11.724672,
+            44.344508
+          ],
+          [
+            11.72466,
+            44.344576
+          ],
+          [
+            11.724543,
+            44.344781
+          ],
+          [
+            11.724287,
+            44.344859
+          ],
+          [
+            11.724228,
+            44.344856
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 487236361,
+        "subtype": "fence",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.72424,
+            44.344821
+          ],
+          [
+            11.723945,
+            44.344826
+          ],
+          [
+            11.723422,
+            44.344694
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 487236362,
+        "subtype": "fence",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.723521,
+            44.344675
+          ],
+          [
+            11.723441,
+            44.344652
+          ],
+          [
+            11.723339,
+            44.344659
+          ],
+          [
+            11.721617,
+            44.34417
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 487236363,
+        "subtype": "fence",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.72087,
+            44.343999
+          ],
+          [
+            11.720607,
+            44.343948
+          ],
+          [
+            11.720162,
+            44.343907
+          ],
+          [
+            11.719187,
+            44.34384
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 487236364,
+        "subtype": "fence",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.719222,
+            44.3438
+          ],
+          [
+            11.719112,
+            44.343815
+          ],
+          [
+            11.718184,
+            44.34372
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 487236365,
+        "subtype": "fence",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.718101,
+            44.343604
+          ],
+          [
+            11.715998,
+            44.343965
+          ],
+          [
+            11.715435,
+            44.344074
+          ],
+          [
+            11.713844,
+            44.344318
+          ],
+          [
+            11.713283,
+            44.344385
+          ],
+          [
+            11.712841,
+            44.344412
+          ],
+          [
+            11.712203,
+            44.344429
+          ],
+          [
+            11.710642,
+            44.344333
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 487236366,
+        "subtype": "fence",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.707539,
+            44.343027
+          ],
+          [
+            11.707151,
+            44.342973
+          ],
+          [
+            11.706739,
+            44.342867
+          ],
+          [
+            11.706588,
+            44.342814
+          ],
+          [
+            11.706411,
+            44.342695
+          ],
+          [
+            11.705821,
+            44.341664
+          ],
+          [
+            11.704882,
+            44.339416
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 487240178,
+        "subtype": "fence",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.706428,
+            44.343368
+          ],
+          [
+            11.706734,
+            44.343619
+          ],
+          [
+            11.707337,
+            44.344013
+          ],
+          [
+            11.708031,
+            44.344256
+          ],
+          [
+            11.708469,
+            44.344362
+          ],
+          [
+            11.70884,
+            44.34443
+          ],
+          [
+            11.708999,
+            44.34445
+          ],
+          [
+            11.7093,
+            44.344467
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 487413769,
+        "subtype": "wall",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.717335,
+            44.340288
+          ],
+          [
+            11.717349,
+            44.340319
+          ],
+          [
+            11.718519,
+            44.340635
+          ],
+          [
+            11.718543,
+            44.34062
+          ],
+          [
+            11.718301,
+            44.340546
+          ],
+          [
+            11.717335,
+            44.340288
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 487542306,
+        "subtype": "wall",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.710361,
+            44.341046
+          ],
+          [
+            11.710353,
+            44.341061
+          ],
+          [
+            11.71032,
+            44.341063
+          ],
+          [
+            11.710267,
+            44.341014
+          ],
+          [
+            11.709882,
+            44.340611
+          ],
+          [
+            11.709754,
+            44.340498
+          ],
+          [
+            11.709788,
+            44.340476
+          ],
+          [
+            11.709978,
+            44.340646
+          ],
+          [
+            11.710308,
+            44.341012
+          ],
+          [
+            11.710361,
+            44.341046
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 487545310,
+        "subtype": "wall",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.710331,
+            44.341113
+          ],
+          [
+            11.710383,
+            44.34113
+          ],
+          [
+            11.710625,
+            44.34138
+          ],
+          [
+            11.710782,
+            44.341347
+          ],
+          [
+            11.710809,
+            44.34136
+          ],
+          [
+            11.710594,
+            44.341409
+          ],
+          [
+            11.710331,
+            44.341113
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 592328685,
+        "subtype": "fence",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.707557,
+            44.344267
+          ],
+          [
+            11.708185,
+            44.344495
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 592328690,
+        "subtype": "fence",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.702724,
+            44.339544
+          ],
+          [
+            11.70274,
+            44.339482
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "barrier",
+        "osm_id": 695798638,
+        "subtype": "wall",
+        "overview": false
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            11.71578,
+            44.335744
+          ],
+          [
+            11.715811,
+            44.335852
+          ],
+          [
+            11.715279,
+            44.335929
+          ],
+          [
+            11.715191,
+            44.335604
+          ],
+          [
+            11.715718,
+            44.33553
+          ],
+          [
+            11.71576,
+            44.335675
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "runoff",
+        "osm_id": 487223620,
+        "subtype": "sand",
+        "area_m2": 3599.9,
+        "overview": false
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              11.703717,
+              44.337879
+            ],
+            [
+              11.704546,
+              44.338377
+            ],
+            [
+              11.704626,
+              44.338459
+            ],
+            [
+              11.704664,
+              44.33852
+            ],
+            [
+              11.704689,
+              44.338614
+            ],
+            [
+              11.704692,
+              44.338727
+            ],
+            [
+              11.704733,
+              44.338753
+            ],
+            [
+              11.704833,
+              44.338758
+            ],
+            [
+              11.704842,
+              44.338747
+            ],
+            [
+              11.704706,
+              44.338087
+            ],
+            [
+              11.70466,
+              44.337962
+            ],
+            [
+              11.704617,
+              44.337891
+            ],
+            [
+              11.704445,
+              44.337792
+            ],
+            [
+              11.704415,
+              44.33778
+            ],
+            [
+              11.704316,
+              44.33777
+            ],
+            [
+              11.704265,
+              44.33773
+            ],
+            [
+              11.703784,
+              44.337869
+            ],
+            [
+              11.703717,
+              44.337879
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "runoff",
+        "osm_id": 487223632,
+        "subtype": "sand",
+        "area_m2": 1693.9,
+        "overview": false
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              11.707757,
+              44.343339
+            ],
+            [
+              11.707926,
+              44.343419
+            ],
+            [
+              11.708014,
+              44.343511
+            ],
+            [
+              11.70811,
+              44.343646
+            ],
+            [
+              11.708124,
+              44.343658
+            ],
+            [
+              11.708155,
+              44.343658
+            ],
+            [
+              11.708162,
+              44.343623
+            ],
+            [
+              11.707982,
+              44.343248
+            ],
+            [
+              11.707918,
+              44.343189
+            ],
+            [
+              11.707566,
+              44.343114
+            ],
+            [
+              11.707335,
+              44.343047
+            ],
+            [
+              11.707198,
+              44.343021
+            ],
+            [
+              11.706999,
+              44.343006
+            ],
+            [
+              11.706878,
+              44.34302
+            ],
+            [
+              11.706869,
+              44.343035
+            ],
+            [
+              11.706879,
+              44.343048
+            ],
+            [
+              11.707757,
+              44.343339
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "runoff",
+        "osm_id": 487226212,
+        "subtype": "sand",
+        "area_m2": 4193.6,
+        "overview": false
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              11.703739,
+              44.338223
+            ],
+            [
+              11.703791,
+              44.338319
+            ],
+            [
+              11.703826,
+              44.338352
+            ],
+            [
+              11.703934,
+              44.338622
+            ],
+            [
+              11.704131,
+              44.339393
+            ],
+            [
+              11.704215,
+              44.339481
+            ],
+            [
+              11.704262,
+              44.339494
+            ],
+            [
+              11.704306,
+              44.339485
+            ],
+            [
+              11.704319,
+              44.339464
+            ],
+            [
+              11.704296,
+              44.339406
+            ],
+            [
+              11.704281,
+              44.339249
+            ],
+            [
+              11.704481,
+              44.338669
+            ],
+            [
+              11.704489,
+              44.338634
+            ],
+            [
+              11.704469,
+              44.338552
+            ],
+            [
+              11.704406,
+              44.338486
+            ],
+            [
+              11.703714,
+              44.338073
+            ],
+            [
+              11.703667,
+              44.338054
+            ],
+            [
+              11.703609,
+              44.338048
+            ],
+            [
+              11.703594,
+              44.338057
+            ],
+            [
+              11.7036,
+              44.338081
+            ],
+            [
+              11.703739,
+              44.338223
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "runoff",
+        "osm_id": 487240162,
+        "subtype": "sand",
+        "area_m2": 983.1,
+        "overview": false
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              11.716633,
+              44.34392
+            ],
+            [
+              11.717981,
+              44.34371
+            ],
+            [
+              11.718032,
+              44.343716
+            ],
+            [
+              11.718103,
+              44.343637
+            ],
+            [
+              11.718101,
+              44.343604
+            ],
+            [
+              11.716649,
+              44.343851
+            ],
+            [
+              11.716633,
+              44.34392
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "runoff",
+        "osm_id": 487240163,
+        "subtype": "sand",
+        "area_m2": 223.6,
+        "overview": false
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              11.717942,
+              44.343946
+            ],
+            [
+              11.717933,
+              44.343857
+            ],
+            [
+              11.717378,
+              44.343951
+            ],
+            [
+              11.717942,
+              44.343946
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "runoff",
+        "osm_id": 487240165,
+        "subtype": "sand",
+        "area_m2": 2178.5,
+        "overview": false
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              11.719328,
+              44.343934
+            ],
+            [
+              11.72016,
+              44.34394
+            ],
+            [
+              11.720162,
+              44.343907
+            ],
+            [
+              11.719187,
+              44.34384
+            ],
+            [
+              11.719166,
+              44.343808
+            ],
+            [
+              11.719112,
+              44.343815
+            ],
+            [
+              11.718118,
+              44.343711
+            ],
+            [
+              11.718102,
+              44.343747
+            ],
+            [
+              11.718141,
+              44.343799
+            ],
+            [
+              11.718141,
+              44.343949
+            ],
+            [
+              11.719328,
+              44.343934
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "runoff",
+        "osm_id": 487240167,
+        "subtype": "sand",
+        "area_m2": 1778.8,
+        "overview": false
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              11.723607,
+              44.345086
+            ],
+            [
+              11.724077,
+              44.345187
+            ],
+            [
+              11.724383,
+              44.345221
+            ],
+            [
+              11.72457,
+              44.345208
+            ],
+            [
+              11.724882,
+              44.345097
+            ],
+            [
+              11.724785,
+              44.344994
+            ],
+            [
+              11.72463,
+              44.345069
+            ],
+            [
+              11.724524,
+              44.345106
+            ],
+            [
+              11.724422,
+              44.345127
+            ],
+            [
+              11.72429,
+              44.345126
+            ],
+            [
+              11.724128,
+              44.345092
+            ],
+            [
+              11.722995,
+              44.344793
+            ],
+            [
+              11.722997,
+              44.344817
+            ],
+            [
+              11.723276,
+              44.344994
+            ],
+            [
+              11.723607,
+              44.345086
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "runoff",
+        "osm_id": 487240168,
+        "subtype": "sand",
+        "area_m2": 5474.2,
+        "overview": false
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              11.724895,
+              44.344832
+            ],
+            [
+              11.724898,
+              44.344857
+            ],
+            [
+              11.725099,
+              44.34492
+            ],
+            [
+              11.725206,
+              44.344909
+            ],
+            [
+              11.725257,
+              44.344887
+            ],
+            [
+              11.725364,
+              44.344807
+            ],
+            [
+              11.725534,
+              44.34464
+            ],
+            [
+              11.72558,
+              44.344588
+            ],
+            [
+              11.725601,
+              44.344525
+            ],
+            [
+              11.725849,
+              44.344348
+            ],
+            [
+              11.725931,
+              44.344265
+            ],
+            [
+              11.726029,
+              44.344118
+            ],
+            [
+              11.725926,
+              44.3441
+            ],
+            [
+              11.725958,
+              44.344035
+            ],
+            [
+              11.725817,
+              44.343933
+            ],
+            [
+              11.725796,
+              44.343944
+            ],
+            [
+              11.725541,
+              44.343833
+            ],
+            [
+              11.725528,
+              44.343871
+            ],
+            [
+              11.725042,
+              44.343747
+            ],
+            [
+              11.72503,
+              44.343756
+            ],
+            [
+              11.725038,
+              44.343796
+            ],
+            [
+              11.725222,
+              44.343911
+            ],
+            [
+              11.725261,
+              44.343958
+            ],
+            [
+              11.725306,
+              44.344073
+            ],
+            [
+              11.725302,
+              44.344135
+            ],
+            [
+              11.725288,
+              44.344186
+            ],
+            [
+              11.724895,
+              44.344832
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "runoff",
+        "osm_id": 487240169,
+        "subtype": "sand",
+        "area_m2": 3453,
+        "overview": false
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              11.724744,
+              44.344297
+            ],
+            [
+              11.724956,
+              44.343946
+            ],
+            [
+              11.723734,
+              44.343563
+            ],
+            [
+              11.723606,
+              44.343736
+            ],
+            [
+              11.724744,
+              44.344297
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "runoff",
+        "osm_id": 487240172,
+        "subtype": "sand",
+        "area_m2": 215.3,
+        "overview": false
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              11.717688,
+              44.340839
+            ],
+            [
+              11.717737,
+              44.340642
+            ],
+            [
+              11.717623,
+              44.340606
+            ],
+            [
+              11.717576,
+              44.340817
+            ],
+            [
+              11.717688,
+              44.340839
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "runoff",
+        "osm_id": 487240173,
+        "subtype": "sand",
+        "area_m2": 4747.3,
+        "overview": false
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              11.711885,
+              44.340806
+            ],
+            [
+              11.71108,
+              44.341125
+            ],
+            [
+              11.710996,
+              44.341136
+            ],
+            [
+              11.710831,
+              44.341127
+            ],
+            [
+              11.710666,
+              44.341094
+            ],
+            [
+              11.710594,
+              44.341064
+            ],
+            [
+              11.710466,
+              44.340961
+            ],
+            [
+              11.710088,
+              44.340525
+            ],
+            [
+              11.709962,
+              44.340012
+            ],
+            [
+              11.709975,
+              44.339941
+            ],
+            [
+              11.709952,
+              44.339941
+            ],
+            [
+              11.709918,
+              44.339971
+            ],
+            [
+              11.709782,
+              44.340276
+            ],
+            [
+              11.709766,
+              44.340345
+            ],
+            [
+              11.709872,
+              44.340554
+            ],
+            [
+              11.709978,
+              44.340646
+            ],
+            [
+              11.710308,
+              44.341012
+            ],
+            [
+              11.710361,
+              44.341046
+            ],
+            [
+              11.710557,
+              44.341242
+            ],
+            [
+              11.710629,
+              44.341281
+            ],
+            [
+              11.7107,
+              44.341286
+            ],
+            [
+              11.711004,
+              44.34127
+            ],
+            [
+              11.711199,
+              44.341237
+            ],
+            [
+              11.712307,
+              44.340901
+            ],
+            [
+              11.712267,
+              44.340878
+            ],
+            [
+              11.712272,
+              44.340834
+            ],
+            [
+              11.712295,
+              44.340809
+            ],
+            [
+              11.711885,
+              44.340806
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "runoff",
+        "osm_id": 487240174,
+        "subtype": "sand",
+        "area_m2": 5379.5,
+        "overview": false
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              11.710444,
+              44.339002
+            ],
+            [
+              11.710448,
+              44.339019
+            ],
+            [
+              11.71049,
+              44.339037
+            ],
+            [
+              11.710552,
+              44.339032
+            ],
+            [
+              11.710567,
+              44.339018
+            ],
+            [
+              11.710727,
+              44.338591
+            ],
+            [
+              11.710772,
+              44.338416
+            ],
+            [
+              11.710787,
+              44.338259
+            ],
+            [
+              11.710782,
+              44.33808
+            ],
+            [
+              11.710833,
+              44.337902
+            ],
+            [
+              11.710832,
+              44.337116
+            ],
+            [
+              11.710743,
+              44.337125
+            ],
+            [
+              11.71075,
+              44.336792
+            ],
+            [
+              11.710699,
+              44.336789
+            ],
+            [
+              11.710092,
+              44.336451
+            ],
+            [
+              11.710023,
+              44.336425
+            ],
+            [
+              11.709923,
+              44.336409
+            ],
+            [
+              11.709802,
+              44.336405
+            ],
+            [
+              11.709483,
+              44.336424
+            ],
+            [
+              11.709513,
+              44.336467
+            ],
+            [
+              11.709572,
+              44.3365
+            ],
+            [
+              11.709622,
+              44.336509
+            ],
+            [
+              11.709898,
+              44.3365
+            ],
+            [
+              11.710125,
+              44.336552
+            ],
+            [
+              11.710229,
+              44.336596
+            ],
+            [
+              11.710315,
+              44.336665
+            ],
+            [
+              11.710362,
+              44.336755
+            ],
+            [
+              11.710448,
+              44.337083
+            ],
+            [
+              11.710471,
+              44.337387
+            ],
+            [
+              11.710527,
+              44.337493
+            ],
+            [
+              11.710643,
+              44.337824
+            ],
+            [
+              11.710671,
+              44.338096
+            ],
+            [
+              11.710636,
+              44.338395
+            ],
+            [
+              11.710444,
+              44.339002
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "runoff",
+        "osm_id": 487240175,
+        "subtype": "sand",
+        "area_m2": 2584.4,
+        "overview": false
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              11.702239,
+              44.337233
+            ],
+            [
+              11.702267,
+              44.337221
+            ],
+            [
+              11.702272,
+              44.337182
+            ],
+            [
+              11.702155,
+              44.337109
+            ],
+            [
+              11.702017,
+              44.336998
+            ],
+            [
+              11.701953,
+              44.336868
+            ],
+            [
+              11.701953,
+              44.336788
+            ],
+            [
+              11.701966,
+              44.336705
+            ],
+            [
+              11.702052,
+              44.33656
+            ],
+            [
+              11.702178,
+              44.336463
+            ],
+            [
+              11.702246,
+              44.336435
+            ],
+            [
+              11.702249,
+              44.336414
+            ],
+            [
+              11.70221,
+              44.336403
+            ],
+            [
+              11.701543,
+              44.336471
+            ],
+            [
+              11.701406,
+              44.336517
+            ],
+            [
+              11.70137,
+              44.336555
+            ],
+            [
+              11.701382,
+              44.336593
+            ],
+            [
+              11.701757,
+              44.336937
+            ],
+            [
+              11.701868,
+              44.337004
+            ],
+            [
+              11.701963,
+              44.337092
+            ],
+            [
+              11.702203,
+              44.337232
+            ],
+            [
+              11.702239,
+              44.337233
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "class": "runoff",
+        "osm_id": 487240179,
+        "subtype": "sand",
+        "area_m2": 9271.5,
+        "overview": false
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              11.705621,
+              44.341765
+            ],
+            [
+              11.705604,
+              44.341755
+            ],
+            [
+              11.705554,
+              44.341763
+            ],
+            [
+              11.705537,
+              44.341786
+            ],
+            [
+              11.70553,
+              44.341868
+            ],
+            [
+              11.705648,
+              44.342076
+            ],
+            [
+              11.705962,
+              44.342828
+            ],
+            [
+              11.706025,
+              44.342919
+            ],
+            [
+              11.706137,
+              44.343025
+            ],
+            [
+              11.706166,
+              44.343111
+            ],
+            [
+              11.706317,
+              44.34318
+            ],
+            [
+              11.706428,
+              44.34329
+            ],
+            [
+              11.706632,
+              44.343458
+            ],
+            [
+              11.706949,
+              44.343695
+            ],
+            [
+              11.707285,
+              44.343901
+            ],
+            [
+              11.707542,
+              44.34402
+            ],
+            [
+              11.707731,
+              44.344092
+            ],
+            [
+              11.708077,
+              44.34421
+            ],
+            [
+              11.708262,
+              44.34426
+            ],
+            [
+              11.708308,
+              44.344207
+            ],
+            [
+              11.708161,
+              44.344153
+            ],
+            [
+              11.708092,
+              44.344109
+            ],
+            [
+              11.708027,
+              44.344043
+            ],
+            [
+              11.707979,
+              44.343959
+            ],
+            [
+              11.707873,
+              44.343635
+            ],
+            [
+              11.707832,
+              44.343582
+            ],
+            [
+              11.707763,
+              44.343528
+            ],
+            [
+              11.707703,
+              44.343492
+            ],
+            [
+              11.706548,
+              44.343097
+            ],
+            [
+              11.706358,
+              44.342994
+            ],
+            [
+              11.706303,
+              44.342943
+            ],
+            [
+              11.706193,
+              44.342792
+            ],
+            [
+              11.705621,
+              44.341765
+            ]
+          ]
+        ]
+      }
+    }
+  ],
+  "metrics": [
+    {
+      "class": "barrier",
+      "osm_id": 1022596380,
+      "subtype": "fence",
+      "nearest_centerline_m": 38.147
+    },
+    {
+      "class": "barrier",
+      "osm_id": 1022596381,
+      "subtype": "fence",
+      "nearest_centerline_m": 52.896
+    },
+    {
+      "class": "barrier",
+      "osm_id": 1023653991,
+      "subtype": "wall",
+      "nearest_centerline_m": 20.369
+    },
+    {
+      "class": "barrier",
+      "osm_id": 1023653992,
+      "subtype": "fence",
+      "nearest_centerline_m": 41.388
+    },
+    {
+      "class": "barrier",
+      "osm_id": 1023656343,
+      "subtype": "fence",
+      "nearest_centerline_m": 16.087
+    },
+    {
+      "class": "barrier",
+      "osm_id": 1023656345,
+      "subtype": "fence",
+      "nearest_centerline_m": 10.666
+    },
+    {
+      "class": "barrier",
+      "osm_id": 1023657719,
+      "subtype": "fence",
+      "nearest_centerline_m": 13.669
+    },
+    {
+      "class": "barrier",
+      "osm_id": 1023657721,
+      "subtype": "wall",
+      "nearest_centerline_m": 66.687
+    },
+    {
+      "class": "barrier",
+      "osm_id": 1023664835,
+      "subtype": "fence",
+      "nearest_centerline_m": 17.07
+    },
+    {
+      "class": "barrier",
+      "osm_id": 1023664838,
+      "subtype": "fence",
+      "nearest_centerline_m": 24.073
+    },
+    {
+      "class": "barrier",
+      "osm_id": 1023664839,
+      "subtype": "gate",
+      "nearest_centerline_m": 20.115
+    },
+    {
+      "class": "barrier",
+      "osm_id": 1023902676,
+      "subtype": "gate",
+      "nearest_centerline_m": 11.98
+    },
+    {
+      "class": "barrier",
+      "osm_id": 1023902677,
+      "subtype": "fence",
+      "nearest_centerline_m": 11.43
+    },
+    {
+      "class": "barrier",
+      "osm_id": 1023902678,
+      "subtype": "wall",
+      "nearest_centerline_m": 16.459
+    },
+    {
+      "class": "barrier",
+      "osm_id": 1028370049,
+      "subtype": "fence",
+      "nearest_centerline_m": 10.657
+    },
+    {
+      "class": "barrier",
+      "osm_id": 1028370051,
+      "subtype": "fence",
+      "nearest_centerline_m": 14.398
+    },
+    {
+      "class": "barrier",
+      "osm_id": 1056482814,
+      "subtype": "fence",
+      "nearest_centerline_m": 37.448
+    },
+    {
+      "class": "barrier",
+      "osm_id": 1056957160,
+      "subtype": "fence",
+      "nearest_centerline_m": 27.244
+    },
+    {
+      "class": "barrier",
+      "osm_id": 1060240596,
+      "subtype": "fence",
+      "nearest_centerline_m": 14.416
+    },
+    {
+      "class": "barrier",
+      "osm_id": 1062516676,
+      "subtype": "wall",
+      "nearest_centerline_m": 45.787
+    },
+    {
+      "class": "barrier",
+      "osm_id": 1066945586,
+      "subtype": "fence",
+      "nearest_centerline_m": 14.35
+    },
+    {
+      "class": "barrier",
+      "osm_id": 1068094942,
+      "subtype": "fence",
+      "nearest_centerline_m": 32.242
+    },
+    {
+      "class": "barrier",
+      "osm_id": 1155766251,
+      "subtype": "wall",
+      "nearest_centerline_m": 74.217
+    },
+    {
+      "class": "barrier",
+      "osm_id": 1155766252,
+      "subtype": "wall",
+      "nearest_centerline_m": 42.872
+    },
+    {
+      "class": "barrier",
+      "osm_id": 1155766253,
+      "subtype": "wall",
+      "nearest_centerline_m": 41.253
+    },
+    {
+      "class": "barrier",
+      "osm_id": 1206954238,
+      "subtype": "hedge",
+      "nearest_centerline_m": 156.14
+    },
+    {
+      "class": "barrier",
+      "osm_id": 1295806532,
+      "subtype": "fence",
+      "nearest_centerline_m": 225.587
+    },
+    {
+      "class": "barrier",
+      "osm_id": 1295806533,
+      "subtype": "fence",
+      "nearest_centerline_m": 460.787
+    },
+    {
+      "class": "barrier",
+      "osm_id": 138794104,
+      "subtype": "fence",
+      "nearest_centerline_m": 143.352
+    },
+    {
+      "class": "barrier",
+      "osm_id": 1462300893,
+      "subtype": "wall",
+      "nearest_centerline_m": 19.576
+    },
+    {
+      "class": "barrier",
+      "osm_id": 1462300900,
+      "subtype": "wall",
+      "nearest_centerline_m": 23.324
+    },
+    {
+      "class": "barrier",
+      "osm_id": 1462300902,
+      "subtype": "fence",
+      "nearest_centerline_m": 18.01
+    },
+    {
+      "class": "barrier",
+      "osm_id": 1462300903,
+      "subtype": "wall",
+      "nearest_centerline_m": 16.917
+    },
+    {
+      "class": "barrier",
+      "osm_id": 1462300905,
+      "subtype": "fence",
+      "nearest_centerline_m": 11.225
+    },
+    {
+      "class": "barrier",
+      "osm_id": 1462300907,
+      "subtype": "fence",
+      "nearest_centerline_m": 10.815
+    },
+    {
+      "class": "barrier",
+      "osm_id": 1462300908,
+      "subtype": "fence",
+      "nearest_centerline_m": 10.311
+    },
+    {
+      "class": "barrier",
+      "osm_id": 1462300909,
+      "subtype": "fence",
+      "nearest_centerline_m": 9.954
+    },
+    {
+      "class": "barrier",
+      "osm_id": 1462300910,
+      "subtype": "fence",
+      "nearest_centerline_m": 18.187
+    },
+    {
+      "class": "barrier",
+      "osm_id": 1462300911,
+      "subtype": "fence",
+      "nearest_centerline_m": 9.899
+    },
+    {
+      "class": "barrier",
+      "osm_id": 1462300912,
+      "subtype": "fence",
+      "nearest_centerline_m": 9.881
+    },
+    {
+      "class": "barrier",
+      "osm_id": 1462300913,
+      "subtype": "fence",
+      "nearest_centerline_m": 9.891
+    },
+    {
+      "class": "barrier",
+      "osm_id": 1462300914,
+      "subtype": "wall",
+      "nearest_centerline_m": 9.865
+    },
+    {
+      "class": "barrier",
+      "osm_id": 1462300915,
+      "subtype": "fence",
+      "nearest_centerline_m": 10.262
+    },
+    {
+      "class": "barrier",
+      "osm_id": 1462300916,
+      "subtype": "wall",
+      "nearest_centerline_m": 10.311
+    },
+    {
+      "class": "barrier",
+      "osm_id": 1462300917,
+      "subtype": "wall",
+      "nearest_centerline_m": 16.917
+    },
+    {
+      "class": "barrier",
+      "osm_id": 1462300918,
+      "subtype": "fence",
+      "nearest_centerline_m": 14.806
+    },
+    {
+      "class": "barrier",
+      "osm_id": 1462300919,
+      "subtype": "wall",
+      "nearest_centerline_m": 14.806
+    },
+    {
+      "class": "barrier",
+      "osm_id": 1462300920,
+      "subtype": "wall",
+      "nearest_centerline_m": 28.358
+    },
+    {
+      "class": "barrier",
+      "osm_id": 1462300921,
+      "subtype": "wall",
+      "nearest_centerline_m": 56.729
+    },
+    {
+      "class": "barrier",
+      "osm_id": 1462300922,
+      "subtype": "wall",
+      "nearest_centerline_m": 25.519
+    },
+    {
+      "class": "barrier",
+      "osm_id": 1462300923,
+      "subtype": "wall",
+      "nearest_centerline_m": 16.134
+    },
+    {
+      "class": "barrier",
+      "osm_id": 1462300924,
+      "subtype": "fence",
+      "nearest_centerline_m": 16.8
+    },
+    {
+      "class": "barrier",
+      "osm_id": 1462300925,
+      "subtype": "fence",
+      "nearest_centerline_m": 23.816
+    },
+    {
+      "class": "barrier",
+      "osm_id": 1462300926,
+      "subtype": "wall",
+      "nearest_centerline_m": 22.886
+    },
+    {
+      "class": "barrier",
+      "osm_id": 1462300927,
+      "subtype": "wall",
+      "nearest_centerline_m": 7.975
+    },
+    {
+      "class": "barrier",
+      "osm_id": 1462300928,
+      "subtype": "fence",
+      "nearest_centerline_m": 21.379
+    },
+    {
+      "class": "barrier",
+      "osm_id": 1462300929,
+      "subtype": "fence",
+      "nearest_centerline_m": 22.998
+    },
+    {
+      "class": "barrier",
+      "osm_id": 1462300930,
+      "subtype": "fence",
+      "nearest_centerline_m": 28.342
+    },
+    {
+      "class": "barrier",
+      "osm_id": 1462300932,
+      "subtype": "fence",
+      "nearest_centerline_m": 15.079
+    },
+    {
+      "class": "barrier",
+      "osm_id": 1462300941,
+      "subtype": "gate",
+      "nearest_centerline_m": 27.698
+    },
+    {
+      "class": "barrier",
+      "osm_id": 1462300942,
+      "subtype": "wall",
+      "nearest_centerline_m": 28.095
+    },
+    {
+      "class": "barrier",
+      "osm_id": 1462300943,
+      "subtype": "gate",
+      "nearest_centerline_m": 106.081
+    },
+    {
+      "class": "barrier",
+      "osm_id": 1462300944,
+      "subtype": "gate",
+      "nearest_centerline_m": 68.174
+    },
+    {
+      "class": "barrier",
+      "osm_id": 1462300945,
+      "subtype": "gate",
+      "nearest_centerline_m": 41.844
+    },
+    {
+      "class": "barrier",
+      "osm_id": 1462300946,
+      "subtype": "fence",
+      "nearest_centerline_m": 24.829
+    },
+    {
+      "class": "barrier",
+      "osm_id": 1462300947,
+      "subtype": "fence",
+      "nearest_centerline_m": 28.414
+    },
+    {
+      "class": "barrier",
+      "osm_id": 1462300948,
+      "subtype": "fence",
+      "nearest_centerline_m": 25.632
+    },
+    {
+      "class": "barrier",
+      "osm_id": 1462300949,
+      "subtype": "fence",
+      "nearest_centerline_m": 25.632
+    },
+    {
+      "class": "barrier",
+      "osm_id": 1462300950,
+      "subtype": "wall",
+      "nearest_centerline_m": 29.417
+    },
+    {
+      "class": "barrier",
+      "osm_id": 1462300951,
+      "subtype": "gate",
+      "nearest_centerline_m": 23.953
+    },
+    {
+      "class": "barrier",
+      "osm_id": 1462300952,
+      "subtype": "wall",
+      "nearest_centerline_m": 16.087
+    },
+    {
+      "class": "barrier",
+      "osm_id": 1462300955,
+      "subtype": "fence",
+      "nearest_centerline_m": 43.717
+    },
+    {
+      "class": "barrier",
+      "osm_id": 1462300958,
+      "subtype": "wall",
+      "nearest_centerline_m": 42.121
+    },
+    {
+      "class": "barrier",
+      "osm_id": 1462300960,
+      "subtype": "wall",
+      "nearest_centerline_m": 81.126
+    },
+    {
+      "class": "barrier",
+      "osm_id": 1462300961,
+      "subtype": "wall",
+      "nearest_centerline_m": 58.425
+    },
+    {
+      "class": "barrier",
+      "osm_id": 1462300962,
+      "subtype": "gate",
+      "nearest_centerline_m": 52.012
+    },
+    {
+      "class": "barrier",
+      "osm_id": 1462300966,
+      "subtype": "fence",
+      "nearest_centerline_m": 43.165
+    },
+    {
+      "class": "barrier",
+      "osm_id": 1462300970,
+      "subtype": "gate",
+      "nearest_centerline_m": 15.401
+    },
+    {
+      "class": "barrier",
+      "osm_id": 1462300972,
+      "subtype": "retaining_wall",
+      "nearest_centerline_m": 26.924
+    },
+    {
+      "class": "barrier",
+      "osm_id": 1462300973,
+      "subtype": "retaining_wall",
+      "nearest_centerline_m": 20.046
+    },
+    {
+      "class": "barrier",
+      "osm_id": 1462300974,
+      "subtype": "wall",
+      "nearest_centerline_m": 20.39
+    },
+    {
+      "class": "barrier",
+      "osm_id": 1462300975,
+      "subtype": "gate",
+      "nearest_centerline_m": 12.081
+    },
+    {
+      "class": "barrier",
+      "osm_id": 1462300976,
+      "subtype": "fence",
+      "nearest_centerline_m": 22.004
+    },
+    {
+      "class": "barrier",
+      "osm_id": 1462300977,
+      "subtype": "wall",
+      "nearest_centerline_m": 12.117
+    },
+    {
+      "class": "barrier",
+      "osm_id": 1462300978,
+      "subtype": "fence",
+      "nearest_centerline_m": 47.489
+    },
+    {
+      "class": "barrier",
+      "osm_id": 1462300980,
+      "subtype": "wall",
+      "nearest_centerline_m": 18.92
+    },
+    {
+      "class": "barrier",
+      "osm_id": 1462300982,
+      "subtype": "fence",
+      "nearest_centerline_m": 12.148
+    },
+    {
+      "class": "barrier",
+      "osm_id": 1462300984,
+      "subtype": "fence",
+      "nearest_centerline_m": 11.704
+    },
+    {
+      "class": "barrier",
+      "osm_id": 1462300985,
+      "subtype": "wall",
+      "nearest_centerline_m": 15.46
+    },
+    {
+      "class": "barrier",
+      "osm_id": 1517233159,
+      "subtype": "fence",
+      "nearest_centerline_m": 691.602
+    },
+    {
+      "class": "barrier",
+      "osm_id": 1550146511,
+      "subtype": "fence",
+      "nearest_centerline_m": 261.443
+    },
+    {
+      "class": "barrier",
+      "osm_id": 1550146512,
+      "subtype": "fence",
+      "nearest_centerline_m": 199.85
+    },
+    {
+      "class": "barrier",
+      "osm_id": 42010062,
+      "subtype": "fence",
+      "nearest_centerline_m": 14.806
+    },
+    {
+      "class": "barrier",
+      "osm_id": 487236315,
+      "subtype": "fence",
+      "nearest_centerline_m": 19.126
+    },
+    {
+      "class": "barrier",
+      "osm_id": 487236316,
+      "subtype": "fence",
+      "nearest_centerline_m": 13.904
+    },
+    {
+      "class": "barrier",
+      "osm_id": 487236317,
+      "subtype": "fence",
+      "nearest_centerline_m": 14.733
+    },
+    {
+      "class": "barrier",
+      "osm_id": 487236318,
+      "subtype": "fence",
+      "nearest_centerline_m": 14.075
+    },
+    {
+      "class": "barrier",
+      "osm_id": 487236319,
+      "subtype": "fence",
+      "nearest_centerline_m": 22.899
+    },
+    {
+      "class": "barrier",
+      "osm_id": 487236320,
+      "subtype": "fence",
+      "nearest_centerline_m": 13.029
+    },
+    {
+      "class": "barrier",
+      "osm_id": 487236321,
+      "subtype": "fence",
+      "nearest_centerline_m": 13.837
+    },
+    {
+      "class": "barrier",
+      "osm_id": 487236322,
+      "subtype": "fence",
+      "nearest_centerline_m": 21.677
+    },
+    {
+      "class": "barrier",
+      "osm_id": 487236323,
+      "subtype": "fence",
+      "nearest_centerline_m": 37.084
+    },
+    {
+      "class": "barrier",
+      "osm_id": 487236324,
+      "subtype": "fence",
+      "nearest_centerline_m": 40.575
+    },
+    {
+      "class": "barrier",
+      "osm_id": 487236325,
+      "subtype": "fence",
+      "nearest_centerline_m": 19.427
+    },
+    {
+      "class": "barrier",
+      "osm_id": 487236326,
+      "subtype": "fence",
+      "nearest_centerline_m": 13.853
+    },
+    {
+      "class": "barrier",
+      "osm_id": 487236327,
+      "subtype": "fence",
+      "nearest_centerline_m": 15.842
+    },
+    {
+      "class": "barrier",
+      "osm_id": 487236328,
+      "subtype": "fence",
+      "nearest_centerline_m": 12.624
+    },
+    {
+      "class": "barrier",
+      "osm_id": 487236329,
+      "subtype": "wall",
+      "nearest_centerline_m": 6.84
+    },
+    {
+      "class": "barrier",
+      "osm_id": 487236330,
+      "subtype": "wall",
+      "nearest_centerline_m": 21.691
+    },
+    {
+      "class": "barrier",
+      "osm_id": 487236331,
+      "subtype": "fence",
+      "nearest_centerline_m": 16.316
+    },
+    {
+      "class": "barrier",
+      "osm_id": 487236332,
+      "subtype": "wall",
+      "nearest_centerline_m": 9.236
+    },
+    {
+      "class": "barrier",
+      "osm_id": 487236333,
+      "subtype": "fence",
+      "nearest_centerline_m": 15.76
+    },
+    {
+      "class": "barrier",
+      "osm_id": 487236334,
+      "subtype": "wall",
+      "nearest_centerline_m": 18.544
+    },
+    {
+      "class": "barrier",
+      "osm_id": 487236335,
+      "subtype": "fence",
+      "nearest_centerline_m": 51.062
+    },
+    {
+      "class": "barrier",
+      "osm_id": 487236336,
+      "subtype": "fence",
+      "nearest_centerline_m": 32.841
+    },
+    {
+      "class": "barrier",
+      "osm_id": 487236337,
+      "subtype": "fence",
+      "nearest_centerline_m": 45.874
+    },
+    {
+      "class": "barrier",
+      "osm_id": 487236338,
+      "subtype": "fence",
+      "nearest_centerline_m": 22.225
+    },
+    {
+      "class": "barrier",
+      "osm_id": 487236339,
+      "subtype": "fence",
+      "nearest_centerline_m": 17.345
+    },
+    {
+      "class": "barrier",
+      "osm_id": 487236340,
+      "subtype": "fence",
+      "nearest_centerline_m": 9.711
+    },
+    {
+      "class": "barrier",
+      "osm_id": 487236341,
+      "subtype": "fence",
+      "nearest_centerline_m": 9.042
+    },
+    {
+      "class": "barrier",
+      "osm_id": 487236342,
+      "subtype": "fence",
+      "nearest_centerline_m": 11.98
+    },
+    {
+      "class": "barrier",
+      "osm_id": 487236344,
+      "subtype": "fence",
+      "nearest_centerline_m": 13.366
+    },
+    {
+      "class": "barrier",
+      "osm_id": 487236345,
+      "subtype": "fence",
+      "nearest_centerline_m": 25.797
+    },
+    {
+      "class": "barrier",
+      "osm_id": 487236346,
+      "subtype": "fence",
+      "nearest_centerline_m": 20.986
+    },
+    {
+      "class": "barrier",
+      "osm_id": 487236347,
+      "subtype": "fence",
+      "nearest_centerline_m": 22.079
+    },
+    {
+      "class": "barrier",
+      "osm_id": 487236348,
+      "subtype": "fence",
+      "nearest_centerline_m": 14.688
+    },
+    {
+      "class": "barrier",
+      "osm_id": 487236349,
+      "subtype": "fence",
+      "nearest_centerline_m": 13.077
+    },
+    {
+      "class": "barrier",
+      "osm_id": 487236350,
+      "subtype": "fence",
+      "nearest_centerline_m": 13.509
+    },
+    {
+      "class": "barrier",
+      "osm_id": 487236351,
+      "subtype": "fence",
+      "nearest_centerline_m": 15.892
+    },
+    {
+      "class": "barrier",
+      "osm_id": 487236352,
+      "subtype": "fence",
+      "nearest_centerline_m": 19.487
+    },
+    {
+      "class": "barrier",
+      "osm_id": 487236353,
+      "subtype": "fence",
+      "nearest_centerline_m": 10.248
+    },
+    {
+      "class": "barrier",
+      "osm_id": 487236354,
+      "subtype": "fence",
+      "nearest_centerline_m": 11.717
+    },
+    {
+      "class": "barrier",
+      "osm_id": 487236356,
+      "subtype": "fence",
+      "nearest_centerline_m": 43.843
+    },
+    {
+      "class": "barrier",
+      "osm_id": 487236357,
+      "subtype": "fence",
+      "nearest_centerline_m": 10.657
+    },
+    {
+      "class": "barrier",
+      "osm_id": 487236358,
+      "subtype": "fence",
+      "nearest_centerline_m": 11.132
+    },
+    {
+      "class": "barrier",
+      "osm_id": 487236359,
+      "subtype": "fence",
+      "nearest_centerline_m": 21.312
+    },
+    {
+      "class": "barrier",
+      "osm_id": 487236360,
+      "subtype": "fence",
+      "nearest_centerline_m": 19.19
+    },
+    {
+      "class": "barrier",
+      "osm_id": 487236361,
+      "subtype": "fence",
+      "nearest_centerline_m": 13.809
+    },
+    {
+      "class": "barrier",
+      "osm_id": 487236362,
+      "subtype": "fence",
+      "nearest_centerline_m": 14.177
+    },
+    {
+      "class": "barrier",
+      "osm_id": 487236363,
+      "subtype": "fence",
+      "nearest_centerline_m": 11.989
+    },
+    {
+      "class": "barrier",
+      "osm_id": 487236364,
+      "subtype": "fence",
+      "nearest_centerline_m": 23.473
+    },
+    {
+      "class": "barrier",
+      "osm_id": 487236365,
+      "subtype": "fence",
+      "nearest_centerline_m": 10.127
+    },
+    {
+      "class": "barrier",
+      "osm_id": 487236366,
+      "subtype": "fence",
+      "nearest_centerline_m": 10.478
+    },
+    {
+      "class": "barrier",
+      "osm_id": 487240178,
+      "subtype": "fence",
+      "nearest_centerline_m": 18.182
+    },
+    {
+      "class": "barrier",
+      "osm_id": 487413769,
+      "subtype": "wall",
+      "nearest_centerline_m": 13.441
+    },
+    {
+      "class": "barrier",
+      "osm_id": 487542306,
+      "subtype": "wall",
+      "nearest_centerline_m": 37.453
+    },
+    {
+      "class": "barrier",
+      "osm_id": 487545310,
+      "subtype": "wall",
+      "nearest_centerline_m": 42.07
+    },
+    {
+      "class": "barrier",
+      "osm_id": 592328685,
+      "subtype": "fence",
+      "nearest_centerline_m": 40.64
+    },
+    {
+      "class": "barrier",
+      "osm_id": 592328690,
+      "subtype": "fence",
+      "nearest_centerline_m": 131.907
+    },
+    {
+      "class": "barrier",
+      "osm_id": 695798638,
+      "subtype": "wall",
+      "nearest_centerline_m": 423.814
+    },
+    {
+      "class": "runoff",
+      "osm_id": 487223620,
+      "subtype": "sand",
+      "nearest_centerline_m": 6.795
+    },
+    {
+      "class": "runoff",
+      "osm_id": 487223632,
+      "subtype": "sand",
+      "nearest_centerline_m": 7.164
+    },
+    {
+      "class": "runoff",
+      "osm_id": 487226212,
+      "subtype": "sand",
+      "nearest_centerline_m": 7.66
+    },
+    {
+      "class": "runoff",
+      "osm_id": 487240162,
+      "subtype": "sand",
+      "nearest_centerline_m": 14.301
+    },
+    {
+      "class": "runoff",
+      "osm_id": 487240163,
+      "subtype": "sand",
+      "nearest_centerline_m": 10.464
+    },
+    {
+      "class": "runoff",
+      "osm_id": 487240165,
+      "subtype": "sand",
+      "nearest_centerline_m": 7.862
+    },
+    {
+      "class": "runoff",
+      "osm_id": 487240167,
+      "subtype": "sand",
+      "nearest_centerline_m": 8.052
+    },
+    {
+      "class": "runoff",
+      "osm_id": 487240168,
+      "subtype": "sand",
+      "nearest_centerline_m": 7.557
+    },
+    {
+      "class": "runoff",
+      "osm_id": 487240169,
+      "subtype": "sand",
+      "nearest_centerline_m": 7.715
+    },
+    {
+      "class": "runoff",
+      "osm_id": 487240172,
+      "subtype": "sand",
+      "nearest_centerline_m": 8.246
+    },
+    {
+      "class": "runoff",
+      "osm_id": 487240173,
+      "subtype": "sand",
+      "nearest_centerline_m": 6.718
+    },
+    {
+      "class": "runoff",
+      "osm_id": 487240174,
+      "subtype": "sand",
+      "nearest_centerline_m": 6.902
+    },
+    {
+      "class": "runoff",
+      "osm_id": 487240175,
+      "subtype": "sand",
+      "nearest_centerline_m": 7.953
+    },
+    {
+      "class": "runoff",
+      "osm_id": 487240179,
+      "subtype": "sand",
+      "nearest_centerline_m": 7.608
+    }
+  ],
+  "limits": [
+    "The source coverage is incomplete by design: OSM mapped ways only; gaps are not filled; multipolygon relations are not assembled.",
+    "The 150 barrier features are mapped walls/fences/hedges/guard rails/gates/retaining walls, not necessarily circuit edge limits.",
+    "The 14 sand runoff polygons are mapped only where present and do not form a complete continuous track boundary.",
+    "No mapped kerb features were found in this context layer.",
+    "No left/right track-edge profile or station-wise width can be derived from this inventory alone.",
+    "Not certified for vehicle footprint, inside/outside overlap, available room, unsafe rejoin or duel geometry."
+  ]
+}

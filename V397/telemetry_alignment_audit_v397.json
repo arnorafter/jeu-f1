@@ -1,0 +1,32 @@
+{
+  "version": "V397",
+  "source_sha256": {
+    "TELEMETRIE_F1_RESULTATS.zip": "75838d7300ce70f2d9df8c7f91f81635db43925b489dc131535e4e2acfff94de",
+    "DONNEES_F1_COMPLETES_RESULTATS.zip": "cf65f98ae2b3612ab066eace5baac57573531b94406449a5737bcf3a2f9a5d10",
+    "Calcul_geometrie_portions_18_circuits_v1.xlsx": "91e1d41b22943d239a314f926a954841c601616e7dce7cc2e75670fe4d0d969e"
+  },
+  "method": {
+    "algorithm": "V182 rigid 2D ICP, 8 initial rotations, 25 iterations, 85% trimmed fit; full-point metrics reported",
+    "coordinate_scale_to_meters": 0.1,
+    "lap_selection": "Six fastest distinct-driver laps; valid duration and all three sectors; not pit-out; weather bracketing within 90 seconds and zero rainfall observations in lap ±30 seconds.",
+    "thresholds": {
+      "max_alignment_rmse_m": 10.0,
+      "min_centerline_coverage_pct": 95.0,
+      "min_direction_consistency_pct": 95.0,
+      "pass_abs_length_error_pct": 1.0,
+      "reject_abs_length_error_pct": 2.0
+    }
+  },
+  "circuits": [
+    {"circuit":"Abu Dhabi","session_key":9658,"geometry_source":"bacinger GeoJSON","geometry_point_count":133,"centerline_length_m":5292.7,"reference_length_m":5281.0,"length_error_pct":0.222,"lap_count":6,"dry_weather_verified_laps":6,"max_alignment_rmse_m":43.695,"median_alignment_rmse_m":43.131,"min_centerline_coverage_pct":97.744,"min_direction_consistency_pct":99.689,"status":"reject","lap_refs":["4:15","81:15","55:15","27:16","1:11","16:11"]},
+    {"circuit":"Mexico","session_key":9621,"geometry_source":"TUMFTM centreline","geometry_point_count":860,"centerline_length_m":4297.2,"reference_length_m":4304.0,"length_error_pct":-0.158,"lap_count":6,"dry_weather_verified_laps":6,"max_alignment_rmse_m":4.369,"median_alignment_rmse_m":4.287,"min_centerline_coverage_pct":98.953,"min_direction_consistency_pct":100.0,"status":"pass","lap_refs":["55:20","1:17","4:14","16:20","63:18","44:15"]},
+    {"circuit":"Canada","session_key":9527,"geometry_source":"TUMFTM centreline","geometry_point_count":872,"centerline_length_m":4357.5,"reference_length_m":4361.0,"length_error_pct":-0.08,"lap_count":6,"dry_weather_verified_laps":6,"max_alignment_rmse_m":3.839,"median_alignment_rmse_m":3.236,"min_centerline_coverage_pct":98.509,"min_direction_consistency_pct":100.0,"status":"pass","lap_refs":["63:19","44:19","1:26","4:16","22:16","81:12"]},
+    {"circuit":"Brazil","session_key":9627,"geometry_source":"TUMFTM centreline","geometry_point_count":862,"centerline_length_m":4304.6,"reference_length_m":4309.0,"length_error_pct":-0.102,"lap_count":6,"dry_weather_verified_laps":6,"max_alignment_rmse_m":3.876,"median_alignment_rmse_m":3.74,"min_centerline_coverage_pct":98.608,"min_direction_consistency_pct":100.0,"status":"pass","lap_refs":["81:14","63:16","18:15","1:13","30:17","11:12"]},
+    {"circuit":"Australia","session_key":9484,"geometry_source":"TUMFTM centreline","geometry_point_count":1060,"centerline_length_m":5298.7,"reference_length_m":5278.0,"length_error_pct":0.392,"lap_count":6,"dry_weather_verified_laps":6,"max_alignment_rmse_m":6.481,"median_alignment_rmse_m":6.306,"min_centerline_coverage_pct":98.585,"min_direction_consistency_pct":100.0,"status":"pass","lap_refs":["1:20","55:17","11:21","16:14","4:18","81:17"]},
+    {"circuit":"Espagne","session_key":9535,"geometry_source":"TUMFTM centreline","geometry_point_count":931,"centerline_length_m":4649.8,"reference_length_m":4655.0,"length_error_pct":-0.112,"lap_count":6,"dry_weather_verified_laps":6,"max_alignment_rmse_m":7.653,"median_alignment_rmse_m":7.347,"min_centerline_coverage_pct":97.852,"min_direction_consistency_pct":100.0,"status":"pass","lap_refs":["4:11","1:11","44:17","63:15","16:11","55:11"]},
+    {"circuit":"Autriche","session_key":9541,"geometry_source":"TUMFTM centreline","geometry_point_count":864,"centerline_length_m":4315.4,"reference_length_m":4318.0,"length_error_pct":-0.06,"lap_count":6,"dry_weather_verified_laps":6,"max_alignment_rmse_m":4.344,"median_alignment_rmse_m":4.13,"min_centerline_coverage_pct":98.958,"min_direction_consistency_pct":100.0,"status":"pass","lap_refs":["1:17","4:19","81:16","63:17","55:17","44:17"]},
+    {"circuit":"Chine","session_key":9664,"geometry_source":"TUMFTM centreline","geometry_point_count":1090,"centerline_length_m":5445.2,"reference_length_m":5451.0,"length_error_pct":-0.106,"lap_count":6,"dry_weather_verified_laps":6,"max_alignment_rmse_m":5.034,"median_alignment_rmse_m":4.947,"min_centerline_coverage_pct":98.991,"min_direction_consistency_pct":100.0,"status":"pass","lap_refs":["1:17","11:18","14:14","4:14","81:15","16:19"]},
+    {"circuit":"Japon","session_key":9492,"geometry_source":"TUMFTM centreline","geometry_point_count":1161,"centerline_length_m":5802.9,"reference_length_m":5807.0,"length_error_pct":-0.071,"lap_count":6,"dry_weather_verified_laps":6,"max_alignment_rmse_m":2.316,"median_alignment_rmse_m":2.28,"min_centerline_coverage_pct":98.622,"min_direction_consistency_pct":99.714,"status":"pass","lap_refs":["1:11","11:11","4:9","55:8","14:11","81:8"]},
+    {"circuit":"Zandvoort","session_key":9578,"geometry_source":"bacinger GeoJSON","geometry_point_count":119,"centerline_length_m":4255.4,"reference_length_m":4259.0,"length_error_pct":-0.085,"lap_count":6,"dry_weather_verified_laps":0,"max_alignment_rmse_m":30.949,"median_alignment_rmse_m":29.713,"min_centerline_coverage_pct":98.319,"min_direction_consistency_pct":98.141,"status":"reject","lap_refs":["4:13","1:13","81:15","63:17","11:16","16:23"]}
+  ]
+}

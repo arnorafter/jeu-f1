@@ -1,0 +1,146 @@
+{
+  "version": "V433",
+  "circuit": "Abu Dhabi — Yas Marina",
+  "date": "2027-01-01",
+  "decision": "CHQ_2021_ASSET_QUARANTINED; TRACK_ATLAS_TURN_MARKER_CROSSWALK_ACCEPTED_FOR_LOCALIZATION_ONLY",
+  "fia_reference": {
+    "layout": "2021-onward Grand Prix",
+    "length_m": 5281,
+    "turn_count": 16,
+    "direction": "anticlockwise",
+    "source": "https://www.fia.com/system/files/decision-document/2025_abu_dhabi_grand_prix_-_event_notes_-_circuit_map_pit_lane_drawing_emergency_exits_map_quarantine_zone_and_red_zones.pdf#page=2"
+  },
+  "quarantined_width_candidate": {
+    "source_repo": "notparthyt/crxlb-beta",
+    "source_commit": "ba5e917e7e6c0480ae593be4d1e6b99c8ef1b22d",
+    "source_file": "public/tracks/yas_marina_2021/track_data.json",
+    "blob_sha": "f1465062ce087dee1b49c64adfbd51250d6c0887",
+    "upstream_asset": "Abu Dhabi 2021 CHQ v0.9",
+    "upstream_author": "CHiQuiFReaKy",
+    "stated_permission": "Permission unverified; private local conversion only",
+    "import_permitted": false,
+    "reason_codes": [
+      "PERMISSION_UNVERIFIED",
+      "CENTRELINE_SHAPE_NOT_CORROBORATED",
+      "TURN_METADATA_COUNT_MISMATCH"
+    ],
+    "source_metrics": {
+      "length_m": 5277.87,
+      "length_error_vs_fia_m": -3.13,
+      "length_error_vs_fia_pct": -0.0593,
+      "sample_count": 1054,
+      "sample_spacing_m": 5.0075,
+      "reported_turn_metadata_count": 14,
+      "boundaries_spacing_m": 10.015,
+      "left_boundary_points": 528,
+      "right_boundary_points": 528,
+      "wall_left_points": 528,
+      "wall_right_points": 528,
+      "road_width_m": {
+        "min": 10.12,
+        "p10": 12.92,
+        "median": 14.06,
+        "p90": 15.25,
+        "max": 20.4
+      },
+      "sparse_checkpoint_chord_m": {
+        "min": 11.97,
+        "p10": 13.89,
+        "median": 14.05,
+        "p90": 15.01,
+        "max": 18.63
+      },
+      "wall_distance_left_m": {
+        "min": 8.74,
+        "p10": 9.69,
+        "median": 13.77,
+        "p90": 45,
+        "max": 45
+      },
+      "wall_distance_right_m": {
+        "min": 7.95,
+        "p10": 8.96,
+        "median": 13.24,
+        "p90": 28.97,
+        "max": 45
+      }
+    },
+    "shape_comparison_to_v432_osm": {
+      "method": "closed-loop 600-point equal-arc-length resampling, local equirectangular projection of OSM, 2D least-squares similarity fit, all cyclic shifts and both directions",
+      "rms_m": 187.72,
+      "scale": 0.9358,
+      "rotation_deg": -55.0282,
+      "reverse_direction": true,
+      "acceptable": false,
+      "interpretation": "Despite similar total lengths, the supplied AC-derived centreline does not geometrically corroborate the current-layout OSM centreline under the best cyclic similarity fit. Do not treat its edges as corresponding to V432."
+    },
+    "semantic_caution": {
+      "w_is": "road width estimate from the imported road mesh",
+      "wL_wR_are": "distances from centreline to mapped walls/barriers, not road-edge offsets",
+      "boundary_left_right_are": "road surface boundary candidates derived from the unlicensed model, not independently surveyed FIA boundaries",
+      "no_values_imported": true
+    },
+    "action": "Keep all candidate geometry and width values out of the game repository. Seek explicit permission from the original mod author and independently reconcile its geometry before reconsideration."
+  },
+  "licensed_geometry_lead": {
+    "source_repo": "librecorsa/librecorsa",
+    "source_commit": "main (inspected 2027-01-01)",
+    "track_id": "yas_marina_gp",
+    "source_credit": "AdityaJainDXB",
+    "license": "CC BY-SA 4.0",
+    "credit_reference": "CREDITS.md — Yas Marina Circuit (public/tracks/yas_marina_gp/)",
+    "construction_reference": "scripts/tracks/build_blender_track.py",
+    "expected_mesh_categories": [
+      "Road",
+      "Kerb",
+      "Runoff",
+      "Gravel",
+      "Grass",
+      "Wall"
+    ],
+    "expected_centreline_mesh": "Track_Centreline",
+    "source_description": "Blender-built circuit. The repository documents road, kerb, run-off and wall surface meshes, with layout/buildings/marina from OSM; kerbs, run-offs, painted lines and pit lane redrawn from onboard laps and FIA drawings.",
+    "accessible_mesh_in_git": false,
+    "live_asset_fetch_attempt": "The hosted GLB/track_data asset was not accessible through the available GitHub/web retrieval path in this run.",
+    "next_action": "Obtain the exact licensed GLB or track_data from its public host or repository maintainer, then independently extract the Road mesh edges; retain CC BY-SA 4.0 attribution and share-alike obligations."
+  },
+  "turn_marker_crosswalk": {
+    "source_repo": "tobi/track-atlas",
+    "source_commit": "2d396b7b67c3195f4bf2c663615e3b134e0d651a",
+    "source_file": "tracks/yas-marina/raw/lovely-gp.json",
+    "source_reference": "Lovely-Sim-Racing f12025/abu-dhabi.json",
+    "source_note": "16 named turn markers placed by centreline lap-fraction; not survey-grade apex stations.",
+    "official_numbering_count": 16,
+    "window_crosswalk": [
+      {
+        "window": "W1",
+        "station_m": 2730,
+        "lap_fraction": 0.517,
+        "nearest_turn": "T7",
+        "turn_marker_fraction": 0.5167,
+        "turn_marker_station_m": 2728.5,
+        "distance_to_marker_m": 1.5,
+        "confidence": "STRONG_LOCALIZATION_ONLY"
+      },
+      {
+        "window": "W2",
+        "station_m": 5150,
+        "lap_fraction": 0.9752,
+        "nearest_turn": "T16",
+        "turn_marker_fraction": 0.9703,
+        "turn_marker_station_m": 5124.5,
+        "distance_to_marker_m": 25.5,
+        "confidence": "LOCALIZATION_ONLY"
+      }
+    ],
+    "restriction": "Use the crosswalk to label approximate test windows only. Do not replace FIA apex coordinates or certify turn entry/exit stations."
+  },
+  "status": {
+    "lateral_duel_side": "TWO_WINDOWS_PASS_SYNTHETIC_V432",
+    "official_turn_crosswalk": "W1_NEAR_T7; W2_NEAR_T16",
+    "road_edge_profile": "UNKNOWN",
+    "track_limits_certification": false,
+    "production_integration": false,
+    "global_progress_pct": 87
+  }
+}

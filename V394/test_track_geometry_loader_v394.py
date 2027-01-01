@@ -26,8 +26,18 @@ class V394Tests(unittest.TestCase):
     def test_rejected_and_missing_layouts_remain_blocked(self):
         with self.assertRaises(ValueError):
             load_track_geometry_v394("Abu Dhabi", allow_unvalidated=True)
-        with self.assertRaises(ValueError):
-            load_track_geometry_v394("Imola", allow_unvalidated=True)
+        with self.assertRaisesRegex(ValueError, "provisional Imola"):
+            load_track_geometry_v394("Imola")
+
+    def test_imola_loads_with_explicit_provisional_gameplay_corridor(self):
+        loaded = load_track_geometry_v394("Imola", allow_unvalidated=True)
+        self.assertEqual(loaded.quality_status, "provisional_9m_uniform_corridor")
+        # V396's pinned Imola candidate has 83 unique centreline stations.
+        self.assertEqual(len(loaded.geometry.points), 83)
+        self.assertEqual(loaded.width_right_m_by_point, (4.5,) * 83)
+        self.assertEqual(loaded.width_left_m_by_point, (4.5,) * 83)
+        self.assertIn("Not a surveyed local width profile", loaded.quality_note)
+        self.assertIn("telemetry alignment remains rejected", loaded.quality_note)
 
     def test_pilot_accepted_real_centreline_runs_through_duel_audit(self):
         loaded = load_track_geometry_v394("Monza")
@@ -96,8 +106,9 @@ class V394Tests(unittest.TestCase):
         statuses = {row["circuit_name"]: row["quality_status"] for row in rows}
         self.assertEqual(statuses["États-Unis"], "accepted_for_pilot")
         self.assertEqual(statuses["Monza"], "accepted_for_pilot")
+        self.assertEqual(statuses["Hockenheim"], "candidate_duel_geometry_passed_pending_runtime_validation")
         self.assertEqual(statuses["Abu Dhabi"], "rejected_geometry_mismatch")
-        self.assertEqual(statuses["Imola"], "missing")
+        self.assertEqual(statuses["Imola"], "provisional_9m_uniform_corridor")
 
 
 if __name__ == "__main__":

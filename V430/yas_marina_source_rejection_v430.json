@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "version": "V430",
+  "circuit": "Abu Dhabi — Yas Marina",
+  "decision": "REJECT_TUM_YASMARINA_AS_CURRENT_F1_TRACK_PROFILE",
+  "official_reference": {
+    "layout": "2021-onward F1 Grand Prix layout",
+    "length_m": 5281,
+    "turn_count": 16,
+    "source": "https://www.fia.com/system/files/decision-document/2025_yas_marina_event_-_circuit_map_-_yas_marina_2025.pdf#page=2"
+  },
+  "candidate_v406": {
+    "source": "bacinger/f1-circuits GeoJSON",
+    "computed_length_m": 5292.75,
+    "point_count": 133,
+    "length_error_vs_official_m": 11.75,
+    "status": "CURRENT_LAYOUT_CENTRELINE_CANDIDATE_ONLY_NO_WIDTH_PROFILE"
+  },
+  "rejected_tum_source": {
+    "repository": "TUMFTM/racetrack-database",
+    "file": "tracks/YasMarina.csv",
+    "point_count": 1110,
+    "computed_closed_polyline_length_m": 5546.569516506401,
+    "length_error_vs_official_m": 265.569516506401,
+    "relative_length_error": 0.050289,
+    "source_layout": "2009-2020 Yas Marina configuration",
+    "reason": "The TUM Yas Marina centreline corresponds to the pre-2021 5.554 km / 21-turn layout, not the current 5.281 km / 16-turn F1 layout.",
+    "best_cyclic_similarity_fit_rms_m": 23.8297443186,
+    "best_fit_scale": 1.02843762008,
+    "widths_status": "DO_NOT_TRANSFER_TO_V406"
+  },
+  "source_readme": "https://github.com/TUMFTM/racetrack-database",
+  "historical_confirmation": "https://resultscdn.getraceresults.com/2021/Asian%20Le%20Mans%20Series/4H%20of%20Abu%20Dhabi%20Race%203%20and%20Race%204%20-%20Asian%20Le%20Mans%20Series%202020-2021/Noticeboard/Circuit%20Map.pdf#page=1",
+  "current_layout_confirmation": "https://www.yasmarinacircuit.com/en/w/track-reveal-1",
+  "width_profile_status": "UNKNOWN_NO_CURRENT_LAYOUT_LOCAL_LEFT_RIGHT_WIDTHS",
+  "allowed_use": [
+    "V406 centreline may remain a candidate for synthetic geometry QA only, subject to V393/V404/V413/V429 gates.",
+    "TUM widths must not be copied, resampled, or projected onto V406.",
+    "No track-edge margin or off-track determination may be certified from these sources."
+  ],
+  "prohibited_use": [
+    "Treat TUM YasMarina.csv as current F1 geometry.",
+    "Treat its left/right widths as valid for the 2021-onward layout.",
+    "Infer current track edges from a global 12 m reference width."
+  ],
+  "status": "SOURCE_REJECTION_CONFIRMED_NO_WIDTH_IMPORT_NO_PRODUCTION_PROMOTION"
+}

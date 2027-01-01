@@ -17,6 +17,7 @@ from typing import Any
 from V393.track_frame_duel_geometry_v393 import (
     TrackCentrelinePointV393, TrackGeometryV393,
 )
+from V396.full_calendar_track_geometry_v396 import load_track_geometry_v396
 
 DATA_PATH = Path(__file__).resolve().parents[1] / "V393" / "track_data" / "tumftm_centerlines_v393.json"
 SOURCE_COMMIT = "e59595d1f3573b30d1ded6a08984935b957688e0"
@@ -59,12 +60,20 @@ def list_track_geometry_quality_v394() -> tuple[dict[str, str], ...]:
             "source_file": row["source_file"],
         })
     for name, note in sorted(payload.get("missing_circuits", {}).items()):
-        result.append({
-            "circuit_name": name,
-            "quality_status": "missing",
-            "quality_note": note,
-            "source_file": "",
-        })
+        if name == "Imola":
+            result.append({
+                "circuit_name": name,
+                "quality_status": "provisional_9m_uniform_corridor",
+                "quality_note": "Explicit gameplay opt-in only; uniform 9 m provisional corridor, not surveyed or FIA-certified.",
+                "source_file": "V361/expanded_missing_circuit_centerlines_v361.json",
+            })
+        else:
+            result.append({
+                "circuit_name": name,
+                "quality_status": "missing",
+                "quality_note": note,
+                "source_file": "",
+            })
     return tuple(result)
 
 
@@ -74,6 +83,28 @@ def load_track_geometry_v394(
     allow_unvalidated: bool = False,
 ) -> LoadedTrackGeometryV394:
     """Load a circuit geometry; default policy permits only V136 pilot-accepted tracks."""
+    if circuit_name == "Imola":
+        if not allow_unvalidated:
+            raise ValueError(
+                "V394 refuses provisional Imola geometry by default; "
+                "set allow_unvalidated=True for the explicitly provisional gameplay corridor."
+            )
+        candidate = load_track_geometry_v396("Imola", allow_research_candidate=True)
+        points = tuple(
+            TrackCentrelinePointV393(point.distance_m, point.x_m, point.y_m, 4.5, 4.5)
+            for point in candidate.geometry.points
+        )
+        geometry = TrackGeometryV393(candidate.geometry.circuit_length_m, points)
+        return LoadedTrackGeometryV394(
+            "Imola", geometry,
+            tuple(4.5 for _ in points), tuple(4.5 for _ in points),
+            "provisional_9m_uniform_corridor",
+            "Gameplay/duel QA approximation only: uniform 9 m total corridor (4.5 m per side). "
+            "Not a surveyed local width profile, not FIA track-limit certification; "
+            "V361 centreline retained and V396 telemetry alignment remains rejected.",
+            candidate.quality.source_file, candidate.source_commit,
+        )
+
     payload = _load_payload_v394()
     row = payload["circuits"].get(circuit_name)
     if row is None:

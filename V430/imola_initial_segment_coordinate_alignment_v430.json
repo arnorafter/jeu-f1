@@ -1,0 +1,144 @@
+{
+  "schema_version": 1,
+  "version": "V430",
+  "circuit": "Imola",
+  "purpose": "Validate local coordinate correspondence between the frozen V361 WGS84 source trace and RaceTrack Atlas current car GP geometry at eight ordered anchors; do not infer whole-lap equivalence.",
+  "sources": {
+    "v361": {
+      "repository": "often-called-pk/all-f1-tracks-gps",
+      "path": "circuits/it-1953.geojson",
+      "commit": "fec8e4b0ea38e180342e675081fdc8e0d8f29ee6",
+      "coordinate_reference": "WGS84 longitude,latitude",
+      "source_points": 84
+    },
+    "atlas": {
+      "url": "https://racetrackatlas.com/assets/circuits/geometry.json",
+      "layout_id": "imola-gp",
+      "osm_relation_id": 9291096,
+      "relation_version": 6,
+      "license": "ODbL 1.0",
+      "pit_lane_separate_way_id": 196368195,
+      "official_length_m": 4909,
+      "geometry_length_m": 4904.5
+    }
+  },
+  "method": {
+    "distance": "Haversine point-to-point between the selected WGS84 coordinate pairs; no fitted transform, nearest-polyline projection or ICP.",
+    "selection": "Eight successive early-lap V361 points paired to the corresponding Atlas coordinates in the same travel order. This is a local initial-segment sample only."
+  },
+  "anchors": [
+    {
+      "index": 0,
+      "v361": [
+        11.716701,
+        44.344056
+      ],
+      "atlas": [
+        11.7166872,
+        44.3440478
+      ],
+      "distance_m": 1.43,
+      "role": "finish marker anchor"
+    },
+    {
+      "index": 1,
+      "v361": [
+        11.716291,
+        44.34406
+      ],
+      "atlas": [
+        11.7163452,
+        44.3440525
+      ],
+      "distance_m": 4.39
+    },
+    {
+      "index": 2,
+      "v361": [
+        11.713733,
+        44.344453
+      ],
+      "atlas": [
+        11.7137606,
+        44.3444448
+      ],
+      "distance_m": 2.38
+    },
+    {
+      "index": 3,
+      "v361": [
+        11.71282,
+        44.344522
+      ],
+      "atlas": [
+        11.7129055,
+        44.3445149
+      ],
+      "distance_m": 6.84
+    },
+    {
+      "index": 4,
+      "v361": [
+        11.712288,
+        44.344526
+      ],
+      "atlas": [
+        11.7124,
+        44.3445248
+      ],
+      "distance_m": 8.91
+    },
+    {
+      "index": 5,
+      "v361": [
+        11.709619,
+        44.344355
+      ],
+      "atlas": [
+        11.7097098,
+        44.3443639
+      ],
+      "distance_m": 7.29
+    },
+    {
+      "index": 6,
+      "v361": [
+        11.708308,
+        44.344133
+      ],
+      "atlas": [
+        11.7083671,
+        44.3441367
+      ],
+      "distance_m": 4.72
+    },
+    {
+      "index": 7,
+      "v361": [
+        11.708145,
+        44.344056
+      ],
+      "atlas": [
+        11.7081576,
+        44.344054
+      ],
+      "distance_m": 1.03
+    }
+  ],
+  "results": {
+    "count": 8,
+    "min_distance_m": 1.03,
+    "max_distance_m": 8.91,
+    "mean_distance_m": 4.62375,
+    "all_under_10m": true,
+    "finish_marker_to_v361_first_point_m": 1.43,
+    "status": "LOCAL_INITIAL_SEGMENT_CORRESPONDENCE_PASS_WHOLE_LAP_NOT_VALIDATED"
+  },
+  "limits": [
+    "Only eight ordered points from the initial route segment were checked; the remaining lap is not validated by this audit.",
+    "No global rigid/similarity fit, cyclic shift search, reverse-direction test or full Hausdorff/RMS residual was computed.",
+    "This correspondence does not localize FIA T1–T19 stations or establish track-edge widths.",
+    "No left/right track-edge profile is present; no lateral room, off-track margin or production duel is certified.",
+    "The ODbL 1.0 derived geometry requires attribution and compliance with share-alike terms before redistribution."
+  ]
+}

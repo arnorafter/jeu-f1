@@ -1,0 +1,17 @@
+name: V401 Hockenheim Two-Car Duel Geometry
+on:
+  push:
+    paths: ["V401/**", "V402/**", "V393/track_data/tumftm_centerlines_v393.json", ".github/workflows/v401-hockenheim-duel-geometry.yml"]
+  pull_request:
+    paths: ["V401/**", "V393/track_data/tumftm_centerlines_v393.json", ".github/workflows/v401-hockenheim-duel-geometry.yml"]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m unittest V401.test_hockenheim_duel_geometry_v401 V402.test_swept_world_duel_v402 -v
+      - run: python -m unittest V393.test_track_frame_duel_geometry_v393 V394.test_track_geometry_loader_v394 V395.test_track_aware_overtake_v395 -v
+      - run: python -m compileall -q V393 V394 V395 V401 V402

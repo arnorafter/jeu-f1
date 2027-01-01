@@ -1,8 +1,10 @@
 """V395 — connect authored two-car overtake scenarios to real track geometry.
 
 This wrapper composes V385 scenario execution, V394's fail-closed circuit
-geometry loader, and V393's world-plane oriented-rectangle duel audit. It does
-not add sporting responsibility, track-limit or penalty decisions.
+geometry loader, V393's world-plane oriented-rectangle duel audit, and V404's
+continuous swept-rectangle clearance proof. Track-edge checks are sampled only;
+they are not a continuous boundary-clearance proof. No sporting responsibility
+or penalty decisions are made.
 """
 from __future__ import annotations
 
@@ -16,6 +18,9 @@ from V385.overtake_scenario_runner_v385 import (
 from V393.track_frame_duel_geometry_v393 import (
     DuelGeometryAuditV393, audit_track_frame_duel_v393,
 )
+from V404.swept_rectangles_v404 import (
+    SweptRectAuditV404, audit_swept_rectangles_v404,
+)
 from V394.track_geometry_loader_v394 import (
     LoadedTrackGeometryV394, load_track_geometry_v394,
 )
@@ -26,7 +31,14 @@ class TrackAwareOvertakeRunV395:
     circuit: LoadedTrackGeometryV394
     scenario_run: OvertakeScenarioRunV385
     geometry_audit: DuelGeometryAuditV393
+    swept_geometry_audit: SweptRectAuditV404
+    track_limits_sampled_clear: bool | None
     contact_free: bool
+
+    @property
+    def track_limits_clear(self) -> bool | None:
+        """Backward-compatible alias; this result checks sampled poses only."""
+        return self.track_limits_sampled_clear
     candidate_accepted: bool
     provenance: str = "V395_V385_V394_V393_TRACK_AWARE_OVERTAKE_PIPELINE"
 
@@ -76,10 +88,33 @@ def run_track_aware_overtake_v395(
         vehicle_length_m_by_car=vehicle_length_m_by_car,
         vehicle_width_m_by_car=vehicle_width_m_by_car,
     )
-    contact_free = geometry.overlap_count == 0
+    swept_geometry = audit_swept_rectangles_v404(
+        geometry,
+        vehicle_length_m_by_car=vehicle_length_m_by_car,
+        vehicle_width_m_by_car=vehicle_width_m_by_car,
+        max_subdivisions=4096,
+    )
+    # Fail closed: sampled poses alone cannot certify a two-car duel.
+    # Every interval must have a positive continuous-time clearance proof.
+    edge_checks = tuple(
+        value
+        for frame in geometry.frames
+        for value in (frame.attacker_within_track, frame.defender_within_track)
+    )
+    # This is deliberately named as a sampled check: it does not certify
+    # the continuous path between timestamps. None means no verified widths.
+    track_limits_sampled_clear = (
+        None if any(value is None for value in edge_checks)
+        else all(value is True for value in edge_checks)
+    )
+    contact_free = (
+        geometry.overlap_count == 0
+        and swept_geometry.unresolved_interval_count == 0
+        and track_limits_sampled_clear is not False
+    )
     return TrackAwareOvertakeRunV395(
-        circuit, scenario, geometry, contact_free,
-        scenario.accepted and contact_free,
+        circuit, scenario, geometry, swept_geometry, track_limits_sampled_clear,
+        contact_free, scenario.accepted and contact_free,
     )
 
 
