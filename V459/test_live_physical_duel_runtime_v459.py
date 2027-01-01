@@ -59,6 +59,12 @@ class LivePhysicalDuelRuntimeV459Tests(unittest.TestCase):
         self.assertGreaterEqual(audits[0]["checked_timestamps"], 2)
         self.assertEqual(audits[0]["provenance"], "V459_V161_V377_V454_V451_V448")
 
+    def test_refuses_overlapping_duels_in_same_audit_window(self):
+        ids, inputs = self.make_inputs()
+        inputs["active_duels"] = [["CAR-01", "CAR-02"], ["CAR-01", "CAR-03"]]
+        with self.assertRaisesRegex(ValueError, "independent two-car duels only"):
+            generate_live_physical_duel_audits_v459("Monza", inputs, known_car_ids=ids)
+
     def test_refuses_unapproved_or_missing_vehicle_dimensions(self):
         ids, inputs = self.make_inputs()
         inputs["vehicle_dimensions_by_car"]["CAR-01"]["approval_status"] = "SOURCE_REVIEW_REQUIRED"
