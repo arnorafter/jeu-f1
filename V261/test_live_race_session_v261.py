@@ -883,6 +883,46 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
         finally:
             live_session._SESSIONS.pop(sid, None)
 
+    def test_v464_telemetry_ingress_is_bound_to_the_active_v261_session(self):
+        from V155.f1_geometric_duel_resolution_v155 import (
+            DriverDuelContextV155, PassingWindowGeometryV155,
+        )
+        sid = "V464-SESSION-TEST"
+        session = live_session._Session(
+            sid, "Monza", "Driver 1", "CAR-01", 60, 0.1, {}
+        )
+        session.status = "running"
+        session.race_cars = tuple(SimpleNamespace(car_id=f"CAR-{i:02d}") for i in range(1, 19))
+        live_session._SESSIONS[sid] = session
+        try:
+            ingress = live_session.create_live_duel_telemetry_ingress_v261(
+                sid, circuit_length_m=5000.0,
+                windows=(PassingWindowGeometryV155("MONZA-T1", 1000.0, 1060.0, 1.2),),
+                driver_context={
+                    car: DriverDuelContextV155(car, 80.0, 70.0)
+                    for car in (f"CAR-{i:02d}" for i in range(1, 19))
+                },
+            )
+            self.assertIs(session.duel_telemetry_ingress, ingress)
+            self.assertEqual(session.snapshot["duel_telemetry"]["source"],
+                             "V464_SYNCHRONIZED_INTRA_LAP_TELEMETRY")
+            self.assertEqual(ingress.session_id, sid)
+            self.assertEqual(ingress.car_ids, tuple(
+                f"CAR-{i:02d}" for i in range(1, 19)
+            ))
+            session.status = "completed"
+            with self.assertRaisesRegex(ValueError, "active live race"):
+                live_session.create_live_duel_telemetry_ingress_v261(
+                    sid, circuit_length_m=5000.0,
+                    windows=(PassingWindowGeometryV155("MONZA-T1", 1000.0, 1060.0, 1.2),),
+                    driver_context={
+                        car: DriverDuelContextV155(car, 80.0, 70.0)
+                        for car in (f"CAR-{i:02d}" for i in range(1, 19))
+                    },
+                )
+        finally:
+            live_session._SESSIONS.pop(sid, None)
+
     def test_rejects_unknown_session_and_invalid_command(self):
         with self.assertRaises(KeyError):
             get_live_race_v261("missing")
