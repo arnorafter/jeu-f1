@@ -110,6 +110,8 @@ class SessionSpec:
 
 
 SESSIONS = (
+    SessionSpec("Abu Dhabi", 2024, "abu-dhabi", "qualifying",
+                "https://www.f1archive.org/seasons/2024/abu-dhabi/qualifying?tab=data"),
     SessionSpec("Zandvoort", 2024, "dutch", "qualifying",
                 "https://www.f1archive.org/seasons/2024/dutch/qualifying?tab=data"),
     SessionSpec("Hockenheim", 2019, "german", "qualifying",
