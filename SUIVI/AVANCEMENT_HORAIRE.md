@@ -6558,3 +6558,14 @@ Le run GitHub Actions PR [53052125585](https://github.com/arnorafter/jeu-f1/acti
 - V415 CI [run 53129775180](https://github.com/arnorafter/jeu-f1/actions/runs/53129775180) : success, tests V415 + régressions V413/V404 + compilation.
 - Le raffinement résout le verrou d'échantillonnage temporel de ce probe synthétique ; il ne valide pas les bords de piste ni la trajectoire réelle, car les largeurs locales et la télémétrie réelle ne sont pas disponibles.
 - Rapport complété : EXECUTIONS/V415-DUELS-3-CIRCUITS-2027-01-01.md. Le cumul global reste à 87 %, delta global +0 point : preuve de recherche renforcée, aucune promotion production.
+
+
+## Relevé append-only — V417 — 1 janvier 2027 — couverture de fenêtres de virage séparées
+
+- Ajout de probes supplémentaires sur les fenêtres de virage stables séparées disponibles dans les trois centrelines, sans fabriquer de fenêtres absentes.
+- Fenêtres trouvées : Abu Dhabi 1 ; Zandvoort 2 (884,0 m et 2325,5 m) ; Imola 1. Huit scénarios intérieur/extérieur au total.
+- Chaque scénario utilise 9 poses (pas 1,0 s), zéro overlap échantillonné, 8/8 intervalles certifiés libres, zéro unresolved ; gate V413 accepté pour le contrôle de contact synthétique.
+- La recherche actuelle ne trouve pas deux fenêtres séparées admissibles sur Abu Dhabi ni Imola ; cette limite est conservée explicitement.
+- V415 CI [run 53129899793](https://github.com/arnorafter/jeu-f1/actions/runs/53129899793) : success. V403 régression [run 53129899804](https://github.com/arnorafter/jeu-f1/actions/runs/53129899804) : success, tests V403/V405/V415, V404/V402/V401/V393/V394/V395 et compilation.
+- Rapport complété : EXECUTIONS/V415-DUELS-3-CIRCUITS-2027-01-01.md. Aucun profil de largeur locale ni validation de limites de piste ; aucun circuit promu production.
+- Avancement global maintenu à 87 %, delta global +0 point : validation de recherche plus étendue, pas de clôture de la latéralité générale.
