@@ -17,6 +17,7 @@ from V223.f1_circuit_motion_profile_adapter_v223 import (
 from V393.track_frame_duel_geometry_v393 import (
     TrackCentrelinePointV393, TrackGeometryV393,
 )
+from V161.f1_time_step_motion_engine_v161 import TrackProfileV161, TrackSpeedPointV161
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA_PATH = ROOT / "V432" / "abu_dhabi_osm_centerline_v432.json"
@@ -84,8 +85,29 @@ def load_abu_dhabi_gameplay_circuit_v442() -> AbuDhabiGameplayCircuitV442:
     """Return a playable Abu Dhabi profile with provisional corridor caveat."""
     motion = build_circuit_motion_profile_v223("Abu Dhabi")
     geometry = _load_geometry()
-    if abs(motion.track.length - geometry.circuit_length_m) > 25.0:
-        raise ValueError("V442 Abu Dhabi motion/duel geometry length mismatch")
+    # V132 carries an older Abu Dhabi centreline (+5.029% vs its reference).
+    # Preserve its speed-category sequence while aligning station positions
+    # uniformly to the current V432 centreline.
+    scale = geometry.circuit_length_m / motion.track.length
+    if not 0.94 < scale < 0.98:
+        raise ValueError(f"V442 unexpected Abu Dhabi motion-profile scale {scale:.5f}")
+    scaled_points = tuple(
+        TrackSpeedPointV161(
+            distance_m=point.distance_m * scale,
+            speed_limit_kmh=point.speed_limit_kmh,
+        )
+        for point in motion.track.points
+    )
+    aligned_track = TrackProfileV161(geometry.circuit_length_m, scaled_points)
+    motion = replace(
+        motion,
+        track=aligned_track,
+        geometry_quality_note=(motion.geometry_quality_note or "") +
+        " | V442 station positions uniformly rescaled to current V432 OSM centreline; "
+        "speed categories remain provisional V130 references.",
+    )
+    if abs(motion.track.length - geometry.circuit_length_m) > 1e-6:
+        raise ValueError("V442 Abu Dhabi motion/duel geometry length mismatch after alignment")
     return AbuDhabiGameplayCircuitV442(motion, geometry)
 
 
