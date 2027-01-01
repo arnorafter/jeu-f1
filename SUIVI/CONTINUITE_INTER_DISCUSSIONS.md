@@ -2522,3 +2522,16 @@ Le run PR [53052125585](https://github.com/arnorafter/jeu-f1/actions/runs/530521
 - Ajout `V397/telemetry_alignment_audit_v397.json`, tests et workflow. Rapport : `SUIVI/EXECUTIONS/V397-ALIGNEMENT-GPS-18-CIRCUITS-2027-01-01.md`.
 - CI V397 run 53103582122 completed/success ; V396 run 53102542727 success. PR #243 toujours brouillon. Aucun merge/déploiement.
 - Limite : validation de centerline/alignement GPS uniquement, pas de certification FIA des limites, pas de branchement complet moteur actif ni validation continue entre échantillons. Aucun chapitre incidents/pénalités/Safety Car avant résolution latérale.
+
+
+### V398 — 1 janvier 2027 — reprise ciblée des cinq circuits bloqués
+
+- Source locale inspectée : `DONNEES_F1_COMPLETES_RESULTATS.zip`. Pour Abu Dhabi 2024 (session_key 9658) et Imola 2024 (9511), GPS location + laps + weather sont présents. Six tours secs de six pilotes distincts ont été sélectionnés avec le filtre V182 (tours valides, 3 secteurs, non pit-out, pluie=0 sur le tour ±30 s, météo proche).
+- Abu Dhabi : référence NOR tour 15, 323 échantillons ; les cinq autres tours donnent RMSE 5,739–5,937 m, couverture 98,452–99,381 %, direction 99,689–100 %. Longueur du tour de référence 5 207,604 m vs V115 5 281 m (-1,390 %, statut conditionnel 1–2 %). Ancien bacinger 43,695 m n'est donc pas la dernière preuve : les tours GPS se recoupent bien, mais la longueur/layout et les largeurs restent à régler.
+- Imola : référence VER tour 17, 293 échantillons ; les cinq autres tours donnent RMSE 6,500–7,081 m, couverture 98,294–98,977 %, direction 100 %. Longueur 4 850,106 m vs V115 4 898,161 m (-0,981 %). Centreline GPS dense techniquement reconstructible ; largeurs gauche/droite toujours absentes.
+- Zandvoort : archive F1Archive 2024 Dutch GP Qualifying confirme 714 620 lignes de télémétrie, 35 731 échantillons par pilote (20 pilotes). L'archive locale n'a pas le flux location, mais météo 79 échantillons et pluie=0 sur toutes les observations. Il faut télécharger les positions F1Archive puis lancer ICP.
+- Hockenheim : F1Archive 2019 German GP Qualifying confirme 701 440 lignes, 35 072 échantillons par pilote (20). La géométrie TUMFTM V361 a 914 points avec largeurs. Les fichiers locaux Jolpica ne contiennent que timing ; il faut télécharger les positions F1Archive et aligner.
+- Nürburgring : F1Archive 2020 Eifel GP Qualifying confirme 745 660 lignes, 37 283 échantillons par pilote (20). TUMFTM V361 a 1 029 points avec largeurs. Télécharger les positions et aligner.
+- Les coordonnées GPS et la télémétrie F1Archive ne sont pas copiées dans GitHub : leur page About précise que disponibilité publique ne vaut pas droit de redistribution. Seules métriques, provenance et URLs sont conservées.
+- Nouveaux fichiers : `V398/missing_circuit_recovery_v398.json`, `V398/test_missing_circuit_recovery_v398.py`, workflow `.github/workflows/v398-missing-circuit-recovery.yml`. Rapport `SUIVI/EXECUTIONS/V398-RECUPERATION-5-CIRCUITS-2027-01-01.md`.
+- Aucun des cinq circuits n'est promu production ; aucune modification des règles/chronos/coefficients, aucun branchement moteur, aucun merge/deploy. Continuer la géométrie des duels uniquement.
