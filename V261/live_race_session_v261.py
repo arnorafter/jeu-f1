@@ -479,9 +479,17 @@ def start_live_race_v261(payload: Mapping[str, Any], gp: str, player_driver: str
             if a.car_id not in session.retired_cars and b.car_id not in session.retired_cars
             and a.car_id not in session.disqualified_cars and b.car_id not in session.disqualified_cars
         )
+        # The validated duel calculator may publish only the pairs that are
+        # actively side-by-side for this lap. Never infer a duel from lap-time gaps.
+        duel_pairs_by_lap = getattr(
+            race_config, "validated_duel_pairs_by_lap", {}
+        ) or {}
+        if not isinstance(duel_pairs_by_lap, Mapping):
+            raise ValueError("validated_duel_pairs_by_lap must be a mapping")
+        duel_pairs = tuple(duel_pairs_by_lap.get(lap, ()))
         incidents = generate_incidents_v373(
             lap=lap, seed=race_config.seed, cars=tuple(contexts),
-            adjacent_gaps_s=adjacent_gaps,
+            adjacent_gaps_s=adjacent_gaps, duel_pairs=duel_pairs,
         )
         incidents = tuple(
             event for event in incidents
