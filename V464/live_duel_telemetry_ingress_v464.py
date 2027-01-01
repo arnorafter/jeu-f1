@@ -64,7 +64,7 @@ class LiveDuelTelemetryIngressV464:
         accepted = self.publish(self.session_id, results) if results else None
         return {
             "session_id": self.session_id,
-            "snapshots": len(stream.ticks) // 18,
+            "snapshots": len({tick.timestamp_s for tick in stream.ticks}),
             "provenance": stream.provenance,
             "duels_resolved": len(results),
             "signals_validated": len(signals),
