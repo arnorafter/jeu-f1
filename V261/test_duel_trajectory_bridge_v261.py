@@ -2,7 +2,7 @@ import unittest
 from types import SimpleNamespace
 
 from V261 import live_race_session_v261 as live
-from V377.lateral_motion_v377 import LateralMotionRunV377, LateralMotionSampleV377
+from V161.f1_time_step_motion_engine_v161 import (\n    MotionFrameV161, MotionRunV161, MotionStateV161,\n)\nfrom V377.lateral_motion_v377 import (\n    LateralMotionRunV377, LateralMotionSampleV377, LateralTargetV377,\n)
 
 
 class LiveDuelTrajectoryBridgeV261Tests(unittest.TestCase):
@@ -40,6 +40,39 @@ class LiveDuelTrajectoryBridgeV261Tests(unittest.TestCase):
         self.assertEqual(state["sample_count"], 3)
         self.assertEqual(state["samples"][1]["attacker"]["lateral_offset_m"], -0.5)
         self.assertFalse(state["gap_used_as_geometry"])
+
+
+    def test_runs_explicit_v161_to_v377_to_v261_bridge(self):
+        car_ids = tuple(f"CAR-{i:02d}" for i in range(1, 19))
+        frames = []
+        for tick, distance in ((0.0, 100.0), (0.1, 105.0), (0.2, 110.0)):
+            vehicles = {
+                car_id: MotionStateV161(
+                    car_id, distance + index * 0.2, 180.0,
+                    80.0, 0.0, 0.0
+                )
+                for index, car_id in enumerate(car_ids)
+            }
+            frames.append(MotionFrameV161(tick, vehicles))
+        motion = MotionRunV161(tuple(frames), 5000.0, 0.1)
+        targets = {
+            car_id: (
+                LateralTargetV377(0.0, -1.0),
+                LateralTargetV377(0.2, 0.0),
+            )
+            for car_id in car_ids
+        }
+        limits = {car_id: 5.0 for car_id in car_ids}
+        result = live.publish_motion_run_duel_v261(
+            self.session.session_id, motion, targets, limits,
+            "CAR-01", "CAR-02", lap=2
+        )
+        self.assertTrue(result["accepted"])
+        state = live.get_live_race_v261(self.session.session_id)["snapshot"]["duel_trajectory"]
+        self.assertEqual(state["source"], "V377_LATERAL_MOTION_RUN")
+        self.assertEqual(state["sample_count"], 3)
+        self.assertEqual(state["attacker_id"], "CAR-01")
+        self.assertEqual(state["defender_id"], "CAR-02")
 
     def test_rejects_unsynchronized_pair(self):
         run = self.make_run()
