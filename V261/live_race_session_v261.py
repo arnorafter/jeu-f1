@@ -114,6 +114,26 @@ class _Session:
 _SESSIONS: dict[str, _Session] = {}
 _SESSIONS_LOCK = RLock()
 _ACTIVE_SESSION: str | None = None
+_DEFAULT_DUEL_MOTION_SOURCE = None
+
+
+def register_duel_motion_source_v261(provider) -> dict[str, Any]:
+    """Register the backend's real synchronized-motion provider for new live races.
+
+    The provider must supply V161 motion frames and explicit V377 lateral targets.
+    This hook deliberately refuses non-callables and never manufactures telemetry.
+    """
+    global _DEFAULT_DUEL_MOTION_SOURCE
+    if provider is not None and not callable(provider):
+        raise TypeError("duel motion source must be a callable explicit telemetry provider")
+    _DEFAULT_DUEL_MOTION_SOURCE = provider
+    return {
+        "configured": provider is not None,
+        "source": (
+            "REGISTERED_BACKEND_SYNCHRONIZED_V161_PROVIDER"
+            if provider is not None else "NO_MOTION_PROVIDER"
+        ),
+    }
 
 
 def _adjust_live_standings_v373(
@@ -370,6 +390,8 @@ def start_live_race_v261(payload: Mapping[str, Any], gp: str, player_driver: str
     and optionally lap. No geometry is inferred from standings or lap-time gaps.
     """
     global _ACTIVE_SESSION
+    if duel_motion_source is None:
+        duel_motion_source = _DEFAULT_DUEL_MOTION_SOURCE
     if duel_motion_source is not None and not callable(duel_motion_source):
         raise TypeError("duel_motion_source must be a callable explicit telemetry provider")
     if not isinstance(payload, Mapping):
