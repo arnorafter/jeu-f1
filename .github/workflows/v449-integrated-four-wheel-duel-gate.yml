@@ -1,0 +1,29 @@
+name: V449 Integrated Four Wheel Duel Gate
+
+on:
+  push:
+    branches: [feature/v449-integrated-wheel-boundary-gate]
+    paths: ["V449/**", "V448/**", "V446/**", "V415/**", "V440/**", "V442/**", "V413/**", "V404/**", "V393/**", "V377/**", ".github/workflows/v449-integrated-four-wheel-duel-gate.yml"]
+  pull_request:
+    paths: ["V449/**", "V448/**", "V446/**", "V415/**", "V440/**", "V442/**", "V413/**", "V404/**", "V393/**", "V377/**", ".github/workflows/v449-integrated-four-wheel-duel-gate.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  integrated-four-wheel-duel-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run integrated V449 four-wheel gate
+        run: python -m unittest V449.test_integrated_four_wheel_duel_gate_v449 -v
+      - name: Run V448 wheel geometry regressions
+        run: python -m unittest V448.test_four_wheel_track_limits_v448 -v
+      - name: Run V446 continuous three-circuit regressions
+        run: python -m unittest V446.test_three_circuit_continuous_duels_v446 -v
+      - name: Compile integrated duel pipeline
+        run: python -m compileall -q V377 V393 V404 V413 V415 V440 V442 V446 V448 V449
