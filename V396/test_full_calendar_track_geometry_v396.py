@@ -48,16 +48,40 @@ class TestFullCalendarTrackGeometryV396(unittest.TestCase):
         self.assertTrue(all(p.width_left_m is None and p.width_right_m is None
                             for p in loaded.geometry.points))
 
-    def test_other_13_circuits_are_research_only_pending_telemetry_alignment(self):
-        pending = {row.official_gp for row in self.rows
-                   if row.geometry_status == "candidate_not_telemetry_audited"}
-        self.assertEqual(len(pending), 13)
-        for gp in pending:
+    def test_six_additional_circuits_pass_v178_raw_telemetry_gate(self):
+        passed = {row.official_gp for row in self.rows
+                  if row.geometry_status == "candidate_raw_telemetry_gate_passed"}
+        self.assertEqual(passed, {
+            "Canada", "Silverstone", "Autriche", "Japon", "Belgique", "Bahreïn",
+        })
+        for gp in passed:
+            row = self.by_gp[gp]
+            self.assertLess(row.telemetry_alignment_rmse_m, 10.0)
+            self.assertGreaterEqual(row.mean_lap_coverage_pct, 94.0)
             with self.assertRaises(ValueError):
                 load_track_geometry_v396(gp)
             self.assertEqual(load_track_geometry_v396(
                 gp, allow_research_candidate=True
-            ).quality.geometry_status, "candidate_not_telemetry_audited")
+            ).quality.geometry_status, "candidate_raw_telemetry_gate_passed")
+
+    def test_six_circuits_remain_without_accepted_raw_telemetry(self):
+        pending = {row.official_gp for row in self.rows
+                   if row.geometry_status == "candidate_not_telemetry_audited"}
+        self.assertEqual(pending, {
+            "Mexico", "Brazil", "Australia", "Hockenheim", "Nürburgring", "Chine",
+        })
+
+    def test_spain_imola_and_abu_dhabi_keep_telemetry_alignment_rejections(self):
+        self.assertEqual(self.by_gp["Espagne"].telemetry_alignment_status, "rejected_alignment")
+        self.assertEqual(self.by_gp["Espagne"].geometry_status, "candidate_alignment_rejected")
+        self.assertEqual(self.by_gp["Imola"].telemetry_alignment_status, "rejected_alignment")
+        self.assertEqual(self.by_gp["Abu Dhabi"].telemetry_alignment_status, "rejected_alignment")
+        self.assertGreater(self.by_gp["Espagne"].telemetry_alignment_rmse_m, 10.0)
+        self.assertGreater(self.by_gp["Imola"].telemetry_alignment_rmse_m, 10.0)
+
+    def test_brazil_session_mismatch_is_not_promoted(self):
+        self.assertEqual(self.by_gp["Brazil"].telemetry_alignment_status, "session_mismatch")
+        self.assertEqual(self.by_gp["Brazil"].geometry_status, "candidate_not_telemetry_audited")
 
     def test_austin_and_monza_load_for_pilot(self):
         for gp in ("États-Unis", "Monza"):
