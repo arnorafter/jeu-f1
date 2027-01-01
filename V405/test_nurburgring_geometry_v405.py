@@ -155,7 +155,7 @@ class V405NurburgringTests(unittest.TestCase):
         right = min(self.curves, key=lambda row: row[1])[0]
         results = []
         for label, station in (("positive_curvature", left), ("negative_curvature", right)):
-            source = make_source(self.loaded.geometry.circuit_length_m, station)
+            source = make_isolated_nurburgring_source(self.loaded.geometry.circuit_length_m, station)
             result = run_track_aware_overtake_v395(
                 source, circuit_name="Nürburgring", scenario_id="inside_pass_clearance",
                 attacker_id="C00", defender_id="C01",
