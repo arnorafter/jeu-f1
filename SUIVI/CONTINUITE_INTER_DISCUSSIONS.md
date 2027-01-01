@@ -2390,3 +2390,11 @@ Le run PR [53052125585](https://github.com/arnorafter/jeu-f1/actions/runs/530521
 - Rapport : `SUIVI/EXECUTIONS/V388-2027-01-01.md`. CI en attente de confirmation après déclenchement.
 - La validation géométrique reste limitée au plan Frenet et à une paire de voitures. Les duels à deux voitures restent prioritaires ; aucun chantier incidents/pénalités/Safety Car n'est repris.
 - Aucun merge, déploiement, paiement ou activation de facturation.
+
+
+### Confirmation CI V388 — 1 janvier 2027
+
+- Run push 53065994694 : success. Le job a exécuté 6 tests V387 (dont les deux nouveaux garde-fous), 6 tests de régression V385 et la compilation V377–V387.
+- Le code/tests V388 étaient inclus dans le commit antérieur 2e8741977359afaa53c7217334af55c238976a89 ; le workflow final a exécuté ces sources. Le HEAD documentaire de la PR est f23835de3db907c6f92521ecbb58907587b63bd4.
+- Aucun run pull_request distinct sur le HEAD final n'a été retourné ; ne pas le présenter comme une CI PR confirmée.
+- PR #237 reste ouverte en brouillon et non fusionnée. Rapport : SUIVI/EXECUTIONS/V388-2027-01-01.md.
