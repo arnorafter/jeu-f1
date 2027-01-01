@@ -307,5 +307,38 @@ class V405NurburgringTests(unittest.TestCase):
                 "midpoint_overlap_detected": row.midpoint_overlap_detected,
             } for row in result.swept_geometry_audit.intervals],
         }})
+    def test_nurburgring_source_sampling_and_width_integrity(self):
+        points = self.loaded.geometry.points
+        length = self.loaded.geometry.circuit_length_m
+        stations = [point.distance_m for point in points]
+        station_steps = [stations[i + 1] - stations[i] for i in range(len(stations) - 1)]
+        station_steps.append(length - stations[-1])
+        chord_lengths = [
+            ((points[(i + 1) % len(points)].x_m - point.x_m) ** 2 +
+             (points[(i + 1) % len(points)].y_m - point.y_m) ** 2) ** 0.5
+            for i, point in enumerate(points)
+        ]
+        ratios = [chord / step for chord, step in zip(chord_lengths, station_steps)]
+        right = self.loaded.width_right_m_by_point
+        left = self.loaded.width_left_m_by_point
+        self.assertEqual(len(points), len(right))
+        self.assertEqual(len(points), len(left))
+        self.assertTrue(all(width > 0.0 for width in right + left))
+        self.assertTrue(all(0.0 < ratio <= 1.000001 for ratio in ratios))
+        self.assertLess(max(abs(ratio - 1.0) for ratio in ratios), 1e-5)
+        self.assertAlmostEqual(sum(station_steps), length, places=5)
+        print({"V405_NURBURGRING_SOURCE_INTEGRITY": {
+            "point_count": len(points),
+            "circuit_length_m": length,
+            "station_step_min_m": min(station_steps),
+            "station_step_max_m": max(station_steps),
+            "closure_chord_m": chord_lengths[-1],
+            "closure_station_m": station_steps[-1],
+            "max_chord_station_ratio_deviation": max(abs(ratio - 1.0) for ratio in ratios),
+            "right_width_range_m": (min(right), max(right)),
+            "left_width_range_m": (min(left), max(left)),
+            "quality_status_remains": self.loaded.quality_status,
+        }})
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
