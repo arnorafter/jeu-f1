@@ -2712,3 +2712,13 @@ Le run PR [53052125585](https://github.com/arnorafter/jeu-f1/actions/runs/530521
 - Le workflow V396 appelle maintenant `V429.test_imola_external_car_layout_candidate_v429` et compile V429 ; les fichiers Imola ont été supprimés du package V428.
 - Rapport : `SUIVI/EXECUTIONS/V429-CANDIDAT-GEOMETRIE-IMOLA-2027-01-01.md`. CI post-correction encore en attente.
 - Aucun changement moteur/règles ni certification latérale. Avancement 87 %.
+
+
+### V430 — Abu Dhabi : rejet de la source TUM Yas Marina — 1 janvier 2027
+- Audit du CSV TUM YasMarina (1 110 points) : longueur fermée recalculée 5 546,57 m ; écart +5,029 % vs FIA 2025 (5 281 m). Meilleur recalage circulaire de similarité avec V406 : RMS 23,83 m, échelle 1,02844.
+- La source TUM correspond à l'ancienne configuration 2009–2020 (5,554 km / 21 virages), pas au tracé F1 2021-onward (5,281 km / 16 virages). Ses largeurs gauche/droite sont explicitement rejetées pour V406.
+- V406 reste candidat centreline (5 292,75 m, +0,223 % vs FIA), sans largeur locale ; marges de bord inconnues.
+- Fichiers : `V430/yas_marina_source_rejection_v430.json`, `V430/test_yas_marina_source_rejection_v430.py`. Rapport : `SUIVI/EXECUTIONS/V430-ABU-DHABI-REJET-SOURCE-TUM-2027-01-01.md`.
+- CI [53137471382](https://github.com/arnorafter/jeu-f1/actions/runs/53137471382) success : V428/V429/V430, régressions V415/V413/V404 et compileall V393/V404/V413/V415/V428/V429/V430.
+- V428/V429 : l'audit de stabilité de latéralité reste actif. La seconde fenêtre de virage Abu Dhabi n'est pas certifiée ; le candidat local échoue au contrôle de stabilité sur toute la phase de chevauchement. V413 certifie l'absence de contact sous son modèle d'interpolation, pas l'identité intérieur/extérieur.
+- Aucun profil de largeur importé, aucune marge de bord certifiée, aucun raccordement moteur ni changement de règle sportive. Avancement global 87 %, delta fonctionnel +0. PR #243 reste draft ; aucun merge/déploiement.
