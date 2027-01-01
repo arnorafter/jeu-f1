@@ -51,8 +51,8 @@ class V436AbuDhabiLibreCorsaBoundaryContractTests(unittest.TestCase):
         self.assertFalse(audit["current_status"]["live_payload_obtained"])
         self.assertEqual(audit["current_status"]["local_left_right_width_profile"],
                          "APPROXIMATE_SYNTHETIC_PROFILE_TO_BE_USED_FOR_DUEL_QA_ONLY")
-        self.assertIn("wallLeft", audit["schema"]["boundaries"])
-        self.assertIn("wallRight", audit["schema"]["boundaries"])
+        self.assertIn("wall_left", audit["schema"]["boundaries"])
+        self.assertIn("wall_right", audit["schema"]["boundaries"])
 
     def test_valid_synthetic_paired_edges_return_local_chord_widths(self):
         payload = {
