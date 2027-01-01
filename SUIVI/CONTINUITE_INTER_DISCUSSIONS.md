@@ -2705,3 +2705,10 @@ Le run PR [53052125585](https://github.com/arnorafter/jeu-f1/actions/runs/530521
 - Longueur candidate 4 904,5 m (-4,5 m / -0,0917 % vs FIA 4 909 m). V361 est à 4 907,091 m (-1,909 m / -0,0389 %). Les deux passent la longueur globale ; cela ne tranche pas la fidélité géométrique. Recalage spatial non calculé.
 - Audit et tests fail-closed V428 ajoutés ; workflow V396 inclut V428. Rapport : `SUIVI/EXECUTIONS/V428-CANDIDAT-GEOMETRIE-IMOLA-2027-01-01.md`.
 - CI post-V428 non encore vérifiée. Aucune station de virage, largeur locale, marge latérale ou certification duel n'est ajoutée. Avancement 87 %.
+
+
+### V429 — correction de numérotation Imola — 1 janvier 2027
+- Détection d'une collision de version : V428 était déjà utilisé pour Abu Dhabi multi-fenêtres. L'audit Imola a été déplacé sous V429 ; le test Abu Dhabi préexistant est conservé intact.
+- Le workflow V396 appelle maintenant `V429.test_imola_external_car_layout_candidate_v429` et compile V429 ; les fichiers Imola ont été supprimés du package V428.
+- Rapport : `SUIVI/EXECUTIONS/V429-CANDIDAT-GEOMETRIE-IMOLA-2027-01-01.md`. CI post-correction encore en attente.
+- Aucun changement moteur/règles ni certification latérale. Avancement 87 %.
