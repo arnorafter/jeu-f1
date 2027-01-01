@@ -2641,3 +2641,13 @@ Le run PR [53052125585](https://github.com/arnorafter/jeu-f1/actions/runs/530521
 - Source plage 10–15 m : https://visitareimola.it/eng/enzo-e-dino-ferrari-racetrack/racetrack/?print=print. Source fiche ELMS/FIA 9 m : https://press.fiawec.com/assets/fileuploads/64/2a/642a9e394534c.pdf#page=19.
 - Profil local géoréférencé gauche/droite de la configuration automobile exact toujours requis pour produire des marges. En attendant, V393 fail-closed et marges inconnues.
 - Addendum intégré à V418/AUDIT_PROFILS_LARGEUR_EXTERNES_V418.md et manifeste JSON associé. Aucun code moteur ou règle sportive modifié ; aucune promotion production ; avancement global 87 %.
+
+
+### V420 — 1 janvier 2027 — Imola : extraction des métadonnées officielles des virages
+
+- Source : présentation officielle Autodromo « Presentazione MICE Autodromo 2021 », section THE RACETRACK. Le document donne la longueur auto (4 909 m), le sens antihoraire, les 21 virages, les largeurs extrêmes (10 à 15 m) et, pour chaque virage T1–T21, hauteur, longueur et rayon.
+- Les 21 fiches ont été structurées dans `V420/imola_official_turn_metadata_v420.json`. Les rayons T9/T16 sont conservés comme variables, sans estimation arbitraire.
+- Le test V406 vérifie les 21 virages, leur ordre, les valeurs positives, le sens et l'absence explicite de profil local gauche/droite.
+- CI V396 push [53131209254](https://github.com/arnorafter/jeu-f1/actions/runs/53131209254) : success ; le test V406 augmenté et les suites V396/V393/V394/V395/V362/V375 passent.
+- Limite : la source n'associe pas chaque virage à une abscisse curviligne sur V361/V406 et ne donne aucun bord gauche/droit par station. Ce pack sert à contrôler/segmenter le tracé, pas à calculer des marges de bord.
+- Imola reste bloqué pour la certification des limites. Le scénario uniforme 9 m reste QA synthétique uniquement, jamais profil réel. Aucun changement de code moteur ou de règle sportive ; aucun merge/déploiement ; avancement global 87 %.
