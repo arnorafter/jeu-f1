@@ -121,7 +121,7 @@ def audit_swept_rectangles_v404(
             if gap <= bound:
                 certified = False
         rows.append(SweptRectIntervalV404(i, a0.timestamp_s, a1.timestamp_s,
-                                          min_gap, worst_bound, certified, min_gap < 0.0, used))
+                                          min_gap, worst_bound, certified, min_gap <= 0.0, used))
     clear = sum(r.certified_clear for r in rows)
     return SweptRectAuditV404(a_id, b_id, tuple(rows), clear, len(rows)-clear,
                               sampled.overlap_count)
