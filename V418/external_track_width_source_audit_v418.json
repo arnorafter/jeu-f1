@@ -29,7 +29,15 @@
       "source": "FIA WEC/ELMS press material",
       "global_width_m": 9,
       "station_by_station_profile": false,
-      "status": "INSUFFICIENT_GLOBAL_WIDTH_ONLY"
+      "status": "CONFLICTING_GLOBAL_OR_RANGE_SOURCES_NO_LOCAL_PROFILE",
+      "alternative_published_width_range_m": [
+        10,
+        15
+      ],
+      "alternative_source": "Visitare Imola track characteristics",
+      "alternative_source_url": "https://visitareimola.it/eng/enzo-e-dino-ferrari-racetrack/racetrack/?print=print",
+      "conflict_note": "ELMS/FIA publishes a global 9 m figure; Visitare Imola reports a 10–15 m range. Neither provides station-by-station left/right widths.",
+      "qa_only_uniform_9m_scenario": "ASSUMED_TEST_WIDTH_NOT_TRACK_PROFILE"
     }
   ],
   "license_notes": {
@@ -38,5 +46,6 @@
     "data_imported": false
   },
   "production_eligible": false,
-  "track_edge_margins_must_remain_unknown": true
+  "track_edge_margins_must_remain_unknown": true,
+  "decision": "Do not use 9 m as a constant real Imola profile. A uniform 9 m scenario is allowed only for synthetic sensitivity QA, never edge certification."
 }
