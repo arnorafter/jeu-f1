@@ -48,8 +48,8 @@ class ThreeCircuitCorridorReadinessV445Tests(unittest.TestCase):
         zandvoort = load_zandvoort_provisional_corridor_v444()
 
         self.assertIn("gameplay_locked", abu.quality_status)
-        self.assertIn("provisional", imola.quality_status)
-        self.assertIn("provisional", zandvoort.quality_status)
+        self.assertIn("gameplay_locked", imola.quality_status)
+        self.assertIn("gameplay_locked", zandvoort.quality_status)
         self.assertFalse(zandvoort.production_track_limits_certified)
         self.assertEqual(zandvoort.reference_year, 2015)
         self.assertEqual(zandvoort.total_assumed_width_m, 10.0)
