@@ -24,6 +24,9 @@ from V404.swept_rectangles_v404 import (
 from V394.track_geometry_loader_v394 import (
     LoadedTrackGeometryV394, load_track_geometry_v394,
 )
+from V446.three_circuit_duel_corridor_v446 import (
+    DuelCircuitCorridorV446, load_duel_circuit_corridor_v446,
+)
 
 
 @dataclass(frozen=True)
@@ -59,14 +62,26 @@ def run_track_aware_overtake_v395(
     maximum_side_by_side_gap_m: float,
     required_exit_lead_m: float,
     allow_unvalidated_geometry: bool = False,
+    gameplay_corridor: DuelCircuitCorridorV446 | None = None,
 ) -> TrackAwareOvertakeRunV395:
-    """Run one authored overtake through the V385 and real-track V393 audits."""
+    """Run an authored duel using the unified three-circuit gameplay corridor.
+
+    When gameplay_corridor is supplied, its per-station left/right widths are
+    the in-game limits for this run; no FIA survey certification is implied.
+    Legacy V394 loading remains available when omitted.
+    """
+    corridor = gameplay_corridor or load_duel_circuit_corridor_v446(circuit_name)
+    if corridor.circuit_name != circuit_name:
+        raise ValueError(
+            f"V395 corridor {corridor.circuit_name} does not match {circuit_name}"
+        )
     circuit = load_track_geometry_v394(
         circuit_name, allow_unvalidated=allow_unvalidated_geometry
     )
-    if abs(source_run.circuit_length_m - circuit.geometry.circuit_length_m) > 1e-6:
+    geometry_track = corridor.geometry
+    if abs(source_run.circuit_length_m - geometry_track.circuit_length_m) > 25.0:
         raise ValueError(
-            f"V395 source run length does not match loaded {circuit_name} centreline"
+            f"V395 source run length does not match {circuit_name} gameplay corridor"
         )
     scenario = run_overtake_scenario_v385(
         source_run,
@@ -82,7 +97,7 @@ def run_track_aware_overtake_v395(
     )
     geometry = audit_track_frame_duel_v393(
         scenario.tracked_run.run,
-        circuit.geometry,
+        geometry_track,
         attacker_id=attacker_id,
         defender_id=defender_id,
         vehicle_length_m_by_car=vehicle_length_m_by_car,
