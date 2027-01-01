@@ -62373,8 +62373,8 @@
     },
     "Hockenheim": {
       "source_file": "Hockenheim.csv",
-      "quality_status": "candidate_geometry_passed_duel_validation_pending",
-      "quality_note": "V400: six dry 2019 qualifying laps from six distinct drivers pass TUMFTM geometry gate; GPS/TUMFTM length delta -0.082%, max ICP RMSE 2.567 m, min coverage 99.015%, direction 100%. Width profile present. Research candidate only; V393/V395 duel and track-edge tests still pending, not production accepted.",
+      "quality_status": "candidate_duel_geometry_passed_pending_runtime_validation",
+      "quality_note": "V400/V401: six dry 2019 qualifying laps from six distinct drivers pass TUMFTM geometry gate; GPS/TUMFTM length delta -0.082%, max ICP RMSE 2.567 m, min coverage 99.015%, direction 100%. Width profile present. V401: explicit inside/outside two-car scenarios pass with zero overlaps and all cars within track; narrow inside-pass variant correctly detects one rectangle overlap. Research candidate only; runtime continuous validation and broader corner coverage remain pending, not production accepted.",
       "point_count": 914,
       "closure_segment_m": 5.003602,
       "circuit_length_m": 4569.201524,
