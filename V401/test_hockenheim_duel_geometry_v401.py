@@ -63,6 +63,15 @@ class V401HockenheimTests(unittest.TestCase):
         self.assertTrue(all(frame.attacker_track_edge_margin_m is not None
                             and frame.defender_track_edge_margin_m is not None
                             for frame in result.geometry_audit.frames))
+        print({
+            "contact_free": result.contact_free,
+            "candidate_accepted": result.candidate_accepted,
+            "overlap_count": result.geometry_audit.overlap_count,
+            "attacker_within_track": [frame.attacker_within_track for frame in result.geometry_audit.frames],
+            "defender_within_track": [frame.defender_within_track for frame in result.geometry_audit.frames],
+            "min_attacker_edge_margin_m": min(frame.attacker_track_edge_margin_m for frame in result.geometry_audit.frames),
+            "min_defender_edge_margin_m": min(frame.defender_track_edge_margin_m for frame in result.geometry_audit.frames),
+        })
 
 
 if __name__ == "__main__":
