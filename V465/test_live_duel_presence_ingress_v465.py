@@ -35,6 +35,12 @@ class LiveDuelPresenceIngressV465Tests(unittest.TestCase):
             ingress, _ = self.make_ingress(circuit)
             self.assertEqual(ingress.window.circuit, circuit)
 
+    def test_maps_official_calendar_aliases_to_existing_v92_windows(self):
+        australia, _ = self.make_ingress("Australia")
+        brazil, _ = self.make_ingress("Brazil")
+        self.assertEqual(australia.window.circuit, "Australie")
+        self.assertEqual(brazil.window.circuit, "Brésil")
+
     def test_detects_duel_presence_without_deciding_overtake_success(self):
         ingress, published = self.make_ingress()
         entry = ingress.window.entry_distance_m
