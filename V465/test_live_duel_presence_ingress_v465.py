@@ -71,7 +71,11 @@ class LiveDuelPresenceIngressV465Tests(unittest.TestCase):
         result = ingress.record_rows_and_detect(1.5, [
             {
                 "car_id": car_id, "lap": 1,
-                "distance_m": entry + 20.0 if car_id == "CAR-01" else 100.0 + i,
+                "distance_m": (
+                    entry + 20.0 if car_id == "CAR-01"
+                    else entry - 200.0 if car_id == "CAR-02"
+                    else 110.0 + i * 2.0
+                ),
                 "speed_kmh": 180.0,
             }
             for i, car_id in enumerate(CAR_IDS)
