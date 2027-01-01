@@ -2549,3 +2549,17 @@ Le run PR [53052125585](https://github.com/arnorafter/jeu-f1/actions/runs/530521
 - Rapport V400 : `SUIVI/EXECUTIONS/V400-AUDIT-GPS-5-CIRCUITS-2027-01-01.md`.
 - Résultat : les cinq circuits ont maintenant une preuve GPS multi-tours. Hockenheim passe le gate centreline/longueur TUMFTM ; Nürburgring conditionnel ; Abu Dhabi et Zandvoort rejetés sur longueur/layout ; Imola bloque sur largeur absente. Aucun n'est encore production-ready tant que les duels et limites ne sont pas validés.
 - CI V399 run 53108385342 success ; aucun merge/deploy. PR #243 reste draft. Continuer l'intégration Hockenheim puis la réconciliation Nürburgring, sans ouvrir incidents/pénalités/Safety Car.
+
+
+### V401 — 1 janvier 2027 — Hockenheim passe les premiers duels géométriques 2 voitures
+
+- V400 a fait passer Hockenheim au gate GPS/TUMFTM : six tours secs, 914 points + widths, RMSE max 2,567 m, coverage min 99,015 %, direction 100 %, delta longueur -0,082 %.
+- V393 track pack : statut Hockenheim changé de `not_audited` à `candidate_duel_geometry_passed_pending_runtime_validation`. V394 le refuse toujours par défaut ; l'opt-in `allow_unvalidated=True` est obligatoire pour les essais.
+- Ajout des scénarios `inside_pass_clearance` et `outside_pass_clearance` à V384, sans modifier les quatre scénarios historiques. Les tests V384 ont été étendus à six entrées.
+- V401 intérieur avec marge (-3,0 m) : 5 instants, 0 overlap, contact_free/candidate_accepted vrais, tous les deux dans les limites ; marge SAT minimale +0,890 m ; marge bord min attaquant 2,101 m, défenseur 5,326 m ; sur virage gauche, C00 classé intérieur.
+- V401 extérieur avec marge (+3,0 m) : 0 overlap, test passe ; C01 est intérieur et C00 extérieur sur les instants côte à côte d'un virage gauche.
+- Contrôle négatif `inside_pass` historique (-2,0 m) : 1 overlap à t=4 s, marge SAT -0,073 m ; candidat rejeté alors que les deux voitures restent dans les limites. Le système détecte donc le contact réel et ne valide pas tous les profils.
+- Fichiers : `V401/test_hockenheim_duel_geometry_v401.py`, workflow `.github/workflows/v401-hockenheim-duel-geometry.yml`, rapport `SUIVI/EXECUTIONS/V401-HOCKENHEIM-DUELS-2027-01-01.md`.
+- CI V401 run 53108969269 success ; V384/V385 run 53108964964 success après mise à jour des tests des six scénarios.
+- Limites : simulation V377 synthétique, 18 voitures / cinq instants, pas trajectoire réelle en course ni swept continuous collision ; moteur actif non raccordé. Hockenheim reste candidat recherche et refusé par défaut dans V394. Ne pas déclarer latéralité résolue globalement.
+- Prochaine priorité : Hockenheim sur plusieurs segments et validation continue entre échantillons, puis appliquer le même pipeline au Nürburgring conditionnel.
