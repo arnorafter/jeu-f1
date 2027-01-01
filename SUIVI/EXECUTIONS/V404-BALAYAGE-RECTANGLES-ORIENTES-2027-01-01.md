@@ -12,8 +12,8 @@ Réduire les intervalles non résolus de V402 sans remplacer les véhicules par 
 - Ce n'est pas une preuve pour une dynamique arbitraire, des accélérations non représentées, ni une trajectoire réelle non échantillonnée. Le nombre de subdivisions est configurable et borné.
 - Aucun droit de passage, responsabilité, pénalité ou règle sportive n'est modifié.
 
-## Tests
-Tests unitaires : rectangles parallèles séparés, croisement entre deux poses, rotation à proximité et validation du nombre de subdivisions. L'intégration Hockenheim V403 est étendue pour comparer V402 et V404 sur les scénarios déjà présents.
+## Tests et intégration
+Tests unitaires : rectangles parallèles séparés, croisement entre deux poses, orientations relatives différentes et validation du nombre de subdivisions. V403 intègre maintenant V404 au scénario Hockenheim `inside_pass_clearance`, en complément de V402. Le workflow V403 exécute les tests V404 et compile le module.
 
 ## Statut
 V404 est un outil de preuve géométrique conservatif de recherche. Il ne rend pas Hockenheim production-ready et ne résout pas à lui seul la latéralité globale. Pas de merge ni de déploiement.
