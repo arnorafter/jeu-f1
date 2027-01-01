@@ -1,9 +1,9 @@
 name: V403 Hockenheim Swept Duel Integration
 on:
   push:
-    paths: ["V403/**", "V402/swept_world_duel_v402.py", "V401/**", ".github/workflows/v403-hockenheim-swept-integration.yml"]
+    paths: ["V403/**", "V404/**", "V402/swept_world_duel_v402.py", "V401/**", ".github/workflows/v403-hockenheim-swept-integration.yml"]
   pull_request:
-    paths: ["V403/**", "V402/swept_world_duel_v402.py", "V401/**", ".github/workflows/v403-hockenheim-swept-integration.yml"]
+    paths: ["V403/**", "V404/**", "V402/swept_world_duel_v402.py", "V401/**", ".github/workflows/v403-hockenheim-swept-integration.yml"]
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -13,5 +13,5 @@ jobs:
         with:
           python-version: "3.12"
       - run: python -m unittest V403.test_hockenheim_swept_integration_v403 -v
-      - run: python -m unittest V402.test_swept_world_duel_v402 V401.test_hockenheim_duel_geometry_v401 V393.test_track_frame_duel_geometry_v393 V394.test_track_geometry_loader_v394 V395.test_track_aware_overtake_v395 -v
-      - run: python -m compileall -q V393 V394 V395 V401 V402 V403
+      - run: python -m unittest V404.test_swept_rectangles_v404 V402.test_swept_world_duel_v402 V401.test_hockenheim_duel_geometry_v401 V393.test_track_frame_duel_geometry_v393 V394.test_track_geometry_loader_v394 V395.test_track_aware_overtake_v395 -v
+      - run: python -m compileall -q V393 V394 V395 V401 V402 V403 V404
