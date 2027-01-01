@@ -8,7 +8,7 @@ import math
 import unittest
 
 from V377.lateral_motion_v377 import LateralMotionRunV377, LateralMotionSampleV377
-from V393.track_frame_duel_geometry_v393 import audit_track_frame_duel_v393
+from V393.track_frame_duel_geometry_v393 import audit_track_frame_duel_v393, _turn_sign_v393
 from V404.swept_rectangles_v404 import audit_swept_rectangles_v404
 from V413.continuous_duel_acceptance_v413 import audit_continuous_duel_acceptance_v413
 from V415.three_circuit_duel_adapter_v415 import SUPPORTED_CIRCUITS, load_v406_duel_candidate_v415
@@ -72,10 +72,14 @@ class V415ThreeCircuitDuelTests(unittest.TestCase):
             track = load_v406_duel_candidate_v415(name)
             curves = curvature_rows(track)
             for turn_name, sign in (("left", 1), ("right", -1)):
-                candidates = [row for row in curves if row[1] * sign > 1e-6]
-                self.assertTrue(candidates, f"{name} has no {turn_name}-turn candidate")
-                station, signed = max(candidates, key=lambda row: abs(row[1]))
-                turn_sign = 1 if signed > 0 else -1
+                candidates = []
+                for station, signed in curves:
+                    sign_a = _turn_sign_v393(track, station + 6.0)
+                    sign_b = _turn_sign_v393(track, station + 10.0)
+                    if signed * sign > 1e-6 and sign_a == sign_b and sign_a != 0:
+                        candidates.append((station, signed, sign_a))
+                self.assertTrue(candidates, f"{name} has no stable {turn_name}-turn duel window")
+                station, signed, turn_sign = max(candidates, key=lambda row: abs(row[1]))
                 for pass_side in ("inside", "outside"):
                     run = make_probe_run(track, station, turn_sign, pass_side)
                     audit = audit_track_frame_duel_v393(
