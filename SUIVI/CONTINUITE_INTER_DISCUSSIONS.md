@@ -2752,17 +2752,7 @@ Le run PR [53052125585](https://github.com/arnorafter/jeu-f1/actions/runs/530521
 - Rapport : `SUIVI/EXECUTIONS/V432-ABU-DHABI-OSM-CENTRELINE-DUELS-2027-01-01.md`. HEAD `6e22e14193eb70cf23dd8e23ef55c1111599f5b9`. PR #243 reste draft ; aucun merge/déploiement. Avancement 87 %, aucun changement moteur ou règles.
 
 
-### V432 — alignement complet des centrelines Imola
-- Comparaison intégrale WGS84 entre Track Atlas GP (325 points, commit `2d396b7b67c3195f4bf2c663615e3b134e0d651a`) et V361 (84 points, commit `fec8e4b0ea38e180342e675081fdc8e0d8f29ee6`), sans recalage : moyenne 1,893 m / 1,913 m dans les deux sens ; RMS 2,289 m / 2,271 m ; maxima 5,287 m / 5,014 m. 407/407 sommets sous 10 m.
-- Longueurs mesurées 4 904,629 m Atlas / 4 898,212 m V361, delta 6,417 m. Ne pas confondre avec la longueur officielle FIA 4 909 m.
-- 19 marqueurs Track Atlas disponibles mais candidats seulement : la source déclare 8/19 nommés, 7/19 OSM name-match, 12/19 placés par lap-fraction. Ne pas les déclarer stations FIA sans contrôle cartographique.
-- Snapshots, JSON métriques et unittest dans V432 ; workflow V396 étendu. Pas de bords/largeurs, pas de certification latérale/duel. Avancement 87 %.
-
-
-### V433 — Abu Dhabi : audit source largeur et repérage des fenêtres — 1 janvier 2027
-- Source CHQ 2021 (CHiQuiFReaKy) trouvée dans `notparthyt/crxlb-beta`, blob `f1465062ce087dee1b49c64adfbd51250d6c0887`. Elle contient des profils de surface, 528 points par bord et des checkpoints, mais son propre statut est « Permission unverified; private local conversion only ».
-- Recalage fermé contre V432 : RMS 187,72 m, échelle 0,9358, sens inverse. Longueur seule proche (5 277,87 m, -0,059 %) mais forme non corroborée ; tableau de virages 14 vs 16 FIA. Source mise en quarantaine, aucune coordonnée ni largeur importée. `wL/wR` désignent des distances à des murs, pas les bords routiers.
-- Source plus prometteuse : LibreCorsa `yas_marina_gp`, AdityaJainDXB, CC BY-SA 4.0. Son constructeur Blender documente les meshes Road/Kerb/Runoff/Gravel/Grass/Wall et un Track_Centreline ; les largeurs sont calculées depuis le mesh Road. Le GLB est hébergé hors GitHub et n'a pas été récupéré dans cet environnement. Extraction des bords en attente.
-- Crosswalk des fenêtres V432 depuis Track Atlas/Lovely lap fractions : W1 2 730 m près de T7 (1,5 m du marqueur) ; W2 5 150 m près de T16 (25,5 m). Repérage approximatif uniquement, pas de station FIA exacte.
-- JSON/test V433 ajoutés, workflow V396 inclut V433. CI post-V433 encore en attente. Rapport : `SUIVI/EXECUTIONS/V433-ABU-DHABI-SOURCE-TRIAGE-2027-01-01.md`.
-- Largeurs locales, marges de bord et limites de piste restent UNKNOWN ; avancement 87 %, aucun changement moteur/règles, PR #243 draft.
+### V434 — alignement complet des centrelines Imola
+- Comparaison intégrale WGS84 Track Atlas GP (325 points, commit `2d396b7b67c3195f4bf2c663615e3b134e0d651a`) ↔ V361 (84 points, commit `fec8e4b0ea38e180342e675081fdc8e0d8f29ee6`), sans recalage : moyennes 1,893 m / 1,913 m ; RMS 2,289 m / 2,271 m ; maxima 5,287 m / 5,014 m ; 407/407 sommets sous 10 m.
+- Longueurs mesurées 4 904,629 m / 4 898,212 m, delta 6,417 m. Les 19 marqueurs Track Atlas restent candidats (8 nommés, 7/19 OSM name-match, 12/19 lap-fraction), pas des stations FIA validées.
+- Snapshots, JSON métriques, unittest et rapport `SUIVI/EXECUTIONS/V434-ALIGNEMENT-COMPLET-IMOLA-2027-01-01.md` ; workflow V396 étendu à V434. Aucun profil de largeur, aucun duel certifié. Avancement 87 %.
