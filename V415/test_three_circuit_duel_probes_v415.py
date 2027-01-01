@@ -74,10 +74,13 @@ class V415ThreeCircuitDuelTests(unittest.TestCase):
             for turn_name, sign in (("left", 1), ("right", -1)):
                 candidates = []
                 for station, signed in curves:
-                    sign_a = _turn_sign_v393(track, station + 6.0)
-                    sign_b = _turn_sign_v393(track, station + 10.0)
-                    if signed * sign > 1e-6 and sign_a == sign_b and sign_a != 0:
-                        candidates.append((station, signed, sign_a))
+                    local_signs = tuple(
+                        _turn_sign_v393(track, station + offset)
+                        for offset in (6.0, 10.0, 20.0, 30.0, 36.0)
+                    )
+                    if (signed * sign > 1e-6 and local_signs[0] != 0
+                            and all(value == local_signs[0] for value in local_signs)):
+                        candidates.append((station, signed, local_signs[0]))
                 self.assertTrue(candidates, f"{name} has no stable {turn_name}-turn duel window")
                 station, signed, turn_sign = max(candidates, key=lambda row: abs(row[1]))
                 for pass_side in ("inside", "outside"):
