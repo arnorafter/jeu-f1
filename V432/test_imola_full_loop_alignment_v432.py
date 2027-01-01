@@ -62,6 +62,14 @@ class V432ImolaFullLoopAlignmentTests(unittest.TestCase):
         self.assertGreaterEqual(sum(x < 10 for x in a_to_v), 324)
         self.assertGreaterEqual(sum(x < 10 for x in v_to_a), 83)
 
+    def test_atlas_corner_markers_are_preserved_but_not_called_fia_stationing(self):
+        markers = self.report["corner_markers"]
+        self.assertEqual(len(markers), 19)
+        self.assertEqual([x["number"] for x in markers], list(range(1, 20)))
+        self.assertTrue(all(0 <= x["marker"] <= 1 for x in markers))
+        self.assertEqual(self.report["corner_markers_source"]["known_limit"].split(";")[0],
+                         "README says 8 of 19 corners named")
+
     def test_length_metrics_and_report_scope(self):
         self.assertAlmostEqual(polyline_length(self.a), 4904.629, delta=0.02)
         self.assertAlmostEqual(polyline_length(self.v), 4898.212, delta=0.02)
