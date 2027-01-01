@@ -2722,3 +2722,10 @@ Le run PR [53052125585](https://github.com/arnorafter/jeu-f1/actions/runs/530521
 - CI [53137471382](https://github.com/arnorafter/jeu-f1/actions/runs/53137471382) success : V428/V429/V430, régressions V415/V413/V404 et compileall V393/V404/V413/V415/V428/V429/V430.
 - V428/V429 : l'audit de stabilité de latéralité reste actif. La seconde fenêtre de virage Abu Dhabi n'est pas certifiée ; le candidat local échoue au contrôle de stabilité sur toute la phase de chevauchement. V413 certifie l'absence de contact sous son modèle d'interpolation, pas l'identité intérieur/extérieur.
 - Aucun profil de largeur importé, aucune marge de bord certifiée, aucun raccordement moteur ni changement de règle sportive. Avancement global 87 %, delta fonctionnel +0. PR #243 reste draft ; aucun merge/déploiement.
+
+
+### V430 — correspondance WGS84 locale Imola — 1 janvier 2027
+- Comparaison de huit points successifs du GeoJSON source V361 avec les coordonnées Atlas `imola-gp`, dans le même ordre : écarts Haversine 1,03–8,91 m, moyenne 4,62 m. Premier point V361 à 1,43 m du marqueur Finish OSM Atlas.
+- Portée limitée au premier segment ; aucun recalage global, aucune correspondance de tout le tour, aucun virage T1–T19 localisé, aucune largeur gauche/droite. Pas de certification latérale ni duel.
+- Ajout de `V430/imola_initial_segment_coordinate_alignment_v430.json` et test dédié ; workflow V396 inclut V430. Rapport V429 corrigé sur les IDs OSM : relation 9291096 v6 et pit lane 196368195, aucun faux ID de way de course conservé.
+- CI post-V430 encore en attente. Avancement global 87 %.
