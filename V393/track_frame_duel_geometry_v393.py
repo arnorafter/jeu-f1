@@ -247,8 +247,12 @@ def audit_track_frame_duel_v393(
             vehicle_length_m_by_car[attacker_id], vehicle_width_m_by_car[attacker_id],
             vehicle_length_m_by_car[defender_id], vehicle_width_m_by_car[defender_id],
         )
-        station = run.samples_by_car[attacker_id][i].distance_m
-        turn = _turn_sign_v393(track, station)
+        station_a = run.samples_by_car[attacker_id][i].distance_m
+        station_b = run.samples_by_car[defender_id][i].distance_m
+        turn_a = _turn_sign_v393(track, station_a)
+        turn_b = _turn_sign_v393(track, station_b)
+        # A pair spanning a bend transition has no single defensible inside side.
+        turn = turn_a if turn_a == turn_b else 0
         turn_direction = "left" if turn > 0 else "right" if turn < 0 else "straight_or_unresolved"
         inside_id = outside_id = None
         if turn:
