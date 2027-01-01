@@ -107,7 +107,9 @@ class V401HockenheimTests(unittest.TestCase):
                             for f in side_by_side))
         self.assertTrue(all(f.attacker_within_track and f.defender_within_track
                             for f in result.geometry_audit.frames))
-        self.assertTrue(result.track_limits_clear)
+        self.assertTrue(result.track_limits_sampled_clear)
+        # Backward-compatible alias must not imply a continuous edge proof.
+        self.assertEqual(result.track_limits_clear, result.track_limits_sampled_clear)
         self.assertEqual(
             result.candidate_accepted,
             result.scenario_run.accepted
@@ -120,7 +122,7 @@ class V401HockenheimTests(unittest.TestCase):
                 "sampled_overlaps": result.geometry_audit.overlap_count,
                 "swept_clear": result.swept_geometry_audit.certified_clear_interval_count,
                 "swept_unresolved": result.swept_geometry_audit.unresolved_interval_count,
-                "track_limits_clear": result.track_limits_clear,
+                "track_limits_sampled_clear": result.track_limits_sampled_clear,
                 "candidate_accepted": result.candidate_accepted,
             }
         })
