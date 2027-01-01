@@ -10,7 +10,11 @@ class V449IntegratedWheelGateTests(unittest.TestCase):
     def test_imola_inside_and_outside_duels_pass_both_gates(self):
         for side in ("inside", "outside"):
             with self.subTest(side=side):
-                result = run_integrated_duel_probe_v449("Imola", side)
+                result = run_integrated_duel_probe_v449(
+                    "Imola", side,
+                    wheelbase_m_by_car={"C00": 2.8, "C01": 2.8},
+                    axle_track_width_m_by_car={"C00": 1.6, "C01": 1.6},
+                )
                 self.assertTrue(result.base_probe.accepted)
                 self.assertEqual(result.wheel_rule_status, "PASS")
                 self.assertIsNotNone(result.wheel_audit)
@@ -20,7 +24,11 @@ class V449IntegratedWheelGateTests(unittest.TestCase):
     def test_abu_dhabi_inside_and_outside_duels_pass_both_gates(self):
         for side in ("inside", "outside"):
             with self.subTest(side=side):
-                result = run_integrated_duel_probe_v449("Abu Dhabi", side)
+                result = run_integrated_duel_probe_v449(
+                    "Abu Dhabi", side,
+                    wheelbase_m_by_car={"C00": 2.8, "C01": 2.8},
+                    axle_track_width_m_by_car={"C00": 1.6, "C01": 1.6},
+                )
                 self.assertTrue(result.base_probe.accepted)
                 self.assertEqual(result.wheel_rule_status, "PASS")
                 self.assertIsNotNone(result.wheel_audit)
