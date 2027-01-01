@@ -6666,3 +6666,11 @@ Le run GitHub Actions PR [53052125585](https://github.com/arnorafter/jeu-f1/acti
 - CI V428 : [run 53137015181](https://github.com/arnorafter/jeu-f1/actions/runs/53137015181) — success ; tests V428, V429, régressions V415/V413/V404 et compileall V393/V404/V413/V415/V428/V429 réussis.
 - Rapport : `SUIVI/EXECUTIONS/V428-V429-ABU-DHABI-LATERALITE-2027-01-01.md`.
 - Aucun profil de largeur locale ajouté ; aucune limite de piste certifiée ; seconde fenêtre de virage Abu Dhabi toujours refusée ; aucun changement moteur ou règle sportive. PR #243 reste draft, aucun merge/déploiement.
+
+
+**V428 — candidat géométrique externe Imola, configuration voiture (1 janvier 2027)**
+- Source indépendante trouvée : RaceTrack Atlas, dataset de géométries OSM ODbL 1.0, layout `imola-gp` explicitement automobile (Variante Bassa moto exclue, pit lane séparée).
+- Relation OSM 9291096 ; way course connu 1025616648 ; pit lane 196368195 ; bypass moto exclus 176764793, 1025616646 et 1025616647.
+- Longueur géométrie candidate 4 904,5 m vs FIA 4 909 m (-4,5 m / -0,0917 %). V361 reste 4 907,091 m (-1,909 m / -0,0389 %). Les deux passent seulement un contrôle global ; aucun recalage de forme n'est encore calculé.
+- Ajout audit JSON et tests fail-closed dans V428 ; workflow V396 inclut V428 en unittest/compileall. Rapport : `SUIVI/EXECUTIONS/V428-CANDIDAT-GEOMETRIE-IMOLA-2027-01-01.md`.
+- CI post-V428 encore en attente au relevé. Aucune station T1–T19 ni largeur locale n'est certifiée ; aucun changement moteur/règle. Avancement 87 %.
