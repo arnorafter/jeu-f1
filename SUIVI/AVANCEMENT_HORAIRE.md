@@ -6702,3 +6702,9 @@ Le run GitHub Actions PR [53052125585](https://github.com/arnorafter/jeu-f1/acti
 - CI après V430 encore en attente au relevé. Avancement global 87 %.
 
 - Validation finale V430 : [CI V396 run 53137678022](https://github.com/arnorafter/jeu-f1/actions/runs/53137678022) — success ; tests V406/V422/V424/V429/V430/V396/V393/V394/V395, régressions V362/V375 et compileall jusqu'à V430 tous verts.
+
+
+**V431 — Imola, chaîne OSM officielle du tracé auto**
+- Audit de la relation OSM 9291096 v6 du layout Atlas `imola-gp` : 32 ways ordonnés ; 31 jonctions consécutives contrôlées par égalité exacte des nœuds OSM ; fermeture du dernier segment vers le premier nœud confirmée.
+- Bypass moto (176764793, 1025616646, 1025616647) et pit lane (196368195) maintenus hors du tour auto. Le nœud de départ 5106325593 est un marqueur, mais intervient aussi comme jonction du parcours.
+- Portée limitée à la topologie/provenance OSM : pas encore de comparaison de forme complète avec V361, stations FIA, ni largeur locale. Tests V431 ajoutés au workflow V396. Avancement 87 %.
