@@ -52,7 +52,7 @@ class ImolaContinuousDuelV446Tests(unittest.TestCase):
             result.track_aware_run.circuit.quality_status,
             "provisional_9m_uniform_corridor",
         )
-        self.assertEqual(result.continuous_gate.checked_intervals, len(TIMES) - 1)
+        self.assertEqual(len(result.continuous_gate.swept_audit.intervals), len(TIMES) - 1)
         self.assertEqual(
             result.accepted,
             bool(result.track_aware_run.candidate_accepted
