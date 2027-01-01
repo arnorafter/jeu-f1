@@ -1,7 +1,7 @@
 """V158 — recorder for genuine synchronized intra-lap runtime snapshots.
 
-All 18 cars share each snapshot timestamp, but each car carries its own lap
-counter so lapped cars are represented correctly. No motion is synthesized.
+Snapshots share one global timestamp and may contain the cars active at that
+instant (1–18). Each car carries its own lap counter. No motion is synthesized.
 """
 from __future__ import annotations
 
