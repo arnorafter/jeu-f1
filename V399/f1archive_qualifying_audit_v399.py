@@ -397,7 +397,9 @@ def main() -> None:
         "min_centerline_coverage_pct_excluding_reference": row["min_centerline_coverage_pct_excluding_reference"],
         "min_direction_consistency_pct_excluding_reference": row["min_direction_consistency_pct_excluding_reference"],
         "inter_lap_alignment_status": row["inter_lap_alignment_status"],
+        "candidates_examined": row["candidates_examined"],
         "selected_laps": row["selected_laps"],
+        "excluded_laps": row["excluded_laps"],
     } for row in results]
     print(json.dumps(public_summary, indent=2, ensure_ascii=False))
 
