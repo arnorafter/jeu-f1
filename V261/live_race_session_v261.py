@@ -25,6 +25,7 @@ from V258.live_grand_prix_interaction_v258 import (
 from V458.live_duel_audit_feed_v458 import normalize_duel_audits_v458
 from V459.live_physical_duel_runtime_v459 import generate_live_physical_duel_audits_v459
 from V460.simple_race_rules_v460 import summarize_race_rules_v460
+from V462.duel_result_signal_adapter_v462 import duel_results_to_signals_v462
 from V373.incident_policy_v373 import (
     CarIncidentContextV373, IncidentKindV373, PenaltyKindV373, PenaltyStateV373,
     RaceFlagV373, apply_penalty_v373, advance_penalty_v373,
@@ -919,6 +920,38 @@ def start_live_race_v261(payload: Mapping[str, Any], gp: str, player_driver: str
             "starting_grid": starting_grid_report,
             "live_rain_physics": rain_physics_report,
             "message": "Grand Prix lancé sur le moteur de course réel."}
+
+
+def publish_geometric_duel_results_v261(session_id: str, results) -> dict[str, Any]:
+    """Queue only explicit V155 geometric duel outcomes for the live replay UI.
+
+    The caller must provide results from synchronized intra-lap telemetry.
+    V261 never derives a pass or defence from standings or lap-time gaps.
+    """
+    signals = duel_results_to_signals_v462(results)
+    with _SESSIONS_LOCK:
+        session = _SESSIONS.get(session_id)
+    if session is None:
+        raise ValueError("Unknown live race session")
+    added = 0
+    with session.lock:
+        existing = {item.get("event_id") for item in session.pending_flash_events}
+        existing.update(session.shown_event_ids)
+        for signal in signals:
+            if signal.event_id in existing:
+                continue
+            session.pending_flash_events.append({
+                "event_id": signal.event_id,
+                "lap": signal.lap,
+                "kind": signal.kind,
+                "message": signal.message,
+                "requires_decision": signal.requires_decision,
+                "facts": dict(signal.facts),
+            })
+            existing.add(signal.event_id)
+            added += 1
+        session.wake.set()
+    return {"session_id": session_id, "accepted": added, "source": "V155_V462_EXPLICIT_GEOMETRIC_DUEL"}
 
 
 def get_live_race_v261(session_id: str) -> dict[str, Any]:
