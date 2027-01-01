@@ -103,6 +103,15 @@ class V405NurburgringTests(unittest.TestCase):
                     for f in result.geometry_audit.frames),
                 "swept_clear_intervals": swept.certified_clear_interval_count,
                 "swept_unresolved_intervals": swept.unresolved_interval_count,
+                "interval_diagnostics": [{
+                    "index": row.interval_index,
+                    "start_time_s": row.start_time_s,
+                    "end_time_s": row.end_time_s,
+                    "minimum_midpoint_sat_gap_m": round(row.minimum_midpoint_sat_gap_m, 6),
+                    "motion_bound_m": round(row.motion_bound_m, 6),
+                    "certified_clear": row.certified_clear,
+                    "subdivisions": row.subdivisions,
+                } for row in swept.intervals],
             })
         print({"V405_NURBURGRING_DUEL_PROBES_SYNTHETIC": results})
         self.assertEqual(len(results), 2)
