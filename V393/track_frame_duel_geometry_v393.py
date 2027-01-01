@@ -357,8 +357,8 @@ def audit_track_frame_duel_v393(
         frames.append(DuelGeometryFrameV393(
             timestamp, attacker_id, defender_id, hypot(*delta), max(margins),
             longitudinal_margin <= 0, lateral_margin <= 0, max(margins) <= 0,
-            edge_a, edge_b, None if wheels_a is None else wheels_a < 2,
-            None if wheels_b is None else wheels_b < 2,
+            edge_a, edge_b, None if edge_a is None else edge_a >= 0,
+            None if edge_b is None else edge_b >= 0,
             wheels_a, wheels_b, turn_direction, inside_id, outside_id,
         ))
     return DuelGeometryAuditV393(
