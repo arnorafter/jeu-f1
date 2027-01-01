@@ -2451,3 +2451,15 @@ Le run PR [53052125585](https://github.com/arnorafter/jeu-f1/actions/runs/530521
 - Limites : centres interpolés linéairement ; aucune géométrie réelle du virage, limite de piste fiable, décision de priorité intérieur/extérieur ou attribution de responsabilité. V392 ne lève donc pas le verrou de latéralité.
 - Priorité maintenue : rendre crédibles les duels à deux voitures et établir la latéralité physique en virage. Trois voitures ou plus restent secondaires. Ne pas commencer incidents/pénalités/Safety Car tant que ce verrou n'est pas levé.
 - Aucun paramètre sportif, résultat antérieur ou règle validée modifié ; aucune fusion, aucun déploiement, aucune dépense ni activation de facturation.
+
+
+## V393 — 1 janvier 2027 — géométrie des duels dans le repère du circuit
+
+- Correction de l'approximation plane de V387–V392 : V393 convertit distance-sur-tour + décalage latéral V377 en positions XY à partir d'une ligne médiane explicite du circuit.
+- Le cap est estimé dans le repère XY ; les rectangles orientés sont comparés par axes séparateurs. Le résultat distingue chevauchement longitudinal, latéral et intersection des rectangles.
+- Le côté intérieur/extérieur est calculé à partir du sens de courbure fourni par la ligne médiane, en respectant le contrat V377 : décalage positif = droite du sens de déplacement. Si les deux voitures ne partagent pas le même sens de courbure local, le côté reste non résolu.
+- Tests V393 : virage gauche, virage droit, chevauchement rectangulaire et rejet des données incomplètes. Run 53101360805 success sur commit bbc5872532fda9ab2f3761ce03ebc6942c5d8bec. Un garde-fou supplémentaire a ensuite été ajouté pour les transitions de courbure ; CI du HEAD final à confirmer.
+- Limite majeure : aucune ligne médiane XY vérifiée des circuits du jeu n'a été trouvée dans le dépôt. V393 est un module d'audit autonome, pas encore connecté au moteur de course ni à l'affichage. Aucun tracé ou dimension physique n'est inventé.
+- Priorité : intégrer des géométries réelles vérifiées par circuit et valider les duels à deux voitures en virage. Aucun chapitre incidents/pénalités/Safety Car avant validation de cette latéralité.
+- Rapport : `SUIVI/EXECUTIONS/V393-GEOMETRIE-REPERE-CIRCUIT-2027-01-01.md`.
+- Aucun paramètre sportif, chrono, règlement validé ou résultat historique modifié ; aucune fusion, aucun déploiement ni activation de facturation.
