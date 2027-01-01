@@ -324,8 +324,19 @@ def main() -> None:
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n",
                            encoding="utf-8")
-    print(json.dumps({row["circuit"]: row["inter_lap_alignment_status"] for row in results},
-                     ensure_ascii=False))
+    public_summary = [{
+        "circuit": row["circuit"],
+        "session": row["session"],
+        "reference_lap": row["reference_lap"],
+        "reference_sample_count": row["reference_sample_count"],
+        "reference_path_length_m": row["reference_path_length_m"],
+        "max_inter_lap_rmse_m_excluding_reference": row["max_inter_lap_rmse_m_excluding_reference"],
+        "min_centerline_coverage_pct_excluding_reference": row["min_centerline_coverage_pct_excluding_reference"],
+        "min_direction_consistency_pct_excluding_reference": row["min_direction_consistency_pct_excluding_reference"],
+        "inter_lap_alignment_status": row["inter_lap_alignment_status"],
+        "selected_laps": row["selected_laps"],
+    } for row in results]
+    print(json.dumps(public_summary, indent=2, ensure_ascii=False))
 
 
 if __name__ == "__main__":
