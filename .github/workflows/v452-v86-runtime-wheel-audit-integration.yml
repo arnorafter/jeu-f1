@@ -1,0 +1,31 @@
+name: V452 V86 Runtime Four-Wheel Audit Integration
+
+on:
+  push:
+    branches: [feature/v452-v86-runtime-wheel-audit-integration]
+    paths: ["V167/**", "V451/**", "V448/**", "V393/**", "V377/**", "V161/**", ".github/workflows/v452-v86-runtime-wheel-audit-integration.yml"]
+  pull_request:
+    paths: ["V167/**", "V451/**", "V448/**", "V393/**", "V377/**", "V161/**", ".github/workflows/v452-v86-runtime-wheel-audit-integration.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  v86-runtime-wheel-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install test runner
+        run: python -m pip install pytest
+      - name: Run V167 runtime integration tests
+        run: python -m pytest V167/test_f1_v86_time_step_runtime_v167.py -q
+      - name: Run V451 time-step wheel adapter tests
+        run: python -m unittest V451.test_time_step_four_wheel_runtime_adapter_v451 -v
+      - name: Run V448 wheel geometry regressions
+        run: python -m unittest V448.test_four_wheel_track_limits_v448 -v
+      - name: Compile integrated runtime chain
+        run: python -m compileall -q V161 V167 V377 V393 V448 V451
