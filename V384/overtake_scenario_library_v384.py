@@ -47,6 +47,12 @@ SCENARIOS_V384 = (
         True, "Tester une trajectoire d'attaque extérieure.",
     ),
     OvertakeScenarioDefinitionV384(
+        "outside_pass_clearance", "Dépassement extérieur avec marge",
+        "Variante de validation géométrique : l'attaquant conserve une marge latérale mesurable à l'extérieur pendant le dépassement.",
+        (0.0, 3.0, 3.0, 1.5, 0.0), (0.0, 0.0, 0.0, 0.0, 0.0),
+        True, "Tester un dépassement extérieur sans chevauchement de carrosseries.",
+    ),
+    OvertakeScenarioDefinitionV384(
         "side_by_side", "Duel côte à côte prolongé",
         "Les deux voitures conservent des lignes distinctes pendant une phase latérale prolongée.",
         (0.0, -2.0, -2.0, -2.0, 0.0), (0.0, 0.0, 0.0, 0.0, 0.0),
