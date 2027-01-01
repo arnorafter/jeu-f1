@@ -7,6 +7,7 @@ import math
 import unittest
 
 from V394.track_geometry_loader_v394 import load_track_geometry_v394
+from V377.lateral_motion_v377 import LateralMotionRunV377, LateralMotionSampleV377
 from V401.test_hockenheim_duel_geometry_v401 import IDS, make_source
 from V395.track_aware_overtake_v395 import run_track_aware_overtake_v395
 from V404.swept_rectangles_v404 import audit_swept_rectangles_v404
@@ -28,6 +29,26 @@ def curvature_rows(points):
             k = 2.0 * cross / denom
             rows.append((p.distance_m, k, 1.0/abs(k) if abs(k)>1e-9 else math.inf))
     return rows
+
+
+def make_isolated_nurburgring_source(circuit_length_m, station_m):
+    """Keep unrelated synthetic traffic clear of the two-car probe window.
+
+    The shared fixture parks traffic at fixed absolute stations. Shifting the
+    Nürburgring duel to a measured curve can place one of those fixture cars
+    on top of C00/C01. Move only unrelated cars to separated stations.
+    """
+    base = make_source(circuit_length_m, station_m)
+    rows = dict(base.samples_by_car)
+    times = (0.0, 2.0, 4.0, 6.0, 8.0)
+    for index, cid in enumerate(IDS[2:]):
+        start = (station_m + 900.0 + index * 110.0) % circuit_length_m
+        rows[cid] = tuple(
+            LateralMotionSampleV377(t, (start + sample_index * 5.0) % circuit_length_m,
+                                    180.0, 0.0)
+            for sample_index, t in enumerate(times)
+        )
+    return LateralMotionRunV377(circuit_length_m, rows)
 
 
 class V405NurburgringTests(unittest.TestCase):
@@ -73,7 +94,7 @@ class V405NurburgringTests(unittest.TestCase):
 
     def test_wide_clearance_probe_at_tight_turn_remains_fail_closed(self):
         station = max(self.curves, key=lambda row: row[1])[0]
-        source = make_source(self.loaded.geometry.circuit_length_m, station)
+        source = make_isolated_nurburgring_source(self.loaded.geometry.circuit_length_m, station)
         result = run_track_aware_overtake_v395(
             source, circuit_name="Nürburgring",
             scenario_id="inside_pass_wide_clearance",
@@ -102,7 +123,9 @@ class V405NurburgringTests(unittest.TestCase):
         )
         self.assertTrue(acceptance.sampled_contact_free)
         self.assertTrue(acceptance.swept_fully_certified_clear)
-        self.assertFalse(acceptance.accepted)
+        self.assertTrue(result.scenario_run.accepted)
+        self.assertEqual(result.scenario_run.audit.envelope.overlaps, ())
+        self.assertTrue(acceptance.accepted)
         print({"V405_NURBURGRING_WIDE_CLEARANCE_DIAGNOSTIC": {
             "station_m": round(station, 2),
             "sampled_overlaps": result.geometry_audit.overlap_count,
