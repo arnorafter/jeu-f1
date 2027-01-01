@@ -11,13 +11,14 @@ from __future__ import annotations
 import json
 from dataclasses import dataclass
 from pathlib import Path
+from math import isfinite
 from typing import Any
 
 from V393.track_frame_duel_geometry_v393 import (
     TrackCentrelinePointV393, TrackGeometryV393,
 )
 
-DATA_PATH = Path(__file__).with_name("track_data") / "tumftm_centerlines_v393.json"
+DATA_PATH = Path(__file__).resolve().parents[1] / "V393" / "track_data" / "tumftm_centerlines_v393.json"
 SOURCE_COMMIT = "e59595d1f3573b30d1ded6a08984935b957688e0"
 
 
@@ -99,7 +100,7 @@ def load_track_geometry_v394(
         if not isinstance(raw, list) or len(raw) != 5:
             raise ValueError(f"V394 malformed centreline row for {circuit_name}")
         s, x, y, right, left = (float(value) for value in raw)
-        if not all(map(__import__("math").isfinite, (s, x, y, right, left))):
+        if not all(map(isfinite, (s, x, y, right, left))):
             raise ValueError(f"V394 non-finite centreline data for {circuit_name}")
         if s <= previous_s or right <= 0 or left <= 0:
             raise ValueError(f"V394 invalid order or track width for {circuit_name}")
