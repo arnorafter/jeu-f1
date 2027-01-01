@@ -3,7 +3,7 @@ on:
   push:
     paths: ["V396/**","V406/**","V422/**","V424/**","V393/**","V394/**","V395/**","V141/**","V361/**","V362/**","V375/**","V115/**","V178/**",".github/workflows/v396-full-calendar-track-geometry.yml"]
   pull_request:
-    paths: ["V396/**","V393/**","V394/**","V395/**","V141/**","V361/**","V362/**","V375/**","V115/**","V178/**",".github/workflows/v396-full-calendar-track-geometry.yml"]
+    paths: ["V396/**","V406/**","V422/**","V424/**","V393/**","V394/**","V395/**","V141/**","V361/**","V362/**","V375/**","V115/**","V178/**",".github/workflows/v396-full-calendar-track-geometry.yml"]
 jobs:
   test:
     runs-on: ubuntu-latest
