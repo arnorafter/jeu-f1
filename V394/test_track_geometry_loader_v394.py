@@ -26,8 +26,17 @@ class V394Tests(unittest.TestCase):
     def test_rejected_and_missing_layouts_remain_blocked(self):
         with self.assertRaises(ValueError):
             load_track_geometry_v394("Abu Dhabi", allow_unvalidated=True)
-        with self.assertRaises(ValueError):
-            load_track_geometry_v394("Imola", allow_unvalidated=True)
+        with self.assertRaisesRegex(ValueError, "provisional Imola"):
+            load_track_geometry_v394("Imola")
+
+    def test_imola_loads_with_explicit_provisional_gameplay_corridor(self):
+        loaded = load_track_geometry_v394("Imola", allow_unvalidated=True)
+        self.assertEqual(loaded.quality_status, "provisional_9m_uniform_corridor")
+        self.assertEqual(len(loaded.geometry.points), 84)
+        self.assertEqual(loaded.width_right_m_by_point, (4.5,) * 84)
+        self.assertEqual(loaded.width_left_m_by_point, (4.5,) * 84)
+        self.assertIn("Not a surveyed local width profile", loaded.quality_note)
+        self.assertIn("telemetry alignment remains rejected", loaded.quality_note)
 
     def test_pilot_accepted_real_centreline_runs_through_duel_audit(self):
         loaded = load_track_geometry_v394("Monza")
