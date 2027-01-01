@@ -1077,8 +1077,7 @@ def publish_duel_opportunities_v261(session_id: str, crossings) -> dict[str, Any
             session.duel_presence_history.append(dict(facts, lap=crossing.lap))
             existing.add(event_id)
             added += 1
-        if added:
-            session.wake.set()
+        # A duel flash is informational; it must not release the player's lap-control wait.
     return {
         "session_id": session_id,
         "accepted": added,
