@@ -23,11 +23,74 @@ from typing import Any
 
 import numpy as np
 
-from V182.align_openf1_gps_to_centerline_v182 import (
-    COORDINATE_SCALE_TO_METERS,
-    rigid_icp_alignment,
-    path_length,
-)
+from scipy.spatial import cKDTree
+
+# Kept numerically identical to V182 so this audit also runs against the PR
+# merge base without depending on historical modules outside the branch.
+COORDINATE_SCALE_TO_METERS = 0.1
+MAX_ALIGNMENT_RMSE_M = 10.0
+MIN_CENTERLINE_COVERAGE_PCT = 95.0
+MIN_DIRECTION_CONSISTENCY_PCT = 95.0
+
+
+def _kabsch(source: np.ndarray, target: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    source_center = source.mean(axis=0)
+    target_center = target.mean(axis=0)
+    x, y = source - source_center, target - target_center
+    u, _, vt = np.linalg.svd(x.T @ y)
+    correction = np.eye(2)
+    correction[-1, -1] = np.linalg.det(u @ vt)
+    rotation = u @ correction @ vt
+    return rotation, target_center - source_center @ rotation
+
+
+def rigid_icp_alignment(points_m: np.ndarray, centerline_m: np.ndarray) -> dict[str, float]:
+    if len(points_m) < 20 or len(centerline_m) < 100:
+        raise ValueError("Insufficient GPS or centreline points")
+    tree = cKDTree(centerline_m)
+    best = None
+    for degrees in range(0, 360, 45):
+        angle = np.deg2rad(degrees)
+        r0 = np.array([[np.cos(angle), -np.sin(angle)], [np.sin(angle), np.cos(angle)]])
+        transformed = (points_m - points_m.mean(axis=0)) @ r0 + centerline_m.mean(axis=0)
+        previous = float("inf")
+        for _ in range(25):
+            distances, nearest = tree.query(transformed, k=1)
+            keep = distances <= np.quantile(distances, 0.85)
+            rotation, translation = _kabsch(points_m[keep], centerline_m[nearest[keep]])
+            transformed = points_m @ rotation + translation
+            distances, _ = tree.query(transformed, k=1)
+            trimmed = np.sort(distances)[:max(5, int(0.85 * len(distances)))]
+            rmse = float(np.sqrt(np.mean(trimmed**2)))
+            if abs(previous - rmse) < 1e-5:
+                break
+            previous = rmse
+        distances, nearest = tree.query(transformed, k=1)
+        trimmed = np.sort(distances)[:max(5, int(0.85 * len(distances)))]
+        score = float(np.sqrt(np.mean(trimmed**2)))
+        if best is None or score < best[0]:
+            best = (score, distances, nearest)
+    _, distances, nearest = best
+    unique = np.sort(np.unique(nearest))
+    gaps = np.diff(np.r_[unique, unique[0] + len(centerline_m)])
+    coverage = 100.0 * (1.0 - float(np.max(gaps)) / len(centerline_m))
+    delta = np.diff(nearest)
+    forward = np.mod(delta, len(centerline_m))
+    backward = np.mod(-delta, len(centerline_m))
+    direction = 100.0 * max(float(np.mean(forward < len(centerline_m) / 2)),
+                            float(np.mean(backward < len(centerline_m) / 2)))
+    return {
+        "alignment_rmse_m": round(float(np.sqrt(np.mean(distances**2))), 3),
+        "median_distance_m": round(float(np.median(distances)), 3),
+        "p95_distance_m": round(float(np.quantile(distances, 0.95)), 3),
+        "centerline_coverage_pct": round(coverage, 3),
+        "direction_consistency_pct": round(direction, 3),
+    }
+
+
+def path_length(points: np.ndarray) -> float:
+    return float(np.linalg.norm(np.diff(points, axis=0), axis=1).sum()
+                 + np.linalg.norm(points[-1] - points[0]))
 
 API_ROOT = "https://f1archive.org/api/v1"
 USER_AGENT = "jeu-f1-track-geometry-research/1.0 (read-only; contact via repository)"
