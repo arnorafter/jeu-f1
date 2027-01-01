@@ -39,6 +39,21 @@ class AbuDhabiGameplayCircuitV442:
     playable: bool = True
     quality_status: str = QUALITY_STATUS
 
+    @property
+    def gameplay_corridor_locked(self) -> bool:
+        return self.quality_status.startswith("gameplay_locked_")
+
+    @property
+    def gameplay_usable(self) -> bool:
+        return bool(self.track_geometry.points) and all(
+            p.width_left_m is not None and p.width_right_m is not None
+            for p in self.track_geometry.points
+        )
+
+    @property
+    def production_track_limits_certified(self) -> bool:
+        return False
+
 
 def _project(point: list[float]) -> tuple[float, float]:
     lon, lat = point
