@@ -1,0 +1,22 @@
+name: V463 dynamic duel and incident replay scenes
+on:
+  push:
+    paths:
+      - "V463/**"
+      - "V261/race.html"
+      - "V261/live_race_session_v261.py"
+      - "V258/**"
+      - "V373/**"
+      - ".github/workflows/v463-dynamic-replay-scenes.yml"
+jobs:
+  replay-scenes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install test runner
+        run: python -m pip install pytest
+      - name: Test replay scene contracts
+        run: python -m pytest -q V463/test_live_replay_scene_v463.py V461/test_live_duel_replay_states_v461.py
