@@ -58,6 +58,27 @@ class OrientedDuelEnvelopeV387Tests(unittest.TestCase):
         result = self.audit(run)
         self.assertEqual((result.attacker_id, result.defender_id), ("C00", "C01"))
 
+    def test_rejects_degenerate_heading_instead_of_assuming_straight_ahead(self):
+        run = make_run(
+            ((100, 0), (100, 0), (100, 0)),
+            ((110, 2), (110, 2), (110, 2)),
+        )
+        with self.assertRaisesRegex(ValueError, "degenerate position interval"):
+            self.audit(run)
+
+    def test_rejects_non_finite_timestamps(self):
+        run = make_run(
+            ((100, -1.2), (110, -1.2), (120, -1.2)),
+            ((100, 1.2), (110, 1.2), (120, 1.2)),
+        )
+        streams = dict(run.samples_by_car)
+        rows = list(streams["C00"])
+        rows[1] = LateralMotionSampleV377(float("nan"), 110.0, 180.0, -1.2)
+        streams["C00"] = tuple(rows)
+        invalid = LateralMotionRunV377(run.circuit_length_m, streams)
+        with self.assertRaisesRegex(ValueError, "timestamps must be finite"):
+            self.audit(invalid)
+
     def test_rejects_missing_vehicle_dimensions(self):
         run = make_run(
             ((100, -1.2), (110, -1.2), (120, -1.2)),
