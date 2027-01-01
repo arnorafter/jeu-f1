@@ -1047,6 +1047,41 @@ def create_live_duel_telemetry_ingress_v261(
         return ingress
 
 
+def process_live_duel_telemetry_v261(
+    session_id: str, snapshot: RuntimeSnapshotV158, *, resolve: bool = False
+) -> dict[str, Any]:
+    """Record a synchronized telemetry frame and optionally resolve its duel window."""
+    with _SESSIONS_LOCK:
+        session = _SESSIONS.get(session_id)
+    if session is None:
+        raise KeyError("Unknown race session")
+    with session.lock:
+        if session.status not in ("starting", "running"):
+            raise ValueError("The live race is not accepting duel telemetry")
+        ingress = getattr(session, "duel_telemetry_ingress", None)
+        if ingress is None:
+            raise ValueError("No V464 duel telemetry ingress is connected")
+        ingress.record_snapshot(snapshot)
+        result = None
+        if resolve:
+            result = ingress.resolve_and_publish(race_laps=session.race_laps)
+            session.snapshot["duel_telemetry"] = {
+                "source": "V464_SYNCHRONIZED_INTRA_LAP_TELEMETRY",
+                "provenance": result["provenance"],
+                "connected": True,
+                "snapshots": result["snapshots"],
+                "duels_resolved": result["duels_resolved"],
+                "signals_validated": result["signals_validated"],
+                "last_publish": result["publish_result"],
+            }
+        return {
+            "session_id": session_id,
+            "recorded": True,
+            "resolved": resolve,
+            "resolution": result,
+        }
+
+
 def get_live_race_v261(session_id: str) -> dict[str, Any]:
     with _SESSIONS_LOCK:
         session = _SESSIONS.get(session_id)
@@ -1114,4 +1149,5 @@ __all__ = [
     "queue_player_command_v261", "ask_race_engineer_v261",
     "publish_geometric_duel_results_v261",
     "create_live_duel_telemetry_ingress_v261",
+    "process_live_duel_telemetry_v261",
 ]
