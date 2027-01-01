@@ -107,7 +107,7 @@ class V394Tests(unittest.TestCase):
         self.assertEqual(statuses["Monza"], "accepted_for_pilot")
         self.assertEqual(statuses["Hockenheim"], "candidate_duel_geometry_passed_pending_runtime_validation")
         self.assertEqual(statuses["Abu Dhabi"], "rejected_geometry_mismatch")
-        self.assertEqual(statuses["Imola"], "missing")
+        self.assertEqual(statuses["Imola"], "provisional_9m_uniform_corridor")
 
 
 if __name__ == "__main__":
