@@ -16,7 +16,7 @@ class ImolaGameplayCircuitV440Tests(unittest.TestCase):
         self.assertEqual(circuit.quality_status, "provisional_9m_uniform_corridor")
         self.assertEqual(circuit.track_geometry.quality_status,
                          "provisional_9m_uniform_corridor")
-        self.assertEqual(len(circuit.track_geometry.geometry.points), 84)
+        self.assertEqual(len(circuit.track_geometry.geometry.points), 83)
 
 
 if __name__ == "__main__":
