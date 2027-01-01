@@ -23,7 +23,12 @@ class ThreeCircuitDuelCorridorV446Tests(unittest.TestCase):
                 self.assertEqual(loaded.source_version, source)
                 self.assertEqual(loaded.quality_status, status)
                 self.assertTrue(loaded.gameplay_usable)
+                self.assertTrue(loaded.gameplay_corridor_locked)
                 self.assertFalse(loaded.production_track_limits_certified)
+                self.assertNotEqual(
+                    loaded.gameplay_corridor_locked,
+                    loaded.production_track_limits_certified,
+                )
                 self.assertGreater(len(loaded.geometry.points), 50)
 
     def test_production_mode_fails_closed_for_all_three_provisional_corridors(self):
