@@ -2,7 +2,7 @@ name: V464 Live Duel Telemetry Ingress
 on:
   push:
     branches: [feature/v453-live-session-wheel-audit-contract]
-    paths: ["V464/**", "V155/**", "V157/**", "V158/**", "V462/**", "F1_Race_Physics_V57_research_package.zip", ".github/workflows/v464-live-duel-telemetry-ingress.yml"]
+    paths: ["V373/**", "V464/**", "V155/**", "V157/**", "V158/**", "V462/**", "F1_Race_Physics_V57_research_package.zip", ".github/workflows/v464-live-duel-telemetry-ingress.yml"]
   pull_request:
     paths: ["V464/**", "V155/**", "V157/**", "V158/**", "V462/**", "F1_Race_Physics_V57_research_package.zip", ".github/workflows/v464-live-duel-telemetry-ingress.yml"]
   workflow_dispatch:
