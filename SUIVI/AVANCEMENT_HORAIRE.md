@@ -6598,3 +6598,13 @@ Le run GitHub Actions PR [53052125585](https://github.com/arnorafter/jeu-f1/acti
 - Cette donnée améliore le contrôle de cohérence et le futur repérage des secteurs, mais ne donne pas les abscisses curvilignes de chaque virage sur la polyline V361/V406 ni les bords gauche/droite. Aucune largeur locale générée ; marges de bord restent inconnues ; Imola n'est pas promu production.
 - Aucun changement des règles sportives, du modèle de collision ou des décisions de responsabilité. Avancement global maintenu à 87 %, delta production +0 point.
 - Source : https://www.autodromoimola.it/downloads/Presentazione_MICE_Autodromo_2021_EN.pdf#page=4.
+
+
+## Relevé append-only — V421 — 1 janvier 2027 — orientation des 21 virages d'Imola
+
+- Croisement de V420 avec la carte officielle du circuit publiée dans le Bilancio Sociale 2023 de l'Autodromo : ajout de l'orientation droite/gauche individuelle de T1 à T21.
+- Mapping ajouté dans `V420/imola_official_turn_metadata_v420.json` et test unitaire correspondant dans V406. Cela donne maintenant une base structurée pour repérer les zones de changement de courbure et segmenter les futurs probes intérieur/extérieur.
+- Attention : les totaux agrégés de virages droite/gauche publiés dans les documents officiels sont incohérents entre eux ; seule la direction indiquée pour chaque numéro de virage est reprise. Aucun contrôle ne déduit les directions individuelles des totaux.
+- Source : https://www.autodromoimola.it/downloads/sostenibilita/WEB_BilancioSociale2023%20.pdf#page=18.
+- CI du commit V421 en attente de remontée GitHub au moment de ce relevé ; ne pas annoncer de validation CI avant résultat.
+- Les abscisses curvilignes de début/fin des virages et les bords gauche/droite locaux restent inconnus. Aucun profil de largeur fabriqué ; aucune certification de limites de piste ; Imola non promu production. Avancement global maintenu à 87 %.
