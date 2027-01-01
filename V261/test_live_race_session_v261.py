@@ -870,6 +870,16 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
             })
             with self.assertRaisesRegex(ValueError, "outside this 18-car session"):
                 live_session.publish_geometric_duel_results_v261(sid, (invalid,))
+
+            beyond_distance = SimpleNamespace(**{
+                **vars(result), "lap": 61, "window_id": "MONZA-T3",
+            })
+            with self.assertRaisesRegex(ValueError, "beyond the live race distance"):
+                live_session.publish_geometric_duel_results_v261(sid, (beyond_distance,))
+
+            session.status = "completed"
+            with self.assertRaisesRegex(ValueError, "not accepting geometric duel results"):
+                live_session.publish_geometric_duel_results_v261(sid, (result,))
         finally:
             live_session._SESSIONS.pop(sid, None)
 
