@@ -1,0 +1,26 @@
+name: V405 Nürburgring geometry reconnaissance
+on:
+  push:
+    branches:
+      - feature/v396-full-calendar-track-geometry
+    paths:
+      - "V405/**"
+      - "V393/**"
+      - "V394/**"
+      - "V395/**"
+      - "V401/**"
+      - "V404/**"
+      - ".github/workflows/v405-nurburgring-geometry.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run Nürburgring geometry and duel probes
+        run: python -m unittest V405.test_nurburgring_geometry_v405 -v
