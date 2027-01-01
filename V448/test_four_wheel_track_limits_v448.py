@@ -51,8 +51,8 @@ def run_audit(track, run):
     )
     result = audit_four_wheel_track_limits_v448(
         run, track, duel,
-        wheelbase_m_by_car={cid: 2.8 for cid in IDS},
-        axle_track_width_m_by_car={cid: 1.6 for cid in IDS},
+        wheelbase_m_by_car={"C00": 2.8, "C01": 2.8},
+        axle_track_width_m_by_car={"C00": 1.6, "C01": 1.6},
     )
     return duel, result
 
@@ -97,7 +97,7 @@ class V448Tests(unittest.TestCase):
         with self.assertRaises(ValueError):
             run_audit(no_widths, make_run(no_widths))
 
-    def test_requires_distinct_wheelbase_and_track_width_for_all_cars(self):
+    def test_requires_dimensions_for_both_duel_cars_only(self):
         track = circular_track()
         run = make_run(track)
         duel = audit_track_frame_duel_v393(
@@ -108,8 +108,8 @@ class V448Tests(unittest.TestCase):
         with self.assertRaises(ValueError):
             audit_four_wheel_track_limits_v448(
                 run, track, duel,
-                wheelbase_m_by_car={cid: 2.8 for cid in IDS if cid != "C17"},
-                axle_track_width_m_by_car={cid: 1.6 for cid in IDS},
+                wheelbase_m_by_car={"C00": 2.8},
+                axle_track_width_m_by_car={"C00": 1.6, "C01": 1.6},
             )
 
 
