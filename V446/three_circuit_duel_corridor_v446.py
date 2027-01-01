@@ -25,6 +25,14 @@ class DuelCircuitCorridorV446:
     source_version: str
 
     @property
+    def gameplay_corridor_locked(self) -> bool:
+        """True when the selected uniform corridor is a frozen game rule.
+
+        This flag is deliberately independent from FIA/production certification.
+        """
+        return self.quality_status.startswith("gameplay_locked_")
+
+    @property
     def gameplay_usable(self) -> bool:
         return bool(self.geometry.points) and all(
             p.width_left_m is not None and p.width_right_m is not None
@@ -35,7 +43,7 @@ class DuelCircuitCorridorV446:
 def load_duel_circuit_corridor_v446(
     circuit_name: str, *, require_production_certified: bool = False
 ) -> DuelCircuitCorridorV446:
-    """Single integration entry point; never upgrades provisional source data."""
+    """Single entry point for locked gameplay widths; never upgrades evidence."""
     if circuit_name == "Abu Dhabi":
         profile = load_abu_dhabi_gameplay_circuit_v442()
         result = DuelCircuitCorridorV446(
