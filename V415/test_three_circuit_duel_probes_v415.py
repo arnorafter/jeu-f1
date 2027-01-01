@@ -122,9 +122,8 @@ class V415ThreeCircuitDuelTests(unittest.TestCase):
                                 gate.accepted))
         print({"V415_SYNTHETIC_DUEL_PROBES_NO_TRACK_EDGE_CERTIFICATION": results})
         self.assertEqual(len(results), 6)
-        self.assertTrue(any(row[-1] for row in results), "at least one clear duel should pass V413")
-        self.assertTrue(any(not row[-1] for row in results),
-                        "at least one unresolved duel should remain blocked by V413")
+        self.assertTrue(all(row[-1] == (row[-2] == 0) for row in results),
+                        "V413 acceptance must match the continuous swept-clearance result")
 
 
 if __name__ == "__main__":
