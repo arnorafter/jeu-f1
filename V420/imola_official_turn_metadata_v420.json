@@ -197,18 +197,28 @@
     "permitted_use": "REFERENCE_ONLY",
     "prohibited_use": "Do not synthesize per-station left/right widths or edge margins from the 10–15 m extrema."
   },
-  "geometry_status": "OFFICIAL_TURN_METADATA_ONLY_NO_LOCAL_EDGE_PROFILE",
+  "geometry_status": "HISTORICAL_2021_TURN_METADATA_AND_2025_F1_19_CORNER_REFERENCE_NO_LOCAL_EDGE_PROFILE",
   "notes": [
     "The source provides turn-level height, length and radius metadata, plus global minimum/maximum track width.",
     "This metadata can be used to sanity-check Imola sector/turn segmentation, but it does not locate the turn boundaries along the V361/V406 polyline.",
     "T9 and T16 radii are explicitly reported as variable; null preserves that source statement rather than inventing a numeric radius.",
     "The source page also presents a turn-direction count that is internally inconsistent with the 21-turn count; handedness is deliberately not imported from that summary.",
-    "Turn handedness added from the official Autodromo 2023 social report map: T1–T4 right, T5 left, T6 right, T7–T10 left, T11–T12 right, T13 left, T14 right, T15–T16 left, T17 right, T18 left, T19–T21 right. Aggregate corner totals elsewhere in official material are inconsistent and are not used as a validation gate."
+    "Turn handedness added from the official Autodromo 2023 social report map: T1–T4 right, T5 left, T6 right, T7–T10 left, T11–T12 right, T13 left, T14 right, T15–T16 left, T17 right, T18 left, T19–T21 right. Aggregate corner totals elsewhere in official material are inconsistent and are not used as a validation gate.",
+    "V423 correction: FIA 2025 F1 circuit map labels 19 numbered corners, whereas the Autodromo 2021 presentation table lists 21 turns. These counts are not interchangeable. The 2021 table is retained as historical source metadata only; it is not a validated current-F1 corner segmentation."
   ],
   "turn_direction_source": {
     "publisher": "Autodromo Internazionale Enzo e Dino Ferrari",
     "document": "Bilancio Sociale 2023, section IMOLA / CAR RACETRACK",
     "url": "https://www.autodromoimola.it/downloads/sostenibilita/WEB_BilancioSociale2023%20.pdf#page=18",
     "note": "Official numbered map legend; directions are recorded per numbered turn as printed. No attempt is made to reconcile aggregate corner counts, which appear inconsistent in source material."
+  },
+  "current_f1_layout_reference": {
+    "source": "FIA 2025 Imola Circuit Map",
+    "url": "https://www.fia.com/system/files/decision-document/2025_imola_event_-_circuit_map_-_imola_2025_0.pdf#page=2",
+    "issued": "2025-05-15",
+    "circuit_centreline_length_km": 4.909,
+    "numbered_f1_corners": 19,
+    "applicability": "CURRENT_F1_LAYOUT_REFERENCE",
+    "note": "The FIA 2025 F1 map labels 19 corners. The 21-turn table above comes from the Autodromo 2021 presentation and must not be treated as a one-to-one current F1 corner index. Do not use its T1–T21 numbering to localize 2025 F1 corners without a documented mapping."
   }
 }
