@@ -32,9 +32,10 @@ class V394Tests(unittest.TestCase):
     def test_imola_loads_with_explicit_provisional_gameplay_corridor(self):
         loaded = load_track_geometry_v394("Imola", allow_unvalidated=True)
         self.assertEqual(loaded.quality_status, "provisional_9m_uniform_corridor")
-        self.assertEqual(len(loaded.geometry.points), 84)
-        self.assertEqual(loaded.width_right_m_by_point, (4.5,) * 84)
-        self.assertEqual(loaded.width_left_m_by_point, (4.5,) * 84)
+        # V396's pinned Imola candidate has 83 unique centreline stations.
+        self.assertEqual(len(loaded.geometry.points), 83)
+        self.assertEqual(loaded.width_right_m_by_point, (4.5,) * 83)
+        self.assertEqual(loaded.width_left_m_by_point, (4.5,) * 83)
         self.assertIn("Not a surveyed local width profile", loaded.quality_note)
         self.assertIn("telemetry alignment remains rejected", loaded.quality_note)
 
