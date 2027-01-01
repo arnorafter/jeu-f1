@@ -11,6 +11,17 @@ on:
       - "V401/**"
       - "V404/**"
       - ".github/workflows/v405-nurburgring-geometry.yml"
+  pull_request:
+    branches:
+      - feature/v393-track-frame-duel-geometry
+    paths:
+      - "V405/**"
+      - "V393/**"
+      - "V394/**"
+      - "V395/**"
+      - "V401/**"
+      - "V404/**"
+      - ".github/workflows/v405-nurburgring-geometry.yml"
   workflow_dispatch:
 permissions:
   contents: read
