@@ -2614,3 +2614,12 @@ Le run PR [53052125585](https://github.com/arnorafter/jeu-f1/actions/runs/530521
 - Le raffinement obtient 16/16 intervalles certifiés libres, 0 unresolved et passe V413. Le scénario grossier demeure refusé dans la matrice QA ; aucune fausse promotion du résultat grossier.
 - V415 CI run 53129775180 success (tests V415, régressions V413/V404, compilation). Le rapport V415 a été complété avec ce résultat.
 - Portée limitée : mouvement synthétique et modèle interpolé seulement ; aucun profil local de largeur ni preuve de trajectoire réelle. Pas de statut production et avancement global inchangé à 87 %.
+
+
+### V417 — 1 janvier 2027 — couverture de fenêtres séparées sur les trois tracés
+
+- Huit probes synthétiques intérieur/extérieur exécutés sur les fenêtres de virage stables séparées disponibles : Abu Dhabi 1 fenêtre, Zandvoort 2 fenêtres (884,0 m et 2325,5 m), Imola 1 fenêtre.
+- Chaque probe : 0 overlap échantillonné, 8/8 intervalles certifiés libres, 0 unresolved, gate V413 accepté. Timeline à 1 s, modèle V404 inchangé.
+- La recherche actuelle ne trouve pas deux fenêtres séparées admissibles sur Abu Dhabi ni Imola ; pas de géométrie ajoutée artificiellement. Les résultats restent synthétiques, sans largeur locale ni preuve de limites de piste.
+- V415 CI run 53129899793 success ; V403 régression run 53129899804 success, avec tests V403/V405/V415, V404/V402/V401/V393/V394/V395 et compilation.
+- Rapport mis à jour dans SUIVI/EXECUTIONS/V415-DUELS-3-CIRCUITS-2027-01-01.md. Aucun circuit promu production, cumul global inchangé à 87 %.
