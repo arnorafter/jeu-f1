@@ -128,7 +128,7 @@ class LiveDuelPresenceIngressV465Tests(unittest.TestCase):
             for car_id in CAR_IDS
         ], race_laps=1)
         self.assertIn(1, ingress._completed_laps)
-        self.assertGreaterEqual(first["duels_detected"], 0)
+        self.assertGreater(first["duels_detected"], 0)
         second = ingress.record_rows_and_detect(2.0, [
             {"car_id": car_id, "lap": 1, "distance_m": above[car_id] + 10.0, "speed_kmh": 180.0}
             for car_id in CAR_IDS
