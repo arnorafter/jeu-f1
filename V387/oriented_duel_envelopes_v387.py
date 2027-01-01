@@ -71,8 +71,9 @@ def _separation_margin_v387(
     a: tuple[float, float], b: tuple[float, float],
     heading_a: tuple[float, float], heading_b: tuple[float, float],
     length_a: float, width_a: float, length_b: float, width_b: float,
+    circuit_length_m: float,
 ) -> float:
-    dx = _shortest_delta_v387(b[0] - a[0], float("inf")) if False else b[0] - a[0]
+    dx = _shortest_delta_v387(b[0] - a[0], circuit_length_m)
     dy = b[1] - a[1]
     delta = (dx, dy)
     axes = (*_axes_v387(heading_a), *_axes_v387(heading_b))
@@ -139,6 +140,7 @@ def audit_oriented_duel_envelopes_v387(
             heading_a, heading_b,
             vehicle_length_m_by_car[attacker_id], vehicle_width_m_by_car[attacker_id],
             vehicle_length_m_by_car[defender_id], vehicle_width_m_by_car[defender_id],
+            run.circuit_length_m,
         )
         if margin < 0:
             overlaps.append(OrientedEnvelopeOverlapV387(
