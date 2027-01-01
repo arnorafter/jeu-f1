@@ -192,7 +192,8 @@ def _is_dry_lap(lap: dict[str, Any], weather: list[dict[str, Any]]) -> bool:
 
 
 def select_six_clean_laps(laps: list[dict[str, Any]],
-                          weather: list[dict[str, Any]]) -> list[dict[str, Any]]:
+                          weather: list[dict[str, Any]],
+                          max_candidates: int = 6) -> list[dict[str, Any]]:
     candidates = []
     for lap in laps:
         if lap.get("deleted") is True or lap.get("pit_in_ns") is not None or lap.get("pit_out_ns") is not None:
@@ -214,8 +215,10 @@ def select_six_clean_laps(laps: list[dict[str, Any]],
             continue
         selected.append(lap)
         drivers.add(driver)
-        if len(selected) == 6:
+        if len(selected) == max_candidates:
             return selected
+    if len(selected) >= 6:
+        return selected
     raise ValueError(f"Only {len(selected)} distinct drivers have a valid dry qualifying lap; six required")
 
 
@@ -261,18 +264,32 @@ def audit_session(client: F1ArchiveClient, spec: SessionSpec) -> dict[str, Any]:
         raise ValueError(f"{spec.circuit}: malformed feed availability")
     laps = _rows(client.get_json(base + "/laps"))
     weather = _rows(client.get_json(base + "/weather"))
-    selected = select_six_clean_laps(laps, weather)
+    candidates = select_six_clean_laps(laps, weather, max_candidates=10)
     candidate_centreline, candidate_length_m, candidate_point_count = _load_tumftm_candidate(spec.circuit)
 
-    lap_metrics = []
-    candidate_metrics = []
+    lap_metrics, candidate_metrics, excluded_laps = [], [], []
     reference_points = None
     reference_lap = None
-    for lap in selected:
+    for lap in candidates:
         driver, lap_no = str(lap["driver"]), int(lap["lap"])
         payload = client.get_json(f"{base}/laps/{urllib.parse.quote(driver)}/{lap_no}/telemetry")
         samples = payload.get("samples") if isinstance(payload, dict) else None
         points = _position_points(samples)
+        source_metrics = rigid_icp_alignment(points, candidate_centreline)
+        source_pass = (
+            source_metrics["alignment_rmse_m"] < MAX_RMSE_M
+            and source_metrics["centerline_coverage_pct"] >= MIN_COVERAGE_PCT
+            and source_metrics["direction_consistency_pct"] >= MIN_DIRECTION_PCT
+        )
+        if not source_pass:
+            excluded_laps.append({
+                "driver": driver, "lap": lap_no,
+                "reason": "candidate_geometry_gate_failed",
+                "alignment_rmse_m": source_metrics["alignment_rmse_m"],
+                "centerline_coverage_pct": source_metrics["centerline_coverage_pct"],
+                "direction_consistency_pct": source_metrics["direction_consistency_pct"],
+            })
+            continue
         if reference_points is None:
             reference_points = points
             reference_lap = {"driver": driver, "lap": lap_no}
@@ -281,19 +298,18 @@ def audit_session(client: F1ArchiveClient, spec: SessionSpec) -> dict[str, Any]:
                        "p95_distance_m": 0.0}
         else:
             metrics = rigid_icp_alignment(points, reference_points)
-        source_metrics = rigid_icp_alignment(points, candidate_centreline)
         candidate_metrics.append(source_metrics)
         lap_metrics.append({
-            "driver": driver,
-            "lap": lap_no,
-            "sample_count": len(points),
-            "lap_time_ns": int(lap["lap_time_ns"]),
-            **metrics,
+            "driver": driver, "lap": lap_no, "sample_count": len(points),
+            "lap_time_ns": int(lap["lap_time_ns"]), **metrics,
             "tumftm_alignment_rmse_m": source_metrics["alignment_rmse_m"],
             "tumftm_centerline_coverage_pct": source_metrics["centerline_coverage_pct"],
             "tumftm_direction_consistency_pct": source_metrics["direction_consistency_pct"],
         })
-    assert reference_points is not None and reference_lap is not None
+        if len(lap_metrics) == 6:
+            break
+    if len(lap_metrics) < 6:
+        raise ValueError(f"{spec.circuit}: only {len(lap_metrics)} distinct dry laps passed the pinned TUMFTM geometry gate")
     controls = lap_metrics[1:]
     max_rmse = max(x["alignment_rmse_m"] for x in controls)
     min_coverage = min(x["centerline_coverage_pct"] for x in controls)
@@ -313,14 +329,12 @@ def audit_session(client: F1ArchiveClient, spec: SessionSpec) -> dict[str, Any]:
         candidate_status = "pass"
     session_key = session.get("key") or session.get("session_key") if isinstance(session, dict) else None
     return {
-        "circuit": spec.circuit,
-        "session": f"{spec.year}/{spec.event}/{spec.session}",
-        "session_key": session_key,
-        "source_url": spec.source_url,
-        "reference_lap": reference_lap,
-        "reference_sample_count": len(reference_points),
+        "circuit": spec.circuit, "session": f"{spec.year}/{spec.event}/{spec.session}",
+        "session_key": session_key, "source_url": spec.source_url,
+        "reference_lap": reference_lap, "reference_sample_count": len(reference_points),
         "reference_path_length_m": round(path_length(reference_points), 3),
-        "selected_laps": lap_metrics,
+        "selected_laps": lap_metrics, "excluded_laps": excluded_laps,
+        "candidates_examined": len(lap_metrics) + len(excluded_laps),
         "max_inter_lap_rmse_m_excluding_reference": round(max_rmse, 3),
         "min_centerline_coverage_pct_excluding_reference": round(min_coverage, 3),
         "min_direction_consistency_pct_excluding_reference": round(min_direction, 3),
@@ -328,8 +342,7 @@ def audit_session(client: F1ArchiveClient, spec: SessionSpec) -> dict[str, Any]:
         "tumftm_candidate": {
             "source": "TUMFTM/racetrack-database",
             "source_commit": "e59595d1f3573b30d1ded6a08984935b957688e0",
-            "point_count": candidate_point_count,
-            "track_width_profile_present": True,
+            "point_count": candidate_point_count, "track_width_profile_present": True,
             "source_length_m": round(candidate_length_m, 3),
             "gps_reference_length_delta_pct": round(candidate_length_error, 3),
             "max_alignment_rmse_m": round(candidate_max_rmse, 3),
@@ -338,8 +351,7 @@ def audit_session(client: F1ArchiveClient, spec: SessionSpec) -> dict[str, Any]:
             "geometry_status": candidate_status,
         },
         "production_status": "research_only_width_source_and_duel_validation_required",
-        "raw_telemetry_written": False,
-        "feed_availability": availability,
+        "raw_telemetry_written": False, "feed_availability": availability,
     }
 
 
