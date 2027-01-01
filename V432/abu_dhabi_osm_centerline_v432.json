@@ -1555,10 +1555,41 @@
     "Do not treat Track Atlas lap-fraction corner markers as official FIA stationing."
   ],
   "duel_qa": {
-    "status": "PENDING_V432_TEST",
-    "windows": [],
+    "status": "PASS_TWO_SEPARATED_STABLE_WINDOWS_SYNTHETIC_ONLY",
+    "windows": [
+      {
+        "id": "W1",
+        "station_m": 2730,
+        "signed_curvature": -0.06773166,
+        "turn_sign": -1,
+        "minimum_separation_from_other_window_m": 2420
+      },
+      {
+        "id": "W2",
+        "station_m": 5150,
+        "signed_curvature": -0.04892617,
+        "turn_sign": -1,
+        "minimum_separation_from_other_window_m": 2420
+      }
+    ],
+    "probe_matrix": {
+      "probe_count": 4,
+      "pass_sides": [
+        "inside",
+        "outside"
+      ],
+      "sample_step_s": 1,
+      "samples_per_probe": 9,
+      "synthetic_vehicle_length_m": 4.5,
+      "synthetic_vehicle_width_m": 2,
+      "all_sampled_overlap_counts_zero": true,
+      "all_v413_swept_unresolved_counts_zero": true,
+      "all_v413_gates_accepted": true,
+      "all_v429_inside_outside_assignments_stable": true,
+      "edge_margins": "UNKNOWN"
+    },
     "synthetic_only": true,
     "production_duel_certification": false
   },
-  "status": "CURRENT_LAYOUT_CENTERLINE_CORROBORATED_WIDTH_PROFILE_UNKNOWN"
+  "status": "CURRENT_LAYOUT_CENTERLINE_CORROBORATED_TWO_DUEL_WINDOWS_WIDTH_PROFILE_UNKNOWN"
 }
