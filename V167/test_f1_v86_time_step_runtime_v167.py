@@ -6,6 +6,8 @@ from f1_driver_ai_v51 import DriverProfileV51
 from f1_race_physics_v40 import CircuitProfile, Weather
 from f1_integrated_race_engine_v86 import PitPlanV86, RaceCarV86, RaceConfigV86
 from f1_time_step_motion_engine_v161 import CarDynamicsV161, TrackProfileV161, TrackSpeedPointV161, simulate_motion_v161
+from V377.lateral_motion_v377 import LateralTargetV377
+from V393.track_frame_duel_geometry_v393 import TrackCentrelinePointV393, TrackGeometryV393
 from f1_v86_time_step_runtime_v167 import simulate_v86_time_step_v167
 ROOT = Path(__file__).resolve().parents[1] / "V86"
 
@@ -53,3 +55,57 @@ def test_v167_rejects_non_monotonic_clock():
     bad=replace(run,frames=run.frames[:3]+(bad_frame,)+run.frames[4:])
     with pytest.raises(ValueError,match="strictly increasing"):
         simulate_v86_time_step_v167(cars,make_config(cars),bad)
+
+def make_wheel_audit_config(cars, widths=True):
+    import math
+    radius, count = 5000.0 / (2 * math.pi), 180
+    points = tuple(TrackCentrelinePointV393(
+        5000.0 * i / count,
+        radius * math.cos(2 * math.pi * i / count),
+        radius * math.sin(2 * math.pi * i / count),
+        5.0 if widths else None, 5.0 if widths else None,
+    ) for i in range(count))
+    ids = {car.car_id for car in cars}
+    return {
+        "track": TrackGeometryV393(5000.0, points),
+        "targets_by_car": {cid: (LateralTargetV377(0.0, 0.0),) for cid in ids},
+        "max_lateral_speed_mps_by_car": {cid: 1.0 for cid in ids},
+        "attacker_id": cars[0].car_id,
+        "defender_id": cars[1].car_id,
+        "vehicle_length_m_by_car": {cid: 4.5 for cid in ids},
+        "vehicle_width_m_by_car": {cid: 2.0 for cid in ids},
+        "wheelbase_m_by_car": {cars[0].car_id: 2.8, cars[1].car_id: 2.8},
+        "axle_track_width_m_by_car": {cars[0].car_id: 1.6, cars[1].car_id: 1.6},
+    }
+
+
+def test_v167_runtime_exposes_four_wheel_track_audit_when_geometry_is_supplied():
+    cars = make_cars()
+    result = simulate_v86_time_step_v167(
+        cars, make_config(cars), make_run(cars),
+        wheel_audit_config=make_wheel_audit_config(cars),
+    )
+    assert result.wheel_track_audit_status == "PASS"
+    assert result.wheel_track_audit is not None
+    assert result.wheel_track_audit.accepted
+    assert result.wheel_track_audit.checked_timestamps == len(result.frames)
+
+
+def test_v167_runtime_does_not_pass_unknown_track_widths():
+    cars = make_cars()
+    result = simulate_v86_time_step_v167(
+        cars, make_config(cars), make_run(cars),
+        wheel_audit_config=make_wheel_audit_config(cars, widths=False),
+    )
+    assert result.wheel_track_audit_status == "NOT_ASSESSABLE_TRACK_WIDTHS_UNKNOWN"
+    assert result.wheel_track_audit is not None
+    assert not result.wheel_track_audit.accepted
+
+
+def test_v167_runtime_rejects_incomplete_wheel_audit_configuration():
+    cars = make_cars()
+    with pytest.raises(ValueError, match="exactly the required"):
+        simulate_v86_time_step_v167(
+            cars, make_config(cars), make_run(cars),
+            wheel_audit_config={"track": make_wheel_audit_config(cars)["track"]},
+        )
