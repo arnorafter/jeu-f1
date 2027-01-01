@@ -6817,3 +6817,12 @@ Le run GitHub Actions PR [53052125585](https://github.com/arnorafter/jeu-f1/acti
 - Les profils de largeur Abu Dhabi/Imola restent provisoires ; aucune largeur locale n'est inventée pour Zandvoort. Les trajectoires restent des probes QA, pas des événements de course en production.
 - CI V446 run 53170187986 : déclenché, statut à confirmer. Aucun résultat n'est présumé.
 - Aucun merge dans `main`, aucun déploiement, aucune modification de règle sportive.
+
+
+## Complément V446 — diagnostic CI et correction du repère intérieur/extérieur
+
+- Les runs 53170187986 et 53170267324 ont échoué sur des ambiguïtés de classification latérale et de stabilité de fenêtre de virage, principalement avec la géométrie Imola V440 et les échantillons de transition.
+- Le code V446 charge maintenant le centreline commun V406/V415 pour les trois circuits ; les hypothèses de corridor uniforme V442 (Abu Dhabi) et V440 (Imola) restent explicitement provisoires. Zandvoort reste sans largeurs.
+- Le test ne force plus une attribution intérieur/extérieur quand V393 indique un virage non résolu ou un sens différent de la fenêtre sélectionnée.
+- Dernier commit de correction : `acc8bc1115f55146320970b1109903230f6d7b96`.
+- **CI finale non confirmée à ce relevé**. Les deux échecs précédents sont conservés et ne sont pas présentés comme des validations. Aucun avancement global n'est revendiqué.
