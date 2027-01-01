@@ -6681,3 +6681,14 @@ Le run GitHub Actions PR [53052125585](https://github.com/arnorafter/jeu-f1/acti
 - V429 : `V429/imola_external_car_layout_candidate_v429.json` et test dédié ; workflow V396 corrigé pour appeler V429 en unittest/compileall.
 - Rapport corrigé : `SUIVI/EXECUTIONS/V429-CANDIDAT-GEOMETRIE-IMOLA-2027-01-01.md`.
 - Le workflow post-correction n'a pas encore retourné de run au relevé. La source candidate OSM est un référentiel automobile distinct ; recalage V361/V406, localisation des virages et profils de bords restent à faire. Avancement 87 %.
+
+
+## Relevé horaire — 1 janvier 2027, V430 Abu Dhabi
+
+- **Avancement global : 87 % — delta fonctionnel +0 point.** V430 est une correction de provenance et de qualité des sources, pas une intégration moteur.
+- Audit direct du CSV TUM YasMarina (1 110 points) : longueur fermée recalculée 5 546,57 m, soit +265,57 m / +5,029 % face à la longueur FIA actuelle de 5 281 m. Meilleur recalage circulaire de similarité avec V406 : RMS 23,83 m, échelle 1,02844.
+- Conclusion : la géométrie TUM correspond à l'ancienne configuration Yas Marina 2009–2020 (5,554 km / 21 virages), pas à la configuration F1 2021-onward (5,281 km / 16 virages). Ses largeurs gauche/droite sont donc rejetées et ne seront pas transférées sur V406.
+- V406 conserve une longueur calculée de 5 292,75 m (+0,223 % vs FIA) mais reste une centreline candidate sans profil local de largeur. Marges de bord inconnues.
+- Ajout V430 JSON + tests ; CI [run 53137471382](https://github.com/arnorafter/jeu-f1/actions/runs/53137471382) — success : V428/V429/V430, régressions V415/V413/V404 et compileall V393/V404/V413/V415/V428/V429/V430.
+- Rapport : `SUIVI/EXECUTIONS/V430-ABU-DHABI-REJET-SOURCE-TUM-2027-01-01.md`.
+- Aucun profil de largeur importé, aucune nouvelle fenêtre de virage certifiée, aucun changement moteur ou règle sportive. PR #243 reste draft, aucun merge/déploiement.
