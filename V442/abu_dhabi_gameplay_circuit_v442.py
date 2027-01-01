@@ -25,7 +25,7 @@ OFFICIAL_LENGTH_M = 5281.0
 RACE_DIRECTION = "ANTI_CLOCKWISE"
 CORNER_COUNT = 16
 DEFAULT_LAPS = 58
-QUALITY_STATUS = "provisional_12m_uniform_corridor"
+QUALITY_STATUS = "gameplay_locked_12m_uniform_corridor"
 
 
 @dataclass(frozen=True)
@@ -82,7 +82,7 @@ def _load_geometry() -> TrackGeometryV393:
 
 
 def load_abu_dhabi_gameplay_circuit_v442() -> AbuDhabiGameplayCircuitV442:
-    """Return a playable Abu Dhabi profile with provisional corridor caveat."""
+    """Return a playable Abu Dhabi profile with gameplay-assumption provenance."""
     motion = build_circuit_motion_profile_v223("Abu Dhabi")
     geometry = _load_geometry()
     # V132 carries an older Abu Dhabi centreline (+5.029% vs its reference).
