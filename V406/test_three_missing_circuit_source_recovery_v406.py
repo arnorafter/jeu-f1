@@ -71,5 +71,18 @@ class V406ThreeMissingCircuitSourceTests(unittest.TestCase):
                          "OFFICIAL_TURN_METADATA_ONLY_NO_LOCAL_EDGE_PROFILE")
 
 
+    def test_v420_imola_turn_handedness_matches_official_autodromo_map(self):
+        payload = json.loads((ROOT / "V420" / "imola_official_turn_metadata_v420.json").read_text(encoding="utf-8"))
+        self.assertEqual(payload["turn_direction_source"]["publisher"],
+                         "Autodromo Internazionale Enzo e Dino Ferrari")
+        expected = [
+            "RIGHT", "RIGHT", "RIGHT", "RIGHT", "LEFT", "RIGHT", "LEFT",
+            "LEFT", "LEFT", "LEFT", "RIGHT", "RIGHT", "LEFT", "RIGHT",
+            "LEFT", "LEFT", "RIGHT", "LEFT", "RIGHT", "RIGHT", "RIGHT",
+        ]
+        self.assertEqual([row["direction"] for row in payload["turns"]], expected)
+        self.assertEqual(len(payload["turns"]), 21)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
