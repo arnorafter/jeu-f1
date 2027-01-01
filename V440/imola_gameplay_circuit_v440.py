@@ -1,4 +1,4 @@
-"""V440 — selectable Imola gameplay circuit profile.
+"""V440 — selectable Imola gameplay circuit profile with a locked game corridor.
 
 Composes the existing V223 lap-motion profile with V394's explicit provisional
 9 m gameplay corridor. This is a playable approximation, not track-limit
@@ -30,7 +30,7 @@ class ImolaGameplayCircuitV440:
     f1_corner_count: int = IMOLA_F1_CORNER_COUNT
     default_laps: int = IMOLA_DEFAULT_LAPS
     playable: bool = True
-    quality_status: str = "provisional_9m_uniform_corridor"
+    quality_status: str = "gameplay_locked_9m_uniform_corridor"
 
 
 def load_imola_gameplay_circuit_v440() -> ImolaGameplayCircuitV440:
