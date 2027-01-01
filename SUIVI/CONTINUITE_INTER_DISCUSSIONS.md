@@ -2587,3 +2587,10 @@ Le run PR [53052125585](https://github.com/arnorafter/jeu-f1/actions/runs/530521
 - Tests automatisés V413 et compilation V393/V394/V395/V401/V404/V413 déclenchés par workflow dédié ; résultat CI à confirmer après publication.
 - Les scénarios sont synthétiques. Le modèle V404 reste limité à centres linéaires et cap interpolé par arc court ; aucune affirmation de validation sur trajectoire de course réelle.
 - Aucun paramètre sportif, dimension, géométrie, résultat antérieur, responsabilité, incident, pénalité ou Safety Car modifié. PR #243 reste en brouillon ; aucun merge/deploy/paiement.
+
+
+### Confirmation CI V413 — 1 janvier 2027
+
+- GitHub Actions push run [53116014552](https://github.com/arnorafter/jeu-f1/actions/runs/53116014552) : `success`.
+- Job `continuous-duel-gate` : tests d'intégration V413 réussis et compilation `V393 V394 V395 V401 V404 V413` réussie.
+- Cette confirmation porte sur le commit code/workflow `32963aa3e577cf1172184624e8b4971954ff72bf`. Les deux commits de suivi append-only suivants ne modifient pas le code testé.
