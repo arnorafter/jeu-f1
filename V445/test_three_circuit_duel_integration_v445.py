@@ -2,7 +2,7 @@
 
 This is a cross-loader integration guard, not a production homologation claim.
 All three profiles must expose playable geometry while retaining their
-individual provisional quality labels and refusing to overstate track limits.
+individual locked gameplay-assumption labels and refusing to overstate track limits.
 """
 import unittest
 
@@ -43,14 +43,14 @@ class ThreeCircuitDuelIntegrationV445Tests(unittest.TestCase):
 
     def test_three_circuits_keep_distinct_provisional_quality_labels(self):
         self.assertEqual(
-            self.abu_dhabi.quality_status, "provisional_12m_uniform_corridor"
+            self.abu_dhabi.quality_status, "gameplay_locked_12m_uniform_corridor"
         )
         self.assertEqual(
-            self.imola.quality_status, "provisional_9m_uniform_corridor"
+            self.imola.quality_status, "gameplay_locked_9m_uniform_corridor"
         )
         self.assertEqual(
             self.zandvoort.quality_status,
-            "provisional_10m_historical_reference_corridor_qa_only",
+            "gameplay_locked_10m_uniform_assumption",
         )
         self.assertFalse(self.zandvoort.production_track_limits_certified)
         self.assertTrue(self.abu_dhabi.playable)
