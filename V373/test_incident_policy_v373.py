@@ -83,25 +83,43 @@ class V373ThresholdTests(unittest.TestCase):
         self.assertTrue(all(x.flag is RaceFlagV373.SAFETY_CAR for x in events))
         self.assertTrue(all(x.safety_car_clearance_laps == 2 for x in events))
 
-    def test_collision_only_occurs_inside_numeric_gap_window(self):
+    def test_lap_time_gap_alone_never_creates_a_collision(self):
         t = IncidentThresholdsV373(
             driver_error_rate=0.0, off_track_rate=0.0, spin_rate=0.0,
             mechanical_failure_rate=0.0, close_battle_collision_rate=1.0,
         )
-        no_close = generate_incidents_v373(
-            lap=3, seed=4, cars=contexts(3),
-            adjacent_gaps_s=(("CAR-01", "CAR-02", 0.651),), thresholds=t,
-        )
         close = generate_incidents_v373(
             lap=3, seed=4, cars=contexts(3),
-            adjacent_gaps_s=(("CAR-01", "CAR-02", 0.65),), thresholds=t,
+            adjacent_gaps_s=(("CAR-01", "CAR-02", 0.01),), thresholds=t,
         )
-        self.assertEqual(no_close, ())
-        self.assertEqual(len(close), 1)
-        self.assertEqual(close[0].kind, IncidentKindV373.COLLISION)
-        self.assertEqual(set(close[0].car_ids), {"CAR-01", "CAR-02"})
-        self.assertEqual(close[0].responsible_car_ids, ())
-        self.assertEqual(dict(close[0].penalty_by_car), {})
+        self.assertEqual(close, ())
+
+    def test_explicit_active_duel_pair_can_create_collision(self):
+        t = IncidentThresholdsV373(
+            driver_error_rate=0.0, off_track_rate=0.0, spin_rate=0.0,
+            mechanical_failure_rate=0.0, close_battle_collision_rate=1.0,
+        )
+        events = generate_incidents_v373(
+            lap=3, seed=4, cars=contexts(3),
+            duel_pairs=(("CAR-01", "CAR-02"),), thresholds=t,
+        )
+        self.assertEqual(len(events), 1)
+        self.assertEqual(events[0].kind, IncidentKindV373.COLLISION)
+        self.assertEqual(set(events[0].car_ids), {"CAR-01", "CAR-02"})
+        self.assertEqual(events[0].responsible_car_ids, ())
+        self.assertEqual(dict(events[0].penalty_by_car), {})
+
+    def test_invalid_or_duplicate_duel_pairs_are_rejected(self):
+        with self.assertRaises(ValueError):
+            generate_incidents_v373(
+                lap=3, seed=4, cars=contexts(3),
+                duel_pairs=(("CAR-01", "UNKNOWN"),),
+            )
+        with self.assertRaises(ValueError):
+            generate_incidents_v373(
+                lap=3, seed=4, cars=contexts(3),
+                duel_pairs=(("CAR-01", "CAR-02"), ("CAR-02", "CAR-01")),
+            )
 
     def test_collision_fault_requires_a_separately_observed_driver_error(self):
         t = IncidentThresholdsV373(
@@ -110,7 +128,8 @@ class V373ThresholdTests(unittest.TestCase):
         )
         events = generate_incidents_v373(
             lap=3, seed=4, cars=contexts(3),
-            adjacent_gaps_s=(("CAR-01", "CAR-02", 0.20),), thresholds=t,
+            adjacent_gaps_s=(("CAR-01", "CAR-02", 0.20),),
+            duel_pairs=(("CAR-01", "CAR-02"),), thresholds=t,
         )
         collision = next(event for event in events if event.kind is IncidentKindV373.COLLISION)
         self.assertEqual(set(collision.responsible_car_ids), {"CAR-01", "CAR-02"})
