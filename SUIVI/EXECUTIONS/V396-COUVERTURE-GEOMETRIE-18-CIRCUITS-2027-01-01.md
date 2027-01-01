@@ -62,6 +62,6 @@ Les 17 centreline du paquet V394 correspondent exactement, point par point, aux 
 ## CI
 
 Workflow : `.github/workflows/v396-full-calendar-track-geometry.yml`.
-Il teste V396, les régressions V393/V394/V395, la fermeture V362, l'orientation V375 et la compilation des modules concernés. Résultat à confirmer avant toute annonce de succès.
+Il teste V396, les régressions V393/V394/V395, la fermeture V362, l'orientation V375 et la compilation des modules concernés. Run 53102256657 : completed / success. Le premier run 53102239088 a échoué avant le correctif des chemins d'import ; le run suivant confirme le workflow corrigé.
 
 Aucun paramètre sportif, chrono, règlement, affinité ou résultat historique n'est modifié. Aucun merge, déploiement, paiement ou activation de facturation.
