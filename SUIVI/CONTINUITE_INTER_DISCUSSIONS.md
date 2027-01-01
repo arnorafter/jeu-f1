@@ -2831,3 +2831,16 @@ Le run PR [53052125585](https://github.com/arnorafter/jeu-f1/actions/runs/530521
 - Les profils sont disponibles par loader Python ; aucune intégration d'un menu graphique de sélection n'est annoncée. Les largeurs provisoires servent à la QA/gameplay, pas aux limites officielles ou pénalités.
 - Rapport : `SUIVI/EXECUTIONS/V442-V443-PROFILS-JOUABLES-ABU-DHABI-IMOLA-2027-01-01.md`.
 - Attendre le workflow complet V396 (incluant V440/V442) avant de déclarer la validation terminée. Aucun merge/déploiement, règles sportives inchangées.
+
+
+### V465 — détection de présence d'un duel sur les 18 GP (1 janvier 2027)
+
+- Le catalogue V92 contient déjà 18 fenêtres actives. V465 les réutilise au lieu de créer un second catalogue ou de recalculer la réussite d'un dépassement.
+- V261 initialise automatiquement V465 pour le GP de la session et enregistre les snapshots de progression synchronisés. Les noms officiels Australia/Brazil sont mappés vers Australie/Brésil dans V92.
+- V465 détecte uniquement la présence d'une paire dans la fenêtre ; il publie un flash `OVERTAKE_OPPORTUNITY`, conserve un historique court dans l'état live et ne libère pas l'attente de décision du joueur.
+- Règle à conserver : la détection d'un duel ne vaut jamais décision de dépassement réussi/raté. Le calculateur de réussite existant reste inchangé.
+- Optimisation des performances : pas de scan avant l'entrée dans la fenêtre ; chaque tour cesse d'être rescanné lorsque les voitures déjà engagées sur ce tour ont franchi la fenêtre. Les nouveaux entrants réouvrent le scan.
+- V465 CI run 53210930639 : **success**, 8 tests passés.
+- Intégration live : V460 run 53210995846, V373 run 53210995816 et V86 run 53210995864 sont en cours/attente. Les échecs antérieurs V460/V373 du commit précédent sont conservés ; ils ne sont pas considérés comme validés.
+- Aucun changement de paramètres sportifs, du calculateur de réussite, des dimensions véhicules, des corridors de piste, des pneus ou de la Safety Car. Aucun merge dans `main`, aucun déploiement.
+- Rapport : `SUIVI/EXECUTIONS/V465-DETECTION-DUELS-18-CIRCUITS-2027-01-01.md`.
