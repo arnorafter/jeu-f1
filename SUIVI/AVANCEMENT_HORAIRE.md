@@ -6788,3 +6788,13 @@ Le run GitHub Actions PR [53052125585](https://github.com/arnorafter/jeu-f1/acti
 - Workflow V396 étendu à V442 pour unittest et compileall. Rapport : `SUIVI/EXECUTIONS/V442-V443-PROFILS-JOUABLES-ABU-DHABI-IMOLA-2027-01-01.md`.
 - Les profils sont chargeables par code pour QA/gameplay provisoire ; le branchement dans un menu graphique de sélection de GP n'est pas revendiqué. Corridors 12 m et 9 m non mesurés localement, jamais certifiés comme limites FIA.
 - CI déclenchée après ces ajouts ; attendre le run vert avant de clôturer la validation. Avancement global maintenu à 87 %, aucun changement moteur/règles, aucun merge/déploiement.
+
+
+## Relevé du 1 janvier 2027 — V445 garde-fou continu des duels
+
+- Branche de travail : `feature/v445-continuous-track-duel-gate`, créée depuis `feature/v396-full-calendar-track-geometry` au commit `32284208c71ab708c42a69d81f37fd830e64150c`.
+- V445 ajoute le raccordement explicite du pipeline V395 au gate continu V413/V404. L'acceptation exige désormais une géométrie sans chevauchement aux instants échantillonnés **et** la certification de tous les intervalles balayés.
+- Ajouts : module V445, trois tests de régression, workflow GitHub Actions dédié et note append-only `SUIVI/EXECUTIONS/V445-GARDE-DUEL-CONTINU-2027-01-01.md`.
+- Aucun paramètre sportif, largeur de piste, dimension véhicule, règle de priorité ou responsabilité n'est modifié. Les géométries provisoires gardent leur statut et les circuits non audités restent refusés par défaut.
+- CI V445 : en attente de confirmation après publication ; aucun succès n'est présumé.
+- Aucun changement de `main`, aucune fusion, aucun déploiement, aucune dépense ou activation de facturation.
