@@ -1,4 +1,5 @@
 import unittest
+from math import hypot
 from V377.lateral_motion_v377 import LateralMotionRunV377,LateralMotionSampleV377
 from V392.conservative_swept_clearance_v392 import audit_conservative_duel_v392,_segment_distance_to_origin_v392
 IDS=tuple(f"C{i:02d}" for i in range(18))
