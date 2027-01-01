@@ -2831,3 +2831,18 @@ Le run PR [53052125585](https://github.com/arnorafter/jeu-f1/actions/runs/530521
 - Les profils sont disponibles par loader Python ; aucune intégration d'un menu graphique de sélection n'est annoncée. Les largeurs provisoires servent à la QA/gameplay, pas aux limites officielles ou pénalités.
 - Rapport : `SUIVI/EXECUTIONS/V442-V443-PROFILS-JOUABLES-ABU-DHABI-IMOLA-2027-01-01.md`.
 - Attendre le workflow complet V396 (incluant V440/V442) avant de déclarer la validation terminée. Aucun merge/déploiement, règles sportives inchangées.
+
+
+## Reprise vérifiée — 1 janvier 2027, V446
+
+La tête de `main` observée au début de la reprise était `52df43f245cc4a9c145adf5e09768af49240fc1e`. Le chantier continu V445 était porté par la branche dédiée `feature/v445-continuous-track-duel-gate`, tête `db4341a59c269acde3f935bafe6e428e464ce25b`, avec CI V445 verte (run 53164466175). La présente livraison V446 est basée sur cette branche et reste une branche de travail séparée ; elle n'est pas déclarée fusionnée dans `main`.
+
+- Branche V446 : `feature/v446-imola-continuous-duel`.
+- SHA validé : `ac4d8725ae02ae72da60c8a1443d998eec1fc4df`.
+- CI : run [53170056380](https://github.com/arnorafter/jeu-f1/actions/runs/53170056380), success ; 2 tests V446, 9 tests de régression V445/V413/V404 et compilation des modules concernés réussis.
+- V446 exécute V445 sur Imola uniquement avec le consentement explicite de QA pour le corridor provisoire de 9 m. Le refus par défaut est testé ; le statut provisoire n'est pas requalifié.
+- Le premier test a été corrigé après un échec d'assertion sur un attribut non exposé par V413. La correction est limitée au test et le run final est vert.
+- Tableau de bord mis à jour de façon append-only ; journal détaillé : `SUIVI/EXECUTIONS/V446-IMOLA-DUEL-CONTINU-2027-01-01.md`.
+- Avancement global maintenu à 87 %, delta +0 point. Aucune règle sportive, aucun coefficient et aucune calibration validée modifiés.
+
+Prochaine étape technique : étendre la validation du duel continu à d'autres circuits dont le statut de géométrie permet explicitement un essai, sans contourner les refus par défaut ni assimiler une approximation de largeur à une certification.
