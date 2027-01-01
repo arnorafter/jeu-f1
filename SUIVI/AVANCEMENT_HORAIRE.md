@@ -6810,3 +6810,10 @@ Les workflows relancés sur la branche sont encore en file d'attente au dernier 
 
 ### Prochaine tâche prioritaire
 Brancher le contrat V446 dans les scénarios de duel à deux voitures et faire consommer les trois profils verrouillés par le pipeline V395 / V401 / V403, tout en conservant les gardes de géométrie certifiée séparées. Les scénarios doivent rester fondés sur des positions géométriques synchronisées, jamais sur les écarts de temps au tour.
+
+
+### Complément de livraison — 1er janvier 2027, 20h04
+
+- V395 reçoit un test d'intégration dédié qui fait passer chacun des trois couloirs verrouillés (Abu Dhabi, Imola, Zandvoort) dans le pipeline de duel à deux voitures V385 → V393 → V404, via le point d'entrée V446.
+- Commit : [5261c56](https://github.com/arnorafter/jeu-f1/commit/5261c560d5c976452d416c44efb9826cb5a5f446).
+- Les workflows V393, V396, V385, V401 et V413 sont relancés mais encore en file d'attente au dernier contrôle ; les tests de ce complément ne sont donc pas encore déclarés réussis.
