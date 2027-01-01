@@ -1,0 +1,25 @@
+name: V415 Three-Circuit Duel Geometry Probes
+on:
+  push:
+    branches: [feature/v396-full-calendar-track-geometry]
+    paths: ["V415/**","V406/**","V393/**","V404/**","V413/**",".github/workflows/v415-three-circuit-duel-probes.yml"]
+  pull_request:
+    branches: [feature/v393-track-frame-duel-geometry]
+    paths: ["V415/**","V406/**","V393/**","V404/**","V413/**",".github/workflows/v415-three-circuit-duel-probes.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  three-circuit-duels:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run inside/outside probes for Abu Dhabi, Zandvoort and Imola
+        run: python -m unittest V415.test_three_circuit_duel_probes_v415 -v
+      - name: Run continuous-duel regression
+        run: python -m unittest V413.test_continuous_duel_acceptance_v413 V404.test_swept_rectangles_v404 -v
+      - name: Compile duel geometry modules
+        run: python -m compileall -q V393 V404 V413 V415
