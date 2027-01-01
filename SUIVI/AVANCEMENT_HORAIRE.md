@@ -6656,3 +6656,13 @@ Le run GitHub Actions PR [53052125585](https://github.com/arnorafter/jeu-f1/acti
 - Rapport : `SUIVI/EXECUTIONS/V427-CI-COMPILE-IMOLA-2027-01-01.md`.
 - Aucun run push ou pull_request n'était encore visible au relevé. La correction est publiée mais pas encore validée par CI.
 - Aucun changement moteur ou règle sportive, aucune certification géométrique supplémentaire. Avancement global maintenu à 87 %.
+
+
+## Relevé horaire — 1 janvier 2027, V428/V429 Abu Dhabi
+
+- **Avancement global : 87 % — delta fonctionnel +0 point.** La progression porte sur un garde-fou QA de latéralité, pas sur une intégration production.
+- V428 a révélé qu'un probe Abu Dhabi accepté à 2,0 s change de classification intérieur/extérieur lorsqu'il est échantillonné à 1,0 s, alors que le contrôle contact V413 reste accepté. V413 ne doit donc pas être interprété comme une certification de latéralité.
+- V429 ajoute un audit fail-closed : direction de virage et voiture intérieure doivent rester constantes sur toutes les frames de chevauchement longitudinal. Le test accepte le cas grossier stable et rejette le cas raffiné ambigu.
+- CI V428 : [run 53137015181](https://github.com/arnorafter/jeu-f1/actions/runs/53137015181) — success ; tests V428, V429, régressions V415/V413/V404 et compileall V393/V404/V413/V415/V428/V429 réussis.
+- Rapport : `SUIVI/EXECUTIONS/V428-V429-ABU-DHABI-LATERALITE-2027-01-01.md`.
+- Aucun profil de largeur locale ajouté ; aucune limite de piste certifiée ; seconde fenêtre de virage Abu Dhabi toujours refusée ; aucun changement moteur ou règle sportive. PR #243 reste draft, aucun merge/déploiement.
