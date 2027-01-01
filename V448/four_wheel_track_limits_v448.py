@@ -59,15 +59,16 @@ def audit_four_wheel_track_limits_v448(
 ) -> FourWheelTrackAuditV448:
     """Count wheel centres beyond the local left/right track edge at each sample."""
     ids = set(run.samples_by_car)
-    if len(ids) != 18 or set(wheelbase_m_by_car) != ids or set(axle_track_width_m_by_car) != ids:
-        raise ValueError("V448 requires explicit wheelbase and axle track width for all 18 cars")
+    duel_ids = {duel.attacker_id, duel.defender_id}
+    if set(wheelbase_m_by_car) != duel_ids or set(axle_track_width_m_by_car) != duel_ids:
+        raise ValueError("V448 requires explicit wheelbase and axle track width for the two duel cars only")
     if duel.attacker_id == duel.defender_id or {duel.attacker_id, duel.defender_id} - ids:
         raise ValueError("V448 requires two distinct duel cars present in the motion run")
     if duel.checked_timestamps < 2:
         raise ValueError("V448 requires at least two synchronized duel timestamps")
     if abs(run.circuit_length_m - track.circuit_length_m) > 1e-6:
         raise ValueError("V448 track and motion circuit lengths must match")
-    for cid in ids:
+    for cid in duel_ids:
         wb, tw = wheelbase_m_by_car[cid], axle_track_width_m_by_car[cid]
         if not isfinite(wb) or not isfinite(tw) or wb <= 0 or tw <= 0:
             raise ValueError("V448 wheelbase and axle track width must be finite and positive")
