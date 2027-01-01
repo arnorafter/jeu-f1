@@ -2485,3 +2485,17 @@ Le run PR [53052125585](https://github.com/arnorafter/jeu-f1/actions/runs/530521
 - CI GitHub Actions run 53101815145 : success sur commit 6004da8c704bda05b22f6a3b1540e8842f0d524f. Tests V393/V394/V395, régressions V392/V391/V390/V389/V387/V385 et compilation V377–V395 réussis.
 - Le verrou de latéralité n'est pas encore levé pour le jeu complet : seules Austin et Monza ont le statut pilote accepté ; 14 circuits restent non audités, Abu Dhabi rejeté et Imola absent. Le pipeline n'est pas encore branché au moteur de course actif et ne décide pas de la priorité ou de la faute.
 - Pas de chantier incidents/pénalités/Safety Car avant validation générale de la latéralité.
+
+
+## V396 — 1 janvier 2027 — couverture géométrique des 18 circuits
+
+- Branche additive `feature/v396-full-calendar-track-geometry`, créée depuis V393 ; PR à ouvrir en brouillon vers `feature/v393-track-frame-duel-geometry`. Aucun merge.
+- Rapprochement des sources V141 (12 centreline), V361 (6 ajouts, dont Imola) et V394 (17 centreline TUMFTM avec largeurs) : les 17 profils XY et largeurs correspondent point par point aux géométries V141/V361 (erreur maximale calculée 0 m).
+- Imola n'est donc pas dépourvu de centreline : V361 apporte un tracé alternatif de 84 points, dont le point de fermeture est retiré pour le calcul (83 points uniques). Longueur source 4 907,1 m vs référence V115 4 898,161 m (+0,182 %), mais aucune largeur n'est fournie. Statut recherche uniquement.
+- V375 documente le sens de course et l'ordre des points pour les 18 GP. V396 vérifie la présence de ces éléments avant d'exposer une géométrie.
+- V115 comparaison de longueur : Abu Dhabi +4,796 % et Zandvoort +1,434 % ; les deux layouts sont bloqués. Abu Dhabi était déjà rejeté par V136 ; Zandvoort devient une anomalie identifiée, probablement une différence de layout/source à réconcilier.
+- 15 circuits ont largeur source et écart de longueur <= 1 % ; seuls Austin et Monza conservent toutefois l'acceptation pilote V136. Les 13 autres (Mexico, Canada, Brazil, Australia, Silverstone, Espagne, Autriche, Hockenheim, Nürburgring, Japon, Belgique, Bahreïn, Chine) restent à aligner sur GPS/télémétrie avant toute utilisation production.
+- Nouveau module/test : `V396/full_calendar_track_geometry_v396.py`, `V396/test_full_calendar_track_geometry_v396.py`. Nouveau workflow : `.github/workflows/v396-full-calendar-track-geometry.yml`. Rapport : `SUIVI/EXECUTIONS/V396-COUVERTURE-GEOMETRIE-18-CIRCUITS-2027-01-01.md`.
+- Premier workflow run 53102239088 échoué sur la première version du workflow (chemins d'import historiques manquants) ; correctif `PYTHONPATH: V360:V362:V375` committé ensuite. Revalider le run 53102256657 avant de confirmer la CI verte.
+- Limites maintenues : aucune géométrie rejetée promue, aucune largeur fabriquée pour Imola, pas de validation télémétrique inventée, aucun raccordement au moteur actif sur les 13 candidats. Aucun travail incidents/pénalités/Safety Car avant résolution générale de la latéralité.
+- Aucun paramètre sportif, chrono, règlement, affinité ou résultat historique modifié ; aucune fusion, aucun déploiement, aucune dépense ni activation de facturation.
