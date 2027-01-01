@@ -1070,7 +1070,7 @@ def publish_duel_opportunities_v261(session_id: str, crossings) -> dict[str, Any
                 "event_id": event_id,
                 "lap": crossing.lap,
                 "kind": "OVERTAKE_OPPORTUNITY",
-                "message": f"Duel détecté — {attacker attaque {defender}.",
+                "message": f"Duel détecté — {attacker} attaque {defender}.",
                 "requires_decision": False,
                 "facts": facts,
             })
