@@ -2378,3 +2378,15 @@ Le run PR [53052125585](https://github.com/arnorafter/jeu-f1/actions/runs/530521
 - Run push 53059409686 sur le commit code/test/documentation/CI \`0b009a207eae4cb4f522107e5eb511198b7490c0\` : conclusion \`success\`.
 - Les étapes V387 oriented duel geometry tests, régression V385 et compilation V377–V387 sont toutes confirmées \`success\`.
 - Les commits suivants ajoutent uniquement le relevé d'exécution et cette confirmation de continuité. PR #236 toujours en brouillon, sans fusion.
+
+
+## V388 — 1 janvier 2027 — rejet des orientations dégénérées
+
+- Branche additive `feature/v388-degenerate-heading-guards`, issue de V387 ; PR #236 reste ouverte en brouillon et non fusionnée.
+- V387 utilisait une orientation de repli (1, 0) quand les positions ne permettaient pas d'estimer un cap. V388 remplace cette hypothèse silencieuse par un rejet explicite de l'intervalle de position dégénéré.
+- V388 rejette également les horodatages non finis avant le calcul géométrique.
+- Deux tests négatifs ajoutés ; les quatre tests V387 et la régression V385 restent dans le workflow.
+- Aucun coefficient, dimension, seuil SAT, règle sportive ou résultat antérieur modifié. Pas de courbure, de largeur de piste ou de cap télémétrique inventé.
+- Rapport : `SUIVI/EXECUTIONS/V388-2027-01-01.md`. CI en attente de confirmation après déclenchement.
+- La validation géométrique reste limitée au plan Frenet et à une paire de voitures. Les duels à deux voitures restent prioritaires ; aucun chantier incidents/pénalités/Safety Car n'est repris.
+- Aucun merge, déploiement, paiement ou activation de facturation.
