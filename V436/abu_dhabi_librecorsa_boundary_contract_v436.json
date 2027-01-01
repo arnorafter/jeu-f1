@@ -2,7 +2,7 @@
   "version": "V436",
   "date": "2027-01-01",
   "circuit": "Abu Dhabi — Yas Marina",
-  "decision": "LIBRECORSA_TRACK_DATA_BOUNDARY_SEMANTICS_CONFIRMED; LIVE_ASSET_NOT_RETRIEVED; NO_WIDTH_IMPORT",
+  "decision": "PROCEED_WITH_APPROXIMATE_WIDTH_PROFILE_FOR_DUEL_TESTS; DO_NOT_BLOCK_GAME_PROGRESS_ON_SURVEY_GRADE_EDGES",
   "source": {
     "repository": "librecorsa/librecorsa",
     "ref": "main (inspected 2027-01-01)",
@@ -55,7 +55,7 @@
   "current_status": {
     "live_payload_obtained": false,
     "centreline_correspondence_validated": false,
-    "local_left_right_width_profile": "UNKNOWN",
+    "local_left_right_width_profile": "APPROXIMATE_SYNTHETIC_PROFILE_TO_BE_USED_FOR_DUEL_QA_ONLY",
     "track_limit_certification": false,
     "production_integration": false,
     "synthetic_duel_qa": "V432_TWO_WINDOWS_PASS",
@@ -68,5 +68,19 @@
     "No wall-distance substitution for road edges.",
     "No runtime engine, racing-rule, or Safety Car changes.",
     "No merge or deployment."
-  ]
+  ],
+  "approximation_policy": {
+    "user_authorized_precision": "Approximate track limits are acceptable for current test progression; centimetre-level accuracy is not required.",
+    "method": "Use the existing V432 current-layout centreline and create a conservative, smoothly varying provisional road-width profile from the public 2021 Yas Marina GP layout reference. The provisional values are QA geometry only, not FIA-certified edges.",
+    "guardrails": [
+      "Use explicit per-station left/right offsets, not a single venue-wide width constant.",
+      "Use plausible 12.5–16.0 m total widths, smoothly varying along the lap, with local widening in straights and narrowing in technical sections.",
+      "Preserve centreline and orientation; calculate edge coordinates from the local normal.",
+      "Keep all values labelled estimated and provisional.",
+      "Enable synthetic duel-side tests and track geometry integration tests; do not certify official track limits.",
+      "Promote to measured profile only if a real boundary asset becomes available later."
+    ],
+    "intended_scope": "Allow two-car duel geometry tests and game development to proceed on Yas Marina without waiting for survey-grade track edges."
+  },
+  "next_step": "Create V437 provisional left/right boundary profile with explicit station-by-station values, test closure/continuity/width range, and run V393/V413/V429 two-car duel QA across the lap. This is the chosen pragmatic path under the user's relaxed precision requirement."
 }
