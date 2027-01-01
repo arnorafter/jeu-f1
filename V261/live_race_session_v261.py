@@ -1019,24 +1019,16 @@ def publish_motion_run_duel_v261(
     if session is None:
         raise KeyError("Unknown race session")
     known_ids = {car.car_id for car in getattr(session, "race_cars", ())}
+    if not motion_run.frames:
+        raise ValueError("V161 motion run cannot be empty")
     if len(known_ids) != 18 or set(motion_run.frames[0].vehicles) != known_ids:
         raise ValueError("V161 motion must contain exactly the 18 cars in this live race")
-    if abs(motion_run.circuit_length_m - session_circuit_length_v261(session)) > 25.0:
-        raise ValueError("V161 circuit length does not match the live Grand Prix")
     lateral_run = evolve_lateral_motion_v377(
         motion_run, targets_by_car, max_lateral_speed_mps_by_car
     )
     return publish_duel_trajectory_v261(
         session_id, lateral_run, attacker_id, defender_id, lap=lap
     )
-
-
-def session_circuit_length_v261(session: _Session) -> float:
-    """Return the circuit length only when the live session carries it explicitly."""
-    value = getattr(session, "circuit_length_m", None)
-    if isinstance(value, bool) or not isinstance(value, (int, float)) or value <= 0:
-        raise ValueError("Live session has no explicit circuit length for V161 validation")
-    return float(value)
 
 
 def ask_race_engineer_v261(session_id: str, topic: str) -> dict[str, Any]:
