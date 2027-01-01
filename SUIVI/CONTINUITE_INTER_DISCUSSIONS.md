@@ -2499,3 +2499,13 @@ Le run PR [53052125585](https://github.com/arnorafter/jeu-f1/actions/runs/530521
 - Premier workflow run 53102239088 échoué sur la première version du workflow (chemins d'import historiques manquants) ; correctif `PYTHONPATH: V360:V362:V375` committé ensuite. Revalider le run 53102256657 avant de confirmer la CI verte.
 - Limites maintenues : aucune géométrie rejetée promue, aucune largeur fabriquée pour Imola, pas de validation télémétrique inventée, aucun raccordement au moteur actif sur les 13 candidats. Aucun travail incidents/pénalités/Safety Car avant résolution générale de la latéralité.
 - Aucun paramètre sportif, chrono, règlement, affinité ou résultat historique modifié ; aucune fusion, aucun déploiement, aucune dépense ni activation de facturation.
+
+
+### V396.1 — intégration des contrôles télémétriques V178 — 1 janvier 2027
+
+- L'audit V396 a été enrichi à partir de `V178/seven_circuit_event_validation_v178.json` : 7 circuits ont passé le contrôle synchronisé GPS/car_data (42 tours, RMSE < 10 m) : Bahreïn (6,422 m), Silverstone (5,434 m), Spa/Belgique (4,927 m), Canada (4,586 m), Japon (3,313 m), Monza (3,834 m), Autriche (4,271 m). Monza était déjà pilote accepté V136 ; les six autres restent candidats de recherche, en attente de l'alignement GPS/portions V136 et de la validation des duels V393.
+- COTA reste accepté V136 par sa source correcte. La source V178 ayant un dossier Austin qui correspond à Miami est ignorée.
+- V178 exclusions conservées : Espagne RMSE 10,972 m ; Imola 88,670 m ; Abu Dhabi 81,959 m ; Brazil données sprint, pas qualifying ; Mexico/Chine/Zandvoort/Australia sans car_data qualifying dans la source V178 ; Hockenheim/Nürburgring sans télémétrie continue. Les diagnostics secondaires V308 pour Mexico/Brazil/Chine/Australia/Zandvoort sont météo non vérifiée et ne valent pas validation qualifying.
+- V396 distingue désormais `candidate_raw_telemetry_gate_passed` (6 nouveaux circuits), `candidate_alignment_rejected` (Espagne), `candidate_widths_missing` (Imola), `candidate_not_telemetry_audited` (Mexico, Brazil, Australia, Hockenheim, Nürburgring, Chine), les deux layouts rejetés et les deux pilotes acceptés.
+- Tests V396 étendus ; CI run 53102446486 completed/success : https://github.com/arnorafter/jeu-f1/actions/runs/53102446486 . Les runs 53102425992/53102419401 testaient une version de test obsolète (attente 13 candidats) ; le test corrigé du run 53102440130 et le workflow final 53102446486 sont verts.
+- Rapport V396 mis à jour. PR #243 reste brouillon, aucun merge/déploiement.
