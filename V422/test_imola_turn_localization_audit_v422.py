@@ -22,9 +22,10 @@ class V422ImolaLocalizationAuditTests(unittest.TestCase):
 
     def test_official_turn_count_is_not_claimed_as_localized(self):
         audit = json.loads(AUDIT.read_text(encoding="utf-8"))
-        self.assertEqual(audit["official_reference"]["turn_count"], 21)
+        self.assertEqual(audit["official_reference"]["historical_autodromo_2021_turn_count"], 21)
+        self.assertEqual(audit["official_reference"]["current_f1_layout"]["numbered_corners"], 19)
         self.assertEqual(audit["measured_from_v361_polyline"]["adjacent_triplet_turn_sign_runs"], 17)
-        self.assertEqual(audit["conclusion"], "LENGTH_SANITY_PASS_ONLY_TURN_LOCALIZATION_NOT_CERTIFIED")
+        self.assertEqual(audit["conclusion"], "LENGTH_SANITY_PASS_ONLY_CURRENT_F1_CORNER_LOCALIZATION_NOT_CERTIFIED")
         self.assertFalse(audit["measured_from_v361_polyline"]["widths_available"])
 
     def test_no_edge_or_duel_certification_is_inferred(self):
