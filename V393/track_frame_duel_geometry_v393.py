@@ -25,6 +25,8 @@ class TrackCentrelinePointV393:
     distance_m: float
     x_m: float
     y_m: float
+    width_right_m: float | None = None
+    width_left_m: float | None = None
 
 
 @dataclass(frozen=True)
@@ -54,6 +56,10 @@ class DuelGeometryFrameV393:
     longitudinal_overlap: bool
     lateral_overlap: bool
     rectangles_overlap: bool
+    attacker_track_edge_margin_m: float | None
+    defender_track_edge_margin_m: float | None
+    attacker_within_track: bool | None
+    defender_within_track: bool | None
     turn_direction: str
     inside_car_id: str | None
     outside_car_id: str | None
@@ -133,6 +139,37 @@ def _world_centre_v393(track: TrackGeometryV393, distance_m: float,
     return x + lateral_offset_m * ty, y - lateral_offset_m * tx
 
 
+
+def _track_widths_at_v393(track: TrackGeometryV393, distance_m: float) -> tuple[float, float] | None:
+    points = track.points
+    if all(p.width_right_m is None and p.width_left_m is None for p in points):
+        return None
+    if any(p.width_right_m is None or p.width_left_m is None for p in points):
+        raise ValueError("V393 track widths must be supplied for every centreline point or none")
+    d = distance_m % track.circuit_length_m
+    for i, first in enumerate(points):
+        second = points[(i + 1) % len(points)]
+        s0 = first.distance_m
+        s1 = second.distance_m if i + 1 < len(points) else track.circuit_length_m
+        if s0 <= d <= s1:
+            ratio = (d - s0) / (s1 - s0)
+            return (first.width_right_m + ratio * (second.width_right_m - first.width_right_m), first.width_left_m + ratio * (second.width_left_m - first.width_left_m))
+    raise ValueError("V393 track-width interpolation failed")
+
+
+def _track_edge_margin_v393(track: TrackGeometryV393, station_m: float, lateral_offset_m: float, heading: tuple[float, float], vehicle_length_m: float, vehicle_width_m: float) -> float | None:
+    widths = _track_widths_at_v393(track, station_m)
+    if widths is None:
+        return None
+    width_right, width_left = widths
+    tangent = _tangent_at_v393(track, station_m)
+    right_axis = (tangent[1], -tangent[0])
+    half_extent = _project_radius_v393(right_axis, heading, vehicle_length_m / 2.0, vehicle_width_m / 2.0)
+    right_margin = width_right - (lateral_offset_m + half_extent)
+    left_margin = width_left - (-lateral_offset_m + half_extent)
+    return min(right_margin, left_margin)
+
+
 def _axes_v393(heading: tuple[float, float]) -> tuple[tuple[float, float], tuple[float, float]]:
     return heading, (-heading[1], heading[0])
 
@@ -191,6 +228,12 @@ def audit_track_frame_duel_v393(
                  points[(i + 1) % len(points)].y_m - p.y_m) <= 1e-8
            for i, p in enumerate(points)):
         raise ValueError("V393 centreline must not contain zero-length consecutive segments")
+    width_presence = tuple(p.width_right_m is not None and p.width_left_m is not None for p in points)
+    if any(width_presence) and not all(width_presence):
+        raise ValueError("V393 track widths must be supplied for every centreline point or none")
+    for p in points:
+        if p.width_right_m is not None and (not isfinite(p.width_right_m) or not isfinite(p.width_left_m) or p.width_right_m <= 0 or p.width_left_m <= 0):
+            raise ValueError("V393 track widths must be finite and positive")
     for cid in ids:
         length, width = vehicle_length_m_by_car[cid], vehicle_width_m_by_car[cid]
         if not isfinite(length) or not isfinite(width) or length <= 0 or width <= 0:
@@ -249,6 +292,8 @@ def audit_track_frame_duel_v393(
         )
         station_a = run.samples_by_car[attacker_id][i].distance_m
         station_b = run.samples_by_car[defender_id][i].distance_m
+        edge_a = _track_edge_margin_v393(track, station_a, a.lateral_offset_m, ha, vehicle_length_m_by_car[attacker_id], vehicle_width_m_by_car[attacker_id])
+        edge_b = _track_edge_margin_v393(track, station_b, b.lateral_offset_m, hb, vehicle_length_m_by_car[defender_id], vehicle_width_m_by_car[defender_id])
         turn_a = _turn_sign_v393(track, station_a)
         turn_b = _turn_sign_v393(track, station_b)
         # A pair spanning a bend transition has no single defensible inside side.
@@ -266,6 +311,8 @@ def audit_track_frame_duel_v393(
         frames.append(DuelGeometryFrameV393(
             timestamp, attacker_id, defender_id, hypot(*delta), max(margins),
             longitudinal_margin <= 0, lateral_margin <= 0, max(margins) <= 0,
+            edge_a, edge_b, None if edge_a is None else edge_a >= 0,
+            None if edge_b is None else edge_b >= 0,
             turn_direction, inside_id, outside_id,
         ))
     return DuelGeometryAuditV393(
