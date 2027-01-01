@@ -41,3 +41,12 @@ Aucun paramètre sportif, chrono, règlement validé ou résultat historique mod
 - Austin et Monza sont les seuls circuits acceptés pour pilote selon V136. Les autres 14 sont marqués non audités ; Abu Dhabi est rejeté ; Imola n'est pas dans la source.
 - Test d'intégration : le centreline Monza chargé est passé dans l'audit duel V393 avec 18 flux synchronisés ; test et régressions CI verts.
 - Cela établit le chemin technique pour deux circuits pilotes, pas la validation générale des 18 circuits ni le branchement au moteur de course.
+
+
+## V395 — raccordement au scénario de dépassement — 1 janvier 2027
+- Nouveau wrapper V395 : exécute un scénario V385, charge le circuit avec le contrôle qualité V394, puis audite les deux voitures dans le repère XY V393.
+- V393 utilise maintenant aussi les largeurs droite/gauche explicites du centreline pour calculer la marge minimale de carrosserie aux limites de piste. Si les largeurs sont absentes, l'état piste reste `None` (inconnu), jamais supposé valide.
+- Les limites de piste tiennent compte de la projection de la carrosserie orientée sur la normale locale. Un test avec le centreline Monza signale correctement une voiture décalée de 20 m comme hors limites ; l'autre voiture reste dans la piste.
+- Test d'intégration V395 : scénario de dépassement exécuté à travers V385 → V394 → V393 sur Monza, circuit pilote accepté. Les circuits non audités restent refusés par défaut.
+- GitHub Actions run 53101815145 : completed / success sur HEAD `6004da8c704bda05b22f6a3b1540e8842f0d524f`. Tests V393/V394/V395, régressions V392/V391/V390/V389/V387/V385 et compilation V377–V395 réussis.
+- V395 reste un pipeline de validation de scénario, pas encore un branchement au moteur de course actif ni une règle de priorité/responsabilité. La validation générale des 18 circuits demeure ouverte.
