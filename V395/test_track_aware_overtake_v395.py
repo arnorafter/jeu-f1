@@ -78,7 +78,8 @@ class V395Tests(unittest.TestCase):
         self.assertEqual(result.geometry_audit.checked_timestamps, len(TIMES))
         self.assertEqual(result.geometry_audit.attacker_id, "C00")
         self.assertEqual(result.geometry_audit.defender_id, "C01")
-        self.assertIsNotNone(result.track_limits_sampled_clear)
+        self.assertIsNone(result.track_limits_sampled_clear)
+        self.assertFalse(result.candidate_accepted)
         self.assertEqual(result.provenance, "V395_V385_V446_V393_TRACK_AWARE_OVERTAKE_PIPELINE")
 
     def test_all_three_locked_corridors_feed_the_two_car_geometry_pipeline(self):
