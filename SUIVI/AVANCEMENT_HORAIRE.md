@@ -6708,3 +6708,5 @@ Le run GitHub Actions PR [53052125585](https://github.com/arnorafter/jeu-f1/acti
 - Audit de la relation OSM 9291096 v6 du layout Atlas `imola-gp` : 32 ways ordonnés ; 31 jonctions consécutives contrôlées par égalité exacte des nœuds OSM ; fermeture du dernier segment vers le premier nœud confirmée.
 - Bypass moto (176764793, 1025616646, 1025616647) et pit lane (196368195) maintenus hors du tour auto. Le nœud de départ 5106325593 est un marqueur, mais intervient aussi comme jonction du parcours.
 - Portée limitée à la topologie/provenance OSM : pas encore de comparaison de forme complète avec V361, stations FIA, ni largeur locale. Tests V431 ajoutés au workflow V396. Avancement 87 %.
+
+- CI V431 : [run 53138569454](https://github.com/arnorafter/jeu-f1/actions/runs/53138569454) — success ; tous les tests V431 et régressions géométriques ciblées, plus compileall jusqu'à V431, réussis.
