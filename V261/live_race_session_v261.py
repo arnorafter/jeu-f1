@@ -1059,12 +1059,16 @@ def process_live_duel_telemetry_v261(
         if session.status not in ("starting", "running"):
             raise ValueError("The live race is not accepting duel telemetry")
         ingress = getattr(session, "duel_telemetry_ingress", None)
+        race_laps = session.race_laps
         if ingress is None:
             raise ValueError("No V464 duel telemetry ingress is connected")
-        ingress.record_snapshot(snapshot)
-        result = None
-        if resolve:
-            result = ingress.resolve_and_publish(race_laps=session.race_laps)
+    # Resolve outside the session lock: the publish callback acquires that lock.
+    ingress.record_snapshot(snapshot)
+    result = ingress.resolve_and_publish(race_laps=race_laps) if resolve else None
+    if result is not None:
+        with session.lock:
+            if session.status not in ("starting", "running"):
+                raise ValueError("The live race ended while duel telemetry was resolving")
             session.snapshot["duel_telemetry"] = {
                 "source": "V464_SYNCHRONIZED_INTRA_LAP_TELEMETRY",
                 "provenance": result["provenance"],
@@ -1074,12 +1078,12 @@ def process_live_duel_telemetry_v261(
                 "signals_validated": result["signals_validated"],
                 "last_publish": result["publish_result"],
             }
-        return {
-            "session_id": session_id,
-            "recorded": True,
-            "resolved": resolve,
-            "resolution": result,
-        }
+    return {
+        "session_id": session_id,
+        "recorded": True,
+        "resolved": resolve,
+        "resolution": result,
+    }
 
 
 def get_live_race_v261(session_id: str) -> dict[str, Any]:
