@@ -2359,3 +2359,15 @@ GitHub Actions a créé les runs push V86 #52875887189 et V295/V296 #52875886930
 ### Confirmation finale V386.1 — CI PR
 
 Le run PR [53052125585](https://github.com/arnorafter/jeu-f1/actions/runs/53052125585) est terminé avec succès. Il couvre le code V386 du commit `a1df6f64b981341e08428dca0bd91394239f719d`, la régression V385 et la compilation. Les commits postérieurs dans la PR sont documentaires (README, rapport d'exécution, continuité et tableau de bord). PR #235 toujours ouverte en brouillon et non fusionnée.
+
+
+## V387 — 1 janvier 2027 — audit géométrique orienté du duel à deux voitures
+
+- Branche additive \`feature/v387-oriented-duel-envelopes\`, issue de V386. PR #236 ouverte en brouillon vers V386, non fusionnée.
+- V387 ajoute un audit SAT de rectangles orientés dans le plan Frenet pour la seule paire attaquant/défenseur désignée. Orientation estimée par différences finies sur les positions synchronisées ; dimensions explicites pour les 18 voitures.
+- Cas de test écrits : deux voitures parallèles côte à côte sans chevauchement, centres confondus, sélection de la seule paire, rejet de dimensions manquantes.
+- Workflow push du commit moteur/test/doc/CI \`0b009a207eae4cb4f522107e5eb511198b7490c0\` : run 53059409686 observé \`queued\` au relevé. Aucun test déclaré réussi ; attendre le résultat GitHub Actions et corriger toute régression.
+- Limites : géométrie Frenet plane, orientation estimée des trajectoires ; pas de courbure géoréférencée, de télémétrie de lacet ni de limites de piste fiables. Ce n'est pas un solveur de contact complet.
+- Priorité conservée : crédibilité et géométrie des duels à deux voitures. Les interactions à trois voitures ou plus restent secondaires. Ne pas commencer incidents/pénalités/Safety Car tant que la position latérale physique réelle en virage n'est pas établie.
+- Aucun coefficient ou règlement sportif modifié, aucun résultat antérieur remplacé, aucun déploiement, paiement ou activation de facturation.
+- Rapport : \`SUIVI/EXECUTIONS/V387-2027-01-01.md\`.
