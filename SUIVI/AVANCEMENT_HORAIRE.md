@@ -6806,3 +6806,16 @@ Le run GitHub Actions PR [53052125585](https://github.com/arnorafter/jeu-f1/acti
 - Tests unitaires V445, régression V413/V404 et compilation V377/V393/V394/V395/V404/V413/V445 : tous les steps sont terminés en success.
 - Le gate continu est maintenant requis par le nouveau point d'entrée V445 ; un résultat V395 seulement échantillonné ne suffit plus.
 - Validation limitée à la branche dédiée `feature/v445-continuous-track-duel-gate`. Aucun merge dans `main`, aucun déploiement. Avancement global non recalculé.
+
+
+## Relevé append-only — 1 janvier 2027, V446
+
+- Branche de travail : `feature/v446-imola-continuous-duel`.
+- Base de travail : V445 continu, branche parente `feature/v445-continuous-track-duel-gate`.
+- Commit de code/test : `ac4d8725ae02ae72da60c8a1443d998eec1fc4df`.
+- CI finale : [run 53170056380](https://github.com/arnorafter/jeu-f1/actions/runs/53170056380), **success**.
+- V446 Imola : 2/2 tests ; régression V445/V413/V404 : 9/9 tests ; compilation des modules concernés : success.
+- Le premier run V446 (53170026605) a révélé une assertion sur un attribut non exposé par V413. Le test a été corrigé pour lire le nombre d'intervalles dans `swept_audit.intervals`, puis le run final a réussi.
+- Imola reste explicitement au statut `provisional_9m_uniform_corridor` et exige `allow_unvalidated_geometry=True`. Aucun statut de certification n'est élevé.
+- **Avancement global maintenu à 87 % ; delta +0 point.** La livraison est une extension QA ciblée, sans clôture d'un jalon global.
+- Détail : [journal V446](https://github.com/arnorafter/jeu-f1/blob/feature/v446-imola-continuous-duel/SUIVI/EXECUTIONS/V446-IMOLA-DUEL-CONTINU-2027-01-01.md).
