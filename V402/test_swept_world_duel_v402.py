@@ -28,7 +28,7 @@ def audit(points_a, points_b, overlaps=()):
 class V402SweptWorldTests(unittest.TestCase):
     def test_segment_distance_detects_mid_interval_crossing(self):
         self.assertAlmostEqual(_segment_distance_to_origin_v402(8, 0, -8, 0), 0.0)
-        self.assertAlmostEqual(_segment_distance_to_origin_v402(8, 8, 12, 8), 8.0)
+        self.assertAlmostEqual(_segment_distance_to_origin_v402(8, 8, 12, 8), (128.0 ** 0.5))
 
     def test_distant_relative_segment_is_certified_clear(self):
         result = audit(((0, 0), (10, 0)), ((0, 20), (10, 20)))
