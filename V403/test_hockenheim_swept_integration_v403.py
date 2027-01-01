@@ -64,6 +64,7 @@ class V403HockenheimSweptIntegrationTests(unittest.TestCase):
         self.assertEqual(swept.certified_clear_interval_count + swept.unresolved_interval_count, 4)
         self.assertEqual(swept.sampled_overlap_count, result.geometry_audit.overlap_count)
         self.assertTrue(all(row.subdivisions == 64 for row in swept.intervals))
+        print({"V404_HOCKENHEIM": [{"interval": row.interval_index, "sat_gap_m": round(row.minimum_midpoint_sat_gap_m, 4), "motion_bound_m": round(row.motion_bound_m, 4), "certified_clear": row.certified_clear} for row in swept.intervals], "clear": swept.certified_clear_interval_count, "unresolved": swept.unresolved_interval_count})
 
     def test_unresolved_swept_intervals_are_not_reported_as_collisions(self):
         result = self.run_scenario("inside_pass_clearance")
