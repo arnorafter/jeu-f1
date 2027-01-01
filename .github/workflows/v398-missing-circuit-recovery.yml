@@ -1,0 +1,16 @@
+name: V398 Missing Circuit Recovery Evidence
+on:
+  push:
+    paths: ["V398/**",".github/workflows/v398-missing-circuit-recovery.yml"]
+  pull_request:
+    paths: ["V398/**",".github/workflows/v398-missing-circuit-recovery.yml"]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m unittest V398.test_missing_circuit_recovery_v398 -v
+      - run: python -m compileall -q V398
