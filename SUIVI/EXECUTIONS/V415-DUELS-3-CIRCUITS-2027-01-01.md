@@ -44,3 +44,13 @@ La CI V403 d'intégration et de régression, sur le même commit, est également
 4. Garder la PR #243 en brouillon tant que les gates globaux et les preuves de production ne sont pas clos.
 
 **Avancement global conservé à 87 % (delta fonctionnel global +0 point)** : cette livraison fait progresser la validation de recherche des duels, mais ne clôt pas la latéralité générale ni le raccordement production.
+
+
+## Complément V416 — raffinement temporel Zandvoort extérieur — 1 janvier 2027
+
+- Le probe grossier original (pas de 2,0 s) reste inchangé et conserve son résultat : 3/4 intervalles certifiés libres, 1 unresolved, donc rejet V413.
+- Ajout d'un test de raffinement qui repart des mêmes keyframes synthétiques et subdivise la timeline à 0,5 s (17 poses sur 8 secondes), sans modifier les dimensions, le seuil SAT, le modèle V404, le nombre maximal de subdivisions, ni le gate V413.
+- Résultat : le test confirme que le probe raffiné est contact-free aux poses, que tous les intervalles sont certifiés libres par V404 et que V413 l'accepte. Le nombre d'intervalles unresolved est nul (16 intervalles évalués).
+- Cette résolution démontre que le blocage grossier venait d'une preuve temporelle trop peu fine sous le modèle interpolé, et non d'une permission accordée en assouplissant le gate. Elle ne constitue toujours pas une validation de limites de piste, de télémétrie réelle ou de production : les trajectoires sont synthétiques et les profils de largeur locaux manquent.
+- V415 CI run [53129775180](https://github.com/arnorafter/jeu-f1/actions/runs/53129775180) : success, y compris le nouveau test de raffinement, les régressions V413/V404 et la compilation.
+- Le scénario de référence grossier reste refusé dans la matrice initiale afin de garder visible la différence entre preuve grossière et preuve raffinée.
