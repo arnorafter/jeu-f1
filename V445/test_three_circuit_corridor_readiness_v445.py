@@ -8,6 +8,7 @@ import unittest
 
 from V440.imola_gameplay_circuit_v440 import load_imola_gameplay_circuit_v440
 from V442.abu_dhabi_gameplay_circuit_v442 import load_abu_dhabi_gameplay_circuit_v442
+from V415.three_circuit_duel_adapter_v415 import SUPPORTED_CIRCUITS
 from V444.zandvoort_provisional_corridor_v444 import (
     QUALITY_STATUS as ZANDVOORT_STATUS,
     load_zandvoort_provisional_corridor_v444,
@@ -56,10 +57,7 @@ class ThreeCircuitCorridorReadinessV445Tests(unittest.TestCase):
                          "provisional_9m_uniform_corridor")
 
     def test_three_circuit_inventory_is_exact_and_no_width_is_implicit(self):
-        self.assertEqual(
-            {"Abu Dhabi", "Imola", "Zandvoort"},
-            {"Abu Dhabi", "Imola", "Zandvoort"},
-        )
+        self.assertEqual(SUPPORTED_CIRCUITS, ("Abu Dhabi", "Zandvoort", "Imola"))
         for circuit in (
             load_abu_dhabi_gameplay_circuit_v442().track_geometry,
             load_imola_gameplay_circuit_v440().track_geometry.geometry,
