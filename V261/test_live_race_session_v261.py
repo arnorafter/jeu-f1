@@ -10,6 +10,7 @@ from V120.f1_car_potential_generator_v120 import calculate_team_gp_car_potential
 from V132.f1_detailed_portion_chrono_v132 import calculate_detailed_circuit_base_chrono_v132
 from V92.f1_vehicle_potential_v92 import prepare_grid_v92
 from V117.fixtures_v117 import synthetic_complete_input
+from V158.f1_runtime_progress_recorder_v158 import RuntimeCarStateV158, RuntimeSnapshotV158
 from V261 import live_race_session_v261 as live_session
 from V261.live_race_session_v261 import (
     ask_race_engineer_v261, get_live_race_v261,
@@ -910,7 +911,18 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
             self.assertEqual(ingress.car_ids, tuple(
                 f"CAR-{i:02d}" for i in range(1, 19)
             ))
+            frame = RuntimeSnapshotV158(1.0, tuple(
+                RuntimeCarStateV158(car, 1, 100.0 + index, 180.0, 70.0, 0.0,
+                                    lateral_offset_m=(-0.5 if index % 2 else 0.5))
+                for index, car in enumerate(ingress.car_ids)
+            ))
+            processed = live_session.process_live_duel_telemetry_v261(sid, frame)
+            self.assertTrue(processed["recorded"])
+            self.assertFalse(processed["resolved"])
+            self.assertEqual(len(ingress.recorder.build_stream().ticks), 18)
             session.status = "completed"
+            with self.assertRaisesRegex(ValueError, "not accepting duel telemetry"):
+                live_session.process_live_duel_telemetry_v261(sid, frame)
             with self.assertRaisesRegex(ValueError, "active live race"):
                 live_session.create_live_duel_telemetry_ingress_v261(
                     sid, circuit_length_m=5000.0,
