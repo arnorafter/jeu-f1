@@ -302,6 +302,7 @@ def simulate_incident_enabled_race_v373(
     pit_events: list[PitEventV91] = []
     standings: list[RaceStandingV91] = []
     compounds_used: Dict[str, set[str]] = {c.car_id: {c.starting_compound} for c in cars}
+    progress_emitted_until_s = 0.0
 
     target_laps = config.race_laps
     lap = 1
@@ -663,6 +664,55 @@ def simulate_incident_enabled_race_v373(
                         last_mode=snapshot.last_mode,
                     )
 
+        if progress_snapshot_sink is not None:
+            # Emit only the time range for which every active car's progress
+            # is known. The watermark advances as each lap's crossings arrive,
+            # so snapshots are globally ordered even when cars are lapped.
+            active_states = [
+                states[car.car_id] for car in cars
+                if not states[car.car_id].retired and not states[car.car_id].disqualified
+                and states[car.car_id].lap_completion_times
+            ]
+            if active_states:
+                watermark = min(state.lap_completion_times[-1] for state in active_states)
+                intervals_by_car = {}
+                pit_loss_by_car_lap = {
+                    (event.car_id, event.lap): event.total_loss_s for event in pit_events
+                }
+                for car in cars:
+                    state = states[car.car_id]
+                    intervals = []
+                    previous_crossing = car_index = cars.index(car) * STANDING_GRID_RESTART_GAP_S_V373
+                    for lap_index, finish_time in enumerate(state.lap_completion_times, 1):
+                        start_time = previous_crossing
+                        if lap_index > 1:
+                            start_time += pit_loss_by_car_lap.get((car.car_id, lap_index - 1), 0.0)
+                        if finish_time > start_time:
+                            intervals.append((lap_index, start_time, finish_time))
+                        previous_crossing = finish_time
+                    intervals_by_car[car.car_id] = intervals
+                segment_step_s = 0.5
+                tick = progress_emitted_until_s + segment_step_s
+                while tick <= watermark + 1e-9:
+                    rows = []
+                    for car in cars:
+                        for lap_index, start_time, finish_time in intervals_by_car[car.car_id]:
+                            if start_time <= tick <= finish_time:
+                                duration = max(finish_time - start_time, 1e-9)
+                                fraction = max(0.0, min(1.0, (tick - start_time) / duration))
+                                rows.append({
+                                    "car_id": car.car_id, "lap": lap_index,
+                                    "distance_m": round(fraction * config.circuit.lap_distance_km * 1000.0, 3),
+                                    "speed_kmh": round(config.circuit.lap_distance_km * 1000.0 / duration * 3.6, 3),
+                                    "throttle_pct": 100.0, "brake_pct": 0.0,
+                                    "lateral_error_m": 0.0, "lateral_offset_m": None,
+                                })
+                                break
+                    if rows:
+                        progress_snapshot_sink(round(tick, 3), tuple(rows))
+                    tick += segment_step_s
+                progress_emitted_until_s = max(progress_emitted_until_s, watermark)
+
         previous_safety_car_active = safety_car_active
         if lap == target_laps and safety_car_active:
             # Never classify a chequered-flag finish under Safety Car. Once the
@@ -816,44 +866,6 @@ def simulate_incident_enabled_race_v373(
         for position, row in enumerate(final_rows, 1)
     ]
     final = tuple(final_rows)
-    if progress_snapshot_sink is not None:
-        # Reconstruct a globally time-ordered, simulation-generated segment
-        # stream from the engine's recorded line crossings. This is explicitly
-        # a longitudinal race model, not measured lateral telemetry.
-        circuit_length_m = config.circuit.lap_distance_km * 1000.0
-        segment_step_s = 0.5
-        intervals = {}
-        for car in cars:
-            state = states[car.car_id]
-            previous = car_start = (cars.index(car) * STANDING_GRID_RESTART_GAP_S_V373)
-            for lap_index, finish_time in enumerate(state.lap_completion_times, 1):
-                if finish_time > previous:
-                    intervals.setdefault(car.car_id, []).append(
-                        (lap_index, previous, finish_time)
-                    )
-                previous = finish_time
-        if intervals:
-            first_time = min(start for rows in intervals.values() for _, start, _ in rows)
-            last_time = max(end for rows in intervals.values() for _, _, end in rows)
-            tick = math.ceil(first_time / segment_step_s) * segment_step_s
-            while tick <= last_time + 1e-9:
-                rows = []
-                for car in cars:
-                    for lap_index, start, end in intervals.get(car.car_id, ()):
-                        if start <= tick <= end:
-                            duration = max(end - start, 1e-9)
-                            fraction = max(0.0, min(1.0, (tick - start) / duration))
-                            rows.append({
-                                "car_id": car.car_id, "lap": lap_index,
-                                "distance_m": round(fraction * circuit_length_m, 3),
-                                "speed_kmh": round(circuit_length_m / duration * 3.6, 3),
-                                "throttle_pct": 100.0, "brake_pct": 0.0,
-                                "lateral_error_m": 0.0, "lateral_offset_m": None,
-                            })
-                            break
-                if rows:
-                    progress_snapshot_sink(round(tick, 3), tuple(rows))
-                tick += segment_step_s
     # The last lap snapshot exposed to consumers is the official finish order,
     # not the provisional interpolation at the leader's finish instant.
     lap_standings = tuple(row for row in standings if row.lap != target_laps) + final
