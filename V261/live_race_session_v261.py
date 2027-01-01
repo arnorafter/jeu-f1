@@ -481,9 +481,7 @@ def start_live_race_v261(payload: Mapping[str, Any], gp: str, player_driver: str
         )
         # The validated duel calculator may publish only the pairs that are
         # actively side-by-side for this lap. Never infer a duel from lap-time gaps.
-        duel_pairs_by_lap = getattr(
-            race_config, "validated_duel_pairs_by_lap", {}
-        ) or {}
+        duel_pairs_by_lap = payload.get("validated_duel_pairs_by_lap", {}) or {}
         if not isinstance(duel_pairs_by_lap, Mapping):
             raise ValueError("validated_duel_pairs_by_lap must be a mapping")
         duel_pairs = tuple(duel_pairs_by_lap.get(lap, ()))
