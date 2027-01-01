@@ -1,0 +1,38 @@
+name: V464 Live Duel Telemetry Ingress
+on:
+  push:
+    branches: [feature/v453-live-session-wheel-audit-contract]
+    paths: ["V464/**", "V155/**", "V157/**", "V158/**", "V462/**", "F1_Race_Physics_V57_research_package.zip", ".github/workflows/v464-live-duel-telemetry-ingress.yml"]
+  pull_request:
+    paths: ["V464/**", "V155/**", "V157/**", "V158/**", "V462/**", "F1_Race_Physics_V57_research_package.zip", ".github/workflows/v464-live-duel-telemetry-ingress.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  telemetry-ingress:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Restore archived engine dependencies
+        run: |
+          mkdir -p runtime
+          python - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+          required = {"f1_driver_ai_v51.py", "f1_race_field_v50.py", "f1_race_physics_v40.py",
+                      "f1_engine_reliability_v41.py", "f1_integrated_physics_v41.py"}
+          with ZipFile("F1_Race_Physics_V57_research_package.zip") as source:
+              members = {Path(name).name: name for name in source.namelist()}
+              missing = sorted(required - members.keys())
+              if missing:
+                  raise SystemExit(f"Missing archived dependencies: {missing}")
+              for name in required:
+                  (Path("runtime") / name).write_bytes(source.read(members[name]))
+          PY
+      - name: Run V464 ingress tests
+        env:
+          PYTHONPATH: runtime:V155:V157:V158:V258:V462:V464
+        run: python -m pytest -q V464/test_live_duel_telemetry_ingress_v464.py
