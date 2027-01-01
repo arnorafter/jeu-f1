@@ -86,6 +86,7 @@ class _Session:
     penalty_history: list[dict[str, Any]] = field(default_factory=list)
     race_control_history: list[dict[str, Any]] = field(default_factory=list)
     pending_flash_events: list[dict[str, Any]] = field(default_factory=list)
+    segmented_progress_snapshots: list[dict[str, Any]] = field(default_factory=list)
     penalty_states: dict[str, PenaltyStateV373] = field(default_factory=dict)
     race_time_adjustments: dict[str, float] = field(default_factory=dict)
     retired_cars: dict[str, str] = field(default_factory=dict)
@@ -831,11 +832,21 @@ def start_live_race_v261(payload: Mapping[str, Any], gp: str, player_driver: str
 
     def run():
         try:
+            def capture_segmented_progress(timestamp_s, car_rows):
+                # V373 supplies simulation-generated longitudinal segments.
+                # Preserve exact common timestamps; do not infer lateral position.
+                with session.lock:
+                    session.segmented_progress_snapshots.append({
+                        "timestamp_s": float(timestamp_s),
+                        "cars": [dict(row) for row in car_rows],
+                    })
+
             result = simulate_event_driven_race_v101(
                 race_cars, race_config,
                 event_context_source=event_context_source,
                 lap_control_source=lap_control,
                 incident_effect_source=incident_effect_source,
+                progress_snapshot_sink=capture_segmented_progress,
             )
             with session.lock:
                 # Time penalties not served at a pit stop are added to the final time.
@@ -895,6 +906,14 @@ def start_live_race_v261(payload: Mapping[str, Any], gp: str, player_driver: str
                 session.snapshot["waiting_for_player"] = False
                 session.snapshot["next_flash"] = None
                 session.snapshot["race_control"] = dict(session.current_race_control)
+                session.snapshot["segmented_progress"] = {
+                    "source": "V373_SIMULATION_GENERATED_LONGITUDINAL_SEGMENTS",
+                    "snapshot_count": len(session.segmented_progress_snapshots),
+                    "car_sample_count": sum(len(row["cars"]) for row in session.segmented_progress_snapshots),
+                    "segment_interval_s": 0.5,
+                    "lateral_position_available": False,
+                    "duel_resolution_published": False,
+                }
                 session.snapshot["incident_history"] = list(session.incident_history)
                 session.snapshot["steward_history"] = list(session.steward_history)
                 session.snapshot["pending_investigations"] = list(session.pending_investigations.values())
