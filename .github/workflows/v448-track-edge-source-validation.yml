@@ -1,0 +1,18 @@
+name: V448 Source-Backed Track Edge Validation
+on:
+  push:
+    paths: ["V448/**","V393/**",".github/workflows/v448-track-edge-source-validation.yml"]
+  pull_request:
+    paths: ["V448/**","V393/**",".github/workflows/v448-track-edge-source-validation.yml"]
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate source-backed track edge contract
+        run: python -m unittest V448.test_track_edge_source_validation_v448 V393.test_track_frame_duel_geometry_v393 -v
+      - name: Compile geometry modules
+        run: python -m compileall -q V393 V448
