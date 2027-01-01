@@ -6864,3 +6864,16 @@ Le run GitHub Actions PR [53052125585](https://github.com/arnorafter/jeu-f1/acti
 - V460 run 53210995846 : **success**, 28 tests + 2 sous-tests.
 - V465 run 53210930639 : **success**, 8 tests.
 - V86 full regression run 53210995864 encore en cours ; ne pas clôturer la régression générale avant son résultat.
+
+
+## Validation finale V465 — 18 circuits raccordés au live (1 janvier 2027)
+
+- V465 run 53210930639 : **success**, 8 tests.
+- V460 run 53210995846 : **success**, 28 tests + 2 sous-tests.
+- V373 run 53210995816 : **success**, y compris course réelle à 18 voitures, incidents, race-control et HTTP/API.
+- V86 run 53210995864 : **success**, y compris simulation complète V332 des 18 GP avec toutes les équipes, audit d'identité V342 et audit GPS V198.
+- V295/V296 run 53210995850 : **success**, intégration pluie pleine saison et dashboard.
+- Le détecteur de duel V465 est donc raccordé au live V261 pour les 18 circuits et validé par les suites ciblées et la régression générale. Le calculateur de réussite de dépassement reste inchangé.
+- Les premiers échecs de délais sur les tests live restent archivés ; les nouveaux runs verts valident le correctif optimisé.
+- Aucun merge dans `main`, aucun déploiement. Avancement global maintenu à 87 % ; pas de hausse artificielle pour une seule livraison fonctionnelle.
+- Rapport : `SUIVI/EXECUTIONS/V465-DETECTION-DUELS-18-CIRCUITS-2027-01-01.md`.
