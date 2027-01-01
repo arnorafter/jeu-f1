@@ -2681,3 +2681,11 @@ Le run PR [53052125585](https://github.com/arnorafter/jeu-f1/actions/runs/530521
 - Le workflow `.github/workflows/v396-full-calendar-track-geometry.yml` inclut désormais V422 et V424 dans les déclencheurs push et pull_request, dans la suite unittest et dans compileall.
 - Cela rend les nouveaux audits réellement exécutables par la CI lors des prochains commits/PR correspondants. Aucun résultat CI n'est revendiqué à ce stade : les recherches de runs sur les commits de workflow n'ont pas encore retourné de run.
 - La localisation absolue des 19 virages FIA et les profils de largeur restent non résolus ; aucun changement moteur, aucune promotion production. Avancement global 87 %, PR #243 draft.
+
+
+### V426 — 1 janvier 2027 — correction de compilation CI Imola
+
+- Contrôle du workflow V396 sur HEAD V425 : les tests V422 et V424 étaient présents dans la commande unittest, mais leurs dossiers étaient absents de la commande compileall. Le run précédent 53132081283 était vert (36 tests puis 15 tests), mais ne compilait pas ces deux packages.
+- Correction publiée : `V422` et `V424` ajoutés à compileall. Commit `bd6355cd8f319d85d5052ba840244defcae97c94`.
+- Rapport détaillé : `SUIVI/EXECUTIONS/V426-CI-COMPILE-IMOLA-2027-01-01.md`.
+- Le run post-correction reste à vérifier. Pas de modification du moteur de dépassement, des règles, ni des statuts de circuits. Les limites de localisation et de profils de largeur restent actives. Avancement 87 %.
