@@ -94,6 +94,15 @@ class V373ThresholdTests(unittest.TestCase):
         )
         self.assertEqual(close, ())
 
+    def test_default_gameplay_never_simulates_duel_collisions(self):
+        defaults = IncidentThresholdsV373()
+        self.assertEqual(defaults.close_battle_collision_rate, 0.0)
+        events = generate_incidents_v373(
+            lap=3, seed=4, cars=contexts(3),
+            duel_pairs=(("CAR-01", "CAR-02"),),
+        )
+        self.assertFalse(any(event.kind is IncidentKindV373.COLLISION for event in events))
+
     def test_explicit_active_duel_pair_can_create_collision(self):
         t = IncidentThresholdsV373(
             driver_error_rate=0.0, off_track_rate=0.0, spin_rate=0.0,
