@@ -1,0 +1,186 @@
+{
+  "schema_version": 1,
+  "version": "V420",
+  "circuit": "Imola",
+  "layout": "Autodromo Internazionale Enzo e Dino Ferrari — car layout",
+  "source": {
+    "publisher": "Autodromo Internazionale Enzo e Dino Ferrari",
+    "document": "Presentazione MICE Autodromo 2021 — THE RACETRACK, pp. 4–5",
+    "url": "https://www.autodromoimola.it/downloads/Presentazione_MICE_Autodromo_2021_EN.pdf#page=4",
+    "accessed": "2027-01-01",
+    "source_type": "official_circuit_presentation"
+  },
+  "direction": "ANTI_CLOCKWISE",
+  "official_car_length_m": 4909,
+  "published_track_width_range_m": {
+    "min": 10,
+    "max": 15
+  },
+  "turns_count": 21,
+  "turn_specs_units": {
+    "height": "m above sea level",
+    "length": "m",
+    "radius": "m"
+  },
+  "turns": [
+    {
+      "turn": "T1",
+      "height_m": 41.69,
+      "length_m": 175.73,
+      "radius_m": 561,
+      "radius_published_as_variable": false
+    },
+    {
+      "turn": "T2",
+      "height_m": 41.95,
+      "length_m": 32.48,
+      "radius_m": 28,
+      "radius_published_as_variable": false
+    },
+    {
+      "turn": "T3",
+      "height_m": 41.95,
+      "length_m": 38.83,
+      "radius_m": 49,
+      "radius_published_as_variable": false
+    },
+    {
+      "turn": "T4",
+      "height_m": 42.65,
+      "length_m": 44.03,
+      "radius_m": 61,
+      "radius_published_as_variable": false
+    },
+    {
+      "turn": "T5",
+      "height_m": 43.91,
+      "length_m": 32.18,
+      "radius_m": 51,
+      "radius_published_as_variable": false
+    },
+    {
+      "turn": "T6",
+      "height_m": 44.52,
+      "length_m": 35.44,
+      "radius_m": 31,
+      "radius_published_as_variable": false
+    },
+    {
+      "turn": "T7",
+      "height_m": 51.18,
+      "length_m": 86.93,
+      "radius_m": 35,
+      "radius_published_as_variable": false
+    },
+    {
+      "turn": "T8",
+      "height_m": 69.86,
+      "length_m": 121.73,
+      "radius_m": 390,
+      "radius_published_as_variable": false
+    },
+    {
+      "turn": "T9",
+      "height_m": 71.8,
+      "length_m": 93.29,
+      "radius_m": null,
+      "radius_published_as_variable": true
+    },
+    {
+      "turn": "T10",
+      "height_m": 66.52,
+      "length_m": 119.59,
+      "radius_m": 182,
+      "radius_published_as_variable": false
+    },
+    {
+      "turn": "T11",
+      "height_m": 50.71,
+      "length_m": 30.82,
+      "radius_m": 38,
+      "radius_published_as_variable": false
+    },
+    {
+      "turn": "T12",
+      "height_m": 50.94,
+      "length_m": 27.15,
+      "radius_m": 19,
+      "radius_published_as_variable": false
+    },
+    {
+      "turn": "T13",
+      "height_m": 56.45,
+      "length_m": 47.44,
+      "radius_m": 94,
+      "radius_published_as_variable": false
+    },
+    {
+      "turn": "T14",
+      "height_m": 69.61,
+      "length_m": 17.49,
+      "radius_m": 14,
+      "radius_published_as_variable": false
+    },
+    {
+      "turn": "T15",
+      "height_m": 69.73,
+      "length_m": 22.49,
+      "radius_m": 14,
+      "radius_published_as_variable": false
+    },
+    {
+      "turn": "T16",
+      "height_m": 64.73,
+      "length_m": 168.48,
+      "radius_m": null,
+      "radius_published_as_variable": true
+    },
+    {
+      "turn": "T17",
+      "height_m": 53.4,
+      "length_m": 73.24,
+      "radius_m": 195,
+      "radius_published_as_variable": false
+    },
+    {
+      "turn": "T18",
+      "height_m": 41.03,
+      "length_m": 39.27,
+      "radius_m": 25,
+      "radius_published_as_variable": false
+    },
+    {
+      "turn": "T19",
+      "height_m": 38.89,
+      "length_m": 59.56,
+      "radius_m": 39,
+      "radius_published_as_variable": false
+    },
+    {
+      "turn": "T20",
+      "height_m": 38.48,
+      "length_m": 104.39,
+      "radius_m": 283,
+      "radius_published_as_variable": false
+    },
+    {
+      "turn": "T21",
+      "height_m": 39.66,
+      "length_m": 32.71,
+      "radius_m": 150,
+      "radius_published_as_variable": false
+    }
+  ],
+  "width_profile": {
+    "station_by_station_left_right_widths_available": false,
+    "permitted_use": "REFERENCE_ONLY",
+    "prohibited_use": "Do not synthesize per-station left/right widths or edge margins from the 10–15 m extrema."
+  },
+  "geometry_status": "OFFICIAL_TURN_METADATA_ONLY_NO_LOCAL_EDGE_PROFILE",
+  "notes": [
+    "The source provides turn-level height, length and radius metadata, plus global minimum/maximum track width.",
+    "This metadata can be used to sanity-check Imola sector/turn segmentation, but it does not locate the turn boundaries along the V361/V406 polyline.",
+    "T9 and T16 radii are explicitly reported as variable; null preserves that source statement rather than inventing a numeric radius.",
+    "The source page also presents a turn-direction count that is internally inconsistent with the 21-turn count; handedness is deliberately not imported from that summary."
+  ]
+}
