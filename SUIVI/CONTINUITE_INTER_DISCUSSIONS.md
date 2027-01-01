@@ -2594,3 +2594,14 @@ Le run PR [53052125585](https://github.com/arnorafter/jeu-f1/actions/runs/530521
 - GitHub Actions push run [53116014552](https://github.com/arnorafter/jeu-f1/actions/runs/53116014552) : `success`.
 - Job `continuous-duel-gate` : tests d'intégration V413 réussis et compilation `V393 V394 V395 V401 V404 V413` réussie.
 - Cette confirmation porte sur le commit code/workflow `32963aa3e577cf1172184624e8b4971954ff72bf`. Les deux commits de suivi append-only suivants ne modifient pas le code testé.
+
+
+### V415 — 1 janvier 2027 — reprise des trois tracés V406 dans le calcul de duel
+
+- L'adaptateur V415 transforme les coordonnées V406 Abu Dhabi/Zandvoort/Imola en géométrie métrique V393 via projection azimutale équidistante locale ; les profils de largeur restent absents.
+- Six probes synthétiques (intérieur/extérieur par circuit) passent dans V393 → V404 → V413.
+- Résultat : Abu Dhabi 2/2 passes (4/4 intervalles chacun) ; Zandvoort intérieur passe (4/4), extérieur refusé (3/4 libres, 1 unresolved) ; Imola 2/2 passes (4/4).
+- Les six scénarios ont zéro overlap échantillonné. Les cinq passes V413 ne sont que des passes de dégagement/contact sous le modèle interpolé et mouvements synthétiques. Aucune validation de trajectoire réelle, aucune marge de bord de piste disponible, aucune acceptation production.
+- V415 CI run 53129211425 success ; V403 intégration/régression run 53129211378 success. Le rapport détaillé est SUIVI/EXECUTIONS/V415-DUELS-3-CIRCUITS-2027-01-01.md.
+- Verrou suivant : traiter le cas Zandvoort extérieur non résolu, obtenir des largeurs locales fiables pour les trois circuits et multiplier les secteurs testés. Aucun chapitre incidents/pénalités/Safety Car avant clôture de la latéralité.
+- Cumul global inchangé à 87 %, delta global +0 point.
