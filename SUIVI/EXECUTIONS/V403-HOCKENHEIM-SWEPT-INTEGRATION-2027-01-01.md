@@ -21,3 +21,10 @@ Workflow V403 déclenché sur la branche et la pull request ; résultat à confi
 
 ## Gouvernance
 Aucun paramètre sportif, dimension de référence, chrono, règlement, résultat historique ou statut de production modifié. Aucun merge, déploiement, paiement ou activation de facturation.
+
+
+## Correctif de régression V402 — 1 janvier 2027
+
+- La première CI V403 a révélé une assertion erronée dans le test unitaire V402 préexistant : le segment (8,8) → (12,8) est à une distance minimale de √128 m de l'origine, et non de 8 m. Le calcul du moteur était correct ; seule l'attente du test était fausse.
+- Assertion corrigée pour attendre √128 m. Aucun code de calcul V402, aucune géométrie, dimension ou règle sportive modifiés.
+- Commit correctif : 855f80476467db15b2d67d1b20ba6883c1b93f2f. Revalidation CI déclenchée ; résultat à confirmer.
