@@ -2731,3 +2731,9 @@ Le run PR [53052125585](https://github.com/arnorafter/jeu-f1/actions/runs/530521
 - CI post-V430 encore en attente. Avancement global 87 %.
 
 - Validation CI : [V396 run 53137678022](https://github.com/arnorafter/jeu-f1/actions/runs/53137678022) — success ; V430 tests, all geometry regressions and compileall through V430 passed.
+
+
+### V431 — Imola OSM relation topology
+- Relation 9291096 v6, layout automobile `imola-gp`, 32 ways dans l'ordre Atlas. Les 31 jonctions sont exactes par node ID et la boucle se referme sur le nœud initial 4797338707.
+- Bypass moto way IDs 176764793 / 1025616646 / 1025616647 et pit lane 196368195 exclus. Le marqueur de départ 5106325593 est conservé comme nœud de jonction du parcours, pas comme segment.
+- Ceci ne valide que la chaîne topologique OSM, pas l'alignement global à V361, les stations T1–T19 ou les largeurs. V431 ajouté aux tests/compileall du workflow V396. Avancement 87 %.
