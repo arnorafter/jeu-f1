@@ -1,0 +1,20 @@
+name: V462 geometric duel signal adapter
+on:
+  push:
+    paths:
+      - "V462/**"
+      - "V155/**"
+      - "V258/**"
+      - ".github/workflows/v462-geometric-duel-signal-adapter.yml"
+jobs:
+  duel-signal-adapter:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install test runner
+        run: python -m pip install pytest
+      - name: Run V462 contract tests
+        run: python -m pytest -q V462/test_duel_result_signal_adapter_v462.py
