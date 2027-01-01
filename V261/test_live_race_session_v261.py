@@ -96,13 +96,15 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
         self.assertTrue(any(row["action"] == "ADDED_TO_FINAL_TIME" for row in session.penalty_history))
         self.assertEqual(state["status"], "completed")
 
-    def test_live_session_forwards_only_explicit_duel_pairs_to_incident_policy(self):
+    def test_live_session_forwards_only_timestamped_physical_duel_audits(self):
         payload = synthetic_complete_input()
         driver = load_driver_profiles_v116()[0].driver
-        payload["validated_duel_pairs_by_lap"] = {
-            1: (("CAR-01", "CAR-02"),),
-            2: (),
+        audit = {
+            "attacker_id": "CAR-01", "defender_id": "CAR-02",
+            "status": "PASS", "accepted": True, "checked_timestamps": 6,
+            "wheel_audit": {"violation_count": 0, "sampled_rule_passed": True},
         }
+        payload["duel_audits_by_lap"] = {1: (audit,), 2: ()}
         captured = []
 
         def capture_incidents(*, lap, seed, cars, adjacent_gaps_s=(), duel_pairs=(), thresholds=None):
@@ -130,6 +132,10 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
             (1, (("CAR-01", "CAR-02"),)),
             (2, ()),
         ])
+        self.assertEqual(
+            live_session._SESSIONS[started["session_id"]].current_wheel_audit["results"][0]["status"],
+            "PASS",
+        )
 
     def test_uncertain_collision_is_investigated_one_lap_then_ruled_racing_incident(self):
         payload = synthetic_complete_input()
@@ -759,5 +765,6 @@ if __name__ == "__main__":
         source = (live_session.__file__)
         from pathlib import Path
         content = Path(source).read_text(encoding="utf-8")
-        self.assertIn("NOT_ASSESSABLE_NO_SPATIAL_TELEMETRY", content)
-        self.assertIn("V167_TIME_STEP_MOTION_WITH_V451_FOUR_WHEEL_AUDIT", content)
+        self.assertIn("duel_audits_by_lap", content)
+        self.assertIn("normalize_duel_audits_v458", content)
+        self.assertIn("ONE_WHEEL_OUT_TOLERATED_TWO_OR_MORE_VIOLATION", content)
