@@ -269,5 +269,43 @@ class V405NurburgringTests(unittest.TestCase):
         self.assertEqual(len(diagnostics), 6)
 
 
+    def test_tightest_station_wide_clearance_is_audited_not_assumed_safe(self):
+        station = 4369.19
+        source = make_isolated_nurburgring_source(self.loaded.geometry.circuit_length_m, station)
+        result = run_track_aware_overtake_v395(
+            source, circuit_name="Nürburgring", scenario_id="inside_pass_wide_clearance",
+            attacker_id="C00", defender_id="C01",
+            max_lateral_speed_mps_by_car={cid: 3.0 for cid in IDS},
+            max_lateral_accel_mps2_by_car={cid: 5.0 for cid in IDS},
+            vehicle_length_m_by_car={cid: 4.5 for cid in IDS},
+            vehicle_width_m_by_car={cid: 2.0 for cid in IDS},
+            envelope_radius_m=0.75, initial_attacker_deficit_m=8.0,
+            maximum_side_by_side_gap_m=4.1, required_exit_lead_m=4.0,
+            allow_unvalidated_geometry=True,
+        )
+        self.assertEqual(
+            result.candidate_accepted,
+            result.scenario_run.accepted
+            and result.geometry_audit.overlap_count == 0
+            and result.swept_geometry_audit.unresolved_interval_count == 0
+            and result.track_limits_sampled_clear is not False,
+        )
+        print({"V405_NURBURGRING_TIGHTEST_STATION_WIDE_CLEARANCE": {
+            "station_m": station,
+            "scenario_accepted": result.scenario_run.accepted,
+            "envelope_overlaps": len(result.scenario_run.audit.envelope.overlaps),
+            "sampled_rectangles_overlap": result.geometry_audit.overlap_count,
+            "swept_clear_intervals": result.swept_geometry_audit.certified_clear_interval_count,
+            "swept_unresolved_intervals": result.swept_geometry_audit.unresolved_interval_count,
+            "track_limits_sampled_clear": result.track_limits_sampled_clear,
+            "candidate_accepted": result.candidate_accepted,
+            "interval_diagnostics": [{
+                "index": row.interval_index,
+                "minimum_midpoint_sat_gap_m": round(row.minimum_midpoint_sat_gap_m, 6),
+                "motion_bound_m": round(row.motion_bound_m, 6),
+                "certified_clear": row.certified_clear,
+                "midpoint_overlap_detected": row.midpoint_overlap_detected,
+            } for row in result.swept_geometry_audit.intervals],
+        }})
 if __name__ == "__main__":
     unittest.main(verbosity=2)
