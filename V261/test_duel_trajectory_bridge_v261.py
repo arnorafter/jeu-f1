@@ -10,6 +10,13 @@ _engine.ENGINE_MODES = ("Economy", "Normal", "Performance")
 _engine.SLICK_COMPOUNDS = ("Soft", "Medium", "Hard")
 sys.modules.setdefault("f1_event_driven_race_engine_v101", _engine)
 
+# V315 imports the package-qualified V101 name for its config base class.
+_v101_package = sys.modules.setdefault("V101", types.ModuleType("V101"))
+_v101_package.__path__ = []
+_v101_package_engine = types.ModuleType("V101.f1_event_driven_race_engine_v101")
+_v101_package_engine.RaceConfigV91 = type("RaceConfigV91", (), {})
+sys.modules.setdefault("V101.f1_event_driven_race_engine_v101", _v101_package_engine)
+
 _incident_engine = types.ModuleType("V373.incident_enabled_race_engine_v373")
 _incident_engine.simulate_incident_enabled_race_v373 = lambda *args, **kwargs: None
 sys.modules.setdefault("V373.incident_enabled_race_engine_v373", _incident_engine)
