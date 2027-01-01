@@ -2422,3 +2422,11 @@ Le run PR [53052125585](https://github.com/arnorafter/jeu-f1/actions/runs/530521
 - Limite : dépistage discret au point médian, pas de collision continue certifiée ; interpolation linéaire non validée comme dynamique véhicule. Aucun paramètre sportif ou dimension modifié.
 - Le chantier reste limité aux duels à deux voitures. La géométrie Frenet et l'absence de courbure/limites de piste certifiées demeurent des limites ouvertes.
 - Aucun merge, déploiement, dépense ou activation de facturation.
+
+
+## Correctif V390 — 1 janvier 2027
+
+- Le premier workflow push 53079736502 a échoué car V390 lisait `speed_kph`, champ absent du contrat V377. Le champ réel est `speed_kmh`.
+- Correction additive committée dans V390 par `f0f1b9ca39e065f12d18c33e54bc24f15b8623f1`.
+- Rapport append-only : `SUIVI/EXECUTIONS/V390-2027-01-01-CORRECTION.md`.
+- Revalidation CI du correctif requise ; ne pas annoncer V390 verte avant confirmation.
