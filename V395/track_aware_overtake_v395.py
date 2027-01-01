@@ -70,15 +70,21 @@ def run_track_aware_overtake_v395(
     the in-game limits for this run; no FIA survey certification is implied.
     Legacy V394 loading remains available when omitted.
     """
-    corridor = gameplay_corridor or load_duel_circuit_corridor_v446(circuit_name)
-    if corridor.circuit_name != circuit_name:
-        raise ValueError(
-            f"V395 corridor {corridor.circuit_name} does not match {circuit_name}"
-        )
     circuit = load_track_geometry_v394(
         circuit_name, allow_unvalidated=allow_unvalidated_geometry
     )
-    geometry_track = corridor.geometry
+    if gameplay_corridor is not None:
+        corridor = gameplay_corridor
+        if corridor.circuit_name != circuit_name:
+            raise ValueError(
+                f"V395 corridor {corridor.circuit_name} does not match {circuit_name}"
+            )
+        geometry_track = corridor.geometry
+    elif circuit_name in ("Abu Dhabi", "Imola", "Zandvoort"):
+        geometry_track = load_duel_circuit_corridor_v446(circuit_name).geometry
+    else:
+        # Preserve the full-calendar legacy path for circuits outside V446.
+        geometry_track = circuit.geometry
     if abs(source_run.circuit_length_m - geometry_track.circuit_length_m) > 25.0:
         raise ValueError(
             f"V395 source run length does not match {circuit_name} gameplay corridor"
