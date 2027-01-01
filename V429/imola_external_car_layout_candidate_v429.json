@@ -13,14 +13,12 @@
     "geometry_license": "ODbL 1.0 (derived OSM geometry)",
     "checked_on": "2027-01-01",
     "upstream_osm_relation_id": 9291096,
-    "known_raceway_member_way_id": 1025616648,
-    "known_pit_lane_way_id": 196368195,
-    "excluded_motorcycle_bypass_member_ids": [
-      176764793,
-      1025616646,
-      1025616647
-    ],
-    "source_note": "Atlas explicitly separates car Grand Prix configuration from motorcycle Variante Bassa and draws pit lane separately."
+    "source_note": "Atlas explicitly separates car Grand Prix configuration from motorcycle Variante Bassa and draws pit lane separately.",
+    "osm_route_relation_id": 9291096,
+    "osm_route_relation_version": 6,
+    "osm_route_way_ordering": "Exact shared OSM node IDs; one traversal of each selected course way; closed loop",
+    "pit_lane_way_id": 196368195,
+    "correction_note": "Earlier V429 draft contained unverified member IDs. The raceway relation ID and pit-lane way ID are now grounded in the Atlas geometry/features provenance; no unverified motorcycle exclusion IDs are retained."
   },
   "lengths": {
     "official_fia_2025_m": 4909,
@@ -37,7 +35,9 @@
     "geometry_alignment_to_v361": "NOT_COMPUTED",
     "corner_stations": "NOT_LOCALIZED",
     "left_right_edge_profiles": "NOT_PROVIDED_IN_THIS_DATASET_EXCERPT",
-    "status": "EXTERNAL_CURRENT_CAR_LAYOUT_CANDIDATE_NOT_YET_ALIGNED_OR_CERTIFIED"
+    "status": "EXTERNAL_CURRENT_CAR_LAYOUT_CANDIDATE_NOT_YET_ALIGNED_OR_CERTIFIED",
+    "v361_source_first_point_to_atlas_finish_marker_m": 1.43,
+    "v361_initial_route_sample": "Eight successive WGS84 points from the frozen source GeoJSON were paired with nearby points from the Atlas car-layout polyline; point-to-point residuals 1.03–8.91 m. This is a local initial-segment correspondence check only, not a whole-lap shape fit."
   },
   "limits": [
     "A matching global length does not prove that the candidate geometry matches the frozen game centreline or exact 2025 F1 corner stations.",
