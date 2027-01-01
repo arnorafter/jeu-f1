@@ -6461,3 +6461,12 @@ Le run GitHub Actions PR [53052125585](https://github.com/arnorafter/jeu-f1/acti
 - PR #238 ouverte en brouillon vers V388, non fusionnée. Rapport : SUIVI/EXECUTIONS/V389-2027-01-01.md.
 - Limite : plan Frenet, pas de courbure géoréférencée, lacet télémétrique ni limites de piste. La prochaine priorité reste la crédibilité géométrique des duels à deux voitures en virage.
 - Aucun pourcentage global supplémentaire revendiqué ; aucun déploiement, paiement ou activation de facturation.
+
+
+## Relevé append-only — V390 — 1 janvier 2027
+
+- V390 ajoute un point médian linéaire entre chaque paire de positions synchronisées des 18 voitures, puis délègue le contrôle SAT orienté de la paire attaquant/défenseur à V389/V387.
+- Cas visé : deux voitures séparées aux deux horodatages source mais en collision au milieu de l'intervalle. Tests supplémentaires : trajectoires parallèles, timestamps désynchronisés et intervalle insuffisant.
+- Le workflow push 53079736502 était queued lors du premier relevé ; aucun succès n'est revendiqué à ce stade. Rapport append-only : SUIVI/EXECUTIONS/V390-2027-01-01.md.
+- Limite : dépistage au point médian, non détection continue certifiée ; l'interpolation linéaire est une hypothèse. Aucun coefficient, dimension, règle sportive ni résultat antérieur modifié.
+- PR #239 ouverte en brouillon vers V389, non fusionnée. Cumul global maintenu à 87 %, delta +0 pt. Aucun déploiement, paiement ou activation de facturation.
