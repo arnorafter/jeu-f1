@@ -2398,3 +2398,16 @@ Le run PR [53052125585](https://github.com/arnorafter/jeu-f1/actions/runs/530521
 - Le code/tests V388 étaient inclus dans le commit antérieur 2e8741977359afaa53c7217334af55c238976a89 ; le workflow final a exécuté ces sources. Le HEAD documentaire de la PR est f23835de3db907c6f92521ecbb58907587b63bd4.
 - Aucun run pull_request distinct sur le HEAD final n'a été retourné ; ne pas le présenter comme une CI PR confirmée.
 - PR #237 reste ouverte en brouillon et non fusionnée. Rapport : SUIVI/EXECUTIONS/V388-2027-01-01.md.
+
+
+## V389 — 1 janvier 2027 — garde d'observabilité du cap
+
+- Le helper V387 acceptait un flux à un seul échantillon en lui attribuant le cap arbitraire (1, 0). Une position isolée ne permet pas d'estimer une direction.
+- Nouveau point d'entrée additif V389 exigeant au moins deux positions pour l'attaquant et le défenseur avant d'appeler V387.
+- V387/V388 restent inchangées. Aucun paramètre sportif, dimension, seuil SAT, courbure ou largeur de piste inventé.
+- CI push run 53072552582 sur HEAD \`838ae7fd772e8d172f7347a252f16e758a518b34\` : success. V389 3 tests, V387 6 tests, V385 6 tests et compilation V377/V385/V387/V389 réussis.
+- PR #238 ouverte en brouillon vers V388, non fusionnée.
+- Limite maintenue : géométrie Frenet plane, sans courbure géoréférencée, cap télémétrique ni limites de piste réelles.
+- Prochaine priorité : trajectoires géométriques réalistes de deux voitures en virage ; ne pas élargir le chantier aux duels à trois voitures ou aux incidents/pénalités/Safety Car.
+- Rapport : \`SUIVI/EXECUTIONS/V389-2027-01-01.md\`.
+- Aucun déploiement, paiement ou activation de facturation.

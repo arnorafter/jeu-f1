@@ -1,0 +1,32 @@
+name: V389 Observable Heading Guard
+
+on:
+  push:
+    paths:
+      - "V389/**"
+      - "V387/**"
+      - "V377/**"
+      - ".github/workflows/v389-observable-heading-guard.yml"
+  pull_request:
+    paths:
+      - "V389/**"
+      - "V387/**"
+      - "V377/**"
+      - ".github/workflows/v389-observable-heading-guard.yml"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: V389 observable heading tests
+        run: python -m unittest V389.test_observable_heading_guard_v389 -v
+      - name: V387 oriented geometry regression
+        run: python -m unittest V387.test_oriented_duel_envelopes_v387 -v
+      - name: V385 physical scenario regression
+        run: python -m unittest V385.test_overtake_scenario_runner_v385 -v
+      - name: Compile geometry chain
+        run: python -m compileall -q V377 V385 V387 V389
