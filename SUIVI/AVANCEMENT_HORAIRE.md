@@ -6743,3 +6743,12 @@ Le run GitHub Actions PR [53052125585](https://github.com/arnorafter/jeu-f1/acti
 - Les endpoints WMS n'ont pas pu être récupérés dans cette exécution ; aucun raster inspecté, aucun bord tracé. V436 consigne le meilleur chemin source identifié, pas une géométrie certifiée.
 - V435 CI : [run 53141559055](https://github.com/arnorafter/jeu-f1/actions/runs/53141559055) — success (tests V434/V435, régressions géométriques et compileall).
 - Avancement global 87 % ; moteur/règles inchangés.
+
+
+**V437 — Abu Dhabi : corridor provisoire pour débloquer les tests de duels (1 janvier 2027)**
+- Décision pragmatique : ne plus bloquer les tests sur une acquisition de frontières au centimètre près. V437 utilise un corridor nominal provisoire de 12 m (6 m gauche + 6 m droite) autour de la centreline V432 actuelle.
+- 530 stations à 10 m sur la boucle OSM de 5 296,915 m. La géométrie centreline n'est pas modifiée.
+- Les quatre probes V432 sont rejouées sur TrackGeometryV393 avec les largeurs provisoires : deux fenêtres, côté intérieur et extérieur. Vérification des rectangles, V413 continu, stabilité V429 et marges latérales positives pour les deux voitures.
+- Important : profil QA approximatif, pas une mesure FIA des limites 2021+, ni une base pour pénalités réelles. Il débloque la validation technique des duels et pourra être remplacé par un relevé plus précis.
+- Artefacts : `V437/abu_dhabi_provisional_corridor_v437.json`, `V437/test_abu_dhabi_provisional_corridor_v437.py`, rapport `SUIVI/EXECUTIONS/V437-ABU-DHABI-CORRIDOR-PROVISOIRE-DUELS-2027-01-01.md`. Workflow V396 étendu. CI en cours, pas encore déclaré vert.
+- PR #243 toujours draft, aucun merge/déploiement. Avancement global maintenu à 87 % en attendant CI.
