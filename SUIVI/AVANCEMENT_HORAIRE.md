@@ -6856,3 +6856,11 @@ Le run GitHub Actions PR [53052125585](https://github.com/arnorafter/jeu-f1/acti
 - V465 run 53210930639 : **success**, 8 tests en 0,08 s.
 - V373 run 53210995816 et V86 run 53210995864 restent en cours ; ne pas clôturer la validation globale avant leurs résultats.
 - Avancement global maintenu à 87 % ; aucun merge/déploiement.
+
+
+## Complément V373 — intégration réelle validée
+
+- V373 run 53210995816 : **success**. Les tests de géométrie V454, intake véhicule V455, feed duel V458, incidents/race-control/pénalités V373, course live réelle à 18 voitures et régressions HTTP/API sont tous verts.
+- V460 run 53210995846 : **success**, 28 tests + 2 sous-tests.
+- V465 run 53210930639 : **success**, 8 tests.
+- V86 full regression run 53210995864 encore en cours ; ne pas clôturer la régression générale avant son résultat.
