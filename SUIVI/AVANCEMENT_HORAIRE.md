@@ -6587,3 +6587,14 @@ Le run GitHub Actions PR [53052125585](https://github.com/arnorafter/jeu-f1/acti
 - Source Visitare Imola : https://visitareimola.it/eng/enzo-e-dino-ferrari-racetrack/racetrack/?print=print ; source ELMS/FIA : https://press.fiawec.com/assets/fileuploads/64/2a/642a9e394534c.pdf#page=19.
 - Rapport V418 complété par addendum V419 et manifeste JSON actualisé. Aucun profil importé, aucune modification de code moteur ou des règles sportives.
 - Imola reste bloqué pour la certification des limites ; V393 doit conserver les marges inconnues. PR #243 draft, aucun merge/déploiement. Avancement global maintenu à 87 %, delta +0 point.
+
+
+## Relevé append-only — V420 — 1 janvier 2027 — métadonnées officielles des 21 virages d'Imola
+
+- Exploitation du document officiel Autodromo « Presentazione MICE Autodromo 2021 », section THE RACETRACK : longueur auto 4 909 m, sens antihoraire, 21 virages, largeurs extrêmes publiées 10–15 m et tableau de hauteur/longueur/rayon par virage.
+- Création de `V420/imola_official_turn_metadata_v420.json` : les 21 entrées T1–T21 sont structurées ; les rayons T9 et T16 restent explicitement « variables » (null), sans valeur inventée.
+- Extension du test V406 pour contrôler l'exhaustivité des 21 virages, les unités/valeurs positives, le sens de parcours, les extrêmes de largeur et surtout l'absence de profil local gauche/droite.
+- CI V396 push run [53131209254](https://github.com/arnorafter/jeu-f1/actions/runs/53131209254) : success. Le workflow exécute le test V406 complété et les régressions V396/V393/V394/V395/V362/V375.
+- Cette donnée améliore le contrôle de cohérence et le futur repérage des secteurs, mais ne donne pas les abscisses curvilignes de chaque virage sur la polyline V361/V406 ni les bords gauche/droite. Aucune largeur locale générée ; marges de bord restent inconnues ; Imola n'est pas promu production.
+- Aucun changement des règles sportives, du modèle de collision ou des décisions de responsabilité. Avancement global maintenu à 87 %, delta production +0 point.
+- Source : https://www.autodromoimola.it/downloads/Presentazione_MICE_Autodromo_2021_EN.pdf#page=4.
