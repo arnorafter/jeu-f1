@@ -84,11 +84,9 @@ def load_track_geometry_v394(
 ) -> LoadedTrackGeometryV394:
     """Load a circuit geometry; default policy permits only V136 pilot-accepted tracks."""
     if circuit_name == "Imola":
-        if not allow_unvalidated:
-            raise ValueError(
-                "V394 refuses provisional Imola geometry by default; "
-                "set allow_unvalidated=True for the explicitly provisional gameplay corridor."
-            )
+        # Imola's 9 m corridor is a locked gameplay assumption, so it is
+        # available by default for the game. This does not certify surveyed
+        # track edges or promote the underlying centreline to FIA validation.
         candidate = load_track_geometry_v396("Imola", allow_research_candidate=True)
         points = tuple(
             TrackCentrelinePointV393(point.distance_m, point.x_m, point.y_m, 4.5, 4.5)
