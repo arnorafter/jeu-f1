@@ -5,6 +5,7 @@ from V401.test_hockenheim_duel_geometry_v401 import IDS, make_source
 from V394.track_geometry_loader_v394 import load_track_geometry_v394
 from V395.track_aware_overtake_v395 import run_track_aware_overtake_v395
 from V402.swept_world_duel_v402 import audit_swept_world_duel_v402
+from V404.swept_rectangles_v404 import audit_swept_rectangles_v404
 
 
 class V403HockenheimSweptIntegrationTests(unittest.TestCase):
@@ -47,6 +48,22 @@ class V403HockenheimSweptIntegrationTests(unittest.TestCase):
         swept = self.swept(result)
         self.assertEqual(swept.sampled_overlap_count, 1)
         self.assertGreaterEqual(swept.unresolved_interval_count, 1)
+
+    def swept_rectangles(self, result, subdivisions=64):
+        return audit_swept_rectangles_v404(
+            result.geometry_audit,
+            vehicle_length_m_by_car={cid: 4.5 for cid in IDS},
+            vehicle_width_m_by_car={cid: 2.0 for cid in IDS},
+            max_subdivisions=subdivisions,
+        )
+
+    def test_v404_oriented_rectangle_bound_is_applied_to_hockenheim_duel(self):
+        result = self.run_scenario("inside_pass_clearance")
+        swept = self.swept_rectangles(result)
+        self.assertEqual(len(swept.intervals), 4)
+        self.assertEqual(swept.certified_clear_interval_count + swept.unresolved_interval_count, 4)
+        self.assertEqual(swept.sampled_overlap_count, result.geometry_audit.overlap_count)
+        self.assertTrue(all(row.subdivisions == 64 for row in swept.intervals))
 
     def test_unresolved_swept_intervals_are_not_reported_as_collisions(self):
         result = self.run_scenario("inside_pass_clearance")
