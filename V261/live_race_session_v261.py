@@ -23,6 +23,7 @@ from V258.live_grand_prix_interaction_v258 import (
     RaceSignalV258, answer_engineer_question_v258, select_next_flash_v258,
 )
 from V458.live_duel_audit_feed_v458 import normalize_duel_audits_v458
+from V459.live_physical_duel_runtime_v459 import generate_live_physical_duel_audits_v459
 from V373.incident_policy_v373 import (
     CarIncidentContextV373, IncidentKindV373, PenaltyKindV373, PenaltyStateV373,
     RaceFlagV373, apply_penalty_v373, advance_penalty_v373,
@@ -484,10 +485,20 @@ def start_live_race_v261(payload: Mapping[str, Any], gp: str, player_driver: str
         # Consume only timestamped physical audit records for this lap.
         # The live V101 engine does not synthesize spatial telemetry; upstream
         # V451/V448 must provide the actual duel audit result.
-        duel_audits_by_lap = payload.get("duel_audits_by_lap", {}) or {}
-        if not isinstance(duel_audits_by_lap, Mapping):
-            raise ValueError("duel_audits_by_lap must be a mapping")
-        duel_audits = tuple(duel_audits_by_lap.get(lap, ()))
+        physical_inputs_by_lap = payload.get("physical_duel_inputs_by_lap", {}) or {}
+        if not isinstance(physical_inputs_by_lap, Mapping):
+            raise ValueError("physical_duel_inputs_by_lap must be a mapping")
+        if lap in physical_inputs_by_lap:
+            duel_audits = generate_live_physical_duel_audits_v459(
+                session.gp, physical_inputs_by_lap[lap],
+                known_car_ids=tuple(car.car_id for car in race_cars),
+            )
+        else:
+            # Backward-compatible intake for an already completed V451/V448 audit.
+            duel_audits_by_lap = payload.get("duel_audits_by_lap", {}) or {}
+            if not isinstance(duel_audits_by_lap, Mapping):
+                raise ValueError("duel_audits_by_lap must be a mapping")
+            duel_audits = tuple(duel_audits_by_lap.get(lap, ()))
         duel_pairs, wheel_audit_summary = normalize_duel_audits_v458(
             duel_audits, known_car_ids=tuple(car.car_id for car in race_cars)
         )
