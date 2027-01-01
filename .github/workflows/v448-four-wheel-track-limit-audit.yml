@@ -1,0 +1,22 @@
+name: V448 Four Wheel Track Limit Audit
+
+on:
+  push:
+    branches:
+      - feature/v448-four-wheel-track-limit-audit
+  workflow_dispatch:
+
+jobs:
+  four-wheel-track-limit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run V448 four-wheel track-limit tests
+        run: python -m unittest V448.test_four_wheel_track_limits_v448 -v
+      - name: Run V393 geometry regressions
+        run: python -m unittest V393.test_track_frame_duel_geometry_v393 -v
+      - name: Compile wheel and geometry modules
+        run: python -m compileall -q V377 V393 V448
