@@ -37,12 +37,12 @@ class V413ContinuousAcceptanceTests(unittest.TestCase):
         self.assertFalse(outcome.swept_fully_certified_clear)
         self.assertFalse(outcome.accepted)
 
-    def test_fully_certified_probe_can_pass_gate(self):
+    def test_clear_car_to_car_probe_stays_blocked_without_wheel_geometry(self):
         outcome = self.run_probe(404.94)
         self.assertTrue(outcome.sampled_contact_free)
         self.assertTrue(outcome.swept_fully_certified_clear)
         self.assertFalse(outcome.midpoint_overlap_detected)
-        self.assertTrue(outcome.accepted)
+        self.assertFalse(outcome.accepted)
 
 
 if __name__ == "__main__":
