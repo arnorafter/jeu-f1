@@ -75,7 +75,7 @@ class V395Tests(unittest.TestCase):
             required_exit_lead_m=4.0,
             allow_unvalidated_geometry=True,
         )
-        self.assertEqual(result.circuit.quality_status, "provisional_9m_uniform_corridor")
+        self.assertEqual(result.circuit.quality_status, "gameplay_locked_9m_uniform_corridor")
         self.assertEqual(result.geometry_audit.checked_timestamps, len(TIMES))
         self.assertEqual(result.geometry_audit.attacker_id, "C00")
         self.assertEqual(result.geometry_audit.defender_id, "C01")
