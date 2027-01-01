@@ -31,3 +31,12 @@ Le workflow V396 inclut maintenant V429 dans les chemins de déclenchement, unit
 
 ## Conclusion
 V429 identifie un candidat de référence utile, sans le promouvoir. Prochaine étape : obtenir les coordonnées complètes et membres OSM, reprojeter en métrique, comparer forme/direction/stationnement aux traces du jeu, puis vérifier les repères FIA S1/S2/DRS. Les bords de piste restent une recherche séparée. Avancement global maintenu à 87 %.
+
+
+## Addendum V430 — contrôle local de correspondance WGS84 (1 janvier 2027)
+- Le GeoJSON source V361 (84 points) et la géométrie Atlas `imola-gp` partagent un référentiel WGS84 cohérent sur les huit premiers points contrôlés, dans le même ordre de parcours.
+- Écart point-à-point Haversine : 1,03 à 8,91 m ; moyenne 4,62 m. Le premier point V361 est à 1,43 m du marqueur Finish OSM Atlas.
+- Cela valide uniquement un raccord local du premier segment, pas l'intégralité du tour : aucun recalage global, recherche de décalage cyclique ou test de Hausdorff complet n'a encore été fait.
+- Données et tests reproductibles : `V430/imola_initial_segment_coordinate_alignment_v430.json`, `V430/test_imola_initial_segment_coordinate_alignment_v430.py`.
+- Workflow V396 étendu à V430. CI post-correction en attente au moment du relevé.
+- Toujours aucune station T1–T19 ni largeur locale certifiée. Avancement global maintenu à 87 %.
