@@ -46,3 +46,21 @@ Cette donnée globale ne peut pas être utilisée comme largeur constante pour c
 4. Ajouter des tests qui rejettent tout profil incomplet, inversé, décalé ou non aligné.
 
 **Avancement global maintenu à 87 % (delta fonctionnel global +0 point)** : découverte et audit de sources, sans preuve suffisante pour activer les limites de piste.
+
+## Addendum V419 — contradiction sur la largeur d'Imola — 1 janvier 2027
+
+Une vérification complémentaire de la documentation du circuit révèle que la valeur ELMS/FIA « 9 m » ne doit surtout pas être interprétée comme une largeur constante :
+
+- La page officielle de l'Autodromo confirme le tracé voiture et les évolutions du circuit, mais ne publie pas de profil local chiffré exploitable : https://www.autodromoimola.it/en/track/.
+- Visitare Imola (présentation du circuit) indique une largeur comprise entre 10 et 15 m : https://visitareimola.it/eng/enzo-e-dino-ferrari-racetrack/racetrack/?print=print.
+- Le guide presse ELMS/FIA WEC indique « Track width: 9 m » : https://press.fiawec.com/assets/fileuploads/64/2a/642a9e394534c.pdf#page=19. Cette fiche donne une caractéristique globale et ne précise ni méthode de mesure, ni station, ni variation locale.
+
+Les chiffres ne sont donc pas directement conciliables en un profil stationnaire. La valeur de 9 m reste une donnée publiée par le guide ELMS/FIA, mais elle est contredite par une description du circuit donnant une plage de 10 à 15 m. Aucune des deux sources ne fournit les largeurs gauche/droite à chaque abscisse curviligne.
+
+### Décision corrigée pour le jeu
+- Interdit : considérer 9 m comme largeur réelle constante d'Imola, ou l'utiliser pour calculer des marges de bord certifiées.
+- Autorisé pour QA seulement : conserver 9 m comme scénario synthétique uniforme de sensibilité, explicitement étiqueté ASSUMED_TEST_WIDTH_NOT_TRACK_PROFILE. Ce scénario ne certifie pas les limites de piste et ne peut pas faire passer V393 en statut production.
+- Référence descriptive provisoire : noter que des sources publiques rapportent des valeurs différentes (9 m global ELMS/FIA ; plage 10–15 m Visitare Imola). Ne pas interpoler arbitrairement entre ces valeurs.
+- Verrou de production : obtenir un profil géoréférencé local gauche/droite correspondant exactement à la configuration automobile V406, avec stations, sens de parcours, date/version et provenance vérifiables. Sinon, marges de bord = inconnues et statut fail-closed.
+
+Cette correction renforce le refus d'extrapoler une largeur globale en largeur constante. Aucun profil n'est importé et aucun code de collision ou de responsabilité n'est modifié. Avancement global maintenu à 87 %.
