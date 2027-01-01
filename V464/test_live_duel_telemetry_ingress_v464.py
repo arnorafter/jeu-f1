@@ -59,9 +59,15 @@ class V464LiveDuelTelemetryIngressTests(unittest.TestCase):
         self.assertEqual(result["duels_resolved"], 1)
         self.assertEqual(published[0][1][0].outcome, "DEFENDED")
 
-    def test_rejects_snapshot_missing_one_car(self):
+    def test_accepts_sparse_snapshot_of_active_cars(self):
         ingress, _ = self.make_ingress()
-        rows = tuple(RuntimeCarStateV158(car, 1, 100, 100, 80, 0) for car in CAR_IDS[:-1])
+        rows = tuple(RuntimeCarStateV158(car, 1, 100, 100, 80, 0) for car in CAR_IDS[:2])
+        ingress.record_snapshot(RuntimeSnapshotV158(1.0, rows))
+        self.assertEqual(len(ingress.recorder.build_stream().ticks), 2)
+
+    def test_rejects_unknown_car_in_snapshot(self):
+        ingress, _ = self.make_ingress()
+        rows = (RuntimeCarStateV158("UNKNOWN", 1, 100, 100, 80, 0),)
         with self.assertRaises(ValueError):
             ingress.record_snapshot(RuntimeSnapshotV158(1.0, rows))
 
