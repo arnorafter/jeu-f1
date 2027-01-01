@@ -24,6 +24,7 @@ from V258.live_grand_prix_interaction_v258 import (
 )
 from V458.live_duel_audit_feed_v458 import normalize_duel_audits_v458
 from V459.live_physical_duel_runtime_v459 import generate_live_physical_duel_audits_v459
+from V460.simple_race_rules_v460 import summarize_race_rules_v460
 from V373.incident_policy_v373 import (
     CarIncidentContextV373, IncidentKindV373, PenaltyKindV373, PenaltyStateV373,
     RaceFlagV373, apply_penalty_v373, advance_penalty_v373,
@@ -313,6 +314,9 @@ def _build_live_state(session: _Session, lap: int, standings, ledger, pits, conf
             "wheel_rule": "ONE_WHEEL_OUT_TOLERATED_TWO_OR_MORE_VIOLATION",
             "results": [],
             "source": "V451_V448_TIMESTAMPED_PHYSICAL_AUDIT",
+        })),
+        "race_rules": summarize_race_rules_v460(getattr(session, "current_wheel_audit", {
+            "duels_checked": 0, "results": [],
         })),
         "wet_race_enabled": bool(session.weather_report.get("wet_race_enabled")),
         "weather": weather,
