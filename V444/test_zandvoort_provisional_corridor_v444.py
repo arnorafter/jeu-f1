@@ -1,4 +1,4 @@
-"""V444 — Zandvoort provisional-width QA and refined outside-duel regression."""
+"""V444 — Zandvoort locked gameplay-width QA and refined outside-duel regression."""
 import unittest
 
 from V393.track_frame_duel_geometry_v393 import audit_track_frame_duel_v393, _turn_sign_v393
@@ -10,7 +10,7 @@ from V444.zandvoort_provisional_corridor_v444 import (
 
 
 class ZandvoortProvisionalCorridorV444Tests(unittest.TestCase):
-    def test_corridor_is_explicitly_provisional_and_never_production_certified(self):
+    def test_corridor_is_locked_for_gameplay_and_not_fia_certified(self):
         result = load_zandvoort_provisional_corridor_v444()
         self.assertEqual(result.quality_status, QUALITY_STATUS)
         self.assertEqual(result.reference_year, 2015)
