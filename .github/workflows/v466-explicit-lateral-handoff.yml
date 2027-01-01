@@ -4,6 +4,8 @@ on:
     paths:
       - "V466/**"
       - "V464/**"
+      - "V261/**"
+      - "V261/**"
       - "V158/**"
       - ".github/workflows/v466-explicit-lateral-handoff.yml"
   pull_request:
