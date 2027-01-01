@@ -6788,3 +6788,14 @@ Le run GitHub Actions PR [53052125585](https://github.com/arnorafter/jeu-f1/acti
 - Workflow V396 étendu à V442 pour unittest et compileall. Rapport : `SUIVI/EXECUTIONS/V442-V443-PROFILS-JOUABLES-ABU-DHABI-IMOLA-2027-01-01.md`.
 - Les profils sont chargeables par code pour QA/gameplay provisoire ; le branchement dans un menu graphique de sélection de GP n'est pas revendiqué. Corridors 12 m et 9 m non mesurés localement, jamais certifiés comme limites FIA.
 - CI déclenchée après ces ajouts ; attendre le run vert avant de clôturer la validation. Avancement global maintenu à 87 %, aucun changement moteur/règles, aucun merge/déploiement.
+
+
+## Relevé horaire — 1 janvier 2027 — V444 registre de profils jouables
+
+- V444 ajoute un contrat commun de chargement pour les profils gameplay existants Abu Dhabi (V442) et Imola (V440), sans modifier les sources ni les géométries historiques.
+- Le registre ne liste que ces deux profils et refuse un circuit non pris en charge au lieu de fabriquer une géométrie de repli.
+- Quatre tests ajoutés : inventaire, chargement/metadata Abu Dhabi, chargement/metadata Imola et rejet fermé d'un circuit inconnu.
+- Le workflow V396 inclut V444 dans les déclencheurs, unittest et compileall.
+- Branche : `feature/v444-gameplay-circuit-registry`. Run GitHub Actions V396 [53206262882](https://github.com/arnorafter/jeu-f1/actions/runs/53206262882) encore en cours au relevé ; validation non revendiquée.
+- Aucun branchement au menu graphique ni au lancement live V261 dans cette livraison. Avancement global maintenu à 87 % jusqu'à validation CI et raccordement gameplay. Règles, paramètres et historiques inchangés. Aucune dépense ni facturation.
+- Rapport append-only : `SUIVI/EXECUTIONS/V444-REGISTRE-CIRCUITS-JOUABLES-2027-01-01.md`.
