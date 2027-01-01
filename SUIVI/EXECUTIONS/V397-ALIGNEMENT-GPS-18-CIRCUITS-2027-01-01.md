@@ -30,13 +30,17 @@ Méthode : même ICP rigide 2D V182, 8 rotations initiales, 25 itérations, ajus
 
 V178 a validé : Bahreïn (6,422 m), Silverstone (5,434 m), Spa/Belgique (4,927 m), Canada (4,586 m), Japon (3,313 m), Monza (3,834 m), Autriche (4,271 m). Les six tours par circuit ont passé son contrôle GPS/car_data. COTA est accepté séparément par V136 ; le dossier « Austin » de l'archive V178 était en réalité Miami et n'a pas été utilisé comme preuve COTA.
 
-## Les cinq circuits encore bloqués
+## Les cinq circuits restants — nouvelle récupération V398
 
-1. **Abu Dhabi** : le TUMFTM est +4,796 % par rapport à V115 ; l'alternative bacinger GeoJSON échoue à 43,695 m de RMSE. Pas de promotion.
-2. **Zandvoort** : le TUMFTM est +1,434 % par rapport à V115 ; le GeoJSON alternatif échoue à 30,949 m et la météo n'est pas vérifiable dans l'archive qualifying. Pas de promotion.
-3. **Imola** : centreline alternatif existant (84 points), mais V178 donne 88,670 m de RMSE ; aucune largeur gauche/droite. Il faut une géométrie plus dense et des largeurs vérifiées.
-4. **Hockenheim** : géométrie TUMFTM avec largeurs et candidate bacinger 118 points retrouvées (layout GP-Strecke 2002–2019 confirmé dans l'historique), mais aucune télémétrie qualifying exploitable dans les archives 2024 ; la candidate bacinger n'a pas de largeurs.
-5. **Nürburgring** : géométrie TUMFTM avec largeurs et candidate bacinger 131 points retrouvées ; la candidate bacinger a 0,240 % d'écart de longueur mais aucune largeur. Pas de télémétrie qualifying exploitable dans les archives 2024.
+Le premier audit V397 utilisait les centreline GeoJSON grossiers pour Abu Dhabi, Imola et Zandvoort. Le contrôle complémentaire V398 montre qu'il faut distinguer l'échec de ces anciennes géométries de la disponibilité de vraies données GPS.
+
+- **Abu Dhabi** : six tours secs de six pilotes distincts ont été extraits de l'archive locale 2024. Alignement des cinq tours de contrôle sur un tour de référence : RMSE max 5,937 m, couverture min. 98,452 %, direction min. 99,689 %. Le centreline dérivé du tour de référence mesure 5 207,604 m, soit -1,390 % vs V115. Statut candidat conditionnel : nouvelle géométrie cohérente, mais longueur à réconcilier et largeurs absentes.
+- **Imola** : six tours secs de six pilotes distincts. RMSE max 7,081 m, couverture min. 98,294 %, direction 100 %. Longueur du tour de référence 4 850,106 m, soit -0,981 % vs V115. Statut candidat : géométrie dense dérivable de la télémétrie, mais largeurs gauche/droite manquantes.
+- **Zandvoort** : l'archive F1Archive contient bien 714 620 lignes de télémétrie de qualification (35 731 échantillons par pilote). Le flux position local OpenF1 manque, mais la météo locale comporte 79 observations et aucune pluie. Téléchargement des positions F1Archive encore nécessaire.
+- **Hockenheim** : la qualification allemande 2019 contient 701 440 lignes de télémétrie sur F1Archive (35 072 échantillons par pilote). Le centreline TUMFTM V361 a 914 points avec largeurs droite/gauche. Téléchargement et alignement de la télémétrie à faire.
+- **Nürburgring** : la qualification Eifel 2020 contient 745 660 lignes de télémétrie sur F1Archive (37 283 échantillons par pilote). Le centreline TUMFTM V361 a 1 029 points avec largeurs droite/gauche. Téléchargement et alignement de la télémétrie à faire.
+
+Ces résultats ne promeuvent aucun de ces circuits en production. Les trois sources de positions F1Archive doivent encore être téléchargées et contrôlées ; les profils de largeur d'Abu Dhabi, Imola et Zandvoort restent absents.
 
 ## Provenance et reproductibilité
 
