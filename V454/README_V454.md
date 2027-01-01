@@ -24,3 +24,21 @@ mouvement temporel et les dimensions des voitures seront fournis.
 
 ## Tests
 `python -m unittest V454.test_track_geometry_source_adapter_v454`
+
+## Validation d'intégration V454 → V451
+
+Un test supplémentaire charge la géométrie Monza approuvée depuis V393 et la
+transmet réellement à l'adaptateur V451 d'audit quatre roues. Le mouvement,
+les dimensions et les cibles latérales de ce test sont des fixtures synthétiques
+de test ; ils ne sont pas présentés comme une calibration de la monoplace live.
+
+Cette validation prouve le raccordement logiciel géométrie → audit V451, pas
+l'activation de l'arbitrage dans V261/V101.
+
+## Blocage physique restant
+
+V228 et V224 confirment que les 18 voitures n'ont pas de valeurs physiques
+approuvées pour l'accélération, le freinage et la vitesse maximale. Les
+caractéristiques statiques V120 ne sont pas converties en ces grandeurs.
+Les dimensions voiture (longueur, largeur, empattement et voie) doivent aussi
+être sourcées et validées avant l'audit réel. Aucune valeur de test n'est promue.
