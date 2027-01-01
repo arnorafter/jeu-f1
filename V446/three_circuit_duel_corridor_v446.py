@@ -1,8 +1,8 @@
 """V446 — unified three-circuit duel corridor integration.
 
-Loads the existing circuit-specific geometry without changing its evidence
-quality. Provisional widths remain usable for controlled gameplay/QA only;
-production certification is fail-closed until station-local surveyed edges exist.
+The uniform widths are locked gameplay assumptions. They are definitive game
+parameters, not surveyed track-edge facts. Production certification remains
+fail-closed until station-local surveyed edges are supplied.
 """
 from __future__ import annotations
 
