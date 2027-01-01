@@ -307,9 +307,17 @@ def _build_live_state(session: _Session, lap: int, standings, ledger, pits, conf
 
 
 def start_live_race_v261(payload: Mapping[str, Any], gp: str, player_driver: str,
-                         tick_seconds: float = 4.0) -> dict[str, Any]:
-    """Start one real GP from a complete, explicitly supplied season draft."""
+                         tick_seconds: float = 4.0, *, duel_motion_source=None) -> dict[str, Any]:
+    """Start one real GP; optional duel_motion_source supplies explicit synchronized motion per lap.
+
+    Provider signature: (session_id, gp, lap, previous_standings, previous_ledger,
+    previous_pits, race_cars). Return None or a mapping with motion_run (V161),
+    targets_by_car, max_lateral_speed_mps_by_car, attacker_id, defender_id,
+    and optionally lap. No geometry is inferred from standings or lap-time gaps.
+    """
     global _ACTIVE_SESSION
+    if duel_motion_source is not None and not callable(duel_motion_source):
+        raise TypeError("duel_motion_source must be a callable explicit telemetry provider")
     if not isinstance(payload, Mapping):
         raise ValueError("A complete new-game payload is required")
     if not isinstance(gp, str) or not gp.strip():
@@ -385,6 +393,12 @@ def start_live_race_v261(payload: Mapping[str, Any], gp: str, player_driver: str
         session = _Session(sid, gp, player_driver, player_car.car_id,
                            plan.config.race_laps, float(tick_seconds), weather_report)
         session.driver_chronometry = chrono_report
+        session.duel_motion_source_status = {
+            "configured": duel_motion_source is not None,
+            "active": False,
+            "source": "CALLER_SUPPLIED_SYNCHRONIZED_V161_PROVIDER" if duel_motion_source is not None else "NO_MOTION_PROVIDER",
+            "last_error": None,
+        }
         session.race_cars = tuple(race_cars)
         session.penalty_states = {car.car_id: PenaltyStateV373() for car in race_cars}
         session.race_time_adjustments = {car.car_id: 0.0 for car in race_cars}
@@ -762,7 +776,56 @@ def start_live_race_v261(payload: Mapping[str, Any], gp: str, player_driver: str
             session.snapshot["current_lap"] = lap
             session.snapshot["waiting_for_player"] = True
             session.snapshot["pending_commands"] = list(session.commands.get(lap, {}).keys())
+            session.snapshot["duel_motion_source"] = dict(getattr(
+                session, "duel_motion_source_status", {"configured": False, "active": False}
+            ))
             session.wake.clear()
+
+        # Explicit provider integration point in the live V101 lap cycle.
+        # It supplies synchronized motion; standings are never converted to geometry.
+        if duel_motion_source is not None:
+            try:
+                supplied = duel_motion_source(
+                    session.session_id, session.gp, lap,
+                    tuple(previous_standings), tuple(previous_ledger),
+                    tuple(previous_pits), tuple(race_cars),
+                )
+                if supplied is not None:
+                    if not isinstance(supplied, Mapping):
+                        raise TypeError("Motion provider must return a mapping or None")
+                    required = {
+                        "motion_run", "targets_by_car", "max_lateral_speed_mps_by_car",
+                        "attacker_id", "defender_id",
+                    }
+                    missing = required - set(supplied)
+                    if missing:
+                        raise ValueError("Motion provider missing fields: " + ", ".join(sorted(missing)))
+                    result = publish_motion_run_duel_v261(
+                        session.session_id, supplied["motion_run"],
+                        supplied["targets_by_car"],
+                        supplied["max_lateral_speed_mps_by_car"],
+                        supplied["attacker_id"], supplied["defender_id"],
+                        lap=int(supplied.get("lap", lap)),
+                    )
+                    with session.lock:
+                        session.duel_motion_source_status = {
+                            "configured": True, "active": True,
+                            "source": "CALLER_SUPPLIED_SYNCHRONIZED_V161_PROVIDER",
+                            "last_error": None, "last_publication": result,
+                        }
+                        session.snapshot["duel_motion_source"] = dict(session.duel_motion_source_status)
+                else:
+                    with session.lock:
+                        session.duel_motion_source_status["active"] = False
+                        session.duel_motion_source_status["last_error"] = None
+                        session.snapshot["duel_motion_source"] = dict(session.duel_motion_source_status)
+            except Exception as motion_error:
+                # Missing or invalid motion must not corrupt the sporting simulation.
+                with session.lock:
+                    session.duel_motion_source_status["active"] = False
+                    session.duel_motion_source_status["last_error"] = str(motion_error)
+                    session.snapshot["duel_motion_source"] = dict(session.duel_motion_source_status)
+
         session.wake.wait(timeout=session.tick_seconds)
         with session.lock:
             directives = session.commands.pop(lap, {})
