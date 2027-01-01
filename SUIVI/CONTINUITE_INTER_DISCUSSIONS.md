@@ -2729,3 +2729,5 @@ Le run PR [53052125585](https://github.com/arnorafter/jeu-f1/actions/runs/530521
 - Portée limitée au premier segment ; aucun recalage global, aucune correspondance de tout le tour, aucun virage T1–T19 localisé, aucune largeur gauche/droite. Pas de certification latérale ni duel.
 - Ajout de `V430/imola_initial_segment_coordinate_alignment_v430.json` et test dédié ; workflow V396 inclut V430. Rapport V429 corrigé sur les IDs OSM : relation 9291096 v6 et pit lane 196368195, aucun faux ID de way de course conservé.
 - CI post-V430 encore en attente. Avancement global 87 %.
+
+- Validation CI : [V396 run 53137678022](https://github.com/arnorafter/jeu-f1/actions/runs/53137678022) — success ; V430 tests, all geometry regressions and compileall through V430 passed.
