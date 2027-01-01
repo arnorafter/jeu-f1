@@ -2756,3 +2756,9 @@ Le run PR [53052125585](https://github.com/arnorafter/jeu-f1/actions/runs/530521
 - Comparaison intégrale WGS84 Track Atlas GP (325 points, commit `2d396b7b67c3195f4bf2c663615e3b134e0d651a`) ↔ V361 (84 points, commit `fec8e4b0ea38e180342e675081fdc8e0d8f29ee6`), sans recalage : moyennes 1,893 m / 1,913 m ; RMS 2,289 m / 2,271 m ; maxima 5,287 m / 5,014 m ; 407/407 sommets sous 10 m.
 - Longueurs mesurées 4 904,629 m / 4 898,212 m, delta 6,417 m. Les 19 marqueurs Track Atlas restent candidats (8 nommés, 7/19 OSM name-match, 12/19 lap-fraction), pas des stations FIA validées.
 - Snapshots, JSON métriques, unittest et rapport `SUIVI/EXECUTIONS/V434-ALIGNEMENT-COMPLET-IMOLA-2027-01-01.md` ; workflow V396 étendu à V434. Aucun profil de largeur, aucun duel certifié. Avancement 87 %.
+
+
+### V435 — Imola mapped barriers/runoff inventory
+- Track Atlas surroundings (OSM snapshot 2026-10-05) contient 1 886 features ; extraction des 150 barriers et 14 runoff sand polygons, 164 objets géométriques avec OSM IDs. Distances centreline : 10/150 barriers <10m, 78/150 <20m ; 12/14 runoffs <10m, 14/14 <20m ; minima 6,840m et 6,718m.
+- Les murs/clôtures et polygones sable ne sont pas les bords de chaussée ; couche explicitement incomplète, pas de kerbs trouvés. Interdiction de dériver une demi-largeur, une marge ou une latéralité depuis ces objets. Pas de duel certifié.
+- Artefacts V435 JSON/test, workflow V396 étendu. Avancement 87 %, moteur/règles inchangés.
