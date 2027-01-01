@@ -34,24 +34,37 @@ def curvature_rows(track):
     return rows
 
 
-def make_probe_run(track, station_m, turn_sign, pass_side):
-    """Build a reproducible 18-car synthetic probe; pass_side is inside/outside."""
+def make_probe_run(track, station_m, turn_sign, pass_side, sample_step_s=2.0):
+    """Build a reproducible 18-car probe, optionally subdividing the same keyframes."""
+    if sample_step_s <= 0 or abs(8.0 / sample_step_s - round(8.0 / sample_step_s)) > 1e-9:
+        raise ValueError("sample_step_s must divide the eight-second probe duration")
     side = -turn_sign if pass_side == "inside" else turn_sign
+    key_times = TIMES
     attacker_offsets = (0.0, side * 3.4, side * 3.4, side * 3.4, 0.0)
     attacker_distances = tuple(station_m + d for d in (-8.0, 6.0, 20.0, 36.0, 50.0))
     defender_distances = tuple(station_m + d for d in (0.0, 10.0, 20.0, 30.0, 40.0))
+    times = tuple(round(i * sample_step_s, 9) for i in range(round(8.0 / sample_step_s) + 1))
+
+    def interpolate(values, timestamp):
+        segment = min(int(timestamp // 2.0), len(key_times) - 2)
+        ratio = (timestamp - key_times[segment]) / 2.0
+        return values[segment] + ratio * (values[segment + 1] - values[segment])
+
     samples = {}
     for index, cid in enumerate(IDS):
         if cid == "C00":
-            distances, offsets = attacker_distances, attacker_offsets
+            distances = tuple(interpolate(attacker_distances, t) for t in times)
+            offsets = tuple(interpolate(attacker_offsets, t) for t in times)
         elif cid == "C01":
-            distances, offsets = defender_distances, (0.0,) * len(TIMES)
+            distances = tuple(interpolate(defender_distances, t) for t in times)
+            offsets = (0.0,) * len(times)
         else:
-            start = (station_m + 1200.0 + index * 180.0) % track.circuit_length_m
-            distances, offsets = tuple(start + i * 5.0 for i in range(len(TIMES))), (0.0,) * len(TIMES)
+            start = station_m + 1200.0 + index * 180.0
+            distances = tuple(start + t * 5.0 for t in times)
+            offsets = (0.0,) * len(times)
         samples[cid] = tuple(
             LateralMotionSampleV377(t, d % track.circuit_length_m, 180.0, off)
-            for t, d, off in zip(TIMES, distances, offsets)
+            for t, d, off in zip(times, distances, offsets)
         )
     return LateralMotionRunV377(track.circuit_length_m, samples)
 
@@ -65,6 +78,46 @@ class V415ThreeCircuitDuelTests(unittest.TestCase):
                 self.assertTrue(all(p.width_left_m is None and p.width_right_m is None
                                     for p in track.points))
                 self.assertGreater(track.circuit_length_m, 4000.0)
+
+    def test_zandvoort_outside_refines_same_motion_without_relaxing_gate(self):
+        track = load_v406_duel_candidate_v415("Zandvoort")
+        candidates = []
+        for station, signed in curvature_rows(track):
+            signs = tuple(_turn_sign_v393(track, station + offset)
+                          for offset in (6.0, 10.0, 20.0, 30.0, 36.0))
+            if signs[0] != 0 and all(value == signs[0] for value in signs):
+                candidates.append((station, signs[0]))
+        self.assertTrue(candidates, "Zandvoort requires a stable same-direction turn window")
+        station, turn_sign = max(candidates, key=lambda row: abs(row[1]))
+        coarse = make_probe_run(track, station, turn_sign, "outside", sample_step_s=2.0)
+        refined = make_probe_run(track, station, turn_sign, "outside", sample_step_s=0.5)
+        dimensions_l = {cid: 4.5 for cid in IDS}
+        dimensions_w = {cid: 2.0 for cid in IDS}
+        coarse_audit = audit_track_frame_duel_v393(
+            coarse, track, attacker_id="C00", defender_id="C01",
+            vehicle_length_m_by_car=dimensions_l, vehicle_width_m_by_car=dimensions_w)
+        refined_audit = audit_track_frame_duel_v393(
+            refined, track, attacker_id="C00", defender_id="C01",
+            vehicle_length_m_by_car=dimensions_l, vehicle_width_m_by_car=dimensions_w)
+        coarse_gate = audit_continuous_duel_acceptance_v413(
+            coarse_audit, vehicle_length_m_by_car=dimensions_l,
+            vehicle_width_m_by_car=dimensions_w, sampled_candidate_accepted=True,
+            max_subdivisions=4096)
+        refined_gate = audit_continuous_duel_acceptance_v413(
+            refined_audit, vehicle_length_m_by_car=dimensions_l,
+            vehicle_width_m_by_car=dimensions_w, sampled_candidate_accepted=True,
+            max_subdivisions=4096)
+        self.assertFalse(coarse_gate.accepted, "coarse Zandvoort outside probe must remain blocked")
+        self.assertEqual(coarse_gate.swept_audit.unresolved_interval_count, 1)
+        self.assertTrue(refined_gate.sampled_contact_free)
+        self.assertTrue(refined_gate.swept_fully_certified_clear,
+                        "same piecewise-linear motion should certify after temporal subdivision")
+        self.assertTrue(refined_gate.accepted, "V413 remains mandatory; only evidence resolution changed")
+        self.assertEqual(refined_gate.swept_audit.unresolved_interval_count, 0)
+        self.assertTrue(all(frame.attacker_track_edge_margin_m is None
+                            and frame.defender_track_edge_margin_m is None
+                            for frame in refined_audit.frames),
+                        "temporal refinement must not invent track-edge widths")
 
     def test_inside_and_outside_duels_use_the_same_v393_v404_v413_calculation(self):
         results = []
@@ -124,9 +177,8 @@ class V415ThreeCircuitDuelTests(unittest.TestCase):
         self.assertEqual(len(results), 6)
         self.assertTrue(all(row[-1] == (row[-2] == 0) for row in results),
                         "V413 acceptance must match the continuous swept-clearance result")
-        # Freeze the observed QA matrix: five clear probes and the known
-        # Zandvoort outside probe unresolved. This prevents accidental gate
-        # relaxation or silent drift in the representative scenarios.
+        # Freeze the original coarse QA matrix; the dedicated refinement test
+        # separately proves whether denser samples resolve Zandvoort outside.
         accepted = {(row[0], row[2]) for row in results if row[-1]}
         rejected = {(row[0], row[2], row[-2]) for row in results if not row[-1]}
         self.assertEqual(accepted, {
