@@ -107,6 +107,23 @@ class V401HockenheimTests(unittest.TestCase):
                             for f in side_by_side))
         self.assertTrue(all(f.attacker_within_track and f.defender_within_track
                             for f in result.geometry_audit.frames))
+        self.assertTrue(result.track_limits_clear)
+        self.assertEqual(
+            result.candidate_accepted,
+            result.scenario_run.accepted
+            and result.geometry_audit.overlap_count == 0
+            and result.swept_geometry_audit.unresolved_interval_count == 0
+            and result.track_limits_clear is not False,
+        )
+        print({
+            "V401_HOCKENHEIM_OUTSIDE_CONTINUOUS_GATE": {
+                "sampled_overlaps": result.geometry_audit.overlap_count,
+                "swept_clear": result.swept_geometry_audit.certified_clear_interval_count,
+                "swept_unresolved": result.swept_geometry_audit.unresolved_interval_count,
+                "track_limits_clear": result.track_limits_clear,
+                "candidate_accepted": result.candidate_accepted,
+            }
+        })
 
     def test_narrow_inside_pass_is_rejected_by_sampled_geometry(self):
         result = self.run_scenario("inside_pass")
