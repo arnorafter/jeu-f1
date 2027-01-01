@@ -15,3 +15,10 @@ La preuve V404 reste conditionnée à des centres interpolés linéairement et d
 Résultat à confirmer par GitHub Actions après publication du commit.
 
 Aucun merge, déploiement, paiement ou activation de facturation.
+
+
+### Confirmation CI V413 — 1 janvier 2027
+
+- GitHub Actions push run [53116014552](https://github.com/arnorafter/jeu-f1/actions/runs/53116014552) : `success`.
+- Job `continuous-duel-gate` : tests d'intégration V413 réussis et compilation `V393 V394 V395 V401 V404 V413` réussie.
+- Cette confirmation porte sur le commit code/workflow `32963aa3e577cf1172184624e8b4971954ff72bf`. Les deux commits de suivi append-only suivants ne modifient pas le code testé.
