@@ -99,6 +99,7 @@ class V405NurburgringTests(unittest.TestCase):
                 "station_m": round(station, 2),
                 "sampled_overlaps": result.geometry_audit.overlap_count,
                 "candidate_accepted_after_swept_gate": result.candidate_accepted,
+                "track_limits_clear": result.track_limits_clear,
                 "all_sampled_poses_within_track": all(
                     f.attacker_within_track and f.defender_within_track
                     for f in result.geometry_audit.frames),
@@ -123,6 +124,7 @@ class V405NurburgringTests(unittest.TestCase):
         self.assertFalse(results[0]["candidate_accepted_after_swept_gate"])
         # The second probe has positive clearance in all four intervals.
         self.assertTrue(results[1]["candidate_accepted_after_swept_gate"])
+        self.assertTrue(all(row["track_limits_clear"] is True for row in results))
 
 
 if __name__ == "__main__":
