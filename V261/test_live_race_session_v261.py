@@ -841,6 +841,38 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
                     start_live_race_v261(payload, "Abu Dhabi", driver, tick_seconds=0.1)
                 self.assertEqual(set(live_session._SESSIONS), sessions_before)
 
+    def test_geometric_duel_publication_is_bound_to_the_live_session(self):
+        sid = "V462-SESSION-TEST"
+        session = live_session._Session(
+            sid, "Monza", "Driver 1", "CAR-01", 60, 0.1, {}
+        )
+        session.status = "running"
+        session.race_cars = tuple(SimpleNamespace(car_id=f"CAR-{i:02d}") for i in range(1, 19))
+        live_session._SESSIONS[sid] = session
+        result = SimpleNamespace(
+            outcome="PASS_COMPLETED", attacker_car_id="CAR-02",
+            defender_car_id="CAR-01", lap=4, window_id="MONZA-T1",
+            exit_order_gap_s=0.42, entry_gap_s=-0.18,
+            evidence={"entry_crossing": True, "exit_crossing": True},
+        )
+        try:
+            published = live_session.publish_geometric_duel_results_v261(sid, (result,))
+            self.assertEqual(published["accepted"], 1)
+            self.assertEqual(
+                session.pending_flash_events[0]["kind"], "OVERTAKE_CONFIRMED"
+            )
+            duplicate = live_session.publish_geometric_duel_results_v261(sid, (result,))
+            self.assertEqual(duplicate["accepted"], 0)
+
+            invalid = SimpleNamespace(**{
+                **vars(result), "attacker_car_id": "CAR-19",
+                "window_id": "MONZA-T2",
+            })
+            with self.assertRaisesRegex(ValueError, "outside this 18-car session"):
+                live_session.publish_geometric_duel_results_v261(sid, (invalid,))
+        finally:
+            live_session._SESSIONS.pop(sid, None)
+
     def test_rejects_unknown_session_and_invalid_command(self):
         with self.assertRaises(KeyError):
             get_live_race_v261("missing")
