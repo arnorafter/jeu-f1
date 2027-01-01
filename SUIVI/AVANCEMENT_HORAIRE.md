@@ -6423,3 +6423,14 @@ La prochaine priorité fonctionnelle retenue est la chaîne incidents / Safety C
 ### Confirmation CI PR V386.1 — 31 décembre 2026
 
 Le run GitHub Actions PR [53052125585](https://github.com/arnorafter/jeu-f1/actions/runs/53052125585) est confirmé `success`. Il a validé le code V386 du commit `a1df6f64b981341e08428dca0bd91394239f719d`, les tests V385 et la compilation. Les commits de suivi ajoutés après sont documentaires. PR #235 reste en brouillon, non fusionnée. Cumul global 87 %, delta +0 pt.
+
+
+## Relevé append-only — V387 — 1 janvier 2027
+
+- Ajout d'un audit SAT de rectangles orientés dans le plan Frenet, limité à la paire attaquant/défenseur explicitement désignée.
+- Orientation issue des positions synchronisées par différences finies ; dimensions explicites, aucune valeur physique inventée.
+- Tests V387 : parallèles côte à côte, centres confondus, sélection de paire et dimensions manquantes.
+- CI run 53059409686 sur le commit code/test/doc/CI 0b009a207eae4cb4f522107e5eb511198b7490c0 : success ; tests V387, régression V385 et compilation V377–V387 réussis.
+- PR #236 ouverte en brouillon vers V386, non fusionnée. Rapport : SUIVI/EXECUTIONS/V387-2027-01-01.md.
+- Limite : audit Frenet plan, pas de courbure géoréférencée, télémétrie de lacet ni limites de piste ; aucun solveur de contact complet. La validation physique en virage reste à poursuivre.
+- Aucun changement des règles sportives, coefficients, dimensions de référence ou résultats antérieurs. Aucun déploiement, paiement ou activation de facturation.
