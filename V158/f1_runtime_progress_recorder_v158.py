@@ -8,7 +8,10 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from math import isfinite
 
-from f1_race_progress_stream_v157 import CarProgressTickV157, ProgressStreamV157
+try:
+    from V157.f1_race_progress_stream_v157 import CarProgressTickV157, ProgressStreamV157
+except ModuleNotFoundError:
+    from f1_race_progress_stream_v157 import CarProgressTickV157, ProgressStreamV157
 
 
 @dataclass(frozen=True)
