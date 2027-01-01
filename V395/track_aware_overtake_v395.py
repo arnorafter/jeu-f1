@@ -1,8 +1,10 @@
 """V395 — connect authored two-car overtake scenarios to real track geometry.
 
 This wrapper composes V385 scenario execution, V394's fail-closed circuit
-geometry loader, and V393's world-plane oriented-rectangle duel audit. It does
-not add sporting responsibility, track-limit or penalty decisions.
+geometry loader, V393's world-plane oriented-rectangle duel audit, and V404's
+continuous swept-rectangle clearance proof. Track-edge checks are sampled only;
+they are not a continuous boundary-clearance proof. No sporting responsibility
+or penalty decisions are made.
 """
 from __future__ import annotations
 
@@ -30,8 +32,13 @@ class TrackAwareOvertakeRunV395:
     scenario_run: OvertakeScenarioRunV385
     geometry_audit: DuelGeometryAuditV393
     swept_geometry_audit: SweptRectAuditV404
-    track_limits_clear: bool | None
+    track_limits_sampled_clear: bool | None
     contact_free: bool
+
+    @property
+    def track_limits_clear(self) -> bool | None:
+        """Backward-compatible alias; this result checks sampled poses only."""
+        return self.track_limits_sampled_clear
     candidate_accepted: bool
     provenance: str = "V395_V385_V394_V393_TRACK_AWARE_OVERTAKE_PIPELINE"
 
@@ -94,19 +101,19 @@ def run_track_aware_overtake_v395(
         for frame in geometry.frames
         for value in (frame.attacker_within_track, frame.defender_within_track)
     )
-    # None means the source geometry has no verified widths. Do not invent
-    # a boundary result; supplied boundaries, when present, must be respected.
-    track_limits_clear = (
+    # This is deliberately named as a sampled check: it does not certify
+    # the continuous path between timestamps. None means no verified widths.
+    track_limits_sampled_clear = (
         None if any(value is None for value in edge_checks)
         else all(value is True for value in edge_checks)
     )
     contact_free = (
         geometry.overlap_count == 0
         and swept_geometry.unresolved_interval_count == 0
-        and track_limits_clear is not False
+        and track_limits_sampled_clear is not False
     )
     return TrackAwareOvertakeRunV395(
-        circuit, scenario, geometry, swept_geometry, track_limits_clear,
+        circuit, scenario, geometry, swept_geometry, track_limits_sampled_clear,
         contact_free, scenario.accepted and contact_free,
     )
 
