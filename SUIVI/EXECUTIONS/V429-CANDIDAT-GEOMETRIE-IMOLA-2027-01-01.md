@@ -40,3 +40,8 @@ V429 identifie un candidat de référence utile, sans le promouvoir. Prochaine �
 - Données et tests reproductibles : `V430/imola_initial_segment_coordinate_alignment_v430.json`, `V430/test_imola_initial_segment_coordinate_alignment_v430.py`.
 - Workflow V396 étendu à V430. CI post-correction en attente au moment du relevé.
 - Toujours aucune station T1–T19 ni largeur locale certifiée. Avancement global maintenu à 87 %.
+
+
+## Validation CI V430
+- [V396 Full Calendar Track Geometry — run 53137678022](https://github.com/arnorafter/jeu-f1/actions/runs/53137678022) — success.
+- Le run est rattaché au commit de tête contenant V430. Unittest V406/V422/V424/V429/V430/V396/V393/V394/V395, régressions V362/V375 et compileall jusqu'à V430 sont réussis.
