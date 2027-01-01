@@ -1,0 +1,28 @@
+name: V387 Oriented Duel Envelopes
+
+on:
+  push:
+    paths:
+      - "V387/**"
+      - "V377/**"
+      - ".github/workflows/v387-oriented-duel-envelopes.yml"
+  pull_request:
+    paths:
+      - "V387/**"
+      - "V377/**"
+      - ".github/workflows/v387-oriented-duel-envelopes.yml"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: V387 oriented duel geometry tests
+        run: python -m unittest V387.test_oriented_duel_envelopes_v387 -v
+      - name: Previous geometry regression
+        run: python -m unittest V385.test_overtake_scenario_runner_v385 -v
+      - name: Compile geometry chain
+        run: python -m compileall -q V377 V378 V379 V380 V381 V382 V383 V384 V385 V386 V387
