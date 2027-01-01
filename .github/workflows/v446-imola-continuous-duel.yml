@@ -1,0 +1,44 @@
+name: V446 Imola Continuous Track-Aware Duel
+on:
+  push:
+    branches: [feature/v446-imola-continuous-duel]
+    paths:
+      - "V446/**"
+      - "V445/**"
+      - "V413/**"
+      - "V404/**"
+      - "V395/**"
+      - "V393/**"
+      - "V394/**"
+      - "V396/**"
+      - "V377/**"
+      - ".github/workflows/v446-imola-continuous-duel.yml"
+  pull_request:
+    paths:
+      - "V446/**"
+      - "V445/**"
+      - "V413/**"
+      - "V404/**"
+      - "V395/**"
+      - "V393/**"
+      - "V394/**"
+      - "V396/**"
+      - "V377/**"
+      - ".github/workflows/v446-imola-continuous-duel.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  imola-continuous-duel:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run V446 Imola integration tests
+        run: python -m unittest V446.test_imola_continuous_duel_v446 -v
+      - name: Re-run V445 and continuous-geometry regressions
+        run: python -m unittest V445.test_continuous_track_aware_duel_v445 V413.test_continuous_duel_acceptance_v413 V404.test_swept_rectangles_v404 -v
+      - name: Compile affected modules
+        run: python -m compileall -q V377 V393 V394 V395 V396 V404 V413 V445 V446
