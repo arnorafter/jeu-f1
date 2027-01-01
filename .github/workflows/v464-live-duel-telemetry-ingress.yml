@@ -32,6 +32,8 @@ jobs:
               for name in required:
                   (Path("runtime") / name).write_bytes(source.read(members[name]))
           PY
+      - name: Install pytest
+        run: python -m pip install pytest
       - name: Run V464 ingress tests
         env:
           PYTHONPATH: runtime:V92:V155:V157:V158:V258:V462:V464
