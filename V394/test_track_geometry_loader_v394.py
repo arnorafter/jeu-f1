@@ -96,6 +96,7 @@ class V394Tests(unittest.TestCase):
         statuses = {row["circuit_name"]: row["quality_status"] for row in rows}
         self.assertEqual(statuses["États-Unis"], "accepted_for_pilot")
         self.assertEqual(statuses["Monza"], "accepted_for_pilot")
+        self.assertEqual(statuses["Hockenheim"], "candidate_duel_geometry_passed_pending_runtime_validation")
         self.assertEqual(statuses["Abu Dhabi"], "rejected_geometry_mismatch")
         self.assertEqual(statuses["Imola"], "missing")
 
