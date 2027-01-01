@@ -32,6 +32,21 @@ class ImolaGameplayCircuitV440:
     playable: bool = True
     quality_status: str = "gameplay_locked_9m_uniform_corridor"
 
+    @property
+    def gameplay_corridor_locked(self) -> bool:
+        return self.quality_status.startswith("gameplay_locked_")
+
+    @property
+    def gameplay_usable(self) -> bool:
+        return bool(self.track_geometry.geometry.points) and all(
+            p.width_left_m is not None and p.width_right_m is not None
+            for p in self.track_geometry.geometry.points
+        )
+
+    @property
+    def production_track_limits_certified(self) -> bool:
+        return False
+
 
 def load_imola_gameplay_circuit_v440() -> ImolaGameplayCircuitV440:
     """Return Imola's selectable game profile with its quality caveat explicit."""
