@@ -246,6 +246,16 @@ class V405NurburgringTests(unittest.TestCase):
                 "swept_unresolved_intervals": result.swept_geometry_audit.unresolved_interval_count,
                 "track_limits_sampled_clear": result.track_limits_sampled_clear,
                 "candidate_accepted": result.candidate_accepted,
+                "interval_diagnostics": [{
+                    "index": row.interval_index,
+                    "start_time_s": row.start_time_s,
+                    "end_time_s": row.end_time_s,
+                    "minimum_midpoint_sat_gap_m": round(row.minimum_midpoint_sat_gap_m, 6),
+                    "motion_bound_m": round(row.motion_bound_m, 6),
+                    "certified_clear": row.certified_clear,
+                    "midpoint_overlap_detected": row.midpoint_overlap_detected,
+                    "subdivisions": row.subdivisions,
+                } for row in result.swept_geometry_audit.intervals],
             })
             self.assertEqual(result.scenario_run.audit.envelope.overlaps, ())
             self.assertEqual(
