@@ -24,7 +24,8 @@ class V464LiveDuelTelemetryIngressTests(unittest.TestCase):
         return ingress, published
 
     def add_snapshots(self, ingress, overtake):
-        for timestamp in (8.0, 8.25, 8.5, 8.75, 9.0, 9.25, 9.5, 9.75, 10.0):
+        for step in range(32):
+            timestamp = 8.0 + 0.25 * step
             rows = []
             for car in CAR_IDS:
                 if car == "CAR-01":
