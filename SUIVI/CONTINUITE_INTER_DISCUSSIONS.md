@@ -2577,3 +2577,13 @@ Le run PR [53052125585](https://github.com/arnorafter/jeu-f1/actions/runs/530521
 - Rapport : `SUIVI/EXECUTIONS/V402-V403-BALAYAGE-TEMPOREL-HOCKENHEIM-2027-01-01.md`.
 - Limites : V402 suppose mouvement relatif linéaire entre poses ; cercles circonscrits très conservateurs ; pas de solveur exact de rectangles en rotation, pas de courbure/accélération bornée entre poses, pas de raccordement au moteur actif. Hockenheim reste candidat recherche et refusé par défaut dans V394. Ne pas déclarer la latéralité globalement résolue.
 - Suite : raffinement des intervalles unresolved avec sous-échantillons issus du mouvement intégré / solver continu, puis validation sur plusieurs secteurs Hockenheim. Aucun travail incidents/pénalités/Safety Car.
+
+
+### V413 — 1 janvier 2027 — garde d'acceptation continue des duels
+
+- V413 ajoute un gate fail-closed entre le résultat échantillonné V395 et le balayage conservatif V404. Un candidat n'est accepté que si chaque intervalle est certifié libre ; un intervalle unresolved bloque l'acceptation.
+- Le test d'intégration Nürburgring à 899,44 m confirme un cas important : 0 chevauchement aux poses échantillonnées, mais chevauchement au point milieu dans le modèle interpolé. V413 le rejette explicitement.
+- Le probe à 404,94 m conserve 4/4 intervalles certifiés libres et passe le gate V413.
+- Tests automatisés V413 et compilation V393/V394/V395/V401/V404/V413 déclenchés par workflow dédié ; résultat CI à confirmer après publication.
+- Les scénarios sont synthétiques. Le modèle V404 reste limité à centres linéaires et cap interpolé par arc court ; aucune affirmation de validation sur trajectoire de course réelle.
+- Aucun paramètre sportif, dimension, géométrie, résultat antérieur, responsabilité, incident, pénalité ou Safety Car modifié. PR #243 reste en brouillon ; aucun merge/deploy/paiement.
