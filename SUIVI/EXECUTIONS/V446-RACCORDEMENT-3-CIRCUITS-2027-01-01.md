@@ -31,3 +31,14 @@ Chaque probe passe par V393 (repère piste, chevauchement, côté intérieur/ext
 - Le test V446 a été corrigé pour n'exiger une attribution intérieur/extérieur que lorsque V393 fournit explicitement un sens de virage résolu correspondant à la fenêtre sélectionnée. Les phases ambiguës ne sont pas forcées dans une catégorie.
 - Correctifs : commits `37c7a05a`, `d69264bf`, `7a5fb385`, `acc8bc11`.
 - **Statut CI après le dernier correctif : non confirmé**. Les deux runs précédents restent enregistrés comme échecs ; aucun succès final n'est revendiqué tant qu'un run sur le code corrigé n'a pas terminé.
+
+
+## Validation finale confirmée
+
+- GitHub Actions V446 [run 53170463149](https://github.com/arnorafter/jeu-f1/actions/runs/53170463149), run n°7 : **success**.
+- Test d'intégration V446 (six probes intérieur/extérieur × trois circuits) : success.
+- Régressions V415 : success.
+- Profils gameplay V440/V442 : success.
+- Compilation du pipeline V377/V393/V394/V404/V413/V415/V440/V442/V446 : success.
+- Le job `three-circuit-continuous-duels` et chacune de ses étapes sont terminés avec conclusion success.
+- Les échecs précédents restent dans l'historique et ont servi à corriger le choix de fenêtre et le traitement des phases ambiguës.
