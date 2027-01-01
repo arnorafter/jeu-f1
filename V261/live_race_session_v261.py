@@ -977,6 +977,16 @@ def publish_geometric_duel_results_v261(session_id: str, results) -> dict[str, A
         raise ValueError("Unknown live race session")
     added = 0
     with session.lock:
+        if session.status not in ("starting", "running"):
+            raise ValueError("The live race is not accepting geometric duel results")
+        known_car_ids = {car.car_id for car in getattr(session, "race_cars", ())}
+        for signal in signals:
+            attacker = signal.facts["attacker_id"]
+            defender = signal.facts["defender_id"]
+            if attacker not in known_car_ids or defender not in known_car_ids:
+                raise ValueError("V155 duel result references a car outside this 18-car session")
+            if signal.lap > session.race_laps:
+                raise ValueError("V155 duel result is beyond the live race distance")
         existing = {item.get("event_id") for item in session.pending_flash_events}
         existing.update(session.shown_event_ids)
         for signal in signals:
@@ -1061,4 +1071,5 @@ def ask_race_engineer_v261(session_id: str, topic: str) -> dict[str, Any]:
 __all__ = [
     "start_live_race_v261", "get_live_race_v261",
     "queue_player_command_v261", "ask_race_engineer_v261",
+    "publish_geometric_duel_results_v261",
 ]
