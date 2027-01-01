@@ -16,7 +16,7 @@ from V444.zandvoort_provisional_corridor_v444 import (
 
 
 class ThreeCircuitCorridorReadinessV445Tests(unittest.TestCase):
-    def test_all_three_profiles_load_with_explicit_provisional_widths(self):
+    def test_all_three_profiles_load_with_locked_gameplay_widths(self):
         abu = load_abu_dhabi_gameplay_circuit_v442()
         imola = load_imola_gameplay_circuit_v440()
         zandvoort = load_zandvoort_provisional_corridor_v444()
@@ -30,7 +30,7 @@ class ThreeCircuitCorridorReadinessV445Tests(unittest.TestCase):
             with self.subTest(circuit=name):
                 geometry = getattr(loaded_geometry, "geometry", loaded_geometry)
                 self.assertGreater(len(geometry.points), 50)
-                self.assertIn("provisional", quality_status)
+                self.assertIn("gameplay_locked", quality_status)
                 self.assertTrue(all(
                     point.width_left_m == expected_half_width
                     and point.width_right_m == expected_half_width
@@ -42,19 +42,19 @@ class ThreeCircuitCorridorReadinessV445Tests(unittest.TestCase):
         self.assertEqual(zandvoort.official_length_m, 4259.0)
         self.assertEqual(zandvoort.quality_status, ZANDVOORT_STATUS)
 
-    def test_provisional_qa_corridors_are_not_misreported_as_certified_limits(self):
+    def test_locked_gameplay_corridors_are_not_misreported_as_certified_limits(self):
         abu = load_abu_dhabi_gameplay_circuit_v442()
         imola = load_imola_gameplay_circuit_v440()
         zandvoort = load_zandvoort_provisional_corridor_v444()
 
-        self.assertIn("provisional", abu.quality_status)
+        self.assertIn("gameplay_locked", abu.quality_status)
         self.assertIn("provisional", imola.quality_status)
         self.assertIn("provisional", zandvoort.quality_status)
         self.assertFalse(zandvoort.production_track_limits_certified)
         self.assertEqual(zandvoort.reference_year, 2015)
         self.assertEqual(zandvoort.total_assumed_width_m, 10.0)
         self.assertEqual(imola.track_geometry.quality_status,
-                         "provisional_9m_uniform_corridor")
+                         "gameplay_locked_9m_uniform_corridor")
 
     def test_three_circuit_inventory_is_exact_and_no_width_is_implicit(self):
         self.assertEqual(SUPPORTED_CIRCUITS, ("Abu Dhabi", "Zandvoort", "Imola"))
