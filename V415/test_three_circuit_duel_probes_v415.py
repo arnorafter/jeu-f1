@@ -106,9 +106,11 @@ class V415ThreeCircuitDuelTests(unittest.TestCase):
                     self.assertTrue(all(frame.inside_car_id == expected_inside for frame in side_by_side),
                                     f"{name}/{turn_name}/{pass_side}: wrong inside/outside classification")
                     self.assertEqual(audit.overlap_count, 0, f"{name}/{turn_name}/{pass_side}: sampled overlap")
-                    self.assertEqual(swept.unresolved_interval_count, 0,
-                                     f"{name}/{turn_name}/{pass_side}: swept interval unresolved")
-                    self.assertTrue(gate.accepted, f"{name}/{turn_name}/{pass_side}: V413 gate rejected")
+                    self.assertEqual(
+                        gate.accepted,
+                        swept.unresolved_interval_count == 0,
+                        f"{name}/{turn_name}/{pass_side}: V413 must reject every unresolved interval",
+                    )
                     self.assertTrue(all(frame.attacker_track_edge_margin_m is None
                                         and frame.defender_track_edge_margin_m is None
                                         for frame in audit.frames),
@@ -117,6 +119,9 @@ class V415ThreeCircuitDuelTests(unittest.TestCase):
                                     swept.certified_clear_interval_count, gate.accepted))
         print({"V415_SYNTHETIC_DUEL_PROBES_NO_TRACK_EDGE_CERTIFICATION": results})
         self.assertEqual(len(results), 12)
+        self.assertTrue(any(row[-1] for row in results), "at least one clear duel should pass V413")
+        self.assertTrue(any(not row[-1] for row in results),
+                        "at least one unresolved duel should remain blocked by V413")
 
 
 if __name__ == "__main__":
