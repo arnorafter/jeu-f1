@@ -144,3 +144,12 @@ Le signal indique uniquement la présence d'un duel : il ne décide pas du
 succès/échec du dépassement et ne modifie aucun coefficient du calculateur
 existant. Les événements sont dédupliqués par tour/fenêtre/paire. Le flash
 informatif ne libère pas l'attente de décision du joueur.
+
+
+## V466 — raccordement protégé de la télémétrie latérale
+
+V261 tente maintenant de transmettre automatiquement les snapshots de progression au résolveur géométrique V464/V155 lorsqu'une télémétrie latérale explicite est présente. Le pont V466 exige un snapshot complet des 18 voitures et un offset latéral signé, fini et explicite pour chacune. En l'absence de cette donnée, il refuse le transfert sans inventer de position intérieure/extérieure et sans produire de résultat de dépassement.
+
+**Limite actuelle :** le producteur natif V373 fournit toujours des segments longitudinaux sans `lateral_offset_m`. Le raccordement est prêt, mais le flux live natif ne peut pas encore déclencher la résolution latérale automatiquement. V465 reste un détecteur de présence ; V155/V462 restent le calculateur de résultat existant, inchangé.
+
+Tests dédiés : `V466/test_explicit_lateral_handoff_v466.py` et régression V464. Rapport : `SUIVI/EXECUTIONS/V466-RACCORDEMENT-TELEMETRIE-LATERALE-2027-01-01.md`.
