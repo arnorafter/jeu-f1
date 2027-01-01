@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "version": "V428",
+  "circuit": "Imola",
+  "purpose": "Evaluate an independent, current car-GP OSM-derived geometry candidate against the frozen game centreline; discovery only, no coordinates or widths promoted.",
+  "source": {
+    "publisher": "RaceTrack Atlas",
+    "dataset_url": "https://racetrackatlas.com/assets/circuits/geometry.json",
+    "circuit_page_url": "https://racetrackatlas.com/en/tracks/autodromo-imola/",
+    "layout_id": "imola-gp",
+    "venue_slug": "autodromo-imola",
+    "label": "Grand Prix circuit · cars",
+    "geometry_license": "ODbL 1.0 (derived OSM geometry)",
+    "checked_on": "2027-01-01",
+    "upstream_osm_relation_id": 9291096,
+    "known_raceway_member_way_id": 1025616648,
+    "known_pit_lane_way_id": 196368195,
+    "excluded_motorcycle_bypass_member_ids": [
+      176764793,
+      1025616646,
+      1025616647
+    ],
+    "source_note": "Atlas explicitly separates car Grand Prix configuration from motorcycle Variante Bassa and draws pit lane separately."
+  },
+  "lengths": {
+    "official_fia_2025_m": 4909,
+    "candidate_geometry_m": 4904.5,
+    "candidate_delta_m": -4.5,
+    "candidate_delta_percent": -0.0916689753,
+    "existing_v361_m": 4907.090535131726,
+    "existing_v361_delta_m": -1.909464868274,
+    "existing_v361_delta_percent": -0.0388972269
+  },
+  "comparison": {
+    "candidate_global_length_check": "PASS_WITHIN_0.1_PERCENT",
+    "existing_v361_global_length_check": "PASS_WITHIN_0.1_PERCENT",
+    "geometry_alignment_to_v361": "NOT_COMPUTED",
+    "corner_stations": "NOT_LOCALIZED",
+    "left_right_edge_profiles": "NOT_PROVIDED_IN_THIS_DATASET_EXCERPT",
+    "status": "EXTERNAL_CURRENT_CAR_LAYOUT_CANDIDATE_NOT_YET_ALIGNED_OR_CERTIFIED"
+  },
+  "limits": [
+    "A matching global length does not prove that the candidate geometry matches the frozen game centreline or exact 2025 F1 corner stations.",
+    "The dataset is ODbL 1.0 derived from OpenStreetMap; attribution and share-alike obligations must be respected before redistributing derived geometry.",
+    "The source page distinguishes the car GP route from the motorcycle Variante Bassa and the pit lane; only the car layout may be considered.",
+    "No station-by-station left/right track-edge profile is asserted by this audit.",
+    "Do not use this candidate to certify lateral room, off-track limits, overlap safety, or production duels until coordinate alignment and edge provenance are independently validated."
+  ],
+  "next_steps": [
+    "Acquire the complete imola-gp coordinates and OSM member geometries with provenance.",
+    "Reproject candidate and frozen V361/V406 traces to a common metric CRS; compare cyclic offset, direction, shape residual and local curvature.",
+    "Check FIA 2025 map anchors (S1, S2, speed trap and DRS markers) against the candidate stationing.",
+    "Only after alignment, source track-edge geometries or widths by station; do not infer widths from the centreline."
+  ]
+}
