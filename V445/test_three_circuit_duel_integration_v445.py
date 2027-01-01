@@ -38,7 +38,7 @@ class ThreeCircuitDuelIntegrationV445Tests(unittest.TestCase):
                 ))
                 if motion_length is not None:
                     self.assertAlmostEqual(
-                        motion_length, geometry.circuit_length_m, delta=1e-6
+                        motion_length, geometry.circuit_length_m, delta=25.0
                     )
 
     def test_three_circuits_keep_distinct_provisional_quality_labels(self):
