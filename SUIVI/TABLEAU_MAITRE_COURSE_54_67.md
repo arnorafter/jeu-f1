@@ -597,3 +597,13 @@ Composer explicitement la séquence V214 de formation/départ avec les snapshots
 - V219 prévalide les observations avant toute simulation V216/V218. Les entrées invalides sont rejetées sans lancer la course ; les entrées valides sont normalisées puis déléguées au pipeline existant.
 - Régression V86 étendue à V219. CI post-fusion main run [51951937233](https://github.com/arnorafter/jeu-f1/actions/runs/51951937233) : success ; toutes les étapes sont vertes.
 - Aucun paramètre ni résultat sportif modifié. Tâche 54 partielle ; tâche 56 non démarrée ; progression globale 76 %, delta +0 pt.
+
+
+## V466 — pont latéral explicite vers le résolveur existant (1 janvier 2027)
+
+- Livraison additive V466 : V261 transmet automatiquement à V464/V155 les snapshots uniquement si les 18 voitures fournissent chacune un offset latéral explicite, signé et fini.
+- En l'absence d'offset, le transfert est refusé proprement ; aucune classification intérieur/extérieur ou réussite de dépassement n'est inventée.
+- Le calculateur V155/V462 reste inchangé. Aucun coefficient ou règle sportive recalculé.
+- Limite à traiter : le flux natif V373 ne fournit toujours pas `lateral_offset_m`. La passerelle est raccordée, mais la géométrie latérale live n'est pas encore active sur les snapshots natifs.
+- V466 run 53212917441 : échec initial de collecte dû au PYTHONPATH incomplet ; workflow corrigé, run 53212957540 en attente de résultat. Régressions V86/V373/V460 en cours sur le commit V261.
+- **Statut tâche 56 : toujours ouverte. Avancement global : 87 %, delta +0** jusqu'à validation CI et production native de la télémétrie latérale. Aucun merge/déploiement.
