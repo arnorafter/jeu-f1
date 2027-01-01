@@ -1,0 +1,17 @@
+name: V396 Full Calendar Track Geometry
+on:
+  push:
+    paths: ["V396/**","V393/**","V394/**","V395/**","V141/**","V361/**","V362/**","V375/**","V115/**",".github/workflows/v396-full-calendar-track-geometry.yml"]
+  pull_request:
+    paths: ["V396/**","V393/**","V394/**","V395/**","V141/**","V361/**","V362/**","V375/**","V115/**",".github/workflows/v396-full-calendar-track-geometry.yml"]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m unittest V396.test_full_calendar_track_geometry_v396 V393.test_track_frame_duel_geometry_v393 V394.test_track_geometry_loader_v394 V395.test_track_aware_overtake_v395 -v
+      - run: python -m unittest V362.test_full_calendar_geometry_closure_v362 V375.test_track_orientation_audit_v375 -v
+      - run: python -m compileall -q V115 V141 V361 V362 V375 V393 V394 V395 V396
