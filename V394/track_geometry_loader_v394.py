@@ -91,7 +91,7 @@ def load_track_geometry_v394(
             )
         candidate = load_track_geometry_v396("Imola", allow_research_candidate=True)
         points = tuple(
-            TrackCentrelinePointV393(point.s_m, point.x_m, point.y_m, 4.5, 4.5)
+            TrackCentrelinePointV393(point.distance_m, point.x_m, point.y_m, 4.5, 4.5)
             for point in candidate.geometry.points
         )
         geometry = TrackGeometryV393(candidate.geometry.circuit_length_m, points)
