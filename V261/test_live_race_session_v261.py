@@ -28,7 +28,7 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
         html = Path(screen).read_text(encoding="utf-8")
         for marker in ("driverChronoDelta", "driverAffinityGain", "driverNetDelta",
                        "impact.chrono_delta_s_per_lap", "impact.affinity_gain_s_per_lap",
-                       "raceControlPanel", "raceControlFlag", "incidentHistory",
+                       "raceControlPanel", "raceControlFlag", "wheelAuditStatus", "wheelAuditReason", "wheel_track_audit", "incidentHistory",
                        "penaltyRows", "penaltyHistory", "stewardHistory", "raceControlHistory", 'role="alert"', "Direction de course"):
             self.assertIn(marker, html)
 
