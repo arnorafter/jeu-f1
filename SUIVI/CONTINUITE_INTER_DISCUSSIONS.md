@@ -2762,3 +2762,9 @@ Le run PR [53052125585](https://github.com/arnorafter/jeu-f1/actions/runs/530521
 - Track Atlas surroundings (OSM snapshot 2026-10-05) contient 1 886 features ; extraction des 150 barriers et 14 runoff sand polygons, 164 objets géométriques avec OSM IDs. Distances centreline : 10/150 barriers <10m, 78/150 <20m ; 12/14 runoffs <10m, 14/14 <20m ; minima 6,840m et 6,718m.
 - Les murs/clôtures et polygones sable ne sont pas les bords de chaussée ; couche explicitement incomplète, pas de kerbs trouvés. Interdiction de dériver une demi-largeur, une marge ou une latéralité depuis ces objets. Pas de duel certifié.
 - Artefacts V435 JSON/test, workflow V396 étendu. Avancement 87 %, moteur/règles inchangés.
+
+
+### V436 — orthophoto régionale Imola
+- Source prioritaire trouvée : Regione Emilia-Romagna, campagne photogrammétrique 2022/23 sur Imola, orthophoto RGB/NIR WMS 20 cm, précision planimétrique attendue ±30 cm (1σ), DTM LiDAR 0,5 m, CC BY 4.0. Page officielle : https://geoportale.regione.emilia-romagna.it/approfondimenti/prodotti-lidar-e-ortofoto ; WMS RGB/NIR référencés dans le rapport V436.
+- Récupération WMS non réussie dans cette session : pas de raster, pas de limites asphaltées tracées. C'est un chemin d'acquisition identifié, pas une certification.
+- V435 CI run 53141559055 success : tests V434/V435, régressions et compileall passés. Projet 87 %.
