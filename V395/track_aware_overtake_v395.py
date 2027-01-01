@@ -16,6 +16,9 @@ from V385.overtake_scenario_runner_v385 import (
 from V393.track_frame_duel_geometry_v393 import (
     DuelGeometryAuditV393, audit_track_frame_duel_v393,
 )
+from V404.swept_rectangles_v404 import (
+    SweptRectAuditV404, audit_swept_rectangles_v404,
+)
 from V394.track_geometry_loader_v394 import (
     LoadedTrackGeometryV394, load_track_geometry_v394,
 )
@@ -26,6 +29,7 @@ class TrackAwareOvertakeRunV395:
     circuit: LoadedTrackGeometryV394
     scenario_run: OvertakeScenarioRunV385
     geometry_audit: DuelGeometryAuditV393
+    swept_geometry_audit: SweptRectAuditV404
     contact_free: bool
     candidate_accepted: bool
     provenance: str = "V395_V385_V394_V393_TRACK_AWARE_OVERTAKE_PIPELINE"
@@ -76,9 +80,20 @@ def run_track_aware_overtake_v395(
         vehicle_length_m_by_car=vehicle_length_m_by_car,
         vehicle_width_m_by_car=vehicle_width_m_by_car,
     )
-    contact_free = geometry.overlap_count == 0
+    swept_geometry = audit_swept_rectangles_v404(
+        geometry,
+        vehicle_length_m_by_car=vehicle_length_m_by_car,
+        vehicle_width_m_by_car=vehicle_width_m_by_car,
+        max_subdivisions=4096,
+    )
+    # Fail closed: sampled poses alone cannot certify a two-car duel.
+    # Every interval must have a positive continuous-time clearance proof.
+    contact_free = (
+        geometry.overlap_count == 0
+        and swept_geometry.unresolved_interval_count == 0
+    )
     return TrackAwareOvertakeRunV395(
-        circuit, scenario, geometry, contact_free,
+        circuit, scenario, geometry, swept_geometry, contact_free,
         scenario.accepted and contact_free,
     )
 
