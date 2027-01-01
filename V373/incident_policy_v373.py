@@ -59,7 +59,7 @@ class IncidentThresholdsV373:
     off_track_rate: float = 0.00065
     spin_rate: float = 0.00010
     mechanical_failure_rate: float = 0.000035
-    close_battle_collision_rate: float = 0.00010
+    close_battle_collision_rate: float = 0.0
 
     close_battle_gap_s: float = 0.65
     worn_tyre_threshold: float = 0.75
