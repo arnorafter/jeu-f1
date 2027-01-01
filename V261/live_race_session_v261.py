@@ -318,6 +318,21 @@ def _build_live_state(session: _Session, lap: int, standings, ledger, pits, conf
         "weather_physics_applied": rain_physics_active_this_lap,
         "driver_chronometry": dict(session.driver_chronometry),
         "circuit_affinity": dict(session.circuit_affinity),
+        "segmented_progress": {
+            "source": "V373_SIMULATION_GENERATED_LONGITUDINAL_SEGMENTS",
+            "snapshot_count": len(session.segmented_progress_snapshots),
+            "latest_timestamp_s": (
+                session.segmented_progress_snapshots[-1]["timestamp_s"]
+                if session.segmented_progress_snapshots else None
+            ),
+            "latest_active_car_count": (
+                len(session.segmented_progress_snapshots[-1]["cars"])
+                if session.segmented_progress_snapshots else 0
+            ),
+            "segment_interval_s": 0.5,
+            "lateral_position_available": False,
+            "duel_resolution_published": False,
+        },
     }
 
 
@@ -840,6 +855,15 @@ def start_live_race_v261(payload: Mapping[str, Any], gp: str, player_driver: str
                         "timestamp_s": float(timestamp_s),
                         "cars": [dict(row) for row in car_rows],
                     })
+                    session.snapshot["segmented_progress"] = {
+                        "source": "V373_SIMULATION_GENERATED_LONGITUDINAL_SEGMENTS",
+                        "snapshot_count": len(session.segmented_progress_snapshots),
+                        "latest_timestamp_s": float(timestamp_s),
+                        "latest_active_car_count": len(car_rows),
+                        "segment_interval_s": 0.5,
+                        "lateral_position_available": False,
+                        "duel_resolution_published": False,
+                    }
 
             result = simulate_event_driven_race_v101(
                 race_cars, race_config,
