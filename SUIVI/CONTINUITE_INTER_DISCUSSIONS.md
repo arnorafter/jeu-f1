@@ -2803,3 +2803,12 @@ Le run PR [53052125585](https://github.com/arnorafter/jeu-f1/actions/runs/530521
 - Cette approximation est autorisée par l'utilisateur pour poursuivre les tests ; elle ne vaut pas relevé FIA, ni décision officielle de track limits. Ne plus bloquer les tests de duels sur l'absence de frontières au centimètre.
 - Le run complet a échoué seulement sur V436 (assertion de statut devenue obsolète après V437) et V438 (égalité exacte de flottants). Les deux tests ont été corrigés. Le run complet suivant doit confirmer la chaîne et compileall.
 - Aucun changement moteur ou règles, aucun merge/déploiement. Avancement 87 % en attendant le run complet vert.
+
+
+### V440 — Abu Dhabi full-lap validation
+- Couverture QA ajoutée sur les 16 marqueurs de virage, deux côtés de dépassement par virage (32 probes), plus contrôle de couverture du corridor sur la boucle complète.
+- Fenêtres choisies localement à proximité des marqueurs, avec direction gauche/droite vérifiée sur la centreline ; marqueurs lap-fraction non considérés comme apex FIA.
+- Chaque scénario doit réussir V393/V413/V429, sans overlap ni intervalle non résolu, et avec marges positives dans le corridor provisoire V437.
+- Corridor 12 m toujours QA-only ; aucun usage pour les pénalités réelles ou la certification des limites. Rapport V440 et workflow CI mis à jour.
+- Correction du test V436 : clés normalisées `wall_left` et `wall_right`.
+- Attendre le CI complet avant de déclarer Abu Dhabi terminé. Pas de merge/déploiement.
