@@ -57,7 +57,7 @@ class V395Tests(unittest.TestCase):
         self.assertEqual(result.geometry_audit.defender_id, "C01")
         self.assertEqual(result.provenance, "V395_V385_V394_V393_TRACK_AWARE_OVERTAKE_PIPELINE")
 
-    def test_imola_runs_through_track_aware_pipeline_with_explicit_provisional_opt_in(self):
+    def test_imola_runs_through_track_aware_pipeline_with_locked_corridor_by_default(self):
         from V394.track_geometry_loader_v394 import load_track_geometry_v394
         circuit = load_track_geometry_v394("Imola", allow_unvalidated=True)
         result = run_track_aware_overtake_v395(
@@ -73,7 +73,6 @@ class V395Tests(unittest.TestCase):
             initial_attacker_deficit_m=8.0,
             maximum_side_by_side_gap_m=4.1,
             required_exit_lead_m=4.0,
-            allow_unvalidated_geometry=True,
         )
         self.assertEqual(result.circuit.quality_status, "gameplay_locked_9m_uniform_corridor")
         self.assertEqual(result.geometry_audit.checked_timestamps, len(TIMES))
