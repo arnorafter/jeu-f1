@@ -186,7 +186,7 @@ class V432AbuDhabiOSMCentrelineTests(unittest.TestCase):
         self.assertEqual(len(corners), 16)
         markers = [row["marker"] for row in corners]
         self.assertEqual(markers, sorted(markers))
-        self.assertEqual(self.data["corner_metadata"]["source_note"][:10], "Track Atl")
+        self.assertEqual(self.data["corner_metadata"]["source_note"][:10], "Track Atla")
         self.assertIn("0/16", self.data["corner_metadata"]["source_note"])
 
     def test_widths_remain_unknown_and_no_global_width_is_imported(self):
@@ -202,6 +202,8 @@ class V432AbuDhabiOSMCentrelineTests(unittest.TestCase):
         selected = select_stable_windows(track)
         self.assertEqual(len(selected), 2,
                          "Current OSM centreline must provide two separated stable windows")
+        self.assertAlmostEqual(selected[0][0], 2730.0, delta=25.0)
+        self.assertAlmostEqual(selected[1][0], 5150.0, delta=25.0)
         results = []
         lengths = {cid: 4.5 for cid in IDS}
         widths = {cid: 2.0 for cid in IDS}
