@@ -13,9 +13,9 @@ class ImolaGameplayCircuitV440Tests(unittest.TestCase):
         self.assertEqual(circuit.official_length_m, 4909.0)
         self.assertEqual(circuit.f1_corner_count, 19)
         self.assertEqual(circuit.default_laps, 63)
-        self.assertEqual(circuit.quality_status, "provisional_9m_uniform_corridor")
+        self.assertEqual(circuit.quality_status, "gameplay_locked_9m_uniform_corridor")
         self.assertEqual(circuit.track_geometry.quality_status,
-                         "provisional_9m_uniform_corridor")
+                         "gameplay_locked_9m_uniform_corridor")
         self.assertEqual(len(circuit.track_geometry.geometry.points), 83)
 
 
