@@ -114,6 +114,13 @@ class V405NurburgringTests(unittest.TestCase):
             "side_by_side_gap_ok": result.scenario_run.audit.longitudinal.side_by_side_gap_ok,
             "exit_lead_ok": result.scenario_run.audit.longitudinal.exit_lead_ok,
             "envelope_clear": result.scenario_run.audit.envelope_clear,
+            "envelope_overlaps": [{
+                "time_s": row.timestamp_s,
+                "car_a": row.car_a,
+                "car_b": row.car_b,
+                "centre_distance_m": round(row.centre_distance_m, 4),
+                "required_clearance_m": round(row.required_clearance_m, 4),
+            } for row in result.scenario_run.audit.envelope.overlaps[:12]],
             "candidate_accepted": result.candidate_accepted,
             "v413_gate_accepted": acceptance.accepted,
         }})
