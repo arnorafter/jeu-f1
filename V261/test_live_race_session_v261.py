@@ -143,6 +143,49 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
             "NO_ACTIVE_DUEL",
         )
 
+    def test_live_session_generates_physical_duel_audit_from_per_lap_inputs(self):
+        payload = synthetic_complete_input()
+        driver = load_driver_profiles_v116()[0].driver
+        payload["physical_duel_inputs_by_lap"] = {1: {"explicit": "physical-input"}}
+        generated = []
+        audit = {
+            "attacker_id": "CAR-01", "defender_id": "CAR-02",
+            "status": "PASS", "accepted": True, "checked_timestamps": 4,
+            "wheel_audit": {
+                "violation_count": 0, "sampled_rule_passed": True,
+                "checked_car_frames": 8,
+            },
+        }
+        observed = []
+
+        def capture_runtime(circuit, lap_inputs, *, known_car_ids):
+            generated.append((circuit, lap_inputs, len(known_car_ids)))
+            return (audit,)
+
+        def capture_engine(cars, config, *, event_context_source=None,
+                           lap_control_source=None, incident_effect_source=None):
+            event_context_source(1, (), (), ())
+            session = live_session._SESSIONS[live_session._ACTIVE_SESSION]
+            observed.append(dict(session.current_wheel_audit))
+            return SimpleNamespace(final_standings=[])
+
+        with patch(
+            "V261.live_race_session_v261.generate_live_physical_duel_audits_v459",
+            side_effect=capture_runtime,
+        ), patch(
+            "V261.live_race_session_v261.simulate_event_driven_race_v101",
+            side_effect=capture_engine,
+        ):
+            started = start_live_race_v261(
+                payload, "Monza", driver, tick_seconds=0.1
+            )
+            self.wait_for_finish(started["session_id"])
+
+        self.assertEqual(generated, [("Monza", {"explicit": "physical-input"}, 18)])
+        self.assertEqual(observed[0]["status"], "ASSESSED")
+        self.assertEqual(observed[0]["duels_checked"], 1)
+        self.assertEqual(observed[0]["results"][0]["status"], "PASS")
+
     def test_uncertain_collision_is_investigated_one_lap_then_ruled_racing_incident(self):
         payload = synthetic_complete_input()
         driver = load_driver_profiles_v116()[0].driver
