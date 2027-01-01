@@ -6507,3 +6507,13 @@ Le run GitHub Actions PR [53052125585](https://github.com/arnorafter/jeu-f1/acti
 - GitHub Actions push run [53116014552](https://github.com/arnorafter/jeu-f1/actions/runs/53116014552) : `success`.
 - Job `continuous-duel-gate` : tests d'intégration V413 réussis et compilation `V393 V394 V395 V401 V404 V413` réussie.
 - Cette confirmation porte sur le commit code/workflow `32963aa3e577cf1172184624e8b4971954ff72bf`. Les deux commits de suivi append-only suivants ne modifient pas le code testé.
+
+
+## Relevé append-only — V414 — 1 janvier 2027
+
+- Le test V405 du probe Nürburgring à 404,94 m appelle maintenant directement le gate d'acceptation V413, au lieu de s'arrêter à l'audit swept isolé.
+- Assertion explicite : poses échantillonnées sans contact et 4/4 intervalles certifiés libres ne suffisent pas à accepter le dépassement si le résultat longitudinal V385/V383 est refusé. Le gate doit alors rester refusé.
+- Le probe de 899,44 m et son chevauchement intermédiaire restent inchangés.
+- Commit code : `ba60b35dd3ea737c62c72e6f3e87bdc05fd7dc42`. Commit du rapport append-only : `280126bdd279ca6cd1e18a4edb575820acbe7ec1`.
+- Le workflow V403 sur le parent `b19cf43` est confirmé success. Aucun run Actions associé au nouveau commit V414 n'était encore retourné lors du relevé ; CI V414 en attente, aucun succès revendiqué.
+- Aucun paramètre sportif, dimension, géométrie, résultat antérieur, seuil ou règle modifié. Cumul global maintenu à 87 %, delta +0 point. Aucun merge, déploiement, paiement ou facturation.
