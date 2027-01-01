@@ -6692,3 +6692,11 @@ Le run GitHub Actions PR [53052125585](https://github.com/arnorafter/jeu-f1/acti
 - Ajout V430 JSON + tests ; CI [run 53137471382](https://github.com/arnorafter/jeu-f1/actions/runs/53137471382) — success : V428/V429/V430, régressions V415/V413/V404 et compileall V393/V404/V413/V415/V428/V429/V430.
 - Rapport : `SUIVI/EXECUTIONS/V430-ABU-DHABI-REJET-SOURCE-TUM-2027-01-01.md`.
 - Aucun profil de largeur importé, aucune nouvelle fenêtre de virage certifiée, aucun changement moteur ou règle sportive. PR #243 reste draft, aucun merge/déploiement.
+
+
+**V430 — correspondance WGS84 locale Imola V361 ↔ Atlas (1 janvier 2027)**
+- Le GeoJSON source V361 `it-1953.geojson` (84 points) et le tracé Atlas `imola-gp` ont été comparés sur huit points successifs du premier segment, dans le même ordre de parcours.
+- Écart Haversine point-à-point : 1,03 à 8,91 m ; moyenne 4,62 m. Premier point V361 à 1,43 m du marqueur Finish OSM Atlas.
+- C'est une correspondance locale uniquement : pas de recalage global, pas de test sur toute la boucle, pas de stations T1–T19 ni de largeurs locales. Aucun duel ou bord de piste certifié.
+- Ajout JSON/test V430 ; workflow V396 inclut V430 en unittest/compileall. V429 a été corrigé : seuls relation OSM 9291096 (v6) et pit lane way 196368195 sont maintenant attribués, les identifiants de membres erronés du brouillon supprimés.
+- CI après V430 encore en attente au relevé. Avancement global 87 %.
