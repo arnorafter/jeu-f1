@@ -6915,3 +6915,14 @@ Brancher le contrat V446 dans les scénarios de duel à deux voitures et faire c
 - Rapport append-only : `SUIVI/EXECUTIONS/V455-ANIMATION-TRAJECTOIRES-DUEL-2027-01-02.md`.
 - Au contrôle initial, V261 run `53300949688` est en cours, V86 run `53300950373` en attente ; V403 run `53300949772` est réussi. Les validations de la tête finale restent à confirmer.
 - Aucune règle sportive, dimension, calibration ou calcul de duel modifié. Aucun merge ni déploiement. Avancement global inchangé à 87 %, delta 0 point.
+
+
+## Relevé append-only — V457 — 2 janvier 2027, 16h34 Europe/Paris
+
+- V261 refuse désormais tout échantillon de trajectoire dont le champ `lap` n'est pas un entier égal au tour live qui a déclenché l'appel du provider. La conversion implicite par `int(...)` est supprimée pour empêcher l'étiquetage d'un flux physique par un autre tour.
+- Test de régression ajouté : un échantillon fourni pour le tour 1 lors de l'appel du tour 2 est refusé avant publication ; aucune trajectoire n'est publiée et la source n'est pas marquée active.
+- Commits : `4ef53b5988d1107dd8127555322099622bcdc446` (garde) et `b72c19b8bd5fdc146dc63bcdbbef175716a5cddb` (test).
+- Workflow V261 Live Duel Trajectory Bridge run [53318491635](https://github.com/arnorafter/jeu-f1/actions/runs/53318491635) : queued au relevé ; résultat post-modification non encore disponible. Rapport : `SUIVI/EXECUTIONS/V457-COHERENCE-TOUR-PROVIDER-2027-01-02.md`.
+- Portée limitée : ce garde-fou ne crée pas de provider de mouvement et ne raccorde pas automatiquement V161/V377 à la simulation V101. Sans provider explicite, aucune trajectoire de duel n'est inventée. Aucun classement, chrono, paramètre sportif, dimension ou résultat historique modifié.
+- Avancement global conservé à 87 %, delta +0 point : correction de robustesse du pont, pas encore livraison d'une géométrie latérale active en course.
+- Aucun merge, rebase, déploiement, paiement ou activation de facturation.
