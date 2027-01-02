@@ -462,18 +462,26 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
     def test_engineer_answers_only_from_completed_lap_observations(self):
         payload = synthetic_complete_input()
         driver = load_driver_profiles_v116()[0].driver
-        started = start_live_race_v261(payload, "Abu Dhabi", driver, tick_seconds=0.15)
-        sid = started["session_id"]
-        deadline = time.time() + 5
-        answer = ask_race_engineer_v261(sid, "TYRES")
-        while not answer.get("available") and time.time() < deadline:
-            time.sleep(0.03)
+
+        def one_observed_lap(cars, config, *, event_source=None, lap_control_source=None):
+            self.assertIsNotNone(lap_control_source)
+            lap_control_source(1, (), (), ())
+            return SimpleNamespace(final_standings=[])
+
+        with patch.object(live_session, "simulate_event_driven_race_v101",
+                          side_effect=one_observed_lap):
+            started = start_live_race_v261(payload, "Abu Dhabi", driver, tick_seconds=0.1)
+            sid = started["session_id"]
+            deadline = time.time() + 5
             answer = ask_race_engineer_v261(sid, "TYRES")
-        self.assertTrue(answer["available"])
-        self.assertIn("tyre_states", answer["facts"])
-        self.assertFalse(answer["forecast_invented"])
-        self.assertFalse(answer["hidden_optima_accessed"])
-        self.wait_for_finish(sid)
+            while not answer.get("available") and time.time() < deadline:
+                time.sleep(0.01)
+                answer = ask_race_engineer_v261(sid, "TYRES")
+            self.assertTrue(answer["available"])
+            self.assertIn("tyre_states", answer["facts"])
+            self.assertFalse(answer["forecast_invented"])
+            self.assertFalse(answer["hidden_optima_accessed"])
+            self.wait_for_finish(sid)
 
     def test_live_race_publishes_current_v292_weather_without_claiming_wet_physics(self):
         payload = synthetic_complete_input()
