@@ -26,6 +26,11 @@ from safety_car_restart_policy_v455 import (
     SafetyCarRestartActionV455,
     decide_safety_car_restart_v455,
 )
+from f1_start_procedure_v210 import (
+    FALSE_START_PENALTY_S,
+    build_start_signal_v210,
+    classify_reaction_v210,
+)
 
 
 def _standing(row: Any) -> dict[str, Any]:
@@ -55,8 +60,7 @@ def _ledger(row: Any) -> dict[str, Any]:
 
 
 RESTART_RED_FLAG_COUNTDOWN_SECONDS = 30
-RESTART_START_LIGHTS_SECONDS = 2.5
-RESTART_BAD_START_DELAY_SECONDS = 1.5
+RESTART_START_LIGHTS_SECONDS = 2.5  # legacy UI/test compatibility; V210 timing governs the restart
 
 
 @dataclass(frozen=True)
@@ -250,7 +254,7 @@ def _publish_restart_start_banner_v261(session: _Session, banner: dict[str, Any]
 
 
 def _run_manual_restart_start_v261(session: _Session, lap: int) -> float:
-    """Thirty-second red-flag interval, five lights, then a manual player start."""
+    """Run the V210-approved five-light restart; only anticipation costs 5 s."""
     session.restart_start_event.clear()
     session.restart_start_clicked_at = None
     session.restart_start_lights_out_at = None
@@ -264,37 +268,60 @@ def _run_manual_restart_start_v261(session: _Session, lap: int) -> float:
     })
     sleep(RESTART_RED_FLAG_COUNTDOWN_SECONDS)
 
-    session.restart_start_phase = "lights"
-    lights_started_at_ms = int(time() * 1000)
-    _publish_restart_start_banner_v261(session, {
-        "kind": "restart", "title": "DÉPART ARRÊTÉ",
-        "message": "Feux rouges : appuie sur le bouton pour prendre le départ. Trop tôt = faux départ.",
-        "phase": "lights", "lights_started_at_ms": lights_started_at_ms,
-        "lap": lap, "remaining_laps": 3,
-    })
-    clicked_early = session.restart_start_event.wait(timeout=RESTART_START_LIGHTS_SECONDS)
-    if clicked_early:
-        delay = RESTART_BAD_START_DELAY_SECONDS
-        result_title = "FAUX DÉPART — MAUVAIS DÉPART"
-        result_message = "Le bouton a été actionné avant l'extinction des feux. 1,5 seconde perdue."
+    # Reuse the validated V210 timeline and classification bands. A stable seed
+    # makes the 1–3 s lights-out delay reproducible for this restart.
+    session_seed = sum(
+        (index + 1) * ord(char)
+        for index, char in enumerate(str(getattr(session, "session_id", "restart")))
+    )
+    signal = build_start_signal_v210(seed=session_seed + lap)
+    sleep(signal.blue_prestart_duration_s)
+
+    def pressed_before_lights_out() -> bool:
+        return session.restart_start_event.is_set()
+
+    for light_number in range(1, 6):
+        session.restart_start_phase = "lights"
+        _publish_restart_start_banner_v261(session, {
+            "kind": "restart", "title": "DÉPART ARRÊTÉ",
+            "message": f"Feux rouges : {light_number}/5.",
+            "phase": "lights", "red_lights_on": light_number,
+            "lap": lap, "remaining_laps": 3,
+        })
+        if light_number < 5:
+            if session.restart_start_event.wait(timeout=1.0) or pressed_before_lights_out():
+                break
+        else:
+            if session.restart_start_event.wait(
+                timeout=signal.lights_out_delay_after_fifth_red_s
+            ) or pressed_before_lights_out():
+                break
+
+    if pressed_before_lights_out():
+        delay = FALSE_START_PENALTY_S
+        result_title = "FAUX DÉPART"
+        result_message = "Départ anticipé avant l'extinction des cinq feux. Pénalité : 5 secondes."
     else:
         session.restart_start_phase = "lights_out"
         session.restart_start_lights_out_at = monotonic()
         _publish_restart_start_banner_v261(session, {
-            "kind": "restart", "title": "FEUX ÉTEINTS — À TOI DE JOUER",
-            "message": "Appuie maintenant sur DÉPART pour lancer ta voiture.",
+            "kind": "restart", "title": "FEUX ÉTEINTS — DÉPART !",
+            "message": "Les feux sont éteints. Appuie sur DÉPART pour lancer ta voiture.",
             "phase": "lights_out", "lap": lap, "remaining_laps": 3,
         })
         session.restart_start_event.wait()
-        reaction = max(0.0, monotonic() - session.restart_start_lights_out_at)
-        if reaction <= 1.0:
-            delay = 0.0
-            result_title = "BON DÉPART !"
-            result_message = f"Réaction : {reaction:.2f} s. Aucun temps perdu."
-        else:
-            delay = RESTART_BAD_START_DELAY_SECONDS
-            result_title = "DÉPART MANQUÉ"
-            result_message = f"Réaction : {reaction:.2f} s. 1,5 seconde perdue."
+        clicked_at = session.restart_start_clicked_at
+        if clicked_at is None:
+            clicked_at = monotonic()
+        reaction = max(0.0, clicked_at - session.restart_start_lights_out_at)
+        category = classify_reaction_v210(reaction)
+        delay = 0.0
+        result_title = "BON DÉPART !" if category != "POOR" else "DÉPART LENT"
+        result_message = (
+            f"Réaction : {reaction:.2f} s ({category.lower()}). "
+            "Aucune pénalité de temps pour une réaction après l'extinction."
+        )
+
     session.restart_start_phase = "completed"
     _publish_restart_start_banner_v261(session, {
         "kind": "restart", "title": result_title,
