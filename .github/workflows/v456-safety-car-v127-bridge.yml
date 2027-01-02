@@ -1,0 +1,22 @@
+name: V456 Safety Car V127 policy bridge
+on:
+  push:
+    branches: [feature/v456-safety-car-v127-policy-bridge]
+    paths: ['V456/**', 'V455/**', 'V127/**', 'V101/**', '.github/workflows/v456-safety-car-v127-bridge.yml']
+  pull_request:
+    paths: ['V456/**', 'V455/**', 'V127/**', 'V101/**', '.github/workflows/v456-safety-car-v127-bridge.yml']
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run V455 and V456 tests
+        run: |
+          python -m unittest discover -s V455 -p 'test_*.py' -v
+          python -m unittest discover -s V456 -p 'test_*.py' -v
+      - name: Compile Safety Car layers
+        run: python -m compileall -q V455 V456 V127 V101
