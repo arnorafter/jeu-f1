@@ -8,6 +8,15 @@ physics, passing windows, SC field compression, or failure probabilities.
 """
 from __future__ import annotations
 
+# The frozen V39–V57 physics/driver sources are retained in the validated archive.
+# zipimport keeps those original modules intact; no rule or coefficient is copied or changed.
+import sys
+from pathlib import Path
+_LEGACY_PHYSICS_ARCHIVE = Path(__file__).resolve().parents[1] / "F1_Race_Physics_V57_research_package.zip"
+_LEGACY_PHYSICS_IMPORT_ROOT = str(_LEGACY_PHYSICS_ARCHIVE) + "/F1_V52_work"
+if _LEGACY_PHYSICS_IMPORT_ROOT not in sys.path:
+    sys.path.insert(0, _LEGACY_PHYSICS_IMPORT_ROOT)
+
 from copy import deepcopy
 from dataclasses import dataclass, field
 import math
