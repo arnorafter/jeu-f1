@@ -98,6 +98,52 @@ class V457PhysicalRestartIntegrationTests(unittest.TestCase):
         self.assertIn("red_flag_three_lap_restart", result.decisions[3].reason)
 
 
+    def test_prior_safety_car_does_not_block_late_restart_and_repeat_is_ignored(self):
+        cars = grid(initial_fuel_kg=500.0)
+        config = RaceConfigV91(
+            race_laps=60,
+            circuit=CircuitProfile("V457 prior-SC integration", 5.0),
+            weather=Weather(air_temp_c=22.0, track_temp_c=30.0),
+            pit_lane_loss_s=18.0,
+            safety_car_laps=(),
+            pit_plans=tuple(PitPlanV91(30, car.car_id, "Soft") for car in cars),
+            seed=20270102,
+        )
+        bridge = SafetyCarPolicyBridgeV456(
+            lambda context: bool(context.incidents.incidents)
+        )
+
+        def incidents(context):
+            if context.lap in (12, 59, 60):
+                return (IncidentObservationV127(
+                    f"prior-and-late-sc-{context.lap}", context.lap,
+                    "blocked-car", ("CAR-01", "CAR-02")
+                ),)
+            return ()
+
+        result = run_incident_driven_race_v127(
+            cars, config, incident_source=incidents, safety_car_policy=bridge
+        )
+
+        self.assertEqual(len(result.race.final_standings), 18)
+        self.assertEqual(len(result.race.physics_ledger), 62 * 18)
+        self.assertTrue(all(row.completed_laps == 62
+                            for row in result.race.final_standings))
+        self.assertEqual(
+            {row.lap for row in result.race.physics_ledger if row.safety_car},
+            {12, 59},
+        )
+        self.assertEqual(bridge.records[11].restart_action, Action.NORMAL_SAFETY_CAR)
+        self.assertEqual(bridge.records[58].restart_action,
+                         Action.RED_FLAG_THREE_LAP_RESTART)
+        self.assertEqual(bridge.records[58].restart_laps, 3)
+        self.assertEqual([row.lap for row in bridge.records[59:]], [60, 61, 62])
+        self.assertTrue(bridge.records[59].deployed)
+        self.assertTrue(all(not row.engine_safety_car_active
+                            for row in bridge.records[59:]))
+        self.assertTrue(all(row.restart_laps == 0 for row in bridge.records[59:]))
+
+
     def test_full_distance_restart_at_laps_58_59_and_60(self):
         for intervention_lap in (58, 59, 60):
             with self.subTest(intervention_lap=intervention_lap):
