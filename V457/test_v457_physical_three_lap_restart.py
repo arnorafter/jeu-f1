@@ -16,13 +16,13 @@ ROOT = Path(__file__).resolve().parents[1]
 ROSTER = ROOT / "V91" / "V53_official_driver_roster.csv"
 
 
-def grid():
+def grid(initial_fuel_kg=110.0):
     with ROSTER.open(encoding="utf-8-sig", newline="") as source:
         rows = list(csv.DictReader(source))
     return tuple(
         RaceCarV91(
             f"CAR-{index:02d}", DriverProfileV51.from_mapping(row),
-            91.0 + (index % 6) * 0.04, 110.0, "Medium",
+            91.0 + (index % 6) * 0.04, initial_fuel_kg, "Medium",
             crew_skill=70, pace_variation_s=0.0,
         )
         for index, row in enumerate(rows, 1)
@@ -91,6 +91,59 @@ class V457PhysicalRestartIntegrationTests(unittest.TestCase):
         self.assertTrue(all(record.restart_laps == 0
                             for record in bridge.records[4:]))
         self.assertIn("red_flag_three_lap_restart", result.decisions[3].reason)
+
+
+    def test_full_distance_restart_at_laps_58_59_and_60(self):
+        for intervention_lap in (58, 59, 60):
+            with self.subTest(intervention_lap=intervention_lap):
+                cars = grid(initial_fuel_kg=500.0)
+                config = RaceConfigV91(
+                    race_laps=60,
+                    circuit=CircuitProfile("V457 60-lap boundary test", 5.0),
+                    weather=Weather(air_temp_c=22.0, track_temp_c=30.0),
+                    pit_lane_loss_s=18.0,
+                    safety_car_laps=(),
+                    pit_plans=tuple(PitPlanV91(30, car.car_id, "Soft") for car in cars),
+                    seed=20270102 + intervention_lap,
+                )
+                bridge = SafetyCarPolicyBridgeV456(
+                    lambda context: bool(context.incidents.incidents)
+                )
+
+                def incidents(context):
+                    if context.lap == intervention_lap:
+                        return (IncidentObservationV127(
+                            f"late-race-{intervention_lap}", intervention_lap,
+                            "blocked-car", ("CAR-01", "CAR-02")
+                        ),)
+                    return ()
+
+                result = run_incident_driven_race_v127(
+                    cars, config, incident_source=incidents, safety_car_policy=bridge
+                )
+                expected_finish = intervention_lap + 3
+                self.assertEqual(len(result.race.final_standings), 18)
+                self.assertEqual(len(result.race.physics_ledger), expected_finish * 18)
+                self.assertTrue(all(
+                    row.completed_laps == expected_finish
+                    for row in result.race.final_standings
+                ))
+                self.assertEqual(
+                    {row.lap for row in result.race.physics_ledger if row.safety_car},
+                    {intervention_lap},
+                )
+                trigger_record = bridge.records[intervention_lap - 1]
+                self.assertEqual(trigger_record.restart_action,
+                                 Action.RED_FLAG_THREE_LAP_RESTART)
+                self.assertEqual(trigger_record.restart_laps, 3)
+                restart_records = bridge.records[intervention_lap:expected_finish]
+                self.assertEqual(
+                    [record.lap for record in restart_records],
+                    list(range(intervention_lap + 1, expected_finish + 1)),
+                )
+                self.assertTrue(all(not record.engine_safety_car_active
+                                    for record in restart_records))
+                self.assertEqual(len(restart_records), 3)
 
 
 if __name__ == "__main__":
