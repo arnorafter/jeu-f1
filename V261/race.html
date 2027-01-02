@@ -144,7 +144,7 @@ async function refresh(){
   $("weatherAir").textContent=weather.air_temp_c==null?"—":Number(weather.air_temp_c).toFixed(1)+" °C";
   $("weatherHumidity").textContent=weather.humidity_pct==null?"—":Number(weather.humidity_pct).toFixed(1)+" %";
   $("weatherWind").textContent=weather.wind_kph==null?"—":Number(weather.wind_kph).toFixed(1)+" km/h";
-  $("weatherPhysicsNotice").textContent=weather.physics_applied?"Physique météo appliquée":"Météo V292 · physique pluie non activée";
+  $("weatherPhysicsNotice").textContent=weather.carried_forward?"Dernière météo connue du tour "+weather.source_lap+" · reportée sans prévision":"Météo V292 · physique pluie "+(weather.physics_applied?"appliquée":"non activée");
   const tyreTemp=p.player_physics?.tyre_temperature_after_c;$("tyreTemp").textContent=tyreTemp==null?"—":Number(tyreTemp).toFixed(1)+" °C";
   $("rows").innerHTML=rows.length?rows.map(r=>'<tr class="'+(r.car_id===p.player?.car_id?'me':'')+'"><td class="pos">'+safe(r.position)+'</td><td><strong>'+safe(r.driver)+'</strong></td><td>'+safe(r.team)+'</td><td class="gap">'+(r.position===1?'Leader':'+'+Number(r.gap_to_leader_s).toFixed(3)+' s')+'</td><td>'+Number(r.last_lap_s).toFixed(3)+' s</td><td>'+safe(r.compound)+'</td><td>'+Number(r.rubber_remaining_percent).toFixed(1)+' %</td></tr>').join(""):'<tr><td colspan="7" class="quiet">La première boucle démarre…</td></tr>';
   $("updated").textContent=p.waiting_for_player?"Fenêtre de commande ouverte":"Actualisation automatique";$("resumeRace").disabled=!p.waiting_for_player||s.status!=="running";
