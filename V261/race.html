@@ -157,13 +157,17 @@ let duelAnimationKey="",duelAnimationData=null,duelAnimationStarted=0,duelAnimat
 function drawDuelTrajectory(duel){
  const canvas=$("duelTrajectoryCanvas"),status=$("duelPlaybackStatus");
  if(!canvas||!status)return;
- const samples=Array.isArray(duel?.samples)?duel.samples:[];
- if(samples.length<2){status.textContent="En attente d'une trajectoire synchronisée exploitable.";return;}
- const key=JSON.stringify([duel.lap,duel.attacker_id,duel.defender_id,samples]);
+ const points=Array.isArray(duel?.samples)?duel.samples:[];
+ if(points.length<2){
+  if(duelAnimationFrame!==null)cancelAnimationFrame(duelAnimationFrame);
+  duelAnimationFrame=null;duelAnimationKey="";duelAnimationData=null;
+  status.textContent="En attente d'une trajectoire synchronisée exploitable.";return;
+ }
+ const key=JSON.stringify([duel.lap,duel.attacker_id,duel.defender_id,points]);
  if(key!==duelAnimationKey){duelAnimationKey=key;duelAnimationData=duel;duelAnimationStarted=performance.now();}
- const data=duelAnimationData,points=data.samples;
+ const data=duelAnimationData,samples=data.samples;
  const width=1000,height=300,pad=42;
- const all=points.flatMap(p=>[p.attacker,p.defender]);
+ const all=samples.flatMap(p=>[p.attacker,p.defender]);
  const minX=Math.min(...all.map(p=>p.distance_m)),maxX=Math.max(...all.map(p=>p.distance_m));
  const minY=Math.min(...all.map(p=>p.lateral_offset_m)),maxY=Math.max(...all.map(p=>p.lateral_offset_m));
  const spanX=Math.max(1,maxX-minX),spanY=Math.max(1,maxY-minY);
@@ -177,18 +181,27 @@ function drawDuelTrajectory(duel){
  const colors=["#ff5555","#42b7ff"];
  for(const [index,id] of ["attacker","defender"].entries()){
   ctx.strokeStyle=colors[index];ctx.lineWidth=5;ctx.lineJoin="round";ctx.beginPath();
-  points.forEach((sample,i)=>{const p=sample[id];if(i===0)ctx.moveTo(px(p),py(p));else ctx.lineTo(px(p),py(p));});ctx.stroke();
+  samples.forEach((sample,i)=>{const p=sample[id];if(i===0)ctx.moveTo(px(p),py(p));else ctx.lineTo(px(p),py(p));});ctx.stroke();
  }
  const elapsed=(performance.now()-duelAnimationStarted)/1000;
- const duration=Math.max(2,Math.min(8,(points[points.length-1].timestamp_s-points[0].timestamp_s)*0.8));
+ const sourceDuration=Math.max(0.001,samples[samples.length-1].timestamp_s-samples[0].timestamp_s);
+ const duration=Math.max(2,Math.min(8,sourceDuration*0.8));
  const progress=(elapsed%duration)/duration;
- const current=Math.min(points.length-1,Math.floor(progress*(points.length-1)));
+ const sourceTime=samples[0].timestamp_s+progress*sourceDuration;
+ let next=samples.findIndex(p=>p.timestamp_s>=sourceTime);
+ if(next<1)next=1;
+ const previous=next-1,a=samples[previous],b=samples[next];
+ const span=Math.max(0.000001,b.timestamp_s-a.timestamp_s);
+ const mix=Math.max(0,Math.min(1,(sourceTime-a.timestamp_s)/span));
+ const interpolate=(id,key)=>a[id][key]+(b[id][key]-a[id][key])*mix;
  for(const [index,id] of ["attacker","defender"].entries()){
-  const p=points[current][id],x=px(p),y=py(p);
+  const p={distance_m:interpolate(id,"distance_m"),lateral_offset_m:interpolate(id,"lateral_offset_m")};
+  const x=px(p),y=py(p);
   ctx.save();ctx.translate(x,y);ctx.fillStyle=colors[index];ctx.strokeStyle="#ffffff";ctx.lineWidth=2;
   ctx.fillRect(-18,-9,36,18);ctx.strokeRect(-18,-9,36,18);ctx.restore();
  }
- status.textContent="Animation synchronisée · tour "+data.lap+" · échantillon "+(current+1)+"/"+points.length+" · temps source "+Number(points[current].timestamp_s).toFixed(3)+" s";
+ const phase=progress<1/3?"Séquence 1/3 · Approche":progress<2/3?"Séquence 2/3 · Duel":"Séquence 3/3 · Sortie";
+ status.textContent=phase+" · tour "+data.lap+" · temps source "+sourceTime.toFixed(3)+" s · trajectoires réelles";
  if(duelAnimationFrame===null)duelAnimationFrame=requestAnimationFrame(function tick(){duelAnimationFrame=null;drawDuelTrajectory(duelAnimationData);});
 }
 async function refresh(){
