@@ -24,5 +24,7 @@ jobs:
           python-version: "3.12"
       - name: Test live duel trajectory publication
         run: python -m unittest V261.test_duel_trajectory_bridge_v261 -v
+      - name: Verify the live race screen renders synchronized duel animation
+        run: python -m unittest V261.test_live_race_session_v261.LiveGrandPrixSessionV261Tests.test_live_race_screen_exposes_driver_and_circuit_time_impact -v
       - name: Compile live race and motion bridge
         run: python -m compileall -q V161 V377 V261
