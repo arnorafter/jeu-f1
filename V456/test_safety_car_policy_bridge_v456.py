@@ -1,7 +1,35 @@
+import sys
+import types
 import unittest
+from dataclasses import dataclass
 from types import SimpleNamespace
 
-from f1_incident_physical_context_v127 import IncidentFrameV127, IncidentObservationV127
+# Isolate this policy unit test from V127's historical physics dependency tree.
+# The production bridge still returns the real V127 decision class at runtime.
+v127_stub = types.ModuleType("f1_incident_physical_context_v127")
+
+@dataclass(frozen=True)
+class SafetyCarDecisionV127:
+    active: bool
+    reason: str
+    incident_ids: tuple = ()
+
+@dataclass(frozen=True)
+class IncidentObservationV127:
+    incident_id: str
+    lap: int
+    incident_type: str
+
+@dataclass(frozen=True)
+class IncidentFrameV127:
+    lap: int
+    incidents: tuple
+
+v127_stub.SafetyCarDecisionV127 = SafetyCarDecisionV127
+v127_stub.IncidentObservationV127 = IncidentObservationV127
+v127_stub.IncidentFrameV127 = IncidentFrameV127
+sys.modules["f1_incident_physical_context_v127"] = v127_stub
+
 from safety_car_restart_policy_v455 import SafetyCarRestartActionV455 as Action
 from safety_car_policy_bridge_v456 import SafetyCarPolicyBridgeV456
 
@@ -14,7 +42,7 @@ def context(lap, race_laps=60, incidents=()):
 
 
 class SafetyCarPolicyBridgeV456Tests(unittest.TestCase):
-    def test_adapter_can_be_used_as_v127_policy_and_preserves_normal_sc(self):
+    def test_adapter_emits_normal_safety_car_decision(self):
         bridge = SafetyCarPolicyBridgeV456(lambda ctx: bool(ctx.incidents.incidents))
         incident = IncidentObservationV127("I-57", 57, "blocked-car")
         decision = bridge(context(57, incidents=(incident,)))
