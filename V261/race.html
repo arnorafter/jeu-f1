@@ -155,8 +155,8 @@ function drawFullCircuit(p){
  $("circuitVisualStatus").textContent="18 voitures · tracé "+visual.gp+" · déplacement animé depuis la progression du moteur";
  const rc=p.race_control||{},duel=p.duel_trajectory||{},flash=p.next_flash||{};
  const pitNow=[...(p.engineer_state?.stint_history||[]),...(p.engineer_state?.rival_pit_stops||[])].some(x=>x.lap===p.lap);
- const label=rc.red_flag_active?"🔴 DRAPEAU ROUGE":rc.safety_car_active?"🟡 SAFETY CAR DÉPLOYÉE":duel.sample_count?"⚔️ DUEL EN COURS":flash.kind==="OVERTAKE_CONFIRMED"?"↗ DÉPASSEMENT CONFIRMÉ":pitNow?"🛠 ARRÊT AU STAND":"🟢 COURSE EN PISTE";
- $("circuitEventOverlay").textContent=label+" · "+visual.gp;
+ const label=rc.red_flag_active?"🔴 DRAPEAU ROUGE":rc.safety_car_active?"🟡 SAFETY CAR DÉPLOYÉE":duel.sample_count?"⚔️ DUEL EN COURS":flash.kind==="OVERTAKE_CONFIRMED"?"↗ DÉPASSEMENT CONFIRMÉ":flash.kind==="INCIDENT"?"⚠ INCIDENT":flash.kind==="PENALTY"?"⚖ PÉNALITÉ":flash.kind==="STEWARDS"?"DIRECTION DE COURSE":flash.kind==="LOCAL_YELLOW"?"🟡 JAUNE LOCAL":pitNow?"🛠 ARRÊT AU STAND":"🟢 COURSE EN PISTE";
+ $("circuitEventOverlay").textContent=label+(flash.message?" · "+flash.message:"")+" · "+visual.gp;
 }
 const safe=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 async function api(url,body){
