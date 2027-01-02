@@ -170,8 +170,8 @@ async function refresh(){
    $("restartStartCountdown").textContent=restartPhase==="countdown"?String(countdown):restartPhase==="lights"?"FEUX":"GO !";
    $("restartStartCountdown").style.display=restartPhase==="countdown"?"block":"none";
    const lights=[...document.querySelectorAll("#restartStartLights .start-light")];
-   const elapsed=restartPhase==="lights"?Date.now()-Number(rc.lights_started_at_ms||Date.now()):0;
-   lights.forEach((light,index)=>light.classList.toggle("on",restartPhase==="lights"&&elapsed>=(index+1)*500));
+   const redLightsOn=restartPhase==="lights"?Number(rc.red_lights_on||0):0;
+   lights.forEach((light,index)=>light.classList.toggle("on",restartPhase==="lights"&&index<redLightsOn));
    $("restartStartLights").style.display=restartPhase==="countdown"?"none":"flex";
    $("restartStartButton").disabled=restartPhase==="countdown";
   }else{
