@@ -171,7 +171,7 @@ def run_integrated_overtake_v386(
             required_exit_lead_m=required_exit_lead_m,
         )
         physical = track_aware.scenario_run
-        geometry_accepted = track_aware.candidate_accepted
+        geometry_accepted = track_aware.duel_resolved
     else:
         physical = run_overtake_scenario_v385(
             source_run, scenario_id=scenario_id,
@@ -203,7 +203,7 @@ def run_integrated_overtake_v386(
 
     v55 = engines["V55"]
     event = None
-    enabled = bool(physical.accepted and geometry_accepted)
+    enabled = bool(geometry_accepted if track_aware is not None else physical.accepted)
     if enabled:
         event_data = dict(opportunity)
         event_data.update({
