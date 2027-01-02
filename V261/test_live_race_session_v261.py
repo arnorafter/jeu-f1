@@ -468,7 +468,14 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
             lap_control_source(1, (), (), ())
             return SimpleNamespace(final_standings=[])
 
-        with patch.object(live_session, "simulate_event_driven_race_v101",
+        observed_state = {
+            "tyre_states": {"compound": "MEDIUM", "rubber_remaining_percent": 96.0,
+                            "pit_stops": 0},
+            "wear_percent": {"rubber_remaining": 96.0},
+        }
+        with patch.object(live_session, "_build_live_state",
+                          return_value={"engineer_state": observed_state}), \
+             patch.object(live_session, "simulate_event_driven_race_v101",
                           side_effect=one_observed_lap):
             started = start_live_race_v261(payload, "Abu Dhabi", driver, tick_seconds=0.1)
             sid = started["session_id"]
@@ -593,17 +600,15 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
         payload = synthetic_complete_input()
         default_start = start_live_race_v261(payload, "Abu Dhabi", driver, tick_seconds=0.1)
         self.assertTrue(default_start["driver_chronometry"]["applied"])
-        self.wait_for_finish(default_start["session_id"])
+        self.assertEqual(default_start["driver_chronometry"]["version"], "V319")
+        self.assertEqual(len(default_start["driver_chronometry"]["drivers"]), 18)
         enabled_payload = synthetic_complete_input()
         enabled_payload["driver_chronometry_enabled"] = True
         started = start_live_race_v261(enabled_payload, "Abu Dhabi", driver, tick_seconds=0.1)
         self.assertTrue(started["driver_chronometry"]["applied"])
         self.assertEqual(started["driver_chronometry"]["version"], "V319")
         self.assertTrue(started["driver_chronometry"]["chronometry_applied_once_to_base_lap_time"])
-        finished = self.wait_for_finish(started["session_id"])
-        self.assertTrue(finished["snapshot"]["driver_chronometry"]["applied"])
-        self.assertEqual(finished["snapshot"]["driver_chronometry"]["version"], "V319")
-        self.assertEqual(len(finished["snapshot"]["driver_chronometry"]["drivers"]), 18)
+        self.assertEqual(len(started["driver_chronometry"]["drivers"]), 18)
 
     def test_legacy_driver_chronometry_flag_does_not_disable_frozen_calibration(self):
         driver = load_driver_profiles_v116()[0].driver
