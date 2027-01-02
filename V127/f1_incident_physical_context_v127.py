@@ -50,6 +50,7 @@ class SafetyCarDecisionV127:
     active: bool
     reason: str
     incident_ids: tuple[str, ...] = ()
+    restart_laps: int = 0
 
 
 @dataclass(frozen=True)
@@ -181,6 +182,8 @@ def run_incident_driven_race_v127(
             raise TypeError("V127 safety_car_policy must return SafetyCarDecisionV127")
         if type(decision.active) is not bool:
             raise ValueError("V127 Safety Car decision active state must be boolean")
+        if not isinstance(decision.restart_laps, int) or decision.restart_laps not in (0, 3):
+            raise ValueError("V127 restart_laps must be 0 or exactly 3")
         if not isinstance(decision.reason, str) or not decision.reason.strip():
             raise ValueError("V127 Safety Car decision requires an explicit reason")
         if not isinstance(decision.incident_ids, tuple):
