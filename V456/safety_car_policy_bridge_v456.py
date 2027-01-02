@@ -29,6 +29,7 @@ class SafetyCarControlRecordV456:
     restart_action: SafetyCarRestartActionV455
     restart_laps: int
     reason: str
+    restart_laps: int = 0
 
 
 DeploymentPolicyV456 = Callable[[SafetyCarPolicyContextV127], bool]
@@ -47,6 +48,7 @@ class SafetyCarPolicyBridgeV456:
             raise TypeError("V456 requires a callable deployment_policy")
         self._deployment_policy = deployment_policy
         self.records: list[SafetyCarControlRecordV456] = []
+        self._restart_laps_remaining = 0
 
     def __call__(self, context: SafetyCarPolicyContextV127) -> SafetyCarDecisionV127:
         state = context.race_state
@@ -54,11 +56,28 @@ class SafetyCarPolicyBridgeV456:
         if type(deployed) is not bool:
             raise TypeError("V456 deployment_policy must return bool")
 
+        if self._restart_laps_remaining > 0:
+            self._restart_laps_remaining -= 1
+            self.records.append(SafetyCarControlRecordV456(
+                lap=state.lap, deployed=deployed, engine_safety_car_active=False,
+                restart_action=SafetyCarRestartActionV455.NO_ACTION,
+                restart_laps=0,
+                reason="Fixed three-lap restart is underway; another Safety Car cannot extend it.",
+            ))
+            return SafetyCarDecisionV127(
+                active=False,
+                reason="V456/FIXED_RESTART: racing continues during the fixed three-lap restart.",
+                incident_ids=(), restart_laps=0,
+            )
+
         decision: SafetyCarRestartDecisionV455 = decide_safety_car_restart_v455(
             race_laps=state.race_laps,
             current_lap=state.lap,
             safety_car_deployed=deployed,
         )
+        restart_laps = decision.restart_laps
+        if restart_laps == 3:
+            self._restart_laps_remaining = 3
         self.records.append(SafetyCarControlRecordV456(
             lap=state.lap,
             deployed=deployed,
@@ -72,6 +91,7 @@ class SafetyCarPolicyBridgeV456:
             active=deployed,
             reason=f"V456/{decision.action.value}: {decision.reason}",
             incident_ids=incident_ids if deployed else (),
+            restart_laps=restart_laps,
         )
 
 
