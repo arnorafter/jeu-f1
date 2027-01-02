@@ -26,3 +26,10 @@ Le branchement V395 accepte désormais des dimensions de roues explicites, mais 
 Prochaine tâche : connecter V395 à V452, en conservant le refus fail-closed tant que le manifeste sourcé ne couvre pas exactement les 18 voitures. Ne pas démarrer les travaux incidents/pénalités/Safety Car avant clôture de la latéralité.
 
 Aucune fusion, aucun déploiement, aucune dépense, aucune activation de facturation et aucun ajout de moyen de paiement.
+
+
+## Confirmation postérieure — 2 janvier 2027, 09:06 Europe/Paris
+
+- Le workflow V396 Full Calendar Track Geometry #53269881285 a terminé avec succès sur le commit `85348387ad9a86cf8ded405e882d64d9c4a99cc6`.
+- Les validations V393, V386 et V413 précédemment citées restent vertes. Le changement V395 et ses régressions ciblées sont donc validés par les workflows concernés.
+- Cette réussite ne change pas la limite documentée : V395 n'appelle pas encore l'adaptateur source-backed V452. Le manifeste réel des 18 voitures reste à raccorder ; aucune dimension réelle n'a été ajoutée et le verrou de latéralité reste ouvert.
