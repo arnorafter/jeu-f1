@@ -6400,3 +6400,14 @@ Le run GitHub Actions **V86 dependency regression #2740** a été créé pour le
 - Aucune modification du moteur, des règles sportives, des paramètres, des dimensions ou des résultats historiques dans cette exécution. Aucun merge ni déploiement. La prochaine tâche de code doit rester dans la branche de travail de la géométrie réelle et être testée dans son propre workflow avant toute intégration.
 - Avancement global maintenu à 87 % : le succès CI rétablit la régression, mais ne clôt pas le verrou fonctionnel de latéralité.
 - Aucune dépense, activation de facturation ou ajout de moyen de paiement.
+
+
+## Relevé automatisé — 2 janvier 2027, 11h00 (Europe/Paris) — V459 départ arrêté court
+
+- Branche de travail contrôlée : `feature/v457-physical-three-lap-restart`, 50 commits en avance sur `main`, aucun commit en retard au moment de la comparaison. Le dernier HEAD de `main` relevé dans l'historique est `123e3fcf6a6c266747da5ced9c3583d0ebda3df5`; les changements V457/V459 restent isolés de `main`.
+- Livraison additive V459 : attente fixe de 30 secondes sous drapeau rouge, affichage de cinq feux, bouton manuel de départ, pénalité de 1,5 seconde en cas de faux départ ou de réaction supérieure à une seconde. Le délai est transmis à V101 et ajouté une seule fois au chrono du pilote humain.
+- Fichiers modifiés : `V101/f1_event_driven_race_engine_v101.py`, `V261/live_race_session_v261.py`, `V261/race.html`, `V261/test_live_race_session_v261.py`, `V261/README_V261.md`. Versions précédentes conservées dans l'historique Git.
+- Tests ciblés ajoutés : faux départ, réaction tardive, commande manuelle limitée à la fenêtre des feux, présence du contrôle dans l'interface.
+- Publication confirmée sur la branche de travail par commits : `4fc3c6b`, `0be766a`, `05341ff`, `2eaa915`, puis mise à jour documentaire V459.
+- Vérification CI : aucun run GitHub Actions n'était encore retourné pour le commit de tests au moment du relevé. Les tests ne sont donc pas déclarés réussis ; validation en attente.
+- Aucun changement de règle sportive hors procédure de départ, aucun coefficient de performance modifié, aucun résultat antérieur remplacé. Aucune dépense, facturation ou carte bancaire ajoutée.
