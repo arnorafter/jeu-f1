@@ -73,6 +73,28 @@ class LiveCircuitVisualizationV455Tests(unittest.TestCase):
         with self.assertRaises(ValueError):
             build_circuit_visual_state_v455(track, ())
 
+    def test_refuses_invalid_circuit_length(self):
+        track = load_circuit_visual_track_v455("Monza")
+        track["circuit_length_m"] = float("inf")
+        with self.assertRaisesRegex(ValueError, "length must be finite and positive"):
+            build_circuit_visual_state_v455(track, ())
+
+    def test_refuses_non_monotonic_centreline_distances(self):
+        track = load_circuit_visual_track_v455("Monza")
+        points = list(track["points"])
+        points[1] = {**points[1], "distance_m": points[0]["distance_m"]}
+        track["points"] = tuple(points)
+        with self.assertRaisesRegex(ValueError, "strictly increasing"):
+            build_circuit_visual_state_v455(track, ())
+
+    def test_refuses_non_finite_centreline_coordinates(self):
+        track = load_circuit_visual_track_v455("Monza")
+        points = list(track["points"])
+        points[0] = {**points[0], "x_m": float("nan")}
+        track["points"] = tuple(points)
+        with self.assertRaisesRegex(ValueError, "coordinates must be finite"):
+            build_circuit_visual_state_v455(track, ())
+
 
 if __name__ == "__main__":
     unittest.main()
