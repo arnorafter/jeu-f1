@@ -10,4 +10,4 @@ V457 raccorde la décision V456 au moteur V101 via V127.
 
 Le tour de l'intervention Safety Car est d'abord simulé sous Safety Car, puis les trois tours de reprise sont ajoutés. Le modèle ne simule pas encore une durée chronométrée d'immobilisation sous drapeau rouge : aucun temps d'arrêt n'est ajouté au classement.
 
-Validation CI actuelle : 6 tests V455 + 6 tests V456, tests V127 hérités, et compilation V101/V127/V456. Les tests de simulation V101 à 18 voitures ne sont pas exécutables dans ce dépôt isolé : ses modules physiques historiques importés (V40/V41/V50/V51) ne sont pas présents comme sources Python dans l'arbre Git. Le raccordement V101 est donc compilé, mais son exécution complète de bout en bout reste à valider dès que ces dépendances seront disponibles.
+Validation CI : les dépendances physiques historiques sont restaurées depuis l'archive V57 déjà versionnée dans le dépôt. La suite exécute les tests V101, V127, V455, V456 et un test d'intégration V457 qui lance réellement les 18 voitures sur le tour d'intervention puis les trois tours ajoutés. Le drapeau rouge ne reçoit toujours pas de durée d'immobilisation chronométrée.
