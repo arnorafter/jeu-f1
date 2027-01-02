@@ -2831,3 +2831,17 @@ Le run PR [53052125585](https://github.com/arnorafter/jeu-f1/actions/runs/530521
 - Les profils sont disponibles par loader Python ; aucune intégration d'un menu graphique de sélection n'est annoncée. Les largeurs provisoires servent à la QA/gameplay, pas aux limites officielles ou pénalités.
 - Rapport : `SUIVI/EXECUTIONS/V442-V443-PROFILS-JOUABLES-ABU-DHABI-IMOLA-2027-01-01.md`.
 - Attendre le workflow complet V396 (incluant V440/V442) avant de déclarer la validation terminée. Aucun merge/déploiement, règles sportives inchangées.
+
+
+## Continuité — 2 janvier 2027, 09h50 Europe/Paris — reprise V454
+
+- main HEAD relue : 123e3fcf6a6c266747da5ced9c3583d0ebda3df5.
+- PR #242 reste ouverte en brouillon, branche feature/v393-track-frame-duel-geometry ; PR #244 reste ouverte en brouillon, branche feature/v453-production-wheel-manifest-v395, base PR #242. Les branches divergent (7 commits en avance, 4 en retard au dernier compare). Ne pas fusionner/rebaser sans réconciliation.
+- V453 sur PR #244 : run 53274121682 success, 28/28 tests et compileall. Les données de roues restent synthétiques QA ; V228 main n'a pas de données physiques approuvées par voiture.
+- Correction V401 test : les frames sans séparation latérale ne doivent pas être classées inside/outside ; la condition d'acceptation doit exiger une preuve de track limits vraie. Run 53274405308 success.
+- Correction V405 test : cinq probes Nürburgring passent désormais des dimensions de roues synthétiques QA explicites (2,8 m / 1,6 m) au pipeline V395. Run V403 53274470139 success : 5 + 8 + 4 + 31 tests, compileall.
+- V413 run 53274410685 success ; V452 run 53274410538 success.
+- Le run V453 53274410741 sur PR #242 échoue car le module V453 appartient à la branche enfant PR #244 et n'est pas présent sur la base PR #242 ; ne pas confondre avec la CI V453 verte sur sa branche.
+- V86 run 53274410720 et V295/V296 run 53274410702 encore en cours au contrôle. Les erreurs antérieures V261 gap_before_by_id non défini et test UI STOP et RELEASE restent à vérifier.
+- Priorité : poursuivre la géométrie et les duels deux voitures ; aucune règle sportive, pénalité ou Safety Car ne doit être changée. Ne pas déclarer la latéralité production terminée tant que dimensions sourcées des 18 voitures et réconciliation PR ne sont pas acquises. Avancement 87 %, delta 0.
+- Rapport de reprise : SUIVI/EXECUTIONS/V454-REPRISE-CI-GEOMETRIE-2027-01-02.md.
