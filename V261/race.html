@@ -109,29 +109,45 @@ button,input,select{font:inherit;color:inherit}button,.file{border:1px solid var
 (()=> {
 const $=id=>document.getElementById(id);
 let payload=null,sessionId=null,timer=null,lastFlash=null,flashHideTimer=null;
-let circuitDrawFrame=null;
+let circuitDrawFrame=null,circuitCurrent=new Map(),circuitTarget=new Map(),circuitFrom=new Map(),circuitStarted=0,circuitLatest=null;
 function drawFullCircuit(p){
  const visual=p.circuit_visual,canvas=$("fullCircuitCanvas");
  if(!canvas||!visual||!Array.isArray(visual.track_points)||!Array.isArray(visual.cars)||visual.cars.length!==18)return;
+ const now=performance.now();
+ const ease=t=>t*t*(3-2*t);
+ const priorProgress=Math.min(1,(now-circuitStarted)/950);
+ for(const car of visual.cars){
+  const current=circuitCurrent.get(car.car_id),from=circuitFrom.get(car.car_id),target=circuitTarget.get(car.car_id);
+  if(current&&from&&target){const q=ease(priorProgress);circuitCurrent.set(car.car_id,{x:from.x+(target.x-from.x)*q,y:from.y+(target.y-from.y)*q});}
+  else circuitCurrent.set(car.car_id,{x:car.x_m,y:car.y_m});
+ }
+ circuitFrom=new Map(visual.cars.map(car=>[car.car_id,circuitCurrent.get(car.car_id)||{x:car.x_m,y:car.y_m}]));
+ circuitTarget=new Map(visual.cars.map(car=>[car.car_id,{x:car.x_m,y:car.y_m}]));
+ circuitStarted=now;circuitLatest={p,visual};
  if(circuitDrawFrame!==null)cancelAnimationFrame(circuitDrawFrame);
  const ctx=canvas.getContext("2d"),w=canvas.width,h=canvas.height,pad=65,pts=visual.track_points;
  const xs=pts.map(q=>q.x_m),ys=pts.map(q=>q.y_m),minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys);
  const scale=Math.min((w-2*pad)/Math.max(maxX-minX,1),(h-2*pad)/Math.max(maxY-minY,1));
  const ox=(w-(maxX-minX)*scale)/2,oy=(h-(maxY-minY)*scale)/2;
  const xy=(x,y)=>[ox+(x-minX)*scale,h-(oy+(y-minY)*scale)];
- const draw=()=>{
+ function frame(){
+  const q=ease(Math.min(1,(performance.now()-circuitStarted)/950));
   ctx.clearRect(0,0,w,h);ctx.lineCap="round";ctx.lineJoin="round";ctx.beginPath();
-  pts.forEach((q,i)=>{const a=xy(q.x_m,q.y_m);if(i===0)ctx.moveTo(a[0],a[1]);else ctx.lineTo(a[0],a[1]);});
+  pts.forEach((point,i)=>{const a=xy(point.x_m,point.y_m);if(i===0)ctx.moveTo(a[0],a[1]);else ctx.lineTo(a[0],a[1]);});
   ctx.closePath();ctx.strokeStyle="#64748b";ctx.lineWidth=28;ctx.stroke();
   ctx.strokeStyle="#d8e0e8";ctx.lineWidth=2;ctx.setLineDash([12,12]);ctx.stroke();ctx.setLineDash([]);
   visual.cars.slice().sort((a,b)=>b.position-a.position).forEach(car=>{
-   const a=xy(car.x_m,car.y_m);ctx.beginPath();ctx.arc(a[0],a[1],11,0,Math.PI*2);
+   const from=circuitFrom.get(car.car_id)||{x:car.x_m,y:car.y_m},to=circuitTarget.get(car.car_id)||from;
+   const x=from.x+(to.x-from.x)*q,y=from.y+(to.y-from.y)*q;
+   circuitCurrent.set(car.car_id,{x,y});
+   const a=xy(x,y);ctx.beginPath();ctx.arc(a[0],a[1],11,0,Math.PI*2);
    ctx.fillStyle=car.team_colour;ctx.fill();ctx.lineWidth=2;ctx.strokeStyle="#fff";ctx.stroke();
    ctx.fillStyle="#fff";ctx.font="bold 14px system-ui";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(String(car.position),a[0],a[1]);
   });
- };
- draw();
- $("circuitVisualStatus").textContent="18 voitures · tracé "+visual.gp+" · progression issue du moteur de course";
+  if(q<1)circuitDrawFrame=requestAnimationFrame(frame);else circuitDrawFrame=null;
+ }
+ frame();
+ $("circuitVisualStatus").textContent="18 voitures · tracé "+visual.gp+" · déplacement animé depuis la progression du moteur";
  const rc=p.race_control||{},duel=p.duel_trajectory||{},flash=p.next_flash||{};
  const pitNow=[...(p.engineer_state?.stint_history||[]),...(p.engineer_state?.rival_pit_stops||[])].some(x=>x.lap===p.lap);
  const label=rc.red_flag_active?"🔴 DRAPEAU ROUGE":rc.safety_car_active?"🟡 SAFETY CAR DÉPLOYÉE":duel.sample_count?"⚔️ DUEL EN COURS":flash.kind==="OVERTAKE_CONFIRMED"?"↗ DÉPASSEMENT CONFIRMÉ":pitNow?"🛠 ARRÊT AU STAND":"🟢 COURSE EN PISTE";
