@@ -37,6 +37,7 @@ class TrackAwareOvertakeRunV395:
     swept_geometry_audit: SweptRectAuditV404
     track_limits_sampled_clear: bool | None
     contact_free: bool
+    duel_resolved: bool
 
     @property
     def track_limits_clear(self) -> bool | None:
@@ -162,13 +163,18 @@ def run_track_aware_overtake_v395(
         geometry.overlap_count == 0
         and swept_geometry.unresolved_interval_count == 0
     )
+    # Resolution and clean-pass acceptance are deliberately separate.
+    # A contact or track departure is a possible duel outcome, not a reason
+    # to suppress the duel. Only unresolved swept intervals prevent resolution.
+    duel_resolved = (
+        scenario.accepted and swept_geometry.unresolved_interval_count == 0
+    )
     candidate_accepted = (
-        scenario.accepted and contact_free
-        and track_limits_sampled_clear is True
+        duel_resolved and contact_free and track_limits_sampled_clear is True
     )
     return TrackAwareOvertakeRunV395(
         circuit, scenario, geometry, swept_geometry, track_limits_sampled_clear,
-        contact_free, candidate_accepted,
+        contact_free, duel_resolved, candidate_accepted,
     )
 
 
