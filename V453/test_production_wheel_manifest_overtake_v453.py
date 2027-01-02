@@ -61,6 +61,18 @@ class V453Tests(unittest.TestCase):
         self.assertEqual(call["wheelbase_m_by_car"], expected_base)
         self.assertEqual(call["wheel_track_m_by_car"], expected_track)
 
+
+    def test_default_uses_same_2024_gameplay_geometry_for_all_18_cars(self):
+        payload = self.kwargs()
+        payload.pop("wheel_geometry_records")
+        with patch("V453.production_wheel_manifest_overtake_v453.run_track_aware_overtake_v395",
+                   return_value="default-baseline") as downstream:
+            result = run_production_manifest_overtake_v453(source_run(), **payload)
+        self.assertEqual(result, "default-baseline")
+        call = downstream.call_args.kwargs
+        self.assertEqual(set(call["wheelbase_m_by_car"].values()), {3.6})
+        self.assertEqual(set(call["wheel_track_m_by_car"].values()), {2.0})
+
     def test_rejects_manifest_roster_that_differs_from_simulation(self):
         payload = self.kwargs()
         payload["roster_ids"] = ("OTHER",) + IDS[1:]
