@@ -2856,3 +2856,13 @@ Le run PR [53052125585](https://github.com/arnorafter/jeu-f1/actions/runs/530521
 - Limite : aucune donnée source réelle de géométrie des roues pour les 18 voitures n'est encore embarquée. Les fixtures sont synthétiques et ne valent pas comme données physiques. Le raccordement au moteur live n'est pas déclaré terminé.
 - Ne pas commencer incidents/pénalités/Safety Car avant clôture de la latéralité, conformément au verrou utilisateur. Les échecs historiques V261/V86/V295 observés sur la tête PR #242 restent à traiter séparément après résolution du défaut de latéralité, sans modifier les règles sportives.
 - Commits V453 : `a778dfb6` code, `5933f5e8` tests, `9b7c820f` README, `2a0550c8` rapport initial, `41062d79` rapport CI.
+
+
+## Continuité — 2 janvier 2027, 14h00 — V455 animation des trajectoires
+
+- Branche de travail : `feature/v393-track-frame-duel-geometry`, PR #242 conservée ouverte en brouillon. La branche de référence du dépôt reste `main`; aucune fusion/rebase n'est effectuée ici.
+- V455 ajoute le rendu animé des trajectoires synchronisées V377 déjà publiées dans le snapshot V261. Le rendu utilise les positions longitudinales et latérales des deux voitures et n'invente aucune position.
+- Si aucune trajectoire n'est publiée, le panneau reste en attente. Le fournisseur de mouvement n'est pas encore automatiquement connecté à la simulation active ; cette connexion reste la prochaine étape technique après validation du rendu.
+- Commits : `72360d3`, `7c41444`, `8821cd2`. Rapport : `SUIVI/EXECUTIONS/V455-ANIMATION-TRAJECTOIRES-DUEL-2027-01-02.md`.
+- Au relevé, V261 run `53300949688` est en cours, V86 run `53300950373` en attente ; aucun succès final de la nouvelle tête n'est encore revendiqué.
+- Règles sportives, dimensions communes validées, calculs de duel et historiques antérieurs inchangés. Aucun merge, aucun déploiement, aucune dépense ni activation de facturation.
