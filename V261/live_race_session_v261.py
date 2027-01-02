@@ -370,12 +370,21 @@ def _publish_provider_duel_motion_v261(
     missing = required - set(supplied)
     if missing:
         raise ValueError("Motion provider missing fields: " + ", ".join(sorted(missing)))
+    supplied_lap = supplied.get("lap", lap)
+    if (
+        isinstance(supplied_lap, bool)
+        or not isinstance(supplied_lap, int)
+        or supplied_lap != lap
+    ):
+        raise ValueError(
+            "Motion provider lap must be an integer matching the current live lap"
+        )
     result = publish_motion_run_duel_v261(
         session.session_id, supplied["motion_run"],
         supplied["targets_by_car"],
         supplied["max_lateral_speed_mps_by_car"],
         supplied["attacker_id"], supplied["defender_id"],
-        lap=int(supplied.get("lap", lap)),
+        lap=supplied_lap,
     )
     with session.lock:
         session.duel_motion_source_status = {
