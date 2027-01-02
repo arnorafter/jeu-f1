@@ -69,10 +69,16 @@ def build_circuit_visual_state_v455(
     length = float(track["circuit_length_m"])
     if len(standings) != 18:
         raise ValueError("V455 live circuit view requires all 18 cars")
+    car_ids = [str(row.car_id if hasattr(row, "car_id") else row["car_id"])
+               for row in standings]
+    if any(not car_id for car_id in car_ids) or len(set(car_ids)) != 18:
+        raise ValueError("V455 live circuit view requires 18 unique non-empty car IDs")
     cars = []
     for row in standings:
         progress_laps = float(row.progress_laps if hasattr(row, "progress_laps")
                               else row["progress_laps"])
+        if not __import__("math").isfinite(progress_laps):
+            raise ValueError("V455 progress_laps values must be finite")
         fraction = progress_laps % 1.0
         distance = fraction * length
         x, y = _point_at_distance_v455(points, length, distance)
