@@ -12,7 +12,7 @@ button,input,select{font:inherit;color:inherit}button,.file{border:1px solid var
 .setup{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px}.setupgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;align-items:end}.field{display:grid;gap:6px}.field label{font-size:12px;color:var(--muted)}select{background:#0d141e;border:1px solid var(--line);border-radius:9px;padding:10px;width:100%}.hint{color:var(--muted);font-size:12px;margin:12px 0 0}
 .grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(290px,.8fr);gap:14px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;overflow:hidden;min-width:0}.head{padding:14px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px}.head h2,.head h3{margin:0;font-size:16px}.body{padding:15px 16px}.metrics{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin-bottom:14px}.metric{background:var(--panel2);padding:12px;border-radius:11px}.metric small{display:block;color:var(--muted);font-size:11px}.metric strong{display:block;font-size:23px;margin-top:3px;font-variant-numeric:tabular-nums}
 .tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);font-size:13px}th{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}tr:last-child td{border-bottom:0}.me{background:#25354a}.pos{color:var(--muted);width:35px}.gap{text-align:right;font-variant-numeric:tabular-nums}
-.flash{background:#332a14;border:1px solid #80651f;padding:14px;border-radius:12px;margin-bottom:12px}.flash strong{display:block;color:var(--yellow);font-size:12px;text-transform:uppercase}.flash p{margin:5px 0 0}.quiet{color:var(--muted);font-size:13px}
+.flash{background:#332a14;border:1px solid #80651f;padding:14px;border-radius:12px;margin-bottom:12px}.flash strong{display:block;color:var(--yellow);font-size:12px;text-transform:uppercase}.flash p{margin:5px 0 0}.race-control-banner{display:none;padding:17px 18px;border-radius:13px;margin:0 0 13px;border:2px solid;font-weight:650;box-shadow:0 8px 26px #0005}.race-control-banner.visible{display:block}.race-control-banner strong{display:block;font-size:clamp(17px,2.4vw,25px);letter-spacing:.045em}.race-control-banner p{margin:5px 0 0;font-size:14px}.race-control-banner.red-flag{background:linear-gradient(110deg,#5b1014,#2a1118);border-color:#ff333d;color:#fff}.race-control-banner.restart{background:linear-gradient(110deg,#123b64,#10243a);border-color:#4ba7ff;color:#fff}.race-control-banner.safety-car{background:linear-gradient(110deg,#514015,#2b2616);border-color:#ffdf4d;color:#fff}.quiet{color:var(--muted);font-size:13px}
 .controls{display:grid;grid-template-columns:1fr 1fr;gap:10px}.controls button{width:100%}.radio{display:grid;gap:6px;margin-bottom:12px}.radio label{font-size:12px;color:var(--muted)}.engineer{display:flex;flex-wrap:wrap;gap:7px}.engineer button{padding:8px 10px;font-size:12px}.answer{background:#0e1621;border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:10px;white-space:pre-wrap;font-size:12px;max-height:230px;overflow:auto}
 .notice{border:1px dashed #42566c;border-radius:11px;padding:12px;color:var(--muted);font-size:12px;margin-top:13px}.status{border:1px solid var(--line);border-radius:99px;padding:6px 10px;color:var(--muted);font-size:12px}.hidden{display:none!important}.error{color:#ff8585}.success{color:var(--green)}
 @media(max-width:900px){.grid{grid-template-columns:1fr}.setupgrid{grid-template-columns:1fr 1fr}}@media(max-width:520px){.metrics{grid-template-columns:1fr 1fr}.setupgrid{grid-template-columns:1fr}.head{align-items:flex-start}}
@@ -31,6 +31,7 @@ button,input,select{font:inherit;color:inherit}button,.file{border:1px solid var
  <p class="hint">Le fichier doit contenir les données de course V117 complètes : 18 pilotes, 18 GP et paramètres de course explicites. L'intensité est une valeur physique explicite (0 à 1), jamais déduite de l'humidité de piste. Si elle reste vide, la météo est affichée mais la physique pluie reste désactivée. Le formulaire « Nouvelle partie » ne génère pas encore ce fichier complet ; son raccordement reste à terminer. Une seule course peut être active sur le serveur à la fois.</p>
 </section>
 <section id="race" class="hidden">
+ <div id="raceControlBanner" class="race-control-banner" role="alert" aria-live="assertive"><strong id="raceControlTitle"></strong><p id="raceControlMessage"></p></div>
  <div id="flash" class="flash hidden"><strong id="flashType">Événement</strong><p id="flashMessage"></p></div>
  <div class="metrics">
   <div class="metric"><small>Tour</small><strong id="lap">—</strong></div>
@@ -147,6 +148,17 @@ async function refresh(){
   const tyreTemp=p.player_physics?.tyre_temperature_after_c;$("tyreTemp").textContent=tyreTemp==null?"—":Number(tyreTemp).toFixed(1)+" °C";
   $("rows").innerHTML=rows.length?rows.map(r=>'<tr class="'+(r.car_id===p.player?.car_id?'me':'')+'"><td class="pos">'+safe(r.position)+'</td><td><strong>'+safe(r.driver)+'</strong></td><td>'+safe(r.team)+'</td><td class="gap">'+(r.position===1?'Leader':'+'+Number(r.gap_to_leader_s).toFixed(3)+' s')+'</td><td>'+Number(r.last_lap_s).toFixed(3)+' s</td><td>'+safe(r.compound)+'</td><td>'+Number(r.rubber_remaining_percent).toFixed(1)+' %</td></tr>').join(""):'<tr><td colspan="7" class="quiet">La première boucle démarre…</td></tr>';
   $("updated").textContent=p.waiting_for_player?"Fenêtre de commande ouverte":"Actualisation automatique";$("resumeRace").disabled=!p.waiting_for_player||s.status!=="running";
+  const rc=p.race_control_banner;
+  const raceControlBanner=$("raceControlBanner");
+  if(rc){
+   raceControlBanner.className="race-control-banner visible "+(rc.kind==="red_flag"?"red-flag":rc.kind==="restart"?"restart":"safety-car");
+   $("raceControlTitle").textContent=rc.title||"DIRECTION DE COURSE";
+   $("raceControlMessage").textContent=rc.message||"";
+  }else{
+   raceControlBanner.className="race-control-banner";
+   $("raceControlTitle").textContent="";
+   $("raceControlMessage").textContent="";
+  }
   if(p.next_flash&&p.next_flash.event_id!==lastFlash){lastFlash=p.next_flash.event_id;$("flash").classList.remove("hidden");$("flashType").textContent=p.next_flash.kind;$("flashMessage").textContent=p.next_flash.message;}
   if(s.status==="completed"||s.status==="error"){clearInterval(timer);$("status").textContent=s.status==="completed"?"Course terminée":"Erreur de course";if(s.error)$("message").textContent=s.error;}
  }catch(err){$("message").textContent=err.message;}
