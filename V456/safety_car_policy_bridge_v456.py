@@ -29,7 +29,6 @@ class SafetyCarControlRecordV456:
     restart_action: SafetyCarRestartActionV455
     restart_laps: int
     reason: str
-    restart_laps: int = 0
 
 
 DeploymentPolicyV456 = Callable[[SafetyCarPolicyContextV127], bool]
