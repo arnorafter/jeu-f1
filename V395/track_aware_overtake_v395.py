@@ -167,7 +167,11 @@ def run_track_aware_overtake_v395(
     # A contact or track departure is a possible duel outcome, not a reason
     # to suppress the duel. Only unresolved swept intervals prevent resolution.
     duel_resolved = (
-        scenario.accepted and swept_geometry.unresolved_interval_count == 0
+        scenario.audit.longitudinal.passed
+        and all(
+            interval.certified_clear or interval.midpoint_overlap_detected
+            for interval in swept_geometry.intervals
+        )
     )
     candidate_accepted = (
         duel_resolved and contact_free and track_limits_sampled_clear is True
