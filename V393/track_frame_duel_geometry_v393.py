@@ -167,7 +167,8 @@ def _wheels_outside_track_v393(
 
     Wheelbase and axle track are explicit inputs; overall body dimensions are
     not silently substituted.
-    One wheel outside is tolerated; two are not.
+    The count is diagnostic evidence only; this function does not impose a
+    general off-track prohibition or decide sporting consequences.
     """
     widths = _track_widths_at_v393(track, station_m)
     if widths is None:
