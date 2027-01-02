@@ -145,7 +145,7 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
             )
             event_source(58, ())
             result = []
-            with patch.object(live_session, "RESTART_RED_FLAG_COUNTDOWN_SECONDS", 0), patch.object(live_session, "RESTART_START_LIGHTS_SECONDS", 0.05):
+            with patch.object(live_session, "RESTART_RED_FLAG_COUNTDOWN_SECONDS", 0), patch.object(live_session, "RESTART_START_LIGHTS_SECONDS", 0.5):
                 worker = Thread(target=lambda: result.append(event_source(59, ())))
                 worker.start()
                 deadline = time.time() + 2
