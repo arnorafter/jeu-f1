@@ -6935,3 +6935,12 @@ Brancher le contrat V446 dans les scénarios de duel à deux voitures et faire c
 - Confirmation append-only : `SUIVI/EXECUTIONS/V457-CI-CONFIRMATION-2027-01-02.md`.
 - La validation ciblée ne démontre pas qu'un provider réel est enregistré dans la configuration du serveur ; le flux automatique V101→V161→V377 demeure la prochaine tâche fonctionnelle.
 - PR #242 reste ouverte et non fusionnée. Aucun déploiement.
+
+
+## Relevé append-only — V458 — 2 janvier 2027
+
+- Audit du raccordement V101 → V160 → V161 → V377 → V261 : le provider V261 est optionnel et aucun provider automatique n'est enregistré par défaut. La boucle V101 ne fournit actuellement que les états et temps de fin de tour, pas les frames intra-tour synchronisées nécessaires.
+- V160 n'est qu'un pont d'intégration et n'invente pas les vitesses. V161 exige des profils locaux de vitesse et des paramètres dynamiques par voiture contrôlés. V377 exige des timelines latérales explicites. Les modules V393/V404/V452/V453 valident des trajectoires déjà produites, ils ne sont pas un solveur.
+- Les entrées nécessaires et le plan de raccordement sont consignés dans `SUIVI/EXECUTIONS/V458-AUDIT-RACCORDEMENT-CINEMATIQUE-REEL-2027-01-02.md`.
+- Décision : ne pas transformer les chronos de fin de tour ou les écarts en fausse télémétrie ; ne pas promouvoir les fixtures synthétiques en preuve runtime. V457 reste un garde-fou CI réussi, pas une activation du moteur.
+- Aucun paramètre sportif ou dimension validée n'est modifié. Aucun duel réel n'est déclaré opérationnel ; aucun déploiement.
