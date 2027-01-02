@@ -239,6 +239,13 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
         deadline = time.time() + 60
         state = get_live_race_v261(session_id)
         while state["status"] in ("starting", "running") and time.time() < deadline:
+            if state.get("waiting_for_player"):
+                try:
+                    queue_player_command_v261(session_id, {"continue": True})
+                except ValueError:
+                    # The live decision window may have closed between the snapshot
+                    # and the command; fetch the next authoritative state instead.
+                    pass
             time.sleep(0.03)
             state = get_live_race_v261(session_id)
         self.assertEqual(state["status"], "completed", state["error"])
