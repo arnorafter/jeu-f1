@@ -260,6 +260,30 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
         ))
         self.assertFalse(session.pending_investigations)
 
+    def test_weather_holds_last_generated_observation_during_late_race_extension(self):
+        from V298.live_race_weather_v298 import observe_live_weather_v298
+
+        report = {
+            "version": "V292",
+            "deterministic": True,
+            "historical_observation": False,
+            "gp": "Abu Dhabi",
+            "timeline": [
+                {"lap": 1, "condition": "DRY", "air_temp_c": 30.0,
+                 "track_temp_c": 38.0, "humidity_pct": 40.0,
+                 "wind_kph": 10.0, "track_wetness": 0.0, "rainfall": "NONE"},
+                {"lap": 2, "condition": "TRANSITION", "air_temp_c": 29.0,
+                 "track_temp_c": 35.0, "humidity_pct": 55.0,
+                 "wind_kph": 12.0, "track_wetness": 0.2, "rainfall": "RAIN"},
+            ],
+        }
+        weather = observe_live_weather_v298(report, 5)
+        self.assertEqual(weather["lap"], 5)
+        self.assertEqual(weather["weather_source_lap"], 2)
+        self.assertTrue(weather["extended_race_weather"])
+        self.assertEqual(weather["condition"], "TRANSITION")
+        self.assertEqual(weather["rainfall"], "RAIN")
+
     def test_late_safety_car_extends_once_to_three_green_laps_and_compresses_the_field(self):
         payload = synthetic_complete_input()
         driver = load_driver_profiles_v116()[0].driver
