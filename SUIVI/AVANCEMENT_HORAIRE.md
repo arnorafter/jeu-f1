@@ -6862,3 +6862,15 @@ Brancher le contrat V446 dans les scénarios de duel à deux voitures et faire c
 - Confirmation archivée dans `SUIVI/EXECUTIONS/V452-CONFIRMATION-CI-2027-01-02.md`.
 - Portée inchangée : intégration validée avec fixtures QA synthétiques uniquement. Dimensions réelles des 18 voitures absentes ; V395 non raccordée à V452 en production ; latéralité toujours verrouillée.
 - Avancement global maintenu à 87 %, delta 0 point. Aucune règle sportive, version antérieure ou calibration modifiée. Aucun merge ni déploiement.
+
+
+## Relevé automatisé — 2 janvier 2027, 09:02 — V395 dimensions de roues explicites
+
+- Branche de travail : `feature/v393-track-frame-duel-geometry`. Modifications V395 publiées sur cette branche ; historique antérieur conservé.
+- V395 accepte maintenant les cartes explicites d'empattement et de voie et les transmet à V393. En l'absence de ces deux entrées, le nombre de roues hors limites reste inconnu ; aucune dimension n'est inférée de la carrosserie.
+- Les tests V395 utilisent uniquement des valeurs synthétiques QA explicites (2,8 m / 1,6 m), jamais des dimensions réelles de course.
+- CI sur le commit `85348387ad9a86cf8ded405e882d64d9c4a99cc6` : V393 Track-Frame Duel Geometry réussi (17 tests V393/V394/V395, 21 tests V394/V395 et 6 tests V385), V386 réussi, V413 Continuous Duel Acceptance Gate réussi. V396 était encore en cours au moment du relevé.
+- Le manifeste source-backed V450/V451/V452 n'est pas encore raccordé à V395 ; les dimensions réelles et sourcées des 18 voitures manquent encore au pipeline de course. Verrou de latéralité non levé.
+- Avancement fonctionnel maintenu à 87 %, delta 0 point. Aucune règle sportive, donnée de circuit, dimension réelle, coefficient, pondération ou résultat historique modifié.
+- Prochaine tâche : connecter V395 à V452 et exiger un manifeste sourcé complet pour les 18 voitures avant validation de limites. Aucun travail incidents/pénalités/Safety Car avant clôture de la latéralité.
+- Aucune fusion, aucun déploiement, aucune dépense, activation de facturation ou ajout de moyen de paiement.
