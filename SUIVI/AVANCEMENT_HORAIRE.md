@@ -6905,3 +6905,13 @@ Brancher le contrat V446 dans les scénarios de duel à deux voitures et faire c
 - CI V453 run `53295564595` : success, 27 tests réussis et compilation V377–V453 réussie.
 - Les fixtures sont synthétiques QA uniquement. Aucune source réelle de dimensions de roues des 18 voitures n'est fournie par le dépôt ; la disponibilité des données physiques reste un blocage distinct.
 - Aucun changement des règles de priorité, responsabilité, pénalités, Safety Car ou des réglages. Aucun merge ni déploiement.
+
+
+## Relevé automatisé — 2 janvier 2027, 14h00 — V455 animation des trajectoires de duel
+
+- V261 affiche maintenant les trajectoires synchronisées des deux voitures sur un canvas et anime les marqueurs à partir des échantillons V377 réellement publiés. Aucun écart de temps ou classement n'est converti en géométrie.
+- En absence de trajectoire synchronisée, l'écran indique l'attente et n'invente pas de mouvement. Le fournisseur V377 n'est pas encore automatiquement raccordé à la simulation active : cette livraison couvre le rendu des trajectoires reçues.
+- Commits : `72360d3` (rendu/animation), `7c41444` (régression UI), `8821cd2` (workflow UI).
+- Rapport append-only : `SUIVI/EXECUTIONS/V455-ANIMATION-TRAJECTOIRES-DUEL-2027-01-02.md`.
+- Au contrôle initial, V261 run `53300949688` est en cours, V86 run `53300950373` en attente ; V403 run `53300949772` est réussi. Les validations de la tête finale restent à confirmer.
+- Aucune règle sportive, dimension, calibration ou calcul de duel modifié. Aucun merge ni déploiement. Avancement global inchangé à 87 %, delta 0 point.
