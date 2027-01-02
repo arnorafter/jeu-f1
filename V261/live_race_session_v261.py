@@ -67,6 +67,7 @@ RESTART_START_LIGHTS_SECONDS = 2.5  # legacy UI/test compatibility; V210 timing 
 class _RaceControlDecisionV261:
     active: bool
     restart_laps: int = 0
+    restart_grid: bool = False
     start_delay_s: float = 0.0
     start_car_id: str | None = None
 
