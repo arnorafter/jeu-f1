@@ -109,9 +109,9 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
             blue_prestart_duration_s=5.0,
             lights_out_delay_after_fifth_red_s=2.0,
         )
-        with patch.object(session.restart_start_event, "wait", side_effect=wait), \\
-             patch.object(live_session, "sleep", side_effect=sleep_calls.append), \\
-             patch.object(live_session, "build_start_signal_v210", return_value=signal), \\
+        with patch.object(session.restart_start_event, "wait", side_effect=wait), \
+             patch.object(live_session, "sleep", side_effect=sleep_calls.append), \
+             patch.object(live_session, "build_start_signal_v210", return_value=signal), \
              patch.object(live_session, "monotonic", return_value=10.0):
             delay = live_session._run_manual_restart_start_v261(session, 59)
 
