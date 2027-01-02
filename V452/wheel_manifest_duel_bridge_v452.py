@@ -39,13 +39,19 @@ def audit_duel_with_wheel_manifest_v452(
     body-size substitutions are allowed. V393 retains the existing rule that
     one wheel outside is tolerated and two or more are not.
     """
-    manifest = validate_wheel_geometry_payload_v451(
-        roster_ids, wheel_geometry_records
-    )
-    if set(manifest.roster_ids) != set(run.samples_by_car):
+    if (
+        isinstance(roster_ids, (str, bytes))
+        or not isinstance(roster_ids, Sequence)
+        or any(not isinstance(car_id, str) or not car_id.strip() for car_id in roster_ids)
+    ):
+        raise ValueError("V452 roster must be a sequence of non-empty car IDs")
+    if set(roster_ids) != set(run.samples_by_car):
         raise ValueError(
             "V452 manifest roster must match the 18 cars in the simulation"
         )
+    manifest = validate_wheel_geometry_payload_v451(
+        roster_ids, wheel_geometry_records
+    )
     return audit_track_frame_duel_v393(
         run,
         track,
