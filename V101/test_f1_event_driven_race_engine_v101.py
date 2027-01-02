@@ -103,6 +103,18 @@ class V101EventDrivenEngineTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "must return a boolean"):
             simulate_event_driven_race_v101(cars, config(cars), lambda lap, snapshot: 1)
 
+    def test_three_lap_restart_requires_active_safety_car(self):
+        cars = grid()
+
+        def invalid_decision(lap, snapshot):
+            if lap == 4:
+                from types import SimpleNamespace
+                return SimpleNamespace(active=False, restart_laps=3)
+            return False
+
+        with self.assertRaisesRegex(ValueError, "requires an active Safety Car"):
+            simulate_event_driven_race_v101(cars, config(cars), invalid_decision)
+
 
 if __name__ == "__main__":
     unittest.main()
