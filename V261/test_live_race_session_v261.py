@@ -86,6 +86,43 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
         self.assertIn("FAUX DÉPART", session.race_control_banner["title"])
         self.assertIn("5 secondes", session.race_control_banner["message"])
 
+    def test_v460_red_flag_restart_waits_30_seconds_before_v210_start_sequence(self):
+        session = SimpleNamespace(
+            session_id="countdown-30-seconds", lock=live_session.RLock(),
+            race_control_banner=None, snapshot={},
+            restart_start_event=live_session.Event(),
+            restart_start_clicked_at=None,
+            restart_start_lights_out_at=None,
+            restart_start_phase=None,
+        )
+        sleep_calls = []
+        wait_calls = []
+        def wait(timeout=None):
+            wait_calls.append(timeout)
+            if len(wait_calls) == 6:
+                session.restart_start_clicked_at = session.restart_start_lights_out_at + 0.1
+                session.restart_start_event.set()
+                return True
+            return False
+
+        signal = SimpleNamespace(
+            blue_prestart_duration_s=5.0,
+            lights_out_delay_after_fifth_red_s=2.0,
+        )
+        with patch.object(session.restart_start_event, "wait", side_effect=wait), \\
+             patch.object(live_session, "sleep", side_effect=sleep_calls.append), \\
+             patch.object(live_session, "build_start_signal_v210", return_value=signal), \\
+             patch.object(live_session, "monotonic", return_value=10.0):
+            delay = live_session._run_manual_restart_start_v261(session, 59)
+
+        self.assertEqual(sleep_calls, [live_session.RESTART_RED_FLAG_COUNTDOWN_SECONDS, 5.0])
+        self.assertEqual(live_session.RESTART_RED_FLAG_COUNTDOWN_SECONDS, 30)
+        self.assertEqual(wait_calls, [1.0, 1.0, 1.0, 1.0, 2.0, None])
+        self.assertEqual(delay, 0.0)
+        self.assertEqual(session.race_control_banner["phase"], "completed")
+        self.assertIn("La course reprend pour trois tours",
+                      session.race_control_banner["message"])
+
     def test_v459_manual_restart_command_only_during_start_lights(self):
         session = SimpleNamespace(
             session_id="restart-test", status="running",
