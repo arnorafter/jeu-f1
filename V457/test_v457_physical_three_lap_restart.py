@@ -46,9 +46,10 @@ class V457PhysicalRestartIntegrationTests(unittest.TestCase):
         )
 
         def incidents(context):
-            if context.lap == 4:
+            if context.lap in (4, 6):
                 return (IncidentObservationV127(
-                    "late-race-blockage", 4, "blocked-car", ("CAR-01", "CAR-02")
+                    f"late-race-blockage-{context.lap}", context.lap,
+                    "blocked-car", ("CAR-01", "CAR-02")
                 ),)
             return ()
 
@@ -90,6 +91,10 @@ class V457PhysicalRestartIntegrationTests(unittest.TestCase):
                             for record in bridge.records[4:]))
         self.assertTrue(all(record.restart_laps == 0
                             for record in bridge.records[4:]))
+        # A second incident requests another deployment on lap 6, but V456
+        # keeps the three-lap restart fixed and V101 continues racing.
+        self.assertTrue(bridge.records[5].deployed)
+        self.assertFalse(bridge.records[5].engine_safety_car_active)
         self.assertIn("red_flag_three_lap_restart", result.decisions[3].reason)
 
 
@@ -111,9 +116,9 @@ class V457PhysicalRestartIntegrationTests(unittest.TestCase):
                 )
 
                 def incidents(context):
-                    if context.lap == intervention_lap:
+                    if context.lap in (intervention_lap, intervention_lap + 1):
                         return (IncidentObservationV127(
-                            f"late-race-{intervention_lap}", intervention_lap,
+                            f"late-race-{context.lap}", context.lap,
                             "blocked-car", ("CAR-01", "CAR-02")
                         ),)
                     return ()
@@ -143,6 +148,7 @@ class V457PhysicalRestartIntegrationTests(unittest.TestCase):
                 )
                 self.assertTrue(all(not record.engine_safety_car_active
                                     for record in restart_records))
+                self.assertTrue(restart_records[0].deployed)
                 self.assertEqual(len(restart_records), 3)
 
 
