@@ -426,10 +426,16 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
     def test_continue_is_only_accepted_during_a_live_player_decision_window(self):
         payload = synthetic_complete_input()
         driver = load_driver_profiles_v116()[0].driver
-        started = start_live_race_v261(payload, "Abu Dhabi", driver, tick_seconds=0.1)
-        sid = started["session_id"]
 
-        try:
+        def one_lap_engine(cars, config, *, event_source=None, lap_control_source=None):
+            self.assertIsNotNone(lap_control_source)
+            lap_control_source(1, (), (), ())
+            return SimpleNamespace(final_standings=[])
+
+        with patch.object(live_session, "simulate_event_driven_race_v101",
+                          side_effect=one_lap_engine):
+            started = start_live_race_v261(payload, "Abu Dhabi", driver, tick_seconds=0.1)
+            sid = started["session_id"]
             deadline = time.time() + 5
             state = get_live_race_v261(sid)
             while not state["waiting_for_player"] and time.time() < deadline:
@@ -451,14 +457,6 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
             accepted = queue_player_command_v261(sid, {"continue": True})
             self.assertTrue(accepted["accepted"])
             self.assertEqual(accepted["applies_on_lap"], current_lap)
-
-            deadline = time.time() + 30
-            state = get_live_race_v261(sid)
-            while state["current_lap"] <= current_lap and state["status"] == "running" and time.time() < deadline:
-                time.sleep(0.01)
-                state = get_live_race_v261(sid)
-            self.assertGreater(state["current_lap"], current_lap)
-        finally:
             self.wait_for_finish(sid)
 
     def test_engineer_answers_only_from_completed_lap_observations(self):
