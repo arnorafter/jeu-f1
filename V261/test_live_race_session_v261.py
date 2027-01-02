@@ -26,6 +26,54 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
                        "impact.chrono_delta_s_per_lap", "impact.affinity_gain_s_per_lap"):
             self.assertIn(marker, html)
 
+
+    def test_v455_race_control_banners_and_fixed_three_lap_restart(self):
+        session = SimpleNamespace(
+            lock=live_session.RLock(),
+            race_laps=60,
+            race_control_banner=None,
+        )
+        config = SimpleNamespace(race_laps=60, safety_car_laps=(57, 58, 60))
+        event_source = live_session._build_race_control_source_v261(session, config)
+
+        normal = event_source(57, ())
+        self.assertTrue(normal.active)
+        self.assertEqual(normal.restart_laps, 0)
+        self.assertEqual(session.race_control_banner["kind"], "safety_car")
+
+        red_flag = event_source(58, ())
+        self.assertTrue(red_flag.active)
+        self.assertEqual(red_flag.restart_laps, 3)
+        self.assertEqual(session.race_laps, 61)
+        self.assertEqual(session.race_control_banner["kind"], "red_flag")
+        self.assertEqual(session.race_control_banner["title"], "DRAPEAU ROUGE")
+
+        first_restart = event_source(59, ())
+        self.assertFalse(first_restart.active)
+        self.assertEqual(session.race_control_banner["kind"], "restart")
+        self.assertEqual(session.race_control_banner["remaining_laps"], 3)
+
+        second_restart = event_source(60, ())
+        self.assertFalse(second_restart.active)
+        self.assertEqual(session.race_control_banner["remaining_laps"], 2)
+        self.assertIn("Nouvelle demande de Safety Car ignorée",
+                      session.race_control_banner["message"])
+
+        third_restart = event_source(61, ())
+        self.assertFalse(third_restart.active)
+        self.assertEqual(session.race_control_banner["remaining_laps"], 1)
+
+    def test_live_race_html_contains_accessible_race_control_banners(self):
+        from pathlib import Path
+        html_path = Path(live_session.__file__).with_name("race.html")
+        html = html_path.read_text(encoding="utf-8")
+        for marker in (
+            'id="raceControlBanner"', 'aria-live="assertive"',
+            'raceControlTitle', 'raceControlMessage',
+            'race-control-banner.red-flag', 'race-control-banner.restart',
+        ):
+            self.assertIn(marker, html)
+
     def wait_for_finish(self, session_id):
         deadline = time.time() + 8
         state = get_live_race_v261(session_id)
@@ -68,7 +116,7 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
         payload["qualifying_order_car_ids"] = list(expected)
         captured = []
 
-        def capture_engine(cars, config, *, lap_control_source=None):
+        def capture_engine(cars, config, *, event_source=None, lap_control_source=None):
             captured.append(tuple(car.car_id for car in cars))
             return SimpleNamespace(final_standings=[])
 
@@ -129,7 +177,7 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
             result = prepare_grid_v92(cars, gp)
             prepared.extend(result.cars)
             return result
-        def capture_engine(cars, config, *, lap_control_source=None):
+        def capture_engine(cars, config, *, event_source=None, lap_control_source=None):
             received.extend(cars)
             return SimpleNamespace(final_standings=[])
         with patch("V261.live_race_session_v261.prepare_grid_v92", side_effect=capture_grid), \
@@ -170,7 +218,7 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
         def prepare_v257(received):
             calls.append(received)
             return plans, {"version": "V257", "all_18_drivers_have_approved_race_setup_penalty": True}
-        def capture_engine(cars, config, *, lap_control_source=None):
+        def capture_engine(cars, config, *, event_source=None, lap_control_source=None):
             return SimpleNamespace(final_standings=[])
         with patch("V257.opponent_ai_season_binding_v257.prepare_opponent_ai_season_v257", side_effect=prepare_v257), \
              patch("V261.live_race_session_v261.simulate_event_driven_race_v101", side_effect=capture_engine):
@@ -300,7 +348,7 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
         )
         captured = []
 
-        def capture_engine(cars, config, *, lap_control_source=None):
+        def capture_engine(cars, config, *, event_source=None, lap_control_source=None):
             config.validate(cars)
             captured.append((tuple(cars), config))
             if lap_control_source is not None:
@@ -336,7 +384,7 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
             prepared_cars.extend(prepared.cars)
             return prepared
 
-        def capture_engine(cars, config, *, lap_control_source=None):
+        def capture_engine(cars, config, *, event_source=None, lap_control_source=None):
             received.extend(cars)
             return SimpleNamespace(final_standings=[])
 
