@@ -282,7 +282,11 @@ def simulate_event_driven_race_v101(
     standings: list[RaceStandingV91] = []
     compounds_used: Dict[str, set[str]] = {c.car_id: {c.starting_compound} for c in cars}
 
-    for lap in range(1, config.race_laps + 1):
+    scheduled_race_laps = config.race_laps
+    effective_race_laps = scheduled_race_laps
+    restart_extension_applied = False
+    lap = 1
+    while lap <= effective_race_laps:
         # The event source is called once at the start of each lap, using only
         # completed standings from prior laps. It supplies an already-decided
         # race-control state; this engine does not infer incidents or invent rules.
@@ -298,8 +302,21 @@ def simulate_event_driven_race_v101(
                 )
             else:
                 safety_car_active = event_source(lap, previous_snapshot)
-            if not isinstance(safety_car_active, bool):
-                raise ValueError("V101 event source must return a boolean Safety Car state")
+            restart_laps = 0
+            if isinstance(safety_car_active, bool):
+                pass
+            elif type(getattr(safety_car_active, "active", None)) is bool:
+                restart_laps = getattr(safety_car_active, "restart_laps", 0)
+                if not isinstance(restart_laps, int) or restart_laps not in (0, 3):
+                    raise ValueError("V101 restart_laps must be 0 or exactly 3")
+                safety_car_active = safety_car_active.active
+            else:
+                raise ValueError("V101 event source must return bool or a V127 decision")
+            if restart_laps == 3 and not restart_extension_applied:
+                if lap < scheduled_race_laps - 2:
+                    raise ValueError("V101 three-lap restart can only be triggered in the final three scheduled laps")
+                effective_race_laps += 3
+                restart_extension_applied = True
         dynamic_pit_compounds: Dict[str, str] = {}
         dynamic_engine_modes: Dict[str, str] = {}
         if lap_control_source is not None:
@@ -353,7 +370,7 @@ def simulate_event_driven_race_v101(
                                else config.circuit.reference_track_temp_c) + 5.0
             cliff_active = st.tyre.wear >= config.physics_config.compounds[st.tyre.compound].cliff_start_wear
             situation = RaceSituationV51(
-                lap=lap, race_laps=config.race_laps,
+                lap=lap, race_laps=effective_race_laps,
                 position=position_before[car.car_id], gap_ahead_s=ahead, gap_behind_s=behind,
                 rubber_remaining_percent=rubber_before, tyre_temperature_c=temp_before,
                 tyre_cliff_active=cliff_active, engineer_window_remaining_percent=35.0,
@@ -488,6 +505,8 @@ def simulate_event_driven_race_v101(
                 st.last_mode,
             ))
 
+        lap += 1
+
     if config.require_two_slick_compounds:
         missing = [by_id[cid].profile.driver for cid, used in compounds_used.items() if len(used) < 2]
         if missing:
@@ -539,7 +558,7 @@ def simulate_event_driven_race_v101(
     final = tuple(final_rows)
     # The last lap snapshot exposed to consumers is the official finish order,
     # not the provisional interpolation at the leader's finish instant.
-    lap_standings = tuple(row for row in standings if row.lap != config.race_laps) + final
+    lap_standings = tuple(row for row in standings if row.lap != effective_race_laps) + final
     return RaceResultV91(
         final, lap_standings, tuple(decisions), tuple(ledger), tuple(pit_events),
         "V91 integrated physical race prototype: 18 driver profiles; V40 tyre/fuel/temperature and V41 engine health advance per car on the same lap. "
