@@ -37,6 +37,10 @@ def decide_safety_car_restart_v455(
     During that three-lap restart, another Safety Car does not create another
     restart: the race finishes at the end of the already-fixed three laps.
     """
+    if isinstance(race_laps, bool) or not isinstance(race_laps, int):
+        raise TypeError("race_laps must be an integer")
+    if isinstance(current_lap, bool) or not isinstance(current_lap, int):
+        raise TypeError("current_lap must be an integer")
     if race_laps < 3:
         raise ValueError("race_laps must be at least 3")
     if current_lap < 1:
