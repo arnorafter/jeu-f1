@@ -597,18 +597,20 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
 
     def test_frozen_driver_chronometry_is_always_on_and_visible_in_race_snapshot(self):
         driver = load_driver_profiles_v116()[0].driver
-        payload = synthetic_complete_input()
-        default_start = start_live_race_v261(payload, "Abu Dhabi", driver, tick_seconds=0.1)
-        self.assertTrue(default_start["driver_chronometry"]["applied"])
-        self.assertEqual(default_start["driver_chronometry"]["version"], "V319")
-        self.assertEqual(len(default_start["driver_chronometry"]["drivers"]), 18)
-        enabled_payload = synthetic_complete_input()
-        enabled_payload["driver_chronometry_enabled"] = True
-        started = start_live_race_v261(enabled_payload, "Abu Dhabi", driver, tick_seconds=0.1)
-        self.assertTrue(started["driver_chronometry"]["applied"])
-        self.assertEqual(started["driver_chronometry"]["version"], "V319")
-        self.assertTrue(started["driver_chronometry"]["chronometry_applied_once_to_base_lap_time"])
-        self.assertEqual(len(started["driver_chronometry"]["drivers"]), 18)
+        for enabled in (False, True):
+            payload = synthetic_complete_input()
+            payload["driver_chronometry_enabled"] = enabled
+            def one_lap(cars, config, *, event_source=None, lap_control_source=None):
+                lap_control_source(1, (), (), ())
+                return SimpleNamespace(final_standings=[])
+            with patch.object(live_session, "simulate_event_driven_race_v101",
+                              side_effect=one_lap):
+                started = start_live_race_v261(payload, "Abu Dhabi", driver, tick_seconds=0.1)
+                self.assertTrue(started["driver_chronometry"]["applied"])
+                self.assertEqual(started["driver_chronometry"]["version"], "V319")
+                self.assertTrue(started["driver_chronometry"]["chronometry_applied_once_to_base_lap_time"])
+                self.assertEqual(len(started["driver_chronometry"]["drivers"]), 18)
+                self.wait_for_finish(started["session_id"])
 
     def test_legacy_driver_chronometry_flag_does_not_disable_frozen_calibration(self):
         driver = load_driver_profiles_v116()[0].driver
