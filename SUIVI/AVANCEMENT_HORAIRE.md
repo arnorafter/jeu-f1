@@ -6881,3 +6881,15 @@ Brancher le contrat V446 dans les scénarios de duel à deux voitures et faire c
 - Le workflow V396 Full Calendar Track Geometry #53269881285 a terminé avec succès sur le commit `85348387ad9a86cf8ded405e882d64d9c4a99cc6`.
 - V393 Track-Frame Duel Geometry, V386 Integrated Overtake and Tyre Engines et V413 Continuous Duel Acceptance Gate sont également verts sur ce commit.
 - Le résultat valide les tests ciblés après correction des fixtures QA de roues. Il ne valide pas encore l'intégration du manifeste réel V450/V451/V452 dans V395. Latéralité non clôturée ; progression fonctionnelle maintenue à 87 %, delta 0.
+
+
+## Confirmation CI — 2 janvier 2027, 09:46 — V453 manifeste roues vers V395
+
+- V453 ajoute le raccordement additif du manifeste complet V450/V451 au parcours de dépassement V395. Le roster exact de 18 voitures et les 18 preuves de dimensions sont obligatoires ; aucune dimension par défaut ou déduite n'est autorisée.
+- V453 transmet les empattements/voies validés à V395 puis fait réauditer le flux suivi exact par V452. Une divergence entre audits bloque le résultat.
+- GitHub Actions run [53274052167](https://github.com/arnorafter/jeu-f1/actions/runs/53274052167) : **success**, 28/28 tests réussis (V453 5, V452 6, V451 6, V450 6, V395 5) et compilation réussie.
+- Rapport append-only : [V453-RACCORDEMENT-V395-MANIFESTE-ROUES-2027-01-02.md](EXECUTIONS/V453-RACCORDEMENT-V395-MANIFESTE-ROUES-2027-01-02.md).
+- Limite restante : aucune preuve source traçable et complète des dimensions réelles des 18 voitures n'est encore intégrée. Les tests V453 utilisent uniquement des fixtures QA synthétiques ; le raccordement technique n'est pas une validation physique de production.
+- PR #244 ouverte en brouillon, non fusionnée ; PR #242 non fusionnée. Aucun déploiement.
+- Latéralité de production toujours ouverte ; avancement global maintenu à 87 %, delta 0 point. Aucune règle sportive, version antérieure ou calibration modifiée.
+- Aucune dépense, facturation ou modification de moyen de paiement.
