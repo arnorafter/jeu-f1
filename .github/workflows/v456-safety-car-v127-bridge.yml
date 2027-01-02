@@ -15,12 +15,9 @@ jobs:
         with:
           python-version: '3.12'
       - name: Run V455 and V456 tests
-        env:
-          PYTHONPATH: V455:V127:V101:V91:V456
         run: |
+          export PYTHONPATH="$(printf '%s:' V*/)"
           python -m unittest discover -s V455 -p 'test_*.py' -v
           python -m unittest discover -s V456 -p 'test_*.py' -v
       - name: Compile Safety Car layers
-        env:
-          PYTHONPATH: V455:V127:V101:V91:V456
         run: python -m compileall -q V455 V456 V127 V101
