@@ -1,0 +1,20 @@
+name: V455 simple late Safety Car restart
+on:
+  push:
+    branches: [feature/v455-simple-late-safety-car-restart]
+    paths: ['V455/**', '.github/workflows/v455-simple-late-safety-car.yml']
+  pull_request:
+    paths: ['V455/**', '.github/workflows/v455-simple-late-safety-car.yml']
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run V455 tests
+        run: python -m unittest discover -s V455 -p 'test_*.py' -v
+      - name: Compile V455
+        run: python -m compileall -q V455
