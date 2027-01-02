@@ -6,6 +6,9 @@ on:
       - "V261/**"
       - "V377/**"
       - "V161/**"
+      - "V101/**"
+      - "V91/**"
+      - "F1_Race_Physics_V57_research_package.zip"
       - ".github/workflows/v261-duel-trajectory-bridge.yml"
   pull_request:
     paths:
