@@ -105,8 +105,14 @@ class V401HockenheimTests(unittest.TestCase):
         self.assertEqual(result.geometry_audit.overlap_count, 0)
         side_by_side = [f for f in result.geometry_audit.frames if f.longitudinal_overlap]
         self.assertTrue(side_by_side)
+        # Frames before lateral separation are legitimately unresolved:
+        # identical racing lines do not establish an inside/outside pair.
+        resolved_side_by_side = [f for f in side_by_side if f.inside_car_id is not None]
+        unresolved_same_line = [f for f in side_by_side if f.inside_car_id is None]
+        self.assertTrue(resolved_side_by_side)
         self.assertTrue(all(f.inside_car_id == "C01" and f.outside_car_id == "C00"
-                            for f in side_by_side))
+                            for f in resolved_side_by_side))
+        self.assertTrue(all(f.outside_car_id is None for f in unresolved_same_line))
         self.assertTrue(all(f.attacker_within_track and f.defender_within_track
                             for f in result.geometry_audit.frames))
         self.assertIsNone(result.track_limits_sampled_clear)
