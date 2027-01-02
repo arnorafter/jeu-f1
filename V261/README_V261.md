@@ -132,3 +132,18 @@ Le compte à rebours et les feux sont visibles dans l'écran de course. Le bouto
 - Le démarrage manuel est accepté uniquement pendant la procédure des feux et une seule fois.
 - Tests ajoutés : compte à rebours/départ manqué, faux départ, garde-fou de commande et présence du contrôle dans l'interface.
 - La validation complète est confiée au workflow V457 sur cette branche ; aucun résultat CI n'est revendiqué tant que GitHub Actions ne l'a pas terminé.
+
+
+## Correctif V460 — départ arrêté après drapeau rouge (2 janvier 2027)
+
+Le départ manuel après drapeau rouge est désormais raccordé aux règles de départ déjà validées en V210/V211, sans créer de seuil ou de pénalité supplémentaire :
+
+- délai de remise en grille de 30 secondes conservé ;
+- pré-départ bleu de 5 secondes ;
+- cinq feux rouges espacés d'une seconde ;
+- extinction variable de 1 à 3 secondes après le cinquième feu, déterminée de façon reproductible via V210 ;
+- toute pression avant extinction est un faux départ et applique uniquement la pénalité approuvée de 5 secondes ;
+- après extinction, la réaction est classée par `classify_reaction_v210` (seuils 0,20 / 0,30 / 0,40 / 0,50 / 0,65 s) ; une réaction lente, y compris supérieure à 0,65 s, ne reçoit aucune pénalité de temps ;
+- les cinq feux affichés dans l'interface suivent leur état réel, un par un.
+
+Le correctif remplace les seuils et la pénalité inventés dans V459 (réaction supérieure à 1 seconde et ajout de 1,5 seconde). Les règles historiques V210/V211 ne sont pas modifiées. La validation automatisée du correctif reste soumise au workflow GitHub Actions de la branche.
