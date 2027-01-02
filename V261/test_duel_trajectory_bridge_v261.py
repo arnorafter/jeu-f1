@@ -161,6 +161,26 @@ class LiveDuelTrajectoryBridgeV261Tests(unittest.TestCase):
         self.assertFalse(self.session.snapshot["duel_motion_source"]["active"])
         self.assertIsNone(self.session.snapshot["duel_motion_source"]["last_error"])
 
+    def test_live_provider_adapter_rejects_a_sample_from_another_lap(self):
+        self.session.duel_motion_source_status = {
+            "configured": True, "active": False, "source": "TEST", "last_error": None
+        }
+        provider_result = {
+            "motion_run": None,
+            "targets_by_car": {},
+            "max_lateral_speed_mps_by_car": {},
+            "attacker_id": "CAR-01",
+            "defender_id": "CAR-02",
+            "lap": 1,
+        }
+        with self.assertRaisesRegex(ValueError, "matching the current live lap"):
+            live._publish_provider_duel_motion_v261(
+                self.session, lambda *args: provider_result,
+                2, (), (), (), self.session.race_cars
+            )
+        self.assertFalse(self.session.snapshot.get("duel_trajectory"))
+        self.assertFalse(self.session.duel_motion_source_status["active"])
+
     def test_rejects_unsynchronized_pair(self):
         run = self.make_run()
         samples = dict(run.samples_by_car)
