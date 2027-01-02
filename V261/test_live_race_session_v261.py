@@ -170,7 +170,8 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
                 lights_out_delay_after_fifth_red_s=0.01,
             )
             with patch.object(live_session, "RESTART_RED_FLAG_COUNTDOWN_SECONDS", 0), \
-                 patch.object(live_session, "build_start_signal_v210", return_value=signal):
+                 patch.object(live_session, "build_start_signal_v210", return_value=signal), \
+                 patch.object(live_session, "monotonic", return_value=10.0):
                 worker = Thread(target=lambda: result.append(event_source(59, ())))
                 worker.start()
                 deadline = time.time() + 7
