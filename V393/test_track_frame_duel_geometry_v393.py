@@ -113,6 +113,22 @@ class V393Tests(unittest.TestCase):
         self.assertLess(one_out, 2)
         self.assertGreaterEqual(two_or_more_out, 2)
 
+    def test_each_axle_uses_track_width_at_its_own_longitudinal_station(self):
+        track = TrackGeometryV393(100.0, (
+            TrackCentrelinePointV393(0.0, 0.0, 0.0, 6.0, 6.0),
+            TrackCentrelinePointV393(20.0, 20.0, 0.0, 6.0, 6.0),
+            TrackCentrelinePointV393(22.75, 22.75, 0.0, 5.0, 6.0),
+            TrackCentrelinePointV393(25.0, 25.0, 0.0, 4.0, 6.0),
+            TrackCentrelinePointV393(27.25, 27.25, 0.0, 3.0, 6.0),
+            TrackCentrelinePointV393(50.0, 50.0, 0.0, 3.0, 6.0),
+        ))
+        # The front-right wheel is outside the narrower edge at its own
+        # station; the rear-right wheel remains inside the wider edge.
+        count = _wheels_outside_track_v393(
+            track, 25.0, 3.0, (1.0, 0.0), 4.5, 2.0
+        )
+        self.assertEqual(count, 1)
+
     def test_rejects_missing_centreline_or_vehicle_data(self):
         track = circular_track()
         run = make_run(track)
