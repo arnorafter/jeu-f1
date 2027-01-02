@@ -14,6 +14,7 @@ button,input,select{font:inherit;color:inherit}button,.file{border:1px solid var
 .tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);font-size:13px}th{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}tr:last-child td{border-bottom:0}.me{background:#25354a}.pos{color:var(--muted);width:35px}.gap{text-align:right;font-variant-numeric:tabular-nums}
 .flash{background:#332a14;border:1px solid #80651f;padding:14px;border-radius:12px;margin-bottom:12px}.flash strong{display:block;color:var(--yellow);font-size:12px;text-transform:uppercase}.flash p{margin:5px 0 0}.flash--red{background:#3a1014;border-color:#c92a35}.flash--red strong{color:#ff737d}.flash--safety_car,.flash--double_yellow{background:#332a14;border-color:#b78a20}.flash--local_yellow{background:#302814;border-color:#80651f}.flash--incident{background:#292131;border-color:#7654a6}.flash--stewards{background:#142b36;border-color:#3a8ba6}.flash--penalty{background:#301b1b;border-color:#a84b4b}.race-flag{font-weight:800;letter-spacing:.06em}.race-flag--red{color:#ff737d;border-color:#c92a35}.race-flag--safety_car,.race-flag--double_yellow,.race-flag--local_yellow{color:var(--yellow);border-color:#b78a20}.race-flag--green{color:var(--green)}.race-control-columns{display:grid;grid-template-columns:1fr 1fr;gap:12px}.race-control-list{display:grid;gap:7px;max-height:230px;overflow:auto}.race-control-item{background:#0e1621;border:1px solid var(--line);border-radius:9px;padding:9px;font-size:12px}.race-control-item strong{display:block;margin-bottom:3px}.race-control-item small{color:var(--muted)}.status-retired{color:#ffb36b;font-weight:800}.status-disqualified{color:#ff737d;font-weight:800}.status-finished{color:var(--green)}.quiet{color:var(--muted);font-size:13px}
 .controls{display:grid;grid-template-columns:1fr 1fr;gap:10px}.controls button{width:100%}.radio{display:grid;gap:6px;margin-bottom:12px}.radio label{font-size:12px;color:var(--muted)}.engineer{display:flex;flex-wrap:wrap;gap:7px}.engineer button{padding:8px 10px;font-size:12px}.answer{background:#0e1621;border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:10px;white-space:pre-wrap;font-size:12px;max-height:230px;overflow:auto}
+.duel-visual-wrap{margin-top:12px;background:#0b121b;border:1px solid var(--line);border-radius:12px;padding:10px}.duel-visual-wrap canvas{display:block;width:100%;height:auto;min-height:150px;max-height:300px}.duel-visual-wrap .quiet{font-size:12px;margin:6px 2px 0}
 .notice{border:1px dashed #42566c;border-radius:11px;padding:12px;color:var(--muted);font-size:12px;margin-top:13px}.status{border:1px solid var(--line);border-radius:99px;padding:6px 10px;color:var(--muted);font-size:12px}.hidden{display:none!important}.error{color:#ff8585}.success{color:var(--green)}
 @media(max-width:900px){.grid{grid-template-columns:1fr}.setupgrid{grid-template-columns:1fr 1fr}.race-control-columns{grid-template-columns:1fr}}@media(max-width:520px){.metrics{grid-template-columns:1fr 1fr}.setupgrid{grid-template-columns:1fr}.head{align-items:flex-start}}
 </style></head><body>
@@ -97,6 +98,7 @@ button,input,select{font:inherit;color:inherit}button,.file{border:1px solid var
    <div id="duelSourceStatus" class="answer">Source de mouvement non raccordée à cette session.</div>
    <div id="duelTrajectoryStatus" class="quiet">Aucune trajectoire de duel publiée.</div>
    <div id="duelTrajectoryMeta" class="quiet"></div>
+   <div class="duel-visual-wrap"><canvas id="duelTrajectoryCanvas" width="1000" height="300" aria-label="Trajectoires synchronisées des deux voitures"></canvas><div id="duelPlaybackStatus" class="quiet">Lecture animée disponible après réception d'une trajectoire.</div></div>
   </div></section>
   <div class="notice">Les trajectoires affichées ici ne sont acceptées que depuis un flux synchronisé V161→V377. Les écarts chronométriques et le classement ne sont jamais convertis en positions latérales. Sans fournisseur physique raccordé, aucun duel géométrique n'est inventé.</div>
 </section>
@@ -151,6 +153,44 @@ $("start").addEventListener("click",async()=>{
   $("status").textContent="Course en préparation";await refresh();timer=setInterval(refresh,700);
  }catch(err){$("message").textContent=err.message;$("start").disabled=false;}
 });
+let duelAnimationKey="",duelAnimationData=null,duelAnimationStarted=0,duelAnimationFrame=null;
+function drawDuelTrajectory(duel){
+ const canvas=$("duelTrajectoryCanvas"),status=$("duelPlaybackStatus");
+ if(!canvas||!status)return;
+ const samples=Array.isArray(duel?.samples)?duel.samples:[];
+ if(samples.length<2){status.textContent="En attente d'une trajectoire synchronisée exploitable.";return;}
+ const key=JSON.stringify([duel.lap,duel.attacker_id,duel.defender_id,samples]);
+ if(key!==duelAnimationKey){duelAnimationKey=key;duelAnimationData=duel;duelAnimationStarted=performance.now();}
+ const data=duelAnimationData,points=data.samples;
+ const width=1000,height=300,pad=42;
+ const all=points.flatMap(p=>[p.attacker,p.defender]);
+ const minX=Math.min(...all.map(p=>p.distance_m)),maxX=Math.max(...all.map(p=>p.distance_m));
+ const minY=Math.min(...all.map(p=>p.lateral_offset_m)),maxY=Math.max(...all.map(p=>p.lateral_offset_m));
+ const spanX=Math.max(1,maxX-minX),spanY=Math.max(1,maxY-minY);
+ const px=p=>pad+(p.distance_m-minX)/spanX*(width-pad*2);
+ const py=p=>height-pad-(p.lateral_offset_m-minY)/spanY*(height-pad*2);
+ const ctx=canvas.getContext("2d");if(!ctx)return;
+ ctx.clearRect(0,0,width,height);ctx.fillStyle="#0b121b";ctx.fillRect(0,0,width,height);
+ ctx.strokeStyle="#26384a";ctx.lineWidth=1;
+ for(let n=0;n<6;n++){const y=pad+n*(height-pad*2)/5;ctx.beginPath();ctx.moveTo(pad,y);ctx.lineTo(width-pad,y);ctx.stroke();}
+ ctx.fillStyle="#9aabba";ctx.font="16px system-ui";ctx.fillText("Trajectoires mesurées · repère longitudinal / latéral",pad,24);
+ const colors=["#ff5555","#42b7ff"];
+ for(const [index,id] of ["attacker","defender"].entries()){
+  ctx.strokeStyle=colors[index];ctx.lineWidth=5;ctx.lineJoin="round";ctx.beginPath();
+  points.forEach((sample,i)=>{const p=sample[id];if(i===0)ctx.moveTo(px(p),py(p));else ctx.lineTo(px(p),py(p));});ctx.stroke();
+ }
+ const elapsed=(performance.now()-duelAnimationStarted)/1000;
+ const duration=Math.max(2,Math.min(8,(points[points.length-1].timestamp_s-points[0].timestamp_s)*0.8));
+ const progress=(elapsed%duration)/duration;
+ const current=Math.min(points.length-1,Math.floor(progress*(points.length-1)));
+ for(const [index,id] of ["attacker","defender"].entries()){
+  const p=points[current][id],x=px(p),y=py(p);
+  ctx.save();ctx.translate(x,y);ctx.fillStyle=colors[index];ctx.strokeStyle="#ffffff";ctx.lineWidth=2;
+  ctx.fillRect(-18,-9,36,18);ctx.strokeRect(-18,-9,36,18);ctx.restore();
+ }
+ status.textContent="Animation synchronisée · tour "+data.lap+" · échantillon "+(current+1)+"/"+points.length+" · temps source "+Number(points[current].timestamp_s).toFixed(3)+" s";
+ if(duelAnimationFrame===null)duelAnimationFrame=requestAnimationFrame(function tick(){duelAnimationFrame=null;drawDuelTrajectory(duelAnimationData);});
+}
 async function refresh(){
  if(!sessionId)return;
  try{
@@ -175,6 +215,7 @@ async function refresh(){
     ?(motionSource.last_error?"Fournisseur configuré · erreur : "+motionSource.last_error:motionSource.active?"Fournisseur actif · dernière publication validée":"Fournisseur configuré · en attente de données synchronisées")
     :"Aucun fournisseur de mouvement raccordé à cette session.";
    const duel=p.duel_trajectory||{};
+   drawDuelTrajectory(duel);
    $("duelTrajectoryStatus").textContent=duel.sample_count
     ?"Dernier duel publié · tour "+duel.lap+" · "+duel.sample_count+" échantillons synchronisés"
     :"Aucune trajectoire de duel publiée.";
