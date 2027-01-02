@@ -616,9 +616,15 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
         driver = load_driver_profiles_v116()[0].driver
         payload = synthetic_complete_input()
         payload["driver_chronometry_enabled"] = False
-        started = start_live_race_v261(payload, "Abu Dhabi", driver, tick_seconds=0.1)
-        self.assertTrue(started["driver_chronometry"]["applied"])
-        self.wait_for_finish(started["session_id"])
+        def one_lap(cars, config, *, event_source=None, lap_control_source=None):
+            lap_control_source(1, (), (), ())
+            return SimpleNamespace(final_standings=[])
+        with patch.object(live_session, "simulate_event_driven_race_v101",
+                          side_effect=one_lap):
+            started = start_live_race_v261(payload, "Abu Dhabi", driver, tick_seconds=0.1)
+            self.assertTrue(started["driver_chronometry"]["applied"])
+            self.assertEqual(started["driver_chronometry"]["version"], "V319")
+            self.wait_for_finish(started["session_id"])
 
     def test_live_launch_rejects_v94_invalid_tyre_strategy_before_creating_session(self):
         driver = load_driver_profiles_v116()[0].driver
