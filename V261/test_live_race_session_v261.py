@@ -38,7 +38,8 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
             restart_start_phase=None,
         )
         with patch.object(session.restart_start_event, "wait", side_effect=[False, False]), \
-             patch.object(live_session, "sleep"):
+             patch.object(live_session, "sleep"), \
+             patch.object(live_session, "monotonic", side_effect=[0.0, 1.1]):
             delay = live_session._run_manual_restart_start_v261(session, 58)
         self.assertEqual(delay, live_session.RESTART_BAD_START_DELAY_SECONDS)
         self.assertEqual(session.race_control_banner["phase"], "completed")
