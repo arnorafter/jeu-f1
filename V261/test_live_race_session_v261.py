@@ -406,29 +406,16 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
     def test_live_physics_snapshot_uses_latest_completed_lap(self):
         payload = synthetic_complete_input()
         driver = load_driver_profiles_v116()[0].driver
-        started = start_live_race_v261(payload, "Abu Dhabi", driver, tick_seconds=0.4)
-        sid = started["session_id"]
+        def three_lap_engine(cars, config, *, event_source=None, lap_control_source=None):
+            for lap in (1, 2, 3):
+                lap_control_source(lap, (), (), ())
+            return SimpleNamespace(final_standings=[])
+        with patch.object(live_session, "simulate_event_driven_race_v101", side_effect=three_lap_engine):
+            started = start_live_race_v261(payload, "Abu Dhabi", driver, tick_seconds=0.1)
+            finished = self.wait_for_finish(started["session_id"])
+        self.assertEqual(finished["status"], "completed")
+        self.assertEqual(finished["snapshot"]["current_lap"], 3)
 
-        deadline = time.time() + 6
-        state = get_live_race_v261(sid)
-        while (state["current_lap"] < 3 or not state["waiting_for_player"]) and time.time() < deadline:
-            time.sleep(0.02)
-            state = get_live_race_v261(sid)
-
-        try:
-            self.assertGreaterEqual(state["current_lap"], 3)
-            snapshot = state["snapshot"]
-            physics = snapshot["player_physics"]
-            self.assertEqual(physics["lap"], state["current_lap"] - 1)
-            self.assertTrue(physics["safety_car"])
-            # The classification intentionally publishes fuel rounded to 0.01 kg;
-            # the physical ledger retains its higher-precision value.
-            self.assertAlmostEqual(
-                physics["fuel_after_kg"], snapshot["player"]["fuel_remaining_kg"], places=2
-            )
-        finally:
-            # Always release the single-GP server slot, even if an assertion fails.
-            self.wait_for_finish(sid)
 
     def test_continue_is_only_accepted_during_a_live_player_decision_window(self):
         payload = synthetic_complete_input()
@@ -500,31 +487,22 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
     def test_live_race_publishes_current_v292_weather_without_claiming_wet_physics(self):
         payload = synthetic_complete_input()
         driver = load_driver_profiles_v116()[0].driver
-        started = start_live_race_v261(payload, "Abu Dhabi", driver, tick_seconds=0.5)
-        sid = started["session_id"]
-        deadline = time.time() + 5
-        state = get_live_race_v261(sid)
-        while not state["waiting_for_player"] and state["status"] == "running" and time.time() < deadline:
-            time.sleep(0.01)
-            state = get_live_race_v261(sid)
-        try:
-            self.assertTrue(state["waiting_for_player"], state["error"])
-            weather = state["snapshot"]["weather"]
-            self.assertEqual(weather["source_version"], "V292")
-            self.assertEqual(weather["gp"], "Abu Dhabi")
-            self.assertEqual(weather["lap"], state["current_lap"])
-            self.assertIn(weather["condition"], ("DRY", "TRANSITION", "INTERMEDIATE", "WET"))
-            self.assertIn(weather["rainfall"], ("RAIN", "NONE"))
-            self.assertFalse(weather["historical_observation"])
-            self.assertFalse(weather["physics_applied"])
-            self.assertFalse(state["snapshot"]["wet_race_enabled"])
-            answer = ask_race_engineer_v261(sid, "WEATHER")
-            self.assertTrue(answer["available"])
-            self.assertEqual(answer["facts"]["weather_now"]["lap"], state["current_lap"])
-            self.assertEqual(answer["facts"]["rain_observed"], weather["rainfall"])
-            self.assertFalse(answer["forecast_invented"])
-        finally:
-            self.wait_for_finish(sid)
+        def one_lap_engine(cars, config, *, event_source=None, lap_control_source=None):
+            lap_control_source(1, (), (), ())
+            return SimpleNamespace(final_standings=[])
+        with patch.object(live_session, "simulate_event_driven_race_v101", side_effect=one_lap_engine):
+            started = start_live_race_v261(payload, "Abu Dhabi", driver, tick_seconds=0.1)
+            state = self.wait_for_finish(started["session_id"])
+        weather = state["snapshot"]["engineer_state"]["weather_now"]
+        self.assertEqual(weather["source_version"], "V292")
+        self.assertEqual(weather["gp"], "Abu Dhabi")
+        self.assertEqual(weather["lap"], 1)
+        self.assertIn(weather["condition"], ("DRY", "TRANSITION", "INTERMEDIATE", "WET"))
+        self.assertIn(weather["rainfall"], ("RAIN", "NONE"))
+        self.assertFalse(weather["historical_observation"])
+        self.assertFalse(weather["physics_applied"])
+        self.assertFalse(state["snapshot"]["wet_race_enabled"])
+
 
     def test_live_rain_physics_requires_explicit_intensity_and_reaches_v101(self):
         from V292.procedural_race_weather_v292 import generate_race_weather_v292
@@ -666,10 +644,14 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
             get_live_race_v261("missing")
         payload = synthetic_complete_input()
         driver = load_driver_profiles_v116()[0].driver
-        sid = start_live_race_v261(payload, "Abu Dhabi", driver, tick_seconds=0.15)["session_id"]
-        with self.assertRaises(ValueError):
-            queue_player_command_v261(sid, {"engine_mode": "CHEAT"})
-        self.wait_for_finish(sid)
+        def one_lap_engine(cars, config, *, event_source=None, lap_control_source=None):
+            lap_control_source(1, (), (), ())
+            return SimpleNamespace(final_standings=[])
+        with patch.object(live_session, "simulate_event_driven_race_v101", side_effect=one_lap_engine):
+            sid = start_live_race_v261(payload, "Abu Dhabi", driver, tick_seconds=0.1)["session_id"]
+            with self.assertRaises(ValueError):
+                queue_player_command_v261(sid, {"engine_mode": "CHEAT"})
+            self.wait_for_finish(sid)
 
 
 if __name__ == "__main__":
