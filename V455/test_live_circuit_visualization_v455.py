@@ -49,6 +49,25 @@ class LiveCircuitVisualizationV455Tests(unittest.TestCase):
         self.assertIn("new Set(duelCurrent?[duel.attacker_id,duel.defender_id]:[])", source)
         self.assertIn('duelCurrent?"⚔️ DUEL EN COURS"', source)
 
+    def test_refuses_duplicate_car_ids_in_full_grid(self):
+        track = load_circuit_visual_track_v455("Monza")
+        rows = tuple(SimpleNamespace(
+            car_id="duplicate" if i < 2 else f"car-{i}",
+            driver=f"Driver {i}", team="Ferrari", position=i + 1,
+            progress_laps=0.1 + i * 0.01,
+        ) for i in range(18))
+        with self.assertRaisesRegex(ValueError, "18 unique"):
+            build_circuit_visual_state_v455(track, rows)
+
+    def test_refuses_non_finite_live_progress(self):
+        track = load_circuit_visual_track_v455("Monza")
+        rows = tuple(SimpleNamespace(
+            car_id=f"car-{i}", driver=f"Driver {i}", team="Ferrari",
+            position=i + 1, progress_laps=float("nan") if i == 0 else i / 20,
+        ) for i in range(18))
+        with self.assertRaisesRegex(ValueError, "finite"):
+            build_circuit_visual_state_v455(track, rows)
+
     def test_refuses_partial_grid(self):
         track = load_circuit_visual_track_v455("Monza")
         with self.assertRaises(ValueError):
