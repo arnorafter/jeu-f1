@@ -36,10 +36,14 @@ def observe_live_weather_v298(report: Mapping[str, Any], lap: int) -> dict[str, 
     if report.get("deterministic") is not True or report.get("historical_observation") is not False:
         raise LiveWeatherErrorV298("Weather report provenance is not approved for V298")
     timeline = report.get("timeline")
-    if not isinstance(timeline, (list, tuple)) or type(lap) is not int or not 1 <= lap <= len(timeline):
-        raise LiveWeatherErrorV298("Requested lap is outside the generated weather timeline")
-    row = timeline[lap - 1]
-    if not isinstance(row, Mapping) or row.get("lap") != lap:
+    if not isinstance(timeline, (list, tuple)) or not timeline or type(lap) is not int or lap < 1:
+        raise LiveWeatherErrorV298("A non-empty V292 timeline and positive lap are required")
+    # A late race-control restart can extend the race beyond its scheduled
+    # distance. No future weather is fabricated: hold the final generated
+    # observation until the extended race ends.
+    source_lap = min(lap, len(timeline))
+    row = timeline[source_lap - 1]
+    if not isinstance(row, Mapping) or row.get("lap") != source_lap:
         raise LiveWeatherErrorV298("V292 weather timeline is not contiguous")
     required = ("condition", "air_temp_c", "track_temp_c", "humidity_pct",
                 "wind_kph", "track_wetness", "rainfall")
@@ -50,6 +54,8 @@ def observe_live_weather_v298(report: Mapping[str, Any], lap: int) -> dict[str, 
         "source_version": "V292",
         "gp": report.get("gp"),
         "lap": lap,
+        "weather_source_lap": source_lap,
+        "extended_race_weather": lap > len(timeline),
         **{key: row[key] for key in required},
         "data_origin": "procedurally_generated_game_weather",
         "historical_observation": False,
