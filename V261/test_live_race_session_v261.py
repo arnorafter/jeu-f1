@@ -93,6 +93,7 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
         session = SimpleNamespace(
             lock=live_session.RLock(),
             race_laps=60,
+            player_car_id="player-car",
             race_control_banner=None,
         )
         config = SimpleNamespace(race_laps=60, safety_car_laps=(57, 58, 60))
