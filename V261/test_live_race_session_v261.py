@@ -74,6 +74,20 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
         ):
             self.assertIn(marker, html)
 
+
+    def test_restart_weather_carries_last_generated_observation_without_forecast(self):
+        report = live_session.prepare_live_weather_v298("Abu Dhabi", 5, 20270102)
+        session = SimpleNamespace(weather_report=report)
+        final_generated = live_session._observe_session_weather_v261(session, 5)
+        first_restart = live_session._observe_session_weather_v261(session, 6)
+        self.assertFalse(final_generated["carried_forward"])
+        self.assertTrue(first_restart["carried_forward"])
+        self.assertEqual(first_restart["lap"], 6)
+        self.assertEqual(first_restart["source_lap"], 5)
+        for key in ("condition", "air_temp_c", "track_temp_c", "humidity_pct",
+                    "wind_kph", "track_wetness", "rainfall"):
+            self.assertEqual(first_restart[key], final_generated[key])
+
     def wait_for_finish(self, session_id):
         deadline = time.time() + 8
         state = get_live_race_v261(session_id)
