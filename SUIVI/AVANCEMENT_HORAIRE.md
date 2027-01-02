@@ -6840,3 +6840,15 @@ Brancher le contrat V446 dans les scénarios de duel à deux voitures et faire c
 - V450 n'invente aucune dimension réelle et ne lève pas le verrou de latéralité. Étape suivante : obtenir des sources documentées pour les 18 empattements/voies, puis raccorder le manifeste à V393/V395 et exécuter les tests d'intégration.
 - Aucune règle sportive, largeur de circuit, calibration, dimension réelle ni version antérieure modifiée. Aucun merge, aucun déploiement, aucun pourcentage supplémentaire revendiqué ; cumul global conservé à 87 %.
 - Aucune dépense, facturation ou moyen de paiement ajouté.
+
+
+## Relevé automatisé — 2 janvier 2027, 08h40 Europe/Paris — V452 pont manifeste roues / V393
+
+- V451 vérifiée sur GitHub Actions : run 53263915056, succès ; 12/12 tests V451/V450 et compilation réussis.
+- V452 ajoute un pont typé qui vérifie la correspondance exacte du roster 18 voitures, valide le manifeste V450/V451, puis transmet les empattements et voies à V393. Six tests d'intégration QA synthétiques et un workflow dédié sont ajoutés.
+- Commits V452 : `d08c22c` (pont), `49c1fb4` (tests), `da7367d` (workflow), `55b22e1` (correctif d'ordre de validation).
+- Première CI V452 : run 53267383099, 22/23 tests réussis ; un test attendait une erreur de correspondance de roster alors que la validation du manifeste rejetait plus tôt les enregistrements. Correctif ciblé committé dans `55b22e1`.
+- Nouvelle CI du correctif : run 53267406994, en file d'attente au dernier contrôle. Aucun succès revendiqué.
+- Limite : les dimensions réelles et sourcées des 18 voitures manquent toujours. V452 prouve le raccordement technique de données fournies à V393 avec fixtures QA uniquement ; aucun raccordement de production V395, aucune certification réelle de dépassement.
+- Cumul conservé à 87 %, delta 0 point. Aucune règle sportive, version antérieure ou calibration modifiée. PR #242 laissée ouverte en brouillon ; aucun merge, aucun déploiement.
+- Aucun paiement, facturation ou moyen de paiement ajouté.
