@@ -6828,3 +6828,15 @@ Brancher le contrat V446 dans les scénarios de duel à deux voitures et faire c
 - Rapport détaillé : `SUIVI/EXECUTIONS/V449-SEPARATION-CONTACT-ROUES-ET-ACCEPTATION-DUEL-2027-01-01.md`.
 - CI des commits récents encore en file d'attente au dernier contrôle ; aucune validation verte revendiquée.
 - Avancement global maintenu à 87 %, delta 0 point. Le prochain verrou est l'intégration de dimensions de roues validées pour les 18 voitures, puis la preuve de franchissement entre échantillons.
+
+
+## Relevé automatisé — 2 janvier 2027, 04h57 Europe/Paris — V450 manifeste des dimensions de roues
+
+- Source de vérité relue sur `main` : continuité et tableau de bord. Le dernier relevé de main confirme HEAD `0870efd5c679d5ed47a48c285c7a5e9910db7a19`, branche par défaut `main`, et succès V86 #2741. La branche de travail de la PR #242 est `feature/v393-track-frame-duel-geometry` ; la branche nommée `feature/v448-four-wheel-track-limit-audit` ne contient pas les fichiers V448 attendus.
+- V449 identifie le verrou concret : aucun empattement/voie traçable pour les 18 voitures n'est raccordé ; les dimensions des fixtures V395 sont synthétiques et ne peuvent pas devenir des données de production.
+- Livraison additive V450 sur la branche de la PR #242 : contrat de manifeste exigeant 18 voitures distinctes, un enregistrement par voiture, deux dimensions positives/finies, provenance, licence et SHA-256 ; six tests QA synthétiques ; workflow CI dédié ; rapport d'exécution.
+- Commits : `01bc0fe` (module), `30bfb33` (tests), `741824d` (workflow), `0511dfb` (rapport), puis ce relevé append-only.
+- Relecture après publication : module, tests et rapport présents sur la branche. Aucun workflow associé aux trois commits de code/tests/workflow n'était encore retourné par l'API au contrôle ; aucune exécution locale n'est disponible ici. Tests V450 non confirmés verts à ce stade.
+- V450 n'invente aucune dimension réelle et ne lève pas le verrou de latéralité. Étape suivante : obtenir des sources documentées pour les 18 empattements/voies, puis raccorder le manifeste à V393/V395 et exécuter les tests d'intégration.
+- Aucune règle sportive, largeur de circuit, calibration, dimension réelle ni version antérieure modifiée. Aucun merge, aucun déploiement, aucun pourcentage supplémentaire revendiqué ; cumul global conservé à 87 %.
+- Aucune dépense, facturation ou moyen de paiement ajouté.
