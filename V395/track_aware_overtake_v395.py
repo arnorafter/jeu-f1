@@ -57,6 +57,8 @@ def run_track_aware_overtake_v395(
     max_lateral_accel_mps2_by_car: Mapping[str, float],
     vehicle_length_m_by_car: Mapping[str, float],
     vehicle_width_m_by_car: Mapping[str, float],
+    wheelbase_m_by_car: Mapping[str, float] | None = None,
+    wheel_track_m_by_car: Mapping[str, float] | None = None,
     envelope_radius_m: float,
     initial_attacker_deficit_m: float,
     maximum_side_by_side_gap_m: float,
@@ -131,6 +133,8 @@ def run_track_aware_overtake_v395(
         defender_id=defender_id,
         vehicle_length_m_by_car=vehicle_length_m_by_car,
         vehicle_width_m_by_car=vehicle_width_m_by_car,
+        wheelbase_m_by_car=wheelbase_m_by_car,
+        wheel_track_m_by_car=wheel_track_m_by_car,
     )
     swept_geometry = audit_swept_rectangles_v404(
         geometry,
