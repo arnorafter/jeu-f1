@@ -330,8 +330,8 @@ def _build_race_control_source_v261(session: _Session, config):
             if remaining == 3:
                 start_delay = _run_manual_restart_start_v261(session, lap)
                 return _RaceControlDecisionV261(
-                    active=False, start_delay_s=start_delay,
-                    start_car_id=session.player_car_id,
+                    active=False, restart_grid=True,
+                    start_delay_s=start_delay, start_car_id=session.player_car_id,
                 )
             message = (
                 f"Tour de reprise {4 - remaining}/3. "
