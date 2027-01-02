@@ -62,7 +62,14 @@ def run_manifest_integrated_overtake_v453(
     applied to the exact V385 tracked run produced by V395; disagreement
     between the two geometry paths is treated as an integration error.
     """
-    if set(roster_ids) != set(source_run.samples_by_car) or len(roster_ids) != 18:
+    if (
+        isinstance(roster_ids, (str, bytes))
+        or not isinstance(roster_ids, Sequence)
+        or len(roster_ids) != 18
+        or any(not isinstance(car_id, str) or not car_id.strip() for car_id in roster_ids)
+    ):
+        raise ValueError("V453 manifest roster must contain exactly 18 non-empty car IDs")
+    if len(set(roster_ids)) != 18 or set(roster_ids) != set(source_run.samples_by_car):
         raise ValueError("V453 manifest roster must match the 18 cars in the simulation")
     manifest = validate_wheel_geometry_payload_v451(
         roster_ids, wheel_geometry_records
