@@ -13,3 +13,8 @@ Le workflow V452 a terminé avec succès sur le commit de code corrigé `55b22e1
 La branche de travail est maintenant à `9b9fb1669bce1f8f1e648604d40fa303c4a3b6d9`. La PR #242 reste ouverte en brouillon, base `feature/v392-conservative-swept-clearance`, tête `feature/v393-track-frame-duel-geometry`. Aucun merge n'a été effectué.
 
 Cette CI valide le pont technique avec des fixtures QA synthétiques. Elle ne fournit toujours pas les dimensions réelles et sourcées des 18 voitures, et V395 n'est pas encore raccordée à V452 en production. Le verrou de latéralité n'est donc pas levé. Le cumul de pilotage reste à 87 %, delta 0 point.
+
+
+## Correction de tête après archivage
+
+Après l'ajout du présent rapport et du relevé central append-only, la tête de branche a avancé une nouvelle fois pour archiver ces deux documents. Le SHA final est `f3d2e6af19519c687f8540428115fb71b17c1465`. Le code V452 testé par le run 53267406994 reste celui du commit `55b22e15608a79bb19f8c86c00cb3505c338a993` ; seuls les documents de suivi ont été ajoutés ensuite.
