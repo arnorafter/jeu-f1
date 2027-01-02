@@ -97,3 +97,15 @@ Sans fiches humaines, le parcours V117 direct reste inchangé. Le mode IA explic
 ## Correction V316 — répartition sur la distance
 
 Le delta de référence (±0,30 s ou ±0,15 s par tour) est converti en taux secondes/mètre en le divisant par la longueur du tour fournie par V115. V316 transmet ce taux aux voitures sans changer leur `base_lap_time_s`. V91 cumule le taux sur la distance du circuit à chaque tour et vérifie la cohérence de longueur (tolérance 2 m). Le cumul final du tour retrouve exactement le delta de référence. Les tours de formation sont exclus. L'effet est séparé de V314 et ne modifie aucun autre coefficient.
+
+
+## V458 — bandeaux de direction de course dans le Grand Prix en direct
+
+L'écran V261 affiche maintenant un bandeau de direction de course distinct, accessible aux lecteurs d'écran (role alert et aria-live assertive) :
+- **DRAPEAU ROUGE** : annoncé lorsqu'une Safety Car explicitement programmée tombe dans les trois derniers tours ; le message annonce une reprise de trois tours.
+- **REPRISE — 3 TOURS** : affiché pendant chacun des trois tours supplémentaires, avec le numéro du tour de reprise.
+- **SAFETY CAR DÉPLOYÉE** : affiché pour une neutralisation normale avant la fenêtre finale.
+
+Le branchement V261 applique V455 à la liste explicite safety_car_laps de la configuration de course. Il ne crée aucun incident, ne déduit aucun déploiement depuis un écart chronométrique et ne prétend pas disposer d'une détection automatique d'accident. Une seconde Safety Car planifiée pendant les trois tours est ignorée par la règle et le bandeau l'indique. La simulation n'ajoute toujours pas de durée d'immobilisation chronométrée sous drapeau rouge.
+
+Tests V261 : intégration de la politique V455, bannière accessible et compatibilité avec les tests de session live.
