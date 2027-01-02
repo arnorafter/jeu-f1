@@ -286,10 +286,12 @@ def simulate_event_driven_race_v101(
     effective_race_laps = scheduled_race_laps
     restart_extension_applied = False
     restart_start_delay_applied = False
+    restart_grid_applied = False
     lap = 1
     while lap <= effective_race_laps:
         restart_start_delay_s = 0.0
         restart_start_car_id = None
+        restart_grid = False
         # The event source is called once at the start of each lap, using only
         # completed standings from prior laps. It supplies an already-decided
         # race-control state; this engine does not infer incidents or invent rules.
@@ -314,6 +316,9 @@ def simulate_event_driven_race_v101(
                 restart_laps = getattr(safety_car_active, "restart_laps", 0)
                 if not isinstance(restart_laps, int) or restart_laps not in (0, 3):
                     raise ValueError("V101 restart_laps must be 0 or exactly 3")
+                restart_grid = getattr(safety_car_active, "restart_grid", False)
+                if type(restart_grid) is not bool:
+                    raise ValueError("V101 restart_grid must be a boolean")
                 restart_start_delay_s = getattr(safety_car_active, "start_delay_s", 0.0)
                 restart_start_car_id = getattr(safety_car_active, "start_car_id", None)
                 if (isinstance(restart_start_delay_s, bool)
@@ -361,6 +366,16 @@ def simulate_event_driven_race_v101(
                 if car_id not in known_ids or mode not in ENGINE_MODES:
                     raise ValueError("V101 lap control contains an unknown car or invalid engine mode")
                 dynamic_engine_modes[car_id] = mode
+
+        if restart_grid and not restart_grid_applied:
+            # Re-form a standing grid in the order held at the red flag.
+            # Keep the order but bunch the field; the manual start then decides
+            # when the player's car begins its restarted lap.
+            restart_order = sorted(cars, key=lambda c: (states[c.car_id].elapsed_s, c.car_id))
+            grid_base_time = states[restart_order[0].car_id].elapsed_s
+            for grid_position, grid_car in enumerate(restart_order):
+                states[grid_car.car_id].elapsed_s = grid_base_time + grid_position * 0.001
+            restart_grid_applied = True
 
         if restart_start_delay_s > 0:
             # Apply the manual restart reaction penalty exactly once, to the
