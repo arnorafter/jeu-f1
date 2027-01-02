@@ -18,6 +18,7 @@ class SafetyCarDecisionV127:
     active: bool
     reason: str
     incident_ids: tuple = ()
+    restart_laps: int = 0
 
 @dataclass(frozen=True)
 class IncidentObservationV127:
@@ -63,6 +64,7 @@ class SafetyCarPolicyBridgeV456Tests(unittest.TestCase):
         self.assertTrue(decision.active)
         self.assertEqual(record.restart_action, Action.RED_FLAG_THREE_LAP_RESTART)
         self.assertEqual(record.restart_laps, 3)
+        self.assertEqual(decision.restart_laps, 3)
         self.assertIn("red_flag_three_lap_restart", decision.reason)
 
     def test_prior_sc_does_not_change_late_restart_rule(self):
@@ -79,6 +81,15 @@ class SafetyCarPolicyBridgeV456Tests(unittest.TestCase):
         decision = bridge(context(60))
         self.assertFalse(decision.active)
         self.assertEqual(bridge.records[-1].restart_action, Action.NO_ACTION)
+
+    def test_second_safety_car_during_restart_is_ignored(self):
+        bridge = SafetyCarPolicyBridgeV456(lambda ctx: True)
+        first = bridge(context(58))
+        self.assertEqual(first.restart_laps, 3)
+        for lap in (61, 62, 63):
+            repeated = bridge(context(lap))
+            self.assertFalse(repeated.active)
+            self.assertEqual(repeated.restart_laps, 0)
 
     def test_deployment_policy_must_return_boolean(self):
         bridge = SafetyCarPolicyBridgeV456(lambda ctx: 1)

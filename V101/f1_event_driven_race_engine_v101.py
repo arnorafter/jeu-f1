@@ -282,7 +282,16 @@ def simulate_event_driven_race_v101(
     standings: list[RaceStandingV91] = []
     compounds_used: Dict[str, set[str]] = {c.car_id: {c.starting_compound} for c in cars}
 
-    for lap in range(1, config.race_laps + 1):
+    scheduled_race_laps = config.race_laps
+    effective_race_laps = scheduled_race_laps
+    restart_extension_applied = False
+    restart_start_delay_applied = False
+    restart_grid_applied = False
+    lap = 1
+    while lap <= effective_race_laps:
+        restart_start_delay_s = 0.0
+        restart_start_car_id = None
+        restart_grid = False
         # The event source is called once at the start of each lap, using only
         # completed standings from prior laps. It supplies an already-decided
         # race-control state; this engine does not infer incidents or invent rules.
@@ -298,8 +307,37 @@ def simulate_event_driven_race_v101(
                 )
             else:
                 safety_car_active = event_source(lap, previous_snapshot)
-            if not isinstance(safety_car_active, bool):
-                raise ValueError("V101 event source must return a boolean Safety Car state")
+            restart_laps = 0
+            restart_start_delay_s = 0.0
+            restart_start_car_id = None
+            if isinstance(safety_car_active, bool):
+                pass
+            elif type(getattr(safety_car_active, "active", None)) is bool:
+                restart_laps = getattr(safety_car_active, "restart_laps", 0)
+                if not isinstance(restart_laps, int) or restart_laps not in (0, 3):
+                    raise ValueError("V101 restart_laps must be 0 or exactly 3")
+                restart_grid = getattr(safety_car_active, "restart_grid", False)
+                if type(restart_grid) is not bool:
+                    raise ValueError("V101 restart_grid must be a boolean")
+                restart_start_delay_s = getattr(safety_car_active, "start_delay_s", 0.0)
+                restart_start_car_id = getattr(safety_car_active, "start_car_id", None)
+                if (isinstance(restart_start_delay_s, bool)
+                        or not isinstance(restart_start_delay_s, (int, float))
+                        or not math.isfinite(restart_start_delay_s)
+                        or restart_start_delay_s < 0):
+                    raise ValueError("V101 restart start delay must be finite and non-negative")
+                if restart_start_delay_s > 0 and restart_start_car_id not in by_id:
+                    raise ValueError("V101 restart start delay references an unknown car")
+                safety_car_active = safety_car_active.active
+            else:
+                raise ValueError("V101 event source must return a boolean or a V127 decision")
+            if restart_laps == 3 and not safety_car_active:
+                raise ValueError("V101 three-lap restart requires an active Safety Car")
+            if restart_laps == 3 and not restart_extension_applied:
+                if lap < scheduled_race_laps - 2:
+                    raise ValueError("V101 three-lap restart can only be triggered in the final three scheduled laps")
+                effective_race_laps = max(effective_race_laps, lap + 3)
+                restart_extension_applied = True
         dynamic_pit_compounds: Dict[str, str] = {}
         dynamic_engine_modes: Dict[str, str] = {}
         if lap_control_source is not None:
@@ -329,6 +367,23 @@ def simulate_event_driven_race_v101(
                     raise ValueError("V101 lap control contains an unknown car or invalid engine mode")
                 dynamic_engine_modes[car_id] = mode
 
+        if restart_grid and not restart_grid_applied:
+            # Re-form a standing grid in the order held at the red flag.
+            # Keep the order but bunch the field; the manual start then decides
+            # when the player's car begins its restarted lap.
+            restart_order = sorted(cars, key=lambda c: (states[c.car_id].elapsed_s, c.car_id))
+            grid_base_time = states[restart_order[0].car_id].elapsed_s
+            for grid_position, grid_car in enumerate(restart_order):
+                states[grid_car.car_id].elapsed_s = grid_base_time + grid_position * 0.001
+            restart_grid_applied = True
+
+        if restart_start_delay_s > 0:
+            # Apply the manual restart reaction penalty exactly once, to the
+            # player's elapsed time before the first restarted racing lap.
+            if not restart_start_delay_applied:
+                states[restart_start_car_id].elapsed_s += float(restart_start_delay_s)
+                restart_start_delay_applied = True
+
         order_before = sorted(cars, key=lambda c: (states[c.car_id].elapsed_s, c.car_id))
         position_before = {c.car_id: i + 1 for i, c in enumerate(order_before)}
         gaps: Dict[str, Tuple[float | None, float | None]] = {}
@@ -353,7 +408,7 @@ def simulate_event_driven_race_v101(
                                else config.circuit.reference_track_temp_c) + 5.0
             cliff_active = st.tyre.wear >= config.physics_config.compounds[st.tyre.compound].cliff_start_wear
             situation = RaceSituationV51(
-                lap=lap, race_laps=config.race_laps,
+                lap=lap, race_laps=effective_race_laps,
                 position=position_before[car.car_id], gap_ahead_s=ahead, gap_behind_s=behind,
                 rubber_remaining_percent=rubber_before, tyre_temperature_c=temp_before,
                 tyre_cliff_active=cliff_active, engineer_window_remaining_percent=35.0,
@@ -488,6 +543,8 @@ def simulate_event_driven_race_v101(
                 st.last_mode,
             ))
 
+        lap += 1
+
     if config.require_two_slick_compounds:
         missing = [by_id[cid].profile.driver for cid, used in compounds_used.items() if len(used) < 2]
         if missing:
@@ -539,7 +596,7 @@ def simulate_event_driven_race_v101(
     final = tuple(final_rows)
     # The last lap snapshot exposed to consumers is the official finish order,
     # not the provisional interpolation at the leader's finish instant.
-    lap_standings = tuple(row for row in standings if row.lap != config.race_laps) + final
+    lap_standings = tuple(row for row in standings if row.lap != effective_race_laps) + final
     return RaceResultV91(
         final, lap_standings, tuple(decisions), tuple(ledger), tuple(pit_events),
         "V91 integrated physical race prototype: 18 driver profiles; V40 tyre/fuel/temperature and V41 engine health advance per car on the same lap. "

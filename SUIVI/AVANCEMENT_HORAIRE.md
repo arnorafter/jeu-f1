@@ -6400,3 +6400,35 @@ Le run GitHub Actions **V86 dependency regression #2740** a été créé pour le
 - Aucune modification du moteur, des règles sportives, des paramètres, des dimensions ou des résultats historiques dans cette exécution. Aucun merge ni déploiement. La prochaine tâche de code doit rester dans la branche de travail de la géométrie réelle et être testée dans son propre workflow avant toute intégration.
 - Avancement global maintenu à 87 % : le succès CI rétablit la régression, mais ne clôt pas le verrou fonctionnel de latéralité.
 - Aucune dépense, activation de facturation ou ajout de moyen de paiement.
+
+
+## Relevé automatisé — 2 janvier 2027, 11h00 (Europe/Paris) — V459 départ arrêté court
+
+- Branche de travail contrôlée : `feature/v457-physical-three-lap-restart`, 50 commits en avance sur `main`, aucun commit en retard au moment de la comparaison. Le dernier HEAD de `main` relevé dans l'historique est `123e3fcf6a6c266747da5ced9c3583d0ebda3df5`; les changements V457/V459 restent isolés de `main`.
+- Livraison additive V459 : attente fixe de 30 secondes sous drapeau rouge, affichage de cinq feux, bouton manuel de départ, pénalité de 1,5 seconde en cas de faux départ ou de réaction supérieure à une seconde. Le délai est transmis à V101 et ajouté une seule fois au chrono du pilote humain.
+- Fichiers modifiés : `V101/f1_event_driven_race_engine_v101.py`, `V261/live_race_session_v261.py`, `V261/race.html`, `V261/test_live_race_session_v261.py`, `V261/README_V261.md`. Versions précédentes conservées dans l'historique Git.
+- Tests ciblés ajoutés : faux départ, réaction tardive, commande manuelle limitée à la fenêtre des feux, présence du contrôle dans l'interface.
+- Publication confirmée sur la branche de travail par commits : `4fc3c6b`, `0be766a`, `05341ff`, `2eaa915`, puis mise à jour documentaire V459.
+- Vérification CI : aucun run GitHub Actions n'était encore retourné pour le commit de tests au moment du relevé. Les tests ne sont donc pas déclarés réussis ; validation en attente.
+- Aucun changement de règle sportive hors procédure de départ, aucun coefficient de performance modifié, aucun résultat antérieur remplacé. Aucune dépense, facturation ou carte bancaire ajoutée.
+
+
+## Relevé automatisé — 2 janvier 2027, 12h02 (Europe/Paris) — V469 isolation des tests V261
+
+- Vérification du dépôt réel : dépôt `arnorafter/jeu-f1`, branche de travail `feature/v457-physical-three-lap-restart`, PR brouillon #247 vers `feature/v456-safety-car-v127-policy-bridge`. La branche de travail n'est pas `main` ; aucune fusion ni déploiement n'est effectué.
+- Le dernier cycle CI du commit V468 `c9417a9e9a8e692b5cb6ec9c8d95e135ce45b6cb` a confirmé V127, V294, V322 et V456 au vert. V457, V86 et V295/V296 restaient en cours au relevé ; les cycles précédents V457/V86/V295-V296 ont échoué sur des sessions V261 laissées actives après des tests longs ou expirés.
+- Livraison additive V469 : le `setUp` de la suite V261 vide le registre de sessions en mémoire et réinitialise le pointeur de session active avant chaque test. Cela empêche un worker d'un test précédent de bloquer artificiellement le test suivant. Aucun code de simulation, réglage, paramètre sportif ou résultat historique n'est modifié.
+- Commit publié : `7857eb07fac31b845bf198361d95740ab8a87eb2`.
+- Validation du commit V469 : déclenchement CI à vérifier ; aucun test n'est déclaré vert avant retour explicite de GitHub Actions.
+- Aucune dépense, facturation ou modification de moyen de paiement.
+
+
+## Relevé automatisé — 2 janvier 2027, 13h04 (Europe/Paris) — V481 couverture de la relance au tour 60
+
+- Dépôt réel vérifié : `arnorafter/jeu-f1`. Branche de travail `feature/v457-physical-three-lap-restart`, PR brouillon #247 ouverte vers `feature/v456-safety-car-v127-policy-bridge`. HEAD initial de cette exécution : `f19d84b6102ef625c832431f4e7dc663f41b8ad0`. Aucun merge, aucune publication sur `main`.
+- Lecture des références de continuité : `README.md`, `SUIVI/AVANCEMENT_HORAIRE.md`, `SUIVI/TABLEAU_MAITRE_COURSE_54_67.md`, `V457/README_V457.md` et `V261/README_V261.md`. Les règles V210/V211 et la reprise Safety Car V455–V460 restent inchangées.
+- Livraison additive V481 : test live V261 d'une course de 60 tours, Safety Car antérieure au tour 12 puis nouvelle intervention au tour 60. Le test vérifie le drapeau rouge au tour 60, l'extension unique à 63 tours et le décompte des tours 61, 62 et 63. Il complète la couverture physique V457 des interventions aux tours 58, 59 et 60 et V477 du cas où une Safety Car antérieure ne bloque pas la relance.
+- Commit code/test : `f19d84b6102ef625c832431f4e7dc663f41b8ad0`. Le workflow V457 sur ce commit a terminé avec succès, y compris les tests V261 live et la compilation. Les workflows V86, V294, V295/V296, V456, V457, V322 et V127 sur ce même commit sont tous terminés avec conclusion `success`.
+- Documentation V482 ajoutée à `V457/README_V457.md` (commit `be57c83917c27243f9e45b9971eb9ee424a58317`). Le suivi est append-only ; aucune entrée antérieure n'a été remplacée.
+- Aucun paramètre, barème, tableau, résultat historique ou règle sportive modifié. Aucune dépense, facturation ou carte bancaire ajoutée.
+- La PR #247 reste brouillon et non fusionnée. La validation CI du commit documentaire V482 reste à effectuer ; la validation de code V481 est confirmée sur `f19d84b`.

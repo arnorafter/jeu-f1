@@ -50,6 +50,7 @@ class SafetyCarDecisionV127:
     active: bool
     reason: str
     incident_ids: tuple[str, ...] = ()
+    restart_laps: int = 0
 
 
 @dataclass(frozen=True)
@@ -181,6 +182,8 @@ def run_incident_driven_race_v127(
             raise TypeError("V127 safety_car_policy must return SafetyCarDecisionV127")
         if type(decision.active) is not bool:
             raise ValueError("V127 Safety Car decision active state must be boolean")
+        if not isinstance(decision.restart_laps, int) or decision.restart_laps not in (0, 3):
+            raise ValueError("V127 restart_laps must be 0 or exactly 3")
         if not isinstance(decision.reason, str) or not decision.reason.strip():
             raise ValueError("V127 Safety Car decision requires an explicit reason")
         if not isinstance(decision.incident_ids, tuple):
@@ -203,7 +206,7 @@ def run_incident_driven_race_v127(
             incident_ids=tuple(decision.incident_ids),
         ))
         previous_active = decision.active
-        return decision.active
+        return decision
 
     race = simulate_event_driven_race_v101(
         cars, config, event_context_source=event_context_source
@@ -215,7 +218,8 @@ def run_incident_driven_race_v127(
     ledger_by_lap: dict[int, list[PhysicsLedgerV91]] = {}
     for row in race.physics_ledger:
         ledger_by_lap.setdefault(row.lap, []).append(row)
-    for lap in range(1, config.race_laps + 1):
+    simulated_laps = max(ledger_by_lap, default=0)
+    for lap in range(1, simulated_laps + 1):
         lap_rows = ledger_by_lap.get(lap, [])
         if len(lap_rows) != len(cars):
             raise ValueError("V127 physical ledger must contain one row per car and lap")
@@ -230,7 +234,8 @@ def run_incident_driven_race_v127(
         note=(
             "V127 supplies previous-lap standings, component engine health, tyre/fuel "
             "ledger and pit events to an explicit incident source and Safety Car policy. "
-            "No trigger rule, probability, duration or default production policy is defined."
+            "No incident trigger probability is defined. V101 executes a single explicit "
+        "three-lap extension when a V127 decision requests restart_laps=3."
         ),
     )
 

@@ -8,6 +8,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from threading import Event, RLock, Thread
+from time import monotonic, sleep, time
 from typing import Any, Mapping
 from uuid import uuid4
 
@@ -20,6 +21,15 @@ from V315.live_rain_config_v315 import prepare_live_rain_config_v315
 from V187.f1_starting_grid_v187 import build_starting_grid_v187
 from V258.live_grand_prix_interaction_v258 import (
     RaceSignalV258, answer_engineer_question_v258, select_next_flash_v258,
+)
+from safety_car_restart_policy_v455 import (
+    SafetyCarRestartActionV455,
+    decide_safety_car_restart_v455,
+)
+from f1_start_procedure_v210 import (
+    FALSE_START_PENALTY_S,
+    build_start_signal_v210,
+    classify_reaction_v210,
 )
 
 
@@ -49,6 +59,19 @@ def _ledger(row: Any) -> dict[str, Any]:
     }
 
 
+RESTART_RED_FLAG_COUNTDOWN_SECONDS = 30
+RESTART_START_LIGHTS_SECONDS = 2.5  # legacy UI/test compatibility; V210 timing governs the restart
+
+
+@dataclass(frozen=True)
+class _RaceControlDecisionV261:
+    active: bool
+    restart_laps: int = 0
+    restart_grid: bool = False
+    start_delay_s: float = 0.0
+    start_car_id: str | None = None
+
+
 @dataclass
 class _Session:
     session_id: str
@@ -68,6 +91,11 @@ class _Session:
     shown_event_ids: set[str] = field(default_factory=set)
     previous_standings: tuple[Any, ...] = ()
     previous_sc_active: bool = False
+    race_control_banner: dict[str, Any] | None = None
+    restart_start_event: Event = field(default_factory=Event)
+    restart_start_phase: str | None = None
+    restart_start_clicked_at: float | None = None
+    restart_start_lights_out_at: float | None = None
     error: str | None = None
     final_classification: list[dict[str, Any]] = field(default_factory=list)
     lock: RLock = field(default_factory=RLock)
@@ -80,6 +108,22 @@ _SESSIONS_LOCK = RLock()
 _ACTIVE_SESSION: str | None = None
 
 
+
+def _observe_session_weather_v261(session: _Session, lap: int) -> dict[str, Any]:
+    """Carry the last generated weather observation through any added restart laps."""
+    timeline = session.weather_report.get("timeline", ())
+    if not timeline:
+        raise ValueError("V261 live session has no generated weather timeline")
+    source_lap = min(lap, len(timeline))
+    weather = observe_live_weather_v298(session.weather_report, source_lap)
+    return {
+        **weather,
+        "lap": lap,
+        "source_lap": source_lap,
+        "carried_forward": source_lap != lap,
+    }
+
+
 def _build_live_state(session: _Session, lap: int, standings, ledger, pits, config) -> dict[str, Any]:
     rows = sorted(standings, key=lambda row: row.position)
     rain_physics = session.weather_report.get("live_rain_physics", {})
@@ -89,7 +133,7 @@ def _build_live_state(session: _Session, lap: int, standings, ledger, pits, conf
     )
     own = next((row for row in rows if row.car_id == session.player_car_id), None)
     if own is None:
-        weather = observe_live_weather_v298(session.weather_report, lap)
+        weather = _observe_session_weather_v261(session, lap)
         weather = {**weather,
                    "physics_applied": rain_physics_active_this_lap,
                    "wet_tyre_physics_enabled": bool(session.weather_report.get("wet_race_enabled"))}
@@ -104,12 +148,13 @@ def _build_live_state(session: _Session, lap: int, standings, ledger, pits, conf
             "future_information_used": False,
             "hidden_optima_accessed": False, "next_flash": None,
             "waiting_for_player": False,
+            "race_control_banner": dict(session.race_control_banner) if session.race_control_banner else None,
         }
     player_ledger = next((row for row in ledger if row.car_id == session.player_car_id and row.lap == lap - 1), None)
     pit_ids = {event.car_id for event in pits}
     signals: list[RaceSignalV258] = []
     sc_now = any(row.safety_car for row in ledger)
-    weather = observe_live_weather_v298(session.weather_report, lap)
+    weather = _observe_session_weather_v261(session, lap)
     weather = {**weather,
                "physics_applied": rain_physics_active_this_lap,
                "wet_tyre_physics_enabled": bool(session.weather_report.get("wet_race_enabled"))}
@@ -181,6 +226,7 @@ def _build_live_state(session: _Session, lap: int, standings, ledger, pits, conf
     session.previous_standings = tuple(rows)
     return {
         "lap": lap-1, "race_laps": session.race_laps,
+        "race_control_banner": dict(session.race_control_banner) if session.race_control_banner else None,
         "standings": [_standing(row) for row in rows],
         "player": _standing(own),
         "player_physics": _ledger(player_ledger) if player_ledger else None,
@@ -197,6 +243,175 @@ def _build_live_state(session: _Session, lap: int, standings, ledger, pits, conf
         "driver_chronometry": dict(session.driver_chronometry),
         "circuit_affinity": dict(session.circuit_affinity),
     }
+
+
+
+def _publish_restart_start_banner_v261(session: _Session, banner: dict[str, Any]) -> None:
+    with session.lock:
+        session.race_control_banner = dict(banner)
+        snapshot = getattr(session, "snapshot", None)
+        if isinstance(snapshot, dict):
+            snapshot["race_control_banner"] = dict(banner)
+
+
+def _run_manual_restart_start_v261(session: _Session, lap: int) -> float:
+    """Run the V210-approved five-light restart; only anticipation costs 5 s."""
+    session.restart_start_event.clear()
+    session.restart_start_clicked_at = None
+    session.restart_start_lights_out_at = None
+    session.restart_start_phase = "countdown"
+    countdown_end_ms = int((time() + RESTART_RED_FLAG_COUNTDOWN_SECONDS) * 1000)
+    _publish_restart_start_banner_v261(session, {
+        "kind": "restart", "title": "NOUVEAU DÉPART ARRÊTÉ",
+        "message": "Les voitures se replacent sur la grille. Départ dans 30 secondes.",
+        "phase": "countdown", "countdown_ends_at_ms": countdown_end_ms,
+        "lap": lap, "remaining_laps": 3,
+    })
+    sleep(RESTART_RED_FLAG_COUNTDOWN_SECONDS)
+
+    # Reuse the validated V210 timeline and classification bands. A stable seed
+    # makes the 1–3 s lights-out delay reproducible for this restart.
+    session_seed = sum(
+        (index + 1) * ord(char)
+        for index, char in enumerate(str(getattr(session, "session_id", "restart")))
+    )
+    signal = build_start_signal_v210(seed=session_seed + lap)
+    sleep(signal.blue_prestart_duration_s)
+
+    def pressed_before_lights_out() -> bool:
+        return session.restart_start_event.is_set()
+
+    for light_number in range(1, 6):
+        session.restart_start_phase = "lights"
+        _publish_restart_start_banner_v261(session, {
+            "kind": "restart", "title": "DÉPART ARRÊTÉ",
+            "message": f"Feux rouges : {light_number}/5.",
+            "phase": "lights", "red_lights_on": light_number,
+            "lap": lap, "remaining_laps": 3,
+        })
+        if light_number < 5:
+            if session.restart_start_event.wait(timeout=1.0) or pressed_before_lights_out():
+                break
+        else:
+            if session.restart_start_event.wait(
+                timeout=signal.lights_out_delay_after_fifth_red_s
+            ) or pressed_before_lights_out():
+                break
+
+    if pressed_before_lights_out():
+        delay = FALSE_START_PENALTY_S
+        result_title = "FAUX DÉPART"
+        result_message = "Départ anticipé avant l'extinction des cinq feux. Pénalité : 5 secondes."
+    else:
+        session.restart_start_phase = "lights_out"
+        session.restart_start_lights_out_at = monotonic()
+        _publish_restart_start_banner_v261(session, {
+            "kind": "restart", "title": "FEUX ÉTEINTS — DÉPART !",
+            "message": "Les feux sont éteints. Appuie sur DÉPART pour lancer ta voiture.",
+            "phase": "lights_out", "lap": lap, "remaining_laps": 3,
+        })
+        session.restart_start_event.wait()
+        clicked_at = session.restart_start_clicked_at
+        if clicked_at is None:
+            clicked_at = monotonic()
+        reaction = max(0.0, clicked_at - session.restart_start_lights_out_at)
+        category = classify_reaction_v210(reaction)
+        delay = 0.0
+        result_title = "BON DÉPART !" if category != "POOR" else "DÉPART LENT"
+        result_message = (
+            f"Réaction : {reaction:.2f} s ({category.lower()}). "
+            "Aucune pénalité de temps pour une réaction après l'extinction."
+        )
+
+    session.restart_start_phase = "completed"
+    _publish_restart_start_banner_v261(session, {
+        "kind": "restart", "title": result_title,
+        "message": result_message + " La course reprend pour trois tours.",
+        "phase": "completed", "lap": lap, "remaining_laps": 3,
+        "start_delay_s": delay,
+    })
+    return delay
+
+
+def _build_race_control_source_v261(session: _Session, config):
+    """Apply V455 to explicit scheduled SC laps and publish truthful UI banners.
+
+    This adapter does not generate incidents or SC deployments: it consumes
+    only the Safety Car laps already present in the validated race config.
+    """
+    scheduled_laps = frozenset(config.safety_car_laps)
+    scheduled_race_laps = config.race_laps
+    restart_laps_remaining = 0
+
+    def decide(lap, previous_standings):
+        nonlocal restart_laps_remaining
+        deployed = lap in scheduled_laps
+        if restart_laps_remaining > 0:
+            decision = decide_safety_car_restart_v455(
+                race_laps=scheduled_race_laps,
+                current_lap=lap,
+                safety_car_deployed=deployed,
+                sprint_active=True,
+            )
+            remaining = restart_laps_remaining
+            restart_laps_remaining -= 1
+            if remaining == 3:
+                start_delay = _run_manual_restart_start_v261(session, lap)
+                return _RaceControlDecisionV261(
+                    active=False, restart_grid=True,
+                    start_delay_s=start_delay, start_car_id=session.player_car_id,
+                )
+            message = (
+                f"Tour de reprise {4 - remaining}/3. "
+                "La course se termine au terme des trois tours."
+            )
+            if decision.action == SafetyCarRestartActionV455.FINISH_AT_SPRINT_END:
+                message += " Nouvelle demande de Safety Car ignorée."
+            _publish_restart_start_banner_v261(session, {
+                "kind": "restart",
+                "title": "REPRISE — 3 TOURS",
+                "message": message,
+                "phase": "racing",
+                "lap": lap,
+                "remaining_laps": remaining,
+            })
+            return _RaceControlDecisionV261(active=False)
+
+        decision = decide_safety_car_restart_v455(
+            race_laps=scheduled_race_laps,
+            current_lap=lap,
+            safety_car_deployed=deployed,
+        )
+        with session.lock:
+            if decision.action == SafetyCarRestartActionV455.RED_FLAG_THREE_LAP_RESTART:
+                restart_laps_remaining = 3
+                session.race_laps = max(session.race_laps, lap + 3)
+                session.race_control_banner = {
+                    "kind": "red_flag",
+                    "title": "DRAPEAU ROUGE",
+                    "message": (
+                        "Course interrompue après la neutralisation. "
+                        "Nouveau départ arrêté dans 30 secondes, puis trois tours."
+                    ),
+                    "lap": lap,
+                    "remaining_laps": 3,
+                }
+            elif decision.action == SafetyCarRestartActionV455.NORMAL_SAFETY_CAR:
+                session.race_control_banner = {
+                    "kind": "safety_car",
+                    "title": "SAFETY CAR DÉPLOYÉE",
+                    "message": "Course neutralisée. La direction de course contrôle la reprise.",
+                    "lap": lap,
+                    "remaining_laps": 0,
+                }
+            else:
+                session.race_control_banner = None
+        return _RaceControlDecisionV261(
+            active=deployed,
+            restart_laps=decision.restart_laps,
+        )
+
+    return decide
 
 
 def start_live_race_v261(payload: Mapping[str, Any], gp: str, player_driver: str,
@@ -309,8 +524,12 @@ def start_live_race_v261(payload: Mapping[str, Any], gp: str, player_driver: str
 
     def run():
         try:
-            result = simulate_event_driven_race_v101(race_cars, race_config,
-                                                      lap_control_source=lap_control)
+            race_control_source = _build_race_control_source_v261(session, race_config)
+            result = simulate_event_driven_race_v101(
+                race_cars, race_config,
+                event_source=race_control_source,
+                lap_control_source=lap_control,
+            )
             with session.lock:
                 session.final_classification = [_standing(row) for row in result.final_standings]
                 session.status = "completed"
@@ -365,14 +584,25 @@ def queue_player_command_v261(session_id: str, command: Mapping[str, Any]) -> di
         raise KeyError("Unknown race session")
     if not isinstance(command, Mapping):
         raise ValueError("A command object is required")
-    allowed = {"engine_mode", "pit_compound", "continue"}
+    allowed = {"engine_mode", "pit_compound", "continue", "restart_start"}
     if set(command) - allowed:
         raise ValueError("Unsupported player command")
     if "continue" in command and command["continue"] is not True:
         raise ValueError("The continue command must be explicitly true")
+    if "restart_start" in command and command["restart_start"] is not True:
+        raise ValueError("The restart_start command must be explicitly true")
     with session.lock:
         if session.status not in ("starting", "running"):
             raise ValueError("The race is not accepting commands")
+        if command.get("restart_start") is True:
+            if session.restart_start_phase not in ("lights", "lights_out"):
+                raise ValueError("The manual restart button is only available during the start lights")
+            if session.restart_start_event.is_set():
+                raise ValueError("The restart start button has already been pressed")
+            session.restart_start_clicked_at = monotonic()
+            session.restart_start_event.set()
+            return {"accepted": True, "restart_start_requested": True,
+                    "start_phase": session.restart_start_phase}
         if command.get("continue") is True and not session.waiting:
             raise ValueError("The race can only be continued during a player decision window")
         target_lap = session.current_lap if session.waiting else session.current_lap + 1
