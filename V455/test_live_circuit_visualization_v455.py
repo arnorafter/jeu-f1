@@ -41,6 +41,14 @@ class LiveCircuitVisualizationV455Tests(unittest.TestCase):
         self.assertEqual(visual["position_source"],
                          "V101_PROGRESS_LAPS_PROJECTED_ON_V396_CENTRELINE")
 
+    def test_duel_highlight_expires_after_its_published_lap(self):
+        from pathlib import Path
+        page = Path(__file__).resolve().parents[1] / "V261" / "race.html"
+        source = page.read_text(encoding="utf-8")
+        self.assertIn("duelCurrent=duel.sample_count&&Number(duel.lap)===Number(p.lap)", source)
+        self.assertIn("new Set(duelCurrent?[duel.attacker_id,duel.defender_id]:[])", source)
+        self.assertIn('duelCurrent?"⚔️ DUEL EN COURS"', source)
+
     def test_refuses_partial_grid(self):
         track = load_circuit_visual_track_v455("Monza")
         with self.assertRaises(ValueError):
