@@ -12,6 +12,7 @@ from V377.lateral_motion_v377 import LateralMotionRunV377
 from V394.track_geometry_loader_v394 import LoadedTrackGeometryV394
 from V446.three_circuit_duel_corridor_v446 import DuelCircuitCorridorV446
 from V450.vehicle_wheel_geometry_manifest_v450 import VehicleWheelGeometryEvidenceV450
+from V454.standard_2024_gameplay_geometry_v454 import build_standard_2024_gameplay_wheel_records_v454
 from V451.strict_wheel_geometry_payload_v451 import validate_wheel_geometry_payload_v451
 from V395.track_aware_overtake_v395 import TrackAwareOvertakeRunV395, run_track_aware_overtake_v395
 
@@ -20,7 +21,7 @@ def run_production_manifest_overtake_v453(
     source_run: LateralMotionRunV377,
     *,
     roster_ids: Sequence[str],
-    wheel_geometry_records: Sequence[VehicleWheelGeometryEvidenceV450],
+    wheel_geometry_records: Sequence[VehicleWheelGeometryEvidenceV450] | None = None,
     circuit_name: str,
     scenario_id: str,
     attacker_id: str,
@@ -38,15 +39,17 @@ def run_production_manifest_overtake_v453(
 ) -> TrackAwareOvertakeRunV395:
     """Validate all 18 wheel records before forwarding the duel to V395.
 
-    The manifest roster must match the simulation's car IDs exactly. V451/V450
-    validate provenance and dimensions. V395 receives the validated wheelbase
-    and axle-track maps; callers cannot bypass this bridge with fallback data.
+    The manifest roster must match the simulation's car IDs exactly. If no records
+    are supplied, V454 applies the same simple 2024-style gameplay geometry to
+    all 18 cars. V395 receives validated wheelbase and axle-track maps.
     """
     if isinstance(roster_ids, (str, bytes)) or not isinstance(roster_ids, Sequence):
         raise ValueError("V453 roster_ids must be a sequence of 18 car IDs")
     if set(roster_ids) != set(source_run.samples_by_car):
         raise ValueError("V453 manifest roster must match the simulation roster exactly")
-    manifest = validate_wheel_geometry_payload_v451(roster_ids, wheel_geometry_records)
+    records = (wheel_geometry_records if wheel_geometry_records is not None
+               else build_standard_2024_gameplay_wheel_records_v454(roster_ids))
+    manifest = validate_wheel_geometry_payload_v451(roster_ids, records)
     return run_track_aware_overtake_v395(
         source_run,
         circuit_name=circuit_name,
