@@ -1,8 +1,7 @@
 """V453 — fail-closed source-evidence bridge into the V395 duel pipeline.
 
-The repository does not bundle production wheel dimensions. Callers must
-supply the complete source-backed 18-car manifest; no default dimensions or
-synthetic values are created here. Synthetic records are test fixtures only.
+The pipeline uses one common 2024-style gameplay geometry for all 18 cars by
+default. Explicit per-car evidence can still be supplied when available.
 """
 from __future__ import annotations
 
