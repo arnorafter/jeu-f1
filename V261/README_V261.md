@@ -121,3 +121,14 @@ Après le drapeau rouge de fin de course, V261 lance une procédure courte et jo
 - la course reprend ensuite pour les trois tours déjà prévus. La deuxième Safety Car pendant cette séquence ne prolonge toujours pas la course.
 
 Le compte à rebours et les feux sont visibles dans l'écran de course. Le bouton est désactivé pendant les 30 secondes et devient disponible avec la procédure des feux. Aucun temps réel de réparation ni attente externe n'est demandé.
+
+
+## V459 — procédure courte de départ arrêté après drapeau rouge
+
+- Le drapeau rouge déclenche une attente fixe de **30 secondes**, sans durée variable ni attente de 20 minutes.
+- La grille et les cinq feux sont affichés dans l'écran de course.
+- Le joueur appuie sur **PRENDRE LE DÉPART** après extinction des feux. Une réaction dans la seconde ne coûte rien ; un appui prématuré ou une réaction supérieure à une seconde entraîne une pénalité de 1,5 seconde.
+- La course reprend pour les trois tours déjà décidés par V455/V457. Le délai de départ est ajouté au chrono du joueur dans V101, une seule fois ; il ne modifie aucun autre pilote ni coefficient sportif.
+- Le démarrage manuel est accepté uniquement pendant la procédure des feux et une seule fois.
+- Tests ajoutés : compte à rebours/départ manqué, faux départ, garde-fou de commande et présence du contrôle dans l'interface.
+- La validation complète est confiée au workflow V457 sur cette branche ; aucun résultat CI n'est revendiqué tant que GitHub Actions ne l'a pas terminé.
