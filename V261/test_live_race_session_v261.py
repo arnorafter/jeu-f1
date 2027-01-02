@@ -27,40 +27,57 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
             self.assertIn(marker, html)
 
 
-    def test_v459_manual_restart_reaction_is_fast_and_penalizes_false_start(self):
+    def test_v460_slow_reaction_has_no_time_penalty(self):
         session = SimpleNamespace(
-            lock=live_session.RLock(),
-            race_control_banner=None,
-            snapshot={},
+            session_id="slow-reaction", lock=live_session.RLock(),
+            race_control_banner=None, snapshot={},
             restart_start_event=live_session.Event(),
             restart_start_clicked_at=None,
             restart_start_lights_out_at=None,
             restart_start_phase=None,
         )
-        with patch.object(session.restart_start_event, "wait", side_effect=[False, False]), \
+        waits = [False, False, False, False, False, True]
+        def wait(timeout=None):
+            result = waits.pop(0)
+            if result:
+                session.restart_start_clicked_at = session.restart_start_lights_out_at + 0.8
+                session.restart_start_event.set()
+            return result
+        with patch.object(session.restart_start_event, "wait", side_effect=wait), \
              patch.object(live_session, "sleep"), \
-             patch.object(live_session, "monotonic", side_effect=[0.0, 1.1]):
+             patch.object(live_session, "build_start_signal_v210",
+                          return_value=SimpleNamespace(
+                              blue_prestart_duration_s=0.0,
+                              lights_out_delay_after_fifth_red_s=1.0)), \
+             patch.object(live_session, "monotonic", return_value=10.0):
             delay = live_session._run_manual_restart_start_v261(session, 58)
-        self.assertEqual(delay, live_session.RESTART_BAD_START_DELAY_SECONDS)
+        self.assertEqual(delay, 0.0)
         self.assertEqual(session.race_control_banner["phase"], "completed")
         self.assertEqual(session.race_control_banner["remaining_laps"], 3)
-        self.assertIn("1,5 seconde perdue", session.race_control_banner["message"])
+        self.assertIn("Aucune pénalité de temps", session.race_control_banner["message"])
 
-    def test_v459_manual_restart_early_button_press_is_false_start(self):
+    def test_v460_early_button_press_gets_only_approved_five_second_penalty(self):
         session = SimpleNamespace(
-            lock=live_session.RLock(),
-            race_control_banner=None,
-            snapshot={},
+            session_id="false-start", lock=live_session.RLock(),
+            race_control_banner=None, snapshot={},
             restart_start_event=live_session.Event(),
             restart_start_clicked_at=None,
             restart_start_lights_out_at=None,
             restart_start_phase=None,
         )
-        with patch.object(session.restart_start_event, "wait", return_value=True), \
-             patch.object(live_session, "sleep"):
+        def wait(timeout=None):
+            session.restart_start_event.set()
+            return True
+        with patch.object(session.restart_start_event, "wait", side_effect=wait), \
+             patch.object(live_session, "sleep"), \
+             patch.object(live_session, "build_start_signal_v210",
+                          return_value=SimpleNamespace(
+                              blue_prestart_duration_s=0.0,
+                              lights_out_delay_after_fifth_red_s=1.0)):
             delay = live_session._run_manual_restart_start_v261(session, 58)
-        self.assertEqual(delay, live_session.RESTART_BAD_START_DELAY_SECONDS)
+        self.assertEqual(delay, live_session.FALSE_START_PENALTY_S)
         self.assertIn("FAUX DÉPART", session.race_control_banner["title"])
+        self.assertIn("5 secondes", session.race_control_banner["message"])
 
     def test_v459_manual_restart_command_only_during_start_lights(self):
         session = SimpleNamespace(
@@ -128,11 +145,12 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
         self.assertFalse(third_restart.active)
         self.assertEqual(session.race_control_banner["remaining_laps"], 1)
 
-    def test_manual_restart_start_has_countdown_lights_and_good_or_bad_result(self):
+    def test_manual_restart_start_uses_five_lights_and_v210_reaction_rule(self):
         from threading import Thread
 
         def run_case(session_id, click_phase):
             session = SimpleNamespace(
+                session_id=session_id,
                 lock=live_session.RLock(), race_laps=60,
                 race_control_banner=None, snapshot={},
                 restart_start_event=live_session.Event(),
@@ -147,30 +165,37 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
             )
             event_source(58, ())
             result = []
-            with patch.object(live_session, "RESTART_RED_FLAG_COUNTDOWN_SECONDS", 0), patch.object(live_session, "RESTART_START_LIGHTS_SECONDS", 0.5):
+            signal = SimpleNamespace(
+                blue_prestart_duration_s=0.0,
+                lights_out_delay_after_fifth_red_s=0.01,
+            )
+            with patch.object(live_session, "RESTART_RED_FLAG_COUNTDOWN_SECONDS", 0), \
+                 patch.object(live_session, "build_start_signal_v210", return_value=signal):
                 worker = Thread(target=lambda: result.append(event_source(59, ())))
                 worker.start()
-                deadline = time.time() + 2
+                deadline = time.time() + 7
                 target = "lights_out" if click_phase == "lights_out" else "lights"
                 while session.restart_start_phase != target and time.time() < deadline:
                     time.sleep(0.001)
                 self.assertEqual(session.restart_start_phase, target)
+                if click_phase == "lights_out":
+                    time.sleep(0.02)
                 accepted = queue_player_command_v261(session_id, {"restart_start": True})
                 self.assertTrue(accepted["accepted"])
-                worker.join(timeout=2)
+                worker.join(timeout=7)
                 self.assertFalse(worker.is_alive())
                 self.assertEqual(len(result), 1)
                 return result[0], session.race_control_banner
 
-        good, good_banner = run_case("manual-good", "lights_out")
+        good, good_banner = run_case("manual-good-v460", "lights_out")
         self.assertEqual(good.start_delay_s, 0.0)
         self.assertEqual(good.start_car_id, "player-car")
         self.assertEqual(good_banner["title"], "BON DÉPART !")
 
-        bad, bad_banner = run_case("manual-bad", "lights")
-        self.assertEqual(bad.start_delay_s, 1.5)
-        self.assertEqual(bad.start_car_id, "player-car")
-        self.assertEqual(bad_banner["title"], "FAUX DÉPART — MAUVAIS DÉPART")
+        false_start, false_banner = run_case("manual-false-v460", "lights")
+        self.assertEqual(false_start.start_delay_s, live_session.FALSE_START_PENALTY_S)
+        self.assertEqual(false_start.start_car_id, "player-car")
+        self.assertEqual(false_banner["title"], "FAUX DÉPART")
 
     def test_live_race_html_contains_accessible_race_control_banners(self):
         from pathlib import Path
