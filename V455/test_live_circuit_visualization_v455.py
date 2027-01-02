@@ -15,6 +15,14 @@ class LiveCircuitVisualizationV455Tests(unittest.TestCase):
         self.assertTrue(track["visual_only"])
         self.assertGreater(track["circuit_length_m"], 0)
 
+    def test_all_18_calendar_circuits_have_visual_centrelines(self):
+        from V396.full_calendar_track_geometry_v396 import OFFICIAL_GPS_V396
+        for gp in OFFICIAL_GPS_V396:
+            with self.subTest(gp=gp):
+                track = load_circuit_visual_track_v455(gp)
+                self.assertGreaterEqual(len(track["points"]), 3)
+                self.assertTrue(track["visual_only"])
+
     def test_projects_all_18_cars_with_team_colours(self):
         track = load_circuit_visual_track_v455("Monza")
         rows = tuple(SimpleNamespace(
