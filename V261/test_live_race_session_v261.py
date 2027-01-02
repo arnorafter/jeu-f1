@@ -48,8 +48,10 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
         self.assertEqual(session.race_control_banner["kind"], "red_flag")
         self.assertEqual(session.race_control_banner["title"], "DRAPEAU ROUGE")
 
-        first_restart = event_source(59, ())
+        with patch.object(live_session, "_run_manual_restart_start_v261", return_value=0.0):
+            first_restart = event_source(59, ())
         self.assertFalse(first_restart.active)
+        self.assertEqual(first_restart.start_delay_s, 0.0)
         self.assertEqual(session.race_control_banner["kind"], "restart")
         self.assertEqual(session.race_control_banner["remaining_laps"], 3)
 
@@ -63,6 +65,50 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
         self.assertFalse(third_restart.active)
         self.assertEqual(session.race_control_banner["remaining_laps"], 1)
 
+    def test_manual_restart_start_has_countdown_lights_and_good_or_bad_result(self):
+        from threading import Thread
+
+        def run_case(session_id, click_phase):
+            session = SimpleNamespace(
+                lock=live_session.RLock(), race_laps=60,
+                race_control_banner=None, snapshot={},
+                restart_start_event=live_session.Event(),
+                restart_start_phase=None, restart_start_clicked_at=None,
+                restart_start_lights_out_at=None,
+                player_car_id="player-car", status="running",
+                waiting=False, current_lap=59, commands={},
+            )
+            live_session._SESSIONS[session_id] = session
+            event_source = live_session._build_race_control_source_v261(
+                session, SimpleNamespace(race_laps=60, safety_car_laps=(58,))
+            )
+            event_source(58, ())
+            result = []
+            with patch.object(live_session, "RESTART_RED_FLAG_COUNTDOWN_SECONDS", 0), patch.object(live_session, "RESTART_START_LIGHTS_SECONDS", 0.05):
+                worker = Thread(target=lambda: result.append(event_source(59, ())))
+                worker.start()
+                deadline = time.time() + 2
+                target = "lights_out" if click_phase == "lights_out" else "lights"
+                while session.restart_start_phase != target and time.time() < deadline:
+                    time.sleep(0.001)
+                self.assertEqual(session.restart_start_phase, target)
+                accepted = queue_player_command_v261(session_id, {"restart_start": True})
+                self.assertTrue(accepted["accepted"])
+                worker.join(timeout=2)
+                self.assertFalse(worker.is_alive())
+                self.assertEqual(len(result), 1)
+                return result[0], session.race_control_banner
+
+        good, good_banner = run_case("manual-good", "lights_out")
+        self.assertEqual(good.start_delay_s, 0.0)
+        self.assertEqual(good.start_car_id, "player-car")
+        self.assertEqual(good_banner["title"], "BON DÉPART !")
+
+        bad, bad_banner = run_case("manual-bad", "lights")
+        self.assertEqual(bad.start_delay_s, 1.5)
+        self.assertEqual(bad.start_car_id, "player-car")
+        self.assertEqual(bad_banner["title"], "FAUX DÉPART — MAUVAIS DÉPART")
+
     def test_live_race_html_contains_accessible_race_control_banners(self):
         from pathlib import Path
         html_path = Path(live_session.__file__).with_name("race.html")
@@ -71,6 +117,7 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
             'id="raceControlBanner"', 'aria-live="assertive"',
             'raceControlTitle', 'raceControlMessage',
             'race-control-banner.red-flag', 'race-control-banner.restart',
+            'restartStartPanel', 'restartStartButton', 'start-light',
         ):
             self.assertIn(marker, html)
 
