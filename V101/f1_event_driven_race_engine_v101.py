@@ -285,6 +285,7 @@ def simulate_event_driven_race_v101(
     scheduled_race_laps = config.race_laps
     effective_race_laps = scheduled_race_laps
     restart_extension_applied = False
+    restart_start_delay_applied = False
     lap = 1
     while lap <= effective_race_laps:
         # The event source is called once at the start of each lap, using only
@@ -303,12 +304,23 @@ def simulate_event_driven_race_v101(
             else:
                 safety_car_active = event_source(lap, previous_snapshot)
             restart_laps = 0
+            restart_start_delay_s = 0.0
+            restart_start_car_id = None
             if isinstance(safety_car_active, bool):
                 pass
             elif type(getattr(safety_car_active, "active", None)) is bool:
                 restart_laps = getattr(safety_car_active, "restart_laps", 0)
                 if not isinstance(restart_laps, int) or restart_laps not in (0, 3):
                     raise ValueError("V101 restart_laps must be 0 or exactly 3")
+                restart_start_delay_s = getattr(safety_car_active, "start_delay_s", 0.0)
+                restart_start_car_id = getattr(safety_car_active, "start_car_id", None)
+                if (isinstance(restart_start_delay_s, bool)
+                        or not isinstance(restart_start_delay_s, (int, float))
+                        or not math.isfinite(restart_start_delay_s)
+                        or restart_start_delay_s < 0):
+                    raise ValueError("V101 restart start delay must be finite and non-negative")
+                if restart_start_delay_s > 0 and restart_start_car_id not in by_id:
+                    raise ValueError("V101 restart start delay references an unknown car")
                 safety_car_active = safety_car_active.active
             else:
                 raise ValueError("V101 event source must return a boolean or a V127 decision")
@@ -347,6 +359,13 @@ def simulate_event_driven_race_v101(
                 if car_id not in known_ids or mode not in ENGINE_MODES:
                     raise ValueError("V101 lap control contains an unknown car or invalid engine mode")
                 dynamic_engine_modes[car_id] = mode
+
+        if restart_start_delay_s > 0:
+            # Apply the manual restart reaction penalty exactly once, to the
+            # player's elapsed time before the first restarted racing lap.
+            if not restart_start_delay_applied:
+                states[restart_start_car_id].elapsed_s += float(restart_start_delay_s)
+                restart_start_delay_applied = True
 
         order_before = sorted(cars, key=lambda c: (states[c.car_id].elapsed_s, c.car_id))
         position_before = {c.car_id: i + 1 for i, c in enumerate(order_before)}
