@@ -6411,3 +6411,13 @@ Le run GitHub Actions **V86 dependency regression #2740** a été créé pour le
 - Publication confirmée sur la branche de travail par commits : `4fc3c6b`, `0be766a`, `05341ff`, `2eaa915`, puis mise à jour documentaire V459.
 - Vérification CI : aucun run GitHub Actions n'était encore retourné pour le commit de tests au moment du relevé. Les tests ne sont donc pas déclarés réussis ; validation en attente.
 - Aucun changement de règle sportive hors procédure de départ, aucun coefficient de performance modifié, aucun résultat antérieur remplacé. Aucune dépense, facturation ou carte bancaire ajoutée.
+
+
+## Relevé automatisé — 2 janvier 2027, 12h02 (Europe/Paris) — V469 isolation des tests V261
+
+- Vérification du dépôt réel : dépôt `arnorafter/jeu-f1`, branche de travail `feature/v457-physical-three-lap-restart`, PR brouillon #247 vers `feature/v456-safety-car-v127-policy-bridge`. La branche de travail n'est pas `main` ; aucune fusion ni déploiement n'est effectué.
+- Le dernier cycle CI du commit V468 `c9417a9e9a8e692b5cb6ec9c8d95e135ce45b6cb` a confirmé V127, V294, V322 et V456 au vert. V457, V86 et V295/V296 restaient en cours au relevé ; les cycles précédents V457/V86/V295-V296 ont échoué sur des sessions V261 laissées actives après des tests longs ou expirés.
+- Livraison additive V469 : le `setUp` de la suite V261 vide le registre de sessions en mémoire et réinitialise le pointeur de session active avant chaque test. Cela empêche un worker d'un test précédent de bloquer artificiellement le test suivant. Aucun code de simulation, réglage, paramètre sportif ou résultat historique n'est modifié.
+- Commit publié : `7857eb07fac31b845bf198361d95740ab8a87eb2`.
+- Validation du commit V469 : déclenchement CI à vérifier ; aucun test n'est déclaré vert avant retour explicite de GitHub Actions.
+- Aucune dépense, facturation ou modification de moyen de paiement.
