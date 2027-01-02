@@ -16,3 +16,9 @@ Validation CI : les dépendances physiques historiques sont restaurées depuis l
 ## V477 — couverture du Safety Car antérieur
 
 Un test d'intégration supplémentaire exécute une Safety Car normale au tour 12, puis une nouvelle intervention au tour 59 d'une course de 60 tours. Il vérifie que l'intervention antérieure ne bloque pas le drapeau rouge, que la reprise ajoute exactement trois tours et qu'une nouvelle demande au tour 60 est ignorée pendant la reprise. Les 18 voitures terminent au tour 62, avec uniquement les tours 12 et 59 neutralisés.
+
+
+## V481 — couverture de la frontière du dernier tour dans V261
+
+Le test d'intégration live V261 couvre maintenant explicitement une course de 60 tours avec une Safety Car antérieure au tour 12 puis une intervention au tour 60. Il vérifie le drapeau rouge au tour 60, l'extension unique de la distance à 63 tours et le décompte des trois tours de reprise (61, 62 et 63). Cette couverture complète le test physique V457 des cas 58/59/60 et le test V477 de non-blocage par une Safety Car antérieure. Le test ne change aucune règle ni aucun paramètre sportif.
+
