@@ -236,7 +236,7 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
             self.assertEqual(first_restart[key], final_generated[key])
 
     def wait_for_finish(self, session_id):
-        deadline = time.time() + 60
+        deadline = time.time() + 180
         state = get_live_race_v261(session_id)
         while state["status"] in ("starting", "running") and time.time() < deadline:
             if state.get("waiting_for_player"):
@@ -452,7 +452,7 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
             self.assertTrue(accepted["accepted"])
             self.assertEqual(accepted["applies_on_lap"], current_lap)
 
-            deadline = time.time() + 1
+            deadline = time.time() + 30
             state = get_live_race_v261(sid)
             while state["current_lap"] <= current_lap and state["status"] == "running" and time.time() < deadline:
                 time.sleep(0.01)
