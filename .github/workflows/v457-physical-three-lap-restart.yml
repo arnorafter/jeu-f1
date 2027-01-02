@@ -2,22 +2,44 @@ name: V457 physical three-lap Safety Car restart
 on:
   push:
     branches: [feature/v457-physical-three-lap-restart]
-    paths: ['V101/**', 'V127/**', 'V456/**', 'V455/**', '.github/workflows/v457-physical-three-lap-restart.yml']
+    paths: ['V101/**', 'V127/**', 'V456/**', 'V455/**', 'V457/**', 'RUNTIME/**', 'F1_Race_Physics_V57_research_package.zip', '.github/workflows/v457-physical-three-lap-restart.yml']
   pull_request:
-    paths: ['V101/**', 'V127/**', 'V456/**', 'V455/**', '.github/workflows/v457-physical-three-lap-restart.yml']
+    paths: ['V101/**', 'V127/**', 'V456/**', 'V455/**', 'V457/**', 'RUNTIME/**', 'F1_Race_Physics_V57_research_package.zip', '.github/workflows/v457-physical-three-lap-restart.yml']
   workflow_dispatch:
 jobs:
   test:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Run Safety Car policy tests
+      - name: Restore committed historical runtime dependencies
         run: |
-          export PYTHONPATH="$(printf '%s:' V*/)"
+          mkdir -p runtime
+          python - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+          required = {"f1_driver_ai_v51.py", "f1_race_field_v50.py", "f1_race_physics_v40.py", "f1_engine_reliability_v41.py", "f1_integrated_physics_v41.py", "V53_official_driver_roster.csv"}
+          with ZipFile("F1_Race_Physics_V57_research_package.zip") as archive:
+              damaged = archive.testzip()
+              if damaged: raise SystemExit(f"Corrupt archive member: {damaged}")
+              names = {Path(name).name: name for name in archive.namelist()}
+              missing = sorted(required - names.keys())
+              if missing: raise SystemExit(f"Missing runtime dependencies: {missing}")
+              for name in required:
+                  (Path("runtime") / name).write_bytes(archive.read(names[name]))
+          PY
+          cp runtime/V53_official_driver_roster.csv V91/V53_official_driver_roster.csv
+      - name: Run policy and physical integration tests
+        env:
+          PYTHONPATH: runtime:V215:V86:V87:V88:V89:V90:V91:V92:V93:V94:V95:V96:V97:V98:V99:V100:V101:V102:V103:V124:V126:V127:V455:V456:V457
+        run: |
           python -m unittest discover -s V455 -p 'test_*.py' -v
           python -m unittest discover -s V456 -p 'test_*.py' -v
+          python -m unittest discover -s V101 -p 'test_f1_event_driven_race_engine_v101.py' -v
+          python -m unittest discover -s V127 -p 'test_f1_incident_physical_context_v127.py' -v
+          python -m unittest discover -s V457 -p 'test_*.py' -v
       - name: Compile integrated layers
-        run: python -m compileall -q V455 V456 V127 V101
+        run: python -m compileall -q V455 V456 V127 V101 V457
