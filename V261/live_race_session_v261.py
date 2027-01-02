@@ -363,7 +363,7 @@ def _build_race_control_source_v261(session: _Session, config):
                     "title": "DRAPEAU ROUGE",
                     "message": (
                         "Course interrompue après la neutralisation. "
-                        "Reprise prévue pour exactement trois tours."
+                        "Nouveau départ arrêté dans 30 secondes, puis trois tours."
                     ),
                     "lap": lap,
                     "remaining_laps": 3,
