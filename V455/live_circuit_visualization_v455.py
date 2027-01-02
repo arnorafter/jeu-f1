@@ -68,6 +68,20 @@ def build_circuit_visual_state_v455(
     """Project all 18 V101 progress fractions to coloured visual circuit markers."""
     points = tuple(track["points"])
     length = float(track["circuit_length_m"])
+    if not isfinite(length) or length <= 0:
+        raise ValueError("V455 circuit length must be finite and positive")
+    if len(points) < 2:
+        raise ValueError("V455 circuit centreline requires at least two points")
+    distances = []
+    for point in points:
+        values = tuple(float(point[key]) for key in ("distance_m", "x_m", "y_m"))
+        if not all(isfinite(value) for value in values):
+            raise ValueError("V455 circuit centreline coordinates must be finite")
+        distances.append(values[0])
+    if distances[0] < 0 or distances[-1] >= length or any(
+        current <= previous for previous, current in zip(distances, distances[1:])
+    ):
+        raise ValueError("V455 circuit centreline distances must be strictly increasing within the lap")
     if len(standings) != 18:
         raise ValueError("V455 live circuit view requires all 18 cars")
     car_ids = [str(row.car_id if hasattr(row, "car_id") else row["car_id"])
