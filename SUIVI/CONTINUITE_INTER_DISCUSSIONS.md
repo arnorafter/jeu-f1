@@ -2845,3 +2845,14 @@ Le run PR [53052125585](https://github.com/arnorafter/jeu-f1/actions/runs/530521
 - V86 run 53274410720 et V295/V296 run 53274410702 encore en cours au contrôle. Les erreurs antérieures V261 gap_before_by_id non défini et test UI STOP et RELEASE restent à vérifier.
 - Priorité : poursuivre la géométrie et les duels deux voitures ; aucune règle sportive, pénalité ou Safety Car ne doit être changée. Ne pas déclarer la latéralité production terminée tant que dimensions sourcées des 18 voitures et réconciliation PR ne sont pas acquises. Avancement 87 %, delta 0.
 - Rapport de reprise : SUIVI/EXECUTIONS/V454-REPRISE-CI-GEOMETRIE-2027-01-02.md.
+
+
+## Continuité — 2 janvier 2027, V453 — pont manifeste de roues vers duel à deux voitures
+
+- La PR #242 est la branche de travail de latéralité ; elle reste brouillon et non fusionnée. V393 calcule déjà les positions monde, les rectangles orientés, le côté intérieur/extérieur et le nombre de roues hors piste à partir d'une ligne médiane explicite.
+- Le workflow V453 avait échoué parce que son test appelait un module `V453` absent (`ModuleNotFoundError`). V453 a été créé comme adaptateur fail-closed : validation du roster exact des 18 voitures et des 18 dossiers d'évidence via V451/V450, puis transmission sans substitution des cartes wheelbase/track à V395.
+- Tests V453 : rejet des rosters divergents, des manifests incomplets et des records mal typés ; vérification que les dimensions validées arrivent inchangées à V395.
+- CI V453 run `53295564595` : success. 27 tests passés (V453 4, V452 6, V451 6, V450 6, V395 5) et compilation V377–V453 réussie.
+- Limite : aucune donnée source réelle de géométrie des roues pour les 18 voitures n'est encore embarquée. Les fixtures sont synthétiques et ne valent pas comme données physiques. Le raccordement au moteur live n'est pas déclaré terminé.
+- Ne pas commencer incidents/pénalités/Safety Car avant clôture de la latéralité, conformément au verrou utilisateur. Les échecs historiques V261/V86/V295 observés sur la tête PR #242 restent à traiter séparément après résolution du défaut de latéralité, sans modifier les règles sportives.
+- Commits V453 : `a778dfb6` code, `5933f5e8` tests, `9b7c820f` README, `2a0550c8` rapport initial, `41062d79` rapport CI.
