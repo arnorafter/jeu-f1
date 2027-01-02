@@ -27,6 +27,67 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
             self.assertIn(marker, html)
 
 
+    def test_v459_manual_restart_reaction_is_fast_and_penalizes_false_start(self):
+        session = SimpleNamespace(
+            lock=live_session.RLock(),
+            race_control_banner=None,
+            snapshot={},
+            restart_start_event=live_session.Event(),
+            restart_start_clicked_at=None,
+            restart_start_lights_out_at=None,
+            restart_start_phase=None,
+        )
+        with patch.object(session.restart_start_event, "wait", side_effect=[False, False]), \
+             patch.object(live_session, "sleep"):
+            delay = live_session._run_manual_restart_start_v261(session, 58)
+        self.assertEqual(delay, live_session.RESTART_BAD_START_DELAY_SECONDS)
+        self.assertEqual(session.race_control_banner["phase"], "completed")
+        self.assertEqual(session.race_control_banner["remaining_laps"], 3)
+        self.assertIn("1,5 seconde perdue", session.race_control_banner["message"])
+
+    def test_v459_manual_restart_early_button_press_is_false_start(self):
+        session = SimpleNamespace(
+            lock=live_session.RLock(),
+            race_control_banner=None,
+            snapshot={},
+            restart_start_event=live_session.Event(),
+            restart_start_clicked_at=None,
+            restart_start_lights_out_at=None,
+            restart_start_phase=None,
+        )
+        with patch.object(session.restart_start_event, "wait", return_value=True), \
+             patch.object(live_session, "sleep"):
+            delay = live_session._run_manual_restart_start_v261(session, 58)
+        self.assertEqual(delay, live_session.RESTART_BAD_START_DELAY_SECONDS)
+        self.assertIn("FAUX DÉPART", session.race_control_banner["title"])
+
+    def test_v459_manual_restart_command_only_during_start_lights(self):
+        session = SimpleNamespace(
+            session_id="restart-test", status="running",
+            lock=live_session.RLock(), current_lap=59, race_laps=63,
+            waiting=False, commands={}, wake=live_session.Event(),
+            restart_start_phase="countdown",
+            restart_start_event=live_session.Event(),
+        )
+        with patch.object(live_session, "_SESSIONS", {"restart-test": session}):
+            with self.assertRaisesRegex(ValueError, "only available during the start lights"):
+                queue_player_command_v261("restart-test", {"restart_start": True})
+            session.restart_start_phase = "lights_out"
+            accepted = queue_player_command_v261("restart-test", {"restart_start": True})
+            self.assertTrue(accepted["restart_start_requested"])
+            self.assertTrue(session.restart_start_event.is_set())
+            with self.assertRaisesRegex(ValueError, "already been pressed"):
+                queue_player_command_v261("restart-test", {"restart_start": True})
+
+    def test_v459_restart_ui_exposes_manual_start_control(self):
+        from pathlib import Path
+        html_path = Path(live_session.__file__).with_name("race.html")
+        html = html_path.read_text(encoding="utf-8")
+        for marker in ('id="restartStartPanel"', 'id="restartStartCountdown"',
+                       'id="restartStartLights"', 'id="restartStartButton"',
+                       'command({restart_start:true})'):
+            self.assertIn(marker, html)
+
     def test_v455_race_control_banners_and_fixed_three_lap_restart(self):
         session = SimpleNamespace(
             lock=live_session.RLock(),
