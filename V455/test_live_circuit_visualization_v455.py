@@ -1,0 +1,43 @@
+import unittest
+from types import SimpleNamespace
+
+from V455.live_circuit_visualization_v455 import (
+    build_circuit_visual_state_v455,
+    load_circuit_visual_track_v455,
+)
+
+
+class LiveCircuitVisualizationV455Tests(unittest.TestCase):
+    def test_loads_selected_circuit_centreline_for_visual_display(self):
+        track = load_circuit_visual_track_v455("Monza")
+        self.assertEqual(track["gp"], "Monza")
+        self.assertGreaterEqual(len(track["points"]), 3)
+        self.assertTrue(track["visual_only"])
+        self.assertGreater(track["circuit_length_m"], 0)
+
+    def test_projects_all_18_cars_with_team_colours(self):
+        track = load_circuit_visual_track_v455("Monza")
+        rows = tuple(SimpleNamespace(
+            car_id=f"car-{i}", driver=f"Driver {i}", team=team,
+            position=i + 1, progress_laps=0.1 + i * 0.045,
+        ) for i, team in enumerate((
+            "Ferrari", "McLaren", "Mercedes", "Force India", "Williams", "Red Bull",
+            "Ferrari", "McLaren", "Mercedes", "Force India", "Williams", "Red Bull",
+            "Ferrari", "McLaren", "Mercedes", "Force India", "Williams", "Red Bull",
+        )))
+        visual = build_circuit_visual_state_v455(track, rows)
+        self.assertEqual(len(visual["cars"]), 18)
+        self.assertEqual(len({car["car_id"] for car in visual["cars"]}), 18)
+        self.assertTrue(all(car["team_colour"].startswith("#") for car in visual["cars"]))
+        self.assertTrue(all(0 <= car["lap_fraction"] < 1 for car in visual["cars"]))
+        self.assertEqual(visual["position_source"],
+                         "V101_PROGRESS_LAPS_PROJECTED_ON_V396_CENTRELINE")
+
+    def test_refuses_partial_grid(self):
+        track = load_circuit_visual_track_v455("Monza")
+        with self.assertRaises(ValueError):
+            build_circuit_visual_state_v455(track, ())
+
+
+if __name__ == "__main__":
+    unittest.main()
