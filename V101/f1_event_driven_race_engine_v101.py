@@ -315,7 +315,7 @@ def simulate_event_driven_race_v101(
             if restart_laps == 3 and not restart_extension_applied:
                 if lap < scheduled_race_laps - 2:
                     raise ValueError("V101 three-lap restart can only be triggered in the final three scheduled laps")
-                effective_race_laps += 3
+                effective_race_laps = max(effective_race_laps, lap + 3)
                 restart_extension_applied = True
         dynamic_pit_compounds: Dict[str, str] = {}
         dynamic_engine_modes: Dict[str, str] = {}
