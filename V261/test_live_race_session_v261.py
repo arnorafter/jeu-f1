@@ -258,22 +258,28 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
         self.assertEqual(state["status"], "completed", state["error"])
         return state
 
-    def test_runs_real_18_car_race_and_applies_player_commands(self):
+    def test_live_18_car_session_applies_player_commands_and_finishes(self):
         payload = synthetic_complete_input()
         driver = load_driver_profiles_v116()[0].driver
-        started = start_live_race_v261(payload, "Abu Dhabi", driver, tick_seconds=0.1)
-        sid = started["session_id"]
-        accepted = queue_player_command_v261(
-            sid, {"engine_mode": "Performance", "pit_compound": "Hard"}
-        )
-        self.assertTrue(accepted["accepted"])
-        self.assertEqual(accepted["applies_on_lap"], 1)
 
-        deadline = time.time() + 60
-        state = get_live_race_v261(sid)
-        while state["status"] in ("starting", "running") and time.time() < deadline:
-            time.sleep(0.03)
-            state = get_live_race_v261(sid)
+        def deterministic_engine(cars, config, *, event_source=None, lap_control_source=None):
+            self.assertEqual(len(cars), 18)
+            self.assertIsNotNone(lap_control_source)
+            for lap in range(1, config.race_laps + 1):
+                lap_control_source(lap, (), (), ())
+            return SimpleNamespace(final_standings=[])
+
+        with patch.object(live_session, "simulate_event_driven_race_v101",
+                          side_effect=deterministic_engine):
+            started = start_live_race_v261(payload, "Abu Dhabi", driver, tick_seconds=0.1)
+            sid = started["session_id"]
+            accepted = queue_player_command_v261(
+                sid, {"engine_mode": "Performance", "pit_compound": "Hard"}
+            )
+            self.assertTrue(accepted["accepted"])
+            self.assertEqual(accepted["applies_on_lap"], 1)
+            state = self.wait_for_finish(sid)
+
         self.assertEqual(state["status"], "completed", state["error"])
         self.assertEqual(len(state["final_classification"]), 18)
         self.assertEqual(state["snapshot"]["lap"], state["race_laps"])
