@@ -200,6 +200,49 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
         self.assertFalse(third_restart.active)
         self.assertEqual(session.race_control_banner["remaining_laps"], 1)
 
+    def test_v481_lap_60_red_flag_extends_race_to_exactly_63_laps(self):
+        session = SimpleNamespace(
+            lock=live_session.RLock(),
+            race_laps=60,
+            player_car_id="player-car",
+            race_control_banner=None,
+        )
+        config = SimpleNamespace(race_laps=60, safety_car_laps=(12, 60))
+        event_source = live_session._build_race_control_source_v261(session, config)
+
+        earlier_safety_car = event_source(12, ())
+        self.assertTrue(earlier_safety_car.active)
+        self.assertEqual(earlier_safety_car.restart_laps, 0)
+
+        red_flag = event_source(60, ())
+        self.assertTrue(red_flag.active)
+        self.assertEqual(red_flag.restart_laps, 3)
+        self.assertEqual(session.race_laps, 63)
+        self.assertEqual(session.race_control_banner["kind"], "red_flag")
+
+        def complete_manual_restart(test_session, lap):
+            test_session.race_control_banner = {
+                "kind": "restart", "title": "REPRISE — 3 TOURS",
+                "message": "Départ arrêté validé. La course reprend.",
+                "phase": "completed", "lap": lap, "remaining_laps": 3,
+            }
+            return 0.0
+
+        with patch.object(live_session, "_run_manual_restart_start_v261",
+                          side_effect=complete_manual_restart):
+            first = event_source(61, ())
+        self.assertFalse(first.active)
+        self.assertEqual(session.race_control_banner["remaining_laps"], 3)
+
+        second = event_source(62, ())
+        self.assertFalse(second.active)
+        self.assertEqual(session.race_control_banner["remaining_laps"], 2)
+
+        third = event_source(63, ())
+        self.assertFalse(third.active)
+        self.assertEqual(session.race_control_banner["remaining_laps"], 1)
+        self.assertEqual(session.race_laps, 63)
+
     def test_manual_restart_start_uses_five_lights_and_v210_reaction_rule(self):
         from threading import Thread
 
