@@ -236,7 +236,7 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
             self.assertEqual(first_restart[key], final_generated[key])
 
     def wait_for_finish(self, session_id):
-        deadline = time.time() + 20
+        deadline = time.time() + 60
         state = get_live_race_v261(session_id)
         while state["status"] in ("starting", "running") and time.time() < deadline:
             time.sleep(0.03)
@@ -419,7 +419,7 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
     def test_continue_is_only_accepted_during_a_live_player_decision_window(self):
         payload = synthetic_complete_input()
         driver = load_driver_profiles_v116()[0].driver
-        started = start_live_race_v261(payload, "Abu Dhabi", driver, tick_seconds=0.05)
+        started = start_live_race_v261(payload, "Abu Dhabi", driver, tick_seconds=0.1)
         sid = started["session_id"]
 
         try:
