@@ -1,9 +1,9 @@
 """V456 — adapter from V127 live incident policy to the V455 late-race rule.
 
-This is a policy adapter and decision trace. V101/V127 currently expose only a
-per-lap Safety Car boolean; they do not execute red-flag stoppage or extend the
-race by three restart laps. V456 therefore preserves the full procedure
-instruction in its trace and never claims the physical restart has run.
+This is the V127 race-control adapter for the V455 late-race procedure.
+V456 emits an explicit V127 decision; V101 consumes that decision and, when
+restart_laps=3, executes the three added laps through its physical race loop.
+The timed red-flag stoppage itself is not modelled.
 """
 from __future__ import annotations
 
