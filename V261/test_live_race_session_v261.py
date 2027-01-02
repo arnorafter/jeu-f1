@@ -128,7 +128,18 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
         self.assertEqual(session.race_control_banner["kind"], "red_flag")
         self.assertEqual(session.race_control_banner["title"], "DRAPEAU ROUGE")
 
-        with patch.object(live_session, "_run_manual_restart_start_v261", return_value=0.0):
+        def complete_manual_restart(test_session, lap):
+            test_session.race_control_banner = {
+                "kind": "restart", "title": "REPRISE — 3 TOURS",
+                "message": "Départ arrêté validé. La course reprend.",
+                "phase": "completed", "lap": lap, "remaining_laps": 3,
+            }
+            return 0.0
+
+        with patch.object(
+            live_session, "_run_manual_restart_start_v261",
+            side_effect=complete_manual_restart,
+        ):
             first_restart = event_source(59, ())
         self.assertFalse(first_restart.active)
         self.assertEqual(first_restart.start_delay_s, 0.0)
@@ -408,7 +419,7 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
     def test_continue_is_only_accepted_during_a_live_player_decision_window(self):
         payload = synthetic_complete_input()
         driver = load_driver_profiles_v116()[0].driver
-        started = start_live_race_v261(payload, "Abu Dhabi", driver, tick_seconds=1.5)
+        started = start_live_race_v261(payload, "Abu Dhabi", driver, tick_seconds=0.05)
         sid = started["session_id"]
 
         try:
