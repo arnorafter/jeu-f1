@@ -6895,3 +6895,13 @@ Brancher le contrat V446 dans les scénarios de duel à deux voitures et faire c
 - Le code de géométrie des duels à deux voitures est vert sur les tests ciblés. Le verrou production reste ouvert tant que les dimensions réelles sourcées des 18 voitures et la réconciliation des PR ne sont pas obtenues.
 - Avancement conservé à 87 %, delta 0. Règles sportives inchangées ; aucun merge, déploiement ou travail Safety Car/pénalités.
 - Rapport : SUIVI/EXECUTIONS/V454-REPRISE-CI-GEOMETRIE-2027-01-02.md.
+
+
+## Relevé automatisé — 2 janvier 2027 — V453 pont fail-closed de géométrie des roues
+
+- Branche `feature/v393-track-frame-duel-geometry`, PR #242 toujours brouillon et non fusionnée.
+- Correction du workflow V453 qui appelait un module de test absent : création du module d'intégration `V453/production_wheel_manifest_overtake_v453.py` et de quatre tests.
+- Le module exige exactement 18 identifiants correspondant au roster V377 et 18 preuves V450/V451 valides ; il transmet les dimensions wheelbase et track exactes au pipeline V395. Aucun fallback.
+- CI V453 run `53295564595` : success, 27 tests réussis et compilation V377–V453 réussie.
+- Les fixtures sont synthétiques QA uniquement. Aucune source réelle de dimensions de roues des 18 voitures n'est fournie par le dépôt ; la disponibilité des données physiques reste un blocage distinct.
+- Aucun changement des règles de priorité, responsabilité, pénalités, Safety Car ou des réglages. Aucun merge ni déploiement.
