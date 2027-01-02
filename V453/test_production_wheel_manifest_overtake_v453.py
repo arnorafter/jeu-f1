@@ -73,6 +73,13 @@ class V453Tests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "must match the 18 cars"):
             run_manifest_integrated_overtake_v453(self.source, **bad)
 
+
+    def test_rejects_malformed_roster_before_set_comparison(self):
+        bad = dict(self.kwargs)
+        bad["roster_ids"] = ([],) + IDS[1:]
+        with self.assertRaisesRegex(ValueError, "exactly 18 non-empty"):
+            run_manifest_integrated_overtake_v453(self.source, **bad)
+
     def test_rejects_incomplete_18_car_manifest(self):
         bad = dict(self.kwargs)
         bad["wheel_geometry_records"] = evidence()[:-1]
