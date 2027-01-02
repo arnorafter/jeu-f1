@@ -137,7 +137,7 @@ def _build_live_state(session: _Session, lap: int, standings, ledger, pits, conf
     pit_ids = {event.car_id for event in pits}
     signals: list[RaceSignalV258] = []
     sc_now = any(row.safety_car for row in ledger)
-    weather = observe_live_weather_v298(session.weather_report, lap)
+    weather = _observe_session_weather_v261(session, lap)
     weather = {**weather,
                "physics_applied": rain_physics_active_this_lap,
                "wet_tyre_physics_enabled": bool(session.weather_report.get("wet_race_enabled"))}
