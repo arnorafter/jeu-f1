@@ -172,12 +172,17 @@ def _wheels_outside_track_v393(
     widths = _track_widths_at_v393(track, station_m)
     if widths is None:
         return None
-    width_right, width_left = widths
     tangent = _tangent_at_v393(track, station_m)
     right_axis = (tangent[1], -tangent[0])
     forward, lateral = _axes_v393(heading)
+    forward_along_track = forward[0] * tangent[0] + forward[1] * tangent[1]
     outside = 0
     for longitudinal_sign in (-1.0, 1.0):
+        wheel_station = station_m + longitudinal_sign * wheelbase_m / 2.0 * forward_along_track
+        wheel_widths = _track_widths_at_v393(track, wheel_station)
+        if wheel_widths is None:
+            return None
+        width_right, width_left = wheel_widths
         for lateral_sign in (-1.0, 1.0):
             wheel_offset = (
                 longitudinal_sign * wheelbase_m / 2.0
