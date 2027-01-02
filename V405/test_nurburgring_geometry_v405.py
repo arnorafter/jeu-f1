@@ -105,6 +105,9 @@ class V405NurburgringTests(unittest.TestCase):
             vehicle_width_m_by_car={cid: 2.0 for cid in IDS},
             envelope_radius_m=0.75, initial_attacker_deficit_m=8.0,
             maximum_side_by_side_gap_m=4.1, required_exit_lead_m=4.0,
+            # Synthetic QA-only wheel geometry; never promoted to car data.
+            wheelbase_m_by_car={cid: 2.8 for cid in IDS},
+            wheel_track_m_by_car={cid: 1.6 for cid in IDS},
             allow_unvalidated_geometry=True,
         )
         self.assertEqual(
@@ -171,7 +174,10 @@ class V405NurburgringTests(unittest.TestCase):
                 vehicle_width_m_by_car={cid: 2.0 for cid in IDS},
                 envelope_radius_m=0.75, initial_attacker_deficit_m=8.0,
                 maximum_side_by_side_gap_m=4.1, required_exit_lead_m=4.0,
-                allow_unvalidated_geometry=True,
+                # Synthetic QA-only wheel geometry; never promoted to car data.
+            wheelbase_m_by_car={cid: 2.8 for cid in IDS},
+            wheel_track_m_by_car={cid: 1.6 for cid in IDS},
+            allow_unvalidated_geometry=True,
             )
             swept = audit_swept_rectangles_v404(
                 result.geometry_audit,
@@ -239,7 +245,10 @@ class V405NurburgringTests(unittest.TestCase):
                 vehicle_width_m_by_car={cid: 2.0 for cid in IDS},
                 envelope_radius_m=0.75, initial_attacker_deficit_m=8.0,
                 maximum_side_by_side_gap_m=4.1, required_exit_lead_m=4.0,
-                allow_unvalidated_geometry=True,
+                # Synthetic QA-only wheel geometry; never promoted to car data.
+            wheelbase_m_by_car={cid: 2.8 for cid in IDS},
+            wheel_track_m_by_car={cid: 1.6 for cid in IDS},
+            allow_unvalidated_geometry=True,
             )
             diagnostics.append({
                 "station_m": round(station, 2),
@@ -303,7 +312,10 @@ class V405NurburgringTests(unittest.TestCase):
                 vehicle_width_m_by_car={cid: 2.0 for cid in IDS},
                 envelope_radius_m=0.75, initial_attacker_deficit_m=8.0,
                 maximum_side_by_side_gap_m=4.1, required_exit_lead_m=4.0,
-                allow_unvalidated_geometry=True,
+                # Synthetic QA-only wheel geometry; never promoted to car data.
+            wheelbase_m_by_car={cid: 2.8 for cid in IDS},
+            wheel_track_m_by_car={cid: 1.6 for cid in IDS},
+            allow_unvalidated_geometry=True,
             )
             attacker_margins = [
                 frame.attacker_track_edge_margin_m for frame in result.geometry_audit.frames
@@ -340,6 +352,9 @@ class V405NurburgringTests(unittest.TestCase):
             vehicle_width_m_by_car={cid: 2.0 for cid in IDS},
             envelope_radius_m=0.75, initial_attacker_deficit_m=8.0,
             maximum_side_by_side_gap_m=4.1, required_exit_lead_m=4.0,
+            # Synthetic QA-only wheel geometry; never promoted to car data.
+            wheelbase_m_by_car={cid: 2.8 for cid in IDS},
+            wheel_track_m_by_car={cid: 1.6 for cid in IDS},
             allow_unvalidated_geometry=True,
         )
         self.assertEqual(
