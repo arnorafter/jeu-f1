@@ -6874,3 +6874,10 @@ Brancher le contrat V446 dans les scénarios de duel à deux voitures et faire c
 - Avancement fonctionnel maintenu à 87 %, delta 0 point. Aucune règle sportive, donnée de circuit, dimension réelle, coefficient, pondération ou résultat historique modifié.
 - Prochaine tâche : connecter V395 à V452 et exiger un manifeste sourcé complet pour les 18 voitures avant validation de limites. Aucun travail incidents/pénalités/Safety Car avant clôture de la latéralité.
 - Aucune fusion, aucun déploiement, aucune dépense, activation de facturation ou ajout de moyen de paiement.
+
+
+## Confirmation CI — 2 janvier 2027, 09:06 — V396
+
+- Le workflow V396 Full Calendar Track Geometry #53269881285 a terminé avec succès sur le commit `85348387ad9a86cf8ded405e882d64d9c4a99cc6`.
+- V393 Track-Frame Duel Geometry, V386 Integrated Overtake and Tyre Engines et V413 Continuous Duel Acceptance Gate sont également verts sur ce commit.
+- Le résultat valide les tests ciblés après correction des fixtures QA de roues. Il ne valide pas encore l'intégration du manifeste réel V450/V451/V452 dans V395. Latéralité non clôturée ; progression fonctionnelle maintenue à 87 %, delta 0.
