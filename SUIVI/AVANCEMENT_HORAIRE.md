@@ -6389,3 +6389,14 @@ Le run GitHub Actions **V86 dependency regression #2740** a été créé pour le
 - Priorité conservée : clôturer proprement la chaîne de géométrie réelle des duels à deux voitures (PR #242 et dépendances V377/V385), sans démarrer incidents/pénalités/Safety Car.
 - Avancement global maintenu à 87 % ; aucun point ajouté sur la seule correction de câblage CI.
 - Aucune dépense, facturation ou ajout de moyen de paiement.
+
+
+## Relevé automatisé — 2 janvier 2027, 02h03 (Europe/Paris) — validation CI après correction V86
+
+- Contrôle GitHub : branche de référence `main`; HEAD constaté au début de cette exécution : `0870efd5c679d5ed47a48c285c7a5e9910db7a19`. Les commits précédents sont conservés.
+- Contrôle du run V86 post-correction #2741 (ID `53220271046`) : job `regression` terminé avec conclusion `success`. Les étapes de restauration des modules historiques, installation du runner, régression moteur intégrée, audit V342, simulation complète V332 sur 18 GP, réconciliation des artefacts et audit GPS V198 sont toutes terminées avec succès. L'étape de commit automatique V310/V312 est `skipped` car le run n'était pas un événement pull_request.
+- Le run antérieur #2740 (ID `53213602153`) reste enregistré en échec sur l'import V395 depuis `main`. Le correctif de portée publié dans `9697f344e1df14c40d6c2c7030ea9e595018dea0` est donc confirmé pour la régression V86 principale par le run #2741.
+- Le succès V86 ne valide pas V393/V394/V395 : ces modules et leurs dépendances restent dans la PR brouillon #242, non fusionnée. Le descriptif de la PR indique encore que le raccordement au moteur de course actif, l'audit des 18 circuits et les cas réels de virage restent ouverts.
+- Aucune modification du moteur, des règles sportives, des paramètres, des dimensions ou des résultats historiques dans cette exécution. Aucun merge ni déploiement. La prochaine tâche de code doit rester dans la branche de travail de la géométrie réelle et être testée dans son propre workflow avant toute intégration.
+- Avancement global maintenu à 87 % : le succès CI rétablit la régression, mais ne clôt pas le verrou fonctionnel de latéralité.
+- Aucune dépense, activation de facturation ou ajout de moyen de paiement.
