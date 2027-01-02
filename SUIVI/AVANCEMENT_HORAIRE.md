@@ -6421,3 +6421,14 @@ Le run GitHub Actions **V86 dependency regression #2740** a été créé pour le
 - Commit publié : `7857eb07fac31b845bf198361d95740ab8a87eb2`.
 - Validation du commit V469 : déclenchement CI à vérifier ; aucun test n'est déclaré vert avant retour explicite de GitHub Actions.
 - Aucune dépense, facturation ou modification de moyen de paiement.
+
+
+## Relevé automatisé — 2 janvier 2027, 13h04 (Europe/Paris) — V481 couverture de la relance au tour 60
+
+- Dépôt réel vérifié : `arnorafter/jeu-f1`. Branche de travail `feature/v457-physical-three-lap-restart`, PR brouillon #247 ouverte vers `feature/v456-safety-car-v127-policy-bridge`. HEAD initial de cette exécution : `f19d84b6102ef625c832431f4e7dc663f41b8ad0`. Aucun merge, aucune publication sur `main`.
+- Lecture des références de continuité : `README.md`, `SUIVI/AVANCEMENT_HORAIRE.md`, `SUIVI/TABLEAU_MAITRE_COURSE_54_67.md`, `V457/README_V457.md` et `V261/README_V261.md`. Les règles V210/V211 et la reprise Safety Car V455–V460 restent inchangées.
+- Livraison additive V481 : test live V261 d'une course de 60 tours, Safety Car antérieure au tour 12 puis nouvelle intervention au tour 60. Le test vérifie le drapeau rouge au tour 60, l'extension unique à 63 tours et le décompte des tours 61, 62 et 63. Il complète la couverture physique V457 des interventions aux tours 58, 59 et 60 et V477 du cas où une Safety Car antérieure ne bloque pas la relance.
+- Commit code/test : `f19d84b6102ef625c832431f4e7dc663f41b8ad0`. Le workflow V457 sur ce commit a terminé avec succès, y compris les tests V261 live et la compilation. Les workflows V86, V294, V295/V296, V456, V457, V322 et V127 sur ce même commit sont tous terminés avec conclusion `success`.
+- Documentation V482 ajoutée à `V457/README_V457.md` (commit `be57c83917c27243f9e45b9971eb9ee424a58317`). Le suivi est append-only ; aucune entrée antérieure n'a été remplacée.
+- Aucun paramètre, barème, tableau, résultat historique ou règle sportive modifié. Aucune dépense, facturation ou carte bancaire ajoutée.
+- La PR #247 reste brouillon et non fusionnée. La validation CI du commit documentaire V482 reste à effectuer ; la validation de code V481 est confirmée sur `f19d84b`.
