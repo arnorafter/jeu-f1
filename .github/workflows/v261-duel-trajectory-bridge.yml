@@ -22,6 +22,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Expose versioned modules for legacy imports
+        shell: bash
+        run: |
+          printf 'PYTHONPATH=%s' "$GITHUB_WORKSPACE" >> "$GITHUB_ENV"
+          for dir in "$GITHUB_WORKSPACE"/V[0-9][0-9] "$GITHUB_WORKSPACE"/V[0-9][0-9][0-9]; do
+            if [ -d "$dir" ]; then printf ':%s' "$dir" >> "$GITHUB_ENV"; fi
+          done
+          printf '\n' >> "$GITHUB_ENV"
       - name: Test live duel trajectory publication
         run: python -m unittest V261.test_duel_trajectory_bridge_v261 -v
       - name: Verify the live race screen renders synchronized duel animation
