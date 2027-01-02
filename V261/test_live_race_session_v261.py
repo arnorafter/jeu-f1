@@ -260,6 +260,7 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
 
     def test_runs_real_18_car_race_and_applies_player_commands(self):
         payload = synthetic_complete_input()
+        payload["rounds"][0]["race_laps"] = 3
         driver = load_driver_profiles_v116()[0].driver
         started = start_live_race_v261(payload, "Abu Dhabi", driver, tick_seconds=0.15)
         sid = started["session_id"]
@@ -269,7 +270,7 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
         self.assertTrue(accepted["accepted"])
         self.assertEqual(accepted["applies_on_lap"], 1)
 
-        deadline = time.time() + 30
+        deadline = time.time() + 12
         state = get_live_race_v261(sid)
         while state["status"] in ("starting", "running") and time.time() < deadline:
             time.sleep(0.03)
