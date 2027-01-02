@@ -18,6 +18,13 @@ from V261.live_race_session_v261 import (
 
 
 class LiveGrandPrixSessionV261Tests(unittest.TestCase):
+    def setUp(self):
+        # Each test owns an isolated in-memory session registry. A timed-out
+        # worker from an earlier test must never block the next test's GP.
+        with live_session._SESSIONS_LOCK:
+            live_session._SESSIONS.clear()
+            live_session._ACTIVE_SESSION = None
+
     def test_live_race_screen_exposes_driver_and_circuit_time_impact(self):
         screen = (live_session.__file__.replace("live_race_session_v261.py", "race.html"))
         from pathlib import Path
