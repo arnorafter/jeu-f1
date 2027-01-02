@@ -91,6 +91,22 @@ _SESSIONS_LOCK = RLock()
 _ACTIVE_SESSION: str | None = None
 
 
+
+def _observe_session_weather_v261(session: _Session, lap: int) -> dict[str, Any]:
+    """Carry the last generated weather observation through any added restart laps."""
+    timeline = session.weather_report.get("timeline", ())
+    if not timeline:
+        raise ValueError("V261 live session has no generated weather timeline")
+    source_lap = min(lap, len(timeline))
+    weather = observe_live_weather_v298(session.weather_report, source_lap)
+    return {
+        **weather,
+        "lap": lap,
+        "source_lap": source_lap,
+        "carried_forward": source_lap != lap,
+    }
+
+
 def _build_live_state(session: _Session, lap: int, standings, ledger, pits, config) -> dict[str, Any]:
     rows = sorted(standings, key=lambda row: row.position)
     rain_physics = session.weather_report.get("live_rain_physics", {})
@@ -100,7 +116,7 @@ def _build_live_state(session: _Session, lap: int, standings, ledger, pits, conf
     )
     own = next((row for row in rows if row.car_id == session.player_car_id), None)
     if own is None:
-        weather = observe_live_weather_v298(session.weather_report, lap)
+        weather = _observe_session_weather_v261(session, lap)
         weather = {**weather,
                    "physics_applied": rain_physics_active_this_lap,
                    "wet_tyre_physics_enabled": bool(session.weather_report.get("wet_race_enabled"))}
