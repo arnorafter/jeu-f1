@@ -6,6 +6,7 @@ within-lap telemetry and must never be used for duel geometry or stewarding.
 """
 from __future__ import annotations
 
+from math import isfinite
 from typing import Any, Mapping, Sequence
 
 from V396.full_calendar_track_geometry_v396 import _load_all_v396
@@ -77,7 +78,7 @@ def build_circuit_visual_state_v455(
     for row in standings:
         progress_laps = float(row.progress_laps if hasattr(row, "progress_laps")
                               else row["progress_laps"])
-        if not __import__("math").isfinite(progress_laps):
+        if not isfinite(progress_laps):
             raise ValueError("V455 progress_laps values must be finite")
         fraction = progress_laps % 1.0
         distance = fraction * length
