@@ -48,6 +48,21 @@ class SafetyCarRestartPolicyV455Tests(unittest.TestCase):
         )
         self.assertEqual(result.action, Action.CONTINUE_THREE_LAP_SPRINT)
 
+    def test_lap_indices_must_be_integers_not_booleans_or_floats(self):
+        for invalid in (True, False, 58.0, 58.5):
+            with self.subTest(field="current_lap", value=invalid):
+                with self.assertRaisesRegex(TypeError, "current_lap must be an integer"):
+                    decide_safety_car_restart_v455(
+                        race_laps=60, current_lap=invalid,
+                        safety_car_deployed=True,
+                    )
+            with self.subTest(field="race_laps", value=invalid):
+                with self.assertRaisesRegex(TypeError, "race_laps must be an integer"):
+                    decide_safety_car_restart_v455(
+                        race_laps=invalid, current_lap=58,
+                        safety_car_deployed=True,
+                    )
+
 
 if __name__ == "__main__":
     unittest.main()
