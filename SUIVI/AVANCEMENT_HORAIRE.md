@@ -6926,3 +6926,12 @@ Brancher le contrat V446 dans les scénarios de duel à deux voitures et faire c
 - Portée limitée : ce garde-fou ne crée pas de provider de mouvement et ne raccorde pas automatiquement V161/V377 à la simulation V101. Sans provider explicite, aucune trajectoire de duel n'est inventée. Aucun classement, chrono, paramètre sportif, dimension ou résultat historique modifié.
 - Avancement global conservé à 87 %, delta +0 point : correction de robustesse du pont, pas encore livraison d'une géométrie latérale active en course.
 - Aucun merge, rebase, déploiement, paiement ou activation de facturation.
+
+
+### Confirmation CI V457 — 2 janvier 2027
+
+- GitHub Actions V261 Live Duel Trajectory Bridge run [53318491635](https://github.com/arnorafter/jeu-f1/actions/runs/53318491635) : **success** sur le commit code/test `b72c19b8bd5fdc146dc63bcdbbef175716a5cddb`.
+- Tests de publication du pont V161→V377→V261, régression de l'écran live et compilation : réussis.
+- Confirmation append-only : `SUIVI/EXECUTIONS/V457-CI-CONFIRMATION-2027-01-02.md`.
+- La validation ciblée ne démontre pas qu'un provider réel est enregistré dans la configuration du serveur ; le flux automatique V101→V161→V377 demeure la prochaine tâche fonctionnelle.
+- PR #242 reste ouverte et non fusionnée. Aucun déploiement.
