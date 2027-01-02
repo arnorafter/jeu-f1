@@ -124,7 +124,7 @@ class V401HockenheimTests(unittest.TestCase):
             result.scenario_run.accepted
             and result.geometry_audit.overlap_count == 0
             and result.swept_geometry_audit.unresolved_interval_count == 0
-            and result.track_limits_clear is not False,
+            and result.track_limits_clear is True,
         )
         print({
             "V401_HOCKENHEIM_OUTSIDE_CONTINUOUS_GATE": {
