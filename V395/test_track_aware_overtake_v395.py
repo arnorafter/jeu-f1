@@ -135,6 +135,8 @@ class V395Tests(unittest.TestCase):
                     max_lateral_accel_mps2_by_car={cid: 5.0 for cid in IDS},
                     vehicle_length_m_by_car={cid: 4.5 for cid in IDS},
                     vehicle_width_m_by_car={cid: 2.0 for cid in IDS},
+                    wheelbase_m_by_car={cid: 2.8 for cid in IDS},
+                    wheel_track_m_by_car={cid: 1.6 for cid in IDS},
                     envelope_radius_m=0.75,
                     initial_attacker_deficit_m=8.0,
                     maximum_side_by_side_gap_m=4.1,
