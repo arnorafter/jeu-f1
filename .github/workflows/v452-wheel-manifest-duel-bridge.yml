@@ -1,0 +1,30 @@
+name: V452 Wheel Manifest to Duel Geometry Bridge
+on:
+  push:
+    paths:
+      - "V452/**"
+      - "V451/**"
+      - "V450/**"
+      - "V393/**"
+      - "V377/**"
+      - ".github/workflows/v452-wheel-manifest-duel-bridge.yml"
+  pull_request:
+    paths:
+      - "V452/**"
+      - "V451/**"
+      - "V450/**"
+      - "V393/**"
+      - "V377/**"
+      - ".github/workflows/v452-wheel-manifest-duel-bridge.yml"
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run V452 bridge and upstream regression tests
+        run: python -m unittest V452.test_wheel_manifest_duel_bridge_v452 V451.test_strict_wheel_geometry_payload_v451 V450.test_vehicle_wheel_geometry_manifest_v450 V393.test_track_frame_duel_geometry_v393 -v
+      - name: Compile geometry bridge
+        run: python -m compileall -q V377 V393 V450 V451 V452
