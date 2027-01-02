@@ -312,6 +312,8 @@ def simulate_event_driven_race_v101(
                 safety_car_active = safety_car_active.active
             else:
                 raise ValueError("V101 event source must return a boolean or a V127 decision")
+            if restart_laps == 3 and not safety_car_active:
+                raise ValueError("V101 three-lap restart requires an active Safety Car")
             if restart_laps == 3 and not restart_extension_applied:
                 if lap < scheduled_race_laps - 2:
                     raise ValueError("V101 three-lap restart can only be triggered in the final three scheduled laps")
