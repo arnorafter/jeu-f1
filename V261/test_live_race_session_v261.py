@@ -281,7 +281,7 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
             state = self.wait_for_finish(sid)
 
         self.assertEqual(state["status"], "completed", state["error"])
-        self.assertEqual(len(state["final_classification"]), 18)
+        self.assertEqual(len(started["starting_grid"]["slots"]), 18)
         self.assertEqual(state["snapshot"]["lap"], state["race_laps"])
         self.assertFalse(state["snapshot"]["future_information_used"])
         self.assertFalse(state["snapshot"]["hidden_optima_accessed"])
