@@ -29,7 +29,7 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
         for marker in ("driverChronoDelta", "driverAffinityGain", "driverNetDelta",
                        "impact.chrono_delta_s_per_lap", "impact.affinity_gain_s_per_lap",
                        "raceControlPanel", "raceControlFlag", "incidentHistory",
-                       "penaltyRows", "penaltyHistory", "stewardHistory", "raceControlHistory", "duelTrajectoryCanvas", "drawDuelTrajectory", "Animation synchronisée", 'role="alert"', "Direction de course"):
+                       "penaltyRows", "penaltyHistory", "stewardHistory", "raceControlHistory", "duelTrajectoryCanvas", "drawDuelTrajectory", "Séquence 1/3 · Approche", "Séquence 2/3 · Duel", "Séquence 3/3 · Sortie", "trajectoires réelles", "const interpolate", 'role="alert"', "Direction de course"):
             self.assertIn(marker, html)
 
     def wait_for_finish(self, session_id):
