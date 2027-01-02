@@ -26,6 +26,9 @@ from V161.f1_time_step_motion_engine_v161 import MotionRunV161
 from V377.lateral_motion_v377 import (
     LateralMotionRunV377, LateralTargetV377, evolve_lateral_motion_v377,
 )
+from V455.live_circuit_visualization_v455 import (
+    load_circuit_visual_track_v455, build_circuit_visual_state_v455,
+)
 from V373.incident_policy_v373 import (
     CarIncidentContextV373, IncidentKindV373, PenaltyKindV373, PenaltyStateV373,
     RaceFlagV373, apply_penalty_v373, advance_penalty_v373,
@@ -188,6 +191,9 @@ def _penalty_rows_v373(session: _Session, driver_by_car: Mapping[str, str]) -> l
 
 def _build_live_state(session: _Session, lap: int, standings, ledger, pits, config) -> dict[str, Any]:
     rows = sorted(standings, key=lambda row: row.position)
+    circuit_visual = build_circuit_visual_state_v455(
+        session.circuit_visual_track, rows
+    ) if len(rows) == 18 and getattr(session, "circuit_visual_track", None) else None
     driver_by_car = {row.car_id: row.profile.driver for row in getattr(session, "race_cars", ())}
     rain_physics = session.weather_report.get("live_rain_physics", {})
     rain_physics_active_this_lap = (
@@ -310,6 +316,7 @@ def _build_live_state(session: _Session, lap: int, standings, ledger, pits, conf
                 "facts": dict(flash.facts),
             })
         ),
+        "circuit_visual": circuit_visual,
         "duel_trajectory": dict(session.duel_trajectory),
         "duel_motion_source": dict(session.duel_motion_source_status),
         "race_control": dict(session.current_race_control) if session.current_race_control else {
@@ -469,6 +476,7 @@ def start_live_race_v261(payload: Mapping[str, Any], gp: str, player_driver: str
         session = _Session(sid, gp, player_driver, player_car.car_id,
                            plan.config.race_laps, float(tick_seconds), weather_report)
         session.driver_chronometry = chrono_report
+        session.circuit_visual_track = load_circuit_visual_track_v455(gp)
         session.duel_motion_source_status = {
             "configured": duel_motion_source is not None,
             "active": False,
