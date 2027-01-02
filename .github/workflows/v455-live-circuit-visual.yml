@@ -40,3 +40,7 @@ jobs:
         run: python -m unittest V455.test_live_circuit_visualization_v455 -v
       - name: Compile visual bridge and live race
         run: python -m compileall -q V455 V396 V261
+      - name: Validate live race screen JavaScript
+        run: |
+          python -c 'from pathlib import Path; import re; h=Path("V261/race.html").read_text(); s=re.findall(r"<script>(.*?)</script>", h, re.S); assert s; Path("/tmp/race-ui.js").write_text("\\n".join(s))'
+          node --check /tmp/race-ui.js
