@@ -18,3 +18,6 @@ Cette CI valide le pont technique avec des fixtures QA synthétiques. Elle ne fo
 ## Correction de tête après archivage
 
 Après l'ajout du présent rapport et du relevé central append-only, la tête de branche a avancé une nouvelle fois pour archiver ces deux documents. Le SHA final est `f3d2e6af19519c687f8540428115fb71b17c1465`. Le code V452 testé par le run 53267406994 reste celui du commit `55b22e15608a79bb19f8c86c00cb3505c338a993` ; seuls les documents de suivi ont été ajoutés ensuite.
+
+
+Dernière précision de traçabilité : l'ajout de cette correction a créé le commit `3bc462e02571220d5ee3b6b99cefc32018b7bfb1`, qui est la tête de branche au dernier contrôle. Il s'agit uniquement d'un ajout au rapport ; le code testé reste inchangé.
