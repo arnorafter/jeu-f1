@@ -10,3 +10,8 @@ V455 encode de façon isolée la règle validée par l'utilisateur :
 Le module ne choisit pas quand un incident déclenche une Safety Car et ne remplace pas le moteur V101/V127. Il fournit la décision de procédure à raccorder au contrôle de course.
 
 Tests : `python -m unittest discover -s V455 -p 'test_*.py' -v`.
+
+
+## V483 — validation stricte des indices de tour
+
+Les paramètres `race_laps` et `current_lap` doivent maintenant être des entiers Python stricts. Les booléens (qui sont des sous-types de `int` en Python) et les valeurs flottantes sont rejetés avant toute décision Safety Car. Cette garde ne change aucun seuil ni aucune règle de course : les cas valides des tours 57, 58, 59 et 60 conservent exactement le comportement approuvé. Un test paramétré couvre les deux champs avec `True`, `False`, `58.0` et `58.5`.
