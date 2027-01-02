@@ -244,8 +244,9 @@ def _build_live_state(session: _Session, lap: int, standings, ledger, pits, conf
 def _publish_restart_start_banner_v261(session: _Session, banner: dict[str, Any]) -> None:
     with session.lock:
         session.race_control_banner = dict(banner)
-        if session.snapshot:
-            session.snapshot["race_control_banner"] = dict(banner)
+        snapshot = getattr(session, "snapshot", None)
+        if isinstance(snapshot, dict):
+            snapshot["race_control_banner"] = dict(banner)
 
 
 def _run_manual_restart_start_v261(session: _Session, lap: int) -> float:
