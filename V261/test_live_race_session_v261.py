@@ -29,7 +29,7 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
         for marker in ("driverChronoDelta", "driverAffinityGain", "driverNetDelta",
                        "impact.chrono_delta_s_per_lap", "impact.affinity_gain_s_per_lap",
                        "raceControlPanel", "raceControlFlag", "incidentHistory",
-                       "penaltyRows", "penaltyHistory", "stewardHistory", "raceControlHistory", 'role="alert"', "Direction de course"):
+                       "penaltyRows", "penaltyHistory", "stewardHistory", "raceControlHistory", "duelTrajectoryCanvas", "drawDuelTrajectory", "Séquence 1/3 · Approche", "Séquence 2/3 · Duel", "Séquence 3/3 · Sortie", "trajectoires réelles", "const interpolate", 'role="alert"', "Direction de course"):
             self.assertIn(marker, html)
 
     def wait_for_finish(self, session_id):
@@ -259,6 +259,30 @@ class LiveGrandPrixSessionV261Tests(unittest.TestCase):
             for row in session.steward_history
         ))
         self.assertFalse(session.pending_investigations)
+
+    def test_weather_holds_last_generated_observation_during_late_race_extension(self):
+        from V298.live_race_weather_v298 import observe_live_weather_v298
+
+        report = {
+            "version": "V292",
+            "deterministic": True,
+            "historical_observation": False,
+            "gp": "Abu Dhabi",
+            "timeline": [
+                {"lap": 1, "condition": "DRY", "air_temp_c": 30.0,
+                 "track_temp_c": 38.0, "humidity_pct": 40.0,
+                 "wind_kph": 10.0, "track_wetness": 0.0, "rainfall": "NONE"},
+                {"lap": 2, "condition": "TRANSITION", "air_temp_c": 29.0,
+                 "track_temp_c": 35.0, "humidity_pct": 55.0,
+                 "wind_kph": 12.0, "track_wetness": 0.2, "rainfall": "RAIN"},
+            ],
+        }
+        weather = observe_live_weather_v298(report, 5)
+        self.assertEqual(weather["lap"], 5)
+        self.assertEqual(weather["weather_source_lap"], 2)
+        self.assertTrue(weather["extended_race_weather"])
+        self.assertEqual(weather["condition"], "TRANSITION")
+        self.assertEqual(weather["rainfall"], "RAIN")
 
     def test_late_safety_car_extends_once_to_three_green_laps_and_compresses_the_field(self):
         payload = synthetic_complete_input()

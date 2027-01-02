@@ -14,6 +14,7 @@ button,input,select{font:inherit;color:inherit}button,.file{border:1px solid var
 .tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);font-size:13px}th{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}tr:last-child td{border-bottom:0}.me{background:#25354a}.pos{color:var(--muted);width:35px}.gap{text-align:right;font-variant-numeric:tabular-nums}
 .flash{background:#332a14;border:1px solid #80651f;padding:14px;border-radius:12px;margin-bottom:12px}.flash strong{display:block;color:var(--yellow);font-size:12px;text-transform:uppercase}.flash p{margin:5px 0 0}.flash--red{background:#3a1014;border-color:#c92a35}.flash--red strong{color:#ff737d}.flash--safety_car,.flash--double_yellow{background:#332a14;border-color:#b78a20}.flash--local_yellow{background:#302814;border-color:#80651f}.flash--incident{background:#292131;border-color:#7654a6}.flash--stewards{background:#142b36;border-color:#3a8ba6}.flash--penalty{background:#301b1b;border-color:#a84b4b}.race-flag{font-weight:800;letter-spacing:.06em}.race-flag--red{color:#ff737d;border-color:#c92a35}.race-flag--safety_car,.race-flag--double_yellow,.race-flag--local_yellow{color:var(--yellow);border-color:#b78a20}.race-flag--green{color:var(--green)}.race-control-columns{display:grid;grid-template-columns:1fr 1fr;gap:12px}.race-control-list{display:grid;gap:7px;max-height:230px;overflow:auto}.race-control-item{background:#0e1621;border:1px solid var(--line);border-radius:9px;padding:9px;font-size:12px}.race-control-item strong{display:block;margin-bottom:3px}.race-control-item small{color:var(--muted)}.status-retired{color:#ffb36b;font-weight:800}.status-disqualified{color:#ff737d;font-weight:800}.status-finished{color:var(--green)}.quiet{color:var(--muted);font-size:13px}
 .controls{display:grid;grid-template-columns:1fr 1fr;gap:10px}.controls button{width:100%}.radio{display:grid;gap:6px;margin-bottom:12px}.radio label{font-size:12px;color:var(--muted)}.engineer{display:flex;flex-wrap:wrap;gap:7px}.engineer button{padding:8px 10px;font-size:12px}.answer{background:#0e1621;border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:10px;white-space:pre-wrap;font-size:12px;max-height:230px;overflow:auto}
+.duel-visual-wrap{margin-top:12px;background:#0b121b;border:1px solid var(--line);border-radius:12px;padding:10px}.duel-visual-wrap canvas{display:block;width:100%;height:auto;min-height:150px;max-height:300px}.duel-visual-wrap .quiet{font-size:12px;margin:6px 2px 0}
 .notice{border:1px dashed #42566c;border-radius:11px;padding:12px;color:var(--muted);font-size:12px;margin-top:13px}.status{border:1px solid var(--line);border-radius:99px;padding:6px 10px;color:var(--muted);font-size:12px}.hidden{display:none!important}.error{color:#ff8585}.success{color:var(--green)}
 @media(max-width:900px){.grid{grid-template-columns:1fr}.setupgrid{grid-template-columns:1fr 1fr}.race-control-columns{grid-template-columns:1fr}}@media(max-width:520px){.metrics{grid-template-columns:1fr 1fr}.setupgrid{grid-template-columns:1fr}.head{align-items:flex-start}}
 </style></head><body>
@@ -93,7 +94,14 @@ button,input,select{font:inherit;color:inherit}button,.file{border:1px solid var
    </div></section>
   </aside>
  </div>
- <div class="notice">Cette première version fait tourner le véritable moteur physique sur 18 voitures et accepte tes commandes entre les tours. La course sèche est la seule activée. La séquence visuelle d'arrêt avec boutons STOP et RELEASE, les caméras embarquées/TV et les duels de dépassement en direct restent à raccorder : ils ne sont pas simulés ici.</div>
+ <section class="panel"><div class="head"><h3>Course en direct · 18 voitures</h3><span class="quiet">Points aux couleurs des écuries</span></div><div class="body"><div id="circuitVisualStatus" class="quiet">Chargement du tracé et des positions…</div><div class="duel-visual-wrap"><canvas id="fullCircuitCanvas" width="1000" height="560" aria-label="Circuit animé avec les 18 voitures représentées par des points colorés"></canvas></div><div id="circuitEventOverlay" class="answer" aria-live="polite">Les 18 voitures apparaîtront sur le circuit dès le premier relevé.</div></div></section>
+  <section class="panel"><div class="head"><h3>Trajectoires de duel</h3><span class="quiet">Géométrie synchronisée · 2 voitures</span></div><div class="body">
+   <div id="duelSourceStatus" class="answer">Source de mouvement non raccordée à cette session.</div>
+   <div id="duelTrajectoryStatus" class="quiet">Aucune trajectoire de duel publiée.</div>
+   <div id="duelTrajectoryMeta" class="quiet"></div>
+   <div class="duel-visual-wrap"><canvas id="duelTrajectoryCanvas" width="1000" height="300" aria-label="Trajectoires synchronisées des deux voitures"></canvas><div id="duelPlaybackStatus" class="quiet">Lecture animée disponible après réception d'une trajectoire.</div></div>
+  </div></section>
+  <div class="notice">Les trajectoires affichées ici ne sont acceptées que depuis un flux synchronisé V161→V377. Les écarts chronométriques et le classement ne sont jamais convertis en positions latérales. Sans fournisseur physique raccordé, aucun duel géométrique n'est inventé.</div>
 </section>
 <p id="message" class="quiet" aria-live="polite"></p>
 </main>
@@ -101,6 +109,55 @@ button,input,select{font:inherit;color:inherit}button,.file{border:1px solid var
 (()=> {
 const $=id=>document.getElementById(id);
 let payload=null,sessionId=null,timer=null,lastFlash=null,flashHideTimer=null;
+let circuitDrawFrame=null,circuitCurrent=new Map(),circuitTarget=new Map(),circuitFrom=new Map(),circuitStarted=0,circuitLatest=null;
+function drawFullCircuit(p){
+ const visual=p.circuit_visual,canvas=$("fullCircuitCanvas");
+ if(!canvas||!visual||!Array.isArray(visual.track_points)||!Array.isArray(visual.cars)||visual.cars.length!==18)return;
+ const now=performance.now();
+ const ease=t=>t*t*(3-2*t);
+ const priorProgress=Math.min(1,(now-circuitStarted)/950);
+ for(const car of visual.cars){
+  const current=circuitCurrent.get(car.car_id),from=circuitFrom.get(car.car_id),target=circuitTarget.get(car.car_id);
+  if(current&&from&&target){const q=ease(priorProgress);circuitCurrent.set(car.car_id,{x:from.x+(target.x-from.x)*q,y:from.y+(target.y-from.y)*q});}
+  else circuitCurrent.set(car.car_id,{x:car.x_m,y:car.y_m});
+ }
+ circuitFrom=new Map(visual.cars.map(car=>[car.car_id,circuitCurrent.get(car.car_id)||{x:car.x_m,y:car.y_m}]));
+ circuitTarget=new Map(visual.cars.map(car=>[car.car_id,{x:car.x_m,y:car.y_m}]));
+ circuitStarted=now;circuitLatest={p,visual};
+ if(circuitDrawFrame!==null)cancelAnimationFrame(circuitDrawFrame);
+ const ctx=canvas.getContext("2d"),w=canvas.width,h=canvas.height,pad=65,pts=visual.track_points;
+ const xs=pts.map(q=>q.x_m),ys=pts.map(q=>q.y_m),minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys);
+ const scale=Math.min((w-2*pad)/Math.max(maxX-minX,1),(h-2*pad)/Math.max(maxY-minY,1));
+ const ox=(w-(maxX-minX)*scale)/2,oy=(h-(maxY-minY)*scale)/2;
+ const xy=(x,y)=>[ox+(x-minX)*scale,h-(oy+(y-minY)*scale)];
+ function frame(){
+  const q=ease(Math.min(1,(performance.now()-circuitStarted)/950));
+  ctx.clearRect(0,0,w,h);ctx.lineCap="round";ctx.lineJoin="round";ctx.beginPath();
+  pts.forEach((point,i)=>{const a=xy(point.x_m,point.y_m);if(i===0)ctx.moveTo(a[0],a[1]);else ctx.lineTo(a[0],a[1]);});
+  ctx.closePath();ctx.strokeStyle="#64748b";ctx.lineWidth=28;ctx.stroke();
+  ctx.strokeStyle="#d8e0e8";ctx.lineWidth=2;ctx.setLineDash([12,12]);ctx.stroke();ctx.setLineDash([]);
+  const pitIds=new Set();
+  for(const stop of [...(p.engineer_state?.stint_history||[]),...(p.engineer_state?.rival_pit_stops||[])]){
+   if(stop.lap===p.lap){const row=(p.standings||[]).find(r=>r.driver===stop.driver)||p.player;if(row?.car_id)pitIds.add(row.car_id);}
+  }
+  const duel=p.duel_trajectory||{},duelCurrent=duel.sample_count&&Number(duel.lap)===Number(p.lap),duelIds=new Set(duelCurrent?[duel.attacker_id,duel.defender_id]:[]);
+  visual.cars.slice().sort((a,b)=>b.position-a.position).forEach(car=>{
+   const from=circuitFrom.get(car.car_id)||{x:car.x_m,y:car.y_m},to=circuitTarget.get(car.car_id)||from;
+   const x=from.x+(to.x-from.x)*q,y=from.y+(to.y-from.y)*q;
+   circuitCurrent.set(car.car_id,{x,y});
+   const a=xy(x,y);ctx.beginPath();ctx.arc(a[0],a[1],duelIds.has(car.car_id)?14:pitIds.has(car.car_id)?13:11,0,Math.PI*2);
+   ctx.fillStyle=car.team_colour;ctx.fill();ctx.lineWidth=duelIds.has(car.car_id)?4:3;ctx.strokeStyle=duelIds.has(car.car_id)?"#60a5fa":pitIds.has(car.car_id)?"#facc15":"#fff";ctx.stroke();
+   ctx.fillStyle="#fff";ctx.font="bold 14px system-ui";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(String(car.position),a[0],a[1]);
+  });
+  if(q<1)circuitDrawFrame=requestAnimationFrame(frame);else circuitDrawFrame=null;
+ }
+ frame();
+ $("circuitVisualStatus").textContent="18 voitures · tracé "+visual.gp+" · déplacement animé depuis la progression du moteur";
+ const rc=p.race_control||{},duel=p.duel_trajectory||{},duelCurrent=duel.sample_count&&Number(duel.lap)===Number(p.lap),flash=p.next_flash||{};
+ const pitNow=[...(p.engineer_state?.stint_history||[]),...(p.engineer_state?.rival_pit_stops||[])].some(x=>x.lap===p.lap);
+ const label=rc.red_flag_active?"🔴 DRAPEAU ROUGE":rc.safety_car_active?"🟡 SAFETY CAR DÉPLOYÉE":duelCurrent?"⚔️ DUEL EN COURS":flash.kind==="OVERTAKE_CONFIRMED"?"↗ DÉPASSEMENT CONFIRMÉ":flash.kind==="INCIDENT"?"⚠ INCIDENT":flash.kind==="PENALTY"?"⚖ PÉNALITÉ":flash.kind==="STEWARDS"?"DIRECTION DE COURSE":flash.kind==="LOCAL_YELLOW"?"🟡 JAUNE LOCAL":pitNow?"🛠 ARRÊT AU STAND":"🟢 COURSE EN PISTE";
+ $("circuitEventOverlay").textContent=label+(flash.message?" · "+flash.message:"")+" · "+visual.gp;
+}
 const safe=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 async function api(url,body){
  const r=await fetch(url,{method:body===undefined?"GET":"POST",headers:body===undefined?{}:{"Content-Type":"application/json"},body:body===undefined?undefined:JSON.stringify(body),cache:"no-store"});
@@ -146,6 +203,57 @@ $("start").addEventListener("click",async()=>{
   $("status").textContent="Course en préparation";await refresh();timer=setInterval(refresh,700);
  }catch(err){$("message").textContent=err.message;$("start").disabled=false;}
 });
+let duelAnimationKey="",duelAnimationData=null,duelAnimationStarted=0,duelAnimationFrame=null;
+function drawDuelTrajectory(duel){
+ const canvas=$("duelTrajectoryCanvas"),status=$("duelPlaybackStatus");
+ if(!canvas||!status)return;
+ const points=Array.isArray(duel?.samples)?duel.samples:[];
+ if(points.length<2){
+  if(duelAnimationFrame!==null)cancelAnimationFrame(duelAnimationFrame);
+  duelAnimationFrame=null;duelAnimationKey="";duelAnimationData=null;
+  status.textContent="En attente d'une trajectoire synchronisée exploitable.";return;
+ }
+ const key=JSON.stringify([duel.lap,duel.attacker_id,duel.defender_id,points]);
+ if(key!==duelAnimationKey){duelAnimationKey=key;duelAnimationData=duel;duelAnimationStarted=performance.now();}
+ const data=duelAnimationData,samples=data.samples;
+ const width=1000,height=300,pad=42;
+ const all=samples.flatMap(p=>[p.attacker,p.defender]);
+ const minX=Math.min(...all.map(p=>p.distance_m)),maxX=Math.max(...all.map(p=>p.distance_m));
+ const minY=Math.min(...all.map(p=>p.lateral_offset_m)),maxY=Math.max(...all.map(p=>p.lateral_offset_m));
+ const spanX=Math.max(1,maxX-minX),spanY=Math.max(1,maxY-minY);
+ const px=p=>pad+(p.distance_m-minX)/spanX*(width-pad*2);
+ const py=p=>height-pad-(p.lateral_offset_m-minY)/spanY*(height-pad*2);
+ const ctx=canvas.getContext("2d");if(!ctx)return;
+ ctx.clearRect(0,0,width,height);ctx.fillStyle="#0b121b";ctx.fillRect(0,0,width,height);
+ ctx.strokeStyle="#26384a";ctx.lineWidth=1;
+ for(let n=0;n<6;n++){const y=pad+n*(height-pad*2)/5;ctx.beginPath();ctx.moveTo(pad,y);ctx.lineTo(width-pad,y);ctx.stroke();}
+ ctx.fillStyle="#9aabba";ctx.font="16px system-ui";ctx.fillText("Trajectoires mesurées · repère longitudinal / latéral",pad,24);
+ const colors=["#ff5555","#42b7ff"];
+ for(const [index,id] of ["attacker","defender"].entries()){
+  ctx.strokeStyle=colors[index];ctx.lineWidth=5;ctx.lineJoin="round";ctx.beginPath();
+  samples.forEach((sample,i)=>{const p=sample[id];if(i===0)ctx.moveTo(px(p),py(p));else ctx.lineTo(px(p),py(p));});ctx.stroke();
+ }
+ const elapsed=(performance.now()-duelAnimationStarted)/1000;
+ const sourceDuration=Math.max(0.001,samples[samples.length-1].timestamp_s-samples[0].timestamp_s);
+ const duration=Math.max(2,Math.min(8,sourceDuration*0.8));
+ const progress=(elapsed%duration)/duration;
+ const sourceTime=samples[0].timestamp_s+progress*sourceDuration;
+ let next=samples.findIndex(p=>p.timestamp_s>=sourceTime);
+ if(next<1)next=1;
+ const previous=next-1,a=samples[previous],b=samples[next];
+ const span=Math.max(0.000001,b.timestamp_s-a.timestamp_s);
+ const mix=Math.max(0,Math.min(1,(sourceTime-a.timestamp_s)/span));
+ const interpolate=(id,key)=>a[id][key]+(b[id][key]-a[id][key])*mix;
+ for(const [index,id] of ["attacker","defender"].entries()){
+  const p={distance_m:interpolate(id,"distance_m"),lateral_offset_m:interpolate(id,"lateral_offset_m")};
+  const x=px(p),y=py(p);
+  ctx.save();ctx.translate(x,y);ctx.fillStyle=colors[index];ctx.strokeStyle="#ffffff";ctx.lineWidth=2;
+  ctx.fillRect(-18,-9,36,18);ctx.strokeRect(-18,-9,36,18);ctx.restore();
+ }
+ const phase=progress<1/3?"Séquence 1/3 · Approche":progress<2/3?"Séquence 2/3 · Duel":"Séquence 3/3 · Sortie";
+ status.textContent=phase+" · tour "+data.lap+" · temps source "+sourceTime.toFixed(3)+" s · trajectoires réelles";
+ if(duelAnimationFrame===null)duelAnimationFrame=requestAnimationFrame(function tick(){duelAnimationFrame=null;drawDuelTrajectory(duelAnimationData);});
+}
 async function refresh(){
  if(!sessionId)return;
  try{
@@ -164,8 +272,21 @@ async function refresh(){
   $("weatherPhysicsNotice").textContent=weather.physics_applied?"Physique météo appliquée":"Météo V292 · physique pluie non activée";
   const tyreTemp=p.player_physics?.tyre_temperature_after_c;$("tyreTemp").textContent=tyreTemp==null?"—":Number(tyreTemp).toFixed(1)+" °C";
   $("rows").innerHTML=rows.length?rows.map(r=>'<tr class="'+(r.car_id===p.player?.car_id?'me':'')+'"><td class="pos">'+safe(r.position)+'</td><td><strong>'+safe(r.driver)+'</strong></td><td>'+safe(r.team)+'</td><td class="gap">'+(r.position===1?'Leader':'+'+Number(r.gap_to_leader_s).toFixed(3)+' s')+'</td><td>'+Number(r.last_lap_s).toFixed(3)+' s</td><td>'+safe(r.compound)+'</td><td>'+Number(r.rubber_remaining_percent).toFixed(1)+' %</td><td class="status-'+safe(String(r.status||'running').toLowerCase())+'">'+safe(r.status||'RUNNING')+'</td></tr>').join(""):'<tr><td colspan="8" class="quiet">La première boucle démarre…</td></tr>';
+  drawFullCircuit(p);
   $("updated").textContent=p.waiting_for_player?"Fenêtre de commande ouverte":"Actualisation automatique";$("resumeRace").disabled=!p.waiting_for_player||s.status!=="running";
-  const rc=p.race_control||{};
+  const motionSource=p.duel_motion_source||{};
+   $("duelSourceStatus").textContent=motionSource.configured
+    ?(motionSource.last_error?"Fournisseur configuré · erreur : "+motionSource.last_error:motionSource.active?"Fournisseur actif · dernière publication validée":"Fournisseur configuré · en attente de données synchronisées")
+    :"Aucun fournisseur de mouvement raccordé à cette session.";
+   const duel=p.duel_trajectory||{};
+   drawDuelTrajectory(duel);
+   $("duelTrajectoryStatus").textContent=duel.sample_count
+    ?"Dernier duel publié · tour "+duel.lap+" · "+duel.sample_count+" échantillons synchronisés"
+    :"Aucune trajectoire de duel publiée.";
+   $("duelTrajectoryMeta").textContent=duel.sample_count
+    ?duel.attacker_id+" (attaquant) / "+duel.defender_id+" (défenseur) · "+duel.geometry_basis+" · écart utilisé comme géométrie : non"
+    :"Les trajectoires seront affichées lorsqu'un fournisseur physique explicite sera raccordé.";
+   const rc=p.race_control||{};
   const flag=String(rc.flag||"GREEN").toUpperCase();
   const flagLabels={GREEN:"VERT",LOCAL_YELLOW:"JAUNE LOCAL",DOUBLE_YELLOW:"DOUBLE JAUNE",SAFETY_CAR:"SAFETY CAR",RED:"DRAPEAU ROUGE"};
   $("raceControlFlag").textContent=flagLabels[flag]||flag;

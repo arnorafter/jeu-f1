@@ -1,0 +1,51 @@
+{
+  "version": "V418",
+  "date": "2027-01-01",
+  "purpose": "External station-by-station track-width source audit; no widths imported into game.",
+  "sources": [
+    {
+      "circuit": "Abu Dhabi",
+      "repository": "TUMFTM/racetrack-database",
+      "file": "tracks/YasMarina.csv",
+      "points": 1110,
+      "width_basis": "Satellite-image processing per upstream README",
+      "alignment_scale": 0.969964,
+      "alignment_rms_m": 24.0797,
+      "status": "REJECTED_PENDING_ALIGNMENT_AND_LAYOUT_VERIFICATION"
+    },
+    {
+      "circuit": "Zandvoort",
+      "repository": "TUMFTM/racetrack-database",
+      "file": "tracks/Zandvoort.csv",
+      "upstream_layout_classification": "DTM",
+      "points": 864,
+      "width_basis": "Satellite-image processing per upstream README",
+      "alignment_scale": 0.994238,
+      "alignment_rms_m": 11.9903,
+      "status": "REJECTED_PENDING_ALIGNMENT_AND_F1_LAYOUT_VERIFICATION"
+    },
+    {
+      "circuit": "Imola",
+      "source": "FIA WEC/ELMS press material",
+      "global_width_m": 9,
+      "station_by_station_profile": false,
+      "status": "CONFLICTING_GLOBAL_OR_RANGE_SOURCES_NO_LOCAL_PROFILE",
+      "alternative_published_width_range_m": [
+        10,
+        15
+      ],
+      "alternative_source": "Visitare Imola track characteristics",
+      "alternative_source_url": "https://visitareimola.it/eng/enzo-e-dino-ferrari-racetrack/racetrack/?print=print",
+      "conflict_note": "ELMS/FIA publishes a global 9 m figure; Visitare Imola reports a 10–15 m range. Neither provides station-by-station left/right widths.",
+      "qa_only_uniform_9m_scenario": "ASSUMED_TEST_WIDTH_NOT_TRACK_PROFILE"
+    }
+  ],
+  "license_notes": {
+    "upstream_repository_license": "LGPL-3.0",
+    "osm_derivation": "Upstream README states centre lines were fetched from OpenStreetMap; assess ODbL attribution/share-alike requirements before redistribution.",
+    "data_imported": false
+  },
+  "production_eligible": false,
+  "track_edge_margins_must_remain_unknown": true,
+  "decision": "Do not use 9 m as a constant real Imola profile. A uniform 9 m scenario is allowed only for synthetic sensitivity QA, never edge certification."
+}

@@ -1,0 +1,51 @@
+name: V455 Live Full-Grid Circuit Visual
+
+on:
+  push:
+    paths:
+      - "V455/**"
+      - "V396/**"
+      - "V393/**"
+      - "V377/**"
+      - "V161/**"
+      - "V261/**"
+      - "V101/**"
+      - "V91/**"
+      - "F1_Race_Physics_V57_research_package.zip"
+      - ".github/workflows/v455-live-circuit-visual.yml"
+  pull_request:
+    paths:
+      - "V455/**"
+      - "V396/**"
+      - "V393/**"
+      - "V377/**"
+      - "V161/**"
+      - "V261/**"
+      - ".github/workflows/v455-live-circuit-visual.yml"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Expose versioned modules
+        shell: bash
+        run: |
+          printf 'PYTHONPATH=%s' "$GITHUB_WORKSPACE" >> "$GITHUB_ENV"
+          for dir in "$GITHUB_WORKSPACE"/V[0-9][0-9] "$GITHUB_WORKSPACE"/V[0-9][0-9][0-9]; do
+            if [ -d "$dir" ]; then printf ':%s' "$dir" >> "$GITHUB_ENV"; fi
+          done
+          printf '\n' >> "$GITHUB_ENV"
+      - name: Test full-grid circuit visual positions
+        run: python -m unittest V455.test_live_circuit_visualization_v455 -v
+      - name: Test frozen physics archive import bridge
+        run: python -m unittest V455.test_legacy_physics_archive_v455 -v
+      - name: Compile visual bridge and live race
+        run: python -m compileall -q V455 V396 V261 V91 V101
+      - name: Validate live race screen JavaScript
+        run: |
+          python -c 'from pathlib import Path; import re; h=Path("V261/race.html").read_text(); s=re.findall(r"<script>(.*?)</script>", h, re.S); assert s; Path("/tmp/race-ui.js").write_text("\\n".join(s))'
+          node --check /tmp/race-ui.js

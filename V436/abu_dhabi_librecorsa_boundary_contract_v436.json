@@ -1,0 +1,86 @@
+{
+  "version": "V436",
+  "date": "2027-01-01",
+  "circuit": "Abu Dhabi — Yas Marina",
+  "decision": "PROCEED_WITH_APPROXIMATE_WIDTH_PROFILE_FOR_DUEL_TESTS; DO_NOT_BLOCK_GAME_PROGRESS_ON_SURVEY_GRADE_EDGES",
+  "source": {
+    "repository": "librecorsa/librecorsa",
+    "ref": "main (inspected 2027-01-01)",
+    "track_id": "yas_marina_gp",
+    "asset_path": "https://librecorsa.org/tracks/yas_marina_gp/track_data.json",
+    "data_url_from_index": "/tracks/yas_marina_gp/track_data.json",
+    "credit": {
+      "author": "AdityaJainDXB",
+      "license": "CC BY-SA 4.0",
+      "attribution": "Yas Marina Circuit by AdityaJainDXB; CC BY-SA 4.0. Layout/buildings/marina from © OpenStreetMap contributors (ODbL); kerbs, run-offs, painted lines and pit lane redrawn from onboard laps and FIA drawings."
+    },
+    "repository_files": {
+      "index": "public/tracks/index.json",
+      "schema": "src/lib/track-json.ts",
+      "builder": "scripts/tracks/build_blender_track.py",
+      "serializer": "scripts/tracks/build_track.py"
+    },
+    "retrieval": "The live track_data.json endpoint was attempted via the available retrieval path and returned inaccessible. No asset bytes were obtained."
+  },
+  "schema": {
+    "centreline": "samples[].p is the sampled centreline position in local track coordinates; metadata.modelOffset is used to restore model-frame coordinates where present.",
+    "tangent": "samples[].t is the local tangent vector.",
+    "road_width": "samples[].w is the road width in metres from the road mesh.",
+    "boundaries": {
+      "spacing": "boundaries.spacingM",
+      "left": "boundaries.left[] is a 3D road-edge point, generated at centreline sample i as P[i] minus rightNormal[i] * width[i]/2, with vertical bank correction.",
+      "right": "boundaries.right[] is a 3D road-edge point, generated at centreline sample i as P[i] plus rightNormal[i] * width[i]/2, with vertical bank correction.",
+      "wall_left": "boundaries.wallLeft[] is a separate wall/barrier line, not the road edge.",
+      "wall_right": "boundaries.wallRight[] is a separate wall/barrier line, not the road edge.",
+      "source_line_refs": "scripts/tracks/build_track.py:1971-1977",
+      "critical_semantics": "The left/right arrays are mesh-derived road boundaries in the track's local coordinate frame. They are not WGS84 coordinates and must not be directly compared with OSM lon/lat until the centreline is aligned and the same transform is applied."
+    },
+    "metadata": {
+      "lengthMeters": 5280.8,
+      "turnCount": 16,
+      "direction": "anticlockwise",
+      "sampleSpacingM": "metadata.sampleSpacingM",
+      "widthMeters": "global percentile summary only; do not use as a local width profile"
+    }
+  },
+  "planned_validation": {
+    "step_1": "Obtain the exact unsealed live track_data.json bytes from the published LibreCorsa URL.",
+    "step_2": "Validate the payload schema, closure, sample count, boundary array lengths and boundary spacing.",
+    "step_3": "Resample LibreCorsa samples[].p and V432 OSM centreline to equal arc length; fit cyclic shift, direction and 2D similarity only for correspondence testing.",
+    "step_4": "Require strict centreline residual, scale and orientation gates before applying the fitted transform to boundaries.left/right.",
+    "step_5": "Measure left/right signed offsets and full road width station-by-station; reject non-finite, crossed, discontinuous or implausible edges.",
+    "step_6": "Keep wallLeft/wallRight separate; do not substitute barrier distances for road edges.",
+    "step_7": "Only after provenance and geometric checks pass, create a separately attributed candidate profile; do not change V393 runtime geometry yet."
+  },
+  "current_status": {
+    "live_payload_obtained": false,
+    "centreline_correspondence_validated": false,
+    "local_left_right_width_profile": "APPROXIMATE_SYNTHETIC_PROFILE_TO_BE_USED_FOR_DUEL_QA_ONLY",
+    "track_limit_certification": false,
+    "production_integration": false,
+    "synthetic_duel_qa": "V432_TWO_WINDOWS_PASS",
+    "global_progress_pct": 87
+  },
+  "hard_guards": [
+    "No assumed 12m width.",
+    "No transfer of CHQ 2021 boundary coordinates.",
+    "No promotion from global widthMeters percentile summary.",
+    "No wall-distance substitution for road edges.",
+    "No runtime engine, racing-rule, or Safety Car changes.",
+    "No merge or deployment."
+  ],
+  "approximation_policy": {
+    "user_authorized_precision": "Approximate track limits are acceptable for current test progression; centimetre-level accuracy is not required.",
+    "method": "Use the existing V432 current-layout centreline and create a conservative, smoothly varying provisional road-width profile from the public 2021 Yas Marina GP layout reference. The provisional values are QA geometry only, not FIA-certified edges.",
+    "guardrails": [
+      "Use explicit per-station left/right offsets, not a single venue-wide width constant.",
+      "Use plausible 12.5–16.0 m total widths, smoothly varying along the lap, with local widening in straights and narrowing in technical sections.",
+      "Preserve centreline and orientation; calculate edge coordinates from the local normal.",
+      "Keep all values labelled estimated and provisional.",
+      "Enable synthetic duel-side tests and track geometry integration tests; do not certify official track limits.",
+      "Promote to measured profile only if a real boundary asset becomes available later."
+    ],
+    "intended_scope": "Allow two-car duel geometry tests and game development to proceed on Yas Marina without waiting for survey-grade track edges."
+  },
+  "next_step": "Create V437 provisional left/right boundary profile with explicit station-by-station values, test closure/continuity/width range, and run V393/V413/V429 two-car duel QA across the lap. This is the chosen pragmatic path under the user's relaxed precision requirement."
+}

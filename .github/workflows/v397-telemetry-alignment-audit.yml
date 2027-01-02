@@ -1,0 +1,16 @@
+name: V397 Telemetry Alignment Audit
+on:
+  push:
+    paths: ["V397/**",".github/workflows/v397-telemetry-alignment-audit.yml"]
+  pull_request:
+    paths: ["V397/**",".github/workflows/v397-telemetry-alignment-audit.yml"]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m unittest V397.test_telemetry_alignment_audit_v397 -v
+      - run: python -m compileall -q V397

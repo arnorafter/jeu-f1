@@ -445,6 +445,13 @@ def simulate_incident_enabled_race_v373(
             raise RuntimeError("V373 race has no active cars remaining")
         order_before = sorted(active_before, key=lambda c: (states[c.car_id].elapsed_s, c.car_id))
         position_before = {c.car_id: i + 1 for i, c in enumerate(order_before)}
+        # Snapshot each car's gap to the leader before this lap is simulated.
+        # Safety-Car compression uses this pre-lap value as its baseline.
+        leader_elapsed_before = states[order_before[0].car_id].elapsed_s
+        gap_before_by_id = {
+            car.car_id: max(0.0, states[car.car_id].elapsed_s - leader_elapsed_before)
+            for car in order_before
+        }
         gaps: Dict[str, Tuple[float | None, float | None]] = {}
         for i, car in enumerate(order_before):
             ahead = None if i == 0 else states[car.car_id].elapsed_s - states[order_before[i-1].car_id].elapsed_s

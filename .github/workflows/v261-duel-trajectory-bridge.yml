@@ -1,0 +1,41 @@
+name: V261 Live Duel Trajectory Bridge
+
+on:
+  push:
+    paths:
+      - "V261/**"
+      - "V377/**"
+      - "V161/**"
+      - "V101/**"
+      - "V91/**"
+      - "F1_Race_Physics_V57_research_package.zip"
+      - ".github/workflows/v261-duel-trajectory-bridge.yml"
+  pull_request:
+    paths:
+      - "V261/**"
+      - "V377/**"
+      - "V161/**"
+      - ".github/workflows/v261-duel-trajectory-bridge.yml"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Expose versioned modules for legacy imports
+        shell: bash
+        run: |
+          printf 'PYTHONPATH=%s' "$GITHUB_WORKSPACE" >> "$GITHUB_ENV"
+          for dir in "$GITHUB_WORKSPACE"/V[0-9][0-9] "$GITHUB_WORKSPACE"/V[0-9][0-9][0-9]; do
+            if [ -d "$dir" ]; then printf ':%s' "$dir" >> "$GITHUB_ENV"; fi
+          done
+          printf '\n' >> "$GITHUB_ENV"
+      - name: Test live duel trajectory publication
+        run: python -m unittest V261.test_duel_trajectory_bridge_v261 -v
+      - name: Verify the live race screen renders synchronized duel animation
+        run: python -m unittest V261.test_live_race_session_v261.LiveGrandPrixSessionV261Tests.test_live_race_screen_exposes_driver_and_circuit_time_impact -v
+      - name: Compile live race and motion bridge
+        run: python -m compileall -q V161 V377 V261

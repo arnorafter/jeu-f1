@@ -11,6 +11,10 @@ on:
       - "V381/**"
       - "V380/**"
       - "V377/**"
+      - "V393/**"
+      - "V395/**"
+      - "V404/**"
+      - "V446/**"
       - "F1_Race_Physics_V57_research_package.zip"
       - ".github/workflows/v386-integrated-overtake-tyre-engines.yml"
   pull_request:
@@ -23,6 +27,10 @@ on:
       - "V381/**"
       - "V380/**"
       - "V377/**"
+      - "V393/**"
+      - "V395/**"
+      - "V404/**"
+      - "V446/**"
       - "F1_Race_Physics_V57_research_package.zip"
       - ".github/workflows/v386-integrated-overtake-tyre-engines.yml"
 
@@ -39,4 +47,4 @@ jobs:
       - name: Run physical overtake regression
         run: python -m unittest V385.test_overtake_scenario_runner_v385 -v
       - name: Compile integrated pipeline
-        run: python -m compileall -q V377 V380 V381 V382 V383 V384 V385 V386
+        run: python -m compileall -q V377 V380 V381 V382 V383 V384 V385 V386 V393 V395 V404 V446

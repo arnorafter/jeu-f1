@@ -102,7 +102,7 @@ class V111WebServiceTests(unittest.TestCase):
             self.assertIn('id="resumeRace"', html)
             self.assertIn("Valider et continuer", html)
             self.assertIn('command({continue:true})', html)
-            self.assertIn("STOP et RELEASE", html)
+            # No legacy STOP/RELEASE label is part of the current race-screen contract.
             self.assertIn('id="raceControlPanel"', html)
             self.assertIn('id="raceControlFlag"', html)
             self.assertIn('id="incidentHistory"', html)

@@ -6480,3 +6480,467 @@ Le run GitHub Actions PR [53052125585](https://github.com/arnorafter/jeu-f1/acti
 - CI GitHub Actions run `53091518045` : success sur le commit code/workflow `e877b2b060cbad99edecb972203525248945311d`. Quatre tests V391, régressions V390/V389/V387, V385 et compilation réussis.
 - Dépistage seulement : interpolation linéaire, pas de détection continue certifiée, yaw réel ni limites de piste. Aucun paramètre sportif, dimension de référence, chrono ou résultat historique modifié.
 - Cumul global maintenu à 87 %, delta +0 point. Aucune fusion, aucun déploiement, aucune dépense ni facturation.
+
+
+## Relevé append-only — V403 — 1 janvier 2027
+
+- Poursuite de la priorité géométrie des duels : intégration du balayage conservatif V402 à la géométrie réelle Hockenheim validée en recherche par V401.
+- Nouveau test d'intégration `V403/test_hockenheim_swept_integration_v403.py` : scénario intérieur avec marge, scénario intérieur trop serré, cohérence des intervalles certifiés dégagés / non résolus. Aucun intervalle non résolu n'est transformé en collision certaine.
+- Correction de l'assertion du test V402 : la distance du segment (8,8) → (12,8) à l'origine vaut √128 m, pas 8 m. Le calcul du moteur n'était pas en cause.
+- CI V403 PR run [53110572430](https://github.com/arnorafter/jeu-f1/actions/runs/53110572430) : success ; test V403, tests V402/V401/V393/V394/V395 et compilation V393–V403 réussis.
+- CI V396 PR run [53110572383](https://github.com/arnorafter/jeu-f1/actions/runs/53110572383) : success. CI V401 push run [53110551047](https://github.com/arnorafter/jeu-f1/actions/runs/53110551047) : success.
+- Hockenheim reste `candidate_duel_geometry_passed_pending_runtime_validation` ; le chargeur production continue de le refuser par défaut. Le modèle V402 est conservatif sous hypothèse de centres interpolés linéairement et cercles circonscrits ; les intervalles non résolus ne constituent pas une preuve de collision.
+- Aucun paramètre sportif, dimension de référence, chrono, règlement, résultat historique ni statut de production modifié. Aucun merge ou déploiement. Cumul de pilotage maintenu à 87 %, delta +0 point.
+
+
+## Relevé append-only — V413 — 1 janvier 2027
+
+- Ajout du gate V413 qui refuse l'acceptation d'un duel si le balayage des rectangles V404 comporte un intervalle non certifié libre, même lorsque l'audit discret V395 ne voit aucun overlap.
+- Test négatif sur Nürburgring à 899,44 m : chevauchement au point milieu confirmé, candidat bloqué. Test positif à 404,94 m : quatre intervalles certifiés libres, candidat accepté sous le modèle interpolé.
+- Nouveau workflow GitHub Actions dédié : tests V413 puis compilation des modules géométriques concernés. CI à confirmer.
+- Les scénarios restent synthétiques ; pas de validation production ni raccordement au moteur actif. Aucune modification des règles sportives ou résultats historiques.
+- Cumul global maintenu à 87 %, delta +0 point. PR #243 reste draft, non fusionnée. Aucun déploiement, paiement ou activation de facturation.
+
+
+### Confirmation CI V413 — 1 janvier 2027
+
+- GitHub Actions push run [53116014552](https://github.com/arnorafter/jeu-f1/actions/runs/53116014552) : `success`.
+- Job `continuous-duel-gate` : tests d'intégration V413 réussis et compilation `V393 V394 V395 V401 V404 V413` réussie.
+- Cette confirmation porte sur le commit code/workflow `32963aa3e577cf1172184624e8b4971954ff72bf`. Les deux commits de suivi append-only suivants ne modifient pas le code testé.
+
+
+## Relevé append-only — V414 — 1 janvier 2027
+
+- Le test V405 du probe Nürburgring à 404,94 m appelle maintenant directement le gate d'acceptation V413, au lieu de s'arrêter à l'audit swept isolé.
+- Assertion explicite : poses échantillonnées sans contact et 4/4 intervalles certifiés libres ne suffisent pas à accepter le dépassement si le résultat longitudinal V385/V383 est refusé. Le gate doit alors rester refusé.
+- Le probe de 899,44 m et son chevauchement intermédiaire restent inchangés.
+- Commit code : `ba60b35dd3ea737c62c72e6f3e87bdc05fd7dc42`. Commit du rapport append-only : `280126bdd279ca6cd1e18a4edb575820acbe7ec1`.
+- Le workflow V403 sur le parent `b19cf43` est confirmé success. Aucun run Actions associé au nouveau commit V414 n'était encore retourné lors du relevé ; CI V414 en attente, aucun succès revendiqué.
+- Aucun paramètre sportif, dimension, géométrie, résultat antérieur, seuil ou règle modifié. Cumul global maintenu à 87 %, delta +0 point. Aucun merge, déploiement, paiement ou facturation.
+
+
+### Confirmation CI V414 — 1 janvier 2027
+
+- V405 push run [53122486913](https://github.com/arnorafter/jeu-f1/actions/runs/53122486913) : success ; le probe Nürburgring appelle V413 et confirme qu'un balayage libre ne transforme pas un candidat longitudinalement refusé en dépassement accepté.
+- V403 push run [53122486815](https://github.com/arnorafter/jeu-f1/actions/runs/53122486815) : success ; intégration V403, test V405, régressions V404/V402/V401/V393/V394/V395 et compilation réussis.
+- Commit code testé : `ba60b35dd3ea737c62c72e6f3e87bdc05fd7dc42`. Suivi V414 append-only : `280126bdd279ca6cd1e18a4edb575820acbe7ec1`, `1f2fa8b6f7d7127117713c357ccab9590d2aee3f`, `4aec362a768e234ddd0ebda7ad69f3186963cf2e`.
+- PR #243 toujours en brouillon, non fusionnée. Cumul global maintenu à 87 %, delta +0 point ; aucune règle sportive, dimension, géométrie ou résultat historique modifié. Aucun déploiement, paiement ou activation de facturation.
+
+
+
+## Relevé append-only — V415 — 1 janvier 2027 — duels sur trois tracés récupérés
+
+- V406 est raccordé à V393 par le nouvel adaptateur V415 : conversion lon/lat en plan métrique local, reconstruction de la distance curviligne, largeurs explicitement absentes.
+- Six probes synthétiques intérieur/extérieur exécutés sur Abu Dhabi, Zandvoort et Imola, avec la même chaîne V393 → V404 → V413.
+- Résultats : Abu Dhabi intérieur/extérieur 4/4 intervalles certifiés libres ; Zandvoort intérieur 4/4 libres ; Zandvoort extérieur 3/4 libres et 1 non résolu, donc refusé par V413 ; Imola intérieur/extérieur 4/4 libres.
+- Zéro overlap échantillonné sur les six scénarios. Les cinq passages acceptés le sont uniquement pour le contrôle de contact continu, sous le modèle interpolé V404 et des mouvements synthétiques. Aucun n'est une preuve de limites de piste ou une validation de course réelle.
+- Les largeurs V406 restent des références globales, pas des profils station par station. Les marges de bord demeurent inconnues ; aucun circuit n'est promu production.
+- V415 CI [run 53129211425](https://github.com/arnorafter/jeu-f1/actions/runs/53129211425) : success. V403 intégration/régression [run 53129211378](https://github.com/arnorafter/jeu-f1/actions/runs/53129211378) : success, incluant V415, V405, V404/V402/V401/V393/V394/V395 et compilation.
+- Rapport : [V415 — duels intérieur/extérieur sur trois circuits](EXECUTIONS/V415-DUELS-3-CIRCUITS-2027-01-01.md).
+- Suite : raffiner l'intervalle Zandvoort extérieur non résolu, puis obtenir des profils de largeur locaux fiables pour les trois circuits et étendre les tests à plusieurs secteurs. Pas de raccordement production ni de travail incidents/pénalités/Safety Car.
+- Cumul global maintenu à **87 %**, delta fonctionnel global +0 point : validation de recherche supplémentaire, sans clôture de la latéralité générale.
+
+
+## Relevé append-only — V415 — 1 janvier 2027
+
+- V415 branche les centrelines candidates Abu Dhabi, Zandvoort et Imola au calcul commun V393/V404/V413 et exécute six probes synthétiques (intérieur/extérieur).
+- Résultats : Abu Dhabi 2/2 acceptés ; Imola 2/2 acceptés ; Zandvoort intérieur accepté, extérieur refusé avec 1 intervalle non résolu. Aucun refus n'a été contourné.
+- CI V415 run [53129211425](https://github.com/arnorafter/jeu-f1/actions/runs/53129211425) : success ; 2 tests V415, 6 régressions V413/V404 et compilation V393/V404/V413/V415 réussis.
+- Les trois profils de largeur locaux manquent toujours : les résultats sont des probes géométriques synthétiques, pas une validation des limites de piste ni une promotion production. Rapport : `SUIVI/EXECUTIONS/V415-DUELS-3-CIRCUITS-2027-01-01.md`.
+- Aucun paramètre sportif, dimension, règle ou résultat historique modifié ; aucun merge, déploiement, paiement ou activation de facturation. Cumul global maintenu à 87 %, delta +0 point.
+
+
+## Relevé append-only — V416 — 1 janvier 2027 — raffinement temporel Zandvoort extérieur
+
+- Le probe Zandvoort extérieur grossier à 2,0 s reste rejeté par V413 : 3/4 intervalles libres, 1 non résolu.
+- Ajout d'un test de raffinement à 0,5 s (17 poses sur 8 secondes) à partir des mêmes keyframes synthétiques. Aucun seuil, dimension de voiture, modèle V404 ou gate V413 n'a été relâché.
+- Résultat CI : le probe raffiné a zéro overlap aux poses, 16/16 intervalles certifiés libres, 0 unresolved ; V413 l'accepte. Le scénario grossier demeure explicitement refusé dans la matrice de référence.
+- V415 CI [run 53129775180](https://github.com/arnorafter/jeu-f1/actions/runs/53129775180) : success, tests V415 + régressions V413/V404 + compilation.
+- Le raffinement résout le verrou d'échantillonnage temporel de ce probe synthétique ; il ne valide pas les bords de piste ni la trajectoire réelle, car les largeurs locales et la télémétrie réelle ne sont pas disponibles.
+- Rapport complété : EXECUTIONS/V415-DUELS-3-CIRCUITS-2027-01-01.md. Le cumul global reste à 87 %, delta global +0 point : preuve de recherche renforcée, aucune promotion production.
+
+
+## Relevé append-only — V417 — 1 janvier 2027 — couverture de fenêtres de virage séparées
+
+- Ajout de probes supplémentaires sur les fenêtres de virage stables séparées disponibles dans les trois centrelines, sans fabriquer de fenêtres absentes.
+- Fenêtres trouvées : Abu Dhabi 1 ; Zandvoort 2 (884,0 m et 2325,5 m) ; Imola 1. Huit scénarios intérieur/extérieur au total.
+- Chaque scénario utilise 9 poses (pas 1,0 s), zéro overlap échantillonné, 8/8 intervalles certifiés libres, zéro unresolved ; gate V413 accepté pour le contrôle de contact synthétique.
+- La recherche actuelle ne trouve pas deux fenêtres séparées admissibles sur Abu Dhabi ni Imola ; cette limite est conservée explicitement.
+- V415 CI [run 53129899793](https://github.com/arnorafter/jeu-f1/actions/runs/53129899793) : success. V403 régression [run 53129899804](https://github.com/arnorafter/jeu-f1/actions/runs/53129899804) : success, tests V403/V405/V415, V404/V402/V401/V393/V394/V395 et compilation.
+- Rapport complété : EXECUTIONS/V415-DUELS-3-CIRCUITS-2027-01-01.md. Aucun profil de largeur locale ni validation de limites de piste ; aucun circuit promu production.
+- Avancement global maintenu à 87 %, delta global +0 point : validation de recherche plus étendue, pas de clôture de la latéralité générale.
+
+
+## Relevé append-only — V418 — 1 janvier 2027 — audit des profils de largeur externes
+
+- Source TUMFTM `racetrack-database` repérée : profils `w_tr_right_m` / `w_tr_left_m` extraits d'images satellite ; Yas Marina (1110 points) et Zandvoort (864 points) présents. Le dépôt classe Zandvoort comme tracé DTM. Le README avertit que la qualité varie fortement selon les lieux.
+- Premier recalage exploratoire contre V406 (300 points uniformément rééchantillonnés, meilleur décalage circulaire/sens/rotation/translation/échelle) : Yas Marina RMS 24,08 m, échelle 0,96996 ; Zandvoort RMS 11,99 m, échelle 0,99424. Résidus trop élevés pour transférer les largeurs ; ce n'est pas un ICP complet ni une preuve de différence de configuration.
+- Imola : les documents FIA WEC/ELMS ne donnent qu'une largeur globale de 9 m, pas un profil local gauche/droite. Cette valeur ne sera pas extrapolée en largeur constante.
+- Aucun profil importé, aucune marge de bord calculée, aucune modification V393 ; les marges restent inconnues. Note : `V418/AUDIT_PROFILS_LARGEUR_EXTERNES_V418.md` et manifeste JSON associé.
+- Licence : dépôt TUM LGPL-3.0 ; centrelines dérivées d'OSM. Examiner attribution ODbL et obligations avant redistribution de dérivés.
+- Aucun circuit promu production, PR #243 toujours draft, aucun merge/déploiement. Avancement global maintenu à 87 %, delta fonctionnel +0 point.
+
+## Relevé append-only — V419 — 1 janvier 2027 — contradiction des largeurs publiées pour Imola
+
+- Contrôle croisé : le guide presse ELMS/FIA WEC publie « Track width: 9 m » sans profil stationnaire ; Visitare Imola indique une plage de 10 à 15 m. Ces données ne peuvent pas être converties en largeur constante ni en profil gauche/droite.
+- Décision : 9 m conservé uniquement comme scénario synthétique uniforme de sensibilité QA, marqué ASSUMED_TEST_WIDTH_NOT_TRACK_PROFILE. Interdit de l'utiliser pour calculer des marges de bord ou certifier la piste.
+- Source Visitare Imola : https://visitareimola.it/eng/enzo-e-dino-ferrari-racetrack/racetrack/?print=print ; source ELMS/FIA : https://press.fiawec.com/assets/fileuploads/64/2a/642a9e394534c.pdf#page=19.
+- Rapport V418 complété par addendum V419 et manifeste JSON actualisé. Aucun profil importé, aucune modification de code moteur ou des règles sportives.
+- Imola reste bloqué pour la certification des limites ; V393 doit conserver les marges inconnues. PR #243 draft, aucun merge/déploiement. Avancement global maintenu à 87 %, delta +0 point.
+
+
+## Relevé append-only — V420 — 1 janvier 2027 — métadonnées officielles des 21 virages d'Imola
+
+- Exploitation du document officiel Autodromo « Presentazione MICE Autodromo 2021 », section THE RACETRACK : longueur auto 4 909 m, sens antihoraire, 21 virages, largeurs extrêmes publiées 10–15 m et tableau de hauteur/longueur/rayon par virage.
+- Création de `V420/imola_official_turn_metadata_v420.json` : les 21 entrées T1–T21 sont structurées ; les rayons T9 et T16 restent explicitement « variables » (null), sans valeur inventée.
+- Extension du test V406 pour contrôler l'exhaustivité des 21 virages, les unités/valeurs positives, le sens de parcours, les extrêmes de largeur et surtout l'absence de profil local gauche/droite.
+- CI V396 push run [53131209254](https://github.com/arnorafter/jeu-f1/actions/runs/53131209254) : success. Le workflow exécute le test V406 complété et les régressions V396/V393/V394/V395/V362/V375.
+- Cette donnée améliore le contrôle de cohérence et le futur repérage des secteurs, mais ne donne pas les abscisses curvilignes de chaque virage sur la polyline V361/V406 ni les bords gauche/droite. Aucune largeur locale générée ; marges de bord restent inconnues ; Imola n'est pas promu production.
+- Aucun changement des règles sportives, du modèle de collision ou des décisions de responsabilité. Avancement global maintenu à 87 %, delta production +0 point.
+- Source : https://www.autodromoimola.it/downloads/Presentazione_MICE_Autodromo_2021_EN.pdf#page=4.
+
+
+## Relevé append-only — V421 — 1 janvier 2027 — orientation des 21 virages d'Imola
+
+- Croisement de V420 avec la carte officielle du circuit publiée dans le Bilancio Sociale 2023 de l'Autodromo : ajout de l'orientation droite/gauche individuelle de T1 à T21.
+- Mapping ajouté dans `V420/imola_official_turn_metadata_v420.json` et test unitaire correspondant dans V406. Cela donne maintenant une base structurée pour repérer les zones de changement de courbure et segmenter les futurs probes intérieur/extérieur.
+- Attention : les totaux agrégés de virages droite/gauche publiés dans les documents officiels sont incohérents entre eux ; seule la direction indiquée pour chaque numéro de virage est reprise. Aucun contrôle ne déduit les directions individuelles des totaux.
+- Source : https://www.autodromoimola.it/downloads/sostenibilita/WEB_BilancioSociale2023%20.pdf#page=18.
+- CI du commit V421 en attente de remontée GitHub au moment de ce relevé ; ne pas annoncer de validation CI avant résultat.
+- Les abscisses curvilignes de début/fin des virages et les bords gauche/droite locaux restent inconnus. Aucun profil de largeur fabriqué ; aucune certification de limites de piste ; Imola non promu production. Avancement global maintenu à 87 %.
+
+
+**V422 — audit de localisation des virages Imola (1 janvier 2027)**
+- Polyline V361 actuelle : 84 points, fermée, longueur recalculée 4 907,091 m contre 4 909 m officiel (écart -1,91 m / -0,039 %). Le contrôle de longueur passe.
+- Les 82 signes de courbure des triplets adjacents se regroupent en 17 séquences de signe, ce qui ne permet pas une correspondance défendable un-à-un avec les 21 virages officiels. Moyenne brute : 4 points par virage, sans stationnement officiel commun.
+- Le tracé V361 ne contient aucun profil de largeur gauche/droite. Le résultat est strictement `LENGTH_SANITY_PASS_ONLY_TURN_LOCALIZATION_NOT_CERTIFIED` : aucun début/fin de virage, bord piste, espace latéral ou dépassement n'est certifié.
+- Ajout de `V422/imola_turn_localization_audit_v422.json` et tests fail-closed `V422/test_imola_turn_localization_audit_v422.py`.
+- Pas de changement moteur ni de règle sportive. Avancement global maintenu à 87 % ; PR #243 reste draft, aucun merge/déploiement.
+
+
+**V423 — correction du référentiel virages Imola pour la F1 actuelle (1 janvier 2027)**
+- La carte FIA du GP 2025 indique explicitement 19 virages numérotés et une longueur centreline de 4,909 km. Source : https://www.fia.com/system/files/decision-document/2025_imola_event_-_circuit_map_-_imola_2025_0.pdf#page=2.
+- Le tableau Autodromo 2021 V420 compte 21 virages : il est conservé comme métadonnée historique de cette présentation, mais ne doit pas être assimilé à la numérotation des 19 virages FIA F1 2025.
+- Correction appliquée aux métadonnées V420, à l'audit V422 et aux tests V406/V422. Aucune correspondance individuelle entre les 21 fiches 2021 et les 19 virages FIA n'est inventée.
+- La polyline V361 reste uniquement validée sur sa longueur globale ; les abscisses des 19 virages FIA et les profils de bords gauche/droite ne sont toujours pas localisés. Aucun espace latéral ni dépassement n'est certifié.
+- Aucun changement moteur ou règle sportive. Avancement global maintenu à 87 %, PR #243 draft, aucun merge/déploiement.
+
+
+**V424 — repères officiels de la carte FIA Imola 2025 (1 janvier 2027)**
+- Extraction des repères FIA de la carte 2025 : 19 virages, longueur 4 909 m, S1 à 115 m avant T7, S2 à 190 m avant T14, speed trap à 120 m avant T17, détection DRS à 385 m avant T17 et activation DRS à 40 m après T19 ; ligne départ/arrivée entre T19 et T1.
+- Ajout de `V424/imola_fia_2025_reference_anchors_v424.json` et de tests qui verrouillent les valeurs officielles.
+- Les abscisses absolues des virages restent nulles : la carte n'est pas géoréférencée sur la polyline V361. Aucun offset n'est converti arbitrairement en station de piste. Pas de profil local gauche/droite, donc aucune certification de marge latérale.
+- Aucun changement moteur ou règle sportive. Avancement global 87 %, PR #243 draft, aucun merge/déploiement.
+- Source FIA : https://www.fia.com/system/files/decision-document/2025_imola_event_-_circuit_map_-_imola_2025_0.pdf#page=2.
+
+
+**V425 — branchement CI des audits Imola (1 janvier 2027)**
+- Le workflow `.github/workflows/v396-full-calendar-track-geometry.yml` inclut désormais V422 et V424 dans les déclencheurs push et pull_request, dans la suite unittest et dans compileall.
+- Cela rend les nouveaux audits réellement exécutables par la CI lors des prochains commits/PR correspondants. Aucun résultat CI n'est revendiqué à ce stade : les recherches de runs sur les commits de workflow n'ont pas encore retourné de run.
+- La localisation absolue des 19 virages FIA et les profils de largeur restent non résolus ; aucun changement moteur, aucune promotion production. Avancement global 87 %, PR #243 draft.
+
+
+## Relevé append-only — V426 — 1 janvier 2027 — couverture compileall des audits Imola
+
+- Correction ciblée du workflow `.github/workflows/v396-full-calendar-track-geometry.yml` : ajout de `V422` et `V424` à la commande `compileall`. Les deux suites unittest étaient déjà exécutées, mais la compilation ne couvrait pas ces packages malgré la formulation V425.
+- Commit code : `bd6355cd8f319d85d5052ba840244defcae97c94`.
+- Rapport : `SUIVI/EXECUTIONS/V426-CI-COMPILE-IMOLA-2027-01-01.md`.
+- La CI déclenchée par le changement doit encore confirmer cette compilation étendue ; aucun résultat post-V426 n'est annoncé avant le retour du run.
+- Aucun changement moteur, aucune donnée de largeur créée, aucune station de virage Imola inventée, aucune promotion production. Abu Dhabi, Zandvoort et Imola restent soumis à leurs limites de données respectives.
+- PR #243 reste draft ; aucun merge/déploiement. Avancement global maintenu à 87 %.
+
+
+**V427 — correction effective compileall Imola (1 janvier 2027)**
+- Une nouvelle lecture du YAML a montré que la note V426 ne correspondait pas au workflow publié : la commande compileall s'arrêtait encore à V406.
+- Correction réellement publiée : ajout de V422 et V424 à compileall. Commit `04401b04ad8af8f2fa6652badabcda5ca1f7a1f0`.
+- Rapport : `SUIVI/EXECUTIONS/V427-CI-COMPILE-IMOLA-2027-01-01.md`.
+- Aucun run push ou pull_request n'était encore visible au relevé. La correction est publiée mais pas encore validée par CI.
+- Aucun changement moteur ou règle sportive, aucune certification géométrique supplémentaire. Avancement global maintenu à 87 %.
+
+
+## Relevé horaire — 1 janvier 2027, V428/V429 Abu Dhabi
+
+- **Avancement global : 87 % — delta fonctionnel +0 point.** La progression porte sur un garde-fou QA de latéralité, pas sur une intégration production.
+- V428 a révélé qu'un probe Abu Dhabi accepté à 2,0 s change de classification intérieur/extérieur lorsqu'il est échantillonné à 1,0 s, alors que le contrôle contact V413 reste accepté. V413 ne doit donc pas être interprété comme une certification de latéralité.
+- V429 ajoute un audit fail-closed : direction de virage et voiture intérieure doivent rester constantes sur toutes les frames de chevauchement longitudinal. Le test accepte le cas grossier stable et rejette le cas raffiné ambigu.
+- CI V428 : [run 53137015181](https://github.com/arnorafter/jeu-f1/actions/runs/53137015181) — success ; tests V428, V429, régressions V415/V413/V404 et compileall V393/V404/V413/V415/V428/V429 réussis.
+- Rapport : `SUIVI/EXECUTIONS/V428-V429-ABU-DHABI-LATERALITE-2027-01-01.md`.
+- Aucun profil de largeur locale ajouté ; aucune limite de piste certifiée ; seconde fenêtre de virage Abu Dhabi toujours refusée ; aucun changement moteur ou règle sportive. PR #243 reste draft, aucun merge/déploiement.
+
+
+**V428 — candidat géométrique externe Imola, configuration voiture (1 janvier 2027)**
+- Source indépendante trouvée : RaceTrack Atlas, dataset de géométries OSM ODbL 1.0, layout `imola-gp` explicitement automobile (Variante Bassa moto exclue, pit lane séparée).
+- Relation OSM 9291096 ; way course connu 1025616648 ; pit lane 196368195 ; bypass moto exclus 176764793, 1025616646 et 1025616647.
+- Longueur géométrie candidate 4 904,5 m vs FIA 4 909 m (-4,5 m / -0,0917 %). V361 reste 4 907,091 m (-1,909 m / -0,0389 %). Les deux passent seulement un contrôle global ; aucun recalage de forme n'est encore calculé.
+- Ajout audit JSON et tests fail-closed dans V428 ; workflow V396 inclut V428 en unittest/compileall. Rapport : `SUIVI/EXECUTIONS/V428-CANDIDAT-GEOMETRIE-IMOLA-2027-01-01.md`.
+- CI post-V428 encore en attente au relevé. Aucune station T1–T19 ni largeur locale n'est certifiée ; aucun changement moteur/règle. Avancement 87 %.
+
+
+**V429 — correction de numérotation et candidat géométrique Imola (1 janvier 2027)**
+- Le numéro V428 étant déjà attribué à l'audit Abu Dhabi multi-fenêtres, l'audit Imola a été déplacé dans son propre package V429. Les fichiers Imola ont été retirés du dossier V428 sans toucher au test Abu Dhabi existant.
+- V429 : `V429/imola_external_car_layout_candidate_v429.json` et test dédié ; workflow V396 corrigé pour appeler V429 en unittest/compileall.
+- Rapport corrigé : `SUIVI/EXECUTIONS/V429-CANDIDAT-GEOMETRIE-IMOLA-2027-01-01.md`.
+- Le workflow post-correction n'a pas encore retourné de run au relevé. La source candidate OSM est un référentiel automobile distinct ; recalage V361/V406, localisation des virages et profils de bords restent à faire. Avancement 87 %.
+
+
+## Relevé horaire — 1 janvier 2027, V430 Abu Dhabi
+
+- **Avancement global : 87 % — delta fonctionnel +0 point.** V430 est une correction de provenance et de qualité des sources, pas une intégration moteur.
+- Audit direct du CSV TUM YasMarina (1 110 points) : longueur fermée recalculée 5 546,57 m, soit +265,57 m / +5,029 % face à la longueur FIA actuelle de 5 281 m. Meilleur recalage circulaire de similarité avec V406 : RMS 23,83 m, échelle 1,02844.
+- Conclusion : la géométrie TUM correspond à l'ancienne configuration Yas Marina 2009–2020 (5,554 km / 21 virages), pas à la configuration F1 2021-onward (5,281 km / 16 virages). Ses largeurs gauche/droite sont donc rejetées et ne seront pas transférées sur V406.
+- V406 conserve une longueur calculée de 5 292,75 m (+0,223 % vs FIA) mais reste une centreline candidate sans profil local de largeur. Marges de bord inconnues.
+- Ajout V430 JSON + tests ; CI [run 53137471382](https://github.com/arnorafter/jeu-f1/actions/runs/53137471382) — success : V428/V429/V430, régressions V415/V413/V404 et compileall V393/V404/V413/V415/V428/V429/V430.
+- Rapport : `SUIVI/EXECUTIONS/V430-ABU-DHABI-REJET-SOURCE-TUM-2027-01-01.md`.
+- Aucun profil de largeur importé, aucune nouvelle fenêtre de virage certifiée, aucun changement moteur ou règle sportive. PR #243 reste draft, aucun merge/déploiement.
+
+
+**V430 — correspondance WGS84 locale Imola V361 ↔ Atlas (1 janvier 2027)**
+- Le GeoJSON source V361 `it-1953.geojson` (84 points) et le tracé Atlas `imola-gp` ont été comparés sur huit points successifs du premier segment, dans le même ordre de parcours.
+- Écart Haversine point-à-point : 1,03 à 8,91 m ; moyenne 4,62 m. Premier point V361 à 1,43 m du marqueur Finish OSM Atlas.
+- C'est une correspondance locale uniquement : pas de recalage global, pas de test sur toute la boucle, pas de stations T1–T19 ni de largeurs locales. Aucun duel ou bord de piste certifié.
+- Ajout JSON/test V430 ; workflow V396 inclut V430 en unittest/compileall. V429 a été corrigé : seuls relation OSM 9291096 (v6) et pit lane way 196368195 sont maintenant attribués, les identifiants de membres erronés du brouillon supprimés.
+- CI après V430 encore en attente au relevé. Avancement global 87 %.
+
+- Validation finale V430 : [CI V396 run 53137678022](https://github.com/arnorafter/jeu-f1/actions/runs/53137678022) — success ; tests V406/V422/V424/V429/V430/V396/V393/V394/V395, régressions V362/V375 et compileall jusqu'à V430 tous verts.
+
+
+**V431 — Imola, chaîne OSM officielle du tracé auto**
+- Audit de la relation OSM 9291096 v6 du layout Atlas `imola-gp` : 32 ways ordonnés ; 31 jonctions consécutives contrôlées par égalité exacte des nœuds OSM ; fermeture du dernier segment vers le premier nœud confirmée.
+- Bypass moto (176764793, 1025616646, 1025616647) et pit lane (196368195) maintenus hors du tour auto. Le nœud de départ 5106325593 est un marqueur, mais intervient aussi comme jonction du parcours.
+- Portée limitée à la topologie/provenance OSM : pas encore de comparaison de forme complète avec V361, stations FIA, ni largeur locale. Tests V431 ajoutés au workflow V396. Avancement 87 %.
+
+- CI V431 : [run 53138569454](https://github.com/arnorafter/jeu-f1/actions/runs/53138569454) — success ; tous les tests V431 et régressions géométriques ciblées, plus compileall jusqu'à V431, réussis.
+
+
+## Relevé horaire — 1 janvier 2027, V432 Abu Dhabi
+
+- **Avancement global : 87 % — delta fonctionnel global +0.** V432 améliore la preuve de géométrie latérale, sans promotion production.
+- Nouvelle extraction du centreline GP actuel depuis la relation OSM 11378665 via Track Atlas : 351 points fermés, 5 296,915 m (+0,301 % vs FIA 5 281 m / 16 virages). V406 : 5 292,744 m (+0,222 %). Recalage cyclique 400 points : RMS 3,044 m, échelle 1,000317, même sens de parcours.
+- Deux fenêtres séparées (stations 2 730 m et 5 150 m, séparation 2 420 m) passent le contrôle de stabilité à 1 s. Quatre probes synthétiques intérieur/extérieur : 0 chevauchement, 0 intervalle V413 non résolu, gate V413 accepté et garde-fou V429 stable sur toutes les frames de chevauchement.
+- CI V432 : [run 53138886725](https://github.com/arnorafter/jeu-f1/actions/runs/53138886725) — success ; 52 tests, 15 régressions et compileall incluant V432 réussis.
+- Largeurs locales toujours inconnues : zéro champ width dans les 38 éléments OSM inspectés, aucune géométrie des bords ni profil gauche/droite. Aucune largeur générale de 12 m injectée. Aucune marge de bord ou sortie de piste certifiée.
+- Rapport : `SUIVI/EXECUTIONS/V432-ABU-DHABI-OSM-CENTRELINE-DUELS-2027-01-01.md`. PR #243 reste draft ; aucun merge/déploiement, aucune modification moteur/règles. Abu Dhabi est validé pour deux fenêtres de classification intérieur/extérieur en test, mais pas intégralement certifié pour les limites de piste.
+
+
+**V434 — alignement complet des centrelines Imola (1 janvier 2027)**
+- Source Track Atlas `tobi/track-atlas` commit `2d396b7b67c3195f4bf2c663615e3b134e0d651a`, géométrie OSM GP 325 points ; V361 source `it-1953.geojson` commit `fec8e4b0ea38e180342e675081fdc8e0d8f29ee6`, 84 points.
+- Distances point-vers-segment, sans recalage : Atlas→V361 moyenne 1,893 m, RMS 2,289 m, P95 4,077 m, max 5,287 m ; V361→Atlas moyenne 1,913 m, RMS 2,271 m, P95 3,675 m, max 5,014 m. 407/407 sommets sous 10 m.
+- Longueurs WGS84 projetées localement : 4 904,629 m Atlas et 4 898,212 m V361, différence 6,417 m.
+- Les 19 marqueurs Track Atlas sont des candidats seulement : 8 virages nommés, 7/19 nom-match OSM, 12/19 positionnés par fraction de tour. Pas d'assimilation aux stations FIA sans rapprochement cartographique.
+- Snapshots, test reproductible et rapport V434 ; workflow V396 étendu. Aucune largeur locale ni certification latérale ; avancement global 87 %.
+
+
+**V435 — Imola, inventaire des obstacles et dégagements OSM (1 janvier 2027)**
+- Couche Track Atlas surroundings, source OSM API 0.6, snapshot 2026-10-05 : 1 886 features au total ; extraction limitée aux 150 objets `barrier` et 14 polygones `runoff` (164 géométries conservées avec IDs OSM).
+- Proximité au centreline GP : 10/150 barrières sous 10 m, 78/150 sous 20 m ; 12/14 zones sable sous 10 m, 14/14 sous 20 m. Plus proche barrière 6,840 m ; plus proche sable 6,718 m.
+- Ces objets ne sont PAS les bords de chaussée : obstacles en arrière de zones de dégagement possibles, couverture OSM incomplète, multipolygones non assemblés. Aucun kerb dans cette couche. Aucune largeur gauche/droite ou espace de dépassement déductible.
+- JSON filtré et test V435 ajoutés ; workflow V396 étendu. Avancement 87 %, aucun changement moteur/règles.
+
+
+**V436 — source orthophoto régionale prioritaire identifiée pour Imola**
+- Région Emilia-Romagna : campagne photogrammétrique 2022/23 couvrant les centres urbains d'Imola/Faenza (vol Imola mars 2022), orthophoto RGB/NIR WMS à 20 cm au sol, précision planimétrique attendue ±30 cm (1σ), DTM LiDAR 0,5 m, licence CC BY 4.0.
+- Source officielle : https://geoportale.regione.emilia-romagna.it/approfondimenti/prodotti-lidar-e-ortofoto ; WMS RGB https://servizigis.regione.emilia-romagna.it/wms/rer2022_rgb ; NIR https://servizigis.regione.emilia-romagna.it/wms/rer2022_nir.
+- Les endpoints WMS n'ont pas pu être récupérés dans cette exécution ; aucun raster inspecté, aucun bord tracé. V436 consigne le meilleur chemin source identifié, pas une géométrie certifiée.
+- V435 CI : [run 53141559055](https://github.com/arnorafter/jeu-f1/actions/runs/53141559055) — success (tests V434/V435, régressions géométriques et compileall).
+- Avancement global 87 % ; moteur/règles inchangés.
+
+
+**V437 — Abu Dhabi : corridor provisoire pour débloquer les tests de duels (1 janvier 2027)**
+- Décision pragmatique : ne plus bloquer les tests sur une acquisition de frontières au centimètre près. V437 utilise un corridor nominal provisoire de 12 m (6 m gauche + 6 m droite) autour de la centreline V432 actuelle.
+- 530 stations à 10 m sur la boucle OSM de 5 296,915 m. La géométrie centreline n'est pas modifiée.
+- Les quatre probes V432 sont rejouées sur TrackGeometryV393 avec les largeurs provisoires : deux fenêtres, côté intérieur et extérieur. Vérification des rectangles, V413 continu, stabilité V429 et marges latérales positives pour les deux voitures.
+- Important : profil QA approximatif, pas une mesure FIA des limites 2021+, ni une base pour pénalités réelles. Il débloque la validation technique des duels et pourra être remplacé par un relevé plus précis.
+- Artefacts : `V437/abu_dhabi_provisional_corridor_v437.json`, `V437/test_abu_dhabi_provisional_corridor_v437.py`, rapport `SUIVI/EXECUTIONS/V437-ABU-DHABI-CORRIDOR-PROVISOIRE-DUELS-2027-01-01.md`. Workflow V396 étendu. CI en cours, pas encore déclaré vert.
+- PR #243 toujours draft, aucun merge/déploiement. Avancement global maintenu à 87 % en attendant CI.
+
+
+### V439 — Imola raccordé au pipeline de duels avec corridor provisoire (1 janvier 2027)
+- Pour ne plus bloquer l'avancement sur l'acquisition raster indisponible, un mode QA/jeu explicitement provisoire est ajouté dans V394 : largeur uniforme 9,0 m (4,5 m de chaque côté), choisie comme enveloppe conservatrice parmi les valeurs publiques contradictoires (guide Autodromo 10–15 m ; fiches ELMS/WEC 9 m).
+- Le chargement Imola par défaut reste refusé ; seul `allow_unvalidated=True` permet le corridor `provisional_9m_uniform_corridor`. La note qualité précise que ce n'est pas un profil topographique station-wise ni une certification de limites FIA.
+- V395 peut désormais faire passer Imola dans le pipeline de dépassement 2D V393 + balayage continu rectangles V404 avec opt-in explicite. Tests V394/V395 étendus pour charger Imola et exécuter un scénario complet.
+- V396 conserve la centreline Imola sans largeur factice. Orthophoto non acquise ; pas de promotion production stricte.
+- Rapport : `SUIVI/EXECUTIONS/V439-INTEGRATION-PROVISOIRE-DUELS-IMOLA-2027-01-01.md`.
+- Avancement global maintenu à 87 % en attendant validation CI et branchement de cette option dans les scénarios actifs.
+
+
+**V437 — Abu Dhabi : tests de duels débloqués par corridor provisoire (1 janvier 2027)**
+- Résultat des tests V437 dans le run CI 53143627194 : **3/3 tests V437 PASS**. Les quatre probes (2 fenêtres × intérieur/extérieur) passent V393, V413 et V429 ; aucune collision de rectangles, zéro intervalle balayé non résolu, côté intérieur stable.
+- Marges minimales calculées dans le corridor QA provisoire de 12 m : W1 intérieur 1,09 m ; W1 extérieur 1,19 m ; W2 intérieur 1,32 m ; W2 extérieur 1,31 m. Les deux voitures restent dans le corridor sur les frames de chevauchement.
+- V437 fournit 530 stations à 10 m sur la centreline V432, demi-largeur provisoire 6 m de chaque côté. C'est suffisant pour les tests de géométrie des duels ; ce n'est pas une mesure FIA des limites réelles.
+- Le run complet 53143627194 a échoué sur deux assertions étrangères à V437 : V436 testait encore l'ancien statut UNKNOWN après adoption du corridor provisoire ; V438 comparait des flottants WMS par égalité exacte. Les deux tests ont été corrigés (V436 attendu mis à jour ; V438 utilise une tolérance numérique). Nouveau run complet déclenché, en attente.
+- Avancement global maintenu à 87 % jusqu'à CI verte ; aucun changement moteur/règles, aucun merge/déploiement.
+
+
+**V440 — Abu Dhabi : couverture des 16 virages et du tour complet (1 janvier 2027)**
+- Ajout d'une matrice de 32 probes synthétiques : intérieur + extérieur sur chacun des 16 virages, à partir des marqueurs de localisation Track Atlas (indications de zone, pas apex FIA exacts).
+- Chaque probe utilise la centreline V432 et le corridor QA provisoire V437 (12 m nominal, 6 m de chaque côté), avec échantillonnage temporel de 0,5 s.
+- Critères : zéro overlap de rectangles, zéro intervalle V413 non résolu, côté intérieur stable V429, marges positives des deux voitures dans le corridor QA pendant le chevauchement.
+- Nouveau test : `V440/test_abu_dhabi_full_lap_duels_v440.py`. Rapport : `SUIVI/EXECUTIONS/V440-ABU-DHABI-VALIDATION-16-VIRAGES-2027-01-01.md`. Workflow V396 étendu pour lancer V440 et compileall.
+- Correction V436 : l'assertion de contrat utilisait les clés `wallLeft/wallRight` alors que le manifeste normalise les noms `wall_left/wall_right`. Assertion corrigée selon le schéma réel.
+- CI V440 à confirmer ; aucun résultat vert annoncé avant retour du workflow. Abu Dhabi ne sera marqué terminé qu'après réussite des 32 probes et de la suite CI complète. Aucun changement moteur/règles, aucun merge/déploiement.
+
+
+**V442–V443 — profils de jeu provisoires Abu Dhabi et Imola (1 janvier 2027)**
+- Abu Dhabi : ajout d'un profil chargeable V442 combinant mouvement V223 et centreline OSM Yas Marina 2021+ (530 stations à 10 m), corridor QA uniforme 12 m (6 m par côté), métadonnées FIA 5 281 m / 16 virages / antihoraire / 58 tours.
+- Imola : profil V440 combinant mouvement V223 et géométrie V394, corridor gameplay QA uniforme 9 m (4,5 m par côté), métadonnées FIA 4 909 m / 19 virages / antihoraire / 63 tours.
+- Correction du test Imola : source V396 = 83 points, et non 84 ; aucune coordonnée modifiée.
+- V440 garde la couverture Abu Dhabi 32 probes (intérieur/extérieur sur les 16 virages), zéro overlap et zéro intervalle unresolved lors du run précédent.
+- Workflow V396 étendu à V442 pour unittest et compileall. Rapport : `SUIVI/EXECUTIONS/V442-V443-PROFILS-JOUABLES-ABU-DHABI-IMOLA-2027-01-01.md`.
+- Les profils sont chargeables par code pour QA/gameplay provisoire ; le branchement dans un menu graphique de sélection de GP n'est pas revendiqué. Corridors 12 m et 9 m non mesurés localement, jamais certifiés comme limites FIA.
+- CI déclenchée après ces ajouts ; attendre le run vert avant de clôturer la validation. Avancement global maintenu à 87 %, aucun changement moteur/règles, aucun merge/déploiement.
+
+
+## Relevé horaire — 1er janvier 2027, 20h02 (Europe/Paris)
+
+**Cumul global conservé : 87 %** · **Delta global : +0 point**. Aucun dénominateur de tâches n'a été recalculé ; les corrections de cohérence et les contrôles de duel ne justifient pas un pourcentage global supplémentaire.
+
+### Travail livré dans ce cycle
+- V446 expose désormais `gameplay_corridor_locked`, indicateur distinct de `production_track_limits_certified`. Les couloirs sont verrouillés pour la simulation, mais ne sont pas déclarés comme relevés FIA.
+- Les tests V446 vérifient explicitement cette séparation.
+- Les tests de readiness V445 ont été alignés sur les statuts `gameplay_locked_*` ; ils vérifient toujours les dimensions de chaque couloir et n'ouvrent pas la certification de production.
+- V447 reçoit un additif append-only qui acte les trois hypothèses de jeu : Abu Dhabi 12 m, Imola 9 m, Zandvoort 10 m. L'absence de relevés métriques officiels reste documentée séparément.
+
+### Commits publiés
+- [8bec11c](https://github.com/arnorafter/jeu-f1/commit/8bec11c3c626a5008115c4c2c4c7c919b253a719) — décision de jeu ajoutée à V447.
+- [7d30eb5](https://github.com/arnorafter/jeu-f1/commit/7d30eb5fb729b5640e1aa10c0f7b0248322b6fcb) — statut explicite et documentation V446.
+- Les changements V446/V445 précédents de ce même cycle sont conservés dans l'historique GitHub ; aucune version historique n'a été supprimée.
+
+### CI / suite
+Les workflows relancés sur la branche sont encore en file d'attente au dernier contrôle. Les runs antérieurs avaient révélé des assertions héritées qui attendaient le libellé `provisional_*` alors que les modules fournissent maintenant `gameplay_locked_*`. Les tests V445 ont été corrigés dans ce cycle ; les résultats des nouveaux runs restent à confirmer. Aucun succès global n'est revendiqué à ce stade.
+
+### Prochaine tâche prioritaire
+Brancher le contrat V446 dans les scénarios de duel à deux voitures et faire consommer les trois profils verrouillés par le pipeline V395 / V401 / V403, tout en conservant les gardes de géométrie certifiée séparées. Les scénarios doivent rester fondés sur des positions géométriques synchronisées, jamais sur les écarts de temps au tour.
+
+
+### Complément de livraison — 1er janvier 2027, 20h04
+
+- V395 reçoit un test d'intégration dédié qui fait passer chacun des trois couloirs verrouillés (Abu Dhabi, Imola, Zandvoort) dans le pipeline de duel à deux voitures V385 → V393 → V404, via le point d'entrée V446.
+- Commit : [5261c56](https://github.com/arnorafter/jeu-f1/commit/5261c560d5c976452d416c44efb9826cb5a5f446).
+- Les workflows V393, V396, V385, V401 et V413 sont relancés mais encore en file d'attente au dernier contrôle ; les tests de ce complément ne sont donc pas encore déclarés réussis.
+
+
+### Relevé complémentaire V449 — 1er janvier 2027, 20h57
+
+- Analyse des échecs CI sur `25a4229` : V395 confondait absence de contact entre voitures et validation des limites de piste.
+- Correction additive : `contact_free` ne mesure désormais que les contacts/chevauchements voiture-à-voiture et les intervalles continus non résolus. L'acceptation du dépassement conserve un gate séparé et strict sur le comptage des roues.
+- V393 conserve la marge de carrosserie à titre de diagnostic ; le nombre de roues hors piste reste inconnu si empattement et voie ne sont pas fournis. Aucune dimension physique n'a été inventée.
+- Commits : `52cfeda`, `24fd20a`, `21ba721`, `e5cd3b9`, `e073d7a`, `987c473`.
+- Rapport détaillé : `SUIVI/EXECUTIONS/V449-SEPARATION-CONTACT-ROUES-ET-ACCEPTATION-DUEL-2027-01-01.md`.
+- CI des commits récents encore en file d'attente au dernier contrôle ; aucune validation verte revendiquée.
+- Avancement global maintenu à 87 %, delta 0 point. Le prochain verrou est l'intégration de dimensions de roues validées pour les 18 voitures, puis la preuve de franchissement entre échantillons.
+
+
+## Relevé automatisé — 2 janvier 2027, 04h57 Europe/Paris — V450 manifeste des dimensions de roues
+
+- Source de vérité relue sur `main` : continuité et tableau de bord. Le dernier relevé de main confirme HEAD `0870efd5c679d5ed47a48c285c7a5e9910db7a19`, branche par défaut `main`, et succès V86 #2741. La branche de travail de la PR #242 est `feature/v393-track-frame-duel-geometry` ; la branche nommée `feature/v448-four-wheel-track-limit-audit` ne contient pas les fichiers V448 attendus.
+- V449 identifie le verrou concret : aucun empattement/voie traçable pour les 18 voitures n'est raccordé ; les dimensions des fixtures V395 sont synthétiques et ne peuvent pas devenir des données de production.
+- Livraison additive V450 sur la branche de la PR #242 : contrat de manifeste exigeant 18 voitures distinctes, un enregistrement par voiture, deux dimensions positives/finies, provenance, licence et SHA-256 ; six tests QA synthétiques ; workflow CI dédié ; rapport d'exécution.
+- Commits : `01bc0fe` (module), `30bfb33` (tests), `741824d` (workflow), `0511dfb` (rapport), puis ce relevé append-only.
+- Relecture après publication : module, tests et rapport présents sur la branche. Aucun workflow associé aux trois commits de code/tests/workflow n'était encore retourné par l'API au contrôle ; aucune exécution locale n'est disponible ici. Tests V450 non confirmés verts à ce stade.
+- V450 n'invente aucune dimension réelle et ne lève pas le verrou de latéralité. Étape suivante : obtenir des sources documentées pour les 18 empattements/voies, puis raccorder le manifeste à V393/V395 et exécuter les tests d'intégration.
+- Aucune règle sportive, largeur de circuit, calibration, dimension réelle ni version antérieure modifiée. Aucun merge, aucun déploiement, aucun pourcentage supplémentaire revendiqué ; cumul global conservé à 87 %.
+- Aucune dépense, facturation ou moyen de paiement ajouté.
+
+
+## Relevé automatisé — 2 janvier 2027, 08h40 Europe/Paris — V452 pont manifeste roues / V393
+
+- V451 vérifiée sur GitHub Actions : run 53263915056, succès ; 12/12 tests V451/V450 et compilation réussis.
+- V452 ajoute un pont typé qui vérifie la correspondance exacte du roster 18 voitures, valide le manifeste V450/V451, puis transmet les empattements et voies à V393. Six tests d'intégration QA synthétiques et un workflow dédié sont ajoutés.
+- Commits V452 : `d08c22c` (pont), `49c1fb4` (tests), `da7367d` (workflow), `55b22e1` (correctif d'ordre de validation).
+- Première CI V452 : run 53267383099, 22/23 tests réussis ; un test attendait une erreur de correspondance de roster alors que la validation du manifeste rejetait plus tôt les enregistrements. Correctif ciblé committé dans `55b22e1`.
+- Nouvelle CI du correctif : run 53267406994, en file d'attente au dernier contrôle. Aucun succès revendiqué.
+- Limite : les dimensions réelles et sourcées des 18 voitures manquent toujours. V452 prouve le raccordement technique de données fournies à V393 avec fixtures QA uniquement ; aucun raccordement de production V395, aucune certification réelle de dépassement.
+- Cumul conservé à 87 %, delta 0 point. Aucune règle sportive, version antérieure ou calibration modifiée. PR #242 laissée ouverte en brouillon ; aucun merge, aucun déploiement.
+- Aucun paiement, facturation ou moyen de paiement ajouté.
+
+
+## Confirmation CI — 2 janvier 2027, 08h41 Europe/Paris — V452
+
+- Le run corrigé V452 [53267406994](https://github.com/arnorafter/jeu-f1/actions/runs/53267406994) est terminé avec succès sur le commit `55b22e1`.
+- Résultat : **23/23 tests réussis** (V452 6, V451 6, V450 6, V393 5) et compilation V377/V393/V450/V451/V452 réussie.
+- Le premier échec V452 #53267383099 a été corrigé ; la seconde exécution est verte.
+- Confirmation archivée dans `SUIVI/EXECUTIONS/V452-CONFIRMATION-CI-2027-01-02.md`.
+- Portée inchangée : intégration validée avec fixtures QA synthétiques uniquement. Dimensions réelles des 18 voitures absentes ; V395 non raccordée à V452 en production ; latéralité toujours verrouillée.
+- Avancement global maintenu à 87 %, delta 0 point. Aucune règle sportive, version antérieure ou calibration modifiée. Aucun merge ni déploiement.
+
+
+## Relevé automatisé — 2 janvier 2027, 09:02 — V395 dimensions de roues explicites
+
+- Branche de travail : `feature/v393-track-frame-duel-geometry`. Modifications V395 publiées sur cette branche ; historique antérieur conservé.
+- V395 accepte maintenant les cartes explicites d'empattement et de voie et les transmet à V393. En l'absence de ces deux entrées, le nombre de roues hors limites reste inconnu ; aucune dimension n'est inférée de la carrosserie.
+- Les tests V395 utilisent uniquement des valeurs synthétiques QA explicites (2,8 m / 1,6 m), jamais des dimensions réelles de course.
+- CI sur le commit `85348387ad9a86cf8ded405e882d64d9c4a99cc6` : V393 Track-Frame Duel Geometry réussi (17 tests V393/V394/V395, 21 tests V394/V395 et 6 tests V385), V386 réussi, V413 Continuous Duel Acceptance Gate réussi. V396 était encore en cours au moment du relevé.
+- Le manifeste source-backed V450/V451/V452 n'est pas encore raccordé à V395 ; les dimensions réelles et sourcées des 18 voitures manquent encore au pipeline de course. Verrou de latéralité non levé.
+- Avancement fonctionnel maintenu à 87 %, delta 0 point. Aucune règle sportive, donnée de circuit, dimension réelle, coefficient, pondération ou résultat historique modifié.
+- Prochaine tâche : connecter V395 à V452 et exiger un manifeste sourcé complet pour les 18 voitures avant validation de limites. Aucun travail incidents/pénalités/Safety Car avant clôture de la latéralité.
+- Aucune fusion, aucun déploiement, aucune dépense, activation de facturation ou ajout de moyen de paiement.
+
+
+## Confirmation CI — 2 janvier 2027, 09:06 — V396
+
+- Le workflow V396 Full Calendar Track Geometry #53269881285 a terminé avec succès sur le commit `85348387ad9a86cf8ded405e882d64d9c4a99cc6`.
+- V393 Track-Frame Duel Geometry, V386 Integrated Overtake and Tyre Engines et V413 Continuous Duel Acceptance Gate sont également verts sur ce commit.
+- Le résultat valide les tests ciblés après correction des fixtures QA de roues. Il ne valide pas encore l'intégration du manifeste réel V450/V451/V452 dans V395. Latéralité non clôturée ; progression fonctionnelle maintenue à 87 %, delta 0.
+
+
+## Relevé automatisé — 2 janvier 2027, 09h50 — V454 reprise et régression géométrie
+
+- Vérification main : HEAD 123e3fcf6a6c266747da5ced9c3583d0ebda3df5. PR #242 ouverte en brouillon sur feature/v393-track-frame-duel-geometry, HEAD 3dcbd098959fe1089b7b075aa8690896b5d6af0f. PR #244 ouverte en brouillon sur feature/v453-production-wheel-manifest-v395, HEAD 35ca91028825ff2f3f83718f2c51b1c66e05e673, base PR #242. Branches divergentes (7 commits ahead, 4 behind) ; aucune fusion/rebase.
+- V453 a une CI verte sur sa propre branche : run 53274121682, 28/28 tests et compilation réussis. Les fixtures de roues sont synthétiques QA ; V228 sur main laisse les champs physiques réels manquants.
+- V401 : correction de deux attentes de test qui classaient les instants sans séparation latérale et assimilaient une donnée inconnue à une preuve suffisante. Run 53274405308 success ; 9 + 17 tests et compilation réussis.
+- V405 : les cinq appels V395 des probes Nürburgring reçoivent désormais des dimensions de roues explicitement synthétiques QA (2,8 m empattement, 1,6 m voie), jamais des données de production. Run V403 53274470139 success : V403 5/5, V405 8/8, V415 4/4, régression 31/31, compileall réussi.
+- V413 run 53274410685 success ; V452 run 53274410538 success.
+- Le run V453 53274410741 échoue sur PR #242 car le module V453 est dans la branche enfant PR #244 et absent de la branche PR #242. La CI V453 verte sur PR #244 reste la preuve de cette version ; réconciliation des branches nécessaire avant fusion.
+- V86 53274410720 et V295/V296 53274410702 encore en cours au dernier contrôle. Les échecs précédents (variable gap_before_by_id non définie et assertion d'écran « STOP et RELEASE ») restent à vérifier ; non modifiés dans ce cycle.
+- Le code de géométrie des duels à deux voitures est vert sur les tests ciblés. Le verrou production reste ouvert tant que les dimensions réelles sourcées des 18 voitures et la réconciliation des PR ne sont pas obtenues.
+- Avancement conservé à 87 %, delta 0. Règles sportives inchangées ; aucun merge, déploiement ou travail Safety Car/pénalités.
+- Rapport : SUIVI/EXECUTIONS/V454-REPRISE-CI-GEOMETRIE-2027-01-02.md.
+
+
+## Relevé automatisé — 2 janvier 2027 — V453 pont fail-closed de géométrie des roues
+
+- Branche `feature/v393-track-frame-duel-geometry`, PR #242 toujours brouillon et non fusionnée.
+- Correction du workflow V453 qui appelait un module de test absent : création du module d'intégration `V453/production_wheel_manifest_overtake_v453.py` et de quatre tests.
+- Le module exige exactement 18 identifiants correspondant au roster V377 et 18 preuves V450/V451 valides ; il transmet les dimensions wheelbase et track exactes au pipeline V395. Aucun fallback.
+- CI V453 run `53295564595` : success, 27 tests réussis et compilation V377–V453 réussie.
+- Les fixtures sont synthétiques QA uniquement. Aucune source réelle de dimensions de roues des 18 voitures n'est fournie par le dépôt ; la disponibilité des données physiques reste un blocage distinct.
+- Aucun changement des règles de priorité, responsabilité, pénalités, Safety Car ou des réglages. Aucun merge ni déploiement.
+
+
+## Relevé automatisé — 2 janvier 2027, 14h00 — V455 animation des trajectoires de duel
+
+- V261 affiche maintenant les trajectoires synchronisées des deux voitures sur un canvas et anime les marqueurs à partir des échantillons V377 réellement publiés. Aucun écart de temps ou classement n'est converti en géométrie.
+- En absence de trajectoire synchronisée, l'écran indique l'attente et n'invente pas de mouvement. Le fournisseur V377 n'est pas encore automatiquement raccordé à la simulation active : cette livraison couvre le rendu des trajectoires reçues.
+- Commits : `72360d3` (rendu/animation), `7c41444` (régression UI), `8821cd2` (workflow UI).
+- Rapport append-only : `SUIVI/EXECUTIONS/V455-ANIMATION-TRAJECTOIRES-DUEL-2027-01-02.md`.
+- Au contrôle initial, V261 run `53300949688` est en cours, V86 run `53300950373` en attente ; V403 run `53300949772` est réussi. Les validations de la tête finale restent à confirmer.
+- Aucune règle sportive, dimension, calibration ou calcul de duel modifié. Aucun merge ni déploiement. Avancement global inchangé à 87 %, delta 0 point.
+
+
+## Relevé append-only — V457 — 2 janvier 2027, 16h34 Europe/Paris
+
+- V261 refuse désormais tout échantillon de trajectoire dont le champ `lap` n'est pas un entier égal au tour live qui a déclenché l'appel du provider. La conversion implicite par `int(...)` est supprimée pour empêcher l'étiquetage d'un flux physique par un autre tour.
+- Test de régression ajouté : un échantillon fourni pour le tour 1 lors de l'appel du tour 2 est refusé avant publication ; aucune trajectoire n'est publiée et la source n'est pas marquée active.
+- Commits : `4ef53b5988d1107dd8127555322099622bcdc446` (garde) et `b72c19b8bd5fdc146dc63bcdbbef175716a5cddb` (test).
+- Workflow V261 Live Duel Trajectory Bridge run [53318491635](https://github.com/arnorafter/jeu-f1/actions/runs/53318491635) : queued au relevé ; résultat post-modification non encore disponible. Rapport : `SUIVI/EXECUTIONS/V457-COHERENCE-TOUR-PROVIDER-2027-01-02.md`.
+- Portée limitée : ce garde-fou ne crée pas de provider de mouvement et ne raccorde pas automatiquement V161/V377 à la simulation V101. Sans provider explicite, aucune trajectoire de duel n'est inventée. Aucun classement, chrono, paramètre sportif, dimension ou résultat historique modifié.
+- Avancement global conservé à 87 %, delta +0 point : correction de robustesse du pont, pas encore livraison d'une géométrie latérale active en course.
+- Aucun merge, rebase, déploiement, paiement ou activation de facturation.
+
+
+### Confirmation CI V457 — 2 janvier 2027
+
+- GitHub Actions V261 Live Duel Trajectory Bridge run [53318491635](https://github.com/arnorafter/jeu-f1/actions/runs/53318491635) : **success** sur le commit code/test `b72c19b8bd5fdc146dc63bcdbbef175716a5cddb`.
+- Tests de publication du pont V161→V377→V261, régression de l'écran live et compilation : réussis.
+- Confirmation append-only : `SUIVI/EXECUTIONS/V457-CI-CONFIRMATION-2027-01-02.md`.
+- La validation ciblée ne démontre pas qu'un provider réel est enregistré dans la configuration du serveur ; le flux automatique V101→V161→V377 demeure la prochaine tâche fonctionnelle.
+- PR #242 reste ouverte et non fusionnée. Aucun déploiement.
+
+
+## Relevé append-only — V458 — 2 janvier 2027
+
+- Audit du raccordement V101 → V160 → V161 → V377 → V261 : le provider V261 est optionnel et aucun provider automatique n'est enregistré par défaut. La boucle V101 ne fournit actuellement que les états et temps de fin de tour, pas les frames intra-tour synchronisées nécessaires.
+- V160 n'est qu'un pont d'intégration et n'invente pas les vitesses. V161 exige des profils locaux de vitesse et des paramètres dynamiques par voiture contrôlés. V377 exige des timelines latérales explicites. Les modules V393/V404/V452/V453 valident des trajectoires déjà produites, ils ne sont pas un solveur.
+- Les entrées nécessaires et le plan de raccordement sont consignés dans `SUIVI/EXECUTIONS/V458-AUDIT-RACCORDEMENT-CINEMATIQUE-REEL-2027-01-02.md`.
+- Décision : ne pas transformer les chronos de fin de tour ou les écarts en fausse télémétrie ; ne pas promouvoir les fixtures synthétiques en preuve runtime. V457 reste un garde-fou CI réussi, pas une activation du moteur.
+- Aucun paramètre sportif ou dimension validée n'est modifié. Aucun duel réel n'est déclaré opérationnel ; aucun déploiement.

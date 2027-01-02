@@ -21,10 +21,10 @@ class OvertakeScenarioLibraryV384Tests(unittest.TestCase):
             )
         return LateralMotionRunV377(1000.0, rows)
 
-    def test_four_representative_scenarios_are_available(self):
+    def test_seven_representative_scenarios_are_available(self):
         self.assertEqual(
             {s.scenario_id for s in SCENARIOS_V384},
-            {"inside_pass", "outside_pass", "side_by_side", "aborted_attempt"},
+            {"inside_pass", "outside_pass", "inside_pass_clearance", "inside_pass_wide_clearance", "outside_pass_clearance", "side_by_side", "aborted_attempt"},
         )
 
     def test_every_scenario_builds_a_v381_compatible_plan(self):
@@ -50,6 +50,13 @@ class OvertakeScenarioLibraryV384Tests(unittest.TestCase):
     def test_side_by_side_profile_holds_lateral_offset_longer(self):
         scenario = get_overtake_scenario_v384("side_by_side")
         self.assertEqual(scenario.attacker_offsets_m[1:4], (-2.0, -2.0, -2.0))
+
+
+    def test_clearance_variants_have_wider_lateral_separation(self):
+        inside = get_overtake_scenario_v384("inside_pass_clearance")
+        outside = get_overtake_scenario_v384("outside_pass_clearance")
+        self.assertEqual(inside.attacker_offsets_m[1:3], (-3.0, -3.0))
+        self.assertEqual(outside.attacker_offsets_m[1:3], (3.0, 3.0))
 
     def test_unknown_scenario_and_invalid_participants_are_rejected(self):
         source = self.make_source()

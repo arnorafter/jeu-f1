@@ -1,0 +1,53 @@
+name: V453 Production Wheel Manifest to V395 Overtake Pipeline
+on:
+  push:
+    paths:
+      - "V453/**"
+      - "V454/**"
+      - "V452/**"
+      - "V451/**"
+      - "V450/**"
+      - "V395/**"
+      - "V404/**"
+      - "V393/**"
+      - "V394/**"
+      - "V446/**"
+      - "V442/**"
+      - "V440/**"
+      - "V444/**"
+      - "V415/**"
+      - "V406/**"
+      - "V377/**"
+      - "V385/**"
+      - ".github/workflows/v453-production-wheel-manifest-v395.yml"
+  pull_request:
+    paths:
+      - "V453/**"
+      - "V452/**"
+      - "V451/**"
+      - "V450/**"
+      - "V395/**"
+      - "V404/**"
+      - "V393/**"
+      - "V394/**"
+      - "V446/**"
+      - "V442/**"
+      - "V440/**"
+      - "V444/**"
+      - "V415/**"
+      - "V406/**"
+      - "V377/**"
+      - "V385/**"
+      - ".github/workflows/v453-production-wheel-manifest-v395.yml"
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run V453 integration and upstream regressions
+        run: python -m unittest V453.test_production_wheel_manifest_overtake_v453 V454.test_standard_2024_gameplay_geometry_v454 V452.test_wheel_manifest_duel_bridge_v452 V451.test_strict_wheel_geometry_payload_v451 V450.test_vehicle_wheel_geometry_manifest_v450 V395.test_track_aware_overtake_v395 -v
+      - name: Compile wheel-manifest overtake pipeline
+        run: python -m compileall -q V377 V385 V393 V394 V395 V404 V440 V442 V444 V446 V450 V451 V452 V453 V454

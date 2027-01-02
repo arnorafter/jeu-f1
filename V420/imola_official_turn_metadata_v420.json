@@ -1,0 +1,224 @@
+{
+  "schema_version": 1,
+  "version": "V420",
+  "circuit": "Imola",
+  "layout": "Autodromo Internazionale Enzo e Dino Ferrari — car layout",
+  "source": {
+    "publisher": "Autodromo Internazionale Enzo e Dino Ferrari",
+    "document": "Presentazione MICE Autodromo 2021 — THE RACETRACK, pp. 4–5",
+    "url": "https://www.autodromoimola.it/downloads/Presentazione_MICE_Autodromo_2021_EN.pdf#page=4",
+    "accessed": "2027-01-01",
+    "source_type": "official_circuit_presentation"
+  },
+  "direction": "ANTI_CLOCKWISE",
+  "official_car_length_m": 4909,
+  "published_track_width_range_m": {
+    "min": 10,
+    "max": 15
+  },
+  "turns_count": 21,
+  "turn_specs_units": {
+    "height": "m above sea level",
+    "length": "m",
+    "radius": "m"
+  },
+  "turns": [
+    {
+      "turn": "T1",
+      "height_m": 41.69,
+      "length_m": 175.73,
+      "radius_m": 561,
+      "radius_published_as_variable": false,
+      "direction": "RIGHT"
+    },
+    {
+      "turn": "T2",
+      "height_m": 41.95,
+      "length_m": 32.48,
+      "radius_m": 28,
+      "radius_published_as_variable": false,
+      "direction": "RIGHT"
+    },
+    {
+      "turn": "T3",
+      "height_m": 41.95,
+      "length_m": 38.83,
+      "radius_m": 49,
+      "radius_published_as_variable": false,
+      "direction": "RIGHT"
+    },
+    {
+      "turn": "T4",
+      "height_m": 42.65,
+      "length_m": 44.03,
+      "radius_m": 61,
+      "radius_published_as_variable": false,
+      "direction": "RIGHT"
+    },
+    {
+      "turn": "T5",
+      "height_m": 43.91,
+      "length_m": 32.18,
+      "radius_m": 51,
+      "radius_published_as_variable": false,
+      "direction": "LEFT"
+    },
+    {
+      "turn": "T6",
+      "height_m": 44.52,
+      "length_m": 35.44,
+      "radius_m": 31,
+      "radius_published_as_variable": false,
+      "direction": "RIGHT"
+    },
+    {
+      "turn": "T7",
+      "height_m": 51.18,
+      "length_m": 86.93,
+      "radius_m": 35,
+      "radius_published_as_variable": false,
+      "direction": "LEFT"
+    },
+    {
+      "turn": "T8",
+      "height_m": 69.86,
+      "length_m": 121.73,
+      "radius_m": 390,
+      "radius_published_as_variable": false,
+      "direction": "LEFT"
+    },
+    {
+      "turn": "T9",
+      "height_m": 71.8,
+      "length_m": 93.29,
+      "radius_m": null,
+      "radius_published_as_variable": true,
+      "direction": "LEFT"
+    },
+    {
+      "turn": "T10",
+      "height_m": 66.52,
+      "length_m": 119.59,
+      "radius_m": 182,
+      "radius_published_as_variable": false,
+      "direction": "LEFT"
+    },
+    {
+      "turn": "T11",
+      "height_m": 50.71,
+      "length_m": 30.82,
+      "radius_m": 38,
+      "radius_published_as_variable": false,
+      "direction": "RIGHT"
+    },
+    {
+      "turn": "T12",
+      "height_m": 50.94,
+      "length_m": 27.15,
+      "radius_m": 19,
+      "radius_published_as_variable": false,
+      "direction": "RIGHT"
+    },
+    {
+      "turn": "T13",
+      "height_m": 56.45,
+      "length_m": 47.44,
+      "radius_m": 94,
+      "radius_published_as_variable": false,
+      "direction": "LEFT"
+    },
+    {
+      "turn": "T14",
+      "height_m": 69.61,
+      "length_m": 17.49,
+      "radius_m": 14,
+      "radius_published_as_variable": false,
+      "direction": "RIGHT"
+    },
+    {
+      "turn": "T15",
+      "height_m": 69.73,
+      "length_m": 22.49,
+      "radius_m": 14,
+      "radius_published_as_variable": false,
+      "direction": "LEFT"
+    },
+    {
+      "turn": "T16",
+      "height_m": 64.73,
+      "length_m": 168.48,
+      "radius_m": null,
+      "radius_published_as_variable": true,
+      "direction": "LEFT"
+    },
+    {
+      "turn": "T17",
+      "height_m": 53.4,
+      "length_m": 73.24,
+      "radius_m": 195,
+      "radius_published_as_variable": false,
+      "direction": "RIGHT"
+    },
+    {
+      "turn": "T18",
+      "height_m": 41.03,
+      "length_m": 39.27,
+      "radius_m": 25,
+      "radius_published_as_variable": false,
+      "direction": "LEFT"
+    },
+    {
+      "turn": "T19",
+      "height_m": 38.89,
+      "length_m": 59.56,
+      "radius_m": 39,
+      "radius_published_as_variable": false,
+      "direction": "RIGHT"
+    },
+    {
+      "turn": "T20",
+      "height_m": 38.48,
+      "length_m": 104.39,
+      "radius_m": 283,
+      "radius_published_as_variable": false,
+      "direction": "RIGHT"
+    },
+    {
+      "turn": "T21",
+      "height_m": 39.66,
+      "length_m": 32.71,
+      "radius_m": 150,
+      "radius_published_as_variable": false,
+      "direction": "RIGHT"
+    }
+  ],
+  "width_profile": {
+    "station_by_station_left_right_widths_available": false,
+    "permitted_use": "REFERENCE_ONLY",
+    "prohibited_use": "Do not synthesize per-station left/right widths or edge margins from the 10–15 m extrema."
+  },
+  "geometry_status": "HISTORICAL_2021_TURN_METADATA_AND_2025_F1_19_CORNER_REFERENCE_NO_LOCAL_EDGE_PROFILE",
+  "notes": [
+    "The source provides turn-level height, length and radius metadata, plus global minimum/maximum track width.",
+    "This metadata can be used to sanity-check Imola sector/turn segmentation, but it does not locate the turn boundaries along the V361/V406 polyline.",
+    "T9 and T16 radii are explicitly reported as variable; null preserves that source statement rather than inventing a numeric radius.",
+    "The source page also presents a turn-direction count that is internally inconsistent with the 21-turn count; handedness is deliberately not imported from that summary.",
+    "Turn handedness added from the official Autodromo 2023 social report map: T1–T4 right, T5 left, T6 right, T7–T10 left, T11–T12 right, T13 left, T14 right, T15–T16 left, T17 right, T18 left, T19–T21 right. Aggregate corner totals elsewhere in official material are inconsistent and are not used as a validation gate.",
+    "V423 correction: FIA 2025 F1 circuit map labels 19 numbered corners, whereas the Autodromo 2021 presentation table lists 21 turns. These counts are not interchangeable. The 2021 table is retained as historical source metadata only; it is not a validated current-F1 corner segmentation."
+  ],
+  "turn_direction_source": {
+    "publisher": "Autodromo Internazionale Enzo e Dino Ferrari",
+    "document": "Bilancio Sociale 2023, section IMOLA / CAR RACETRACK",
+    "url": "https://www.autodromoimola.it/downloads/sostenibilita/WEB_BilancioSociale2023%20.pdf#page=18",
+    "note": "Official numbered map legend; directions are recorded per numbered turn as printed. No attempt is made to reconcile aggregate corner counts, which appear inconsistent in source material."
+  },
+  "current_f1_layout_reference": {
+    "source": "FIA 2025 Imola Circuit Map",
+    "url": "https://www.fia.com/system/files/decision-document/2025_imola_event_-_circuit_map_-_imola_2025_0.pdf#page=2",
+    "issued": "2025-05-15",
+    "circuit_centreline_length_km": 4.909,
+    "numbered_f1_corners": 19,
+    "applicability": "CURRENT_F1_LAYOUT_REFERENCE",
+    "note": "The FIA 2025 F1 map labels 19 corners. The 21-turn table above comes from the Autodromo 2021 presentation and must not be treated as a one-to-one current F1 corner index. Do not use its T1–T21 numbering to localize 2025 F1 corners without a documented mapping."
+  }
+}

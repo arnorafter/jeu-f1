@@ -16,6 +16,9 @@ from V377.lateral_motion_v377 import LateralMotionRunV377
 from V385.overtake_scenario_runner_v385 import (
     OvertakeScenarioRunV385, run_overtake_scenario_v385,
 )
+from V395.track_aware_overtake_v395 import (
+    TrackAwareOvertakeRunV395, run_track_aware_overtake_v395,
+)
 
 
 @dataclass(frozen=True)
@@ -26,7 +29,8 @@ class IntegratedRaceRunV386:
     graining_loss_s_by_car: Mapping[str, float]
     graining_adjusted_standings: tuple[Any, ...]
     duel_opportunity_enabled: bool
-    provenance: str = "V385_PLUS_ARCHIVED_V55_V52_V54_AND_V44"
+    track_aware_run: TrackAwareOvertakeRunV395 | None = None
+    provenance: str = "V385_V395_PLUS_ARCHIVED_V55_V52_V54_AND_V44"
 
 
 def load_validated_engines_v386() -> Mapping[str, Any]:
@@ -129,6 +133,9 @@ def run_integrated_overtake_v386(
     tyre_inputs_by_car: Mapping[str, Mapping[str, Any]],
     duel_tuning: Any = None,
     tyre_config: Any = None,
+    circuit_name: str | None = None,
+    vehicle_length_m_by_car: Mapping[str, float] | None = None,
+    vehicle_width_m_by_car: Mapping[str, float] | None = None,
 ) -> IntegratedRaceRunV386:
     """Run physical validation first, then V55(V52+V54), and V44 graining.
 
@@ -144,16 +151,39 @@ def run_integrated_overtake_v386(
         raise ValueError("V386 requires exactly 18 cars with unique identifiers")
     if set(tyre_inputs_by_car) != set(car_ids):
         raise ValueError("V386 requires one V44 tyre input for each of the 18 cars")
-    physical = run_overtake_scenario_v385(
-        source_run, scenario_id=scenario_id,
-        attacker_id=attacker_id, defender_id=defender_id,
-        max_lateral_speed_mps_by_car=max_lateral_speed_mps_by_car,
-        max_lateral_accel_mps2_by_car=max_lateral_accel_mps2_by_car,
-        envelope_radius_m=envelope_radius_m,
-        initial_attacker_deficit_m=initial_attacker_deficit_m,
-        maximum_side_by_side_gap_m=maximum_side_by_side_gap_m,
-        required_exit_lead_m=required_exit_lead_m,
-    )
+    track_aware = None
+    if circuit_name is not None:
+        if vehicle_length_m_by_car is None or vehicle_width_m_by_car is None:
+            raise ValueError("V386 track-aware duels require vehicle length and width for all cars")
+        expected_ids = set(car_ids)
+        if set(vehicle_length_m_by_car) != expected_ids or set(vehicle_width_m_by_car) != expected_ids:
+            raise ValueError("V386 vehicle dimensions must cover exactly the 18 race cars")
+        track_aware = run_track_aware_overtake_v395(
+            source_run, circuit_name=circuit_name, scenario_id=scenario_id,
+            attacker_id=attacker_id, defender_id=defender_id,
+            max_lateral_speed_mps_by_car=max_lateral_speed_mps_by_car,
+            max_lateral_accel_mps2_by_car=max_lateral_accel_mps2_by_car,
+            vehicle_length_m_by_car=vehicle_length_m_by_car,
+            vehicle_width_m_by_car=vehicle_width_m_by_car,
+            envelope_radius_m=envelope_radius_m,
+            initial_attacker_deficit_m=initial_attacker_deficit_m,
+            maximum_side_by_side_gap_m=maximum_side_by_side_gap_m,
+            required_exit_lead_m=required_exit_lead_m,
+        )
+        physical = track_aware.scenario_run
+        geometry_accepted = track_aware.duel_resolved
+    else:
+        physical = run_overtake_scenario_v385(
+            source_run, scenario_id=scenario_id,
+            attacker_id=attacker_id, defender_id=defender_id,
+            max_lateral_speed_mps_by_car=max_lateral_speed_mps_by_car,
+            max_lateral_accel_mps2_by_car=max_lateral_accel_mps2_by_car,
+            envelope_radius_m=envelope_radius_m,
+            initial_attacker_deficit_m=initial_attacker_deficit_m,
+            maximum_side_by_side_gap_m=maximum_side_by_side_gap_m,
+            required_exit_lead_m=required_exit_lead_m,
+        )
+        geometry_accepted = physical.accepted
 
     tyre_results: dict[str, Any] = {}
     graining_losses: dict[str, float] = {}
@@ -173,7 +203,7 @@ def run_integrated_overtake_v386(
 
     v55 = engines["V55"]
     event = None
-    enabled = bool(physical.accepted)
+    enabled = bool(geometry_accepted if track_aware is not None else physical.accepted)
     if enabled:
         event_data = dict(opportunity)
         event_data.update({
@@ -210,7 +240,7 @@ def run_integrated_overtake_v386(
     )
     return IntegratedRaceRunV386(
         physical, race_result, tyre_results, graining_losses,
-        final_standings, enabled,
+        final_standings, enabled, track_aware,
     )
 
 

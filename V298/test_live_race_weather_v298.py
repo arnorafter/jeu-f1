@@ -27,9 +27,19 @@ class LiveRaceWeatherV298Tests(unittest.TestCase):
         self.assertNotIn("timeline", observed)
         self.assertNotIn("rain_window", observed)
 
-    def test_rejects_future_or_out_of_range_lap(self):
+    def test_extended_race_holds_final_weather_observation(self):
         report = prepare_live_weather_v298("Monza", 10, 1234)
-        for lap in (0, 11, True, 1.5):
+        observed = observe_live_weather_v298(report, 13)
+        self.assertEqual(observed["lap"], 13)
+        self.assertEqual(observed["weather_source_lap"], 10)
+        self.assertTrue(observed["extended_race_weather"])
+        for key in ("condition", "air_temp_c", "track_temp_c", "humidity_pct",
+                    "wind_kph", "track_wetness", "rainfall"):
+            self.assertEqual(observed[key], report["timeline"][-1][key])
+
+    def test_rejects_non_positive_or_non_integer_lap(self):
+        report = prepare_live_weather_v298("Monza", 10, 1234)
+        for lap in (0, True, 1.5):
             with self.subTest(lap=lap):
                 with self.assertRaises(LiveWeatherErrorV298):
                     observe_live_weather_v298(report, lap)

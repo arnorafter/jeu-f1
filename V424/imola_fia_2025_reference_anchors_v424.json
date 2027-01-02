@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "version": "V424",
+  "circuit": "Imola",
+  "layout": "2025 FIA Formula 1 Grand Prix",
+  "source": {
+    "publisher": "FIA / Formula One World Championship",
+    "document": "2025 Imola Circuit Map, Version 3, issued 15 May 2025",
+    "url": "https://www.fia.com/system/files/decision-document/2025_imola_event_-_circuit_map_-_imola_2025_0.pdf#page=2"
+  },
+  "official": {
+    "centreline_length_m": 4909,
+    "numbered_corners": 19,
+    "direction": "ANTI_CLOCKWISE"
+  },
+  "lap_reference": {
+    "start_finish": "between T19 and T1",
+    "sector_markers": [
+      {
+        "name": "S1",
+        "description": "115 m before T7",
+        "distance_to_corner_m": 115,
+        "corner": "T7",
+        "relation": "BEFORE"
+      },
+      {
+        "name": "S2",
+        "description": "190 m before T14",
+        "distance_to_corner_m": 190,
+        "corner": "T14",
+        "relation": "BEFORE"
+      }
+    ],
+    "other_markers": [
+      {
+        "name": "Speed Trap",
+        "description": "120 m before T17",
+        "distance_to_corner_m": 120,
+        "corner": "T17",
+        "relation": "BEFORE"
+      },
+      {
+        "name": "DRS Detection 1",
+        "description": "385 m before T17",
+        "distance_to_corner_m": 385,
+        "corner": "T17",
+        "relation": "BEFORE"
+      },
+      {
+        "name": "DRS Activation 1",
+        "description": "40 m after T19",
+        "distance_to_corner_m": 40,
+        "corner": "T19",
+        "relation": "AFTER"
+      }
+    ]
+  },
+  "localization": {
+    "corner_stations_m": [
+      {
+        "corner": "T1",
+        "station_m": null,
+        "status": "NOT_GEOREFERENCED"
+      },
+      {
+        "corner": "T2",
+        "station_m": null,
+        "status": "NOT_GEOREFERENCED"
+      },
+      {
+        "corner": "T3",
+        "station_m": null,
+        "status": "NOT_GEOREFERENCED"
+      },
+      {
+        "corner": "T4",
+        "station_m": null,
+        "status": "NOT_GEOREFERENCED"
+      },
+      {
+        "corner": "T5",
+        "station_m": null,
+        "status": "NOT_GEOREFERENCED"
+      },
+      {
+        "corner": "T6",
+        "station_m": null,
+        "status": "NOT_GEOREFERENCED"
+      },
+      {
+        "corner": "T7",
+        "station_m": null,
+        "status": "NOT_GEOREFERENCED"
+      },
+      {
+        "corner": "T8",
+        "station_m": null,
+        "status": "NOT_GEOREFERENCED"
+      },
+      {
+        "corner": "T9",
+        "station_m": null,
+        "status": "NOT_GEOREFERENCED"
+      },
+      {
+        "corner": "T10",
+        "station_m": null,
+        "status": "NOT_GEOREFERENCED"
+      },
+      {
+        "corner": "T11",
+        "station_m": null,
+        "status": "NOT_GEOREFERENCED"
+      },
+      {
+        "corner": "T12",
+        "station_m": null,
+        "status": "NOT_GEOREFERENCED"
+      },
+      {
+        "corner": "T13",
+        "station_m": null,
+        "status": "NOT_GEOREFERENCED"
+      },
+      {
+        "corner": "T14",
+        "station_m": null,
+        "status": "NOT_GEOREFERENCED"
+      },
+      {
+        "corner": "T15",
+        "station_m": null,
+        "status": "NOT_GEOREFERENCED"
+      },
+      {
+        "corner": "T16",
+        "station_m": null,
+        "status": "NOT_GEOREFERENCED"
+      },
+      {
+        "corner": "T17",
+        "station_m": null,
+        "status": "NOT_GEOREFERENCED"
+      },
+      {
+        "corner": "T18",
+        "station_m": null,
+        "status": "NOT_GEOREFERENCED"
+      },
+      {
+        "corner": "T19",
+        "station_m": null,
+        "status": "NOT_GEOREFERENCED"
+      }
+    ],
+    "sector_stations_m": {
+      "S1": null,
+      "S2": null
+    },
+    "status": "OFFICIAL_ORDER_AND_RELATIVE_MARKERS_ONLY"
+  },
+  "limits": [
+    "FIA map provides corner order and relative sector/DRS/speed-trap distances, not georeferenced coordinates or corner entry/exit stations.",
+    "Do not convert the relative offsets to absolute lap stations until a verified current-layout centreline correspondence exists.",
+    "No local left/right track-edge profile is provided; this file does not certify lateral room or duels."
+  ]
+}

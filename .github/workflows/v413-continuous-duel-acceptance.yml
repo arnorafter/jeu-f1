@@ -1,0 +1,32 @@
+name: V413 Continuous Duel Acceptance Gate
+on:
+  push:
+    paths:
+      - 'V413/**'
+      - 'V404/**'
+      - 'V393/**'
+      - 'V394/**'
+      - 'V395/**'
+      - 'V401/**'
+      - '.github/workflows/v413-continuous-duel-acceptance.yml'
+  pull_request:
+    paths:
+      - 'V413/**'
+      - 'V404/**'
+      - 'V393/**'
+      - 'V394/**'
+      - 'V395/**'
+      - 'V401/**'
+      - '.github/workflows/v413-continuous-duel-acceptance.yml'
+jobs:
+  continuous-duel-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run continuous duel acceptance tests
+        run: python -m unittest V413.test_continuous_duel_acceptance_v413 -v
+      - name: Compile geometry modules
+        run: python -m compileall -q V393 V394 V395 V401 V404 V413
