@@ -80,6 +80,24 @@ class V101EventDrivenEngineTests(unittest.TestCase):
         self.assertTrue(all(row.completed_laps == cfg.race_laps
                             for row in additive.final_standings))
 
+    def test_late_restart_adds_exactly_three_physical_laps_for_all_cars(self):
+        cars = grid()
+        seen = []
+
+        def control(lap, previous_standings):
+            seen.append((lap, len(previous_standings)))
+            if lap == 4:
+                from types import SimpleNamespace
+                return SimpleNamespace(active=True, restart_laps=3)
+            return False
+
+        result = simulate_event_driven_race_v101(cars, config(cars), control)
+        self.assertEqual([lap for lap, _ in seen], list(range(1, 8)))
+        self.assertEqual(len(result.physics_ledger), 7 * 18)
+        self.assertEqual({row.lap for row in result.physics_ledger}, set(range(1, 8)))
+        self.assertEqual(len(result.final_standings), 18)
+        self.assertTrue(all(row.completed_laps == 7 for row in result.final_standings))
+
     def test_event_source_must_return_boolean(self):
         cars = grid()
         with self.assertRaisesRegex(ValueError, "must return a boolean"):
