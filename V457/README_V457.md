@@ -10,4 +10,9 @@ V457 raccorde la décision V456 au moteur V101 via V127.
 
 Le tour de l'intervention Safety Car est d'abord simulé sous Safety Car, puis les trois tours de reprise sont ajoutés. Le modèle ne simule pas encore une durée chronométrée d'immobilisation sous drapeau rouge : aucun temps d'arrêt n'est ajouté au classement.
 
-Validation CI : les dépendances physiques historiques sont restaurées depuis l'archive V57 déjà versionnée dans le dépôt. La suite exécute 32 tests : V455 (6), V456 (6), V101 (5), V127 (13) et V457 (2), puis compile les couches intégrées. Les tests V457 exécutent les 18 voitures sur la distance complète et vérifient les trois cas limites d'une course de 60 tours : intervention au tour 58 (arrivée 61), 59 (arrivée 62) et 60 (arrivée 63). Un second incident est injecté pendant la reprise et ne déclenche pas une nouvelle Safety Car. Le drapeau rouge ne reçoit toujours pas de durée d'immobilisation chronométrée.
+Validation CI : les dépendances physiques historiques sont restaurées depuis l'archive V57 déjà versionnée dans le dépôt. La suite exécute 32 tests : V455 (6), V456 (6), V101 (5), V127 (13) et V457 (3), puis compile les couches intégrées. Les tests V457 exécutent les 18 voitures sur la distance complète et vérifient les trois cas limites d'une course de 60 tours : intervention au tour 58 (arrivée 61), 59 (arrivée 62) et 60 (arrivée 63). Un second incident est injecté pendant la reprise et ne déclenche pas une nouvelle Safety Car. Le drapeau rouge ne reçoit toujours pas de durée d'immobilisation chronométrée.
+
+
+## V477 — couverture du Safety Car antérieur
+
+Un test d'intégration supplémentaire exécute une Safety Car normale au tour 12, puis une nouvelle intervention au tour 59 d'une course de 60 tours. Il vérifie que l'intervention antérieure ne bloque pas le drapeau rouge, que la reprise ajoute exactement trois tours et qu'une nouvelle demande au tour 60 est ignorée pendant la reprise. Les 18 voitures terminent au tour 62, avec uniquement les tours 12 et 59 neutralisés.
