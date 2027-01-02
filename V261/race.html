@@ -136,12 +136,17 @@ function drawFullCircuit(p){
   pts.forEach((point,i)=>{const a=xy(point.x_m,point.y_m);if(i===0)ctx.moveTo(a[0],a[1]);else ctx.lineTo(a[0],a[1]);});
   ctx.closePath();ctx.strokeStyle="#64748b";ctx.lineWidth=28;ctx.stroke();
   ctx.strokeStyle="#d8e0e8";ctx.lineWidth=2;ctx.setLineDash([12,12]);ctx.stroke();ctx.setLineDash([]);
+  const pitIds=new Set();
+  for(const stop of [...(p.engineer_state?.stint_history||[]),...(p.engineer_state?.rival_pit_stops||[])]){
+   if(stop.lap===p.lap){const row=(p.standings||[]).find(r=>r.driver===stop.driver)||p.player;if(row?.car_id)pitIds.add(row.car_id);}
+  }
+  const duel=p.duel_trajectory||{},duelIds=new Set(duel.sample_count?[duel.attacker_id,duel.defender_id]:[]);
   visual.cars.slice().sort((a,b)=>b.position-a.position).forEach(car=>{
    const from=circuitFrom.get(car.car_id)||{x:car.x_m,y:car.y_m},to=circuitTarget.get(car.car_id)||from;
    const x=from.x+(to.x-from.x)*q,y=from.y+(to.y-from.y)*q;
    circuitCurrent.set(car.car_id,{x,y});
-   const a=xy(x,y);ctx.beginPath();ctx.arc(a[0],a[1],11,0,Math.PI*2);
-   ctx.fillStyle=car.team_colour;ctx.fill();ctx.lineWidth=2;ctx.strokeStyle="#fff";ctx.stroke();
+   const a=xy(x,y);ctx.beginPath();ctx.arc(a[0],a[1],duelIds.has(car.car_id)?14:pitIds.has(car.car_id)?13:11,0,Math.PI*2);
+   ctx.fillStyle=car.team_colour;ctx.fill();ctx.lineWidth=duelIds.has(car.car_id)?4:3;ctx.strokeStyle=duelIds.has(car.car_id)?"#60a5fa":pitIds.has(car.car_id)?"#facc15":"#fff";ctx.stroke();
    ctx.fillStyle="#fff";ctx.font="bold 14px system-ui";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(String(car.position),a[0],a[1]);
   });
   if(q<1)circuitDrawFrame=requestAnimationFrame(frame);else circuitDrawFrame=null;
