@@ -9,6 +9,11 @@ from types import SimpleNamespace
 v127_stub = types.ModuleType("f1_incident_physical_context_v127")
 
 @dataclass(frozen=True)
+class SafetyCarPolicyContextV127:
+    race_state: object
+    incidents: object
+
+@dataclass(frozen=True)
 class SafetyCarDecisionV127:
     active: bool
     reason: str
@@ -25,6 +30,7 @@ class IncidentFrameV127:
     lap: int
     incidents: tuple
 
+v127_stub.SafetyCarPolicyContextV127 = SafetyCarPolicyContextV127
 v127_stub.SafetyCarDecisionV127 = SafetyCarDecisionV127
 v127_stub.IncidentObservationV127 = IncidentObservationV127
 v127_stub.IncidentFrameV127 = IncidentFrameV127
