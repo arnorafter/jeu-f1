@@ -6881,3 +6881,17 @@ Brancher le contrat V446 dans les scénarios de duel à deux voitures et faire c
 - Le workflow V396 Full Calendar Track Geometry #53269881285 a terminé avec succès sur le commit `85348387ad9a86cf8ded405e882d64d9c4a99cc6`.
 - V393 Track-Frame Duel Geometry, V386 Integrated Overtake and Tyre Engines et V413 Continuous Duel Acceptance Gate sont également verts sur ce commit.
 - Le résultat valide les tests ciblés après correction des fixtures QA de roues. Il ne valide pas encore l'intégration du manifeste réel V450/V451/V452 dans V395. Latéralité non clôturée ; progression fonctionnelle maintenue à 87 %, delta 0.
+
+
+## Relevé automatisé — 2 janvier 2027, 09h50 — V454 reprise et régression géométrie
+
+- Vérification main : HEAD 123e3fcf6a6c266747da5ced9c3583d0ebda3df5. PR #242 ouverte en brouillon sur feature/v393-track-frame-duel-geometry, HEAD 3dcbd098959fe1089b7b075aa8690896b5d6af0f. PR #244 ouverte en brouillon sur feature/v453-production-wheel-manifest-v395, HEAD 35ca91028825ff2f3f83718f2c51b1c66e05e673, base PR #242. Branches divergentes (7 commits ahead, 4 behind) ; aucune fusion/rebase.
+- V453 a une CI verte sur sa propre branche : run 53274121682, 28/28 tests et compilation réussis. Les fixtures de roues sont synthétiques QA ; V228 sur main laisse les champs physiques réels manquants.
+- V401 : correction de deux attentes de test qui classaient les instants sans séparation latérale et assimilaient une donnée inconnue à une preuve suffisante. Run 53274405308 success ; 9 + 17 tests et compilation réussis.
+- V405 : les cinq appels V395 des probes Nürburgring reçoivent désormais des dimensions de roues explicitement synthétiques QA (2,8 m empattement, 1,6 m voie), jamais des données de production. Run V403 53274470139 success : V403 5/5, V405 8/8, V415 4/4, régression 31/31, compileall réussi.
+- V413 run 53274410685 success ; V452 run 53274410538 success.
+- Le run V453 53274410741 échoue sur PR #242 car le module V453 est dans la branche enfant PR #244 et absent de la branche PR #242. La CI V453 verte sur PR #244 reste la preuve de cette version ; réconciliation des branches nécessaire avant fusion.
+- V86 53274410720 et V295/V296 53274410702 encore en cours au dernier contrôle. Les échecs précédents (variable gap_before_by_id non définie et assertion d'écran « STOP et RELEASE ») restent à vérifier ; non modifiés dans ce cycle.
+- Le code de géométrie des duels à deux voitures est vert sur les tests ciblés. Le verrou production reste ouvert tant que les dimensions réelles sourcées des 18 voitures et la réconciliation des PR ne sont pas obtenues.
+- Avancement conservé à 87 %, delta 0. Règles sportives inchangées ; aucun merge, déploiement ou travail Safety Car/pénalités.
+- Rapport : SUIVI/EXECUTIONS/V454-REPRISE-CI-GEOMETRIE-2027-01-02.md.
