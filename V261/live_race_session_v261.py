@@ -21,6 +21,10 @@ from V187.f1_starting_grid_v187 import build_starting_grid_v187
 from V258.live_grand_prix_interaction_v258 import (
     RaceSignalV258, answer_engineer_question_v258, select_next_flash_v258,
 )
+from safety_car_restart_policy_v455 import (
+    SafetyCarRestartActionV455,
+    decide_safety_car_restart_v455,
+)
 
 
 def _standing(row: Any) -> dict[str, Any]:
@@ -49,6 +53,12 @@ def _ledger(row: Any) -> dict[str, Any]:
     }
 
 
+@dataclass(frozen=True)
+class _RaceControlDecisionV261:
+    active: bool
+    restart_laps: int = 0
+
+
 @dataclass
 class _Session:
     session_id: str
@@ -68,6 +78,7 @@ class _Session:
     shown_event_ids: set[str] = field(default_factory=set)
     previous_standings: tuple[Any, ...] = ()
     previous_sc_active: bool = False
+    race_control_banner: dict[str, Any] | None = None
     error: str | None = None
     final_classification: list[dict[str, Any]] = field(default_factory=list)
     lock: RLock = field(default_factory=RLock)
@@ -104,6 +115,7 @@ def _build_live_state(session: _Session, lap: int, standings, ledger, pits, conf
             "future_information_used": False,
             "hidden_optima_accessed": False, "next_flash": None,
             "waiting_for_player": False,
+            "race_control_banner": dict(session.race_control_banner) if session.race_control_banner else None,
         }
     player_ledger = next((row for row in ledger if row.car_id == session.player_car_id and row.lap == lap - 1), None)
     pit_ids = {event.car_id for event in pits}
@@ -181,6 +193,7 @@ def _build_live_state(session: _Session, lap: int, standings, ledger, pits, conf
     session.previous_standings = tuple(rows)
     return {
         "lap": lap-1, "race_laps": session.race_laps,
+        "race_control_banner": dict(session.race_control_banner) if session.race_control_banner else None,
         "standings": [_standing(row) for row in rows],
         "player": _standing(own),
         "player_physics": _ledger(player_ledger) if player_ledger else None,
@@ -197,6 +210,82 @@ def _build_live_state(session: _Session, lap: int, standings, ledger, pits, conf
         "driver_chronometry": dict(session.driver_chronometry),
         "circuit_affinity": dict(session.circuit_affinity),
     }
+
+
+
+def _build_race_control_source_v261(session: _Session, config):
+    """Apply V455 to explicit scheduled SC laps and publish truthful UI banners.
+
+    This adapter does not generate incidents or SC deployments: it consumes
+    only the Safety Car laps already present in the validated race config.
+    """
+    scheduled_laps = frozenset(config.safety_car_laps)
+    scheduled_race_laps = config.race_laps
+    restart_laps_remaining = 0
+
+    def decide(lap, previous_standings):
+        nonlocal restart_laps_remaining
+        deployed = lap in scheduled_laps
+        if restart_laps_remaining > 0:
+            decision = decide_safety_car_restart_v455(
+                race_laps=scheduled_race_laps,
+                current_lap=lap,
+                safety_car_deployed=deployed,
+                sprint_active=True,
+            )
+            remaining = restart_laps_remaining
+            restart_laps_remaining -= 1
+            message = (
+                f"Tour de reprise {4 - remaining}/3. "
+                "La course se termine au terme des trois tours."
+            )
+            if decision.action == SafetyCarRestartActionV455.FINISH_AT_SPRINT_END:
+                message += " Nouvelle demande de Safety Car ignorée."
+            with session.lock:
+                session.race_control_banner = {
+                    "kind": "restart",
+                    "title": "REPRISE — 3 TOURS",
+                    "message": message,
+                    "lap": lap,
+                    "remaining_laps": remaining,
+                }
+            return _RaceControlDecisionV261(active=False)
+
+        decision = decide_safety_car_restart_v455(
+            race_laps=scheduled_race_laps,
+            current_lap=lap,
+            safety_car_deployed=deployed,
+        )
+        with session.lock:
+            if decision.action == SafetyCarRestartActionV455.RED_FLAG_THREE_LAP_RESTART:
+                restart_laps_remaining = 3
+                session.race_laps = max(session.race_laps, lap + 3)
+                session.race_control_banner = {
+                    "kind": "red_flag",
+                    "title": "DRAPEAU ROUGE",
+                    "message": (
+                        "Course interrompue après la neutralisation. "
+                        "Reprise prévue pour exactement trois tours."
+                    ),
+                    "lap": lap,
+                    "remaining_laps": 3,
+                }
+            elif decision.action == SafetyCarRestartActionV455.NORMAL_SAFETY_CAR:
+                session.race_control_banner = {
+                    "kind": "safety_car",
+                    "title": "SAFETY CAR DÉPLOYÉE",
+                    "message": "Course neutralisée. La direction de course contrôle la reprise.",
+                    "lap": lap,
+                    "remaining_laps": 0,
+                }
+            else:
+                session.race_control_banner = None
+        return _RaceControlDecisionV261(
+            active=deployed,
+            restart_laps=decision.restart_laps,
+        )
+
+    return decide
 
 
 def start_live_race_v261(payload: Mapping[str, Any], gp: str, player_driver: str,
@@ -309,8 +398,12 @@ def start_live_race_v261(payload: Mapping[str, Any], gp: str, player_driver: str
 
     def run():
         try:
-            result = simulate_event_driven_race_v101(race_cars, race_config,
-                                                      lap_control_source=lap_control)
+            race_control_source = _build_race_control_source_v261(session, race_config)
+            result = simulate_event_driven_race_v101(
+                race_cars, race_config,
+                event_source=race_control_source,
+                lap_control_source=lap_control,
+            )
             with session.lock:
                 session.final_classification = [_standing(row) for row in result.final_standings]
                 session.status = "completed"
