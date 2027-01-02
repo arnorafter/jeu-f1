@@ -288,6 +288,8 @@ def simulate_event_driven_race_v101(
     restart_start_delay_applied = False
     lap = 1
     while lap <= effective_race_laps:
+        restart_start_delay_s = 0.0
+        restart_start_car_id = None
         # The event source is called once at the start of each lap, using only
         # completed standings from prior laps. It supplies an already-decided
         # race-control state; this engine does not infer incidents or invent rules.
