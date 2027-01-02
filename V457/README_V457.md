@@ -22,3 +22,8 @@ Un test d'intégration supplémentaire exécute une Safety Car normale au tour 1
 
 Le test d'intégration live V261 couvre maintenant explicitement une course de 60 tours avec une Safety Car antérieure au tour 12 puis une intervention au tour 60. Il vérifie le drapeau rouge au tour 60, l'extension unique de la distance à 63 tours et le décompte des trois tours de reprise (61, 62 et 63). Cette couverture complète le test physique V457 des cas 58/59/60 et le test V477 de non-blocage par une Safety Car antérieure. Le test ne change aucune règle ni aucun paramètre sportif.
 
+
+
+## V483 — décompte CI exact après durcissement V455
+
+Le workflow V457 exécuté sur le commit `cf5dc03ed8cccd76e9373f2a20e3b0667416dc03` confirme : V455 (7 tests), V456 (6), V101 (6), V127 (13), V457 (3), puis V261 live (27). Cela représente 35 tests dans les couches Safety Car/physique et 27 tests live, suivis de la compilation intégrée réussie. Ce relevé corrige le décompte historique de 32 tests indiqué plus haut, sans supprimer ni réécrire cette note précédente.
