@@ -6852,3 +6852,13 @@ Brancher le contrat V446 dans les scénarios de duel à deux voitures et faire c
 - Limite : les dimensions réelles et sourcées des 18 voitures manquent toujours. V452 prouve le raccordement technique de données fournies à V393 avec fixtures QA uniquement ; aucun raccordement de production V395, aucune certification réelle de dépassement.
 - Cumul conservé à 87 %, delta 0 point. Aucune règle sportive, version antérieure ou calibration modifiée. PR #242 laissée ouverte en brouillon ; aucun merge, aucun déploiement.
 - Aucun paiement, facturation ou moyen de paiement ajouté.
+
+
+## Confirmation CI — 2 janvier 2027, 08h41 Europe/Paris — V452
+
+- Le run corrigé V452 [53267406994](https://github.com/arnorafter/jeu-f1/actions/runs/53267406994) est terminé avec succès sur le commit `55b22e1`.
+- Résultat : **23/23 tests réussis** (V452 6, V451 6, V450 6, V393 5) et compilation V377/V393/V450/V451/V452 réussie.
+- Le premier échec V452 #53267383099 a été corrigé ; la seconde exécution est verte.
+- Confirmation archivée dans `SUIVI/EXECUTIONS/V452-CONFIRMATION-CI-2027-01-02.md`.
+- Portée inchangée : intégration validée avec fixtures QA synthétiques uniquement. Dimensions réelles des 18 voitures absentes ; V395 non raccordée à V452 en production ; latéralité toujours verrouillée.
+- Avancement global maintenu à 87 %, delta 0 point. Aucune règle sportive, version antérieure ou calibration modifiée. Aucun merge ni déploiement.
