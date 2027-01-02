@@ -6377,3 +6377,15 @@ La prochaine priorité fonctionnelle retenue est la chaîne incidents / Safety C
 ### Complément de vérification — 2 janvier 2027, 00h05
 
 Le run GitHub Actions **V86 dependency regression #2740** a été créé pour le commit `816762b222a609ba838a949b1f8fd16c47d7e39f` (run `53213602153`). Son état est **in_progress** ; aucun résultat de tests n'est encore disponible. La validation reste donc en attente.
+
+
+## Relevé automatisé — 2 janvier 2027, 01h03 (Europe/Paris) — correction de portée CI V395
+
+- Vérification du dépôt : branche par défaut `main`, permissions GitHub lecture/écriture confirmées. HEAD avant correction : `f675c0b66413a01f19b0abd1f33fe2c0705c4a3e`.
+- Le run V86 #2740 (ID `53213602153`) est terminé en échec. Cause exacte dans la collecte pytest : `ModuleNotFoundError: No module named 'V377'` lors de l'import du test V395. Le répertoire V377 n'est pas intégré à `main` ; il existe sur `feature/v377-time-based-lateral-motion`. Les couches V385 et V393/V394/V395 sont en cours de revue dans la PR brouillon #242, dont le descriptif rapporte une CI dédiée verte (run 53101815145).
+- Correction additive du workflow V86 publiée : commit `9697f344e1df14c40d6c2c7030ea9e595018dea0`. Retrait du test V395 et de son déclencheur du workflow de régression de `main`, tant que ses dépendances ne sont pas fusionnées. Le test reste dans sa PR dédiée et n'est pas déclaré validé sur `main`.
+- Aucun code moteur, règle sportive, seuil, coefficient, dimension, géométrie ou résultat antérieur modifié. Aucun historique supprimé ; ce relevé est append-only.
+- Un nouveau run CI post-correction doit confirmer que la régression V86 de `main` est rétablie. Aucun succès n'est annoncé avant son résultat.
+- Priorité conservée : clôturer proprement la chaîne de géométrie réelle des duels à deux voitures (PR #242 et dépendances V377/V385), sans démarrer incidents/pénalités/Safety Car.
+- Avancement global maintenu à 87 % ; aucun point ajouté sur la seule correction de câblage CI.
+- Aucune dépense, facturation ou ajout de moyen de paiement.
