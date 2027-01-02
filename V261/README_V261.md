@@ -113,7 +113,7 @@ Tests V261 : intégration de la politique V455, bannière accessible et compatib
 ## V459 — nouveau départ arrêté manuel après drapeau rouge
 
 Après le drapeau rouge de fin de course, V261 lance une procédure courte et jouable :
-- compte à rebours fixe de 30 secondes pendant que les voitures se replacent sur la grille ;
+- compte à rebours fixe de 30 secondes pendant que les voitures se replacent sur la grille, dans l'ordre de course conservé au drapeau rouge ;
 - allumage successif des cinq feux rouges ;
 - bouton **PRENDRE LE DÉPART** utilisable par le joueur ; une pression avant extinction des feux est un faux départ ;
 - après extinction, une réaction en une seconde ou moins est un bon départ ; au-delà, le départ est manqué ;
