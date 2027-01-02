@@ -109,3 +109,15 @@ L'écran V261 affiche maintenant un bandeau de direction de course distinct, acc
 Le branchement V261 applique V455 à la liste explicite safety_car_laps de la configuration de course. Il ne crée aucun incident, ne déduit aucun déploiement depuis un écart chronométrique et ne prétend pas disposer d'une détection automatique d'accident. Une seconde Safety Car planifiée pendant les trois tours est ignorée par la règle et le bandeau l'indique. La simulation n'ajoute toujours pas de durée d'immobilisation chronométrée sous drapeau rouge.
 
 Tests V261 : intégration de la politique V455, bannière accessible et compatibilité avec les tests de session live.
+
+## V459 — nouveau départ arrêté manuel après drapeau rouge
+
+Après le drapeau rouge de fin de course, V261 lance une procédure courte et jouable :
+- compte à rebours fixe de 30 secondes pendant que les voitures se replacent sur la grille ;
+- allumage successif des cinq feux rouges ;
+- bouton **PRENDRE LE DÉPART** utilisable par le joueur ; une pression avant extinction des feux est un faux départ ;
+- après extinction, une réaction en une seconde ou moins est un bon départ ; au-delà, le départ est manqué ;
+- un départ manqué ajoute 1,5 seconde au temps du joueur dans le moteur physique V101 ; un bon départ n'ajoute aucun temps ;
+- la course reprend ensuite pour les trois tours déjà prévus. La deuxième Safety Car pendant cette séquence ne prolonge toujours pas la course.
+
+Le compte à rebours et les feux sont visibles dans l'écran de course. Le bouton est désactivé pendant les 30 secondes et devient disponible avec la procédure des feux. Aucun temps réel de réparation ni attente externe n'est demandé.
